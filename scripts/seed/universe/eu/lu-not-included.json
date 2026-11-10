@@ -1,0 +1,18 @@
+{
+  "country": "LU",
+  "not_included": [
+    {"native_name": "Centres d'incendie et de secours (CIS)", "proof_url": "https://112.public.lu/fr/organisation.html", "reason": "Fire and ambulance stations of CGDIS: internal units of the one national body, not separate buyers. The four zones de secours are included as children instead."},
+    {"native_name": "Groupes d'intervention spécialisés of CGDIS other than GATO (GRIMP, GSAN, GSP, NRBC, CSL, GSAQ, GACO, GCYN, humanitaire)", "proof_url": "https://112.public.lu/fr/organisation/groupes.html", "reason": "Specialised groups inside CGDIS. Only GATO (the drone group) is included, as the likely user of a dock."},
+    {"native_name": "Administration des services de secours", "proof_url": "https://112.public.lu/fr/organisation.html", "reason": "Former rescue administration ('regroupée en 2004 sous le chapeau de l'Administration des services de secours'); replaced by CGDIS in 2018 (country map, page 3fe3db67). No longer exists."},
+    {"native_name": "Commissariats de police", "proof_url": "https://police.public.lu/fr/votre-police/postes-police.html", "reason": "Local police stations inside the four regional directorates; not separate buyers."},
+    {"native_name": "Unité de garde et d'appui opérationnel (UGAO) and the other national police services (SNOT, SNAT, SNPC, SNAC, K9, UPR, SRPS, EP, SPJ)", "proof_url": "https://police.public.lu/fr/votre-police/services-et-unites.html", "reason": "Internal police services. Only SUPA (drones), USP and UPA are included."},
+    {"native_name": "Inspection générale de la Police", "proof_url": "https://police.public.lu/fr/votre-police/a-propos-de-la-police.html", "reason": "Oversight body, not an operator. Not researched further."},
+    {"native_name": "Police militaire (military police)", "proof_url": "https://armee.public.lu/fr/armee-luxembourgeoise/a-propos.html", "reason": "No military police unit found on armee.public.lu (searched 'police militaire', 'military police', 6 Nov 2026). Luxembourg has no gendarmerie: it merged into the Police grand-ducale in 2000 ⚠ (not on a saved page)."},
+    {"native_name": "Garde-côtes / garde-frontières (coast guard, border guard)", "proof_url": "https://police.public.lu/fr/votre-police/services-et-unites/upa.html", "reason": "Luxembourg is landlocked and has no border guard; border control at the airport is done by the police unit UPA (included)."},
+    {"native_name": "Direction de l'aviation civile (DAC)", "proof_url": "https://dac.gouvernement.lu/fr.html", "reason": "Aviation regulator (registers drone operators, supervises state aviation). Not a buyer or operator of public-safety drones."},
+    {"native_name": "Luxport S.A.", "proof_url": "https://www.portmertert.lu/fr/contact", "reason": "Private logistics company at the Port of Mertert; the port authority is Société du Port de Mertert S.A. (included)."},
+    {"native_name": "Syndicats de communes", "proof_url": "https://maint.gouvernement.lu/fr.html", "reason": "Inter-municipal bodies. Not counted in Phase 0 and no list saved; none is known to run a public-safety service, since fire and rescue are national (CGDIS)."},
+    {"native_name": "Croix-Rouge luxembourgeoise", "proof_url": "https://112.public.lu/fr/organisation.html", "reason": "Ambulance service is CGDIS ('le service ambulancier et le service incendie sont regroupés au sein des Centres d'Incendie et de Secours'). The Red Cross was not checked as a public-safety operator."},
+    {"native_name": "Ministère de la Justice", "proof_url": "https://ap.public.lu/contact/", "reason": "Parent ministry of the Administration pénitentiaire; the buyer for prisons is the administration itself (included)."}
+  ]
+}

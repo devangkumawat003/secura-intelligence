@@ -1,0 +1,39 @@
+{
+  "country": "FI",
+  "source_list": "intermin.fi; huoltovarmuuskeskus.fi; spek.fi — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of the Interior",
+      "native_name": "Sisäministeriö",
+      "country": "FI",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "intermin.fi",
+      "proof_url": "https://intermin.fi/ministerio/organisaatio",
+      "checked_on": "2026-11-06",
+      "notes": "Ministry of the Interior; its rescue department steers rescue services: 'Sisäministeriö johtaa, ohjaa ja valvoo yleisesti pelastustointa' (613/2021, 26c80dac). Also over the police and the border guard. Region blank. Swedish: Inrikesministeriet."
+    },
+    {
+      "name": "National Emergency Supply Agency",
+      "native_name": "Huoltovarmuuskeskus",
+      "country": "FI",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "huoltovarmuuskeskus.fi",
+      "proof_url": "https://www.huoltovarmuuskeskus.fi/",
+      "checked_on": "2026-11-06",
+      "notes": "Supply-security agency; with STUK tendered UAV and UGV platforms with radiation measurement for rescEU (TED 607448-2026, 2865862f). Region blank. Swedish: Försörjningsberedskapscentralen."
+    },
+    {
+      "name": "Finnish National Rescue Association",
+      "native_name": "Suomen Pelastusalan Keskusjärjestö SPEK",
+      "country": "FI",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "spek.fi",
+      "proof_url": "https://www.spek.fi/tietoa-spekista/",
+      "checked_on": "2026-11-06",
+      "notes": "'varautumisen, onnettomuuksien ehkäisyn ja palokuntatoiminnan asiantuntija', 42 member organisations (d043deaa). Association, not a buyer of response equipment ⚠. Register number not checked; region blank."
+    }
+  ]
+}

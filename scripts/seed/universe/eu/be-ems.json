@@ -1,0 +1,39 @@
+{
+  "country": "BE",
+  "source_list": "112.be (FPS Interior), rodekruis.be and croix-rouge.be, checked 3 Nov 2026",
+  "rows": [
+    {
+      "name": "112 emergency centres (FPS Interior)",
+      "native_name": "Noodcentrales 112",
+      "country": "BE",
+      "agency_type": "ems",
+      "region": null,
+      "domain": "112.be",
+      "proof_url": "https://112.be/nl/jobs",
+      "checked_on": "2026-11-03",
+      "notes": "The page: 'De Federale Overheidsdienst Binnenlandse Zaken beheert de Noodcentrales 112 met uitzondering van de Noodcentrale 112 in Brussel.' Dispatch for ambulance and fire. Parent FPS Interior left blank until that row exists."
+    },
+    {
+      "name": "Red Cross Flanders",
+      "native_name": "Rode Kruis-Vlaanderen",
+      "country": "BE",
+      "agency_type": "ems",
+      "region": "Vlaanderen",
+      "domain": "rodekruis.be",
+      "proof_url": "https://www.rodekruis.be/",
+      "checked_on": "2026-11-03",
+      "notes": "Non-profit auxiliary to the public authorities (aid at events, disasters, patient transport)."
+    },
+    {
+      "name": "Belgian Red Cross (French-speaking)",
+      "native_name": "Croix-Rouge de Belgique",
+      "country": "BE",
+      "agency_type": "ems",
+      "region": "Wallonie-Bruxelles",
+      "domain": "croix-rouge.be",
+      "proof_url": "https://www.croix-rouge.be/fr/a-propos",
+      "checked_on": "2026-11-03",
+      "notes": "Non-profit; the page names its 'centres de secours'."
+    }
+  ]
+}

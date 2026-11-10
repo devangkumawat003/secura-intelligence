@@ -1,0 +1,112 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 9f2705aa-4183-4994-bb28-83b852d7534c · Eastern Finland Police Department | Itä-Suomen poliisilaitos · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Poliisidrooni lähtee tehtävälle Suomessa noin 15 kertaa päivässä – toimintaa on kehitetty jo kymmenen vuotta · https://yle.fi/a/74-20173860 · published ? · [b4659baa-6277-42d3-84cf-f3f954bbee31]
+   - stage = "deployed" · words: "Itä-Suomen poliisissa ensimmäinen drooni otettiin käyttöön vuonna 2013."
+     EN: "In the Eastern Finland Police, the first drone was taken into use in 2013."
+     second reader: The page says the first drone was taken into use in 2013.
+   - date = "2013" · words: "Itä-Suomen poliisissa ensimmäinen drooni otettiin käyttöön vuonna 2013."
+     EN: "In the Eastern Finland Police, the first drone was taken into use in 2013."
+     second reader: The page states the year 2013.
+   ids: cd505fce-260a-4fe3-be20-f1975f7b18df,fec69b8a-28ed-475c-95ee-55054e0eb426  (date row: fec69b8a-28ed-475c-95ee-55054e0eb426)
+
+#2 people · second reader: ok · {"role":"rikosylikonstaapeli","proofType":"quoted"}
+   page: Poliisidrooni lähtee tehtävälle Suomessa noin 15 kertaa päivässä – toimintaa on kehitetty jo kymmenen vuotta · https://yle.fi/a/74-20173860 · published ? · [b4659baa-6277-42d3-84cf-f3f954bbee31]
+   - role = "rikosylikonstaapeli" · words: "rikosylikonstaapeli Veli-Pekka Kosonen Itä-Suomen poliisista sanoo."
+     EN: "Senior detective constable Veli-Pekka Kosonen of the Eastern Finland Police says."
+     second reader: The page gives Kosonen the role rikosylikonstaapeli.
+   - proofType = "quoted" · words: "rikosylikonstaapeli Veli-Pekka Kosonen Itä-Suomen poliisista sanoo."
+     EN: "Senior detective constable Veli-Pekka Kosonen of the Eastern Finland Police says."
+     second reader: Kosonen is explicitly reported as saying this.
+   - role = "Vanhempi konstaapeli" · words: "Vanhempi konstaapeli Juha Iivarinen käytti droonia mökkiteiden liikennevalvonnassa Pohjois-Savossa."
+     EN: "Senior constable Juha Iivarinen used a drone for traffic monitoring on cottage roads in North Savo."
+     second reader: The passage identifies Juha Iivarinen as Vanhempi konstaapeli.
+   - proofType = "filmed" · words: "Vanhempi konstaapeli Juha Iivarinen käytti droonia mökkiteiden liikennevalvonnassa Pohjois-Savossa. Video: Sami Takkinen / Yle"
+     EN: "Senior constable Juha Iivarinen used a drone for traffic monitoring on cottage roads in North Savo. Video: Sami Takkinen / Yle"
+     second reader: The passage identifies the footage as a video and credits Sami Takkinen / Yle.
+   ids: 3888c97b-b229-4c5a-b1e7-0f1a49e5176f,70acff42-c032-4079-b340-5056b0f8a164,86b97ab9-2f7c-4860-b40d-bad1bfecc38f,a992f3a2-e067-450b-a5f7-1337644fcfce
+
+========== ACCOUNT 4fda5ddd-cc9c-4110-9dcb-5fffd153c584 · South Karelia Rescue Department | Etelä-Karjalan pelastuslaitos · 3 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drooni auttoi merkittävästi ison tulipalon sammuttamisessa – robottihelikopterit on käytössä jo joka toisella pelastuslaitoksella · https://yle.fi/a/3-10619060 · published ? · [f256625f-fe9e-4bc9-8fa8-6ddea4c003eb]
+   - stage = "deployed" · words: "Etelä-Karjalan ja Kymenlaakson pelastuslaitokset käyttävät miehittämättömiä ilma-aluksia eniten metsäpalojen tähystykseen."
+     EN: "The South Karelia and Kymenlaakso rescue departments use unmanned aircraft most for forest fire observation."
+     second reader: The passage explicitly says the departments use unmanned aircraft, most often for forest-fire observation.
+   - date = "2019" · words: "29.1.2019 18:46Päivitetty 29.1.2019 22:50"
+     second reader: The value is only the year; the page gives the full publication date and time, 29.1.2019 18:46.
+   ids: 235f96e4-a26e-4770-9837-30ed550c5479,2b70c1b9-f128-4e07-bf64-d20ad158eded  (date row: 2b70c1b9-f128-4e07-bf64-d20ad158eded)
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Katso video | Savitaipaleen palokunnan operoima uunituore drone näkee haukankatseellaan 30 kilometrin päähän, ja on jo osoittanut toimivuutensa käytännön työssä – "Tämä on hyppäys aivan uudelle tasolle" · https://www.lansisaimaa.fi/paikalliset/5916381 · published ? · [1547c766-108b-446d-8de4-fd7d681ba40a]
+   - stage = "deployed" · words: "Etelä-Karjalan pelastuslaitoksen uusi drone, jota Savitaipaleen palokunta operoi Länsi-Saimaan kuntien, ja tarvittaessa koko maakunnan alueella."
+     EN: "the new drone of the South Karelia Rescue Department, operated by the Savitaipale fire brigade in the municipalities of Western Saimaa and, if necessary, throughout the whole region."
+     second reader: The page says the fire brigade operates the new drone across the stated area, supporting deployed use.
+   ids: 2a826c78-5563-4a38-8fd2-4e9dece42762
+
+#3 people · second reader: not_supported · {"role":"Savitaipaleen palopäällikkö","proofType":"named_in_case_study"}
+   page: Katso video | Savitaipaleen palokunnan operoima uunituore drone näkee haukankatseellaan 30 kilometrin päähän, ja on jo osoittanut toimivuutensa käytännön työssä – "Tämä on hyppäys aivan uudelle tasolle" · https://www.lansisaimaa.fi/paikalliset/5916381 · published ? · [1547c766-108b-446d-8de4-fd7d681ba40a]
+   - role = "Savitaipaleen palopäällikkö" · words: "Oikealla tähystäjänä toiminut Savitaipaleen palopäällikkö Esa Viiru."
+     EN: "On the right, Savitaipale fire chief Esa Viiru, who acted as the spotter."
+     second reader: The passage identifies Esa Viiru as Savitaipaleen palopäällikkö.
+   - proofType = "named_in_case_study" · words: "Oikealla tähystäjänä toiminut Savitaipaleen palopäällikkö Esa Viiru."
+     EN: "On the right, Savitaipale fire chief Esa Viiru, who acted as the spotter."
+     second reader: The text names him and his role, but does not describe this as a case study.
+   ids: c04cb72a-6b15-483e-ad91-e64fe802123c,01966c8f-2c4c-4864-87b6-d4ff2225a101
+
+========== ACCOUNT 3f201bf0-ae0c-4786-b7f4-ff3a5230e911 · Central Finland Police Department | Sisä-Suomen poliisilaitos · 8 facts waiting
+
+#1 dock · second reader: - · {"site":"Tampere"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published ? · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - site = "Tampere" · words: "The plan is to begin the practical testing phase of the system in early 2026. In addition to Tampere, similar testing will be carried out in the area of Southeastern Finland Police Department."
+   ids: c8418de8-a542-4293-8ebe-547a0d11530e
+
+#2 dock · second reader: ok · {"site":"lägescentralen vid polisinrättningen i Inre Finland"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Poliisiammattikorkeakoulu · https://polamk.fi/-/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=sv_SE · published ? · [24aec02d-2cbe-41e4-9728-c1cf1924455b]
+   - site = "lägescentralen vid polisinrättningen i Inre Finland" · words: "I projektet installeras en väderskyddad dockningsstation på taket i Polisyrkeshögskolans byggnad, som fjärrstyrs från lägescentralen vid polisinrättningen i Inre Finland."
+     EN: "In the project, a weather-protected docking station will be installed on the roof of the Police University College building, remotely controlled from the situation centre at the Central Finland Police Department."
+     second reader: Texten anger fjärrstyrning från lägescentralen vid polisinrättningen i Inre Finland.
+   ids: e3eb1f46-7915-4ee4-874e-94c1abc19c2b
+
+#3 dock · second reader: ok · {"site":"Sisä-Suomen poliisilaitoksen tilannekeskuksesta"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published ? · [9f474b13-76ba-4e93-ac6e-9addf011d15e]
+   - site = "Sisä-Suomen poliisilaitoksen tilannekeskuksesta" · words: "Hankkeessa Poliisiammattikorkeakoulun rakennuksen katolle asennetaan sääsuojattu telakointiasema, jota etäohjataan Sisä-Suomen poliisilaitoksen tilannekeskuksesta."
+     EN: "In the project, a weather-protected docking station will be installed on the roof of the Police University College building and remotely operated from the situation centre of the Central Finland Police Department."
+     second reader: The text states that the docking station is remotely controlled from the Central Finland Police situation centre.
+   ids: 97766422-a95a-4368-a830-4b0f349acb6c
+
+#4 stage · second reader: - · {"stage":"intent"}
+   page: Drone in a box - Police University College · https://polamk.fi/en/drone-in-a-box-en · published ? · [b1fbaede-4b4d-4a36-b255-26273a3f20de]
+   - stage = "intent" · words: "The project will see the installation of a weather-protected docking station on the roof of the Police University College building."
+   ids: 01221908-a510-4a94-b15a-7c44ce9adfc2
+
+#5 stage · second reader: ok · {"stage":"pilot"}
+   page: Drone in a box - Poliisiammattikorkeakoulu · https://polamk.fi/drone-in-a-box- · published ? · [7f49585a-bcd8-4e2b-b098-c958fa890f17]
+   - stage = "pilot" · words: "Projekti sisältää käytännön kokeilun ja sen arvioinnin sekä suositukset jatkotoimista."
+     EN: "The project includes a practical trial and its evaluation, as well as recommendations for further action."
+     second reader: The project explicitly includes a practical trial and its evaluation, supporting pilot.
+   - stage = "intent" · words: "Kokeilu monistetaan Kaakkois-Suomen poliisilaitoksen testialueelle."
+     EN: "The trial will be replicated in the test area of the Southeast Finland Police Department."
+     second reader: “Kokeilu monistetaan” describes a planned replication, so intent is justified.
+   ids: 117da23f-d0a6-4437-8032-2889a0e61f41,40bc58b5-a1c7-481e-b5a0-c973a50f66bb
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: Katso, miten poliisin drooni nousee laatikosta ilmaan hetkessä – kokeilu alkaa Hervannassa · https://yle.fi/a/74-20193344 · published ? · [423d9350-26d8-412f-b7e9-93a347ffde26]
+   - stage = "intent" · words: "Tampereen Hervannassa kokeillaan pian uudenlaista poliisitoiminnan tehostamista ensimmäisenä Suomessa, kun Poliisiammattikorkeakoulun katolle asennetaan etäohjattava droonijärjestelmä."
+     EN: "In Tampere's Hervanta, a new kind of police-efficiency measure will soon be tested for the first time in Finland, when a remotely operated drone system is installed on the roof of the Police University College."
+     second reader: The quoted sentence says the trial will happen soon, supporting intent.
+   ids: 5b37db73-fed5-4a80-8462-5d943f49375c
+
+#7 date · second reader: - · {}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published ? · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - date = "2026" · words: "The plan is to begin the practical testing phase of the system in early 2026."
+   ids: edd51780-db65-4906-890a-5cca64aafbd2  (date row: edd51780-db65-4906-890a-5cca64aafbd2)
+
+#8 date · second reader: ok · {}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published ? · [9f474b13-76ba-4e93-ac6e-9addf011d15e]
+   - date = "2026" · words: "Järjestelmän käytännön kokeiluvaiheen on suunniteltu alkavan alkuvuonna 2026."
+     EN: "The system's practical testing phase is planned to begin in early 2026."
+     second reader: The text says the practical trial phase is planned to begin in early 2026.
+   ids: aca16546-6259-4316-8865-4f63c87c539a  (date row: aca16546-6259-4316-8865-4f63c87c539a)

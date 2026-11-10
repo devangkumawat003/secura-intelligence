@@ -1,0 +1,66 @@
+import "server-only";
+import { z } from "zod";
+
+/** An env var that may be unset or blank: blank reads as unset. */
+const optional = <T extends z.ZodTypeAny>(schema: T) =>
+  z.preprocess((v) => (typeof v === "string" && v.trim() === "" ? undefined : v), schema.optional());
+
+/** Server-only env. Importing this from a client component fails the build. */
+const serverSchema = z.object({
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
+  ALLOWED_EMAIL_DOMAIN: z
+    .string()
+    .min(1)
+    .transform((d) => d.trim().toLowerCase()),
+  // Argus CRM, read-only (P6c, owner decision 8). The key lives only here,
+  // never in a client bundle. With URL or key missing the sync is simply off.
+  ARGUS_API_URL: optional(z.url()),
+  ARGUS_API_KEY: optional(z.string().min(1)),
+  // A local JSON file in the normalised shape (docs/design/crm-sync.md), for
+  // dogfood and tests without the live API. Used only when the API is not set.
+  ARGUS_FIXTURE_FILE: optional(z.string().min(1)),
+  // FlytForce CRM (FlytBase's sales CRM), read-only, same rules as Argus (S-local-15).
+  FLYTFORCE_MCP_URL: optional(z.url()),
+  FLYTFORCE_API_KEY: optional(z.string().min(1)),
+  FLYTFORCE_FIXTURE_FILE: optional(z.string().min(1)),
+  // AI provider (P10a): one OpenAI-compatible endpoint, pinned models (CLAUDE.md › AI rules).
+  // Local dev may use scripts/dev/codex-proxy.ts (OpenAI "Sign in with ChatGPT"); production needs a real key.
+  AI_BASE_URL: optional(z.url()),
+  AI_API_KEY: optional(z.string().min(1)),
+  AI_MODEL_READER: optional(z.string().min(1)),
+  AI_MODEL_VERIFIER: optional(z.string().min(1)),
+  AI_MODEL_AGENT: optional(z.string().min(1)),
+  AI_PRICE_IN_PER_M: optional(z.coerce.number().min(0)),
+  AI_PRICE_OUT_PER_M: optional(z.coerce.number().min(0)),
+  // Firecrawl (P10c): the researcher's web search and the JavaScript-page fallback. Unset = those tools are off.
+  FIRECRAWL_API_KEY: optional(z.string().min(1)),
+  FIRECRAWL_BASE_URL: optional(z.url()),
+  FIRECRAWL_PRICE_PER_CREDIT: optional(z.coerce.number().min(0)),
+  // Bearer secret for POST /api/jobs/* (the nightly scheduler). Unset = routes refuse.
+  JOB_SECRET: optional(z.string().min(16)),
+  // Slack incoming webhook for AI alerts (FR-AIC-10 auto-pause, drift check). Unset = alerts show in the app only.
+  SLACK_ALERT_WEBHOOK_URL: optional(z.url()),
+});
+
+export const serverEnv = serverSchema.parse({
+  SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+  ALLOWED_EMAIL_DOMAIN: process.env.ALLOWED_EMAIL_DOMAIN,
+  ARGUS_API_URL: process.env.ARGUS_API_URL,
+  ARGUS_API_KEY: process.env.ARGUS_API_KEY,
+  ARGUS_FIXTURE_FILE: process.env.ARGUS_FIXTURE_FILE,
+  FLYTFORCE_MCP_URL: process.env.FLYTFORCE_MCP_URL,
+  FLYTFORCE_API_KEY: process.env.FLYTFORCE_API_KEY,
+  FLYTFORCE_FIXTURE_FILE: process.env.FLYTFORCE_FIXTURE_FILE,
+  AI_BASE_URL: process.env.AI_BASE_URL,
+  AI_API_KEY: process.env.AI_API_KEY,
+  AI_MODEL_READER: process.env.AI_MODEL_READER,
+  AI_MODEL_VERIFIER: process.env.AI_MODEL_VERIFIER,
+  AI_MODEL_AGENT: process.env.AI_MODEL_AGENT,
+  AI_PRICE_IN_PER_M: process.env.AI_PRICE_IN_PER_M,
+  AI_PRICE_OUT_PER_M: process.env.AI_PRICE_OUT_PER_M,
+  FIRECRAWL_API_KEY: process.env.FIRECRAWL_API_KEY,
+  FIRECRAWL_BASE_URL: process.env.FIRECRAWL_BASE_URL,
+  FIRECRAWL_PRICE_PER_CREDIT: process.env.FIRECRAWL_PRICE_PER_CREDIT,
+  JOB_SECRET: process.env.JOB_SECRET,
+  SLACK_ALERT_WEBHOOK_URL: process.env.SLACK_ALERT_WEBHOOK_URL,
+});

@@ -1,0 +1,661 @@
+{
+ "rows": [
+  {
+   "cc": "LT",
+   "country": "Lithuania",
+   "level": "ban",
+   "rule": "Since 2022 the procurement law (VPĮ art. 37 (9)) makes covered buyers treat goods on a government CPV list as a national-security threat when the maker is registered in a listed state, and the list names China; VPT says unmanned aircraft are on the goods list.",
+   "who": "Buyers in defence, strategic sectors, the state Safe Network and essential entities, about 400 bodies.",
+   "effect": "A DJI dock cannot be sold to a covered body; a DJI lead is possible only at buyers outside the rule, such as most municipalities (the file's reading).",
+   "quote_en": "We aim that hardware and software are not bought from states ... China, Russia and Belarus",
+   "quote_native": "Siekiame, kad techninė bei programinė įranga nebūtų įsigyjama iš valstybių ... Kinijos, Rusijos ir Baltarusijos",
+   "source_ids": [
+    "db0d9be4",
+    "57986690",
+    "6c538ac5",
+    "371dda75"
+   ]
+  },
+  {
+   "cc": "ES",
+   "country": "Spain",
+   "level": "ban",
+   "rule": "On 15 Jul 2026 Air Force units wrote that DJI systems are not allowed; the next day the Air Force Staff narrowed the ban to air bases, aerodromes and security zones (news only).",
+   "who": "The Spanish Air Force only; no law, BOE text or Interior statement against DJI was found.",
+   "effect": "No bar for police or civil protection today: the Guardia Civil keeps buying DJI, but an industry source warns the ban could be written into the BOE.",
+   "quote_en": "the use of DJI-brand systems is not allowed (regardless of model, weight or mission type)",
+   "quote_native": "no está permitido el uso de sistemas de la marca DJI (independientemente del modelo peso o tipo de misión)",
+   "source_ids": [
+    "2e8e5028",
+    "e144bf29",
+    "43635473",
+    "01a3cbd5"
+   ]
+  },
+  {
+   "cc": "CH",
+   "country": "Switzerland",
+   "level": "restriction",
+   "rule": "For the army's running mini-drone purchase, the Federal Council looks at certifications including the Blue Label, which shows a system has no Chinese components; there is no general rule.",
+   "who": "Army purchases only; no police or cantonal rule on DJI was found.",
+   "effect": "A DJI dock would not pass a Blue Label requirement, but police and cantonal buyers are not bound by it, and a public body flies a DJI Matrice 210 V2.",
+   "quote_en": "which shows that the system in question contains no Chinese components",
+   "quote_native": "das ausweist, dass das betreffende System keine chinesischen Komponenten enthält",
+   "source_ids": [
+    "e647fce8",
+    "20563b7f"
+   ]
+  },
+  {
+   "cc": "CZ",
+   "country": "Czechia",
+   "level": "restriction",
+   "rule": "NÚKIB's binding warning of 3 Sep 2025 rates the threat of data transfer to China and remote management from China as High; obliged bodies must weigh it in their risk analysis, and its guidance covers how to apply it in tenders.",
+   "who": "Bodies obliged under the cyber security act; whether police or regional fire services are obliged is an open question in the file.",
+   "effect": "It names no drone or DJI, but an obliged buyer can use it against a DJI dock; NÚKIB judges drones over critical infrastructure case by case.",
+   "quote_en": "The Office rates the threat at the level High",
+   "quote_native": "Úřad hrozbu hodnotí na úrovni Vysoká",
+   "source_ids": [
+    "88ab9c4c",
+    "65e4e221",
+    "cac8482f",
+    "06bd6950"
+   ]
+  },
+  {
+   "cc": "DK",
+   "country": "Denmark",
+   "level": "restriction",
+   "rule": "The 2025 UAS purchasing system of DALO and the Danish National Police lets them refuse third-country firms; separately, the security service PET advised the police in 2023 to show restraint with Chinese surveillance gear, DJI drones included.",
+   "who": "DALO and the Danish National Police (the purchasing system); the PET advice was given to Rigspolitiet.",
+   "effect": "A DJI dock through the national police looks unlikely; the emergency agency bought from the Danish firm Upteko, and no ban or exclusion rule naming DJI was found.",
+   "quote_en": "DALO and the Danish National Police reserve the right to deny applicants that are third-country economic operators admission to the DPS",
+   "quote_native": "",
+   "source_ids": [
+    "b462a90f",
+    "a3a88882",
+    "229e56a0",
+    "8e3efb58"
+   ]
+  },
+  {
+   "cc": "EE",
+   "country": "Estonia",
+   "level": "restriction",
+   "rule": "From 1 Nov 2026 the procurement act makes every tender weigh security risks (RHS § 2 (2)); the State Information System Authority said in Dec 2025 that Chinese drones carry a real risk. The act names no country or DJI.",
+   "who": "All public buyers running tenders.",
+   "effect": "A DJI lead is possible today, but the clause gives a buyer grounds to exclude a DJI dock (the file's reading).",
+   "quote_en": "and there is certainly a real risk there",
+   "quote_native": "ning kindlasti on seal reaalne risk",
+   "source_ids": [
+    "2e10a44f",
+    "f80fc541",
+    "dc477342"
+   ]
+  },
+  {
+   "cc": "FI",
+   "country": "Finland",
+   "level": "restriction",
+   "rule": "Since 18 Jun 2026 the procurement act lets a buyer exclude a bidder when a risk to national or local security would be obvious (§ 81 point 12) and set security conditions (§ 71); it names no country. The Defence Forces no longer use DJI.",
+   "who": "All public buyers under the procurement act; the DJI exit covers Defence only.",
+   "effect": "No drone case seen and no DJI ban for police, rescue or border guard, so a DJI lead is real; check whether any buyer uses the new exclusion against Chinese suppliers.",
+   "quote_en": "a risk caused to national or local security would be obvious",
+   "quote_native": "kansalliselle tai paikalliselle turvallisuudelle aiheutuva riski olisi ilmeinen",
+   "source_ids": [
+    "a929b7ac",
+    "d9e14a27"
+   ]
+  },
+  {
+   "cc": "PL",
+   "country": "Poland",
+   "level": "restriction",
+   "rule": "Since 2026 the cybersecurity law lets the digital minister declare a hardware or software supplier high-risk; key and important entities must then stop using and phase out its ICT products within 7 years. No decision naming DJI was found.",
+   "who": "Key and important entities under the cybersecurity law; whether police or fire services count is not on a page.",
+   "effect": "No bar today and the police have bought DJI, but a future decision naming DJI would force covered buyers to phase out a DJI dock.",
+   "quote_en": "a hardware or software supplier as a high-risk supplier",
+   "quote_native": "dostawcy sprzętu lub oprogramowania za dostawcę wysokiego ryzyka",
+   "source_ids": [
+    "8ba66e58",
+    "0138e3c4",
+    "10a8182f"
+   ]
+  },
+  {
+   "cc": "RO",
+   "country": "Romania",
+   "level": "restriction",
+   "rule": "A 2021 emergency ordinance lets only firms from the EU, EEA, WTO procurement agreement states and EU candidates bid in public tenders (reported in the news). No rule against Chinese drones was found.",
+   "who": "Bidders in public tenders.",
+   "effect": "News read it as excluding Chinese companies. Fire, civil protection and mountain rescue keep receiving DJI drones.",
+   "quote_en": "such systems are also found in other EU member states",
+   "quote_native": "astfel de sisteme se regăsesc și în alte țări membre UE",
+   "source_ids": [
+    "8c655e19",
+    "a98f62ce",
+    "2b4a1251",
+    "c6c11ed9"
+   ]
+  },
+  {
+   "cc": "TR",
+   "country": "Turkey",
+   "level": "restriction",
+   "rule": "Under procurement law 4734 art. 63, listed goods, unmanned aircraft included, must get a 15% price advantage when domestic, and below the threshold a buyer may admit only domestic bidders. No rule against Chinese or DJI drones was found.",
+   "who": "Public buyers under law 4734; defence, security and intelligence purchases exempted under art. 3 b fall outside.",
+   "effect": "A Turkish DJI dealer can bid, but a DJI dock is not domestic goods and loses 15% on price against a Turkish system with at least 51% local content.",
+   "quote_en": "a 15% price advantage is mandatory",
+   "quote_native": "%15 oranında fiyat avantajı sağlanması mecburidir",
+   "source_ids": [
+    "36bbaac8",
+    "2a55b269",
+    "79af1474",
+    "f69e9c72"
+   ]
+  },
+  {
+   "cc": "GB",
+   "country": "United Kingdom",
+   "level": "review",
+   "rule": "The NPCC Drones Programme is reviewing the data and security risks of police drone use (answer of 13 Apr 2026); equipment choices stay with each force, and NPSA has issued guidance.",
+   "who": "Police forces.",
+   "effect": "Police buy and fly DJI docks today, so a DJI dock lead is real; the review outcome, not yet found, is the risk to watch.",
+   "quote_en": "the NPCC Drones Programme is currently undertaking a review on the data and security risk implications associated with police use of drones",
+   "quote_native": "",
+   "source_ids": [
+    "77cc4c1c",
+    "9375b646",
+    "f3f1a85f",
+    "7502c98f"
+   ]
+  },
+  {
+   "cc": "SE",
+   "country": "Sweden",
+   "level": "review",
+   "rule": "A government memo, Ds 2025:29, proposes excluding third-country suppliers that pose a risk to national security; it was out for consultation until 14 Apr 2026. It is a proposal, not a law.",
+   "who": "Public buyers, if it becomes law.",
+   "effect": "No ban today and the police fly DJI, but check whether a bill followed before treating a DJI dock lead as safe.",
+   "quote_en": "pose a risk to national security",
+   "quote_native": "utgör en risk för nationell säkerhet",
+   "source_ids": [
+    "c65b620b",
+    "9ed99deb",
+    "fbf50ab4"
+   ]
+  },
+  {
+   "cc": "BE",
+   "country": "Belgium",
+   "level": "advice",
+   "rule": "The Federal Police weighs the cyber risk against performance, keeps flight data on the drone and has excluded the maker's cloud services since 2021, under an internal note; Infrabel writes sovereignty into its tenders. No law, circular or procurement rule against DJI was found.",
+   "who": "The Federal Police (its own note); Infrabel (its own tenders).",
+   "effect": "The Federal Police bought 48 Chinese-made drones since 2020, so DJI is possible, but a dock offer must work without the maker's cloud.",
+   "quote_en": "the result of weighing the known cybersecurity risk against their performance",
+   "quote_native": "het resultaat van een afweging tussen het bekende risico op cyberveiligheid en hun prestaties",
+   "source_ids": [
+    "b6a2046b",
+    "8be7ff6b",
+    "04dc88c3"
+   ]
+  },
+  {
+   "cc": "FR",
+   "country": "France",
+   "level": "advice",
+   "rule": "Senate report 812 (30 Jun 2026) notes most police and gendarmerie drones come from foreign, especially Chinese, makers and asks to strengthen sovereignty requirements on software, data and components; in 2020 the interior ministry said it would avoid equipment with an uncontrolled exposure.",
+   "who": "Police nationale and gendarmerie (the report); interior ministry purchases (the 2020 answer).",
+   "effect": "No ban, and an SDIS can buy a dock under 60,000 € without a tender, but France has the highest sovereignty pressure in the study.",
+   "quote_en": "strengthen sovereignty requirements for software, data and components",
+   "quote_native": "renforcer les exigences de souveraineté relatives aux logiciels, aux données et aux composants",
+   "source_ids": [
+    "0fc881b7",
+    "8d0e2608",
+    "d2cb6525"
+   ]
+  },
+  {
+   "cc": "NL",
+   "country": "Netherlands",
+   "level": "advice",
+   "rule": "Cabinet policy requires national security to be weighed in purchasing, for central and local government, but the minister said in 2021 that the procurement act gives no basis to exclude DJI.",
+   "who": "Central and local government buyers.",
+   "effect": "DJI can be bought; police use DJI only for regular work, not with confidential information, and a Defence state secretary's 2025 'buy no Chinese junk' was a spoken remark, not a decision.",
+   "quote_en": "The Procurement Act 2012 offers no basis to exclude products of the company DJI",
+   "quote_native": "De Aanbestedingswet 2012 biedt geen basis om producten van het bedrijf DJI uit te sluiten",
+   "source_ids": [
+    "1b49decd",
+    "b5e559cb",
+    "f28de2ff",
+    "348e2293"
+   ]
+  },
+  {
+   "cc": "NO",
+   "country": "Norway",
+   "level": "advice",
+   "rule": "The minister's answer of 2 Dec 2025 says police drone purchasing will involve risk assessments of the intelligence threat from China.",
+   "who": "The police (the new drone-capacity money).",
+   "effect": "No ban, but a DJI dock offer to the police will face a China risk assessment; the money is framed as drone-incident capacity, not DFR.",
+   "quote_en": "the intelligence threat from China",
+   "quote_native": "etterretningstrusselen fra Kina",
+   "source_ids": [
+    "bd90c625",
+    "b42b07aa"
+   ]
+  },
+  {
+   "cc": "AD",
+   "country": "Andorra",
+   "level": "none_found",
+   "rule": "No Chinese-drone policy line was found.",
+   "who": "",
+   "effect": "Nothing found stands in the way of a DJI dock.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": []
+  },
+  {
+   "cc": "AL",
+   "country": "Albania",
+   "level": "none_found",
+   "rule": "No law, decision or parliament text on Chinese drones was found.",
+   "who": "",
+   "effect": "A DJI lead is possible; civil protection flies EU-funded DJI drones, but US-donated police fleets make a police DJI dock less likely (the file's judgement).",
+   "quote_en": "Two of the drones used were DJI Mavic 3 Enterprise units, provided through the FloodNorthAlb project, funded by the European Union",
+   "quote_native": "",
+   "source_ids": [
+    "7d844939"
+   ]
+  },
+  {
+   "cc": "AT",
+   "country": "Austria",
+   "level": "none_found",
+   "rule": "No law, ministry guidance or political decision against DJI was found; the 2026 national drone protection strategy may bring an origin rule.",
+   "who": "",
+   "effect": "A DJI lead is possible; public bodies buy DJI through the federal procurement agency. Recheck when the strategy is published.",
+   "quote_en": "has chosen products of DJI, which are offered through the BBG",
+   "quote_native": "hat sich bei seiner Auswahl für Produkte der Fa. DJI entschieden, welche über die BBG angeboten werden",
+   "source_ids": [
+    "7ce1a0c4",
+    "41465351"
+   ]
+  },
+  {
+   "cc": "BA",
+   "country": "Bosnia and Herzegovina",
+   "level": "none_found",
+   "rule": "No law, guidance or parliament decision on Chinese drones was found.",
+   "who": "",
+   "effect": "A DJI lead is possible; state drones sit outside the civil drone rule except for registration.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": [
+    "74859728"
+   ]
+  },
+  {
+   "cc": "BG",
+   "country": "Bulgaria",
+   "level": "none_found",
+   "rule": "No policy against Chinese drones was found; the 2025 law's drone rules cover zones, not origin.",
+   "who": "",
+   "effect": "A DJI lead is possible; saved official pages give drone specifications, not makes.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": [
+    "89f9e410",
+    "d6eea5d4"
+   ]
+  },
+  {
+   "cc": "CY",
+   "country": "Cyprus",
+   "level": "none_found",
+   "rule": "No law, guidance or decision on Chinese drones was found; the March 2026 flight ban covers all civil drones for security reasons, not any make.",
+   "who": "",
+   "effect": "The state keeps buying from DJI resellers, so a DJI dock is possible.",
+   "quote_en": "due to the existing security conditions",
+   "quote_native": "λόγω των υφιστάμενων συνθηκών ασφάλειας",
+   "source_ids": [
+    "d61cbe53",
+    "343ae2fd"
+   ]
+  },
+  {
+   "cc": "DE",
+   "country": "Germany",
+   "level": "none_found",
+   "rule": "No federal or Land ban on Chinese drones was found; the interior ministry said in 2022 it had no concerns about drones from China.",
+   "who": "",
+   "effect": "Police buy DJI, BW police signed a DJI Matrice 4 TD framework in 2026, and Hamburg police are testing DJI Dock 3 with images kept from flowing to China.",
+   "quote_en": "no concerns about the use of the drones from China",
+   "quote_native": "keine Bedenken gegenüber der Nutzung der Drohnen aus China",
+   "source_ids": [
+    "5cdf22d4",
+    "4eaf535c",
+    "fe0da522",
+    "fed6f248"
+   ]
+  },
+  {
+   "cc": "GR",
+   "country": "Greece",
+   "level": "none_found",
+   "rule": "No law, guidance or decision on Chinese drones was found; the draft national drone strategy pages read have no origin rule.",
+   "who": "",
+   "effect": "Police contracts name DJI and Chinese origin and buy anyway, so a DJI dock is possible.",
+   "quote_en": "origin and manufacture CHINA",
+   "quote_native": "προέλευση και κατασκευή ΚΙΝΑ",
+   "source_ids": [
+    "d89845d6",
+    "bdce39ff"
+   ]
+  },
+  {
+   "cc": "HR",
+   "country": "Croatia",
+   "level": "none_found",
+   "rule": "No law, guidance or parliament decision on Chinese drones was found.",
+   "who": "",
+   "effect": "A DJI lead is possible; mountain rescue and volunteer fire teams fly DJI.",
+   "quote_en": "cooperation with the company DJI",
+   "quote_native": "suradnju s tvrtkom DJI",
+   "source_ids": [
+    "ed7839d2",
+    "aef6fe90"
+   ]
+  },
+  {
+   "cc": "HU",
+   "country": "Hungary",
+   "level": "none_found",
+   "rule": "No law, guidance or ministry statement against DJI was found; the 2023 draft drone strategy names China as the leading power with no restriction.",
+   "who": "",
+   "effect": "The national police fly DJI openly, so a DJI dock is possible.",
+   "quote_en": "the various product families of the maker DJI (Matrice, Mavic, Mini)",
+   "quote_native": "a DJI gyártó különböző termékcsaládjait (Matrice, Mavic, Mini)",
+   "source_ids": [
+    "2821fed9",
+    "15988a8e"
+   ]
+  },
+  {
+   "cc": "IE",
+   "country": "Ireland",
+   "level": "none_found",
+   "rule": "The transport minister said in Jan 2026 that no makers or models are prohibited; nothing from Justice or Defence was found.",
+   "who": "",
+   "effect": "Nothing found stands in the way of a DJI dock.",
+   "quote_en": "There are no specific manufacturers nor models prohibited from launching or flying in the State.",
+   "quote_native": "",
+   "source_ids": [
+    "8a4a4e90"
+   ]
+  },
+  {
+   "cc": "IS",
+   "country": "Iceland",
+   "level": "none_found",
+   "rule": "No law, guidance, ministry statement or parliament question on DJI was found.",
+   "who": "",
+   "effect": "Two police districts run docks, one named DJI Dock 3 in a police funding letter, and no Chinese-drone policy stands in the way.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": [
+    "b3725c6c",
+    "327d74fe"
+   ]
+  },
+  {
+   "cc": "IT",
+   "country": "Italy",
+   "level": "none_found",
+   "rule": "No law, guidance, procurement rule or parliamentary answer against DJI was found. Golden power was used on a drone company, not on purchases.",
+   "who": "",
+   "effect": "The Polizia di Stato and regional bodies buy DJI, and Regione Calabria flies a DJI dock, so a DJI dock is possible.",
+   "quote_en": "supply of no. 1 DJI Matrice 30T drone",
+   "quote_native": "per la fornitura di nr. 1 Drone DJI Matrice 30T",
+   "source_ids": [
+    "7f33ea38",
+    "ce928e5e",
+    "ef257baf"
+   ]
+  },
+  {
+   "cc": "LI",
+   "country": "Liechtenstein",
+   "level": "none_found",
+   "rule": "No saved page states a rule or statement on DJI or Chinese drones.",
+   "who": "",
+   "effect": "Nothing found stands in the way of a DJI dock.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": []
+  },
+  {
+   "cc": "LU",
+   "country": "Luxembourg",
+   "level": "none_found",
+   "rule": "No law, circular or parliamentary answer on DJI or Chinese drones was found; government drone talk is about counter-drone work.",
+   "who": "",
+   "effect": "The fire and rescue service flies DJI, so a DJI dock is possible.",
+   "quote_en": "the drones, made by the Chinese firm DJI",
+   "quote_native": "les drones, fabriqués par le chinois DJI",
+   "source_ids": [
+    "3fe3db67",
+    "638dcd45"
+   ]
+  },
+  {
+   "cc": "LV",
+   "country": "Latvia",
+   "level": "none_found",
+   "rule": "No law, Cabinet decision or security service guidance naming DJI or Chinese drones was found; the only line is a Latvian drone maker's market view.",
+   "who": "",
+   "effect": "A DJI dock is possible; confirm with the interior ministry or security services before a DJI campaign.",
+   "quote_en": "Chinese products, DJI's own products",
+   "quote_native": "Ķīnas produkcijas, tā paša DJI ražojumiem",
+   "source_ids": [
+    "de0cf9aa"
+   ]
+  },
+  {
+   "cc": "MC",
+   "country": "Monaco",
+   "level": "none_found",
+   "rule": "No Chinese-drone policy line was found.",
+   "who": "",
+   "effect": "Nothing found stands in the way of a DJI dock.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": []
+  },
+  {
+   "cc": "MD",
+   "country": "Moldova",
+   "level": "none_found",
+   "rule": "No law, decree or official statement on DJI or Chinese drones was found.",
+   "who": "",
+   "effect": "A DJI lead is possible; a local dealer sells DJI Dock 3.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": [
+    "43ca89d7",
+    "78dbda96"
+   ]
+  },
+  {
+   "cc": "ME",
+   "country": "Montenegro",
+   "level": "none_found",
+   "rule": "No law, guidance or parliament decision against Chinese drones was found; state drones are outside the EU-based civil drone rule.",
+   "who": "",
+   "effect": "A DJI lead is possible.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": [
+    "d9147289"
+   ]
+  },
+  {
+   "cc": "MK",
+   "country": "North Macedonia",
+   "level": "none_found",
+   "rule": "No law, decision or parliament text on Chinese drones was found; parliament questions were not searchable.",
+   "who": "",
+   "effect": "The police fly DJI and call the models classified, so a DJI dock is possible.",
+   "quote_en": "Drones made by DJI help the Macedonian police",
+   "quote_native": "Дронови произведени од DJI и помагаат на македонската полиција",
+   "source_ids": [
+    "f39cf070"
+   ]
+  },
+  {
+   "cc": "MT",
+   "country": "Malta",
+   "level": "none_found",
+   "rule": "No Maltese law, circular or parliamentary answer on DJI or Chinese drones was reached.",
+   "who": "",
+   "effect": "Nothing found stands in the way of a DJI dock.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": []
+  },
+  {
+   "cc": "PT",
+   "country": "Portugal",
+   "level": "none_found",
+   "rule": "No law, guidance or decision against DJI or Chinese drones was found; parliament was not reachable.",
+   "who": "",
+   "effect": "DJI is the default brand at the GNR and civil protection, so a DJI dock is possible.",
+   "quote_en": "DJI Mavic 3 Thermal; ii) DJI M30T",
+   "quote_native": "",
+   "source_ids": [
+    "3b6acab3"
+   ]
+  },
+  {
+   "cc": "RS",
+   "country": "Serbia",
+   "level": "none_found",
+   "rule": "No policy against Chinese drones was found; the army even buys Chinese military drones.",
+   "who": "",
+   "effect": "The interior ministry mostly buys DJI, so a DJI dock is possible.",
+   "quote_en": "Chinese DJI drones are mentioned most often in the purchases",
+   "quote_native": "Najčešće se u nabavkama pominju kineski DJI dronovi",
+   "source_ids": [
+    "72c1eba2",
+    "1c168b69"
+   ]
+  },
+  {
+   "cc": "SI",
+   "country": "Slovenia",
+   "level": "none_found",
+   "rule": "No law, guidance or ban on Chinese drones was found.",
+   "who": "",
+   "effect": "Police drones are all DJI, so a DJI dock is possible.",
+   "quote_en": "We restrict Chinese 5G equipment, but for drones we depend on their technology",
+   "quote_native": "Omejujemo kitajsko opremo 5G, pri brezpilotnih letalnikih pa smo odvisni od njihove tehnologije",
+   "source_ids": [
+    "71026e56",
+    "5636f8d7"
+   ]
+  },
+  {
+   "cc": "SK",
+   "country": "Slovakia",
+   "level": "none_found",
+   "rule": "No law, guidance or decision on DJI or Chinese drones was found; ministers talk of making drones in Slovakia, with no origin rule.",
+   "who": "",
+   "effect": "The state keeps buying DJI, so a DJI dock is possible.",
+   "quote_en": "so that we could make them ourselves",
+   "quote_native": "by sme si ich mohli sami",
+   "source_ids": [
+    "199fdf07",
+    "621aaa19"
+   ]
+  },
+  {
+   "cc": "SM",
+   "country": "San Marino",
+   "level": "none_found",
+   "rule": "No Chinese-drone policy line was found.",
+   "who": "",
+   "effect": "Nothing found stands in the way of a DJI dock.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": []
+  },
+  {
+   "cc": "UA",
+   "country": "Ukraine",
+   "level": "none_found",
+   "rule": "No Ukrainian law, decree or procurement rule against Chinese or DJI drones was found; the limits come from China and DJI, which paused activity in Ukraine in 2022 and limited civil drone exports in 2023.",
+   "who": "",
+   "effect": "Public buyers name DJI models in tender titles, but supply, not policy, is the obstacle.",
+   "quote_en": "Chinese Mavic drones are available to Russia, but not to Ukraine",
+   "quote_native": "Китайські дрони Mavic доступні для Росії, але не для України",
+   "source_ids": [
+    "2bfad749",
+    "55dd2ea9",
+    "034c1257",
+    "871541bf"
+   ]
+  },
+  {
+   "cc": "VA",
+   "country": "Vatican City",
+   "level": "none_found",
+   "rule": "No Chinese-drone policy line was found.",
+   "who": "",
+   "effect": "Nothing found stands in the way of a DJI dock.",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": []
+  },
+  {
+   "cc": "XK",
+   "country": "Kosovo",
+   "level": "none_found",
+   "rule": "No law or decision on Chinese drones was found; parliament answered 403. State users follow KFOR's drone rule.",
+   "who": "",
+   "effect": "A DJI lead is possible, but donor fleets and KFOR rules make a police DJI dock less likely (the file's judgement).",
+   "quote_en": "",
+   "quote_native": "",
+   "source_ids": [
+    "00170a14",
+    "04bad6d5"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "headline": "29 of the 45 countries show no rule or official stance against Chinese drones in our files.",
+   "base": "Country research files, n=45 countries.",
+   "body": "In these countries no law, guidance or decision on DJI or Chinese drones was found. In many of them police, fire or rescue already buy DJI openly, for example Germany, Austria, Italy, Hungary, Serbia and Portugal.",
+   "decision": "Treat these as open DJI dock markets and rank them on dock signals and budget, not on policy; recheck Austria when its 2026 drone protection strategy is published."
+  },
+  {
+   "headline": "Only 1 country, Lithuania, has a binding rule that names China and keeps DJI out of civil public buyers.",
+   "base": "Rows at level ban, n=2 (Lithuania and Spain); Spain's ban covers the Air Force only and is reported in news.",
+   "body": "Lithuania's procurement law makes about 400 bodies treat drones from makers in listed states, China included, as a security threat. Spain's Air Force line does not touch the Guardia Civil, which keeps buying DJI.",
+   "decision": "Do not count Lithuanian police, border guard or fire service as DJI dock leads; get the covered-body list before working municipalities there."
+  },
+  {
+   "headline": "6 of the 8 binding restrictions name no country: they are general security or home-market clauses.",
+   "base": "Rows at level restriction, n=8 (CH, CZ, DK, EE, FI, PL, RO, TR).",
+   "body": "Only Switzerland's army Blue Label and Czechia's NÚKIB warning name China. Denmark, Estonia, Finland, Poland and Romania give buyers a general tool to refuse third-country or high-risk suppliers, and Turkey gives domestic goods a 15% price advantage. None of these has been used against a DJI drone on any saved page.",
+   "decision": "Keep DJI dock work going in these countries, but ask each buyer early whether it applies its security clause, and in Turkey price against the domestic advantage."
+  },
+  {
+   "headline": "6 countries have a review, proposal or official stance that could still harden into a rule.",
+   "base": "Rows at level review or advice, n=6 (GB, SE, BE, FR, NL, NO).",
+   "body": "The UK police drone security review and Sweden's third-country supplier proposal are the two that could change buying rules. In Belgium, France, the Netherlands and Norway the stance is an agency note, a Senate report or a minister's answer, not a law. The UK and Sweden are also the countries where police fly or plan docks at scale.",
+   "decision": "Keep UK and Swedish DJI dock leads, but put the NPCC review and Ds 2025:29 on a saved search and check both before any lead is qualified."
+  }
+ ]
+}

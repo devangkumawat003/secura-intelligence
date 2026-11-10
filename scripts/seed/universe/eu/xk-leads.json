@@ -1,0 +1,39 @@
+{
+  "country": "XK",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/xk/country-map.md (kosovopolice.com, ame.rks-gov.net, syri.net)",
+  "rows": [
+    {
+      "name": "Kosovo Police",
+      "native_name": "Policia e Kosovës",
+      "country": "XK",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "kosovopolice.com",
+      "proof_url": "https://www.kosovopolice.com/zyrtaret-policore-nga-njesiti-per-drone-dhe-antidrone-perfunduan-me-sukses-trajnimin-per-ngritje-te-kapaciteteve/",
+      "checked_on": "2026-11-07",
+      "notes": "Own page c869e3e0: 'Njësisë për Dronë dhe Antidronë'. Tender 'FURNIZIM ME DRONA EMERGJENT EKSTREM' (e-prokurimi b48beb47)."
+    },
+    {
+      "name": "Emergency Management Agency",
+      "native_name": "Agjencia e Menaxhimit të Emergjencave",
+      "country": "XK",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "ame.rks-gov.net",
+      "proof_url": "https://ame.rks-gov.net/",
+      "checked_on": "2026-11-07",
+      "notes": "Own page fcfd1290; runs the national fire units (Ligji 04/L-049, 62175a86). Capital's fire service is part of it."
+    },
+    {
+      "name": "Kosovo Forest Agency",
+      "native_name": "Agjencia Pyjore e Kosovës",
+      "country": "XK",
+      "agency_type": "forestry",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.syri.net/syri_kosova/lajme/509865/dy-drone-donacion-per-mbrojtjen-dhe-menaxhimin-e-pyjeve/",
+      "checked_on": "2026-11-07",
+      "notes": "Press page 86ef2b1c: 'Agjencia Pyjore e Kosovës ka pranuar ... dy dronë' (FAO donation, 2023). Own page not saved."
+    }
+  ]
+}

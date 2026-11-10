@@ -1,0 +1,63 @@
+{
+  "country": "RS",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/rs/country-map.md (mup.gov.rs, carina.rs, news)",
+  "rows": [
+    {
+      "name": "Ministry of Interior of Serbia",
+      "native_name": "Ministarstvo unutrašnjih poslova Republike Srbije",
+      "country": "RS",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "mup.gov.rs",
+      "proof_url": "https://www.mup.gov.rs/wps/wcm/connect/ca93d387-e8e1-4e36-8379-af533f518fd7/adrese+PPU.pdf?MOD=AJPERES&CVID=mwOPT06",
+      "checked_on": "2026-11-07",
+      "notes": "MUP's list of police administrations (page 36c45b93). MUP flies DJI (BIRN 72c1eba2); traffic drones (c8f0971b)."
+    },
+    {
+      "name": "Police Administration for the City of Belgrade",
+      "native_name": "Policijska uprava za grad Beograd",
+      "country": "RS",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "mup.gov.rs",
+      "proof_url": "https://www.mup.gov.rs/wps/wcm/connect/ca93d387-e8e1-4e36-8379-af533f518fd7/adrese+PPU.pdf?MOD=AJPERES&CVID=mwOPT06",
+      "checked_on": "2026-11-07",
+      "notes": "Named on the MUP list (36c45b93).",
+      "parent": "Ministarstvo unutrašnjih poslova Republike Srbije"
+    },
+    {
+      "name": "Sector for Emergency Management",
+      "native_name": "Sektor za vanredne situacije",
+      "country": "RS",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "mup.gov.rs",
+      "proof_url": "http://prezentacije.mup.gov.rs/svs/HTML/organizacija.html",
+      "checked_on": "2026-11-07",
+      "notes": "MUP fire, rescue and civil protection sector (own pages 989dd5ef, 03ca108c; the page title still says 'Sektor za zaštitu i spasavanje').",
+      "parent": "Ministarstvo unutrašnjih poslova Republike Srbije"
+    },
+    {
+      "name": "Customs Administration",
+      "native_name": "Uprava carina",
+      "country": "RS",
+      "agency_type": "customs",
+      "region": null,
+      "domain": "carina.rs",
+      "proof_url": "https://www.carina.rs/putnici/pitanja-i-odgovori/unos-iznos-dronova.html",
+      "checked_on": "2026-11-07",
+      "notes": "Own page dd48e7de."
+    },
+    {
+      "name": "City of Leskovac",
+      "native_name": "Grad Leskovac",
+      "country": "RS",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "gradleskovac.org",
+      "proof_url": "https://novanasarec.org.rs/leskovacki-vatrogasci-dobili-vozilo-i-dron/",
+      "checked_on": "2026-11-07",
+      "notes": "Leskovac fire-fighters got a vehicle and a drone (IPA Serbia–Bulgaria, page c35a94cd). Official page not saved ⚠."
+    }
+  ]
+}

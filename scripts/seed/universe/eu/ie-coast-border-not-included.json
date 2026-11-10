@@ -1,0 +1,15 @@
+{
+  "country": "IE",
+  "not_included": [
+    {
+      "native_name": "44 Coast Guard units; MRCC Dublin, MRSC Malin Head, MRSC Valentia",
+      "proof_url": "https://coastguard.gov.ie/about-us/our-organisation/",
+      "reason": "Units and centres of the Irish Coast Guard; the Department buys. Covered by the IRCG account."
+    },
+    {
+      "native_name": "Garda National Immigration Bureau",
+      "proof_url": "https://www.garda.ie/en/about-us/organisational-structure/national-organisation-structure-9-26.pdf",
+      "reason": "Border unit; imported in ie-police.json as a child of An Garda Síochána."
+    }
+  ]
+}

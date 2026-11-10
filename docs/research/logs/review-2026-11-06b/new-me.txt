@@ -1,0 +1,61 @@
+
+========== ACCOUNT e5e6044f-7654-4d74-b906-cce630083931 · Ministry of Interior of Montenegro | Ministarstvo unutrašnjih poslova · 4 new facts (4 waiting)
+
+#1 stage · second reader: not_supported · {"stage":"intent"}
+   page: Portal javnih nabavki - Nabavka dronova - MINISTARSTVO UNUTRAŠNJIH POSLOVA - Podgorica · https://www.nabavke.com/javne-nabavke-tenderi-crna-gora/nabavka-dronova/ministarstvo-unutrasnjih-poslova/podgorica/2959243 · published ? · [245c56e8-e993-46d4-8923-5c649dd62052]
+   - stage = "intent" · words: "Opis predmeta javne nabavke Nabavka dronova"
+     EN: "Description of the subject of the public procurement Procurement of drones"
+     second reader: The excerpt names the tender as “Nabavka dronova” but does not state that the programme is at the intent stage.
+   ids: 8aef4638-864c-407e-a5a9-a8072da566cc
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: MUP: Povećana opasnost od požara na otvorenom, dron timovi na terenu - Radio-Televizija Nikšić · https://rtnk.me/drustvo/mup-povecana-opasnost-od-pozara-na-otvorenom-dron-timovi-na-terenu/ · published ? · [b0227cf4-7f6e-41a6-aa00-f9b3b36890ff]
+   - stage = "deployed" · words: "Dron timovi su svakodnevno na terenu u cilju sprovođenja preventivnih aktivnosti."
+     EN: "Drone teams are in the field daily to carry out preventive activities."
+     second reader: The page says the drone teams are in the field every day, supporting deployed status.
+   ids: fed73734-c5af-4e09-8849-3c90e322cd72
+
+#3 money/tender · second reader: wrong · {"tender.estimatedValue":41320,"tender.deadline":"2025-02-03"}
+   page: Portal javnih nabavki - Nabavka dronova - MINISTARSTVO UNUTRAŠNJIH POSLOVA - Podgorica · https://www.nabavke.com/javne-nabavke-tenderi-crna-gora/nabavka-dronova/ministarstvo-unutrasnjih-poslova/podgorica/2959243 · published ? · [245c56e8-e993-46d4-8923-5c649dd62052]
+   - tender.estimatedValue = 41320 · words: "Procijenjena vrijednost nabavke: 41320 EUR"
+     EN: "Estimated value of procurement: 41320 EUR"
+     second reader: The estimated value is stated as 41320 EUR, not the string “41320” alone.
+   - tender.deadline = "2025-02-03" · words: "Kraj podnošenja: 03.02.2025 10:00"
+     EN: "Submission deadline: 03.02.2025 10:00"
+     second reader: The page gives 03.02.2025 10:00; the proposal omits the stated time from the deadline value.
+   ids: 32d44567-a16b-4e30-a8e0-5b554a00ab1b,900544ec-6257-4441-a8b4-8906de4d7c99
+
+#4 money/tender · second reader: wrong · {"tender.estimatedValue":40000}
+   page: MUP nabavlja dronove i naprednu opremu vrijednosti 40.000 eura | Portal ETV · https://etv.me/drustvo/mup-nabavlja-dronove-i-naprednu-opremu-vrijednosti-40-000-eura · published ? · [f2464c76-d078-4c2c-826e-1c3c95fb9720]
+   - tender.estimatedValue = 40000 · words: "čija je procijenjena vrijednost veća od 40.000 eura sa PDV-om"
+     EN: "whose estimated value is more than 40,000 euros including VAT"
+     second reader: The page says the estimated value is greater than €40,000, not exactly €40,000.
+   ids: 81f82348-941b-49a4-a283-1edf3e20a4a3
+
+========== ACCOUNT 06a48b90-cbfb-4125-9a65-39030a83c4fd · Police Administration | Uprava policije · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Šaranović: Dronovi policije i Direktorata nadziru teren danju i noću zbog požara · https://www.rtvbudva.me/drustvo/saranovic-dronovi-policije-i-direktorata-nadziru-teren-danju-i-nocu-zbog-pozara/sczsdHWXku · published ? · [185c133b-481b-4c5f-964b-cdae70279010]
+   - stage = "deployed" · words: "za dnevni i noćni nadzor angažovana je cjelokupna raspoloživa flota dronova sa opremom za termovizijsko snimanje."
+     EN: "the entire available fleet of drones equipped with thermal imaging equipment has been deployed for day and night surveillance."
+     second reader: The text says the fleet is engaged in monitoring now.
+   ids: 0a9b1f4a-f265-445a-b3fe-aaacbd1d7147
+
+========== ACCOUNT c21fcc8a-12b8-4663-87f2-e621df62d3f6 · Directorate for Protection and Rescue | Direktorat za zaštitu i spašavanje · 2 new facts (2 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Šaranović: Dronovi policije i Direktorata nadziru teren danju i noću zbog požara · https://www.rtvbudva.me/drustvo/saranovic-dronovi-policije-i-direktorata-nadziru-teren-danju-i-nocu-zbog-pozara/sczsdHWXku · published ? · [185c133b-481b-4c5f-964b-cdae70279010]
+   - stage = "deployed" · words: "za dnevni i noćni nadzor angažovana je cjelokupna raspoloživa flota dronova sa opremom za termovizijsko snimanje."
+     EN: "the entire available fleet of drones equipped with thermal imaging equipment has been deployed for day and night surveillance."
+     second reader: The available drone fleet is currently engaged in daytime and nighttime monitoring.
+   ids: f76947f4-cdbb-4e2d-943f-32dd021787a8
+
+#2 people · second reader: ok · {"role":"ministar unutrašnjih poslova","proofType":"quoted"}
+   page: Šaranović: Dronovi policije i Direktorata nadziru teren danju i noću zbog požara · https://www.rtvbudva.me/drustvo/saranovic-dronovi-policije-i-direktorata-nadziru-teren-danju-i-nocu-zbog-pozara/sczsdHWXku · published ? · [185c133b-481b-4c5f-964b-cdae70279010]
+   - role = "ministar unutrašnjih poslova" · words: "Kako je saopštio ministar unutrašnjih poslova Danilo Šaranović,"
+     EN: "As stated by Minister of Internal Affairs Danilo Šaranović,"
+     second reader: The passage gives this role for Danilo Šaranović.
+   - proofType = "quoted" · words: "Kako je saopštio ministar unutrašnjih poslova Danilo Šaranović, za dnevni i noćni nadzor angažovana je cjelokupna raspoloživa flota dronova sa opremom za termovizijsko snimanje."
+     EN: "As stated by Minister of Internal Affairs Danilo Šaranović, the entire available fleet of drones equipped with thermal imaging equipment has been deployed for day and night surveillance."
+     second reader: The passage attributes the information to the minister.
+   ids: 9e7dc295-3adf-4a7a-81e7-409507f402f7,8483d402-69b3-48a3-9988-69d80abb6299

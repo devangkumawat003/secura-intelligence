@@ -1,0 +1,53 @@
+Een dakinspectie uitvoeren, een gebouw in 3D vastleggen of een gebied in kaart brengen: met de nieuwe tool Skyplanr wordt het voorbereiden van zo’n dronevlucht een stuk eenvoudiger. De Noorse dronepiloot Sander Helgesen ontwikkelde een AI-agent waarmee je in gewone mensentaal beschrijft wat je wilt doen. Skyplanr vertaalt die opdracht vervolgens naar een compleet vliegplan, inclusief automatische preflightchecks.
+
+Van opdracht naar automatisch vliegplan
+
+Het principe achter Skyplanr is betrekkelijk eenvoudig. De gebruiker selecteert een locatie op de kaart, kiest het type opdracht en geeft aan welke drone wordt gebruikt. Vervolgens kan een missie worden samengesteld aan de hand van vooraf gedefinieerde scenario’s, zoals vastgoedfotografie, inspecties of mapping. Maar het kan ook met een gewone tekstuele opdracht. Denk bijvoorbeeld aan: ‘Voer een dakinspectie uit’ of ‘Maak een 3D-model van dit gebouw’.
+
+Een AI-agent vertaalt de opdracht vervolgens naar een concreet vliegplan met waypoints, vlieghoogtes, camerahoeken, snelheden en foto-instellingen. Daarbij houdt de software rekening met onder meer het terrein, de hoogte van gebouwen en bomen, de beschikbare vlieggebieden en de stand van de zon. Ook wordt gekeken naar de weersverwachting op het geplande vliegmoment.
+
+De software denkt daadwerkelijk mee
+
+Interessant is dat Skyplanr niet simpelweg een reeks waypoints genereert. De software probeert ook rekening te houden met praktische omstandigheden op de gekozen locatie. Bij het aanmaken van een van mijn testmissies werd bijvoorbeeld automatisch een alternatieve startlocatie voorgesteld, omdat er op de oorspronkelijk geselecteerde plek bomen stonden.
+
+Ook de verdere onderbouwing van het vliegplan is opvallend gedetailleerd. Bij een mappingmissie van een sporthal stelde Skyplanr een combinatie voor van een recht naar beneden gerichte grid en een tweede grid met schuin gerichte camera. In totaal werden 358 foto’s ingepland, verdeeld over meerdere accuvluchten. Daarbij werd rekening gehouden met de gewenste grondresolutie (GSD) van ongeveer 2 centimeter per pixel.
+
+De software legt bovendien uit waarom bepaalde keuzes zijn gemaakt. Zo wordt toegelicht welke vlieghoogte nodig is voor de gewenste resolutie en waarom een bepaalde startlocatie geschikter is.
+
+106 automatische controles
+
+Een belangrijk onderdeel van Skyplanr is de ingebouwde validator. Nadat de AI-agent een vluchtplan heeft samengesteld, wordt dit door een afzonderlijk controlesysteem beoordeeld. Volgens de ontwikkelaar wordt ieder plan aan 106 verschillende controles onderworpen.
+
+Daarbij wordt onder meer gekeken naar de afstand tot obstakels, de vlieghoogte, de afstand tot de startlocatie, de beschikbare accucapaciteit en de ingestelde Return-to-Home-hoogte. Ook weersomstandigheden, geozones en mogelijke hinder voor omwonenden komen aan bod. De controles worden niet alleen op de waypoints uitgevoerd, maar ook iedere twee meter langs de vliegroutes.
+
+De AI bepaalt dus niet zelfstandig of een vlucht veilig genoeg is. Daarvoor is een afzonderlijk systeem met vaste controlecriteria verantwoordelijk. Uiteraard blijft de dronepiloot zelf verantwoordelijk voor de uiteindelijke vluchtvoorbereiding en het controleren van de actuele omstandigheden.
+
+Eerste ervaringen: verrassend eenvoudig
+
+Ik heb Skyplanr zelf uitgeprobeerd met een mappingmissie van een gebouw in de buurt, ten behoeve van een 3D-model. Daarbij koos ik een DJI Mini 5 Pro als drone. Het aanmaken van de missie bleek bijzonder eenvoudig: binnen enkele muisklikken stond er een compleet vliegplan klaar. Vooral de mogelijkheid om een opdracht gewoon in een tekstveld te omschrijven, alsof je een collega instrueert, werkt mooi.
+
+Ook het aanpassen van een eenmaal gegenereerd vliegplan gaat eenvoudig. Je kunt bijvoorbeeld de instellingen wijzigen of waypoints verplaatsen. Dat kan zonder dat het opnieuw credits kost. Alleen het laten genereren van een nieuw AI-vluchtplan valt onder het maandelijkse tegoed.
+
+Een minder soepel onderdeel is voorlopig het overzetten van het gegenereerde vliegplan naar de RC2 controller van de drone. Daarvoor moet je nog enkele handmatige handelingen uitvoeren. Skyplanr ondersteunt verschillende manieren om missies over te zetten, afhankelijk van de gebruikte controller en het besturingssysteem. Het rechtstreeks uitvoeren van missies via een eigen iPhone-app is momenteel nog in bèta.
+
+Ontwikkeld door een dronepiloot
+
+Opvallend is ook de snelheid waarmee Skyplanr tot stand is gekomen. Sander Helgesen combineert zijn achtergrond in softwareontwikkeling met zijn werk als dronepiloot. Hij ontwikkelt zelfstandig apps en houdt zich als dronepiloot voornamelijk bezig met vastgoedfotografie. Daarvoor gebruikt hij onder meer een DJI Air 3S.
+
+Op 30 september begon hij met de ontwikkeling van Skyplanr, waarbij hij Claude Code van Anthropic gebruikte als belangrijkste hulpmiddel. Volgens Helgesen was de eerste versie na ongeveer drie weken en duizend codewijzigingen klaar. De AI schreef het grootste deel van de programmacode, tests en documentatie. Helgesen bepaalde de functionaliteit en testte de software zelf in de praktijk.
+
+Daarmee is Skyplanr een interessant voorbeeld van wat tegenwoordig mogelijk is met AI-ondersteunde softwareontwikkeling. Met behulp van AI-tools bouwde Helgesen in relatief korte tijd een behoorlijk uitgebreide applicatie, bestaande uit een webinterface, een missieplanner, een controlesysteem en ondersteuning voor verschillende droneplatforms. De AI schreef daarbij de programmacode, terwijl Helgesen zelf bepaalde welke functionaliteiten nodig waren en de software in de praktijk testte.
+
+Skyplanr beperkt zich overigens niet tot het voorbereiden van vluchten. Na afloop kunnen de gemaakte foto’s worden geüpload, waarna de software op basis daarvan onder meer orthofoto’s, hoogtemodellen, puntenwolken en getextureerde 3D-modellen kan genereren. Deze functionaliteit maakt gebruik van OpenDroneMap en is gedurende de bètafase gratis beschikbaar.
+
+Beperkingen
+
+Er zijn wel geografische beperkingen. De nauwkeurigheid van de beschikbare hoogtegegevens verschilt per land. In Noorwegen maakt Skyplanr gebruik van gedetailleerde laserdata van Kartverket. Voor Nederland worden onder meer gegevens uit de AHN en de 3DBAG gebruikt, aangevuld met andere open databronnen. Ook boomhoogtes worden meegenomen, maar niet alle obstakels, zoals hoogspanningskabels of recent gebouwde constructies, zijn noodzakelijkerwijs in de databronnen terug te vinden.
+
+Daarnaast worden Nederlandse geozones niet rechtstreeks in het vluchtplan verwerkt. De gebruiker krijgt een verwijzing naar de GoDrone-kaart van LVNL om de geldende luchtruimbeperkingen te controleren. Dat blijft dus een afzonderlijke verantwoordelijkheid van de dronepiloot.
+
+Gratis uitproberen
+
+Skyplanr is beschikbaar via de browser en kan gratis worden uitgeprobeerd. Gebruikers krijgen drie AI-gegenereerde vluchtplannen per maand zonder dat daarvoor een creditcard nodig is. Het betaalde Pilot-abonnement kost 24 euro per maand (exclusief btw) en omvat tien AI-plannen. Losse plannen kosten 3 euro per stuk.
+
+De software ondersteunt onder meer DJI Fly, DJI Pilot 2 en Litchi. Ook export naar verschillende bestandsformaten, waaronder KML en GeoJSON, is mogelijk.

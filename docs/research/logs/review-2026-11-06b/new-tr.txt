@@ -1,0 +1,170 @@
+
+========== ACCOUNT 5a873747-3af5-4e55-b61c-5c54c37cb4db · General Directorate of Security (Turkish National Police) | Emniyet Genel Müdürlüğü · 2 new facts (2 waiting)
+
+#1 dock · second reader: missed · {"model":"AKSUNGUR","site":"Emniyet Genel Müdürlüğü (EGM) Havacılık Daire Başkanlığı"}
+   page: Emniyet Genel Müdürlüğüne yeni hava araçları teslim edildi - Defensehere · https://defensehere.com/tr/emniyet-genel-mudurlugune-yeni-hava-araclari-teslim-edildi/ · published ? · [ddf4ad89-dd51-4f72-8709-0cc2b009ee85]
+   - model = "AKSUNGUR" · words: "Yerli imkanlarla üretilen birer AKSUNGUR insansız hava aracı (İHA), T-129 ATAK taarruz helikopteri ve T-70 genel maksat helikopteri, Emniyet Genel Müdürlüğü (EGM) Havacılık Daire Başkanlığına teslim edildi."
+     second reader: Found by the second reader.
+   - site = "Emniyet Genel Müdürlüğü (EGM) Havacılık Daire Başkanlığı" · words: "Yerli imkanlarla üretilen birer AKSUNGUR insansız hava aracı (İHA), T-129 ATAK taarruz helikopteri ve T-70 genel maksat helikopteri, Emniyet Genel Müdürlüğü (EGM) Havacılık Daire Başkanlığına teslim edildi."
+     second reader: Found by the second reader.
+   ids: 6d82db48-9aac-4364-8616-c6819a5ebd14,a91db17f-b07e-4de8-9aa9-4a84cc56f6a5
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: Emniyet Genel Müdürlüğüne yeni hava araçları teslim edildi - Defensehere · https://defensehere.com/tr/emniyet-genel-mudurlugune-yeni-hava-araclari-teslim-edildi/ · published ? · [ddf4ad89-dd51-4f72-8709-0cc2b009ee85]
+   - stage = "procurement" · words: "Yerli imkanlarla üretilen birer AKSUNGUR insansız hava aracı (İHA), T-129 ATAK taarruz helikopteri ve T-70 genel maksat helikopteri, Emniyet Genel Müdürlüğü (EGM) Havacılık Daire Başkanlığına teslim edildi."
+     EN: "One domestically produced AKSUNGUR unmanned aerial vehicle (UAV), a T-129 ATAK attack helicopter and a T-70 general-purpose helicopter were delivered to the Aviation Department of the General Directorate of Security."
+     second reader: The passage explicitly says the AKSUNGUR UAV was delivered to the EGM Aviation Department, supporting procurement.
+   ids: d6fe0fd2-7cfe-4506-8764-afed624e21e8
+
+========== ACCOUNT 9d433e58-05ca-4ef0-bc9a-c949e3ca8b7d · Konya Provincial Police Directorate | Konya İl Emniyet Müdürlüğü · 5 new facts (5 waiting)
+
+#1 dock · second reader: wrong · {"count":6}
+   page: Konya’da 'GÖKMEN' dönemi: Türkiye'nin ilk otonom polis dronları göreve başladı! - Türkgün - Türkçe Düşün | Son Dakika Haberleri, Güncel Haberler · https://www.turkgun.com/gundem/konyada-gokmen-donemi-turkiyenin-ilk-otonom-polis-dronlari-goreve-basladi/386601 · published ? · [06d79d60-92c7-4b32-8579-c1c40a04a50b]
+   - count = 6 · words: "Kent merkezinde 6 adet GÖKMEN adı verilen dronlar"
+     EN: "6 drones called GÖKMEN in the city center"
+     second reader: Six is the number of drones, not docks; the passage does not state a dock count.
+   ids: 021a6a30-2a25-45c3-87b6-06f1b4c1055e
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Emniyet’in gözü ‘Gökmen’ ile Konya’nın üstünde! · https://www.pusulahaber.com.tr/emniyetin-gozu-gokmen-ile-konyanin-ustunde-1835214h.htm · published ? · [3a89e2c0-bfa7-437f-957a-236f278c6c8b]
+   - stage = "deployed" · words: "Gökmen Gökyüzü Kontrol Merkezi, 7 gün 24 saat kesintisiz görev anlayışıyla şehrimizin güvenliği için hizmet veriyor."
+     EN: "Gökmen Sky Control Center serves the safety of our city with a 24/7 continuous duty approach."
+     second reader: The page says the center serves city security continuously and is on duty 7/24, supporting current deployment.
+   ids: bdefceb0-625d-47fd-a43c-740025b3da66
+
+#3 people · second reader: wrong · {"role":"İl Emniyet Müdür Yardımcısı","proofType":"quoted","championRole":"running"}
+   page: Konya’da 'GÖKMEN' dönemi: Türkiye'nin ilk otonom polis dronları göreve başladı! - Türkgün - Türkçe Düşün | Son Dakika Haberleri, Güncel Haberler · https://www.turkgun.com/gundem/konyada-gokmen-donemi-turkiyenin-ilk-otonom-polis-dronlari-goreve-basladi/386601 · published ? · [06d79d60-92c7-4b32-8579-c1c40a04a50b]
+   - role = "İl Emniyet Müdür Yardımcısı" · words: "İl Emniyet Müdür Yardımcısı Engin Keskin"
+     EN: "Deputy Provincial Police Chief Engin Keskin"
+     second reader: The text gives Engin Keskin’s role as İl Emniyet Müdür Yardımcısı.
+   - proofType = "quoted" · words: "İl Emniyet Müdür Yardımcısı Engin Keskin, “ **GÖKMEN, şu an Türkiye’de kurulan ilk sistem."
+     EN: "Deputy Provincial Police Chief Engin Keskin, “ **GÖKMEN is currently the first system established in Turkey."
+     second reader: The quoted passage is a direct statement, but it does not identify the proof type as “quoted” as a stated page fact.
+   - championRole = "running" · words: "Konya İl Emniyet Müdür Yardımcısı Engin Keskin, “ **GÖKMEN, şu an Türkiye’de kurulan ilk sistem."
+     EN: "Konya Deputy Provincial Police Chief Engin Keskin, “ **GÖKMEN is currently the first system established in Turkey."
+     second reader: This quote does not say Engin Keskin is running or operating the programme.
+   ids: 0e37e5ad-e033-4221-8eac-db7f83aa1381,017d19d0-7bf6-46a0-a614-22770b58a69c,62bfed2f-720a-4f1b-8e44-3d18dfa7e0a7
+
+#4 people · second reader: wrong · {"role":"Konya Emniyet Müdür Yardımcısı","proofType":"quoted","championRole":"running"}
+   page: Konya'da güvenlik gökyüzüne taşındı, yapay zeka destekli "GÖKMEN" 7/24 görevde Konya Emniyetinin gökyüzündeki yeni gözü: "GÖKMEN" - Konya Haberleri - Habertürk Yerel Haberler · https://yerel-haberler.haberturk.com/konya-haberleri/konyada-guvenlik-gokyuzune-tasindi-yapay-zeka-destekli-gokmen-724-gorevde-konya-118782478 · published ? · [1f903e9d-bc19-4b69-94fa-4758f1485fdd]
+   - role = "Konya Emniyet Müdür Yardımcısı" · words: "Konya Emniyet Müdür Yardımcısı Engin Keskin"
+     EN: "Konya Deputy Police Chief Engin Keskin"
+     second reader: The passage gives Engin Keskin’s role as Konya Deputy Chief of Police.
+   - proofType = "quoted" · words: "GÖKMEN sisteminin, AI destekli otonom olarak çalışan, haber merkezine ihbar düştüğü andan itibaren ihbarın söz konusu adresi operatörlere aktarılmak suretiyle otonom olarak adrese doğrudan intikal eden dron sistemini ifade ettiğini söyleyen Konya Emniyet Müdür Yardımcısı Engin Keskin,"
+     EN: "Konya Deputy Police Chief Engin Keskin, who said that the GÖKMEN system refers to an AI-supported autonomous drone system that proceeds directly to the reported address after the call center receives a report and the address is conveyed to operators,"
+     second reader: The passage identifies Keskin and reports what he said; it does not establish the proof type as “quoted.”
+   - championRole = "running" · words: "GÖKMEN sisteminin, AI destekli otonom olarak çalışan, haber merkezine ihbar düştüğü andan itibaren ihbarın söz konusu adresi operatörlere aktarılmak suretiyle otonom olarak adrese doğrudan intikal eden dron sistemini ifade ettiğini söyleyen Konya Emniyet Müdür Yardımcısı Engin Keskin"
+     EN: "Konya Deputy Police Chief Engin Keskin, who said the GÖKMEN system is an AI-supported autonomous drone system that proceeds directly to the reported address after the call center receives a report and the address is conveyed to operators"
+     second reader: The passage describes the system’s autonomous operation, not Keskin’s role as “running” it.
+   ids: 16974648-0dfb-40c9-801b-315efcb7d00f,1e644b26-2bfe-4314-bee4-4f65ccfe56e6,d848e6f0-96cf-49c8-8801-5476ff3314ac
+
+#5 people · second reader: ok · {"role":"İl Emniyet Müdür Yardımcısı","proofType":"quoted","championRole":"running"}
+   page: 'GÖKMEN' Konya'nın huzur ve güvenliğini sağlıyor · https://www.dha.com.tr/video/gokmen-konyanin-huzur-ve-guvenligini-sagliyor-video-2911812 · published ? · [c0135751-6bf1-4b83-aec4-209ea65d5eee]
+   - role = "İl Emniyet Müdür Yardımcısı" · words: "İl Emniyet Müdür Yardımcısı Engin Keskin"
+     EN: "Deputy Provincial Police Chief Engin Keskin"
+     second reader: The passage directly identifies Engin Keskin as deputy provincial police chief.
+   - proofType = "quoted" · words: "İl Emniyet Müdür Yardımcısı Engin Keskin, “GÖKMEN, şu an Türkiye’de kurulan ilk sistem."
+     EN: "Deputy Provincial Police Chief Engin Keskin, “GÖKMEN is currently the first system established in Turkey."
+     second reader: The quoted statement is attributed to Engin Keskin.
+   - championRole = "running" · words: "Konya İl Emniyet Müdür Yardımcısı Engin Keskin, “GÖKMEN, şu an Türkiye’de kurulan ilk sistem."
+     EN: "Konya Deputy Provincial Police Chief Engin Keskin, “GÖKMEN is currently the first system established in Turkey."
+     second reader: Engin Keskin is identified as deputy provincial police chief, and he describes the system as currently established and operational.
+   - role = "Konya Valisi" · words: "Konya Valisi İbrahim Akın"
+     EN: "Konya Governor İbrahim Akın"
+     second reader: The passage directly identifies İbrahim Akın as Konya Governor.
+   - role = "Konya Emniyet Müdürü" · words: "Konya Emniyet Müdürü Necmettin Koç"
+     EN: "Konya Police Chief Necmettin Koç"
+     second reader: The passage directly identifies Necmettin Koç as Konya Police Chief.
+   ids: 7ade26b8-efe3-498f-aa10-6e982adb3684,9c1fb671-0a42-4998-8ee8-f852babd6994,75f7931d-8cc5-48bb-9395-231a97680cd7,59d7603c-173b-4eb2-8741-23f6f6d1a42f,4a2ebdd9-a80f-4762-8245-d0eda6248aae
+
+========== ACCOUNT 3a03c5ed-99c9-482a-bbbd-19fe45671e5d · Disaster and Emergency Management Presidency | Afet ve Acil Durum Yönetimi Başkanlığı · 1 new facts (1 waiting)
+
+#1 dock · second reader: missed · {"count":166}
+   page: AFAD’ın gökyüzündeki gücü: 191 insansız hava aracı, 600 yetkin personel · https://www.aeronews24.com/afadin-gokyuzundeki-gucu-191-insansiz-hava-araci-600-yetkin-personel · published ? · [d7baddb4-8207-46b5-aba5-3bc60b56c699]
+   - count = 166 · words: "AFAD tarafından açıklanan verilere göre kurumun insansız hava aracı kapasitesinde 166 arama-kurtarma dronu, 20 kablolu aydınlatma dronu, farklı görev ve kabiliyetlere sahip 3 İHA ve 2 yük dronu bulunuyor."
+     second reader: Found by the second reader.
+   - count = 20 · words: "AFAD tarafından açıklanan verilere göre kurumun insansız hava aracı kapasitesinde 166 arama-kurtarma dronu, 20 kablolu aydınlatma dronu, farklı görev ve kabiliyetlere sahip 3 İHA ve 2 yük dronu bulunuyor."
+     second reader: Found by the second reader.
+   - count = 3 · words: "AFAD tarafından açıklanan verilere göre kurumun insansız hava aracı kapasitesinde 166 arama-kurtarma dronu, 20 kablolu aydınlatma dronu, farklı görev ve kabiliyetlere sahip 3 İHA ve 2 yük dronu bulunuyor."
+     second reader: Found by the second reader.
+   - count = 2 · words: "AFAD tarafından açıklanan verilere göre kurumun insansız hava aracı kapasitesinde 166 arama-kurtarma dronu, 20 kablolu aydınlatma dronu, farklı görev ve kabiliyetlere sahip 3 İHA ve 2 yük dronu bulunuyor."
+     second reader: Found by the second reader.
+   - count = 191 · words: "Böylece AFAD, toplam 191 insansız hava aracından oluşan bir kapasiteye ulaşmış durumda."
+     second reader: Found by the second reader.
+   ids: 4a0a30d7-d5db-489a-b2b6-46ad20c6a976,05559be7-d6e4-477f-9b8d-7516d0cf41ca,4f2d22fe-219e-4231-847e-4dcdb2da80b9,f5b5f260-d6ef-440d-bef3-075193a0d22f,b9ebc4d7-3e65-4933-8c60-038816326a9e
+
+========== ACCOUNT d03c851b-2a0f-4e3c-a4d9-de16dc120c69 · İzmir Metropolitan Municipality | İzmir Büyükşehir Belediyesi · 4 new facts (4 waiting)
+
+#1 dock · second reader: wrong · {"model":"DJI Matrice 4T"}
+   page: İzmir İtfaiye Dairesi Başkanlığı Yangınla mücadelede yapay zeka dönemi · https://itfaiye.izmir.bel.tr/(X(1)S(nwew1r3rkowfuhvzbsxvpg4d))/tr/HaberDetay/11403/59?AspxAutoDetectCookieSupport=1 · published ? · [924e1e83-a088-4478-9e48-71fb6d541093]
+   - model = "DJI Matrice 4T" · words: "İzmir Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı, yangın ve arama kurtarma çalışmalarında kullanılmak üzere ileri teknolojiye sahip insansız hava aracını (DJI Matrice 4T) hizmete aldı."
+     EN: "The İzmir Metropolitan Municipality Fire Department commissioned an advanced unmanned aerial vehicle (DJI Matrice 4T) for use in firefighting and search and rescue operations."
+     second reader: DJI Matrice 4T is identified as the drone model, not a dock model.
+   ids: a6db68a0-fcc4-4ca4-8430-5d107f8559d8
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: İzmir İtfaiye Dairesi Başkanlığı Yangınla mücadelede yapay zeka dönemi · https://itfaiye.izmir.bel.tr/(X(1)S(nwew1r3rkowfuhvzbsxvpg4d))/tr/HaberDetay/11403/59?AspxAutoDetectCookieSupport=1 · published ? · [924e1e83-a088-4478-9e48-71fb6d541093]
+   - stage = "deployed" · words: "İzmir Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı, yangın ve arama kurtarma çalışmalarında kullanılmak üzere ileri teknolojiye sahip insansız hava aracını (DJI Matrice 4T) hizmete aldı."
+     EN: "The İzmir Metropolitan Municipality Fire Department commissioned an advanced unmanned aerial vehicle (DJI Matrice 4T) for use in firefighting and search and rescue operations."
+     second reader: “Hizmete aldı” says the drone was put into service, supporting deployed.
+   ids: 55c58c53-f6a8-497b-acc9-ce8bd8f1e48c
+
+#3 money/tender · second reader: ok · {"tender.reference":"2026/1959445","tender.portal":"EKAP"}
+   page: İnsansız hava aracı ve ekipmanları alınacaktır · https://www.ilan.gov.tr/ilan/2255722/ihale-duyurulari-mal-alim-ihaleleri-insansiz-hava-araci-ve-ekipmanlari-alinacaktir · published ? · [db9d23c0-2c6b-48c6-9620-9b67072344cb]
+   - tender.reference = "2026/1959445" · words: "İhale Kayıt Numarası (İKN) | : | 2026/1959445"
+     EN: "Tender Registration Number (İKN) | : | 2026/1959445"
+     second reader: The page lists 2026/1959445 as the İhale Kayıt Numarası.
+   - tender.portal = "EKAP" · words: "https://ekap.kik.gov.tr/EKAP/"
+     EN: "https://ekap.kik.gov.tr/EKAP/"
+     second reader: The cited URL is the EKAP tender-document page.
+   ids: c6bfab88-0ea9-4fbc-afbc-98a4edba9487,7ff07d09-e85e-4918-a607-36a85e63d960
+
+#4 money/tender · second reader: ok · {"tender.title":"TARIMSAL HİZMETLER DAİRESİ BAŞKANLIĞI SULAMA VE TARIMSAL ÜST YAPILAR ŞUBE MÜDÜRLÜĞÜNE ENDÜSTRİYEL DRONE ALIMI","tender.reference":"2026/1935280","tender.portal":"EKAP"}
+   page: Drone alınacaktır · https://www.ilan.gov.tr/ilan/2254082/ihale-duyurulari-mal-alim-ihaleleri-drone-alinacaktir · published ? · [f69e9c72-2884-4edd-80c1-577583374f74]
+   - tender.title = "TARIMSAL HİZMETLER DAİRESİ BAŞKANLIĞI SULAMA VE TARIMSAL ÜST YAPILAR ŞUBE MÜDÜRLÜĞÜNE ENDÜSTRİYEL DRONE ALIMI" · words: "3.1. Adı | : | TARIMSAL HİZMETLER DAİRESİ BAŞKANLIĞI SULAMA VE TARIMSAL ÜST YAPILAR ŞUBE MÜDÜRLÜĞÜNE ENDÜSTRİYEL DRONE ALIMI"
+     EN: "3.1. Title | : | INDUSTRIAL DRONE PURCHASE FOR THE DEPARTMENT OF AGRICULTURAL SERVICES, IRRIGATION AND AGRICULTURAL SUPERSTRUCTURES BRANCH DIRECTORATE"
+     second reader: Section 3.1 gives this exact tender name.
+   - tender.reference = "2026/1935280" · words: "İhale Kayıt Numarası (İKN) | : | 2026/1935280"
+     EN: "Tender Registration Number (IKN) | : | 2026/1935280"
+     second reader: The passage gives tender registration number 2026/1935280.
+   - tender.portal = "EKAP" · words: "İhaleye teklif verecek olanların, EKAP hesabına giriş yaparak ihale dokümanını indirmeleri zorunludur."
+     EN: "Those wishing to submit a bid must log in to their EKAP account and download the tender documents."
+     second reader: The passage explicitly names EKAP as the account used to access and download the tender documents.
+   ids: bd347d4c-dc00-4b73-923e-65efa7d74068,3cf1acbc-9d20-4480-bfeb-6adb2d338b2c,b40d7dec-f5ee-4bb8-81e2-241b23c26120
+
+========== ACCOUNT 23ea9f1b-4024-4e72-88fe-3bbbec4d5d02 · İzmir Fire Department | İzmir İtfaiyesi Dairesi Başkanlığı · 2 new facts (2 waiting)
+
+#1 dock · second reader: ok · {"model":"DJI Matrice 4T"}
+   page: Yangınla mücadelede yapay zeka dönemi · https://www.dha.com.tr/yerel-haberler/izmir/yanginla-mucadelede-yapay-zeka-donemi-2917707 · published ? · [e6cdd04f-df83-4eb0-8125-2b12bbb8b923]
+   - model = "DJI Matrice 4T" · words: "İzmir Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı, yangın ve arama kurtarma çalışmalarında kullanılmak üzere ileri teknolojiye sahip insansız hava aracını (DJI Matrice 4T) hizmete aldı."
+     EN: "Izmir Metropolitan Municipality Fire Department put into service an advanced unmanned aerial vehicle (DJI Matrice 4T) for use in firefighting and search and rescue operations."
+     second reader: The text explicitly identifies the drone as DJI Matrice 4T.
+   ids: 8bbfdaa8-1bf3-45a8-86dd-89dd1484cc2b
+
+#2 people · second reader: wrong · {"role":"İzmir Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı İtfaiye Yangın ve Acil Müdahale Şube Müdürü","proofType":"quoted"}
+   page: Yangınla mücadelede yapay zeka dönemi · https://www.dha.com.tr/yerel-haberler/izmir/yanginla-mucadelede-yapay-zeka-donemi-2917707 · published ? · [e6cdd04f-df83-4eb0-8125-2b12bbb8b923]
+   - role = "İzmir Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı İtfaiye Yangın ve Acil Müdahale Şube Müdürü" · words: "İzmir Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı İtfaiye Yangın ve Acil Müdahale Şube Müdürü Haldun Engin"
+     EN: "Izmir Metropolitan Municipality Fire Department Fire, Firefighting and Emergency Response Branch Manager Haldun Engin"
+     second reader: The passage gives this exact role next to Haldun Engin’s name.
+   - proofType = "quoted" · words: "Haldun Engin, İzmir İtfaiyesi'nin teknolojik gelişmeleri yakından takip ederek operasyonel gücünü sürekli artırdığını belirtti."
+     EN: "Haldun Engin stated that İzmir Fire Department closely follows technological developments and continuously increases its operational capability."
+     second reader: The passage says Engin stated this; it does not show a direct quotation in the supplied words.
+   ids: 5d5af579-3858-47af-b51e-cc80b601c299,d3a5253b-e679-4f1a-9931-788d2cdf531c
+
+========== ACCOUNT 5d281f3e-a0ef-4a17-acd5-4b154ccf0a76 · Ordu Metropolitan Municipality | Ordu Büyükşehir Belediyesi · 2 new facts (2 waiting)
+
+#1 stage · second reader: missed · {"stage":"intent"}
+   page: Ordu Büyükşehir Belediyesi - BAŞKAN GÜLER YİNE BİR İLKE İMZA ATTI · https://www.ordu.bel.tr/haber/baskan-guler-yine-bir-ilke-imza-atti-45278 · published ? · [26124437-12bc-452d-9339-29aa34058795]
+   - stage = "intent" · words: "Ordu’da yaygınlaşması planlanan yeni sistemle birlikte, hem zamandan, hem maliyetten hem de işçilikten yüzde 50’nin üzerinde tasarruf sağlanacağını belirten Ordu Büyükşehir Belediye Başkanı Dr. Mehmet Hilmi Güler"
+     second reader: Found by the second reader.
+   ids: 182ed472-a36a-4934-b9b7-7f0c2565f339
+
+#2 money/grant · second reader: ok · {"grant.programme":"TÜBİTAK 1707 BİGG Ortaklı Siparişe Dayalı Ar-Ge Projeleri için KOBİ Destekleme Çağrısı 2021","grant.amount":"2.2 milyon lira"}
+   page: Ordu Büyükşehir Belediyesi - BAŞKAN GÜLER YİNE BİR İLKE İMZA ATTI · https://www.ordu.bel.tr/haber/baskan-guler-yine-bir-ilke-imza-atti-45278 · published ? · [26124437-12bc-452d-9339-29aa34058795]
+   - grant.programme = "TÜBİTAK 1707 BİGG Ortaklı Siparişe Dayalı Ar-Ge Projeleri için KOBİ Destekleme Çağrısı 2021" · words: "“TÜBİTAK 1707 BİGG Ortaklı Siparişe Dayalı Ar-Ge Projeleri için KOBİ Destekleme Çağrısı 2021”den 2.2 milyon lira hibe desteği aldı."
+     EN: "received a grant of 2.2 million lira from the “TÜBİTAK 1707 BİGG Joint Order-Based R&D Projects SME Support Call 2021”"
+     second reader: The cited passage names the TÜBİTAK 1707 call; the proposal’s value matches its title.
+   - grant.amount = "2.2 milyon lira" · words: "“TÜBİTAK 1707 BİGG Ortaklı Siparişe Dayalı Ar-Ge Projeleri için KOBİ Destekleme Çağrısı 2021”den 2.2 milyon lira hibe desteği aldı."
+     EN: "received a grant of 2.2 million lira from the “TÜBİTAK 1707 BİGG Joint Order-Based R&D Projects SME Support Call 2021”"
+     second reader: The passage explicitly states that the project received 2.2 million lira in grant support.
+   ids: f27fc0ca-ced2-407b-944e-5c6e1497ff9b,f9e7cd7f-8c73-4211-8b22-6188a7731428

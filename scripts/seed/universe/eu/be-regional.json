@@ -1,0 +1,62 @@
+{
+  "country": "BE",
+  "source_list": "KBO entity pages and the bodies' own sites, checked 3 Nov 2026. Federal public services are kept here too (same missing type).",
+  "status_note": "HELD for the owner: no agency type fits (S-n draft, docs/research/drafts/be-other-C-schema.md). Do not run make-universe-eu.ts on this file until the type is approved.",
+  "rows": [
+    {
+      "name": "safe.brussels (Brussels Prevention & Security)",
+      "native_name": "Brussel - Preventie & Veiligheid",
+      "country": "BE",
+      "agency_type": "regional_government",
+      "region": "Bruxelles-Capitale",
+      "domain": "safe.brussels",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0664962516",
+      "checked_on": "2026-11-03",
+      "notes": "KBO: Openbare instelling, active. FR: Bruxelles Prévention & Sécurité. Buys drones for the Brussels police zones (8 drones per its 2019 review, page 9171b66c; \"une dizaine d'appareils\" per La Libre 26 Aug 2026, page fa72362d); regional plan for drones on the main drug hotspots by end 2027 (pages 0a53b426, fa72362d). Closest to DFR of all group-6 bodies: owner may prefer an existing type. Typed regional_government (regional agency of the Brussels-Capital Region); the owner may prefer emergency_management, since it buys drones for the Brussels police zones."
+    },
+    {
+      "name": "Agency for Nature and Forests",
+      "native_name": "Agentschap voor Natuur en Bos",
+      "country": "BE",
+      "agency_type": "environment_agency",
+      "region": "Vlaanderen",
+      "domain": "natuurenbos.be",
+      "proof_url": "https://natuurenbos.be/",
+      "checked_on": "2026-11-03",
+      "notes": "Name found on its own home page (KBO lists it under the Flemish Community, 0316380841). Drone evidence: NatureGuardian Drones innovation procurement (page fad26852). Typed environment_agency, as Norway types Statens naturoppsyn."
+    },
+    {
+      "name": "De Vlaamse Waterweg",
+      "native_name": "De Vlaamse Waterweg nv",
+      "country": "BE",
+      "agency_type": "regional_government",
+      "region": "Vlaanderen",
+      "domain": "vlaamsewaterweg.be",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0216173309",
+      "checked_on": "2026-11-03",
+      "notes": "KBO: Naamloze vennootschap van publiek recht, active. Drone evidence: contractor bridge inspections (Skyebase, HLN 4 Feb 2022 not saved); MOW drone service catalogue (page 9d81a228). Typed regional_government (Flemish public waterway manager); no closer type in S-local-27."
+    },
+    {
+      "name": "Public Service of Wallonia",
+      "native_name": "Service public de Wallonie",
+      "country": "BE",
+      "agency_type": "regional_government",
+      "region": "Wallonie",
+      "domain": "wallonie.be",
+      "proof_url": "https://spw.wallonie.be/",
+      "checked_on": "2026-11-03",
+      "notes": "Name found on its own site (KBO: Waalse Overheidsdienst, 0316381138). Drone evidence: DNF flew drones over the 2026 Hautes Fagnes fire (page 323a3d91, agent B); topographic and bathymetric survey tenders (TED 547701-2023, 334840-2024, 690009-2024)."
+    },
+    {
+      "name": "FPS Public Health, Food Chain Safety and Environment",
+      "native_name": "FOD Volksgezondheid, Veiligheid van de Voedselketen en Leefmilieu",
+      "country": "BE",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": "health.belgium.be",
+      "proof_url": "https://www.health.belgium.be/nl",
+      "checked_on": "2026-11-03",
+      "notes": "FR found on https://www.health.belgium.be/fr. DOCK TENDER: TED 212536-2026 / 236261-2026, lot 2 \"an offshore-deployable drone docking station (also known as a 'drone-in-a-box')\" (pages f26581f7, 03e8d8f6); market consultation TED 656262-2025 (page db7e535b). No award on TED as of 3 Nov 2026. Typed environment_agency because the dock tender comes from its marine environment service; it is a federal public service, so the owner may change the type."
+    }
+  ]
+}

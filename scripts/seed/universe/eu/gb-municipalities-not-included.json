@@ -1,0 +1,20 @@
+{
+  "country": "GB",
+  "not_included": [
+    {
+      "native_name": "English shire district councils (164, ONS E07 codes)",
+      "proof_url": "https://www.gov.uk/guidance/local-government-structure-and-elections",
+      "reason": "Lower tier in two-tier areas; the county council (E10) is the buying level for emergency services and is included. Choice per the owner's large-list rule (take the buying level)."
+    },
+    {
+      "native_name": "Parish and town councils",
+      "proof_url": "https://www.gov.uk/guidance/local-government-structure-and-elections",
+      "reason": "Below the principal-council level; not a buying level for drones."
+    },
+    {
+      "native_name": "Greater London Authority",
+      "proof_url": "https://www.london.gov.uk/who-we-are",
+      "reason": "Strategic authority for London; the saved london.gov.uk pages (b198fc5f, 0deee025) do not write the words 'Greater London Authority' (bot check on plain fetches), so the exact name is not proven. Its fire and police bodies (London Fire Brigade, Metropolitan Police Service) are accounts. Left for the owner."
+    }
+  ]
+}

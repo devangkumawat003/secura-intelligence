@@ -1,0 +1,50 @@
+{
+  "country": "DE",
+  "not_included": [
+    {
+      "native_name": "Justizvollzugsanstalt Marktredwitz",
+      "proof_url": "https://www.justiz.bayern.de/justizvollzug/",
+      "reason": "Listed as \"im Bau\" (under construction)."
+    },
+    {
+      "native_name": "Justizvollzugskrankenhaus (JVK)",
+      "proof_url": "https://www.berlin.de/justizvollzug/anstalten/",
+      "reason": "\"ist Teil der JVA Plötzensee\"; not a separate body."
+    },
+    {
+      "native_name": "Justizvollzugsanstalten Nordrhein-Westfalen",
+      "proof_url": "https://www.justiz.nrw/BS/lebenslagen/Justizvollzug/organisation_des_justizvollzuges",
+      "reason": "Not imported yet: 35 JVA, 5 Jugendarrestanstalten, 1 Justizvollzugskrankenhaus (page b5aa21c5) but the names are not on that page. Gap for a later pass."
+    },
+    {
+      "native_name": "Justizvollzugsanstalten Brandenburg",
+      "proof_url": null,
+      "reason": "Not imported yet: \"4 Justizvollzugsanstalten an 6 Standorten\" (page 499a2708); the flyer shows site names only, not the 4 bodies. Gap for a later pass."
+    },
+    {
+      "native_name": "Justizvollzugsanstalten Rheinland-Pfalz",
+      "proof_url": null,
+      "reason": "Not imported yet: 8 JVA named only in the Land budget (page db795e9f), not read yet. Gap for a later pass."
+    },
+    {
+      "native_name": "Justizvollzugsanstalten Saarland",
+      "proof_url": null,
+      "reason": "Not imported yet: saarland.de returns 403 (bot check) to our fetch. Gap for a later pass."
+    },
+    {
+      "native_name": "Justizvollzugsanstalten Baden-Württemberg",
+      "proof_url": null,
+      "reason": "Not imported yet: official list not reached in Phase 0. Gap for a later pass."
+    },
+    {
+      "native_name": "Justizvollzugsanstalten Hessen",
+      "proof_url": null,
+      "reason": "Not imported yet: official list not reached in Phase 0. Gap for a later pass."
+    },
+    {
+      "native_name": "Justizvollzugsanstalten Niedersachsen",
+      "proof_url": null,
+      "reason": "Not imported yet: official list not reached in Phase 0. Gap for a later pass."
+    }
+  ]
+}

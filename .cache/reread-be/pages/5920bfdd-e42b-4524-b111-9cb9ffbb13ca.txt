@@ -1,0 +1,51 @@
+Onderzoekers van Purdue University in de Verenigde Staten hebben een autonome drone ontwikkeld die een rennende persoon kan achtervolgen in een dichtbegroeid bos, zonder gebruik te maken van GPS of een verbinding met de cloud. De drone verwerkt alle benodigde informatie rechtstreeks aan boord, zodat hij in milliseconden kan reageren op bewegende obstakels en veranderende omstandigheden. De technologie laat zien hoe snel AI-gestuurde drones zich ontwikkelen, met potentieel verstrekkende gevolgen voor de militaire inzet van drones.
+
+Autonome navigatie zonder GPS
+
+Het onderzoek is uitgevoerd door het IDEAS Lab van Purdue University, onder leiding van Aniket Bera, universitair hoofddocent informatica. Het team ontwikkelde de drone vanaf de basis, van het ontwerp van het frame en de productie van onderdelen met behulp van 3D-geprinte koolstofvezelconstructies tot de software voor autonome navigatie en doelvolging.
+
+De uitdaging is aanzienlijk. Een drone die een rennende persoon volgt in een dichtbegroeid bos, moet voortdurend rekening houden met takken, bomen en andere obstakels. Bovendien kan de omgeving het zicht op de persoon tijdelijk blokkeren. Omdat GPS in een dicht bladerdek onbetrouwbaar kan zijn of helemaal niet beschikbaar is, moet de drone zijn positie en de omgeving zelfstandig inschatten.
+
+Daarvoor combineert het systeem verschillende technieken. Visual-inertial odometry wordt gebruikt om de eigen beweging te schatten aan de hand van camerabeelden en inertiële sensoren. Lokale omgevingskaarten helpen bij het bepalen van de beschikbare vliegruimte, terwijl algoritmen voorspellen wanneer obstakels het zicht op de gevolgde persoon kunnen blokkeren. Vervolgens berekent de drone een vliegroute die rekening houdt met zowel de positie van de persoon als de waargenomen obstakels.
+
+Alle AI-berekeningen aan boord
+
+Een belangrijk uitgangspunt van het onderzoek is dat de volledige autonome besturing aan boord van de drone plaatsvindt. De benodigde berekeningen worden uitgevoerd op ingebouwde hardware, zonder dat daarvoor voortdurend gegevens naar externe servers hoeven te worden verstuurd.
+
+Dat is essentieel voor snelle manoeuvres in een complexe omgeving. Wanneer de drone bijvoorbeeld scherp moet uitwijken voor een dunne tak, verandert ook het gezichtsveld van de camera. Het systeem moet dan onmiddellijk opnieuw bepalen waar de drone zich bevindt, welke obstakels er zijn en hoe de achtervolging kan worden voortgezet.
+
+Bij verwerking in de cloud zou de communicatievertraging de reactiesnelheid kunnen beperken. Door de volledige verwerkingsketen lokaal uit te voeren, van beeldanalyse tot het aansturen van de motoren, kan de drone veel sneller reageren. Tegelijkertijd moet de software binnen de beperkingen van het beschikbare rekenvermogen, het energieverbruik en de warmteontwikkeling blijven.
+
+Volgens Bera is juist die combinatie van snelle autonome besluitvorming en beperkte rekenmiddelen een van de belangrijkste uitdagingen bij het ontwikkelen van zogenaamde embodied AI: kunstmatige intelligentie die rechtstreeks in een fysiek systeem functioneert en zelfstandig op de omgeving reageert.
+
+De onderzoekers benadrukken dat ze gebruikmaken van verschillende opensourcesoftwarecomponenten. De belangrijkste nieuwe algoritmen voor waarneming en routeplanning zijn echter door het team zelf ontwikkeld en worden momenteel beoordeeld. Een wetenschappelijke preprint zou op een later moment beschikbaar komen.
+
+Researchers at Purdue University have reportedly demonstrated an autonomous drone capable of following a person running through dense woodland without relying on GPS or a cloud connection.
+
+Footage shared by the university’s IDEAS Lab shows the drone navigating between trees while tracking a moving person. The system is said to predict the person’s movements when they temporarily disappear behind obstacles, allowing the drone to continue following them.
+
+The drone reportedly processes sensor data and navigation tasks onboard, enabling it to operate in environments where satellite signals are unavailable or unreliable. Although the demonstration could have potential applications in search-and-rescue operations, further details about the system’s capabilities and testing have not been disclosed.
+
+Source: Purdue University IDEAS Lab
+
+— Drone Wars (@Drone_Wars_) October 27, 2026
+
+Van onderzoekslab naar militair gebruik?
+
+De ontwikkeling is niet alleen interessant vanuit technisch oogpunt. Autonome drones die zonder GPS door complexe omgevingen kunnen navigeren en een bewegend persoon kunnen blijven volgen, hebben ook duidelijke militaire implicaties.
+
+De oorlog in Oekraïne laat zien hoe belangrijk kleine FPV-drones zijn geworden op het slagveld. Deze relatief goedkope drones worden op afstand bestuurd en ingezet voor verkenning en aanvallen op militaire doelen. Daarbij proberen operators soms individuele militairen te achtervolgen, ook wanneer die zich tussen gebouwen, bomen of andere obstakels proberen te verschuilen.
+
+Het volgen van een bewegend doel in een complexe omgeving vraagt veel van een menselijke bestuurder. Die moet de camerabeelden interpreteren, de drone besturen en tegelijkertijd anticiperen op obstakels en bewegingen van het doelwit. Een autonoom systeem kan een deel van die taken overnemen en mogelijk ook blijven functioneren wanneer de verbinding met de operator wegvalt.
+
+De technologie van Purdue University brengt een toekomst dichterbij waarin drones niet alleen zelfstandig kunnen navigeren, maar ook zonder voortdurende menselijke besturing een geselecteerd doel kunnen blijven volgen in complexe omgevingen.
+
+Ook kansen voor zoek- en reddingsoperaties
+
+Dezelfde technologie kan ook belangrijke humanitaire toepassingen hebben. Een drone die zonder GPS door een dichtbegroeid bos kan navigeren, obstakels zelfstandig ontwijkt en een bewegend persoon blijft volgen, kan bijvoorbeeld worden ingezet bij zoek- en reddingsoperaties.
+
+Denk aan het zoeken naar vermiste wandelaars in moeilijk toegankelijk terrein, het volgen van personen die hulp nodig hebben of het verkennen van gebieden waar het voor reddingswerkers gevaarlijk is om zich te begeven. Ook in ingestorte gebouwen, dichtbeboste gebieden of andere omgevingen waar satellietnavigatie en communicatie beperkt beschikbaar zijn, kan autonome navigatie van grote waarde zijn.
+
+Daarbij kan het ontbreken van een permanente verbinding met een externe server juist een voordeel zijn. Een drone die zelfstandig beslissingen kan nemen, is minder afhankelijk van een stabiele dataverbinding en kan sneller reageren op onverwachte situaties.
+
+De ontwikkeling bij Purdue University illustreert hoe kunstmatige intelligentie systemen mogelijk maken die zelfstandig handelen in de fysieke wereld. Dat biedt kansen voor inspecties, hulpverlening en militaire toepassingen, maar maakt het tegelijkertijd noodzakelijk om tijdig na te denken over de grenzen waarbinnen dergelijke technologie mag worden ingezet.

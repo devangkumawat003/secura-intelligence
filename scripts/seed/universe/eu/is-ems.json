@@ -1,0 +1,83 @@
+{
+  "country": "IS",
+  "source_list": "Health institutions' own ambulance pages (island.is/s/hve, hsu, hsa; hvest.is); Alþingi answer 1350/148; raudikrossinn.is; Skatturinn fyrirtækjaskrá — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "West Iceland Health Institution (HVE)",
+      "native_name": "Heilbrigðisstofnun Vesturlands",
+      "country": "IS",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://island.is/s/hve/sjukraflutningar-hve",
+      "checked_on": "2026-11-06",
+      "notes": "Runs ambulances in its area: 'HVE er rekstraraðili sjúkraflutninga á starfssvæðinu' (page ed305b98). Skatturinn fyrirtækjaskrá kt. 6309090740, K1 Ríkisstofnun, lögheimili sveitarfélag 3000 Akranes. Region left blank: no official municipality-to-landshluti table saved yet."
+    },
+    {
+      "name": "Westfjords Health Institution (HVEST)",
+      "native_name": "Heilbrigðisstofnun Vestfjarða",
+      "country": "IS",
+      "agency_type": "ems",
+      "region": null,
+      "domain": "hvest.is",
+      "proof_url": "https://hvest.is/arsskyrsla-2021/sjukraflutningar/",
+      "checked_on": "2026-11-06",
+      "notes": "Lists 'Sjúkraflutningar' among its services (hvest.is service menu, page f85c0bea) ⚠ no sentence on who runs the ambulances saved. Skatturinn fyrirtækjaskrá kt. 6509140740, K1 Ríkisstofnun, lögheimili sveitarfélag 4200 Ísafjarðarbær. Region left blank: no official municipality-to-landshluti table saved yet."
+    },
+    {
+      "name": "North Iceland Health Institution (HSN)",
+      "native_name": "Heilbrigðisstofnun Norðurlands",
+      "country": "IS",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.skatturinn.is/fyrirtaekjaskra/leit/kennitala/5510140290",
+      "checked_on": "2026-11-06",
+      "notes": "Ambulance work 'á starfssvæði HSN': LSS and HSN's board agreed to work together 'að eflingu sjúkraflutninga á starfssvæði HSN' (hedinsfjordur.is, 21 Feb 2018, page 4698c299) ⚠ news page, not HSN's own. Skatturinn fyrirtækjaskrá kt. 5510140290, K1 Ríkisstofnun, lögheimili Auðbrekku 4, 640 Húsavík. Region left blank: no official municipality-to-landshluti table saved yet."
+    },
+    {
+      "name": "East Iceland Health Institution (HSA)",
+      "native_name": "Heilbrigðisstofnun Austurlands",
+      "country": "IS",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://island.is/s/hsa/frett/sjukrabilar-egilsstoedum",
+      "checked_on": "2026-11-06",
+      "notes": "'Á Egilsstöðum eru komnir tveir sjúkrabílar af nýjustu gerð ... okkar glæsilega sjúkraflutningsfólk á Egilsstöðum' (page 614121be). Skatturinn fyrirtækjaskrá kt. 6101992839, K1 Ríkisstofnun, lögheimili Lagarási 22, 700 Egilsstaðir. Region left blank: no official municipality-to-landshluti table saved yet."
+    },
+    {
+      "name": "South Iceland Health Institution (HSU)",
+      "native_name": "Heilbrigðisstofnun Suðurlands",
+      "country": "IS",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://island.is/s/hsu/sjukraflutningar",
+      "checked_on": "2026-11-06",
+      "notes": "'Alls hafa sjúkraflutningar HSU yfir að ráða 13 fullbúnum sjúkrabílum sem staðsettir eru á Selfossi, Rangárþingi, Vík í Mýrdal, Kirkjubæjarklaustri, Vestmannaeyjum og Höfn í Hornafirði' (page dc5d5a84). Skatturinn fyrirtækjaskrá kt. 6708042750, K1 Ríkisstofnun, lögheimili Árvegi, 800 Selfoss. Region left blank: no official municipality-to-landshluti table saved yet."
+    },
+    {
+      "name": "Akureyri Hospital",
+      "native_name": "Sjúkrahúsið á Akureyri",
+      "country": "IS",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.althingi.is/altext/148/s/1350.html",
+      "checked_on": "2026-11-06",
+      "notes": "'Sjúkrahúsið á Akureyri sem er miðstöð sjúkraflugs á Íslandi undirbýr heilbrigðisþátt flestra sjúkrafluga hér á landi' (minister's answer 1350/148, page 176cfd38). Skatturinn fyrirtækjaskrá kt. 5802692229, K1 Ríkisstofnun, lögheimili sveitarfélag 6000 Akureyri. Region left blank: no official municipality-to-landshluti table saved yet."
+    },
+    {
+      "name": "Icelandic Red Cross",
+      "native_name": "Rauði krossinn á Íslandi",
+      "country": "IS",
+      "agency_type": "ems",
+      "region": null,
+      "domain": "raudikrossinn.is",
+      "proof_url": "https://www.raudikrossinn.is/verkefni/innanlandsverkefni/hamfarir-og-neydaradstod/sjukrabilar/",
+      "checked_on": "2026-11-06",
+      "notes": "Buys and runs the national ambulance fleet: 'Rauði krossinn á Íslandi heldur utan um sjúkrabílaflota landins samkvæmt samningi við Sjúkratryggingar Íslands. Í því felst að Rauði krossinn útvegar og annast innkaup á sjúkrabílum' (page ca4e09c3). Also in the district aðgerðastjórn (lög 82/2008, d7ec264e). Skatturinn fyrirtækjaskrá kt. 5302692649, P7 Almannaheillafélag, lögheimili sveitarfélag 0000 Reykjavík. Region left blank: no official municipality-to-landshluti table saved yet."
+    }
+  ]
+}

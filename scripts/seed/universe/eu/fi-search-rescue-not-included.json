@@ -1,0 +1,15 @@
+{
+  "country": "FI",
+  "not_included": [
+    {
+      "native_name": "Suomen Meripelastusseuran jäsenyhdistykset (member associations, 54 e-mail entries)",
+      "proof_url": "https://meripelastus.fi/",
+      "reason": "Local sea-rescue associations; boats are bought centrally (ec2bb61c). Not added one by one in this pass; owner decision."
+    },
+    {
+      "native_name": "MRCC Turku, MRSC Helsinki",
+      "proof_url": "https://raja.fi/hatailmoitukset-ja-meriradioliikenne",
+      "reason": "Maritime rescue centres run by Rajavartiolaitos: units, not buyers."
+    }
+  ]
+}

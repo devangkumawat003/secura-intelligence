@@ -1,0 +1,232 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT f72f3e4a-73ad-45f5-8a4f-3d9f1b367940 · St. Gallen Cantonal Police | Kantonspolizei St.Gallen · 16 facts waiting
+
+#1 dock · second reader: - · {"count":18}
+   page: Top Public Safety Drone Programs in Europe · https://enterprise-insights.dji.com/blog/top-public-safety-drone-programs-in-europe · published ? · [39fbe53e-486e-4633-ba12-5a24238237c1]
+   - count = 18 · words: "In addition to their full-time pilots, they have an additional 18 auxiliary pilots from several different departments."
+   ids: 686319e1-5d86-49f2-a6ad-edcb58450a9a
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Geblitzt wird jetzt auch aus der Luft: Die Kantonspolizei St. Gallen überwacht Autofahrer unbemerkt mit Drohnen · https://www.nzz.ch/schweiz/geblitzt-wird-auch-aus-der-luft-mit-drohnen-ueberwacht-die-polizei-autofahrer-unbemerkt-von-oben-ld.10035694 · published ? · [c16a5937-cb62-4177-b510-895fc90e0d7a]
+   - stage = "deployed" · words: "Die Kantonspolizei St. Gallen informierte am Freitag an einer Medienkonferenz darüber, dass sie seit Anfang dieses Jahres bei Verkehrskontrollen gezielt Drohnen einsetze. Bisher sei es zu insgesamt sechs Einsätzen gekommen"
+     EN: "The St. Gallen Cantonal Police announced at a media conference on Friday that since the beginning of this year it has been deliberately using drones during traffic checks. So far, there have been a total of six deployments."
+     second reader: The page says the police have used drones since the beginning of the year and made six deployments.
+   - stage = "expanded" · words: "Das Fazit sei positiv, weshalb Drohnen zur Überwachung des Verkehrs auch in Zukunft eingesetzt würden."
+     EN: "The conclusion was positive, which is why drones would also be used to monitor traffic in the future."
+     second reader: Future use is stated, but the sentence supports intent, not expanded deployment.
+   ids: b7852eea-62ae-4bb6-8023-64c298549bf1,84e5606c-ec8a-452c-9cec-d4dbf0f4bf83
+
+#3 stage · second reader: wrong · {"stage":"expanded"}
+   page: Unsichtbare Gefahr für Raser: St. Gallen überwacht Strassen per Drohne · https://www.20min.ch/story/drohnen-test-erfolgreich-st-galler-polizei-jagt-raser-auch-zukuenftig-aus-der-luft-103650685 · published ? · [f1ecab0f-fb86-4799-9d21-21bcdc41f178]
+   - stage = "expanded" · words: "Nach einer Testphase kommen die Drohnen auch künftig im Strassenverkehr zum Einsatz."
+     EN: "After a test phase, the drones will continue to be used in road traffic."
+     second reader: The passage says the drones will continue to be used after a test; it does not say the programme expanded.
+   ids: b43ea3fa-c561-4170-8fe3-420ec1ee10e5
+
+#4 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Drohnen statt Blitzer – jetzt jagt die Kantonspolizei Temposünder mit Hightechgeräten | Südostschweiz · https://www.suedostschweiz.ch/linth/drohnen-statt-blitzer-jetzt-jagt-die-kantonspolizei-temposuender-mit-hightechgeraeten-2190120 · published ? · [a29df731-682f-49c8-8c34-eb1670061df4]
+   - stage = "intent" · words: "Die Kantonspolizei St. Gallen will Schnellfahrer mit Drohnen und Videos aus dem Verkehr ziehen."
+     EN: "The St. Gallen Cantonal Police intends to take speeding drivers off the road with drones and videos."
+     second reader: The page says the St. Gallen Cantonal Police will use drones and videos to catch speeding drivers, supporting intent.
+   ids: 1f270d17-6db8-41e8-8a14-4e0a0a26105f
+
+#5 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: So funktioniert die Raserjagd mit Drohnen · https://www.streetlife.ch/artikel/so-funktioniert-die-raserjagd-mit-drohnen · published ? · [0872990a-9b58-4d9d-a787-39c63ac30c66]
+   - stage = "deployed" · words: "hat die Kantonspolizei St. Gallen dieses Jahr verschiedentlich Verkehrskontrollen mit einer Drohne durchgeführt."
+     EN: "carried out traffic checks with a drone several times this year"
+     second reader: The page says the police conducted drone traffic controls this year, supporting deployed.
+   ids: e29bafab-1e09-4208-bc5f-65d3ccea7d62
+
+#6 stage · second reader: ok · {"stage":"deployed"}
+   page: Schweizer Polizeien setzen immer öfter auf Drohnenflüge | Nau.ch · https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970 · published ? · [c0e94c16-badd-412e-a0c5-b40fa2eebc70]
+   - stage = "deployed" · words: "Auch bei der Kapo St. Gallen ist die Zahl mit 300 Einsätzen pro Jahr deutlich höher als früher."
+     second reader: The passage reports St. Gallen’s drone operations as already occurring.
+   ids: 1293cdd7-43c7-4424-b8f5-76bc76b9a0f3
+
+#7 people · second reader: not_supported · {"role":"Leiter der Verkehrspolizei der Kantonspolizei St. Gallen","championRole":"running"}
+   page: Drohnenkontrollen gegen Raser im Kanton St. Gallen in der Kritik · https://www.srf.ch/news/schweiz/gegen-raser-st-gallen-misst-jetzt-offiziell-geschwindigkeiten-mit-drohnen · published ? · [b6a0414f-8b62-4842-a5de-30ca4b835960]
+   - role = "Leiter der Verkehrspolizei der Kantonspolizei St. Gallen" · words: "Philipp Sennhauser, Leiter der Verkehrspolizei der Kantonspolizei St. Gallen."
+     EN: "Philipp Sennhauser, head of the traffic police of St. Gallen Cantonal Police."
+     second reader: The passage names Philipp Sennhauser and gives this role.
+   - championRole = "running" · words: "betont Philipp Sennhauser, Leiter der Verkehrspolizei der Kantonspolizei St. Gallen."
+     EN: "emphasizes Philipp Sennhauser, head of the traffic police of St. Gallen Cantonal Police."
+     second reader: The passage identifies his police role but does not establish that he runs the drone programme.
+   ids: ebd80f6e-73af-466d-9c47-82d7df55b871,5e3eabeb-4149-4e52-9208-94b3ffe18901
+
+#8 people · second reader: ok · {"role":"Dozent für Staats- und Verwaltungsrecht","proofType":"quoted"}
+   page: Geblitzt wird jetzt auch aus der Luft: Die Kantonspolizei St. Gallen überwacht Autofahrer unbemerkt mit Drohnen · https://www.nzz.ch/schweiz/geblitzt-wird-auch-aus-der-luft-mit-drohnen-ueberwacht-die-polizei-autofahrer-unbemerkt-von-oben-ld.10035694 · published ? · [c16a5937-cb62-4177-b510-895fc90e0d7a]
+   - role = "Dozent für Staats- und Verwaltungsrecht" · words: "Patrice Zumsteg, Dozent für Staats- und Verwaltungsrecht an der Zürcher Hochschule für Angewandte Wissenschaften (ZHAW)"
+     EN: "Patrice Zumsteg, lecturer in public and administrative law at the Zurich University of Applied Sciences (ZHAW)"
+     second reader: The page gives this exact role for Patrice Zumsteg.
+   - proofType = "quoted" · words: "erklärt Zumsteg der NZZ"
+     EN: "Zumsteg explains to the NZZ"
+     second reader: The words show Zumsteg explaining his view to the NZZ.
+   ids: 21bf2a04-90d0-4753-8de1-b5d804b3f2dc,77cf0124-04e3-4305-aff8-f0cf07dc27fa
+
+#9 people · second reader: ok · {"proofType":"quoted"}
+   page: Drohnen der St. Galler Kantonspolizei in der Kritik · https://www.inside-it.ch/drohnen-der-st-galler-kantonspolizei-in-der-kritik-20261020 · published ? · [9438e1f6-a72f-4a39-811c-4f2965168fa7]
+   - proofType = "quoted" · words: "sagte Philipp Sennhauser, Leiter Verkehrspolizei."
+     EN: "said Philipp Sennhauser, head of traffic police."
+     second reader: The passage says Philipp Sennhauser said this, supporting quoted.
+   ids: 838a4396-d3ce-42cf-be21-3482cf5f8f25
+
+#10 people · second reader: not_supported · {"championRole":"running"}
+   page: Drohnen der St. Galler Kantonspolizei in der Kritik · https://www.inside-it.ch/drohnen-der-st-galler-kantonspolizei-in-der-kritik-20261020 · published ? · [9438e1f6-a72f-4a39-811c-4f2965168fa7]
+   - championRole = "running" · words: "Philipp Sennhauser von der Kantonspolizei erwiderte: "So wie wir die Drohnen einsetzen, sind wir überzeugt, dass es rechtlich standhält, auch vor der höchsten Instanz, dem Bundesgericht.""
+     EN: "Philipp Sennhauser of the cantonal police replied: "We are convinced that the way we use the drones is legally sound, even before the highest court, the Federal Supreme Court.""
+     second reader: The quote defends the legality of their drone use; it does not establish that Sennhauser is running the programme.
+   ids: e9b450fa-2e78-464d-977e-088054e1864c
+
+#11 people · second reader: ok · {"role":"Polizeisprecher","proofType":"quoted"}
+   page: Drohnenflüge der Polizei nehmen rasant zu – das steckt dahinter · https://www.srf.ch/news/schweiz/polizeiarbeit-aus-der-luft-drohnenfluege-der-polizei-nehmen-massiv-zu-das-steckt-dahinter · published ? · [e831b7c0-39b1-42d4-b1d3-bedca32318d9]
+   - role = "Polizeisprecher" · words: "so Polizeisprecher Milo Frey."
+     EN: "says police spokesperson Milo Frey."
+     second reader: The passage identifies Milo Frey as a Polizeisprecher.
+   - proofType = "quoted" · words: "Neue Modelle könnten auch bei schwierigen Wetterbedingungen fliegen, so Polizeisprecher Milo Frey."
+     EN: "New models could also fly in difficult weather conditions, says police spokesperson Milo Frey."
+     second reader: Milo Frey is attributed the statement about models flying in difficult weather.
+   ids: a062b53d-4047-45c3-aa2c-48dc93e58491,658c9864-0ffb-49a6-a6c9-f4dc1b8cfc5d
+
+#12 people · second reader: not_supported · {"role":"Polizeisprecher","proofType":"quoted"}
+   page: Drohnenflüge der Polizei nehmen rasant zu – das steckt dahinter - News - SRF (text of the organiser's page) · secura://pasted_text/2507d1ffc00115e832ed23e9ef3c1855cd91228c0950718b9a0161f85f740dfb · published ? · [339b96ef-53b5-42e9-992e-12584505ea34]
+   - role = "Polizeisprecher" · words: "so Polizeisprecher Milo Frey."
+     EN: "says police spokesperson Milo Frey."
+     second reader: Milo Frey is identified as a Polizeisprecher.
+   - proofType = "quoted" · words: "Neue Modelle könnten auch bei schwierigen Wetterbedingungen fliegen, so Polizeisprecher Milo Frey."
+     EN: "New models could also fly in difficult weather conditions, says police spokesperson Milo Frey."
+     second reader: The passage reports Frey's statement but does not quote it; the quoted passage is a separate sentence.
+   ids: 891d6520-17cb-4111-812c-943c219f3e11,bddaf26f-2007-437c-a912-c0a2c32cd040
+
+#13 people · second reader: missed · {"role":"Leiter der Verkehrspolizei"} · (seen)
+   page: So funktioniert die Raserjagd mit Drohnen · https://www.streetlife.ch/artikel/so-funktioniert-die-raserjagd-mit-drohnen · published ? · [0872990a-9b58-4d9d-a787-39c63ac30c66]
+   - role = "Leiter der Verkehrspolizei" · words: "hält der Leiter der Verkehrspolizei, Philipp Sennhauser, fest."
+     second reader: Found by the second reader.
+   ids: 95c1103b-3327-4d9c-8530-51af74f3c8e7
+
+#14 date · second reader: ok · {}
+   page: Kantonspolizei St.Gallen setzt Drohnen gegen Raser ein · https://www.tagblatt.ch/ostschweiz/ressort-ostschweiz/kantonspolizei-stgallen-setzt-drohnen-gegen-raser-ein-ld.4251736 · published ? · [2c9377d3-0e8d-44a9-b7ce-58832a5decf7]
+   - date = "2026" · words: "16.10.2026, 18.27 Uhr"
+     EN: "16.10.2026, 18:27"
+     second reader: The publication date shown is 16.10.2026.
+   ids: f4923f9a-7b5c-4d3f-99e2-ba7f37400d25  (date row: f4923f9a-7b5c-4d3f-99e2-ba7f37400d25)
+
+#15 date · second reader: ok · {}
+   page: Unsichtbare Gefahr für Raser: St. Gallen überwacht Strassen per Drohne · https://www.20min.ch/story/drohnen-test-erfolgreich-st-galler-polizei-jagt-raser-auch-zukuenftig-aus-der-luft-103650685 · published ? · [f1ecab0f-fb86-4799-9d21-21bcdc41f178]
+   - date = "2026-10-16" · words: "Publiziert16. Oktober 2026, 11:15"
+     EN: "Published 16 October 2026, 11:15"
+     second reader: The publication line gives 16 October 2026.
+   ids: 88b1ef30-9cc6-417b-9c2f-7bcfc7331d09  (date row: 88b1ef30-9cc6-417b-9c2f-7bcfc7331d09)
+
+#16 date · second reader: ok · {}
+   page: Controlli di velocità con i droni, la polizia sangallese è soddisfatta · https://www.bluewin.ch/it/attualita/svizzera/controlli-di-velocita-con-i-droni-la-polizia-sangallese-e-soddisfatta-li.3638128 · published ? · [a1f6cd87-9f1c-4780-b0d1-254819a1f51f]
+   - date = "2020" · words: "Dal 2020 a San Gallo la polizia si avvale dei droni per la ricerca di persone scomparse"
+     EN: "Since 2020 in St. Gallen, the police have used drones to search for missing people"
+     second reader: The passage explicitly states that the police have used drones for these purposes since 2020.
+   ids: 95c77926-7074-452c-9e5b-704332d7f177  (date row: 95c77926-7074-452c-9e5b-704332d7f177)
+
+========== ACCOUNT c8f8e036-80e2-41d0-b464-f7da6b9265f1 · Graubünden Cantonal Police | Kantonspolizei Graubünden · 6 facts waiting
+
+#1 dock · second reader: wrong · {"count":2}
+   page: 
+	Drohneneinsatz bei der Kantonspolizei Graubünden – Fazit nach einem Jahr
+ · https://www.gr.ch/DE/institutionen/verwaltung/djsg/kapo/aktuelles/medien/2020/Seiten/202007283.aspx · published ? · [879384d4-913a-4360-8909-eb28a977823d]
+   - count = 2 · words: "Die Kantonspolizei Graubünden setzt seit 1. Juni 2019 zwei Typen von Drohnen ein."
+     EN: "Grisons Cantonal Police has been using two types of drones since 1 June 2019."
+     second reader: The page says two types of drones, not two docks; it gives no dock count.
+   ids: 8c4061e3-32dc-4ff4-b0f0-a972836de19a
+
+#2 dock · second reader: missed · {"site":"verschiedene Standorte im Kanton"}
+   page: 
+	Drohneneinsatz bei der Kantonspolizei Graubünden – Fazit nach einem Jahr
+ · https://www.gr.ch/DE/institutionen/verwaltung/djsg/kapo/aktuelles/medien/2020/Seiten/202007283.aspx · published ? · [879384d4-913a-4360-8909-eb28a977823d]
+   - site = "verschiedene Standorte im Kanton" · words: "Die Drohnen sind auf verschiedene Standorte im Kanton verteilt."
+     second reader: Found by the second reader.
+   ids: fb3a8b6e-5bc6-4800-b288-322731a90def
+
+#3 dock · second reader: wrong · {"count":12}
+   page: 
+	Droni presso la polizia regionale
+ · https://www.gr.ch/IT/istituzioni/amministrazione/djsg/kapo/chisiamo/rueckspiegel/technik/Seiten/202408131.aspx · published ? · [c8362a1d-713f-4e8a-8db7-c76c320c10f6]
+   - count = 12 · words: "In 12 ubicazioni nel Cantone dei Grigioni vi sono a disposizione droni della categoria A1/A3, con un peso inferiore ai 900g."
+     EN: "At 12 locations in the Canton of Grisons, A1/A3 category drones weighing less than 900g are available."
+     second reader: 12 is the number of locations, not the number of docks.
+   ids: c090b2d6-16c3-4037-98bd-7f5a99f76524
+
+#4 stage · second reader: ok · {"stage":"deployed"}
+   page: Schweizer Polizeien setzen immer öfter auf Drohnenflüge | Nau.ch · https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970 · published ? · [c0e94c16-badd-412e-a0c5-b40fa2eebc70]
+   - stage = "deployed" · words: "Die Kapo Graubünden führt beispielsweise jährlich rund 600 Einsätze durch"
+     second reader: The passage says Graubünden conducts around 600 operations annually.
+   ids: bde33a4a-e5b5-4277-9219-8f18cde7fe96
+
+#5 people · second reader: ok · {"proofType":"quoted"}
+   page: Drohnenflüge der Polizei nehmen rasant zu – das steckt dahinter - News - SRF (text of the organiser's page) · secura://pasted_text/2507d1ffc00115e832ed23e9ef3c1855cd91228c0950718b9a0161f85f740dfb · published ? · [339b96ef-53b5-42e9-992e-12584505ea34]
+   - proofType = "quoted" · words: "«Der Einsatz von Drohnen gehört mittlerweile zum Alltag», so ein Sprecher."
+     EN: "“The use of drones is now part of everyday life,” said a spokesperson."
+     second reader: The passage directly quotes the speaker.
+   ids: e94ecf23-4304-4377-929e-dc554fa9bb28
+
+#6 date · second reader: ok · {}
+   page: 
+	Drohneneinsatz bei der Kantonspolizei Graubünden – Fazit nach einem Jahr
+ · https://www.gr.ch/DE/institutionen/verwaltung/djsg/kapo/aktuelles/medien/2020/Seiten/202007283.aspx · published ? · [879384d4-913a-4360-8909-eb28a977823d]
+   - date = "2019-06-01" · words: "Die Kantonspolizei Graubünden setzt seit 1. Juni 2019 zwei Typen von Drohnen ein."
+     EN: "Grisons Cantonal Police has been using two types of drones since 1 June 2019."
+     second reader: The quoted passage explicitly gives 1 June 2019.
+   ids: 0293a9ae-4198-42f7-9371-5c18c4e0cd50  (date row: 0293a9ae-4198-42f7-9371-5c18c4e0cd50)
+
+========== ACCOUNT 791c83ce-e5b0-4681-bbd1-9135d2aab932 · Zurich Cantonal Police | Kantonspolizei Zürich · 7 facts waiting
+
+#1 dock · second reader: wrong · {"count":80}
+   page: Drohnenflüge der Polizei nehmen rasant zu – das steckt dahinter · https://www.srf.ch/news/schweiz/polizeiarbeit-aus-der-luft-drohnenfluege-der-polizei-nehmen-massiv-zu-das-steckt-dahinter · published ? · [e831b7c0-39b1-42d4-b1d3-bedca32318d9]
+   - count = 80 · words: "Die Kantonspolizei Zürich verfügt über 80 Drohnen"
+     EN: "The Zurich Cantonal Police has 80 drones"
+     second reader: 80 is the number of drones, not docks.
+   - date = "2024" · words: "im Jahr 2024 flogen sie 418 Einsätze"
+     EN: "in 2024 they flew 418 operations"
+     second reader: The passage explicitly dates the 418 missions to 2024.
+   ids: a6be193d-6033-4abf-b894-43281604b9d2,500a1134-7444-48ef-97eb-5dda2af4f09d  (date row: 500a1134-7444-48ef-97eb-5dda2af4f09d)
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Flughafen Zürich: Polizist fliegt illegal Drohne in Flugverbotszone · https://www.tagesanzeiger.ch/flughafen-zuerich-polizist-fliegt-illegal-drohne-in-flugverbotszone-869786105550 · published ? · [3f6c39be-feff-48fa-bd0a-d38c82c76576]
+   - stage = "deployed" · words: "Ein professioneller Drohnenpilot der Zürcher Kantonspolizei steuerte am 6. August 2024 laut dem «Blick» eine knapp ein Kilogramm schwere Drohne von der Voisin-Strasse in Opfikon, in der Nähe des Glattparks, aus."
+     EN: "A professional drone pilot of the Zurich Cantonal Police operated a drone weighing just under one kilogram on 6 August 2024, according to Blick, from Voisin-Strasse in Opfikon, near Glattpark."
+     second reader: The passage describes a specific flight on 6 August 2024, not evidence that the programme is currently deployed.
+   - date = "2024-08-06" · words: "Ein professioneller Drohnenpilot der Zürcher Kantonspolizei steuerte am 6. August 2024 laut dem «Blick» eine knapp ein Kilogramm schwere Drohne von der Voisin-Strasse in Opfikon, in der Nähe des Glattparks, aus."
+     EN: "A professional drone pilot of the Zurich Cantonal Police operated a drone weighing just under one kilogram on 6 August 2024, according to Blick, from Voisin-Strasse in Opfikon, near Glattpark."
+     second reader: The passage explicitly gives the flight date as 6 August 2024.
+   ids: b2829a5c-35c6-49ba-9989-4de7f4d114f2,5e200294-4e85-434d-9794-accf7c2ad21b  (date row: 5e200294-4e85-434d-9794-accf7c2ad21b)
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: Submission «Polizeihelikopter 2.0» · https://ted.europa.eu/en/notice/-/detail/72430-2026 · published ? · [3d7becf2-e42f-43d0-ab8f-5f88946d238a]
+   - stage = "procurement" · words: "A contract is to be concluded for the provision of a CS-29 (EASA Certification Specification) approved helicopter for police operations in the Canton of Zurich in the form of an operational lease (Product as a Service)."
+     second reader: The notice describes a submission to conclude a contract, supporting procurement.
+   - date = "2026-02-02" · words: "Published: 2026-02-02"
+     second reader: The page states “Published: 2026-02-02.”
+   ids: 6e14604f-b650-4ce9-8aba-6b3ad5096c40,a24a1a33-bb12-4ba8-9697-65cf7e4d4ca9  (date row: a24a1a33-bb12-4ba8-9697-65cf7e4d4ca9)
+
+#4 stage · second reader: ok · {"stage":"procurement"}
+   page: Submission «Polizeihelikopter 2.0» · https://ted.europa.eu/en/notice/-/detail/713096-2024 · published ? · [cb9e144b-b5c9-411f-92d8-179825dd3b43]
+   - stage = "procurement" · words: "A contract is to be concluded for the provision of a CS-29 (EASA Certification Specification) approved helicopter for police operations in the Canton of Zurich in the form of an operational lease (Product as a Service)."
+     second reader: The notice describes a contract to be concluded and invitations to submit bids, supporting procurement.
+   ids: 747024db-2bba-4700-bd9e-772b4b4f90cb
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: Schweizer Polizeien setzen immer öfter auf Drohnenflüge | Nau.ch · https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970 · published ? · [c0e94c16-badd-412e-a0c5-b40fa2eebc70]
+   - stage = "deployed" · words: "Die Zürcher Kantonspolizei flog mit ihren 80 Drohnen 418 Einsätze im vergangenen Jahr."
+     second reader: The passage says Zurich’s police flew 418 operations using its drones.
+   ids: 64deedb9-90a2-43f3-9cbe-20b81232fe8c
+
+#6 money/tender · second reader: missed · {"tender.portal":"simap.ch"}
+   page: https://www.simap.ch/api/publications/v1/project/507012fd-f7e0-430c-aff8-baf9bd05e226/publication-details/2442b6e9-3d09-4379-b6ad-ba6bdb53f790 (text of the organiser's page) · secura://pasted_text/ed2669f6413a65bbff2e7eb06fd550b9e9760639aa9b388bb11975aa4ae83d4f · published ? · [ba46a30f-ac91-4f1e-9423-1b71af731a88]
+   - tender.portal = "simap.ch" · words: "https://www.simap.ch/api/publications/v1/project/507012fd-f7e0-430c-aff8-baf9bd05e226/publication-details/2442b6e9-3d09-4379-b6ad-ba6bdb53f790"
+     second reader: Found by the second reader.
+   ids: 9002336e-c970-47ee-8a2f-e24fd10a36f9
+
+#7 money/tender · second reader: ok · {"tender.title":"Submission «Polizeihelikopter 2.0»"}
+   page: Submission «Polizeihelikopter 2.0» · https://ted.europa.eu/en/notice/-/detail/713096-2024 · published ? · [cb9e144b-b5c9-411f-92d8-179825dd3b43]
+   - tender.title = "Submission «Polizeihelikopter 2.0»" · words: "Title: Submission «Polizeihelikopter 2.0»"
+     second reader: The page states this exact title.
+   - date = "2024-11-22" · words: "Published: 2024-11-22"
+     second reader: The publication date is stated as 2024-11-22.
+   ids: 5a7df979-7b2c-4663-b3f9-90e4dd426306,de88f89a-a0d4-436f-b9e8-29b3d2ba8cb5  (date row: de88f89a-a0d4-436f-b9e8-29b3d2ba8cb5)

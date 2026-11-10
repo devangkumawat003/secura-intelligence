@@ -1,0 +1,127 @@
+{
+  "country": "GB",
+  "source_list": "GOV.UK organisations register; Scottish Government national public bodies directory; own pages of Forestry England, NRW; DAERA pages — checked 2026-11-06",
+  "rows": [
+    {
+      "name": "Environment Agency",
+      "native_name": "Environment Agency",
+      "country": "GB",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.uk/government/organisations/environment-agency",
+      "checked_on": "2026-11-06",
+      "notes": "GOV.UK organisations register (/api/organisations/environment-agency): 'Environment Agency', format 'Executive non-departmental public body', status live. On the gov.uk shared host, so domain blank. No company number. Region blank: no register address read. England."
+    },
+    {
+      "name": "Natural England",
+      "native_name": "Natural England",
+      "country": "GB",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.uk/government/organisations/natural-england",
+      "checked_on": "2026-11-06",
+      "notes": "GOV.UK organisations register (/api/organisations/natural-england): 'Natural England', format 'Executive non-departmental public body', status live. On the gov.uk shared host, so domain blank. No company number. Region blank: no register address read."
+    },
+    {
+      "name": "Forestry Commission",
+      "native_name": "Forestry Commission",
+      "country": "GB",
+      "agency_type": "forestry",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.uk/government/organisations/forestry-commission",
+      "checked_on": "2026-11-06",
+      "notes": "GOV.UK organisations register (/api/organisations/forestry-commission): 'Forestry Commission', format 'Non-ministerial department', status live. On the gov.uk shared host, so domain blank. No company number. Region blank: no register address read."
+    },
+    {
+      "name": "Forestry England",
+      "native_name": "Forestry England",
+      "country": "GB",
+      "agency_type": "forestry",
+      "region": null,
+      "domain": "forestryengland.uk",
+      "proof_url": "https://www.forestryengland.uk/about-us",
+      "checked_on": "2026-11-06",
+      "notes": "Own page 'About Forestry England'. Manages the nation's forests in England. No parent set: its page does not name the Forestry Commission (owner may link it). No company number. Region blank: no register address read."
+    },
+    {
+      "name": "Forestry and Land Scotland",
+      "native_name": "Forestry and Land Scotland",
+      "country": "GB",
+      "agency_type": "forestry",
+      "region": "Scotland",
+      "domain": "forestryandland.gov.scot",
+      "proof_url": "https://www.gov.scot/publications/national-public-bodies-directory/pages/executive-agencies/",
+      "checked_on": "2026-11-06",
+      "notes": "Scottish Government national public bodies directory (Executive agencies) lists 'Forestry and Land Scotland' at 'Head Office Great Glen House Leachkin Road Inverness IV3 8NW'. Region: country of that postcode (postcodes.io, ONS Postcode Directory)."
+    },
+    {
+      "name": "Scottish Forestry",
+      "native_name": "Scottish Forestry",
+      "country": "GB",
+      "agency_type": "forestry",
+      "region": "Scotland",
+      "domain": "forestry.gov.scot",
+      "proof_url": "https://www.gov.scot/publications/national-public-bodies-directory/pages/executive-agencies/",
+      "checked_on": "2026-11-06",
+      "notes": "Scottish Government national public bodies directory (Executive agencies) lists 'Scottish Forestry' at 'Saughton House Broomhouse Drive Edinburgh EH11 3UT'. Region: country of that postcode (postcodes.io, ONS Postcode Directory)."
+    },
+    {
+      "name": "NatureScot",
+      "native_name": "NatureScot",
+      "country": "GB",
+      "agency_type": "environment_agency",
+      "region": "Scotland",
+      "domain": "nature.scot",
+      "proof_url": "https://www.gov.scot/publications/national-public-bodies-directory/pages/executive-non-departmental-public-bodies/",
+      "checked_on": "2026-11-06",
+      "notes": "Scottish Government national public bodies directory (Executive non-departmental public bodies) lists 'NatureScot' at 'Great Glen House Leachkin Road Inverness IV3 8NW'. Region: country of that postcode (postcodes.io, ONS Postcode Directory). nature.scot answers plain fetches with a Cloudflare check."
+    },
+    {
+      "name": "Scottish Environment Protection Agency",
+      "native_name": "Scottish Environment Protection Agency",
+      "country": "GB",
+      "agency_type": "environment_agency",
+      "region": "Scotland",
+      "domain": "sepa.org.uk",
+      "proof_url": "https://www.gov.scot/publications/national-public-bodies-directory/pages/executive-non-departmental-public-bodies/",
+      "checked_on": "2026-11-06",
+      "notes": "Scottish Government national public bodies directory (Executive non-departmental public bodies) lists 'Scottish Environment Protection Agency (SEPA)' at 'Strathallan House Castle Business Park Stirling FK9 4TZ'. Region: country of that postcode (postcodes.io, ONS Postcode Directory)."
+    },
+    {
+      "name": "Natural Resources Wales",
+      "native_name": "Natural Resources Wales",
+      "country": "GB",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": "naturalresources.wales",
+      "proof_url": "https://naturalresources.wales/about-us/?lang=en",
+      "checked_on": "2026-11-06",
+      "notes": "Own page 'Natural Resources Wales / About us'. Welsh name 'Cyfoeth Naturiol Cymru' (on its Welsh pages; not checked on this page). Also manages the Welsh Government woodland estate. Region blank: no register address read."
+    },
+    {
+      "name": "Northern Ireland Environment Agency",
+      "native_name": "Northern Ireland Environment Agency",
+      "country": "GB",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.daera-ni.gov.uk/northern-ireland-environment-agency",
+      "checked_on": "2026-11-06",
+      "notes": "DAERA page 'Northern Ireland Environment Agency' (agency of the Department of Agriculture, Environment and Rural Affairs). daera-ni.gov.uk shared host, so domain blank. Region blank: no register address read."
+    },
+    {
+      "name": "Forest Service (Northern Ireland)",
+      "native_name": "Forest Service",
+      "country": "GB",
+      "agency_type": "forestry",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.daera-ni.gov.uk/articles/forest-service",
+      "checked_on": "2026-11-06",
+      "notes": "DAERA page 'Forest Service': 'Forest Service became an Agency on 1 April 1998.' daera-ni.gov.uk shared host, so domain blank. Region blank: no register address read."
+    }
+  ]
+}

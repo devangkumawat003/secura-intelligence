@@ -1,0 +1,118 @@
+{
+  "country": "TR",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/tr/country-map.md (mevzuat.gov.tr laws, ilan.gov.tr, own pages)",
+  "rows": [
+    {
+      "name": "General Directorate of Security (Turkish National Police)",
+      "native_name": "Emniyet Genel Müdürlüğü",
+      "country": "TR",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "egm.gov.tr",
+      "proof_url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.3201.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "Emniyet Teşkilat Kanunu 3201 (page dc98f7f6): 'İllerde il emniyet müdürlükleri, ilçelerde ilçe emniyet müdürlükleri'."
+    },
+    {
+      "name": "Konya Provincial Police Directorate",
+      "native_name": "Konya İl Emniyet Müdürlüğü",
+      "country": "TR",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "konya.pol.tr",
+      "proof_url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.3201.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "Provincial directorate under 3201 (dc98f7f6). Runs the GÖKMEN autonomous drones (news c0135751, 06d79d60, 1f903e9d, 3a89e2c0).",
+      "parent": "Emniyet Genel Müdürlüğü"
+    },
+    {
+      "name": "Gendarmerie General Command",
+      "native_name": "Jandarma Genel Komutanlığı",
+      "country": "TR",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": "jandarma.gov.tr",
+      "proof_url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.2803.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "Jandarma Teşkilat, Görev ve Yetkileri Kanunu 2803 (page e6be04dd)."
+    },
+    {
+      "name": "Disaster and Emergency Management Presidency",
+      "native_name": "Afet ve Acil Durum Yönetimi Başkanlığı",
+      "country": "TR",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "afad.gov.tr",
+      "proof_url": "https://www.mevzuat.gov.tr/mevzuatmetin/19.5.4.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "CBK 4 madde 30 (page 338731c5). AFAD drone fleet of 191 (news d7baddb4)."
+    },
+    {
+      "name": "Coast Guard Command",
+      "native_name": "Sahil Güvenlik Komutanlığı",
+      "country": "TR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": "sg.gov.tr",
+      "proof_url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.2692.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "Sahil Güvenlik Komutanlığı Kanunu 2692 (page 8fb9d32c)."
+    },
+    {
+      "name": "General Directorate of Forestry",
+      "native_name": "Orman Genel Müdürlüğü",
+      "country": "TR",
+      "agency_type": "forestry",
+      "region": null,
+      "domain": "ogm.gov.tr",
+      "proof_url": "https://www.mevzuat.gov.tr/mevzuatmetin/19.5.4.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "CBK 4 (page 338731c5): 'Orman Genel Müdürlüğü'."
+    },
+    {
+      "name": "İzmir Metropolitan Municipality",
+      "native_name": "İzmir Büyükşehir Belediyesi",
+      "country": "TR",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "izmir.bel.tr",
+      "proof_url": "https://www.ilan.gov.tr/ilan/2254082/ihale-duyurulari-mal-alim-ihaleleri-drone-alinacaktir",
+      "checked_on": "2026-11-07",
+      "notes": "Drone tenders on ilan.gov.tr (pages f69e9c72, db9d23c0)."
+    },
+    {
+      "name": "İzmir Fire Department",
+      "native_name": "İzmir İtfaiyesi Dairesi Başkanlığı",
+      "country": "TR",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "itfaiye.izmir.bel.tr",
+      "proof_url": "https://itfaiye.izmir.bel.tr/tr/HaberDetay/11403/59",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 2be2de6f: 'İzmir İtfaiye Dairesi Başkanlığı', DJI Matrice 4T.",
+      "parent": "İzmir Büyükşehir Belediyesi"
+    },
+    {
+      "name": "Ankara Metropolitan Municipality Fire Department",
+      "native_name": "Ankara Büyükşehir Belediyesi İtfaiye Dairesi Başkanlığı",
+      "country": "TR",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "itfaiye.ankara.bel.tr",
+      "proof_url": "https://itfaiye.ankara.bel.tr/",
+      "checked_on": "2026-11-07",
+      "notes": "Capital's fire service. Büyükşehir fire departments: 5216 (62e15fbf), TİBDER report (57849a2d)."
+    },
+    {
+      "name": "Ordu Metropolitan Municipality",
+      "native_name": "Ordu Büyükşehir Belediyesi",
+      "country": "TR",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "ordu.bel.tr",
+      "proof_url": "https://www.ordu.bel.tr/haber/baskan-guler-yine-bir-ilke-imza-atti-45278",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 26124437: robotic drone station project."
+    }
+  ]
+}

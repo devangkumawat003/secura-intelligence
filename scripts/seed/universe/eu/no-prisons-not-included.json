@@ -1,0 +1,20 @@
+{
+  "country": "NO",
+  "not_included": [
+    {
+      "native_name": "Oslo fengsel",
+      "proof_url": "https://www.kriminalomsorgen.no/finn-fengsel",
+      "reason": "Listed as 'Oslo fengsel (stengt)': closed."
+    },
+    {
+      "native_name": "Friomsorgskontor (probation offices)",
+      "proof_url": "https://www.kriminalomsorgen.no/finn-friomsorgskontor",
+      "reason": "Probation offices, not prisons; outside this segment."
+    },
+    {
+      "native_name": "Kriminalomsorgens høgskole og utdanningssenter (KRUS)",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/938264457",
+      "reason": "Training college, not operational."
+    }
+  ]
+}

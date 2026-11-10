@@ -1,0 +1,67 @@
+
+========== ACCOUNT 71de4699-a18f-48c1-ba52-1517447c721a · State Police | Policia e Shtetit · 3 new facts (3 waiting)
+
+#1 dock · second reader: wrong · {"count":12}
+   page: Dronë dhe kamera inteligjente për monitorimin e kufirit - Tv Klan · https://tvklan.al/drone-dhe-kamera-inteligjente-per-monitorimin-e-kufirit · published ? · [c67834f7-3983-4efb-bccf-29bbc5e422d9]
+   - count = 12 · words: "12 dronë të tillë i janë dhururar Drejtorisë për Kufirin dhe Migracionin në Policinë e Shtetit nga autoritetet britanike."
+     EN: "12 such drones were donated to the Directorate for Border and Migration in the State Police by British authorities."
+     second reader: The passage counts 12 drones, not docks.
+   - date = "2024" · words: "Publikuar 15:52, 25 Maj 2024"
+     EN: "Published 15:52, 25 May 2024"
+     second reader: The passage gives the publication date as 15:52, 25 Maj 2024; the proposed value gives only the year.
+   ids: 7b87805d-e49d-4b89-915b-0a71ec607104,58aa6b59-ba5e-4996-8cd8-8e45de429823  (date row: 58aa6b59-ba5e-4996-8cd8-8e45de429823)
+
+#2 money/grant · second reader: ok · {"grant.amount":"1.6 milionë paund"}
+   page: Dronë dhe kamera inteligjente për monitorimin e kufirit - Tv Klan · https://tvklan.al/drone-dhe-kamera-inteligjente-per-monitorimin-e-kufirit · published ? · [c67834f7-3983-4efb-bccf-29bbc5e422d9]
+   - grant.amount = "1.6 milionë paund" · words: "Donacioni i qeverisë britanike ka një vlerë prej 1.6 milionë paund"
+     EN: "The British government's donation is valued at 1.6 million pounds"
+     second reader: The passage states the donation is worth 1.6 million pounds.
+   ids: 81d700f6-348f-48f4-81bd-a111435b5556
+
+#3 people · second reader: not_supported · {"role":"Shefi i stacionit të policisë kufitare","proofType":"quoted","championRole":"running"}
+   page: Dronë dhe kamera inteligjente për monitorimin e kufirit - Tv Klan · https://tvklan.al/drone-dhe-kamera-inteligjente-per-monitorimin-e-kufirit · published ? · [c67834f7-3983-4efb-bccf-29bbc5e422d9]
+   - role = "Shefi i stacionit të policisë kufitare" · words: "Shefi i stacionit të policisë kufitare, Medat Sinani na shpjegon rolin e tyre."
+     EN: "The head of the border police station, Medat Sinani, explains their role to us."
+     second reader: The passage identifies Medat Sinani as head of the border police station.
+   - proofType = "quoted" · words: "**Medat Sinani:** _Monitorohet me 45 kamera aktualisht, për evidentimin e të gjitha automjeteve të lehta dhe të rënda që futen në Republikën e Shqipërisë."
+     EN: "**Medat Sinani:** _It is currently monitored with 45 cameras, to identify all light and heavy vehicles entering the Republic of Albania."
+     second reader: The passage is explicitly attributed to Medat Sinani and is a quotation.
+   - championRole = "running" · words: "Shefi i stacionit të policisë kufitare, Medat Sinani na shpjegon rolin e tyre."
+     EN: "The head of the border police station, Medat Sinani, explains their role to us."
+     second reader: The passage says he explains their role, but does not say his role is running the programme.
+   ids: 81a12c5d-7fa6-4af0-82d8-46d7c39cf824,fb00b8b9-882f-414b-b60d-1bb9cb9d372d,eebceb15-0cec-4101-addf-f3341e31712e
+
+========== ACCOUNT 9aab5db3-9a23-400d-9fbf-058df651f9af · National Civil Protection Agency | Agjencia Kombëtare e Mbrojtjes Civile · 2 new facts (2 waiting)
+
+#1 dock · second reader: wrong · {"model":"DJI Mavic 3 Enterprise","count":2}
+   page: United in response, EU Assistance in Albania’s summer wildfires · https://www.eeas.europa.eu/delegations/albania/united-response-eu-assistance-albania%E2%80%99s-summer-wildfires_en · published ? · [7d844939-e55d-471d-8c5e-76bf2c13712b]
+   - model = "DJI Mavic 3 Enterprise" · words: "Two of the drones used were DJI Mavic 3 Enterprise units, provided through the FloodNorthAlb project, funded by the European Union."
+     EN: "Two of the drones used were DJI Mavic 3 Enterprise units, provided through the FloodNorthAlb project, funded by the European Union."
+     second reader: The passage names DJI Mavic 3 Enterprise as the model used.
+   - count = 2 · words: "Two of the drones used were DJI Mavic 3 Enterprise units, provided through the FloodNorthAlb project, funded by the European Union."
+     EN: "Two of the drones used were DJI Mavic 3 Enterprise units, provided through the FloodNorthAlb project, funded by the European Union."
+     second reader: Two is the number of drones used, not a count of docks.
+   ids: a2b02704-fafd-413a-a6ff-af097dac7752,03e32869-db9d-48ab-812b-ca3033920275
+
+#2 people · second reader: ok · {"proofType":"quoted"}
+   page: United in response, EU Assistance in Albania’s summer wildfires · https://www.eeas.europa.eu/delegations/albania/united-response-eu-assistance-albania%E2%80%99s-summer-wildfires_en · published ? · [7d844939-e55d-471d-8c5e-76bf2c13712b]
+   - proofType = "quoted" · words: "“By capturing both standard and thermal drone imagery, the operations centre—and field commanders—can make faster, more informed decisions to improve the efficiency and effectiveness of firefighting efforts,” explains Hoxha."
+     EN: "“By capturing both standard and thermal drone imagery, the operations centre—and field commanders—can make faster, more informed decisions to improve the efficiency and effectiveness of firefighting efforts,” explains Hoxha."
+     second reader: The passage includes Hoxha’s direct quotation, supporting “quoted.”
+   ids: 6b00441b-b7a0-45e5-9ff5-2c75c0db4f48
+
+========== ACCOUNT 33733adf-c570-4f32-956c-9e7312934e22 · Tirana Municipality | Bashkia Tiranë · 2 new facts (2 waiting)
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Tender - Open Procurement Albania · https://openprocurement.al/sq/tender/list?keyword=pa%20pilot · published ? · [94a1ca6f-8594-40de-a394-ff00ae791ec0]
+   - stage = "procurement" · words: "Rishpallje me Lidhje Kontrate"
+     EN: "Re-announcement with contract link"
+     second reader: The tender status says “Rishpallje me Lidhje Kontrate” (re-announcement with contract award), which supports procurement.
+   ids: ce44042d-ac66-43cb-8174-779d7f0fcc6c
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":6499999}
+   page: Tender - Open Procurement Albania · https://openprocurement.al/sq/tender/list?keyword=pa%20pilot · published ? · [94a1ca6f-8594-40de-a394-ff00ae791ec0]
+   - tender.estimatedValue = 6499999 · words: "6,499,999"
+     EN: "6,499,999"
+     second reader: The tender row lists the limit value as 6,499,999.
+   ids: ebbbbab5-bc8e-4415-954f-3991b806e9a1

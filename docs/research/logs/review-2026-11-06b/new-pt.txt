@@ -1,0 +1,234 @@
+
+========== ACCOUNT 52cbf4eb-1390-4d6e-b76a-c693a86ed916 · National Republican Guard | Guarda Nacional Republicana · 3 new facts (3 waiting)
+
+#1 dock · second reader: ok · {"model":"Dock 2"}
+   page: Next-Gen Patrol: Transforming Security with the Dock 2 Solutions - YouTube · https://www.youtube.com/watch?v=2iUuNBZTc8c · published ? · [fdde3a09-c342-4bec-9c06-ecf8c559e595]
+   - model = "Dock 2" · words: "Next-Gen Patrol: Transforming Security with the Dock 2 Solutions"
+     second reader: The page title explicitly names “Dock 2 Solutions.”
+   ids: 3612611f-6971-464f-8f4c-0c26d163d602
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: AQUISIÇÃO DE VÁRIOS EQUIPAMENTOS UNMANNED AIRCRAFT SYSTEM (UAS), PARA A UNIDADE DE EMERGÊNCIA DE PROTEÇÃO E SOCORRO (UEPS), NO ÂMBITO DO PROJETO ATEMPO · https://ted.europa.eu/en/notice/-/detail/601701-2025 · published ? · [162a3a0e-64f9-4fa7-9cb2-7832a000b7be]
+   - stage = "procurement" · words: "AQUISIÇÃO DE VÁRIOS EQUIPAMENTOS UNMANNED AIRCRAFT SYSTEM (UAS), PARA A UNIDADE DE EMERGÊNCIA DE PROTEÇÃO E SOCORRO (UEPS), NO ÂMBITO DO PROJETO ATEMPO"
+     EN: "ACQUISITION OF VARIOUS UNMANNED AIRCRAFT SYSTEM (UAS) EQUIPMENT FOR THE EMERGENCY PROTECTION AND RELIEF UNIT (UEPS), WITHIN THE SCOPE OF THE ATEMPO PROJECT"
+     second reader: The acquisition notice supports procurement.
+   - date = "2025-10-12" · words: "Deadline for tenders: 2025-10-12"
+     second reader: The deadline date is stated as 2025-10-12.
+   ids: 3dfe606a-f5e9-4448-959a-96559239429b,a92269f1-6dd0-4348-aaeb-7f3d02cbf452  (date row: a92269f1-6dd0-4348-aaeb-7f3d02cbf452)
+
+#3 money/tender · second reader: missed · {"tender.estimatedValue":"39.777,00 €"}
+   page: Portal BASE contrato 9919180: CONCURSO PÚBLICO N.º 07/SRLF/UCC/2023 - AQUISIÇÃO DE QUATRO UNMANNED AIRCRAFT SYSTEM (UAS) E DE UMA ESTAÇÃO DE CONTROLO PORTÁTIL PARA A UAS, · secura://pasted_text/557edeb4b84b6e62f979f9e5eb6da504e8b42ea7f6f37f2701c7c5818c65dcb7 · published ? · [4d57ad1e-cdf3-4a9d-b927-cb9e8988a359]
+   - tender.estimatedValue = "39.777,00 €" · words: "Preço contratual: 39.777,00 €"
+     second reader: Found by the second reader.
+   ids: e67dba6b-c9f7-4f35-b29e-dced76f819b6
+
+========== ACCOUNT d58345cc-04a3-45f0-bc53-4c797001d357 · Public Security Police | Polícia de Segurança Pública · 1 new facts (1 waiting)
+
+#1 dock · second reader: missed · {"vendor":"TEKEVER-Tecnologias de Informação, S.A."}
+   page: Portal BASE contrato 850630: AD nº 1143/DAC/2013-Aquisição de solução completa de meios aéreos não tripulados para uso exclusivo na atividade policial · secura://pasted_text/fcb43f87b4a5fe7be29f759be0f4525f8cf33d5dd5a26a7a77b395faacdc509a · published ? · [e2ac9dc2-fb9d-4c57-ac37-dbdb3acc1f46]
+   - vendor = "TEKEVER-Tecnologias de Informação, S.A." · words: "Entidade(s) adjudicatária(s): TEKEVER-Tecnologias de Informação, S.A. (NIF 505268302)"
+     second reader: Found by the second reader.
+   ids: 742db685-8afd-4c54-aec9-00d940e0b1a4
+
+========== ACCOUNT e059f7ca-168a-4da5-a396-c9afb63f593c · Judicial Police | Polícia Judiciária · 2 new facts (2 waiting)
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Portal BASE contrato 11054625: Aquisição de material operacional para a UAS · secura://pasted_text/7797bdfdf2b3ab4dd7f071a0ec0b8e5666db3d836770f89ecd1a10e300961d4c · published ? · [7af861a3-40cc-47d2-bb3a-a3e72bb46712]
+   - stage = "procurement" · words: "Entidade(s) adjudicante(s): Polícia Judiciária (NIF 600011712) Entidade(s) adjudicatária(s): Sodarca Sociedade Distribuidora de Armas de Caça, Lda (NIF 500270600)"
+     EN: "Contracting authority: Polícia Judiciária (NIF 600011712) Contract awarded to: Sodarca Sociedade Distribuidora de Armas de Caça, Lda (NIF 500270600)"
+     second reader: The page identifies the contracting authority and awardee, supporting a procurement stage.
+   - date = "2024-09-17" · words: "Data de celebração do contrato: 17-09-2024"
+     EN: "Contract signing date: 17-09-2024"
+     second reader: The contract date is 17-09-2024.
+   ids: 84c690f6-8701-4b9f-8f5e-4305771ccfe6,e24dbc70-1a70-44fd-a791-e7715b428201  (date row: e24dbc70-1a70-44fd-a791-e7715b428201)
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":"7.986,90 €"}
+   page: Portal BASE contrato 11054625: Aquisição de material operacional para a UAS · secura://pasted_text/7797bdfdf2b3ab4dd7f071a0ec0b8e5666db3d836770f89ecd1a10e300961d4c · published ? · [7af861a3-40cc-47d2-bb3a-a3e72bb46712]
+   - tender.estimatedValue = "7.986,90 €" · words: "Preço contratual: 7.986,90 €"
+     EN: "Contract price: 7,986.90 €"
+     second reader: The page lists the contractual price as 7.986,90 €.
+   ids: ae01db74-fbe1-42f6-b05d-bc7c5c333b36
+
+========== ACCOUNT 1315ba70-580d-41e7-820a-6d5a2fc03c0e · National Emergency and Civil Protection Authority | Autoridade Nacional de Emergência e Proteção Civil · 4 new facts (4 waiting)
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Portal BASE contrato 15469549: Aquisição de plataformas aéreas não tripuladas (drones), para a FEPC, no âmbito do PRR · secura://pasted_text/0874f8aac6708a1eace33314ade66518567adafdfb5a75247f5b36d1e6ee129b · published ? · [fea12823-980f-42e4-ae11-b4959c2ea9dd]
+   - stage = "procurement" · words: "Aquisição de plataformas aéreas não tripuladas (drones), para a FEPC, no âmbito do PRR"
+     EN: "Acquisition of unmanned aerial platforms (drones) for FEPC under the PRR"
+     second reader: The contract is for acquiring drones, which supports the procurement stage.
+   ids: 9d3209fa-8a08-48ee-b520-d4feeaaf57cb
+
+#2 money/tender · second reader: wrong · {"tender.estimatedValue":143719}
+   page: Aquisição de plataformas aéreas não tripuladas (drones), para a Força Especial de Proteção Civil, no âmbito do PRR · https://ted.europa.eu/en/notice/-/detail/581911-2026 · published ? · [6a596573-3076-4d07-8ec2-52f25f0cd40a]
+   - tender.estimatedValue = 143719 · words: "Awarded value: 143719 EUR"
+     second reader: The amount is stated as an awarded value, not an estimated value.
+   ids: d14c457d-5a23-4b76-9061-a56a6d4ad05e
+
+#3 money/tender · second reader: missed · {"tender.title":"Aquisição de plataformas aéreas não tripuladas (drones), para a Força Especial de Proteção Civil, no âmbito do PRR","tender.reference":"581911-2026"}
+   page: Aquisição de plataformas aéreas não tripuladas (drones), para a Força Especial de Proteção Civil, no âmbito do PRR · https://ted.europa.eu/en/notice/-/detail/581911-2026 · published ? · [6a596573-3076-4d07-8ec2-52f25f0cd40a]
+   - tender.title = "Aquisição de plataformas aéreas não tripuladas (drones), para a Força Especial de Proteção Civil, no âmbito do PRR" · words: "Title: Aquisição de plataformas aéreas não tripuladas (drones), para a Força Especial de Proteção Civil, no âmbito do PRR"
+     second reader: Found by the second reader.
+   - tender.reference = "581911-2026" · words: "TED notice 581911-2026 (can-standard)"
+     second reader: Found by the second reader.
+   ids: 9ed38fcb-fbb7-489b-8052-97aa455350d8,b0b43016-0f8f-44e4-8849-4832e2c04544
+
+#4 money/tender · second reader: wrong · {"tender.estimatedValue":143719}
+   page: Portal BASE contrato 15469549: Aquisição de plataformas aéreas não tripuladas (drones), para a FEPC, no âmbito do PRR · secura://pasted_text/0874f8aac6708a1eace33314ade66518567adafdfb5a75247f5b36d1e6ee129b · published ? · [fea12823-980f-42e4-ae11-b4959c2ea9dd]
+   - tender.estimatedValue = 143719 · words: "Preço contratual: 143.719,00 €"
+     EN: "Contract price: €143,719.00"
+     second reader: The page states a contractual price, not an estimated value.
+   ids: 6dac9568-920b-4eec-a967-a7bfd0339546
+
+========== ACCOUNT 71b9acce-91a2-4709-8dc9-95eaa88ba8b4 · Municipality of Vila do Bispo | Município de Vila do Bispo · 1 new facts (1 waiting)
+
+#1 money/tender · second reader: missed · {"tender.estimatedValue":"46.665,90 €"}
+   page: Portal BASE contrato 15480957: Aquisição e implementação do sistema de vigilância aérea autónoma para deteção de incêndios · secura://pasted_text/6ba38383ac7e6ca72e94ce1ba2eaa9490abf07cf9a7dfabcb44e746716788b3a · published ? · [ad4baf4b-abaf-41e0-b62e-e56563438dcb]
+   - tender.estimatedValue = "46.665,90 €" · words: "Preço contratual: 46.665,90 €"
+     second reader: Found by the second reader.
+   ids: 0c7eb825-9233-491e-a42a-d95f9ffcde7f
+
+========== ACCOUNT 9dd9a920-0e74-4f21-bafa-55d4a7158925 · Municipality of Portimão | Município de Portimão · 2 new facts (2 waiting)
+
+#1 money/tender · second reader: wrong · {"tender.estimatedValue":26533}
+   page: Portal BASE contrato 15578158: AQUISIÇÃO DE VERTICAL DE PREVENÇÃO E DETEÇÃO DE INCÊNDIOS FLORESTAIS E RURAIS - "DRONE - SISTEMA AÉREO NÃO TRIPULADO" · secura://pasted_text/22142879ecb5ef459c6b2673516318c0f3df5d6b8f812bfa10a2d0fe06c56e44 · published ? · [c3da6a0a-6d6a-46bf-8271-30e305287e1e]
+   - tender.estimatedValue = 26533 · words: "Preço contratual: 26.533,00 €"
+     EN: "Contract price: €26,533.00"
+     second reader: The amount is the contractual price, not an estimated value.
+   ids: 45d1e04c-0631-4035-885e-755fde8858f9
+
+#2 money/tender · second reader: missed · {"tender.title":"AQUISIÇÃO DE VERTICAL DE PREVENÇÃO E DETEÇÃO DE INCÊNDIOS FLORESTAIS E RURAIS - \"DRONE - SISTEMA AÉREO NÃO TRIPULADO\"","tender.reference":"15578158"}
+   page: Portal BASE contrato 15578158: AQUISIÇÃO DE VERTICAL DE PREVENÇÃO E DETEÇÃO DE INCÊNDIOS FLORESTAIS E RURAIS - "DRONE - SISTEMA AÉREO NÃO TRIPULADO" · secura://pasted_text/22142879ecb5ef459c6b2673516318c0f3df5d6b8f812bfa10a2d0fe06c56e44 · published ? · [c3da6a0a-6d6a-46bf-8271-30e305287e1e]
+   - tender.title = "AQUISIÇÃO DE VERTICAL DE PREVENÇÃO E DETEÇÃO DE INCÊNDIOS FLORESTAIS E RURAIS - \"DRONE - SISTEMA AÉREO NÃO TRIPULADO\"" · words: "Objeto do contrato: AQUISIÇÃO DE VERTICAL DE PREVENÇÃO E DETEÇÃO DE INCÊNDIOS FLORESTAIS E RURAIS - "DRONE - SISTEMA AÉREO NÃO TRIPULADO""
+     second reader: Found by the second reader.
+   - tender.reference = "15578158" · words: "Portal BASE - Contrato 15578158"
+     second reader: Found by the second reader.
+   ids: b46f5e96-c8de-4342-8934-c2e9fc0bff8e,d4468120-4a72-4460-a47c-ed0cf4f400d6
+
+========== ACCOUNT 21b16c15-1656-40bc-80c2-496f1c940bed · Municipality of Lagos | Município de Lagos · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Portal BASE contrato 15877295: Fornecimento de "Drone - Sistema Aéreo não Tripulado" (Prevenção e Deteção de Incêndios Florestais e Rurais) · secura://pasted_text/d6799a0a4591c82a2015e53a3a1f7c9ca6826b6ecd5181ec458a2ada63e8d475 · published ? · [a9846df7-ab8b-43b6-b9dd-d934dbdeb766]
+   - stage = "procurement" · words: "Tipo(s) de contrato: Aquisição de bens móveis"
+     EN: "Contract type(s): Acquisition of movable goods"
+     second reader: The contract is for the acquisition of movable goods, supporting procurement stage.
+   - date = "2026-10-28" · words: "Data de celebração do contrato: 28-10-2026"
+     EN: "Contract signing date: 28-10-2026"
+     second reader: The page states the contract celebration date as 28-10-2026.
+   ids: b06a3710-2286-48f9-a722-71188166ebe8,a0ace214-dd4c-4d72-8de6-65731a86cfe8  (date row: a0ace214-dd4c-4d72-8de6-65731a86cfe8)
+
+========== ACCOUNT eccdf01a-1bec-45ae-af8d-3e8d7d5efe03 · Municipality of Albufeira | Município de Albufeira · 2 new facts (2 waiting)
+
+#1 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Portal BASE contrato 15566012: AQUISIÇÃO DE DRONE PARA DETEÇÃO DE INCÊNDIOS RURAIS · secura://pasted_text/a6aaf16bb9b33b6157f6f4baced3430ff1f0517deac932db1137785b7e092fb5 · published ? · [e6638626-1c6a-43dc-b9ba-e3bae4ec1c73]
+   - stage = "procurement" · words: "Objeto do contrato: AQUISIÇÃO DE DRONE PARA DETEÇÃO DE INCÊNDIOS RURAIS"
+     EN: "Contract object: ACQUISITION OF A DRONE FOR DETECTING RURAL FIRES"
+     second reader: The object title says drone acquisition but does not itself establish that procurement occurred.
+   ids: 5eb30ab0-83be-4923-bd9f-e54d8e980e8b
+
+#2 money/tender · second reader: wrong · {"tender.estimatedValue":"24.783,00 €"}
+   page: Portal BASE contrato 15566012: AQUISIÇÃO DE DRONE PARA DETEÇÃO DE INCÊNDIOS RURAIS · secura://pasted_text/a6aaf16bb9b33b6157f6f4baced3430ff1f0517deac932db1137785b7e092fb5 · published ? · [e6638626-1c6a-43dc-b9ba-e3bae4ec1c73]
+   - tender.estimatedValue = "24.783,00 €" · words: "Preço contratual: 24.783,00 €"
+     EN: "Contract price: 24,783.00 €"
+     second reader: The page states this as the contractual price, not an estimated tender value.
+   ids: a114f072-5178-4265-b47a-5a5149196cb2
+
+========== ACCOUNT 1adcf8a9-6bf5-4d03-a6c0-31e4932850a2 · Municipality of Aveiro | Município de Aveiro · 4 new facts (4 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"DJI Matrice 4TD"}
+   page: Aquisição de drone para o Município de Aveiro — concurso público (Portugal) | El Vínculo · https://el-vinculo.com/pt/concurso/aquisicao-de-drone-para-o-municipio-de-aveiro-5818487 · published ? · [12a8f0de-0326-4fb6-9cc0-c3a6e7780eb1]
+   - vendor = "DJI" · words: "O equipamento compreende um drone/aeronave DJI Matrice 4TD, uma bateria da série DJI Matrice 4D, um controlo remoto DJI RC Plus 2 Enterprise, um adaptador de alimentação DJI de 240 W, um hub da série DJI Matrice 4D de 240 W e uma mala ou estojo de armazenamento com respetiva alça."
+     EN: "The equipment comprises a DJI Matrice 4TD drone/aircraft, a DJI Matrice 4D series battery, a DJI RC Plus 2 Enterprise remote control, a 240 W DJI power adapter, a 240 W DJI Matrice 4D series hub and a storage case or bag with its strap."
+     second reader: The passage names DJI as the maker of the drone and several accessories.
+   - model = "DJI Matrice 4TD" · words: "O equipamento compreende um drone/aeronave DJI Matrice 4TD, uma bateria da série DJI Matrice 4D, um controlo remoto DJI RC Plus 2 Enterprise, um adaptador de alimentação DJI de 240 W, um hub da série DJI Matrice 4D de 240 W e uma mala ou estojo de armazenamento com respetiva alça."
+     EN: "The equipment comprises a DJI Matrice 4TD drone/aircraft, a DJI Matrice 4D series battery, a DJI RC Plus 2 Enterprise remote control, a 240 W DJI power adapter, a 240 W DJI Matrice 4D series hub and a storage case or bag with its strap."
+     second reader: The passage explicitly names the drone/aeronave as a DJI Matrice 4TD.
+   ids: 9d301dae-b550-4a6a-bdc5-df9705b964ad,b6b91467-7fca-4e83-b336-a3be8d7c27b4
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: Aquisição de drone para o Município de Aveiro — concurso público (Portugal) | El Vínculo · https://el-vinculo.com/pt/concurso/aquisicao-de-drone-para-o-municipio-de-aveiro-5818487 · published ? · [12a8f0de-0326-4fb6-9cc0-c3a6e7780eb1]
+   - stage = "procurement" · words: "O fornecimento de um drone e respetivos acessórios, bem como a formação operacional, para o Município de Aveiro, pelo preço base de €7.965,46, acrescido de IVA à taxa legal em vigor."
+     EN: "The supply of a drone and its accessories, as well as operational training, for Aveiro Municipality, at a base price of €7,965.46, plus VAT at the applicable legal rate."
+     second reader: The passage describes the supply at a base price in the context of this procurement.
+   ids: 275cdae6-da75-4535-86fc-1bcd5d7f52ae
+
+#3 money/tender · second reader: missed · {"tender.estimatedValue":"7 965 €"}
+   page: Aquisição de drone para o Município de Aveiro — concurso público (Portugal) | El Vínculo · https://el-vinculo.com/pt/concurso/aquisicao-de-drone-para-o-municipio-de-aveiro-5818487 · published ? · [12a8f0de-0326-4fb6-9cc0-c3a6e7780eb1]
+   - tender.estimatedValue = "7 965 €" · words: "7 965 € Valor estimado"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "7 958 €" · words: "7 958 € Preço contratual"
+     second reader: Found by the second reader.
+   ids: 0d5235a3-d8ee-418e-93ef-c0f85e34fcaa,20d46a94-c7ef-4bd4-b7db-a6554cd11352
+
+#4 money/tender · second reader: missed · {"tender.estimatedValue":"7.957,95 €"}
+   page: Portal BASE contrato 15609072: AQUISIÇÃO DE DRONE PARA O MUNICÍPIO DE AVEIRO · secura://pasted_text/8670c03963798d290e34361c0e52182fb58847b9527291001c10d4f88cd05e43 · published ? · [95e8ad6f-c3d8-4bf0-bf6a-1a79614be047]
+   - tender.estimatedValue = "7.957,95 €" · words: "Preço contratual: 7.957,95 €"
+     second reader: Found by the second reader.
+   ids: 5093dfb1-ee26-4475-aa5a-0ef19b74d25d
+
+========== ACCOUNT 9d58da6d-5b98-499f-86f8-a98e5100b33b · Municipality of Cascais | Município de Cascais · 3 new facts (3 waiting)
+
+#1 dock · second reader: wrong · {"vendor":"DJI","model":"DJI MAVIC MATRICE 30T"}
+   page: Portal BASE contrato 10536892: Aquisição Drone - DJI MAVIC MATRICE 30T e acessórios · secura://pasted_text/d28fd7cb5d91c144b485382d2476efd552b3eb6bc66016ca0feec102a1855382 · published ? · [bd1886e9-8afe-49f8-93c8-1e698c36081f]
+   - vendor = "DJI" · words: "Objeto do contrato: Aquisição Drone - DJI MAVIC MATRICE 30T e acessórios"
+     EN: "Contract subject: Acquisition of Drone - DJI MAVIC MATRICE 30T and accessories"
+     second reader: DJI is named as the drone maker, not a dock vendor.
+   - model = "DJI MAVIC MATRICE 30T" · words: "Objeto do contrato: Aquisição Drone - DJI MAVIC MATRICE 30T e acessórios"
+     EN: "Contract subject: Acquisition of Drone - DJI MAVIC MATRICE 30T and accessories"
+     second reader: The page identifies this as a drone model, not a dock model.
+   ids: 67e3396c-78d7-49e8-a761-f6239226756b,4db33b1b-62f1-4719-8a4a-4be8cdd7079f
+
+#2 money/tender · second reader: ok · {"tender.reference":"10536892"}
+   page: Portal BASE contrato 10536892: Aquisição Drone - DJI MAVIC MATRICE 30T e acessórios · secura://pasted_text/d28fd7cb5d91c144b485382d2476efd552b3eb6bc66016ca0feec102a1855382 · published ? · [bd1886e9-8afe-49f8-93c8-1e698c36081f]
+   - tender.reference = "10536892" · words: "Portal BASE - Contrato 10536892"
+     second reader: The portal identifies contract 10536892.
+   ids: 946492af-8f75-4ee1-81e1-4af2ff2a292a
+
+#3 money/tender · second reader: wrong · {"tender.estimatedValue":"13.689,82 €"}
+   page: Portal BASE contrato 10536892: Aquisição Drone - DJI MAVIC MATRICE 30T e acessórios · secura://pasted_text/d28fd7cb5d91c144b485382d2476efd552b3eb6bc66016ca0feec102a1855382 · published ? · [bd1886e9-8afe-49f8-93c8-1e698c36081f]
+   - tender.estimatedValue = "13.689,82 €" · words: "Preço contratual: 13.689,82 €"
+     EN: "Contract price: €13,689.82"
+     second reader: The page states the contractual price, not an estimated tender value.
+   ids: 4d2dc969-af02-4375-b779-ebf57a123a80
+
+========== ACCOUNT f14206b6-1680-4977-a3e4-0982005c9389 · Intermunicipal Community of the Coimbra Region | Comunidade Intermunicipal da Região de Coimbra · 3 new facts (3 waiting)
+
+#1 dock · second reader: missed · {"vendor":"Brains Are Nuts Unipessoal, Lda"}
+   page: Portal BASE contrato 11799826: CPv16/2025 - Aquisição de módulo de drones para apoio às operações de Proteção Civil · secura://pasted_text/a40761923bfcc2826492b782e8ec031f5553e36d2e5f20b638d73b8351c379a4 · published ? · [1b310335-5104-4cc0-91cc-c653dfe069ad]
+   - vendor = "Brains Are Nuts Unipessoal, Lda" · words: "Entidade(s) adjudicatária(s): Brains Are Nuts Unipessoal, Lda (NIF 518264840)"
+     second reader: Found by the second reader.
+   ids: e58f19cf-6a4b-41ca-ab2a-c1e07b5a53c9
+
+#2 money/tender · second reader: wrong · {"tender.title":"CPv16/2025 - Aquisição de módulo de drones para apoio às operações de Proteção Civil","tender.estimatedValue":"37.402,32 €"}
+   page: Portal BASE contrato 11799826: CPv16/2025 - Aquisição de módulo de drones para apoio às operações de Proteção Civil · secura://pasted_text/a40761923bfcc2826492b782e8ec031f5553e36d2e5f20b638d73b8351c379a4 · published ? · [1b310335-5104-4cc0-91cc-c653dfe069ad]
+   - tender.title = "CPv16/2025 - Aquisição de módulo de drones para apoio às operações de Proteção Civil" · words: "Objeto do contrato: CPv16/2025 - Aquisição de módulo de drones para apoio às operações de Proteção Civil"
+     EN: "Contract object: CPv16/2025 - Acquisition of a drone module to support Civil Protection operations"
+     second reader: The words give this exact contract object title.
+   - tender.estimatedValue = "37.402,32 €" · words: "Preço contratual: 37.402,32 €"
+     EN: "Contract price: €37,402.32"
+     second reader: 37.402,32 € is stated as the contractual price, not an estimated value.
+   ids: 0126486c-5774-42ef-8101-a5d6d9db1e41,d6705d2a-788c-4fd5-9c1a-f31efa6f101f
+
+#3 money/tender · second reader: missed · {"tender.reference":"CPv16/2025"}
+   page: Portal BASE contrato 11799826: CPv16/2025 - Aquisição de módulo de drones para apoio às operações de Proteção Civil · secura://pasted_text/a40761923bfcc2826492b782e8ec031f5553e36d2e5f20b638d73b8351c379a4 · published ? · [1b310335-5104-4cc0-91cc-c653dfe069ad]
+   - tender.reference = "CPv16/2025" · words: "Objeto do contrato: CPv16/2025 - Aquisição de módulo de drones para apoio às operações de Proteção Civil"
+     second reader: Found by the second reader.
+   ids: 1ed816ed-c55b-46d8-b7e7-0e11e53aa818
+
+========== ACCOUNT 6735c06f-14f6-4ba9-bd38-53deaf7f9c48 · Madeira Regional Civil Protection Service | Serviço Regional de Proteção Civil, IP-RAM · 2 new facts (2 waiting)
+
+#1 dock · second reader: missed · {"model":"MATRICE 4T","site":"Portugal, Região Autónoma da Madeira, Funchal"}
+   page: Portal BASE contrato 11847078: AQUISIÇÃO DE DRONE MATRICE 4T E RESPETIVOS ACESSÓRIOS / ATUALIZAÇÃO E MELHORIA DE EQUIPAMENTO EXISTENTE (MATRICE 300 RTK) · secura://pasted_text/e6abc1b7a3fef89400d1a0ad554cbef07ea98e273e630378ed6c9217ffa420cf · published ? · [897abd4e-978c-4a93-9d2a-85eb53cff669]
+   - model = "MATRICE 4T" · words: "Objeto do contrato: AQUISIÇÃO DE DRONE MATRICE 4T E RESPETIVOS ACESSÓRIOS / ATUALIZAÇÃO E MELHORIA DE EQUIPAMENTO EXISTENTE (MATRICE 300 RTK)"
+     second reader: Found by the second reader.
+   - model = "MATRICE 300 RTK" · words: "Objeto do contrato: AQUISIÇÃO DE DRONE MATRICE 4T E RESPETIVOS ACESSÓRIOS / ATUALIZAÇÃO E MELHORIA DE EQUIPAMENTO EXISTENTE (MATRICE 300 RTK)"
+     second reader: Found by the second reader.
+   - site = "Portugal, Região Autónoma da Madeira, Funchal" · words: "Local de execução: Portugal, Região Autónoma da Madeira, Funchal"
+     second reader: Found by the second reader.
+   ids: de107c2f-e371-4412-a212-09161e8e292c,e2b6d47e-83b9-4c97-9899-2ad5308414a0,6c7f383d-8577-4968-b17a-f957158b9900
+
+#2 money/tender · second reader: wrong · {"tender.estimatedValue":"15.515,18 €"}
+   page: Portal BASE contrato 11847078: AQUISIÇÃO DE DRONE MATRICE 4T E RESPETIVOS ACESSÓRIOS / ATUALIZAÇÃO E MELHORIA DE EQUIPAMENTO EXISTENTE (MATRICE 300 RTK) · secura://pasted_text/e6abc1b7a3fef89400d1a0ad554cbef07ea98e273e630378ed6c9217ffa420cf · published ? · [897abd4e-978c-4a93-9d2a-85eb53cff669]
+   - tender.estimatedValue = "15.515,18 €" · words: "Preço contratual: 15.515,18 €"
+     EN: "Contract price: 15.515,18 €"
+     second reader: The words give the contractual price, not an estimated tender value.
+   ids: e049a546-f3ed-4c11-a5d3-ed15d910fae4

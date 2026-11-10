@@ -1,0 +1,119 @@
+
+========== ACCOUNT 2bdd9d7f-b94e-49ee-8983-317b161b00e7 · Kladno City Police | Městská policie Kladno · 1 new facts (1 waiting)
+
+#1 people · second reader: ok · {"role":"ředitel Městské policie Kladno","proofType":"quoted"}
+   page: Drony pomáhají policii i strážníkům. Odhalují dopravní přestupky i černé skládky · https://ct24.ceskatelevize.cz/clanek/regiony/drony-pomahaji-policii-i-straznikum-odhaluji-dopravni-prestupky-i-cerne-skladky-373446 · published ? · [15a2133c-af4e-4060-9b19-3894db5ac053]
+   - role = "ředitel Městské policie Kladno" · words: "ředitel Městské policie Kladno Michal Strieborný"
+     EN: "director of Kladno Municipal Police Michal Strieborný"
+     second reader: The passage identifies Michal Strieborný as director of Kladno Municipal Police.
+   - proofType = "quoted" · words: "„V novém operačním středisku, které právě budujeme, počítáme také se stanovištěm pro operátora dronů, odkud budou stroje ovládány. Nyní drony využívají strážníci přímo při hlídkové činnosti v terénu,“ nechal se slyšet ředitel Městské policie Kladno Michal Strieborný."
+     EN: "“In the new operations centre that we are currently building, we are also planning a station for the drone operator, from which the aircraft will be controlled. Now the municipal police use drones directly while patrolling in the field,” said Michal Strieborný, director of Kladno Municipal Police."
+     second reader: The passage contains a direct quotation attributed to Michal Strieborný.
+   - role = "manažer kybernetické bezpečnosti Kladna" · words: "manažer kybernetické bezpečnosti Kladna Petr Jorg"
+     EN: "Kladno cyber security manager Petr Jorg"
+     second reader: The passage gives Petr Jorg this role.
+   - role = "policejní instruktor" · words: "vysvětlil policejní instruktor Tomáš Peleška"
+     EN: "police instructor Tomáš Peleška"
+     second reader: The passage identifies Tomáš Peleška as a police instructor.
+   - role = "mluvčí kladenských strážníků" · words: "nastínila budoucí plány mluvčí kladenských strážníků Zuzana Hokrová"
+     EN: "outlined future plans spokesperson for Kladno municipal police Zuzana Hokrová"
+     second reader: The passage identifies Zuzana Hokrová as the spokesperson for Kladno's municipal police officers.
+   ids: 005cb9be-9c70-4698-ab65-3febf9d616a6,ad3f5114-9836-4a23-8487-e8292244dfe5,41311681-88e9-47dd-8edb-fde29d53aec0,b632d8d7-e2a8-430f-a4c0-06a3c16eca4a,f9092593-b901-4dde-9848-372160276adf
+
+========== ACCOUNT ddf1603d-d4e4-42e1-9bc0-16986b3e2545 · Ústí nad Labem | Statutární město Ústí nad Labem · 4 new facts (4 waiting)
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drony pomáhají policii i strážníkům. Odhalují dopravní přestupky i černé skládky · https://ct24.ceskatelevize.cz/clanek/regiony/drony-pomahaji-policii-i-straznikum-odhaluji-dopravni-prestupky-i-cerne-skladky-373446 · published ? · [15a2133c-af4e-4060-9b19-3894db5ac053]
+   - stage = "deployed" · words: "Drony už si vyzkoušeli i městští policisté v Ústí nad Labem."
+     EN: "Municipal police officers in Ústí nad Labem have already tried using drones."
+     second reader: The passage says the Ústí officers tried the drones; a trial supports pilot, not deployed.
+   ids: d34675c3-e2c1-4530-8434-806592bdf2d7
+
+#2 money/grant · second reader: wrong · {"grant.programme":"5G pro 5 měst","grant.amount":"dotace"}
+   page: Drony pomáhají policii i strážníkům. Odhalují dopravní přestupky i černé skládky · https://ct24.ceskatelevize.cz/clanek/regiony/drony-pomahaji-policii-i-straznikum-odhaluji-dopravni-prestupky-i-cerne-skladky-373446 · published ? · [15a2133c-af4e-4060-9b19-3894db5ac053]
+   - grant.programme = "5G pro 5 měst" · words: "Náklady pokryla dotace, kterou město získalo díky vítězství v soutěži 5G pro 5 měst."
+     EN: "The costs were covered by a grant that the city received after winning the 5G for 5 Cities competition."
+     second reader: The passage names the competition as 5G pro 5 měst.
+   - grant.amount = "dotace" · words: "Náklady pokryla dotace, kterou město získalo díky vítězství v soutěži 5G pro 5 měst."
+     EN: "The costs were covered by a grant that the city received after winning the 5G for 5 Cities competition."
+     second reader: The passage says costs were covered by a grant, but gives no grant amount.
+   ids: 7afd4a8e-549d-4cbb-9f30-39a2794ea05e,9f4a5891-e852-49fe-8c86-d8c1bd2d3ac4
+
+#3 money/grant · second reader: wrong · {"grant.amount":"dvanáct milionů"}
+   page: Drony pomáhají policii i strážníkům. Odhalují dopravní přestupky i černé skládky · https://ct24.ceskatelevize.cz/clanek/regiony/drony-pomahaji-policii-i-straznikum-odhaluji-dopravni-prestupky-i-cerne-skladky-373446 · published ? · [15a2133c-af4e-4060-9b19-3894db5ac053]
+   - grant.amount = "dvanáct milionů" · words: "Ústí koupilo za dvanáct milionů čtyři různě velké bezpilotní stroje s odlišným vybavením."
+     EN: "Ústí bought four unmanned aircraft of different sizes and with different equipment for twelve million."
+     second reader: Twelve million is stated as the purchase cost, not as a grant amount.
+   ids: 43fc5304-943d-4d68-9d7d-11405611db86
+
+#4 people · second reader: ok · {"role":"zástupce ředitele městské policie","proofType":"quoted"}
+   page: Drony pomáhají policii i strážníkům. Odhalují dopravní přestupky i černé skládky · https://ct24.ceskatelevize.cz/clanek/regiony/drony-pomahaji-policii-i-straznikum-odhaluji-dopravni-prestupky-i-cerne-skladky-373446 · published ? · [15a2133c-af4e-4060-9b19-3894db5ac053]
+   - role = "zástupce ředitele městské policie" · words: "uvedl zástupce ředitele městské policie Jan Novotný"
+     EN: "said Jan Novotný, deputy director of the municipal police"
+     second reader: The passage gives Jan Novotný this role.
+   - proofType = "quoted" · words: "„Takových míst v Ústí není mnoho, minimálně ne v takovém rozsahu,“ uvedl zástupce ředitele městské policie Jan Novotný"
+     EN: "“There are not many such places in Ústí, at least not on this scale,” said Jan Novotný, deputy director of the municipal police"
+     second reader: The passage contains a direct quotation attributed to Jan Novotný.
+   - role = "operátor a příslušník ústeckých strážníků" · words: "operátor a příslušník ústeckých strážníků Alexandr Syroťuk"
+     EN: "operator and member of the Ústí municipal police Alexandr Syroťuk"
+     second reader: The passage gives Alexandr Syroťuk this role.
+   ids: dba88cc2-07fc-41e4-b2ab-65b1ad0a78ac,7d22f0f8-301e-40d3-9190-3c0b7b640dc6,2b832ffc-16b2-4bf5-b532-8ed9d3a2bd33
+
+========== ACCOUNT 84a472e0-6409-4fae-b296-9ba76e8e80c7 · Prison Service of the Czech Republic | Vězeňská služba České republiky · 2 new facts (2 waiting)
+
+#1 stage · second reader: wrong · {"stage":"pilot"}
+   page: Drony nacházejí uplatnění při ostraze věznic | Vězeňská služba České republiky | Vězeňská služba České republiky · https://www.vs.gov.cz/clanky/detail/drony-nachazeji-uplatneni-pri-ostraze-veznic · published ? · [7b335085-ea09-4f5b-8381-4056bd2c3adf]
+   - stage = "pilot" · words: "Praktická ukázka zahrnovala scénář ochrany perimetru, při kterém dron Matrice 4TD monitoroval pohyb osob a vozidel na vymezené trase a přenášel obraz v reálném čase."
+     EN: "The practical demonstration included a perimeter protection scenario in which the Matrice 4TD drone monitored the movement of people and vehicles along a designated route and transmitted images in real time."
+     second reader: The passage describes a practical demonstration; a demonstration alone does not establish a pilot stage.
+   ids: 307eec23-c072-4bbb-a10b-a65514588c31
+
+#2 stage · second reader: wrong · {"stage":"pilot"}
+   page: Vězeňská služba testuje autonomní systém pro zneškodnění nežádoucích dronů v okolí věznic · https://intranet.fel.cvut.cz/cz/aktuality/2022/mrs-antidron · published ? · [93e0813d-41a4-451e-872c-dc95c388f450]
+   - stage = "pilot" · words: "Vězeňská služba České republiky poskytuje testovací prostor pro systém"
+     EN: "The Prison Service of the Czech Republic provides a testing space for the system"
+     second reader: Poskytování testovacího prostoru neznamená, že probíhá pilot; text říká jen, že služba prostor poskytuje.
+   ids: e239b09d-8f6f-428d-8055-52872dd042ed
+
+========== ACCOUNT 27a5081b-f16e-41bf-a8f4-f9a172e2f824 · Bohemian Switzerland National Park Administration | Správa Národního parku České Švýcarsko · 5 new facts (5 waiting)
+
+#1 dock · second reader: wrong · {"vendor":"Nadace ORLEN Unipetrol a Veolia Energie ČR, a. s."}
+   page: Nová technika za více než tři miliony posílí požární ochranu Českého Švýcarska. Ministerstvo chce rozšířit spolupráci s firmami | Ministerstvo životního prostředí · https://mzp.gov.cz/cz/pro-media-a-verejnost/aktuality/archiv-tiskovych-zprav/nova-technika-za-vice-nez-tri-miliony-posili-pozarni-ochranu-ceskeho-svycarska-ministerstvo-chce · published ? · [af2c9e44-7f73-497f-a9ce-4bfd287cbeaf]
+   - vendor = "Nadace ORLEN Unipetrol a Veolia Energie ČR, a. s." · words: "Nadace ORLEN Unipetrol a Veolia Energie ČR, a. s., pak parku poskytují finanční prostředky na pořízení nových dokovacích stanic pro drony."
+     EN: "The ORLEN Unipetrol Foundation and Veolia Energie ČR, a. s., are providing the park with funds to acquire new docking stations for drones."
+     second reader: The passage identifies these organisations as funders, not as the dock vendor.
+   ids: 80373bde-b1c8-4480-bec3-96a4fc24c910
+
+#2 dock · second reader: missed · {"vendor":"ZHT Group","model":"UTV CFMOTO U10 PRO"}
+   page: Nová technika za více než tři miliony posílí požární ochranu Českého Švýcarska. Ministerstvo chce rozšířit spolupráci s firmami | Ministerstvo životního prostředí · https://mzp.gov.cz/cz/pro-media-a-verejnost/aktuality/archiv-tiskovych-zprav/nova-technika-za-vice-nez-tri-miliony-posili-pozarni-ochranu-ceskeho-svycarska-ministerstvo-chce · published ? · [af2c9e44-7f73-497f-a9ce-4bfd287cbeaf]
+   - vendor = "ZHT Group" · words: "Do vybavení parku nově přibylo speciálně upravené vozidlo UTV CFMOTO U10 PRO od společnosti ZHT Group včetně účelové vestavby a přívěsu."
+     second reader: Found by the second reader.
+   - model = "UTV CFMOTO U10 PRO" · words: "Do vybavení parku nově přibylo speciálně upravené vozidlo UTV CFMOTO U10 PRO od společnosti ZHT Group včetně účelové vestavby a přívěsu."
+     second reader: Found by the second reader.
+   - vendor = "THT Polička" · words: "Společnost THT Polička věnuje parku modulární pásový podvozek UGV Hector v hodnotě 1,6 milionu korun."
+     second reader: Found by the second reader.
+   - model = "UGV Hector" · words: "Společnost THT Polička věnuje parku modulární pásový podvozek UGV Hector v hodnotě 1,6 milionu korun."
+     second reader: Found by the second reader.
+   ids: 31da8967-ac7f-49c9-9045-d34bf6bfd170,045ca328-998f-4c54-97a1-e18912c889e9,bfa2412c-d055-4907-9ead-7b50ef0c83ce,20b9fbae-9c3d-412d-9554-e632a4601fd6
+
+#3 stage · second reader: not_supported · {"stage":"intent"}
+   page: Nová technika za více než tři miliony posílí požární ochranu Českého Švýcarska. Ministerstvo chce rozšířit spolupráci s firmami | Ministerstvo životního prostředí · https://mzp.gov.cz/cz/pro-media-a-verejnost/aktuality/archiv-tiskovych-zprav/nova-technika-za-vice-nez-tri-miliony-posili-pozarni-ochranu-ceskeho-svycarska-ministerstvo-chce · published ? · [af2c9e44-7f73-497f-a9ce-4bfd287cbeaf]
+   - stage = "intent" · words: "Ty umožní rychlejší nasazení dronů s termovizí při monitoringu území a především při včasné detekci případného požáru."
+     EN: "They will enable faster deployment of drones with thermal imaging for monitoring the area and, above all, for early detection of a possible fire."
+     second reader: The words describe what the stations will enable, not the programme's stage.
+   ids: 0e603c94-0d2c-4f5a-a0e9-38bb81832016
+
+#4 money/grant · second reader: missed · {"grant.amount":"1,6 milionu korun"}
+   page: Nová technika za více než tři miliony posílí požární ochranu Českého Švýcarska. Ministerstvo chce rozšířit spolupráci s firmami | Ministerstvo životního prostředí · https://mzp.gov.cz/cz/pro-media-a-verejnost/aktuality/archiv-tiskovych-zprav/nova-technika-za-vice-nez-tri-miliony-posili-pozarni-ochranu-ceskeho-svycarska-ministerstvo-chce · published ? · [af2c9e44-7f73-497f-a9ce-4bfd287cbeaf]
+   - grant.amount = "1,6 milionu korun" · words: "Společnost THT Polička věnuje parku modulární pásový podvozek UGV Hector v hodnotě 1,6 milionu korun."
+     second reader: Found by the second reader.
+   - grant.amount = "1,13 milionu korun" · words: "Celková hodnota techniky činí 1,13 milionu korun."
+     second reader: Found by the second reader.
+   ids: c38f6272-52b3-40cc-9232-ce215249f4bc,c07427b7-9315-4b43-819e-ce41c1055498
+
+#5 date · second reader: ok · {}
+   page: Drony DJI pomáhají chránit přírodu. Hlídkují nad Českým Švýcarskem – PR Deník · https://pr.denik.cz/doporucujeme/drony-dji-pomahaji-chranit-prirodu-hlidkuji-nad-ceskym-svycarskem/ · published ? · [3011a65d-3c13-4e8c-bdd2-c31f91ace055]
+   - date = "2022" · words: "Po rozsáhlém požáru v roce 2022 začala správa parku využívat drony k monitoringu lesa, detekci ohnisek požárů a sledování obnovy krajiny."
+     EN: "After the extensive fire in 2022, the park administration began using drones to monitor the forest, detect fire hotspots and track landscape recovery."
+     second reader: The passage explicitly gives the year 2022.
+   ids: 27b270ab-1ac0-4c73-9d92-93c5257858d1  (date row: 27b270ab-1ac0-4c73-9d92-93c5257858d1)

@@ -1,0 +1,53 @@
+{
+  "country": "DK",
+  "source_list": "JRCC SAR cooperation plan 2026; brs.dk Kystredningstjenesten; hjemmevaernet.dk; dsrs.dk; CVR register — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Danish Coastal Rescue Service",
+      "native_name": "Kystredningstjenesten",
+      "country": "DK",
+      "agency_type": "search_and_rescue",
+      "region": "Region Nordjylland",
+      "domain": null,
+      "proof_url": "https://datacvr.virk.dk/enhed/produktionsenhed/1031298985",
+      "checked_on": "2026-11-06",
+      "notes": "'21 redningsstationer', 'omkring 250 redningsmænd og kvinder', part of Beredskabsstyrelsen (saved 8864982c, 85e9c6bf). The stations (e.g. 'Kystredningstjenesten Redningsstation Thyborøn', P 1003396621) are not added as accounts. Register: P-nummer 1031298985 (Skovhusvej 6, 9900 Frederikshavn), a production unit under CVR 52990319 Beredskabsstyrelsen. Region: the register address's town Frederikshavn is also the municipality name, so the region of Frederikshavn Municipality (Danmarks Statistik area list).",
+      "parent": "Beredskabsstyrelsen"
+    },
+    {
+      "name": "Joint Rescue Coordination Centre Denmark (JRCC)",
+      "native_name": "JRCC Danmark",
+      "country": "DK",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.forsvaret.dk/globalassets/fko---sovarnet/svk/dokumenter/jrcc/-sar-cooperation-plan-2026-final-.pdf",
+      "checked_on": "2026-11-06",
+      "notes": "Coordinates sea and air SAR at Airbase Karup; SAR 'is coordinated by the Royal Danish Navy and the Royal Danish Air Force' (JRCC SAR cooperation plan 2026, saved 55ac7d8b). Unit of Forsvaret. ⚠ Native name: the plan is in English ('Joint Rescue Coordination Centre'); 'JRCC Danmark' follows the Phase 0 map. Register: no own entry found (search 'Joint Rescue Coordination Centre', 0 results). Region left blank.",
+      "parent": "Forsvaret"
+    },
+    {
+      "name": "Naval Home Guard",
+      "native_name": "Marinehjemmeværnet",
+      "country": "DK",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.hjemmevaernet.dk/da/organisation/marinehjemmevarnet/",
+      "checked_on": "2026-11-06",
+      "notes": "Branch of Hjemmeværnet; 'Naval Home guard' is a declared SAR unit in the JRCC SAR cooperation plan 2026 (saved 55ac7d8b). Register: no own entry (only a support association, CVR 42123641). Region left blank.",
+      "parent": "Hjemmeværnet"
+    },
+    {
+      "name": "Danish Sea Rescue Society (DSRS)",
+      "native_name": "Dansk Søredningsselskab",
+      "country": "DK",
+      "agency_type": "search_and_rescue",
+      "region": "Region Hovedstaden",
+      "domain": "dsrs.dk",
+      "proof_url": "https://datacvr.virk.dk/enhed/virksomhed/28997507",
+      "checked_on": "2026-11-06",
+      "notes": "Volunteer sea rescue: 'en almen nyttig forening med en bestyrelse og en række lokalafdelinger', aims 'At stille frivillige og materielle ressourcer til rådighed for det offentlige beredskab i nødsituationer til søs' (dsrs.dk, saved 76d7560d). Not a confirmed public buyer (buying-process.md). Register: CVR 28997507 (c/o Dansk Søredningsselskab, 3000 Helsingør; register municipality Helsingør). Region: the region of the register municipality Helsingør (Danmarks Statistik area list)."
+    }
+  ]
+}

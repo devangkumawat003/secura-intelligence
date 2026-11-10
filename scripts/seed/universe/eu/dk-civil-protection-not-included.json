@@ -1,0 +1,15 @@
+{
+  "country": "DK",
+  "not_included": [
+    {
+      "native_name": "Beredskabsstyrelsen FSV units (e.g. 'Beredskabsstyrelsen Nordjylland FSV')",
+      "proof_url": "https://datacvr.virk.dk/soegeresultater?fritekst=Beredskabsstyrelsen",
+      "reason": "Second register production units at the same six centre addresses; not separate organisations."
+    },
+    {
+      "native_name": "Alarmcentraler / 1-1-2",
+      "proof_url": "https://www.brs.dk/globalassets/brs---beredskabsstyrelsen/dokumenter/ovrige-emner/2026/-brs-arsrapport-2025-.pdf",
+      "reason": "Run by Rigspolitiet today; transfer to BRS only being prepared (country map A3). Covered by Rigspolitiet."
+    }
+  ]
+}

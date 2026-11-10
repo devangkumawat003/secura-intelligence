@@ -1,0 +1,53 @@
+{
+  "country": "LU",
+  "source_list": "ap.public.lu Contact and Centres pénitentiaires pages — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Prison Administration",
+      "native_name": "Administration pénitentiaire",
+      "country": "LU",
+      "agency_type": "corrections",
+      "region": "Luxembourg",
+      "domain": "ap.public.lu",
+      "proof_url": "https://ap.public.lu/contact/",
+      "checked_on": "2026-11-06",
+      "notes": "Contact page: 'Direction générale de l'Administration pénitentiaire 7A, rue Thomas Edison L-1445 Strassen'. Runs the three prisons below. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Strassen → commune Strassen, canton 04)."
+    },
+    {
+      "name": "Luxembourg Prison (Schrassig)",
+      "native_name": "Centre pénitentiaire de Luxembourg",
+      "country": "LU",
+      "agency_type": "corrections",
+      "region": "Luxembourg",
+      "domain": null,
+      "proof_url": "https://ap.public.lu/centre/luxembourg/",
+      "checked_on": "2026-11-06",
+      "notes": "Address 'Um Kuelebierg L-5299 Schrassig'. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Schrassig → commune Schuttrange, canton 04).",
+      "parent": "Administration pénitentiaire"
+    },
+    {
+      "name": "Givenich Prison",
+      "native_name": "Centre pénitentiaire de Givenich",
+      "country": "LU",
+      "agency_type": "corrections",
+      "region": "Echternach",
+      "domain": null,
+      "proof_url": "https://ap.public.lu/centre/givenich/",
+      "checked_on": "2026-11-06",
+      "notes": "Address 'Maison 9 L-6666 Givenich'. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Givenich → commune Rosport-Mompach, canton 11).",
+      "parent": "Administration pénitentiaire"
+    },
+    {
+      "name": "Uerschterhaff Prison",
+      "native_name": "Centre pénitentiaire d'Uerschterhaff",
+      "country": "LU",
+      "agency_type": "corrections",
+      "region": "Esch-sur-Alzette",
+      "domain": null,
+      "proof_url": "https://ap.public.lu/centre/uerschterhaff/",
+      "checked_on": "2026-11-06",
+      "notes": "Address '9, rue Uerschterhaff L-4498 Sanem'; the page writes 'Centre pénitentiaire d‘Uerschterhaff' (contact page: 'Centre pénitentiaire d'Uerschterhaff'). Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Sanem → commune Sanem, canton 03).",
+      "parent": "Administration pénitentiaire"
+    }
+  ]
+}

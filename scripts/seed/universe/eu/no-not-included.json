@@ -1,0 +1,56 @@
+{
+  "country": "NO",
+  "not_included": [
+    {
+      "native_name": "Politihøgskolen",
+      "proof_url": "https://www.politiet.no/om-politiet/organisasjonen/",
+      "reason": "Police University College (brreg 974761017). Training/education, not an operational police body."
+    },
+    {
+      "native_name": "Politiets IT-enhet",
+      "proof_url": "https://www.politiet.no/om-politiet/organisasjonen/",
+      "reason": "Police IT unit (brreg 912814076). Internal IT services, not operational."
+    },
+    {
+      "native_name": "Nasjonalt ID-senter",
+      "proof_url": "https://www.politiet.no/om-politiet/organisasjonen/",
+      "reason": "National ID centre (brreg 996879828). Document/identity expertise, not operational policing."
+    },
+    {
+      "native_name": "Sysselmesteren på Svalbard",
+      "proof_url": "https://www.politiet.no/om-politiet/organisasjonen/",
+      "reason": "Governor of Svalbard; listed among særorganer but is a governor (police authority is one of many roles), not a police agency."
+    },
+    {
+      "native_name": "Namsfogden i Oslo, Asker og Bærum",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter?overordnetEnhet=915429785",
+      "reason": "Registered in brreg as ORGL under POLITIET (988894907) but is the civil enforcement officer (debt enforcement), not on the politiet.no organisation list and not operational policing."
+    },
+    {
+      "native_name": "Vestfold brann og redning IKS",
+      "proof_url": "https://www.vibr.no/index.php?action=news&item=fLnXVChP",
+      "reason": "Planned county-wide Vestfold fire service, starts 1 Jan 2027 (merging Vestfold Interkommunale Brannvesen IKS, Larvik brannvesen, Sandefjord brann og redning). Does not operate yet."
+    },
+    {
+      "native_name": "Vefsn brann og redning / Grane brann og redning / Herøy brannvern (Nordland)",
+      "proof_url": "https://brannstatistikk.no/api/v1/firedepartment/list",
+      "reason": "Listed separately in SSB brannvesendistrikt 2024; DSB BRIS now lists one service 'Brann- og redningstjenesten i Vefsn, Grane og Herøy' covering 1818, 1824, 1825. Old names not used."
+    },
+    {
+      "native_name": "Holtålen brannvesen",
+      "proof_url": "https://brannstatistikk.no/api/v1/firedepartment/list",
+      "reason": "Listed in DSB BRIS (brannstatistikk.no) with no municipalities; Holtålen municipality (5026) is now covered by Rørosregionen brann og redning. Former department, not a separate service today."
+    },
+    {
+      "native_name": "Lødingen brann- & redningsvesen",
+      "proof_url": "https://brannstatistikk.no/api/v1/firedepartment/list",
+      "reason": "Listed in DSB BRIS (brannstatistikk.no) with no municipalities and no stations; Lødingen municipality (1851) is now covered by Ofoten brann og redning IKS. Former department, not a separate service today."
+    },
+    {
+      "native_name": "110-sentralene (12 nødmeldesentraler for brann)",
+      "proof_url": "https://www.dsb.no/brannsikkerhet/nodmelding/110-sentralene/",
+      "reason": "Scope: the twelve 110 emergency call centres are dispatch centres run by municipalities/fire services, not separate fire and rescue services. Not listed as rows."
+    }
+  ],
+  "scope_note": "Police: Politiet + 12 districts + 7 operational særorganer/directorate from politiet.no organisation page (checked 1 Nov 2026). Fire: every department in DSB's live BRIS fire-department register (brannstatistikk.no/api/v1/firedepartment/list, 195 entries on 1 Nov 2026) except two legacy entries with no municipalities; the 193 kept cover all 357 municipalities plus Svalbard exactly once (checked against SSB municipality codes valid 1 Nov 2026). Cross-checked against SSB KLASS 430 brannvesendistrikt 2024 (194 entries) and brreg. Fire rows proved by the DSB register; domain only where brreg lists the service's own website and it loaded. Other: Hovedredningssentralen and DSB. Not covered: Sivilforsvaret districts (part of DSB), Kystverket, Redningsselskapet (NGO), Forsvaret, Statsforvalteren, kriminalomsorgen."
+}

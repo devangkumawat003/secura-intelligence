@@ -1,0 +1,338 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 266d73ed-df4b-44c9-a805-486831b41644 · Calabria Region | Regione Calabria · 25 facts waiting
+
+#1 dock · second reader: missed · {"model":"DJI Matrice 3DT","site":"sull'intera regione"} · (seen)
+   page: Incendi boschivi, in Calabria il Drone-in-a-Box autorizzato dall'ENAC (text of the organiser's page) · secura://pasted_text/ca552726bc3a348659b54def684167d54a997325ce3f4acb4b0681052bc90e77 · published ? · [f2d3eb1c-8313-4e40-8d86-2108a0c42493]
+   - model = "DJI Matrice 3DT" · words: "un sistema DIaB basato sul drone DJI Matrice 3DT al monitoraggio e risposta alle emergenze sull'intera regione"
+     second reader: Found by the second reader.
+   - site = "sull'intera regione" · words: "un sistema DIaB basato sul drone DJI Matrice 3DT al monitoraggio e risposta alle emergenze sull'intera regione"
+     second reader: Found by the second reader.
+   ids: 0b8908fa-43f3-4f50-8b05-febea5b06d60,a2bf951f-a633-431f-baf4-da152183cb9c
+
+#2 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Incendi boschivi, la Calabria alza il livello: il nuovo piano con 40 droni h24 sul territorio · https://quicosenza.it/news/incendi-boschivi-calabria-droni/ · published ? · [0ff64bde-1645-40d8-8805-0ea7e33a4c90]
+   - stage = "pilot" · words: "stiamo già effettuando test per il prossimo futuro"
+     EN: "we are already conducting tests for the near future"
+     second reader: La frase dice che si stanno svolgendo test per il futuro; non descrive un pilot in corso.
+   ids: 01f44797-ce7c-41ad-89bd-9dee3354a69d
+
+#3 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Incendi boschivi, la Calabria alza il livello: il nuovo piano con 40 droni h24 sul territorio · https://quicosenza.it/news/incendi-boschivi-calabria-droni/ · published ? · [0ff64bde-1645-40d8-8805-0ea7e33a4c90]
+   - stage = "intent" · words: "stazioni di decollo, atterraggio e ricarica per droni che voleranno in modo automatico e autonomo"
+     EN: "takeoff, landing and charging stations for drones that will fly automatically and autonomously"
+     second reader: Le stazioni sono previste da un’operazione strategica futura; la frase giustifica solo intent.
+   - date = "2026" · words: "Piano Aib 2026"
+     EN: "AIB Plan 2026"
+     second reader: Il testo riporta esplicitamente «Piano Aib 2026».
+   ids: 16a807cf-62d3-4814-8c1d-6f6660a237c3,b63e7e70-8e84-41be-a2ec-b58507781c37  (date row: b63e7e70-8e84-41be-a2ec-b58507781c37)
+
+#4 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: Incendi boschivi, in Calabria il Drone-in-a-Box autorizzato dall'ENAC (text of the organiser's page) · secura://pasted_text/c26d761e4ad2055b9f5292b112b7bcc97ce1a33ec219d30fddca0d55f4d20465 · published ? · [6e58f204-62ec-46d9-ac82-35a7eaf4a8c2]
+   - stage = "procurement" · words: "ottenendo l'Autorizzazione Generica ENAC N. ITA-OAT-00174/000"
+     EN: "obtaining the ENAC Generic Authorization No. ITA-OAT-00174/000"
+     second reader: The passage says ENAC authorization was obtained; that is an authorization, not a purchase, tender, or approved contract.
+   ids: 09277aec-fb08-4965-8115-83003ed2059f
+
+#5 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Droni e sensori nell'emergenza incendi · https://dron-e.it/it/2026/10/19/tolleranza-zero-droni-incendi-calabria/ · published ? · [26710186-c586-46cd-8f77-adfeb0f52101]
+   - stage = "intent" · words: "La Regione Calabria sta portando avanti proprio questa evoluzione. Il programma regionale prevede la realizzazione di hub territoriali per droni capaci di operare in modo automatico e autonomo"
+     second reader: The regional programme provides for building future drone hubs, supporting intent.
+   ids: 8abe3f08-85d3-450e-b6dd-4a861bc93c6d
+
+#6 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: Droni e sensori nell'emergenza incendi · https://dron-e.it/it/2026/10/19/tolleranza-zero-droni-incendi-calabria/ · published ? · [26710186-c586-46cd-8f77-adfeb0f52101]
+   - stage = "procurement" · words: "ENAC ha rilasciato alla Regione Calabria – Dipartimento Politiche della Montagna, Foreste, Forestazione e Difesa del Suolo l’Autorizzazione Operativa ITA-OAT-00174/000, relativa a sistemi DJI Matrice 3DT e abilitata alle operazioni BVLOS."
+     second reader: The passage describes an operational authorization, not a contract, purchase, or tender.
+   - date = "2025-07" · words: "Nel luglio 2025 questo percorso ha raggiunto un risultato particolarmente significativo."
+     second reader: The passage explicitly dates the result to July 2025.
+   ids: 0b2c8bf8-9f17-44b3-93fa-b92bb0c80fc6,c0940c89-2829-42dc-a51e-cbbbaddc835a  (date row: c0940c89-2829-42dc-a51e-cbbbaddc835a)
+
+#7 stage · second reader: missed · {"stage":"expanded"} · (seen)
+   page: Droni e sensori nell'emergenza incendi · https://dron-e.it/it/2026/10/19/tolleranza-zero-droni-incendi-calabria/ · published ? · [26710186-c586-46cd-8f77-adfeb0f52101]
+   - stage = "expanded" · words: "Negli anni il progetto si è progressivamente ampliato."
+     second reader: Found by the second reader.
+   ids: bc4b02fc-e6a4-439d-b266-beddfbe5a7ca
+
+#8 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Incendi boschivi, in Calabria il Drone-in-a-Box autorizzato dall'ENAC (text of the organiser's page) · secura://pasted_text/ca552726bc3a348659b54def684167d54a997325ce3f4acb4b0681052bc90e77 · published ? · [f2d3eb1c-8313-4e40-8d86-2108a0c42493]
+   - stage = "deployed" · words: "ha abilitato ai voli BVLOS un sistema DIaB basato sul drone DJI Matrice 3DT al monitoraggio e risposta alle emergenze sull'intera regione"
+     EN: "enabled a DIaB system based on the DJI Matrice 3DT drone for BVLOS flights for monitoring and emergency response across the entire region"
+     second reader: The sentence says the authorized system is enabled for BVLOS flights and monitoring/emergency response across the region, supporting deployed.
+   - date = "2025-07-18" · words: "che, dal 18 luglio 2025 fino al 31 luglio 2026, ha abilitato ai voli BVLOS un sistema DIaB"
+     EN: "which, from 18 July 2025 until 31 July 2026, enabled a DIaB system for BVLOS flights"
+     second reader: The cited words give the start date as 18 July 2025.
+   ids: c7c537d1-7d39-497d-8f2d-56691c6a6e11,aa32a340-2ac7-4bc0-a49a-c8529042025d  (date row: aa32a340-2ac7-4bc0-a49a-c8529042025d)
+
+#9 stage · second reader: missed · {"stage":"procurement"} · (seen)
+   page: Incendi boschivi, in Calabria il Drone-in-a-Box autorizzato dall'ENAC (text of the organiser's page) · secura://pasted_text/ca552726bc3a348659b54def684167d54a997325ce3f4acb4b0681052bc90e77 · published ? · [f2d3eb1c-8313-4e40-8d86-2108a0c42493]
+   - stage = "procurement" · words: "ha abilitato ai voli BVLOS un sistema DIaB basato sul drone DJI Matrice 3DT"
+     second reader: Found by the second reader.
+   ids: e57baacc-e34e-4fef-8d9f-1d7d4b898c82
+
+#10 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Uso sempre più massiccio dei droni e sinergie istituzionali. La Regione apre la campagna antincendi 2026 · https://www.corrieredellacalabria.it/2026/06/15/uso-sempre-piu-massiccio-dei-droni-e-sinergie-istituzionali-la-regione-apre-la-campagna-antincendi-2026/ · published ? · [3e3c91e6-55da-410e-ae5e-9f20a73f68e9]
+   - stage = "deployed" · words: "Sono già operativi 10 droni durante tutto l’anno per il monitoraggio del territorio."
+     EN: "10 drones are already operational throughout the year for monitoring the area."
+     second reader: Il testo afferma che 10 droni sono già operativi durante tutto l’anno.
+   ids: 09556577-70a0-424e-821f-3f8c228e861b
+
+#11 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Uso sempre più massiccio dei droni e sinergie istituzionali. La Regione apre la campagna antincendi 2026 · https://www.corrieredellacalabria.it/2026/06/15/uso-sempre-piu-massiccio-dei-droni-e-sinergie-istituzionali-la-regione-apre-la-campagna-antincendi-2026/ · published ? · [3e3c91e6-55da-410e-ae5e-9f20a73f68e9]
+   - stage = "intent" · words: "È inoltre in corso un progetto finanziato con i fondi Pr2021-2027 che prevede la realizzazione di circa 50 hub per piccoli aeroporti distribuiti sul territorio regionale."
+     EN: "A project funded with PR 2021–2027 funds is also underway, providing for the construction of about 50 hubs for small airports distributed across the regional territory."
+     second reader: “È in corso” un progetto che prevede la realizzazione futura degli hub, quindi giustifica intent.
+   ids: edbbad97-1995-4413-b8ab-ee2e6c28ea06
+
+#12 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: OIS incendi, su Spotify il podcast sui droni del futuro - Calabria Europa · https://calabriaeuropa.regione.calabria.it/ois-incendi-su-spotify-il-podcast-sui-droni-del-futuro/ · published ? · [56e3c012-474a-4dea-b110-b3f0300ef823]
+   - stage = "intent" · words: "l’OIS che prevede l’installazione di stazioni con droni antincendio tecnologicamente avanzati, che voleranno in modo automatico e autonomo"
+     EN: "the strategic operation that provides for the installation of stations with technologically advanced firefighting drones, which will fly automatically and autonomously"
+     second reader: “Prevede l’installazione” describes planned installation, supporting intent.
+   ids: 07491a12-80a8-4e0c-817e-1e24a27b185e
+
+#13 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Droni antincendio italiani: la Calabria guida la rivoluzione tecnologica in Europa · https://tech.everyeye.it/notizie/droni-antincendio-italiani-calabria-guida-rivoluzione-tecnologica-europa-880373.html · published ? · [b0796986-ced8-4fbf-9213-d31500b2e646]
+   - stage = "pilot" · words: "Francesco Ciacco, coordinatore dei piloti, ha guidato una simulazione d'incendio direttamente dalla spiaggia, in dialogo costante con la sala di controllo."
+     EN: "Francesco Ciacco, coordinator of the pilots, led a fire simulation directly from the beach, in constant dialogue with the control room."
+     second reader: The passage describes a simulation during a demonstrative event; a demonstration alone does not establish a pilot stage.
+   ids: 91677029-d2e4-4360-9fce-052d8bf88b37
+
+#14 stage · second reader: missed · {"stage":"intent"} · (seen)
+   page: Droni antincendio italiani: la Calabria guida la rivoluzione tecnologica in Europa · https://tech.everyeye.it/notizie/droni-antincendio-italiani-calabria-guida-rivoluzione-tecnologica-europa-880373.html · published ? · [b0796986-ced8-4fbf-9213-d31500b2e646]
+   - stage = "intent" · words: "L'iniziativa rientra nell'operazione di monitoraggio e allertamento prevista dal Programma regionale Calabria Fesr Fse+ 2021-2027, che immagina una rete di hub da cui i droni decolleranno in modo completamente autonomo."
+     second reader: Found by the second reader.
+   ids: bf15ba15-b0d0-403a-92fa-43bfdb6cace6
+
+#15 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Gli studenti assistono al futuro: così i droni stanno salvando i boschi calabresi dagli incendi - Corriere della Calabria · https://www.corrieredellacalabria.it/2026/06/01/soverato-futuro-si-alza-volo-regione-calabria-incendi-droni-scuole/ · published ? · [627978cb-b0fe-4116-8d43-125732529fbc]
+   - stage = "intent" · words: "una rete di hub territoriali da cui i droni potranno operare in piena autonomia."
+     EN: "a network of territorial hubs from which drones will be able to operate fully autonomously."
+     second reader: The passage says the regional programme provides for a network of hubs from which drones will be able to operate autonomously, indicating intent.
+   ids: 7b6baf88-b57b-416e-9466-5b5a89c9351a
+
+#16 stage · second reader: ok · {"stage":"deployed"}
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - stage = "deployed" · words: "Oggi però si è evoluta in un vero sistema tecnologico avanzato per il monitoraggio del territorio."
+     EN: "Today, however, it has evolved into a true advanced technological system for monitoring the territory."
+     second reader: The passage describes the evolved system as a current, advanced technology system for monitoring the territory.
+   ids: b84a664d-c278-4f94-bec5-518550073cc6
+
+#17 stage · second reader: ok · {"stage":"expanded"}
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - stage = "expanded" · words: "Siamo partiti con appena cinque droni gestiti da un servizio esterno e oggi abbiamo strutturato un sistema regionale"
+     EN: "We started with just five drones managed by an external service and today we have structured a regional system"
+     second reader: The passage contrasts five drones managed by an external service with a structured regional system, supporting expansion.
+   - date = "2022" · words: "L’operazione “Tolleranza Zero” è partita nel 2022 come una buona pratica"
+     EN: "The “Zero Tolerance” operation began in 2022 as a good practice"
+     second reader: The passage states the operation started in 2022.
+   ids: 3f4cab06-afba-4a01-84ed-e07d1ff4f685,29746a51-7bd1-48f2-ab9a-b1e5cb6defb7  (date row: 29746a51-7bd1-48f2-ab9a-b1e5cb6defb7)
+
+#18 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Incendi, assessore Gallo: "25 droni sempre attivi su tutto il territorio" · https://www.rainews.it/tgr/calabria/articoli/2025/08/incendi-assessore-gallo-25-droni-sempre-attivi-su-tutto-il-territorio-c01acd8e-11d6-4298-ba9d-4ca6d1131096.html · published ? · [75118284-0af8-4fea-adfb-95d60dd22ce9]
+   - stage = "deployed" · words: "La rete di sorveglianza aerea, con l'utilizzo dei droni, della Regione Calabria è pienamente operativa da mesi"
+     EN: "The aerial surveillance network, using drones, of the Calabria Region has been fully operational for months"
+     second reader: “Pienamente operativa da mesi” says the drone surveillance network has been fully operational for months.
+   ids: 78d24059-a0bf-4b23-ac1e-d5a34eb37f0a
+
+#19 money/tender · second reader: wrong · {"tender.reference":"ITA-OAT-00174/000"} · (seen)
+   page: Incendi boschivi, in Calabria il Drone-in-a-Box autorizzato dall'ENAC (text of the organiser's page) · secura://pasted_text/c26d761e4ad2055b9f5292b112b7bcc97ce1a33ec219d30fddca0d55f4d20465 · published ? · [6e58f204-62ec-46d9-ac82-35a7eaf4a8c2]
+   - tender.reference = "ITA-OAT-00174/000" · words: "Autorizzazione Generica ENAC N. ITA-OAT-00174/000"
+     EN: "ENAC Generic Authorization No. ITA-OAT-00174/000"
+     second reader: ITA-OAT-00174/000 is the ENAC authorization number, not a tender reference.
+   ids: 851c88b8-a58d-4db6-8661-2331ecfcfb29
+
+#20 money/grant · second reader: ok · {"grant.programme":"Pr2021-2027"} · (seen)
+   page: Uso sempre più massiccio dei droni e sinergie istituzionali. La Regione apre la campagna antincendi 2026 · https://www.corrieredellacalabria.it/2026/06/15/uso-sempre-piu-massiccio-dei-droni-e-sinergie-istituzionali-la-regione-apre-la-campagna-antincendi-2026/ · published ? · [3e3c91e6-55da-410e-ae5e-9f20a73f68e9]
+   - grant.programme = "Pr2021-2027" · words: "un progetto finanziato con i fondi Pr2021-2027"
+     EN: "a project funded with PR 2021–2027 funds"
+     second reader: Il testo indica esplicitamente che il progetto è finanziato con fondi Pr2021-2027.
+   ids: fca9328e-ca07-479b-9e2c-4a489c236719
+
+#21 money/grant · second reader: ok · {"grant.programme":"Programma Regionale (PR) Calabria FESR FSE+ 2021–2027","grant.amount":"5 milioni di euro"} · (seen)
+   page: OIS incendi, su Spotify il podcast sui droni del futuro - Calabria Europa · https://calabriaeuropa.regione.calabria.it/ois-incendi-su-spotify-il-podcast-sui-droni-del-futuro/ · published ? · [56e3c012-474a-4dea-b110-b3f0300ef823]
+   - grant.programme = "Programma Regionale (PR) Calabria FESR FSE+ 2021–2027" · words: "finanziata con 5 milioni di euro del Programma Regionale (PR) Calabria FESR FSE+ 2021–2027"
+     EN: "funded with 5 million euros from the Calabria ERDF ESF+ Regional Programme (PR) 2021–2027"
+     second reader: The passage names the Regional Programme (PR) Calabria FESR FSE+ 2021–2027.
+   - grant.amount = "5 milioni di euro" · words: "finanziata con 5 milioni di euro del Programma Regionale (PR) Calabria FESR FSE+ 2021–2027"
+     EN: "funded with 5 million euros from the Calabria ERDF ESF+ Regional Programme (PR) 2021–2027"
+     second reader: The passage explicitly states the funding amount is 5 million euros.
+   ids: cea07913-7a73-4cde-b243-e61d057de125,b74848f7-250e-4bf6-b58e-ae1fc3ac02e5
+
+#22 people · second reader: ok · {"role":"dirigente settore 3 Uoa Forestazione","proofType":"quoted"} · (seen)
+   page: Incendi boschivi, la Calabria alza il livello: il nuovo piano con 40 droni h24 sul territorio · https://quicosenza.it/news/incendi-boschivi-calabria-droni/ · published ? · [0ff64bde-1645-40d8-8805-0ea7e33a4c90]
+   - role = "dirigente settore 3 Uoa Forestazione" · words: "del dirigente settore 3 Uoa Forestazione Raffaele Mangiardi"
+     EN: "the head of sector 3, Uoa Forestry, Raffaele Mangiardi"
+     second reader: Il testo identifica Raffaele Mangiardi come dirigente settore 3 Uoa Forestazione.
+   - proofType = "quoted" · words: "“Il progetto Tolleranza Zero – ha sottolineato Mangiardi – è centrale nella strategia di prevenzione."
+     EN: "“The Zero Tolerance project,” Mangiardi stressed, “is central to the prevention strategy.”"
+     second reader: La citazione diretta è attribuita a Mangiardi.
+   ids: f56908b8-a97b-4541-9086-2f383360912d,67bb0ecb-324b-47e3-a3bf-86a127e55bf2
+
+#23 people · second reader: ok · {"role":"coordinatore della campagna Aib della Regione e della Control Room della Cittadella"}
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - role = "coordinatore della campagna Aib della Regione e della Control Room della Cittadella" · words: "Raffaele Mangiardi (nella foto in basso), coordinatore della campagna Aib della Regione e della Control Room della Cittadella"
+     EN: "Raffaele Mangiardi (pictured below), coordinator of the Region's Aib campaign and the Citadel Control Room"
+     second reader: The passage gives Mangiardi this role verbatim.
+   ids: b23450ad-f437-411d-86a7-7063ba6851f0
+
+#24 people · second reader: ok · {"role":"assessore regionale alla forestazione"}
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - role = "assessore regionale alla forestazione" · words: "l’assessore regionale alla forestazione Gianluca Gallo"
+     EN: "the regional councillor for forestry Gianluca Gallo"
+     second reader: The passage names Gallo as regional councillor for forestry.
+   ids: 799b77ac-da2f-41fd-92b1-5f4c035bd3bc
+
+#25 people · second reader: ok · {"proofType":"quoted"}
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - proofType = "quoted" · words: "«In questi anni – ha osservato Pallaria – abbiamo investito molto nell’innovazione"
+     EN: "“In these years — Pallaria observed — we have invested heavily in innovation"
+     second reader: Pallaria’s remarks are explicitly presented as a quotation.
+   ids: 0df5d16e-685a-45b2-9b8b-5b1b4cc17be3
+
+========== ACCOUNT bf61922d-2077-4327-8ab2-cf9b6e67674a · Carabinieri | Arma dei Carabinieri · 6 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Mepa · https://shop.dronebase.it/mepa/ · published ? · [33789028-0b9c-480c-92f5-8a17de6db121]
+   - stage = "deployed" · words: "Sistemi DaaS con Centrale Operativa 24/7 già attivi per forze dell'ordine italiane."
+     EN: "DaaS systems with 24/7 Operations Centre already active for Italian law enforcement."
+     second reader: Il testo dice che i sistemi DaaS sono «già attivi» per forze dell'ordine italiane.
+   ids: 7ef733ed-0b92-45d5-bcbd-234410d81144
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - stage = "deployed" · words: "che per il terzo anno hanno confermato la presenza nella Control Room"
+     EN: "who for the third year confirmed their presence in the Control Room"
+     second reader: The Carabinieri Forestali have confirmed their presence in the Control Room for a third year, supporting a deployed programme.
+   ids: a82f9aee-0696-479d-93ff-e3cbc4261f71
+
+#3 money/tender · second reader: wrong · {"tender.reference":"1501/1/1-2026","tender.estimatedValue":408000,"tender.portal":"www.acquistinretepa.it"} · (seen)
+   page: Microsoft Word - Disciplinare di gara fornitura di 120 sistemi aeromobili a pilotaggio remoto SAPR.doc (first 15 of 52 pages) · https://www.carabinieri.it/docs/default-source/gareappalto/2026/cg_dirapp_1501_1_1_2026---disciplinare-di-gara.pdf?sfvrsn=5f5d0e22_2 · published ? · [ecebd711-54f9-47c3-8928-59aeb6f23fab]
+   - tender.reference = "1501/1/1-2026" · words: "CODICE GARA 1501/1/1-2026"
+     EN: "TENDER CODE 1501/1/1-2026"
+     second reader: The page states the tender code exactly as proposed.
+   - tender.estimatedValue = 408000 · words: "Valore dell’appalto: € 408.000,00 IVA esente"
+     EN: "Contract value: €408,000.00 VAT exempt"
+     second reader: The page states the amount as € 408.000,00, not 408000.
+   - tender.portal = "www.acquistinretepa.it" · words: "la presente procedura aperta è interamente svolta tramite la PAD (Piattaforma di Approvvigionamento Digitale) accessibile all’indirizzo www.acquistinretepa.it"
+     EN: "this open procedure is conducted entirely through the PAD (Digital Procurement Platform) accessible at www.acquistinretepa.it"
+     second reader: The passage names www.acquistinretepa.it as the platform address.
+   ids: cd0b791c-3e0c-4bec-b6ee-35357c4e381d,495956c4-8729-4d2b-aeae-a48c624a93d5,19680dd4-918a-43ef-b5f5-511762eedfd2
+
+#4 people · second reader: - · {"role":"Referent van UAV/UGV voor speciale verkenningen","proofType":"quoted"}
+   page: Axon | Sky-Hero - Axon.com | NL-BE - Axon.com | NL-BE · https://www.axon.com/nl-be/products/axon-sky-hero · published ? · [29a0d420-cd15-4735-b775-1e163fa3abed]
+   - role = "Referent van UAV/UGV voor speciale verkenningen" · words: "— G.V., Referent van UAV/UGV voor speciale verkenningen, Gruppo di intervento speciale (GIS) / Elite-eenheid van de Italiaanse carabinieri, ITALIË"
+     EN: "— G.V., UAV/UGV liaison for special reconnaissance, Gruppo di intervento speciale (GIS) / Elite unit of the Italian Carabinieri, ITALY"
+   - proofType = "quoted" · words: "„Als je wordt geconfronteerd met risicovolle dreigingen, is nauwkeurige verkenning van vitaal belang. Sky-Hero beschermt agenten bij gevaarlijke operaties, waardoor het van onschatbare waarde is.""
+     EN: ""When faced with high-risk threats, precise reconnaissance is vital. Sky-Hero protects officers during dangerous operations, making it invaluable.""
+   ids: a20e594f-75db-4af5-b941-bf5cc97b4d21,b844cc4a-b3d0-4de7-9e74-37accec4d87f
+
+#5 people · second reader: ok · {"role":"comandante regionale dei Carabinieri Forestali","proofType":"quoted"}
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - role = "comandante regionale dei Carabinieri Forestali" · words: "il colonnello Giovanni Misceo, comandante regionale dei Carabinieri Forestali"
+     EN: "Colonel Giovanni Misceo, regional commander of the Carabinieri Forestali"
+     second reader: The passage gives Misceo this role verbatim.
+   - proofType = "quoted" · words: "«Una posizione strategica per analizzare e valorizzare le immagini provenienti dal territorio attraverso i droni», ha spiegato il colonnello Giovanni Misceo"
+     EN: "“A strategic position for analysing and making use of images from the territory through drones,” explained Colonel Giovanni Misceo"
+     second reader: The passage quotes Giovanni Misceo explaining the strategic value of drone images.
+   ids: 5fa6934b-bdb7-4dea-aa73-1eaad16d387e,a6b63837-3dbd-4466-87c4-69ffd93d6503
+
+#6 date · second reader: ok · {} · (seen)
+   page: Microsoft Word - Disciplinare di gara fornitura di 120 sistemi aeromobili a pilotaggio remoto SAPR.doc (first 15 of 52 pages) · https://www.carabinieri.it/docs/default-source/gareappalto/2026/cg_dirapp_1501_1_1_2026---disciplinare-di-gara.pdf?sfvrsn=5f5d0e22_2 · published ? · [ecebd711-54f9-47c3-8928-59aeb6f23fab]
+   - date = "2026-04-09" · words: "Con decisione di contrarre n. 105 R.D. del 9 aprile 2026, questa Amministrazione ha deliberato di affidare la fornitura di n. 120 sistemi aeromobili a pilotaggio remoto (SAPR)"
+     EN: "By contracting decision no. 105 R.D. of 9 April 2026, this Administration resolved to award the supply of 120 remotely piloted aircraft systems (RPAS)"
+     second reader: The passage gives 9 April 2026, equivalent to 2026-04-09.
+   ids: b3f1b3a2-c59c-4c8e-8a66-874f44963a7f  (date row: b3f1b3a2-c59c-4c8e-8a66-874f44963a7f)
+
+========== ACCOUNT 9917180c-fb4c-467b-9c65-3c0ee9908902 · State Police | Polizia di Stato · 5 facts waiting
+
+#1 dock · second reader: wrong · {"vendor":"DJI","model":"Matrice 30T","count":1} · (seen)
+   page: ODA su MEPA n. 335687 per la  fornitura di nr. 1 Drone DJI Matrice 30T con termocamera integrata | Polizia di Stato · https://www.poliziadistato.it/articolo/16826570a6280160a712010438 · published ? · [7f33ea38-8983-401a-b96b-d0ef1feeb6d5]
+   - vendor = "DJI" · words: "ODA su MEPA n. 335687 per la fornitura di nr. 1 Drone DJI Matrice 30T con termocamera integrata"
+     EN: "MEPA direct order no. 335687 for the supply of 1 DJI Matrice 30T Drone with integrated thermal camera"
+     second reader: DJI is named as the drone brand/model, not stated to be the vendor.
+   - model = "Matrice 30T" · words: "Drone DJI Matrice 30T con termocamera integrata"
+     EN: "DJI Matrice 30T Drone with integrated thermal camera"
+     second reader: The page explicitly identifies the drone model as DJI Matrice 30T.
+   - count = 1 · words: "fornitura di nr. 1 Drone DJI Matrice 30T"
+     EN: "supply of 1 DJI Matrice 30T Drone"
+     second reader: The Italian text specifies nr. 1 drone.
+   ids: ec796619-af62-48e8-8fad-f9bfd24e00b4,866483de-d603-4890-8055-755fe51b2efe,a720935c-351c-4b4f-acef-4303f0e951f9
+
+#2 dock · second reader: ok · {"model":"DJI Mini 4 Pro"}
+   page: DJI Mini 4 Pro entra nella flotta droni della Polizia di Stato a Catanzaro (text of the organiser's page) · secura://pasted_text/3c2a1b3fea5c891235a851dd56677f81887804322ab7979588252aacc82792dd · published ? · [27f3589f-b808-4b8d-84ce-8d472b72f578]
+   - model = "DJI Mini 4 Pro" · words: "La Questura di Catanzaro ha annunciato l'integrazione tra i propri mezzi operativi di un drone DJI Mini 4 Pro"
+     EN: "Catanzaro Police Headquarters announced the integration of a DJI Mini 4 Pro drone among its operational assets."
+     second reader: The passage explicitly names the drone model as DJI Mini 4 Pro.
+   ids: e4c57e9b-bae8-443b-84b4-989022fde7f8
+
+#3 stage · second reader: not_supported · {"stage":"deployed"} · (seen)
+   page: Mepa · https://shop.dronebase.it/mepa/ · published ? · [33789028-0b9c-480c-92f5-8a17de6db121]
+   - stage = "deployed" · words: "Sistemi DaaS con Centrale Operativa 24/7 già attivi per forze dell'ordine italiane."
+     EN: "DaaS systems with 24/7 Operations Centre already active for Italian law enforcement."
+     second reader: Il testo cita le forze dell'ordine italiane, ma non identifica la State Police in questo passaggio.
+   ids: 246d958b-d4dc-4b58-836f-758bf9d56e26
+
+#4 stage · second reader: ok · {"stage":"deployed"}
+   page: DJI Mini 4 Pro entra nella flotta droni della Polizia di Stato a Catanzaro (text of the organiser's page) · secura://pasted_text/3c2a1b3fea5c891235a851dd56677f81887804322ab7979588252aacc82792dd · published ? · [27f3589f-b808-4b8d-84ce-8d472b72f578]
+   - stage = "deployed" · words: "Non si tratta quindi di un semplice drone commerciale prestato alla Polizia, ma di un mezzo a tutti gli effetti inserito nei registri operativi statali e assegnato all’Ufficio Prevenzione Generale e Soccorso Pubblico (U.P.G.S.P.) di Catanzaro."
+     EN: "It is therefore not simply a commercial drone lent to the Police, but a vehicle fully entered in the state operational registers and assigned to the General Prevention and Public Rescue Office (U.P.G.S.P.) of Catanzaro."
+     second reader: The drone is described as entered in state operational registers and assigned to the Catanzaro office, supporting deployed status.
+   ids: 0b5719a3-70f3-4e27-8aaa-1222eb7c25ef
+
+#5 money/tender · second reader: ok · {"tender.reference":"Z3D3BE5D7D"} · (seen)
+   page: ODA su MEPA n. 335687 per la  fornitura di nr. 1 Drone DJI Matrice 30T con termocamera integrata | Polizia di Stato · https://www.poliziadistato.it/articolo/16826570a6280160a712010438 · published ? · [7f33ea38-8983-401a-b96b-d0ef1feeb6d5]
+   - tender.reference = "Z3D3BE5D7D" · words: "CIG n. Z3D3BE5D7D"
+     EN: "CIG no. Z3D3BE5D7D"
+     second reader: The page states CIG n. Z3D3BE5D7D.
+   ids: d75b7204-c156-4a7c-ade0-f24fbff84fd6
+
+========== ACCOUNT d58f6254-8900-4c1a-ba70-eb464ab07471 · National Fire Corps | Corpo nazionale dei vigili del fuoco · 7 facts waiting
+
+#1 dock · second reader: - · {"count":60} · (seen)
+   page: Top Public Safety Drone Programs in Europe · https://enterprise-insights.dji.com/blog/top-public-safety-drone-programs-in-europe · published ? · [39fbe53e-486e-4633-ba12-5a24238237c1]
+   - count = 60 · words: "Having been airborne a total of more than 4,000 hours with their more than60drones, their steadily increasing experience has allowed them to save 11 lives."
+   ids: bf839f69-4f16-4ca3-8b23-cfe1502232b2
+
+#2 dock · second reader: wrong · {"count":5}
+   page: Presentato a Trieste il nuovo nucleo SAPR dei Vigili del Fuoco del Friuli Venezia Giulia - DronEzine · https://www.dronezine.it/455594/presentato-a-trieste-il-nuovo-nucleo-sapr-dei-vigili-del-fuoco-del-friuli-venezia-giulia/ · published ? · [cf73d2d1-04ff-49b0-92a9-32aea9006ac6]
+   - count = 5 · words: "avrà a disposizione 6 piloti e 5 droni di diverse tipologie"
+     EN: "will have 6 pilots and 5 drones of various types"
+     second reader: The words state 5 drones, not 5 docks.
+   ids: a9de896d-23b2-4043-bf06-1c41ba028990
+
+#3 stage · second reader: - · {"stage":"deployed"} · (seen)
+   page: Drones and Public Safety in Europe · https://enterprise-insights.dji.com/blog/drones-and-public-safety-in-europe · published ? · [b66affc3-09be-45c3-b852-843d585413e8]
+   - stage = "deployed" · words: "The Italian Corpo Nazionale dei Vigili del Fuoco, or National Firefighters Corps., is known for rapidly and expertly deploying drones during everything from fires through a wide range of natural disasters."
+   - date = "2017" · words: "Its use of drones during devastating earthquakes earned the service a Rome Drone Award back in 2017."
+   ids: 6e24f16b-81e0-48f0-96f6-8a9c00bc7548,ab22c82f-eff0-41f8-8e2e-3c18afb90570  (date row: ab22c82f-eff0-41f8-8e2e-3c18afb90570)
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Presentato a Trieste il nuovo nucleo SAPR dei Vigili del Fuoco del Friuli Venezia Giulia - DronEzine · https://www.dronezine.it/455594/presentato-a-trieste-il-nuovo-nucleo-sapr-dei-vigili-del-fuoco-del-friuli-venezia-giulia/ · published ? · [cf73d2d1-04ff-49b0-92a9-32aea9006ac6]
+   - stage = "intent" · words: "Il nucleo avrà sede operativa proprio all’interno della struttura del comando dei Vigili del fuoco di Trieste"
+     EN: "The unit will have its operational headquarters inside the structure of the Trieste Fire Brigade command."
+     second reader: “Avrà sede operativa” indicates a future plan, supporting intent.
+   ids: e131a828-cb07-4677-a38c-00ea820dfcc0
+
+#5 people · second reader: wrong · {"role":"direttore Regionale dei Vigili del fuoco del Friuli Venezia Giulia","proofType":"named_in_case_study"}
+   page: Presentato a Trieste il nuovo nucleo SAPR dei Vigili del Fuoco del Friuli Venezia Giulia - DronEzine · https://www.dronezine.it/455594/presentato-a-trieste-il-nuovo-nucleo-sapr-dei-vigili-del-fuoco-del-friuli-venezia-giulia/ · published ? · [cf73d2d1-04ff-49b0-92a9-32aea9006ac6]
+   - role = "direttore Regionale dei Vigili del fuoco del Friuli Venezia Giulia" · words: "il direttore Regionale dei Vigili del fuoco del Friuli Venezia Giulia, Mauro Luongo"
+     EN: "the Regional Director of the Friuli Venezia Giulia Fire Brigade, Mauro Luongo"
+     second reader: The passage gives this exact role next to Mauro Luongo’s name.
+   - proofType = "named_in_case_study" · words: "la soddisfazione che hanno espresso, nei confronti di questa presentazione ufficiale, sia il direttore Regionale dei Vigili del fuoco del Friuli Venezia Giulia, Mauro Luongo"
+     EN: "the satisfaction expressed regarding this official presentation by the Regional Director of the Friuli Venezia Giulia Fire Brigade, Mauro Luongo"
+     second reader: The passage describes satisfaction at an official presentation, not a case study.
+   - role = "Comandante dei Vigili del fuoco di Trieste" · words: "il Comandante dei Vigili del fuoco di Trieste, Alberto Maiolo"
+     EN: "the Commander of the Trieste Fire Brigade, Alberto Maiolo"
+     second reader: The passage gives this exact role next to Alberto Maiolo’s name.
+   ids: 2065d7b2-b04e-4c96-92f7-7c584fc3440c,edc210df-64de-46d3-8f24-7e11fd037f69,90069c16-64e9-41c1-aa99-4b82da4940a5
+
+#6 date · second reader: - · {} · (seen)
+   page: Drones and Public Safety in Europe · https://enterprise-insights.dji.com/blog/drones-and-public-safety-in-europe · published ? · [b66affc3-09be-45c3-b852-843d585413e8]
+   - date = "2019" · words: "In 2019, it flew drone missions to assess the situation following a major landslide."
+   ids: a0aff9ae-cbeb-4bc9-99df-8e8022557fc6  (date row: a0aff9ae-cbeb-4bc9-99df-8e8022557fc6)
+
+#7 date · second reader: - · {} · (seen)
+   page: Drones and Public Safety in Europe · https://enterprise-insights.dji.com/blog/drones-and-public-safety-in-europe · published ? · [b66affc3-09be-45c3-b852-843d585413e8]
+   - date = "2020" · words: "In early January of 2020, this incredible rescue following an avalanche also appears to have employed a drone."
+   ids: 93417aea-79e8-4c4d-a2ef-21ac5600ad49  (date row: 93417aea-79e8-4c4d-a2ef-21ac5600ad49)

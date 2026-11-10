@@ -1,0 +1,36 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 9b2e15ec-2d12-4106-94a6-0907cf436d74 · Ministry of Interior of Serbia | Ministarstvo unutrašnjih poslova Republike Srbije · 3 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: Upotreba policijskih dronova bez dovoljno nadzora | BIRN · https://birn.rs/upotreba-policijskih-dronova-bez-dovoljno-kontrole/ · published ? · [72c1eba2-c59c-4fb8-825a-7d75281de8c5]
+   - stage = "deployed" · words: "MUP Srbije nabavlja moćne dronove mahom iz Kine"
+     EN: "The Serbian Ministry of Interior acquires powerful drones mostly from China"
+     second reader: Ovaj naslov govori o nabavci, što podupire fazu procurement, ne deployed.
+   ids: e9a72bf4-1a00-4e5b-b91f-04b20ad7119f
+
+#2 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Policija u Prizrenu počela nadzor saobraćaja dronovima, i MUP Srbije na putevima sa dronovima - KoSSev · https://kossev.info/policija-u-prizrenu-pocela-nadzor-saobracaja-dronovima-i-mup-srbije-na-putevima-sa-dronovima/ · published ? · [f327a0d9-dd10-4421-a7d3-f66fc6f7d40c]
+   - stage = "deployed" · words: "Dačić je kazao da se dronovi u Srbiji u ove svrhe koriste od avgusta"
+     EN: "Dačić said drones have been used for these purposes in Serbia since August"
+     second reader: The page says drones have been used for these purposes in Serbia since August, supporting deployed.
+   ids: d09f6072-c5c8-40df-8757-311898dd4029
+
+#3 people · second reader: ok · {"role":"potpredsednik Vlade i ministar unutrašnjih poslova u tehničkom mandatu","proofType":"quoted"} · (seen)
+   page: MUP predstavio upotrebu dronova u kontroli saobraćaja: Cilj veća prevencija · https://www.euronews.rs/srbija/drustvo/245604/mup-predstavio-dronove-za-kontrolu-saobracaja/vest · published ? · [c8f0971b-1fe9-49ff-8dba-da7e96c1667b]
+   - role = "potpredsednik Vlade i ministar unutrašnjih poslova u tehničkom mandatu" · words: "Prezentaciji je prisustvovao i potpredsednik Vlade i ministar unutrašnjih poslova u tehničkom mandatu Ivica Dačić, koji je istakao da je cilj upotrebe bespilotnih letelica u otkrivanju, evidentiranju i dokazivanju saobraćajnih prekršaja bolja prevencija."
+     EN: "The Deputy Prime Minister and Minister of Internal Affairs in the technical mandate Ivica Dačić also attended the presentation, and stressed that the goal of using unmanned aircraft to detect, record and prove traffic violations is better prevention."
+     second reader: The passage explicitly gives Ivica Dačić the stated role.
+   - proofType = "quoted" · words: ""Pošto ljudi ne znaju gde će ti dronovi leteti, moraju da budu svesni da će imati kontrolu i iz vazduha i evidentiraće te prekršaje", rekao je Dačić."
+     EN: ""Since people don't know where those drones will fly, they must be aware that they will be monitored from the air too and those violations will be recorded," Dačić said."
+     second reader: The passage is a direct quotation attributed to Dačić, so “quoted” is supported.
+   ids: 342972da-e661-49ca-bd44-0f279a631cad,e6a5b2da-90d3-44d8-b71f-82381f0b2ae0
+
+========== ACCOUNT 5296b86e-03f9-4c50-bc80-785ada654973 · Sector for Emergency Management | Sektor za vanredne situacije · 1 facts waiting
+
+#1 people · second reader: ok · {"role":"Zamenik komandanta bataljona"} · (seen)
+   page: Leskovački vatrogasci dobili vozilo i dron · https://novanasarec.org.rs/leskovacki-vatrogasci-dobili-vozilo-i-dron/ · published ? · [c35a94cd-e45a-4a28-a61f-942c0fc12c17]
+   - role = "Zamenik komandanta bataljona" · words: "Zamenik komandanta bataljona Saša Jovanović kaže i da je nedavno nabavljen profesionalni dron"
+     EN: "Deputy battalion commander Saša Jovanović also says that a professional drone was recently acquired"
+     second reader: The passage names Saša Jovanović as Zamenik komandanta bataljona.
+   ids: 09527340-fdd8-4a1f-936b-2e5156c63f20

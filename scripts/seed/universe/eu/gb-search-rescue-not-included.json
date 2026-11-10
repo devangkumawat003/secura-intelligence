@@ -1,0 +1,20 @@
+{
+  "country": "GB",
+  "not_included": [
+    {
+      "native_name": "Member teams of MREW (about 48 mountain and cave rescue teams), Scottish Mountain Rescue (about 24 teams) and Lowland Rescue",
+      "proof_url": "https://www.mountain.rescue.org.uk/teams/",
+      "reason": "The team lists are drawn by JavaScript (map and filter); the HTML holds only 4 team links. Left for a later pass; each team is a separate charity. Teams buy drones themselves, often with grants (see market-media.md)."
+    },
+    {
+      "native_name": "Independent lifeboats and inland water rescue charities",
+      "proof_url": "https://rnli.org/",
+      "reason": "Many small charities with no single official list; left out."
+    },
+    {
+      "native_name": "HM Coastguard search and rescue helicopters (Bristow contract)",
+      "proof_url": "https://www.gov.uk/government/organisations/maritime-and-coastguard-agency",
+      "reason": "Run under the Maritime and Coastguard Agency, which is an account."
+    }
+  ]
+}

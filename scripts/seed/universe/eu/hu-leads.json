@@ -1,0 +1,99 @@
+{
+  "country": "HU",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/hu/country-map.md (police.hu, katasztrofavedelem.hu, nav.gov.hu, TED)",
+  "rows": [
+    {
+      "name": "Hungarian National Police Headquarters",
+      "native_name": "Országos Rendőr-főkapitányság",
+      "country": "HU",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "police.hu",
+      "proof_url": "https://www.police.hu/hu/ugyintezes",
+      "checked_on": "2026-11-07",
+      "notes": "police.hu unit list (page 0d6f3ca6). Buyer of the 14 mobile drone platforms with a tethered dock (TED 129773-2026, 298748-2026: pages c2f45358, 6b68bbeb)."
+    },
+    {
+      "name": "Hungarian Riot Police",
+      "native_name": "Készenléti Rendőrség",
+      "country": "HU",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "police.hu",
+      "proof_url": "https://www.police.hu/hu/ugyintezes",
+      "checked_on": "2026-11-07",
+      "notes": "police.hu unit list (0d6f3ca6). TED 604372-2026 (1be6242d): drones for migration work; DRON23 call-offs (0ab14c9c).",
+      "parent": "Országos Rendőr-főkapitányság"
+    },
+    {
+      "name": "Budapest Police Headquarters",
+      "native_name": "Budapesti Rendőr-főkapitányság",
+      "country": "HU",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "police.hu",
+      "proof_url": "https://www.police.hu/hu/ugyintezes",
+      "checked_on": "2026-11-07",
+      "notes": "police.hu unit list (0d6f3ca6). DRON23 call-offs (71c565fc).",
+      "parent": "Országos Rendőr-főkapitányság"
+    },
+    {
+      "name": "Komárom-Esztergom County Police Headquarters",
+      "native_name": "Komárom-Esztergom Vármegyei Rendőr-főkapitányság",
+      "country": "HU",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "police.hu",
+      "proof_url": "https://www.police.hu/hu/ugyintezes",
+      "checked_on": "2026-11-07",
+      "notes": "police.hu unit list (0d6f3ca6). DRON23 call-off (0ab14c9c).",
+      "parent": "Országos Rendőr-főkapitányság"
+    },
+    {
+      "name": "National Directorate General for Disaster Management",
+      "native_name": "Belügyminisztérium Országos Katasztrófavédelmi Főigazgatóság",
+      "country": "HU",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "katasztrofavedelem.hu",
+      "proof_url": "https://www.katasztrofavedelem.hu/33856/tuzoltosagok-elhelyezkedese",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 6c9134fd (fire station map). Drone tenders 2022 (cc28513b) and 25 sets via VBÜ 2023 (6d4f0921)."
+    },
+    {
+      "name": "Budapest Disaster Management Directorate",
+      "native_name": "Fővárosi Katasztrófavédelmi Igazgatóság",
+      "country": "HU",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "katasztrofavedelem.hu",
+      "proof_url": "https://www.katasztrofavedelem.hu/33856/tuzoltosagok-elhelyezkedese",
+      "checked_on": "2026-11-07",
+      "notes": "Capital's fire service (one of the 20 county directorates incl. the capital, page 6c9134fd).",
+      "parent": "Belügyminisztérium Országos Katasztrófavédelmi Főigazgatóság"
+    },
+    {
+      "name": "Heves County Disaster Management Directorate",
+      "native_name": "Heves Vármegyei Katasztrófavédelmi Igazgatóság",
+      "country": "HU",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "heves.katasztrofavedelem.hu",
+      "proof_url": "https://heves.katasztrofavedelem.hu/24661/hirek/286805/dronpilotak-kepzese-varmegyenkben",
+      "checked_on": "2026-11-07",
+      "notes": "Own page d5c2a849: drone pilots training.",
+      "parent": "Belügyminisztérium Országos Katasztrófavédelmi Főigazgatóság"
+    },
+    {
+      "name": "National Tax and Customs Administration",
+      "native_name": "Nemzeti Adó- és Vámhivatal",
+      "country": "HU",
+      "agency_type": "customs",
+      "region": null,
+      "domain": "nav.gov.hu",
+      "proof_url": "https://nav.gov.hu/print/sajtoszoba/hirek/Technikai_erositest_kaptak_a_NAV_dronjai",
+      "checked_on": "2026-11-07",
+      "notes": "Own page a2f9e492: NAV drones. DRON23 call-offs (0ab14c9c)."
+    }
+  ]
+}

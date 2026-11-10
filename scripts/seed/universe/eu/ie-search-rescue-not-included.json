@@ -1,0 +1,25 @@
+{
+  "country": "IE",
+  "not_included": [
+    {
+      "native_name": "North West MRT; Mournes MRT",
+      "proof_url": "https://www.gov.ie/en/department-of-transport/publications/list-of-mountain-rescue-teams-in-ireland/",
+      "reason": "Teams in Northern Ireland (Sperrins, Co. Tyrone; Mourne Mountains, Co. Down): outside the State."
+    },
+    {
+      "native_name": "RNLI (Royal National Lifeboat Institution)",
+      "proof_url": "https://rnli.org/about-us",
+      "reason": "UK charity covering 'the UK and Ireland' (rnli.org); its buying is in the UK. Owner decision whether to add an IE account."
+    },
+    {
+      "native_name": "Search and Rescue Dogs Association (SARDA) Ireland",
+      "proof_url": "https://www.gov.ie/en/department-of-transport/publications/list-of-mountain-rescue-teams-in-ireland/",
+      "reason": "Named on the gov.ie page as helping the teams; its own site did not resolve, so no proof page of its own."
+    },
+    {
+      "native_name": "Irish Coast Guard",
+      "proof_url": "https://www.gov.ie/en/department-of-transport/organisation-information/irish-coast-guard-contact-information/",
+      "reason": "Imported in ie-coast-border.json."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "country": "NL",
+  "source_list": "TED buyer records 2024-2026; Tweede Kamer answer on port ownership; zuid-holland.nl national airports; Royal Schiphol Group Annual Report 2024 — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Port of Rotterdam Authority",
+      "native_name": "Havenbedrijf Rotterdam N.V.",
+      "country": "NL",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/326860-2024",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer on TED notice 326860-2024 as 'Havenbedrijf Rotterdam N.V.' with identifier 24354561 (also on 14169-2024 and 182302-2025). Publicly owned ('in handen van Nederlandse publieke aandeelhouders', page c984fc42). Utilities buyer (Aanbestedingswet art. 3.6). Region blank: no register address."
+    },
+    {
+      "name": "Port of Amsterdam",
+      "native_name": "Havenbedrijf Amsterdam N.V.",
+      "country": "NL",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/81602-2024",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer on TED notice 81602-2024 as 'Havenbedrijf Amsterdam N.V.' with identifier 57398879. Publicly owned (page c984fc42). Region blank."
+    },
+    {
+      "name": "Port of Moerdijk",
+      "native_name": "Havenbedrijf Moerdijk N.V.",
+      "country": "NL",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/42856-2024",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer on TED notice 42856-2024 as 'Havenbedrijf Moerdijk N.V.' (identifier given there: 202248673); portofmoerdijk.nl/contact gives 'KVK-nummer: 67415938'. Publicly owned (page c984fc42). Region blank."
+    },
+    {
+      "name": "North Sea Port Netherlands",
+      "native_name": "North Sea Port Netherlands N.V.",
+      "country": "NL",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/7732-2024",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer on TED notice 7732-2024 as 'North Sea Port Netherlands N.V.' (identifier given there: 251702723). The Belgian side, North Sea Port Flanders, is a separate account (be-ports). Region blank."
+    },
+    {
+      "name": "Groningen Seaports",
+      "native_name": "Groningen Seaports N.V.",
+      "country": "NL",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/564197-2026",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer on TED notices 564197-2026 and 191935-2026 as 'Groningen Seaports N.V.' with identifier 16392151. Publicly owned (page c984fc42). Region blank."
+    },
+    {
+      "name": "Royal Schiphol Group",
+      "native_name": "Royal Schiphol Group",
+      "country": "NL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/279894-2026",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer on TED notice 279894-2026 as 'Royal Schiphol Group' / 'Schiphol Nederland B.V.' with identifier 34166584. Annual Report 2024 names 'regional airports Eindhoven Airport, Rotterdam The Hague Airport and Lelystad Airport' in the group (page aaad0309). Utilities buyer. Region blank."
+    },
+    {
+      "name": "Rotterdam The Hague Airport",
+      "native_name": "Rotterdam The Hague Airport",
+      "country": "NL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/368714-2026",
+      "checked_on": "2026-11-06",
+      "notes": "'vliegveld van nationale betekenis' (zuid-holland.nl, page ad548217). Buyer on TED notice 368714-2026 as 'Rotterdam Airport BV' with identifier 24180117, with Schiphol Nederland B.V. In the Royal Schiphol Group (page aaad0309). Region blank.",
+      "parent": "Royal Schiphol Group"
+    },
+    {
+      "name": "Eindhoven Airport",
+      "native_name": "Eindhoven Airport N.V.",
+      "country": "NL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/11247-2024",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer on TED notice 11247-2024 as 'Eindhoven Airport N.V.' (identifier given there: 332284819). Named among the group's regional airports in the Royal Schiphol Group Annual Report 2024 (page aaad0309) ⚠ shareholding not saved. Region blank.",
+      "parent": "Royal Schiphol Group"
+    },
+    {
+      "name": "Lelystad Airport",
+      "native_name": "Lelystad Airport",
+      "country": "NL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.zuid-holland.nl/onderwerpen/luchtvaart/nationale-luchtvaart",
+      "checked_on": "2026-11-06",
+      "notes": "'vliegveld van nationale betekenis' (page ad548217); in the Royal Schiphol Group (page aaad0309). No TED buyer record found. Region blank.",
+      "parent": "Royal Schiphol Group"
+    },
+    {
+      "name": "Groningen Airport Eelde",
+      "native_name": "Groningen Airport Eelde N.V.",
+      "country": "NL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/622135-2024",
+      "checked_on": "2026-11-06",
+      "notes": "'vliegveld van nationale betekenis' (page ad548217). Buyer on TED notice 622135-2024 as 'Groningen Airport Eelde' (identifier given there: 82094205); groningenairport.nl/contact gives 'KVK Drenthe: H04049842' ⚠ legal form 'N.V.' not on a saved page. Region blank."
+    },
+    {
+      "name": "Maastricht Aachen Airport",
+      "native_name": "Maastricht Aachen Airport B.V.",
+      "country": "NL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/158205-2025",
+      "checked_on": "2026-11-06",
+      "notes": "'vliegveld van nationale betekenis' (page ad548217). Buyer on TED notice 158205-2025 as 'Maastricht Aachen Airport B.V.' (identifier given there: 762703064). Region blank."
+    }
+  ]
+}

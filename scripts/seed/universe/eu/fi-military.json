@@ -1,0 +1,53 @@
+{
+  "country": "FI",
+  "source_list": "defmin.fi; puolustusvoimat.fi organisation and Logistics Command pages; maavoimat.fi Kaartin jääkärirykmentti — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of Defence",
+      "native_name": "Puolustusministeriö",
+      "country": "FI",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": "defmin.fi",
+      "proof_url": "https://www.defmin.fi/ministerio",
+      "checked_on": "2026-11-06",
+      "notes": "Ministry of Defence. Business id not on a saved page; region blank. Swedish: Försvarsministeriet."
+    },
+    {
+      "name": "Finnish Defence Forces",
+      "native_name": "Puolustusvoimat",
+      "country": "FI",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": "puolustusvoimat.fi",
+      "proof_url": "https://web.archive.org/web/20261021183343/https://puolustusvoimat.fi/tietoa-meista",
+      "checked_on": "2026-11-06",
+      "notes": "Typed ministry_of_defence as the national defence body (as Norway's Forsvaret). No longer uses DJI drones: 'ettei Puolustusvoimissa ole enää käytössä DJI:n lennokkeja' (Kaleva citing HS, 2023, d9e14a27). Region blank. Swedish: Försvarsmakten.",
+      "parent": "Puolustusministeriö"
+    },
+    {
+      "name": "Finnish Defence Forces Logistics Command",
+      "native_name": "Puolustusvoimien logistiikkalaitos",
+      "country": "FI",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://puolustusvoimat.fi/logistiikkalaitos",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer for the Defence Forces; tendered unmanned aerial vehicles (CPV 35613000) on TED 318567-2020 (6f0c4879). Unit of Puolustusvoimat; region blank. Page on shared host, so domain blank.",
+      "parent": "Puolustusvoimat"
+    },
+    {
+      "name": "Guard Jaeger Regiment",
+      "native_name": "Kaartin jääkärirykmentti",
+      "country": "FI",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://maavoimat.fi/kaartin-jaakarirykmentti/varusmiehena-meilla",
+      "checked_on": "2026-11-06",
+      "notes": "Army regiment that trains the Defence Forces' military police: 'Kaartin pataljoona on sotilaspoliisialan kärkiosaaja. Pataljoona tuottaa sotilaspoliisikomppanioita sodan ajan joukkoihin'; '1. ja 2. Sotilaspoliisikomppania ... antavat sotilaspoliisikoulutusta' (44eb632f). Finland has no separate military police agency; typed military_police because this is where the military police are formed. Unit of Puolustusvoimat (Maavoimat); region blank. Page on shared host, so domain blank.",
+      "parent": "Puolustusvoimat"
+    }
+  ]
+}

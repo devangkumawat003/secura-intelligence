@@ -1,0 +1,362 @@
+
+========== ACCOUNT c5099a36-5267-48ea-9220-aaa67a94f1a9 · Ministry of the Interior | Ministère de l'Intérieur · 13 new facts (13 waiting)
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drones malveillants : l’État réorganise la protection des sites sensibles · https://armees.com/lutte-anti-drones-sgdsn-sites-sensibles-instruction-2026-11-02-1139/ · published ? · [9a1181df-8912-41d1-834a-1098bee83bd7]
+   - stage = "deployed" · words: "Le ministère de l’Intérieur conserve un rôle central dans la réponse territoriale : coordination par les préfets, mobilisation des forces de sécurité intérieure et centralisation des signalements."
+     EN: "The Ministry of the Interior retains a central role in the territorial response: coordination by prefects, mobilization of internal security forces, and centralization of reports."
+     second reader: The passage describes the ministry’s coordination role, not a deployed drone system.
+   - date = "2026-11-01" · words: "La France dispose depuis le 1er novembre 2026 d’une nouvelle organisation interministérielle pour protéger les sites sensibles contre les drones aériens malveillants."
+     EN: "Since 1 November 2026, France has had a new interministerial organization to protect sensitive sites against malicious aerial drones."
+     second reader: The passage states that the new organization has applied since 1 November 2026.
+   ids: b1c0664f-3682-444e-b713-d54b80b6a5d2,5d562eac-2f18-4250-a7ca-e05edabce1b5  (date row: 5d562eac-2f18-4250-a7ca-e05edabce1b5)
+
+#2 stage · second reader: missed · {"stage":"procurement"}
+   page: Les drones chinois DJI et leurs systèmes inquiètent le ministère de l’Intérieur (Audit) | Theatrum Belli · https://theatrum-belli.com/les-drones-chinois-dji-et-leurs-systemes-inquietent-le-ministere-de-linterieur-audit/ · published ? · [a3f0a284-5fa9-4f78-8aec-13839927961e]
+   - stage = "procurement" · words: "les contrats d’acquisition de drones lancé en mai dernier"
+     second reader: Found by the second reader.
+   ids: 53e312e9-f2bc-465f-ae17-e28b691ed43c
+
+#3 stage · second reader: wrong · {"stage":"procurement"}
+   page: Question écrite n° 28953 · https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE28953 · published ? · [8d0e2608-a3ac-475c-a05d-97a90553424b]
+   - stage = "procurement" · words: "le ministère de l'Intérieur a lancé en avril 2020 une procédure d'appel d'offres relative à l'acquisition de drones"
+     EN: "the Ministry of the Interior launched in April 2020 a tender procedure relating to the acquisition of drones"
+     second reader: The passage explicitly describes a launched call for tenders to acquire drones, supporting procurement.
+   - date = "2020" · words: "le ministère de l'Intérieur a lancé en avril 2020 une procédure d'appel d'offres relative à l'acquisition de drones"
+     EN: "the Ministry of the Interior launched in April 2020 a tender procedure relating to the acquisition of drones"
+     second reader: The passage gives April 2020, not the year alone as a full date.
+   ids: ccb904a1-ba3a-46b3-948f-fc6bffc6a686,eb878dcf-7897-4609-bc73-e16aff79afd9  (date row: eb878dcf-7897-4609-bc73-e16aff79afd9)
+
+#4 stage · second reader: ok · {"stage":"procurement"}
+   page: Le présent accord-cadre a pour objet l’acquisition et la maintenance de systèmes de réception des trames de signalement électronique des drones pour les unités opérationnelles du Ministère de l’Intérieur. Un marché est nécessaire pour équiper les unités en systèmes de réception permettant de répondre aux besoins opérationnels. · https://ted.europa.eu/en/notice/-/detail/637886-2025 · published ? · [6e7c4b28-58eb-41f9-9dee-1a6c7f196404]
+   - stage = "procurement" · words: "Le présent accord-cadre a pour objet l’acquisition et la maintenance de systèmes de réception des trames de signalement électronique des drones pour les unités opérationnelles du Ministère de l’Intérieur."
+     EN: "This framework agreement is for the acquisition and maintenance of systems for receiving electronic drone identification messages for the operational units of the Ministry of the Interior."
+     second reader: The text describes an accord-cadre for acquisition and maintenance, supporting procurement.
+   - date = "2025-09-30" · words: "Published: 2025-09-30"
+     second reader: The publication date is stated as 2025-09-30.
+   ids: 30f63374-c776-4fdc-b2ce-73d1b5b845b4,a5f9516b-4129-4559-9810-ffe8c2657de4  (date row: a5f9516b-4129-4559-9810-ffe8c2657de4)
+
+#5 money/tender · second reader: ok · {"tender.estimatedValue":"3,8 M€"}
+   page: Une nouvelle flotte de drones pour la sécurité intérieure - FOB - Forces Operations Blog · https://forcesoperations.com/une-nouvelle-flotte-de-drones-pour-la-securite-interieure/ · published ? · [e8eac7e1-cbe4-4c9b-a3ac-b9cb894b8036]
+   - tender.estimatedValue = "3,8 M€" · words: "L’ensemble est budgétisé à hauteur de 3,8 M€ et comprend des postes de MCO et de formation."
+     EN: "The whole is budgeted at €3.8 million and includes maintenance and training items."
+     second reader: The page states the programme is budgeted at 3,8 M€.
+   ids: b013624a-17ad-4d65-b070-3381ab56e86a
+
+#6 money/grant · second reader: missed · {"grant.programme":"Fonds de sécurité intérieure (FSI) de l’Union européenne","grant.amount":"3,7Md€"}
+   page: Une nouvelle flotte de drones pour la sécurité intérieure - FOB - Forces Operations Blog · https://forcesoperations.com/une-nouvelle-flotte-de-drones-pour-la-securite-interieure/ · published ? · [e8eac7e1-cbe4-4c9b-a3ac-b9cb894b8036]
+   - grant.programme = "Fonds de sécurité intérieure (FSI) de l’Union européenne" · words: "Ce programme repose sur des financements issus du Fonds de sécurité intérieure (FSI) de l’Union européenne."
+     second reader: Found by the second reader.
+   - grant.amount = "3,7Md€" · words: "Doté d’un budget de 3,7Md€ pour la période 2014-2020, le FSI vise à renforcer le contrôle aux frontières extérieures de l’espace Schengen"
+     second reader: Found by the second reader.
+   ids: edccb994-dfdd-4b32-b22c-531cbf7af9e1,b57b78a5-88d2-497b-ac71-f7cfd34eb77a
+
+#7 money/tender · second reader: ok · {"tender.estimatedValue":"près de 4 millions d’euros"}
+   page: Que va faire le ministère de l’Intérieur de ses futurs 650 drones ? - L'INFORMATICIEN & L'INFO CYBER-RISQUES - L'1FO Tech par L'Informaticien - L'INFORMATICIEN - L'1FO Tech par L'Informaticien · https://www.linformaticien.com/tendances/52003-96que-va-faire-le-ministere-de-l-interieur-de-ses-futurs-650-drones.html · published ? · [f25806bd-7dce-4ef3-86a5-5051de356309]
+   - tender.estimatedValue = "près de 4 millions d’euros" · words: "pour un montant de près de 4 millions d’euros"
+     EN: "for an amount of nearly 4 million euros"
+     second reader: The tender amount is stated as nearly 4 million euros.
+   ids: ebf3ce74-8c2c-4cbd-8e53-fbd307619401
+
+#8 money/tender · second reader: wrong · {"tender.title":"contrats d’acquisition de drones","tender.estimatedValue":"565 appareils dits « du quotidien », de moins d’un kilogramme et dotés de caméras 4K ou UHD et thermique, et de 66 exemplaires dits « de capacité nationale »"}
+   page: Les drones chinois DJI et leurs systèmes inquiètent le ministère de l’Intérieur (Audit) | Theatrum Belli · https://theatrum-belli.com/les-drones-chinois-dji-et-leurs-systemes-inquietent-le-ministere-de-linterieur-audit/ · published ? · [a3f0a284-5fa9-4f78-8aec-13839927961e]
+   - tender.title = "contrats d’acquisition de drones" · words: "à attribuer au revendeur français Rivolier et Milton-Innovation les contrats d’acquisition de drones lancé en mai dernier"
+     EN: "to award French reseller Rivolier and Milton-Innovation the drone acquisition contracts launched last May"
+     second reader: The quoted words state the drone-acquisition contracts.
+   - tender.estimatedValue = "565 appareils dits « du quotidien », de moins d’un kilogramme et dotés de caméras 4K ou UHD et thermique, et de 66 exemplaires dits « de capacité nationale »" · words: "Ces conventions visent plus spécifiquement la fourniture de 565 appareils dits « du quotidien », de moins d’un kilogramme et dotés de caméras 4K ou UHD et thermique, et de 66 exemplaires dits « de capacité nationale »"
+     EN: "These agreements specifically concern the supply of 565 so-called “everyday” devices, weighing less than one kilogram and equipped with 4K or UHD and thermal cameras, and 66 so-called “national capacity” units"
+     second reader: These are quantities of aircraft, not an estimated tender value.
+   ids: 4dd475f6-567c-4ea5-96e5-e2202b30f71e,69c92f14-b2d4-401c-9997-1130030859c0
+
+#9 money/tender · second reader: wrong · {"tender.estimatedValue":"sans montant minimum ni maximum"}
+   page: Question écrite n° 28953 · https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE28953 · published ? · [8d0e2608-a3ac-475c-a05d-97a90553424b]
+   - tender.estimatedValue = "sans montant minimum ni maximum" · words: "Cet accord-cadre est sans montant minimum ni maximum."
+     EN: "This framework agreement has no minimum or maximum amount."
+     second reader: The clause says there is no minimum or maximum, not an estimated value.
+   ids: e4077238-0ae7-41d1-8671-91a7ce396fe5
+
+#10 money/tender · second reader: missed · {"tender.estimatedValue":"près de 4 millions d'euros hors TVA"}
+   page: Question écrite n° 28953 · https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE28953 · published ? · [8d0e2608-a3ac-475c-a05d-97a90553424b]
+   - tender.estimatedValue = "près de 4 millions d'euros hors TVA" · words: "un accord-cadre pour l'achat de 650 appareils de type « drones » d'un montant total estimé à près de 4 millions d'euros hors TVA, sur quatre ans."
+     second reader: Found by the second reader.
+   ids: f918901a-bae2-4fa5-8a1e-ce49306dc9ca
+
+#11 money/tender · second reader: ok · {"tender.deadline":"2025-11-03","tender.estimatedValue":"7469364.17 EUR"}
+   page: Le présent accord-cadre a pour objet l’acquisition et la maintenance de systèmes de réception des trames de signalement électronique des drones pour les unités opérationnelles du Ministère de l’Intérieur. Un marché est nécessaire pour équiper les unités en systèmes de réception permettant de répondre aux besoins opérationnels. · https://ted.europa.eu/en/notice/-/detail/637886-2025 · published ? · [6e7c4b28-58eb-41f9-9dee-1a6c7f196404]
+   - tender.deadline = "2025-11-03" · words: "Deadline for tenders: 2025-11-03"
+     second reader: The stated tender deadline is 2025-11-03.
+   - tender.estimatedValue = "7469364.17 EUR" · words: "Estimated value: 7469364.17 EUR"
+     second reader: The estimated value is stated as 7469364.17 EUR.
+   ids: 8e6aff2c-1492-409a-8ecf-068678d1c755,96400e68-7edd-4a6c-b24b-32264c33f3a8
+
+#12 money/tender · second reader: missed · {"tender.title":"Le présent accord-cadre a pour objet l’acquisition et la maintenance de systèmes de réception des trames de signalement électronique des drones pour les unités opérationnelles du Ministère de l’Intérieur.","tender.reference":"637886-2025"}
+   page: Le présent accord-cadre a pour objet l’acquisition et la maintenance de systèmes de réception des trames de signalement électronique des drones pour les unités opérationnelles du Ministère de l’Intérieur. Un marché est nécessaire pour équiper les unités en systèmes de réception permettant de répondre aux besoins opérationnels. · https://ted.europa.eu/en/notice/-/detail/637886-2025 · published ? · [6e7c4b28-58eb-41f9-9dee-1a6c7f196404]
+   - tender.title = "Le présent accord-cadre a pour objet l’acquisition et la maintenance de systèmes de réception des trames de signalement électronique des drones pour les unités opérationnelles du Ministère de l’Intérieur." · words: "Title: Le présent accord-cadre a pour objet l’acquisition et la maintenance de systèmes de réception des trames de signalement électronique des drones pour les unités opérationnelles du Ministère de l’Intérieur."
+     second reader: Found by the second reader.
+   - tender.reference = "637886-2025" · words: "TED notice 637886-2025 (cn-standard)"
+     second reader: Found by the second reader.
+   ids: 66e71999-aec8-43bb-a3da-a236de6099e6,b3bd13d5-1dfb-4ad3-943d-2ae4cae11a75
+
+#13 money/tender · second reader: ok · {"tender.estimatedValue":"près de 4 millions d'euros"}
+   page: Question écrite n° 29887 · https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE29887 · published ? · [0320d404-0249-42ae-816d-ebaed74bfa98]
+   - tender.estimatedValue = "près de 4 millions d'euros" · words: "l'appel d'offres d'un montant de près de 4 millions d'euros"
+     EN: "the tender worth nearly 4 million euros"
+     second reader: The passage states the tender is for nearly 4 million euros.
+   ids: c0720776-bdba-4ce2-87dd-7f3b98a53c35
+
+========== ACCOUNT 1327d99f-217d-4c8b-9f8d-566be3241a40 · National Police | Police nationale · 5 new facts (5 waiting)
+
+#1 stage · second reader: - · {"stage":"procurement"}
+   page: "On filme du trafic de drogue ou des manifestations" : les drones, nouveau renfort de la police à Saint-Étienne - ICI · https://www.ici.fr/emissions/l-info-d-ici-ici-saint-etienne-loire/on-les-utilise-pour-le-trafic-de-stupefiants-ou-les-manifestations-la-police-utilise-des-drones-a-saint-etienne-7620667 · published ? · [3819f1b3-5940-40f2-b6f0-8a781d74f709]
+   - stage = "procurement" · words: "Deux nouveaux drones d'une valeur de 10 000 euros chacun vont être achetés en plus par la police de la Loire en novembre 2025, en plus du drone déjà utilisé."
+     EN: "Two new drones worth 10,000 euros each are going to be purchased in addition by the Loire police in November 2025, in addition to the drone already in use."
+   - date = "2025-11" · words: "Deux nouveaux drones d'une valeur de 10 000 euros chacun vont être achetés en plus par la police de la Loire en novembre 2025, en plus du drone déjà utilisé."
+     EN: "Two new drones worth 10,000 euros each are going to be purchased in addition by the Loire police in November 2025, in addition to the drone already in use."
+   ids: 9bae74b4-488c-4a6b-b048-e0e21162edec,4ff9cdaf-e4f0-48a0-b9ee-c9b29c826548  (date row: 4ff9cdaf-e4f0-48a0-b9ee-c9b29c826548)
+
+#2 stage · second reader: wrong · {"stage":"procurement"}
+   page: Question écrite n° 28953 · https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE28953 · published ? · [8d0e2608-a3ac-475c-a05d-97a90553424b]
+   - stage = "procurement" · words: "le ministère de l'Intérieur a lancé en avril 2020 une procédure d'appel d'offres relative à l'acquisition de drones"
+     EN: "the Ministry of the Interior launched in April 2020 a tender procedure relating to the acquisition of drones"
+     second reader: The passage explicitly says the ministry launched an appel d'offres to acquire drones, supporting procurement.
+   - date = "2020" · words: "le ministère de l'Intérieur a lancé en avril 2020 une procédure d'appel d'offres relative à l'acquisition de drones"
+     EN: "the Ministry of the Interior launched in April 2020 a tender procedure relating to the acquisition of drones"
+     second reader: The passage gives April 2020, not the year alone as a full date.
+   ids: 792a2932-53f6-4eff-9b7b-03ee6bb41f5e,421b8cb7-4509-414e-acd6-5c7e272423f4  (date row: 421b8cb7-4509-414e-acd6-5c7e272423f4)
+
+#3 money/grant · second reader: - · {"grant.amount":10000}
+   page: "On filme du trafic de drogue ou des manifestations" : les drones, nouveau renfort de la police à Saint-Étienne - ICI · https://www.ici.fr/emissions/l-info-d-ici-ici-saint-etienne-loire/on-les-utilise-pour-le-trafic-de-stupefiants-ou-les-manifestations-la-police-utilise-des-drones-a-saint-etienne-7620667 · published ? · [3819f1b3-5940-40f2-b6f0-8a781d74f709]
+   - grant.amount = 10000 · words: "Deux nouveaux drones d'une valeur de 10 000 euros chacun vont être achetés en plus par la police de la Loire en novembre 2025, en plus du drone déjà utilisé."
+     EN: "Two new drones worth 10,000 euros each are going to be purchased in addition by the Loire police in November 2025, in addition to the drone already in use."
+   ids: 2a366e73-7dc2-4e9b-9e1c-c40a904d2ed9
+
+#4 money/tender · second reader: wrong · {"tender.estimatedValue":"sans montant minimum ni maximum"}
+   page: Question écrite n° 28953 · https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE28953 · published ? · [8d0e2608-a3ac-475c-a05d-97a90553424b]
+   - tender.estimatedValue = "sans montant minimum ni maximum" · words: "Cet accord-cadre est sans montant minimum ni maximum."
+     EN: "This framework agreement has no minimum or maximum amount."
+     second reader: The clause says there is no minimum or maximum, not an estimated value.
+   ids: 9ad6946e-152d-4f2d-a00d-fa55fa969a0b
+
+#5 people · second reader: - · {"role":"Brigadier-chef","proofType":"quoted"}
+   page: "On filme du trafic de drogue ou des manifestations" : les drones, nouveau renfort de la police à Saint-Étienne - ICI · https://www.ici.fr/emissions/l-info-d-ici-ici-saint-etienne-loire/on-les-utilise-pour-le-trafic-de-stupefiants-ou-les-manifestations-la-police-utilise-des-drones-a-saint-etienne-7620667 · published ? · [3819f1b3-5940-40f2-b6f0-8a781d74f709]
+   - role = "Brigadier-chef" · words: "le Brigadier-chef Sylvain. Pilote, il dirige l'engin grâce aux images qui s'affichent en temps réel sur l'écran de sa manette."
+     EN: "Chief sergeant Sylvain. As the pilot, he guides the device using the images displayed in real time on his controller screen."
+   - role = "le directeur interdépartemental de la police nationale dans la Loire" · words: "ajoute Yves Cellier, le directeur interdépartemental de la police nationale dans la Loire."
+     EN: "adds Yves Cellier, the interdepartmental director of the national police in the Loire."
+   - proofType = "quoted" · words: ""Ça réduit le danger, il faut parfois s'infiltrer dans des quartiers contrôlés par des individus violents" ajoute Yves Cellier, le directeur interdépartemental de la police nationale dans la Loire."
+     EN: ""It reduces the danger; sometimes you have to infiltrate neighborhoods controlled by violent individuals," adds Yves Cellier, the interdepartmental director of the national police in the Loire."
+   ids: 6602618e-17e8-4dbe-bb0d-465eafb9b6b3,cfcaaa50-afc7-4a30-87f6-d66e13ff5639,53fae119-6339-421d-96dd-9cfd0ae89c4b
+
+========== ACCOUNT 9c7fa830-d0c1-450a-847c-0e89c729fa64 · National Gendarmerie | Gendarmerie nationale · 4 new facts (9 waiting)
+
+#5 stage · second reader: wrong · {"stage":"deployed"}
+   page: ASSEMBLÉE NATIONALE (PDF) · https://www.assemblee-nationale.fr/dyn/17/rapports/cion_def/l17b2048-tviii_rapport-avis.pdf · published ? · [669db405-16c5-4996-9afd-d4630d34c149]
+   - stage = "deployed" · words: "La flotte de drones de la Gendarmerie nationale est composée de près de 900 appareils, opérée par 1 000 télé-pilotes de drones"
+     EN: "The National Gendarmerie's drone fleet is composed of nearly 900 aircraft, operated by 1,000 drone pilots"
+     second reader: The words say the fleet consists of nearly 900 drones and is operated by 1,000 pilots; they do not establish that this fleet is currently deployed.
+   ids: 8d3e9938-e1b9-4099-8fd6-8c9db72614b8
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: ASSEMBLÉE NATIONALE (PDF) · https://www.assemblee-nationale.fr/dyn/17/rapports/cion_def/l17b2048-tviii_rapport-avis.pdf · published ? · [669db405-16c5-4996-9afd-d4630d34c149]
+   - stage = "intent" · words: "une stratégie pluriannuelle de lutte anti-drones (LAD) qui doit se décliner sur les années 2025 à 2030"
+     EN: "a multi-year counter-drone strategy (LAD) that is to be implemented over the years 2025 to 2030"
+     second reader: The passage describes a strategy that must be implemented over 2025–2030, supporting intent rather than a completed deployment.
+   ids: 129a0a0f-aa84-428b-9195-68de2a6cf2ea
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: Question écrite n° 29476 · https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE29476 · published ? · [ba8ee010-dd33-49d2-baf1-33908f03df5f]
+   - stage = "deployed" · words: "La gendarmerie nationale compte 299 drones et 327 télépilotes."
+     EN: "The National Gendarmerie has 299 drones and 327 remote pilots."
+     second reader: « opèrent 556 drones » and the stated count of 299 support that the gendarmerie has drones in use.
+   ids: 01fa6dc3-69b3-4952-8a91-61a82990fd2d
+
+#8 money/grant · second reader: missed · {"grant.amount":"9,4 millions d'euros"}
+   page: ASSEMBLÉE NATIONALE (PDF) · https://www.assemblee-nationale.fr/dyn/17/rapports/cion_def/l17b2048-tviii_rapport-avis.pdf · published ? · [669db405-16c5-4996-9afd-d4630d34c149]
+   - grant.amount = "9,4 millions d'euros" · words: "Le coût total des acquisitions LAD de la Gendarmerie nationale s'élève à 9,4 millions d'euros pour la période 2016-2024."
+     second reader: Found by the second reader.
+   - grant.amount = "1,6 M€" · words: "Pour la seule année 2024, 1,6 M€ ont été engagés."
+     second reader: Found by the second reader.
+   - grant.amount = "905 000 euros" · words: "avant de s'établir à 905 000 euros en 2025."
+     second reader: Found by the second reader.
+   ids: 2716c6be-d577-4bc2-8ddf-c618de36ca6c,a33d614c-b7b9-4cbf-aa0e-1d1a2b521dd9,c0019ba1-9587-45dd-a216-0d7bd82feed0
+
+========== ACCOUNT d5ef41c3-6bc5-4e9b-9d41-a385e77ae4e5 · Paris Police Prefecture | Préfecture de police · 4 new facts (4 waiting)
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Le drone, une révolution copernicienne pour les sapeurs-pompiers de France. — avionslegendaires.net · https://www.avionslegendaires.net/2023/08/actu/le-drone-une-revolution-copernicienne-pour-les-sapeurs-pompiers-de-france/ · published ? · [a03d169a-6b89-4a99-a544-3e818ea9abb2]
+   - stage = "deployed" · words: "Et pour la première fois les équipes de la BSPP et de la Préfecture de Police ont mises en commun de manière intense leurs moyens de surveillance aéroportée."
+     EN: "And for the first time, the BSPP and Police Prefecture teams pooled their aerial surveillance resources extensively."
+     second reader: The sentence describes joint aerial-surveillance use during the 2019 incident, not deployment in use now.
+   - date = "2019" · words: "Celui-ci a eu lieu à Paris le lundi 15 avril 2019."
+     EN: "It took place in Paris on Monday, April 15, 2019."
+     second reader: The passage gives the full date as Monday 15 April 2019, not just 2019.
+   ids: 871dd767-f06c-494f-b96d-681a7ffd4da2,d902a698-9662-40be-a343-3c92ac9b8fc3  (date row: d902a698-9662-40be-a343-3c92ac9b8fc3)
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: https://ted.europa.eu/en/notice/780647-2023/xml (text of the organiser's page) · secura://pasted_text/8d8cebb26c6b4d9e0ef9fc53612ec98526ca1ac20f4ed381ff720b7298caf3b3 · published ? · [b42cdee5-6c41-46f8-93ca-dd1896f8969a]
+   - stage = "procurement" · words: "Contract notice Supplies Open procedure"
+     EN: "Contract notice Supplies Open procedure"
+     second reader: “Contract notice” for supplies under an open procedure supports procurement.
+   ids: 93d779fb-cf61-4995-95eb-4a869bd9f2fd
+
+#3 money/tender · second reader: wrong · {"tender.title":"fourniture de drones de capacité nationale, de leurs accessoires, de prestations de maintenance et de formation associées","tender.reference":"23-BCPA-597","tender.portal":"https://www.marches-publics.gouv.fr/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&id=2442461&orgAcronyme=g6l","tender.estimatedValue":230000}
+   page: https://ted.europa.eu/en/notice/780647-2023/xml (text of the organiser's page) · secura://pasted_text/8d8cebb26c6b4d9e0ef9fc53612ec98526ca1ac20f4ed381ff720b7298caf3b3 · published ? · [b42cdee5-6c41-46f8-93ca-dd1896f8969a]
+   - tender.title = "fourniture de drones de capacité nationale, de leurs accessoires, de prestations de maintenance et de formation associées" · words: "fourniture de drones de capacité nationale, de leurs accessoires, de prestations de maintenance et de formation associées"
+     EN: "supply of nationally capable drones, their accessories, maintenance services and associated training"
+     second reader: The tender title appears exactly as quoted.
+   - tender.reference = "23-BCPA-597" · words: "23-BCPA-597"
+     EN: "23-BCPA-597"
+     second reader: The reference appears exactly as quoted.
+   - tender.portal = "https://www.marches-publics.gouv.fr/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&id=2442461&orgAcronyme=g6l" · words: "https://www.marches-publics.gouv.fr/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&id=2442461&orgAcronyme=g6l"
+     second reader: The full portal URL appears exactly as quoted.
+   - tender.estimatedValue = 230000 · words: "est conclu avec un montant maximum de 230 000 euro(s) HT sur quatre ans"
+     EN: "is concluded with a maximum amount of EUR 230,000 excluding tax over four years"
+     second reader: The quoted amount is written as “230 000”; the proposed value omits the space.
+   ids: dd3e6640-178a-40f0-837b-835c130f828a,096650b2-1b3d-4842-bb01-1e8dd414588d,2016bac2-9faf-4625-b9c6-e399a662a918,d85499cf-75b8-4cad-81b0-e47bf048ba08
+
+#4 money/tender · second reader: missed · {"tender.reference":"550978-2024"}
+   page: Fourniture de drones de capacité nationale, de leurs accessoires, de prestations de maintenance et de formation associées · https://ted.europa.eu/en/notice/-/detail/550978-2024 · published ? · [3832c8c5-189e-40ae-90ea-6e7ec4fefa49]
+   - tender.reference = "550978-2024" · words: "TED notice 550978-2024 (can-standard)"
+     second reader: Found by the second reader.
+   ids: c12711a8-91ea-408d-8f6d-65ffb99050c5
+
+========== ACCOUNT b8668631-0286-4f13-b4a5-8b8495a70f1e · Marseille Navy Fire Battalion | Bataillon de marins-pompiers de Marseille · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Le drone, une révolution copernicienne pour les sapeurs-pompiers de France. — avionslegendaires.net · https://www.avionslegendaires.net/2023/08/actu/le-drone-une-revolution-copernicienne-pour-les-sapeurs-pompiers-de-france/ · published ? · [a03d169a-6b89-4a99-a544-3e818ea9abb2]
+   - stage = "deployed" · words: "les drones sont employés avant tout comme des caméras volantes"
+     EN: "drones are used primarily as flying cameras"
+     second reader: The passage says the drones are employed as cameras; this present-tense use supports deployed.
+   ids: 4518340c-2625-403b-85f7-05ec1b0374a7
+
+========== ACCOUNT 188f48da-6df3-45ef-8dcb-c913f1c84c40 · Rhône and Lyon Metropolis Fire and Rescue Service | Service départemental-métropolitain d'incendie et de secours · 5 new facts (5 waiting)
+
+#1 dock · second reader: ok · {"site":"toit de la caserne de Corneille (Lyon 3e)"}
+   page: Rhône. Noyades : un drone autonome « très innovant » épaule les pompiers pour « sauver plus de vies » · https://www.leprogres.fr/faits-divers-justice/2026/07/06/noyades-dans-le-rhone-un-drone-autonome-tres-innovant-epaule-les-pompiers-pour-sauver-plus-de-vies · published ? · [0f816c32-d209-4551-acc7-b29eda77551c]
+   - site = "toit de la caserne de Corneille (Lyon 3e)" · words: "Un drone, protégé par un boîtier climatisé en été et chauffé en hiver, peut désormais décoller du toit de la caserne de Corneille (Lyon 3e)"
+     EN: "A drone, protected by a box air-conditioned in summer and heated in winter, can now take off from the roof of the Corneille fire station (Lyon 3rd arrondissement)"
+     second reader: The passage explicitly identifies the launch site as the roof of the Corneille station in Lyon 3e.
+   ids: 16d473b2-be32-446f-912c-9d2ec30679d9
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Drones automatiques supervisés à distance - Atraksis · https://atraksis.fr/projet-lab-secours/drones-autonomes-sdmis-innovation/ · published ? · [70fddc01-2a34-4462-8b15-0a5fd39f830c]
+   - stage = "intent" · words: "en vue d’expérimenter le déploiement de tels drones automatisés pilotés à distance"
+     EN: "with a view to experimenting with the deployment of such automated remotely piloted drones"
+     second reader: The phrase says the project aims to experiment with deployment, which supports intent.
+   ids: 5717ab94-938d-4256-b07d-e30a7d8df3fd
+
+#3 stage · second reader: wrong · {"stage":"procurement"}
+   page: Actualités Archive - Uavia · https://uavia.eu/actualites/ · published ? · [f5d5e8ea-1dea-4f92-93b8-069f7e7f15d5]
+   - stage = "procurement" · words: "a obtenu cette semaine de la Direction de la Sécurité de l’Aviation Civile (DSAC) l’autorisation d’opérer des drones autonomes en milieu urbain pour des missions de sauvetage de personnes tombées à l’eau dans le Rhône."
+     EN: "obtained this week from the Directorate for Civil Aviation Safety (DSAC) authorization to operate autonomous drones in an urban environment for rescue missions for people who have fallen into the Rhône."
+     second reader: The page states that the SDMIS obtained authorization to operate drones; it does not state a purchase, tender, or approved contract.
+   ids: 7e5d97fa-2677-4326-adad-2d2d8b171bc9
+
+#4 people · second reader: wrong · {"role":"lieutenant-colonel","proofType":"quoted","championRole":"running"}
+   page: Vidéo. "C'est unique en France" : ce drone inédit est utilisé par les pompiers pour sauver des victimes à Lyon · https://actu.fr/auvergne-rhone-alpes/lyon_69123/c-est-unique-en-france-ce-drone-inedit-est-utilise-par-les-pompiers-pour-sauver-des-victimes-a-lyon_64502781.html · published ? · [860ef8fc-4778-45be-ba31-f8a36204eba9]
+   - role = "lieutenant-colonel" · words: "le lieutenant-colonel Sébastien Pontet, directeur opérationnel du SDMIS."
+     EN: "Lieutenant-Colonel Sébastien Pontet, operational director of SDMIS."
+     second reader: The page calls Sébastien Pontet a lieutenant-colonel.
+   - proofType = "quoted" · words: "explique le lieutenant-colonel Sébastien Pontet, directeur opérationnel du SDMIS."
+     EN: "explains Lieutenant-Colonel Sébastien Pontet, operational director of SDMIS."
+     second reader: “explique” identifies Pontet as the speaker; the page presents his words as a quotation.
+   - championRole = "running" · words: "le lieutenant-colonel Sébastien Pontet, directeur opérationnel du SDMIS."
+     EN: "Lieutenant-Colonel Sébastien Pontet, operational director of SDMIS."
+     second reader: The words identify Pontet as operational director, but do not establish that he is running the programme.
+   ids: fa492698-186d-4652-a9c5-9e8b3c8a9757,2103a681-6e66-4f18-b17f-ed43401443e4,74241843-b6ad-47ef-99d9-291e11a3b3dc
+
+#5 people · second reader: ok · {"role":"Lieutenant-Colonel"}
+   page: Le SDMIS ouvre la voie aux missions de sauvetage assistées par drones autonomes en milieu urbain avec la technologie Uavia - Uavia · https://uavia.eu/actualites/le-sdmis-ouvre-la-voie-aux-missions-de-sauvetage-assistees-par-drones-autonomes-en-milieu-urbain-avec-la-technologie-uavia/ · published ? · [7a9d5437-37da-4d50-bb6b-42b56ef2e3c0]
+   - role = "Lieutenant-Colonel" · words: "le Lieutenant-Colonel Sébastien Pontet"
+     EN: "Lieutenant-Colonel Sébastien Pontet"
+     second reader: The page identifies Sébastien Pontet as Lieutenant-Colonel.
+   ids: c7f6be8b-1d9f-4d68-a662-cb84f0987b79
+
+========== ACCOUNT fe0c4ffe-9c92-4d6c-ba34-46dcf7fae8fa · Gard Fire and Rescue Service | Service départemental d'incendie et de secours du Gard · 3 new facts (3 waiting)
+
+#1 money/tender · second reader: wrong · {"tender.estimatedValue":100000}
+   page: ACQUISITION DE DRONES ET ACCESSOIRES · https://ted.europa.eu/en/notice/-/detail/188099-2024 · published ? · [5e3f6249-57c4-4983-88d3-26fc611471bb]
+   - tender.estimatedValue = 100000 · words: "Awarded value: 100000 EUR"
+     second reader: The page states an awarded value, not an estimated value.
+   ids: ea234633-c6e0-4905-9d60-0e155ba14b4f
+
+#2 people · second reader: ok · {"proofType":"quoted","role":"référent départemental de l'unité opérationnelle spécialisée du SDIS 30"}
+   page: Feux de forêt : le drone de levage, nouvelle arme lourde des pompiers contre les incendies · https://france3-regions.franceinfo.fr/occitanie/gard/nimes/feux-de-forets-le-drone-de-levage-nouvelle-arme-lourde-des-pompiers-contre-les-incendies-3379003.html · published ? · [0822420c-c91c-42b9-a19e-69ebc22cb005]
+   - proofType = "quoted" · words: "explique Fabrice Voland, référent départemental de l'unité opérationnelle spécialisée du SDIS 30."
+     EN: "explains Fabrice Voland, departmental lead for the SDIS 30 specialized operational unit."
+     second reader: The wording identifies Fabrice Voland as the person explaining the quoted statement.
+   - role = "référent départemental de l'unité opérationnelle spécialisée du SDIS 30" · words: "Fabrice Voland, référent départemental de l'unité opérationnelle spécialisée du SDIS 30."
+     EN: "Fabrice Voland, departmental lead for the SDIS 30 specialized operational unit."
+     second reader: The page gives this role next to Fabrice Voland's name.
+   ids: 3ae7cc4d-a030-4590-9611-01ab1b06c1c5,1068364a-4c1b-4feb-a8cc-22dc96aeaecc
+
+#3 date · second reader: ok · {}
+   page: Feux de forêt : le drone de levage, nouvelle arme lourde des pompiers contre les incendies · https://france3-regions.franceinfo.fr/occitanie/gard/nimes/feux-de-forets-le-drone-de-levage-nouvelle-arme-lourde-des-pompiers-contre-les-incendies-3379003.html · published ? · [0822420c-c91c-42b9-a19e-69ebc22cb005]
+   - date = "2027" · words: "Les pompiers du Gard envisagent d'acquérir un second drone de levage en 2027"
+     EN: "The Gard firefighters are considering acquiring a second heavy-lift drone in 2027"
+     second reader: The page says they plan to acquire a second lifting drone in 2027.
+   ids: 781c9371-b922-4ab5-a6d2-08fd5d9ab470  (date row: 781c9371-b922-4ab5-a6d2-08fd5d9ab470)
+
+========== ACCOUNT 239c4d40-347a-4018-be3b-f068b8e35028 · Haute-Corse Fire and Rescue Service | Service d'incendie et de secours de la Haute-Corse · 3 new facts (3 waiting)
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: PROJET LARGO ACQUISITION ET DEVELOPPEMENT D'UN DRONE POUR DES MISSIONS DE SECURITE CIVILE · https://ted.europa.eu/en/notice/-/detail/494323-2024 · published ? · [73d3b005-95dd-40b2-8035-878d13a2c8b3]
+   - stage = "intent" · words: "le service d'incendie et de secours de Haute-Corse souhaite mener un projet d'innovation permettant de développer de nouveaux moyens d'action"
+     EN: "Haute-Corse Fire and Rescue Service wishes to carry out an innovation project to develop new means of action"
+     second reader: The passage describes a current consultation for an innovation partnership, which is a procurement stage, not merely intent.
+   ids: a19dabfe-5964-4465-80f7-829365a515ca
+
+#2 money/tender · second reader: ok · {"tender.deadline":"2024-09-17"}
+   page: PROJET LARGO ACQUISITION ET DEVELOPPEMENT D'UN DRONE POUR DES MISSIONS DE SECURITE CIVILE · https://ted.europa.eu/en/notice/-/detail/494323-2024 · published ? · [73d3b005-95dd-40b2-8035-878d13a2c8b3]
+   - tender.deadline = "2024-09-17" · words: "Deadline for tenders: 2024-09-17"
+     second reader: The page states this exact tender deadline; the question label does not affect the stated value.
+   ids: 3abc9bda-1940-4fcf-b01a-d971a6b4024d
+
+#3 money/tender · second reader: ok · {"tender.estimatedValue":513402}
+   page: PROJET LARGO ACQUISITION ET DEVELOPPEMENT D'UN DRONE POUR DES MISSIONS DE SECURITE CIVILE · https://ted.europa.eu/en/notice/-/detail/139681-2025 · published ? · [dee14b53-e833-4874-9f42-d88a825b5afd]
+   - tender.estimatedValue = 513402 · words: "Awarded value: 513402 EUR"
+     second reader: The page gives an awarded value of 513402 EUR.
+   - date = "2025-02-17" · words: "Contract concluded: 2025-02-17"
+     second reader: The page states the contract was concluded on 2025-02-17.
+   ids: 3aa10d5c-ea71-40e3-a9d5-67b37ab279ef,1382d132-6d9f-4ac5-bc1f-29bd594e6340  (date row: 1382d132-6d9f-4ac5-bc1f-29bd594e6340)
+
+========== ACCOUNT eccf1909-135d-4f80-b1d7-5cbe845541ec · Maine-et-Loire Fire and Rescue Service | Service départemental d'incendie et de secours de Maine-et-Loire · 2 new facts (2 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Feux de forêt : le SDIS 49 renforce sa réactivité grâce à deux nouvelles technologies - SDIS49 · https://www.sdis49.fr/nos-missions/la-preparation-des-mesures-de-sauvegarde-et-lorganisation-des-secours/feux-de-foret-le-sdis-49-renforce-sa-reactivite-grace-a-deux-nouvelles-technologies/ · published ? · [a35464cb-ab03-479e-a00f-1fcd69f05568]
+   - stage = "deployed" · words: "Deux dispositifs innovants ont été récemment déployés pour améliorer la détection précoce et la gestion opérationnelle des départs de feu."
+     EN: "Two innovative systems were recently deployed to improve early detection and the operational management of fire outbreaks."
+     second reader: The page says the two devices were recently deployed.
+   ids: 4a8a921e-cfe8-47a6-8e22-40937a0d727c
+
+#2 money/grant · second reader: ok · {"grant.programme":"pacte capacitaire et du fonds vert","grant.amount":"Plus de 5 millions d’euros"}
+   page: Feux de forêt : le SDIS 49 renforce sa réactivité grâce à deux nouvelles technologies - SDIS49 · https://www.sdis49.fr/nos-missions/la-preparation-des-mesures-de-sauvegarde-et-lorganisation-des-secours/feux-de-foret-le-sdis-49-renforce-sa-reactivite-grace-a-deux-nouvelles-technologies/ · published ? · [a35464cb-ab03-479e-a00f-1fcd69f05568]
+   - grant.programme = "pacte capacitaire et du fonds vert" · words: "Plus de 5 millions d’euros ont été alloués au SDIS de Maine-et-Loire dans le cadre du pacte capacitaire et du fonds vert."
+     EN: "More than 5 million euros were allocated to the Maine-et-Loire Fire and Rescue Service under the capacity pact and the green fund."
+     second reader: The page names both the pacte capacitaire and the fonds vert as the funding framework.
+   - grant.amount = "Plus de 5 millions d’euros" · words: "Plus de 5 millions d’euros ont été alloués au SDIS de Maine-et-Loire dans le cadre du pacte capacitaire et du fonds vert."
+     EN: "More than 5 million euros were allocated to the Maine-et-Loire Fire and Rescue Service under the capacity pact and the green fund."
+     second reader: The page states that more than 5 million euros were allocated.
+   ids: c40ce317-a292-42d3-a7c5-45d505286b3f,a0675a9b-addb-487d-adfa-14e0ef16dcab
+
+========== ACCOUNT abda21ce-6cf7-407f-b911-5383811614fc · Nièvre Fire and Rescue Service | Service départemental d'incendie et de secours de la Nièvre · 2 new facts (2 waiting)
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Drones SDIS Nièvre : l'arrêté abrogé in extremis · https://www.83-629.fr/sdis-de-la-nievre-lautorisation-permanente-de-drones-qui-a-failli-tres-mal-finir/ · published ? · [c4fb6f41-d8a8-4a33-a7b3-e04e0e401949]
+   - stage = "intent" · words: "Le SDIS peut désormais utiliser des drones avec caméras, de manière permanente, sur l'ensemble du département."
+     EN: "The SDIS may now use drones with cameras, permanently, throughout the department."
+     second reader: L'autorisation permettait l'utilisation des drones; cela justifie un stade déployé, pas une simple intention.
+   - date = "2025-12-30" · words: "Le 30 décembre 2025, la préfète de la Nièvre signe un arrêté. Le SDIS peut désormais utiliser des drones avec caméras, de manière permanente, sur l'ensemble du département."
+     EN: "On December 30, 2025, the prefect of Nièvre signs an order. The SDIS may now use drones with cameras, permanently, throughout the department."
+     second reader: Le passage donne explicitement le 30 décembre 2025.
+   ids: 5f39eb9e-eacc-45ff-9afd-7719b90920f8,59dfae7a-b300-4720-9de6-ea1abf1ee323  (date row: 59dfae7a-b300-4720-9de6-ea1abf1ee323)
+
+#2 stage · second reader: ok · {"stage":"ended"}
+   page: Drones SDIS Nièvre : l'arrêté abrogé in extremis · https://www.83-629.fr/sdis-de-la-nievre-lautorisation-permanente-de-drones-qui-a-failli-tres-mal-finir/ · published ? · [c4fb6f41-d8a8-4a33-a7b3-e04e0e401949]
+   - stage = "ended" · words: "Le 19 janvier 2026 à 12h21, soit une heure avant l'audience, la préfète de la Nièvre produit un mémoire en défense. Elle annonce l'abrogation de l'arrêté litigieux par un nouvel arrêté signé le jour même (n° 58-2026-01-19-0002)."
+     EN: "On January 19, 2026 at 12:21 p.m., one hour before the hearing, the prefect of Nièvre submits a defence brief. She announces the repeal of the contested order by a new order signed the same day (no. 58-2026-01-19-0002)."
+     second reader: L'abrogation de l'arrêté met fin à cette autorisation; le stade ended est justifié.
+   - date = "2026-01-19" · words: "Le 19 janvier 2026 à 12h21, soit une heure avant l'audience, la préfète de la Nièvre produit un mémoire en défense. Elle annonce l'abrogation de l'arrêté litigieux par un nouvel arrêté signé le jour même (n° 58-2026-01-19-0002)."
+     EN: "On January 19, 2026 at 12:21 p.m., one hour before the hearing, the prefect of Nièvre submits a defence brief. She announces the repeal of the contested order by a new order signed the same day (no. 58-2026-01-19-0002)."
+     second reader: Le passage indique que le nouvel arrêté est signé le 19 janvier 2026.
+   ids: f8f7bdc2-d1fd-4de5-b85e-804b204122a5,d54da455-d3f6-4e6a-9920-65fb9f29e6fd  (date row: d54da455-d3f6-4e6a-9920-65fb9f29e6fd)

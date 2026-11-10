@@ -1,0 +1,50 @@
+{
+  "country": "GB",
+  "source_list": "RNLI, MREW, Scottish Mountain Rescue and Lowland Rescue websites (charity numbers where printed) — checked 2026-11-06",
+  "rows": [
+    {
+      "name": "Royal National Lifeboat Institution",
+      "native_name": "Royal National Lifeboat Institution",
+      "country": "GB",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "rnli.org",
+      "proof_url": "https://rnli.org/",
+      "checked_on": "2026-11-06",
+      "notes": "Own website (read through Firecrawl; plain fetch gets a Cloudflare check): \"The Royal National Lifeboat Institution, a charity registered in England and Wales (209603), Scotland (SC037736)\". Charity Commission 209603, OSCR SC037736. UK and Ireland lifeboat and lifeguard service, tasked by HM Coastguard. Charity, not a contracting authority under the Procurement Act (see buying-process.md). UK-wide, so region blank."
+    },
+    {
+      "name": "Mountain Rescue England and Wales",
+      "native_name": "Mountain Rescue England and Wales",
+      "country": "GB",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "mountain.rescue.org.uk",
+      "proof_url": "https://www.mountain.rescue.org.uk/about-us/",
+      "checked_on": "2026-11-06",
+      "notes": "Own website, title \"About us - Mountain Rescue England and Wales\". Umbrella body of the volunteer mountain and cave rescue teams in England and Wales; charity number not read on a saved page ⚠. Teams are called out by the police. Region blank (two nations)."
+    },
+    {
+      "name": "Scottish Mountain Rescue",
+      "native_name": "Scottish Mountain Rescue",
+      "country": "GB",
+      "agency_type": "search_and_rescue",
+      "region": "Scotland",
+      "domain": "scottishmountainrescue.org",
+      "proof_url": "https://www.scottishmountainrescue.org/",
+      "checked_on": "2026-11-06",
+      "notes": "Own website: \"registered Scottish Charity - number SC045003\" (OSCR SC045003). Umbrella body of the Scottish volunteer mountain rescue teams. Region is the nation of its area."
+    },
+    {
+      "name": "Lowland Rescue",
+      "native_name": "Lowland Rescue",
+      "country": "GB",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "lowlandrescue.org",
+      "proof_url": "https://www.lowlandrescue.org/",
+      "checked_on": "2026-11-06",
+      "notes": "Own website, title \"Lowland Rescue\". National body of the volunteer lowland search and rescue teams (missing-person searches for the police); charity number not read on a saved page ⚠. Region blank."
+    }
+  ]
+}

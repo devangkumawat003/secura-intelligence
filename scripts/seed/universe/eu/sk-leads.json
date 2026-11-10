@@ -1,0 +1,75 @@
+{
+  "country": "SK",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/sk/country-map.md (minv.sk, slov-lex.sk, hzs.sk, TED)",
+  "rows": [
+    {
+      "name": "Ministry of Interior of the Slovak Republic",
+      "native_name": "Ministerstvo vnútra Slovenskej republiky",
+      "country": "SK",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "minv.sk",
+      "proof_url": "https://www.minv.sk/?tlacove-spravy&sprava=drony-budu-mat-klucovu-ulohu-pri-ochrane-hranic-a-kritickej-infrastruktury-ministerstvo-vnutra-planuje-ich-rozsirenie",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 1995fb42: 'viac ako 200 dronov'. Drone DNS (TED 382700-2024, 86aa7599); MUSAR award (985ce209)."
+    },
+    {
+      "name": "Police Force",
+      "native_name": "Policajný zbor",
+      "country": "SK",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "minv.sk",
+      "proof_url": "https://www.minv.sk/?tlacove-spravy&sprava=drony-budu-mat-klucovu-ulohu-pri-ochrane-hranic-a-kritickej-infrastruktury-ministerstvo-vnutra-planuje-ich-rozsirenie",
+      "checked_on": "2026-11-07",
+      "notes": "§ 4 zákon 171/1993 (map B). Prezídium PZ showed a DJI Dock 2 with TELINK (7a696491).",
+      "parent": "Ministerstvo vnútra Slovenskej republiky"
+    },
+    {
+      "name": "Fire and Rescue Corps",
+      "native_name": "Hasičský a záchranný zbor",
+      "country": "SK",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "minv.sk",
+      "proof_url": "https://www.minv.sk/?tlacove-spravy-3&sprava=hasicsky-a-zachranny-zbor-ma-dalsie-statne-bezpilotne-lietadlo-dron",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 621aaa19 (state drone DJI Mavic 2 Zoom). § 4 zákon 315/2001 (faff6615).",
+      "parent": "Ministerstvo vnútra Slovenskej republiky"
+    },
+    {
+      "name": "Fire and Rescue Unit of the Capital Bratislava",
+      "native_name": "Hasičský a záchranný útvar hlavného mesta Slovenskej republiky Bratislavy",
+      "country": "SK",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "minv.sk",
+      "proof_url": "https://static.slov-lex.sk/pdf/SK/ZZ/2001/315/ZZ_2001_315_20260701.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "Named in § 4 zákon 315/2001 (page faff6615) as part of the HaZZ. Capital's fire service.",
+      "parent": "Hasičský a záchranný zbor"
+    },
+    {
+      "name": "Mountain Rescue Service",
+      "native_name": "Horská záchranná služba",
+      "country": "SK",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "hzs.sk",
+      "proof_url": "https://static.slov-lex.sk/pdf/SK/ZZ/2002/544/ZZ_2002_544_20260101.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "§ 2 zákon 544/2002 (a3a522ca): 'štátna rozpočtová organizácia'. 4 × DJI M30T, DJI Matrice 350 RTK (hzs.sk c6e77312)."
+    },
+    {
+      "name": "Nitra City",
+      "native_name": "Mesto Nitra",
+      "country": "SK",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "nitra.sk",
+      "proof_url": "https://www.teraz.sk/regiony/nitra-mestska-policia-zacne-pouziv/946879-clanok.html",
+      "checked_on": "2026-11-07",
+      "notes": "Runs the Mestská polícia Nitra, which starts using a drone (TASR edf4216e). Official page not saved ⚠."
+    }
+  ]
+}

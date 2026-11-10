@@ -1,0 +1,39 @@
+{
+  "country": "MK",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/mk/country-map.md (mvr.gov.mk, law on firefighting, news)",
+  "rows": [
+    {
+      "name": "Ministry of Internal Affairs of North Macedonia",
+      "native_name": "Министерство за внатрешни работи",
+      "country": "MK",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "mvr.gov.mk",
+      "proof_url": "https://mvr.gov.mk/mk-MK/odnosi-so-javnost/novosti/izvestuvanje-do-gragjanite-i-operatorite-na-bespilotni-vozduxoplovi-dronovi",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 5bd27896 (air unit). Police fly DJI drones (IT.mk f39cf070)."
+    },
+    {
+      "name": "City of Skopje",
+      "native_name": "Град Скопје",
+      "country": "MK",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "skopje.gov.mk",
+      "proof_url": "https://gazibaba.gov.mk/wp-content/uploads/2025/05/zakon-za-pozarnikarstvoto-konsolidirana-verzija-maj-2025.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "Law on firefighting (page debfb20a): the City of Skopje forms a territorial fire unit (ТППЕ). Capital's fire service."
+    },
+    {
+      "name": "Municipality of Struga",
+      "native_name": "Општина Струга",
+      "country": "MK",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "struga.gov.mk",
+      "proof_url": "https://gazibaba.gov.mk/wp-content/uploads/2025/05/zakon-za-pozarnikarstvoto-konsolidirana-verzija-maj-2025.pdf",
+      "checked_on": "2026-11-07",
+      "notes": "Territorial fire unit under the law (debfb20a); its unit got a drone from UNDP and SDC (news 5e69f685)."
+    }
+  ]
+}

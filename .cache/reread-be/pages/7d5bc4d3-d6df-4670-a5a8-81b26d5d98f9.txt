@@ -1,0 +1,171 @@
+Solutions > Surveillance de site
+
+Sommaire
+
+Pour qui ?
+
+Comment ça marche
+
+L’offre DPC
+
+Questions d’infrastructure
+
+Matrice 4TD ou 4D ?
+
+Questions fréquentes
+
+55 secondesde déploiement de la mission dès le déclenchement
+
+54 min / 10 kmd’autonomie de vol et de rayon d’action
+
+IP56, -30°C à +50°Cfonctionnement toutes conditions météorologiques
+
+Pour qui ?
+
+Le Dock 3 s’adresse aux organisations qui ont un besoin récurrent, et non ponctuel, de surveillance ou de première intervention aérienne sur un périmètre défini.
+
+Sites industriels et logistiques
+
+Dépôts logistiques, centrales, sites pétrochimiques et raffineries : le Dock 3 automatise les patrouilles aériennes périmétriques. Le drone décolle sur programme ou sur déclenchement d’alarme, survole la zone et transmet le flux vidéo thermique en temps réel à l’opérateur distant, pour détecter intrusions, échauffements anormaux et fuites thermiques.
+
+Zones portuaires
+
+Sur les ports et zones frontalières, la couverture aérienne permanente d’un site étendu mobilise habituellement plusieurs équipes au sol. Le Dock 3 assure des rondes automatiques combinant imagerie thermique et visible, avec déclenchement automatique du drone sur détection d’intrusion, avant l’arrivée des équipes au sol.
+
+Zones de police (drone as first responder)
+
+Pour les forces de l’ordre et les services de secours, le Dock 3 fonctionne en drone as first responder (DFR) : le drone décolle automatiquement dès l’alerte et arrive sur les lieux avant les équipes, avec une imagerie thermique en direct pour les décideurs. Plusieurs zones de police belges ont déjà validé ce type de déploiement pour la surveillance de périmètres sensibles et le soutien aux interventions d’urgence.
+
+Comment ça marche : Dock 3, Matrice 4TD et FlightHub 2 en 3 étapes
+
+1. Détection et déclenchement
+
+Une alarme périmétrique, un capteur tiers ou une commande manuelle déclenche la mission depuis FlightHub 2. Les missions sont programmées à l’avance (rondes horaires, itinéraires prédéfinis) ou lancées automatiquement sur événement, via l’intégration API avec vos systèmes existants (VMS, SCADA).
+
+2. Décollage automatique
+
+Le Dock 3 ouvre son toit et le Matrice 4TD décolle en 10 secondes, sans intervention humaine sur site. Grâce à la fonction Open and Fly de FlightHub 2, le drone peut rejoindre un point situé à 1 km et 100 m d’altitude en moins de 100 secondes, pour une réactivité maximale en cas d’alerte.
+
+3. Levée de doute et retransmission
+
+La caméra thermique 640 x 512 px et le zoom optique hybride 112x du Matrice 4TD transmettent en direct l’image à l’opérateur, depuis un simple navigateur web, où qu’il se trouve. Mission terminée, le drone revient se poser au dock avec une précision centimétrique et recharge automatiquement en 27 minutes, prêt pour la mission suivante.
+
+Scénarios types
+
+Ronde programmée : patrouille périmétrique automatique à intervalles réguliers, même trajet, même qualité de données, sans mobiliser de pilote.
+
+Levée de doute sur alarme : déclenchement automatique du drone dès la détection d’une alarme ou d’un mouvement suspect, avec retour visuel immédiat à l’opérateur.
+
+Intervention DFR : pour les forces de l’ordre et les services de secours, le drone est en vol avant l’arrivée des équipes au sol, avec relais vidéo vers le poste de commandement.
+
+L'offre DPC : le pack Dock 3 surveillance fixe 24/7
+
+Drone Parts Center propose un pack clé en main pour déployer une solution de surveillance aérienne autonome en Belgique et au Benelux, sur devis (le prix varie selon la configuration : choix du drone, accessoires de connectivité, options de garantie et spécificités d’installation).
+
+Le pack n’est pas la seule entrée possible : la fiche de la station d’accueil DJI Dock 3 détaille les spécifications complètes, les certifications et la demande de devis pour la station seule.
+
+Contenu du pack Dock 3 surveillance 24/7
+
+Composant Détail
+
+DJI Dock 3 Station autonome IP56, recharge 27 min, caméras de sécurité intégrées, batterie de secours
+
+DJI Matrice 4TD Drone thermique IP55, jusqu’à 54 min de vol, zoom optique 112x, 4 caméras + télémètre laser
+
+DJI FlightHub 2 Business (12 mois) Plateforme cloud de gestion de flotte et de missions autonomes
+
+Formation FlightHub 2 Niveau 1 Prise en main et bonnes pratiques (1 journée)
+
+Formation FlightHub 2 Niveau 2 : Dock 3 Configuration avancée, missions automatisées, maintenance (1 journée)
+
+Étude de faisabilité gratuite
+
+Avant toute installation, notre équipe basée à Nivelles réalise une étude de faisabilité gratuite couvrant :
+
+la couverture 4G ;
+
+les obstacles ;
+
+les zones de vol ;
+
+l’alimentation électrique ;
+
+la conformité EASA et DGTA belge.
+
+Nous vous accompagnons également dans les démarches auprès de Skeyes et la formation STS01 et SORA.
+
+Installation, formation et maintenance
+
+L’installation et la mise en service sont incluses. Vos opérateurs suivent deux journées de formation FlightHub 2 (prise en main, puis configuration avancée du Dock 3). Le Matrice 4TD du pack est livré avec 1 an de DJI Care Enterprise Plus, renouvelable jusqu’à 2 fois. Pour le Matrice 4TD, les formules DJI Maintenance Basic et Standard sont présentées dans notre programme de maintenance.
+
+Consulter la fiche complète du pack Dock 3 + Matrice 4TD
+
+Vous préférez un service sans investissement ? La formule tout compris
+
+Plutôt que d’acquérir le système, optez pour une mensualité unique qui couvre l’ensemble : le matériel, les autorisations de vol, les assurances, l’entretien et le pilote. Vous bénéficiez de la surveillance par drone sans immobilisation de capital ni gestion opérationnelle. Contactez-nous pour plus d’informations.
+
+Le service opéré est assuré par PIM Consult, maison mère de Drone Parts Center : surveillance autonome par drone, avec le dock, les autorisations BVLOS et la supervision compris dans l’abonnement.
+
+Questions d'infrastructure
+
+Prérequis du site
+
+L’installation d’un Dock 3 repose sur trois prérequis :
+
+Dalle béton : surface plane et stable pour ancrer la station (dimensions minimales fournies par DJI).
+
+Alimentation électrique : raccordement au réseau électrique du site.
+
+Connexion réseau : 4G ou fibre pour la communication entre le dock et FlightHub 2.
+
+Hébergement des données : cloud ou On-Premises
+
+FlightHub 2 existe en plusieurs versions selon vos exigences de souveraineté des données.
+
+FlightHub 2 Business (inclus dans le pack) : plateforme cloud hébergée sur des serveurs AWS en Virginie et à Francfort, certifiée ISO/IEC 27001 et ISO 27701. Adaptée à la majorité des organisations.
+
+FlightHub 2 Enterprise : mêmes garanties de sécurité, avec stockage cloud illimité et quotas dédiés par appareil raccordé (plutôt que mutualisés), pour les flottes de Dock exploitées de façon intensive.
+
+FlightHub 2 On-Premises : déploiement dans un environnement intranet totalement isolé, sans transmission vers des serveurs externes, via un boîtier matériel AIO. Recommandé pour l’énergie, les infrastructures critiques et les services de police et de secours traitant des données confidentielles.
+
+Cadre réglementaire
+
+Le Dock 3 opère en BVLOS (Beyond Visual Line of Sight, hors vue directe du pilote). Ce type d’opération relève de la catégorie spécifique de la réglementation européenne EASA et nécessite une autorisation basée sur une évaluation des risques SORA (Specific Operations Risk Assessment), avec dépôt du dossier auprès de la DGTA en Belgique. Le Dock 3 et les drones Matrice 4D/4TD sont certifiés C2 et C6 par l’EASA, une double certification indispensable pour les opérations automatisées en catégorie spécifique. Les zones de police et de secours opèrent sous des exemptions légales et n’ont pas besoin d’autorisations dérivées EASA pour leurs missions BVLOS. Drone Parts Center accompagne ses clients privés dans le montage complet du dossier SORA, de l’évaluation initiale des risques à l’obtention de l’autorisation.
+
+Matrice 4TD ou Matrice 4D : quel drone pour votre Dock 3 ?
+
+Le M4TD s’impose pour toute mission nécessitant une détection thermique ou une intervention de nuit (surveillance de site, sécurité publique, recherche de personnes), tandis que le M4D convient aux opérations de documentation et d’inspection en conditions diurnes, sans besoin de vision thermique.
+
+Questions fréquentes
+
+Le Dock 3 est-il autorisé à voler en BVLOS ?
+
+Oui. Le Dock 3 opère en BVLOS (hors vue directe du pilote), sous la catégorie spécifique de la réglementation EASA. Une autorisation basée sur une évaluation des risques SORA est requise, avec dépôt du dossier auprès de la DGTA en Belgique. Les zones de police et de secours bénéficient d’exemptions légales pour ce type de mission. Drone Parts Center accompagne ses clients privés dans le montage du dossier SORA.
+
+Qui pilote le drone au quotidien ?
+
+Aucun pilote n’est nécessaire sur site. Vos opérateurs planifient et supervisent les missions depuis FlightHub 2, via un simple navigateur web, où qu’ils se trouvent. Deux journées de formation (Niveau 1 et Niveau 2 Dock 3) sont incluses dans le pack pour structurer cette prise en main.
+
+Que se passe-t-il par mauvais temps ?
+
+Le Dock 3 est certifié IP56 et fonctionne de -30°C à +50°C. Le vent maximal supporté à l’atterrissage est de 12 m/s (spécifications officielles DJI). Le Matrice 4TD, certifié IP55, intègre également un mode Night Scene et un éclairage auxiliaire NIR pour les opérations de nuit.
+
+Combien de temps pour déployer une mission après une alerte ?
+
+Le cycle complet se déclenche en 55 secondes dès la réception de l’alerte. Le drone décolle en 10 secondes et peut, grâce à la fonction Open and Fly de FlightHub 2, rejoindre un point situé à 1 km et 100 m d’altitude en moins de 100 secondes.
+
+Qui assure la maintenance du Dock 3 et du drone ?
+
+Le Matrice 4TD est livré avec 1 an de DJI Care Enterprise Plus, renouvelable jusqu’à 2 fois. Pour son entretien, les formules DJI Maintenance Basic et Standard sont présentées dans notre programme de maintenance. Pour la station Dock 3, contactez-nous.
+
+Les données peuvent-elles rester sur notre propre infrastructure ?
+
+Oui. FlightHub 2 On-Premises permet un déploiement dans un environnement intranet totalement isolé, sans transmission vers des serveurs externes, via un boîtier matériel AIO. Cette option s’adresse aux organisations soumises à des exigences de cybersécurité strictes (énergie, infrastructures critiques, police et secours).
+
+Discutons de votre projet de surveillance de site
+
+Drone Parts Center, revendeur agréé DJI Enterprise pour le Benelux (note Google 4,9/5 sur 265 avis, DJI Enterprise Gold Partner), a déjà équipé plus de 20 zones de police en Belgique. Notre atelier est basé à Nivelles.
+
+Demandez votre étude de faisabilité gratuite ou une démonstration sur site via notre formulaire de contact.
+
+Voir tout le matériel Drone-in-the-Box.

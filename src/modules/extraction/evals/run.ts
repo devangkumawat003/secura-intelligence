@@ -1,0 +1,77 @@
+/**
+ * The eval runner (FR-AIC-7/8): scores a prompt version on the test set and
+ * records the score on the version. With --gate it exits 1 unless the
+ * candidate passes (FR-AIC-8). Nothing is proposed to the app.
+ *
+ *   npm run eval                              (the live reader prompt)
+ *   npm run eval -- --prompt <id>             (a draft reader version)
+ *   npm run eval:gate -- --prompt <id>        (exit 1 unless it beats the live one)
+ *   npm run eval -- --step kundli [--prompt <id>]
+ *       one trial Kundli per test-set agency, scored by the automatic checks
+ *       (every fact line cited, quotes found, nothing deployed from future
+ *       intent). A person must also mark a trial reviewed in Settings › AI ›
+ *       Prompts before the version can go live.
+ */
+import { evalKundli, evalReader, loadPromptVersion, loadGold, readerGate, storedReaderScore } from "../server/eval";
+import { loadEnv, serviceClient } from "../../../../scripts/seed/lib";
+
+async function main() {
+  const args = process.argv.slice(2);
+  const gate = args.includes("--gate");
+  const arg = (name: string) => (args.includes(name) ? (args[args.indexOf(name) + 1] ?? null) : null);
+  const promptId = arg("--prompt");
+  const step = arg("--step") === "kundli" ? "kundli" : "reader";
+
+  const { aiProviderConfig, modelFor } = await import("../server/provider");
+  const provider = aiProviderConfig();
+  if (!provider.config) throw new Error(provider.reason);
+  const db = serviceClient(loadEnv());
+
+  if (!promptId) {
+    // Seeds the step's first version from prompts/<step>/v1.md when none is live yet.
+    const { livePrompt } = await import("../server/prompts");
+    await livePrompt(db, step);
+  }
+  const candidate = await loadPromptVersion(db, step, promptId);
+  if (!candidate) {
+    throw new Error(promptId ? "That prompt version was not found." : `No live ${step} prompt yet: use the feature once (or draft a version in Settings › AI › Prompts) and pass --prompt <id>.`);
+  }
+  const model = modelFor(provider.config, step === "kundli" ? "research" : "reader", candidate.model);
+  if (!model) throw new Error("No model configured (AI_MODEL_READER / AI_MODEL_AGENT).");
+  const gold = loadGold();
+  console.log(`Eval: ${candidate.label} on ${gold.cases.length} test-set pages with ${model}`);
+
+  if (step === "kundli") {
+    const score = await evalKundli(provider.config, model, candidate.body, (l) => console.log(l));
+    console.log("\nScore:", score);
+    const rec = await db.rpc("record_prompt_eval", { p_id: candidate.id, p_score: score });
+    console.log(rec.error ? `could not record the score: ${rec.error.message}` : `Recorded on ${candidate.label}.`);
+    console.log(score.gatePassed ? "CHECKS: pass (a person must still mark a trial reviewed)" : `CHECKS: fail — ${score.why.join("; ")}`);
+    if (gate && !score.gatePassed) process.exit(1);
+    return;
+  }
+
+  const total = await evalReader(provider.config, model, candidate.body, (l) => console.log(l));
+  const summary = storedReaderScore(total);
+  console.log("\nScore:", summary);
+  if (candidate.status === "live" && candidate.eval_score) {
+    // The live version's recorded score is the gate's baseline: never overwrite it. Compare instead (the drift check).
+    const g = readerGate(total, candidate.eval_score);
+    console.log("Recorded score (baseline, kept):", candidate.eval_score);
+    console.log(g.ok ? "Same or better than recorded." : `Lower than recorded: ${g.why.join("; ")}`);
+  } else {
+    const rec = await db.rpc("record_prompt_eval", { p_id: candidate.id, p_score: summary });
+    console.log(rec.error ? `could not record the score: ${rec.error.message}` : `Recorded on ${candidate.label}.`);
+  }
+  if (gate) {
+    const live = candidate.status === "live" ? null : (await loadPromptVersion(db, "reader", null))?.eval_score;
+    const g = readerGate(total, live ?? null);
+    console.log(g.ok ? "GATE: pass" : `GATE: fail — ${g.why.join("; ")}`);
+    if (!g.ok) process.exit(1);
+  }
+}
+
+main().catch((err: unknown) => {
+  console.error(err);
+  process.exit(1);
+});

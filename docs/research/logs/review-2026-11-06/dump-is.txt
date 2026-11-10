@@ -1,0 +1,110 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 47ae700b-2204-44ea-95a9-7deb583a17bf · National Commissioner of the Icelandic Police | Ríkislögreglustjóri · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Nýta dróna til að stórefla löggæsluna · https://www.mbl.is/frettir/innlent/2026/02/05/nyta_drona_til_ad_storefla_loggaesluna/ · published ? · [2356291f-4802-40be-8e5e-559a1639618f]
+   - stage = "deployed" · words: "Fjórir drónar eru þegar komnir í notkun og hafa verið nýttir í um 80 verkefnum lögreglunnar."
+     EN: "Four drones are already in use and have been used in about 80 police operations."
+     second reader: The passage says the four drones are already in use, supporting deployed.
+   ids: 67b775f3-a911-4bdc-aa39-d88257c2d6d5
+
+========== ACCOUNT d414f9f6-af32-4b1e-90b2-ddcd98aa2a61 · ICE-SAR (Slysavarnafélagið Landsbjörg) | Slysavarnafélagið Landsbjörg · 2 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Svona geta drónar aðstoðað við leit og björgun hjá Landsbjörg - Vísir · https://www.visir.is/g/20181033302d/svona-geta-dronar-adstodad-vid-leit-og-bjorgun-hja-landsbjorg · published ? · [d06311bb-5cd0-489b-b85b-8b47ba47916e]
+   - stage = "deployed" · words: "Hann segir að drónar séu mikið notaðir til að skoða aðkomu að fólki í vanda á landinu."
+     EN: "He says that drones are widely used to inspect access to people in distress around the country."
+     second reader: The sentence says drones are widely used, so it supports deployed, but it names no agency; the proposal leaves agency blank.
+   ids: 0bdad03c-a1cf-4dd6-8563-264bd59b0ff7
+
+#2 people · second reader: ok · {"role":"umsjónarmaður dróna","proofType":"quoted"}
+   page: Svona geta drónar aðstoðað við leit og björgun hjá Landsbjörg - Vísir · https://www.visir.is/g/20181033302d/svona-geta-dronar-adstodad-vid-leit-og-bjorgun-hja-landsbjorg · published ? · [d06311bb-5cd0-489b-b85b-8b47ba47916e]
+   - role = "umsjónarmaður dróna" · words: "segir Ólafur Jón Jónsson, umsjónarmaður dróna hjá Landbjörg"
+     EN: "says Ólafur Jón Jónsson, drone coordinator at Landsbjörg"
+     second reader: The passage identifies Ólafur Jón Jónsson as umsjónarmaður dróna hjá Landbjörg.
+   - proofType = "quoted" · words: "„Saga dróna í leit og björgun á Íslandi er frekar stutt og nær aftur til ársins 2015,“ segir Ólafur Jón Jónsson"
+     EN: "“The history of drones in search and rescue in Iceland is fairly short and goes back to 2015,” says Ólafur Jón Jónsson"
+     second reader: The quoted statement is directly attributed to Ólafur Jón Jónsson.
+   ids: aa840db4-b9cf-4595-8ff9-1147eb473f3d,5d88e048-47d1-4297-88fe-3a71e7e6df70
+
+========== ACCOUNT b06fbc1b-f19f-4206-af10-431b49006e14 · Police Commissioner for the Capital Region | Lögreglustjórinn á höfuðborgarsvæðinu · 2 facts waiting
+
+#1 people · second reader: not_supported · {"role":"aðstoðarlögreglustjóra","championRole":"running"}
+   page: BYLGJAN - Lög­reglan beitir drónum sem fyrsta við­bragði – nær yfir nánast allt höfuð­borgar­svæðið · https://bylgjan.visir.is/g/20262860406d · published ? · [0f3a2655-c64a-410c-8d77-97e71924c4ab]
+   - role = "aðstoðarlögreglustjóra" · words: "Að sögn Ásgeirs Þórs Ásgeirssonar aðstoðarlögreglustjóra er markmiðið að nýta dróna sem fyrsta viðbragð í útköllum."
+     EN: "According to Ásgeir Þórs Ásgeirsson, assistant police commissioner, the aim is to use drones as the first response to calls."
+     second reader: The passage identifies Ásgeir Þór Ásgeirsson as aðstoðarlögreglustjóri.
+   - championRole = "running" · words: "Að sögn Ásgeirs Þórs Ásgeirssonar aðstoðarlögreglustjóra er markmiðið að nýta dróna sem fyrsta viðbragð í útköllum."
+     EN: "According to Ásgeir Þórs Ásgeirsson, assistant police commissioner, the aim is to use drones as the first response to calls."
+     second reader: The words identify Ásgeir's job title but do not state that he is a running champion.
+   ids: 5d57a632-28e1-4cf5-926c-eb6efbc507b3,225fc373-2c74-4a24-911b-06829701609f
+
+#2 people · second reader: wrong · {"proofType":"quoted"}
+   page: Nýta dróna til að stórefla löggæsluna · https://www.mbl.is/frettir/innlent/2026/02/05/nyta_drona_til_ad_storefla_loggaesluna/ · published ? · [2356291f-4802-40be-8e5e-559a1639618f]
+   - proofType = "quoted" · words: "Að sögn Rafns Hilmars Guðmundssonar"
+     EN: "According to Rafn Hilmar Guðmundsson"
+     second reader: The passage attributes the information to Rafn but does not say he was quoted; it is indirect attribution.
+   ids: f2b5952c-7265-4a96-9f4c-3a604a01ea4a
+
+========== ACCOUNT 7c0e994c-2987-4182-9bba-6d9a5729c97a · Police Commissioner for Northeast Iceland | Lögreglustjórinn á Norðurlandi eystra · 6 facts waiting
+
+#1 dock · second reader: wrong · {"vendor":"DJI","model":"DJI Dock 3"}
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - vendor = "DJI" · words: "sex flugdrónum af gerðinni „DJI Dock 3“"
+     EN: "six drones of the “DJI Dock 3” type"
+     second reader: The stated model name “DJI Dock 3” supports DJI as the maker.
+   - model = "DJI Dock 3" · words: "sex flugdrónum af gerðinni „DJI Dock 3“"
+     EN: "six drones of the “DJI Dock 3” type"
+     second reader: The page calls these six drones of model DJI Dock 3, not six docks; Dock 3 is stated in the quoted model name.
+   ids: da972a1d-1409-4283-b3fb-8dc07cef274a,b8bb622d-2094-45f3-9490-078b93d1dd6d
+
+#2 dock · second reader: missed · {"site":"Akureyri"}
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - site = "Akureyri" · words: "Drónarnir verða staðsettir á lykilstöðum í umdæminu þar sem ekki er mönnuð löggæsla allan sólarhringinn, en einnig á Akureyri þar sem umsvif eru mest."
+     second reader: Found by the second reader.
+   ids: 7a826f53-18d6-4f5c-9822-c747eab1d2e3
+
+#3 money/grant · second reader: ok · {"grant.amount":"30 milljónir króna"}
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - grant.amount = "30 milljónir króna" · words: "Heildarkostnaður verkefnisins er áætlaður um 30 milljónir króna"
+     EN: "The total cost of the project is estimated at around 30 million króna"
+     second reader: The passage estimates total project cost at about 30 million Icelandic króna.
+   ids: e5a5e9ec-c828-43a1-8d9b-355e2cb591ff
+
+#4 money/grant · second reader: ok · {"grant.amount":"15 milljónir"}
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - grant.amount = "15 milljónir" · words: "þar af 15 milljónir í fyrstu kaup."
+     EN: "of which 15 million is for the first purchase."
+     second reader: The page says 15 million toward the initial purchases.
+   ids: 5764b2ff-3cae-4c3c-a5ac-0bc709420907
+
+#5 money/grant · second reader: ok · {"grant.amount":"2,5 milljónir"}
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - grant.amount = "2,5 milljónir" · words: "Sveitarfélögunum sex er boðið að leggja fram 2,5 milljónir hvert í stofnkostnað"
+     EN: "The six municipalities are invited to contribute 2.5 million each toward the initial costs"
+     second reader: The passage says each of the six municipalities is invited to contribute 2.5 million toward setup.
+   ids: ec339d24-fe5b-41bb-a8ff-99c523553598
+
+#6 money/grant · second reader: ok · {"grant.amount":"2,5 milljóna króna"}
+   page: Hyggst gera til­raun með lög­reglu­dróna í héraði - Vísir · https://www.visir.is/g/20252777730d/hyggst-gera-til-raun-med-log-reglu-drona-i-heradi · published ? · [b3725c6c-6f94-4880-9e85-9ebf20a7e5de]
+   - grant.amount = "2,5 milljóna króna" · words: "óskað eftir 2,5 milljóna króna styrk á hverju um sig"
+     EN: "a grant of 2.5 million krónur is requested from each"
+     second reader: The quoted text states a requested grant of 2.5 million krónur from each municipality.
+   ids: c147f12e-cabc-40da-9c94-7c3d68e094f9
+
+========== ACCOUNT cb380fd9-ee7f-461a-9844-052a4a180389 · Akureyrarbær | Akureyrarbær · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Bæjarráð Akureyrar tekur þátt í drónaverkefni lögreglunnar · https://www.vikubladid.is/is/moya/news/baejarrad-akureyrar-tekur-thatt-i-dronaverkefni-logreglunnar · published ? · [e8180baa-487c-4ffb-b29f-b2974d357c9c]
+   - stage = "procurement" · words: "Bæjarráð Akureyrar hefur samþykkt að taka þátt í stofnkostnaði við dróna verkefni Lögreglunnar á Norðurlandi eystra"
+     EN: "Akureyri Town Council has agreed to participate in the initial costs of the Northeastern Iceland Police drone project."
+     second reader: Akureyri's town council approved participation in the project’s initial costs, supporting procurement.
+   ids: 73139028-d909-46da-9183-bae585481ace
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":"2,5 milljónir króna"}
+   page: Bæjarráð Akureyrar tekur þátt í drónaverkefni lögreglunnar · https://www.vikubladid.is/is/moya/news/baejarrad-akureyrar-tekur-thatt-i-dronaverkefni-logreglunnar · published ? · [e8180baa-487c-4ffb-b29f-b2974d357c9c]
+   - tender.estimatedValue = "2,5 milljónir króna" · words: "þátttöku í stofnkostnaði að fjárhæð 2,5 milljónir króna"
+     EN: "participation in initial costs in the amount of 2.5 million krónur"
+     second reader: The passage states the requested contribution to initial costs is 2.5 million króna.
+   ids: fb596c57-b05e-47da-86ca-6f8675af8556

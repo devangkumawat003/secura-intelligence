@@ -1,0 +1,51 @@
+{
+  "country": "NO",
+  "source_list": "miljodirektoratet.no; brreg Enhetsregisteret — checked 3 Nov 2026",
+  "rows": [
+    {
+      "name": "Norwegian Environment Agency",
+      "native_name": "Miljødirektoratet",
+      "country": "NO",
+      "agency_type": "environment_agency",
+      "region": "Trøndelag",
+      "domain": "miljodirektoratet.no",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/999601391",
+      "checked_on": "2026-11-03",
+      "notes": "brreg 999601391 MILJØDIREKTORATET (ORGL under Klima- og miljødepartementet 972417882), Trondheim. Region: county of the brreg address (999601391: kommune 5001 TRONDHEIM, SSB classification 104)."
+    },
+    {
+      "name": "Norwegian Nature Inspectorate (SNO)",
+      "native_name": "Statens naturoppsyn",
+      "country": "NO",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.miljodirektoratet.no/om-oss/miljodirektoratets-organisasjon/statens-naturoppsyn/",
+      "checked_on": "2026-11-03",
+      "notes": "'Statens naturoppsyn er miljøforvaltningens operative feltorgan. SNO er en avdeling i Miljødirektoratet.' No own brreg unit. Page on shared host, so domain blank.",
+      "parent": "Miljødirektoratet"
+    },
+    {
+      "name": "Statskog",
+      "native_name": "Statskog SF",
+      "country": "NO",
+      "agency_type": "forestry",
+      "region": "Trøndelag",
+      "domain": "statskog.no",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/966056258",
+      "checked_on": "2026-11-03",
+      "notes": "State-owned land and forest company. brreg 966056258 STATSKOG SF (SF), Namsos. Region: county of the brreg address (966056258: kommune 5007 NAMSOS, SSB classification 104)."
+    },
+    {
+      "name": "Norwegian Water Resources and Energy Directorate (NVE)",
+      "native_name": "Norges vassdrags- og energidirektorat",
+      "country": "NO",
+      "agency_type": "environment_agency",
+      "region": "Oslo",
+      "domain": "nve.no",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/970205039",
+      "checked_on": "2026-11-03",
+      "notes": "brreg 970205039 NORGES VASSDRAGS- OG ENERGIDIREKTORAT (NVE) (ORGL under Energidepartementet 977161630). Flood, landslide and dam safety authority. Region: county of the brreg address (970205039: kommune 0301 OSLO, SSB classification 104)."
+    }
+  ]
+}

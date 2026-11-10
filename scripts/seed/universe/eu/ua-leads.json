@@ -1,0 +1,120 @@
+{
+  "country": "UA",
+  "source_list": "Leads-first pass (7 Nov 2026): civil public-safety accounts from the Phase 0 map docs/research/ua/country-map.md (Prozorro buyer records with ЄДРПОУ, dsns.gov.ua); military units out of scope",
+  "rows": [
+    {
+      "name": "National Police of Ukraine",
+      "native_name": "Національна поліція України",
+      "country": "UA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "npu.gov.ua",
+      "proof_url": "https://prozorro.gov.ua/uk/tender/UA-2026-06-08-013202-a",
+      "checked_on": "2026-11-07",
+      "notes": "Parent of the oblast directorates and the patrol police department (Prozorro buyers 82494bcb, 55bc3a29). Civil public-safety use only; the police assault brigade is out of scope."
+    },
+    {
+      "name": "Main Directorate of the National Police in Kyiv Oblast",
+      "native_name": "Головне управління Національної поліції в Київській області",
+      "country": "UA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "kv.npu.gov.ua",
+      "proof_url": "https://prozorro.gov.ua/uk/tender/UA-2026-11-04-014837-a",
+      "checked_on": "2026-11-07",
+      "notes": "ЄДРПОУ 40108616 (Prozorro buyer, page 82494bcb: 30 × DJI Matrice 4T; 1ce57488: Autel EVO Max 4T).",
+      "parent": "Національна поліція України"
+    },
+    {
+      "name": "Patrol Police Department",
+      "native_name": "Департамент патрульної поліції",
+      "country": "UA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "patrol.police.gov.ua",
+      "proof_url": "https://prozorro.gov.ua/uk/tender/UA-2026-06-08-013202-a",
+      "checked_on": "2026-11-07",
+      "notes": "ЄДРПОУ 40108646 (Prozorro buyer, page 55bc3a29: 'Безпілотні літальні апарати').",
+      "parent": "Національна поліція України"
+    },
+    {
+      "name": "State Emergency Service of Ukraine",
+      "native_name": "Державна служба України з надзвичайних ситуацій",
+      "country": "UA",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "dsns.gov.ua",
+      "proof_url": "https://dsns.gov.ua/news/ostanni-novini/vid-rozvidki-do-gasinnia-masstabnix-pozez-ponad-12-tisiac-raziv-zastosovuvali-riatuvalniki-bezpilotni-ta-robotizovani-sistemi-u-svoyii-roboti-z-pocatku-2025-roku",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 8dbb44f8: rescuers used unmanned and robotic systems over 12,000 times since early 2025; drone directorate."
+    },
+    {
+      "name": "Main Directorate of the State Emergency Service in Chernihiv Oblast",
+      "native_name": "Головне управління Державної служби України з надзвичайних ситуацій у Чернігівській області",
+      "country": "UA",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "cn.dsns.gov.ua",
+      "proof_url": "https://prozorro.gov.ua/uk/tender/UA-2026-10-22-003721-a",
+      "checked_on": "2026-11-07",
+      "notes": "ЄДРПОУ 38590042 (Prozorro buyer, page 871541bf: DJI Matrice 4T).",
+      "parent": "Державна служба України з надзвичайних ситуацій"
+    },
+    {
+      "name": "1st State Fire and Rescue Unit, SES Main Directorate in Zhytomyr Oblast",
+      "native_name": "1 державний пожежно-рятувальний загін Головного управління Державної служби України з надзвичайних ситуацій у Житомирській області",
+      "country": "UA",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "zt.dsns.gov.ua",
+      "proof_url": "https://prozorro.gov.ua/uk/tender/UA-2026-10-22-013537-a",
+      "checked_on": "2026-11-07",
+      "notes": "ЄДРПОУ 38329739 (Prozorro buyer, page 312b4d9f: four quadcopters, 708 000,00 UAH).",
+      "parent": "Державна служба України з надзвичайних ситуацій"
+    },
+    {
+      "name": "State Border Guard Service of Ukraine",
+      "native_name": "Державна прикордонна служба України",
+      "country": "UA",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": "dpsu.gov.ua",
+      "proof_url": "https://prozorro.gov.ua/uk/tender/UA-2026-06-23-003173-a",
+      "checked_on": "2026-11-07",
+      "notes": "Its 10 мобільний прикордонний загін (військова частина 1496, ЄДРПОУ 23311346) bought 100 × DJI Matrice 4T (page 177e7d2f)."
+    },
+    {
+      "name": "Municipal Guard of Kherson City Council",
+      "native_name": "Комунальне підприємство \"Муніципальна варта\" Херсонської міської ради",
+      "country": "UA",
+      "agency_type": "police_local",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://prozorro.gov.ua/uk/tender/UA-2025-12-05-016927-a",
+      "checked_on": "2026-11-07",
+      "notes": "ЄДРПОУ 44403998 (Prozorro buyer, page df048dab: DJI Mavic 3 Pro)."
+    },
+    {
+      "name": "Executive Committee of Kovel City Council",
+      "native_name": "Виконавчий комітет Ковельської міської ради",
+      "country": "UA",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "kovelrada.gov.ua",
+      "proof_url": "https://prozorro.gov.ua/uk/tender/UA-2026-10-28-003674-a",
+      "checked_on": "2026-11-07",
+      "notes": "ЄДРПОУ 04051313 (Prozorro buyer, page b8ab846b: DJI Matrice 4T)."
+    },
+    {
+      "name": "Executive Committee of Novovolynsk City Council",
+      "native_name": "Виконавчий комітет Нововолинської міської ради",
+      "country": "UA",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "nvrada.gov.ua",
+      "proof_url": "https://prozorro.gov.ua/uk/tender/UA-2026-01-23-014603-a",
+      "checked_on": "2026-11-07",
+      "notes": "ЄДРПОУ 04051342 (Prozorro buyer, page 17b178cf: DJI Matrice 4T, Mavic 3T)."
+    }
+  ]
+}

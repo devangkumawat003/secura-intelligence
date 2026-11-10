@@ -1,0 +1,94 @@
+{
+  "country": "NO",
+  "source_list": "DSB 110-sentralene page (saved [91a8e7c7]); brreg Enhetsregisteret; pst.politiet.no — checked 3 Nov 2026",
+  "rows": [
+    {
+      "name": "Midt-Norge 110 Emergency Centre",
+      "native_name": "Midt-Norge 110-sentral IKS",
+      "country": "NO",
+      "agency_type": "fire",
+      "region": "Trøndelag",
+      "domain": null,
+      "proof_url": "https://www.dsb.no/brannsikkerhet/nodmelding/110-sentralene/",
+      "checked_on": "2026-11-03",
+      "notes": "Listed by DSB as the 110 centre for Trøndelag (Trondheim). brreg 916484496 MIDT-NORGE 110-SENTRAL IKS (IKS). Region: county of the brreg address (916484496: kommune 5001 TRONDHEIM, SSB classification 104)."
+    },
+    {
+      "name": "Møre og Romsdal 110 Emergency Centre",
+      "native_name": "Møre og Romsdal 110-sentral KF",
+      "country": "NO",
+      "agency_type": "fire",
+      "region": "Møre og Romsdal",
+      "domain": null,
+      "proof_url": "https://www.dsb.no/brannsikkerhet/nodmelding/110-sentralene/",
+      "checked_on": "2026-11-03",
+      "notes": "Listed by DSB as the 110 centre for Møre og Romsdal (Ålesund). brreg 988380504 MØRE OG ROMSDAL 110-SENTRAL ÅLESUND KF (KF). Region: county of the brreg address (988380504: kommune 1508 ÅLESUND, SSB classification 104)."
+    },
+    {
+      "name": "110 Agder",
+      "native_name": "110 Agder IKS",
+      "country": "NO",
+      "agency_type": "fire",
+      "region": "Agder",
+      "domain": null,
+      "proof_url": "https://www.dsb.no/brannsikkerhet/nodmelding/110-sentralene/",
+      "checked_on": "2026-11-03",
+      "notes": "Listed by DSB as the 110 centre for Agder (Kristiansand). brreg 830301402 110 AGDER IKS (IKS). Region: county of the brreg address (830301402: kommune 4204 KRISTIANSAND, SSB classification 104)."
+    },
+    {
+      "name": "Sør-Øst 110",
+      "native_name": "Sør-Øst 110 IKS",
+      "country": "NO",
+      "agency_type": "fire",
+      "region": "Vestfold",
+      "domain": null,
+      "proof_url": "https://www.dsb.no/brannsikkerhet/nodmelding/110-sentralene/",
+      "checked_on": "2026-11-03",
+      "notes": "Listed by DSB as the 110 centre for Sør-Øst (Tønsberg). brreg 987066857 SØR-ØST 110 IKS (IKS). Region: county of the brreg address (987066857: kommune 3905 TØNSBERG, SSB classification 104)."
+    },
+    {
+      "name": "Øst 110 Emergency Centre",
+      "native_name": "Øst 110-sentral IKS",
+      "country": "NO",
+      "agency_type": "fire",
+      "region": "Akershus",
+      "domain": null,
+      "proof_url": "https://www.dsb.no/brannsikkerhet/nodmelding/110-sentralene/",
+      "checked_on": "2026-11-03",
+      "notes": "Listed by DSB as the 110 centre for Øst (Ski). brreg 820351282 ØST 110-SENTRAL IKS (IKS). Region: county of the brreg address (820351282: kommune 3207 NORDRE FOLLO, SSB classification 104)."
+    },
+    {
+      "name": "Fire Alarm Centre Innlandet",
+      "native_name": "Alarmsentral brann Innlandet",
+      "country": "NO",
+      "agency_type": "fire",
+      "region": "Innlandet",
+      "domain": null,
+      "proof_url": "https://www.dsb.no/brannsikkerhet/nodmelding/110-sentralene/",
+      "checked_on": "2026-11-03",
+      "notes": "Listed by DSB as the 110 centre for Innlandet (Hamar). brreg 919995149 ALARMSENTRAL BRANN INNLANDET (ORGL). Region: county of the brreg address (919995149: kommune 3403 HAMAR, SSB classification 104)."
+    },
+    {
+      "name": "National Municipal Partnership for the 110 Centres",
+      "native_name": "Nasjonalt kommunesamarbeid for 110-sentralene IKS",
+      "country": "NO",
+      "agency_type": "fire",
+      "region": "Oslo",
+      "domain": null,
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/927056453",
+      "checked_on": "2026-11-03",
+      "notes": "Joint company of the municipalities for the 110 centres (buyer in Doffin notice [505ba28d]). brreg 927056453 NASJONALT KOMMUNESAMARBEID FOR 110-SENTRALENE IKS (IKS). Region: county of the brreg address (927056453: kommune 0301 OSLO, SSB classification 104)."
+    },
+    {
+      "name": "Norwegian Police Security Service (PST)",
+      "native_name": "Politiets sikkerhetstjeneste",
+      "country": "NO",
+      "agency_type": "police_national",
+      "region": "Oslo",
+      "domain": "pst.politiet.no",
+      "proof_url": "https://www.pst.politiet.no/",
+      "checked_on": "2026-11-03",
+      "notes": "Co-buyer on the police drone framework (TED 769513-2025 [f6c80c10]). Separate from Politiet. brreg 974769484 POLITIETS SIKKERHETSTJENESTE DEN SENTRALE ENHET (ORGL). Region: county of the brreg address (974769484: kommune 0301 OSLO, SSB classification 104)."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "country": "IT",
+  "source_list": "Leads-first pass IT (7 Nov 2026): strongest accounts from docs/research/it/country-map.md; codes from IndicePA open data, checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of the Interior",
+      "native_name": "Ministero dell'Interno",
+      "country": "IT",
+      "agency_type": "ministry_of_interior",
+      "region": "Lazio",
+      "domain": "interno.gov.it",
+      "proof_url": "https://www.interno.gov.it/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): codice IPA m_it, codice fiscale 97149560589, Palazzo Viminale, comune ISTAT 058091 (Roma), so region Lazio."
+    },
+    {
+      "name": "State Police",
+      "native_name": "Polizia di Stato",
+      "country": "IT",
+      "agency_type": "police_national",
+      "region": "Lazio",
+      "domain": "poliziadistato.it",
+      "proof_url": "https://www.poliziadistato.it/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): 'Ministero dell'Interno - Dipartimento della Pubblica Sicurezza - Polizia di Stato', codice IPA XZR4RNHR, codice fiscale 80202230589, Piazza del Viminale 1, Roma (058091). DJI Matrice 30T bought on MePA (page 7f33ea38).",
+      "parent": "Ministero dell'Interno"
+    },
+    {
+      "name": "National Fire Corps",
+      "native_name": "Corpo nazionale dei vigili del fuoco",
+      "country": "IT",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "vigilfuoco.it",
+      "proof_url": "https://www.vigilfuoco.it/",
+      "checked_on": "2026-11-06",
+      "notes": "National fire service, run by the Dipartimento dei vigili del fuoco, del soccorso pubblico e della difesa civile of the Ministero dell'Interno; no own IPA entry found, so region blank. SAPR nuclei (pages cf73d2d1, 072f32d3, e65498db).",
+      "parent": "Ministero dell'Interno"
+    },
+    {
+      "name": "Rome Provincial Fire Command",
+      "native_name": "Comando provinciale dei vigili del fuoco di Roma",
+      "country": "IT",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.vigilfuoco.it/",
+      "checked_on": "2026-11-06",
+      "notes": "Provincial command of the Corpo nazionale dei vigili del fuoco for the capital; shared host vigilfuoco.it, so domain blank; no own register entry, region blank.",
+      "parent": "Corpo nazionale dei vigili del fuoco"
+    },
+    {
+      "name": "Ministry of Defence",
+      "native_name": "Ministero della Difesa",
+      "country": "IT",
+      "agency_type": "ministry_of_defence",
+      "region": "Lazio",
+      "domain": "difesa.it",
+      "proof_url": "https://www.difesa.it/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): codice IPA m_d, codice fiscale 80234710582, Via XX Settembre 8, Roma (058091). Parent of the Arma dei Carabinieri."
+    },
+    {
+      "name": "Carabinieri",
+      "native_name": "Arma dei Carabinieri",
+      "country": "IT",
+      "agency_type": "military_police",
+      "region": "Lazio",
+      "domain": "carabinieri.it",
+      "proof_url": "https://www.carabinieri.it/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): codice IPA cc, codice fiscale 80236190585, Viale Romania 45, Roma (058091). Tender for 120 SAPR (pages 395212d8, ecebd711).",
+      "parent": "Ministero della Difesa"
+    },
+    {
+      "name": "Financial Guard",
+      "native_name": "Guardia di Finanza",
+      "country": "IT",
+      "agency_type": "customs",
+      "region": "Lazio",
+      "domain": "gdf.gov.it",
+      "proof_url": "https://www.gdf.gov.it/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): codice IPA gdf, codice fiscale 80194230589, Viale XXI Aprile 51, Roma (058091). ENAC BVLOS permits for drones (page ef257baf)."
+    },
+    {
+      "name": "Civil Protection Department",
+      "native_name": "Dipartimento della Protezione Civile",
+      "country": "IT",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "protezionecivile.gov.it",
+      "proof_url": "https://www.protezionecivile.gov.it/",
+      "checked_on": "2026-11-06",
+      "notes": "Department of the Presidenza del Consiglio dei Ministri; flies 'aeromobili di Stato' (page 9b135df0). No own IPA entry found, so region blank."
+    },
+    {
+      "name": "Calabria Region",
+      "native_name": "Regione Calabria",
+      "country": "IT",
+      "agency_type": "regional_government",
+      "region": "Calabria",
+      "domain": "regione.calabria.it",
+      "proof_url": "https://www.regione.calabria.it/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): codice IPA regcal, codice fiscale 02205340793, Cittadella Regionale, Catanzaro (079023), so region Calabria. ENAC permit ITA-OAT-00174 for a DJI Matrice 3DT (page ef257baf)."
+    },
+    {
+      "name": "Monfalcone",
+      "native_name": "Comune di Monfalcone",
+      "country": "IT",
+      "agency_type": "municipality",
+      "region": "Friuli-Venezia Giulia",
+      "domain": "comune.monfalcone.go.it",
+      "proof_url": "https://www.comune.monfalcone.go.it/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): codice IPA c_f356, codice fiscale 00123030314, Piazza della Repubblica 8, comune ISTAT 031012 (Monfalcone, province of Gorizia), so region Friuli-Venezia Giulia. Guardian Eye DJI Dock 3 demo (pages 876f5901, 6d9622fd)."
+    },
+    {
+      "name": "La Spezia",
+      "native_name": "Comune della Spezia",
+      "country": "IT",
+      "agency_type": "municipality",
+      "region": "Liguria",
+      "domain": "comune.sp.it",
+      "proof_url": "https://www.comune.sp.it/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): 'Comune di La Spezia', codice IPA c_e463, codice fiscale 00211160114, Piazza Europa 1, comune ISTAT 011015, so region Liguria. The town calls itself 'Comune della Spezia'. Employer of the Polizia Locale drone unit (page b10032df)."
+    },
+    {
+      "name": "La Spezia Local Police",
+      "native_name": "Polizia Locale della Spezia",
+      "country": "IT",
+      "agency_type": "police_local",
+      "region": "Liguria",
+      "domain": null,
+      "proof_url": "https://www.comune.sp.it/",
+      "checked_on": "2026-11-06",
+      "notes": "Local police of the Comune della Spezia (IPA c_e463, region from the comune's register address); 'Nucleo Droni', four DJI Mavic made state aircraft from 20 May 2024 (page b10032df). Shared host, domain blank.",
+      "parent": "Comune della Spezia"
+    },
+    {
+      "name": "SMA Campania",
+      "native_name": "S.M.A. Sistemi per la Meteorologia e l'Ambiente Campania S.p.A.",
+      "country": "IT",
+      "agency_type": "environment_agency",
+      "region": "Campania",
+      "domain": "smacampania.info",
+      "proof_url": "http://www.smacampania.info/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): codice IPA smasl_, codice fiscale 07788680630, Centro Direzionale Isola E/7, Napoli (063049), so region Campania. Regional company; ENAC BVLOS permit for a 'Dronus K250' (page ef257baf)."
+    },
+    {
+      "name": "ARPAE Emilia-Romagna",
+      "native_name": "Agenzia Regionale per la Prevenzione, l'Ambiente e l'Energia dell'Emilia-Romagna",
+      "country": "IT",
+      "agency_type": "environment_agency",
+      "region": "Emilia-Romagna",
+      "domain": "arpae.it",
+      "proof_url": "https://www.arpae.it/",
+      "checked_on": "2026-11-06",
+      "notes": "IndicePA (indicepa.gov.it open data, Enti): codice IPA arpa, codice fiscale 04290860370, Via Po 5, Bologna (037006), so region Emilia-Romagna. Bought a DJI Matrice 350 (page 19872b62)."
+    }
+  ]
+}

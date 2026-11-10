@@ -1,0 +1,20 @@
+{
+  "country": "SE",
+  "not_included": [
+    {
+      "native_name": "JRCC Sverige (Sjö- och flygräddningscentralen), Sjöfartsverket",
+      "proof_url": "https://www.sjofartsverket.se/",
+      "reason": "Sjöfartsverket 'ansvarar för flygräddningstjänst' and 'sjöräddningstjänst' (saved [c99d9e89]) and is already an account; the JRCC page could not be fetched (timeout, Firecrawl proxy error, no Wayback copy). Internal unit; add as a child once its page is saved."
+    },
+    {
+      "native_name": "Fjällräddningen",
+      "proof_url": "https://data.riksdagen.se/dokument/sfs-2003-789.text",
+      "reason": "'Polismyndigheten ansvarar för fjällräddningstjänst' (saved [c99d9e89]): a police task, so covered by Polismyndigheten."
+    },
+    {
+      "native_name": "Svenska Livräddningssällskapet; Sveriges civilförsvarsförbund; other voluntary bodies",
+      "proof_url": "https://data.riksdagen.se/dokument/sfs-1994-524.text",
+      "reason": "Not checked on their own pages in this pass."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT f54bf979-5535-468f-923a-8c7f817f02f6 · Air Navigation Administration | Administration de la navigation aérienne · 1 facts waiting
+
+#1 people · second reader: ok · {"role":"directeur de l’administration de la Navigation aérienne (ANA)","proofType":"quoted"}
+   page: Survols du Findel : «Des engins d’envergure, pas des petits drones privés» · https://lequotidien.lu/a-la-une/survols-du-findel-des-engins-denvergure-pas-des-petits-drones-prives/ · published ? · [6eb0c613-7c28-4dee-a7ea-308d1ddd482b]
+   - role = "directeur de l’administration de la Navigation aérienne (ANA)" · words: "Andrea Drescher, directeur de l’administration de la Navigation aérienne (ANA), s’est également montré rassurant"
+     EN: "Andrea Drescher, Director of the Air Navigation Administration (ANA), also sought to reassure"
+     second reader: The passage gives Andrea Drescher this role.
+   - proofType = "quoted" · words: "Andrea Drescher, directeur de l’administration de la Navigation aérienne (ANA), s’est également montré rassurant sur le niveau de protection autour du Findel en déclarant que «nous ne sommes pas plus mal lotis qu’un autre grand aéroport à l’étranger»."
+     EN: "Andrea Drescher, Director of the Air Navigation Administration (ANA), also sought to reassure about the level of protection around Findel, stating that “we are no worse off than another large airport abroad.”"
+     second reader: The passage directly quotes Andrea Drescher.
+   ids: 31886fb0-2e02-4033-a171-b46b9de21b09,e2fc5a9f-4afb-4283-a208-4f372a48e7ce
+
+========== ACCOUNT 6833d468-5e87-434e-bdaa-c140a0cdfcc2 · Grand Ducal Police | Police grand-ducale · 6 facts waiting
+
+#1 stage · second reader: - · {"stage":"deployed"}
+   page: La folie des drones gagne le ciel luxembourgeois | Les Frontaliers · https://www.lesfrontaliers.lu/detente/la-folie-des-drones-gagne-le-ciel-luxembourgeois/ · published ? · [ec49f032-7b14-4130-a126-cafc2a3c997a]
+   - stage = "deployed" · words: "Pour parer à tout risque, le Grand-Duché a octroyé un rôle tout particulier à l’Unité spéciale de la Police (USP). Elle dispose ainsi d’appareils permettant d’interrompre la liaison entre un drone indésirable et son pilote."
+     EN: "To guard against any risk, the Grand Duchy has given a special role to the Police Special Unit (USP). It has devices that can interrupt the link between an unwanted drone and its pilot."
+   ids: 7aa9a8e9-bff0-4de4-b54a-d14ebbc3478a
+
+#2 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Helicopters, dogs, and drones: Luxembourg Police Day highlights range of roles and skills within force · https://today.rtl.lu/news/luxembourg/luxembourg-police-day-highlights-range-of-roles-and-skills-within-force-2311325 · published ? · [589e43d7-f4d2-4272-a1e5-07794412f7ae]
+   - stage = "deployed" · words: "Currently, 16 dogs are active within the Luxembourg canine unit."
+     second reader: The passage says 16 dogs are active; it does not state that the drone programme is deployed.
+   ids: e4fffeca-5cea-4987-a34f-147a63d9ce34
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Entrée le 04.10.2022 (PDF) · https://wdocs-pub.chd.lu/docs/exped/0133/119/267196.pdf · published ? · [64694eac-8389-45de-bd43-9de12ac7ed42]
+   - stage = "intent" · words: "Aktuell ass d‘Police amgaangen déi Composante “Dronenerkennung” bei sech ze plangen."
+     EN: "Currently, the Police is in the process of planning the “drone detection” component for itself."
+     second reader: The Police is currently planning the drone-detection component, which supports intent.
+   ids: 97b00952-ba9a-4c97-a23d-4980caed00df
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: D’AC TI V ITÉ S (PDF) · https://police.public.lu/dam-assets/fr/publications/2026/rapport-activites/ra-2025.pdf · published ? · [b2c128fe-f66f-4e93-afa6-a2ac2d6e3c39]
+   - stage = "deployed" · words: "Au total, 1 600 caméras-piétons ont été distribuées, accompagnées de 198 stations d’accueil dédiées à leur recharge et à leur gestion logistique."
+     EN: "In total, 1,600 body-worn cameras were distributed, accompanied by 198 docking stations dedicated to their charging and logistical management."
+     second reader: La distribution des caméras ne suffit pas à établir qu’elles sont en service ; le passage n’indique pas leur mise en usage.
+   ids: 5be94eca-cca8-4841-9d53-939869af35b0
+
+#5 money/grant · second reader: missed · {"grant.amount":6000}
+   page: Helicopters, dogs, and drones: Luxembourg Police Day highlights range of roles and skills within force · https://today.rtl.lu/news/luxembourg/luxembourg-police-day-highlights-range-of-roles-and-skills-within-force-2311325 · published ? · [589e43d7-f4d2-4272-a1e5-07794412f7ae]
+   - grant.amount = 6000 · words: "The cost of a police dog can reach up to €6,000."
+     second reader: Found by the second reader.
+   ids: 242a77ff-0f5e-41b7-b96c-f5046f9ea193
+
+#6 people · second reader: ok · {"role":"directeur général de la police grand-ducale","proofType":"quoted"}
+   page: Les drones «pas faciles à neutraliser» · https://www.lessentiel.lu/fr/story/drones-non-identifies-que-se-passe-t-il-dans-le-ciel-du-luxembourg-103638082 · published ? · [43bfefc1-d3e6-4b41-a993-33e0c9fd4073]
+   - role = "directeur général de la police grand-ducale" · words: "Pascal Peters, directeur général de la police grand-ducale."
+     EN: "Pascal Peters, Director General of the Grand Ducal Police."
+     second reader: The page gives Pascal Peters this exact role.
+   - proofType = "quoted" · words: "a renchéri Pascal Peters, directeur général de la police grand-ducale."
+     EN: "Pascal Peters, Director General of the Grand Ducal Police, added."
+     second reader: The page says Peters “a renchéri,” attributing the preceding quoted statement to him.
+   ids: 0e2130c7-eb19-48f2-abeb-b123dd97953b,eb236f21-c8ab-4274-b953-2b07631f73a8
+
+========== ACCOUNT 135c01fe-ebc4-4b26-8fab-e07b9471d5b1 · High Commission for National Protection (HCPN) | Haut-Commissariat à la protection nationale · 1 facts waiting
+
+#1 people · second reader: ok · {"role":"haut-commissaire à la protection nationale (HCPN)"}
+   page: Survols du Findel : «Des engins d’envergure, pas des petits drones privés» · https://lequotidien.lu/a-la-une/survols-du-findel-des-engins-denvergure-pas-des-petits-drones-prives/ · published ? · [6eb0c613-7c28-4dee-a7ea-308d1ddd482b]
+   - role = "haut-commissaire à la protection nationale (HCPN)" · words: "le haut-commissaire à la protection nationale (HCPN) Guy Bley explique"
+     EN: "the High Commissioner for National Protection (HCPN) Guy Bley explains"
+     second reader: The passage gives Guy Bley this role.
+   ids: 70e60711-d420-4d21-b20c-909d4ec42d58

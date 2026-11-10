@@ -1,0 +1,51 @@
+{
+  "country": "IE",
+  "source_list": "about.hse.ie; neoc.ie (National Ambulance Service); redcross.ie; orderofmaltaireland.org — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Health Service Executive",
+      "native_name": "Health Service Executive",
+      "country": "IE",
+      "agency_type": "ems",
+      "region": null,
+      "domain": "hse.ie",
+      "proof_url": "https://about.hse.ie/news/hse-national-ambulance-service-recruiting-new-roles-across-country/",
+      "checked_on": "2026-11-06",
+      "notes": "National health service; runs the National Ambulance Service ('the HSE National Ambulance Service (NAS)', about.hse.ie). Typed ems here as the body that buys for NAS. No national register number: a public body, not a company (core.cro.ie is behind a bot check in any case). Region blank."
+    },
+    {
+      "name": "National Ambulance Service",
+      "native_name": "National Ambulance Service",
+      "country": "IE",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://neoc.ie/local/staticpage/view.php?page=about-neoc",
+      "checked_on": "2026-11-06",
+      "notes": "'The National Ambulance Service is the statutory pre-hospital emergency and intermediate care provider for the state. In the Dublin area, ambulance services are provided by NAS and Dublin Fire Brigade (DFB)' (neoc.ie). '2,300 staff across 118 locations' (about.hse.ie 3c4f21a3). Part of the HSE. Its own site nationalambulanceservice.ie showed a maintenance page (801bc4bc), so domain blank. Region blank.",
+      "parent": "Health Service Executive"
+    },
+    {
+      "name": "Irish Red Cross",
+      "native_name": "Irish Red Cross",
+      "country": "IE",
+      "agency_type": "ems",
+      "region": null,
+      "domain": "redcross.ie",
+      "proof_url": "https://www.redcross.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "Own site: 'Irish Red Cross volunteers helping communities across Ireland'. Voluntary ambulance and first aid. Charity number not checked. Region blank."
+    },
+    {
+      "name": "Order of Malta Ireland",
+      "native_name": "Order of Malta Charity Ireland",
+      "country": "IE",
+      "agency_type": "ems",
+      "region": null,
+      "domain": "orderofmaltaireland.org",
+      "proof_url": "https://orderofmaltaireland.org/",
+      "checked_on": "2026-11-06",
+      "notes": "Own site (title 'Order of Malta Charity Ireland'); voluntary ambulance corps. Native name is the site's own title 'Order of Malta Charity Ireland'. Charity number not checked. Region blank."
+    }
+  ]
+}

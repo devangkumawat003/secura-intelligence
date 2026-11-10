@@ -1,0 +1,15 @@
+{
+  "country": "NL",
+  "not_included": [
+    {
+      "native_name": "Koninklijke Marechaussee",
+      "proof_url": "https://organisaties.overheid.nl/6638/Koninklijke_Marechaussee/",
+      "reason": "Already an account (imported 1 Nov 2026 from nl.json); its parent is set to Defensie afterwards with setParentAction, as the register lists it as an Organisatieonderdeel of Defensie."
+    },
+    {
+      "native_name": "Koninklijke Marechaussee Caribisch Nederland",
+      "proof_url": "https://organisaties.overheid.nl/6638/Koninklijke_Marechaussee/",
+      "reason": "Caribbean Netherlands, left out for now (country map block J.1)."
+    }
+  ]
+}

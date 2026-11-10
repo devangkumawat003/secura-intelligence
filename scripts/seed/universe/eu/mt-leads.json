@@ -1,0 +1,28 @@
+{
+  "country": "MT",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/mt/country-map.md (pulizija.gov.mt, homeaffairs.gov.mt, TED, etenders.gov.mt)",
+  "rows": [
+    {
+      "name": "Malta Police Force",
+      "native_name": "Malta Police Force",
+      "country": "MT",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "pulizija.gov.mt",
+      "proof_url": "https://pulizija.gov.mt/en/european-union-funding/",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 32df9d76. Tethered UAS + surveillance van CT3021/2025 (TED 30792f67, eTenders 7df42696, buyer 'Police Department'); UAV in Blue Lives 2023 (ecb810af). English is an official language; the force names itself in English on its own site."
+    },
+    {
+      "name": "Civil Protection Department",
+      "native_name": "Civil Protection Department",
+      "country": "MT",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://homeaffairs.gov.mt/civil-protection-department/",
+      "checked_on": "2026-11-07",
+      "notes": "Ministry page 63b80177: national fire and rescue ('over one hundred fire and rescue appliances'), so it covers Valletta. Cap. 411 (a2e31c07). Underwater drone (8c5bf335). Maltese 'Protezzjoni Ċivili' (fef0487a)."
+    }
+  ]
+}

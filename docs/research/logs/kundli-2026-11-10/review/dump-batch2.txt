@@ -1,0 +1,1286 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT bf522324-6b18-46c2-92c4-20bdefe8f634 · Hamburg Police | Polizei Hamburg · 36 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Autel EuvoMax 4T"}
+   page: Drohnenüberwachung der Polizei in Hamburg: Neue Augen in der Luft · https://taz.de/Drohnenueberwachung-der-Polizei-in-Hamburg-Neue-Augen-in-der-Luft/!6207282/ · published ? · [8b9005fd-3f0e-4bb2-b319-c2a73c73dc08]
+   - vendor = "DJI" · words: "Drohnen, von denen bisher 36 Stück des Modells „Autel EuvoMax 4T“ und des Herstellers DJI angeschafft wurden"
+     EN: "drones, of which 36 so far of the model “Autel EuvoMax 4T” and from the manufacturer DJI have been acquired"
+     second reader: The passage explicitly names DJI as the manufacturer.
+   - model = "Autel EuvoMax 4T" · words: "Drohnen, von denen bisher 36 Stück des Modells „Autel EuvoMax 4T“ und des Herstellers DJI angeschafft wurden"
+     EN: "drones, of which 36 so far of the model “Autel EuvoMax 4T” and from the manufacturer DJI have been acquired"
+     second reader: The passage names the model „Autel EuvoMax 4T“.
+   ids: e2c1ac88-d7f3-4d55-9026-92eeedcb491f,e8eed6ac-fcfb-4234-9bf1-531195a6f2c9
+
+#2 dock · second reader: missed · {"site":"auf den Aludeckel eines Pkw-Anhängers"}
+   page: Innovation: Wie ein autonomes Drohnenkonzept die Polizeiarbeit in Hamburg revolutionieren soll - WELT · https://www.welt.de/regionales/hamburg/article6a1014c8af9f246e56410b28/innovation-wie-ein-autonomes-drohnenkonzept-die-polizeiarbeit-in-hamburg-revolutionieren-soll.html · published ? · [fed6f248-d567-4aea-a4d4-0a01357ef729]
+   - site = "auf den Aludeckel eines Pkw-Anhängers" · words: "Zwei Drohnendocks haben die Polizisten auf den Aludeckel eines Pkw-Anhängers geschraubt."
+     second reader: Found by the second reader.
+   - site = "auf dem Parkplatz des Stage Theaters im Hafen" · words: "Zum Hafengeburtstag steht die Drohneneinheit auf dem Parkplatz des Stage Theaters im Hafen."
+     second reader: Found by the second reader.
+   ids: 4d8e928d-dba3-4b30-943c-404d9bb5701d,8315b258-ff8c-4f76-884b-4a234344036d
+
+#3 dock · second reader: missed · {"site":"Niedernfelder Ufer"}
+   page: 23/4538 SKA: Einsatz von Drohnen bei der Polizei Hamburg · https://www.buergerschaft-hh.de/parldok/dokument/104372/23_04538_einsatz_von_drohnen_bei_der_polizei_hamburg.pdf · published ? · [4777397f-5b84-4a9e-9685-c5652610056f]
+   - site = "Niedernfelder Ufer" · words: "Der am 14. Juni 2024 eröffnete dronePORT am Niedernfelder Ufer"
+     second reader: Found by the second reader.
+   ids: 939739ae-5354-4707-a708-8e99e93ea2c2
+
+#4 dock · second reader: wrong · {"count":24}
+   page: Starterlaubnis für das neue Luftkompetenzzentrum · https://www.polizei.hamburg/starterlaubnis-fuer-das-neue-luftkompetenzzentrum-961852 · published ? · [4db411ee-8970-4dd3-889d-242e2aff7bd7]
+   - count = 24 · words: "Derzeit verfügt die Polizei Hamburg über 24 Drohnen an diversen Dienststellen"
+     EN: "Hamburg Police currently has 24 drones at various departments"
+     second reader: 24 is the number of drones, not docks.
+   ids: eac5ebef-f83a-475f-9c14-e3021c08fe2c
+
+#5 dock · second reader: ok · {"vendor":"DJI","model":"Matrice-Baureihe"}
+   page: 23/5823 SKA: Drohnen bei der Polizei Hamburg  · https://www.buergerschaft-hh.de/parldok/dokument/105756/23_05823_drohnen_bei_der_polizei_hamburg.pdf · published ? · [cdc84337-969a-4bb3-9369-b747684aab56]
+   - vendor = "DJI" · words: "Die Polizei Hamburg plant ein flächendeckendes Drohnennetz in der Stadt und testet laut Artikel der Zeitung „Die Welt“ DJI-Drohnen der Matrice-Baureihe."
+     EN: "Hamburg Police plans a citywide drone network and, according to the newspaper Die Welt, is testing DJI drones of the Matrice series."
+     second reader: The passage explicitly identifies the drones as DJI.
+   - model = "Matrice-Baureihe" · words: "Die Polizei Hamburg plant ein flächendeckendes Drohnennetz in der Stadt und testet laut Artikel der Zeitung „Die Welt“ DJI-Drohnen der Matrice-Baureihe."
+     EN: "Hamburg Police plans a citywide drone network and, according to the newspaper Die Welt, is testing DJI drones of the Matrice series."
+     second reader: The model series is stated as „Matrice-Baureihe“.
+   ids: e4e0b743-3251-4857-ae33-d136f1fa8015,14b72540-5f3a-43e4-8614-0e9b6efd5bda
+
+#6 dock · second reader: wrong · {"count":2}
+   page: 22/18134 SKA: Einsatz von Drohnen bei der Polizei Hamburg (IV) · https://www.buergerschaft-hh.de/parldok/dokument/90527/22_18134.pdf · published ? · [c21b2b0d-4215-4b18-b1b0-b6db66e16024]
+   - count = 2 · words: "Die Polizei hat im Sinne der Fragestellungen am 11. Januar 2025 zwei ULS eingesetzt."
+     EN: "Hamburg Police used two UAS on January 11, 2025, within the meaning of the questions."
+     second reader: Two is the number of ULS used, not a dock count.
+   - date = "2025-01-11" · words: "Die Polizei hat im Sinne der Fragestellungen am 11. Januar 2025 zwei ULS eingesetzt."
+     EN: "Hamburg Police used two UAS on January 11, 2025, within the meaning of the questions."
+     second reader: The passage gives the date as 11 January 2025.
+   ids: c2f42279-8c49-4f5e-b664-5d845fefde43,96e219f8-149c-47f6-a497-2cbe981999b7  (date row: 96e219f8-149c-47f6-a497-2cbe981999b7)
+
+#7 dock · second reader: wrong · {"count":27}
+   page: 22/18134 SKA: Einsatz von Drohnen bei der Polizei Hamburg (IV) · https://www.buergerschaft-hh.de/parldok/dokument/90527/22_18134.pdf · published ? · [c21b2b0d-4215-4b18-b1b0-b6db66e16024]
+   - count = 27 · words: "Die Polizei verfügt derzeit über 27 ULS."
+     EN: "The police currently have 27 UAS."
+     second reader: 27 is the number of ULS the police have, not a dock count.
+   ids: 4135666b-6c80-4ca1-98a4-5dc7916172b3
+
+#8 dock · second reader: missed · {"vendor":"Argus Interception","model":"A1-Falke","site":"Hamburg"}
+   page: Argus: Hamburg Police Procure Counter-UAS Drones · https://militaeraktuell.at/en/hamburg-police-procure-counter-uas-drones-from-argus-interception/ · published ? · [dd7cf269-5608-4e4d-8c27-ee140a3a85ff]
+   - vendor = "Argus Interception" · words: "Hamburg is investing in additional state-of-the-art counter-UAS systems from Argus Interception."
+     second reader: Found by the second reader.
+   - model = "A1-Falke" · words: "The goal is to put the procured A1-Falke systems into service before the end of this year."
+     second reader: Found by the second reader.
+   - site = "Hamburg" · words: "To further expand these capabilities and strengthen police drone defense, Hamburg is investing in additional state-of-the-art counter-UAS systems from Argus Interception."
+     second reader: Found by the second reader.
+   ids: 453431dd-872d-4378-a1fd-251d5eef737b,6217fa85-6c31-4384-8191-879602c025c1,39cb00d3-c0e2-43dd-a302-81b507e3d441
+
+#9 stage · second reader: ok · {"stage":"intent"}
+   page: Drohnenüberwachung der Polizei in Hamburg: Neue Augen in der Luft · https://taz.de/Drohnenueberwachung-der-Polizei-in-Hamburg-Neue-Augen-in-der-Luft/!6207282/ · published ? · [8b9005fd-3f0e-4bb2-b319-c2a73c73dc08]
+   - stage = "intent" · words: "plant er, die Polizeihubschrauber „Libelle“ und „Libelle 1“ durch Drohnen zu ersetzen."
+     EN: "plans to replace the police helicopters “Libelle” and “Libelle 1” with drones."
+     second reader: „plant er“ describes a plan, which supports the intent stage.
+   - stage = "deployed" · words: "Eingesetzt wurde eine Polizeidrohne zum Beispiel vergangenen Silvester im Stadtteil Steilshoop"
+     EN: "A police drone was deployed, for example, last New Year’s Eve in the Steilshoop district"
+     second reader: The passage says a police drone was used during New Year's Eve in Steilshoop.
+   ids: 5c2302fc-1ec5-4938-89ca-43fc02da9fca,ad7ec1cb-1b9e-47ac-9909-2d514edafb3c
+
+#10 stage · second reader: wrong · {"stage":"deployed"}
+   page: Internationale Drohnenbranche zeigt Use Cases in Hamburg · https://hamburg-business.com/de/news/internationale-drohnenbranche-zeigt-use-cases-in-hamburg · published ? · [aa8b1d78-18c7-455e-8d8f-9b658ce7d669]
+   - stage = "deployed" · words: "Die Eröffnung des Droneport durch Hamburg Port Authority (HPA), Polizei Hamburg und Hamburg Aviation im Juli 2024 war ein Meilenstein für die Entwicklung der Zukunftstechnologie am Standort."
+     EN: "The opening of the Droneport by Hamburg Port Authority (HPA), Hamburg Police and Hamburg Aviation in July 2024 was a milestone for the development of future technology at the site."
+     second reader: The words establish the Droneport's opening, not that Hamburg Police's drone programme is deployed.
+   - date = "2024" · words: "Die Eröffnung des Droneport durch Hamburg Port Authority (HPA), Polizei Hamburg und Hamburg Aviation im Juli 2024 war ein Meilenstein"
+     EN: "The opening of the Droneport by Hamburg Port Authority (HPA), Hamburg Police and Hamburg Aviation in July 2024 was a milestone."
+     second reader: The passage states that the Droneport opened in July 2024.
+   ids: 444ef741-8fe0-47ee-abd0-640b3190be1c,25c9048d-6da0-4356-9800-3b2b4a9d060f  (date row: 25c9048d-6da0-4356-9800-3b2b4a9d060f)
+
+#11 stage · second reader: wrong · {"stage":"deployed"}
+   page: Aus für die „Libellen“: Polizei Hamburg stationiert Drohnen auf Dächern der Kommissariate · https://www.abendblatt.de/hamburg/politik/article412904047/polizei-stationiert-drohnen-auf-daechern-der-hamburger-kommissariate.html · published ? · [4d1caf89-d384-4100-9df8-2d8b96139e2e]
+   - stage = "deployed" · words: "Polizei stationiert Drohnen auf Dächern der Kommissariate"
+     EN: "Police stations drones on the roofs of the police stations"
+     second reader: Die Überschrift sagt, dass Drohnen stationiert werden; der Zukunftsbezug belegt keine bereits erfolgte Einführung.
+   ids: abeadda8-3c4c-4d66-88b9-ff604b6bc7ab
+
+#12 stage · second reader: ok · {"stage":"deployed"}
+   page: Bürgerschaftsfraktion Die Linke Hamburg | Drohnen sind Angriff auf Persönlichkeitsrechte: Linksfraktion kritisiert Einsatz durch Polizei · https://www.linksfraktion-hamburg.de/drohnen-sind-angriff-auf-persoenlichkeitsrechte-linksfraktion-kritisiert-einsatz-durch-polizei/ · published ? · [3353a9ac-ddfa-4404-8593-445a004713cc]
+   - stage = "deployed" · words: "So setzte die Polizei beim Fußballspiel des HSV am 15.05.2024 zwei Drohnen ein."
+     EN: "For example, the police deployed two drones at the HSV football match on 15.05.2024."
+     second reader: The passage says police used two drones at the HSV football match.
+   - date = "2024-05-15" · words: "So setzte die Polizei beim Fußballspiel des HSV am 15.05.2024 zwei Drohnen ein."
+     EN: "For example, the police deployed two drones at the HSV football match on 15.05.2024."
+     second reader: The passage gives the full date as 15.05.2024.
+   ids: 20f45d45-cf67-4f25-b9e3-2304cb9c5a7b,c4b2ab3a-1604-4f78-a049-70529725b094  (date row: c4b2ab3a-1604-4f78-a049-70529725b094)
+
+#13 stage · second reader: wrong · {"stage":"deployed"}
+   page: 23/4538 SKA: Einsatz von Drohnen bei der Polizei Hamburg · https://www.buergerschaft-hh.de/parldok/dokument/104372/23_04538_einsatz_von_drohnen_bei_der_polizei_hamburg.pdf · published ? · [4777397f-5b84-4a9e-9685-c5652610056f]
+   - stage = "deployed" · words: "Die Polizei setzt Drohnen seit Mai 2023 zur Verkehrsüberwachung ein."
+     EN: "The police have been using drones for traffic monitoring since May 2023."
+     second reader: The passage says drones have been used for traffic monitoring since May 2023, supporting deployed.
+   - date = "2023" · words: "Die Polizei setzt Drohnen seit Mai 2023 zur Verkehrsüberwachung ein."
+     EN: "The police have been using drones for traffic monitoring since May 2023."
+     second reader: The passage gives the full date as May 2023; the proposed value omits the stated month.
+   ids: 62f059a2-2cbd-430b-b728-8fba1cb51de8,6fd8f4e0-9320-44cf-93da-467ae472e44d  (date row: 6fd8f4e0-9320-44cf-93da-467ae472e44d)
+
+#14 stage · second reader: ok · {"stage":"pilot"}
+   page: 23/4538 SKA: Einsatz von Drohnen bei der Polizei Hamburg · https://www.buergerschaft-hh.de/parldok/dokument/104372/23_04538_einsatz_von_drohnen_bei_der_polizei_hamburg.pdf · published ? · [4777397f-5b84-4a9e-9685-c5652610056f]
+   - stage = "pilot" · words: "Am 15. Januar 2025 fand erstmalig ein entsprechender Testflug einer Drohne von Hamburg entlang der Unterelbe, die den Erfassungsraum darstellt, bis nach Neuwerk statt"
+     EN: "On 15 January 2025, a corresponding test flight of a drone from Hamburg along the Lower Elbe, which constitutes the area of coverage, to Neuwerk took place for the first time."
+     second reader: The passage explicitly calls the January 15, 2025 flight a test flight, supporting pilot.
+   - date = "2025-01-15" · words: "Am 15. Januar 2025 fand erstmalig ein entsprechender Testflug einer Drohne von Hamburg entlang der Unterelbe, die den Erfassungsraum darstellt, bis nach Neuwerk statt"
+     EN: "On 15 January 2025, a corresponding test flight of a drone from Hamburg along the Lower Elbe, which constitutes the area of coverage, to Neuwerk took place for the first time."
+     second reader: The passage explicitly states the test flight occurred on 15 January 2025.
+   ids: cac29277-690f-4b37-99ce-36603105e1a0,388f93e4-9cca-457d-b3a3-d8ebbb154ad9  (date row: 388f93e4-9cca-457d-b3a3-d8ebbb154ad9)
+
+#15 stage · second reader: wrong · {"stage":"deployed"}
+   page: Starterlaubnis für das neue Luftkompetenzzentrum · https://www.polizei.hamburg/starterlaubnis-fuer-das-neue-luftkompetenzzentrum-961852 · published ? · [4db411ee-8970-4dd3-889d-242e2aff7bd7]
+   - stage = "deployed" · words: "Bereits vor sechs Jahren kam die erste Polizeidrohne zu ihrem Einsatz."
+     EN: "The first police drone was already put into service six years ago."
+     second reader: The words say the first police drone was used six years ago; they do not establish that the programme is deployed now.
+   ids: 6c581aed-0266-4b33-96f7-7c5276992ba6
+
+#16 stage · second reader: ok · {"stage":"intent"}
+   page: 23/5823 SKA: Drohnen bei der Polizei Hamburg  · https://www.buergerschaft-hh.de/parldok/dokument/105756/23_05823_drohnen_bei_der_polizei_hamburg.pdf · published ? · [cdc84337-969a-4bb3-9369-b747684aab56]
+   - stage = "intent" · words: "Die Polizei Hamburg plant ein flächendeckendes Drohnennetz in der Stadt"
+     EN: "Hamburg Police plans a citywide drone network."
+     second reader: „plant“ makes this an intent; the page says it plans a citywide drone network.
+   - stage = "pilot" · words: "Die Polizei Hamburg plant ein flächendeckendes Drohnennetz in der Stadt und testet laut Artikel der Zeitung „Die Welt“ DJI-Drohnen der Matrice-Baureihe."
+     EN: "Hamburg Police plans a citywide drone network and, according to the newspaper Die Welt, is testing DJI drones of the Matrice series."
+     second reader: The passage says the police tests the DJI drones, supporting a pilot stage.
+   ids: ae8153bf-7857-4705-90b0-cbb45ae21614,4d89d9f2-8a21-4c25-95a4-015305546b8e
+
+#17 stage · second reader: ok · {"stage":"pilot"}
+   page: (+) Hamburgs Polizei hat Großes vor: Die Drohnen-Revolution (M+) · https://www.mopo.de/hamburg/polizei/hamburgs-polizei-hat-grosses-vor-die-drohnen-revolution/3949912 · published ? · [5bb067ca-5b9b-4fec-8fa5-c8a3044dbcc6]
+   - stage = "pilot" · words: "Die Polizei testet derzeit in einem Pilotprojekt, was künftig die eigene Arbeit revolutionieren soll."
+     EN: "The police are currently testing in a pilot project what is intended to revolutionize their work in the future."
+     second reader: The text explicitly says the police are currently testing in a pilot project.
+   ids: 3d431ce0-dc54-4410-b35e-b4edfb6d5c03
+
+#18 stage · second reader: ok · {"stage":"deployed"}
+   page: (+) Hamburgs Polizei hat Großes vor: Die Drohnen-Revolution (M+) · https://www.mopo.de/hamburg/polizei/hamburgs-polizei-hat-grosses-vor-die-drohnen-revolution/3949912 · published ? · [5bb067ca-5b9b-4fec-8fa5-c8a3044dbcc6]
+   - stage = "deployed" · words: "Nach Angaben der Polizei kommen Drohnen seit 2021 regelmäßig zum Einsatz."
+     EN: "According to the police, drones have been regularly used since 2021."
+     second reader: The page says the drones have been regularly used since 2021, supporting deployed.
+   - date = "2021" · words: "Nach Angaben der Polizei kommen Drohnen seit 2021 regelmäßig zum Einsatz."
+     EN: "According to the police, drones have been regularly used since 2021."
+     second reader: The page explicitly states regular drone use since 2021.
+   ids: df85b881-447c-44d9-b474-f70635f607da,58b696dc-dd42-4a47-8bbd-305f3345523a  (date row: 58b696dc-dd42-4a47-8bbd-305f3345523a)
+
+#19 stage · second reader: ok · {"stage":"expanded"}
+   page: (+) Hamburgs Polizei hat Großes vor: Die Drohnen-Revolution (M+) · https://www.mopo.de/hamburg/polizei/hamburgs-polizei-hat-grosses-vor-die-drohnen-revolution/3949912 · published ? · [5bb067ca-5b9b-4fec-8fa5-c8a3044dbcc6]
+   - stage = "expanded" · words: "Im Zuge der Fußball-EM 2024 wurde das Aufgebot noch einmal verstärkt."
+     EN: "During the 2024 European Football Championship, the deployment was reinforced once again."
+     second reader: The page says the deployment was reinforced for the 2024 European Football Championship, supporting expanded.
+   - date = "2024" · words: "Im Zuge der Fußball-EM 2024 wurde das Aufgebot noch einmal verstärkt."
+     EN: "During the 2024 European Football Championship, the deployment was reinforced once again."
+     second reader: The page explicitly dates the reinforcement to the 2024 European Football Championship.
+   ids: e72a1a80-fdb9-48be-8ab4-3906634ba85e,c66f8dcc-7fa4-4e61-8a4f-8d4783dc7639  (date row: c66f8dcc-7fa4-4e61-8a4f-8d4783dc7639)
+
+#20 stage · second reader: ok · {"stage":"deployed"}
+   page: 22/18134 SKA: Einsatz von Drohnen bei der Polizei Hamburg (IV) · https://www.buergerschaft-hh.de/parldok/dokument/90527/22_18134.pdf · published ? · [c21b2b0d-4215-4b18-b1b0-b6db66e16024]
+   - stage = "deployed" · words: "Die Polizei hat im Sinne der Fragestellungen am 11. Januar 2025 zwei ULS eingesetzt."
+     EN: "Hamburg Police used two UAS on January 11, 2025, within the meaning of the questions."
+     second reader: The page says two ULS were used on 11 January 2025, supporting use in operation.
+   ids: 6044165a-5392-4ec6-a6a7-721873ad379f
+
+#21 stage · second reader: ok · {"stage":"intent"}
+   page: PressReader.com | Poli­zei­wa­chen par­ken Droh­nen auf ihren Dächern · https://www.pressreader.com/germany/bergedorfer-zeitung/20260820/281672556782687 · published ? · [8892d393-fe05-41f8-8f47-b43ec53b8776]
+   - stage = "intent" · words: "Ziel ist es, ein flä­chen­decken­des Droh­nen­netz über Ham­burg zu span­nen, indem wir auf Dächern aus­ge­wähl­ter Poli­zei­kom­mis­sa­riate Droh­nen sta­tio­nie­ren"
+     EN: "The goal is to establish a comprehensive drone network over Hamburg by stationing drones on the roofs of selected police stations."
+     second reader: “Ziel ist es” states an aim, which supports intent.
+   ids: bb233410-ae61-4fb0-bca2-70bd570703de
+
+#22 stage · second reader: wrong · {"stage":"deployed"}
+   page: PressReader.com | Poli­zei­wa­chen par­ken Droh­nen auf ihren Dächern · https://www.pressreader.com/germany/bergedorfer-zeitung/20260820/281672556782687 · published ? · [8892d393-fe05-41f8-8f47-b43ec53b8776]
+   - stage = "deployed" · words: "Schon heute parkt die Poli­zei Droh­nen in einem unauf­fäl­li­gen Pkw-Anhän­ger an einem erwar­te­ten Ein­satzort und star­tet sie über Joy­sticks aus der Ein­satz­zen­trale."
+     EN: "Police already park drones in an inconspicuous car trailer at an anticipated deployment location and launch them using joysticks from the operations center."
+     second reader: This describes an existing operational use from a car trailer, not drones deployed on station roofs; the roof network is an aim.
+   ids: 942a6217-65e1-424d-b420-487d2f8a8f5c
+
+#23 stage · second reader: ok · {"stage":"procurement"}
+   page: Argus: Hamburg Police Procure Counter-UAS Drones · https://militaeraktuell.at/en/hamburg-police-procure-counter-uas-drones-from-argus-interception/ · published ? · [dd7cf269-5608-4e4d-8c27-ee140a3a85ff]
+   - stage = "procurement" · words: "Hamburg is investing in additional state-of-the-art counter-UAS systems from Argus Interception."
+     second reader: The text says Hamburg is investing in additional counter-UAS systems, supporting procurement.
+   ids: f6024411-c2a2-49df-a0a1-9e9310360939
+
+#24 stage · second reader: ok · {"stage":"intent"}
+   page: Die Zukunft ist schon da! · https://www.polizei.hamburg/die-zukunft-ist-schon-da--897896 · published ? · [5e5e1296-44a4-4c2d-89e0-7ddabe5e3dbd]
+   - stage = "intent" · words: "haben die Polizei Hamburg und die HPA (Hamburg Port Authority) im August 2023 eine gemeinsame Absichtserklärung unterzeichnet."
+     EN: "Hamburg Police and HPA (Hamburg Port Authority) signed a joint declaration of intent in August 2023."
+     second reader: The signed Absichtserklärung supports an intent stage.
+   - date = "2023-08" · words: "haben die Polizei Hamburg und die HPA (Hamburg Port Authority) im August 2023 eine gemeinsame Absichtserklärung unterzeichnet."
+     EN: "Hamburg Police and HPA (Hamburg Port Authority) signed a joint declaration of intent in August 2023."
+     second reader: The passage says August 2023.
+   ids: 655f0940-0a3f-4a7b-a373-3857bca25a8e,de0e611e-eab7-4e74-9a82-10594b565850  (date row: de0e611e-eab7-4e74-9a82-10594b565850)
+
+#25 stage · second reader: ok · {"stage":"pilot"}
+   page: POL-HH: 250116-3. Unterelbeflug von Hamburg nach Neuwerk - HPA Drohnenservice per Leitstand für die Polizei Hamburg erstmalig erfolgreich absolviert · https://www.presseportal.de/blaulicht/pm/6337/5950430 · published ? · [3cf8d77a-1773-46d6-beb0-c4b4d291878f]
+   - stage = "pilot" · words: "Im Rahmen der Zusammenarbeit fand gestern erstmalig der Flug einer Drohne (Unmanned Autonomous Vehicles, UAV) von Hamburg entlang der Unterelbe bis nach Neuwerk statt."
+     EN: "As part of the collaboration, the first flight of a drone (Unmanned Autonomous Vehicles, UAV) from Hamburg along the Lower Elbe to Neuwerk took place yesterday."
+     second reader: The flight was a test, and the text says operating procedures were to be tested.
+   ids: 7a47b8bc-5bdd-4dea-82ac-b3e5a4cca6e6
+
+#26 stage · second reader: ok · {"stage":"procurement"}
+   page: https://www.buergerschaft-hh.de/parldok/dokument/105247/23_05359.pdf · https://www.buergerschaft-hh.de/parldok/dokument/105247/23_05359.pdf · published ? · [a8b5cb9f-174e-4cb0-b7cb-2e31db6aa3bf]
+   - stage = "procurement" · words: "Der Senat beantragt, die Bürgerschaft wolle 1. nach § 39 Absatz 4 LHO für das Haushaltsjahr 2026 außerplanmäßige Investitionsauszahlun gen nach § 39 Absatz 1 LHO im Einzelplan 8.1, Aufgabenbereich 275 Polizei, das Investitions programm „LuKIFG_Drohnenabwehr“ in Höhe von 4.191 Tsd. Euro genehmigen"
+     EN: "The Senate requests that the Bürgerschaft approve the extraordinary investment expenditures for 2026 for the investment programme “LuKIFG_Drohnenabwehr” in the amount of EUR 4.191 thousand."
+     second reader: The passage describes an approved procurement: the Senate requests approval for investment disbursements to acquire counter-drone systems.
+   - date = "2026" · words: "Dafür wurde im Haus haltsjahr 2026 außerplanmäßig das Investitions programm „LuKIFG_Drohnenabwehr“ eingerich tet."
+     EN: "For this purpose, the investment programme “LuKIFG_Drohnenabwehr” was set up on an extraordinary basis in the 2026 fiscal year."
+     second reader: The passage explicitly states the budget year 2026.
+   ids: 453f7855-c523-4d07-8b5a-194a75adf744,2175ce80-bedd-436d-9196-71cd1206b0ff  (date row: 2175ce80-bedd-436d-9196-71cd1206b0ff)
+
+#27 stage · second reader: ok · {"stage":"intent"}
+   page: Hamburg: Wie lange die Polizeihubschrauber Libelle 1 und 2 noch fliegen · https://www.abendblatt.de/hamburg/politik/article413608612/libelle-1-und-2-vor-dem-aus-so-lange-fliegen-die-polizeihubschrauber-noch-1.html · published ? · [fd79175a-f265-4608-a5ae-f485d0891426]
+   - stage = "intent" · words: "Die beiden Polizeihubschrauber, hier die 2004 in Dienst gestellte Libelle 2, haben ausgedient und sollen durch Drohnen an den Polizeiwachen ersetzt werden."
+     EN: "The two police helicopters, here Libelle 2, which entered service in 2004, have had their day and are to be replaced by drones at the police stations."
+     second reader: „sollen … ersetzt werden“ states a future plan, which supports intent.
+   ids: 4b00cfd9-cb7b-4aa2-9593-6673a60c8515
+
+#28 stage · second reader: wrong · {"stage":"deployed"}
+   page: 23/5086 SKA: Abschaffung der Polizei-Hubschrauberstaffel – Folgen für Einsatzfähigkeit, Personal und Kosten · https://www.buergerschaft-hh.de/parldok/dokument/104958/23_05086.pdf · published ? · [00eab175-18eb-4576-9699-b44075fd9e61]
+   - stage = "deployed" · words: "Bereits heute verfügt die bei der Polizei Hamburg eingesetzte Drohnentechnologie über leistungsfähige Kameratechnik"
+     EN: "The drone technology used by Hamburg Police already has powerful camera technology"
+     second reader: It says drone technology is already deployed at Hamburg Police: “bei der Polizei Hamburg eingesetzte Drohnentechnologie”.
+   - date = "2030" · words: "plant der Senat im Übrigen die Umsetzung eines investiven Maßnahmenpakets für Klimaresilienz und Bevölkerungsschutz von insgesamt 60 Millionen Euro in den Jahren bis 2030."
+     EN: "the Senate is also planning to implement an investment package for climate resilience and civil protection totalling 60 million euros in the years up to 2030."
+     second reader: The passage says the package is planned in the years up to 2030; 2030 is not a full date.
+   ids: dce1c5e2-8617-4cb9-a9c0-85afb9138bb7,5184bafe-c444-4be3-9f36-b63dd52cb7a5  (date row: 5184bafe-c444-4be3-9f36-b63dd52cb7a5)
+
+#29 money/grant · second reader: ok · {"grant.programme":"LuKIFG_Drohnenabwehr","grant.amount":"4.191 Tsd. Euro"}
+   page: https://www.buergerschaft-hh.de/parldok/dokument/105247/23_05359.pdf · https://www.buergerschaft-hh.de/parldok/dokument/105247/23_05359.pdf · published ? · [a8b5cb9f-174e-4cb0-b7cb-2e31db6aa3bf]
+   - grant.programme = "LuKIFG_Drohnenabwehr" · words: "Dafür wurde im Haus haltsjahr 2026 außerplanmäßig das Investitions programm „LuKIFG_Drohnenabwehr“ eingerich tet."
+     EN: "For this purpose, the investment programme “LuKIFG_Drohnenabwehr” was set up on an extraordinary basis in the 2026 fiscal year."
+     second reader: The passage names the investment programme “LuKIFG_Drohnenabwehr”.
+   - grant.amount = "4.191 Tsd. Euro" · words: "Die Höhe der Auszahlungen für die Beschaffung der genannten Drohnenabwehrsysteme belaufen sich auf 4.191 Tsd. Euro."
+     EN: "The amount of expenditures for procuring the mentioned drone defence systems is EUR 4.191 thousand."
+     second reader: The passage states disbursements of 4.191 thousand euros for procurement.
+   ids: 97888634-4cf4-4e50-bacd-485e16817039,c4833603-31b6-42e3-a0d3-bcb6c86a0201
+
+#30 money/tender · second reader: missed · {"tender.estimatedValue":"4.191 Tsd. Euro"}
+   page: https://www.buergerschaft-hh.de/parldok/dokument/105247/23_05359.pdf · https://www.buergerschaft-hh.de/parldok/dokument/105247/23_05359.pdf · published ? · [a8b5cb9f-174e-4cb0-b7cb-2e31db6aa3bf]
+   - tender.estimatedValue = "4.191 Tsd. Euro" · words: "Die Höhe der Auszahlungen für die Beschaffung der genannten Drohnenabwehrsysteme belaufen sich auf 4.191 Tsd. Euro."
+     second reader: Found by the second reader.
+   ids: 4a03d79c-9d17-4fa9-9e30-3adb9aac4389
+
+#31 money/grant · second reader: ok · {"grant.amount":"60 Millionen Euro"}
+   page: 23/5086 SKA: Abschaffung der Polizei-Hubschrauberstaffel – Folgen für Einsatzfähigkeit, Personal und Kosten · https://www.buergerschaft-hh.de/parldok/dokument/104958/23_05086.pdf · published ? · [00eab175-18eb-4576-9699-b44075fd9e61]
+   - grant.amount = "60 Millionen Euro" · words: "plant der Senat im Übrigen die Umsetzung eines investiven Maßnahmenpakets für Klimaresilienz und Bevölkerungsschutz von insgesamt 60 Millionen Euro in den Jahren bis 2030."
+     EN: "the Senate is also planning to implement an investment package for climate resilience and civil protection totalling 60 million euros in the years up to 2030."
+     second reader: The passage explicitly states a total of 60 million euros for the investment package.
+   ids: ebbedbac-e604-4fac-9a7d-ec0c4b9dfc89
+
+#32 people · second reader: not_supported · {"role":"Polizeipräsident","proofType":"posting"}
+   page: Drohnenüberwachung der Polizei in Hamburg: Neue Augen in der Luft · https://taz.de/Drohnenueberwachung-der-Polizei-in-Hamburg-Neue-Augen-in-der-Luft/!6207282/ · published ? · [8b9005fd-3f0e-4bb2-b319-c2a73c73dc08]
+   - role = "Polizeipräsident" · words: "Was das bedeutet, hat nun Polizeipräsident Falk Schnabel bekanntgegeben."
+     EN: "Police President Falk Schnabel has now announced what this means."
+     second reader: The passage names Falk Schnabel as Polizeipräsident.
+   - role = "Sprecher" · words: "Die Drohnen seien mit Folie beklebt und für Beobachtende als Polizeidrohnen erkennbar, schreibt ihr Sprecher Christian Schreiber."
+     EN: "The drones are covered with film and identifiable to observers as police drones, writes their spokesperson Christian Schreiber."
+     second reader: The passage identifies Christian Schreiber as the police spokesperson.
+   - proofType = "posting" · words: "Die Drohnen seien mit Folie beklebt und für Beobachtende als Polizeidrohnen erkennbar, schreibt ihr Sprecher Christian Schreiber."
+     EN: "The drones are covered with film and identifiable to observers as police drones, writes their spokesperson Christian Schreiber."
+     second reader: The passage says the spokesperson wrote this; it does not identify a posting as the proof type.
+   ids: 7308556b-e816-4cdd-ac8f-2194d626cdff,8f8b30fd-4af6-4050-8423-c180e266915d,498be5b5-031e-4018-81ae-263b882b335a
+
+#33 people · second reader: ok · {"proofType":"speaking"}
+   page: Internationale Drohnenbranche zeigt Use Cases in Hamburg · https://hamburg-business.com/de/news/internationale-drohnenbranche-zeigt-use-cases-in-hamburg · published ? · [aa8b1d78-18c7-455e-8d8f-9b658ce7d669]
+   - proofType = "speaking" · words: "erklärt eine Hamburger Kriminaltechnikerin bei der Veranstaltung."
+     EN: "a Hamburg forensic technician explains at the event."
+     second reader: The words say the criminal technician explains; this supports speaking.
+   ids: b4ee1769-8314-46e2-98da-124a9cf0a251
+
+#34 people · second reader: ok · {"role":"Polizeipräsident","proofType":"quoted"}
+   page: PressReader.com | Poli­zei­wa­chen par­ken Droh­nen auf ihren Dächern · https://www.pressreader.com/germany/bergedorfer-zeitung/20260820/281672556782687 · published ? · [8892d393-fe05-41f8-8f47-b43ec53b8776]
+   - role = "Polizeipräsident" · words: "Poli­zei­prä­si­dent Falk Schna­bel"
+     EN: "Police President Falk Schnabel"
+     second reader: The page gives Falk Schnabel’s role as Polizeipräsident.
+   - proofType = "quoted" · words: "sagt Poli­zei­prä­si­dent Falk Schna­bel im Abend­blatt-Inter­view."
+     EN: "says Police President Falk Schnabel in the Abendblatt interview."
+     second reader: The passage identifies Falk Schnabel as speaking in an Abendblatt interview.
+   ids: b1a39d26-faf2-44f3-992a-d4d35ae25f26,f3ce92fc-ea6a-4155-8dec-a9663c40dead
+
+#35 date · second reader: ok · {}
+   page: Internationale Drohnenbranche zeigt Use Cases in Hamburg · https://hamburg-business.com/de/news/internationale-drohnenbranche-zeigt-use-cases-in-hamburg · published ? · [aa8b1d78-18c7-455e-8d8f-9b658ce7d669]
+   - date = "2019" · words: "Unterstützung bei Tatortdokumentation, 3D-Visualisierung oder Spurensicherung erhält das LKA Hamburg dabei seit 2019 durch Drohnen."
+     EN: "The LKA Hamburg has received support with crime-scene documentation, 3D visualisation or evidence preservation from drones since 2019."
+     second reader: The passage states that the LKA Hamburg has received drone support since 2019.
+   ids: 68038750-a239-42b3-ae24-ac1cbe77131e  (date row: 68038750-a239-42b3-ae24-ac1cbe77131e)
+
+#36 date · second reader: wrong · {}
+   page: (+) Hamburgs Polizei hat Großes vor: Die Drohnen-Revolution (M+) · https://www.mopo.de/hamburg/polizei/hamburgs-polizei-hat-grosses-vor-die-drohnen-revolution/3949912 · published ? · [5bb067ca-5b9b-4fec-8fa5-c8a3044dbcc6]
+   - date = "2025" · words: "Zum ersten Mal wurde das Silvester 2025/26 ausprobiert."
+     EN: "It was tried for the first time on New Year’s Eve 2025/26."
+     second reader: The text gives the date as Silvester 2025/26, not simply 2025.
+   ids: 83e063b9-5802-4124-ae9f-eac04376ea1d  (date row: 83e063b9-5802-4124-ae9f-eac04376ea1d)
+
+========== ACCOUNT 1f459ca1-af78-46b0-be49-d4e0537dc370 · Sant Josep de sa Talaia Town Council | Ajuntament de Sant Josep de sa Talaia · 51 facts waiting
+
+#1 dock · second reader: wrong · {"count":6}
+   page: Los nuevos drones de Ibiza en acción: pillan a conductores haciendo giros indebidos en Sant Jordi - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/los-nuevos-drones-de-ibiza-en-accion-pillan-a-conductores-haciendo-giros-indebidos-en-sant-jordi/ · published ? · [0dea15d0-91b3-406f-84df-19c7f82f2d24]
+   - count = 6 · words: "Se trata de un contrato de 314.600 euros para implantar seis nuevas aeronaves autónomas"
+     EN: "It is a contract worth 314,600 euros to deploy six new autonomous aircraft"
+     second reader: The passage says six aircraft, not six docks.
+   ids: 5586ceed-9f2a-4c1f-b447-bec4a195384b
+
+#2 dock · second reader: wrong · {"count":6}
+   page: Cómo funciona el sistema para blindar el cielo del municipio más grande de Ibiza: drones a 100 km/h, pilotos deslocalizados y vuelos autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/como-funciona-el-sistema-para-blindar-el-cielo-del-municipio-mas-grande-de-ibiza-drones-a-100-km-h-pilotos-deslocalizados-y-vuelos-autonomos/ · published ? · [dc20ed6d-391e-46c6-9bf7-9c92acda5fe3]
+   - count = 6 · words: "seis nuevas patrullas aéreas autónomas"
+     EN: "six new autonomous aerial patrols"
+     second reader: Six is the count of new autonomous air patrols, not a stated count of docks.
+   ids: 8e1e7c03-b42c-47a4-9a9c-d56ff0019bf3
+
+#3 dock · second reader: missed · {"site":"el municipio"}
+   page: Seguridad en Ibiza: drones y cámaras inteligentes vigilarán Sant Josep | SeguCITY Digital · https://segucitydigital.com/especialidades/seguridad-en-ibiza-drones-y-camaras-inteligentes-vigilaran-sant-josep/ · published ? · [03631542-4ce5-427f-a00b-a40a535a1656]
+   - site = "el municipio" · words: "El dispositivo está integrado por seis bases autónomas repartidas estratégicamente por el municipio"
+     second reader: Found by the second reader.
+   ids: be6b699c-56ac-4225-9805-dc14b7dd5873
+
+#4 dock · second reader: ok · {"count":6}
+   page: La Policía Local de Sant Josep suma 16 sanciones con el uso de drones - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/la-policia-local-de-sant-josep-suma-16-sanciones-con-el-uso-de-drones/ · published ? · [236b0e40-8081-4c73-a287-cb176cd73196]
+   - count = 6 · words: "un sistema de seis estaciones de drones distribuidas por puntos estratégicos del municipio"
+     EN: "a system of six drone stations distributed at strategic points in the municipality"
+     second reader: The passage states a system of six drone stations.
+   ids: 9f766e05-0e76-406c-b885-bcbd0a3ed72c
+
+#5 dock · second reader: wrong · {"count":6}
+   page: Sant Josep despliega el primer sistema de patrullas inteligentes de Europa · https://cadenaser.com/baleares/2026/07/09/sant-josep-despliega-el-primer-sistema-de-patrullas-inteligentes-de-europa-radio-ibiza/ · published ? · [bef1c772-27bd-4daf-912c-831b9988febc]
+   - count = 6 · words: "El sistema despliega una red de seis patrullas aéreas autónomas distribuidas estratégicamente por el municipio"
+     EN: "The system deploys a network of six autonomous aerial patrols distributed strategically throughout the municipality."
+     second reader: The page says six aerial patrols, not six docking stations.
+   ids: 3997806f-5185-4125-aea9-0314730c7341
+
+#6 dock · second reader: missed · {"site":"diferentes puntos del municipio"}
+   page: Sant Josep de sa Talaia pone en marcha el primer ecosistema operativo de patrullas aéreas inteligentes de Europa y refuerza la seguridad con nuevas cámaras inteligentes y pantallas digitales - Ajuntament de Sant Josep · https://www.santjosep.org/es/noticia/sant-josep-de-sa-talaia-posa-en-marxa-el-primer-ecosistema-operatiu-de-patrulles-aeries-intel%C2%B7ligents-deuropa-i-reforca-la-seguretat-amb-noves-cameres-intel%C2%B7ligents-i-pantalles-digitals/ · published ? · [edb237ee-8bc0-4c08-b4d4-b4b137ad2156]
+   - site = "diferentes puntos del municipio" · words: "El ecosistema está formado por seis bases autónomas distribuidas por diferentes puntos del municipio"
+     second reader: Found by the second reader.
+   ids: a839272d-b098-409e-ba1f-14b78c179d7c
+
+#7 stage · second reader: wrong · {"stage":"deployed"}
+   page: «Un ecosistema de drones como el que hay en Sant Josep no existe en todo Europa» · https://www.periodicodeibiza.es/pitiusas/ibiza/2026/10/12/2727087/ecosistema-drones-como-hay-sant-josep-existe-todo-europa.html · published ? · [0b71aaa0-510e-4de2-80ec-9c1f9f848278]
+   - stage = "deployed" · words: "los drones de la Policía Local de Sant Josep son un éxito"
+     EN: "the drones of Sant Josep Local Police are a success"
+     second reader: «son un éxito» describes success but does not establish deployment; the quoted words do not justify the stage.
+   - date = "2017" · words: "En Sant Josep, llevan desde el año 2017 trabajando con drones"
+     EN: "In Sant Josep, they have been working with drones since 2017"
+   ids: 6faa3a7a-d8c1-42e6-9f4d-1aa3cf7d56f2,31f17df7-1a1c-43a9-a8cb-d02b34975042  (date row: 31f17df7-1a1c-43a9-a8cb-d02b34975042)
+
+#8 stage · second reader: ok · {"stage":"procurement"}
+   page: Los nuevos drones de Ibiza en acción: pillan a conductores haciendo giros indebidos en Sant Jordi - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/los-nuevos-drones-de-ibiza-en-accion-pillan-a-conductores-haciendo-giros-indebidos-en-sant-jordi/ · published ? · [0dea15d0-91b3-406f-84df-19c7f82f2d24]
+   - stage = "procurement" · words: "Se trata de un contrato de 314.600 euros para implantar seis nuevas aeronaves autónomas"
+     EN: "It is a contract worth 314,600 euros to deploy six new autonomous aircraft"
+     second reader: The passage describes a contract to implement the six aircraft, supporting procurement.
+   ids: 0fdefbf4-e61b-40d4-a767-e237ee73701b
+
+#9 stage · second reader: wrong · {"stage":"deployed"}
+   page: Sant Josep estrena el primer ecosistema europeo de patrullas aéreas inteligentes con drones autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/sant-josep-estrena-el-primer-ecosistema-europeo-de-patrullas-aereas-inteligentes-con-drones-autonomos/ · published ? · [50923643-0f91-45cf-a80e-e88bb1243b07]
+   - stage = "deployed" · words: "La actuación principal es la puesta en marcha de una red de seis bases autónomas de drones distribuidas estratégicamente por el municipio, que actuarán como primer recurso operativo en apoyo de los agentes de la Policía Local."
+     EN: "The main action is the launch of a network of six autonomous drone bases strategically distributed throughout the municipality, which will act as the first operational resource in support of Local Police officers."
+     second reader: The bases “actuarán” in the future; this passage does not establish that the system is deployed.
+   ids: d2739772-abdb-487f-9248-efb30491a4d1
+
+#10 stage · second reader: ok · {"stage":"deployed"}
+   page: Implantación de ecosistema de vigilancia aérea con drones - Ajuntament de Sant Josep · https://www.santjosep.org/es/tu-ayuntamiento/proyectos-financiados-con-fondos-europeos/implantacion-de-ecosistema-de-vigilancia-aerea-con-drones/ · published ? · [a0edc640-93b0-4f69-82d7-91d0f8d49c48]
+   - stage = "deployed" · words: "Con la puesta en funcionamiento de este ecosistema de vigilancia aérea, Sant Josep da un paso decisivo hacia un modelo de seguridad más moderno, eficiente y adaptado a los retos actuales y futuros del municipio."
+     EN: "With this aerial surveillance ecosystem now in operation, Sant Josep takes a decisive step towards a more modern, efficient security model adapted to the municipality’s current and future challenges."
+     second reader: “Puesta en funcionamiento” supports a system now in use.
+   ids: 45d7d857-afdc-43f2-ae6b-23b07f925c63
+
+#11 stage · second reader: ok · {"stage":"procurement"}
+   page: Cómo funciona el sistema para blindar el cielo del municipio más grande de Ibiza: drones a 100 km/h, pilotos deslocalizados y vuelos autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/como-funciona-el-sistema-para-blindar-el-cielo-del-municipio-mas-grande-de-ibiza-drones-a-100-km-h-pilotos-deslocalizados-y-vuelos-autonomos/ · published ? · [dc20ed6d-391e-46c6-9bf7-9c92acda5fe3]
+   - stage = "procurement" · words: "El municipio ha licitado un contrato de 314.600 euros para implantar seis nuevas patrullas aéreas autónomas"
+     EN: "The municipality has tendered a contract worth 314,600 euros to implement six new autonomous aerial patrols."
+     second reader: The page says the municipality has tendered a contract to implement the six patrols; a tender justifies procurement.
+   ids: 9aaa1588-4709-415b-a802-01d2aae9a329
+
+#12 stage · second reader: ok · {"stage":"intent"}
+   page: Cómo funciona el sistema para blindar el cielo del municipio más grande de Ibiza: drones a 100 km/h, pilotos deslocalizados y vuelos autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/como-funciona-el-sistema-para-blindar-el-cielo-del-municipio-mas-grande-de-ibiza-drones-a-100-km-h-pilotos-deslocalizados-y-vuelos-autonomos/ · published ? · [dc20ed6d-391e-46c6-9bf7-9c92acda5fe3]
+   - stage = "intent" · words: "el sistema estará activo recién en agosto"
+     EN: "the system will only be active in August"
+     second reader: The system becoming active in August is future-tense, supporting intent rather than deployment.
+   ids: c8e14860-0ac4-4439-804b-0e887a92541c
+
+#13 stage · second reader: ok · {"stage":"deployed"}
+   page: Seguridad en Ibiza: drones y cámaras inteligentes vigilarán Sant Josep | SeguCITY Digital · https://segucitydigital.com/especialidades/seguridad-en-ibiza-drones-y-camaras-inteligentes-vigilaran-sant-josep/ · published ? · [03631542-4ce5-427f-a00b-a40a535a1656]
+   - stage = "deployed" · words: "una infraestructura permanente de patrullas aéreas inteligentes, un sistema pionero que convierte a Sant Josep en el primer municipio europeo en disponer de este tipo de tecnología de forma operativa"
+     EN: "a permanent infrastructure of intelligent aerial patrols, a pioneering system that makes Sant Josep the first European municipality to have this type of technology operational"
+     second reader: “Puesta en funcionamiento” and “de forma operativa” describe a system in use.
+   ids: daccd83c-2cc1-4e64-8f4b-9ca07bc67c64
+
+#14 stage · second reader: ok · {"stage":"deployed"}
+   page: La Policía Local de Sant Josep suma 16 sanciones con el uso de drones - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/la-policia-local-de-sant-josep-suma-16-sanciones-con-el-uso-de-drones/ · published ? · [236b0e40-8081-4c73-a287-cb176cd73196]
+   - stage = "deployed" · words: "ha puesto en marcha un sistema de seis estaciones de drones"
+     EN: "has launched a system of six drone stations"
+     second reader: “Ha puesto en marcha” states that the system has been put into operation.
+   ids: 9b3d3c2c-1552-4804-acfa-ab86dcc035e1
+
+#15 stage · second reader: ok · {"stage":"intent"}
+   page: Sant Josep de sa Talaia presenta en DroneExpo un sistema de vigilancia policial con drones sin precedentes a nivel mundial · https://eldistrito.es/sant-josep-de-sa-talaia-presenta-en-droneexpo-un-sistema-de-vigilancia-policial-con-drones-sin-precedentes-a-nivel-mundial/ · published ? · [bc948a80-2b88-44bf-9f84-c05244afb6e8]
+   - stage = "intent" · words: "presentará, junto a su partner tecnológico Wolf Avionic, un innovador proyecto de incorporación de drones a los servicios de seguridad ciudadana y emergencias"
+     EN: "will present, together with its technology partner Wolf Avionic, an innovative project to incorporate drones into citizen security and emergency services"
+     second reader: “presentará” describes a future presentation of the project, supporting intent.
+   ids: 01ae8e86-55bc-4e41-84db-673ad997d03a
+
+#16 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones para que los ojos de la Policía de Sant Josep lleguen a todas partes. Fondeos ilegales en Ibiza · https://www.diariodeibiza.es/ibiza/2023/09/10/drones-ojos-policia-sant-josep-91929303.html · published ? · [6346468b-0405-4a62-b18d-d72f2cbf925e]
+   - stage = "deployed" · words: "Esta herramienta de vigilancia se ha venido utilizando este verano para garantizar el cumplimiento de la ley en la costa en lo relativo a los fondeos sobre posidonia o al balizamiento para que la zona de bañistas no sea invadida por embarcaciones."
+     EN: "This surveillance tool has been used this summer to ensure compliance with the law on the coast regarding anchoring over Posidonia or the marking of zones so that the bathing area is not invaded by boats."
+     second reader: The passage says the surveillance tool was used this summer, supporting deployed status.
+   - stage = "pilot" · words: "Por el momento no se han interpuesto denuncias con el dron por infracciones en el litoral, ya que estos primeros meses han sido de testeo."
+     EN: "So far, no complaints have been filed using the drone for coastal infractions, as these first months have been testing."
+     second reader: The passage describes the first months as testing (“de testeo”), supporting a pilot stage.
+   - date = "2017" · words: "El jefe de la Policía Local, José Antonio Granados, recordó este domingo que «el servicio de drones se inició en 2017»"
+     EN: "The head of the Local Police, José Antonio Granados, recalled this Sunday that “the drone service began in 2017”."
+     second reader: The passage explicitly says the drone service began in 2017.
+   ids: 067f9b6b-6643-4ce1-a29b-adbb73fb5d41,d0710bab-e95e-4260-87e7-e5b5218f42a6,e58f82f5-07e6-4e17-b011-615937724766  (date row: e58f82f5-07e6-4e17-b011-615937724766)
+
+#17 stage · second reader: ok · {"stage":"procurement"}
+   page: Plataforma de Contratación del Sector Público · https://contrataciondelestado.es/wps/portal/plataforma/buscadores/detalle/!ut/p/z1/hVDLcoJAEPwajmEHFlfIDXksEI0YHspeKEwQqQLWAiK_n8V4SVUS59Yz3T09gxg6INYV17oqxpp3RSNwxkiuOVvLcj0V9AjboK7tJCHeDFWUov0jChNj-KNMEHp2oyywpaVBGpLIpwC-59rrRFkAVcmd8I9HJjIsczN1dqZvYNiu3kSGINzEIVUVAIKSjvetuCeaveoP59qgTDEIVg1d0_FdTyn4yoqCpry82kDCpRM4u3he8UgfIFY1_Pj9MLM7Yr1CrC9PZV_28mcv2udxvAzPEkgwTZNccV41pfzOWwl-k5z5MKLDTya6tK7hP2VtvolP7V4fvgCTKxKV/dz/d5/L2dBISEvZ0FBIS9nQSEh/ · published ? · [3e767536-b15b-4f3a-b455-66033e429b17]
+   - stage = "procurement" · words: "Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia."
+     EN: "Supply, installation and commissioning of an aerial surveillance ecosystem using drones integrated with the Local Police of Sant Josep de sa Talaia."
+     second reader: The tender for supplying and installing the drone surveillance ecosystem supports procurement.
+   ids: fd9f5520-0f2b-485a-bd82-1b35c9c8ddfd
+
+#18 stage · second reader: ok · {"stage":"procurement"}
+   page: Request Rejected · https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D&DocumentIdParam=brX3wV%2B897xRCeVWAd4dZSN3LyUI2dMhnPYFNcNdYgok/XKcc58j6ePNWSXvToVHaDV6EKbo4zzqvHPdpITj0MNLe37s3%2BRNf7lY/ow/FZHVTD3T98KC0nSgQFM0q%2B5s · published ? · [aeefc917-2905-4dee-a7a1-16d4e69f1d57]
+   - stage = "procurement" · words: "Proposar l’adjudicació del “Contracte de subministrament, instal·lació i posada en funcionament d’un ecosistema de vigilancia aèrea mitjançant drons integrats amb la Policia Local de Sant Josep de sa Talaia”, a l’empresa WOLF AVIONIC, SL, NIF B42784215."
+     EN: "Propose awarding the “Contract for the supply, installation and commissioning of an aerial surveillance ecosystem using drones integrated with the Sant Josep de sa Talaia Local Police” to WOLF AVIONIC, SL, tax ID B42784215."
+     second reader: The passage proposes awarding the contract to WOLF AVIONIC, SL, which supports procurement stage.
+   ids: 778d43ed-be99-4fb2-90d8-d3180493df29
+
+#19 stage · second reader: ok · {"stage":"procurement"}
+   page: Licitación: Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia. · https://www.concursospublicos.com/licitaciones/detalle/27393661/suministro-instalacion-y-puesta-en-funcionamiento-de-un-ecosistema-de-vigilancia-aerea-mediante-drones-integrados-con-la-policia-local-de-sant-josep-de-sa-talaia · published ? · [fff1c6cc-95c3-42c2-a7a2-e0dbb668a813]
+   - stage = "procurement" · words: "Tipo de contrato Concurso. Suministros"
+     EN: "Contract type Tender. Supplies"
+     second reader: The page identifies this as a supply competition, supporting procurement.
+   - date = "2026-03-30" · words: "Vencimiento 30/03/2026"
+     EN: "Deadline 30/03/2026"
+     second reader: The page gives the deadline as 30/03/2026.
+   ids: def27dc6-da77-4dc8-ba4c-82b412733483,a7eba6f9-d65e-4320-a880-12a8efec56f5  (date row: a7eba6f9-d65e-4320-a880-12a8efec56f5)
+
+#20 stage · second reader: ok · {"stage":"deployed"}
+   page: IB3N | Els drons de Sant Josep controlen que els assentaments que s’han desallotjat no es tornin a habitar · https://ib3.org/els-drons-de-sant-josep-controlen-que-els-assentaments-que-shan-desallotjat-no-es-tornin-a-habitar · published ? · [6c4f9ab2-d661-4f95-98d2-5991e46ddbe3]
+   - stage = "deployed" · words: "Fa un mes i mig que es va posar en marxa un nou sistema de drons pioner a Europa"
+     EN: "A month and a half ago, a new drone system that is pioneering in Europe was launched."
+     second reader: The passage says the new drone system was put into operation a month and a half earlier, supporting deployed.
+   ids: ca98bc98-00d7-4ec0-b882-0c2cd7406d42
+
+#21 stage · second reader: ok · {"stage":"deployed"}
+   page: Sant Josep despliega el primer sistema de patrullas inteligentes de Europa · https://cadenaser.com/baleares/2026/07/09/sant-josep-despliega-el-primer-sistema-de-patrullas-inteligentes-de-europa-radio-ibiza/ · published ? · [bef1c772-27bd-4daf-912c-831b9988febc]
+   - stage = "deployed" · words: "El Ayuntamiento de Sant Josep ha puesto en marcha el primer sistema de patrullas aéreas inteligentes de Europa"
+     EN: "Sant Josep Town Council has launched Europe's first intelligent aerial patrol system."
+     second reader: “Ha puesto en marcha” says the system has been put into operation.
+   ids: 51c17e59-5add-40f2-af25-0b33fe3df85d
+
+#22 stage · second reader: ok · {"stage":"deployed"}
+   page: Sant Josep de sa Talaia pone en marcha el primer ecosistema operativo de patrullas aéreas inteligentes de Europa y refuerza la seguridad con nuevas cámaras inteligentes y pantallas digitales - Ajuntament de Sant Josep · https://www.santjosep.org/es/noticia/sant-josep-de-sa-talaia-posa-en-marxa-el-primer-ecosistema-operatiu-de-patrulles-aeries-intel%C2%B7ligents-deuropa-i-reforca-la-seguretat-amb-noves-cameres-intel%C2%B7ligents-i-pantalles-digitals/ · published ? · [edb237ee-8bc0-4c08-b4d4-b4b137ad2156]
+   - stage = "deployed" · words: "La principal actuación es la puesta en marcha del nuevo ecosistema operativo de patrullas aéreas inteligentes, un proyecto pionero que convierte a Sant Josep en el primer municipio de Europa en disponer de una infraestructura permanente de estas características."
+     EN: "The main initiative is the launch of the new operational ecosystem of intelligent aerial patrols, a pioneering project that makes Sant Josep the first municipality in Europe to have permanent infrastructure of these characteristics."
+     second reader: “Puesta en marcha” and a permanent infrastructure already in place support deployed.
+   ids: a1cad54b-ba7a-42b8-9270-9d6d96a1b0e8
+
+#23 stage · second reader: ok · {"stage":"deployed"}
+   page: El servicio de drones de la Policía Local de Sant Josep, el primero de Balears registrado y autorizado por la AESA, realiza más de 50 vuelos anuales en casos de emergencia y de aplicación de las ordenanzas - Ajuntament de Sant Josep · https://www.santjosep.org/es/noticia/el-servicio-de-drones-de-la-policia-local-de-sant-josep-el-primero-de-balears-registrado-y-autorizado-por-la-aesa-realiza-mas-de-50-vuelos-anuales-en-casos-de-emergencia-y-de-aplicacion-de-las-orden/ · published ? · [b44b763e-faf2-4314-8d14-53a79d8f68ac]
+   - stage = "deployed" · words: "La Policía Local de San José dispone de 4 pilotos titulados para operar el drones"
+     EN: "San José Local Police has 4 certified pilots to operate the drones"
+     second reader: The page says the drone service was put into operation and describes its ongoing use.
+   ids: 9ca6ccc1-297f-4522-a339-39ff77a247bf
+
+#24 stage · second reader: ok · {"stage":"intent"}
+   page: L'Ajuntament de Sant Josep de sa Talaia activa un dispositiu especial de mobilitat, seguretat i prevenció d’incendis per a l'eclipsi solar - Ajuntament de Sant Josep · https://www.santjosep.org/noticia/lajuntament-de-sant-josep-de-sa-talaia-activa-un-dispositiu-especial-de-mobilitat-seguretat-i-prevencio-dincendis-per-a-leclipsi-solar/ · published ? · [bdba979a-5aaa-4b99-abd0-16c28a9153dd]
+   - stage = "intent" · words: "es posarà en marxa un dispositiu especial de mobilitat, seguretat i prevenció d’incendis"
+     EN: "a special mobility, security and fire-prevention operation will be launched"
+     second reader: “Es posarà en marxa” describes a future operation, supporting intent rather than a current deployment.
+   ids: f819ca3a-a446-45ba-ac7c-c3dfb02d862a
+
+#25 stage · second reader: ok · {"stage":"procurement"}
+   page: Contratos Menores a WOLF AVIONIC, SL.. · https://contratosmenores.es/em90413-wolf-avionic-sl · published ? · [40842f51-c29f-44c1-97bb-a871be03bb21]
+   - stage = "procurement" · words: "Suministro de aeronave no tripulada para el servicio de drones de la Policía Local de Sant Josep de sa Talaia."
+     EN: "Supply of an unmanned aircraft for the drone service of the Local Police of Sant Josep de sa Talaia."
+     second reader: The page describes an awarded supply of an unmanned aircraft for Sant Josep Local Police's drone service.
+   - date = "2026-04-25" · words: "Adjudicado el 25 de Abril de 2026"
+     EN: "Awarded on 25 April 2026"
+     second reader: The passage states the award date as 25 April 2026.
+   ids: 366b8bd9-5863-4860-83bf-84d6029fcac1,aa814abe-474a-4be0-bebf-b3e2cd83a4d9  (date row: aa814abe-474a-4be0-bebf-b3e2cd83a4d9)
+
+#26 stage · second reader: ok · {"stage":"procurement"}
+   page: Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia. | Plan de Recuperación, Transformación y Resiliencia Gobierno de España. · https://planderecuperacion.gob.es/como-acceder-a-los-fondos/convocatorias/PLC/19153665/suministro-instalacion-y-puesta-en-funcionamiento-de-un-ecosistema-de-vigilancia-aerea-mediante-drones-integrados-con-la-policia-local-de-sant-josep-de-sa-talaia · published ? · [cc3a525e-1705-4901-a64b-8e8eae81c4f1]
+   - stage = "procurement" · words: "Licitacion"
+     EN: "Tendering"
+     second reader: “Licitacion” identifies a procurement.
+   ids: a87c6a69-2952-40d1-901e-cb227b4127ae
+
+#27 stage · second reader: ok · {"stage":"deployed"}
+   page: Los drones de la Policía Local de San Josep están "más que amortizados" · https://cadenaser.com/emisora/2019/08/16/radio_ibiza/1565973477_835123.html · published ? · [ac44e0dc-8387-4595-9850-ddaddf81130c]
+   - stage = "deployed" · words: "El Ayuntamiento de Sant Josep ha hecho balance del servicio de drones puesto en marcha en el municipio"
+     second reader: The page describes a service already launched and operating, including an annual average of 50 flights.
+   ids: 3c0b05f4-0bfd-4093-b886-38c1a7a51bc6
+
+#28 money/tender · second reader: ok · {"tender.estimatedValue":314600}
+   page: Los nuevos drones de Ibiza en acción: pillan a conductores haciendo giros indebidos en Sant Jordi - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/los-nuevos-drones-de-ibiza-en-accion-pillan-a-conductores-haciendo-giros-indebidos-en-sant-jordi/ · published ? · [0dea15d0-91b3-406f-84df-19c7f82f2d24]
+   - tender.estimatedValue = 314600 · words: "Se trata de un contrato de 314.600 euros para implantar seis nuevas aeronaves autónomas"
+     EN: "It is a contract worth 314,600 euros to deploy six new autonomous aircraft"
+     second reader: The passage states a contract of 314,600 euros.
+   ids: 016f4383-8fc5-4e00-b567-a81fce02f821
+
+#29 money/grant · second reader: ok · {"grant.amount":"917.137,86 euros"}
+   page: Sant Josep estrena el primer ecosistema europeo de patrullas aéreas inteligentes con drones autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/sant-josep-estrena-el-primer-ecosistema-europeo-de-patrullas-aereas-inteligentes-con-drones-autonomos/ · published ? · [50923643-0f91-45cf-a80e-e88bb1243b07]
+   - grant.amount = "917.137,86 euros" · words: "Las tres actuaciones representan una inversión global de 917.137,86 euros, financiada íntegramente con fondos Next Generation EU."
+     EN: "The three actions represent a total investment of 917,137.86 euros, financed entirely by Next Generation EU funds."
+     second reader: The stated investment amount is exactly 917.137,86 euros.
+   ids: d239194e-9ca9-42f8-8e60-a97265a80d0e
+
+#30 money/tender · second reader: ok · {"tender.estimatedValue":314600}
+   page: Cómo funciona el sistema para blindar el cielo del municipio más grande de Ibiza: drones a 100 km/h, pilotos deslocalizados y vuelos autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/como-funciona-el-sistema-para-blindar-el-cielo-del-municipio-mas-grande-de-ibiza-drones-a-100-km-h-pilotos-deslocalizados-y-vuelos-autonomos/ · published ? · [dc20ed6d-391e-46c6-9bf7-9c92acda5fe3]
+   - tender.estimatedValue = 314600 · words: "un contrato de 314.600 euros"
+     EN: "a contract worth 314,600 euros"
+     second reader: The stated contract amount is 314,600 euros.
+   ids: afdb9a82-ded8-476a-abb4-fb0ea5988594
+
+#31 money/tender · second reader: ok · {"tender.estimatedValue":314600,"tender.deadline":"2026-03-30"}
+   page: Sant Josep blinda su cielo con patrullas de drones con inteligencia artificial - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/sant-josep-blinda-su-cielo-con-patrullas-de-drones-con-inteligencia-artificial/ · published ? · [e415fb9b-f3fc-4037-a951-c076eb9d49d1]
+   - tender.estimatedValue = 314600 · words: "un contrato valorado en 314.600 euros"
+     EN: "a contract valued at 314,600 euros"
+     second reader: The contract is valued at 314,600 euros.
+   - tender.deadline = "2026-03-30" · words: "cerró el plazo de presentación de ofertas el 30 de marzo de 2026"
+     EN: "the deadline for submitting offers closed on March 30, 2026"
+     second reader: The passage gives the offer-submission deadline as 30 March 2026.
+   ids: a86c9e83-5f47-427a-a506-ed70279b23c7,97a6b96c-b933-45c8-84d3-43a85dcfdc5f
+
+#32 money/grant · second reader: ok · {"grant.amount":"1.023.725,16 euros"}
+   page: Seguridad en Ibiza: drones y cámaras inteligentes vigilarán Sant Josep | SeguCITY Digital · https://segucitydigital.com/especialidades/seguridad-en-ibiza-drones-y-camaras-inteligentes-vigilaran-sant-josep/ · published ? · [03631542-4ce5-427f-a00b-a40a535a1656]
+   - grant.amount = "1.023.725,16 euros" · words: "El conjunto de las actuaciones supone una inversión de 1.023.725,16 euros, financiada íntegramente con fondos NextGenerationEU"
+     EN: "The set of measures represents an investment of 1.023.725,16 euros, financed entirely with NextGenerationEU funds"
+     second reader: The passage states an investment of 1.023.725,16 euros, financed entirely with NextGenerationEU funds.
+   ids: 12986418-5fd2-4594-97cf-1116be1b69f8
+
+#33 money/tender · second reader: ok · {"tender.estimatedValue":"314.600,00 Euros","tender.deadline":"2026-03-30"}
+   page: Plataforma de Contratación del Sector Público · https://contrataciondelestado.es/wps/portal/plataforma/buscadores/detalle/!ut/p/z1/hVDLcoJAEPwajmEHFlfIDXksEI0YHspeKEwQqQLWAiK_n8V4SVUS59Yz3T09gxg6INYV17oqxpp3RSNwxkiuOVvLcj0V9AjboK7tJCHeDFWUov0jChNj-KNMEHp2oyywpaVBGpLIpwC-59rrRFkAVcmd8I9HJjIsczN1dqZvYNiu3kSGINzEIVUVAIKSjvetuCeaveoP59qgTDEIVg1d0_FdTyn4yoqCpry82kDCpRM4u3he8UgfIFY1_Pj9MLM7Yr1CrC9PZV_28mcv2udxvAzPEkgwTZNccV41pfzOWwl-k5z5MKLDTya6tK7hP2VtvolP7V4fvgCTKxKV/dz/d5/L2dBISEvZ0FBIS9nQSEh/ · published ? · [3e767536-b15b-4f3a-b455-66033e429b17]
+   - tender.estimatedValue = "314.600,00 Euros" · words: "Valor estimado del contrato<br>314.600,00 Euros"
+     EN: "Estimated value of the contract<br>314,600.00 Euros"
+     second reader: The estimated contract value is stated as 314.600,00 Euros.
+   - tender.deadline = "2026-03-30" · words: "Fecha fin de presentación de oferta30/03/2026 23:59"
+     EN: "Deadline for submission of offers 30/03/2026 23:59"
+     second reader: The page gives the offer deadline as 30/03/2026 23:59.
+   ids: ef84c539-d5f4-4731-9c22-f2e0d8c67f26,e426155e-0abf-4b95-8fe8-47b5c6d2a8c5
+
+#34 money/grant · second reader: ok · {"grant.programme":"subvenció directa nominativa","grant.amount":"36.000 €"}
+   page: eBoib · https://transparencia.conselldeivissa.es/public/docs/convenios/F_CA_1751531900.pdf · published ? · [18944b8a-8f0d-4417-a3ff-2c964cd0aaa5]
+   - grant.programme = "subvenció directa nominativa" · words: "És objecte d'aquest Conveni establir els termes i les condicions d'un conveni de col·laboració entre el Consell Insular d'Eivissa i l'Ajuntament de Sant Josep de sa Talaia (d'ara endavant l'Ajuntament), per a la concessió d'una subvenció directa nominativa"
+     EN: "The purpose of this Agreement is to establish the terms and conditions of a collaboration agreement between the Ibiza Island Council and Sant Josep de sa Talaia Town Council (hereinafter the Town Council), for the award of a direct nominative grant"
+     second reader: The passage explicitly describes the grant as a subvenció directa nominativa.
+   - grant.amount = "36.000 €" · words: "per un import màxim de trenta-sis mil euros (36.000 €) per part del Consell Insular d'Eivissa, per finançar les despeses de material necessàries per al funcionament i el manteniment del voluntariat del servei públic de protecció civil de l'Ajuntament"
+     EN: "for a maximum amount of thirty-six thousand euros (36.000 €) from the Ibiza Island Council, to fund the material expenses necessary for the operation and maintenance of the Town Council's public civil protection volunteer service"
+     second reader: The passage states a maximum amount of 36.000 €.
+   ids: 291ed359-09c0-4544-b1f4-c2b91676d694,6e91a1e1-62d7-4a00-a8a5-fdd367184778
+
+#35 money/tender · second reader: ok · {"tender.title":"Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia.","tender.reference":"5865/2025","tender.estimatedValue":260000}
+   page: Licitación: Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia. · https://www.concursospublicos.com/licitaciones/detalle/27393661/suministro-instalacion-y-puesta-en-funcionamiento-de-un-ecosistema-de-vigilancia-aerea-mediante-drones-integrados-con-la-policia-local-de-sant-josep-de-sa-talaia · published ? · [fff1c6cc-95c3-42c2-a7a2-e0dbb668a813]
+   - tender.title = "Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia." · words: "Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia."
+     EN: "Supply, installation and commissioning of an aerial surveillance ecosystem using drones integrated with the Local Police of Sant Josep de sa Talaia."
+     second reader: The value exactly matches the stated tender object.
+   - tender.reference = "5865/2025" · words: "5865/2025"
+     EN: "5865/2025"
+     second reader: The page lists the expediente as 5865/2025.
+   - tender.estimatedValue = 260000 · words: "260.000 260000,0"
+     EN: "260,000 260000.0"
+     second reader: The listed amount is 260.000 (also shown as 260000,0).
+   ids: 35320725-4a35-40d8-8224-3dcf0d425802,a79b0734-beac-4724-b7d8-1c3207e6ee90,c71a8eb2-b1d8-4582-9dc0-d53838d848d1
+
+#36 money/grant · second reader: not_supported · {"grant.programme":"NextGeneration","grant.amount":917137}
+   page: Sant Josep despliega el primer sistema de patrullas inteligentes de Europa · https://cadenaser.com/baleares/2026/07/09/sant-josep-despliega-el-primer-sistema-de-patrullas-inteligentes-de-europa-radio-ibiza/ · published ? · [bef1c772-27bd-4daf-912c-831b9988febc]
+   - grant.programme = "NextGeneration" · words: "Las tres actuaciones representan una inversión global de casi un millón de euros (917.137), financiada íntegramente con fondos europeos NextGeneration."
+     EN: "The three initiatives represent a total investment of almost one million euros (917,137), financed entirely with European NextGeneration funds."
+     second reader: The passage explicitly says the investment is funded entirely with European NextGeneration funds.
+   - grant.amount = 917137 · words: "Las tres actuaciones representan una inversión global de casi un millón de euros (917.137), financiada íntegramente con fondos europeos NextGeneration."
+     EN: "The three initiatives represent a total investment of almost one million euros (917,137), financed entirely with European NextGeneration funds."
+     second reader: The passage states an overall investment, but does not identify it as a grant amount.
+   ids: 1783a702-2ae9-4b39-8783-bf4ebe104596,696db817-bf7b-4f3f-8f3c-5dd1aec853fd
+
+#37 money/grant · second reader: ok · {"grant.programme":"NextGenerationEU","grant.amount":"94 %"}
+   page: Sant Josep de sa Talaia pone en marcha el primer ecosistema operativo de patrullas aéreas inteligentes de Europa y refuerza la seguridad con nuevas cámaras inteligentes y pantallas digitales - Ajuntament de Sant Josep · https://www.santjosep.org/es/noticia/sant-josep-de-sa-talaia-posa-en-marxa-el-primer-ecosistema-operatiu-de-patrulles-aeries-intel%C2%B7ligents-deuropa-i-reforca-la-seguretat-amb-noves-cameres-intel%C2%B7ligents-i-pantalles-digitals/ · published ? · [edb237ee-8bc0-4c08-b4d4-b4b137ad2156]
+   - grant.programme = "NextGenerationEU" · words: "Las tres actuaciones representan una inversión global de 1.023.725,16 euros, financiada en un 94 % con fondos NextGenerationEU"
+     EN: "The three initiatives represent a total investment of 1,023,725.16 euros, 94% financed with NextGenerationEU funds"
+     second reader: The passage names NextGenerationEU as the funding source.
+   - grant.amount = "94 %" · words: "Las tres actuaciones representan una inversión global de 1.023.725,16 euros, financiada en un 94 % con fondos NextGenerationEU"
+     EN: "The three initiatives represent a total investment of 1,023,725.16 euros, 94% financed with NextGenerationEU funds"
+     second reader: The passage states financing of 94 % with NextGenerationEU funds.
+   ids: ae35d8c8-3546-4eef-9aa8-7aa821863891,17894e3c-d9e1-4432-81eb-136d6c0b09ca
+
+#38 money/grant · second reader: missed · {"grant.amount":"1.023.725,16 euros"}
+   page: Sant Josep de sa Talaia pone en marcha el primer ecosistema operativo de patrullas aéreas inteligentes de Europa y refuerza la seguridad con nuevas cámaras inteligentes y pantallas digitales - Ajuntament de Sant Josep · https://www.santjosep.org/es/noticia/sant-josep-de-sa-talaia-posa-en-marxa-el-primer-ecosistema-operatiu-de-patrulles-aeries-intel%C2%B7ligents-deuropa-i-reforca-la-seguretat-amb-noves-cameres-intel%C2%B7ligents-i-pantalles-digitals/ · published ? · [edb237ee-8bc0-4c08-b4d4-b4b137ad2156]
+   - grant.amount = "1.023.725,16 euros" · words: "Las tres actuaciones representan una inversión global de 1.023.725,16 euros, financiada en un 94 % con fondos NextGenerationEU"
+     second reader: Found by the second reader.
+   ids: 4838eb29-095d-4ec2-9333-474e1c33e4d5
+
+#39 money/grant · second reader: wrong · {"grant.amount":"2500"}
+   page: El servicio de drones de la Policía Local de Sant Josep, el primero de Balears registrado y autorizado por la AESA, realiza más de 50 vuelos anuales en casos de emergencia y de aplicación de las ordenanzas - Ajuntament de Sant Josep · https://www.santjosep.org/es/noticia/el-servicio-de-drones-de-la-policia-local-de-sant-josep-el-primero-de-balears-registrado-y-autorizado-por-la-aesa-realiza-mas-de-50-vuelos-anuales-en-casos-de-emergencia-y-de-aplicacion-de-las-orden/ · published ? · [b44b763e-faf2-4314-8d14-53a79d8f68ac]
+   - grant.amount = "2500" · words: "2.500 euros por la compra del Dron"
+     EN: "2,500 euros for the purchase of the drone"
+     second reader: The amount is stated, but as the cost of buying the drone, not as a grant.
+   - grant.amount = "1500" · words: "1.500 para la formación de cada piloto"
+     EN: "1,500 for training each pilot"
+     second reader: The amount is stated as training cost per pilot, not as a grant.
+   ids: 7b128b0c-9e33-4771-8eb6-5c191d4f9834,f110e0f0-c673-4848-b872-8482eefaccb1
+
+#40 money/tender · second reader: ok · {"tender.title":"Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia.","tender.reference":"5865/2025","tender.portal":"Plataforma de Contratación del Sector Público","tender.estimatedValue":260000}
+   page: Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia. | Plan de Recuperación, Transformación y Resiliencia Gobierno de España. · https://planderecuperacion.gob.es/como-acceder-a-los-fondos/convocatorias/PLC/19153665/suministro-instalacion-y-puesta-en-funcionamiento-de-un-ecosistema-de-vigilancia-aerea-mediante-drones-integrados-con-la-policia-local-de-sant-josep-de-sa-talaia · published ? · [cc3a525e-1705-4901-a64b-8e8eae81c4f1]
+   - tender.title = "Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia." · words: "Suministro, instalación y puesta en funcionamiento de un ecosistema de vigilancia aérea mediante drones integrados con la Policia Local de Sant Josep de sa Talaia."
+     EN: "Supply, installation and commissioning of an aerial surveillance ecosystem using drones integrated with the Local Police of Sant Josep de sa Talaia."
+     second reader: The proposed title matches the page text.
+   - tender.reference = "5865/2025" · words: "5865/2025"
+     EN: "5865/2025"
+     second reader: The page lists 5865/2025 as the convocatoria reference.
+   - tender.portal = "Plataforma de Contratación del Sector Público" · words: "Plataforma de Contratación del Sector Público"
+     EN: "Public Sector Procurement Platform"
+     second reader: The named platform matches the page text.
+   - tender.estimatedValue = 260000 · words: "260.000,00 euros"
+     EN: "260,000.00 euros"
+     second reader: The words state an estimated value of 260,000 euros.
+   ids: d82e0949-574b-405f-a6f1-a17c237647a6,aa088ac5-ebe7-4d23-b382-a9863954a9e7,f904d93d-55d7-4f0e-896c-77ae06989593,f622dc8f-b6ba-431b-8035-5002dbed58bd
+
+#41 people · second reader: wrong · {"role":"jefe de la Policía Local de Sant Josep","championRole":"running"}
+   page: «Un ecosistema de drones como el que hay en Sant Josep no existe en todo Europa» · https://www.periodicodeibiza.es/pitiusas/ibiza/2026/10/12/2727087/ecosistema-drones-como-hay-sant-josep-existe-todo-europa.html · published ? · [0b71aaa0-510e-4de2-80ec-9c1f9f848278]
+   - role = "jefe de la Policía Local de Sant Josep" · words: "José Antonio Granados, jefe de la Policía Local de Sant Josep"
+     EN: "José Antonio Granados, head of Sant Josep Local Police"
+     second reader: The passage gives José Antonio Granados this exact role.
+   - championRole = "running" · words: "desde el lugar en el que se pone en marcha todo este dispositivo, José Antonio Granados, jefe de la Policía Local de Sant Josep"
+     EN: "from the place where this whole system is set in motion, José Antonio Granados, head of Sant Josep Local Police"
+     second reader: The passage names Granados as police chief, but does not say he is running the programme.
+   ids: c080447d-58f5-4628-9b4e-35631b6cd994,12829265-043a-422d-8adf-b38c216cd7e7
+
+#42 people · second reader: not_supported · {"role":"alcalde del Ayuntamiento de Sant Josep","proofType":"quoted","championRole":"running"}
+   page: Sant Josep estrena el primer ecosistema europeo de patrullas aéreas inteligentes con drones autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/sant-josep-estrena-el-primer-ecosistema-europeo-de-patrullas-aereas-inteligentes-con-drones-autonomos/ · published ? · [50923643-0f91-45cf-a80e-e88bb1243b07]
+   - role = "alcalde del Ayuntamiento de Sant Josep" · words: "Vicent Roig, alcalde del Ayuntamiento de Sant Josep."
+     EN: "Vicent Roig, mayor of Sant Josep City Council."
+     second reader: The page identifies Vicent Roig as alcalde del Ayuntamiento de Sant Josep.
+   - proofType = "quoted" · words: "El alcalde de Sant Josep, Vicent Roig, destacó que el proyecto «no es simplemente la incorporación de nueva tecnología, sino un cambio de paradigma en la manera de gestionar la seguridad, proteger el territorio y dar apoyo a nuestros servicios públicos»."
+     EN: "The mayor of Sant Josep, Vicent Roig, noted that the project “is not simply the incorporation of new technology, but a paradigm shift in the way of managing security, protecting the territory and supporting our public services.”"
+     second reader: The mayor's statement is directly quoted in the passage.
+   - championRole = "running" · words: "El alcalde de Sant Josep, Vicent Roig, destacó que el proyecto «no es simplemente la incorporación de nueva tecnología, sino un cambio de paradigma en la manera de gestionar la seguridad, proteger el territorio y dar apoyo a nuestros servicios públicos»."
+     EN: "The mayor of Sant Josep, Vicent Roig, noted that the project “is not simply the incorporation of new technology, but a paradigm shift in the way of managing security, protecting the territory and supporting our public services.”"
+     second reader: The passage quotes the mayor but does not say his champion role is “running.”
+   ids: 73975ec8-a0e8-4b7d-a9f7-c0ebc5ea3d0b,f988d2d3-e556-447b-9e15-3bade7eb11bc,e5f93635-5639-4031-87b4-66e3dda5f585
+
+#43 people · second reader: ok · {"role":"El jefe de la Policía Local de Sant Josep","proofType":"quoted"}
+   page: La Policía Local de Sant Josep suma 16 sanciones con el uso de drones - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/la-policia-local-de-sant-josep-suma-16-sanciones-con-el-uso-de-drones/ · published ? · [236b0e40-8081-4c73-a287-cb176cd73196]
+   - role = "El jefe de la Policía Local de Sant Josep" · words: "El jefe de la Policía Local de Sant Josep, José Antonio Granados, subraya el alcance del dispositivo"
+     EN: "The head of the Sant Josep Local Police, José Antonio Granados, highlights the scope of the system"
+     second reader: The stated role is explicitly attached to José Antonio Granados.
+   - proofType = "quoted" · words: "El jefe de la Policía Local de Sant Josep, José Antonio Granados, subraya el alcance del dispositivo en diálogo con IB3: «El sistema es pionero en Europa. Controlando una extensión como la nuestra y con tantos drones somos los únicos»."
+     EN: "The head of the Sant Josep Local Police, José Antonio Granados, highlights the scope of the system in conversation with IB3: “The system is a pioneer in Europe. Covering an area like ours and with so many drones, we are the only ones.”"
+     second reader: The passage attributes a direct quotation about the system to the police chief.
+   ids: 5e1f208d-d174-4c04-9fb8-73d8bf5e4cb7,dc688c02-be19-41f0-ba3e-ce49bea3f9c9
+
+#44 people · second reader: not_supported · {"role":"jefe de la Policía Local de Sant Josep de sa Talaia","proofType":"speaking"}
+   page: Sant Josep de sa Talaia presenta en DroneExpo un sistema de vigilancia policial con drones sin precedentes a nivel mundial · https://eldistrito.es/sant-josep-de-sa-talaia-presenta-en-droneexpo-un-sistema-de-vigilancia-policial-con-drones-sin-precedentes-a-nivel-mundial/ · published ? · [bc948a80-2b88-44bf-9f84-c05244afb6e8]
+   - role = "jefe de la Policía Local de Sant Josep de sa Talaia" · words: "José Antonio Granados, jefe de la Policía Local de Sant Josep de sa Talaia."
+     EN: "José Antonio Granados, chief of the Local Police of Sant Josep de sa Talaia."
+     second reader: The quoted text gives José Antonio Granados this role.
+   - proofType = "speaking" · words: "José Antonio Granados, jefe de la Policía Local de Sant Josep de sa Talaia."
+     EN: "José Antonio Granados, chief of the Local Police of Sant Josep de sa Talaia."
+     second reader: The quoted words identify Granados and his role but do not say he is speaking.
+   ids: 7035e7d2-adde-4a76-95ba-65d313b8e5a0,3589c5c2-eb1e-48fb-a508-9c7a882ed7ea
+
+#45 people · second reader: not_supported · {"role":"El jefe de la Policía Local","championRole":"running"}
+   page: Drones para que los ojos de la Policía de Sant Josep lleguen a todas partes. Fondeos ilegales en Ibiza · https://www.diariodeibiza.es/ibiza/2023/09/10/drones-ojos-policia-sant-josep-91929303.html · published ? · [6346468b-0405-4a62-b18d-d72f2cbf925e]
+   - role = "El jefe de la Policía Local" · words: "El jefe de la Policía Local, José Antonio Granados"
+     EN: "The head of the Local Police, José Antonio Granados"
+     second reader: The passage names José Antonio Granados and identifies him as head of the Local Police.
+   - championRole = "running" · words: "El jefe de la Policía Local, José Antonio Granados, recordó este domingo que «el servicio de drones se inició en 2017»"
+     EN: "The head of the Local Police, José Antonio Granados, recalled this Sunday that “the drone service began in 2017”."
+     second reader: The passage says the drone service began in 2017; it does not describe José Antonio Granados’s role as “running.”
+   ids: efe9d5c0-a4d6-4144-a5ec-3b9d86177a67,3f26389b-6957-4529-9a29-0d920a103d0d
+
+#46 people · second reader: ok · {"role":"cap de la Policia Local de Sant Josep"}
+   page: IB3N | Els drons de Sant Josep controlen que els assentaments que s’han desallotjat no es tornin a habitar · https://ib3.org/els-drons-de-sant-josep-controlen-que-els-assentaments-que-shan-desallotjat-no-es-tornin-a-habitar · published ? · [6c4f9ab2-d661-4f95-98d2-5991e46ddbe3]
+   - role = "cap de la Policia Local de Sant Josep" · words: "el cap de la Policia Local de Sant Josep, José Antonio Granados"
+     EN: "the head of Sant Josep Local Police, José Antonio Granados"
+     second reader: The passage identifies José Antonio Granados as the head of the Sant Josep Local Police.
+   ids: 74fa35b4-84a4-4d7e-8cf8-e86a740ef95c
+
+#47 people · second reader: not_supported · {"role":"El teniente de alcalde","proofType":"quoted","championRole":"running"}
+   page: El servicio de drones de la Policía Local de Sant Josep, el primero de Balears registrado y autorizado por la AESA, realiza más de 50 vuelos anuales en casos de emergencia y de aplicación de las ordenanzas - Ajuntament de Sant Josep · https://www.santjosep.org/es/noticia/el-servicio-de-drones-de-la-policia-local-de-sant-josep-el-primero-de-balears-registrado-y-autorizado-por-la-aesa-realiza-mas-de-50-vuelos-anuales-en-casos-de-emergencia-y-de-aplicacion-de-las-orden/ · published ? · [b44b763e-faf2-4314-8d14-53a79d8f68ac]
+   - role = "El teniente de alcalde" · words: "El teniente de alcalde Ángel Luis Guerrero"
+     EN: "Deputy mayor Ángel Luis Guerrero"
+     second reader: The page identifies Ángel Luis Guerrero as teniente de alcalde.
+   - proofType = "quoted" · words: "El teniente de alcalde Ángel Luis Guerrero, consideró que «la pequeña inversión inicial para disponer de este servicio»"
+     EN: "Deputy mayor Ángel Luis Guerrero considered that “the small initial investment to provide this service”"
+     second reader: The passage contains a direct quotation attributed to Ángel Luis Guerrero.
+   - championRole = "running" · words: "El teniente de alcalde Ángel Luis Guerrero, consideró que «la pequeña inversión inicial para disponer de este servicio»"
+     EN: "Deputy mayor Ángel Luis Guerrero considered that “the small initial investment to provide this service”"
+     second reader: The quote describes an initial investment, but does not establish a running champion role.
+   - role = "El jefe del cuerpo" · words: "El jefe del cuerpo, José Antonio Granados, destacó"
+     EN: "The chief of the force, José Antonio Granados, highlighted"
+     second reader: The page identifies José Antonio Granados as jefe del cuerpo.
+   ids: b8df6ac2-3409-4198-ba0d-e0f7d5e948d9,1619ea58-a905-467d-ba1d-42f39c358257,f14a8168-06f7-4cdc-ab98-c3ad444b0996,75eea5ec-06ac-4a07-ac0d-1663a5f96f5d
+
+#48 people · second reader: not_supported · {"role":"teniente de alcalde","proofType":"quoted","championRole":"running"}
+   page: Los drones de la Policía Local de San Josep están "más que amortizados" · https://cadenaser.com/emisora/2019/08/16/radio_ibiza/1565973477_835123.html · published ? · [ac44e0dc-8387-4595-9850-ddaddf81130c]
+   - role = "teniente de alcalde" · words: "El teniente de alcalde Angel Luis Guerrero, consideró que "la pequeña inversión inicial para disponer de este servicio""
+     second reader: The passage explicitly identifies Angel Luis Guerrero as teniente de alcalde.
+   - proofType = "quoted" · words: "El teniente de alcalde Angel Luis Guerrero, consideró que "la pequeña inversión inicial para disponer de este servicio""
+     second reader: The passage contains a direct quotation attributed to Angel Luis Guerrero.
+   - role = "El jefe del cuerpo" · words: "El jefe del cuerpo, José Antonio Granados, destacó que el hecho de que los policías operen el aparato"
+     second reader: The passage gives José Antonio Granados the role El jefe del cuerpo.
+   - championRole = "running" · words: "El jefe del cuerpo, José Antonio Granados, destacó que el hecho de que los policías operen el aparato"
+     second reader: The passage says Granados highlighted a benefit; it does not establish that he is running the programme.
+   ids: a6fe90c4-1981-43de-bdf0-5b2fc545650b,7c8772e6-6862-412f-8cde-6a3d66a97a4c,2a000d4d-b6df-439e-b73f-905f6c8e5d14,95f33add-6aae-4b87-8fbf-ecdb03dcabf7
+
+#49 date · second reader: ok · {}
+   page: Contratos Menores a WOLF AVIONIC, SL.. · https://contratosmenores.es/em90413-wolf-avionic-sl · published ? · [40842f51-c29f-44c1-97bb-a871be03bb21]
+   - date = "2025-09-08" · words: "Adjudicado el 8 de Septiembre de 2025"
+     EN: "Awarded on 8 September 2025"
+     second reader: The passage states the award date as 8 September 2025.
+   ids: 5608e01c-642e-44b4-8047-657f623d8c2f  (date row: 5608e01c-642e-44b4-8047-657f623d8c2f)
+
+#50 date · second reader: ok · {}
+   page: Contratos Menores a WOLF AVIONIC, SL.. · https://contratosmenores.es/em90413-wolf-avionic-sl · published ? · [40842f51-c29f-44c1-97bb-a871be03bb21]
+   - date = "2025-06-06" · words: "Adjudicado el 6 de Junio de 2025"
+     EN: "Awarded on 6 June 2025"
+     second reader: The passage states the award date as 6 June 2025.
+   ids: 4c9f8cc8-0e31-4d48-a153-625de1b2e243  (date row: 4c9f8cc8-0e31-4d48-a153-625de1b2e243)
+
+#51 date · second reader: ok · {}
+   page: Contratos Menores a WOLF AVIONIC, SL.. · https://contratosmenores.es/em90413-wolf-avionic-sl · published ? · [40842f51-c29f-44c1-97bb-a871be03bb21]
+   - date = "2024-02-22" · words: "Adjudicado el 22 de Febrero de 2024"
+     EN: "Awarded on 22 February 2024"
+     second reader: The passage states the award date as 22 February 2024.
+   ids: 308fbe76-ee8d-4541-b38a-f908c10d30fd  (date row: 308fbe76-ee8d-4541-b38a-f908c10d30fd)
+
+========== ACCOUNT b86e62bc-21df-4188-9388-9cfc6064661d · Bodzanowice Volunteer Fire Brigade | Ochotnicza Straż Pożarna w Bodzanowicach · 30 facts waiting
+
+#1 dock · second reader: ok · {"count":2,"site":"Bodzanowice"}
+   page: 225465-2026 - Procedura konkurencyjna (first 15 of 16 pages) · https://ted.europa.eu/pl/notice/225465-2026/pdf · published ? · [f22645a9-5959-4c41-bc18-3b3d0122730f]
+   - count = 2 · words: "2 (dwóch) szt. dronów z kamerą termowizyjną dla Ochotniczej Straży Pożarnej w Bodzanowicach, dostarczonych pod adres: ul. Piaski 45, 46-312 Bodzanowice"
+     EN: "2 (two) thermal-imaging-camera drones for the Volunteer Fire Brigade in Bodzanowice, delivered to the address: ul. Piaski 45, 46-312 Bodzanowice"
+     second reader: The Lot 4 description specifies two drones.
+   - site = "Bodzanowice" · words: "2 (dwóch) szt. dronów z kamerą termowizyjną dla Ochotniczej Straży Pożarnej w Bodzanowicach, dostarczonych pod adres: ul. Piaski 45, 46-312 Bodzanowice"
+     EN: "2 (two) thermal-imaging-camera drones for the Volunteer Fire Brigade in Bodzanowice, delivered to the address: ul. Piaski 45, 46-312 Bodzanowice"
+     second reader: The description names Bodzanowice as the delivery location.
+   ids: 778eb27a-9ed4-46c1-bfab-8932932ec1b6,36ea0b56-06f2-4e16-84d3-d38fce3620ad
+
+#2 dock · second reader: ok · {"count":2}
+   page: 441699-2026 - Wyniki (first 15 of 16 pages) · https://ted.europa.eu/pl/notice/441699-2026/pdf · published ? · [8ef9ead3-8b24-44d0-871d-43397cade016]
+   - count = 2 · words: "2 (dwóch) szt. dronów z kamerą termowizyjną dla Ochotniczej Straży Pożarnej w Bodzanowicach"
+     EN: "2 drones with a thermal imaging camera for the Volunteer Fire Brigade in Bodzanowice"
+     second reader: The passage states two drones for the volunteer fire brigade in Bodzanowice.
+   ids: 8e5facac-501f-4894-b22b-e514b109d85e
+
+#3 dock · second reader: wrong · {"count":2}
+   page: https://platformazakupowa.pl/file/get_new/917640d68445780ffc53f285af495c23.pdf · https://platformazakupowa.pl/file/get_new/917640d68445780ffc53f285af495c23.pdf · published ? · [628bae9e-7356-471e-aed5-5cf03acb52b2]
+   - count = 2 · words: "2 (dwóch) szt. dronów z kamerą termowizyjną dla OSP Bodzanowice"
+     EN: "2 (two) units of drones with a thermal imaging camera for OSP Bodzanowice"
+     second reader: The number refers to two thermal-camera drones, not two docks.
+   ids: e37f271e-ac4f-40bd-9f10-37e3cd240560
+
+#4 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 3","site":"OSP Bodzanowice"}
+   page: Nowe samochody dla jednostek OSP w gminie Olesno. Strażacy zyskali kolejne wsparcie - Urząd Miejski w Oleśnie · https://olesno.pl/13245/nowe-samochody-dla-jednostek-osp-w-gminie-olesno-strazacy-zyskali-kolejne-wsparcie.html · published ? · [729aad26-3066-4d1d-87d7-a112f184e4f3]
+   - vendor = "DJI" · words: "dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3"
+     EN: "two unmanned aerial vehicles DJI Enterprise Matrice 4TD together with a DJI Dock 3 docking station"
+     second reader: The passage names DJI as the maker of the aircraft and dock.
+   - model = "DJI Dock 3" · words: "wraz ze stacją dokującą DJI Dock 3"
+     EN: "together with a DJI Dock 3 docking station"
+     second reader: The passage names the docking station as DJI Dock 3.
+   - site = "OSP Bodzanowice" · words: "do OSP Bodzanowice dotarły również dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3"
+     EN: "two unmanned aerial vehicles DJI Enterprise Matrice 4TD together with a DJI Dock 3 docking station also arrived at OSP Bodzanowice"
+     second reader: The passage says the aircraft and dock arrived at OSP Bodzanowice.
+   ids: 67e9eeb5-fccf-40e5-a405-bcaddb393dd2,1dbe1523-0577-4b26-97b2-502bf928e9fa,16d96063-153b-4f51-9726-60e65f62c45f
+
+#5 dock · second reader: ok · {"model":"DOCK-3"}
+   page: Nowoczesny sprzęt wzmacnia potencjał jednostek OSP w Gminie Olesno · https://vanessa.fm/nowoczesny-sprzet-wzmacnia-potencjal-jednostek-osp-w-gminie-olesno/ · published ? · [5e060b8b-2718-4d31-afa5-9fdb2b24b74c]
+   - model = "DOCK-3" · words: "OSP Bodzanowice dodatkowo została wyposażona w dwa drony wraz ze stacją dokującą DOCK-3"
+     EN: "OSP Bodzanowice additionally received two drones along with a DOCK-3 docking station."
+     second reader: The passage explicitly names a DOCK-3 docking station.
+   ids: 5533dc35-15b6-4438-973a-047a35642cf9
+
+#6 dock · second reader: missed · {"site":"OSP Bodzanowice"}
+   page: Nowoczesny sprzęt wzmacnia potencjał jednostek OSP w Gminie Olesno · https://vanessa.fm/nowoczesny-sprzet-wzmacnia-potencjal-jednostek-osp-w-gminie-olesno/ · published ? · [5e060b8b-2718-4d31-afa5-9fdb2b24b74c]
+   - site = "OSP Bodzanowice" · words: "OSP Bodzanowice dodatkowo została wyposażona w dwa drony wraz ze stacją dokującą DOCK-3"
+     second reader: Found by the second reader.
+   ids: 55a7bfe6-c035-4a50-9df3-8e3316a8e99e
+
+#7 dock · second reader: wrong · {"count":2}
+   page: Projekt - Urząd miejski Gorzowa Śląskiego · https://gorzowslaski.pl/m1/k1-AKTUALNOSCI/a3566-Projekt · published ? · [8d6d308b-c187-42b9-82f6-b6837a9d2a23]
+   - count = 2 · words: "2 sztuk dronów wyposażonych w kamery termowizyjne"
+     EN: "2 drones equipped with thermal cameras"
+     second reader: The words state two drones, not two docks; the page gives no dock count.
+   ids: 5c3be362-587b-4e19-9c53-0d4e9b88c9b4
+
+#8 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 3"}
+   page: Nowe samochody dla jednostek OSP w gminie Olesno · https://strazacki.pl/technika/nowe-samochody-dla-jednostek-osp-w-gminie-olesno/ · published ? · [72450541-7796-433d-9cae-5aeac7e792c7]
+   - vendor = "DJI" · words: "do OSP Bodzanowice dotarły również dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3."
+     EN: "two unmanned aerial vehicles DJI Enterprise Matrice 4TD also arrived at OSP Bodzanowice, together with a DJI Dock 3 docking station."
+     second reader: The passage names DJI as the maker of the aircraft and dock.
+   - model = "DJI Dock 3" · words: "do OSP Bodzanowice dotarły również dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3."
+     EN: "two unmanned aerial vehicles DJI Enterprise Matrice 4TD also arrived at OSP Bodzanowice, together with a DJI Dock 3 docking station."
+     second reader: The passage explicitly names the docking station as DJI Dock 3.
+   ids: b75159ff-d667-4e70-a4f8-473426125c90,5674ba4b-db53-42a9-981c-99992a4b696e
+
+#9 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drony dla strażaków z Bodzanowic - OOL24.pl · https://ool24.pl/2026/06/12/drony-dla-strazakow-z-bodzanowic/ · published ? · [2b3ce19b-59a2-4618-8afc-a85f92086ebb]
+   - stage = "deployed" · words: "OSP Bodzanowice otrzymała dwa nowoczesne drony, wspierające działania ratownicze."
+     EN: "Bodzanowice Volunteer Fire Brigade received two modern drones supporting rescue operations."
+     second reader: The page says the OSP received the drones, but does not establish that they are in use.
+   ids: ddc8133e-c7f3-4e8e-9e1d-4a98e15c8613
+
+#10 stage · second reader: ok · {"stage":"deployed"}
+   page: Nowoczesne drony dla OSP Bodzanowice · https://olesno.pl/13240/nowoczesne-drony-dla-osp-bodzanowice.html · published ? · [8344053a-b22b-444b-b76b-7396e383369b]
+   - stage = "deployed" · words: "do jednostki trafiły dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3"
+     EN: "two unmanned aerial vehicles DJI Enterprise Matrice 4TD together with the DJI Dock 3 docking station were delivered to the unit"
+     second reader: The passage says the equipment arrived at the unit, supporting deployed status.
+   ids: 406a2b4c-9b0d-411d-9f1a-862492e7c668
+
+#11 stage · second reader: ok · {"stage":"procurement"}
+   page: Podpisano umowę na dostawę dwóch dronów z kamerami termowizyjnymi dla OSP Bodzanowice - Urząd Miejski w Oleśnie · https://olesno.pl/13228/podpisano-umowe-na-dostawe-dwoch-dronow-z-kamerami-termowizyjnymi-dla-osp-bodzanowice.html · published ? · [3725b9af-fbe2-4c16-88d5-84f5e5a64559]
+   - stage = "procurement" · words: "podpisano umowę z Wykonawcą, tj. firmą SNH Group sp. z o.o."
+     EN: "an agreement was signed with the Contractor, i.e. SNH Group sp. z o.o."
+     second reader: The page says the contract was signed with the named contractor, supporting procurement.
+   ids: d0058b1e-bb38-4106-9b55-2de1592b51e0
+
+#12 stage · second reader: ok · {"stage":"procurement"}
+   page: 225465-2026 - Procedura konkurencyjna (first 15 of 16 pages) · https://ted.europa.eu/pl/notice/225465-2026/pdf · published ? · [f22645a9-5959-4c41-bc18-3b3d0122730f]
+   - stage = "procurement" · words: "Tytuł: Zadanie częściowe nr 4 – Zakup i dostawa dwóch dronów z kamerą termowizyjną"
+     EN: "Title: Partial task No. 4 – Purchase and delivery of two drones with a thermal imaging camera"
+     second reader: The title states purchase and delivery, which supports procurement.
+   ids: 9e1c7e00-9317-44a0-8c14-34e60f256b5a
+
+#13 stage · second reader: ok · {"stage":"procurement"}
+   page: Radio Park - Wasza muzyka! · https://radiopark.fm/wiadomosci/drony-z-termowizja-trafia-do-strazakow-z-osp-bodzanowice/ · published ? · [331dbbed-073c-45c3-8bd9-05d0bbfbb5a0]
+   - stage = "procurement" · words: "Gmina Olesno podpisała umowę na zakup dwóch nowoczesnych dronów wyposażonych w kamery termowizyjne."
+     EN: "Olesno Municipality signed an agreement to purchase two modern drones equipped with thermal imaging cameras."
+     second reader: The signed purchase agreement supports procurement; the page says the equipment will go to OSP Bodzanowice.
+   ids: f06d653e-e170-4329-b158-963f1a3ca0c6
+
+#14 stage · second reader: ok · {"stage":"procurement"}
+   page: Szkolenia dronowe dla strażaków z OSP Bodzanowice - Urząd Miejski w Oleśnie · https://olesno.pl/13331/szkolenia-dronowe-dla-strazakow-z-osp-bodzanowice.html · published ? · [1419ecf8-268b-4e77-9c96-63eff3acae6f]
+   - stage = "procurement" · words: "13 sierpnia 2026 r. podpisano umowę na realizację szkoleń z zakresu uprawnień do wykonywania operacji bezzałogowymi statkami powietrznymi (BSP) dla strażaków ochotników z jednostki OSP Bodzanowice."
+     EN: "On 13 August 2026, a contract was signed to conduct training in qualifications for operating unmanned aerial vehicles (UAVs) for volunteer firefighters from the OSP Bodzanowice unit."
+     second reader: The page says an agreement was signed, which supports procurement.
+   ids: 2a0cab28-f08b-4ad6-872f-2da8267ae6d1
+
+#15 stage · second reader: ok · {"stage":"procurement"}
+   page: 441699-2026 - Wyniki (first 15 of 16 pages) · https://ted.europa.eu/pl/notice/441699-2026/pdf · published ? · [8ef9ead3-8b24-44d0-871d-43397cade016]
+   - stage = "procurement" · words: "Status wyboru zwycięzcy: Wyłoniono co najmniej jednego zwycięzcę."
+     EN: "Winner selection status: At least one winner has been selected."
+     second reader: The winner-selection status supports procurement.
+   ids: 4df71af2-5cef-414a-a33a-4c860b8d9d69
+
+#16 stage · second reader: ok · {"stage":"procurement"}
+   page: https://platformazakupowa.pl/file/get_new/917640d68445780ffc53f285af495c23.pdf · https://platformazakupowa.pl/file/get_new/917640d68445780ffc53f285af495c23.pdf · published ? · [628bae9e-7356-471e-aed5-5cf03acb52b2]
+   - stage = "procurement" · words: "Najkorzystniejszą ofertą została oferta nr 2 złożona przez Wykonawcę:"
+     EN: "The most advantageous offer was offer no. 2 submitted by the contractor:"
+     second reader: Selection of the most advantageous offer supports procurement.
+   ids: 9ffac212-2277-4f65-a2db-bfa8f8e5dcd0
+
+#17 stage · second reader: ok · {"stage":"deployed"}
+   page: Nowe samochody dla jednostek OSP w gminie Olesno. Strażacy zyskali kolejne wsparcie - Urząd Miejski w Oleśnie · https://olesno.pl/13245/nowe-samochody-dla-jednostek-osp-w-gminie-olesno-strazacy-zyskali-kolejne-wsparcie.html · published ? · [729aad26-3066-4d1d-87d7-a112f184e4f3]
+   - stage = "deployed" · words: "do OSP Bodzanowice dotarły również dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3. System umożliwia zdalne prowadzenie oraz automatyzację misji ratowniczych"
+     EN: "two unmanned aerial vehicles DJI Enterprise Matrice 4TD together with a DJI Dock 3 docking station also arrived at OSP Bodzanowice. The system enables remote operation and automation of rescue missions"
+     second reader: The passage says the delivered system enables remote and automated rescue missions, supporting deployed status.
+   ids: 90e88ce6-1a27-44f5-988f-9de6fdfad31f
+
+#18 stage · second reader: not_supported · {"stage":"procurement"}
+   page: O klimacie, bezpieczeństwie i nowoczesnym ratownictwie. Piknik edukacyjny w Oleśnie · https://kulisypowiatu.pl/powiat-oleski/gmina-olesno/o-klimacie-bezpieczenstwie-i-nowoczesnym-ratownictwie-piknik-edukacyjny-w-olesnie/ · published ? · [ea834456-b070-4f0e-ab8b-b463e73fe687]
+   - stage = "procurement" · words: "dwa drony z kamerami termowizyjnymi dla OSP Bodzanowice"
+     EN: "two drones with thermal imaging cameras for OSP Bodzanowice"
+     second reader: The quoted words identify the drones but do not establish procurement; the page only says they were available to view.
+   ids: 9803027e-3d2a-4ee0-be91-9c361933204f
+
+#19 stage · second reader: ok · {"stage":"deployed"}
+   page: Nowoczesny sprzęt wzmacnia potencjał jednostek OSP w Gminie Olesno · https://vanessa.fm/nowoczesny-sprzet-wzmacnia-potencjal-jednostek-osp-w-gminie-olesno/ · published ? · [5e060b8b-2718-4d31-afa5-9fdb2b24b74c]
+   - stage = "deployed" · words: "OSP Bodzanowice dodatkowo została wyposażona w dwa drony wraz ze stacją dokującą DOCK-3"
+     EN: "OSP Bodzanowice additionally received two drones along with a DOCK-3 docking station."
+     second reader: The brigade is described as having been equipped with the drones and docking station, supporting deployed.
+   ids: a6076222-ba0b-44ee-a1b4-90a00a8a80f4
+
+#20 stage · second reader: wrong · {"stage":"intent"}
+   page: Projekt - Urząd miejski Gorzowa Śląskiego · https://gorzowslaski.pl/m1/k1-AKTUALNOSCI/a3566-Projekt · published ? · [8d6d308b-c187-42b9-82f6-b6837a9d2a23]
+   - stage = "intent" · words: "Zadanie dotyczy zakupu sprzętu do prowadzenia akcji ratowniczych i usuwania skutków zjawisk katastrofalnych, awarii chemiczno-ekologicznych oraz sanitarno-epidemiologicznych dla OSP Bodzanowice - lekkiego pojazdu rozpoznawczo - ratowniczego z napędem 4x4 oraz 2 sztuk dronów wyposażonych w kamery"
+     EN: "The task concerns the purchase of equipment for rescue operations and removing the effects of disasters, chemical-ecological failures, and sanitary-epidemiological incidents for OSP Bodzanowice—a light 4x4 reconnaissance-rescue vehicle and 2 drones equipped with cameras"
+     second reader: The words specify purchase of equipment, supporting procurement rather than intent.
+   ids: dc370139-f4aa-410a-84d1-0f5955572151
+
+#21 stage · second reader: ok · {"stage":"deployed"}
+   page: Nowe samochody dla jednostek OSP w gminie Olesno · https://strazacki.pl/technika/nowe-samochody-dla-jednostek-osp-w-gminie-olesno/ · published ? · [72450541-7796-433d-9cae-5aeac7e792c7]
+   - stage = "deployed" · words: "Do OSP Bodzanowice trafił nowy lekki samochód rozpoznawczo-ratowniczy z napędem 4×4 marki Ford Ranger. W ubiegłym tygodniu do OSP Bodzanowice dotarły również dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3."
+     EN: "A new light 4×4 reconnaissance-and-rescue vehicle, a Ford Ranger, went to OSP Bodzanowice. Last week, two DJI Enterprise Matrice 4TD unmanned aerial vehicles also arrived at OSP Bodzanowice, together with a DJI Dock 3 docking station."
+     second reader: The page says the equipment arrived at OSP Bodzanowice, supporting deployed.
+   ids: d3ebf374-43dd-418b-b832-f8daf4b5e491
+
+#22 money/grant · second reader: ok · {"grant.amount":"111 459,80 zł"}
+   page: Nowoczesne drony dla OSP Bodzanowice · https://olesno.pl/13240/nowoczesne-drony-dla-osp-bodzanowice.html · published ? · [8344053a-b22b-444b-b76b-7396e383369b]
+   - grant.amount = "111 459,80 zł" · words: "111 459,80 zł (95,19%) stanowi dofinansowanie ze środków Funduszy Europejskich dla Opolskiego 2021–2027"
+     EN: "PLN 111,459.80 (95.19%) is co-financing from European Funds for Opolskie 2021–2027"
+     second reader: The passage states this amount is the funding contribution.
+   ids: c7cca4c2-36de-41cb-b05b-04a0e67deb01
+
+#23 money/grant · second reader: missed · {"grant.amount":"6 282 992,74 PLN"}
+   page: Nowoczesne drony dla OSP Bodzanowice · https://olesno.pl/13240/nowoczesne-drony-dla-osp-bodzanowice.html · published ? · [8344053a-b22b-444b-b76b-7396e383369b]
+   - grant.amount = "6 282 992,74 PLN" · words: "Wysokość wkładu Funduszy Europejskich – FEO 2021-2027: 6 282 992,74 PLN"
+     second reader: Found by the second reader.
+   - grant.amount = "9 251 516,17 PLN" · words: "Całkowity koszt projektu: 9 251 516,17 PLN"
+     second reader: Found by the second reader.
+   ids: bb900064-f10c-44bb-926d-d2aa481b9f48,1c72294c-85fd-41b6-94f2-d9e53669f6de
+
+#24 money/grant · second reader: ok · {"grant.programme":"Fundusze Europejskie dla Opolskiego 2021–2027"}
+   page: Podpisano umowę na dostawę dwóch dronów z kamerami termowizyjnymi dla OSP Bodzanowice - Urząd Miejski w Oleśnie · https://olesno.pl/13228/podpisano-umowe-na-dostawe-dwoch-dronow-z-kamerami-termowizyjnymi-dla-osp-bodzanowice.html · published ? · [3725b9af-fbe2-4c16-88d5-84f5e5a64559]
+   - grant.programme = "Fundusze Europejskie dla Opolskiego 2021–2027" · words: "współfinansowany ze środków programu Fundusze Europejskie dla Opolskiego 2021–2027"
+     EN: "co-financed from the European Funds for Opolskie 2021–2027 programme"
+     second reader: The quoted words name the European Funds for Opolskie 2021–2027 programme.
+   ids: d203da2e-03bd-47ed-91ce-975c6ac62bb9
+
+#25 money/tender · second reader: ok · {"tender.title":"Zadanie częściowe nr 4 – Zakup i dostawa dwóch dronów z kamerą termowizyjną","tender.deadline":"2026-04-21","tender.portal":"https://platformazakupowa.pl/transakcja/1277737","tender.estimatedValue":"98 800,00 PLN"}
+   page: 225465-2026 - Procedura konkurencyjna (first 15 of 16 pages) · https://ted.europa.eu/pl/notice/225465-2026/pdf · published ? · [f22645a9-5959-4c41-bc18-3b3d0122730f]
+   - tender.title = "Zadanie częściowe nr 4 – Zakup i dostawa dwóch dronów z kamerą termowizyjną" · words: "Tytuł: Zadanie częściowe nr 4 – Zakup i dostawa dwóch dronów z kamerą termowizyjną"
+     EN: "Title: Partial task No. 4 – Purchase and delivery of two drones with a thermal imaging camera"
+     second reader: This is the Lot 4 title as stated in the page.
+   - tender.deadline = "2026-04-21" · words: "Termin składania ofert: 21/04/2026 09:55:00 (UTC+02:00)"
+     EN: "Deadline for submission of tenders: 21/04/2026 09:55:00 (UTC+02:00)"
+     second reader: The stated tender submission deadline is 21 April 2026.
+   - tender.portal = "https://platformazakupowa.pl/transakcja/1277737" · words: "Adres na potrzeby zgłoszenia: https://platformazakupowa.pl/transakcja/1277737"
+     EN: "Address for submission: https://platformazakupowa.pl/transakcja/1277737"
+     second reader: The tender submission address is the stated platform URL.
+   - tender.estimatedValue = "98 800,00 PLN" · words: "Szacunkowa wartość bez VAT: 98 800,00 PLN"
+     EN: "Estimated value excluding VAT: 98 800,00 PLN"
+     second reader: The Lot 4 estimated value excluding VAT is 98 800,00 PLN.
+   ids: 92843415-75ed-4ae6-901d-3c7eb57dc8f1,2a8e9177-1a0e-4cff-94c0-9012b316cfb5,e37602b3-f918-4ea1-b1a0-ee2635edcbb3,e1ba0dc1-14b0-4c66-b79d-19c945c80c28
+
+#26 money/grant · second reader: ok · {"grant.programme":"WFOŚiGW","grant.amount":"42 700,00 zł"}
+   page: Modernizacja ogrzewania w OSP Bodzanowice - Urząd Miejski w Oleśnie · https://olesno.pl/13370/modernizacja-ogrzewania-w-osp-bodzanowice.html · published ? · [fe1a797f-6664-476c-9fb5-db25b4496b68]
+   - grant.programme = "WFOŚiGW" · words: "Kwota dofinansowania z WFOŚiGW (dotacja): 42 700,00 zł"
+     EN: "Grant amount from WFOŚiGW (subsidy): 42,700.00 PLN"
+     second reader: The passage identifies WFOŚiGW as the source of the grant.
+   - grant.amount = "42 700,00 zł" · words: "Kwota dofinansowania z WFOŚiGW (dotacja): 42 700,00 zł"
+     EN: "Grant amount from WFOŚiGW (subsidy): 42,700.00 PLN"
+     second reader: The passage states the grant amount as 42 700,00 zł.
+   ids: 71c3ec07-394d-4686-bb84-44af667308d1,d7c92e1e-8e91-4119-b45a-6dd0179c7c0c
+
+#27 money/grant · second reader: ok · {"grant.programme":"Funduszy Europejskich dla Opolskiego"}
+   page: Radio Park - Wasza muzyka! · https://radiopark.fm/wiadomosci/drony-z-termowizja-trafia-do-strazakow-z-osp-bodzanowice/ · published ? · [331dbbed-073c-45c3-8bd9-05d0bbfbb5a0]
+   - grant.programme = "Funduszy Europejskich dla Opolskiego" · words: "Sprzęt trafi do jednostki OSP Bodzanowice w ramach projektu realizowanego z Funduszy Europejskich dla Opolskiego."
+     EN: "The equipment will go to the OSP Bodzanowice unit as part of a project carried out with European Funds for Opolskie."
+     second reader: The page names Funduszy Europejskich dla Opolskiego as the project’s funding source.
+   ids: 190692a3-ed6b-43f9-bdb1-fbbad9799b60
+
+#28 money/grant · second reader: missed · {"grant.amount":"95 procent"}
+   page: Radio Park - Wasza muzyka! · https://radiopark.fm/wiadomosci/drony-z-termowizja-trafia-do-strazakow-z-osp-bodzanowice/ · published ? · [331dbbed-073c-45c3-8bd9-05d0bbfbb5a0]
+   - grant.amount = "95 procent" · words: "Wartość zamówienia to ponad 117 tysięcy złotych, a aż 95 procent kosztów pokryje unijne dofinansowanie."
+     second reader: Found by the second reader.
+   ids: 552aa3e4-1262-40a4-a3a5-fa79c941ca30
+
+#29 money/tender · second reader: ok · {"tender.estimatedValue":"98 800,00 PLN"}
+   page: 441699-2026 - Wyniki (first 15 of 16 pages) · https://ted.europa.eu/pl/notice/441699-2026/pdf · published ? · [8ef9ead3-8b24-44d0-871d-43397cade016]
+   - tender.estimatedValue = "98 800,00 PLN" · words: "Szacunkowa wartość bez VAT: 98 800,00 PLN"
+     EN: "Estimated value excluding VAT: 98 800,00 PLN"
+     second reader: The LOT-0004 estimated value is stated as 98 800,00 PLN.
+   ids: c971839a-999a-449d-aff7-bd23c0853cae
+
+#30 money/tender · second reader: wrong · {"tender.estimatedValue":"117 095,84 PLN"}
+   page: 441699-2026 - Wyniki (first 15 of 16 pages) · https://ted.europa.eu/pl/notice/441699-2026/pdf · published ? · [8ef9ead3-8b24-44d0-871d-43397cade016]
+   - tender.estimatedValue = "117 095,84 PLN" · words: "Wartość przetargu: 117 095,84 PLN"
+     EN: "Tender value: 117 095,84 PLN"
+     second reader: 117 095,84 PLN is the awarded tender value, not the estimated value.
+   ids: 834984d8-1803-460a-99e8-3dfa58d7ac1e
+
+========== ACCOUNT 266d73ed-df4b-44c9-a805-486831b41644 · Calabria Region | Regione Calabria · 35 facts waiting
+
+#1 dock · second reader: ok · {"model":"Fly Kart"} · (seen)
+   page: https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=552710&documentiID=472387 · https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=552710&documentiID=472387 · published ? · [6411d6d3-c615-464c-82c3-001c060eeb14]
+   - model = "Fly Kart" · words: "per l’utilizzo di due ulteriori droni Fly Kart"
+     EN: "for the use of two additional Fly Kart drones"
+     second reader: The page names two further drones “Fly Kart.”
+   ids: b4df2468-dc7d-4b89-a351-f5bb9b6c98f7
+
+#2 dock · second reader: missed · {"vendor":"EASY CITY SRLS"} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2024/12/Decreto-n.18486.pdf · https://www.regione.calabria.it/wp-content/uploads/2024/12/Decreto-n.18486.pdf · published ? · [e926bb62-5030-4364-861d-9e1e73f73f01]
+   - vendor = "EASY CITY SRLS" · words: "l’operatore economico, EASY CITY SRLS, con sede legale via Murano, 8, Catanzaro"
+     second reader: Found by the second reader.
+   ids: f037062c-947a-485a-8f2e-11f2a1a01a40
+
+#3 dock · second reader: missed · {"site":"sull’intera regione"} · (seen)
+   page: Droni per incendi boschivi: in Calabria hub autonomi contro i roghi · https://geosmartmagazine.it/2026/08/25/droni-per-incendi-boschivi-in-calabria-hub-autonomi-contro-i-roghi/ · published ? · [02e898b9-cdba-4347-882e-3bc1bf1ec1f7]
+   - site = "sull’intera regione" · words: "Durante la presentazione del progetto è stata annunciata la realizzazione di circa cinquanta hub distribuiti sull’intera regione."
+     second reader: Found by the second reader.
+   ids: a8789e39-94f2-40d5-ae34-d2793ddfcf40
+
+#4 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Incendi boschivi, la Calabria alza il livello: il nuovo piano con 40 droni h24 sul territorio · https://quicosenza.it/news/incendi-boschivi-calabria-droni/ · published ? · [0ff64bde-1645-40d8-8805-0ea7e33a4c90]
+   - stage = "pilot" · words: "stiamo già effettuando test per il prossimo futuro"
+     EN: "we are already conducting tests for the near future"
+     second reader: La frase dice che si stanno svolgendo test per il futuro; non descrive un pilot in corso.
+   ids: 01f44797-ce7c-41ad-89bd-9dee3354a69d
+
+#5 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: Incendi boschivi, in Calabria il Drone-in-a-Box autorizzato dall'ENAC (text of the organiser's page) · secura://pasted_text/c26d761e4ad2055b9f5292b112b7bcc97ce1a33ec219d30fddca0d55f4d20465 · published ? · [6e58f204-62ec-46d9-ac82-35a7eaf4a8c2]
+   - stage = "procurement" · words: "ottenendo l'Autorizzazione Generica ENAC N. ITA-OAT-00174/000"
+     EN: "obtaining the ENAC Generic Authorization No. ITA-OAT-00174/000"
+     second reader: The passage says ENAC authorization was obtained; that is an authorization, not a purchase, tender, or approved contract.
+   ids: 09277aec-fb08-4965-8115-83003ed2059f
+
+#6 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: Droni e sensori nell'emergenza incendi · https://dron-e.it/it/2026/10/19/tolleranza-zero-droni-incendi-calabria/ · published ? · [26710186-c586-46cd-8f77-adfeb0f52101]
+   - stage = "procurement" · words: "ENAC ha rilasciato alla Regione Calabria – Dipartimento Politiche della Montagna, Foreste, Forestazione e Difesa del Suolo l’Autorizzazione Operativa ITA-OAT-00174/000, relativa a sistemi DJI Matrice 3DT e abilitata alle operazioni BVLOS."
+     second reader: The passage describes an operational authorization, not a contract, purchase, or tender.
+   - date = "2025-07" · words: "Nel luglio 2025 questo percorso ha raggiunto un risultato particolarmente significativo."
+     second reader: The passage explicitly dates the result to July 2025.
+   ids: 0b2c8bf8-9f17-44b3-93fa-b92bb0c80fc6,c0940c89-2829-42dc-a51e-cbbbaddc835a  (date row: c0940c89-2829-42dc-a51e-cbbbaddc835a)
+
+#7 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Incendi boschivi, in Calabria il Drone-in-a-Box autorizzato dall'ENAC (text of the organiser's page) · secura://pasted_text/ca552726bc3a348659b54def684167d54a997325ce3f4acb4b0681052bc90e77 · published ? · [f2d3eb1c-8313-4e40-8d86-2108a0c42493]
+   - stage = "deployed" · words: "ha abilitato ai voli BVLOS un sistema DIaB basato sul drone DJI Matrice 3DT al monitoraggio e risposta alle emergenze sull'intera regione"
+     EN: "enabled a DIaB system based on the DJI Matrice 3DT drone for BVLOS flights for monitoring and emergency response across the entire region"
+     second reader: The sentence says the authorized system is enabled for BVLOS flights and monitoring/emergency response across the region, supporting deployed.
+   - date = "2025-07-18" · words: "che, dal 18 luglio 2025 fino al 31 luglio 2026, ha abilitato ai voli BVLOS un sistema DIaB"
+     EN: "which, from 18 July 2025 until 31 July 2026, enabled a DIaB system for BVLOS flights"
+     second reader: The cited words give the start date as 18 July 2025.
+   ids: c7c537d1-7d39-497d-8f2d-56691c6a6e11,aa32a340-2ac7-4bc0-a49a-c8529042025d  (date row: aa32a340-2ac7-4bc0-a49a-c8529042025d)
+
+#8 stage · second reader: missed · {"stage":"procurement"} · (seen)
+   page: Incendi boschivi, in Calabria il Drone-in-a-Box autorizzato dall'ENAC (text of the organiser's page) · secura://pasted_text/ca552726bc3a348659b54def684167d54a997325ce3f4acb4b0681052bc90e77 · published ? · [f2d3eb1c-8313-4e40-8d86-2108a0c42493]
+   - stage = "procurement" · words: "ha abilitato ai voli BVLOS un sistema DIaB basato sul drone DJI Matrice 3DT"
+     second reader: Found by the second reader.
+   ids: e57baacc-e34e-4fef-8d9f-1d7d4b898c82
+
+#9 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Droni antincendio italiani: la Calabria guida la rivoluzione tecnologica in Europa · https://tech.everyeye.it/notizie/droni-antincendio-italiani-calabria-guida-rivoluzione-tecnologica-europa-880373.html · published ? · [b0796986-ced8-4fbf-9213-d31500b2e646]
+   - stage = "pilot" · words: "Francesco Ciacco, coordinatore dei piloti, ha guidato una simulazione d'incendio direttamente dalla spiaggia, in dialogo costante con la sala di controllo."
+     EN: "Francesco Ciacco, coordinator of the pilots, led a fire simulation directly from the beach, in constant dialogue with the control room."
+     second reader: The passage describes a simulation during a demonstrative event; a demonstration alone does not establish a pilot stage.
+   ids: 91677029-d2e4-4360-9fce-052d8bf88b37
+
+#10 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - stage = "deployed" · words: "Oggi però si è evoluta in un vero sistema tecnologico avanzato per il monitoraggio del territorio."
+     EN: "Today, however, it has evolved into a true advanced technological system for monitoring the territory."
+     second reader: The passage describes the evolved system as a current, advanced technology system for monitoring the territory.
+   ids: b84a664d-c278-4f94-bec5-518550073cc6
+
+#11 stage · second reader: ok · {"stage":"procurement"} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2026/01/DECRETO-N.-643.pdf (first 15 of 19 pages) · https://www.regione.calabria.it/wp-content/uploads/2026/01/DECRETO-N.-643.pdf · published ? · [7be94ca2-e1e5-44fb-a226-9cfc410d157b]
+   - stage = "procurement" · words: "con il quale è stato aggiudicato in via definitiva l'appalto in parola nei confronti alla ditta Easy City Società a Responsabilità Limitata Semplificata"
+     EN: "by which the contract in question was definitively awarded to the company Easy City Società a Responsabilità Limitata Semplificata"
+     second reader: The passage states the contract was definitively awarded, which supports procurement.
+   - date = "2025-11-19" · words: "il Decreto Dirigenziale n. 17115 del 19/11/2025 con il quale è stato aggiudicato in via definitiva l'appalto"
+     EN: "Managerial Decree no. 17115 of 19/11/2025 by which the contract was definitively awarded"
+     second reader: The passage gives the decree date as 19/11/2025.
+   ids: 76ccd408-e164-4995-8017-ee6f610afad2,8e9b3b91-12b7-4d9b-948c-fab8093ee6b4  (date row: 8e9b3b91-12b7-4d9b-948c-fab8093ee6b4)
+
+#12 stage · second reader: not_supported · {"stage":"intent"} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2026/04/Piano_AIB_2026_.pdf (first 15 of 201 pages) · https://www.regione.calabria.it/wp-content/uploads/2026/04/Piano_AIB_2026_.pdf · published ? · [49f0b1dc-bc88-489b-94fd-aad9800d30e2]
+   - stage = "intent" · words: "Il Piano 2026 si inserisce in questa traiettoria di crescita, introducendo innovazioni significative sul fronte della capacità analitica in sala operativa, del rafforzamento della prevenzione strutturata, dell’integrazione degli scenari climatici di lungo periodo nella valutazione del rischio e dell"
+     EN: "The 2026 Plan follows this growth trajectory, introducing significant innovations in operational-room analytical capacity, strengthening structured prevention, integrating long-term climate scenarios into risk assessment, and"
+     second reader: La citazione fornita termina con «e dell» e non è un passaggio completo presente nel testo; quindi non giustifica il valore.
+   ids: bbe1b843-5991-4a53-b3c8-ded4316d5855
+
+#13 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2025/11/DECRETO-N.-16229.pdf · https://www.regione.calabria.it/wp-content/uploads/2025/11/DECRETO-N.-16229.pdf · published ? · [b0ce2bdd-db51-4b8e-acf9-eaf027605294]
+   - stage = "procurement" · words: "con decreto 20406 del 29/12/2023 e con decreto dirigenziale n. 3024 del 06 marzo 2024 questa Amministrazione ha proceduto a determinarsi a contrarre e ad impegnare le somme e ad avviare la trattativa Mepa RDO 4136641 per il “Servizio monitoraggio del territorio regionale attraverso l’utilizzo di “DR"
+     EN: "By decree 20406 of 29/12/2023 and managerial decree no. 3024 of 06 March 2024, this Administration proceeded to decide to contract, commit the funds, and initiate the Mepa RDO 4136641 negotiation for the “Regional territory monitoring service through the use of “DR"
+     second reader: The quoted text says the administration decided to contract, committed funds, and launched the MEPA negotiation: procurement.
+   - date = "2023" · words: "con decreto 20406 del 29/12/2023 e con decreto dirigenziale n. 3024 del 06 marzo 2024 questa Amministrazione ha proceduto a determinarsi a contrarre e ad impegnare le somme e ad avviare la trattativa Mepa RDO 4136641"
+     EN: "by decree 20406 of 29/12/2023 and managerial decree no. 3024 of 06 March 2024, this Administration proceeded to decide to contract, commit the funds, and initiate the Mepa RDO 4136641 negotiation"
+     second reader: The words contain full dates in 2023 and 2024, not the standalone value '2023' as a full date with year.
+   ids: b7a630aa-263f-4a17-878e-8d9d44de58bc,85981c95-bc2d-4a2a-9a20-1f13a441dbe4  (date row: 85981c95-bc2d-4a2a-9a20-1f13a441dbe4)
+
+#14 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: Wildfire Emergency: Confronting the EscalatingCrisis with Drone-in-a-Box Technology – Unifly · https://www.unifly.aero/wildfire-emergency-confronting-the-escalatingcrisis-with-drone-in-a-box-technology/ · published ? · [19ab72bf-8ab4-4871-bd08-3c5d12605ca5]
+   - stage = "deployed" · words: "the Calabria Region obtained ENAC Generic Authorization No. ITA-OAT-00174/000, enabling region-wide operations."
+     second reader: The quoted authorization enables region-wide operations but does not state that operations are already in use.
+   ids: 2edc67b9-22a0-4fb3-adda-3ee046b33189
+
+#15 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Droni per incendi boschivi: in Calabria hub autonomi contro i roghi · https://geosmartmagazine.it/2026/08/25/droni-per-incendi-boschivi-in-calabria-hub-autonomi-contro-i-roghi/ · published ? · [02e898b9-cdba-4347-882e-3bc1bf1ec1f7]
+   - stage = "intent" · words: "La campagna antincendio regionale punta su una rete di droni distribuiti sul territorio, in grado di effettuare missioni di sorveglianza nelle aree più esposte al rischio."
+     EN: "The regional anti-fire campaign focuses on a network of drones distributed across the territory, capable of carrying out surveillance missions in the areas most exposed to risk."
+     second reader: The quoted text is on the page and “punta su” supports an intent-stage network.
+   ids: cf86f746-ce95-4037-9c07-9627e38a731a
+
+#16 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Droni Autonomi Contro gli Incendi: il caso Calabria e la Soluzione Drone-in-a-Box. · https://www.droneset.it/2026/10/01/droni-autonomi-contro-gli-incendi-il-caso-calabria-e-la-soluzione-drone-in-a-box/ · published ? · [579d0a77-6646-4044-b7c0-82b2283dd340]
+   - stage = "deployed" · words: "Nel 2026, la Calabria ha implementato un sistema Drone-in-a-Box completo per il monitoraggio e la risposta agli incendi."
+     EN: "In 2026, Calabria implemented a complete Drone-in-a-Box system for monitoring and responding to fires."
+     second reader: The passage says Calabria implemented a complete Drone-in-a-Box system in 2026, supporting deployed.
+   - date = "2026" · words: "Nel 2026, la Calabria ha implementato un sistema Drone-in-a-Box completo per il monitoraggio e la risposta agli incendi."
+     EN: "In 2026, Calabria implemented a complete Drone-in-a-Box system for monitoring and responding to fires."
+     second reader: The passage explicitly states “Nel 2026.”
+   ids: 5190a362-944a-48cf-b791-d156b54055de,4529bc57-f6ee-4b06-92ed-038690db738d  (date row: 4529bc57-f6ee-4b06-92ed-038690db738d)
+
+#17 stage · second reader: ok · {"stage":"deployed"}
+   page: 353del21Novembr (PDF, all 202 pages) · https://www.regione.calabria.it/wp-content/uploads/2026/04/Piano_AIB_2026_.pdf · published ? · [9b9ae0be-4152-4d84-ad08-c333b64d4330]
+   - stage = "deployed" · words: "Il Progetto Sperimentale Tolleranza Zero è evoluto da 5 droni e una Control Room nel 2022 fino a Tolleranza Zero 3.0 nel 2024, con fino a 28 droni operativi contemporaneamente coordinati dalla Control Room regionale"
+     EN: "The Zero Tolerance Experimental Project evolved from 5 drones and a Control Room in 2022 to Zero Tolerance 3.0 in 2024, with up to 28 drones operating simultaneously coordinated by the regional Control Room"
+     second reader: The page describes up to 28 drones as operational and reports their use in territory monitoring in 2025.
+   ids: c5106167-155a-4147-ac95-63e8608db809
+
+#18 stage · second reader: missed · {"stage":"intent"}
+   page: 353del21Novembr (PDF, all 202 pages) · https://www.regione.calabria.it/wp-content/uploads/2026/04/Piano_AIB_2026_.pdf · published ? · [9b9ae0be-4152-4d84-ad08-c333b64d4330]
+   - stage = "intent" · words: "L’OIS prevede la realizzazione di una rete di hub autonomi per droni, in grado di gestire decollo, atterraggio e ricarica."
+     second reader: Found by the second reader.
+   ids: 9856a3db-3005-41d4-99e3-7720c15b182e
+
+#19 money/tender · second reader: wrong · {"tender.reference":"ITA-OAT-00174/000"} · (seen)
+   page: Incendi boschivi, in Calabria il Drone-in-a-Box autorizzato dall'ENAC (text of the organiser's page) · secura://pasted_text/c26d761e4ad2055b9f5292b112b7bcc97ce1a33ec219d30fddca0d55f4d20465 · published ? · [6e58f204-62ec-46d9-ac82-35a7eaf4a8c2]
+   - tender.reference = "ITA-OAT-00174/000" · words: "Autorizzazione Generica ENAC N. ITA-OAT-00174/000"
+     EN: "ENAC Generic Authorization No. ITA-OAT-00174/000"
+     second reader: ITA-OAT-00174/000 is the ENAC authorization number, not a tender reference.
+   ids: 851c88b8-a58d-4db6-8661-2331ecfcfb29
+
+#20 money/tender · second reader: ok · {"tender.reference":"B68AD1CE3C","tender.portal":"https://sua.provincia.crotone.it"} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2025/04/1.-BANDO-.docx_signed-signed_Marcato-1-2.pdf · https://www.regione.calabria.it/wp-content/uploads/2025/04/1.-BANDO-.docx_signed-signed_Marcato-1-2.pdf · published ? · [5d1d92dc-591d-4f08-aa00-9911c64f5326]
+   - tender.reference = "B68AD1CE3C" · words: "LOTTO 2 CIG B68AD1CE3C"
+     EN: "LOT 2 CIG B68AD1CE3C"
+     second reader: The passage states the Lot 2 CIG as B68AD1CE3C.
+   - tender.portal = "https://sua.provincia.crotone.it" · words: "informazioni sulla gara (URL): https://sua.provincia.crotone.it"
+     EN: "Tender information (URL): https://sua.provincia.crotone.it"
+     second reader: The passage gives this URL as the tender information address.
+   ids: 348103c8-c7b6-4678-ad96-acae7aeca016,fd0aec9a-f213-4cdb-bbc8-176cc24cbc0c
+
+#21 money/tender · second reader: missed · {"tender.estimatedValue":"4.977.634,46","tender.reference":"B68AD1BD69"} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2025/04/1.-BANDO-.docx_signed-signed_Marcato-1-2.pdf · https://www.regione.calabria.it/wp-content/uploads/2025/04/1.-BANDO-.docx_signed-signed_Marcato-1-2.pdf · published ? · [5d1d92dc-591d-4f08-aa00-9911c64f5326]
+   - tender.estimatedValue = "4.977.634,46" · words: "L'importo complessivo ammonta ad € 4.977.634,46 oltre IVA di legge, di cui € 15.000,00 per oneri della sicurezza;"
+     second reader: Found by the second reader.
+   - tender.reference = "B68AD1BD69" · words: "LOTTO 1 CIG B68AD1BD69"
+     second reader: Found by the second reader.
+   - tender.reference = "B68AD1DF0F" · words: "LOTTO 3 CIG B68AD1DF0F"
+     second reader: Found by the second reader.
+   ids: 0212bbda-2cc5-4915-bea8-b30f9f20d2ee,cb5d6be6-c069-4b19-b8c7-2a03909a27dc,b4c616e2-0f8c-438b-9fc2-1498f54b44ae
+
+#22 money/tender · second reader: ok · {"tender.reference":"49322968","tender.estimatedValue":3000} · (seen)
+   page: https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=552710&documentiID=472387 · https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=552710&documentiID=472387 · published ? · [6411d6d3-c615-464c-82c3-001c060eeb14]
+   - tender.reference = "49322968" · words: "come da trattativa MePA n. 49322968"
+     EN: "as per MePA negotiation no. 49322968"
+     second reader: The page gives MePA negotiation number 49322968.
+   - tender.estimatedValue = 3000 · words: "per un importo di € 3.000,00"
+     EN: "for an amount of € 3,000.00"
+     second reader: The quoted amount is €3,000.00.
+   ids: feebf2a0-4056-4da9-9e21-c4ae53c62767,13ff59cc-2166-4d0f-ac02-ed5285ba6ebc
+
+#23 money/tender · second reader: missed · {"tender.title":"Potenziamento del sistema di monitoraggio del territorio per la prevenzione delle calamità – segnalazione precoce di incendi - LOTTO 2","tender.reference":"B68AD1CE3C"} · (seen)
+   page: https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=545270&documentiID=466439 · https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=545270&documentiID=466439 · published ? · [1fd84454-fe9f-4ab1-af45-a7c4f66d1976]
+   - tender.title = "Potenziamento del sistema di monitoraggio del territorio per la prevenzione delle calamità – segnalazione precoce di incendi - LOTTO 2" · words: "“Potenziamento del sistema di monitoraggio del territorio per la prevenzione delle calamità – segnalazione precoce di incendi” - LOTTO 2"
+     second reader: Found by the second reader.
+   - tender.reference = "B68AD1CE3C" · words: "LOTTO 2 - CIG B68AD1CE3C” – aggiudicazione servizio – impegno di spesa"
+     second reader: Found by the second reader.
+   - tender.reference = "B68AD1DF0F" · words: "all’affidando appalto è stato assegnato il seguente CIG: B68AD1DF0F"
+     second reader: Found by the second reader.
+   ids: 99f1ebbb-aa72-4a19-8667-c36d0c431045,8c6bda9d-2c8b-464e-bda9-5f2d44289bfa,61d7c115-968a-44d9-a34a-aedeefc7a90f
+
+#24 money/tender · second reader: missed · {"tender.estimatedValue":"872.850,000 €","tender.reference":"B68AD1BD69"} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2026/01/DECRETO-N.-643.pdf (first 15 of 19 pages) · https://www.regione.calabria.it/wp-content/uploads/2026/01/DECRETO-N.-643.pdf · published ? · [7be94ca2-e1e5-44fb-a226-9cfc410d157b]
+   - tender.estimatedValue = "872.850,000 €" · words: "importo a base d'asta | 872.850,000 €"
+     second reader: Found by the second reader.
+   - tender.reference = "B68AD1BD69" · words: "CIG B68AD1BD69"
+     second reader: Found by the second reader.
+   ids: d2303546-097e-429c-a23f-0a74e09ad626,61d63f13-9a93-4764-b596-591f2d7fa844
+
+#25 money/tender · second reader: ok · {"tender.reference":"4136641"} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2025/11/DECRETO-N.-16229.pdf · https://www.regione.calabria.it/wp-content/uploads/2025/11/DECRETO-N.-16229.pdf · published ? · [b0ce2bdd-db51-4b8e-acf9-eaf027605294]
+   - tender.reference = "4136641" · words: "avviare la trattativa Mepa RDO 4136641 per il “Servizio monitoraggio del territorio regionale attraverso l’utilizzo di “DRONI” e formazione dipendenti regionali”"
+     EN: "initiate the Mepa RDO 4136641 negotiation for the “Regional territory monitoring service through the use of “DRONES” and training of regional employees”"
+     second reader: RDO 4136641 is stated in the quoted passage.
+   ids: 1ba94562-fce7-42ac-9bb8-a54621dd5610
+
+#26 money/tender · second reader: missed · {"tender.estimatedValue":73446.64} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2025/11/DECRETO-N.-16229.pdf · https://www.regione.calabria.it/wp-content/uploads/2025/11/DECRETO-N.-16229.pdf · published ? · [b0ce2bdd-db51-4b8e-acf9-eaf027605294]
+   - tender.estimatedValue = 73446.64 · words: "all’operatore Special Moto di Astorino Salvatore la fornitura di n. 3 6A quadricicli, veicoli a trazione 4x4 e di 3 carrelli per il trasporto dei quadricicli per l’importo di € 73.446,64 oltre iva come per legge"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = 47879.14 · words: "il Servizio Assicurativo Libro Matricola Auto per n. 13 autoveicoli Subaru 4x4 per l’importo di € 47.879,14 per le annualità 2025, 2026 e 2027"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = 245 · words: "per l’importo complessivo di € 245,00"
+     second reader: Found by the second reader.
+   ids: 2838162b-d286-40cc-827f-4e30d66fac3a,af227959-1a63-45c8-b011-cf1f9cb498fc,964aaeba-a7be-4c8f-9bb4-fe0435664660
+
+#27 money/tender · second reader: ok · {"tender.estimatedValue":139639.33} · (seen)
+   page: https://www.regione.calabria.it/wp-content/uploads/2024/12/Decreto-n.18486.pdf · https://www.regione.calabria.it/wp-content/uploads/2024/12/Decreto-n.18486.pdf · published ? · [e926bb62-5030-4364-861d-9e1e73f73f01]
+   - tender.estimatedValue = 139639.33 · words: "perunimportodi€ 139.639,33 (oltre7BAcomeperlegge)"
+     EN: "for an amount of €139,639.33 (plus VAT as provided by law)"
+     second reader: The passage states €139.639,33; the proposal expresses the same amount using a decimal point.
+   ids: cb603695-29f6-46a0-8180-e41992e8d3d0
+
+#28 people · second reader: ok · {"proofType":"quoted"} · (seen)
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - proofType = "quoted" · words: "«In questi anni – ha osservato Pallaria – abbiamo investito molto nell’innovazione"
+     EN: "“In these years — Pallaria observed — we have invested heavily in innovation"
+     second reader: Pallaria’s remarks are explicitly presented as a quotation.
+   ids: 0df5d16e-685a-45b2-9b8b-5b1b4cc17be3
+
+#29 people · second reader: ok · {"role":"del Dipartimento Foreste e Difesa del Suolo"} · (seen)
+   page: Antincendio boschivo in Calabria, seduta congiunta in Consiglio: vigilanza e legalità a confronto · https://www.cosenzapost.it/antincendio-boschivo-in-calabria-seduta-congiunta-in-consiglio-vigilanza-e-legalita-a-confronto/ · published ? · [42cf5a24-2def-46e9-ba22-be304d3ec09a]
+   - role = "del Dipartimento Foreste e Difesa del Suolo" · words: "il dott. Raffaele Mangiardi del Dipartimento Foreste e Difesa del Suolo"
+     EN: "Dr. Raffaele Mangiardi of the Department of Forests and Soil Defense"
+     second reader: The page gives Mangiardi’s affiliation as stated.
+   ids: d1cd460c-590e-46ab-9b82-5e2384187579
+
+#30 people · second reader: ok · {"proofType":"signing"} · (seen)
+   page: https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=552710&documentiID=472387 · https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=552710&documentiID=472387 · published ? · [6411d6d3-c615-464c-82c3-001c060eeb14]
+   - proofType = "signing" · words: "SottoscrittadalDirigente **RAFFAELE MANGIARDI**"
+     EN: "Signed by the Head **RAFFAELE MANGIARDI**"
+     second reader: “Sottoscritta” and the named signatory indicate signing.
+   ids: bb801a51-7fca-4fad-aa49-6a30c223f617
+
+#31 people · second reader: ok · {"proofType":"signing"} · (seen)
+   page: https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=545270&documentiID=466439 · https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=545270&documentiID=466439 · published ? · [1fd84454-fe9f-4ab1-af45-a7c4f66d1976]
+   - proofType = "signing" · words: "SottoscrittadalDirigente **RAFFAELE MANGIARDI** (confirmadigitale)"
+     EN: "Signed by the Department Head, RAFFAELE MANGIARDI (digital signature)"
+     second reader: “Sottoscritta” and “conferma digitale” support a signing proof type.
+   ids: 252d9ed3-b8a0-47d9-8639-0dca11ab4a4a
+
+#32 people · second reader: wrong · {"role":"Dirigente Settore 3","proofType":"named_in_case_study"}
+   page: 353del21Novembr (PDF, all 202 pages) · https://www.regione.calabria.it/wp-content/uploads/2026/04/Piano_AIB_2026_.pdf · published ? · [9b9ae0be-4152-4d84-ad08-c333b64d4330]
+   - role = "Dirigente Settore 3" · words: "Dirigente Settore 3 Ing. Raffaele Mangiardi"
+     EN: "Sector 3 Director Eng. Raffaele Mangiardi"
+     second reader: The title “Dirigente Settore 3” appears next to Ing. Raffaele Mangiardi.
+   - proofType = "named_in_case_study" · words: "Il loro impegno quotidiano è la sostanza reale di questo Piano. A tutti loro va il nostro riconoscimento sincero. Dirigente Settore 3 Ing. Raffaele Mangiardi"
+     EN: "Their daily commitment is the real substance of this Plan. To all of them goes our sincere recognition. Sector 3 Director Eng. Raffaele Mangiardi"
+     second reader: The page names him in the foreword of a regional plan, not in a case study.
+   ids: 4419151e-2ba0-46fd-b919-b034e937e95c,13ba00ad-fdc8-45c8-b3c7-d36e33881075
+
+#33 date · second reader: ok · {} · (seen)
+   page: Incendi boschivi, la Calabria alza il livello: il nuovo piano con 40 droni h24 sul territorio · https://quicosenza.it/news/incendi-boschivi-calabria-droni/ · published ? · [0ff64bde-1645-40d8-8805-0ea7e33a4c90]
+   - date = "2026" · words: "Piano Aib 2026"
+     EN: "AIB Plan 2026"
+     second reader: Il testo riporta esplicitamente «Piano Aib 2026».
+   ids: b63e7e70-8e84-41be-a2ec-b58507781c37  (date row: b63e7e70-8e84-41be-a2ec-b58507781c37)
+
+#34 date · second reader: ok · {} · (seen)
+   page: Lotta agli incendi, la costante evoluzione del modello “Tolleranza Zero” · https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/ · published ? · [a03d52ba-4c6a-48e3-8a7c-72815902869a]
+   - date = "2022" · words: "L’operazione “Tolleranza Zero” è partita nel 2022 come una buona pratica"
+     EN: "The “Zero Tolerance” operation began in 2022 as a good practice"
+     second reader: The passage states the operation started in 2022.
+   ids: 29746a51-7bd1-48f2-ab9a-b1e5cb6defb7  (date row: 29746a51-7bd1-48f2-ab9a-b1e5cb6defb7)
+
+#35 date · second reader: ok · {} · (seen)
+   page: https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=545270&documentiID=466439 · https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=545270&documentiID=466439 · published ? · [1fd84454-fe9f-4ab1-af45-a7c4f66d1976]
+   - date = "2024-05-27" · words: "la nota prot. 352309 del 27/05/2024 con la quale, il Dott. Giovanbattista Iaquinta, è stato nominato il Responsabile Unico del Progetto"
+     EN: "the note ref. 352309 of 27/05/2024 by which Dr Giovanbattista Iaquinta was appointed Sole Project Manager"
+     second reader: The passage gives 27/05/2024, which is 2024-05-27.
+   ids: f1109161-0075-4c6d-a690-b2ae347c85c7  (date row: f1109161-0075-4c6d-a690-b2ae347c85c7)
+
+========== ACCOUNT e35d0e20-475e-4521-905a-530fa6e60462 · Santa Eulària des Riu Town Council | Ajuntament de Santa Eulària des Riu · 4 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Contratos Menores a WOLF AVIONIC, SL.. · https://contratosmenores.es/em90413-wolf-avionic-sl · published ? · [40842f51-c29f-44c1-97bb-a871be03bb21]
+   - stage = "procurement" · words: "Servicio de gestión aeronáutica para la unidad de drones del Ayuntamiento."
+     EN: "Aviation management service for the Town Council’s drone unit."
+     second reader: The page lists this as an awarded minor service contract, supporting procurement.
+   - date = "2025-04-03" · words: "Adjudicado el 3 de Abril de 2025"
+     EN: "Awarded on 3 April 2025"
+     second reader: The passage states the award date as 3 April 2025.
+   ids: 52fe6e33-fe09-4efa-9bb2-7444ea5e1ddf,340c58b0-092d-41a6-b43b-7c90209add08  (date row: 340c58b0-092d-41a6-b43b-7c90209add08)
+
+#2 date · second reader: ok · {}
+   page: Contratos Menores a WOLF AVIONIC, SL.. · https://contratosmenores.es/em90413-wolf-avionic-sl · published ? · [40842f51-c29f-44c1-97bb-a871be03bb21]
+   - date = "2024-03-08" · words: "Adjudicado el 8 de Marzo de 2024"
+     EN: "Awarded on 8 March 2024"
+     second reader: The passage states the award date as 8 March 2024.
+   ids: 050e311f-f29d-45fa-b23b-9d86f7bfa882  (date row: 050e311f-f29d-45fa-b23b-9d86f7bfa882)
+
+#3 date · second reader: ok · {}
+   page: Contratos Menores a WOLF AVIONIC, SL.. · https://contratosmenores.es/em90413-wolf-avionic-sl · published ? · [40842f51-c29f-44c1-97bb-a871be03bb21]
+   - date = "2023-06-08" · words: "Adjudicado el 8 de Junio de 2023"
+     EN: "Awarded on 8 June 2023"
+     second reader: The passage states the award date as 8 June 2023.
+   ids: c7eacda2-abfb-44d2-8618-4fac44a595de  (date row: c7eacda2-abfb-44d2-8618-4fac44a595de)
+
+#4 date · second reader: ok · {}
+   page: Contratos Menores a WOLF AVIONIC, SL.. · https://contratosmenores.es/em90413-wolf-avionic-sl · published ? · [40842f51-c29f-44c1-97bb-a871be03bb21]
+   - date = "2022-08-25" · words: "Adjudicado el 25 de Agosto de 2022"
+     EN: "Awarded on 25 August 2022"
+     second reader: The passage states the award date as 25 August 2022.
+   ids: decc440a-70a6-4f7f-8c3a-b743bf8c11cc  (date row: decc440a-70a6-4f7f-8c3a-b743bf8c11cc)

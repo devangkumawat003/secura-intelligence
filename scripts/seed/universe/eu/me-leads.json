@@ -1,0 +1,52 @@
+{
+  "country": "ME",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/me/country-map.md (nabavke portal, news, sluzbenilist.me)",
+  "rows": [
+    {
+      "name": "Ministry of Interior of Montenegro",
+      "native_name": "Ministarstvo unutrašnjih poslova",
+      "country": "ME",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "mup.gov.me",
+      "proof_url": "https://www.nabavke.com/javne-nabavke-tenderi-crna-gora/nabavka-dronova/ministarstvo-unutrasnjih-poslova/podgorica/2959243",
+      "checked_on": "2026-11-07",
+      "notes": "Tender 'Nabavka dronova' (page 245c56e8); 2026 tender with DJI FlightHub 2 Pro licences (ETV f2464c76)."
+    },
+    {
+      "name": "Police Administration",
+      "native_name": "Uprava policije",
+      "country": "ME",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policija.me",
+      "proof_url": "https://www.cdm.me/hronika/bar-policijski-dronovi-snimili-devet-vozaca-u-opasnom-preticanju-uhapsena-dvojica-pod-dejstvom-droge/",
+      "checked_on": "2026-11-07",
+      "notes": "Police drones in Bar (CdM 775dd579); fleet watch for fires (9d473d99). Official page not saved ⚠.",
+      "parent": "Ministarstvo unutrašnjih poslova"
+    },
+    {
+      "name": "Directorate for Protection and Rescue",
+      "native_name": "Direktorat za zaštitu i spašavanje",
+      "country": "ME",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "mup.gov.me",
+      "proof_url": "https://rtnk.me/drustvo/mup-povecana-opasnost-od-pozara-na-otvorenom-dron-timovi-na-terenu/",
+      "checked_on": "2026-11-07",
+      "notes": "'Dron timovi su svakodnevno na terenu' (RTNK b0227cf4). Official page not saved ⚠.",
+      "parent": "Ministarstvo unutrašnjih poslova"
+    },
+    {
+      "name": "Capital City Podgorica",
+      "native_name": "Glavni grad Podgorica",
+      "country": "ME",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "podgorica.me",
+      "proof_url": "https://www.sluzbenilist.me/propisi/398067/download",
+      "checked_on": "2026-11-07",
+      "notes": "Named in the official gazette text (page 4d55310c). Capital; runs the local protection and rescue service."
+    }
+  ]
+}

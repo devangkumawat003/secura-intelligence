@@ -1,0 +1,23 @@
+
+========== ACCOUNT ad4227f4-c41e-4668-92c2-42082bdff0fc · Andorra Fire Service | Cos de Bombers · 3 new facts (3 waiting)
+
+#1 stage · second reader: wrong · {"stage":"pilot"}
+   page: Els bombers d'Andorra i Protecció Civil d'Andorra han fet un simulacre de rescat al Roc del Quer amb drons que transporten fins a 100 quilos · https://www.diariandorra.ad/nacional/251205/drons-transporten-fins-100-quilos-per-rescats_185524.html · published ? · [f4c25d04-c430-4937-affe-f50188b081a0]
+   - stage = "pilot" · words: "El simulacre, que s'ha fet aquest matí, no només és pioner en la seva àrea, sinó que servirà per fer operacions en climes i situacions més extremes."
+     EN: "The simulation, which was held this morning, is not only pioneering in its field, but will serve to carry out operations in more extreme climates and situations."
+     second reader: The text describes a simulacre (demonstration); under the stage rules, that alone does not justify pilot.
+   ids: b2629c88-8857-4c38-a0d4-417f440294ab
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Bombers crea un grup de suport amb drons per emergències - El Periòdic d'Andorra · https://elperiodic.ad/societat/bombers-crea-un-grup-de-suport-amb-drons-per-emergencies/ · published ? · [f6c3f97d-04b8-4fba-90eb-0c3555022e44]
+   - stage = "deployed" · words: "el projecte ha permès testejar el potencial d’aquesta tecnologia en el dia a dia de l’operativa de bombers"
+     EN: "the project has allowed the potential of this technology to be tested in firefighters’ day-to-day operations"
+     second reader: The passage says the project tested the technology’s potential; it does not establish that the drones are deployed.
+   ids: f17be620-1eb9-4542-8560-7613c6270890
+
+#3 people · second reader: ok · {"role":"responsable del Grup de Rescat de Muntanya"}
+   page: Primera sanció per vols irregulars de drons - El Periòdic d'Andorra · https://elperiodic.ad/societat/primera-sancio-per-vols-irregulars-de-drons/ · published ? · [78e2b12c-7791-4a7c-bf19-008569a6f69f]
+   - role = "responsable del Grup de Rescat de Muntanya" · words: "Òscar Santos, responsable del Grup de Rescat de Muntanya, és l’únic membre dels Bombers que té la titulació de pilot de drons."
+     EN: "Òscar Santos, head of the Mountain Rescue Group, is the only member of the Fire Service qualified as a drone pilot."
+     second reader: The passage explicitly gives Òscar Santos this role.
+   ids: 8d10cd30-1d4e-4eb6-89a2-ec91ffca8710

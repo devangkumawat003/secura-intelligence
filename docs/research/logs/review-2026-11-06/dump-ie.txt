@@ -1,0 +1,626 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 26e537b1-776b-417d-bb75-f29b8298f95c · National Parks and Wildlife Service | National Parks and Wildlife Service · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: The Birds Unit, of the Scientific Advice and Research Directorate of the National Parks and Wildlife Service (NPWS) intends to invite submissions from companies/organisations and sole traders with relevant expertise and capability to establish a multi-supplier framework agreement for the delivery and provision of a variety of bird surveys, monitoring, and research/guidance. · https://ted.europa.eu/en/notice/-/detail/334501-2024 · published ? · [e8d0fa8f-1448-4f68-8f4f-e126f3b8a29d]
+   - stage = "intent" · words: "The Birds Unit, of the Scientific Advice and Research Directorate of the National Parks and Wildlife Service (NPWS) intends to invite submissions from companies/organisations and sole traders with relevant expertise and capability to establish a multi-supplier framework agreement"
+     second reader: “intends to invite” supports intent, not a later programme stage.
+   ids: 887c8e9c-148b-4d39-b876-0c94b5a8cb76
+
+#2 money/tender · second reader: missed · {"tender.estimatedValue":"0 EUR","tender.reference":"334501-2024"}
+   page: The Birds Unit, of the Scientific Advice and Research Directorate of the National Parks and Wildlife Service (NPWS) intends to invite submissions from companies/organisations and sole traders with relevant expertise and capability to establish a multi-supplier framework agreement for the delivery and provision of a variety of bird surveys, monitoring, and research/guidance. · https://ted.europa.eu/en/notice/-/detail/334501-2024 · published ? · [e8d0fa8f-1448-4f68-8f4f-e126f3b8a29d]
+   - tender.estimatedValue = "0 EUR" · words: "Estimated value: 0 EUR"
+     second reader: Found by the second reader.
+   - tender.reference = "334501-2024" · words: "TED notice 334501-2024 (pin-only)"
+     second reader: Found by the second reader.
+   ids: 89a9d5d3-89ce-4d58-addf-7384db098dbe,f3eba48f-f448-4418-8fa7-03e4afc406d9
+
+========== ACCOUNT 48880956-e7f0-408a-af24-2357f6d3eb50 · Inland Fisheries Ireland | Inland Fisheries Ireland · 3 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"procurement"}
+   page: RFT for the provision of Unmanned Aerial Vehicles (Drones) | Inland Fisheries Ireland | Public procurement in Ireland · https://ie.openprocurements.com/tender/2025-rft-for-the-provision-of-unmanned-aerial-vehicles-drones/ · published ? · [e73fcf63-0bae-411d-94c0-7123072e2c79]
+   - stage = "procurement" · words: "Inland Fisheries Ireland seeks to procure high-performance UAV’s/drones that would enable staff to carry out a wide range of operational activities in the field."
+     second reader: The open procurement notice and explicit intent to procure support the procurement stage.
+   - date = "2025" · words: "The procurement was published on 2025-11-21."
+     second reader: The page gives the full publication date as 2025-11-21, not just the year.
+   ids: e0d8a1ce-faf0-4eac-9084-8acaf9ae7b0d,bdf189ff-d932-4fa9-910d-b84053258133  (date row: bdf189ff-d932-4fa9-910d-b84053258133)
+
+#2 money/tender · second reader: ok · {"tender.deadline":"2025-12-08","tender.estimatedValue":190000}
+   page: RFT for the provision of Unmanned Aerial Vehicles (Drones) · https://ted.europa.eu/en/notice/-/detail/781337-2025 · published ? · [92c35951-dabd-4665-8468-0b969aabef9d]
+   - tender.deadline = "2025-12-08" · words: "Deadline for tenders: 2025-12-08"
+     second reader: The page states the tender deadline as 2025-12-08.
+   - tender.estimatedValue = 190000 · words: "Estimated value: 190000 EUR"
+     second reader: The estimated value is stated as 190000 EUR.
+   ids: 21c5adc4-a676-4550-9522-e2cb884d4673,4f1fc4a2-25e0-4e82-a3dc-5dc78361d531
+
+#3 money/tender · second reader: not_supported · {"tender.title":"RFT for the provision of Unmanned Aerial Vehicles (Drones)","tender.deadline":"2025-12-08","tender.portal":"https://www.etenders.gov.ie/epps/cft/viewTenders.do?resourceId=7049030","tender.estimatedValue":"190 000 EUR"}
+   page: RFT for the provision of Unmanned Aerial Vehicles (Drones) | Inland Fisheries Ireland | Public procurement in Ireland · https://ie.openprocurements.com/tender/2025-rft-for-the-provision-of-unmanned-aerial-vehicles-drones/ · published ? · [e73fcf63-0bae-411d-94c0-7123072e2c79]
+   - tender.title = "RFT for the provision of Unmanned Aerial Vehicles (Drones)" · words: "Title: RFT for the provision of Unmanned Aerial Vehicles (Drones)"
+     second reader: The title matches the page exactly.
+   - tender.deadline = "2025-12-08" · words: "The time limit for receipt of tenders was 2025-12-08."
+     second reader: The page states this tender deadline.
+   - tender.portal = "https://www.etenders.gov.ie/epps/cft/viewTenders.do?resourceId=7049030" · words: "https://www.etenders.gov.ie/epps/cft/viewTenders.do?resourceId=7049030 🌏 Electronic subm"
+     second reader: The quoted words are not a passage on the page; the URL appears under Participation URL.
+   - tender.estimatedValue = "190 000 EUR" · words: "stimated value excluding VAT: 190 000 EUR"
+     second reader: The quoted words omit the initial “E”; they do not appear exactly as quoted on the page.
+   ids: b2d3a5e1-246e-4791-9265-e8e253894965,59514850-fc36-43c8-8156-d77e1d77e969,19840577-a76f-48d5-815e-cfed767275c5,55b6a667-91ba-4404-b69f-2d1d09e2f2b5
+
+========== ACCOUNT 3d6c28aa-6f08-4b2a-89c6-94be7e16c9df · Department of Defence | Department of Defence · 5 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Restricted Procedure · https://ted.europa.eu/en/notice/-/detail/165170-2025 · published ? · [cb3d0248-cd59-4a85-aac0-f7d1f8a22606]
+   - stage = "intent" · words: "is undertaking a preliminary market engagement exercise to outline a planned procurement of UAS"
+     second reader: The notice describes a preliminary market engagement for a planned procurement, supporting intent.
+   ids: 531cb3f2-1cd8-454a-bab7-81a23d449bca
+
+#2 money/tender · second reader: ok · {"tender.deadline":"2025-04-30"}
+   page: Restricted Procedure · https://ted.europa.eu/en/notice/-/detail/165170-2025 · published ? · [cb3d0248-cd59-4a85-aac0-f7d1f8a22606]
+   - tender.deadline = "2025-04-30" · words: "on or by the 30th of April 2025"
+     second reader: Responses may be submitted on or by 30 April 2025.
+   - date = "2025-04-30" · words: "on or by the 30th of April 2025"
+     second reader: The text states the date as 30 April 2025.
+   ids: 4fff8b3e-6c70-4f0d-8211-8f77d142b2b6,d42417f7-5144-49f9-9df4-a371c37f76ee  (date row: d42417f7-5144-49f9-9df4-a371c37f76ee)
+
+#3 money/tender · second reader: ok · {"tender.estimatedValue":"00000 EUR"}
+   page: Restricted Procedure · https://ted.europa.eu/en/notice/-/detail/165170-2025 · published ? · [cb3d0248-cd59-4a85-aac0-f7d1f8a22606]
+   - tender.estimatedValue = "00000 EUR" · words: "Estimated value: 00000 EUR"
+     second reader: The notice states the estimated value as 00000 EUR.
+   ids: 94f97e4d-85eb-4413-801c-0195571fa038
+
+#4 money/tender · second reader: missed · {"tender.title":"Restricted Procedure","tender.reference":"165170-2025"}
+   page: Restricted Procedure · https://ted.europa.eu/en/notice/-/detail/165170-2025 · published ? · [cb3d0248-cd59-4a85-aac0-f7d1f8a22606]
+   - tender.title = "Restricted Procedure" · words: "Title: Restricted Procedure"
+     second reader: Found by the second reader.
+   - tender.reference = "165170-2025" · words: "TED notice 165170-2025 (pin-only)"
+     second reader: Found by the second reader.
+   ids: a7dea599-5c5e-4702-8fc9-f6a966a279c3,9910a1e5-b6a6-4462-a02e-12418438715f
+
+#5 money/tender · second reader: missed · {"tender.estimatedValue":"00000 EUR"}
+   page: Restricted Procedure · https://ted.europa.eu/en/notice/-/detail/156349-2025 · published ? · [bc3cb3f3-2bc4-4727-9901-cb8effd4e35b]
+   - tender.estimatedValue = "00000 EUR" · words: "Estimated value: 00000 EUR"
+     second reader: Found by the second reader.
+   ids: d6918f9f-7c7e-4209-88b4-9b373da864ed
+
+========== ACCOUNT c0f9a034-b1c6-45d4-a8a3-a1166e34ae3d · Defence Forces | Defence Forces · 10 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-09-17/writtens/mul@/dbsect_126.xml (text of the organiser's page) · secura://pasted_text/6b3cdfd4ee09dd7dd3dc47397c8637ac2573cb82ed27da7e9ab88e53f8df52e9 · published ? · [2903904f-41fd-495d-a4b3-f5331c2016f6]
+   - stage = "deployed" · words: "Unmanned Aerial Systems (UAS) or drones are deployed across the Defence Forces."
+     second reader: The page explicitly says UAS or drones are deployed across the Defence Forces.
+   - stage = "intent" · words: "This planned procurement remains at market research stage and no decisions have been taken on the final capability requirements for the replacement systems."
+     second reader: The planned procurement is still at market-research stage, with final requirements undecided.
+   ids: 4f4a7344-66c7-491e-9dd7-a13f852945a6,4386efde-54d9-42dc-8ded-dfa3e4ab76e3
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-05-08/writtens/mul@/dbsect_190.xml (text of the organiser's page) · secura://pasted_text/340809790c32b98b304b8afae8e2b32ade23d1bc63d62fe72fd2f59a124cefd8 · published ? · [dc544620-8897-4caa-9530-6c8d4521effc]
+   - stage = "deployed" · words: "The Defence Forces have an existing unmanned air system (UAS) capability which is reaching its end of life shortly"
+     second reader: An existing capability nearing end of life does not establish that the replacement programme is deployed; the replacement remains at market research stage.
+   ids: cc08fb2e-2710-47c8-86bb-e8c3dde2f276
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Dáil written answer 2025-12-16 (Defence): Deputy Peter 'Chap' Cleere asked the Minister for Defence the way in which the Defence Forces is developing its unmanned aerial systems capability; an (text from the publisher's data feed) · secura://pasted_text/4d4c53e8dc4dc65dfb4dd26c628a5536a1b3259d62e450c9dfa0052bec91d0d2 · published ? · [9accd4d8-f4a2-4113-b4f4-d9b336139f94]
+   - stage = "intent" · words: "This planned procurement remains at market research stage and no decisions have been taken on the final capability requirements for the replacement systems."
+     second reader: The passage says the planned procurement remains at market research stage, with no final requirements decided; this supports intent.
+   ids: 1563dc3d-61e4-4c1a-9db2-edee275c2e20
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Dáil written answer 2025-05-08 (Defence): Deputy Catherine Connolly asked the Tánaiste and Minister for Defence the reason his Department has initiated tender-related processes (details suppli (text from the publisher's data feed) · secura://pasted_text/c5e452889d98ccf5d175f165ec3e2b1a82213ab076b52f21bfb03dd4ee352a27 · published ? · [71cea2f3-c597-43aa-9a91-f40b28e994da]
+   - stage = "intent" · words: "This planned procurement remains at market research stage and no decisions have been made on the final capability requirements for the replacement systems."
+     second reader: The page explicitly says the planned procurement remains at market research stage; “intent” is consistent with a planned procurement.
+   ids: 3ba98d39-05cc-4d08-b6cf-9fd398cf3785
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: Dáil written answer 2025-11-06 (Defence): Deputy Tony McCormack asked the Tánaiste and Minister for Defence the way in which the Defence Forces are developing their unmanned aerial systems cap (text from the publisher's data feed) · secura://pasted_text/6bbdef501ad5bb129f79061f1f82a2ef2b9f453664781f55a3a7bc14d564c917 · published ? · [21aedfef-39b5-4f0c-8242-a3f73e5209a5]
+   - stage = "deployed" · words: "Unmanned Aerial Systems (UAS) or drones are deployed across the Defence Forces."
+     second reader: The page states that UAS or drones “are deployed across the Defence Forces.”
+   ids: d16b060d-3ed7-4205-aee1-379a18cbdd24
+
+#6 stage · second reader: wrong · {"stage":"procurement"}
+   page: Dáil written answer 2025-11-06 (Defence): Deputy Tony McCormack asked the Tánaiste and Minister for Defence the way in which the Defence Forces are developing their unmanned aerial systems cap (text from the publisher's data feed) · secura://pasted_text/6bbdef501ad5bb129f79061f1f82a2ef2b9f453664781f55a3a7bc14d564c917 · published ? · [21aedfef-39b5-4f0c-8242-a3f73e5209a5]
+   - stage = "procurement" · words: "This planned procurement remains at market research stage and no decisions have been taken on the final capability requirements for the replacement systems."
+     second reader: The quoted text says the planned procurement remains at market research stage; that supports intent, not procurement.
+   ids: 3cd57d19-c6ec-46e4-961b-5bf53ed1e736
+
+#7 stage · second reader: missed · {"stage":"intent"}
+   page: Dáil written answer 2025-11-06 (Defence): Deputy Tony McCormack asked the Tánaiste and Minister for Defence the way in which the Defence Forces are developing their unmanned aerial systems cap (text from the publisher's data feed) · secura://pasted_text/6bbdef501ad5bb129f79061f1f82a2ef2b9f453664781f55a3a7bc14d564c917 · published ? · [21aedfef-39b5-4f0c-8242-a3f73e5209a5]
+   - stage = "intent" · words: "This planned procurement remains at market research stage and no decisions have been taken on the final capability requirements for the replacement systems."
+     second reader: Found by the second reader.
+   ids: 18209300-dcff-4f21-bd22-5bdcb17de8a4
+
+#8 money/tender · second reader: wrong · {"tender.deadline":"2025-03"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-09-17/writtens/mul@/dbsect_126.xml (text of the organiser's page) · secura://pasted_text/6b3cdfd4ee09dd7dd3dc47397c8637ac2573cb82ed27da7e9ab88e53f8df52e9 · published ? · [2903904f-41fd-495d-a4b3-f5331c2016f6]
+   - tender.deadline = "2025-03" · words: "a Prior Information Notice was published in March 2025 to alert the market of the planned procurement and for market research purposes."
+     second reader: March 2025 is when the Prior Information Notice was published, not a tender deadline.
+   ids: 327157f4-afd2-487c-9d19-8d47bf22756b
+
+#9 money/tender · second reader: ok · {"tender.title":"Prior Information Notice"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-05-08/writtens/mul@/dbsect_190.xml (text of the organiser's page) · secura://pasted_text/340809790c32b98b304b8afae8e2b32ade23d1bc63d62fe72fd2f59a124cefd8 · published ? · [dc544620-8897-4caa-9530-6c8d4521effc]
+   - tender.title = "Prior Information Notice" · words: "a Prior Information Notice was published in March 2025 to alert the market of the planned procurement and for market research purposes."
+     second reader: The page calls it a Prior Information Notice and says it was published in March 2025.
+   ids: cc6c0c5c-32b5-413a-afc6-f1f28d3eecb5
+
+#10 money/tender · second reader: ok · {"tender.title":"Prior Information Notice"}
+   page: Dáil written answer 2025-12-16 (Defence): Deputy Peter 'Chap' Cleere asked the Minister for Defence the way in which the Defence Forces is developing its unmanned aerial systems capability; an (text from the publisher's data feed) · secura://pasted_text/4d4c53e8dc4dc65dfb4dd26c628a5536a1b3259d62e450c9dfa0052bec91d0d2 · published ? · [9accd4d8-f4a2-4113-b4f4-d9b336139f94]
+   - tender.title = "Prior Information Notice" · words: "a Prior Information Notice was published earlier this year to alert the market of the planned procurement and for market research purposes."
+     second reader: The passage explicitly says a Prior Information Notice was published.
+   ids: ee633c66-0021-4273-934f-443d2c87924f
+
+========== ACCOUNT bd47529e-6b08-4ac8-b230-5e4eff3a2c8a · Clare County Council | Clare County Council · 3 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Mavic 2 Enterprise Advanced"}
+   page: 'Successful outcomes for Civil Defence are priceless' - councillors back calls to invest in €30k drone - Clare Echo · https://www.clareecho.ie/successful-outcomes-for-civil-defence-are-priceless-councillors-back-calls-to-invest-in-e30k-drone/ · published ? · [5fee8ee3-40e2-4fb5-bfe1-69238eaa1b90]
+   - vendor = "DJI" · words: "Clare Civil Defence with the assistance of the Civil Defence Branch of the Department of Defence and Clare County Council purchased the state-of-the-art DJI Mavic 2 Enterprise Advanced drone."
+     second reader: The quoted words name DJI.
+   - model = "Mavic 2 Enterprise Advanced" · words: "Clare Civil Defence with the assistance of the Civil Defence Branch of the Department of Defence and Clare County Council purchased the state-of-the-art DJI Mavic 2 Enterprise Advanced drone."
+     second reader: The quoted passage states the model.
+   ids: 08c3edb0-ca78-4030-a1b7-6980243a7588,d4b4705c-39a4-4005-ad87-f8cec580316d
+
+#2 stage · second reader: wrong · {"stage":"intent"}
+   page: 'Successful outcomes for Civil Defence are priceless' - councillors back calls to invest in €30k drone - Clare Echo · https://www.clareecho.ie/successful-outcomes-for-civil-defence-are-priceless-councillors-back-calls-to-invest-in-e30k-drone/ · published ? · [5fee8ee3-40e2-4fb5-bfe1-69238eaa1b90]
+   - stage = "intent" · words: "It is intended that Clare County Council through Clare Civil Defence will make a business case to the Civil Defence Branch of the Department of Defence in early 2022 for the purchase of an enhanced all-weather drone"
+     second reader: The words explicitly describe a business case and purchase as intended.
+   - date = "2022" · words: "It is intended that Clare County Council through Clare Civil Defence will make a business case to the Civil Defence Branch of the Department of Defence in early 2022 for the purchase of an enhanced all-weather drone"
+     second reader: The passage says early 2022, not a full date with a year.
+   ids: a0cbf694-1c7c-4f45-92a8-e58e47ea9c57,6cd2e4e9-dc13-4623-b34c-00c016b16249  (date row: 6cd2e4e9-dc13-4623-b34c-00c016b16249)
+
+#3 money/grant · second reader: missed · {"grant.amount":"€30,000"}
+   page: 'Successful outcomes for Civil Defence are priceless' - councillors back calls to invest in €30k drone - Clare Echo · https://www.clareecho.ie/successful-outcomes-for-civil-defence-are-priceless-councillors-back-calls-to-invest-in-e30k-drone/ · published ? · [5fee8ee3-40e2-4fb5-bfe1-69238eaa1b90]
+   - grant.amount = "€30,000" · words: "the cost would be in the region of €30,000"
+     second reader: Found by the second reader.
+   ids: 40c722c7-1fcf-4c62-8ae5-ecce6ce957d6
+
+========== ACCOUNT 44678361-b084-4355-80dc-7d6b553d19e2 · Dublin City Council | Dublin City Council · 6 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"pilot"}
+   page: Home | Drone Innovation Partnership · https://droneinnovationpartnership.com/ · published ? · [1dd83041-d4f0-488f-ad12-b753df86fba9]
+   - stage = "pilot" · words: "From prototype to a live U-Space trial over Dublin City: dockstation drones, multi-operator airspace management and a digital twin, delivered with Dublin City Council and the Irish Aviation Authority."
+     second reader: The page gives a future trial period (Jul 2026–Sep 2027); it describes a planned trial, not a running pilot.
+   - date = "2026-07" · words: "Trial period Jul 2026 – Sep 2027"
+     second reader: The page states the trial starts in Jul 2026.
+   ids: 6c85eaae-5c24-4860-9e69-9b229f737ad7,2274d7e0-bd16-4496-b83c-c38b3f009b47  (date row: 2274d7e0-bd16-4496-b83c-c38b3f009b47)
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: THOUSANDS OF DRONES FORECAST TO BE IN OPERATION BY 2030 | Emergency Services Ireland · https://www.emergency-services.ie/thousands-of-drones-forecast-to-be-in-operation-by-2030/ · published ? · [389e6a02-b35a-450f-bec5-460a7f686c03]
+   - stage = "intent" · words: "The report was delivered as part of an initiative to accelerate the potential of drones across local government in Ireland."
+     second reader: The initiative to accelerate drones across local government supports an intent-stage classification.
+   ids: e98e0202-ee9a-4a31-a6e9-98c519dda91f
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Case Study - Drones - smartdocklands · https://smartdocklands.ie/projects/case-study-drones/ · published ? · [48f886a5-67cd-4524-a8a4-1040596323f9]
+   - stage = "deployed" · words: "Today, there is a dedicated DCC Drone Unit that leads operations, governance, and innovation, working closely with partners like Maynooth University and the Irish Aviation Authority."
+     second reader: The page says the Drone Unit leads current operations, supporting a deployed stage.
+   ids: f8f5a157-6073-4326-994a-592fc5d7eff4
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Dublin City Council considers drone use as Manna eyes expansion - Unmanned airspace · https://www.unmannedairspace.info/latest-news-and-information/dublin-city-council-considers-drone-use-as-manna-eyes-expansion/ · published ? · [526437cf-e26b-4091-a34e-6c0e58243e37]
+   - stage = "intent" · words: "The paper also notes that the council will arrange further engagement and consultation around drones in the Dublin city area and will be hosting a series of community engagements to discuss issues outlined this autumn."
+     second reader: The future plans to arrange engagement and host community engagements justify intent.
+   ids: eb752846-7046-438a-be4e-89b3a938693f
+
+#5 money/grant · second reader: ok · {"grant.amount":"€600,000"}
+   page: Case Study - Drones - smartdocklands · https://smartdocklands.ie/projects/case-study-drones/ · published ? · [48f886a5-67cd-4524-a8a4-1040596323f9]
+   - grant.amount = "€600,000" · words: "The Drone Innovation Partnership, backed by €600,000 in funding, is the next key step."
+     second reader: The passage explicitly says the partnership is backed by €600,000 in funding.
+   ids: 24c9b68c-87e4-42b9-aed8-3f3afc25ee0b
+
+#6 money/grant · second reader: ok · {"grant.programme":"LERO Research Centre"}
+   page: River Liffey rescue exercise showcases how drones can support emergency services|MKC Communications-Strategic Advisers in PR&Public Affairs|MKC Communications · https://www.mkc.ie/latest/river-liffey-rescue-exercise-showcases-how-drones-can-support-emergency-services · published ? · [a34429a0-d641-4adc-90ac-f1e60e94131d]
+   - grant.programme = "LERO Research Centre" · words: "The Drone Innovation Partnership project, which is led by Maynooth University, in close collaboration with Dublin City Council and the Irish Aviation Authority (IAA) is funded through Research Ireland’s LERO Research Centre (Grant 13/RC/2094_P2)."
+     second reader: The passage names Dublin City Council as a collaborator on the funded project.
+   ids: 39631a50-deb8-4a8c-beee-fa933564d16a
+
+========== ACCOUNT d36b7c00-3b11-4028-8f29-8255179240c8 · Meath County Council | Meath County Council · 6 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: €15.8 Million Investment Announced for Meath Fire Services - Meath Live · https://meathlive.net/2026/04/08/e15-8-million-investment-announced-for-meath-fire-services/ · published ? · [b0166402-caea-464e-95ea-8649faaeeef7]
+   - stage = "intent" · words: "The allocated funding will support the delivery of a replacement headquarters facility on the existing site"
+     second reader: “Will support” describes planned future delivery, justifying intent.
+   - date = "2026" · words: "the provisional timeline anticipates planning in 2026"
+     second reader: The passage gives planning in 2026.
+   ids: cb24d93e-9c03-4bc8-9bcd-0502e4d2118e,3d2b535b-6e58-4632-98a3-95de066d761d  (date row: 3d2b535b-6e58-4632-98a3-95de066d761d)
+
+#2 money/grant · second reader: ok · {"grant.amount":"15.8"}
+   page: €15.8 Million Investment Announced for Meath Fire Services - Meath Live · https://meathlive.net/2026/04/08/e15-8-million-investment-announced-for-meath-fire-services/ · published ? · [b0166402-caea-464e-95ea-8649faaeeef7]
+   - grant.amount = "15.8" · words: "€15.8 million invested in fire service infrastructure across County Meath"
+     second reader: The passage states €15.8 million invested across County Meath.
+   ids: d1e11a91-b2da-49c1-9a06-8ea3b59a7036
+
+#3 money/grant · second reader: ok · {"grant.amount":"13"}
+   page: €15.8 Million Investment Announced for Meath Fire Services - Meath Live · https://meathlive.net/2026/04/08/e15-8-million-investment-announced-for-meath-fire-services/ · published ? · [b0166402-caea-464e-95ea-8649faaeeef7]
+   - grant.amount = "13" · words: "€13 million has been allocated for the major refurbishment and expansion of Navan Fire Station Headquarters"
+     second reader: The passage states €13 million allocated for Navan Fire Station Headquarters.
+   ids: 64274425-3b81-4c7e-8199-01ef940628e5
+
+#4 money/grant · second reader: ok · {"grant.amount":"2.8"}
+   page: €15.8 Million Investment Announced for Meath Fire Services - Meath Live · https://meathlive.net/2026/04/08/e15-8-million-investment-announced-for-meath-fire-services/ · published ? · [b0166402-caea-464e-95ea-8649faaeeef7]
+   - grant.amount = "2.8" · words: "€2.8 million for works at Oldcastle Fire Station"
+     second reader: The passage states €2.8 million for works at Oldcastle Fire Station.
+   ids: 73bd40a5-890e-4d57-989e-1ee6c09b4e3a
+
+#5 money/grant · second reader: missed · {"grant.amount":"328.5"}
+   page: €15.8 Million Investment Announced for Meath Fire Services - Meath Live · https://meathlive.net/2026/04/08/e15-8-million-investment-announced-for-meath-fire-services/ · published ? · [b0166402-caea-464e-95ea-8649faaeeef7]
+   - grant.amount = "328.5" · words: "The announcement forms part of a national €328.5 million Fire Services Capital Programme, the largest investment in fire service infrastructure ever made by the State, aimed at strengthening emergency response capacity, improving firefighter safety, and ensuring stations are fit for purpose for the"
+     second reader: Found by the second reader.
+   ids: 315f3706-3824-4f5e-bc8b-d3bf0345b4e7
+
+#6 date · second reader: ok · {}
+   page: €15.8 Million Investment Announced for Meath Fire Services - Meath Live · https://meathlive.net/2026/04/08/e15-8-million-investment-announced-for-meath-fire-services/ · published ? · [b0166402-caea-464e-95ea-8649faaeeef7]
+   - date = "2027" · words: "commencement of construction in late 2027."
+     second reader: The passage anticipates construction commencing in late 2027.
+   ids: acdc1d46-34c7-4f47-95ab-681952d47b9c  (date row: acdc1d46-34c7-4f47-95ab-681952d47b9c)
+
+========== ACCOUNT 7a74eee5-daf4-4e48-a1c7-908333056c94 · Dublin Fire Brigade | Dublin Fire Brigade · 7 facts waiting
+
+#1 dock · second reader: ok · {"site":"Tara Street"}
+   page: Home | Drone Innovation Partnership · https://droneinnovationpartnership.com/ · published ? · [1dd83041-d4f0-488f-ad12-b753df86fba9]
+   - site = "Tara Street" · words: "The trial Dockstation sits at Dublin Fire Brigade, Tara Street, at the centre of the planned operational area, ready to launch on demand for city services and first responders."
+     second reader: The words explicitly place the trial Dockstation at Tara Street.
+   ids: 5d5ab5a8-5efe-400c-8e59-18a4341f9004
+
+#2 dock · second reader: missed · {"site":"River Liffey"}
+   page: River Liffey rescue exercise showcases how drones can support emergency services · https://techbuzzireland.com/2025/11/09/river-liffey-rescue-exercise-showcases-how-drones-can-support-emergency-services/ · published ? · [989ce8c5-6a55-4bc9-9789-87cb0969c63c]
+   - site = "River Liffey" · words: "The live demonstration, part of a national Drone Innovation Partnership led by Maynooth University in collaboration with Dublin City Council, the Irish Aviation Authority, and Dublin Fire Brigade, simulated a water emergency incident on the River Liffey."
+     second reader: Found by the second reader.
+   - site = "remote docking station" · words: "An automated drone launched from a remote docking station, autonomously navigated to the scene, and streamed high-resolution data and video to incident command teams."
+     second reader: Found by the second reader.
+   ids: 799482af-a68d-4e9a-9b46-a15a9a97e0bf,94d5bbca-6265-4de5-9991-b8975a4168a9
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Home | Drone Innovation Partnership · https://droneinnovationpartnership.com/ · published ? · [1dd83041-d4f0-488f-ad12-b753df86fba9]
+   - stage = "intent" · words: "The trial Dockstation sits at Dublin Fire Brigade, Tara Street, at the centre of the planned operational area, ready to launch on demand for city services and first responders."
+     second reader: The text describes a planned operational area and says the dock is ready to launch; it does not claim a running deployment.
+   ids: 11d5f428-4785-44c7-8caf-dbfa10ec8054
+
+#4 stage · second reader: wrong · {"stage":"pilot"}
+   page: Home | Drone Innovation Partnership · https://droneinnovationpartnership.com/ · published ? · [1dd83041-d4f0-488f-ad12-b753df86fba9]
+   - stage = "pilot" · words: "From prototype to a live U-Space trial over Dublin City: dockstation drones, multi-operator airspace management and a digital twin, delivered with Dublin City Council and the Irish Aviation Authority."
+     second reader: The page gives a future trial period (Jul 2026–Sep 2027); it describes a planned trial, not a running pilot.
+   - date = "2026-07" · words: "Trial period Jul 2026 – Sep 2027"
+     second reader: The page states the trial starts in Jul 2026.
+   ids: 9df79ed5-045c-4745-a2c0-f6e7337571e9,2136ad5f-01a8-4de8-88f3-12f44832678a  (date row: 2136ad5f-01a8-4de8-88f3-12f44832678a)
+
+#5 stage · second reader: wrong · {"stage":"pilot"}
+   page: PROJECT INFORMATION SHEET FOR MEMBERS OF THE PUBLIC (PDF) · https://dronesinthf5678f3276.blob.core.windows.net/dip-web/downloads/1_Project_information_leaflet_general_public_DFB_demo.pdf · published ? · [0e81c29c-ff13-4a19-8c8d-c34a16b0f7b1]
+   - stage = "pilot" · words: "The Demonstrator exercise today (July 31st 2025) will involve Search and Rescue activities with the Dublin Fire Brigade’s Swift River Rescue team at a pre-agreed location along the River Liffey."
+     second reader: The sentence describes a future demonstrator exercise, not a running trial or pilot.
+   - date = "2025-07-31" · words: "The Demonstrator exercise today (July 31st 2025) will involve Search and Rescue activities with the Dublin Fire Brigade’s Swift River Rescue team at a pre-agreed location along the River Liffey."
+     second reader: The page gives the exercise date as July 31st 2025.
+   ids: f5672ca7-2889-47c4-8228-9e85a120b923,be2b33e9-bcf3-4150-935d-ab59f467f7f2  (date row: be2b33e9-bcf3-4150-935d-ab59f467f7f2)
+
+#6 stage · second reader: missed · {"stage":"intent"}
+   page: PROJECT INFORMATION SHEET FOR MEMBERS OF THE PUBLIC (PDF) · https://dronesinthf5678f3276.blob.core.windows.net/dip-web/downloads/1_Project_information_leaflet_general_public_DFB_demo.pdf · published ? · [0e81c29c-ff13-4a19-8c8d-c34a16b0f7b1]
+   - stage = "intent" · words: "The Demonstrator exercise today (July 31st 2025) will involve Search and Rescue activities with the Dublin Fire Brigade’s Swift River Rescue team at a pre-agreed location along the River Liffey."
+     second reader: Found by the second reader.
+   ids: 9088582f-d9f5-41a6-b735-29ad9610d17b
+
+#7 stage · second reader: wrong · {"stage":"pilot"}
+   page: River Liffey rescue exercise showcases how drones can support emergency services · https://techbuzzireland.com/2025/11/09/river-liffey-rescue-exercise-showcases-how-drones-can-support-emergency-services/ · published ? · [989ce8c5-6a55-4bc9-9789-87cb0969c63c]
+   - stage = "pilot" · words: "A pioneering research and innovation exercise in Dublin has demonstrated how automated drone docking station technology, supported by artificial intelligence, can help first responders deliver faster and more effective search-and-rescue operations in busy urban environments."
+     second reader: The page describes a research exercise and demonstration; it does not establish a running pilot.
+   ids: dd2114f2-414b-4481-98ed-99af21ec47ed
+
+========== ACCOUNT 44c05c1c-a1c0-450e-a78f-7132bd2779d2 · Cork County Council | Cork County Council · 3 facts waiting
+
+#1 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Provision of Supplies for an electronic system for the management of Temporary Traffic Management, Jobpacks, Safe System of Work Plans, ToolBox Talks, Drone Operations, other forms and asset managment · https://ted.europa.eu/en/notice/-/detail/818988-2025 · published ? · [b60efaa6-fdfb-4d5a-8362-e8ad5ea37972]
+   - stage = "procurement" · words: "Provision of Supplies for an electronic system for the management of Temporary Traffic Management, Job Information Packs, Safe System of Work Plans (SSWPs), Tool Box Talks, Drone Operations Forms, Other Customised Construction Forms, Document Storage and Asset Management."
+     second reader: These words describe the supplies but do not establish a tender, purchase, or approved contract.
+   ids: 87ca30f4-14e6-4a7b-b2a3-5f620400e685
+
+#2 money/tender · second reader: wrong · {"tender.title":"Provision of Supplies for an electronic system for the management of Temporary Traffic Management, Job Information Packs, Safe System of Work Plans (SSWPs), Tool Box Talks, Drone Operations Forms, Other Customised Construction Forms, Document Storage and Asset Management","tender.reference":"818988-2025","tender.deadline":"2026-01-05","tender.estimatedValue":"35000"}
+   page: Provision of Supplies for an electronic system for the management of Temporary Traffic Management, Jobpacks, Safe System of Work Plans, ToolBox Talks, Drone Operations, other forms and asset managment · https://ted.europa.eu/en/notice/-/detail/818988-2025 · published ? · [b60efaa6-fdfb-4d5a-8362-e8ad5ea37972]
+   - tender.title = "Provision of Supplies for an electronic system for the management of Temporary Traffic Management, Job Information Packs, Safe System of Work Plans (SSWPs), Tool Box Talks, Drone Operations Forms, Other Customised Construction Forms, Document Storage and Asset Management" · words: "Procedure: Provision of Supplies for an electronic system for the management of Temporary Traffic Management, Job Information Packs, Safe System of Work Plans (SSWPs), Tool Box Talks, Drone Operations Forms, Other Customised Construction Forms, Document Storage and Asset Management."
+     second reader: The quoted procedure text says “Job Information Packs” and “Drone Operations Forms”; the proposed title does not match it exactly.
+   - tender.reference = "818988-2025" · words: "TED notice 818988-2025 (cn-standard)"
+     second reader: The notice heading states the reference 818988-2025.
+   - tender.deadline = "2026-01-05" · words: "Deadline for tenders: 2026-01-05"
+     second reader: The stated deadline is 2026-01-05.
+   - tender.estimatedValue = "35000" · words: "Estimated value: 35000 EUR"
+     second reader: The words state an estimated value of 35000 EUR.
+   ids: 0b049261-4b61-4c1f-a2b6-41efddec0cdd,01a557de-55a1-4cc1-a4c1-763186c379e2,543e8bbd-44d8-4b43-ab0d-7a4635baf514,8366f983-9600-4542-9305-8a405de3fe6b
+
+#3 money/tender · second reader: missed · {"tender.portal":"TED"}
+   page: Provision of Supplies for an electronic system for the management of Temporary Traffic Management, Jobpacks, Safe System of Work Plans, ToolBox Talks, Drone Operations, other forms and asset managment · https://ted.europa.eu/en/notice/-/detail/818988-2025 · published ? · [b60efaa6-fdfb-4d5a-8362-e8ad5ea37972]
+   - tender.portal = "TED" · words: "TED notice 818988-2025 (cn-standard)"
+     second reader: Found by the second reader.
+   ids: fb8d0b20-bbd1-4153-b31e-2e10782b9ea2
+
+========== ACCOUNT 56d74ee7-cbac-4971-b1c3-0fe074c6061e · Civil Defence | Civil Defence · 16 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Mavic 2 Enterprise Advanced"}
+   page: Successful Search & Rescue by Clare Civil Defence Drone Team | Civil Defence · https://www.civildefence.ie/successful-search-rescue-by-clare-civil-defence-drone-team/ · published ? · [46bdaf23-b680-4369-a20c-c2c442e88fda]
+   - vendor = "DJI" · words: "recently purchased a state-of-the-art DJI Mavic 2 Enterprise Advanced drone."
+     second reader: The quoted text identifies the drone maker as DJI.
+   - model = "Mavic 2 Enterprise Advanced" · words: "recently purchased a state-of-the-art DJI Mavic 2 Enterprise Advanced drone."
+     second reader: The quoted text names the model Mavic 2 Enterprise Advanced.
+   ids: c177ee61-58ff-48ce-8800-58a6aaccb9a1,fc64d034-8ba2-41d0-a797-83e72db7057f
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Missing Person Search, Donegal | Civil Defence · https://www.civildefence.ie/missing-person-search-donegal-3/ · published ? · [a3a6576d-b05e-4c7c-987c-9ac5f129d5ed]
+   - stage = "deployed" · words: "12 members of the Civil Defence Search & Rescue team responded immediately, with the Communication Unit, Search Equipment and Drones."
+     second reader: The passage says drones were present during a search, but a search response does not establish that the programme was deployed.
+   ids: 7627ca59-1f73-4f65-a07b-e49f6bc2207c
+
+#3 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Missing Person Search, Rockchapel, Co Cork | Civil Defence · https://www.civildefence.ie/missing-person-search-rockchapel-co-cork/ · published ? · [27a04150-687a-462d-8a86-aa2f9c3b089b]
+   - stage = "deployed" · words: "Cork North & East Civil Defence was deployed on New Years Eve to assist in the search for a missing person in the Rockchapel area of Co Cork."
+     second reader: This says Civil Defence was deployed to assist in a search; it does not establish a drone-programme stage.
+   - date = "2025" · words: "2 January 2025"
+     second reader: The page gives the date as 2 January 2025.
+   ids: 09f64a59-5f11-44f5-bcac-c56e4e401108,4bfc4dd0-2b9e-4ed5-ad39-ec473d0a88e7  (date row: 4bfc4dd0-2b9e-4ed5-ad39-ec473d0a88e7)
+
+#4 stage · second reader: - · {"stage":"deployed"}
+   page: Search & Rescue Operation, Gort, Co Galway | Civil Defence · https://www.civildefence.ie/search-rescue-operation-gort-co-galway/ · published ? · [0c600b4f-f2fb-4552-b602-5d0cc7f3b955]
+   - stage = "deployed" · words: "Galway City Civil Defence Unit was activated for a missing person search in the south Galway area."
+   ids: 66bad0a3-4f98-4409-9b35-0b2f453de58c
+
+#5 stage · second reader: wrong · {"stage":"pilot"}
+   page: Modex Exercise – Wicklow | Civil Defence · https://www.civildefence.ie/modex-exercise-wicklow/ · published ? · [9338e3cd-99df-4d53-b120-b0b0ad90e134]
+   - stage = "pilot" · words: "Civil Defence volunteers from Dublin, Meath, Wicklow and Kildare units participated in Ireland’s first EU Civil Protection Mechanism Modex training exercise in Wicklow."
+     second reader: The passage describes participation in a training exercise and drone use, not a running trial or pilot.
+   ids: 80f7a499-4b53-4dd6-97e6-783fa4fbce31
+
+#6 stage · second reader: ok · {"stage":"deployed"}
+   page: Missing Persons Rescue – Slieve Bloom Mountains | Civil Defence · https://www.civildefence.ie/missing-persons-rescue-slieve-bloom-mountains/ · published ? · [179b6e7b-579b-43a9-931d-136a9d64aecf]
+   - stage = "deployed" · words: "utilising the Civil Defence phone tracking system and thermal drones"
+     second reader: The drones were used to locate the missing walkers, supporting a deployed stage.
+   ids: 25931889-cfe2-45e3-bfb7-fa24278f8541
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: Civil Defence Flood Relief Efforts – Summary Report (27 Jan – 1 Feb) | Civil Defence · https://www.civildefence.ie/civil-defence-flood-relief-efforts-summary-report/ · published ? · [02854561-776d-4cf9-906d-682dc2ecccf9]
+   - stage = "deployed" · words: "7 Civil Defence Units (Carlow, Wexford, Monaghan, Laois, Kilkenny, Louth and Wicklow) have been deployed to assist communities in the worst affected areas following Storm Chandra."
+     second reader: The page says the seven Civil Defence Units “have been deployed.”
+   - date = "2026-02-05" · words: "5 February 2026"
+     second reader: The page states the date as “5 February 2026.”
+   ids: 12623334-fe18-4a3a-8deb-7ad9a6070d5c,0bb7cea6-3ce6-4f5b-b664-ecd47f20fa35  (date row: 0bb7cea6-3ce6-4f5b-b664-ecd47f20fa35)
+
+#8 stage · second reader: ok · {"stage":"deployed"}
+   page: Laois Civil Defence drone teams assisted in the multi-agency search Birr, Co Offaly | Civil Defence · https://www.civildefence.ie/laois-civil-defence-drone-teams-assisted-in-the-multi-agency-search-birr-co-offaly/ · published ? · [d8f25354-be7d-4de1-acf4-58cb568791cd]
+   - stage = "deployed" · words: "we have been utilising drones here in Laois to assist our operations since 2013"
+     second reader: “utilising drones … since 2013” supports that drone use is deployed.
+   - date = "2013" · words: "we have been utilising drones here in Laois to assist our operations since 2013"
+     second reader: The passage explicitly states “since 2013.”
+   ids: 99deef03-4a2b-41bc-93d2-c3c87e5d60dd,3b9a2d28-e7ea-4ca1-ac3d-5bc74864463f  (date row: 3b9a2d28-e7ea-4ca1-ac3d-5bc74864463f)
+
+#9 stage · second reader: wrong · {"stage":"deployed"}
+   page: Wild Fire – Bray Head | Civil Defence · https://www.civildefence.ie/wild-fire-bray-head/ · published ? · [c1d9b845-ea3c-4d3b-b0e8-e2af6eaf83cd]
+   - stage = "deployed" · words: "Wicklow Civil Defence was tasked to provide drone support to the Fire Service in their efforts to fight a Wild Fire on Bray Head."
+     second reader: The passage says the unit was tasked to provide support during a specific fire; it does not establish that the drone programme is deployed.
+   ids: 92ca0043-1f1c-46df-b3c3-00e772d596e2
+
+#10 stage · second reader: ok · {"stage":"deployed"}
+   page: Successful Search & Rescue by Clare Civil Defence Drone Team | Civil Defence · https://www.civildefence.ie/successful-search-rescue-by-clare-civil-defence-drone-team/ · published ? · [46bdaf23-b680-4369-a20c-c2c442e88fda]
+   - stage = "deployed" · words: "The Civil Defence drone was launched to conduct an extensive and intensive search of the water’s edge and the surrounding area."
+     second reader: The page says the drone was launched and used in the search, supporting deployed.
+   ids: bd92101f-b2ff-47bc-8b84-87f5140db259
+
+#11 stage · second reader: ok · {"stage":"procurement"}
+   page: Successful Search & Rescue by Clare Civil Defence Drone Team | Civil Defence · https://www.civildefence.ie/successful-search-rescue-by-clare-civil-defence-drone-team/ · published ? · [46bdaf23-b680-4369-a20c-c2c442e88fda]
+   - stage = "procurement" · words: "Clare Civil Defence, with the generous assistance of the Civil Defence Branch of the Department of Defence and Clare County Council, recently purchased a state-of-the-art DJI Mavic 2 Enterprise Advanced drone."
+     second reader: The page says Clare Civil Defence recently purchased the drone, supporting procurement.
+   ids: 922a364c-ee31-4628-ad46-c58a59958b1d
+
+#12 stage · second reader: wrong · {"stage":"intent"}
+   page: Press Release | Civil Defence · https://www.civildefence.ie/press-release-2/ · published ? · [fff86e9b-6a11-45a3-bfbe-a6cc530be8c8]
+   - stage = "intent" · words: "The aim is to increase the number of Civil Defence volunteers to ensure it can support communities and principal response agencies during local events across the State and in emergency response."
+     second reader: The aim concerns increasing volunteers, not a drone programme; drone piloting is only listed as a skill demonstrated in the campaign.
+   ids: 3b3898e3-cb14-4767-989e-8da42e67225c
+
+#13 stage · second reader: - · {"stage":"deployed"}
+   page: Search & Rescue | Civil Defence · https://www.civildefence.ie/services/search-rescue/ · published ? · [2af9e69d-fc10-4684-85b9-ce4823cba9e7]
+   - stage = "deployed" · words: "They can quickly search inaccessible areas including along shorelines."
+   ids: 780f95fe-e1e3-4e29-a453-c97ff534f02b
+
+#14 stage · second reader: ok · {"stage":"expanded"}
+   page: Unmanned Aerial Vehicles in Civil Defence Branch (PDF) · https://www.civildefence.ie/wp-content/uploads/2015/02/Unmanned-Aerial-Vehicles-in-Civil-Defence-Branch.pdf · published ? · [2462e1c7-be1e-4f29-b9f0-f9b05615e7f8]
+   - stage = "expanded" · words: "As a result of this experience, a small versatile Quadcopter, a Phanthom 2, was acquired."
+     second reader: The Phantom 2 was acquired after experience with the initial RPAS, supporting expansion.
+   ids: fbb1b89a-d7b1-410b-9d6d-bb9853d3219b
+
+#15 stage · second reader: ok · {"stage":"intent"}
+   page: Unmanned Aerial Vehicles in Civil Defence Branch (PDF) · https://www.civildefence.ie/wp-content/uploads/2015/02/Unmanned-Aerial-Vehicles-in-Civil-Defence-Branch.pdf · published ? · [2462e1c7-be1e-4f29-b9f0-f9b05615e7f8]
+   - stage = "intent" · words: "As operational experience is gained, the next step is to establish a number of RPAS units at strategic locations around the country on a phased basis."
+     second reader: Establishing units is described as the next step, contingent on demand and success, so this is intent.
+   ids: c1d4be92-e1e2-49c0-b157-017d3ee35325
+
+#16 stage · second reader: ok · {"stage":"deployed"}
+   page: Laois Civil Defence drone teams assisted in the multi-agency search Birr, Co Offaly | Civil Defence · https://www.civildefence.ie/?p=13791 · published ? · [443d7780-cfe4-4c84-80f9-37afb4205fa2]
+   - stage = "deployed" · words: "Laois Civil Defence drone teams were activated to Co Offaly to help find a missing person over the May Bank Holiday weekend."
+     second reader: The page says Laois Civil Defence has been using drones since 2013 and describes teams responding to an active search.
+   - date = "2026-05-06" · words: "6 May 2026"
+     second reader: The page gives the date as “6 May 2026.”
+   ids: fc9144e8-5f63-483a-957e-b711337674d2,4762ce37-39de-4592-a0d3-32c60a243dd6  (date row: 4762ce37-39de-4592-a0d3-32c60a243dd6)
+
+========== ACCOUNT 3e7e6396-1971-4600-af3f-f2ddd931c6f4 · Westmeath Civil Defence | Westmeath Civil Defence · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Civil Defence unable to use drones till registration sorted | Westmeath Examiner · https://www.westmeathexaminer.ie/2024/02/01/civil-defence-unable-to-use-drones-till-registration-sorted/ · published ? · [f9b67c80-7d96-4cc0-8a53-e48f7cd8844f]
+   - stage = "intent" · words: "Director of services Deirdre Reilly undertook to make contact with the emergency services about getting the registration done as soon as possible."
+     second reader: Her undertaking to pursue registration as soon as possible supports intent, not a completed registration or deployment.
+   ids: 92741990-753e-4b82-b0d5-52cf8a362a31
+
+========== ACCOUNT cdedadc7-9ba8-43ae-a6f6-a4cadeb80504 · Clare Civil Defence | Clare Civil Defence · 3 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Mavic 2 Enterprise Advanced"}
+   page: 'Successful outcomes for Civil Defence are priceless' - councillors back calls to invest in €30k drone - Clare Echo · https://www.clareecho.ie/successful-outcomes-for-civil-defence-are-priceless-councillors-back-calls-to-invest-in-e30k-drone/ · published ? · [5fee8ee3-40e2-4fb5-bfe1-69238eaa1b90]
+   - vendor = "DJI" · words: "Clare Civil Defence with the assistance of the Civil Defence Branch of the Department of Defence and Clare County Council purchased the state-of-the-art DJI Mavic 2 Enterprise Advanced drone."
+     second reader: The sentence names DJI as maker of the purchased drone.
+   - model = "Mavic 2 Enterprise Advanced" · words: "Clare Civil Defence with the assistance of the Civil Defence Branch of the Department of Defence and Clare County Council purchased the state-of-the-art DJI Mavic 2 Enterprise Advanced drone."
+     second reader: The model is stated exactly in the passage.
+   ids: a5288069-c983-477b-8d3b-c12f6134d483,76be0d54-28ad-4fc8-b866-cba5f6fd7b9a
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: 'Successful outcomes for Civil Defence are priceless' - councillors back calls to invest in €30k drone - Clare Echo · https://www.clareecho.ie/successful-outcomes-for-civil-defence-are-priceless-councillors-back-calls-to-invest-in-e30k-drone/ · published ? · [5fee8ee3-40e2-4fb5-bfe1-69238eaa1b90]
+   - stage = "deployed" · words: "In what was reported to be the first instance in Ireland that a drone helped to locate a missing person when the Gardaí requested the assistance of the Clare Civil Defence in a search around Ballyalla in October."
+     second reader: The sentence reports a completed search use, but does not establish that the programme is deployed as a stage.
+   ids: 91bc42c9-5fce-416b-b6bf-193ca0b64cf5
+
+#3 stage · second reader: wrong · {"stage":"intent"}
+   page: 'Successful outcomes for Civil Defence are priceless' - councillors back calls to invest in €30k drone - Clare Echo · https://www.clareecho.ie/successful-outcomes-for-civil-defence-are-priceless-councillors-back-calls-to-invest-in-e30k-drone/ · published ? · [5fee8ee3-40e2-4fb5-bfe1-69238eaa1b90]
+   - stage = "intent" · words: "It is intended that Clare County Council through Clare Civil Defence will make a business case to the Civil Defence Branch of the Department of Defence in early 2022 for the purchase of an enhanced all-weather drone"
+     second reader: The planned business case and purchase are explicitly described as intended.
+   - date = "2022" · words: "Kelly revealed, “It is intended that Clare County Council through Clare Civil Defence will make a business case to the Civil Defence Branch of the Department of Defence in early 2022 for the purchase of an enhanced all-weather drone"
+     second reader: The words state early 2022, not a full date with a year.
+   ids: 21408e9e-83bd-433b-b403-0f9ef7ba8c9e,2d95eab5-763f-4a49-a724-e22a278918ba  (date row: 2d95eab5-763f-4a49-a724-e22a278918ba)
+
+========== ACCOUNT 7d9756d6-7aef-4e36-bda5-52b72314bfc8 · An Garda Síochána | An Garda Síochána · 19 facts waiting
+
+#1 dock · second reader: wrong · {"count":21}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2023-07-04/writtens/mul@/dbsect_391.xml (text of the organiser's page) · secura://pasted_text/d23a305dda078aadb94017309ae1635add9c6d89393fdfee7bd3950defad5cd0 · published ? · [62647b72-b5c7-4b53-8e41-faaf17f98693]
+   - count = 21 · words: "21 drones have been procured by GASU for evaluation, training and possible future operational use in the Garda Air Support Unit."
+     second reader: 21 is the number of drones, not a count of docks.
+   ids: fdd67a9a-3199-4052-aa81-c087b4451883
+
+#2 stage · second reader: wrong · {"stage":"intent"}
+   page: Andrews calls for drones to be issued to all Garda cars · https://dublinpeople.com/news/court/articles/2026/10/19/andrews-drones/ · published ? · [1c4bb3a7-8b9d-49ae-be68-78254d6ab317]
+   - stage = "intent" · words: "An Garda Síochána should include a drone in each of the over 1,000 marked cars in their fleet as soon as possible, starting in Dublin, along with the necessary training for all units."
+     second reader: The quoted recommendation says Gardaí should include a drone in each car as soon as possible, indicating intent.
+   - stage = "deployed" · words: "The new Garda Drone Unit was set up earlier this year as drones can provide huge advantages over helicopters"
+     second reader: The unit being set up earlier this year does not say drones are currently in use; it does not justify deployed.
+   ids: c3782618-f4ce-490b-9518-61c64935b32c,43e43aa5-df67-4533-b596-5387ae428ae3
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Gardaí confirm they've dealt with a number of drone incursions during EU presidency · https://www.thejournal.ie/drones-ireland-trump-7159215-Sep2026/ · published ? · [a2af6b7d-93e5-4334-bc50-ceea89ef0aad]
+   - stage = "deployed" · words: "gardaí tracked and dealt with drones during recent large-scale events."
+     second reader: The page says gardaí tracked and dealt with drones during recent events, supporting a deployed stage.
+   ids: 71be3fd6-eb04-4e32-97a5-ad3f899b72ac
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Public Consultation Live Today: Code of Practice on Recording Devices used with an Aerial Platform · https://www.garda.ie/en/about-us/our-departments/office-of-corporate-communications/press-releases/2026/march/public-consultation-live-today-code-of-practice-on-recording-devices-used-with-an-aerial-platform.html · published ? · [9a81112a-4eb5-4bfd-ac92-b911b001dbce]
+   - stage = "intent" · words: "An Garda Síochána has today launched a public consultation for a draft Code of Practice on Recording Devices used in conjunction with an Aerial Platform."
+     second reader: Launching a public consultation for a draft code supports intent, not deployment.
+   - date = "2026-03-03" · words: "Issue Date: 03/03/2026"
+     second reader: The issue date is 03/03/2026.
+   ids: 8aca0a26-c796-4ddd-b2ef-2417d061cba1,44ba17f5-08a0-4000-af4c-65705bc98c90  (date row: 44ba17f5-08a0-4000-af4c-65705bc98c90)
+
+#5 stage · second reader: ok · {"stage":"pilot"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2023-03-07/writtens/mul@/dbsect_437.xml (text of the organiser's page) · secura://pasted_text/2ba8ebf9d82cd6bc621ff33eac0f0295d28f8fe2e5e4e1e0bf528111027b37c6 · published ? · [991f57d7-2beb-4335-bceb-4269ca466c61]
+   - stage = "pilot" · words: "the Garda Air Support Unit (GASU) is currently conducting trials with a number of unmanned aircraft systems (drones)"
+     second reader: The page states that GASU is currently conducting trials, justifying pilot.
+   - stage = "procurement" · words: "twenty one drones have been procured by the Garda Air Support Unit for evaluation, training and possible future operational use in the Garda Air Support Unit."
+     second reader: The page says twenty one drones have been procured, which justifies the procurement stage.
+   ids: 8710ba0b-d11b-4b46-9c4d-b0b5f4b6c85c,9d87e8a1-9313-412b-8846-5cf83328b79b
+
+#6 stage · second reader: ok · {"stage":"pilot"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2023-07-04/writtens/mul@/dbsect_391.xml (text of the organiser's page) · secura://pasted_text/d23a305dda078aadb94017309ae1635add9c6d89393fdfee7bd3950defad5cd0 · published ? · [62647b72-b5c7-4b53-8e41-faaf17f98693]
+   - stage = "pilot" · words: "GASU is currently continuing ongoing trials with a number of Unmanned Aircraft Systems (Drones)"
+     second reader: The page says GASU is continuing ongoing trials, which supports pilot.
+   - stage = "intent" · words: "it is envisaged that the Garda Síochána (Digital Recording) Bill will provide a legal basis for the wider operational deployment of drones by An Garda Síochána in future."
+     second reader: The future wider operational deployment is envisaged, supporting intent only.
+   ids: eca39511-43b3-49e5-bc95-c597d8afa4e1,ec9caa6e-951f-4312-98c7-6befa8ffa780
+
+#7 stage · second reader: ok · {"stage":"procurement"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2023-07-04/writtens/mul@/dbsect_391.xml (text of the organiser's page) · secura://pasted_text/d23a305dda078aadb94017309ae1635add9c6d89393fdfee7bd3950defad5cd0 · published ? · [62647b72-b5c7-4b53-8e41-faaf17f98693]
+   - stage = "procurement" · words: "21 drones have been procured by GASU for evaluation, training and possible future operational use in the Garda Air Support Unit."
+     second reader: The page explicitly says 21 drones have been procured for evaluation, training and possible future use.
+   ids: a8df30d0-c32e-49ec-a031-e0a11dd17805
+
+#8 stage · second reader: ok · {"stage":"pilot"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2023-12-12/writtens/mul@/dbsect_468.xml (text of the organiser's page) · secura://pasted_text/6e910bf40b01abf1dc6db08b76875a2dd613d65ce392501e0bbd66bab5994556 · published ? · [fc3d2736-f36a-4e56-9bda-9650f6a1536c]
+   - stage = "pilot" · words: "GASU is currently continuing ongoing trials with a number of Unmanned Aircraft Systems (Drones)"
+     second reader: Ongoing trials are described, which support the pilot stage.
+   ids: b46ab57f-8501-4b81-90a9-1611fbbfe9ff
+
+#9 stage · second reader: ok · {"stage":"procurement"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2023-12-12/writtens/mul@/dbsect_468.xml (text of the organiser's page) · secura://pasted_text/6e910bf40b01abf1dc6db08b76875a2dd613d65ce392501e0bbd66bab5994556 · published ? · [fc3d2736-f36a-4e56-9bda-9650f6a1536c]
+   - stage = "procurement" · words: "21 drones have been procured by GASU for evaluation, training and possible future operational use in the Garda Air Support Unit."
+     second reader: The page says 21 drones have been procured by GASU.
+   ids: d9d11833-0393-4cd7-a48b-d8217d8adcbe
+
+#10 stage · second reader: ok · {"stage":"ended"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-10-09/writtens/mul@/dbsect_93.xml (text of the organiser's page) · secura://pasted_text/4a80f91f7d3815c86fa9075c75033d765a4d0d298ed49663ff23e0762853bdd5 · published ? · [571f314f-8ff2-4d0e-b807-60b769717d97]
+   - stage = "ended" · words: "the Garda drone evaluation project that concluded in 2023"
+     second reader: The page says the evaluation project “concluded in 2023,” supporting ended.
+   - date = "2023" · words: "the Garda drone evaluation project that concluded in 2023"
+     second reader: The quoted words explicitly give the year 2023.
+   ids: 68b1fa59-f88f-43e7-a23a-1d7ed6fd3a4a,8b529c20-e492-403c-9fc9-6349795fce38  (date row: 8b529c20-e492-403c-9fc9-6349795fce38)
+
+#11 stage · second reader: wrong · {"stage":"pilot"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2024-07-02/writtens/mul@/dbsect_247.xml (text of the organiser's page) · secura://pasted_text/ee9d8171a504de8de23df12fa2a0d5b33016e6c1d53a4a90dfea0686fe4ab7ae · published ? · [a039c478-2e8d-48c7-bdd3-683d4171b708]
+   - stage = "pilot" · words: "this unit is currently conducting research and evaluation of the potential use of Unmanned Aircraft Systems (UAS)/drones in a live policing environment within An Garda Síochána."
+     second reader: The passage describes research and evaluation of potential use, not a running trial or pilot.
+   ids: 24f86059-7f35-402e-ba3d-56f41aa73d76
+
+#12 stage · second reader: missed · {"stage":"intent"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2024-07-02/writtens/mul@/dbsect_247.xml (text of the organiser's page) · secura://pasted_text/ee9d8171a504de8de23df12fa2a0d5b33016e6c1d53a4a90dfea0686fe4ab7ae · published ? · [a039c478-2e8d-48c7-bdd3-683d4171b708]
+   - stage = "intent" · words: "this unit is currently conducting research and evaluation of the potential use of Unmanned Aircraft Systems (UAS)/drones in a live policing environment within An Garda Síochána."
+     second reader: Found by the second reader.
+   ids: 39f64535-7776-4d2c-88b4-f26d4aca713b
+
+#13 stage · second reader: not_supported · {"stage":"pilot"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2024-09-26/writtens/mul@/dbsect_59.xml (text of the organiser's page) · secura://pasted_text/36f51501d33e0807cd02cfbad937408881821f0a588482bc9e15bcc16bfd0dd5 · published ? · [c988bac1-a1dc-49c1-9b56-52f6c3d49379]
+   - stage = "pilot" · words: "An Garda Síochána. [38031/24] Minister for Justice As the Deputy will be aware, under the Garda Síochána Act 2005 (as amended), the Garda Commissioner is responsible for the administration and management of An Garda Síochána."
+     second reader: The quoted words only describe the Minister’s lack of role; they do not state a pilot. The page says a drone evaluation project is being finalised.
+   ids: 46d44eb1-53f1-4421-b3ee-324ca4eb09d3
+
+#14 stage · second reader: not_supported · {"stage":"intent"}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2026-03-19/writtens/mul@/dbsect_66.xml (text of the organiser's page) · secura://pasted_text/2e6779d67ebfe2e8dab4b271fe5d30b4a7cbbfc7573230547324dc053ed0bb11 · published ? · [853e3a8c-6fff-4b0b-86c8-9c08575eb4b7]
+   - stage = "intent" · words: "continues to develop counter drone capability in advance of Ireland hosting the Presidency of the Council of the European Union later this year."
+     EN: "continues to develop counter-drone capability in advance of Ireland hosting the Presidency of the Council of the European Union later this year."
+     second reader: The page says capability development continues, but does not describe a plan or other intent-stage activity under the stage rules.
+   ids: 012689fa-0dec-4276-badb-f7e8582c8cdb
+
+#15 stage · second reader: ok · {"stage":"pilot"}
+   page: Dáil written answer 2024-01-23 (Justice): Deputy Jim O'Callaghan asked the Minister for Justice the number of gardaí in each division who are trained in drone legislation, in tabular form; and (text from the publisher's data feed) · secura://pasted_text/c88e743985461328c8eb7a6a8fd3b07f11a44c9598c1a3ab86f21cb0d2f7c5ef · published ? · [fb49bb67-14ff-49c4-b5aa-a05fbf0d7044]
+   - stage = "pilot" · words: "The Garda Air Support Unit (GASU) is currently continuing trials with a number of Unmanned Aircraft Systems (Drones)"
+     second reader: The page says GASU is currently continuing trials, which supports the pilot stage.
+   ids: 54821d7f-2cb8-4eb9-bb5c-2e1791eb7c77
+
+#16 stage · second reader: ok · {"stage":"procurement"}
+   page: SKY’S THE LIMIT FOR GARDA AIR SUPPORT UNIT WITH €21.5M IN FUNDING | Emergency Services Ireland · https://www.emergency-services.ie/skys-the-limit-for-garda-air-support-unit-with-e21-5m-in-funding/ · published ? · [7caa7b88-5d9f-4eaf-9688-bace869995d5]
+   - stage = "procurement" · words: "The announcement of the additional capital was made by the Justice Minister Simon Harris, with the funding to support the procurement of a longer range and high-capacity utility helicopter fully equipped with Garda mission equipment and will also be made available to procure a fully equipped plane."
+     second reader: The passage explicitly says the funding will support procurement of the helicopter and plane.
+   ids: 9e1c09ac-11af-445e-8c7c-11767afc4186
+
+#17 money/tender · second reader: wrong · {"tender.estimatedValue":21}
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2023-09-11/writtens/mul@/dbsect_909.xml (text of the organiser's page) · secura://pasted_text/fe01372f324682cf38070d400c52d123f05d3a70b6f937f1ac5356e49ea78abb · published ? · [057a2bb8-3364-4ca5-b1d1-4e0a599eb7ed]
+   - tender.estimatedValue = 21 · words: "21 drones have been procured by An Garda Síochána for evaluation, training and possible future operational use in the Garda Air Support Unit."
+     second reader: 21 is the number of drones procured, not a tender estimated value.
+   ids: e794daf3-66b5-43d4-b286-8b4e77b4f080
+
+#18 money/grant · second reader: ok · {"grant.amount":"€21.5m","grant.programme":"Brexit Adjustment Reserve"}
+   page: SKY’S THE LIMIT FOR GARDA AIR SUPPORT UNIT WITH €21.5M IN FUNDING | Emergency Services Ireland · https://www.emergency-services.ie/skys-the-limit-for-garda-air-support-unit-with-e21-5m-in-funding/ · published ? · [7caa7b88-5d9f-4eaf-9688-bace869995d5]
+   - grant.amount = "€21.5m" · words: "The Garda Air Support Unit has received a major lift with news of Government investment of €21.5m in a new helicopter and fixed-wing plane"
+     second reader: The passage explicitly states Government investment of €21.5m.
+   - grant.programme = "Brexit Adjustment Reserve" · words: "The purchase of the fixed-wing aircraft and helicopter will be funded through the Brexit Adjustment Reserve."
+     second reader: The passage says the purchase will be funded through the Brexit Adjustment Reserve.
+   ids: bc1f82a7-ea29-48f5-a945-41c7b72a9e52,9d3f2319-48fb-447c-9aaf-25f2e4ff0c9d
+
+#19 date · second reader: ok · {}
+   page: Public Consultation Live Today: Code of Practice on Recording Devices used with an Aerial Platform · https://www.garda.ie/en/about-us/our-departments/office-of-corporate-communications/press-releases/2026/march/public-consultation-live-today-code-of-practice-on-recording-devices-used-with-an-aerial-platform.html · published ? · [9a81112a-4eb5-4bfd-ac92-b911b001dbce]
+   - date = "2026-03-31" · words: "Draft Code of Practice feedback must be submitted by Tuesday 31 March 2026."
+     second reader: The feedback deadline is Tuesday 31 March 2026.
+   ids: 106f5c84-a9cc-4eb6-9dd1-f0775c2f26b1  (date row: 106f5c84-a9cc-4eb6-9dd1-f0775c2f26b1)
+
+========== ACCOUNT a481fd69-bbff-43b6-87e1-49a5ed401629 · Irish Prison Service | Irish Prison Service · 2 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Dáil Éireann debate. Question 129, 130 – Prison service [Drones] [21481/25, 21482/25]. - Drugs and Alcohol · https://www.drugsandalcohol.ie/43140/ · published ? · [15cdb4be-a0fd-47f7-a903-03f8276e2f52]
+   - stage = "deployed" · words: "In 2024, enhanced measures were introduced in Portlaoise Prison as part of measures to counteract contraband and drone activity."
+     second reader: The words say enhanced measures were introduced; they do not establish that a drone programme is deployed.
+   - date = "2024" · words: "In 2024, enhanced measures were introduced in Portlaoise Prison as part of measures to counteract contraband and drone activity."
+     second reader: The passage explicitly dates the enhanced measures to 2024.
+   ids: 99032072-4f02-4b40-80ae-ddbca1f9243b,96b31645-7e64-4f7a-9d15-e39f6ec3da0e  (date row: 96b31645-7e64-4f7a-9d15-e39f6ec3da0e)
+
+#2 money/grant · second reader: ok · {"grant.amount":"€5m"}
+   page: Dáil Éireann debate. Question 129, 130 – Prison service [Drones] [21481/25, 21482/25]. - Drugs and Alcohol · https://www.drugsandalcohol.ie/43140/ · published ? · [15cdb4be-a0fd-47f7-a903-03f8276e2f52]
+   - grant.amount = "€5m" · words: "€5m has been allocated in the 2025 Capital budget for prison security."
+     second reader: The page states that €5m was allocated in the 2025 Capital budget for prison security.
+   - date = "2025" · words: "€5m has been allocated in the 2025 Capital budget for prison security."
+     second reader: The passage explicitly identifies the Capital budget as the 2025 budget.
+   ids: 99148175-fd64-41d3-80bf-d44b72754f3c,a8b029d7-1e71-4e24-8516-094dbfb53670  (date row: a8b029d7-1e71-4e24-8516-094dbfb53670)
+
+========== ACCOUNT 3076824f-7bdd-45a0-a769-221bfcf25b46 · Irish Coast Guard | Irish Coast Guard · 2 facts waiting
+
+#1 dock · second reader: wrong · {"count":18}
+   page: Dáil written answer 2026-05-12 (Transport): Deputy Paul Lawless asked the Minister for Transport given the number of fatalities along the Irish coastline in recent years, whether consideration h (text from the publisher's data feed) · secura://pasted_text/8ad9557301b3e97b7e4c423b8b3e411e5471fd69ca53ad0b5da6902f50e51c09 · published ? · [848d5698-bbf8-4a79-9b75-e3fa1e717e97]
+   - count = 18 · words: "UAS assets are strategically deployed across 18 Coast Guard stations"
+     second reader: 18 is the number of Coast Guard stations across which UAS assets are deployed, not a count of docks.
+   ids: 6ea4961e-6dc8-4cba-bb85-2409aca6f0fa
+
+#2 stage · second reader: ok · {"stage":"expanded"}
+   page: Dáil written answer 2026-05-12 (Transport): Deputy Paul Lawless asked the Minister for Transport given the number of fatalities along the Irish coastline in recent years, whether consideration h (text from the publisher's data feed) · secura://pasted_text/8ad9557301b3e97b7e4c423b8b3e411e5471fd69ca53ad0b5da6902f50e51c09 · published ? · [848d5698-bbf8-4a79-9b75-e3fa1e717e97]
+   - stage = "expanded" · words: "The IRCG’s UAS capability continues to develop with enhanced operational coverage and the introduction of UAS with increased operating parameters."
+     second reader: The page says the capability continues to develop, with enhanced coverage and introduction of UAS with increased operating parameters.
+   ids: 2d7a1e59-4db0-4866-94c9-cfa8625fcd16

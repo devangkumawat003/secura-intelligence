@@ -1,0 +1,278 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 6833d468-5e87-434e-bdaa-c140a0cdfcc2 · Grand Ducal Police | Police grand-ducale · 5 facts waiting
+
+#1 stage · second reader: - · {"stage":"deployed"}
+   page: La folie des drones gagne le ciel luxembourgeois | Les Frontaliers · https://www.lesfrontaliers.lu/detente/la-folie-des-drones-gagne-le-ciel-luxembourgeois/ · published ? · [ec49f032-7b14-4130-a126-cafc2a3c997a]
+   - stage = "deployed" · words: "Pour parer à tout risque, le Grand-Duché a octroyé un rôle tout particulier à l’Unité spéciale de la Police (USP). Elle dispose ainsi d’appareils permettant d’interrompre la liaison entre un drone indésirable et son pilote."
+     EN: "To guard against any risk, the Grand Duchy has given a special role to the Police Special Unit (USP). It has devices that can interrupt the link between an unwanted drone and its pilot."
+   ids: 7aa9a8e9-bff0-4de4-b54a-d14ebbc3478a
+
+#2 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Helicopters, dogs, and drones: Luxembourg Police Day highlights range of roles and skills within force · https://today.rtl.lu/news/luxembourg/luxembourg-police-day-highlights-range-of-roles-and-skills-within-force-2311325 · published ? · [589e43d7-f4d2-4272-a1e5-07794412f7ae]
+   - stage = "deployed" · words: "Currently, 16 dogs are active within the Luxembourg canine unit."
+     second reader: The passage says 16 dogs are active; it does not state that the drone programme is deployed.
+   ids: e4fffeca-5cea-4987-a34f-147a63d9ce34
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Entrée le 04.10.2022 (PDF) · https://wdocs-pub.chd.lu/docs/exped/0133/119/267196.pdf · published ? · [64694eac-8389-45de-bd43-9de12ac7ed42]
+   - stage = "intent" · words: "Aktuell ass d‘Police amgaangen déi Composante “Dronenerkennung” bei sech ze plangen."
+     EN: "Currently, the Police is in the process of planning the “drone detection” component for itself."
+     second reader: The Police is currently planning the drone-detection component, which supports intent.
+   ids: 97b00952-ba9a-4c97-a23d-4980caed00df
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: D’AC TI V ITÉ S (PDF) · https://police.public.lu/dam-assets/fr/publications/2026/rapport-activites/ra-2025.pdf · published ? · [b2c128fe-f66f-4e93-afa6-a2ac2d6e3c39]
+   - stage = "deployed" · words: "Au total, 1 600 caméras-piétons ont été distribuées, accompagnées de 198 stations d’accueil dédiées à leur recharge et à leur gestion logistique."
+     EN: "In total, 1,600 body-worn cameras were distributed, accompanied by 198 docking stations dedicated to their charging and logistical management."
+     second reader: La distribution des caméras ne suffit pas à établir qu’elles sont en service ; le passage n’indique pas leur mise en usage.
+   ids: 5be94eca-cca8-4841-9d53-939869af35b0
+
+#5 money/grant · second reader: missed · {"grant.amount":6000}
+   page: Helicopters, dogs, and drones: Luxembourg Police Day highlights range of roles and skills within force · https://today.rtl.lu/news/luxembourg/luxembourg-police-day-highlights-range-of-roles-and-skills-within-force-2311325 · published ? · [589e43d7-f4d2-4272-a1e5-07794412f7ae]
+   - grant.amount = 6000 · words: "The cost of a police dog can reach up to €6,000."
+     second reader: Found by the second reader.
+   ids: 242a77ff-0f5e-41b7-b96c-f5046f9ea193
+
+========== ACCOUNT 7f20cf54-5873-4926-bc71-2e1bb6ead34f · Grand Ducal Fire and Rescue Corps (CGDIS) | Corps grand-ducal d'incendie et de secours · 4 facts waiting
+
+#1 dock · second reader: wrong · {"vendor":"DJI"}
+   page: Drones de pompiers ! · https://lequotidien.lu/a-la-une/drones-de-pompiers/ · published ? · [3fe3db67-d8e1-4161-af54-8e6466b3d1ab]
+   - vendor = "DJI" · words: "Fin 2015, le fournisseur en question, Ziegler, a livré les drones, fabriqués par le chinois DJI, spécialisé dans la fabrication de ce type d’engin."
+     EN: "At the end of 2015, the supplier in question, Ziegler, delivered the drones, manufactured by the Chinese company DJI, which specializes in making this type of equipment."
+     second reader: The quoted passage names DJI as the drone manufacturer; it identifies Ziegler as the supplier.
+   - date = "2015" · words: "Fin 2015, le fournisseur en question, Ziegler, a livré les drones, fabriqués par le chinois DJI, spécialisé dans la fabrication de ce type d’engin."
+     EN: "At the end of 2015, the supplier in question, Ziegler, delivered the drones, manufactured by the Chinese company DJI, which specializes in making this type of equipment."
+     second reader: The passage states a full date reference, “Fin 2015”; the value omits the time qualifier.
+   ids: 12ca4927-d5bf-4b3f-814f-a974d3ffd73e,eb085b36-5657-4240-ad25-9aedfe72047f  (date row: eb085b36-5657-4240-ad25-9aedfe72047f)
+
+#2 dock · second reader: missed · {"vendor":"Ziegler"}
+   page: Drones de pompiers ! · https://lequotidien.lu/a-la-une/drones-de-pompiers/ · published ? · [3fe3db67-d8e1-4161-af54-8e6466b3d1ab]
+   - vendor = "Ziegler" · words: "Fin 2015, le fournisseur en question, Ziegler, a livré les drones, fabriqués par le chinois DJI, spécialisé dans la fabrication de ce type d’engin."
+     second reader: Found by the second reader.
+   ids: 54e348c6-22af-4dc0-bc19-103c8a62e83a
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: Drones de pompiers ! · https://lequotidien.lu/a-la-une/drones-de-pompiers/ · published ? · [3fe3db67-d8e1-4161-af54-8e6466b3d1ab]
+   - stage = "procurement" · words: "Donc, nous avons acheté un drone pour la caserne de Luxembourg."
+     EN: "So, we bought a drone for the Luxembourg fire station."
+     second reader: The text says they bought a drone for the Luxembourg station, which supports procurement.
+   ids: 43528d0a-ba05-452c-9bfa-51762961b969
+
+#4 date · second reader: ok · {}
+   page: Drones de pompiers ! · https://lequotidien.lu/a-la-une/drones-de-pompiers/ · published ? · [3fe3db67-d8e1-4161-af54-8e6466b3d1ab]
+   - date = "2016" · words: "La première utilisation d’un drone par les pompiers luxembourgeois a eu lieu en 2016 sur un incident concernant du gaz dangereux."
+     EN: "The first use of a drone by Luxembourg firefighters took place in 2016 during an incident involving dangerous gas."
+     second reader: The page explicitly says the first use took place in 2016.
+   ids: c839b23c-22f9-4c1f-8f9b-8eb5a2c68d25  (date row: c839b23c-22f9-4c1f-8f9b-8eb5a2c68d25)
+
+========== ACCOUNT fe8f9954-085d-483c-a817-b217b5e9506e · CGDIS Operational Technology Support Group (GATO) | Groupe d'appui technologique opérationnel (GATO) · 1 facts waiting
+
+#1 people · second reader: ok · {"proofType":"quoted"}
+   page: Le ciel comme observatoire des crues | Virgule · https://www.virgule.lu/luxembourg/le-ciel-comme-observatoire-des-crues/9723.html · published ? · [fc82fee2-d3d2-437e-9002-f164e4b8c22e]
+   - proofType = "quoted" · words: "Et Cédric Gantzer de rappeler que dans un premier temps, les images prises à quelques dizaines de mètres au-dessus des habitations ont permis aux secours de «se faire une idée de l’envergure des dégâts et dépêcher au besoin des moyens supplémentaires»."
+     EN: "And Cédric Gantzer recalls that at first, images taken a few dozen metres above homes enabled rescuers to “get an idea of the extent of the damage and dispatch additional resources if needed.”"
+     second reader: The passage explicitly attributes a quoted statement to Cédric Gantzer.
+   ids: a7c81156-d761-4501-88d9-d737c861ef1d
+
+========== ACCOUNT 34517f6c-af06-4f6e-aa98-cb1662dd6568 · Directorate of Defence | Direction de la défense · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: 664104-2023 - Résultats See the notice on TED website (PDF) · https://ted.europa.eu/fr/notice/664104-2023/pdf · published ? · [e25ac1a3-f7dd-4109-8010-84c7e87e75a2]
+   - stage = "procurement" · words: "Un marché/lot est attribué: oui"
+     EN: "A contract/lot is awarded: yes"
+     second reader: The text states that a contract/lot was awarded.
+   ids: f7f885a4-a886-41ba-b7c6-091202d6b828
+
+#2 money/tender · second reader: ok · {"tender.title":"Fourniture de douze drones Micro UAS pour les besoins de l’Armée luxembourgeoise","tender.reference":"2300533","tender.estimatedValue":218124}
+   page: 396278-2023 - Résultats See the notice on TED website (PDF) · https://ted.europa.eu/fr/notice/396278-2023/pdf · published ? · [a2689f60-da42-4f37-b194-64e8859ce8d9]
+   - tender.title = "Fourniture de douze drones Micro UAS pour les besoins de l’Armée luxembourgeoise" · words: "Fourniture de douze drones Micro UAS pour les besoins de l’Armée luxembourgeoise"
+     EN: "Supply of twelve Micro UAS drones for the needs of the Luxembourg Army"
+     second reader: The title is stated verbatim.
+   - tender.reference = "2300533" · words: "Numéro de référence: 2300533"
+     EN: "Reference number: 2300533"
+     second reader: The reference number is 2300533.
+   - tender.estimatedValue = 218124 · words: "Valeur totale du marché/du lot: 218 124,00 EUR"
+     EN: "Total value of the contract/lot: EUR 218,124.00"
+     second reader: The awarded contract/lot value is stated as 218 124,00 EUR.
+   ids: 9ccf6027-132c-4a24-be04-cdac3867ef9f,9501156b-679e-4c55-b07c-a0c19f8f5cf5,049b19fe-ce75-4a30-9768-caede6f230da
+
+========== ACCOUNT fa62a172-b455-4bcd-81e5-faa4de52e14b · Luxembourg Army | Armée luxembourgeoise · 17 facts waiting
+
+#1 dock · second reader: wrong · {"vendor":"MC2 Technologies","model":"Nerod RF","count":10}
+   page: Des fusils anti-drones pour l’armée luxembourgeoise | Virgule · https://www.virgule.lu/luxembourg/des-fusils-anti-drones-pour-l-armee-luxembourgeoise/4637244.html · published ? · [3c9c9a31-0b3c-4827-af30-890c53579231]
+   - vendor = "MC2 Technologies" · words: "L’armée luxembourgeoise a fait l’acquisition de dix fusils anti-drones auprès de l’entreprise française MC2 Technologies."
+     EN: "The Luxembourg Army acquired ten anti-drone rifles from the French company MC2 Technologies."
+     second reader: MC2 Technologies is named as the maker of anti-drone guns, not as the vendor of a drone dock.
+   - model = "Nerod RF" · words: "Ces dix «fusils anti-drones» Nerod RF, efficaces à l’encontre des petits drones commerciaux, sont élaborés par l’entreprise française MC2 Technologies."
+     EN: "These ten “anti-drone rifles” Nerod RF, effective against small commercial drones, are made by the French company MC2 Technologies."
+     second reader: Nerod RF is the model of anti-drone gun, not a drone dock.
+   - count = 10 · words: "L’armée luxembourgeoise a fait l’achat, début octobre, de dix fusils anti-drones."
+     EN: "The Luxembourg Army purchased ten anti-drone rifles in early October."
+     second reader: The ten counted items are anti-drone guns, not drone docks.
+   ids: 866551cf-a05f-4ef7-ad08-06f135b147a2,a040e9c5-97ab-4c99-a660-7db88e0ac392,9774eeb8-2411-4fe1-aa25-d5192df8d2ff
+
+#2 stage · second reader: - · {"stage":"deployed"}
+   page: La folie des drones gagne le ciel luxembourgeois | Les Frontaliers · https://www.lesfrontaliers.lu/detente/la-folie-des-drones-gagne-le-ciel-luxembourgeois/ · published ? · [ec49f032-7b14-4130-a126-cafc2a3c997a]
+   - stage = "deployed" · words: "L’Armée luxembourgeoise, l’Administration pénitentiaire mais aussi les services secrets luxembourgeois disposent, eux, de brouilleurs encore plus performants."
+     EN: "The Luxembourg Army, the Prison Administration, and the Luxembourg secret services have even more powerful jammers."
+   ids: 602156bf-b615-4fc3-b3eb-25ece90d81ee
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: Recherche avancée - Portail des marchés publics · https://pmp.b2g.etat.lu/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&keyWord=UAS · published ? · [b3880c9c-1f0a-40bb-80cd-a0985e308458]
+   - stage = "procurement" · words: "Fourniture de Micro UAS pour les besoins de l’Armée luxembourgeoise"
+     EN: "Supply of Micro UAS for the needs of the Luxembourg Army"
+     second reader: This is a public-tender listing for supplying Micro UAS, which supports procurement.
+   - date = "2026-08-07" · words: "7 Août 2026"
+     EN: "7 August 2026"
+     second reader: The page gives 7 Août 2026.
+   ids: 52de1c76-ddf6-4e82-a4e2-1174e71f5a84,0366b888-854b-4e6a-96b5-4d6b6beb5662  (date row: 0366b888-854b-4e6a-96b5-4d6b6beb5662)
+
+#4 stage · second reader: ok · {"stage":"procurement"}
+   page: Des fusils anti-drones pour l’armée luxembourgeoise | Virgule · https://www.virgule.lu/luxembourg/des-fusils-anti-drones-pour-l-armee-luxembourgeoise/4637244.html · published ? · [3c9c9a31-0b3c-4827-af30-890c53579231]
+   - stage = "procurement" · words: "L’armée luxembourgeoise a fait l’achat, début octobre, de dix fusils anti-drones."
+     EN: "The Luxembourg Army purchased ten anti-drone rifles in early October."
+     second reader: The page says the army purchased the guns, which supports procurement.
+   ids: e73e6e22-60cd-4db9-b41a-71bfd9761ad0
+
+#5 stage · second reader: ok · {"stage":"procurement"}
+   page: 664104-2023 - Résultats See the notice on TED website (PDF) · https://ted.europa.eu/fr/notice/664104-2023/pdf · published ? · [e25ac1a3-f7dd-4109-8010-84c7e87e75a2]
+   - stage = "procurement" · words: "Acquisition de dix brouilleurs anti-drones pour les besoins de l’Armée luxembourgeoise"
+     EN: "Acquisition of ten anti-drone jammers for the needs of the Luxembourg Army"
+     second reader: The notice describes an acquisition of ten anti-drone jammers, and the award notice confirms procurement.
+   ids: 86de7f12-f029-404a-8718-a3636547c01d
+
+#6 money/tender · second reader: ok · {"tender.title":"Fourniture de Micro UAS pour les besoins de l’Armée luxembourgeoise","tender.reference":"2601694","tender.deadline":"2026-08-07"}
+   page: Recherche avancée - Portail des marchés publics · https://pmp.b2g.etat.lu/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&keyWord=UAS · published ? · [b3880c9c-1f0a-40bb-80cd-a0985e308458]
+   - tender.title = "Fourniture de Micro UAS pour les besoins de l’Armée luxembourgeoise" · words: "Fourniture de Micro UAS pour les besoins de l’Armée luxembourgeoise"
+     EN: "Supply of Micro UAS for the needs of the Luxembourg Army"
+     second reader: The title states the supply of Micro UAS for the Luxembourg Army.
+   - tender.reference = "2601694" · words: "2601694"
+     EN: "2601694"
+     second reader: The page lists 2601694.
+   - tender.deadline = "2026-08-07" · words: "7 Août 2026"
+     EN: "7 August 2026"
+     second reader: The page gives 7 Août 2026.
+   ids: f9708c4e-8309-4d88-8be7-b13990a59f1f,9b3dfdaf-36b6-4f4e-969f-bc43aa16aafc,61333958-e798-49c8-8f65-6b06908985e5
+
+#7 money/tender · second reader: ok · {"tender.title":"Fourniture de douze drones Micro UAS pour les besoins de l’Armée luxembourgeoise","tender.reference":"2300533","tender.deadline":"2023-04-18"}
+   page: Recherche avancée - Portail des marchés publics · https://pmp.b2g.etat.lu/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&keyWord=UAS · published ? · [b3880c9c-1f0a-40bb-80cd-a0985e308458]
+   - tender.title = "Fourniture de douze drones Micro UAS pour les besoins de l’Armée luxembourgeoise" · words: "Fourniture de douze drones Micro UAS pour les besoins de l’Armée luxembourgeoise"
+     EN: "Supply of twelve Micro UAS drones for the needs of the Luxembourg Army"
+     second reader: The title states the supply of twelve Micro UAS drones for the Luxembourg Army.
+   - tender.reference = "2300533" · words: "2300533"
+     EN: "2300533"
+     second reader: The page lists 2300533.
+   - tender.deadline = "2023-04-18" · words: "18 Avril 2023"
+     EN: "18 April 2023"
+     second reader: The page gives 18 Avril 2023.
+   - date = "2023-04-18" · words: "18 Avril 2023"
+     EN: "18 April 2023"
+     second reader: The page gives 18 Avril 2023.
+   ids: 8c7cfe82-1d86-4b21-abb4-4b541eff639a,8e6efcc4-08f5-4a06-a322-cceb8b147d18,486694b7-b946-468c-87c3-7bd643906c78,683da4dc-39d3-49fc-b79e-f97608bf2302  (date row: 683da4dc-39d3-49fc-b79e-f97608bf2302)
+
+#8 money/tender · second reader: ok · {"tender.title":"2 systèmes conteneurs pour SRTUAS (Short Range Tactical Unmanned Aerial System) pour les besoins de l'Armée luxembourgeoise","tender.reference":"1901914","tender.deadline":"2019-12-11"}
+   page: Recherche avancée - Portail des marchés publics · https://pmp.b2g.etat.lu/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&keyWord=UAS · published ? · [b3880c9c-1f0a-40bb-80cd-a0985e308458]
+   - tender.title = "2 systèmes conteneurs pour SRTUAS (Short Range Tactical Unmanned Aerial System) pour les besoins de l'Armée luxembourgeoise" · words: "2 systèmes conteneurs pour SRTUAS (Short Range Tactical Unmanned Aerial System) pour les besoins de l'Armée luxembourgeoise"
+     EN: "2 container systems for SRTUAS (Short Range Tactical Unmanned Aerial System) for the needs of the Luxembourg Army"
+     second reader: The title states the supply of two SRTUAS container systems for the Luxembourg Army.
+   - tender.reference = "1901914" · words: "1901914"
+     EN: "1901914"
+     second reader: The page lists 1901914.
+   - tender.deadline = "2019-12-11" · words: "11 Déc. 2019"
+     EN: "11 Dec. 2019"
+     second reader: The page gives 11 Déc. 2019.
+   - date = "2019-12-11" · words: "11 Déc. 2019"
+     EN: "11 Dec. 2019"
+     second reader: The page gives 11 Déc. 2019.
+   ids: d6454e37-b441-47bb-9267-1215427a5cc8,0f098c72-7714-4e9a-a309-8431322b1407,1f7120ce-41e1-47da-87c9-9bb299c96ecc,e21cb579-225e-4702-b3dc-84385d69e833  (date row: e21cb579-225e-4702-b3dc-84385d69e833)
+
+#9 money/tender · second reader: ok · {"tender.title":"Fourniture de six systèmes micro UAS pour les besoins de l'Armée luxembourgeoise","tender.reference":"1900542","tender.deadline":"2019-04-29"}
+   page: Recherche avancée - Portail des marchés publics · https://pmp.b2g.etat.lu/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&keyWord=UAS · published ? · [b3880c9c-1f0a-40bb-80cd-a0985e308458]
+   - tender.title = "Fourniture de six systèmes micro UAS pour les besoins de l'Armée luxembourgeoise" · words: "Fourniture de six systèmes micro UAS pour les besoins de l'Armée luxembourgeoise"
+     EN: "Supply of six micro UAS systems for the needs of the Luxembourg Army"
+     second reader: The page's Objet states the supply of six micro UAS systems for the Luxembourg Army.
+   - tender.reference = "1900542" · words: "1900542"
+     EN: "1900542"
+     second reader: The page lists 1900542.
+   - tender.deadline = "2019-04-29" · words: "29 Avril 2019"
+     EN: "29 April 2019"
+     second reader: The page gives 29 Avril 2019.
+   - date = "2019-04-29" · words: "29 Avril 2019"
+     EN: "29 April 2019"
+     second reader: The page gives 29 Avril 2019.
+   ids: bdf68dbf-2a21-4b2a-8dfe-d57f9a58aa3f,48a109c4-85af-49fa-b928-9a484f40824e,d234953b-8828-4284-9c5c-31e1cbd5a66b,b8e9ed95-dabd-4903-a0ba-e55fb3e46024  (date row: b8e9ed95-dabd-4903-a0ba-e55fb3e46024)
+
+#10 money/tender · second reader: missed · {"tender.reference":"2202642","tender.title":"Fourniture d’une tente de maintenance pour les besoins du service SRTUAS de l’Armée luxembourgeoise pour 2023","tender.deadline":"2023-01-23"}
+   page: Recherche avancée - Portail des marchés publics · https://pmp.b2g.etat.lu/?page=Entreprise.EntrepriseAdvancedSearch&AllCons&keyWord=UAS · published ? · [b3880c9c-1f0a-40bb-80cd-a0985e308458]
+   - tender.reference = "2202642" · words: "15 Déc. 2022 2202642 | Fourniture d’une tente de maintenance pour les besoins du service SRTUAS de l’Armée luxembourgeoise pour 2023"
+     second reader: Found by the second reader.
+   - tender.title = "Fourniture d’une tente de maintenance pour les besoins du service SRTUAS de l’Armée luxembourgeoise pour 2023" · words: "Fourniture d’une tente de maintenance pour les besoins du service SRTUAS de l’Armée luxembourgeoise pour 2023"
+     second reader: Found by the second reader.
+   - tender.deadline = "2023-01-23" · words: "23 Janv. 2023"
+     second reader: Found by the second reader.
+   ids: f76b3c12-0944-4abf-aeb1-d3af4bf941a7,296a9ba4-5cd9-4b38-96fa-49c89183ce55,cec7f435-e5ae-4275-8864-f496c6885ed2
+
+#11 money/tender · second reader: ok · {"tender.deadline":"2026-08-07"}
+   page: Fourniture de Micro UAS pour les besoins de l’Armée luxembourgeoise · https://ted.europa.eu/en/notice/-/detail/462816-2026 · published ? · [4d2672f7-be04-4765-86e2-75ccb2f8e147]
+   - tender.deadline = "2026-08-07" · words: "Deadline for tenders: 2026-08-07"
+     EN: "Deadline for tenders: 2026-08-07"
+     second reader: The words give the tender deadline as 2026-08-07.
+   - date = "2026-08-07" · words: "Deadline for tenders: 2026-08-07"
+     EN: "Deadline for tenders: 2026-08-07"
+     second reader: The stated tender deadline is 2026-08-07.
+   ids: dac84b8e-99de-427a-b2d6-a841d441a786,bc9ac626-9fd4-4ff9-bef6-6c35aceddc67  (date row: bc9ac626-9fd4-4ff9-bef6-6c35aceddc67)
+
+#12 money/tender · second reader: missed · {"tender.title":"Fourniture de Micro UAS pour les besoins de l’Armée luxembourgeoise","tender.reference":"462816-2026","tender.portal":"https://ted.europa.eu/en/notice/-/detail/462816-2026"}
+   page: Fourniture de Micro UAS pour les besoins de l’Armée luxembourgeoise · https://ted.europa.eu/en/notice/-/detail/462816-2026 · published ? · [4d2672f7-be04-4765-86e2-75ccb2f8e147]
+   - tender.title = "Fourniture de Micro UAS pour les besoins de l’Armée luxembourgeoise" · words: "Title: Fourniture de Micro UAS pour les besoins de l’Armée luxembourgeoise"
+     second reader: Found by the second reader.
+   - tender.reference = "462816-2026" · words: "TED notice 462816-2026 (cn-standard)"
+     second reader: Found by the second reader.
+   - tender.portal = "https://ted.europa.eu/en/notice/-/detail/462816-2026" · words: "Source: https://ted.europa.eu/en/notice/-/detail/462816-2026"
+     second reader: Found by the second reader.
+   ids: e103df77-5b1f-4c9f-b31a-2f690757060c,de8049b4-c0bc-417c-9835-50f1ff515cfe,bd36750e-db44-44d4-96fb-24604a93eea5
+
+#13 money/tender · second reader: ok · {"tender.estimatedValue":"environ 600.000 euros"}
+   page: Des fusils anti-drones pour l’armée luxembourgeoise | Virgule · https://www.virgule.lu/luxembourg/des-fusils-anti-drones-pour-l-armee-luxembourgeoise/4637244.html · published ? · [3c9c9a31-0b3c-4827-af30-890c53579231]
+   - tender.estimatedValue = "environ 600.000 euros" · words: "Une commande pour un montant d’environ 600.000 euros qui sera livrée fin 2023, informe l’armée luxembourgeoise."
+     EN: "An order for an amount of around 600,000 euros to be delivered at the end of 2023, the Luxembourg Army reports."
+     second reader: The passage states an order amount of approximately 600,000 euros.
+   ids: d9af007a-0e33-4643-89a7-218ca0b36a76
+
+#14 money/grant · second reader: missed · {"grant.amount":"57 millions d’euros"}
+   page: Le Luxembourg envisage d’acquérir des drones armés · https://lequotidien.lu/a-la-une/le-luxembourg-envisage-dacquerir-des-drones-armes/ · published ? · [150466fa-bbdd-4bf8-a6a4-26c6b70d375c]
+   - grant.amount = "57 millions d’euros" · words: "Une première enveloppe de 57 millions d’euros a été dégagée en automne dernier."
+     second reader: Found by the second reader.
+   ids: 0f19d5e4-b6ad-4c30-b125-fa69b68e1f87
+
+#15 money/tender · second reader: missed · {"tender.estimatedValue":"524 890,00 EUR"}
+   page: 664104-2023 - Résultats See the notice on TED website (PDF) · https://ted.europa.eu/fr/notice/664104-2023/pdf · published ? · [e25ac1a3-f7dd-4109-8010-84c7e87e75a2]
+   - tender.estimatedValue = "524 890,00 EUR" · words: "Valeur totale du marché/du lot: 524 890,00 EUR"
+     second reader: Found by the second reader.
+   ids: eef98fe0-2762-4686-be0f-9195e3b1f1e1
+
+#16 people · second reader: ok · {"proofType":"quoted","role":"général"}
+   page: Un drone bientôt en service: L'Armée luxembourgeoise répond aux exigences de l'OTAN · https://infos.rtl.lu/news/luxembourg/larmee-luxembourgeoise-repond-aux-exigences-de-lotan-1890003 · published ? · [9bba0308-ce6f-483d-aebf-730cae02b2df]
+   - proofType = "quoted" · words: "souligne le général Steve Thull:"
+     EN: "general Steve Thull points out:"
+     second reader: La formule attribue une déclaration au général Steve Thull, suivie de ses paroles entre guillemets.
+   - role = "général" · words: "le général Steve Thull"
+     EN: "general Steve Thull"
+     second reader: Le texte appelle Steve Thull « général ».
+   ids: 1095d653-b906-413b-b4cd-fdcee06cab64,176decf6-d7bc-4f09-a24a-ddabb1dcb2f1
+
+#17 date · second reader: ok · {}
+   page: La flotte de drones de l’armée luxembourgeoise s’est étoffée · https://defencebelgium.com/2021/01/19/la-flotte-de-drones-de-larmee-luxembourgeoise-sest-etoffee/ · published ? · [c50743d8-d2d3-408c-8ede-d772cf07c0fd]
+   - date = "2020" · words: "le Luxembourg a lancé le processus d’acquisition de 12 systèmes micro UAS de type ATLAS Pro pour 2020 et de 8 systèmes mini UAS de type PUMA à raison de 4 en 2020 et 4 en 2021."
+     EN: "Luxembourg launched the acquisition process for 12 ATLAS Pro micro UAS systems for 2020 and 8 PUMA mini UAS systems, 4 in 2020 and 4 in 2021."
+     second reader: The passage explicitly names 2020 as an acquisition year.
+   ids: d3377524-af51-4899-bd8f-c834dbc18c33  (date row: d3377524-af51-4899-bd8f-c834dbc18c33)
+
+========== ACCOUNT d78059ad-e05f-43e6-9c79-37abe10edc6b · Prison Administration | Administration pénitentiaire · 1 facts waiting
+
+#1 stage · second reader: - · {"stage":"deployed"}
+   page: La folie des drones gagne le ciel luxembourgeois | Les Frontaliers · https://www.lesfrontaliers.lu/detente/la-folie-des-drones-gagne-le-ciel-luxembourgeois/ · published ? · [ec49f032-7b14-4130-a126-cafc2a3c997a]
+   - stage = "deployed" · words: "L’Armée luxembourgeoise, l’Administration pénitentiaire mais aussi les services secrets luxembourgeois disposent, eux, de brouilleurs encore plus performants."
+     EN: "The Luxembourg Army, the Prison Administration, and the Luxembourg secret services have even more powerful jammers."
+   ids: 52d225bf-1446-4bf7-81c8-a99e1b500850

@@ -1,0 +1,24 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { AI_RUN_STEPS } from "./provider";
+
+// Parity: the app's step list must equal the latest CHECK on ai_run.step and prompt_version.step.
+// A step missing here made Settings › AI crash on the first "chat" row (Researcher chat, S-local-17).
+const dir = join(process.cwd(), "supabase/migrations");
+function latestCheck(constraint: string): string[] {
+  let found: string[] | null = null;
+  for (const f of readdirSync(dir).sort()) {
+    const sql = readFileSync(join(dir, f), "utf8");
+    const re = new RegExp(`add constraint ${constraint} check \\(step in \\(([^)]*)\\)\\)`, "g");
+    for (const m of sql.matchAll(re)) found = [...(m[1] ?? "").matchAll(/'([^']+)'/g)].map((x) => x[1] ?? "");
+  }
+  if (!found) throw new Error(`no CHECK ${constraint} in migrations`);
+  return found;
+}
+
+describe("AI_RUN_STEPS matches the database", () => {
+  it.each(["ai_run_step_check", "prompt_version_step_check"])("%s", (c) => {
+    expect([...AI_RUN_STEPS].sort()).toEqual(latestCheck(c).sort());
+  });
+});

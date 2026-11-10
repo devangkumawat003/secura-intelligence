@@ -1,0 +1,51 @@
+{
+  "country": "FI",
+  "source_list": "meripelastus.fi; vapepa.fi; punainenristi.fi; slps.fi — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Finnish Lifeboat Institution",
+      "native_name": "Suomen Meripelastusseura",
+      "country": "FI",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "meripelastus.fi",
+      "proof_url": "https://meripelastus.fi/meripelastusseura/tietoa-meista/",
+      "checked_on": "2026-11-06",
+      "notes": "Founded 1897, 'meri- ja järvipelastusyhdistysten keskusjärjestö' (e8459fc6); buys boats centrally (ec2bb61c). Association; register number not checked; region blank. Swedish: Finlands Sjöräddningssällskap."
+    },
+    {
+      "name": "Finnish Red Cross",
+      "native_name": "Suomen Punainen Risti",
+      "country": "FI",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "punainenristi.fi",
+      "proof_url": "https://vapepa.fi/tama-on-vapepa/",
+      "checked_on": "2026-11-06",
+      "notes": "Coordinates Vapepa (vapepa.fi, 3e63391c). Typed search_and_rescue for its Vapepa role. Region blank. Swedish: Finlands Röda Kors."
+    },
+    {
+      "name": "Voluntary Rescue Service (Vapepa)",
+      "native_name": "Vapaaehtoinen pelastuspalvelu",
+      "country": "FI",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "vapepa.fi",
+      "proof_url": "https://vapepa.fi/tama-on-vapepa/",
+      "checked_on": "2026-11-06",
+      "notes": "'yli 50 järjestön tai muun yhteistyötahon verkosto', 'yli 13 000 vapaaehtoista yli 1000 hälytysryhmässä', most often alerted for missing-person searches; coordinated by Suomen Punainen Risti (3e63391c). Network, not a separate legal body ⚠; region blank.",
+      "parent": "Suomen Punainen Risti"
+    },
+    {
+      "name": "Finnish Air Rescue Society",
+      "native_name": "Suomen Lentopelastusseura",
+      "country": "FI",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://vapepa.fi/tama-on-vapepa/",
+      "checked_on": "2026-11-06",
+      "notes": "Coordinates air volunteers in Vapepa (3e63391c). Association; register number not checked; region blank."
+    }
+  ]
+}

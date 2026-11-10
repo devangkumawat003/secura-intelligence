@@ -1,0 +1,85 @@
+// Public entry of the extraction module. Other modules and routes import only this.
+export * from "./rules/vocab";
+export {
+  checkQuote,
+  normalizeForMatch,
+  type NormalizedText,
+  type QuoteCheckInput,
+  type QuoteCheckResult,
+} from "./rules/quote-check";
+export {
+  CITED_LINE_MAX_WORDS,
+  CITED_SECTION_MAX,
+  CITED_SECTIONS,
+  CITED_DROP_REASONS,
+  citedLinesPromptRules,
+  oneFact,
+  validateCitedLines,
+  type CitedLine,
+  type CitedLinesInput,
+  type CitedLinesLimits,
+  type CitedLinesResult,
+  type CitedSection,
+  type CodeDisagreement,
+  type DroppedLine,
+} from "./rules/cited-lines";
+export {
+  allowedPrecisions,
+  dateAtPrecision,
+  foldForMatch,
+  isRelativeDateWords,
+  NO_DATE_WORDS,
+  parseStatedDate,
+  statedDateMatches,
+  valueInWords,
+  type GroundedKind,
+  type NoStatedDateReason,
+  type StatedDate,
+  type StatedDatePrecision,
+  type StatedDateResult,
+} from "./rules/grounding";
+export {
+  ANSWER_CHAMPION_ROLES,
+  ANSWER_FIELDS,
+  ANSWER_FILE_MAX_BYTES,
+  ANSWER_FILE_MAX_SETS,
+  ANSWER_PROOF_TYPES,
+  ANSWER_QUESTIONS,
+  ANSWER_STAGES,
+  CHOSEN_FIELDS,
+  PAGE_PUBLISHERS,
+  answerFileSchema,
+  answerRowSchema,
+  answerSetJsonSchema,
+  answerSetSchema,
+  type AnswerQuestion,
+  type AnswerRow,
+  type AnswerSet,
+  type PagePublisher,
+} from "./rules/answer-schema";
+export {
+  ANSWER_REJECT_REASONS,
+  ANSWER_REJECT_WORDS,
+  answerSetUrls,
+  checkAnswerSet,
+  type AnswerCheckResult,
+  type AnswerRejectReason,
+  type CheckedAnswer,
+  type RejectedAnswer,
+} from "./rules/answer-check";
+export {
+  READER_JSON_SCHEMA,
+  VERIFIER_JSON_SCHEMA,
+  readerAgencyToAnswerSet,
+  readerOutputSchema,
+  verifierOutputSchema,
+  type ReaderAgency,
+  type ReaderOutput,
+  type VerifierOutput,
+} from "./rules/reader-output";
+export { ReadWithAiButton } from "./ui/read-with-ai-button";
+export { TranslateButton } from "./ui/translate-button";
+export type * from "./server/types";
+export { RESEARCH_TOOLS, PLAYBOOKS, PLAYBOOK_WORDS, researchStepSchema, agentCapsSchema, agentStopReason, availableTools, discoveryCapsSchema, askPlanSchema, type ResearchTool, type Playbook, type ResearchStep, type AgentCaps, type AgentUsage, type DiscoveryCaps, type AskPlan } from "./rules/research-step";
+export { checkKundliDoc, citedPageIds, KUNDLI_CITE, type KundliCheck } from "./rules/kundli-doc";
+export { countryFromUrl } from "./rules/country-from-url";

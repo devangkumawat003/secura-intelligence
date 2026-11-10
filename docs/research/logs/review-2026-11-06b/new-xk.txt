@@ -1,0 +1,38 @@
+
+========== ACCOUNT ca1ae4f3-46f0-4b91-b452-94de90af5165 · Kosovo Police | Policia e Kosovës · 4 new facts (4 waiting)
+
+#1 stage · second reader: wrong · {"stage":"procurement"}
+   page: Policia e Kosovës pranon shtatë dronë si donacion nga SHBA · https://www.aa.com.tr/sq/ballkani/policia-e-kosov%C3%ABs-pranon-shtat%C3%AB-dron%C3%AB-si-donacion-nga-shba/3015568 · published ? · [596a52ec-8bd2-4410-b20f-480c3993db1b]
+   - stage = "procurement" · words: "Policia dhe Inspektorati Policor i Kosovës ka pranuar donacion prej shtatë dronëve nga SHBA, në një ceremoni të organizuar në Drejtorinë e Përgjithshme të Policisë së Kosovës në Prishtinë, raporton Anadolu."
+     EN: "The Police and Police Inspectorate of Kosovo received a donation of seven drones from the US, at a ceremony organized at the General Directorate of the Kosovo Police in Pristina, Anadolu reports."
+     second reader: The page says the drones were received as a donation; it does not state a purchase, contract, or tender.
+   ids: 17e2b151-8cf7-4d57-9e1e-79c60b6dea01
+
+#2 stage · second reader: missed · {"stage":"intent"}
+   page: Policia e Kosovës pranon shtatë dronë si donacion nga SHBA · https://www.aa.com.tr/sq/ballkani/policia-e-kosov%C3%ABs-pranon-shtat%C3%AB-dron%C3%AB-si-donacion-nga-shba/3015568 · published ? · [596a52ec-8bd2-4410-b20f-480c3993db1b]
+   - stage = "intent" · words: "Edhe drejtori i Inspektoratit Policor të Kosovës, Kushtrim Hodaj, tha se këto dronë do të shërbejnë në ngritjen e profesionalizmit të policisë."
+     second reader: Found by the second reader.
+   ids: 91b8c6ed-e97a-4ad6-8b04-79b16ccffdb4
+
+#3 stage · second reader: wrong · {"stage":"procurement"}
+   page: 16 dronë dhe 2 automjete për Policinë e Kosovës – donacioni britanik prej 153 mijë eurosh forcon sigurinë kufitare | GEG.FM 97.9 | Geg FM Radio 97.9 · https://gegfm.com/lajme/16-drone-dhe-2-automjete-per-policine-e-kosoves-donacioni-britanik-prej-153-mije-eurosh-forcon-sigurine-kufitare · published ? · [d2bbcd6b-8f32-406a-b229-e276f1759ef0]
+   - stage = "procurement" · words: "Marrëveshja për pranimin e donacionit u nënshkrua nga drejtori i Departamentit të Policisë Kufitare, Fehmi Xhata, dhe përfaqësuesja e Ambasadës Britanike në Kosovë, Emma Huntley"
+     EN: "The agreement for accepting the donation was signed by the director of the Border Police Department, Fehmi Xhata, and the representative of the British Embassy in Kosovo, Emma Huntley"
+     second reader: The agreement is for accepting a donation; the passage does not establish a purchase, tender, or other procurement.
+   ids: 1cce0432-bab7-47f7-b541-911299318284
+
+#4 money/grant · second reader: ok · {"grant.amount":"153 mijë euro"}
+   page: 16 dronë dhe 2 automjete për Policinë e Kosovës – donacioni britanik prej 153 mijë eurosh forcon sigurinë kufitare | GEG.FM 97.9 | Geg FM Radio 97.9 · https://gegfm.com/lajme/16-drone-dhe-2-automjete-per-policine-e-kosoves-donacioni-britanik-prej-153-mije-eurosh-forcon-sigurine-kufitare · published ? · [d2bbcd6b-8f32-406a-b229-e276f1759ef0]
+   - grant.amount = "153 mijë euro" · words: "Vlera totale e këtij donacioni arrin në 153 mijë euro"
+     EN: "The total value of this donation reaches 153 thousand euros"
+     second reader: The passage states the donation's total value as 153 thousand euros.
+   ids: 8e259ef1-38bd-4ead-8c7f-8a4ff3267100
+
+========== ACCOUNT 7e26416e-a8ae-4c19-8117-3b2440b5043f · Kosovo Forest Agency | Agjencia Pyjore e Kosovës · 1 new facts (1 waiting)
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page:  Dy dronë donacion për mbrojtjen dhe menaxhimin  - Syri Kosova | Lajmi i fundit · https://www.syri.net/syri_kosova/lajme/509865/dy-drone-donacion-per-mbrojtjen-dhe-menaxhimin-e-pyjeve/ · published ? · [86ef2b1c-7e82-4037-94a8-540324395703]
+   - stage = "deployed" · words: "Agjencia Pyjore e Kosovës ka pranuar të mërkurën dy dronë, donacion"
+     EN: "The Kosovo Forestry Agency received two drones as a donation on Wednesday."
+     second reader: The agency received two donated drones, but the passage does not say they are in use; receipt alone does not justify “deployed.”
+   ids: 95d5e231-e4f8-4d3b-aa0f-8b966c7f6ed9

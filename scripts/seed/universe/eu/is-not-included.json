@@ -1,0 +1,66 @@
+{
+  "country": "IS",
+  "not_included": [
+    {
+      "native_name": "Héraðssaksóknari",
+      "proof_url": "https://www.althingi.is/lagas/nuna/1996090.html",
+      "reason": "District Prosecutor. Has police authority within its own remit (Lögreglulög 90/1996 art. 6(9), art. 8), but it is a prosecution and investigation office, not a police district or police force. Out of scope."
+    },
+    {
+      "native_name": "Lögregluráð",
+      "proof_url": "https://www.althingi.is/lagas/nuna/1996090.html",
+      "reason": "Police Council (art. 6 a): a forum of all police commissioners and the District Prosecutor, run by Ríkislögreglustjóri (art. 5(1)(k)). Not a separate body."
+    },
+    {
+      "native_name": "Lögreglan (logreglan.is)",
+      "proof_url": "https://island.is/s/logreglan",
+      "reason": "Shared web portal of all Icelandic police on island.is, not an agency. logreglan.is redirects there. Its agencies are listed separately (Ríkislögreglustjóri + 9 police commissioners)."
+    },
+    {
+      "native_name": "Slökkvilið Bolungarvíkur",
+      "proof_url": "https://www.bolungarvik.is/stjornsysla/stofnanir/slokkvilid-bolungarvikur",
+      "reason": "Bolungarvík has a station and crew, but bolungarvik.is says the Ísafjarðarbær fire chief plans and runs its fire inspection, staffing and training. HMS Table 2 (Vegvísir, 2025) counts Bolungarvíkurkaupstaður inside Slökkvilið Ísafjarðarbæjar. Not a separate fire service in the official count, so not added."
+    },
+    {
+      "native_name": "Slökkvilið Súðavíkur",
+      "proof_url": "https://www.sudavik.is/is/thjonusta/stofnanir/slokkvilid",
+      "reason": "sudavik.is shows a municipal fire crew with its own fire chief, but HMS Table 2 (Vegvísir, 2025) counts Súðavíkurhreppur inside Slökkvilið Ísafjarðarbæjar, and the HMS web list does not name it. Doubtful whether it is a separate service, so not added (could be added if the owner wants every municipal crew)."
+    },
+    {
+      "native_name": "Slökkvilið Vopnafjarðar",
+      "proof_url": "https://vopnafjardarhreppur.is/stjornsysla/utgafa-og-auglysingar/frettir-og-tilkynningar/nyr-samningur-slokkvilids-vopnafjardar-vid-mulathing",
+      "reason": "Since 1 Feb 2025 Slökkvilið Múlaþings provides fire protection and fire inspection in Vopnafjarðarhreppur under an agreement. Vopnafjörður keeps its station and two duty officers. HMS counts Vopnafjarðarhreppur within the Múlaþing service. Not a separate fire service."
+    },
+    {
+      "native_name": "Brunavarnir á Austurlandi",
+      "proof_url": "https://www.mulathing.is/is/thjonusta/oryggi/brunavarnir",
+      "reason": "Name of the joint arrangement of Múlaþing, Fljótsdalshreppur and Vopnafjarðarhreppur on mulathing.is. The fire service itself is listed as Slökkvilið Múlaþings, so this is not a separate row."
+    },
+    {
+      "native_name": "Slökkvilið Skútustaðahrepps og Þingeyjarsveitar",
+      "proof_url": "https://hms.is/brunavarnir/brunavarnaaaetlanir",
+      "reason": "Old name on an expired fire plan (2020-2025). The municipalities merged into Þingeyjarsveit in 2022, and the service is now Brunavarnir Þingeyjarsveitar (included)."
+    },
+    {
+      "native_name": "Slökkvilið Vesturbyggðar og Tálknafjarðar",
+      "proof_url": "https://hms.is/brunavarnir/brunavarnaaaetlanir",
+      "reason": "Name on the 2023-2028 fire plan. Tálknafjörður has merged into Vesturbyggð, and the service is now Slökkvilið Vesturbyggðar (included; Tálknafjörður station on vesturbyggd.is)."
+    },
+    {
+      "native_name": "Brunavarnir Austur-Skaftafellssýslu",
+      "proof_url": "https://hms.is/brunavarnir/brunavarnaaaetlanir",
+      "reason": "Title of Hornafjörður's fire plan (2023-2028), not a separate body. The service is Slökkvilið Hornafjarðar (included)."
+    },
+    {
+      "native_name": "Slökkvilið Kaldrananeshrepps",
+      "proof_url": "https://hms.is/brunavarnir/brunavarnaaaetlanir",
+      "reason": "Old name on the HMS list of fire plans that are no longer valid. Same service as Slökkvilið Drangsness (included)."
+    },
+    {
+      "native_name": "Slökkvilið Ísafjarðar",
+      "proof_url": "https://hms.is/brunavarnir/brunavarnaaaetlanir",
+      "reason": "Short name on an expired fire plan (2020-2025). Same service as Slökkvilið Ísafjarðarbæjar (included)."
+    }
+  ],
+  "scope_note": "Included: Ríkislögreglustjóri, the 9 police commissioners named in Lögreglulög 90/1996 art. 6(1), the civil protection department of Ríkislögreglustjóri, Landhelgisgæsla Íslands, Slysavarnafélagið Landsbjörg, and the 31 municipal fire services in HMS's report 'Vegvísir að framtíðarskipulagi slökkviliða' Table 2 ('Á Íslandi eru 31 slökkvilið sem þjónusta 61 sveitarfélög landsins'), checked against the HMS web list and each service's or municipality's own page. Not looked at (outside this brief): Dómsmálaráðuneytið (ministry), Fangelsismálastofnun (corrections), Neyðarlínan 112, HMS itself, ambulance services run by health institutions, Isavia airport fire and rescue units, and the roughly 90 local Landsbjörg rescue teams (björgunarsveitir). Police link: the 9 police commissioners are separate offices under the Minister of Justice (art. 28 appointment). They are filed under Ríkislögreglustjóri because it runs police affairs on the minister's behalf (art. 4) and relays decisions to them, supervises compliance, supports them and directs multi-district operations (art. 5(1)(a), (f), (h)). The notes on each row say exactly this."
+}

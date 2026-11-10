@@ -1,0 +1,147 @@
+{
+  "country": "RO",
+  "source_list": "Leads-first pass RO (7 Nov 2026): strongest accounts from docs/research/ro/country-map.md, checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of Internal Affairs",
+      "native_name": "Ministerul Afacerilor Interne",
+      "country": "RO",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "mai.gov.ro",
+      "proof_url": "https://www.mai.gov.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "Ministry over IGPR, IGSU, IGJR, IGPF and IGAv (OUG 110/2023, page 185184f2). Region blank: no register address read."
+    },
+    {
+      "name": "General Inspectorate of Romanian Police",
+      "native_name": "Inspectoratul General al Poliției Române",
+      "country": "RO",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "politiaromana.ro",
+      "proof_url": "https://www.politiaromana.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "IGPR tendered drones in 2019, 2023, 2024 (pages 94731ecc, 0d9e3ec9, 951eef3a). Region blank: no register address read.",
+      "parent": "Ministerul Afacerilor Interne"
+    },
+    {
+      "name": "Bucharest Municipal Police Directorate",
+      "native_name": "Direcția Generală de Poliție a Municipiului București",
+      "country": "RO",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://b.politiaromana.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "Capital police; bought 8 drone systems (page 24fa7ddc). Shared host politiaromana.ro subdomain. Region blank: no register address read.",
+      "parent": "Inspectoratul General al Poliției Române"
+    },
+    {
+      "name": "General Inspectorate for Emergency Situations",
+      "native_name": "Inspectoratul General pentru Situații de Urgență",
+      "country": "RO",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "igsu.ro",
+      "proof_url": "https://www.igsu.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "IGSU: fire, rescue and civil protection; drones registered 'ca aeronave de stat' 30 Sep 2025 (page 15f8ba16). Region blank: no register address read.",
+      "parent": "Ministerul Afacerilor Interne"
+    },
+    {
+      "name": "Bucharest-Ilfov Emergency Situations Inspectorate",
+      "native_name": "Inspectoratul pentru Situații de Urgență „Dealul Spirii” București-Ilfov",
+      "country": "RO",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "isubif.ro",
+      "proof_url": "https://www.isubif.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "Capital fire service; received a 'DJI Matrice 30T' (2023, page 2b4a1251). Region blank: no register address read.",
+      "parent": "Inspectoratul General pentru Situații de Urgență"
+    },
+    {
+      "name": "General Aviation Inspectorate",
+      "native_name": "Inspectoratul General de Aviație",
+      "country": "RO",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.igav.mai.gov.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "IGAv, 'unitate de achiziții centralizată' for MAI drones (page 185184f2); 2026 award 5333000 RON (page 0a392e40). Type: a unit of the ministry (no aviation type in the list). Region blank: no register address read.",
+      "parent": "Ministerul Afacerilor Interne"
+    },
+    {
+      "name": "General Inspectorate of the Border Police",
+      "native_name": "Inspectoratul General al Poliției de Frontieră",
+      "country": "RO",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": "politiadefrontiera.ro",
+      "proof_url": "https://www.politiadefrontiera.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "Plans '240 de sisteme UAS' under Readiness 2030 (page 840ec003); 2025 framework to MARCTEL-S.I.T. (page 6fe0d827). Region blank: no register address read.",
+      "parent": "Ministerul Afacerilor Interne"
+    },
+    {
+      "name": "General Inspectorate of the Romanian Gendarmerie",
+      "native_name": "Inspectoratul General al Jandarmeriei Române",
+      "country": "RO",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": "jandarmeriaromana.ro",
+      "proof_url": "https://www.jandarmeriaromana.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "IGJR (UM 0260) drone framework (page 425fa12c). Region blank: no register address read.",
+      "parent": "Ministerul Afacerilor Interne"
+    },
+    {
+      "name": "Suceava Municipality",
+      "native_name": "Municipiul Suceava",
+      "country": "RO",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "primariasv.ro",
+      "proof_url": "https://www.primariasv.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "Council asked to fund a 'platformă de andocare' for the local police, 250.000 lei (page 0c57c6b0). Region blank: no register address read."
+    },
+    {
+      "name": "Suceava Local Police",
+      "native_name": "Poliția Locală Suceava",
+      "country": "RO",
+      "agency_type": "police_local",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.primariasv.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "Local police of the Municipiul Suceava; asked for an automated aerial system 'cu ... platformă de andocare' (page 0c57c6b0). Shared host, domain blank. Region blank: no register address read.",
+      "parent": "Municipiul Suceava"
+    },
+    {
+      "name": "Cluj-Napoca Municipality",
+      "native_name": "Municipiul Cluj-Napoca",
+      "country": "RO",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "primariaclujnapoca.ro",
+      "proof_url": "https://primariaclujnapoca.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "Employer of the Poliția Locală Cluj-Napoca (page cb25c280). Region blank: no register address read."
+    },
+    {
+      "name": "Cluj-Napoca Local Police",
+      "native_name": "Poliția Locală Cluj-Napoca",
+      "country": "RO",
+      "agency_type": "police_local",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://primariaclujnapoca.ro/",
+      "checked_on": "2026-11-06",
+      "notes": "Local police flying a drone (page cb25c280). Shared host, domain blank. Region blank: no register address read.",
+      "parent": "Municipiul Cluj-Napoca"
+    }
+  ]
+}

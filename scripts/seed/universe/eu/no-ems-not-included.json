@@ -1,0 +1,20 @@
+{
+  "country": "NO",
+  "not_included": [
+    {
+      "native_name": "Akershus universitetssykehus HF",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/983971636",
+      "reason": "Hospital trust (SÆR) under Helse Sør-Øst, but no brreg sub-unit with 'ambulanse' in its name; Oslo universitetssykehus HF has ambulance sub-units in Akershus (e.g. 'AMBULANSETJENESTER ASKER'). Check by hand who runs ambulances in Ahus's area before adding."
+    },
+    {
+      "native_name": "Sunnaas sykehus HF",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/883971752",
+      "reason": "Rehabilitation hospital; no ambulance service."
+    },
+    {
+      "native_name": "Sykehusapotek / IKT / Sykehusbygg / Sykehuspartner / Pasientreiser HF / HDO HF",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter?organisasjonsform=S%C3%86R&size=200",
+      "reason": "Pharmacy, IT, building and patient-travel trusts; no ambulance service. Helsetjenestens driftsorganisasjon for nødnett HF (911912759) runs the emergency radio for health; could be added later if wanted."
+    }
+  ]
+}

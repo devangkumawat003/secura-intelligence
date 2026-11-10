@@ -1,0 +1,43 @@
+{
+  "companies": [
+    {
+      "crmId": "argus-c-1001",
+      "name": "Polizei Bremen",
+      "kind": "customer",
+      "status": "live",
+      "domain": "polizei.bremen.de",
+      "country": "DE",
+      "region": "Bremen",
+      "accountManager": "Priya"
+    },
+    {
+      "crmId": "argus-c-1002",
+      "name": "DroneWorks Integration GmbH",
+      "kind": "partner",
+      "status": "live",
+      "domain": "droneworks.example",
+      "country": "DE",
+      "region": null,
+      "accountManager": "Priya"
+    },
+    {
+      "crmId": "argus-c-1003",
+      "name": "Polícia de Segurança Pública",
+      "kind": "prospect",
+      "status": "open_deal",
+      "domain": "psp.pt",
+      "country": "PT",
+      "region": "Lisboa",
+      "accountManager": null
+    }
+  ],
+  "contacts": [
+    {
+      "crmId": "argus-p-5001",
+      "companyCrmId": "argus-c-1001",
+      "fullName": "Jonas Falk",
+      "email": "jonas.falk@polizei.bremen.de",
+      "title": "Leiter Drohnenstaffel"
+    }
+  ]
+}

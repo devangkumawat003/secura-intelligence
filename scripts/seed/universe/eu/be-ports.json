@@ -1,0 +1,62 @@
+{
+  "country": "BE",
+  "source_list": "KBO (kbopub.economie.fgov.be) entity pages and the ports' own sites, checked 3 Nov 2026; agentschapmdk.be",
+  "status_note": "HELD for the owner: no agency type fits (S-n draft, docs/research/drafts/be-other-C-schema.md). Do not run make-universe-eu.ts on this file until the type is approved.",
+  "rows": [
+    {
+      "name": "Port of Antwerp-Bruges",
+      "native_name": "Haven van Antwerpen - Brugge",
+      "country": "BE",
+      "agency_type": "port_authority",
+      "region": "Antwerpen",
+      "domain": "portofantwerpbruges.com",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0248399380",
+      "checked_on": "2026-11-03",
+      "notes": "KBO: Naamloze vennootschap van publiek recht, active. Trading name Port of Antwerp-Bruges (found on its site). Drone network (DroneMatrix docks, competitor) and 2026 drone-as-a-service framework tender (TED 189101/209549/426265-2026)."
+    },
+    {
+      "name": "North Sea Port Flanders",
+      "native_name": "North Sea Port Flanders",
+      "country": "BE",
+      "agency_type": "port_authority",
+      "region": "Oost-Vlaanderen",
+      "domain": "northseaport.com",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0218843678",
+      "checked_on": "2026-11-03",
+      "notes": "KBO: Naamloze vennootschap van publiek recht, active. Brand North Sea Port (found on northseaport.com). Drone evidence so far: harbour master permits and counter-drone measures only (not DFR)."
+    },
+    {
+      "name": "Port of Liège",
+      "native_name": "Port Autonome de Liège",
+      "country": "BE",
+      "agency_type": "port_authority",
+      "region": "Liège",
+      "domain": "portdeliege.be",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0202414452",
+      "checked_on": "2026-11-03",
+      "notes": "KBO name as written; its site writes \"Port autonome de Liège\". No drone evidence found (1 search, 3 Nov 2026)."
+    },
+    {
+      "name": "Port of Brussels",
+      "native_name": "Haven van Brussel",
+      "country": "BE",
+      "agency_type": "port_authority",
+      "region": "Bruxelles-Capitale",
+      "domain": "port.brussels",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0249268719",
+      "checked_on": "2026-11-03",
+      "notes": "FR: Port de Bruxelles (found on https://port.brussels/fr). No drone evidence found (1 search, 3 Nov 2026)."
+    },
+    {
+      "name": "Agency for Maritime Services and Coast (MDK)",
+      "native_name": "Agentschap voor Maritieme Dienstverlening en Kust",
+      "country": "BE",
+      "agency_type": "port_authority",
+      "region": "West-Vlaanderen",
+      "domain": "agentschapmdk.be",
+      "proof_url": "https://www.agentschapmdk.be/nl/over-ons",
+      "checked_on": "2026-11-03",
+      "notes": "Its own page: \"Het agentschap voor Maritieme Dienstverlening en Kust behoort tot het beleidsdomein Mobiliteit en Openbare Werken\". Runs pilotage, VTS and the MRCC. Typed port_authority, as Norway types Kystverket. Drone evidence: EMSA-lent Schiebel S-100 flights and the MoU with skeyes of 24 Oct 2025 (pages f72427ea, 5e30d4e8); no drone tender on TED (110 notices since 2020)."
+    }
+  ]
+}

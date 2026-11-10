@@ -1,0 +1,40 @@
+{
+  "country": "GB",
+  "source_list": "GOV.UK organisations API (register of government organisations) — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Maritime and Coastguard Agency",
+      "native_name": "Maritime and Coastguard Agency",
+      "country": "GB",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.uk/government/organisations/maritime-and-coastguard-agency",
+      "checked_on": "2026-11-06",
+      "notes": "GOV.UK organisation register: \"Maritime and Coastguard Agency\", Executive agency of the Department for Transport, status live. Runs HM Coastguard (HMCG), including UK search and rescue coordination and the coastguard search and rescue helicopters. Bought drones and training (Phase 0 pages 4afc8c36, de00ad34). gov.uk shared host, so domain blank. UK-wide, so region blank."
+    },
+    {
+      "name": "Border Force",
+      "native_name": "Border Force",
+      "country": "GB",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.uk/government/organisations/border-force",
+      "checked_on": "2026-11-06",
+      "notes": "GOV.UK organisation register: \"Border Force\", Sub organisation of the Home Office, status live. Border and customs controls at UK ports and airports; Small Boats Operational Command uses drones (Phase 0 page 1f8c75e9). gov.uk shared host, so domain blank.",
+      "parent": "Home Office"
+    },
+    {
+      "name": "HM Revenue & Customs",
+      "native_name": "HM Revenue & Customs",
+      "country": "GB",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.uk/api/organisations/hm-revenue-customs",
+      "checked_on": "2026-11-06",
+      "notes": "GOV.UK organisation register: \"HM Revenue & Customs\", Non-ministerial department, status live. UK customs authority (customs policy and collection); frontline customs checks at the border are done by Border Force. gov.uk shared host, so domain blank."
+    }
+  ]
+}

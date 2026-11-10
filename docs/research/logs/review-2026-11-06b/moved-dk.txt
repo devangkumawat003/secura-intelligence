@@ -1,0 +1,32 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 9e428939-9233-42dc-994a-ff3b9703b7a7 · Prehospital Services North Denmark Region | Den Præhospitale Virksomhed · 4 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://rn.dk/service/nyhedsbase-rn/2022/06/foerste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [2b3508b8-7fa4-4cd4-ad1e-4b07581f04cc]
+   - stage = "intent" · words: "Fra den 22. juni vil dronen foretage de første indledende testflyvninger, mens det forventes, at dronen vil være i operativ drift i uge 26"
+     EN: "From 22 June, the drone will make its first initial test flights, while it is expected that the drone will be in operational service in week 26"
+     second reader: The passage describes test flights and operational service as future events, supporting intent.
+   ids: fcaf61cc-8255-4177-bca8-31f3ffd0e54a
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/forste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [547e3fab-cdb0-4947-8bfb-5952fcf6206d]
+   - stage = "intent" · words: "Dronen vil i første omgang flyve i og omkring Aalborg by som en del af et forskningsprojekt."
+     EN: "The drone will initially fly in and around Aalborg as part of a research project."
+     second reader: The sentence says the drone will fly in and around Aalborg as part of a research project.
+   ids: c498973b-3d8f-4dae-a334-faf96c1cf731
+
+#3 stage · second reader: wrong · {"stage":"pilot"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/forste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [547e3fab-cdb0-4947-8bfb-5952fcf6206d]
+   - stage = "pilot" · words: "Fra den 22. juni vil dronen foretage de første indledende testflyvninger"
+     EN: "From June 22, the drone will make its first preliminary test flights"
+     second reader: The test flights are stated in future tense, so they justify intent, not a pilot.
+   ids: cb789405-b71b-4a77-a906-700dc0a9c08a
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://vbn.aau.dk/ws/portalfiles/portal/773348785/Jakobsen_et_al._2025_._Semi-autonomous_drone_delivering_automated_external_defibrillators_for_real_out-of-hospital_cardiac_arrest_-_A_Danish_feasibility_study.pdf · https://vbn.aau.dk/ws/portalfiles/portal/773348785/Jakobsen_et_al._2025_._Semi-autonomous_drone_delivering_automated_external_defibrillators_for_real_out-of-hospital_cardiac_arrest_-_A_Danish_feasibility_study.pdf · published ? · [f79d875e-003f-4d55-8237-684eb7623cb7]
+   - stage = "deployed" · words: "e drone was operational from 8 a.m. to 10 p.m., aligning with drone pilot availability. T"
+     second reader: The excerpt only says the drone was operational during set hours; it does not establish that the programme was in use as a deployment stage.
+   - date = "2022-06" · words: "The study was conducted in Aalborg, Denmark, from June 28th, 2022, to April 30th, 2023"
+     second reader: The quoted passage gives the study period as June 28, 2022 to April 30, 2023; the proposed value omits the day and end date.
+   ids: aa2d07c5-0880-4ea9-ab6a-4a240747e39f,53a463a5-5296-422c-8dbb-d935d15c94af  (date row: 53a463a5-5296-422c-8dbb-d935d15c94af)

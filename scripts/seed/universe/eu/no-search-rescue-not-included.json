@@ -1,0 +1,15 @@
+{
+  "country": "NO",
+  "not_included": [
+    {
+      "native_name": "Speidernes Beredskapsgrupper",
+      "proof_url": "https://www.forf.no/medlemsorganisasjoner",
+      "reason": "FORF member, but no national legal body found in brreg; only regional groups (e.g. 921593538 Agder, 921679726 Trøndelag, 815793382 Sør-Vest, 914429285 Sør-Øst). Check by hand whether a national body exists before adding."
+    },
+    {
+      "native_name": "Norsk Luftambulanse AS",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/930329797",
+      "reason": "Operating company owned by Stiftelsen Norsk Luftambulanse; kept as a note on the foundation row, not a separate account."
+    }
+  ]
+}

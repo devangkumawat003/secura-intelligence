@@ -1,0 +1,697 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 431408e0-ded1-4e2f-a640-b357d2580cec · Police zone Gaume (5299) | Police Locale Gaume · 18 facts waiting
+
+#1 dock · second reader: - · {"count":2} · (old)
+   page: L'usage de drones à la Police de Gaume - présentation · https://www.police.be/5299/questions/usage-de-cameras-par-la-zone-de-police/lusage-de-drones-a-la-police-de-gaume-presentation · published ? · [e173eebd-0723-4590-be3f-5973805bcd43]
+   - count = 2 · words: "les autorités de la Police de Gaume ont décidé d’acquérir deux drones équipés de caméras"
+     EN: "the authorities of the Gaume Police decided to acquire two drones equipped with cameras"
+   - date = "2020" · words: "Fin 2020, les autorités de la Police de Gaume ont décidé d’acquérir deux drones équipés de caméras"
+     EN: "At the end of 2020, the authorities of the Gaume Police decided to acquire two drones equipped with cameras"
+   ids: 800142e6-5a29-4179-a489-9b3c0bfeb9a9,7ef616b6-fc36-4e93-b733-fd074003a050  (date row: 7ef616b6-fc36-4e93-b733-fd074003a050)
+
+#2 dock · second reader: - · {"count":2} · (old)
+   page: Deux drones pour la zone de police de Gaume · https://www.tvlux.be/actu/info/deux-drones-pour-la-zone-de-police-de-gaume_38327 · published ? · [a296b24a-6bd5-478a-aeee-c5385f820b5c]
+   - count = 2 · words: "Les inondations dans la région de Verviers, le dernier match à Virton, une rave-party à Florenville ou le trafic lié aux travaux du contournement d'Etalle, voilà quelques exemples où la zone de police de Gaume a sorti ses deux drones dernièrement."
+     EN: "The floods in the Verviers region, the latest match in Virton, a rave party in Florenville or traffic related to the Etalle bypass works are some examples where the Gaume police zone recently brought out its two drones."
+   ids: d716ad5e-9fb4-43a8-bc08-1ae2666c9ee6
+
+#3 dock · second reader: wrong · {"count":2} · (old)
+   page: Des drones au-dessus de la Gaume · https://www.dhnet.be/regions/luxembourg/2021/09/09/des-drones-au-dessus-de-la-gaume-XX223EXGGBHQHNUWI64ABDHUVI/ · published ? · [68d25c5f-5de3-4681-8bbd-f2a566ba1be9]
+   - count = 2 · words: "Deux appareils ont été achetés sur fonds propres par la zone."
+     EN: "Two devices were purchased with the zone's own funds."
+     second reader: The passage says two aircraft were bought, not that there are two docks.
+   ids: d85b33ae-df5a-4dd8-8686-a0b81a0da1d5
+
+#4 dock · second reader: missed · {"site":"Etalle"} · (old)
+   page: Des drones au-dessus de la Gaume · https://www.dhnet.be/regions/luxembourg/2021/09/09/des-drones-au-dessus-de-la-gaume-XX223EXGGBHQHNUWI64ABDHUVI/ · published ? · [68d25c5f-5de3-4681-8bbd-f2a566ba1be9]
+   - site = "Etalle" · words: "Les drones sont arrivés au poste d'Etalle le 18 février dernier."
+     second reader: Found by the second reader.
+   ids: 98842559-58eb-4d11-97e5-0f5c8df4a003
+
+#5 dock · second reader: wrong · {"count":2} · (old)
+   page: Deux drones renforcent la zone de police de Gaume: "Ça nous a permis de localiser une rave party" · https://www.rtl.be/actu/deux-drones-renforcent-la-zone-de-police-de-gaume-ca-nous-permis-de-localiser/2021-09-09/article/417828 · published ? · [b49e1a6d-7416-4200-9cf9-bea5eb449117]
+   - count = 2 · words: "Deux drones viennent renforcer la zone de police de Gaume."
+     EN: "Two drones strengthen the Gaume police zone."
+     second reader: The passage counts two drones, not docks.
+   ids: 6de6b3e5-627e-41d1-b431-e3c4221af9ae
+
+#6 dock · second reader: - · {"count":2}
+   page: Microsoft Word - Proces verbal 27 mai 2021 (first 15 of 36 pages) · https://www.florenville.be/ma-ville/vie-politique/conseil-communal-1/pv-des-seances-1/archives/2021/pv-cc-27-05-2021.pdf · published ? · [2d3320ba-c469-43e8-a820-772e01abae35]
+   - count = 2 · words: "Zone de police de Gaume a acquis en date du 14 décembre 2020 deux drones immatriculés IBZ 9901 et IBZ 9902"
+     EN: "Gaume Police Zone acquired on 14 December 2020 two drones registered IBZ 9901 and IBZ 9902"
+   - date = "2020-12-14" · words: "Zone de police de Gaume a acquis en date du 14 décembre 2020 deux drones immatriculés IBZ 9901 et IBZ 9902"
+     EN: "Gaume Police Zone acquired on 14 December 2020 two drones registered IBZ 9901 and IBZ 9902"
+   ids: 5598f5d0-39c3-45c3-92d0-0468207b5f2f,7572f46b-6dea-48bb-9687-716a57afafad  (date row: 7572f46b-6dea-48bb-9687-716a57afafad)
+
+#7 stage · second reader: - · {"stage":"intent"} · (old)
+   page: 251215 pv conseil public (first 15 of 34 pages) · https://www.police.be/5299/sites/5299/files/media/file/2026-02/PV%20du%20Conseil%20de%20police%20du%2015%20d%C3%A9cembre%202025.pdf · published ? · [ae8830a2-b5f1-4da2-b8e6-a91c1177b1b3]
+   - stage = "intent" · words: "nnovation poursure la modernisation (drones, outès numériques, digitalisation, lasers) et renforcer les technologies (Focus, ANPR, radars). "
+     EN: "Innovation: continue modernization (drones, digital tools, digitalization, lasers) and strengthen technologies (Focus, ANPR, radars)."
+   ids: 7a821fbd-4c6d-4af6-9580-458122b06cb7
+
+#8 stage · second reader: wrong · {"stage":"intent"} · (old)
+   page: 250407 pv conseil publique · https://www.police.be/5299/sites/5299/files/media/file/2025-08/250407%20pv%20conseil%20partie%20publique.pdf · published ? · [cd7e67fb-ab2b-4ecf-8d4f-9b417ea3b36f]
+   - stage = "intent" · words: "un commissariat mobile peut être utile lors des contrôles importants, lors des Sv ordre avec retransmission des images des drones"
+     EN: "A mobile police station could be useful during major checks and public-order operations with retransmission of drone images."
+     second reader: The quoted words say the mobile station may be useful; they do not state an intention or plan.
+   ids: 0f8971ed-ae08-4661-aac0-674fd76db211
+
+#9 stage · second reader: missed · {"stage":"deployed"} · (old)
+   page: La zone de police de Gaume s’équipe de drones: une première en Luxembourg · https://www.sudinfo.be/id415545/article/2021-09-09/la-zone-de-police-de-gaume-sequipe-de-drones-une-premiere-en-luxembourg · published ? · [24a8ac61-64f6-4574-b318-bda83be364b4]
+   - stage = "deployed" · words: "La zone de police de Gaume vient de s’équiper de nouveaux outils, aussi efficaces que nécessaires : deux drones flambant neufs."
+     second reader: Found by the second reader.
+   ids: 67e860d0-45fe-47fd-89d9-4d4ec2e83b26
+
+#10 stage · second reader: ok · {"stage":"deployed"} · (old)
+   page: Des drones au-dessus de la Gaume · https://www.dhnet.be/regions/luxembourg/2021/09/09/des-drones-au-dessus-de-la-gaume-XX223EXGGBHQHNUWI64ABDHUVI/ · published ? · [68d25c5f-5de3-4681-8bbd-f2a566ba1be9]
+   - stage = "deployed" · words: "Les drones sont arrivés au poste d'Etalle le 18 février dernier."
+     EN: "The drones arrived at the Etalle station on February 18."
+     second reader: The drones had arrived at the Etalle station; this supports that they were deployed.
+   ids: 4192b84f-9ed5-4343-826c-35e1dbb8749a
+
+#11 stage · second reader: wrong · {"stage":"deployed"} · (old)
+   page: Deux drones renforcent la zone de police de Gaume: "Ça nous a permis de localiser une rave party" · https://www.rtl.be/actu/deux-drones-renforcent-la-zone-de-police-de-gaume-ca-nous-permis-de-localiser/2021-09-09/article/417828 · published ? · [b49e1a6d-7416-4200-9cf9-bea5eb449117]
+   - stage = "deployed" · words: "Deux drones viennent renforcer la zone de police de Gaume."
+     EN: "Two drones strengthen the Gaume police zone."
+     second reader: The headline says two drones reinforce the zone, but does not itself establish that they are deployed.
+   ids: 38210b05-1be0-4702-ba19-699f898ee5b2
+
+#12 stage · second reader: wrong · {"stage":"deployed"} · (old)
+   page: 201214 pv conseil publique · https://www.police.be/5299/sites/5299/files/media/file/2021-12/201214%20pv%20conseil%20publique.pdf · published ? · [ed0dfe7c-7789-45ff-96a3-aed72bde5a35]
+   - stage = "deployed" · words: "Mme Vandenende :quid de l’usage du drone durant les fêtes de fin d’année ? Cz : les Procureurs Généraux se sont exprimés sur la méthodologie : consentement de la personne qui a la jouissance effective des lieux. Si refus et indices d’infraction, le magistrat de garde donne son accord pour pénétrer"
+     EN: "Ms Vandenende: what about the use of the drone during the end-of-year holidays? Cz: the Prosecutors General have expressed themselves on the methodology: consent of the person who has effective use of the premises. If refused and there are indications of an offence, the duty magistrate gives permission to enter"
+     second reader: The passage describes consent and legal authorization for drone use; it does not state that the drone is currently deployed.
+   ids: 22a8ceef-1762-4c98-aa51-906f5042111d
+
+#13 stage · second reader: - · {"stage":"procurement"}
+   page: Microsoft Word - Proces verbal 27 mai 2021 (first 15 of 36 pages) · https://www.florenville.be/ma-ville/vie-politique/conseil-communal-1/pv-des-seances-1/archives/2021/pv-cc-27-05-2021.pdf · published ? · [2d3320ba-c469-43e8-a820-772e01abae35]
+   - stage = "procurement" · words: "Zone de police de Gaume a acquis en date du 14 décembre 2020 deux drones immatriculés IBZ 9901 et IBZ 9902"
+     EN: "Gaume Police Zone acquired on 14 December 2020 two drones registered IBZ 9901 and IBZ 9902"
+   ids: 35939360-bed1-4e10-a83d-ab9de6bd8beb
+
+#14 stage · second reader: - · {"stage":"intent"}
+   page: Microsoft Word - Proces verbal 27 mai 2021 (first 15 of 36 pages) · https://www.florenville.be/ma-ville/vie-politique/conseil-communal-1/pv-des-seances-1/archives/2021/pv-cc-27-05-2021.pdf · published ? · [2d3320ba-c469-43e8-a820-772e01abae35]
+   - stage = "intent" · words: "DECIDE de marquer son accord de principe sur l’utilisation de caméras montées sur un aéronef télépiloté tel un drone par la Zone de Police de Gaume"
+     EN: "RESOLVES to give its agreement in principle to the use of cameras mounted on a remotely piloted aircraft such as a drone by the Gaume Police Zone"
+   ids: 82b984ad-1be9-4597-b9f0-bcb9bb28e6ff
+
+#15 money/tender · second reader: - · {"tender.estimatedValue":"< 139.000,00 € TTC"} · (old)
+   page: pv conseil 200921 public · https://www.police.be/5299/sites/5299/files/media/file/2025-05/pv%20conseil%20200921%20public.pdf · published ? · [139105bc-adea-4c3d-b680-ad4011b97e08]
+   - tender.estimatedValue = "< 139.000,00 € TTC" · words: "Il sera passé un marché dont le montant estimé, hors taxe sur la valeur ajoutée, est inférieur à 139.000,00 € TTC sur la durée du marché ;"
+     EN: "A contract will be awarded whose estimated amount, excluding value-added tax, is less than €139,000.00 including tax over the duration of the contract;"
+   ids: b1a03747-b7eb-424b-aa02-ea8267908a48
+
+#16 money/grant · second reader: - · {"grant.amount":"35 000€"} · (old)
+   page: Des drones de police dans le ciel gaumais: "Cela permettra à nos équipes au sol d'avoir une vision d'aigle" · https://www.lavenir.net/regions/luxembourg/tintigny/2021/09/09/des-drones-de-police-dans-le-ciel-gaumais-cela-permettra-a-nos-equipes-au-sol-davoir-une-vision-daigle-663XWIGQXJDOLDPYTMIDB42LCM/ · published ? · [698d5c0e-52ae-49bc-a6eb-91b8ed1918c5]
+   - grant.amount = "35 000€" · words: "En comptant les formations de pilotage et l'achat du matériel, cela représente un investissement d'environ 35 000€."
+     EN: "Including pilot training and the purchase of the equipment, this represents an investment of around €35,000."
+   ids: 16d9a0be-ef33-4f60-9389-f4c2fa06cd7a
+
+#17 money/tender · second reader: ok · {"tender.estimatedValue":35000} · (old)
+   page: Des drones au-dessus de la Gaume · https://www.dhnet.be/regions/luxembourg/2021/09/09/des-drones-au-dessus-de-la-gaume-XX223EXGGBHQHNUWI64ABDHUVI/ · published ? · [68d25c5f-5de3-4681-8bbd-f2a566ba1be9]
+   - tender.estimatedValue = 35000 · words: "cela représente un investissement d'environ 35 000 euros."
+     EN: "this represents an investment of around 35,000 euros."
+     second reader: The page states an investment of about 35,000 euros.
+   ids: c509a387-4f1b-4964-800b-5a0a7c640bc6
+
+#18 people · second reader: ok · {"role":"chef de corps de la zone de police de Gaume","proofType":"quoted"} · (old)
+   page: Deux drones renforcent la zone de police de Gaume: "Ça nous a permis de localiser une rave party" · https://www.rtl.be/actu/deux-drones-renforcent-la-zone-de-police-de-gaume-ca-nous-permis-de-localiser/2021-09-09/article/417828 · published ? · [b49e1a6d-7416-4200-9cf9-bea5eb449117]
+   - role = "chef de corps de la zone de police de Gaume" · words: "Jean-Yves Schul, chef de corps de la zone de police de Gaume."
+     EN: "Jean-Yves Schul, head of the Gaume police zone."
+     second reader: The page gives Jean-Yves Schul this exact role.
+   - proofType = "quoted" · words: ""Encore la semaine passée, nous avons utilisé le drone dans le cadre d'une rave party", explique Jean-Yves Schul, chef de corps de la zone de police de Gaume."
+     EN: "“Just last week, we used the drone in connection with a rave party,” explains Jean-Yves Schul, head of the Gaume police zone."
+     second reader: The passage directly quotes Jean-Yves Schul describing the drone’s use.
+   ids: 4d5431d0-9c4e-4ff2-8204-e76df2d35de7,583d7828-3305-4464-b326-20567b882eda
+
+========== ACCOUNT 5457397e-fe0f-474e-8f94-5b4a7591a5ad · Police zone Boraine (5327) | Police Locale Boraine · 7 facts waiting
+
+#1 dock · second reader: - · {"vendor":"drones"} · (old)
+   page: Autorisation pour l'utilisation de caméras types drones et/ou de bodycams et caméras mobiles visibles aux autres zones sur le territoire de la commune de Colfontaine — Colfontaine · https://www.deliberations.be/colfontaine/decisions/20-decembre-2022-18-30/autorisation-pour-lutilisation-de-cameras-types-drones-et-ou-de-bodycams-et-cameras-mobiles-visibles-aux-autres-zones-sur-le-territoire-de-la-commune-de-colfontaine · published ? · [10e15092-3779-4fa2-ab1c-82e993b06106]
+   - vendor = "drones" · words: "Notre Zone de Police étant dotée de drones et de bodycams"
+     EN: "Our Police Zone is equipped with drones and bodycams"
+   ids: 025d2d7e-027e-4112-90e8-31fabc93e893
+
+#2 dock · second reader: - · {"vendor":"OnyxStar"} · (old)
+   page: La zone de police boraine possède son propre drone · https://www.dhnet.be/regions/mons/2018/07/31/la-zone-de-police-boraine-possede-son-propre-drone-U6U2OYXU7FB6HNGHXJQLYGMURU/ · published ? · [961a7d8d-55c3-4a01-9d6a-48ef667cc904]
+   - vendor = "OnyxStar" · words: "la zone de police boraine a présenté OnyxStar, un drone hyper performant nouvellement acquis"
+     EN: "the Boraine Police Zone presented OnyxStar, a newly acquired high-performance drone"
+   ids: d209c5bf-4cd3-446b-8f83-398e3a2458cf
+
+#3 stage · second reader: - · {"stage":"procurement"}
+   page: La police boraine prend de la hauteur avec son drone · https://www.dhnet.be/regions/mons/2017/03/31/la-police-boraine-prend-de-la-hauteur-avec-son-drone-OEOVHXB3CRCJJFQF64GOCYJXCA/ · published ? · [f9c8181c-946a-428b-abb8-9e6f0d418e50]
+   - stage = "procurement" · words: "si le conseil a validé le projet d'achat, il ne faut pas s'attendre à une acquisition avant la fin des vacances d'été"
+     EN: "although the council approved the purchase project, an acquisition should not be expected before the end of the summer holidays"
+   - date = "2017" · words: "25 000 euros ont été inscrits au budget 2017"
+     EN: "25,000 euros were entered in the 2017 budget"
+   ids: 5ad9b71d-3161-410b-b0ee-c87969462d73,352ea018-aeaa-4a98-bdfb-c8b45a54d120  (date row: 352ea018-aeaa-4a98-bdfb-c8b45a54d120)
+
+#4 money/grant · second reader: - · {"grant.amount":25000} · (old)
+   page: Drone: le nouveau collègue de la police boraine - RTBF Actus · https://www.rtbf.be/article/drone-le-nouveau-collegue-de-la-police-boraine-9984923 · published ? · [bb6d8731-b205-4bbf-a885-5209f408b784]
+   - grant.amount = 25000 · words: "L'acquisition du drone a coûté 25000 euros à la zone de police."
+     EN: "The acquisition of the drone cost the police zone 25000 euros."
+   ids: ead1a4dc-d32b-47f7-8b0d-4d5aba0e9f96
+
+#5 money/grant · second reader: - · {"grant.amount":"25.000 euros"} · (old)
+   page: La zone de police boraine possède son propre drone · https://www.dhnet.be/regions/mons/2018/07/31/la-zone-de-police-boraine-possede-son-propre-drone-U6U2OYXU7FB6HNGHXJQLYGMURU/ · published ? · [961a7d8d-55c3-4a01-9d6a-48ef667cc904]
+   - grant.amount = "25.000 euros" · words: "25.000 euros ont été dépensés pour acquérir ce petit bijou de technologie"
+     EN: "25,000 euros were spent to acquire this little technological gem"
+   ids: bfd34ec5-83c6-4778-8f7d-7d7bd3165bc0
+
+#6 people · second reader: - · {"role":"inspecteurs","championRole":"running","proofType":"quoted"} · (old)
+   page: À la rencontre de la «team drone » de la police boraine - Le JDE · https://www.lejde.be/monde/2019/11/01/a-la-rencontre-de-la-team-drone-de-la-police-boraine-3661/ · published ? · [586ee9d5-2855-41d6-a8b4-fb9ab476289e]
+   - role = "inspecteurs" · words: "À la tête de cette brigade, on trouve les inspecteurs Circelli et Bourdiaux, tous les deux passionnés de drones et d’engins volants en tout genre."
+     EN: "At the head of this unit are inspectors Circelli and Bourdiaux, both passionate about drones and all kinds of flying machines."
+   - championRole = "running" · words: "À la tête de cette brigade, on trouve les inspecteurs Circelli et Bourdiaux"
+     EN: "At the head of this unit are inspectors Circelli and Bourdiaux"
+   - proofType = "quoted" · words: "« Les drones sont très utiles pour des missions de reconnaissance, surtout. Ils permettent d’inspecter le terrain avant d’y envoyer des collègues, ce qui permet de leur assurer une plus grande sécurité », explique l’inspecteur Circelli."
+     EN: "“Drones are very useful for reconnaissance missions, above all. They make it possible to inspect the terrain before sending colleagues there, which helps ensure their safety,” explains Inspector Circelli."
+   ids: 800519c6-f5ad-4c8c-9ff1-2635219e75b7,5a552a9d-7cf2-44a4-a695-68394576a481,f4bedf1c-558b-4b6b-8d7e-f56b229bc4f3
+
+#7 people · second reader: - · {"role":"inspecteurs","proofType":"quoted","championRole":"running"} · (old)
+   page: À la rencontre de la "team drone" de la police boraine · https://www.lavenir.net/archives-journal/2019/11/01/a-la-rencontre-de-la-team-drone-de-la-police-boraine-ZWY74H4LGVHVTEQWWAIX24AMQA/ · published ? · [36ca2efe-5ace-4ed6-a7b2-d9b3f8ea2375]
+   - role = "inspecteurs" · words: "À la tête de cette brigade, on trouve les inspecteurs Circelli et Bourdiaux, tous les deux passionnés de drones et d'engins volants en tout genre."
+     EN: "At the head of this unit are inspectors Circelli and Bourdiaux, both passionate about drones and flying machines of all kinds."
+   - proofType = "quoted" · words: "" Les drones sont très utiles pour des missions de reconnaissance, surtout. Ils permettent d'inspecter le terrain avant d'y envoyer des collègues, ce qui permet de leur assurer une plus grande sécurité ", explique l'inspecteur Circelli."
+     EN: ""Drones are especially useful for reconnaissance missions. They make it possible to inspect the terrain before sending colleagues there, which helps ensure their greater safety," explains Inspector Circelli."
+   - championRole = "running" · words: "À la tête de cette brigade, on trouve les inspecteurs Circelli et Bourdiaux, tous les deux passionnés de drones et d'engins volants en tout genre."
+     EN: "At the head of this unit are inspectors Circelli and Bourdiaux, both passionate about drones and flying machines of all kinds."
+   ids: 6b7be244-d15a-45ec-810e-4099493183f7,26d31dc8-e939-4f6c-951b-395421947a67,864f8513-407d-4e49-84a6-f2d94967b109
+
+========== ACCOUNT 533dab59-451b-404e-a0cf-35605a30282e · Civil Protection | Civiele Bescherming · 17 facts waiting
+
+#1 dock · second reader: - · {"site":"Brasschaat"} · (old)
+   page: Beschrijving voertuigen Civiele Bescherming die deelnemen aan het (PDF) · https://2107.be/wp-content/uploads/2023/07/Civiele-Veiligheid-Beschrijving-voertuigen.pdf · published ? · [e7f707a7-7326-4c59-a440-5360941a2779]
+   - site = "Brasschaat" · words: " Drone-voertuig (Brasschaat)"
+     EN: " Drone vehicle (Brasschaat)"
+   ids: abbc902f-e6df-4c14-beb7-2f7c5b7a7799
+
+#2 dock · second reader: - · {"count":2} · (old)
+   page: Enregistrement des drones de la Protection civile | Civiele Veiligheid · https://civieleveiligheid.be/fr/actualites/enregistrement-des-drones-de-la-protection-civile · published ? · [e11b9222-494a-4a78-9a52-0d3788a11059]
+   - count = 2 · words: "les deux drones de la Protection civile"
+     EN: "the two Civil Protection drones"
+   ids: 97deb208-5254-4886-90e0-fc013ca2876b
+
+#3 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Drones voor politie en hulpdiensten: complete oplossing | DPC · https://drone-parts-center.com/nl/oplossingen/politie-hulpdiensten-drones/?srsltid=AYCX9vKURAHXkWiJo5lTCcr8EJ0Dt5LUlr6iNWlolaGeKBrGbe8LuE4Y · published ? · [2d918c61-ee0e-45aa-bc52-3b86cb874331]
+   - stage = "deployed" · words: "Materiaal dat zijn waarde bewezen heeft op het Belgische terrein: meer dan 20 uitgeruste politiezones, Federale Politie, hulpverleningszones en civiele bescherming."
+     EN: "Equipment that has proven its value in Belgium: more than 20 police zones equipped, Federal Police, emergency service zones and civil protection."
+   ids: 51b772d9-f2b2-4077-86e2-b0dbc098194c
+
+#4 stage · second reader: - · {"stage":"procurement"} · (old)
+   page: Civiele Bescherming ontvangt “drone” om beter zicht te hebben op zware incidenten | Civiele Veiligheid · https://civieleveiligheid.be/nl/nieuws/civiele-bescherming-ontvangt-drone-om-beter-zicht-te-hebben-op-zware-incidenten · published ? · [721869c2-cc95-4e64-bb32-4fccf7e0bf2a]
+   - stage = "procurement" · words: "Vorige week is in de eenheid van de Civiele Bescherming van Brasschaat een drone, of onbemand vliegtuigje geleverd."
+     EN: "Last week a drone, or unmanned aircraft, was delivered to the Civil Protection unit in Brasschaat."
+   ids: 05aacc84-217e-4529-aa7b-292de33d383a
+
+#5 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Que fait la Protection civile ? | Civiele Veiligheid · https://civieleveiligheid.be/fr/que-fait-la-protection-civile-0 · published ? · [6fce4813-0a38-4aab-80b3-0193531849d6]
+   - stage = "deployed" · words: "La Protection civile protège la population en cas de :"
+     EN: "Civil Protection protects the population in the event of:"
+   ids: 6aac6597-7e80-4cd6-a0ca-691e921d1b39
+
+#6 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Wat doet de Civiele Bescherming ? | Civiele Veiligheid · https://civieleveiligheid.be/nl/wat-doet-de-civiele-bescherming · published ? · [010f9db7-e011-4e37-b79d-c2cfc6926533]
+   - stage = "deployed" · words: "De Civiele Bescherming beschermt de bevolking:"
+   ids: edcf1612-fff6-414d-9262-379e4fe4f93a
+
+#7 stage · second reader: wrong · {"stage":"deployed"} · (old)
+   page: Le drone au secours des disparus à Crisnée · https://www.dhnet.be/regions/liege/2016/09/12/le-drone-au-secours-des-disparus-a-crisnee-QFCP4YLJ2NFRNEQ2FIGRQQSDHE/ · published ? · [5128048c-4507-4734-b84a-8ba76a9634c3]
+   - stage = "deployed" · words: "il y en a déjà un à Brasschaat, notre section d'Anvers."
+     EN: "there is already one in Brasschaat, our Antwerp section"
+     second reader: The passage says a drone is already at Brasschaat, in the Antwerp section; it does not say Crisnée is deployed.
+   ids: 22c9c511-fe75-46f6-8114-50d662f5314a
+
+#8 stage · second reader: ok · {"stage":"intent"} · (old)
+   page: 24072018 FB FR - Sapeur-pilote de drone · https://civieleveiligheid.be/sites/default/files/explorer/partie_protection_civile/d_24-07-2018_fb_fr_-_sapeur-pilote_de_drone.pdf · published ? · [b433d8c9-e7e0-4d1f-8536-d5facafbd1d3]
+   - stage = "intent" · words: "La nouvelle Protection civile souhaite intervenir avec un appui spécialisé afin de protéger la société dans des situations particulières."
+     EN: "The new Civil Protection wishes to intervene with specialized support to protect society in particular situations."
+     second reader: “souhaite intervenir” expresses an intention, not a deployment.
+   ids: 4bbd28fd-9193-4bb7-b18b-0a981fee1f42
+
+#9 stage · second reader: - · {"stage":"deployed"}
+   page: Enregistrement des drones de la Protection civile | Civiele Veiligheid · https://civieleveiligheid.be/fr/actualites/enregistrement-des-drones-de-la-protection-civile · published ? · [e11b9222-494a-4a78-9a52-0d3788a11059]
+   - stage = "deployed" · words: "Ces drones seront principalement mobilisés pour prendre des images (en temps réel), effectuer des mesures des substances dangereuses dans l'atmosphère et dans le cadre de recherches."
+     EN: "These drones will mainly be deployed to take images (in real time), measure dangerous substances in the atmosphere and for search operations."
+   ids: 4523eeed-0bbe-4246-a069-171c8be00dde
+
+#10 stage · second reader: - · {"stage":"pilot"}
+   page: Civiele Bescherming ontvangt “drone” om beter zicht te hebben op zware incidenten | Civiele Veiligheid · https://civieleveiligheid.be/nl/nieuws/civiele-bescherming-ontvangt-drone-om-beter-zicht-te-hebben-op-zware-incidenten · published ? · [721869c2-cc95-4e64-bb32-4fccf7e0bf2a]
+   - stage = "pilot" · words: "Na een testperiode van enkele maanden zal de drone, indien alles goed gaat, tegen het eind van het jaar inzetbaar zijn bij rampen."
+     EN: "After a test period of several months, the drone will, if all goes well, be available for use in disasters by the end of the year."
+   ids: ebbe0c7e-a9cb-4a90-8c6a-975675c1d7a2
+
+#11 money/grant · second reader: - · {"grant.amount":"30.000 euro"} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b057-1192-0599-2020202110065.xml · published ? · [7e30c9c6-152b-419e-b999-4c54d8e4303e]
+   - grant.amount = "30.000 euro" · words: "Dit jaar is er bij de eenheden van de Civiele Bescherming een budget van 30.000 euro voor de aankoop van één drone."
+     EN: "This year, the Civil Protection units have a budget of 30,000 euros for the purchase of one drone."
+   ids: 3f9c5419-9135-4047-ac2a-552ef7cb121f
+
+#12 money/grant · second reader: - · {"grant.amount":"35.000 euro"} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b057-1192-0599-2020202110065.xml · published ? · [7e30c9c6-152b-419e-b999-4c54d8e4303e]
+   - grant.amount = "35.000 euro" · words: "Van 2022 tot 2025 wordt binnen de eenheden van de Civiele Bescherming elk jaar in 35.000 euro voorzien voor de aankoop van één drone uitgerust met een camera en 10.000 euro voor het onderhoud van de toestellen."
+     EN: "From 2022 to 2025, 35,000 euros per year is provided within the Civil Protection units for the purchase of one drone equipped with a camera, and 10,000 euros for equipment maintenance."
+   - grant.amount = "10.000 euro" · words: "Van 2022 tot 2025 wordt binnen de eenheden van de Civiele Bescherming elk jaar in 35.000 euro voorzien voor de aankoop van één drone uitgerust met een camera en 10.000 euro voor het onderhoud van de toestellen."
+     EN: "From 2022 to 2025, 35,000 euros per year is provided within the Civil Protection units for the purchase of one drone equipped with a camera, and 10,000 euros for equipment maintenance."
+   - date = "2022" · words: "Van 2022 tot 2025 wordt binnen de eenheden van de Civiele Bescherming elk jaar in 35.000 euro voorzien voor de aankoop van één drone uitgerust met een camera en 10.000 euro voor het onderhoud van de toestellen."
+     EN: "From 2022 to 2025, 35,000 euros per year is provided within the Civil Protection units for the purchase of one drone equipped with a camera, and 10,000 euros for equipment maintenance."
+   ids: aa91785f-615b-417b-a04b-1fcda4451e3a,5ef29b92-32cc-4485-a243-62c642ff616b,7f14a97d-e277-4e69-9387-a8a591f2ce05  (date row: 7f14a97d-e277-4e69-9387-a8a591f2ce05)
+
+#13 people · second reader: - · {"proofType":"quoted"} · (old)
+   page: De plus en plus d'interventions avec des drones pour la police fédérale de Liège · https://www.lavenir.net/regions/liege/liege/2025/05/21/de-plus-en-plus-dinterventions-avec-des-drones-pour-la-police-federale-de-liege-XCBYRLZ4CZHFFH3XPTYTWVSO24/ · published ? · [20e7917b-c356-413d-b749-d42864b489f1]
+   - proofType = "quoted" · words: "Nicolas Tuts, chef d'unité de la Protection civile de Crisnée, a confirmé cette tendance : "Il a été décidé que lorsqu'un plan d'urgence est activé, une équipe drone est automatiquement déployée"
+     EN: "Nicolas Tuts, unit chief of the Civil Protection service in Crisnée, confirmed this trend: "It was decided that when an emergency plan is activated, a drone team is automatically deployed"
+   ids: a4c168de-1490-4c0b-b190-daf6f685d576
+
+#14 people · second reader: - · {"role":"le chef d’unité"} · (old)
+   page: Visite de notre ministre à la protection civile à Crisnée | IBZ - SPF Intérieur · https://www.ibz.be/fr/actualites/visite-de-notre-ministre-a-la-protection-civile-a-crisnee · published ? · [dbff8b61-e33f-4076-a11c-a243ccf08a5a]
+   - role = "le chef d’unité" · words: "Nicolas Tuts, le chef d’unité"
+     EN: "Nicolas Tuts, the unit chief"
+   ids: db1c0ac9-47f7-40b6-a50c-71ef762c8b75
+
+#15 people · second reader: wrong · {"role":"M."} · (old)
+   page: 24072018 FB FR - Sapeur-pilote de drone · https://civieleveiligheid.be/sites/default/files/explorer/partie_protection_civile/d_24-07-2018_fb_fr_-_sapeur-pilote_de_drone.pdf · published ? · [b433d8c9-e7e0-4d1f-8536-d5facafbd1d3]
+   - role = "M." · words: "vous pouvez contacter M. Nicolas Tuts au sujet de la candidature pour l'Unité opérationnelle de Crisnée"
+     EN: "you can contact Mr. Nicolas Tuts regarding the application for the Operational Unit of Crisnée"
+     second reader: The passage identifies M. Nicolas Tuts as a contact, but “M.” is an honorific, not a role.
+   ids: 7e5942c1-d3e9-41e6-afbe-e10550167442
+
+#16 date · second reader: ok · {} · (old)
+   page: Dronevision : gestion de risques et intervention d'urgence - Gouverneur de Liège | Skywin (text of the organiser's page) · secura://pasted_text/c0caa7b828ec8912be5fefda951d6a8260e0c59f00aed9ffff51298b371fad11 · published ? · [3bb55819-f154-4f45-93d0-98fbc60b5261]
+   - date = "2025-05-20" · words: "20/05/2025"
+     second reader: 20/05/2025 is the event date, equivalent to 2025-05-20.
+   ids: 15e6d56e-445e-4102-b464-488969d92ff4  (date row: 15e6d56e-445e-4102-b464-488969d92ff4)
+
+#17 date · second reader: - · {} · (old)
+   page: Enregistrement des drones de la Protection civile | Civiele Veiligheid · https://civieleveiligheid.be/fr/actualites/enregistrement-des-drones-de-la-protection-civile · published ? · [e11b9222-494a-4a78-9a52-0d3788a11059]
+   - date = "2017-05-30" · words: "Depuis le 30 mai 2017, les deux drones de la Protection civile sont officiellement enregistrés auprès du SPF Mobilité"
+     EN: "Since 30 May 2017, the two Civil Protection drones have been officially registered with the FPS Mobility"
+   ids: f149c08e-f5b3-4a3d-ac3d-8e281851a62d  (date row: f149c08e-f5b3-4a3d-ac3d-8e281851a62d)
+
+========== ACCOUNT 13d86d68-17fb-43d7-9600-2e8dff393300 · Police zone Blankenberge/Zuienkerke (5445) | Lokale Politie Blankenberge/Zuienkerke · 2 facts waiting
+
+#1 dock · second reader: - · {"vendor":"DJI","model":"Matrice"} · (old)
+   page: Lokale politie start met eigen dronewerking: “Voor crowd control en zoekacties” | Nieuwsblad · https://www.nieuwsblad.be/regio/west-vlaanderen/regio-brugge/blankenberge/lokale-politie-start-met-eigen-dronewerking-voor-crowd-control-en-zoekacties/108096282.html · published ? · [678ac89f-8ad5-4467-adc0-49022ad29192]
+   - vendor = "DJI" · words: "Vanaf 1 januari wordt een DJI Matrice-drone volwaardig geïntegreerd in de dagelijkse operaties."
+     EN: "From 1 January, a DJI Matrice drone will be fully integrated into daily operations."
+   - model = "Matrice" · words: "Vanaf 1 januari wordt een DJI Matrice-drone volwaardig geïntegreerd in de dagelijkse operaties."
+     EN: "From 1 January, a DJI Matrice drone will be fully integrated into daily operations."
+   ids: 98d9103a-acc7-4c57-b4d9-ae1e3b05e80d,a377440c-37b8-4c02-9654-55cb5654a0cc
+
+#2 stage · second reader: - · {"stage":"deployed"}
+   page: De lancering van de VTOL in Zuienkerke - Gouverneur van West-Vlaanderen · https://www.gouverneurwest-vlaanderen.be/nieuws/de-lancering-van-de-vtol-in-zuienkerke · published ? · [68f5cf51-256a-442e-b87d-27e13fcd8d69]
+   - stage = "deployed" · words: "zijn de vier oostelijke zones van de kust (PZ Bredene/De Haan, Blankenberge/Zuienkerke, Brugge en Damme/Knokke-Heist) van start gegaan met het inzetten van een zogenaamde VTOL."
+     EN: "the four eastern zones of the coast (PZ Bredene/De Haan, Blankenberge/Zuienkerke, Brugge and Damme/Knokke-Heist) have started using a so-called VTOL."
+   ids: d1296378-df83-4a18-be3e-1601c0a68dda
+
+========== ACCOUNT d7533283-e225-424b-bc9f-d12591103bdd · Belgian Federal Police | Federale Politie · 48 facts waiting
+
+#1 dock · second reader: - · {"count":14} · (old)
+   page: SENAAT Schriftelijke vraag nr. 7-480 · https://www.senate.be/www/?MIval=Vragen/SVPrint&LEG=7&NR=480&LANG=nl · published ? · [ada5d5cd-9412-439a-9ec0-3d72333c3b79]
+   - count = 14 · words: "De federale politie bezit, weliswaar de drones van de speciale eenheden niet meegerekend, op dit ogenblik over veertien operationele toestellen"
+     EN: "The federal police owns, not counting the drones of the special units, fourteen operational devices at this time."
+   - count = 5 · words: "Vijf toestellen van de federale politie zijn uitgerust met een warmtecamera."
+     EN: "Five devices of the federal police are equipped with a thermal camera."
+   ids: 065717d8-39f7-4c3c-bead-78f8924cab9d,aa00a271-cbf6-430d-afe9-22a97fdb9d11
+
+#2 dock · second reader: - · {"count":63} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b052-1192-0488-2020202109302.xml · published ? · [8cd02ecb-6627-40b9-b67c-385ce44675e2]
+   - count = 63 · words: "De federale politie beschikt momenteel over 63 drones."
+     EN: "The federal police currently has 63 drones."
+   ids: 54ee54e5-4873-41be-9b5c-a5305d8a52b1
+
+#3 dock · second reader: - · {"count":50} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b108-1192-1750-2022202319148.xml · published ? · [c88cc5d2-30e7-4e26-bd6b-676c9c02d91d]
+   - count = 50 · words: "De federale politie heeft momenteel 50 drones geregistreerd als "Staat drones"."
+     EN: "The Federal Police currently has 50 drones registered as "State drones"."
+   - date = "2020" · words: "in 2020 ontving de CSD via hun permanentie 367 verzoeken voor geplande operaties en 51 dringende of ongeplande oproepen voor bijstand."
+     EN: "in 2020, the CSD received 367 requests for planned operations and 51 urgent or unplanned calls for assistance through its duty service."
+   ids: fa1c6f6f-e817-4395-8908-c197787b70c8,32728848-819b-469f-a4fd-04a2db8413f0  (date row: 32728848-819b-469f-a4fd-04a2db8413f0)
+
+#4 dock · second reader: - · {"count":5} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=54&dossierID=54-b186-1063-3950-2018201927295.xml · published ? · [26f3f3c7-d4e4-44ef-94d7-86cb7b90b9f1]
+   - count = 5 · words: "De Directie Luchtsteun gebruikt vijf drones, waaronder een apparaat dat aan de Gerechtelijke Politie toebehoort."
+     EN: "The Directorate of Air Support uses five drones, including a unit belonging to the Judicial Police."
+   ids: 90ca528a-f003-41f6-ad73-ba00b2c23a16
+
+#5 dock · second reader: - · {"count":3} · (old)
+   page: Drie hoogtechnologische drones voor federale politie | HBVL · https://www.hbvl.be/binnenland/drie-hoogtechnologische-drones-voor-federale-politie/31521362.html · published ? · [6bffefed-a112-4a6b-a28e-8bd5d6e7683a]
+   - count = 3 · words: "De federale politie wil drie hoogtechnologische drones kopen voor haar Speciale Eenheden en de wetenschappelijke en technische politie."
+     EN: "The federal police wants to buy three high-tech drones for its Special Units and the scientific and technical police."
+   ids: 4b512ad4-af2a-4258-b90d-82f1f9c065ec
+
+#6 dock · second reader: - · {"vendor":"DJI","model":"DJI zen muse X5"} · (old)
+   page: https://libstore.ugent.be/fulltxt/RUG01/002/782/741/RUG01-002782741_2019_0001_AC.pdf (first 40 of 157 pages) · https://eu-st01.ext.exlibrisgroup.com/32RUG_INST/storage/alma/2A/44/8D/02/95/3F/BE/F2/5B/D9/0D/CE/F9/07/32/B0/RUG01-002782741_2019_0001_AC.pdf?AccessRightAllowDownload=true&Expires=1793686946&Signature=tc9ngmpiCVG0l2hYzNQlF6n5jgsAnLO0evGGoQ8op-POGHMR5A3zFqTZjOMIZmnkpWbRNulzSOd8HBadY63w28qK8hMmNeq9mXZ9U5HhlwQ9eQukAL1ujlGm3mdNlB8FK06b4gDGz1RrYucU9~4UtynJ1WpmMXbcmwTbcK08hMYikJx~NLW45CMH8GnUtlfw2Lnix1BnzHrDWQ2Cj8yXCuLk2t834VRRCQviStHQ7xuDUcsSOdfY6niDKBpH6kwHEfhDQaoD6auAX~78cdIz979D31WWJVThYyVRQn4rvgJPa-ejlUIJ3zG2Jc4SpimNv9vLn2VMubicOAMHKUm~Og__&Key-Pair-Id=APKAJ72OZCZ36VGVASIA · published ? · [9f953bc4-dd52-4822-a347-7953801014c6]
+   - vendor = "DJI" · words: "De camera die eronder hangt is van het type ‘DJI zen muse X5’."
+   - model = "DJI zen muse X5" · words: "De camera die eronder hangt is van het type ‘DJI zen muse X5’."
+   ids: c80fb83e-1111-4367-9482-1ad1952f1e95,22fd278d-8f72-498f-8f17-83da6bc8eff2
+
+#7 dock · second reader: - · {"vendor":"DJI","count":18}
+   page: Schriftelijke vraag nr. 7-1396 · https://www.senate.be/www/?MIval=Vragen/SchriftelijkeVraag&LEG=7&NR=1396&LANG=nl · published ? · [8be7ff6b-98c2-4d81-b978-d3a98bd15c02]
+   - vendor = "DJI" · words: "De vloot van drones gebruikt door de Federale Politie telt 18 drones van het Chinese merk DJI"
+     EN: "The fleet of drones used by the Federal Police comprises 18 drones of the Chinese brand DJI"
+   - count = 18 · words: "De vloot van drones gebruikt door de Federale Politie telt 18 drones van het Chinese merk DJI"
+     EN: "The fleet of drones used by the Federal Police comprises 18 drones of the Chinese brand DJI"
+   ids: c44201c4-13b8-4531-a373-1b3cec12bb7b,b5522828-c0f6-439f-a02a-df9fe8523594
+
+#8 dock · second reader: - · {"count":5}
+   page: Schriftelijke vraag nr. 7-1396 · https://www.senate.be/www/?MIval=Vragen/SchriftelijkeVraag&LEG=7&NR=1396&LANG=nl · published ? · [8be7ff6b-98c2-4d81-b978-d3a98bd15c02]
+   - count = 5 · words: "De levering van vijf bijkomende drones van het merk DJI is binnenkort voorzien"
+     EN: "The delivery of five additional DJI drones is planned soon"
+   ids: 24b0a3cb-c8af-4811-9184-8dd98a04fb69
+
+#9 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Drones pour la police et les services de secours : solution complète | DPC · https://drone-parts-center.com/solutions/drones-police-secours/ · published ? · [8e83be41-1acb-4521-9405-bdd09fff0dd6]
+   - stage = "deployed" · words: "plus de 20 zones de police équipées, Police Fédérale, zones de secours et protection civile."
+     EN: "more than 20 equipped police zones, Federal Police, rescue zones and civil protection."
+   ids: 3f18b961-cfc6-4f04-a2dc-e698cb6ea669
+
+#10 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: 150 signalements de drones au-dessus de sites stratégiques, dont des entreprises liées à la défense à Charleroi - RTBF Actus · https://www.rtbf.be/article/150-signalements-de-drones-au-dessus-de-sites-strategiques-dont-des-entreprises-liees-a-la-defense-a-charleroi-11787118 · published ? · [32d55e09-6c0e-448a-a83a-045d86603487]
+   - stage = "deployed" · words: "les forces de l’ordre ont entrepris de déployer sur le terrain un dispositif important et inédit. Il rassemblait des forces de la police fédérale et de l’armée"
+     EN: "Law enforcement forces undertook to deploy a significant and unprecedented arrangement in the field. It brought together Federal Police and army forces."
+   ids: dfaff870-27a7-4c91-9d79-afa3b7752a16
+
+#11 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Drones au-dessus de sites sensibles: l'aéroport de Charleroi en première ligne | Virgule · https://www.virgule.lu/granderegion/belgique/drones-au-dessus-de-sites-sensibles-laeroport-de-charleroi-en-premiere-ligne/161841966.html · published ? · [8691ec73-da26-4b9d-aad5-d53cf2e1fedb]
+   - stage = "deployed" · words: "un dispositif de grande ampleur a été déployé, associant la police fédérale et l’armée"
+     EN: "A large-scale operation was deployed, involving the Federal Police and the army."
+   ids: 01edaa72-db79-4387-8474-35f7599a90e7
+
+#12 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: “Het is gissen waarom we niet werden opgeroepen”: gespecialiseerd counter-droneteam werd niet ingezet bij drones boven Zaventem vorige week | Nieuwsblad · https://www.nieuwsblad.be/binnenland/het-is-gissen-waarom-we-niet-werden-opgeroepen-gespecialiseerd-counter-droneteam-werd-niet-ingezet-bij-drones-boven-zaventem-vorige-week/103711923.html · published ? · [e4c986cf-1959-4c17-9972-cac674639478]
+   - stage = "deployed" · words: "Dit weekend zijn we inderdaad moeten uitrukken. We hebben nu één antenne geplaatst in de buurt van de luchthaven van Zaventem en de andere in het centrum van Brussel."
+     EN: "This weekend we did indeed have to deploy. We have now placed one antenna near Zaventem airport and the other in the centre of Brussels."
+   ids: 63afc3f5-8089-45a0-81e9-b5252e6ea303
+
+#13 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: België heeft wel drone-unit, maar die werd niet ingezet bij incidenten luchthaven · https://www.bruzz.be/actua/veiligheid/belgie-heeft-wel-drone-unit-maar-die-werd-niet-ingezet-bij-incidenten-luchthaven · published ? · [1337413c-4c38-43cf-a197-045b27872693]
+   - stage = "deployed" · words: "We hebben nu één antenne geplaatst in de buurt van de luchthaven van Zaventem en nog een andere in het centrum van Brussel."
+     EN: "We have now placed one antenna near Zaventem airport and another in the centre of Brussels."
+   ids: 66ab0e0c-0b8b-4ea2-a5d6-3aabd39273fb
+
+#14 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Belgisch droneteam niet ingezet bij sluiting Brussels Airport, defensieminister noemt zich ‘niet bevoegd’ | Dronewatch · https://www.dronewatch.nl/2025/11/10/belgisch-droneteam-niet-ingezet-bij-sluiting-brussels-airport/ · published ? · [c6b74d13-8c7e-43b1-9980-ba52af4d401b]
+   - stage = "deployed" · words: "De Belgische federale politie beschikt al vier jaar over een gespecialiseerd team dat is opgeleid om vijandige drones op te sporen en uit te schakelen."
+     EN: "The Belgian Federal Police has had a specialized team for four years that is trained to detect and disable hostile drones."
+   ids: b72d1702-373e-418a-819f-dc2f6cd2a31b
+
+#15 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Drones voor politie en hulpdiensten: complete oplossing | DPC · https://drone-parts-center.com/nl/oplossingen/politie-hulpdiensten-drones/?srsltid=AYCX9vKsMdTginyvL2ToKzn4orHSC-7szc3HWEkd_fpeAvqpD7nCEaWg · published ? · [16f112e2-1d04-4014-970f-c1e3eb49bd98]
+   - stage = "deployed" · words: "Materiaal dat zijn waarde bewezen heeft op het Belgische terrein: meer dan 20 uitgeruste politiezones, Federale Politie, hulpverleningszones en civiele bescherming."
+     EN: "Equipment with proven value in the Belgian field: more than 20 equipped police zones, Federal Police, emergency response zones and civil protection."
+   ids: c46d6a81-acf0-4bfb-9399-23acf41bd54a
+
+#16 stage · second reader: - · {"stage":"pilot"} · (old)
+   page: Politieoefening mét drones in Gent: "Omwonenden hoeven zich geen zorgen te maken" | VRT NWS Nieuws · https://www.vrt.be/vrtnws/nl/2025/12/09/gent-drongen-politie-oefening-lokale-federale-drones-openbare-we/ · published ? · [6d4935b7-fadc-43e1-8df0-d1e59ed7404e]
+   - stage = "pilot" · words: "Ook teams van de federale zijn betrokken en er worden drones ingezet."
+     EN: "Federal Police teams are also involved and drones are being used."
+   ids: aa1dae7d-13df-460b-a589-00e93808dcf7
+
+#17 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Drones voor politie en hulpdiensten: complete oplossing | DPC · https://drone-parts-center.com/nl/oplossingen/politie-hulpdiensten-drones/?srsltid=AYCX9vIOxRWO7g3JZmmsBxHCO2gt5rkGD-ceRRJ9hfa1ZZT96V-Fi4Cq · published ? · [33425602-fb63-45ce-862d-4984f79e0e43]
+   - stage = "deployed" · words: "Materiaal dat zijn waarde bewezen heeft op het Belgische terrein: meer dan 20 uitgeruste politiezones, Federale Politie, hulpverleningszones en civiele bescherming."
+   ids: 5d6181c7-974b-441b-9161-2c47f7c26ca5
+
+#18 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Drones voor politie en hulpdiensten: complete oplossing | DPC · https://drone-parts-center.com/nl/oplossingen/politie-hulpdiensten-drones/?srsltid=AYCX9vKURAHXkWiJo5lTCcr8EJ0Dt5LUlr6iNWlolaGeKBrGbe8LuE4Y · published ? · [2d918c61-ee0e-45aa-bc52-3b86cb874331]
+   - stage = "deployed" · words: "Materiaal dat zijn waarde bewezen heeft op het Belgische terrein: meer dan 20 uitgeruste politiezones, Federale Politie, hulpverleningszones en civiele bescherming."
+     EN: "Equipment that has proven its value in Belgium: more than 20 police zones equipped, Federal Police, emergency service zones and civil protection."
+   ids: f2e24525-ace4-4673-9ed0-b75013ff4804
+
+#19 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Autorisation pour l'utilisation de caméras types drones et/ou de bodycams et caméras mobiles visibles aux autres zones sur le territoire de la commune de Colfontaine — Colfontaine · https://www.deliberations.be/colfontaine/decisions/20-decembre-2022-18-30/autorisation-pour-lutilisation-de-cameras-types-drones-et-ou-de-bodycams-et-cameras-mobiles-visibles-aux-autres-zones-sur-le-territoire-de-la-commune-de-colfontaine · published ? · [10e15092-3779-4fa2-ab1c-82e993b06106]
+   - stage = "deployed" · words: "les policiers de la Police Fédérale peuvent utiliser ce type de matériel sur le territoire de la Zone de Police Boraine"
+     EN: "Federal Police officers may use this type of equipment in the territory of the Boraine Police Zone"
+   ids: 86eacf2e-0752-4843-8815-a952e1af0e4b
+
+#20 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Territoire communal - Zone de Police: Utilisation de manière visible de bodycams : Autorisation préalable de principe — Frasnes-lez-Anvaing · https://www.deliberations.be/frasnes-lez-anvaing/decisions/17-avril-2023-19-00/territoire-communal-zone-de-police-utilisation-de-maniere-visible-de-bodycams-autorisation-prealable-de-principe · published ? · [ae0e3cb0-b6c1-4faa-a1ea-33c483512248]
+   - stage = "deployed" · words: "les membres du personnel des services de la Police Fédérale peuvent utiliser, de manière visible,des caméras sur le territoire de la commune de Frasnes-lez-Anvaing"
+     EN: "members of the Federal Police services may use cameras visibly in the territory of the municipality of Frasnes-lez-Anvaing"
+   ids: ed8ae991-d1da-47a8-8e75-b3add82c9fc7
+
+#21 stage · second reader: - · {"stage":"intent"} · (old)
+   page: Fête du Maitrank à Arlon | Sécurité, circulation et dispositifs spéciaux ce week-end : « L’équipe fédérale de la police de Liège nous épaulera avec des drones » · https://www.sudinfo.be/id1000234/article/2025-05-23/fete-du-maitrank-arlon-securite-circulation-et-dispositifs-speciaux-ce-week-end · published ? · [9955f870-f3ed-4f2e-bd6f-95f7517c0e34]
+   - stage = "intent" · words: "L’équipe fédérale de la police de Liège nous épaulera avec des drones"
+     EN: "The federal team of the Liège police will support us with drones"
+   ids: bc3bb604-ee19-43b7-8c38-c244fb206a6e
+
+#22 stage · second reader: ok · {"stage":"ended"} · (old)
+   page: https://www.vrt.be/vrtnws/fr/2026/10/27/un-porte-parole-de-la-ministre-verlinden-et-un-porte-parole-du-p.rss.xml · https://www.vrt.be/vrtnws/fr/2026/10/27/un-porte-parole-de-la-ministre-verlinden-et-un-porte-parole-du-p.rss.xml · published ? · [e819406b-fad8-41bd-85d0-696ef8bf367b]
+   - stage = "ended" · words: "Faute de résultats suffisants, ce programme avait été stoppé net en décembre dernier après une évaluation du ministre Bernard Quintin (MR), qui a conclu que le projet avait abouti à une dépense de plus de 75 millions d'euros quasiment en pure perte."
+     EN: "Due to insufficient results, this programme had been abruptly stopped last December following an evaluation by Minister Bernard Quintin (MR), who concluded that the project had resulted in expenditure of more than 75 million euros almost entirely in vain."
+     second reader: The passage says the programme was stopped in December after an evaluation, supporting the ended stage.
+   ids: d8057cda-a904-4fe6-9ffe-e79a0cb19b2a
+
+#23 stage · second reader: not_supported · {"stage":"procurement"} · (old)
+   page: Overheidsopdracht voor de Federale Politie · https://news.belgium.be/nl/overheidsopdracht-voor-de-federale-politie-9 · published ? · [f8de8d3b-9d51-43cf-8c1c-ab7eb92f0646]
+   - stage = "procurement" · words: "De ministerraad gaat op voorstel van minister van Veiligheid en Binnenlandse Zaken Bernard Quintin akkoord met de plaatsing van een overheidsopdracht voor leveringen voor de Federale Politie"
+     EN: "The Council of Ministers, on the proposal of Minister of Security and the Interior Bernard Quintin, agrees to the placement of a public supply contract for the Federal Police"
+     second reader: The page describes a procurement for vehicle parts and supplies, not a procurement for the agency’s drone programme.
+   ids: 7bf572fd-6bb2-400d-ac46-81570ff54ccb
+
+#24 stage · second reader: - · {"stage":"procurement"} · (old)
+   page: Autonomous Drones Soon to Fly Over Belgian Prisons · https://insideunmannedsystems.com/autonomous-drones-soon-to-fly-over-belgian-prisons/ · published ? · [6375dc8c-e9d0-45b7-8c66-148049a98f1f]
+   - stage = "procurement" · words: "The Belgian federal police have already invested in high-tech drones for various operations."
+   ids: e08c114f-db85-4887-824e-73d75eeacd45
+
+#25 stage · second reader: - · {"stage":"intent"} · (old)
+   page: Civiele Bescherming ontvangt “drone” om beter zicht te hebben op zware incidenten | Civiele Veiligheid · https://civieleveiligheid.be/nl/nieuws/civiele-bescherming-ontvangt-drone-om-beter-zicht-te-hebben-op-zware-incidenten · published ? · [721869c2-cc95-4e64-bb32-4fccf7e0bf2a]
+   - stage = "intent" · words: "met de Federale Politie worden afspraken gemaakt om de opgenomen beelden via hun video-netwerk door te sturen naar crisiscentra"
+     EN: "agreements are being made with the Federal Police to send the recorded images to crisis centres through their video network"
+   ids: 21676ead-61d7-42aa-b5d2-5d3b56d2acab
+
+#26 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: En 2020, portons ensemble l'innovation au service de la sécurité · https://www.police.be/5998/fr/actualites/en-2020-portons-ensemble-linnovation-au-service-de-la-securite · published ? · [8f1cedff-0475-47b3-a5a6-b0f44a0e4aee]
+   - stage = "deployed" · words: "La cellule Drones de la Direction de coordination et d’appui (DCA) de Bruxelles et ses six pilotes proposent un appui aux zones de police bruxelloises et à la Police Fédérale"
+     EN: "The Drone Unit of the Brussels Coordination and Support Directorate (DCA) and its six pilots provide support to Brussels police zones and the Federal Police"
+   ids: 1ac34c65-401c-40d8-96f9-d5cae5990cd4
+
+#27 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Bilan d’une année de vols pour les drones en Région bruxelloise | safe.brussels · https://safe.brussels/fr/bilan-dune-annee-de-vols-pour-les-drones-en-region-bruxelloise · published ? · [9171b66c-d2b4-49d8-a950-c77e208620b3]
+   - stage = "deployed" · words: "une unité spécialisée de la police fédérale appuie les 6 zones de police"
+     EN: "a specialized Federal Police unit supports the 6 police zones"
+   - date = "2019-10-23" · words: "Bilan d’une année de vols pour les drones en Région bruxelloise 23.10.2019"
+     EN: "Review of a year of drone flights in the Brussels Region 23.10.2019"
+   ids: dc7ac227-836e-4af0-b3c6-ffb25568c9ef,4175f79f-9de9-419a-957e-cd5cfe66f428  (date row: 4175f79f-9de9-419a-957e-cd5cfe66f428)
+
+#28 stage · second reader: ok · {"stage":"intent"} · (old)
+   page: « Inflation du nombre de drones et de cyberattaques » contre notre pays, constate le chef de la police fédérale : sommes-nous prêts à lutter ? · https://www.rtl.be/actu/belgique/societe/inflation-du-nombre-de-drones-et-de-cyberattaques-contre-notre-pays-constate-le/2026-10-15/article/803404 · published ? · [8febf3ee-0cae-4c3c-9c17-24c972a9c16c]
+   - stage = "intent" · words: "la police s’y prépare"
+     EN: "the police is preparing for it"
+     second reader: « la police s’y prépare » supports an intent stage; it does not claim a deployment.
+   ids: cf335e29-2a83-4158-8ddb-043d095eec5b
+
+#29 stage · second reader: ok · {"stage":"procurement"} · (old)
+   page: Belgische politie zette nieuw antidronesysteem in tijdens bezoek Biden | Dronewatch · https://www.dronewatch.nl/2021/06/17/belgische-politie-zette-nieuw-antidronesysteem-in-tijdens-bezoek-biden/ · published ? · [7685bae8-781e-4780-a7b7-8eadcf63b294]
+   - stage = "procurement" · words: "De Skywall 100 en de bijbehorende drone jammers werden vorig jaar aangeschaft als onderdeel van het Europese subsidieproject Skyfall. Aan dat project deden naast de landelijke politie van België ook de politiezone Brussel-Hoofdstad-Elsene en de Roemeense politie Jandarmeria Romana mee."
+     EN: "The Skywall 100 and accompanying drone jammers were purchased last year as part of the European grant project Skyfall. The Belgian national police also took part in that project, alongside the Brussels-Capital-Ixelles police zone and the Romanian police Jandarmeria Romana."
+     second reader: The page says the equipment was purchased.
+   ids: 3a09a9ca-af06-4cb1-b640-565a7c315546
+
+#30 stage · second reader: - · {"stage":"deployed"}
+   page: Schriftelijke vraag nr. 7-1396 · https://www.senate.be/www/?MIval=Vragen/SchriftelijkeVraag&LEG=7&NR=1396&LANG=nl · published ? · [8be7ff6b-98c2-4d81-b978-d3a98bd15c02]
+   - stage = "deployed" · words: "De vloot van drones gebruikt door de Federale Politie telt 18 drones"
+     EN: "The fleet of drones used by the Federal Police comprises 18 drones"
+   ids: 10403b34-3b4f-4e1d-8928-f52ab78083e2
+
+#31 stage · second reader: - · {"stage":"intent"}
+   page: Schriftelijke vraag nr. 7-1396 · https://www.senate.be/www/?MIval=Vragen/SchriftelijkeVraag&LEG=7&NR=1396&LANG=nl · published ? · [8be7ff6b-98c2-4d81-b978-d3a98bd15c02]
+   - stage = "intent" · words: "De levering van vijf bijkomende drones van het merk DJI is binnenkort voorzien, ten bate van verschillende diensten van de Federale Politie."
+     EN: "The delivery of five additional DJI drones is planned soon, for the benefit of various services of the Federal Police."
+   ids: 48ad5495-7316-41d9-b515-dc79066f291e
+
+#32 money/tender · second reader: - · {"tender.estimatedValue":70000} · (old)
+   page: SENAAT Schriftelijke vraag nr. 7-480 · https://www.senate.be/www/?MIval=Vragen/SVPrint&LEG=7&NR=480&LANG=nl · published ? · [ada5d5cd-9412-439a-9ec0-3d72333c3b79]
+   - tender.estimatedValue = 70000 · words: "in 2017 en 2018 een investering gedaan van twee maal 70 000 euro voor de aankoop van twee toestellen van het type octocopter (Altigator)."
+     EN: "in 2017 and 2018 made an investment of twice 70,000 euros for the purchase of two devices of the octocopter type (Altigator)."
+   - date = "2017" · words: "in 2017 en 2018 een investering gedaan van twee maal 70 000 euro voor de aankoop van twee toestellen van het type octocopter (Altigator)."
+     EN: "in 2017 and 2018 made an investment of twice 70,000 euros for the purchase of two devices of the octocopter type (Altigator)."
+   ids: 6eba3a28-65d7-487b-9e7f-e03c2a3f8113,5553d9e9-f82a-4622-9504-15f9747d8b9d  (date row: 5553d9e9-f82a-4622-9504-15f9747d8b9d)
+
+#33 money/tender · second reader: - · {"tender.estimatedValue":30000} · (old)
+   page: SENAAT Schriftelijke vraag nr. 7-480 · https://www.senate.be/www/?MIval=Vragen/SVPrint&LEG=7&NR=480&LANG=nl · published ? · [ada5d5cd-9412-439a-9ec0-3d72333c3b79]
+   - tender.estimatedValue = 30000 · words: "een werkingskost voor het onderhoud voor een bedrag van 30 000 euro verspreid over vijf jaar."
+     EN: "an operating cost for maintenance amounting to 30,000 euros spread over five years."
+   ids: 7d2cf7ab-96b4-4df5-8aa8-414134d72712
+
+#34 money/tender · second reader: - · {"tender.estimatedValue":1800} · (old)
+   page: SENAAT Schriftelijke vraag nr. 7-480 · https://www.senate.be/www/?MIval=Vragen/SVPrint&LEG=7&NR=480&LANG=nl · published ? · [ada5d5cd-9412-439a-9ec0-3d72333c3b79]
+   - tender.estimatedValue = 1800 · words: "een oefentoestel aangekocht van het type Phantom 4 Pro voor een bedrag van 1 800 euro"
+     EN: "a training device purchased of the Phantom 4 Pro type for an amount of 1,800 euros"
+   - date = "2018" · words: "in 2018 een oefentoestel aangekocht van het type Phantom 4 Pro voor een bedrag van 1 800 euro"
+     EN: "in 2018 a training device was purchased of the Phantom 4 Pro type for an amount of 1,800 euros"
+   ids: 6965ebb7-857b-4829-aaac-4a8fe48d830c,2ed1d833-799b-423e-bd7e-5d368d21c78b  (date row: 2ed1d833-799b-423e-bd7e-5d368d21c78b)
+
+#35 money/tender · second reader: - · {"tender.estimatedValue":3000} · (old)
+   page: SENAAT Schriftelijke vraag nr. 7-480 · https://www.senate.be/www/?MIval=Vragen/SVPrint&LEG=7&NR=480&LANG=nl · published ? · [ada5d5cd-9412-439a-9ec0-3d72333c3b79]
+   - tender.estimatedValue = 3000 · words: "Een opleiding (theorie en praktijk) tot dronepiloot kost 3 000 euro per piloot voor het behalen van het brevet."
+     EN: "Training (theory and practice) to become a drone pilot costs 3,000 euros per pilot to obtain the certificate."
+   - tender.estimatedValue = 500 · words: "Deze opleiding heeft twee maal 500 euro gekost"
+     EN: "This training cost twice 500 euros"
+   - tender.estimatedValue = 4377 · words: "het benodigde lesmateriaal voor het bouwen van een drone had een kostprijs van 4 377 euro."
+     EN: "the necessary teaching materials for building a drone cost 4,377 euros."
+   ids: af23f381-5238-43d6-bedd-d91215adf0b0,c86975e8-4d2a-43ed-bb71-d453506aa8aa,96b1c01e-0d93-4aa6-b9c7-6644cadb9fe5
+
+#36 money/grant · second reader: - · {"grant.amount":"155.000 euro"} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b057-1192-0599-2020202110065.xml · published ? · [7e30c9c6-152b-419e-b999-4c54d8e4303e]
+   - grant.amount = "155.000 euro" · words: "in 2021 zal de Fixed wing drone VTOL van DAFA worden aangeschaft voor een bedrag van 155.000 euro, waarbij nog een lopend onderhoud moet worden bijgeteld dat 25.000 euro zal bedragen."
+     EN: "in 2021 the DAFA Fixed wing drone VTOL will be purchased for an amount of 155,000 euros, to which ongoing maintenance amounting to 25,000 euros must be added."
+   - grant.amount = "25.000 euro" · words: "in 2021 zal de Fixed wing drone VTOL van DAFA worden aangeschaft voor een bedrag van 155.000 euro, waarbij nog een lopend onderhoud moet worden bijgeteld dat 25.000 euro zal bedragen."
+     EN: "in 2021 the DAFA Fixed wing drone VTOL will be purchased for an amount of 155,000 euros, to which ongoing maintenance amounting to 25,000 euros must be added."
+   ids: 45b46d53-83fa-497f-b8e2-48abfac571f4,c4c5b250-3cf2-489c-9112-9543a7a4e1e8
+
+#37 money/grant · second reader: - · {"grant.amount":"9.500 euro"} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b057-1192-0599-2020202110065.xml · published ? · [7e30c9c6-152b-419e-b999-4c54d8e4303e]
+   - grant.amount = "9.500 euro" · words: "Er is ook een budget van 9.500 euro uitgetrokken voor het onderhoud van de bestaande drones bij DAFA."
+     EN: "A budget of 9,500 euros has also been allocated for the maintenance of existing drones at DAFA."
+   ids: 0cd15264-ac13-4a13-9e5f-08baf0b29b76
+
+#38 money/grant · second reader: - · {"grant.amount":"30.000 euro"} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b057-1192-0599-2020202110065.xml · published ? · [7e30c9c6-152b-419e-b999-4c54d8e4303e]
+   - grant.amount = "30.000 euro" · words: "Ten slotte zal de drone van de CSD Luik gefinancierd worden voor een maximumbedrag van 30.000 euro;"
+     EN: "Finally, the Liège CSD drone will be funded for a maximum amount of 30,000 euros;"
+   ids: 007c97a3-51e1-44df-8351-a8d2cf4d3317
+
+#39 money/grant · second reader: - · {"grant.amount":"5.000 euro"} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b057-1192-0599-2020202110065.xml · published ? · [7e30c9c6-152b-419e-b999-4c54d8e4303e]
+   - grant.amount = "5.000 euro" · words: "in 2022 wil de Federale Wegpolitie (DAH) twee drones aanschaffen voor 5.000 euro."
+     EN: "in 2022 the Federal Road Police (DAH) wants to purchase two drones for 5,000 euros."
+   - date = "2022" · words: "in 2022 wil de Federale Wegpolitie (DAH) twee drones aanschaffen voor 5.000 euro."
+     EN: "in 2022 the Federal Road Police (DAH) wants to purchase two drones for 5,000 euros."
+   ids: 33b87d7d-d5e9-43b1-91d0-cf1b87f7a50c,0ef02e28-5c67-4dbe-a5a8-679fc4ac8f25  (date row: 0ef02e28-5c67-4dbe-a5a8-679fc4ac8f25)
+
+#40 money/grant · second reader: - · {"grant.amount":"22.000 euro"} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b057-1192-0599-2020202110065.xml · published ? · [7e30c9c6-152b-419e-b999-4c54d8e4303e]
+   - grant.amount = "22.000 euro" · words: "Een budget van 22.000 euro is voorzien voor de opleiding van de toekomstige piloten."
+     EN: "A budget of 22,000 euros is provided for the training of future pilots."
+   ids: 68846ed4-e716-49df-81bf-6a9d38ed2be5
+
+#41 money/tender · second reader: - · {"tender.estimatedValue":"70.000 euro"} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=54&dossierID=54-b186-1063-3950-2018201927295.xml · published ? · [26f3f3c7-d4e4-44ef-94d7-86cb7b90b9f1]
+   - tender.estimatedValue = "70.000 euro" · words: "Zowel in 2016 als in 2017 en 2018 heeft de Directie Luchtsteun de som van 70.000 euro geïnvesteerd."
+     EN: "In 2016, 2017 and 2018 alike, the Directorate of Air Support invested the sum of 70,000 euros."
+   ids: d6e706b0-2743-48f3-9b8a-786a2ce1f755
+
+#42 money/grant · second reader: ok · {"grant.programme":"Skyfall"} · (old)
+   page: Belgische politie zette nieuw antidronesysteem in tijdens bezoek Biden | Dronewatch · https://www.dronewatch.nl/2021/06/17/belgische-politie-zette-nieuw-antidronesysteem-in-tijdens-bezoek-biden/ · published ? · [7685bae8-781e-4780-a7b7-8eadcf63b294]
+   - grant.programme = "Skyfall" · words: "als onderdeel van het Europese subsidieproject Skyfall. Aan dat project deden naast de landelijke politie van België ook de politiezone Brussel-Hoofdstad-Elsene en de Roemeense politie Jandarmeria Romana mee."
+     EN: "as part of the European grant project Skyfall. The Belgian national police also took part in that project, alongside the Brussels-Capital-Ixelles police zone and the Romanian police Jandarmeria Romana."
+     second reader: The page identifies Skyfall as the European subsidy project.
+   ids: ca674706-55a7-4eab-8580-07a9c0dbc646
+
+#43 people · second reader: - · {"proofType":"quoted"} · (old)
+   page: De plus en plus d'interventions avec des drones pour la police fédérale de Liège · https://www.lavenir.net/regions/liege/liege/2025/05/21/de-plus-en-plus-dinterventions-avec-des-drones-pour-la-police-federale-de-liege-XCBYRLZ4CZHFFH3XPTYTWVSO24/ · published ? · [20e7917b-c356-413d-b749-d42864b489f1]
+   - proofType = "quoted" · words: ""Ce qui était hier un moyen spécifique devient aujourd'hui une réalité dans beaucoup d'interventions", a souligné M. Joris."
+     EN: ""What was yesterday a specialized tool is today a reality in many interventions," Mr. Joris emphasized."
+   ids: f49b4370-2e32-4e3d-a82c-12ec608149cf
+
+#44 people · second reader: - · {"role":"Cel Vermiste Personen","proofType":"quoted","championRole":"running"} · (old)
+   page: Twee maanden niets tot landbouwer plots kinderschoen vindt: waarom zoektocht naar Bryan en Tyméo zo moeilijk verliep | VRT NWS Nieuws · https://www.vrt.be/vrtnws/nl/2026/08/26/omstandigheden-zoektocht/ · published ? · [d6e2354c-b7ae-4ee8-bb4c-f070632c8fc5]
+   - role = "Cel Vermiste Personen" · words: "Gerry Van Loock van de Cel Vermiste Personen"
+     EN: "Gerry Van Loock of the Missing Persons Cell"
+   - proofType = "quoted" · words: ""Geen enkele zoekactie is 100 procent, het hangt van veel facetten af", benadrukt Gerry Van Loock van de Cel Vermiste Personen."
+     EN: ""No search is 100 percent; it depends on many factors," emphasizes Gerry Van Loock of the Missing Persons Cell."
+   - championRole = "running" · words: "Gerry Van Loock van de Cel Vermiste Personen"
+     EN: "Gerry Van Loock of the Missing Persons Cell"
+   ids: abc2246e-1baf-4520-901f-84647626a5a2,e3d8d0bf-8ce1-4337-b26d-3b9e014f8fad,890a4670-c1f8-4a56-8a03-6b55ff2b4cce
+
+#45 date · second reader: - · {} · (old)
+   page: SENAAT Schriftelijke vraag nr. 7-480 · https://www.senate.be/www/?MIval=Vragen/SVPrint&LEG=7&NR=480&LANG=nl · published ? · [ada5d5cd-9412-439a-9ec0-3d72333c3b79]
+   - date = "2019" · words: "De drones van de directie Luchtsteun van de federale politie zijn in 2019 88 maal effectief ingezet."
+     EN: "The drones of the Air Support Directorate of the federal police were effectively deployed 88 times in 2019."
+   ids: 96d6ed3e-d547-40ef-9806-da9e86350391  (date row: 96d6ed3e-d547-40ef-9806-da9e86350391)
+
+#46 date · second reader: - · {} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b108-1192-1750-2022202319148.xml · published ? · [c88cc5d2-30e7-4e26-bd6b-676c9c02d91d]
+   - date = "2021" · words: "In 2021 ging het om 343 verzoeken voor geplande operaties, 39 oproepen aan de permanentie en in totaal 314 uitgevoerde missies."
+     EN: "In 2021, there were 343 requests for planned operations, 39 calls to the duty service and a total of 314 missions carried out."
+   ids: b11a65d6-cf61-4b80-b22f-84a837dac05f  (date row: b11a65d6-cf61-4b80-b22f-84a837dac05f)
+
+#47 date · second reader: - · {} · (old)
+   page: De Belgische Kamer van volksvertegenwoordigers · https://www.dekamer.be/kvvcr/showpage.cfm?section=qrva&language=nl&cfm=qrvaXml.cfm?legislat=55&dossierID=55-b108-1192-1750-2022202319148.xml · published ? · [c88cc5d2-30e7-4e26-bd6b-676c9c02d91d]
+   - date = "2022" · words: "In 2022 werden 319 verzoeken om geplande operaties geregistreerd tegenover 58 oproepen via de dienstdoende instantie, hetgeen resulteerde in 313 uitgevoerde missies."
+     EN: "In 2022, 319 requests for planned operations were recorded compared with 58 calls through the duty service, resulting in 313 missions carried out."
+   ids: 00396544-6667-48da-98c4-ca5b13a2079b  (date row: 00396544-6667-48da-98c4-ca5b13a2079b)
+
+#48 date · second reader: - · {} · (old)
+   page: Belgisch droneteam niet ingezet bij sluiting Brussels Airport, defensieminister noemt zich ‘niet bevoegd’ | Dronewatch · https://www.dronewatch.nl/2025/11/10/belgisch-droneteam-niet-ingezet-bij-sluiting-brussels-airport/ · published ? · [c6b74d13-8c7e-43b1-9980-ba52af4d401b]
+   - date = "2021" · words: "Wat verbazing oproept, is dat de Belgische politie al sinds 2021 een eigen counter-drone unit heeft, met zo’n dertig gespecialiseerde agenten."
+     EN: "What is surprising is that the Belgian police has had its own counter-drone unit since 2021, with around thirty specialized agents."
+   ids: f80b4d07-8142-48d2-8abb-453cd0bef955  (date row: f80b4d07-8142-48d2-8abb-453cd0bef955)
+
+========== ACCOUNT a16e7755-103b-4d8d-9ede-5c1fa577119a · Brandweerzone Oost-Limburg | Brandweerzone Oost-Limburg · 5 facts waiting
+
+#1 stage · second reader: - · {"stage":"ended"} · (old)
+   page: Autonome interventiedrone in Sint-Truiden al 70 keer ingezet: "Sneller ter plaatse dan hulpdiensten" | VRT NWS Nieuws · https://www.vrt.be/vrtnws/nl/2026/02/18/autonome-interventiedrone-droneport-sint-truiden-succes/ · published ? · [dc8bcfc0-0357-4f4e-8f8c-2504d9a6aa80]
+   - stage = "ended" · words: ""Dat is een van de redenen waarom we het project niet hebben voortgezet", zegt Dominic Knapen van de brandweer in Genk."
+     EN: ""That is one of the reasons why we did not continue the project," says Dominic Knapen of the Genk fire brigade."
+   ids: 2dd775a6-e470-43d0-8e44-20da82e58abd
+
+#2 stage · second reader: - · {"stage":"deployed"} · (old)
+   page: Mysterieuze drones boven België: zorgen en maatregelen van piloten | HBVL · https://www.hbvl.be/regio/limburg/pelt/brandweer-en-professionele-dronepiloten-nemen-maatregelen-extra-zichtbaar-opstellen/102630827.html · published ? · [7fabe5e4-3e20-479c-a980-64d9cec02c74]
+   - stage = "deployed" · words: "Zo heeft Brandweerzone Oost-Limburg haar oefeningen met drones sinds deze week teruggeschroefd."
+     EN: "Brandweerzone Oost-Limburg has scaled back its drone exercises since this week."
+   ids: 59c1a294-358b-4f41-9391-a10c5c3bd1d9
+
+#3 stage · second reader: wrong · {"stage":"ended"} · (old)
+   page: Drones rukken uit met Limburgse brandweer | HBVL · https://www.hbvl.be/regio/limburg/tessenderlo-ham/drones-rukken-uit-met-limburgse-brandweer-om-vuurhaarden-te-bestrijden/41952315.html · published ? · [997e97d2-0d2d-4d7a-b94e-750f099078e3]
+   - stage = "ended" · words: "In Genk zijn ze na de initiële proef niet ingestapt in het nieuwe project."
+     EN: "In Genk, after the initial trial, they did not join the new project."
+     second reader: Not joining the new project after a trial does not establish that the agency’s drone programme ended; it has its own drone team.
+   - date = "2025" · words: "23 januari 2025 om 03:00"
+     EN: "23 January 2025 at 03:00"
+     second reader: The passage states the full date and time, not just the year.
+   ids: a64ee01c-be08-433f-8982-840310ee33cc,313c2907-aa96-46d1-a151-7d11304f6e54  (date row: 313c2907-aa96-46d1-a151-7d11304f6e54)
+
+#4 stage · second reader: - · {"stage":"pilot"}
+   page: Primeur in België met landelijk netwerk van first responder drones · https://dronekopenonline.nl/primeur-in-belgie-met-landelijk-netwerk-van-first-responder-drones/ · published ? · [1c87a72c-ce97-40ed-b063-60f2ff19f1d7]
+   - stage = "pilot" · words: "De drone-in-a-box-oplossing is uitgebreid getest door de brandweerzone Oost-Limburg"
+     EN: "The drone-in-a-box solution has been extensively tested by the East Limburg Fire Brigade Zone"
+   - date = "2021-04" · words: "Hiermee werd in april 2021 proefgedraaid op Brussels Airport."
+     EN: "This was trialled at Brussels Airport in April 2021."
+   ids: f19ab31c-22fc-4b1a-878d-0602f6e085fc,7eb5b924-7a4e-4b7b-b896-fbc9fd26f27c  (date row: 7eb5b924-7a4e-4b7b-b896-fbc9fd26f27c)
+
+#5 people · second reader: - · {"role":"brandweercommandant","proofType":"quoted"} · (old)
+   page: Volautomatische drone in Genk vliegt vanzelf uit bij brand | HBVL · https://www.hbvl.be/regio/limburg/genk/volautomatische-drone-vliegt-vanzelf-uit-bij-brand-in-genk/29938862.html · published ? · [dbadaeba-9037-4e90-b0ba-f8c25b805f92]
+   - role = "brandweercommandant" · words: "zegt brandweercommandant Dominic Knapen."
+     EN: "says fire commander Dominic Knapen."
+   - proofType = "quoted" · words: "“Het toestel zal niet bij alle interventies uitvliegen”, zegt brandweercommandant Dominic Knapen."
+     EN: "“The device will not fly out for every intervention,” says fire commander Dominic Knapen."
+   ids: c363061b-22b4-4ec4-8070-5cf32c031f9b,b0f51d98-d340-4474-91ac-ebe657bc50d0
+
+========== ACCOUNT 6cdaf0c4-76ce-45fb-b015-dc33e1211237 · Brandweer Fluvia | Brandweer Fluvia · 5 facts waiting
+
+#1 dock · second reader: - · {"site":"Imogsite in Moen"} · (old)
+   page: Brandweer Fluvia neemt vijfde drone in gebruik op Imog-site: “Drones bieden ons onmiddellijk overzicht zonder risico’s” - KW.be · https://kw.be/nieuws/samenleving/brandweer-fluvia-neemt-vijfde-drone-in-gebruik-op-imog-site-drones-bieden-ons-onmiddellijk-overzicht-zonder-risicos/ · published ? · [a0e0a0f2-914a-4368-b65c-0e19626efab2]
+   - site = "Imogsite in Moen" · words: "De vijfde drone van brandweer Fluvia werd opgesteld op de Imogsite in Moen."
+     EN: "The fifth drone of Fluvia fire brigade was set up at the Imog site in Moen."
+   ids: 30f33365-5912-4239-b9a4-9e9e44bcde69
+
+#2 dock · second reader: - · {"vendor":"City Mesh","site":"Racing Waregem"} · (old)
+   page: Waregem: 16. Samenwerkingsovereenkomst Citymesh ikv "safety drone project" (HVZ Fluvia) - Racing Waregem · https://lokaalbeslist.vlaanderen.be/agendapunten/49627a40-2baa-11ef-be73-d38c1eb1235b · published ? · [f84da97c-a7db-45b6-b640-b55b91bdf243]
+   - vendor = "City Mesh" · words: "De plaatsing van een docking station in het kader van het "safety drone project" door City Mesh voor hulpverleningszone Fluvia op de site Racing Waregem wordt voorgelegd."
+     EN: "The placement of a docking station as part of the “safety drone project” by City Mesh for Fluvia fire brigade at the Racing Waregem site is submitted for consideration."
+   - site = "Racing Waregem" · words: "De plaatsing van een docking station in het kader van het "safety drone project" door City Mesh voor hulpverleningszone Fluvia op de site Racing Waregem wordt voorgelegd."
+     EN: "The placement of a docking station as part of the “safety drone project” by City Mesh for Fluvia fire brigade at the Racing Waregem site is submitted for consideration."
+   ids: 5c811bf5-de63-4306-84df-5eb0c0b8b2fe,3697aec3-b612-40cd-b778-9122cafc55d8
+
+#3 dock · second reader: - · {"count":3}
+   page: Gemeente Kuurne en Citymesh versterken hulpverlening met drones • Citymesh · https://www.citymesh.com/nl/news/gemeente-kuurne-en-citymesh-versterken-hulpverlening-met-drones/ · published ? · [28cfe8b9-f1f1-477e-9a56-c2fd4cd0f951]
+   - count = 3 · words: "Hulpverleningszone Fluvia heeft als enige regio drie drones ter beschikking"
+     EN: "Fluvia Emergency Zone is the only region with three drones available"
+   ids: cbc7a44a-d5b1-4956-afc6-5553afe66a7b
+
+#4 stage · second reader: - · {"stage":"deployed"}
+   page: Gemeente Kuurne en Citymesh versterken hulpverlening met drones • Citymesh · https://www.citymesh.com/nl/news/gemeente-kuurne-en-citymesh-versterken-hulpverlening-met-drones/ · published ? · [28cfe8b9-f1f1-477e-9a56-c2fd4cd0f951]
+   - stage = "deployed" · words: "Hulpverleningszone Fluvia heeft als enige regio drie drones ter beschikking"
+     EN: "Fluvia Emergency Zone is the only region with three drones available"
+   ids: 87e661b3-b8bb-4df4-bf03-92ae60ebbcb7
+
+#5 date · second reader: - · {} · (old)
+   page: Drone die de brandweer gebruikt maakt gecontroleerde noodlanding in achtertuin in Kuurne · https://belgischeradiounie.net/2025/07/drone-die-de-brandweer-gebruikt-maakt-gecontroleerde-noodlanding-in-achtertuin-in-kuurne/ · published ? · [0d39147b-de72-495e-a61c-50f75d09ce52]
+   - date = "2024-09" · words: "De betrokken drone is sinds september 2024 operationeel in Kuurne."
+     EN: "The drone concerned has been operational in Kuurne since September 2024."
+   ids: 64be0b6b-c5e6-4420-816c-fb8f69574219  (date row: 64be0b6b-c5e6-4420-816c-fb8f69574219)

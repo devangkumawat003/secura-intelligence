@@ -1,0 +1,15 @@
+{
+  "country": "FI",
+  "not_included": [
+    {
+      "native_name": "Ensihoito units of the 21 wellbeing counties and Helsinki",
+      "proof_url": "https://data.stat.fi/api/classifications/v2/classifications/hyvinvointialue_1_20260101/classificationItems?content=data&meta=max&lang=fi",
+      "reason": "'Ensihoitopalveluiden järjestämisvastuu on hyvinvointialueilla' (f71bc4d0): EMS is organised by the counties (fi-regional.json), whose ensihoito units are not separate legal bodies."
+    },
+    {
+      "native_name": "Private ambulance operators",
+      "proof_url": "https://data.stat.fi/",
+      "reason": "Contractors of the counties; no official list saved."
+    }
+  ]
+}

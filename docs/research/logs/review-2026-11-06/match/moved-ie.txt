@@ -1,0 +1,171 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 44678361-b084-4355-80dc-7d6b553d19e2 · Dublin City Council | Dublin City Council · 5 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Home | Drone Innovation Partnership · https://droneinnovationpartnership.com/ · published ? · [1dd83041-d4f0-488f-ad12-b753df86fba9]
+   - stage = "pilot" · words: "From prototype to a live U-Space trial over Dublin City: dockstation drones, multi-operator airspace management and a digital twin, delivered with Dublin City Council and the Irish Aviation Authority."
+     second reader: The page gives a future trial period (Jul 2026–Sep 2027); it describes a planned trial, not a running pilot.
+   - date = "2026-07" · words: "Trial period Jul 2026 – Sep 2027"
+     second reader: The page states the trial starts in Jul 2026.
+   ids: 6c85eaae-5c24-4860-9e69-9b229f737ad7,2274d7e0-bd16-4496-b83c-c38b3f009b47  (date row: 2274d7e0-bd16-4496-b83c-c38b3f009b47)
+
+#2 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: THOUSANDS OF DRONES FORECAST TO BE IN OPERATION BY 2030 | Emergency Services Ireland · https://www.emergency-services.ie/thousands-of-drones-forecast-to-be-in-operation-by-2030/ · published ? · [389e6a02-b35a-450f-bec5-460a7f686c03]
+   - stage = "intent" · words: "The report was delivered as part of an initiative to accelerate the potential of drones across local government in Ireland."
+     second reader: The initiative to accelerate drones across local government supports an intent-stage classification.
+   ids: e98e0202-ee9a-4a31-a6e9-98c519dda91f
+
+#3 stage · second reader: wrong · {"stage":"pilot"}
+   page: PROJECT INFORMATION SHEET FOR MEMBERS OF THE PUBLIC (PDF) · https://dronesinthf5678f3276.blob.core.windows.net/dip-web/downloads/1_Project_information_leaflet_general_public_DFB_demo.pdf · published ? · [0e81c29c-ff13-4a19-8c8d-c34a16b0f7b1]
+   - stage = "pilot" · words: "Part of the project involves testing and demonstrating novel platforms (e.g. drones), technologies and sensors to improve activities routinely undertaken by Public Agencies and Local Authorities – such as Search and Rescue with the Dublin Fire Brigade, and Dangerous Building Inspections with Dublin"
+     second reader: Testing and demonstrating is not stated as a running trial or pilot.
+   ids: 67be55f4-4a75-4ce5-bc45-3be8bf9ec7ab
+
+#4 money/grant · second reader: ok · {"grant.amount":"€600,000"} · (seen)
+   page: Case Study - Drones - smartdocklands · https://smartdocklands.ie/projects/case-study-drones/ · published ? · [48f886a5-67cd-4524-a8a4-1040596323f9]
+   - grant.amount = "€600,000" · words: "The Drone Innovation Partnership, backed by €600,000 in funding, is the next key step."
+     second reader: The passage explicitly says the partnership is backed by €600,000 in funding.
+   ids: 24c9b68c-87e4-42b9-aed8-3f3afc25ee0b
+
+#5 money/grant · second reader: ok · {"grant.programme":"LERO Research Centre"} · (seen)
+   page: River Liffey rescue exercise showcases how drones can support emergency services|MKC Communications-Strategic Advisers in PR&Public Affairs|MKC Communications · https://www.mkc.ie/latest/river-liffey-rescue-exercise-showcases-how-drones-can-support-emergency-services · published ? · [a34429a0-d641-4adc-90ac-f1e60e94131d]
+   - grant.programme = "LERO Research Centre" · words: "The Drone Innovation Partnership project, which is led by Maynooth University, in close collaboration with Dublin City Council and the Irish Aviation Authority (IAA) is funded through Research Ireland’s LERO Research Centre (Grant 13/RC/2094_P2)."
+     second reader: The passage names Dublin City Council as a collaborator on the funded project.
+   ids: 39631a50-deb8-4a8c-beee-fa933564d16a
+
+========== ACCOUNT c0f9a034-b1c6-45d4-a8a3-a1166e34ae3d · Defence Forces | Defence Forces · 18 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Ireland-Dublin: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/280784-2017 · published ? · [3f8aa56f-4596-4afd-a601-69bd71505ef2]
+   - stage = "procurement" · words: "Title: Ireland-Dublin: Unmanned aerial vehicles Buyer: Defence Forces Ireland (IRL), Dublin Published: 2017-07-20 Contract nature: supplies"
+     second reader: This is a published procurement notice for supplies.
+   - date = "2017-07-20" · words: "Published: 2017-07-20"
+     second reader: The published date is stated as 2017-07-20.
+   ids: 380262f4-e7e6-4a0d-a31a-473e01ec3ae1,481fd010-af64-42a8-af20-86e4ce350761  (date row: 481fd010-af64-42a8-af20-86e4ce350761)
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Restricted Procedure · https://ted.europa.eu/en/notice/-/detail/165170-2025 · published ? · [cb3d0248-cd59-4a85-aac0-f7d1f8a22606]
+   - stage = "intent" · words: "outline a planned procurement of UAS"
+     second reader: The words support intent; the blank agency does not change the stage evidence.
+   ids: 77843f38-bdd9-4af4-95f1-aa64bc425f6c
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: Unmanned Aerial Systems · https://ted.europa.eu/en/notice/-/detail/481229-2024 · published ? · [db2267ed-93f3-43c0-a8f0-927c372d44c6]
+   - stage = "procurement" · words: "seeking responses from economic operators (“Candidates”) through this Pre-Qualification Questionnaire (PQQ) for the purchase of Unmanned Aerial Systems (UAS) to the Department of Defence for use by the Irish Defence Forces"
+     second reader: The notice seeks responses through a PQQ for a purchase, supporting procurement.
+   ids: 89cee284-3926-496d-bf9a-dda3fae1ee6e
+
+#4 stage · second reader: ok · {"stage":"procurement"}
+   page: Irish Defence Force calls for a drone fleet to bolster its work · https://www.shephardmedia.com/news/uv-online/irish-defence-force-drone-fleet-tender/ · published ? · [f22f4fea-9c76-4396-9343-f7fd2d3b88dd]
+   - stage = "procurement" · words: "The Irish Defence Force began inviting tenders on 13 August 2024 to supply UAS and accessories across two lots with two separate anticipated contracts."
+     second reader: Inviting tenders for supply supports the procurement stage.
+   - date = "2024-08-13" · words: "The Irish Defence Force began inviting tenders on 13 August 2024 to supply UAS and accessories across two lots with two separate anticipated contracts."
+     second reader: The page states tenders began on 13 August 2024.
+   ids: ed18a4ab-1615-442c-a3b7-befab1925281,723f6ee8-aaeb-4a0d-9521-1046cb50dec3  (date row: 723f6ee8-aaeb-4a0d-9521-1046cb50dec3)
+
+#5 stage · second reader: ok · {"stage":"procurement"}
+   page: Unmanned Aerial Systems Irish Defence Forces · https://ted.europa.eu/en/notice/-/detail/487556-2024 · published ? · [b04e40b1-680a-4309-9cc3-c2b54527cfa1]
+   - stage = "procurement" · words: "Department of Defence invites tenders to this RFT from economic operators for the supply of Unmanned Aerial Systems and accessories in 2 lots (Commercial off the shelf and UAS with additional data encryption and operational capabilities."
+     second reader: The invitation to tender for the supply of systems and accessories justifies procurement.
+   ids: 1d490bf2-3a1e-462e-8436-9dbfc5ba0de9
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: Restricted Procedure · https://ted.europa.eu/en/notice/-/detail/156349-2025 · published ? · [bc3cb3f3-2bc4-4727-9901-cb8effd4e35b]
+   - stage = "intent" · words: "a potential successor platform to the current platform in use with the Defence Forces predominantly used for ISTAR purposes."
+     second reader: The potential successor platform is described in a preliminary market engagement for a planned procurement, supporting intent.
+   ids: b1fbf3e3-0463-423b-b844-b36a5c8d2f27
+
+#7 stage · second reader: wrong · {"stage":"procurement"}
+   page: Ireland-Dublin: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/114600-2019 · published ? · [b6556437-8b83-4b33-86c8-45d87ce1b230]
+   - stage = "procurement" · words: "Contract nature: supplies"
+     second reader: “Contract nature: supplies” does not establish procurement under the stage rules.
+   - date = "2019-03-12" · words: "Published: 2019-03-12"
+     second reader: The published date matches the page text.
+   ids: f549e05c-ac82-4e09-9bae-f03589a4c508,aced3dc0-789c-4207-a1fb-fe0a92660ea9  (date row: aced3dc0-789c-4207-a1fb-fe0a92660ea9)
+
+#8 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-05-08/writtens/mul@/dbsect_190.xml (text of the organiser's page) · secura://pasted_text/340809790c32b98b304b8afae8e2b32ade23d1bc63d62fe72fd2f59a124cefd8 · published ? · [dc544620-8897-4caa-9530-6c8d4521effc]
+   - stage = "deployed" · words: "The Defence Forces have an existing unmanned air system (UAS) capability which is reaching its end of life shortly"
+     second reader: An existing capability nearing end of life does not establish that the replacement programme is deployed; the replacement remains at market research stage.
+   ids: cc08fb2e-2710-47c8-86bb-e8c3dde2f276
+
+#9 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: Dáil written answer 2025-11-06 (Defence): Deputy Tony McCormack asked the Tánaiste and Minister for Defence the way in which the Defence Forces are developing their unmanned aerial systems cap (text from the publisher's data feed) · secura://pasted_text/6bbdef501ad5bb129f79061f1f82a2ef2b9f453664781f55a3a7bc14d564c917 · published ? · [21aedfef-39b5-4f0c-8242-a3f73e5209a5]
+   - stage = "procurement" · words: "This planned procurement remains at market research stage and no decisions have been taken on the final capability requirements for the replacement systems."
+     second reader: The quoted text says the planned procurement remains at market research stage; that supports intent, not procurement.
+   ids: 3cd57d19-c6ec-46e4-961b-5bf53ed1e736
+
+#10 money/tender · second reader: ok · {"tender.title":"Ireland-Dublin: Unmanned aerial vehicles","tender.reference":"280784-2017"}
+   page: Ireland-Dublin: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/280784-2017 · published ? · [3f8aa56f-4596-4afd-a601-69bd71505ef2]
+   - tender.title = "Ireland-Dublin: Unmanned aerial vehicles" · words: "Title: Ireland-Dublin: Unmanned aerial vehicles"
+     second reader: The title matches the quoted text exactly.
+   - tender.reference = "280784-2017" · words: "TED notice 280784-2017 (cn-standard)"
+     second reader: The notice reference appears exactly in the quoted text.
+   ids: 8393f3fd-a610-4fd6-b1df-23ce84c57b91,9ad37951-3d43-4307-868b-f6cc7cb43ecc
+
+#11 money/tender · second reader: ok · {"tender.title":"Unmanned Aerial Systems","tender.reference":"481229-2024","tender.deadline":"2024-08-27","tender.portal":"ted.europa.eu","tender.estimatedValue":"600000 EUR"}
+   page: Unmanned Aerial Systems · https://ted.europa.eu/en/notice/-/detail/481229-2024 · published ? · [db2267ed-93f3-43c0-a8f0-927c372d44c6]
+   - tender.title = "Unmanned Aerial Systems" · words: "Title: Unmanned Aerial Systems"
+     second reader: The title matches the page.
+   - tender.reference = "481229-2024" · words: "TED notice 481229-2024 (cn-standard)"
+     second reader: The notice reference matches the page.
+   - tender.deadline = "2024-08-27" · words: "Deadline for tenders: 2024-08-27"
+     second reader: The tender deadline matches the page.
+   - tender.portal = "ted.europa.eu" · words: "Source: https://ted.europa.eu/en/notice/-/detail/481229-2024"
+     second reader: The cited URL contains the domain ted.europa.eu.
+   - tender.estimatedValue = "600000 EUR" · words: "Estimated value: 600000 EUR"
+     second reader: The estimated value matches the page.
+   - date = "2024-08-27" · words: "Deadline for tenders: 2024-08-27"
+     second reader: The date matches the stated tender deadline.
+   ids: af9a81f5-f1b1-4139-add0-4d5142173098,b988f509-65c9-44ed-abb1-1f64884e491b,7b1e1d82-a40b-4f22-b9c7-aeb7f7bf21be,0748f64c-b75b-475e-949c-80afef0e6550,c553cc25-ba41-4e1a-8371-c0fe3aaed76c,5079727b-feb8-4d02-8246-2d6b2c3d287f  (date row: 5079727b-feb8-4d02-8246-2d6b2c3d287f)
+
+#12 money/tender · second reader: ok · {"tender.portal":"EU tendering website"}
+   page: Irish Defence Force calls for a drone fleet to bolster its work · https://www.shephardmedia.com/news/uv-online/irish-defence-force-drone-fleet-tender/ · published ? · [f22f4fea-9c76-4396-9343-f7fd2d3b88dd]
+   - tender.portal = "EU tendering website" · words: "The competition notice appeared on the EU tendering website, with a closing date of 12 September 2024."
+     second reader: The page identifies the EU tendering website as the notice portal.
+   - date = "2024-09-12" · words: "The competition notice appeared on the EU tendering website, with a closing date of 12 September 2024."
+     second reader: The page gives the closing date as 12 September 2024.
+   ids: 194786c3-f33e-420f-9532-a5c8e36923fc,9522a6ee-a16a-4dd4-9946-6eb480393849  (date row: 9522a6ee-a16a-4dd4-9946-6eb480393849)
+
+#13 money/tender · second reader: ok · {"tender.estimatedValue":"€600,000"}
+   page: Irish Defence Force calls for a drone fleet to bolster its work · https://www.shephardmedia.com/news/uv-online/irish-defence-force-drone-fleet-tender/ · published ? · [f22f4fea-9c76-4396-9343-f7fd2d3b88dd]
+   - tender.estimatedValue = "€600,000" · words: "The notice on the EU tendering website priced the drone procurement package at €600,000 (US$657,190), which could open the tendering process up to smaller drone manufacturers, especially given the niche requirements of data encryption."
+     second reader: The stated procurement package price is €600,000.
+   - date = "2024-12-31" · words: "Deliveries were timelined before 31 December 2024 suggesting relative urgency in the procurement."
+     second reader: The page says deliveries were timelined before 31 December 2024.
+   ids: feb054ba-1492-4b7a-a32e-9f7ff3a2eb57,ed14e59f-356c-48f5-a334-5f97d649e936  (date row: ed14e59f-356c-48f5-a334-5f97d649e936)
+
+#14 money/tender · second reader: ok · {"tender.deadline":"2024-09-12","tender.estimatedValue":600000}
+   page: Unmanned Aerial Systems Irish Defence Forces · https://ted.europa.eu/en/notice/-/detail/487556-2024 · published ? · [b04e40b1-680a-4309-9cc3-c2b54527cfa1]
+   - tender.deadline = "2024-09-12" · words: "Deadline for tenders: 2024-09-12"
+     second reader: The page states “Deadline for tenders: 2024-09-12”.
+   - tender.estimatedValue = 600000 · words: "Estimated value: 600000 EUR"
+     second reader: The page states “Estimated value: 600000 EUR”.
+   ids: 6c59102e-f8cd-4587-8ab2-0b27fb8b9111,80feeae0-ee3f-4da6-943f-516bd8e0c170
+
+#15 money/tender · second reader: ok · {"tender.title":"Ireland-Dublin: Unmanned aerial vehicles","tender.reference":"114600-2019"}
+   page: Ireland-Dublin: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/114600-2019 · published ? · [b6556437-8b83-4b33-86c8-45d87ce1b230]
+   - tender.title = "Ireland-Dublin: Unmanned aerial vehicles" · words: "Title: Ireland-Dublin: Unmanned aerial vehicles"
+     second reader: The title matches the page text exactly.
+   - tender.reference = "114600-2019" · words: "TED notice 114600-2019 (can-standard)"
+     second reader: The TED notice reference matches the page text.
+   ids: 55bcf1ef-1c89-404a-b44b-a8c938ea4cbc,1af63d44-b8ef-4b53-bb53-8cdbce1c2448
+
+#16 money/tender · second reader: wrong · {"tender.deadline":"2025-03"} · (seen)
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-09-17/writtens/mul@/dbsect_126.xml (text of the organiser's page) · secura://pasted_text/6b3cdfd4ee09dd7dd3dc47397c8637ac2573cb82ed27da7e9ab88e53f8df52e9 · published ? · [2903904f-41fd-495d-a4b3-f5331c2016f6]
+   - tender.deadline = "2025-03" · words: "a Prior Information Notice was published in March 2025 to alert the market of the planned procurement and for market research purposes."
+     second reader: March 2025 is when the Prior Information Notice was published, not a tender deadline.
+   ids: 327157f4-afd2-487c-9d19-8d47bf22756b
+
+#17 money/tender · second reader: ok · {"tender.title":"Prior Information Notice"} · (seen)
+   page: https://data.oireachtas.ie/akn/ie/debateRecord/dail/2025-05-08/writtens/mul@/dbsect_190.xml (text of the organiser's page) · secura://pasted_text/340809790c32b98b304b8afae8e2b32ade23d1bc63d62fe72fd2f59a124cefd8 · published ? · [dc544620-8897-4caa-9530-6c8d4521effc]
+   - tender.title = "Prior Information Notice" · words: "a Prior Information Notice was published in March 2025 to alert the market of the planned procurement and for market research purposes."
+     second reader: The page calls it a Prior Information Notice and says it was published in March 2025.
+   ids: cc6c0c5c-32b5-413a-afc6-f1f28d3eecb5
+
+#18 money/tender · second reader: ok · {"tender.title":"Prior Information Notice"} · (seen)
+   page: Dáil written answer 2025-12-16 (Defence): Deputy Peter 'Chap' Cleere asked the Minister for Defence the way in which the Defence Forces is developing its unmanned aerial systems capability; an (text from the publisher's data feed) · secura://pasted_text/4d4c53e8dc4dc65dfb4dd26c628a5536a1b3259d62e450c9dfa0052bec91d0d2 · published ? · [9accd4d8-f4a2-4113-b4f4-d9b336139f94]
+   - tender.title = "Prior Information Notice" · words: "a Prior Information Notice was published earlier this year to alert the market of the planned procurement and for market research purposes."
+     second reader: The passage explicitly says a Prior Information Notice was published.
+   ids: ee633c66-0021-4273-934f-443d2c87924f

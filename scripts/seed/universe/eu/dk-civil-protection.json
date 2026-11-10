@@ -1,0 +1,101 @@
+{
+  "country": "DK",
+  "source_list": "brs.dk Beredskabscentre (6 centres, saved 7258138d); BRS årsrapport 2025; CVR register — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of Civil Protection and Emergency Management",
+      "native_name": "Ministeriet for Samfundssikkerhed og Beredskab",
+      "country": "DK",
+      "agency_type": "emergency_management",
+      "region": "Region Hovedstaden",
+      "domain": null,
+      "proof_url": "https://datacvr.virk.dk/enhed/virksomhed/45066932",
+      "checked_on": "2026-11-06",
+      "notes": "Ministry set up by royal resolution of 29 Aug 2024; its tasks are split between 'departementet, Styrelsen for Samfundssikkerhed og Beredskabsstyrelsen' (BRS årsrapport 2025, saved 85e9c6bf). Parent of Styrelsen for Samfundssikkerhed; Beredskabsstyrelsen (imported 2 Nov) gets it as parent by hand. Register: CVR 45066932 (Slotsholmsgade 12, 4., 1216 København K; register municipality København). Region: the region of the register municipality København (Danmarks Statistik area list)."
+    },
+    {
+      "name": "Danish Agency for Civil Security",
+      "native_name": "Styrelsen for Samfundssikkerhed",
+      "country": "DK",
+      "agency_type": "emergency_management",
+      "region": "Region Hovedstaden",
+      "domain": null,
+      "proof_url": "https://datacvr.virk.dk/enhed/virksomhed/41575727",
+      "checked_on": "2026-11-06",
+      "notes": "Agency under the ministry (BRS årsrapport 2025, saved 85e9c6bf). Register: CVR 41575727 (Datavej 20, 3460 Birkerød; register municipality Rudersdal). Region: the region of the register municipality Rudersdal (Danmarks Statistik area list).",
+      "parent": "Ministeriet for Samfundssikkerhed og Beredskab"
+    },
+    {
+      "name": "Danish Emergency Management Agency North Jutland",
+      "native_name": "Beredskabsstyrelsen Nordjylland",
+      "country": "DK",
+      "agency_type": "emergency_management",
+      "region": "Region Nordjylland",
+      "domain": null,
+      "proof_url": "https://www.brs.dk/da/om-os/organisation/beredskabscentre/",
+      "checked_on": "2026-11-06",
+      "notes": "One of BRS's six operational centres on brs.dk 'Beredskabscentre' (saved 7258138d): 'Beredskabsstyrelsen Nordjylland i Thisted er Beredskabsstyrelsens operative afdeling ...'. Unit of BRS, not a separate buyer. Register: P-nummer 1003397811 (Simons Bakke 25, 7700 Thisted), a production unit under CVR 52990319 Beredskabsstyrelsen. Region: the register address's town Thisted is also the municipality name, so the region of Thisted Municipality (Danmarks Statistik area list). Register proof: https://datacvr.virk.dk/enhed/produktionsenhed/1003397811.",
+      "parent": "Beredskabsstyrelsen"
+    },
+    {
+      "name": "Danish Emergency Management Agency Central Jutland",
+      "native_name": "Beredskabsstyrelsen Midtjylland",
+      "country": "DK",
+      "agency_type": "emergency_management",
+      "region": "Region Midtjylland",
+      "domain": null,
+      "proof_url": "https://www.brs.dk/da/om-os/organisation/beredskabscentre/",
+      "checked_on": "2026-11-06",
+      "notes": "One of BRS's six operational centres on brs.dk 'Beredskabscentre' (saved 7258138d): 'Beredskabsstyrelsen Midtjylland i Herning er Beredskabsstyrelsens operative afdeling ...'. Unit of BRS, not a separate buyer. Register: P-nummer 1003397793 (H.P. Hansens Vej 100, 7400 Herning), a production unit under CVR 52990319 Beredskabsstyrelsen. Region: the register address's town Herning is also the municipality name, so the region of Herning Municipality (Danmarks Statistik area list). Register proof: https://datacvr.virk.dk/enhed/produktionsenhed/1003397793.",
+      "parent": "Beredskabsstyrelsen"
+    },
+    {
+      "name": "Danish Emergency Management Agency South Jutland",
+      "native_name": "Beredskabsstyrelsen Sydjylland",
+      "country": "DK",
+      "agency_type": "emergency_management",
+      "region": "Region Syddanmark",
+      "domain": null,
+      "proof_url": "https://www.brs.dk/da/om-os/organisation/beredskabscentre/",
+      "checked_on": "2026-11-06",
+      "notes": "One of BRS's six operational centres on brs.dk 'Beredskabscentre' (saved 7258138d): 'Beredskabsstyrelsen Sydjylland i Haderslev er Beredskabsstyrelsens operative afdeling ...'. Unit of BRS, not a separate buyer. Register: P-nummer 1003397744 (Vilstrupvej 55, 6100 Haderslev), a production unit under CVR 52990319 Beredskabsstyrelsen. Region: the register address's town Haderslev is also the municipality name, so the region of Haderslev Municipality (Danmarks Statistik area list). Register proof: https://datacvr.virk.dk/enhed/produktionsenhed/1003397744.",
+      "parent": "Beredskabsstyrelsen"
+    },
+    {
+      "name": "Danish Emergency Management Agency Zealand",
+      "native_name": "Beredskabsstyrelsen Sjælland",
+      "country": "DK",
+      "agency_type": "emergency_management",
+      "region": "Region Sjælland",
+      "domain": null,
+      "proof_url": "https://www.brs.dk/da/om-os/organisation/beredskabscentre/",
+      "checked_on": "2026-11-06",
+      "notes": "One of BRS's six operational centres on brs.dk 'Beredskabscentre' (saved 7258138d): 'Beredskabsstyrelsen Sjælland i Næstved er Beredskabsstyrelsens operative afdeling ...'. Unit of BRS, not a separate buyer. Register: P-nummer 1003397690 (Bag Bakkerne 26, 4700 Næstved), a production unit under CVR 52990319 Beredskabsstyrelsen. Region: the register address's town Næstved is also the municipality name, so the region of Næstved Municipality (Danmarks Statistik area list). Register proof: https://datacvr.virk.dk/enhed/produktionsenhed/1003397690.",
+      "parent": "Beredskabsstyrelsen"
+    },
+    {
+      "name": "Danish Emergency Management Agency Capital Region",
+      "native_name": "Beredskabsstyrelsen Hovedstaden",
+      "country": "DK",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.brs.dk/da/om-os/organisation/beredskabscentre/",
+      "checked_on": "2026-11-06",
+      "notes": "One of BRS's six operational centres on brs.dk 'Beredskabscentre' (saved 7258138d): 'Beredskabsstyrelsen Hovedstaden i Hedehusene er Beredskabsstyrelsens operative afdeling ...'. Unit of BRS, not a separate buyer. Register: P-nummer 1011259606 (Hedelykken 10, Fløng, 2640 Hedehusene), a production unit under CVR 52990319 Beredskabsstyrelsen. Region left blank: the register gives a postal town, not a municipality, for this unit. Register proof: https://datacvr.virk.dk/enhed/produktionsenhed/1011259606.",
+      "parent": "Beredskabsstyrelsen"
+    },
+    {
+      "name": "Danish Emergency Management Agency Bornholm",
+      "native_name": "Beredskabsstyrelsen Bornholm",
+      "country": "DK",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.brs.dk/da/om-os/organisation/beredskabscentre/",
+      "checked_on": "2026-11-06",
+      "notes": "One of BRS's six operational centres on brs.dk 'Beredskabscentre' (saved 7258138d): 'Beredskabsstyrelsen Bornholm i Allinge er Beredskabsstyrelsens operative afdeling ...'. Unit of BRS, not a separate buyer. Register: P-nummer 1003397719 (Rønnevej 1 - 3, 3770 Allinge), a production unit under CVR 52990319 Beredskabsstyrelsen. Region left blank: the register gives a postal town, not a municipality, for this unit. Register proof: https://datacvr.virk.dk/enhed/produktionsenhed/1003397719.",
+      "parent": "Beredskabsstyrelsen"
+    }
+  ]
+}

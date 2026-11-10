@@ -1,0 +1,134 @@
+
+========== ACCOUNT 93d2bdfb-c7cf-4376-b115-b24be98b7f0c · Vilnius City Municipality | Vilniaus miesto savivaldybė · 1 new facts (1 waiting)
+
+#1 stage · second reader: wrong · {"stage":"expanded"}
+   page: Vilniečiai kviečiami išmaniai stebėti sniego valymą pėsčiųjų ir dviračių takuose - Vilniaus miesto savivaldybė · https://vilnius.lt/naujienos/vilnieciai-kvieciami-ismaniai-stebeti-sniego-valyma-pesciuju-ir-dviraciu-takuose · published ? · [3a523db3-20d5-46ea-83e0-ed0287ccde6d]
+   - stage = "expanded" · words: "Šiais metais sniego valymo stebėsena dronais šiemet bus plečiama toliau."
+     EN: "This year, snow-clearing monitoring by drones will be expanded further."
+     second reader: The page says expansion will happen in the future, which supports intent, not expanded.
+   ids: f1504e98-89a1-473e-94ba-381ec481b7d4
+
+========== ACCOUNT a22cccca-b582-4609-ae07-902e563cac0d · ID Vilnius | UAB "ID Vilnius" · 8 new facts (8 waiting)
+
+#1 dock · second reader: ok · {"count":12}
+   page: Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą · https://ted.europa.eu/en/notice/-/detail/855103-2025 · published ? · [2bd103ea-c332-4ac9-a5a9-135c89b76ef5]
+   - count = 12 · words: "fiksuotą 12 bepiločių orlaivių (BO) bazinių stočių"
+     EN: "a fixed 12 basic stations for unmanned aircraft (UA)"
+     second reader: The Lithuanian text states 12 fixed base stations for drones.
+   ids: adcbf9b1-bba3-4574-8caf-d15cd4af6f6b
+
+#2 dock · second reader: ok · {"count":24}
+   page: Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą · https://ted.europa.eu/en/notice/-/detail/855103-2025 · published ? · [2bd103ea-c332-4ac9-a5a9-135c89b76ef5]
+   - count = 24 · words: "papildomomis bazinėmis stotimis su BO (24 vnt.)"
+     EN: "additional base stations with UAs (24 units)"
+     second reader: The page states additional base stations with drones, 24 units.
+   ids: 0af20bd6-1925-45ea-94d2-e978205fe1fd
+
+#3 dock · second reader: wrong · {"count":12}
+   page: Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą · https://ted.europa.eu/en/notice/-/detail/129378-2026 · published ? · [fa489f5b-345d-450e-9bae-bd20b25e4a34]
+   - count = 12 · words: "fiksuotą 12 bepiločių orlaivių (BO) bazinių stočių"
+     EN: "a fixed 12 base stations for unmanned aircraft (UA)"
+     second reader: The words specify 12 drone base stations, not a count of docks.
+   ids: e1048065-5d19-446d-9a96-d4811c9e8040
+
+#4 dock · second reader: wrong · {"count":24}
+   page: Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą · https://ted.europa.eu/en/notice/-/detail/129378-2026 · published ? · [fa489f5b-345d-450e-9bae-bd20b25e4a34]
+   - count = 24 · words: "papildomomis bazinėmis stotimis su BO (24 vnt.)"
+     EN: "additional base stations with UA (24 units)"
+     second reader: 24 is the planned number of additional base stations with drones, not a dock count.
+   ids: 0e2fd0b2-efb9-4a0c-bcb3-596d29ed3666
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą · https://ted.europa.eu/en/notice/-/detail/129378-2026 · published ? · [fa489f5b-345d-450e-9bae-bd20b25e4a34]
+   - stage = "intent" · words: "UAB „ID Vilnius“ planuoja įgyvendinti pilotinį projektą, kurio metu numato įsigyti fiksuotą 12 bepiločių orlaivių (BO) bazinių stočių su BO ir valdymo sistemos nuomą, įskaitant palaikymą ir jų įrengimą."
+     EN: "UAB „ID Vilnius“ plans to implement a pilot project, during which it intends to procure a fixed rental of 12 base stations for unmanned aircraft (UA), with UA and a control system, including support and their installation."
+     second reader: „planuoja“ and „numato“ express plans; intent is supported.
+   ids: 47ac3994-2897-4582-981a-369108138d3d
+
+#6 money/tender · second reader: ok · {"tender.deadline":"2026-01-26","tender.estimatedValue":1900000}
+   page: Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą · https://ted.europa.eu/en/notice/-/detail/855103-2025 · published ? · [2bd103ea-c332-4ac9-a5a9-135c89b76ef5]
+   - tender.deadline = "2026-01-26" · words: "Deadline for tenders: 2026-01-26"
+     second reader: The page gives 2026-01-26 as the deadline for tenders.
+   - tender.estimatedValue = 1900000 · words: "Estimated value: 1900000 EUR"
+     second reader: The page states an estimated value of 1900000 EUR.
+   - date = "2025-12-22" · words: "Published: 2025-12-22"
+     second reader: The page gives the publication date as 2025-12-22.
+   ids: cbb8cf45-9131-4d21-9201-eee34fb09419,43bb8bef-afe0-46a3-848c-13b5557d7905,b904890e-0345-4762-b6bd-4837fb10bcbf  (date row: b904890e-0345-4762-b6bd-4837fb10bcbf)
+
+#7 money/tender · second reader: ok · {"tender.estimatedValue":1900000}
+   page: Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą · https://ted.europa.eu/en/notice/-/detail/129378-2026 · published ? · [fa489f5b-345d-450e-9bae-bd20b25e4a34]
+   - tender.estimatedValue = 1900000 · words: "Estimated value: 1900000 EUR"
+     second reader: The page states an estimated value of 1,900,000 EUR.
+   ids: 648027ca-afaa-4e23-b277-9131d30b68e9
+
+#8 money/tender · second reader: missed · {"tender.estimatedValue":"1899956.16"}
+   page: Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą · https://ted.europa.eu/en/notice/-/detail/129378-2026 · published ? · [fa489f5b-345d-450e-9bae-bd20b25e4a34]
+   - tender.estimatedValue = "1899956.16" · words: "Awarded value: 1899956.16 EUR"
+     second reader: Found by the second reader.
+   ids: d68da8fc-f55a-4626-8481-3160e30770ec
+
+========== ACCOUNT 55b21db7-cb7e-41b6-8476-f6c8b4a1d036 · Police Department under the Ministry of the Interior | Policijos departamentas prie Lietuvos Respublikos vidaus reikalų ministerijos · 5 new facts (5 waiting)
+
+#1 dock · second reader: wrong · {"count":4}
+   page: Specializuoti bepiločiai orlaiviai. INTERREG · https://ted.europa.eu/en/notice/-/detail/727343-2026 · published ? · [dc100dce-7d0a-47b2-b076-dfe9baa7ddb2]
+   - count = 4 · words: "minimalus kiekis 4 kompl."
+     EN: "minimum quantity 4 sets"
+     second reader: The quantity is 4 sets of specialized aircraft, not 4 docks.
+   - count = 8 · words: "maksimalus kiekis 8 kompl."
+     EN: "maximum quantity 8 sets"
+     second reader: The quantity is 8 sets of specialized aircraft, not 8 docks.
+   ids: f4ccc8e5-ebd0-45b6-9c29-e2b04641d5ff,3d842450-c144-407c-9148-02668de811ea
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":"0 EUR"}
+   page: BEPILOTIS ORLAIVIS (Atviras (tarptautinis) konkursas) · https://ted.europa.eu/en/notice/-/detail/567919-2026 · published ? · [bd6156f5-0d1c-4109-8b38-699493f96ad3]
+   - tender.estimatedValue = "0 EUR" · words: "Estimated value: 0 EUR"
+     second reader: The estimated value is stated as 0 EUR.
+   ids: 80e4704e-46d7-41b5-b4f2-23b00814cc60
+
+#3 money/tender · second reader: ok · {"tender.deadline":"2026-11-25","tender.estimatedValue":"0 EUR"}
+   page: Specializuoti bepiločiai orlaiviai. INTERREG · https://ted.europa.eu/en/notice/-/detail/727343-2026 · published ? · [dc100dce-7d0a-47b2-b076-dfe9baa7ddb2]
+   - tender.deadline = "2026-11-25" · words: "Deadline for tenders: 2026-11-25"
+     second reader: The page states the tender deadline as 2026-11-25.
+   - tender.estimatedValue = "0 EUR" · words: "Estimated value: 0 EUR"
+     second reader: The page states “Estimated value: 0 EUR.”
+   ids: f8f4386a-857c-4bb2-bee5-fbc62515542a,df5caef4-230f-43a7-8419-956b40c06fc0
+
+#4 people · second reader: ok · {"role":"policijos generalinis komisaras","proofType":"quoted"}
+   page: Sostinėje – bandomasis projektas: policija į dalį įvykių reaguos dronais · https://www.lrt.lt/naujienos/lietuvoje/2/2848269/sostineje-bandomasis-projektas-policija-i-dali-ivykiu-reaguos-dronais · published ? · [6039c7a6-aace-45f5-8353-b7a7de0735fb]
+   - role = "policijos generalinis komisaras" · words: "policijos generalinis komisaras Arūnas Paulauskas"
+     EN: "police commissioner general Arūnas Paulauskas"
+     second reader: The passage identifies Arūnas Paulauskas as policijos generalinis komisaras (police general commissioner).
+   - proofType = "quoted" · words: "pirmadienį žurnalistams sakė A. Paulauskas"
+     EN: "A. Paulauskas told journalists on Monday"
+     second reader: The passage says Paulauskas spoke to journalists; the surrounding text presents his direct quotation.
+   ids: a5605513-2e60-42bf-a7cb-55c6dee6c0c2,cad4961d-3b93-4dc0-bd20-b4051f5d8994
+
+#5 date · second reader: - · {}
+   page: Drones as first responders: DBOX · https://dbox.lt/use-cases/police-first-responder.html · published ? · [76874538-407c-49d0-9e00-13d0f44da405]
+   - date = "2026" · words: "100% target: full city coverage in 2026"
+   ids: 2a5bc5f4-b4e2-4fc2-b820-76f753d8e1b1  (date row: 2a5bc5f4-b4e2-4fc2-b820-76f753d8e1b1)
+
+========== ACCOUNT 64595d5f-36bd-4d7f-8d71-b36c91145305 · State Border Guard Service | Valstybės sienos apsaugos tarnyba prie Lietuvos Respublikos vidaus reikalų ministerijos · 1 new facts (1 waiting)
+
+#1 money/tender · second reader: ok · {"tender.estimatedValue":1918000}
+   page: Bepiločių orlaivių sistemos · https://ted.europa.eu/en/notice/-/detail/484831-2024 · published ? · [423d8b1f-04be-4491-8331-12d44da675a3]
+   - tender.estimatedValue = 1918000 · words: "Awarded value: 1918000 EUR"
+     second reader: The awarded value is stated as 1918000 EUR.
+   ids: 63c8c36a-dc7c-421c-9353-436e3d2310cf
+
+========== ACCOUNT b6c78b71-3392-48b6-b6f4-3a93577c37e2 · Fire and Rescue Department under the Ministry of the Interior | Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Vidaus reikalų ministerijos · 2 new facts (2 waiting)
+
+#1 money/grant · second reader: wrong · {"grant.amount":265395.12}
+   page: Dronai ugniagesiams gelbėtojams padės greičiau įvertinti situaciją ir reaguoti - Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Vidaus reikalų ministerijos · https://pagd.lrv.lt/lt/naujienos/dronai-ugniagesiams-gelbetojams-pades-greiciau-ivertinti-situacija-ir-reaguoti/ · published ? · [23223bb6-3fd7-4122-83ec-5bcf2d1229ec]
+   - grant.amount = 265395.12 · words: "Priešgaisrinės apsaugos ir gelbėjimo departamento dalis – 265 395,12 Eur."
+     EN: "The Fire and Rescue Department's share – EUR 265,395.12."
+     second reader: The page states the amount as 265 395,12 Eur; the proposal omits the currency and changes the number formatting.
+   ids: b8cf7a3a-b569-45be-a6f9-00393acba52a
+
+#2 money/grant · second reader: missed · {"grant.amount":"588 228,12 Eur"}
+   page: Dronai ugniagesiams gelbėtojams padės greičiau įvertinti situaciją ir reaguoti - Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Vidaus reikalų ministerijos · https://pagd.lrv.lt/lt/naujienos/dronai-ugniagesiams-gelbetojams-pades-greiciau-ivertinti-situacija-ir-reaguoti/ · published ? · [23223bb6-3fd7-4122-83ec-5bcf2d1229ec]
+   - grant.amount = "588 228,12 Eur" · words: "Projekto Nr. LLI-267 „Naujų technologijų įdiegimas priešgaisrinės apsaugos ir gelbėjimo darbus atliekančiuose padaliniuose Lietuvos ir Latvijos pasienyje“ vertė – 588 228,12 Eur."
+     second reader: Found by the second reader.
+   - grant.amount = "265 395,12 Eur" · words: "Priešgaisrinės apsaugos ir gelbėjimo departamento dalis – 265 395,12 Eur."
+     second reader: Found by the second reader.
+   ids: ad8ae5e2-fafe-41d6-8516-ad4085664dc7,bd75bd24-a246-4c3e-b19a-3d4ea4da8e2e

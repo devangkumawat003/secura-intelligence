@@ -1,0 +1,52 @@
+{
+  "country": "NO",
+  "source_list": "forsvaret.no organisation pages; brreg Enhetsregisteret — checked 3 Nov 2026",
+  "rows": [
+    {
+      "name": "Norwegian Armed Forces",
+      "native_name": "Forsvaret",
+      "country": "NO",
+      "agency_type": "ministry_of_defence",
+      "region": "Oslo",
+      "domain": "forsvaret.no",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/986105174",
+      "checked_on": "2026-11-03",
+      "notes": "brreg 986105174 FORSVARET (ORGL under Forsvarsdepartementet 972417823). Typed ministry_of_defence as the national defence body. Parent of Heimevernet, Militærpolitiregimentet and Kystvakten (no-coast-border.json). Region: county of the brreg address (986105174: kommune 0301 OSLO, SSB classification 104)."
+    },
+    {
+      "name": "Norwegian Home Guard",
+      "native_name": "Heimevernet",
+      "country": "NO",
+      "agency_type": "ministry_of_defence",
+      "region": "Innlandet",
+      "domain": null,
+      "proof_url": "https://www.forsvaret.no/om-forsvaret/organisasjon",
+      "checked_on": "2026-11-03",
+      "notes": "Branch listed on forsvaret.no organisation page. brreg 988517798 HEIMEVERNET HV (ORGL under Forsvaret 986105174), Elverum. Page on shared host, so domain blank. Region: county of the brreg address (988517798: kommune 3420 ELVERUM, SSB classification 104).",
+      "parent": "Forsvaret"
+    },
+    {
+      "name": "Military Police Regiment",
+      "native_name": "Militærpolitiregimentet",
+      "country": "NO",
+      "agency_type": "military_police",
+      "region": "Troms",
+      "domain": null,
+      "proof_url": "https://www.forsvaret.no/om-forsvaret/organisasjon/haeren/haerens-avdelinger",
+      "checked_on": "2026-11-03",
+      "notes": "Listed on forsvaret.no 'Hærens avdelinger' (part of the Army, Hæren 988517607): 'Militærpolitiregimentet har operativ beredskap for å kunne ivareta behovet for militærpolititjenester i hele Forsvaret'. No own brreg unit. Child of Forsvaret (the Army is not a separate account here). Region: county of the brreg address (988517607: kommune 5524 MÅLSELV, SSB classification 104).",
+      "parent": "Forsvaret"
+    },
+    {
+      "name": "Norwegian Defence Materiel Agency",
+      "native_name": "Forsvarsmateriell",
+      "country": "NO",
+      "agency_type": "ministry_of_defence",
+      "region": "Oslo",
+      "domain": "fma.no",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/916075855",
+      "checked_on": "2026-11-03",
+      "notes": "BUYER: defence procurement agency. brreg 916075855 FORSVARSMATERIELL (ORGL directly under Forsvarsdepartementet 972417823), so it is not part of Forsvaret and has no parent here. Region: county of the brreg address (916075855: kommune 0301 OSLO, SSB classification 104)."
+    }
+  ]
+}

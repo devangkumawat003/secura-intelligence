@@ -1,0 +1,38 @@
+
+========== ACCOUNT e7743575-e549-4e3b-9699-31adf3646fe2 · Duisburg Fire Department (Berufsfeuerwehr) | Berufsfeuerwehr Duisburg · 3 new facts (3 waiting)
+
+#1 dock · second reader: ok · {"vendor":"Quantum-Systems","model":"Vector"}
+   page: DLR – DLR und Feuerwehr erproben Lageaufklärung in Echtzeit · https://www.dlr.de/de/aktuelles/nachrichten/2022/02/20220610_dlr-und-feuerwehr-erproben-lageaufklaerung-in-echtzeit · published ? · [f58e9145-84e3-4bdc-9066-ea99711df68b]
+   - vendor = "Quantum-Systems" · words: "vom Feuerwehr-UAV, Typ Vector des Herstellers Quantum-Systems, mit eingebauter DLR-Kamera MACS-nano unterstützt wurde"
+     EN: "supported by the fire service UAV, Vector model from manufacturer Quantum-Systems, with an integrated DLR MACS-nano camera"
+     second reader: The passage names Quantum-Systems as the UAV's manufacturer.
+   - model = "Vector" · words: "vom Feuerwehr-UAV, Typ Vector des Herstellers Quantum-Systems, mit eingebauter DLR-Kamera MACS-nano unterstützt wurde"
+     EN: "supported by the fire service UAV, Vector model from manufacturer Quantum-Systems, with an integrated DLR MACS-nano camera"
+     second reader: The passage identifies the Feuerwehr-UAV as Typ Vector.
+   ids: 0c17837e-39b8-4299-8692-b54f5b1bf8f8,722eea27-426e-4c93-9993-27ba5fe3429c
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: DLR – DLR und Feuerwehr erproben Lageaufklärung in Echtzeit · https://www.dlr.de/de/aktuelles/nachrichten/2022/02/20220610_dlr-und-feuerwehr-erproben-lageaufklaerung-in-echtzeit · published ? · [f58e9145-84e3-4bdc-9066-ea99711df68b]
+   - stage = "intent" · words: "Noch in diesem Jahr gehen wir hierfür den entscheidenden Schritt weiter und werden das System als Beta-Tester für einen längeren Zeitraum in Einsätzen erproben."
+     EN: "This year we will take the decisive next step and, as beta testers, trial the system in operations over a longer period."
+     second reader: The future beta-testing plan supports intent, not a current pilot or deployment.
+   ids: dbaa90f5-0241-4aa6-bcc5-bc4c6edc6e10
+
+#3 people · second reader: ok · {"role":"Amtsleiter der Berufsfeuerwehr Duisburg"}
+   page: DLR – DLR und Feuerwehr erproben Lageaufklärung in Echtzeit · https://www.dlr.de/de/aktuelles/nachrichten/2022/02/20220610_dlr-und-feuerwehr-erproben-lageaufklaerung-in-echtzeit · published ? · [f58e9145-84e3-4bdc-9066-ea99711df68b]
+   - role = "Amtsleiter der Berufsfeuerwehr Duisburg" · words: "so Oliver Tittmann, Amtsleiter der Berufsfeuerwehr Duisburg."
+     EN: "said Oliver Tittmann, head of the Duisburg Professional Fire Department."
+     second reader: The passage names Oliver Tittmann and gives his role as Amtsleiter der Berufsfeuerwehr Duisburg.
+   ids: cc64ba27-0d23-4d8c-a711-4ce66069e6bb
+
+========== ACCOUNT bc47db28-2eea-4c95-ac28-09e947faeeb5 · Bonn Fire Department (Berufsfeuerwehr) | Berufsfeuerwehr Bonn · 1 new facts (2 waiting)
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: FW-BN: Flächenbrand in Bonn-Lannesdorf: Gerätewagen-Waldbrand und Drohneneinheit im Einsatz · https://www.ad-hoc-news.de/polizeimeldungen/fw-bn-flaechenbrand-in-bonn-lannesdorf-geraetewagen-waldbrand-und-drohneneinheit-im-einsatz/66911079 · published ? · [5d249170-71e7-4efc-ae5f-92cf3af4d6cf]
+   - stage = "deployed" · words: "Hierfür kam u.a. ein spezielles, geländegängiges Waldbrandfahrzeug sowie die Drohneneinheit mit einer "fliegenden Wärmebildkamera" zum Einsatz."
+     EN: "A special, off-road-capable forest-fire vehicle and the drone unit with a "flying thermal imaging camera" were used for this, among other things."
+     second reader: The page says the drone unit was used during the fire response, supporting deployed.
+   - date = "2025-03-21" · words: "FW-BN, Flächenbrand Veröffentlicht am: 21.03.2025 um 20:47 Uhr | presseportal, AD HOC NEWS"
+     EN: "FW-BN, vegetation fire Published on: 21.03.2025 at 20:47 | presseportal, AD HOC NEWS"
+     second reader: The page gives the publication date as 21.03.2025.
+   ids: 7b7295cc-1e3f-4ff6-9fc5-39eed1970d06,aee154f2-3faa-4f8c-a5e0-65eab5793857  (date row: aee154f2-3faa-4f8c-a5e0-65eab5793857)

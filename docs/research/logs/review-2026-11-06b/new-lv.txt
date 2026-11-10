@@ -1,0 +1,252 @@
+
+========== ACCOUNT 588cf6ff-8e5e-425e-90d1-46bc44efa6a4 · State Police | Valsts policija · 8 new facts (8 waiting)
+
+#1 stage · second reader: - · {"stage":"deployed"}
+   page: International conference in Riga features the first State Police drone competition · https://www.vp.gov.lv/en/article/international-conference-riga-features-first-state-police-drone-competition · published ? · [abd02e2d-8bd2-4e1f-a678-8352034b41a8]
+   - stage = "deployed" · words: "Drones, or flying robots, are becoming an integral part of everyday police work"
+   ids: 988f31ee-4de5-42d7-9a92-87eec9ef451c
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Droni palīdz atklāt pārkāpējus Rīgas ielās · https://nra.lv/latvija/riga/530302-policija-rigas-ielas-pastiprinatas-parbaudes-konstate-97-satiksmes-noteikumu-parkapejus.htm · published ? · [a8536371-5ef1-4362-8a3e-8d872b5ed2d0]
+   - stage = "deployed" · words: "Likumsargi ar dronu pārbaužu laikā kopumā fiksēja 31 autovadītāju klaji ignorējam apkārtējo satiksmes dalībnieku intereses un apbraucam vairākus sastrēgumā esošus transportlīdzekļus pa sabiedriskā transporta joslu, kā arī pa drošības saliņu, kas attiecīgi tiek uzskatīta par agresīvu braukšanu, par"
+     EN: "During inspections, officers used a drone to record 31 drivers openly disregarding the interests of other road users and passing several vehicles in a traffic jam in the public transport lane, as well as on a traffic island, which is considered aggressive driving, for"
+     second reader: The passage says officers used a drone during checks and recorded drivers, supporting deployed.
+   ids: 645e0bb1-1047-4d29-bd59-abbb0f7e463a
+
+#3 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Dronu iegāde · https://ted.europa.eu/en/notice/-/detail/248140-2025 · published ? · [20754f42-19b5-497a-a8ec-bf2be6af4173]
+   - stage = "procurement" · words: "Procedure: Dronu iegāde"
+     EN: "Procedure: Drone purchase"
+     second reader: “Procedure: Dronu iegāde” does not itself establish that a tender or procurement is underway.
+   ids: 4f2fdedd-3160-44f6-8d46-8e687ac686cc
+
+#4 money/tender · second reader: missed · {"tender.reference":"248140-2025"}
+   page: Dronu iegāde · https://ted.europa.eu/en/notice/-/detail/248140-2025 · published ? · [20754f42-19b5-497a-a8ec-bf2be6af4173]
+   - tender.reference = "248140-2025" · words: "TED notice 248140-2025 (cn-standard)"
+     second reader: Found by the second reader.
+   ids: 1b1de8a6-e99d-440b-93e1-0866cf4550b1
+
+#5 money/tender · second reader: wrong · {"tender.estimatedValue":3698.26}
+   page: Dronu iegāde · https://ted.europa.eu/en/notice/-/detail/578785-2025 · published ? · [6411a5aa-07f3-4083-8ada-c91a5bd176f9]
+   - tender.estimatedValue = 3698.26 · words: "Awarded value: 3698.26 EUR"
+     second reader: The words state an awarded value, not an estimated value.
+   ids: 3dcc9a5b-260a-4bc4-bec4-30ecbcb9665a
+
+#6 money/grant · second reader: missed · {"grant.amount":"10 598 882 euro"}
+   page: Rīgā aizvadīta starptautiska konference ar pirmajām Valsts policijas dronu sacensībām · https://www.vp.gov.lv/lv/jaunums/riga-aizvadita-starptautiska-konference-ar-pirmajam-valsts-policijas-dronu-sacensibam · published ? · [adbdbca3-b511-427d-ad8e-207d73016094]
+   - grant.amount = "10 598 882 euro" · words: "Projekta Nr. VP/IDF/2024/5 “Valsts policijas reaģēšanas mobilitātes un pretterorisma spēju stiprināšana, veidojot praktisko mācību centru” kopējais finansējums ir 10 598 882 euro"
+     second reader: Found by the second reader.
+   - grant.amount = "7 949 162 euro" · words: "no tā Eiropas Savienības Iekšējās drošības fonda finansējums ir 7 949 162 euro"
+     second reader: Found by the second reader.
+   - grant.amount = "2 649 720 euro" · words: "bet valsts budžeta finansējums ir 2 649 720 euro."
+     second reader: Found by the second reader.
+   ids: 365a2da9-a131-4bf3-a0d7-6b0130c24e8c,f48ba8c5-47c0-434e-bb25-d459f30745e0,435ebfad-b6fb-4d16-9ce8-e855b35faa2e
+
+#7 people · second reader: - · {"proofType":"speaking","role":"State Police"}
+   page: See the program for the Emergency Drone Conference in Paris, December 11-12 · https://ctif.org/news/see-program-emergency-drone-conference-paris-december-11-12 · published ? · [8852015e-caca-4aa1-91ba-408bb6d21679]
+   - proofType = "speaking" · words: "Maris Vitkovskis Latvia State Police CUAS ops in Latvia"
+   - role = "State Police" · words: "Maris Vitkovskis Latvia State Police CUAS ops in Latvia"
+   ids: d6008996-0ea1-4d27-8658-f8ab9b838692,2203ecdd-5b20-4cc6-a92e-7157adf06dcd
+
+#8 people · second reader: - · {"role":"Deputy Chief of the State Police and Head of the Main Public Order Police Department","proofType":"quoted"}
+   page: International conference in Riga features the first State Police drone competition · https://www.vp.gov.lv/en/article/international-conference-riga-features-first-state-police-drone-competition · published ? · [abd02e2d-8bd2-4e1f-a678-8352034b41a8]
+   - role = "Deputy Chief of the State Police and Head of the Main Public Order Police Department" · words: "Deputy Chief of the State Police and Head of the Main Public Order Police Department, Andris Zellis"
+   - proofType = "quoted" · words: "Opening the conference, Deputy Chief of the State Police and Head of the Main Public Order Police Department, Andris Zellis, emphasised the strategic importance of emerging technologies: “New technologies – drones, artificial intelligence, and other solutions – are currently among the most vital"
+   - role = "Director of the State Police College" · words: "Dmitrijs Homenko, Director of the State Police College"
+   - role = "Head of the Technical Support Management Division of the Resources and Crisis Management Department of the Main Public Order Police Department of the State Police" · words: "Māris Vitkovskis, Head of the Technical Support Management Division of the Resources and Crisis Management Department of the Main Public Order Police Department of the State Police"
+   ids: eb987ad5-1496-4d59-b6d8-a22af03e345d,951360c2-748a-437f-a7b3-479bd8d216df,5510fdb4-d797-4073-839f-e6c12ffba051,316b7fc2-3a92-4de0-a487-f7592db25956
+
+========== ACCOUNT d31c09b3-6879-4176-b7ad-9812f8eef02e · State Fire and Rescue Service | Valsts ugunsdzēsības un glābšanas dienests · 4 new facts (4 waiting)
+
+#1 dock · second reader: wrong · {"count":11}
+   page: Valsts ugunsdzēsības un glābšanas dienesta rīcībā būs droni - BauskasDzive.lv · https://bauskasdzive.lv/arhivs/valsts-ugunsdzesibas-un-glabsanas-dienesta-riciba-bus-droni-2/ · published ? · [e1211e91-294b-41be-8227-af858f7cebaf]
+   - count = 11 · words: "ar optisko kameru (11 gabali, kuri jau ir piegādāti)"
+     EN: "with an optical camera (11 units, which have already been delivered)"
+     second reader: 11 is the count of drones with optical cameras, not docking stations.
+   ids: d159ae86-210f-4c25-8765-0a29fcaaa56a
+
+#2 dock · second reader: wrong · {"count":30}
+   page: Valsts ugunsdzēsības un glābšanas dienesta rīcībā būs droni - BauskasDzive.lv · https://bauskasdzive.lv/arhivs/valsts-ugunsdzesibas-un-glabsanas-dienesta-riciba-bus-droni-2/ · published ? · [e1211e91-294b-41be-8227-af858f7cebaf]
+   - count = 30 · words: "ar optisko kameru un termokameru (30 gabali, kuri vēl tiks piegādāti)"
+     EN: "with an optical camera and thermal camera (30 units, which are yet to be delivered)"
+     second reader: 30 is the count of drones with optical and thermal cameras, not docking stations.
+   ids: 642a781d-5400-497f-bad9-4f4d08c7c7bb
+
+#3 dock · second reader: wrong · {"count":2}
+   page: Valsts ugunsdzēsības un glābšanas dienesta rīcībā būs droni - BauskasDzive.lv · https://bauskasdzive.lv/arhivs/valsts-ugunsdzesibas-un-glabsanas-dienesta-riciba-bus-droni-2/ · published ? · [e1211e91-294b-41be-8227-af858f7cebaf]
+   - count = 2 · words: "multifunkcionālie droni (2 gabali, kuri vēl tiks piegādāti)"
+     EN: "multifunctional drones (2 units, which are yet to be delivered)"
+     second reader: 2 is the count of multifunctional drones, not docking stations.
+   ids: efad4023-82ea-4503-b6b7-c5526ee23733
+
+#4 stage · second reader: - · {"stage":"deployed"}
+   page: International conference in Riga features the first State Police drone competition · https://www.vp.gov.lv/en/article/international-conference-riga-features-first-state-police-drone-competition · published ? · [abd02e2d-8bd2-4e1f-a678-8352034b41a8]
+   - stage = "deployed" · words: "Participants tested their piloting and teamwork skills by completing six challenging tasks, including rescue simulations, precision delivery of objects, and flying complex manoeuvres."
+   ids: 913421cf-eccd-4190-9b52-d0df951fb7ca
+
+========== ACCOUNT cdaeb687-40c9-412b-a55e-7798aa8be902 · State Border Guard | Valsts robežsardze · 2 new facts (2 waiting)
+
+#1 stage · second reader: - · {"stage":"deployed"}
+   page: International conference in Riga features the first State Police drone competition · https://www.vp.gov.lv/en/article/international-conference-riga-features-first-state-police-drone-competition · published ? · [abd02e2d-8bd2-4e1f-a678-8352034b41a8]
+   - stage = "deployed" · words: "Eight teams participated, representing the State Police, the State Fire and Rescue Service, the State Border Guard, and the National Guard."
+   ids: 62bc29b8-3b0f-4e89-8299-807749fcdc29
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":"11372.31 EUR"}
+   page: Bezpilota lidaparātu piegāde · https://ted.europa.eu/en/notice/-/detail/362701-2024 · published ? · [06344978-fbf6-4a10-93ff-2e8fd63e7381]
+   - tender.estimatedValue = "11372.31 EUR" · words: "Awarded value: 11372.31 EUR"
+     second reader: The page states the awarded value as 11372.31 EUR.
+   ids: 9351c03a-7c5e-4a41-be47-87a3ed57671a
+
+========== ACCOUNT 408e0b46-a42d-4286-b063-8431b932f813 · Jelgava City Municipality | Jelgavas valstspilsētas pašvaldība · 3 new facts (3 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"DJI Matrice 4T"}
+   page: Jelgavas pašvaldības policija ikdienas darbā sāks izmantot dronu - Jelgava · https://www.jelgava.lv/jaunumi/jelgavas-pasvaldibas-policija-ikdienas-darba-saks-izmantot-dronu/ · published ? · [04f02f3b-741a-40fa-8717-b1c279b0347d]
+   - vendor = "DJI" · words: "augstas klases bezpilota gaisa kuģi “DJI Matrice 4T” ar integrētu termokameru"
+     EN: "a high-end unmanned aircraft “DJI Matrice 4T” with an integrated thermal camera"
+     second reader: DJI is named in the stated aircraft model, “DJI Matrice 4T”.
+   - model = "DJI Matrice 4T" · words: "augstas klases bezpilota gaisa kuģi “DJI Matrice 4T” ar integrētu termokameru"
+     EN: "a high-end unmanned aircraft “DJI Matrice 4T” with an integrated thermal camera"
+     second reader: The page names the aircraft model as “DJI Matrice 4T”.
+   ids: 77b631d4-727e-4212-9dab-3de404a83f5a,9dfbb350-48f8-4d0b-a62d-621f6893aa8b
+
+#2 money/tender · second reader: wrong · {"tender.estimatedValue":4375}
+   page: Bezpilota gaisa kuģa piegāde Jelgavas pašvaldības policijas vajadzībām · https://ted.europa.eu/en/notice/-/detail/571235-2026 · published ? · [b949e378-ea41-4838-94a0-5adb70d06538]
+   - tender.estimatedValue = 4375 · words: "Awarded value: 4375.00 EUR"
+     EN: "Awarded value: 4375.00 EUR"
+     second reader: The page states an awarded value, not an estimated value.
+   ids: 8117aff1-80cb-4304-8a46-2eaf2c3a5341
+
+#3 people · second reader: wrong · {"proofType":"quoted"}
+   page: Jelgavas pašvaldības policija ikdienas darbā sāks izmantot dronu - Jelgava · https://www.jelgava.lv/jaunumi/jelgavas-pasvaldibas-policija-ikdienas-darba-saks-izmantot-dronu/ · published ? · [04f02f3b-741a-40fa-8717-b1c279b0347d]
+   - proofType = "quoted" · words: "Pašvaldības policijas pārstāve Paula Liepa skaidro, lai nodrošinātu drošu, profesionālu un tiesisku iekārtas lietošanu"
+     EN: "Municipal Police representative Paula Liepa explains that, to ensure safe, professional and lawful use of the equipment"
+     second reader: The passage says Paula Liepa explains, but it does not show a quotation.
+   ids: 337614e5-619c-4fda-ad2f-7a75cf8a0e58
+
+========== ACCOUNT d7d3e11b-2b6b-4dc1-8321-f5244622e52c · Riga City Municipality | Rīgas valstspilsētas pašvaldība · 5 new facts (5 waiting)
+
+#1 dock · second reader: ok · {"site":"Vecāķi Beach and Lake Ķīšezers"}
+   page: Riga turns European innovation into smarter public services · https://living-in.eu/stories/riga-turns-european-innovation-smarter-public-services · published ? · [22c05916-b4b8-463d-8ce8-dc8cd823c7fa]
+   - site = "Vecāķi Beach and Lake Ķīšezers" · words: "In Riga, an on-demand drone service is being developed and tested around Vecāķi Beach and Lake Ķīšezers."
+     second reader: The passage names Vecāķi Beach and Lake Ķīšezers as the service's testing area.
+   ids: b12444a1-aabc-4fff-83f8-55fe71973323
+
+#2 stage · second reader: wrong · {"stage":"procurement"}
+   page: Riga turns European innovation into smarter public services · https://living-in.eu/stories/riga-turns-european-innovation-smarter-public-services · published ? · [22c05916-b4b8-463d-8ce8-dc8cd823c7fa]
+   - stage = "procurement" · words: "Riga signed the Join, Boost, Sustain declaration at the signing ceremony during the Smart City Expo World Congress in Barcelona."
+     second reader: Signing the declaration is not procurement; the passage does not describe a purchase or tender.
+   - date = "2023-11" · words: "reconfirming its commitment in November 2023, when Riga signed the Join, Boost, Sustain declaration"
+     second reader: The page states Riga signed the declaration in November 2023.
+   ids: 8938c27f-18a6-4748-a8c2-473d66541215,46f415b6-af75-4b83-a3e4-ee61514cd41d  (date row: 46f415b6-af75-4b83-a3e4-ee61514cd41d)
+
+#3 money/grant · second reader: ok · {"grant.amount":"vairāk nekā 900 tūkstošus eiro"}
+   page: Rīga kopā ar Turīnu plāno jaunas dronu tehnoloģijas pašvaldības policijas darbā par 900 000 eiro / Raksts · https://www.lsm.lv/raksts/zinas/latvija/29.01.2024-riga-kopa-ar-turinu-plano-jaunas-dronu-tehnologijas-pasvaldibas-policijas-darba-par-900-000-eiro.a540636/ · published ? · [b0b58dac-e977-42b3-94f3-98c5e9e91b84]
+   - grant.amount = "vairāk nekā 900 tūkstošus eiro" · words: "Rīgas domē Latvijas Radio atklāja, ka galvaspilsētai projekts izmaksās vairāk nekā 900 tūkstošus eiro, no kuriem ap trim ceturtdaļām segs Eiropas Savienība, bet 230 tūkstošus eiro segs pašvaldība."
+     EN: "Riga City Council told Latvian Radio that the project will cost the capital more than 900 thousand euros, of which around three quarters will be covered by the European Union, while the municipality will cover 230 thousand euros."
+     second reader: The passage states that the project will cost the capital more than 900 thousand euros.
+   - grant.amount = "230 tūkstošus eiro" · words: "Rīgas domē Latvijas Radio atklāja, ka galvaspilsētai projekts izmaksās vairāk nekā 900 tūkstošus eiro, no kuriem ap trim ceturtdaļām segs Eiropas Savienība, bet 230 tūkstošus eiro segs pašvaldība."
+     EN: "Riga City Council told Latvian Radio that the project will cost the capital more than 900 thousand euros, of which around three quarters will be covered by the European Union, while the municipality will cover 230 thousand euros."
+     second reader: The passage states that the municipality will cover 230 thousand euros.
+   ids: 231f7a60-4e5d-4b9b-8c86-d741d2c2236b,32f787c3-7db2-4228-91c5-734dd3c36354
+
+#4 money/grant · second reader: ok · {"grant.amount":"691500"}
+   page: 5G4LIVES – System Development for the Protection of Life and the Environment – Smart Riga · https://smartriga.lv/projects_cases/5g4lives/ · published ? · [0a79b7fa-e7c1-4096-952b-fb5f86171af5]
+   - grant.amount = "691500" · words: "EU funding for Riga Municipality: EUR 691 500"
+     second reader: The page states EU funding for Riga Municipality of EUR 691 500.
+   ids: 49818d67-8662-4fe9-a7fc-b609531fcd44
+
+#5 people · second reader: ok · {"role":"Mayor of Riga","proofType":"quoted","championRole":"running"}
+   page: Riga turns European innovation into smarter public services · https://living-in.eu/stories/riga-turns-european-innovation-smarter-public-services · published ? · [22c05916-b4b8-463d-8ce8-dc8cd823c7fa]
+   - role = "Mayor of Riga" · words: "Viesturs Kleinbergs, Mayor of Riga."
+     second reader: Viesturs Kleinbergs is identified as Mayor of Riga.
+   - proofType = "quoted" · words: "“Riga’s ambition to become a climate-neutral and smart city depends on our ability to connect technological innovation with the real needs of our residents,” says Viesturs Kleinbergs, Mayor of Riga."
+     second reader: The quoted passage is attributed to Viesturs Kleinbergs.
+   - role = "Director of Riga Digital Agency" · words: "Laine Celma, Director of Riga Digital Agency."
+     second reader: Laine Celma is identified as Director of Riga Digital Agency.
+   - role = "from Riga Digital Agency" · words: "Inga Barisa, from Riga Digital Agency, chaired the Living-in.EU financial working group"
+     second reader: The passage names Inga Barisa as being from Riga Digital Agency.
+   - proofType = "named_in_case_study" · words: "Inga Barisa, from Riga Digital Agency, chaired the Living-in.EU financial working group and contributed heavily, sharing Riga experience with EU funding and projects, including all the projects mentioned in this article."
+     second reader: Inga Barisa is named in the case-study text with her agency and working-group contribution.
+   - championRole = "running" · words: "Inga Barisa, from Riga Digital Agency, chaired the Living-in.EU financial working group and contributed heavily, sharing Riga experience with EU funding and projects, including all the projects mentioned in this article."
+     second reader: The page states Inga Barisa chaired the working group and contributed to the projects.
+   ids: b4ed8d29-8b3c-4c43-a0e8-4168946e16da,d8b2f062-8629-47b2-b362-6b87cf05f18e,3a586b4d-41c9-4224-b83e-eb15ae61afb1,ecac89d4-081d-419e-bd96-51ff5f75b0ca,8173f446-e74a-4d62-bae3-6ce321461d1e,58fb578d-b0f1-417f-b90f-4c43c3fd59fa
+
+========== ACCOUNT 677075fe-7804-493c-b463-4739c66cbdba · Riga Municipal Police | Rīgas valstspilsētas pašvaldības policija · 10 new facts (10 waiting)
+
+#1 dock · second reader: ok · {"site":"Ķīšezera un Vecāķu apkārtnes"}
+   page: Rīga kopā ar Turīnu plāno jaunas dronu tehnoloģijas pašvaldības policijas darbā par 900 000 eiro / Raksts · https://www.lsm.lv/raksts/zinas/latvija/29.01.2024-riga-kopa-ar-turinu-plano-jaunas-dronu-tehnologijas-pasvaldibas-policijas-darba-par-900-000-eiro.a540636/ · published ? · [b0b58dac-e977-42b3-94f3-98c5e9e91b84]
+   - site = "Ķīšezera un Vecāķu apkārtnes" · words: "Ar tādiem droniem likumsargi patrulēs Ķīšezera un Vecāķu apkārtnes."
+     EN: "Law enforcement officers will patrol the areas around Ķīšezers and Vecāķi with such drones."
+     second reader: The passage names the Ķīšezers and Vecāķi areas as patrol locations.
+   ids: eb1769bf-32b4-4589-8418-811ddc25a00b
+
+#2 dock · second reader: ok · {"site":"Ķīšezerā un Vecāķos"}
+   page: Izstrādātas “Rīgas vadlīnijas pilsētas gaisa telpas mobilitātes integrēšanai pilsētas mobilitātē” – Vieda Riga · https://viedariga.lv/izstradatas-rigas-vadlinijas-pilsetas-gaisa-telpas-mobilitates-integresanai-pilsetas-mobilitate/ · published ? · [4298202a-b6af-459f-ae47-7afaa1d5cb52]
+   - site = "Ķīšezerā un Vecāķos" · words: "Sadarbībā ar Civilās aviācijas aģentūru saskaņotas zonas Rīgas pašvaldības policijas dronu lidojumiem Ķīšezerā un Vecāķos drošības uzraudzībai peldvietās."
+     EN: "In cooperation with the Civil Aviation Agency, zones have been agreed for Riga Municipal Police drone flights at Ķīšezers and Vecāķi to monitor safety at bathing areas."
+     second reader: The passage names Ķīšezerā and Vecāķos as the zones for police drone flights.
+   ids: 611d140c-1431-4efa-8670-22e52b1f466e
+
+#3 stage · second reader: wrong · {"stage":"pilot"}
+   page: 5G4LIVES – System Development for the Protection of Life and the Environment – Smart Riga · https://smartriga.lv/projects_cases/5g4lives/ · published ? · [0a79b7fa-e7c1-4096-952b-fb5f86171af5]
+   - stage = "pilot" · words: "Riga, together with the municipality of Turin, is testing and implementing automated drone technology to improve public safety."
+     second reader: The page says Riga is testing automated drone technology, which supports the pilot stage.
+   - stage = "deployed" · words: "Four automated drones with thermal cameras and infrared cameras introduced and tested in;"
+     second reader: The text says the drones were introduced and tested, supporting a pilot, not deployed.
+   ids: 480d7ffb-c1ce-4a06-9b30-366ec54b4e69,dab836d6-94e7-4973-9d09-ac239a9cd01f
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: 5G FOR A BETTER TOMORROW — VEFRESH · https://www.vefresh.com/5g4lives · published ? · [a2e67a9e-e623-46f6-aa1f-a66a1cda2e25]
+   - stage = "deployed" · words: "In Riga, 5G4LIVES deploys an on-demand, 5G-connected drone service at Vecāķi Beach and Ķīšezers Lake to reduce the burden on lifeguards and municipal police"
+     second reader: The page says the service “deploys,” but stage rules treat future-tense statements as insufficient for deployed; the project is not stated to be in use now.
+   ids: 325ba1df-0b26-4080-bee1-fc9fe90f1567
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: 5G4LIVES: protecting lives and the environment in Riga and Turin · https://digital-strategy.ec.europa.eu/en/library/5g4lives-protecting-lives-and-environment-riga-and-turin · published ? · [2a1d6c4f-dd21-4618-af9a-44f90ddb5e3b]
+   - stage = "deployed" · words: "By deploying hybrid private 5G networks across these challenging geographies, 5G4LIVES enables the use of drones in environmental monitoring and search and rescue operations."
+     second reader: The passage says the networks enable drone use in monitoring and search and rescue operations.
+   ids: 7615b885-6cfd-47b2-9fa1-f2ba73669fbb
+
+#6 stage · second reader: wrong · {"stage":"intent"}
+   page: Development of 5G systems for the protection of life and public health in Riga - 5G4Lives · https://www.riga.lv/en/projects/development-5g-systems-protection-life-and-public-health-riga-5g4lives · published ? · [a7fd3054-71c6-4caa-9bf4-7e6b4595c8f7]
+   - stage = "intent" · words: "The aim of this approach is to improve police efficiency."
+     second reader: The quoted sentence states an aim but does not establish that drone operations are at the intent stage.
+   - date = "2024-01" · words: "31.01.2024. https://www.riga.lv/lv/jaunums/rigas-pasvaldibas-policija-sava-darba-saks-ieviest-automatizetus-dronu-lidojumus"
+     second reader: The passage gives the full date 31.01.2024, not the month-only value 2024-01.
+   ids: 6bfdf123-f252-4f21-85cc-d71fd63ec1ca,830cd47a-fb5d-4e03-b10c-3b631e54a709  (date row: 830cd47a-fb5d-4e03-b10c-3b631e54a709)
+
+#7 people · second reader: ok · {"role":"Pašvaldības policijas priekšnieka vietnieks","proofType":"quoted"}
+   page: Rīga kopā ar Turīnu plāno jaunas dronu tehnoloģijas pašvaldības policijas darbā par 900 000 eiro / Raksts · https://www.lsm.lv/raksts/zinas/latvija/29.01.2024-riga-kopa-ar-turinu-plano-jaunas-dronu-tehnologijas-pasvaldibas-policijas-darba-par-900-000-eiro.a540636/ · published ? · [b0b58dac-e977-42b3-94f3-98c5e9e91b84]
+   - role = "Pašvaldības policijas priekšnieka vietnieks" · words: "Pašvaldības policijas priekšnieka vietnieks Andrejs Aronovs skaidroja: "Plānojam izmantot autonomu dronu, patrulējot Ķīšezera un Vecāķu akvatorijās, proti, Rīgas jūras līča krasta zonu un Ķīšezeru."
+     EN: "Deputy Chief of Municipal Police Andrejs Aronovs explained: "We plan to use an autonomous drone to patrol the waters of Ķīšezers and Vecāķi, namely the coastal area of the Gulf of Riga and Ķīšezers."
+     second reader: The passage gives Andrejs Aronovs’s role as deputy chief of the Municipal Police.
+   - proofType = "quoted" · words: "Pašvaldības policijas priekšnieka vietnieks Andrejs Aronovs skaidroja: "Plānojam izmantot autonomu dronu, patrulējot Ķīšezera un Vecāķu akvatorijās, proti, Rīgas jūras līča krasta zonu un Ķīšezeru."
+     EN: "Deputy Chief of Municipal Police Andrejs Aronovs explained: "We plan to use an autonomous drone to patrol the waters of Ķīšezers and Vecāķi, namely the coastal area of the Gulf of Riga and Ķīšezers."
+     second reader: The passage introduces Aronovs’s explanation and gives his direct quotation.
+   ids: e0b1f6c7-d8ab-40d1-a6fb-cfb5493ac53c,b968d785-36b4-4264-96a3-55162376118b
+
+#8 people · second reader: ok · {"role":"Rīgas pašvaldības policijas priekšnieka vietnieks","proofType":"quoted"}
+   page: Rīgas pašvaldības policija savā darbā sāks ieviest automatizētus dronu lidojumus · https://nra.lv/latvija/riga/445859-rigas-pasvaldibas-policija-sava-darba-saks-ieviest-automatizetus-dronu-lidojumus.htm · published ? · [a3f8e5c0-c743-4294-ab8a-a827c95712a1]
+   - role = "Rīgas pašvaldības policijas priekšnieka vietnieks" · words: "Rīgas pašvaldības policijas priekšnieka vietnieks Andrejs Aronovs skaidro: “Dronus policijas darbā dažādu likumpārkāpumu fiksēšanai izmantojam jau vairākus gadus"
+     EN: "Riga Municipal Police Deputy Chief Andrejs Aronovs explains: “We have been using drones in police work to record various offences for several years"
+     second reader: The passage gives Andrejs Aronovs this exact role.
+   - proofType = "quoted" · words: "Rīgas pašvaldības policijas priekšnieka vietnieks Andrejs Aronovs skaidro: “Dronus policijas darbā dažādu likumpārkāpumu fiksēšanai izmantojam jau vairākus gadus"
+     EN: "Riga Municipal Police Deputy Chief Andrejs Aronovs explains: “We have been using drones in police work to record various offences for several years"
+     second reader: The passage says Andrejs Aronovs explains and directly quotes him.
+   ids: a17c6aa6-cdd8-4551-bffa-9ce637a001d8,55ed77ce-4210-4690-84b3-2ccf9f1373b1
+
+#9 people · second reader: wrong · {"role":"Head of Strategic Planning","proofType":"quoted"}
+   page: 5G4LIVES: protecting lives and the environment in Riga and Turin · https://digital-strategy.ec.europa.eu/en/library/5g4lives-protecting-lives-and-environment-riga-and-turin · published ? · [2a1d6c4f-dd21-4618-af9a-44f90ddb5e3b]
+   - role = "Head of Strategic Planning" · words: "Stanislavs Seiko, Head of Strategic Planning at Riga City Municipal Police"
+     second reader: The passage names Stanislavs Seiko as Head of Strategic Planning.
+   - proofType = "quoted" · words: "In this video, Stanislavs Seiko, Head of Strategic Planning at Riga City Municipal Police, and Artūrs Lindenbergs, Innovation Lead at Latvijas Mobilais Telefons, discuss how this EU-funded project helps address some of the practical challenges their cities face in this respect."
+     second reader: The passage says the two people discuss the project in a video; it does not identify this as a quote.
+   ids: 0fd95be5-62fd-4926-bb9b-f36492bb1907,000305b2-49ba-4a14-8f26-3c74d589cdf2
+
+#10 people · second reader: not_supported · {"role":"Riga local Government Police spokesperson","proofType":"speaking"}
+   page: Development of 5G systems for the protection of life and public health in Riga - 5G4Lives · https://www.riga.lv/en/projects/development-5g-systems-protection-life-and-public-health-riga-5g4lives · published ? · [a7fd3054-71c6-4caa-9bf4-7e6b4595c8f7]
+   - role = "Riga local Government Police spokesperson" · words: "Riga local Government Police spokesperson Stanislava Sheiko"
+     second reader: The proposal’s wording is not an exact passage; the page says “Riga local Government Police spokesperson Stanislava Sheiko”.
+   - proofType = "speaking" · words: "Doma Square/Saruna with Riga local Government Police spokesperson Stanislava Sheiko"
+     second reader: The passage identifies a radio segment but does not describe the spokesperson as speaking.
+   ids: e891555d-d3bc-4bb9-87b1-973a8f8d42eb,d926c786-fffa-4ce7-a9cb-4fad8d503933

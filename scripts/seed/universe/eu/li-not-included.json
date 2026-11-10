@@ -1,0 +1,70 @@
+{
+  "country": "LI",
+  "not_included": [
+    {
+      "native_name": "Liechtensteinischer Feuerwehrverband",
+      "proof_url": "https://feuerwehr.li/ueber-den-lfv/mitglieder/",
+      "reason": "Association of the 11 Gemeinde fire brigades and 4 works brigades; the brigades and Gemeinden buy, not the association (country map B). Useful as an events and peer channel (Floriansfeier, Delegiertenversammlung)."
+    },
+    {
+      "native_name": "Betriebsfeuerwehren Hilcona AG, Hilti AG, Ivoclar Vivadent AG, ThyssenKrupp Presta AG",
+      "proof_url": "https://feuerwehr.li/ueber-den-lfv/mitglieder/",
+      "reason": "Works fire brigades paid by the firms (FWG Art. 2/37); private. The llv.li page says 'In fünf Betriebe des Landes gibt es Betriebsfeuerwehren' while the LFV lists four ⚠."
+    },
+    {
+      "native_name": "Gemeindepolizei (10 Gemeinden)",
+      "proof_url": "https://www.landespolizei.li/adressen/gemeindepolizei",
+      "reason": "One or two officers per Gemeinde, part of the Gemeinde; noted on each Gemeinde row instead."
+    },
+    {
+      "native_name": "Bundesamt für Zoll und Grenzsicherheit (BAZG)",
+      "proof_url": "https://www.gesetze.li/konso/pdf/1923024000",
+      "reason": "Swiss customs and border guards work in Liechtenstein under the 1923 customs treaty (saved 793417e0). A Swiss account, not a Liechtenstein one (owner note)."
+    },
+    {
+      "native_name": "Rega - Schweizerische Rettungsflugwacht",
+      "proof_url": "https://www.landespolizei.li/adressen/rettungsorganisationen",
+      "reason": "Swiss air rescue, Zürich; on the Landespolizei list but a Swiss body."
+    },
+    {
+      "native_name": "Stiftung AP3 Luftrettung Liechtenstein",
+      "proof_url": "https://stiftung-ap3.li/",
+      "reason": "Charitable foundation supporting the AP3 air rescue (FL-002.711.068-9); noted on the AG row."
+    },
+    {
+      "native_name": "Heliport Balzers",
+      "proof_url": "https://www.landespolizei.li/adressen/rettungsorganisationen",
+      "reason": "No airport in Liechtenstein; the heliport is the AP3 base and a no-fly zone for drones (saved eb34bd0b). No operator body found as an official airport authority ⚠."
+    },
+    {
+      "native_name": "Ministerium für Gesellschaft und Justiz",
+      "proof_url": "https://www.staatskalender.li/ministerien",
+      "reason": "The prison reports to it, but the prison is organised inside the Landespolizei; not a buyer of drones."
+    },
+    {
+      "native_name": "Amt für Hochbau und Raumplanung (Bereich Zivilluftfahrt)",
+      "proof_url": "https://www.gesetze.li/konso/pdf/2024154000",
+      "reason": "The drone permit authority with the Swiss BAZL (LFG, saved a1f64a61); a regulator, not a buyer. Kept in buying-process.md."
+    },
+    {
+      "native_name": "KIT - Stiftung für Krisenintervention",
+      "proof_url": "https://www.landespolizei.li/adressen/rettungsorganisationen",
+      "reason": "Crisis intervention (psychological care); not a drone user segment."
+    },
+    {
+      "native_name": "Landesspital Vaduz",
+      "proof_url": "https://www.landespolizei.li/adressen/rettungsorganisationen",
+      "reason": "Hospital, not in the segment list."
+    },
+    {
+      "native_name": "Landschaften Oberland und Unterland",
+      "proof_url": "https://www.gesetze.li/konso/pdf/1921015000",
+      "reason": "Electoral districts (Verfassung Art. 1, saved bd9d88c9); no budget or buying role found."
+    },
+    {
+      "native_name": "Military, gendarmerie, coast guard, port, airport authority",
+      "proof_url": "https://www.gesetze.li/konso/pdf/1921015000",
+      "reason": "Liechtenstein has none of these segments (no army, landlocked, no airport) ⚠ (absence not stated on one saved page)."
+    }
+  ]
+}

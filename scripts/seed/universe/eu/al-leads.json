@@ -1,0 +1,50 @@
+{
+  "country": "AL",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/al/country-map.md (asp.gov.al, akmc.gov.al, openprocurement.al)",
+  "rows": [
+    {
+      "name": "State Police",
+      "native_name": "Policia e Shtetit",
+      "country": "AL",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "asp.gov.al",
+      "proof_url": "https://asp.gov.al/policia-e-shtetit-vijojne-kontrollet-dhe-monitorimi-i-qarkullimit-te-automjeteve/",
+      "checked_on": "2026-11-07",
+      "notes": "Own pages 55914288, 70f08038: police drones."
+    },
+    {
+      "name": "National Civil Protection Agency",
+      "native_name": "Agjencia Kombëtare e Mbrojtjes Civile",
+      "country": "AL",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "akmc.gov.al",
+      "proof_url": "https://akmc.gov.al/shqiperia-perdor-drone-termike-per-te-monitoruar-zjarret-e-egra/",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 7586e882: thermal drones for wildfires; DJI Mavic 3 Enterprise via the EU FloodNorthAlb project (EEAS 7d844939)."
+    },
+    {
+      "name": "Tirana Municipality",
+      "native_name": "Bashkia Tiranë",
+      "country": "AL",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "tirana.al",
+      "proof_url": "https://openprocurement.al/sq/tender/list?keyword=pa%20pilot",
+      "checked_on": "2026-11-07",
+      "notes": "Capital; runs the fire service. Bought a 'sistemit ajror pa pilot fotografik (uas)' for 6,480,000 ALL (Open Procurement Albania 94a1ca6f)."
+    },
+    {
+      "name": "Mirditë Municipality",
+      "native_name": "Bashkia Mirditë",
+      "country": "AL",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "mirdita.gov.al",
+      "proof_url": "https://openprocurement.al/sq/tender/list?keyword=dron",
+      "checked_on": "2026-11-07",
+      "notes": "Bought a 'Droni për MZSH' (fire service) (8faea212)."
+    }
+  ]
+}

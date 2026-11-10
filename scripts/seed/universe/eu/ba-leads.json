@@ -1,0 +1,84 @@
+{
+  "country": "BA",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/ba/country-map.md (msb.gov.ba, granpol.gov.ba, fmup.gov.ba, news)",
+  "rows": [
+    {
+      "name": "Ministry of Security of Bosnia and Herzegovina",
+      "native_name": "Ministarstvo sigurnosti Bosne i Hercegovine",
+      "country": "BA",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "msb.gov.ba",
+      "proof_url": "https://msb.gov.ba/hr/o-ministarstvu",
+      "checked_on": "2026-11-07",
+      "notes": "Own page b6d99bd3; Sektor za zaštitu i spašavanje (1f381890)."
+    },
+    {
+      "name": "Border Police of Bosnia and Herzegovina",
+      "native_name": "Granična policija Bosne i Hercegovine",
+      "country": "BA",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": "granpol.gov.ba",
+      "proof_url": "https://granpol.gov.ba/bs/portal/objava/eu-donira-opremu-visoke-tehnologije-vrijednu-14-miliona-km-za-jacanje-operativnih-kapaciteta-granicne-policije-bih-638856324000000000",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 88439b44: '25 dronova kratkog i srednjeg dometa' from the EU.",
+      "parent": "Ministarstvo sigurnosti Bosne i Hercegovine"
+    },
+    {
+      "name": "Ministry of Interior of Republika Srpska",
+      "native_name": "Ministarstvo unutrašnjih poslova Republike Srpske",
+      "country": "BA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "mup.vladars.rs",
+      "proof_url": "https://www.klix.ba/vijesti/bih/vlada-rs-a-za-nabavku-dronova-i-antidron-sistema-za-policiju-izdvaja-tri-miliona-km/261022120",
+      "checked_on": "2026-11-07",
+      "notes": "RS government sets aside 3,000,000 KM for drones and counter-drone systems for its MUP (news 86f070ff, 48f7f244). Official page not saved ⚠."
+    },
+    {
+      "name": "Federal Ministry of Interior",
+      "native_name": "Federalno ministarstvo unutrašnjih poslova",
+      "country": "BA",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "fmup.gov.ba",
+      "proof_url": "https://www.fmup.gov.ba/v2/stranica.php?idstranica=200",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 43818c29."
+    },
+    {
+      "name": "Ministry of Interior of Tuzla Canton",
+      "native_name": "Ministarstvo unutrašnjih poslova Tuzlanskog kantona",
+      "country": "BA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "mup.tk.gov.ba",
+      "proof_url": "https://federalna.ba/mup-tk-a-dronovi-nece-zamijeniti-policajce-ali-mijenjaju-nacin-intervencija-q48ym",
+      "checked_on": "2026-11-07",
+      "notes": "New 'Odsjek za bespilotne letjelice i zračno osmatranje' (federalna.ba c83bb234). Official page not saved ⚠."
+    },
+    {
+      "name": "Ministry of Interior of Zenica-Doboj Canton",
+      "native_name": "Ministarstvo unutrašnjih poslova Zeničko-dobojskog kantona",
+      "country": "BA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "mup.zdk.gov.ba",
+      "proof_url": "https://www.klix.ba/vijesti/bih/od-1-000-do-50-000-km-zenicka-policija-jedina-u-fbih-koristi-dronove-u-svojim-akcijama/170904018",
+      "checked_on": "2026-11-07",
+      "notes": "Zenica police use drones (klix a30348fc). Official page not saved ⚠."
+    },
+    {
+      "name": "Federal Civil Protection Administration",
+      "native_name": "Federalna uprava civilne zaštite",
+      "country": "BA",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "fucz.gov.ba",
+      "proof_url": "https://www.vecernji.ba/vijesti/civilna-zastita-kupuje-dronove-s-termovizijskim-kamerama-1622570",
+      "checked_on": "2026-11-07",
+      "notes": "2022 tender for two thermal drones (news bf17db51). Official page not saved ⚠."
+    }
+  ]
+}

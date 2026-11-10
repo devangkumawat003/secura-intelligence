@@ -1,0 +1,342 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 62d598cf-03b0-4d56-a59d-483de757de21 · Basel-Stadt Cantonal Police | Kantonspolizei Basel-Stadt · 6 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"expanded"} · (seen)
+   page: Die Basler Polizei will Drohnen weiterfliegen lassen · https://www.bzbasel.ch/basel/basel-stadt/die-basler-polizei-will-drohnen-weiterfliegen-lassen-ld.4153800 · published ? · [c8f615c8-86e9-4b37-a3a9-abd010f7306c]
+   - stage = "expanded" · words: "den Versuch um drei weitere Jahre zu verlängern und dafür grünes Licht bekommen hat."
+     second reader: The passage says the pilot is extended by three years, not that more drones or sites were added.
+   ids: 84d5fc59-cd2b-49c9-af94-12b84d433e0a
+
+#2 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Basel-Stadt: Polizei darf neu Drohnen an Demos einsetzen | Nau.ch · https://www.nau.ch/news/schweiz/basler-polizei-darf-neu-drohnen-an-demonstrationen-einsetzen-66758582 · published ? · [e42e3325-7140-4919-b39b-09dfd1fc0e39]
+   - stage = "intent" · words: "Drohnen können von der Kantonspolizei Basel-Stadt künftig auch an Demonstrationen, zur Dokumentation von Schadenplätzen oder bei der Personensuche eingesetzt werden."
+     EN: "Drones can in future also be used by the Basel-Stadt Cantonal Police at demonstrations, to document scenes of damage or in searches for people."
+     second reader: “künftig” indicates future use, which supports intent rather than current deployment.
+   - stage = "pilot" · words: "Die Basler Regierung hat die Verordnung über den Einsatz von unbemannten Luftfahrzeugen bei der Kantonspolizei im Rahmen eines Pilotprojekts gutgeheissen."
+     EN: "The Basel government approved the regulation on the use of unmanned aircraft by the cantonal police as part of a pilot project."
+     second reader: The page says the regulation was approved as part of a pilot project.
+   ids: ecf0d78f-66be-4245-89fb-04cfb28e470b,95e03a0c-ffa6-4371-af0c-7e18bec3c68f
+
+#3 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Interpellation Nr. 65 (Mai 2024) 24.5197.01 (PDF) · https://grosserrat.bs.ch/dokumente/100407/000000407353.pdf · published ? · [ed9434bf-d1be-4fd1-803f-86fc2dd4f425]
+   - stage = "pilot" · words: "Damit schafft er die rechtlichen Grundlagen zur Durchführung eines Pilotversuchs während zwei Jahren."
+     EN: "This creates the legal basis for conducting a pilot for two years."
+     second reader: The text says legal grounds are being created for a pilot trial; under the stage rules, this supports intent, not a running pilot.
+   - date = "2024-05-07" · words: "Am 7. Mai 2024 teilt der Regierungsrat mit, dass die Kantonspolizei Basel-Stadt künftig den Einsatz von Drohnen ausweiten kann."
+     EN: "On May 7, 2024, the government council announced that the Basel-Stadt Cantonal Police will be able to expand the use of drones in the future."
+     second reader: The page gives the date as 7 May 2024.
+   ids: d6d2c524-e8e7-407e-8c29-a010cef0d1e7,4207f697-7e0f-437f-9994-d4ca5a5d8413  (date row: 4207f697-7e0f-437f-9994-d4ca5a5d8413)
+
+#4 stage · second reader: missed · {"stage":"intent"} · (seen)
+   page: Interpellation Nr. 65 (Mai 2024) 24.5197.01 (PDF) · https://grosserrat.bs.ch/dokumente/100407/000000407353.pdf · published ? · [ed9434bf-d1be-4fd1-803f-86fc2dd4f425]
+   - stage = "intent" · words: "Damit schafft er die rechtlichen Grundlagen zur Durchführung eines Pilotversuchs während zwei Jahren."
+     second reader: Found by the second reader.
+   ids: f1c2965e-876e-463f-b6cc-7e402572dea7
+
+#5 stage · second reader: wrong · {"stage":"pilot"}
+   page: Regierungsrat des Kantons Basel-Stadt (PDF) · https://www.bs.ch/api/government-resolutions/document/198614fc2f064e30b72442bb1db68fa4-332/3/Dokument · published ? · [4edfe2c3-e5f1-4da9-8c47-6d8683e35bb4]
+   - stage = "pilot" · words: "Der Pilotversuch wurde in allen Einsatzbereichen im Jahr 2025 vollständig gestartet und verläuft ist bis dato vielversprechend."
+     EN: "The pilot was fully launched in all areas of operation in 2025 and has been promising to date."
+     second reader: The passage identifies it as a pilot trial and says it was fully launched across all operational areas.
+   - date = "2025" · words: "Der Pilotversuch wurde in allen Einsatzbereichen im Jahr 2025 vollständig gestartet und verläuft ist bis dato vielversprechend."
+     EN: "The pilot was fully launched in all areas of operation in 2025 and has been promising to date."
+     second reader: The passage gives a year, not a full date; it says the pilot was fully launched in 2025.
+   ids: aa947859-db8a-4f37-8288-96b32279935d,d1a49e4f-d3cb-463b-8284-e1ded4f2120c  (date row: d1a49e4f-d3cb-463b-8284-e1ded4f2120c)
+
+#6 people · second reader: ok · {"role":"Sprecher","proofType":"quoted"} · (seen)
+   page: Die Basler Polizei will Drohnen weiterfliegen lassen · https://www.bzbasel.ch/basel/basel-stadt/die-basler-polizei-will-drohnen-weiterfliegen-lassen-ld.4153800 · published ? · [c8f615c8-86e9-4b37-a3a9-abd010f7306c]
+   - role = "Sprecher" · words: "sagt Sprecher Toprak Yerguz."
+     second reader: The passage identifies Toprak Yerguz as a spokesperson.
+   - proofType = "quoted" · words: "«Bisher läuft der Versuch vielversprechend, aber wir konnten noch nicht genügend Erfahrungen sammeln, um abschliessend zu beurteilen, ob Anpassungen an den rechtlichen Grundlagen oder am operativen Betrieb nötig sind», sagt Sprecher Toprak Yerguz."
+     second reader: The quoted passage is a direct quotation from spokesperson Toprak Yerguz.
+   - date = "2026-04-20" · words: "20.04.2026, 11.00 Uhr"
+     second reader: The page gives the date as 20.04.2026.
+   ids: ec7da972-2345-4c5a-9354-e2c37346d5d8,408dabb3-25d6-4532-a4dd-8474cc3cf287,a657bd0d-8d0c-4779-8185-89eda71caa3b  (date row: a657bd0d-8d0c-4779-8185-89eda71caa3b)
+
+========== ACCOUNT 97c49267-aaec-4100-84e7-a36c8ca14d15 · armasuisse | armasuisse · 9 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"} · (seen)
+   page: Welche Mini- und Mikrodrohnen soll Armasuisse beschaffen? · https://www.srf.ch/news/schweiz/drohnengefahr-in-der-schweiz-wie-soll-sich-die-schweiz-gegen-drohnen-verteidigen · published ? · [356c6229-66c1-4dad-ae0b-108a28d6cc2a]
+   - stage = "procurement" · words: "Armasuisse hat den Auftrag, ein Drohnenabwehrsystem gegen Mini- und Mikrodrohnen zu beschaffen."
+     EN: "Armasuisse has been tasked with procuring a drone defence system against mini and micro drones."
+     second reader: The page says Armasuisse has the assignment to procure a counter-drone system; this supports procurement.
+   ids: 6b77fd7c-c87f-44cb-b0af-d68d5ffd0b70
+
+#2 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: Drohnen nutzen und Abwehren - Armasuisse testet Technologien - Sky News · https://skynews.ch/startseiten-news/drohnen-nutzen-und-abwehren-armasuisse-testet-technologien/ · published ? · [a220be26-04f5-4e30-b3ff-ceb4f53f0b89]
+   - stage = "deployed" · words: "Im August hat das Bundesamt für Rüstung Armasuisse im Rahmen einer NATO/PfP-Forschungskampagne technologische Tests im Bereich der Drohnenaufklärung durchgeführt."
+     EN: "In August, the Federal Office for Defence Procurement Armasuisse conducted technological tests in the field of drone reconnaissance as part of a NATO/PfP research campaign."
+     second reader: The passage describes technological tests, not an operational deployment; the stage is at most pilot.
+   ids: 87c9d9f0-eb85-4bab-ba7d-94d848e6bcab
+
+#3 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Drohnen nutzen und Abwehren - Armasuisse testet Technologien - Sky News · https://skynews.ch/startseiten-news/drohnen-nutzen-und-abwehren-armasuisse-testet-technologien/ · published ? · [a220be26-04f5-4e30-b3ff-ceb4f53f0b89]
+   - stage = "pilot" · words: "Noch bis zum 20. September testet Armasuisse mit Unterstützung der Gruppe Verteidigung und der RUAG verschiedene in- und ausländische Systeme zur Abwehr von Mini-Drohnen."
+     EN: "Until September 20, Armasuisse, with the support of the Defence Group and RUAG, is testing various domestic and foreign systems for countering mini-drones."
+     second reader: The passage says Armasuisse is testing systems, which supports the pilot stage.
+   - date = "2024-09" · words: "Die Versuche vom 9. bis 20. September 2024 finden auf dem ehemaligen Militärflugplatz in St. Stephan statt."
+     EN: "The trials from September 9 to 20, 2024, take place at the former military airfield in St. Stephan."
+     second reader: The words give the full period, 9–20 September 2024, not just the month.
+   ids: 6ce26e4d-defb-4192-9caf-890aae102489,aa792d50-fc07-44dc-96d2-5cb95557ce51  (date row: aa792d50-fc07-44dc-96d2-5cb95557ce51)
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: https://www.simap.ch/api/publications/v1/project/bf34885d-326e-4b17-a541-f08fd6242de5/publication-details/d558ba0a-61ea-4be9-98e0-1ef536f65238 (text of the organiser's page) · secura://pasted_text/bd0dfcb16d7b2ea24f7a173bc38620ed90cff4876c4710811639fdabc8edc9cf · published ? · [35779ed1-210c-4c30-a5ce-a649f3b570e4]
+   - stage = "intent" · words: "The Taskforce is to function as a permanent testbed until at least 2027."
+     second reader: “Is to function” describes a planned future role, supporting intent.
+   - date = "2027" · words: "The Taskforce is to function as a permanent testbed until at least 2027."
+     second reader: The quoted sentence states the year 2027.
+   ids: 86c15cda-9cea-48b7-aa19-4952f37de0ba,fc1414e0-1a51-40ad-bf92-86a65b33934f  (date row: fc1414e0-1a51-40ad-bf92-86a65b33934f)
+
+#5 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: https://www.simap.ch/api/publications/v1/project/641f3d37-fa8d-4153-86c6-abad43fa1d12/publication-details/69480263-8a6d-4adb-8673-6618574a8526 (text of the organiser's page) · secura://pasted_text/60bdb82ed0a376ecee139b368512cf12d052c3757bdea41efdf8742ad034a8b1 · published ? · [792a8630-bc6d-4986-b38f-d72588c27722]
+   - stage = "intent" · words: "a project proposal is to be developed as part of a public tender, which will take the form of a study contract"
+     EN: "a project proposal is to be developed as part of a public tender, which will take the form of a study contract"
+     second reader: The quoted English passage says a project proposal is to be developed as part of a future public tender.
+   ids: f9c9196b-41cb-4dec-8062-67a84138b669
+
+#6 money/grant · second reader: ok · {"grant.amount":"zweistelliger Millionenbetrag"} · (seen)
+   page: Schweizer Rüstungsindustrie - Armasuisse will selber Kampfdrohnen bauen · https://www.srf.ch/news/schweiz/schweizer-ruestungsindustrie-armasuisse-will-selber-kampfdrohnen-bauen · published ? · [2707940e-ebc5-4dc6-accf-935e40c0c940]
+   - grant.amount = "zweistelliger Millionenbetrag" · words: "Für die drei Jahre dauernde Entwicklungsphase wird ein zweistelliger Millionenbetrag aufgewendet."
+     EN: "A double-digit million amount will be spent on the three-year development phase."
+     second reader: The passage states a two-digit-million amount for the three-year development phase.
+   ids: 0ad83ff9-1aab-41e0-ba75-f1f78498a826
+
+#7 money/tender · second reader: ok · {"tender.estimatedValue":"324300000 CHF"} · (seen)
+   page: Mini Unmanned Aerial Systems (MUAS), MUAS components/assemblies, complementary accessories and services · https://ted.europa.eu/en/notice/-/detail/634673-2025 · published ? · [1bd78805-cba7-4b04-b2fd-dd20d5c1b59e]
+   - tender.estimatedValue = "324300000 CHF" · words: "Awarded value: 324300000 CHF"
+     second reader: The page gives the awarded value as 324300000 CHF.
+   - date = "2025-09-26" · words: "Contract concluded: 2025-09-26"
+     second reader: The page states the contract was concluded on 2025-09-26.
+   ids: df4c6597-84f0-4b14-8221-d5d9ca930f19,6b755022-6f9f-4c27-93ec-0cecbcdf2408  (date row: 6b755022-6f9f-4c27-93ec-0cecbcdf2408)
+
+#8 date · second reader: - · {} · (seen)
+   page: Armasuisse testet Drohnen: Welche Firmen waren auf dem San Bernardino? · https://www.20min.ch/story/drohnentest-jetzt-ist-klar-welche-firmen-im-auftrag-der-armee-getestet-haben-103504945 · published ? · [2c2e3a29-18a0-4784-9b2e-7ed91a887cb9]
+   - date = "2025-12-17" · words: "San Bernardino, 17. Dezember 2025: In der verschneiten Gebirgslandschaft direkt beim San-Bernardino-Tunnel ertönt ein Surren."
+     EN: "San Bernardino, 17 December 2025: In the snowy mountain landscape right by the San Bernardino Tunnel, a buzzing sound can be heard."
+   ids: 2ba50a48-409e-44ff-ab40-52a9f981e541  (date row: 2ba50a48-409e-44ff-ab40-52a9f981e541)
+
+#9 date · second reader: ok · {} · (seen)
+   page: Mini Unmanned Aerial Systems (MUAS), MUAS components/assemblies, complementary accessories and services · https://ted.europa.eu/en/notice/-/detail/385457-2025 · published ? · [b33619d7-4e31-4a4c-b922-4ad56b8f8aff]
+   - date = "2025-06-16" · words: "Published: 2025-06-16"
+     second reader: The publication date is stated as 2025-06-16.
+   ids: ecce7b69-d474-4963-bb2b-cad7837413cf  (date row: ecce7b69-d474-4963-bb2b-cad7837413cf)
+
+========== ACCOUNT b34d3a97-2a77-4193-9f93-83c2f054459d · Aargau Cantonal Police | Kantonspolizei Aargau · 11 facts waiting
+
+#1 dock · second reader: missed · {"model":"Vertical Take-Off and Landing (VTOL)-Drohne"} · (seen)
+   page: Neue Drohne soll Aargauer Polizei bei Fahndungen helfen · https://www.aargauerzeitung.ch/aargau/kanton-aargau/neue-drohne-soll-aargauer-polizei-bei-fahndungen-helfen-ld.4197251 · published ? · [88180f7c-eacc-4ba8-975b-8b03130eab07]
+   - model = "Vertical Take-Off and Landing (VTOL)-Drohne" · words: "Getestet wird ab kommender Woche, wie die Kantonspolizei Aargau verrät, eine sogenannte Vertical Take-Off and Landing (VTOL)-Drohne"
+     second reader: Found by the second reader.
+   ids: e8a5f825-152d-4fa5-a74a-6e002ca2150f
+
+#2 dock · second reader: missed · {"model":"Starrflügeldrohne"} · (seen)
+   page: Kantonspolizei Aargau testet neuartige Drohne · https://www.aargauerzeitung.ch/aargau/kanton-aargau/umfassender-feldtest-kantonspolizei-aargau-testet-neuartige-drohne-ld.2770929 · published ? · [f270c051-8f21-4817-80ca-d79c4d779ea3]
+   - model = "Starrflügeldrohne" · words: "Ab dieser Woche führt die Kantonspolizei einen umfassenden Feldtest mit einer bei ausländischen Sicherheitsbehörden bewährten sogenannten Starrflügeldrohne durch."
+     second reader: Found by the second reader.
+   ids: be1bab48-5e4d-421f-bff6-29634cdbbd92
+
+#3 dock · second reader: wrong · {"count":10} · (seen)
+   page: Drohnenflüge der Polizei nehmen rasant zu – das steckt dahinter · https://www.srf.ch/news/schweiz/polizeiarbeit-aus-der-luft-drohnenfluege-der-polizei-nehmen-massiv-zu-das-steckt-dahinter · published ? · [e831b7c0-39b1-42d4-b1d3-bedca32318d9]
+   - count = 10 · words: "Die Kapo Aargau verfügt derzeit über zehn Drohnen."
+     EN: "The Aargau Cantonal Police currently has ten drones."
+     second reader: The ten are drones, not docks.
+   ids: aee69fbb-fce0-407b-98fd-e40a98b8ec52
+
+#4 stage · second reader: not_supported · {"stage":"intent"}
+   page: 1,7 Millionen für Polizeidrohnen: Aargauer Kantonspolizei will sie ab 2028 fliegen lassen · https://www.aargauerzeitung.ch/aargau/kanton-aargau/artikel-ld.4233686 · published ? · [d6183401-a210-408f-ad03-728593fc287f]
+   - stage = "intent" · words: "Die Fluggeräte sollen Einsatzorte innert 15 Minuten erreichen – und bei Notrufen, Fahndungen und Vermisstensuchen helfen."
+     EN: "The aircraft are intended to reach operation sites within 15 minutes—and help with emergency calls, searches for suspects, and searches for missing persons."
+     second reader: These words describe the drones’ intended capabilities, but do not themselves state a programme stage.
+   ids: 96d19695-8c85-4a03-ae7a-68834a680791
+
+#5 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: Aarau: Kantonspolizei verhängt grosse Drohnenverbotszone · https://www.aargauerzeitung.ch/aargau/aarau/aarau-kantonspolizei-verhaengt-grosse-drohnenverbotszone-ld.4195957 · published ? · [52383259-a871-4d33-8abb-d814ccfbda53]
+   - stage = "deployed" · words: "Die Kantonspolizei werde die Flugverbotszone technisch überwachen und auf Widerhandlungen reagieren, teilt sie mit."
+     EN: "The cantonal police will technically monitor the no-fly zone and respond to violations, it says."
+     second reader: The sentence says the police will monitor the zone and respond; this is future tense and does not establish a deployed programme.
+   ids: ee460a42-9e32-4bbe-81f0-2ce888d202df
+
+#6 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Kantonspolizei Aargau testet neuartige Drohne · https://www.aargauerzeitung.ch/aargau/kanton-aargau/umfassender-feldtest-kantonspolizei-aargau-testet-neuartige-drohne-ld.2770929 · published ? · [f270c051-8f21-4817-80ca-d79c4d779ea3]
+   - stage = "pilot" · words: "Die Kantonspolizei Aargau führt ab dieser Woche einen Feldtest mit einer neuen Drohne durch."
+     EN: "Aargau Cantonal Police is conducting a field test with a new drone starting this week."
+     second reader: The page says a field test is being conducted, which supports the pilot stage.
+   - date = "2025" · words: "12.05.2025, 15.23 Uhr"
+     EN: "12.05.2025, 15.23"
+     second reader: The page gives the full date 12.05.2025; the proposed value is only the year.
+   ids: 9890fcf2-b377-4b29-82a2-f9204b7e35c5,7099bd2f-99bc-4282-bf8e-f44337ea8161  (date row: 7099bd2f-99bc-4282-bf8e-f44337ea8161)
+
+#7 stage · second reader: ok · {"stage":"procurement"} · (seen)
+   page: https://www.simap.ch/api/publications/v1/project/dabb952f-8e92-41f4-9374-20d0be1e50b1/publication-details/468d676e-7966-44ec-a4e7-c66038427059 (text of the organiser's page) · secura://pasted_text/7e0e63ff47134858261b137ce91d8f550dac3806b0996a2fb6d7ab0488d65486 · published ? · [7d56d85f-3bcf-4755-8963-e663f9e63bae]
+   - stage = "procurement" · words: "Ausgeschrieben wird ein digitales Luftlage- und Kollisionswarnsystem (LKS) als schlüsselfertige Soft-warelösung (SaaS)."
+     EN: "A digital airspace monitoring and collision warning system (LKS) is being tendered as a turnkey software solution (SaaS)."
+     second reader: The page says the system is being put out to tender, which supports procurement.
+   - date = "2026-08-28" · words: ""publicationDate":"2026-08-28""
+     second reader: The publication date is stated as 2026-08-28.
+   ids: 348a0306-0a2d-433e-b37b-ff835f5f835a,04d235ae-6bf4-4d4f-b329-7bd27820d03b  (date row: 04d235ae-6bf4-4d4f-b329-7bd27820d03b)
+
+#8 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: Drohnenflüge der Polizei nehmen rasant zu – das steckt dahinter - News - SRF (text of the organiser's page) · secura://pasted_text/2507d1ffc00115e832ed23e9ef3c1855cd91228c0950718b9a0161f85f740dfb · published ? · [339b96ef-53b5-42e9-992e-12584505ea34]
+   - stage = "deployed" · words: "Die Kapo Aargau verfügt derzeit über zehn Drohnen."
+     EN: "The Aargau Cantonal Police currently has ten drones."
+     second reader: Having ten drones does not itself establish that they are in use.
+   ids: fc360de1-7e7f-42a4-8891-f2f56535e2f7
+
+#9 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: https://www.simap.ch/api/publications/v1/project/7d291f69-8826-4d3e-87e4-87a810a18c79/publication-details/6d5d7be4-9c74-4a88-bf88-3fb2b33bbe09 (text of the organiser's page) · secura://pasted_text/0211d09bec7a78c248d11f6a3e7f5dd940edd622fdf9c479e91dfb95a3c052be · published ? · [9e636e07-8993-401a-8b5b-a49a95c750dc]
+   - stage = "intent" · words: "Die Kantonspolizei Aargau sucht Informationen über am Markt verfügbare, temporär installierbare Drohnendetektions- und Abwehrsysteme"
+     EN: "Aargau Cantonal Police is seeking information about commercially available, temporarily installable drone detection and defence systems"
+     second reader: The page describes an RFI seeking market information, supporting intent rather than an active deployment.
+   - date = "2026-10-05" · words: "bis zum 05. Oktober 2026"
+     EN: "by 05 October 2026"
+     second reader: The passage states the full date, 05 October 2026.
+   ids: 9c84d229-8940-4d61-900e-cf0960cad2ea,93985f98-dc1c-40e6-a88a-b507a2fe3476  (date row: 93985f98-dc1c-40e6-a88a-b507a2fe3476)
+
+#10 money/grant · second reader: not_supported · {"grant.amount":"1,7 Millionen Franken"}
+   page: 1,7 Millionen für Polizeidrohnen: Aargauer Kantonspolizei will sie ab 2028 fliegen lassen · https://www.aargauerzeitung.ch/aargau/kanton-aargau/artikel-ld.4233686 · published ? · [d6183401-a210-408f-ad03-728593fc287f]
+   - grant.amount = "1,7 Millionen Franken" · words: "Der Regierungsrat will 2027 rund 1,7 Millionen Franken in ein neues Drohnensystem der Kantonspolizei investieren."
+     EN: "The cantonal government intends to invest around 1.7 million francs in 2027 in a new drone system for the cantonal police."
+     second reader: The quote says the government wants to invest the money in 2027; this is a proposed investment, not a grant.
+   - date = "2027" · words: "Der Regierungsrat will 2027 rund 1,7 Millionen Franken in ein neues Drohnensystem der Kantonspolizei investieren."
+     EN: "The cantonal government intends to invest around 1.7 million francs in 2027 in a new drone system for the cantonal police."
+     second reader: The passage explicitly states 2027.
+   ids: 4b795130-47c3-4121-820a-457cbcd9c0cf,a418d899-cbe5-4f54-bb47-03d68f7d2a9a  (date row: a418d899-cbe5-4f54-bb47-03d68f7d2a9a)
+
+#11 money/tender · second reader: ok · {"tender.title":"Drohnendetektions- und Abwehrsysteme","tender.reference":"43142-01","tender.deadline":"2026-10-05","tender.portal":"simap.ch"} · (seen)
+   page: https://www.simap.ch/api/publications/v1/project/7d291f69-8826-4d3e-87e4-87a810a18c79/publication-details/6d5d7be4-9c74-4a88-bf88-3fb2b33bbe09 (text of the organiser's page) · secura://pasted_text/0211d09bec7a78c248d11f6a3e7f5dd940edd622fdf9c479e91dfb95a3c052be · published ? · [9e636e07-8993-401a-8b5b-a49a95c750dc]
+   - tender.title = "Drohnendetektions- und Abwehrsysteme" · words: ""de":"Drohnendetektions- und Abwehrsysteme""
+     EN: ""de":"Drone detection and defence systems""
+     second reader: The title matches the German title shown on the page.
+   - tender.reference = "43142-01" · words: ""publicationNumber":"43142-01""
+     EN: ""publicationNumber":"43142-01""
+     second reader: The publication number is stated as 43142-01.
+   - tender.deadline = "2026-10-05" · words: "bis zum 05. Oktober 2026"
+     EN: "by 05 October 2026"
+     second reader: The passage states the deadline as 05 October 2026.
+   - tender.portal = "simap.ch" · words: ""publishers":[{"id":"c92c5781-c89a-4f93-94b1-f2061c35e556","name":"simap.ch"}]"
+     second reader: The publisher is named simap.ch.
+   ids: 4c4fda98-8c11-4fa0-a39a-54b19f53bc03,6ea01298-454f-4716-9d85-dcf15d579dcf,ac1c7059-d353-4b43-a36d-7feff642cbbc,21aaa3dc-319a-48bb-b9c0-29b0fd4ac786
+
+========== ACCOUNT f72f3e4a-73ad-45f5-8a4f-3d9f1b367940 · St. Gallen Cantonal Police | Kantonspolizei St.Gallen · 15 facts waiting
+
+#1 dock · second reader: - · {"count":18} · (seen)
+   page: Top Public Safety Drone Programs in Europe · https://enterprise-insights.dji.com/blog/top-public-safety-drone-programs-in-europe · published ? · [39fbe53e-486e-4633-ba12-5a24238237c1]
+   - count = 18 · words: "In addition to their full-time pilots, they have an additional 18 auxiliary pilots from several different departments."
+   ids: 686319e1-5d86-49f2-a6ad-edcb58450a9a
+
+#2 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: Geblitzt wird jetzt auch aus der Luft: Die Kantonspolizei St. Gallen überwacht Autofahrer unbemerkt mit Drohnen · https://www.nzz.ch/schweiz/geblitzt-wird-auch-aus-der-luft-mit-drohnen-ueberwacht-die-polizei-autofahrer-unbemerkt-von-oben-ld.10035694 · published ? · [c16a5937-cb62-4177-b510-895fc90e0d7a]
+   - stage = "deployed" · words: "Die Kantonspolizei St. Gallen informierte am Freitag an einer Medienkonferenz darüber, dass sie seit Anfang dieses Jahres bei Verkehrskontrollen gezielt Drohnen einsetze. Bisher sei es zu insgesamt sechs Einsätzen gekommen"
+     EN: "The St. Gallen Cantonal Police announced at a media conference on Friday that since the beginning of this year it has been deliberately using drones during traffic checks. So far, there have been a total of six deployments."
+     second reader: The page says the police have used drones since the beginning of the year and made six deployments.
+   - stage = "expanded" · words: "Das Fazit sei positiv, weshalb Drohnen zur Überwachung des Verkehrs auch in Zukunft eingesetzt würden."
+     EN: "The conclusion was positive, which is why drones would also be used to monitor traffic in the future."
+     second reader: Future use is stated, but the sentence supports intent, not expanded deployment.
+   ids: b7852eea-62ae-4bb6-8023-64c298549bf1,84e5606c-ec8a-452c-9cec-d4dbf0f4bf83
+
+#3 stage · second reader: wrong · {"stage":"expanded"} · (seen)
+   page: Unsichtbare Gefahr für Raser: St. Gallen überwacht Strassen per Drohne · https://www.20min.ch/story/drohnen-test-erfolgreich-st-galler-polizei-jagt-raser-auch-zukuenftig-aus-der-luft-103650685 · published ? · [f1ecab0f-fb86-4799-9d21-21bcdc41f178]
+   - stage = "expanded" · words: "Nach einer Testphase kommen die Drohnen auch künftig im Strassenverkehr zum Einsatz."
+     EN: "After a test phase, the drones will continue to be used in road traffic."
+     second reader: The passage says the drones will continue to be used after a test; it does not say the programme expanded.
+   ids: b43ea3fa-c561-4170-8fe3-420ec1ee10e5
+
+#4 stage · second reader: ok · {"stage":"deployed"}
+   page: Controlli di velocità con i droni, la polizia sangallese è soddisfatta · https://www.bluewin.ch/it/attualita/svizzera/controlli-di-velocita-con-i-droni-la-polizia-sangallese-e-soddisfatta-li.3638128 · published ? · [a1f6cd87-9f1c-4780-b0d1-254819a1f51f]
+   - stage = "deployed" · words: "Da quest'anno la polizia cantonale di San Gallo si affida ai droni per effettuare controlli stradali, in particolare per individuare eccessi di velocità e comportamenti pericolosi alla guida."
+     EN: "Since this year, the cantonal police of St. Gallen have relied on drones to carry out road checks, in particular to detect speeding and dangerous driving."
+     second reader: The page says the drones are officially used for targeted road checks from this year.
+   ids: c03f339d-8c93-481a-88d9-a1749c51e7a7
+
+#5 people · second reader: not_supported · {"role":"Leiter der Verkehrspolizei der Kantonspolizei St. Gallen","championRole":"running"} · (seen)
+   page: Drohnenkontrollen gegen Raser im Kanton St. Gallen in der Kritik · https://www.srf.ch/news/schweiz/gegen-raser-st-gallen-misst-jetzt-offiziell-geschwindigkeiten-mit-drohnen · published ? · [b6a0414f-8b62-4842-a5de-30ca4b835960]
+   - role = "Leiter der Verkehrspolizei der Kantonspolizei St. Gallen" · words: "Philipp Sennhauser, Leiter der Verkehrspolizei der Kantonspolizei St. Gallen."
+     EN: "Philipp Sennhauser, head of the traffic police of St. Gallen Cantonal Police."
+     second reader: The passage names Philipp Sennhauser and gives this role.
+   - championRole = "running" · words: "betont Philipp Sennhauser, Leiter der Verkehrspolizei der Kantonspolizei St. Gallen."
+     EN: "emphasizes Philipp Sennhauser, head of the traffic police of St. Gallen Cantonal Police."
+     second reader: The passage identifies his police role but does not establish that he runs the drone programme.
+   ids: ebd80f6e-73af-466d-9c47-82d7df55b871,5e3eabeb-4149-4e52-9208-94b3ffe18901
+
+#6 people · second reader: ok · {"role":"Dozent für Staats- und Verwaltungsrecht","proofType":"quoted"} · (seen)
+   page: Geblitzt wird jetzt auch aus der Luft: Die Kantonspolizei St. Gallen überwacht Autofahrer unbemerkt mit Drohnen · https://www.nzz.ch/schweiz/geblitzt-wird-auch-aus-der-luft-mit-drohnen-ueberwacht-die-polizei-autofahrer-unbemerkt-von-oben-ld.10035694 · published ? · [c16a5937-cb62-4177-b510-895fc90e0d7a]
+   - role = "Dozent für Staats- und Verwaltungsrecht" · words: "Patrice Zumsteg, Dozent für Staats- und Verwaltungsrecht an der Zürcher Hochschule für Angewandte Wissenschaften (ZHAW)"
+     EN: "Patrice Zumsteg, lecturer in public and administrative law at the Zurich University of Applied Sciences (ZHAW)"
+     second reader: The page gives this exact role for Patrice Zumsteg.
+   - proofType = "quoted" · words: "erklärt Zumsteg der NZZ"
+     EN: "Zumsteg explains to the NZZ"
+     second reader: The words show Zumsteg explaining his view to the NZZ.
+   ids: 21bf2a04-90d0-4753-8de1-b5d804b3f2dc,77cf0124-04e3-4305-aff8-f0cf07dc27fa
+
+#7 people · second reader: ok · {"role":"Leiter Verkehrspolizei"} · (seen)
+   page: Drohnen der St. Galler Kantonspolizei in der Kritik · https://www.inside-it.ch/drohnen-der-st-galler-kantonspolizei-in-der-kritik-20261020 · published ? · [9438e1f6-a72f-4a39-811c-4f2965168fa7]
+   - role = "Leiter Verkehrspolizei" · words: "sagte Philipp Sennhauser, Leiter Verkehrspolizei."
+     EN: "said Philipp Sennhauser, head of traffic police."
+     second reader: The passage names Philipp Sennhauser as Leiter Verkehrspolizei.
+   ids: 07835dc8-3336-4a11-9cab-cb89530a104f
+
+#8 people · second reader: ok · {"proofType":"quoted"} · (seen)
+   page: Drohnen der St. Galler Kantonspolizei in der Kritik · https://www.inside-it.ch/drohnen-der-st-galler-kantonspolizei-in-der-kritik-20261020 · published ? · [9438e1f6-a72f-4a39-811c-4f2965168fa7]
+   - proofType = "quoted" · words: "sagte Philipp Sennhauser, Leiter Verkehrspolizei."
+     EN: "said Philipp Sennhauser, head of traffic police."
+     second reader: The passage says Philipp Sennhauser said this, supporting quoted.
+   ids: 838a4396-d3ce-42cf-be21-3482cf5f8f25
+
+#9 people · second reader: not_supported · {"championRole":"running"} · (seen)
+   page: Drohnen der St. Galler Kantonspolizei in der Kritik · https://www.inside-it.ch/drohnen-der-st-galler-kantonspolizei-in-der-kritik-20261020 · published ? · [9438e1f6-a72f-4a39-811c-4f2965168fa7]
+   - championRole = "running" · words: "Philipp Sennhauser von der Kantonspolizei erwiderte: "So wie wir die Drohnen einsetzen, sind wir überzeugt, dass es rechtlich standhält, auch vor der höchsten Instanz, dem Bundesgericht.""
+     EN: "Philipp Sennhauser of the cantonal police replied: "We are convinced that the way we use the drones is legally sound, even before the highest court, the Federal Supreme Court.""
+     second reader: The quote defends the legality of their drone use; it does not establish that Sennhauser is running the programme.
+   ids: e9b450fa-2e78-464d-977e-088054e1864c
+
+#10 people · second reader: ok · {"role":"Polizeisprecher","proofType":"quoted"} · (seen)
+   page: Drohnenflüge der Polizei nehmen rasant zu – das steckt dahinter · https://www.srf.ch/news/schweiz/polizeiarbeit-aus-der-luft-drohnenfluege-der-polizei-nehmen-massiv-zu-das-steckt-dahinter · published ? · [e831b7c0-39b1-42d4-b1d3-bedca32318d9]
+   - role = "Polizeisprecher" · words: "so Polizeisprecher Milo Frey."
+     EN: "says police spokesperson Milo Frey."
+     second reader: The passage identifies Milo Frey as a Polizeisprecher.
+   - proofType = "quoted" · words: "Neue Modelle könnten auch bei schwierigen Wetterbedingungen fliegen, so Polizeisprecher Milo Frey."
+     EN: "New models could also fly in difficult weather conditions, says police spokesperson Milo Frey."
+     second reader: Milo Frey is attributed the statement about models flying in difficult weather.
+   ids: a062b53d-4047-45c3-aa2c-48dc93e58491,658c9864-0ffb-49a6-a6c9-f4dc1b8cfc5d
+
+#11 people · second reader: not_supported · {"role":"Polizeisprecher","proofType":"quoted"} · (seen)
+   page: Drohnenflüge der Polizei nehmen rasant zu – das steckt dahinter - News - SRF (text of the organiser's page) · secura://pasted_text/2507d1ffc00115e832ed23e9ef3c1855cd91228c0950718b9a0161f85f740dfb · published ? · [339b96ef-53b5-42e9-992e-12584505ea34]
+   - role = "Polizeisprecher" · words: "so Polizeisprecher Milo Frey."
+     EN: "says police spokesperson Milo Frey."
+     second reader: Milo Frey is identified as a Polizeisprecher.
+   - proofType = "quoted" · words: "Neue Modelle könnten auch bei schwierigen Wetterbedingungen fliegen, so Polizeisprecher Milo Frey."
+     EN: "New models could also fly in difficult weather conditions, says police spokesperson Milo Frey."
+     second reader: The passage reports Frey's statement but does not quote it; the quoted passage is a separate sentence.
+   ids: 891d6520-17cb-4111-812c-943c219f3e11,bddaf26f-2007-437c-a912-c0a2c32cd040
+
+#12 people · second reader: ok · {"role":"Leiter Verkehrspolizei","proofType":"quoted"} · (seen)
+   page: St. Galler Kantonsräte hinterfragen Rechtsgrundlage für Drohnen · https://www.radiocentral.ch/news/schweiz/st-galler-kantonsraete-hinterfragen-rechtsgrundlage-fuer-drohnen-165797501 · published ? · [e098b021-f458-4218-b72b-3bd12ec3c46c]
+   - role = "Leiter Verkehrspolizei" · words: "sagte Philipp Sennhauser, Leiter Verkehrspolizei, an der Medienkonferenz."
+     EN: "said Philipp Sennhauser, head of traffic police, at the media conference."
+     second reader: The passage gives Sennhauser's role as Leiter Verkehrspolizei.
+   - proofType = "quoted" · words: "sagte Philipp Sennhauser, Leiter Verkehrspolizei, an der Medienkonferenz."
+     EN: "said Philipp Sennhauser, head of traffic police, at the media conference."
+     second reader: The passage says Philipp Sennhauser said this at the media conference.
+   ids: 811a2cf5-7eb7-4167-b002-9a779faf1964,e9198e3b-58ad-43ad-b1dd-1ad2341e3fdf
+
+#13 date · second reader: ok · {} · (seen)
+   page: Kantonspolizei St.Gallen setzt Drohnen gegen Raser ein · https://www.tagblatt.ch/ostschweiz/ressort-ostschweiz/kantonspolizei-stgallen-setzt-drohnen-gegen-raser-ein-ld.4251736 · published ? · [2c9377d3-0e8d-44a9-b7ce-58832a5decf7]
+   - date = "2026" · words: "16.10.2026, 18.27 Uhr"
+     EN: "16.10.2026, 18:27"
+     second reader: The publication date shown is 16.10.2026.
+   ids: f4923f9a-7b5c-4d3f-99e2-ba7f37400d25  (date row: f4923f9a-7b5c-4d3f-99e2-ba7f37400d25)
+
+#14 date · second reader: ok · {} · (seen)
+   page: Unsichtbare Gefahr für Raser: St. Gallen überwacht Strassen per Drohne · https://www.20min.ch/story/drohnen-test-erfolgreich-st-galler-polizei-jagt-raser-auch-zukuenftig-aus-der-luft-103650685 · published ? · [f1ecab0f-fb86-4799-9d21-21bcdc41f178]
+   - date = "2026-10-16" · words: "Publiziert16. Oktober 2026, 11:15"
+     EN: "Published 16 October 2026, 11:15"
+     second reader: The publication line gives 16 October 2026.
+   ids: 88b1ef30-9cc6-417b-9c2f-7bcfc7331d09  (date row: 88b1ef30-9cc6-417b-9c2f-7bcfc7331d09)
+
+#15 date · second reader: ok · {}
+   page: Controlli di velocità con i droni, la polizia sangallese è soddisfatta · https://www.bluewin.ch/it/attualita/svizzera/controlli-di-velocita-con-i-droni-la-polizia-sangallese-e-soddisfatta-li.3638128 · published ? · [a1f6cd87-9f1c-4780-b0d1-254819a1f51f]
+   - date = "2020" · words: "Dal 2020 a San Gallo la polizia si avvale dei droni per la ricerca di persone scomparse"
+     EN: "Since 2020 in St. Gallen, the police have used drones to search for missing people"
+     second reader: The passage explicitly states that the police have used drones for these purposes since 2020.
+   ids: 95c77926-7074-452c-9e5b-704332d7f177  (date row: 95c77926-7074-452c-9e5b-704332d7f177)

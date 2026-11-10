@@ -1,0 +1,28 @@
+{
+  "country": "SM",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/sm/country-map.md (gendarmeria.sm, gov.sm)",
+  "rows": [
+    {
+      "name": "San Marino Gendarmerie",
+      "native_name": "Gendarmeria",
+      "country": "SM",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": "gendarmeria.sm",
+      "proof_url": "https://www.gendarmeria.sm/on-line/home.html",
+      "checked_on": "2026-11-07",
+      "notes": "Own site 4e5bd3d2. In the Rallylegend control room with Polizia Civile, where 'quattro operatori-piloti' flew drones (8a27a822; whose pilots ⚠)."
+    },
+    {
+      "name": "San Marino Civil Police",
+      "native_name": "Corpo di Polizia Civile",
+      "country": "SM",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "poliziacivile.sm",
+      "proof_url": "https://www.gov.sm/pub2/GovSM/poliziacivile/",
+      "checked_on": "2026-11-07",
+      "notes": "Own gov.sm page 0290cdee: 'Comando Corpo di Polizia Civile'; its 'Sezione Antincendio' is the state's fire service (e-mail domain poliziacivile.sm on the page)."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "country": "DK",
+  "source_list": "forsvaret.dk organisation pages; fmi.dk; hjemmevaernet.dk; CVR register datacvr.virk.dk — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Danish Ministry of Defence",
+      "native_name": "Forsvarsministeriet",
+      "country": "DK",
+      "agency_type": "ministry_of_defence",
+      "region": "Region Hovedstaden",
+      "domain": null,
+      "proof_url": "https://datacvr.virk.dk/enhed/virksomhed/25775635",
+      "checked_on": "2026-11-06",
+      "notes": "Ministry (departementet). Parent of Forsvaret, Hjemmeværnet and FMI here. Register name 'Forsvarsministeriet, Departementet'. Register: CVR 25775635 (Holmens Kanal 9, 1060 København K; register municipality København). Region: the region of the register municipality København (Danmarks Statistik area list)."
+    },
+    {
+      "name": "Danish Defence",
+      "native_name": "Forsvaret",
+      "country": "DK",
+      "agency_type": "ministry_of_defence",
+      "region": "Region Nordjylland",
+      "domain": "forsvaret.dk",
+      "proof_url": "https://datacvr.virk.dk/enhed/virksomhed/16287180",
+      "checked_on": "2026-11-06",
+      "notes": "The armed forces. Proof page forsvaret.dk organisation (saved 142cb531). Register name 'Forsvaret og Forsvarsministeriets styrelser', a shared CVR whose production units include Defence and agency sites (e.g. Hjemmeværnsskolen Nymindegablejren, P 1010683668). Parent of Militærpolitiet, Søværnet and JRCC here. Register: CVR 16287180 (Arsenalvej 55, 9800 Hjørring; register municipality Hjørring). Region: the region of the register municipality Hjørring (Danmarks Statistik area list).",
+      "parent": "Forsvarsministeriet"
+    },
+    {
+      "name": "Danish Defence Acquisition and Logistics Organisation (DALO/FMI)",
+      "native_name": "Forsvarsministeriets Materiel- og Indkøbsstyrelse",
+      "country": "DK",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": "fmi.dk",
+      "proof_url": "https://www.fmi.dk/",
+      "checked_on": "2026-11-06",
+      "notes": "BUYER: 'anskaffer, driver og bortskaffer materiel og it for hele Forsvarsministeriets koncern, såsom Forsvarskommandoen, Hjemmeværnet og Beredskabsstyrelsen' (fmi.dk, saved 5d8b5564). Bought the 10 BRS UAVs (Upteko, 2024) and runs the UAS DPS with Rigspolitiet (country map). Register: no CVR of its own found; its sites are production units such as P 1012345840 (Lautrupbjerg 1, 2750 Ballerup). Region left blank: the register gives a postal town, not a municipality.",
+      "parent": "Forsvarsministeriet"
+    },
+    {
+      "name": "Danish Home Guard",
+      "native_name": "Hjemmeværnet",
+      "country": "DK",
+      "agency_type": "ministry_of_defence",
+      "region": "Region Sjælland",
+      "domain": "hjemmevaernet.dk",
+      "proof_url": "https://datacvr.virk.dk/enhed/virksomhed/12224214",
+      "checked_on": "2026-11-06",
+      "notes": "Volunteer military preparedness organisation ('Hjemmeværnet - frivillig militær beredskabsorganisation', hjemmevaernet.dk, saved 77838c03). Register name 'Hjemmeværnskommandoen' (its command). Bought for by FMI. Parent of Marinehjemmeværnet (dk-search-rescue.json). Register: CVR 12224214 (c/o Vordingborg Kaserne, 4760 Vordingborg; register municipality Vordingborg). Region: the region of the register municipality Vordingborg (Danmarks Statistik area list).",
+      "parent": "Forsvarsministeriet"
+    },
+    {
+      "name": "Danish Military Police",
+      "native_name": "Militærpolitiet",
+      "country": "DK",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.forsvaret.dk/da/organisation/vaernsfalles/militaerpolitiet/",
+      "checked_on": "2026-11-06",
+      "notes": "Joint-service unit of Forsvaret (forsvaret.dk 'Værnsfælles' › Militærpolitiet, saved 94526381). Register: no own CVR or P-unit found (register search 'Militærpolitiet', 6 Nov 2026: 0 results); it sits under Forsvaret's CVR. Region left blank.",
+      "parent": "Forsvaret"
+    }
+  ]
+}

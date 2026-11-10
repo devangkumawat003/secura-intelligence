@@ -1,0 +1,15 @@
+{
+  "country": "GB",
+  "not_included": [
+    {
+      "native_name": "Isles of Scilly Fire and Rescue Service",
+      "proof_url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/ArcGIS/rest/services/Fire_and_Rescue_Authorities_December_2024_Boundaries_EW_BGC/FeatureServer",
+      "reason": "ONS FRA E31000039 \"Isles of Scilly\". Run by the Council of the Isles of Scilly, which buys for it (the council is in gb-municipalities.json); no service page found at a working address on 6 Nov 2026 (scilly.gov.uk fire pages answer 404)."
+    },
+    {
+      "native_name": "Fire and rescue authorities (combined fire authorities, PCC/PFCC fire authorities, county councils)",
+      "proof_url": "https://services1.arcgis.com/ESMARspQHYMw9BZ9/ArcGIS/rest/services/Fire_and_Rescue_Authorities_December_2024_Boundaries_EW_BGC/FeatureServer",
+      "reason": "The authority is the legal buyer of its service; one account per service, the authority name is matched to it in Match review (as Norway did for municipal fire bodies)."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 3e2ebfca-8db6-42af-b647-83e64628b5e9 · Cyprus Police | Αστυνομία Κύπρου · 10 facts waiting
+
+#1 dock · second reader: wrong · {"count":9} · (seen)
+   page: Τα «εναέρια μάτια» της Αστυνομίας – Δείτε εικόνες που κατέγραψαν τα drones · https://www.sigmalive.com/news/local/785153/ta-enaeria-matia-tis-astynomias-deite-eikones-pou-kategrapsan-ta-drones · published ? · [3dff849f-2549-406b-800e-24224da114ad]
+   - count = 9 · words: "η συνολική ομάδα αποτελείται από 9 χειριστές"
+     EN: "the whole team consists of 9 operators"
+     second reader: 9 is the number of operators, not a count of drone docks.
+   ids: 9783357b-f547-46c3-9b0e-b25daf50c15b
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"DJI Matrice RTK 300"}
+   page: Petrolina · https://www.petrolina.com.cy/el/news/dwrea-ypersygxronoy-drone-sthn-astynomia-apo-thn-petrolina · published ? · [04089144-0352-4d42-9d9f-5b88a1ac68b1]
+   - vendor = "DJI" · words: "Πρόκειται για ένα τετρακόπτερο DJI Matrice RTK 300"
+     EN: "It is a DJI Matrice RTK 300 quadcopter"
+     second reader: DJI is explicitly stated as part of the drone’s name.
+   - model = "DJI Matrice RTK 300" · words: "Πρόκειται για ένα τετρακόπτερο DJI Matrice RTK 300"
+     EN: "It is a DJI Matrice RTK 300 quadcopter"
+     second reader: The passage names the drone as DJI Matrice RTK 300.
+   ids: e6bc7e04-2c5f-4302-aba3-95820eae60c8,dbd37809-42c1-49c7-9ff8-c3a3c376f0f4
+
+#3 stage · second reader: wrong · {"stage":"procurement"}
+   page: Yπερσύγχρονο drone παραδόθηκε στην Αστυνομία, από το Blue Heart Foundation – Cyprus Police News · https://www.cypruspolicenews.com/archives/39195 · published ? · [c4b8d1c7-d89b-47f0-800a-c0100a86e616]
+   - stage = "procurement" · words: "Το συγκεκριμένο μη επανδρωμένο αεροσκάφος παραλήφθηκε από το Τμήμα Τεχνολογικής Ανάπτυξης του Αρχηγείου Αστυνομίας"
+     EN: "The specific unmanned aircraft was received by the Technological Development Department of Police Headquarters"
+     second reader: The text says the drone was received, but it was donated; it does not establish procurement under the stated stage rules.
+   ids: ed589461-5f5f-4e60-bedd-6be4c53a623b
+
+#4 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: eProcurement - Επισκόπηση Διαγωνισμού · https://www.eprocurement.gov.cy/epps/cft/prepareViewCfTWS.do?resourceId=9040942 · published ? · [006d71ad-a238-46a6-b586-2e34cae7b5a3]
+   - stage = "procurement" · words: "Ο διαγωνισμός αφορά:Δημόσια Σύμβαση"
+     EN: "The tender concerns: Public Contract"
+     second reader: The page identifies this as a public contract, supporting procurement stage.
+   - date = "2026-06-17" · words: "Ημερομηνία δημοσίευσης/πρόσκλησης: 17/06/2026 11:26"
+     EN: "Publication/invitation date: 17/06/2026 11:26"
+     second reader: The page states the date as 17/06/2026; the proposed value uses a different format.
+   ids: a9265ee8-3536-4f9b-8933-ffa40215c00f,a4e3ea5c-5f12-4a9a-bbae-c0630c28b940  (date row: a4e3ea5c-5f12-4a9a-bbae-c0630c28b940)
+
+#5 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: Τα «εναέρια μάτια» της Αστυνομίας – Δείτε εικόνες που κατέγραψαν τα drones · https://www.sigmalive.com/news/local/785153/ta-enaeria-matia-tis-astynomias-deite-eikones-pou-kategrapsan-ta-drones · published ? · [3dff849f-2549-406b-800e-24224da114ad]
+   - stage = "deployed" · words: "Τα drones είναι η νέα τεχνολογική προσθήκη της Αστυνομίας"
+     EN: "The drones are the Police's new technological addition"
+     second reader: The quoted words say drones are a new addition, but do not establish that they are currently deployed.
+   ids: 571f0e0b-5289-4a74-9810-1d5d65c815de
+
+#6 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Τα «εναέρια μάτια» της Αστυνομίας – Δείτε εικόνες που κατέγραψαν τα drones · https://www.sigmalive.com/news/local/785153/ta-enaeria-matia-tis-astynomias-deite-eikones-pou-kategrapsan-ta-drones · published ? · [3dff849f-2549-406b-800e-24224da114ad]
+   - stage = "intent" · words: "Στόχος της Αστυνομίας εντός του έτους είναι και η εξασφάλιση ειδικών συστημάτων καθήλωσης drones"
+     EN: "The Police's goal within the year is also to obtain special systems for grounding drones"
+     second reader: The page states that the police aim to secure anti-drone systems within the year, which supports intent.
+   ids: 32f5991e-0cc3-4b15-8386-e57ae7daa31e
+
+#7 stage · second reader: wrong · {"stage":"procurement"}
+   page: Petrolina · https://www.petrolina.com.cy/el/news/dwrea-ypersygxronoy-drone-sthn-astynomia-apo-thn-petrolina · published ? · [04089144-0352-4d42-9d9f-5b88a1ac68b1]
+   - stage = "procurement" · words: "Ένα υπερσύγχρονο, μη επανδρωμένο αεροσκάφος (drone) προστέθηκε πριν από μερικές ημέρες στον τεχνολογικό εξοπλισμό της Αστυνομίας Κύπρου."
+     EN: "A state-of-the-art unmanned aircraft (drone) was added a few days ago to the technological equipment of the Cyprus Police."
+     second reader: The passage describes a donation and addition to equipment, not a purchase or tender.
+   ids: 071bed1f-ae6b-4082-94f6-1514d0a8a4f4
+
+#8 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Κοινή άσκηση έρευνας και διάσωσης από Αστυνομία, Πολιτική Άμυνα και Πανεπιστήμιο Κύπρου – Cyprus Police News · https://www.cypruspolicenews.com/archives/14951 · published ? · [a15ad327-468a-4102-93fa-724f9648c995]
+   - stage = "pilot" · words: "Η άσκηση έρευνας και διάσωσης πραγματοποιήθηκε την περασμένη Τετάρτη, 27 Ιουλίου"
+     EN: "The search and rescue exercise took place last Wednesday, July 27"
+     second reader: The passage describes a search-and-rescue exercise; an exercise alone does not establish a pilot stage.
+   ids: 410cca1b-f2e7-4181-acd6-7221d96291ca
+
+#9 money/tender · second reader: ok · {"tender.estimatedValue":360505} · (seen)
+   page: Κατάλογος Δημοσίων Συμβάσεων που κατακυρώθηκαν 2026 (drone rows) (text from the publisher's data feed) · secura://pasted_text/536aa0a303a3f68a17df30232cc222a8d3ca357a3ef8437e8a8685555746be44 · published ? · [d872df5d-a0ca-49b1-be7f-86e124d46ec8]
+   - tender.estimatedValue = 360505 · words: "360505"
+     EN: "360505"
+     second reader: 360505 is the estimated value in the Cyprus Police Δ.Ο 15/2025 row.
+   - date = "2026-06-17" · words: "17-06-2026 13:26:38"
+     EN: "17-06-2026 13:26:38"
+     second reader: This is the award date shown for Cyprus Police tender Δ.Ο 15/2025.
+   ids: 1d192181-c4cf-443b-8dfc-7bd7f3ddc69a,dc063bbf-c0e2-4521-8724-6e00cf71a533  (date row: dc063bbf-c0e2-4521-8724-6e00cf71a533)
+
+#10 money/tender · second reader: ok · {"tender.reference":"Δ.Ο 5/2026","tender.estimatedValue":81760} · (seen)
+   page: Κατάλογος Δημοσίων Συμβάσεων που κατακυρώθηκαν 2026 (drone rows) (text from the publisher's data feed) · secura://pasted_text/536aa0a303a3f68a17df30232cc222a8d3ca357a3ef8437e8a8685555746be44 · published ? · [d872df5d-a0ca-49b1-be7f-86e124d46ec8]
+   - tender.reference = "Δ.Ο 5/2026" · words: "Δ.Ο 5/2026 ΠΡΟΣΦΟΡΑ ΓΙΑ ΤΗΝ ΠΡΟΜΗΘΕΙΑ ΕΞΟΠΛΙΣΜΟΥ ΜΕ ΣΚΟΠΟ ΤΗΝ ΚΑΤΑΣΚΕΥΗ ΣΥΣΤΗΜΑΤΟΣ ΠΡΟΣΤΑΣΙΑΣ ΑΠΟ ΜΗ ΕΠΑΝΔΡΩΜΕΝΑ ΑΕΡΟΣΚΑΦΗ ΓΙΑ ΤΙΣ ΑΝΑΓΚΕΣ ΤΗΣ ΑΣΤΥΝΟΜΙΑΣ"
+     EN: "Tender 5/2026 for the supply of equipment for the construction of an unmanned aircraft protection system for the needs of the Police"
+     second reader: The tender reference is Δ.Ο 5/2026.
+   - tender.estimatedValue = 81760 · words: "81760"
+     EN: "81760"
+     second reader: 81760 is the estimated value in the Cyprus Police Δ.Ο 5/2026 row.
+   ids: ee70d706-fb0c-4c69-a8ce-4393ce4b7d7c,892409f6-a989-408d-a560-1aaa203fc314

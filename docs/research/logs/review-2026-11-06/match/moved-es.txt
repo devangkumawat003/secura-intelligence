@@ -1,0 +1,450 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 1609577c-1d33-4a10-865d-0aff2ebee565 · Sant Antoni de Portmany Town Council | Ajuntament de Sant Antoni de Portmany · 1 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 2"}
+   page: Balears destina por primera vez fondos del ITS a la lucha contra la oferta turística ilegal · https://www.hosteltur.com/172905_balears-destina-por-primera-vez-fondos-del-its-a-la-lucha-contra-la-oferta-turistica-ilegal.html · published ? · [829e861f-34cc-46dd-bcb0-b504907b28f6]
+   - vendor = "DJI" · words: "un dron autónomo DJI Dock 2"
+     EN: "an autonomous DJI Dock 2 drone"
+     second reader: “DJI” is stated in the named model “DJI Dock 2.”
+   - model = "DJI Dock 2" · words: "un dron autónomo DJI Dock 2"
+     EN: "an autonomous DJI Dock 2 drone"
+     second reader: The page explicitly names the autonomous drone as “DJI Dock 2.”
+   ids: 994c6079-1c9c-4b50-bdfb-73eb44c76191,7e9ba326-c52b-40f7-9b9d-4e499017300a
+
+========== ACCOUNT 1f459ca1-af78-46b0-be49-d4e0537dc370 · Sant Josep de sa Talaia Town Council | Ajuntament de Sant Josep de sa Talaia · 13 facts waiting
+
+#1 dock · second reader: wrong · {"count":6}
+   page: Los nuevos drones de Ibiza en acción: pillan a conductores haciendo giros indebidos en Sant Jordi - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/los-nuevos-drones-de-ibiza-en-accion-pillan-a-conductores-haciendo-giros-indebidos-en-sant-jordi/ · published ? · [0dea15d0-91b3-406f-84df-19c7f82f2d24]
+   - count = 6 · words: "Se trata de un contrato de 314.600 euros para implantar seis nuevas aeronaves autónomas"
+     EN: "It is a contract worth 314,600 euros to deploy six new autonomous aircraft"
+     second reader: The passage says six aircraft, not six docks.
+   ids: 5586ceed-9f2a-4c1f-b447-bec4a195384b
+
+#2 dock · second reader: wrong · {"count":6}
+   page: Cómo funciona el sistema para blindar el cielo del municipio más grande de Ibiza: drones a 100 km/h, pilotos deslocalizados y vuelos autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/como-funciona-el-sistema-para-blindar-el-cielo-del-municipio-mas-grande-de-ibiza-drones-a-100-km-h-pilotos-deslocalizados-y-vuelos-autonomos/ · published ? · [dc20ed6d-391e-46c6-9bf7-9c92acda5fe3]
+   - count = 6 · words: "seis nuevas patrullas aéreas autónomas"
+     EN: "six new autonomous aerial patrols"
+     second reader: Six is the count of new autonomous air patrols, not a stated count of docks.
+   ids: 8e1e7c03-b42c-47a4-9a9c-d56ff0019bf3
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: «Un ecosistema de drones como el que hay en Sant Josep no existe en todo Europa» · https://www.periodicodeibiza.es/pitiusas/ibiza/2026/10/12/2727087/ecosistema-drones-como-hay-sant-josep-existe-todo-europa.html · published ? · [0b71aaa0-510e-4de2-80ec-9c1f9f848278]
+   - stage = "deployed" · words: "los drones de la Policía Local de Sant Josep son un éxito"
+     EN: "the drones of Sant Josep Local Police are a success"
+     second reader: «son un éxito» describes success but does not establish deployment; the quoted words do not justify the stage.
+   - date = "2017" · words: "En Sant Josep, llevan desde el año 2017 trabajando con drones"
+     EN: "In Sant Josep, they have been working with drones since 2017"
+   ids: 6faa3a7a-d8c1-42e6-9f4d-1aa3cf7d56f2,31f17df7-1a1c-43a9-a8cb-d02b34975042  (date row: 31f17df7-1a1c-43a9-a8cb-d02b34975042)
+
+#4 stage · second reader: ok · {"stage":"procurement"}
+   page: Los nuevos drones de Ibiza en acción: pillan a conductores haciendo giros indebidos en Sant Jordi - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/los-nuevos-drones-de-ibiza-en-accion-pillan-a-conductores-haciendo-giros-indebidos-en-sant-jordi/ · published ? · [0dea15d0-91b3-406f-84df-19c7f82f2d24]
+   - stage = "procurement" · words: "Se trata de un contrato de 314.600 euros para implantar seis nuevas aeronaves autónomas"
+     EN: "It is a contract worth 314,600 euros to deploy six new autonomous aircraft"
+     second reader: The passage describes a contract to implement the six aircraft, supporting procurement.
+   ids: 0fdefbf4-e61b-40d4-a767-e237ee73701b
+
+#5 stage · second reader: wrong · {"stage":"deployed"}
+   page: Sant Josep estrena el primer ecosistema europeo de patrullas aéreas inteligentes con drones autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/sant-josep-estrena-el-primer-ecosistema-europeo-de-patrullas-aereas-inteligentes-con-drones-autonomos/ · published ? · [50923643-0f91-45cf-a80e-e88bb1243b07]
+   - stage = "deployed" · words: "La actuación principal es la puesta en marcha de una red de seis bases autónomas de drones distribuidas estratégicamente por el municipio, que actuarán como primer recurso operativo en apoyo de los agentes de la Policía Local."
+     EN: "The main action is the launch of a network of six autonomous drone bases strategically distributed throughout the municipality, which will act as the first operational resource in support of Local Police officers."
+     second reader: The bases “actuarán” in the future; this passage does not establish that the system is deployed.
+   ids: d2739772-abdb-487f-9248-efb30491a4d1
+
+#6 stage · second reader: ok · {"stage":"deployed"}
+   page: Implantación de ecosistema de vigilancia aérea con drones - Ajuntament de Sant Josep · https://www.santjosep.org/es/tu-ayuntamiento/proyectos-financiados-con-fondos-europeos/implantacion-de-ecosistema-de-vigilancia-aerea-con-drones/ · published ? · [a0edc640-93b0-4f69-82d7-91d0f8d49c48]
+   - stage = "deployed" · words: "Con la puesta en funcionamiento de este ecosistema de vigilancia aérea, Sant Josep da un paso decisivo hacia un modelo de seguridad más moderno, eficiente y adaptado a los retos actuales y futuros del municipio."
+     EN: "With this aerial surveillance ecosystem now in operation, Sant Josep takes a decisive step towards a more modern, efficient security model adapted to the municipality’s current and future challenges."
+     second reader: “Puesta en funcionamiento” supports a system now in use.
+   ids: 45d7d857-afdc-43f2-ae6b-23b07f925c63
+
+#7 stage · second reader: ok · {"stage":"procurement"}
+   page: Cómo funciona el sistema para blindar el cielo del municipio más grande de Ibiza: drones a 100 km/h, pilotos deslocalizados y vuelos autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/como-funciona-el-sistema-para-blindar-el-cielo-del-municipio-mas-grande-de-ibiza-drones-a-100-km-h-pilotos-deslocalizados-y-vuelos-autonomos/ · published ? · [dc20ed6d-391e-46c6-9bf7-9c92acda5fe3]
+   - stage = "procurement" · words: "El municipio ha licitado un contrato de 314.600 euros para implantar seis nuevas patrullas aéreas autónomas"
+     EN: "The municipality has tendered a contract worth 314,600 euros to implement six new autonomous aerial patrols."
+     second reader: The page says the municipality has tendered a contract to implement the six patrols; a tender justifies procurement.
+   ids: 9aaa1588-4709-415b-a802-01d2aae9a329
+
+#8 stage · second reader: ok · {"stage":"intent"}
+   page: Cómo funciona el sistema para blindar el cielo del municipio más grande de Ibiza: drones a 100 km/h, pilotos deslocalizados y vuelos autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/como-funciona-el-sistema-para-blindar-el-cielo-del-municipio-mas-grande-de-ibiza-drones-a-100-km-h-pilotos-deslocalizados-y-vuelos-autonomos/ · published ? · [dc20ed6d-391e-46c6-9bf7-9c92acda5fe3]
+   - stage = "intent" · words: "el sistema estará activo recién en agosto"
+     EN: "the system will only be active in August"
+     second reader: The system becoming active in August is future-tense, supporting intent rather than deployment.
+   ids: c8e14860-0ac4-4439-804b-0e887a92541c
+
+#9 money/tender · second reader: ok · {"tender.estimatedValue":314600}
+   page: Los nuevos drones de Ibiza en acción: pillan a conductores haciendo giros indebidos en Sant Jordi - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/los-nuevos-drones-de-ibiza-en-accion-pillan-a-conductores-haciendo-giros-indebidos-en-sant-jordi/ · published ? · [0dea15d0-91b3-406f-84df-19c7f82f2d24]
+   - tender.estimatedValue = 314600 · words: "Se trata de un contrato de 314.600 euros para implantar seis nuevas aeronaves autónomas"
+     EN: "It is a contract worth 314,600 euros to deploy six new autonomous aircraft"
+     second reader: The passage states a contract of 314,600 euros.
+   ids: 016f4383-8fc5-4e00-b567-a81fce02f821
+
+#10 money/grant · second reader: ok · {"grant.amount":"917.137,86 euros"}
+   page: Sant Josep estrena el primer ecosistema europeo de patrullas aéreas inteligentes con drones autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/sant-josep-estrena-el-primer-ecosistema-europeo-de-patrullas-aereas-inteligentes-con-drones-autonomos/ · published ? · [50923643-0f91-45cf-a80e-e88bb1243b07]
+   - grant.amount = "917.137,86 euros" · words: "Las tres actuaciones representan una inversión global de 917.137,86 euros, financiada íntegramente con fondos Next Generation EU."
+     EN: "The three actions represent a total investment of 917,137.86 euros, financed entirely by Next Generation EU funds."
+     second reader: The stated investment amount is exactly 917.137,86 euros.
+   ids: d239194e-9ca9-42f8-8e60-a97265a80d0e
+
+#11 money/tender · second reader: ok · {"tender.estimatedValue":314600}
+   page: Cómo funciona el sistema para blindar el cielo del municipio más grande de Ibiza: drones a 100 km/h, pilotos deslocalizados y vuelos autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/como-funciona-el-sistema-para-blindar-el-cielo-del-municipio-mas-grande-de-ibiza-drones-a-100-km-h-pilotos-deslocalizados-y-vuelos-autonomos/ · published ? · [dc20ed6d-391e-46c6-9bf7-9c92acda5fe3]
+   - tender.estimatedValue = 314600 · words: "un contrato de 314.600 euros"
+     EN: "a contract worth 314,600 euros"
+     second reader: The stated contract amount is 314,600 euros.
+   ids: afdb9a82-ded8-476a-abb4-fb0ea5988594
+
+#12 people · second reader: wrong · {"role":"jefe de la Policía Local de Sant Josep","championRole":"running"}
+   page: «Un ecosistema de drones como el que hay en Sant Josep no existe en todo Europa» · https://www.periodicodeibiza.es/pitiusas/ibiza/2026/10/12/2727087/ecosistema-drones-como-hay-sant-josep-existe-todo-europa.html · published ? · [0b71aaa0-510e-4de2-80ec-9c1f9f848278]
+   - role = "jefe de la Policía Local de Sant Josep" · words: "José Antonio Granados, jefe de la Policía Local de Sant Josep"
+     EN: "José Antonio Granados, head of Sant Josep Local Police"
+     second reader: The passage gives José Antonio Granados this exact role.
+   - championRole = "running" · words: "desde el lugar en el que se pone en marcha todo este dispositivo, José Antonio Granados, jefe de la Policía Local de Sant Josep"
+     EN: "from the place where this whole system is set in motion, José Antonio Granados, head of Sant Josep Local Police"
+     second reader: The passage names Granados as police chief, but does not say he is running the programme.
+   ids: c080447d-58f5-4628-9b4e-35631b6cd994,12829265-043a-422d-8adf-b38c216cd7e7
+
+#13 people · second reader: not_supported · {"role":"alcalde del Ayuntamiento de Sant Josep","proofType":"quoted","championRole":"running"}
+   page: Sant Josep estrena el primer ecosistema europeo de patrullas aéreas inteligentes con drones autónomos - La Voz De Ibiza · https://lavozdeibiza.com/actualidad/sant-josep-estrena-el-primer-ecosistema-europeo-de-patrullas-aereas-inteligentes-con-drones-autonomos/ · published ? · [50923643-0f91-45cf-a80e-e88bb1243b07]
+   - role = "alcalde del Ayuntamiento de Sant Josep" · words: "Vicent Roig, alcalde del Ayuntamiento de Sant Josep."
+     EN: "Vicent Roig, mayor of Sant Josep City Council."
+     second reader: The page identifies Vicent Roig as alcalde del Ayuntamiento de Sant Josep.
+   - proofType = "quoted" · words: "El alcalde de Sant Josep, Vicent Roig, destacó que el proyecto «no es simplemente la incorporación de nueva tecnología, sino un cambio de paradigma en la manera de gestionar la seguridad, proteger el territorio y dar apoyo a nuestros servicios públicos»."
+     EN: "The mayor of Sant Josep, Vicent Roig, noted that the project “is not simply the incorporation of new technology, but a paradigm shift in the way of managing security, protecting the territory and supporting our public services.”"
+     second reader: The mayor's statement is directly quoted in the passage.
+   - championRole = "running" · words: "El alcalde de Sant Josep, Vicent Roig, destacó que el proyecto «no es simplemente la incorporación de nueva tecnología, sino un cambio de paradigma en la manera de gestionar la seguridad, proteger el territorio y dar apoyo a nuestros servicios públicos»."
+     EN: "The mayor of Sant Josep, Vicent Roig, noted that the project “is not simply the incorporation of new technology, but a paradigm shift in the way of managing security, protecting the territory and supporting our public services.”"
+     second reader: The passage quotes the mayor but does not say his champion role is “running.”
+   ids: 73975ec8-a0e8-4b7d-a9f7-c0ebc5ea3d0b,f988d2d3-e556-447b-9e15-3bade7eb11bc,e5f93635-5639-4031-87b4-66e3dda5f585
+
+========== ACCOUNT 325097f3-c494-41da-afc2-6e9af4abe7c9 · Mossos d'Esquadra (Catalan police) | Policia de la Generalitat - Mossos d'Esquadra · 10 facts waiting
+
+#1 dock · second reader: wrong · {"count":24}
+   page: Els Mossos amplien la unitat aèria amb 24 nous drons per combatre el narcotràfic i el terrorisme · https://www.metadata.cat/noticia/4214/mossos-amplien-unitat-aeria-24-nous-drons-combatre-narcotrafic-terrorisme · published ? · [cf1294db-997b-41f6-a952-b5b3d3c092e1]
+   - count = 24 · words: "la incorporació d’una nova flota de 24 drons per la unitat aèria del cos"
+     EN: "the incorporation of a new fleet of 24 drones for the corps’ air unit"
+     second reader: 24 is the number of drones, not a count of docks.
+   ids: b374f321-90a2-4676-933d-f272e12d04e8
+
+#2 dock · second reader: wrong · {"count":4}
+   page: Els Mossos amplien la unitat aèria amb 24 nous drons per combatre el narcotràfic i el terrorisme · https://www.metadata.cat/noticia/4214/mossos-amplien-unitat-aeria-24-nous-drons-combatre-narcotrafic-terrorisme · published ? · [cf1294db-997b-41f6-a952-b5b3d3c092e1]
+   - count = 4 · words: "es destinaran quatre dels 24 drons"
+     EN: "four of the 24 drones will be assigned"
+     second reader: Four is the number of drones assigned to airports, not a count of docks.
+   ids: 612debfc-0e3e-4553-84ba-b1072c93e592
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: La unitat aèria dels Mossos de Girona fa un centenar d'actuacions cada any, la majoria entrades i escorcolls amb drons · https://www.gironafm.cat/news/la-unitat-aeria-dels-mossos-de-girona-fa-un-centenar-dactuacions-cada-any-la-majoria-entrades-i-escorcolls-amb-drons/ · published ? · [46459308-b8e9-4a33-8b56-554626ea4700]
+   - stage = "deployed" · words: "Des del mes de juny la Regió Policial de Girona ja disposa d'un equip específic de drons."
+     EN: "Since June, the Girona Police Region already has a dedicated drone team."
+     second reader: The page says Girona has had a specific drone team since June, supporting deployed status.
+   ids: 532d8219-61fc-4e48-b198-4854e762b348
+
+#4 stage · second reader: ok · {"stage":"expanded"}
+   page: Els Mossos amplien la unitat aèria amb 24 nous drons per combatre el narcotràfic i el terrorisme · https://www.metadata.cat/noticia/4214/mossos-amplien-unitat-aeria-24-nous-drons-combatre-narcotrafic-terrorisme · published ? · [cf1294db-997b-41f6-a952-b5b3d3c092e1]
+   - stage = "expanded" · words: "Els Mossos d’Esquadra han fet un pas més en la tecnificació de les seves operacions amb la incorporació d’una nova flota de 24 drons"
+     EN: "The Mossos d’Esquadra have taken another step in the technological development of their operations with the incorporation of a new fleet of 24 drones"
+     second reader: The passage describes the incorporation of a new fleet as an expansion.
+   ids: 8c81855b-dc90-4930-b2f9-5522fec2bbbf
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: Els Mossos amplien la unitat aèria amb 24 nous drons per combatre el narcotràfic i el terrorisme · https://www.metadata.cat/noticia/4214/mossos-amplien-unitat-aeria-24-nous-drons-combatre-narcotrafic-terrorisme · published ? · [cf1294db-997b-41f6-a952-b5b3d3c092e1]
+   - stage = "deployed" · words: "Els Mossos van començar a fer servir drons el 2012"
+     EN: "The Mossos began using drones in 2012"
+     second reader: The passage says the Mossos began using drones in 2012, supporting deployed use.
+   - date = "2012" · words: "Els Mossos van començar a fer servir drons el 2012"
+     EN: "The Mossos began using drones in 2012"
+     second reader: The passage says the Mossos began using drones in 2012.
+   ids: fe12baa1-1009-4b9e-a2b4-188fa562dc81,37cd2557-1894-436b-a25d-50bee7041005  (date row: 37cd2557-1894-436b-a25d-50bee7041005)
+
+#6 money/grant · second reader: wrong · {"grant.amount":400000,"grant.programme":"Pla Estratègic de la Policia Aèria de Catalunya 2030"}
+   page: Els Mossos amplien la unitat aèria amb 24 nous drons per combatre el narcotràfic i el terrorisme · https://www.metadata.cat/noticia/4214/mossos-amplien-unitat-aeria-24-nous-drons-combatre-narcotrafic-terrorisme · published ? · [cf1294db-997b-41f6-a952-b5b3d3c092e1]
+   - grant.amount = 400000 · words: "Adquirir els nous aparells més el d’ala fixa ha comportat una inversió de 400.000 euros"
+     EN: "Acquiring the new aircraft plus the fixed-wing one involved an investment of 400,000 euros"
+     second reader: The passage describes a 400,000-euro investment, not a grant amount.
+   - grant.programme = "Pla Estratègic de la Policia Aèria de Catalunya 2030" · words: "dins el Pla Estratègic de la Policia Aèria de Catalunya 2030"
+     EN: "within the Strategic Plan for the Catalonia Air Police 2030"
+     second reader: The programme name appears exactly in the passage.
+   ids: 51b7b6f5-8bc4-4666-9e18-85b556490f6b,2357920c-51bf-4331-aa2a-18b2a60cfe0e
+
+#7 people · second reader: ok · {"role":"El caporal i coordinador territorial de la unitat de drons dels Mossos"}
+   page: La unitat aèria dels Mossos de Girona fa un centenar d'actuacions cada any, la majoria entrades i escorcolls amb drons · https://www.gironafm.cat/news/la-unitat-aeria-dels-mossos-de-girona-fa-un-centenar-dactuacions-cada-any-la-majoria-entrades-i-escorcolls-amb-drons/ · published ? · [46459308-b8e9-4a33-8b56-554626ea4700]
+   - role = "El caporal i coordinador territorial de la unitat de drons dels Mossos" · words: "El caporal i coordinador territorial de la unitat de drons dels Mossos, Francesc Cassar"
+     EN: "The corporal and territorial coordinator of the Mossos drone unit, Francesc Cassar"
+     second reader: The quoted passage explicitly gives this role to Francesc Cassar.
+   ids: 188c104b-e122-43ec-9378-98d886f5bf72
+
+#8 people · second reader: wrong · {"proofType":"quoted"}
+   page: La unitat aèria dels Mossos de Girona fa un centenar d'actuacions cada any, la majoria entrades i escorcolls amb drons · https://www.gironafm.cat/news/la-unitat-aeria-dels-mossos-de-girona-fa-un-centenar-dactuacions-cada-any-la-majoria-entrades-i-escorcolls-amb-drons/ · published ? · [46459308-b8e9-4a33-8b56-554626ea4700]
+   - proofType = "quoted" · words: "Cassar explica que tenen tres maneres de treballar."
+     EN: "Cassar explains that they have three ways of working."
+     second reader: The passage says Cassar explains they have three ways of working; it does not say he is quoted.
+   ids: d2cc222e-d578-4b61-8f6a-542f25354255
+
+#9 people · second reader: not_supported · {"championRole":"running"}
+   page: La unitat aèria dels Mossos de Girona fa un centenar d'actuacions cada any, la majoria entrades i escorcolls amb drons · https://www.gironafm.cat/news/la-unitat-aeria-dels-mossos-de-girona-fa-un-centenar-dactuacions-cada-any-la-majoria-entrades-i-escorcolls-amb-drons/ · published ? · [46459308-b8e9-4a33-8b56-554626ea4700]
+   - championRole = "running" · words: "El caporal i coordinador territorial de la unitat de drons dels Mossos, Francesc Cassar"
+     EN: "The corporal and territorial coordinator of the Mossos drone unit, Francesc Cassar"
+     second reader: The excerpt names Francesc Cassar as corporal and territorial coordinator; it does not state that his role is “running”.
+   ids: 1d6f5d53-baab-405d-b032-aac133120596
+
+#10 people · second reader: not_supported · {"role":"comissari en cap","proofType":"quoted","championRole":"running"}
+   page: Els Mossos amplien la unitat aèria amb 24 nous drons per combatre el narcotràfic i el terrorisme · https://www.metadata.cat/noticia/4214/mossos-amplien-unitat-aeria-24-nous-drons-combatre-narcotrafic-terrorisme · published ? · [cf1294db-997b-41f6-a952-b5b3d3c092e1]
+   - role = "comissari en cap" · words: "“A més, pel seu color i configuració, és gairebé inapreciable”, ha destacat el comissari en cap, Eduard Sallent"
+     EN: "“Moreover, because of its color and configuration, it is almost imperceptible,” said the chief commissioner, Eduard Sallent"
+     second reader: The passage identifies Eduard Sallent as comissari en cap.
+   - proofType = "quoted" · words: "“A més, pel seu color i configuració, és gairebé inapreciable”, ha destacat el comissari en cap, Eduard Sallent"
+     EN: "“Moreover, because of its color and configuration, it is almost imperceptible,” said the chief commissioner, Eduard Sallent"
+     second reader: Eduard Sallent’s statement is quoted, as the passage shows.
+   - championRole = "running" · words: "L’objectiu dels pròxims sis anys, segons Sallent, és incorporar cada cop més funcions a la unitat."
+     EN: "Sallent says the goal for the next six years is to add more and more functions to the unit."
+     second reader: The passage states an objective to add functions, but does not support the value “running” for championRole.
+   - role = "conseller d’Interior" · words: "segons ha assegurat el conseller d’Interior, Joan Ignasi Elena"
+     EN: "according to the Minister of the Interior, Joan Ignasi Elena"
+     second reader: The passage identifies Joan Ignasi Elena as the conseller d’Interior.
+   - role = "cap de Mitjans Aeris" · words: "Segons ha explicat el cap de Mitjans Aeris, Avel·lí Garcia"
+     EN: "According to the head of Air Resources, Avel·lí Garcia"
+     second reader: The passage identifies Avel·lí Garcia as cap de Mitjans Aeris.
+   ids: 54b7db62-dbee-4974-a4f9-70f2f884d5d4,aa9a5ed3-86ed-44b5-98ba-22bedef72a48,77ded644-772c-46a7-a7d3-42dfad8f4a7f,7ed8d56e-a92a-4e9f-8353-67f026c2836c,c4ac6cbb-3dde-4e84-8654-70b5e8af7646
+
+========== ACCOUNT af354312-05b0-4572-8997-56ee049bb19c · Port Authority of Barcelona | Autoritat Portuària de Barcelona · 8 facts waiting
+
+#1 dock · second reader: missed · {"site":"todo el recinto portuario"}
+   page: Incorpora un 'nido' de drones para reforzar la seguridad | Port de Barcelona · https://www.portdebarcelona.cat/en/node/1606908 · published ? · [d0091281-198b-4d36-8604-ce5f949630c5]
+   - site = "todo el recinto portuario" · words: "Este sistema se ha instalado en una ubicación que abarca todo el recinto portuario."
+     second reader: Found by the second reader.
+   ids: 5300028b-ef44-4cb8-8537-4014d6c534bb
+
+#2 dock · second reader: missed · {"count":1,"site":"tot el recinte portuari"}
+   page: El Port de Barcelona incorpora un ‘niu’ de drons per reforçar la seguretat | Port de Barcelona · https://www.portdebarcelona.cat/ca/comunicacio/noticies/el-port-de-barcelona-incorpora-un-niu-de-drons-reforcar-la-seguretat · published ? · [d362c652-cca7-43ca-ba8d-024b4fc8a7d8]
+   - count = 1 · words: "El nou dispositiu, un DJI Dock 3, es coneix tècnicament com un sistema drone-in-the-box"
+     second reader: Found by the second reader.
+   - site = "tot el recinte portuari" · words: "Aquest sistema s’ha instal·lat en una ubicació que abarca tot el recinte portuari."
+     second reader: Found by the second reader.
+   ids: 80e14f2a-1b5e-4802-8096-531569db9f47,cafe575c-9589-4cd3-938b-96e5974a2ffa
+
+#3 dock · second reader: missed · {"count":1,"site":"todo el recinto portuario"}
+   page: Incorpora un 'nido' de drones para reforzar la seguridad | Port de Barcelona (text of the organiser's page) · secura://pasted_text/0fc89bd62b4a35a70d845c631d0b9382676b1060c6afea14d14259d92d067e8f · published ? · [0668d297-71f1-4b30-87f0-1587af2b5370]
+   - count = 1 · words: "El “nido” es una estación fija que cobija el dron, permitiendo que esté siempre disponible para volar de forma inmediata."
+     second reader: Found by the second reader.
+   - site = "todo el recinto portuario" · words: "Este sistema se ha instalado en una ubicación que abarca todo el recinto portuario."
+     second reader: Found by the second reader.
+   ids: d048f9d9-401b-48a0-849b-a46ceb2b8f97,0502d3e2-aaca-45c7-9d09-92cbf657dcd5
+
+#4 stage · second reader: ok · {"stage":"deployed"}
+   page: INSTOP suministra el DJI Dock 3 al Puerto de Barcelona. | INSTOP · https://www.instop.es/casos-exito/instop-suministra-el-dji-dock-3-al-puerto-de-barcelona-para-reforzar-la-vigilancia-aerea-y-apoyar-la-respuesta-ante-emergencias/ · published ? · [ac60e056-a382-49fe-b5ba-c2f25270e2d7]
+   - stage = "deployed" · words: "El suministro y el apoyo al despliegue forman parte de la incorporación del equipo a las operaciones del recinto, donde se utiliza como una herramienta adicional para la vigilancia y la evaluación de incidentes."
+     second reader: The page says the system is used for surveillance and incident assessment.
+   ids: 859e6f68-0e39-4fc5-a1f4-1c2afab4d9ca
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: Incorpora un 'nido' de drones para reforzar la seguridad | Port de Barcelona · https://www.portdebarcelona.cat/en/node/1606908 · published ? · [d0091281-198b-4d36-8604-ce5f949630c5]
+   - stage = "deployed" · words: "El Port de Barcelona ha incorporado un “nido” de drones a su red de protección portuaria para hacer más eficiente la operativa de seguridad."
+     EN: "The Port of Barcelona has incorporated a drone “nest” into its port protection network to make security operations more efficient."
+     second reader: The page says the drone nest has been incorporated into the port's protection network.
+   ids: f8585a3f-b458-457a-bd67-1740f3e5cdca
+
+#6 stage · second reader: ok · {"stage":"deployed"}
+   page: El Port de Barcelona incorpora un ‘niu’ de drons per reforçar la seguretat | Port de Barcelona · https://www.portdebarcelona.cat/ca/comunicacio/noticies/el-port-de-barcelona-incorpora-un-niu-de-drons-reforcar-la-seguretat · published ? · [d362c652-cca7-43ca-ba8d-024b4fc8a7d8]
+   - stage = "deployed" · words: "El Port de Barcelona ha incorporat un “niu” de drons a la seva xarxa de protecció portuària"
+     EN: "The Port of Barcelona has incorporated a drone “nest” into its port protection network."
+     second reader: The page says the Port has incorporated the drone nest into its port-protection network.
+   ids: a59e7083-febf-47ae-a5d2-cb8370ea2f6e
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: Incorpora un 'nido' de drones para reforzar la seguridad | Port de Barcelona (text of the organiser's page) · secura://pasted_text/0fc89bd62b4a35a70d845c631d0b9382676b1060c6afea14d14259d92d067e8f · published ? · [0668d297-71f1-4b30-87f0-1587af2b5370]
+   - stage = "deployed" · words: "El Port de Barcelona ha incorporado un “nido” de drones a su red de protección portuaria para hacer más eficiente la operativa de seguridad."
+     EN: "The Port of Barcelona has incorporated a drone “nest” into its port-protection network to make security operations more efficient."
+     second reader: The Port has incorporated the drone nest into its protection network, supporting deployed status.
+   - date = "2025-10-02" · words: "02 October 2025"
+     EN: "02 October 2025"
+     second reader: The page gives this date as 02 October 2025.
+   ids: 1c2ffeae-b709-4aa7-a706-69c5d514de40,071661da-8dc5-443d-bd49-e03432634e47  (date row: 071661da-8dc5-443d-bd49-e03432634e47)
+
+#8 stage · second reader: wrong · {"stage":"pilot"}
+   page: Incorpora un 'nido' de drones para reforzar la seguridad | Port de Barcelona (text of the organiser's page) · secura://pasted_text/0fc89bd62b4a35a70d845c631d0b9382676b1060c6afea14d14259d92d067e8f · published ? · [0668d297-71f1-4b30-87f0-1587af2b5370]
+   - stage = "pilot" · words: "El sistema DJI Dock 3 se ha incorporado al Port de Barcelona como parte de una colaboración con la empresa INSTOP, que ha facilitado el despliegue con el objetivo de llevar a cabo pruebas operativas y avanzar en la integración de esta tecnología dentro de la estrategia de digitalización e innovación"
+     EN: "The DJI Dock 3 system has been incorporated into the Port of Barcelona as part of a collaboration with the company INSTOP, which facilitated the deployment with the aim of carrying out operational tests and advancing the integration of this technology into the digitisation and innovation strategy"
+     second reader: The passage describes operational tests as an objective and says the installation permits tests; it does not establish a running pilot.
+   ids: bf5fb919-8855-4654-8f0b-9736f69b2c8e
+
+========== ACCOUNT b49b7bc8-26dc-4087-a06b-04695f325228 · National Police | Policía Nacional · 3 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Adquisición de sistemas policiales de vigilancia no tripulados con masa máxima al despegue de 1.1 kilogramos y cámara térmica para dichos sistemas y sus accesorios. · https://ted.europa.eu/en/notice/-/detail/800594-2025 · published ? · [4d42970e-dfe4-4434-bcaa-2f530f07b1a0]
+   - stage = "procurement" · words: "Awarded to: ACRE SOLUCIONES TOPOGRÁFICAS ALQUILER Y VENTA S.L Awarded value: 175383.07 EUR Contract concluded: 2025-10-15"
+     second reader: The notice states the contract was awarded and gives the awardee and contract value, supporting procurement.
+   - date = "2025-10-15" · words: "Contract concluded: 2025-10-15"
+     second reader: The page states the contract concluded on 2025-10-15.
+   ids: 23765c44-a735-48e8-bf3f-ef9af426f300,0836aac6-497a-48a2-b2d6-8aa0af991b2e  (date row: 0836aac6-497a-48a2-b2d6-8aa0af991b2e)
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: Adquisición de sistemas policiales de vigilancia no tripulados con masa máxima al despegue de 1.1 kilogramos y cámara térmica para dichos sistemas y sus accesorios. · https://ted.europa.eu/en/notice/-/detail/242962-2025 · published ? · [60d6f00d-4e31-4dd0-bc77-675ea7c576bf]
+   - stage = "procurement" · words: "Procedure: Adquisición de sistemas policiales de vigilancia no tripulados con masa máxima al despegue de 1.1 kilogramos y cámara térmica para dichos sistemas y sus accesorios."
+     EN: "Procedure: Acquisition of unmanned police surveillance systems with a maximum take-off mass of 1.1 kilograms and a thermal camera for those systems and their accessories."
+     second reader: The notice describes an acquisition procedure, supporting procurement.
+   - date = "2025-05-19" · words: "Deadline for tenders: 2025-05-19"
+     EN: "Deadline for tenders: 2025-05-19"
+     second reader: The page gives this full date as the tender deadline.
+   ids: 5987ac34-5f51-4617-8f5e-d9ed26a39656,f889fbb2-54e9-431e-871d-6a81770d09fb  (date row: f889fbb2-54e9-431e-871d-6a81770d09fb)
+
+#3 money/tender · second reader: ok · {"tender.title":"Adquisición de sistemas policiales de vigilancia no tripulados con masa máxima al despegue de 1.1 kilogramos y cámara térmica para dichos sistemas y sus accesorios.","tender.reference":"242962-2025","tender.deadline":"2025-05-19","tender.portal":"TED","tender.estimatedValue":240000}
+   page: Adquisición de sistemas policiales de vigilancia no tripulados con masa máxima al despegue de 1.1 kilogramos y cámara térmica para dichos sistemas y sus accesorios. · https://ted.europa.eu/en/notice/-/detail/242962-2025 · published ? · [60d6f00d-4e31-4dd0-bc77-675ea7c576bf]
+   - tender.title = "Adquisición de sistemas policiales de vigilancia no tripulados con masa máxima al despegue de 1.1 kilogramos y cámara térmica para dichos sistemas y sus accesorios." · words: "Title: Adquisición de sistemas policiales de vigilancia no tripulados con masa máxima al despegue de 1.1 kilogramos y cámara térmica para dichos sistemas y sus accesorios."
+     EN: "Title: Acquisition of unmanned police surveillance systems with a maximum take-off mass of 1.1 kilograms and a thermal camera for those systems and their accessories."
+     second reader: The title matches the page exactly.
+   - tender.reference = "242962-2025" · words: "TED notice 242962-2025 (cn-standard)"
+     EN: "TED notice 242962-2025 (cn-standard)"
+     second reader: The notice reference matches.
+   - tender.deadline = "2025-05-19" · words: "Deadline for tenders: 2025-05-19"
+     EN: "Deadline for tenders: 2025-05-19"
+     second reader: The tender deadline is stated as 2025-05-19.
+   - tender.portal = "TED" · words: "TED notice 242962-2025 (cn-standard)"
+     EN: "TED notice 242962-2025 (cn-standard)"
+     second reader: The page identifies this as a TED notice.
+   - tender.estimatedValue = 240000 · words: "Estimated value: 240000 EUR"
+     EN: "Estimated value: 240000 EUR"
+     second reader: The estimated value is 240000 EUR.
+   ids: 07c09879-420b-4826-92f6-e30510accf6c,173dce72-ca8d-4fcb-9bbe-3894a7b43e52,1660d7e0-f9f1-4f95-86f2-a3d915cc7ea9,abbdf083-c39e-43a8-803e-7a160cb73d4c,742acc49-3f18-423a-a393-489ebe7ccf70
+
+========== ACCOUNT ec52aced-9db8-42a6-964f-0be072e0d7c0 · Civil Guard | Guardia Civil · 18 facts waiting
+
+#1 dock · second reader: - · {"vendor":"DJI","model":"DJI Dock 3"}
+   page: Public Safety Case Studies · https://enterprise-insights.dji.com/public-safety-case-studies · published ? · [96cd587c-81a1-4bf2-bc63-e24f05208382]
+   - vendor = "DJI" · words: "Spain's Guardia Civil used DJI Dock 3 and the Matrice 4D Series for motorsport event security, with project support from MCR Pro."
+   - model = "DJI Dock 3" · words: "Spain's Guardia Civil used DJI Dock 3 and the Matrice 4D Series for motorsport event security, with project support from MCR Pro."
+   ids: b706f7dd-289f-48a8-ae75-a5b5c411ab2c,f3610952-086c-4a80-92ab-7f98a50bc7db
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"Matrice 350"}
+   page: La Guardia Civil refuerza con nuevas compras el uso de los drones chinos DJI, vetados por Estados Unidos a finales de 2025 · https://www.elmundo.es/economia/empresas/2026/05/05/69f8c6bde9cf4a72788b4587.html · published ? · [01a3cbd5-4fc6-413d-b591-b1be6f941ef8]
+   - vendor = "DJI" · words: "nuevo equipamiento para sus drones de la marca DJI"
+     EN: "new equipment for its DJI-brand drones"
+     second reader: The passage identifies DJI as the brand of the drone equipment.
+   - model = "Matrice 350" · words: "un artefacto compatible con la familia Matrice 350 de estos drones"
+     EN: "a device compatible with the Matrice 350 family of these drones"
+     second reader: The passage says the system is compatible with the Matrice 350 family.
+   ids: 5d46c468-138f-4b49-aec5-815a9225d981,0847ac78-c39b-4ec3-a41c-f2836188dfb8
+
+#3 dock · second reader: wrong · {"count":9,"vendor":"DJI","model":"DJI Matrice 30 Thermal","site":"Torrejón de Ardoz (Madrid)"}
+   page: La Guardia Civil incorpora nuevos drones aéreos chinos de altas prestaciones para patrulla, observación y seguridad · https://www.infodron.es/texto-diario/mostrar/5664676/guardia-civil-incorpora-nuevos-drones-aereos-chinos-altas-prestaciones-patrulla-observacion-seguridad · published ? · [43635473-08c4-43ec-82a8-8564185204da]
+   - count = 9 · words: "El Ministerio del Interior ha adjudicado a la empresa española Stockrc FPV Aeromodelismo SL el suministro de nueve sistemas de aeronaves pilotadas por control remoto (RPAS)"
+     EN: "The Ministry of the Interior has awarded the Spanish company Stockrc FPV Aeromodelismo SL the supply of nine remotely piloted aircraft systems (RPAS)."
+     second reader: Nine RPAS systems are stated, but these are aircraft systems, not docks.
+   - vendor = "DJI" · words: "El modelo elegido es, en principio, de la empresa china DJI (DJI Matrice 30 Thermal)"
+     EN: "The model chosen is, in principle, from the Chinese company DJI (DJI Matrice 30 Thermal)."
+     second reader: The passage identifies DJI as the company, though it qualifies the model attribution with “en principio.”
+   - model = "DJI Matrice 30 Thermal" · words: "El modelo elegido es, en principio, de la empresa china DJI (DJI Matrice 30 Thermal)"
+     EN: "The model chosen is, in principle, from the Chinese company DJI (DJI Matrice 30 Thermal)."
+     second reader: The passage gives the model name DJI Matrice 30 Thermal.
+   - site = "Torrejón de Ardoz (Madrid)" · words: "La entrega de los RPAS y accesorios tendrá lugar en las instalaciones del Servicio Aéreo de la Guardia Civil, ubicadas en el Instituto Nacional de Técnica Aeroespacial (INTA) en Torrejón de Ardoz (Madrid)"
+     EN: "Delivery of the RPAS and accessories will take place at the facilities of the Guardia Civil Air Service, located at the National Institute of Aerospace Technology (INTA) in Torrejón de Ardoz (Madrid)."
+     second reader: The passage names Torrejón de Ardoz (Madrid) as the delivery location.
+   ids: 26570334-023f-4e57-a7f9-956266db33e4,62bde922-7863-4091-900e-db6242d96f73,887b0464-bd91-48c9-8d8c-4e1525cf0521,b874f319-7bd7-40fd-b19f-fb4514300ec6
+
+#4 stage · second reader: - · {"stage":"deployed"}
+   page: Public Safety Case Studies · https://enterprise-insights.dji.com/public-safety-case-studies · published ? · [96cd587c-81a1-4bf2-bc63-e24f05208382]
+   - stage = "deployed" · words: "Spain's Guardia Civil used DJI Dock 3 and the Matrice 4D Series for motorsport event security, with project support from MCR Pro."
+   ids: 6286c05b-a265-4b83-9257-6f6a797662d3
+
+#5 stage · second reader: ok · {"stage":"procurement"}
+   page: La Guardia Civil refuerza con nuevas compras el uso de los drones chinos DJI, vetados por Estados Unidos a finales de 2025 · https://www.elmundo.es/economia/empresas/2026/05/05/69f8c6bde9cf4a72788b4587.html · published ? · [01a3cbd5-4fc6-413d-b591-b1be6f941ef8]
+   - stage = "procurement" · words: "el cuerpo ha adquirido lo que se denomina un sistema de dron cautivo"
+     EN: "the force has acquired what is known as a tethered drone system"
+     second reader: The passage says the Civil Guard acquired the system; the article also says the contract was awarded.
+   ids: da247a4a-fd6d-4b3a-916b-3223b0e50272
+
+#6 stage · second reader: ok · {"stage":"procurement"}
+   page: La Guardia Civil incorpora nuevos drones aéreos chinos de altas prestaciones para patrulla, observación y seguridad · https://www.infodron.es/texto-diario/mostrar/5664676/guardia-civil-incorpora-nuevos-drones-aereos-chinos-altas-prestaciones-patrulla-observacion-seguridad · published ? · [43635473-08c4-43ec-82a8-8564185204da]
+   - stage = "procurement" · words: "El Ministerio del Interior ha adjudicado a la empresa española Stockrc FPV Aeromodelismo SL el suministro de nueve sistemas de aeronaves pilotadas por control remoto (RPAS)"
+     EN: "The Ministry of the Interior has awarded the Spanish company Stockrc FPV Aeromodelismo SL the supply of nine remotely piloted aircraft systems (RPAS)."
+     second reader: The Ministry has awarded the supply contract, which supports procurement.
+   ids: 72ceda9e-b7bd-4421-b339-fbce49056b02
+
+#7 stage · second reader: wrong · {"stage":"expanded"}
+   page: La Guardia Civil incorpora nuevos drones aéreos chinos de altas prestaciones para patrulla, observación y seguridad · https://www.infodron.es/texto-diario/mostrar/5664676/guardia-civil-incorpora-nuevos-drones-aereos-chinos-altas-prestaciones-patrulla-observacion-seguridad · published ? · [43635473-08c4-43ec-82a8-8564185204da]
+   - stage = "expanded" · words: "Esta iniciativa amplía las capacidades tecnológicas de la Guardia Civil y refuerza la apuesta por soluciones aéreas no tripuladas para mejorar la seguridad pública en España."
+     EN: "This initiative expands the technological capabilities of the Civil Guard and reinforces its commitment to unmanned aerial solutions to improve public safety in Spain."
+     second reader: It says the initiative expands capabilities, not that more sites or drones followed an initial deployment.
+   ids: 2bb05fe4-99cb-4179-ade9-60d375d6f5c2
+
+#8 stage · second reader: ok · {"stage":"procurement"}
+   page: Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales). · https://ted.europa.eu/en/notice/-/detail/703921-2025 · published ? · [544415a1-7ba9-419a-bb32-b98c92853efe]
+   - stage = "procurement" · words: "Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales)."
+     EN: "Acquisition of a minimum of SIXTY-SIX (66) RPAS (remotely piloted aircraft system), to replace the Guardia Civil's fleet of unmanned aircraft (Commands and Special Units)."
+     second reader: The notice is a procurement for acquisition of RPAS.
+   - date = "2025-11-24" · words: "Deadline for tenders: 2025-11-24"
+     second reader: The deadline is stated as 2025-11-24.
+   ids: 3921da4d-85e9-46cf-b466-1e1e1e08a2fb,5eecd653-8565-45dd-9cde-36c95ab297c8  (date row: 5eecd653-8565-45dd-9cde-36c95ab297c8)
+
+#9 stage · second reader: ok · {"stage":"procurement"}
+   page: Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales). · https://ted.europa.eu/en/notice/-/detail/661511-2026 · published ? · [858a87aa-c329-48c3-a2e3-caaa9d762ae6]
+   - stage = "procurement" · words: "Awarded to: STOCKRC FPV AEROMODELISMO SL; ACRE SOLUCIONES TOPOGRÁFICAS ALQUILER Y VENTA S.L; ATYGES INGENIERIA SLL"
+     second reader: The listed awardees indicate an awarded procurement.
+   - date = "2026-09-23" · words: "Contract concluded: 2026-09-23"
+     second reader: The page states the contract was concluded on 2026-09-23.
+   ids: 6f009d78-9967-4800-8a19-57f706925128,fda58dd5-3b4f-4e19-8bbb-75ef2f5c8564  (date row: fda58dd5-3b4f-4e19-8bbb-75ef2f5c8564)
+
+#10 stage · second reader: ok · {"stage":"procurement"}
+   page: Contratar una póliza de seguro de responsabilidad civil de aeronaves no tripuladas (500 DRONES) · https://ted.europa.eu/en/notice/-/detail/396820-2025 · published ? · [f48cb309-3716-4836-80ef-efb3622246e1]
+   - stage = "procurement" · words: "Contratar una póliza de seguro de responsabilidad civil de aeronaves no tripuladas (500 DRONES)"
+     EN: "Contract a third-party liability insurance policy for unmanned aircraft (500 DRONES)"
+     second reader: This is a tender notice for contracting insurance services, supporting procurement.
+   ids: 01ba6cd7-dc46-4faf-b750-b6c4ffb25541
+
+#11 money/tender · second reader: wrong · {"tender.estimatedValue":"40.000 euros"}
+   page: La Guardia Civil refuerza con nuevas compras el uso de los drones chinos DJI, vetados por Estados Unidos a finales de 2025 · https://www.elmundo.es/economia/empresas/2026/05/05/69f8c6bde9cf4a72788b4587.html · published ? · [01a3cbd5-4fc6-413d-b591-b1be6f941ef8]
+   - tender.estimatedValue = "40.000 euros" · words: "un sistema de dron cautivo por unos 40.000 euros"
+     EN: "a tethered drone system for around 40,000 euros"
+     second reader: The passage says “unos 40.000 euros” (around €40,000), not an estimated tender value.
+   ids: 1350bf5d-89b2-43b0-bf05-961fd3df167e
+
+#12 money/tender · second reader: missed · {"tender.estimatedValue":"400.000 euros"}
+   page: La Guardia Civil refuerza con nuevas compras el uso de los drones chinos DJI, vetados por Estados Unidos a finales de 2025 · https://www.elmundo.es/economia/empresas/2026/05/05/69f8c6bde9cf4a72788b4587.html · published ? · [01a3cbd5-4fc6-413d-b591-b1be6f941ef8]
+   - tender.estimatedValue = "400.000 euros" · words: "el cuerpo invertirá 400.000 euros en la compra de otras 66 aeronaves este año."
+     second reader: Found by the second reader.
+   ids: e8a68e64-8ef2-4b13-ac62-adca51562672
+
+#13 money/tender · second reader: missed · {"tender.estimatedValue":"67.794,15 euros"}
+   page: La Guardia Civil incorpora nuevos drones aéreos chinos de altas prestaciones para patrulla, observación y seguridad · https://www.infodron.es/texto-diario/mostrar/5664676/guardia-civil-incorpora-nuevos-drones-aereos-chinos-altas-prestaciones-patrulla-observacion-seguridad · published ? · [43635473-08c4-43ec-82a8-8564185204da]
+   - tender.estimatedValue = "67.794,15 euros" · words: "por un importe total de 67.794,15 euros, impuestos incluidos"
+     second reader: Found by the second reader.
+   ids: f5284387-72b0-4ff5-a5b5-f20d39a07d86
+
+#14 money/tender · second reader: ok · {"tender.title":"Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales).","tender.deadline":"2025-11-24","tender.estimatedValue":488599.64}
+   page: Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales). · https://ted.europa.eu/en/notice/-/detail/703921-2025 · published ? · [544415a1-7ba9-419a-bb32-b98c92853efe]
+   - tender.title = "Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales)." · words: "Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales)."
+     EN: "Acquisition of a minimum of SIXTY-SIX (66) RPAS (remotely piloted aircraft system), to replace the Guardia Civil's fleet of unmanned aircraft (Commands and Special Units)."
+     second reader: The quoted Spanish title matches the notice title exactly.
+   - tender.deadline = "2025-11-24" · words: "Deadline for tenders: 2025-11-24"
+     second reader: The notice states the tender deadline as 2025-11-24.
+   - tender.estimatedValue = 488599.64 · words: "Estimated value: 488599.64 EUR"
+     second reader: The estimated value is stated as 488599.64 EUR.
+   ids: 8ea5715e-d114-4a41-8ead-7444b3c315d4,9fc23b09-9807-44e6-9adb-8bb3c002ba7c,d93afcd3-500b-42b0-87ac-8fe8ea0e49d4
+
+#15 money/tender · second reader: missed · {"tender.reference":"703921-2025"}
+   page: Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales). · https://ted.europa.eu/en/notice/-/detail/703921-2025 · published ? · [544415a1-7ba9-419a-bb32-b98c92853efe]
+   - tender.reference = "703921-2025" · words: "TED notice 703921-2025 (cn-standard)"
+     second reader: Found by the second reader.
+   ids: 12f71bfa-b685-4237-9a9e-f605e8fbaee0
+
+#16 money/tender · second reader: ok · {"tender.title":"Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales).","tender.reference":"661511-2026"}
+   page: Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales). · https://ted.europa.eu/en/notice/-/detail/661511-2026 · published ? · [858a87aa-c329-48c3-a2e3-caaa9d762ae6]
+   - tender.title = "Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales)." · words: "Title: Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales)."
+     EN: "Title: Acquisition of a minimum of SIXTY-SIX (66) RPAS (remotely piloted aircraft system), to replace the Guardia Civil's unmanned aircraft fleet (Commands and Special Units)."
+     second reader: The title matches the page text exactly.
+   - tender.reference = "661511-2026" · words: "TED notice 661511-2026 (can-standard)"
+     second reader: The notice reference appears exactly as stated.
+   ids: e83b7901-1322-4331-bd55-e5c9324fea75,eeb2429a-510a-454a-b5ff-d0ab48119b5f
+
+#17 money/tender · second reader: missed · {"tender.estimatedValue":"349547.30 EUR"}
+   page: Adquisición de un mínimo de SESENTA Y SEIS (66) RPAS (sistema de aeronaves pilotadas por control remoto), para reposición de la flota de aeronaves no tripuladas de la Guardia Civil (Comandancias y Unidades Especiales). · https://ted.europa.eu/en/notice/-/detail/661511-2026 · published ? · [858a87aa-c329-48c3-a2e3-caaa9d762ae6]
+   - tender.estimatedValue = "349547.30 EUR" · words: "Awarded value: 349547.30 EUR"
+     second reader: Found by the second reader.
+   ids: d9045279-8269-4433-916d-3d60b0027097
+
+#18 money/tender · second reader: ok · {"tender.deadline":"2025-07-21","tender.estimatedValue":168000}
+   page: Contratar una póliza de seguro de responsabilidad civil de aeronaves no tripuladas (500 DRONES) · https://ted.europa.eu/en/notice/-/detail/396820-2025 · published ? · [f48cb309-3716-4836-80ef-efb3622246e1]
+   - tender.deadline = "2025-07-21" · words: "Deadline for tenders: 2025-07-21"
+     second reader: The tender deadline is stated as 2025-07-21.
+   - tender.estimatedValue = 168000 · words: "Estimated value: 168000 EUR"
+     second reader: The page states the estimated value as 168000 EUR.
+   ids: 8c659303-f475-49ca-a1c7-0a7200790383,9682d129-0be1-43ad-b616-879aa77083a1

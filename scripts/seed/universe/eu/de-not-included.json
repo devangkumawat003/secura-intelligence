@@ -1,0 +1,16 @@
+{
+  "country": "DE",
+  "not_included": [
+    {
+      "native_name": "Polizei Saarland",
+      "proof_url": "https://www.saarland.de/polizei/DE/home/home_node.html",
+      "reason": "Exists, but the official site sits behind a bot wall (\"Establishing a secure connection\") so the page could not be read. A person can confirm it in a browser."
+    },
+    {
+      "native_name": "Landespolizei Thüringen",
+      "proof_url": "https://polizei.thueringen.de/",
+      "reason": "Exists, but the official site shows a CAPTCHA so the page could not be read. A person can confirm it in a browser."
+    }
+  ],
+  "scope_note": "Volunteer fire brigades (Freiwillige Feuerwehren, ~22,000) are not included. State interior ministries are not included. Bavaria and other states run several police headquarters (Polizeipräsidien) under one state police; only the state police is a row."
+}

@@ -1,0 +1,18 @@
+{
+  "country": "BE",
+  "source_list": "KBO (kbopub.economie.fgov.be) entity pages, checked 3 Nov 2026",
+  "status_note": "HELD for the owner: no agency type fits (S-n draft, docs/research/drafts/be-other-C-schema.md). Do not run make-universe-eu.ts on this file until the type is approved.",
+  "rows": [
+    {
+      "name": "Infrabel",
+      "native_name": "INFRABEL",
+      "country": "BE",
+      "proposed_type": "infrastructure_manager",
+      "region": null,
+      "domain": "infrabel.be",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0869763267",
+      "checked_on": "2026-11-03",
+      "notes": "KBO: Naamloze vennootschap van publiek recht, active. Drone-in-a-Box plan: Chamber answer 56-1118 (page 04dc88c3): \"installations fixes de type Drone-in-a-Box sur des sites stratégiques\", a dedicated 5-year tender is planned; about 30 strategic sites plus 10 mobile drones by 2027-2028 (pages df9cf922, cc0fbe2f, c40344d4)."
+    }
+  ]
+}

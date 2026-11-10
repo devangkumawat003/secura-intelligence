@@ -1,0 +1,25 @@
+{
+  "country": "IS",
+  "not_included": [
+    {
+      "native_name": "Heilbrigðisstofnun Suðurnesja",
+      "proof_url": "https://www.skatturinn.is/fyrirtaekjaskra/leit/kennitala/5112972819",
+      "reason": "Health institution (kt. 5112972819); no page saved showing it runs ambulances. HMS says seven fire services run ambulances (9b554689); in Suðurnes this is believed to be Brunavarnir Suðurnesja ⚠ not checked. Left for a check."
+    },
+    {
+      "native_name": "Landspítali",
+      "proof_url": "https://www.skatturinn.is/fyrirtaekjaskra/leit/kennitala/5003002130",
+      "reason": "National hospital; capital-area ambulances are run by Slökkvilið höfuðborgarsvæðisins (one of the seven fire services running ambulances, 9b554689 ⚠ by our reading). Not an ambulance operator."
+    },
+    {
+      "native_name": "Heilbrigðisstofnun Suðausturlands",
+      "proof_url": "https://www.skatturinn.is/fyrirtaekjaskra/leit/kennitala/5501850329",
+      "reason": "Still active in the register (kt. 5501850329), but HSU's own page lists Höfn í Hornafirði among its ambulance stations (dc5d5a84). Status unclear ⚠; left out."
+    },
+    {
+      "native_name": "Sjúkratryggingar Íslands",
+      "proof_url": "https://www.skatturinn.is/fyrirtaekjaskra/leit/kennitala/4804080550",
+      "reason": "Health insurance body that contracts the Red Cross for the ambulance fleet (ca4e09c3); a payer, not an operator. Left out; owner may add."
+    }
+  ]
+}

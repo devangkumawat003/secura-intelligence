@@ -1,0 +1,47 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT ad4227f4-c41e-4668-92c2-42082bdff0fc · Andorra Fire Service | Cos de Bombers · 5 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Els bombers incorporen els drons com a eina de treball · https://www.altaveu.com/actualitat/els-bombers-incorporen-els-drons-com-a-eina-de-treball_7825_102.html · published ? · [ccc7e763-1a5d-4c5c-b44c-42cb09f2c63a]
+   - stage = "deployed" · words: "El cos de salvament i extinció d’incendis disposa ara d’un dron en propietat"
+     EN: "The rescue and firefighting service now has a drone of its own."
+     second reader: The page says the fire and rescue service currently owns a drone, and the text says the drones are already being used.
+   ids: bfb29736-16a2-4bfe-85bd-5edf1d81788e
+
+#2 stage · second reader: wrong · {"stage":"pilot"} · (seen)
+   page: Els bombers d'Andorra i Protecció Civil d'Andorra han fet un simulacre de rescat al Roc del Quer amb drons que transporten fins a 100 quilos · https://www.diariandorra.ad/nacional/251205/drons-transporten-fins-100-quilos-per-rescats_185524.html · published ? · [f4c25d04-c430-4937-affe-f50188b081a0]
+   - stage = "pilot" · words: "El simulacre, que s'ha fet aquest matí, no només és pioner en la seva àrea, sinó que servirà per fer operacions en climes i situacions més extremes."
+     EN: "The simulation, which was held this morning, is not only pioneering in its field, but will serve to carry out operations in more extreme climates and situations."
+     second reader: The text describes a simulacre (demonstration); under the stage rules, that alone does not justify pilot.
+   ids: b2629c88-8857-4c38-a0d4-417f440294ab
+
+#3 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: Bombers crea un grup de suport amb drons per emergències - El Periòdic d'Andorra · https://elperiodic.ad/societat/bombers-crea-un-grup-de-suport-amb-drons-per-emergencies/ · published ? · [f6c3f97d-04b8-4fba-90eb-0c3555022e44]
+   - stage = "deployed" · words: "el projecte ha permès testejar el potencial d’aquesta tecnologia en el dia a dia de l’operativa de bombers"
+     EN: "the project has allowed the potential of this technology to be tested in firefighters’ day-to-day operations"
+     second reader: The passage says the project tested the technology’s potential; it does not establish that the drones are deployed.
+   ids: f17be620-1eb9-4542-8560-7613c6270890
+
+#4 people · second reader: wrong · {"role":"El cap del grup de rescat de muntanya (GRM) dels bombers","proofType":"quoted","championRole":"running"}
+   page: Els bombers incorporen els drons com a eina de treball · https://www.altaveu.com/actualitat/els-bombers-incorporen-els-drons-com-a-eina-de-treball_7825_102.html · published ? · [ccc7e763-1a5d-4c5c-b44c-42cb09f2c63a]
+   - role = "El cap del grup de rescat de muntanya (GRM) dels bombers" · words: "El cap del grup de rescat de muntanya (GRM) dels bombers, Òscar Santos"
+     EN: "The head of the mountain rescue group (GRM) of the firefighters, Òscar Santos"
+     second reader: The passage gives Santos this role immediately before his name.
+   - proofType = "quoted" · words: "El cap del grup de rescat de muntanya (GRM) dels bombers, Òscar Santos, ha explicat"
+     EN: "The head of the mountain rescue group (GRM) of the firefighters, Òscar Santos, explained"
+     second reader: The words say he explained something; they do not establish that he was quoted.
+   - championRole = "running" · words: "Òscar Santos que ha afirmat també que ara per ara, el dron ni substituirà l’helicòpter ni es bescanviarà per efectius humans."
+     EN: "Òscar Santos, who also stated that for now the drone will neither replace the helicopter nor be exchanged for human personnel."
+     second reader: Santos says the drone is a complement, not that he is running the programme.
+   - role = "L’assessor del Govern en matèria aeronàutica" · words: "L’assessor del Govern en matèria aeronàutica Guillem Santacreu"
+     EN: "The Government’s adviser on aeronautical matters Guillem Santacreu"
+     second reader: The passage gives Santacreu this role immediately before his name.
+   ids: eb45c8ca-11de-478f-b7d9-4e6165c34d88,d6114ab9-6279-4283-aeec-31af0b46cb3c,5326d0fb-9aee-4a88-8916-139371011726,409744b8-672d-4d0f-ad16-e6ddcf52d117
+
+#5 people · second reader: ok · {"role":"responsable del Grup de Rescat de Muntanya"} · (seen)
+   page: Primera sanció per vols irregulars de drons - El Periòdic d'Andorra · https://elperiodic.ad/societat/primera-sancio-per-vols-irregulars-de-drons/ · published ? · [78e2b12c-7791-4a7c-bf19-008569a6f69f]
+   - role = "responsable del Grup de Rescat de Muntanya" · words: "Òscar Santos, responsable del Grup de Rescat de Muntanya, és l’únic membre dels Bombers que té la titulació de pilot de drons."
+     EN: "Òscar Santos, head of the Mountain Rescue Group, is the only member of the Fire Service qualified as a drone pilot."
+     second reader: The passage explicitly gives Òscar Santos this role.
+   ids: 8d10cd30-1d4e-4eb6-89a2-ec91ffca8710

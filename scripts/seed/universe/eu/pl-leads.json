@@ -1,0 +1,144 @@
+{
+  "country": "PL",
+  "source_list": "Leads-first pass PL (7 Nov 2026): strongest accounts from docs/research/pl/country-map.md, checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of the Interior and Administration",
+      "native_name": "Ministerstwo Spraw Wewnętrznych i Administracji",
+      "country": "PL",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.pl/web/mswia",
+      "checked_on": "2026-11-06",
+      "notes": "Ministry over the Policja, PSP and Straż Graniczna (Police law art. 6, page a48f2d0e). Region blank: no register address read."
+    },
+    {
+      "name": "Police General Headquarters",
+      "native_name": "Komenda Główna Policji",
+      "country": "PL",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policja.pl",
+      "proof_url": "https://policja.pl/",
+      "checked_on": "2026-11-06",
+      "notes": "Central police command; buys drones in lots on TED 849007-2025 (page d5d15bb3). Region blank: no register address read.",
+      "parent": "Ministerstwo Spraw Wewnętrznych i Administracji"
+    },
+    {
+      "name": "Warsaw Metropolitan Police Headquarters",
+      "native_name": "Komenda Stołeczna Policji",
+      "country": "PL",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policja.waw.pl",
+      "proof_url": "https://policja.waw.pl/",
+      "checked_on": "2026-11-06",
+      "notes": "Capital police command; tenders on TED 472966-2026 (page 526befb2). Region blank: no register address read.",
+      "parent": "Komenda Główna Policji"
+    },
+    {
+      "name": "State Fire Service Headquarters",
+      "native_name": "Komenda Główna Państwowej Straży Pożarnej",
+      "country": "PL",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.pl/web/kgpsp",
+      "checked_on": "2026-11-06",
+      "notes": "PSP chief approved county drone groups 'GD KSRG' on 29.08.2025 (page 4ae31e00). Region blank: no register address read.",
+      "parent": "Ministerstwo Spraw Wewnętrznych i Administracji"
+    },
+    {
+      "name": "Gdańsk Regional State Fire Service HQ",
+      "native_name": "Komenda Wojewódzka Państwowej Straży Pożarnej w Gdańsku",
+      "country": "PL",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.pl/web/kwpsp-gdansk",
+      "checked_on": "2026-11-06",
+      "notes": "Drone group trained on 'stacji dokującej DJI Dock 3' (24.02.2026, page a1f5375e). Region blank: no register address read.",
+      "parent": "Komenda Główna Państwowej Straży Pożarnej"
+    },
+    {
+      "name": "Warsaw City State Fire Service HQ",
+      "native_name": "Komenda Miejska Państwowej Straży Pożarnej m.st. Warszawy",
+      "country": "PL",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.pl/web/kmpsp-warszawa",
+      "checked_on": "2026-11-06",
+      "notes": "Capital city fire command of the PSP (KM PSP buys on TED, country-map B). Region blank: no register address read.",
+      "parent": "Komenda Główna Państwowej Straży Pożarnej"
+    },
+    {
+      "name": "Border Guard Headquarters",
+      "native_name": "Komenda Główna Straży Granicznej",
+      "country": "PL",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": "strazgraniczna.pl",
+      "proof_url": "https://www.strazgraniczna.pl/",
+      "checked_on": "2026-11-06",
+      "notes": "Central command of the Straż Graniczna (regulation of 16 June 2026, page 32e9fcc5); Podlaski Oddział bought 8 drones (page 031d5a3c). Region blank: no register address read.",
+      "parent": "Ministerstwo Spraw Wewnętrznych i Administracji"
+    },
+    {
+      "name": "Tatra Volunteer Mountain Rescue",
+      "native_name": "Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+      "country": "PL",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "topr.pl",
+      "proof_url": "https://topr.pl/",
+      "checked_on": "2026-11-06",
+      "notes": "TOPR, named in the mountain safety law (page b642b5b5); six-month test of three DJI Dock 3 and one DJI Dock 4 (pages 6e4dc7a0, de4ba1b8). Region blank: no register address read."
+    },
+    {
+      "name": "Bodzanowice Volunteer Fire Brigade",
+      "native_name": "Ochotnicza Straż Pożarna w Bodzanowicach",
+      "country": "PL",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://olesno.pl/13240/nowoczesne-drony-dla-osp-bodzanowice.html",
+      "checked_on": "2026-11-06",
+      "notes": "OSP in Gmina Olesno (association, own buyer, OSP law art. 1); received 'DJI Dock 3' with two Matrice 4TD on 10 June 2026, per the Olesno town page (page 8344053a). Region blank: no register address read."
+    },
+    {
+      "name": "Węgierska Górka Municipality",
+      "native_name": "Gmina Węgierska Górka",
+      "country": "PL",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/615950-2026",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer of TED 615950-2026, 'bezzałogowy statek powietrzny z bazą dokującą', awarded to SNH GROUP (page e6152c18). Region blank: no register address read."
+    },
+    {
+      "name": "Lipowa Municipality",
+      "native_name": "Gmina Lipowa",
+      "country": "PL",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/615950-2026",
+      "checked_on": "2026-11-06",
+      "notes": "Partner in the Węgierska Górka purchase (TED 615950-2026, page e6152c18); 'stację dokującą DJI Dock 3' per local news (page 66c2b787). Region blank: no register address read."
+    },
+    {
+      "name": "Rajcza Municipality",
+      "native_name": "Gmina Rajcza",
+      "country": "PL",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/398042-2026",
+      "checked_on": "2026-11-06",
+      "notes": "Buyer of TED 398042-2026, the same drone and dock set tendered in June 2026 (page 2743e3e8). Region blank: no register address read."
+    }
+  ]
+}

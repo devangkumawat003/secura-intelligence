@@ -1,0 +1,53 @@
+{
+  "country": "BE",
+  "source_list": "FPS Justice official pages (justitie.belgium.be), checked 3 Nov 2026",
+  "rows": [
+    {
+      "name": "Directorate-General Penitentiary Institutions (DG EPI)",
+      "native_name": "Directoraat-generaal Penitentiaire Inrichtingen",
+      "country": "BE",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://justitie.belgium.be/nl/overheidsdienst_justitie/organisatie/directoraten-generaal/penitentiaire_inrichtingen",
+      "checked_on": "2026-11-03",
+      "notes": "Page says \"Het directoraat-generaal Penitentiaire Inrichtingen (DG EPI)\". French: Direction générale des Établissements pénitentiaires. Part of FPS Justice (Federale Overheidsdienst Justitie), which has no fitting agency type (see be-prisons-not-included.json). Buyer of the Drone-in-a-Box tender (TED 526083-2025 … 629245-2025), placed by SPF Justice for DG EPI. Website justitie.belgium.be is the ministry's, so left blank. Saved page e005d7f5."
+    },
+    {
+      "name": "Haren Prison",
+      "native_name": "Gevangenis van Haren",
+      "country": "BE",
+      "agency_type": "corrections",
+      "region": "Brussels-Capital",
+      "domain": null,
+      "proof_url": "https://justitie.belgium.be/nl/themas_en_dossiers/gevangenissen/belgische_gevangenissen/gevangenissen/adres_gevangenis_haren",
+      "checked_on": "2026-11-03",
+      "parent": "Directoraat-generaal Penitentiaire Inrichtingen",
+      "notes": "French: Prison de Haren. Named as the Drone-in-a-Box pilot site (Le Soir, VRT, Brussels Times, 1 Sep 2025). Saved page 707fc5f5."
+    },
+    {
+      "name": "Antwerp Prison",
+      "native_name": "Gevangenis van Antwerpen",
+      "country": "BE",
+      "agency_type": "corrections",
+      "region": "Antwerpen",
+      "domain": null,
+      "proof_url": "https://justitie.belgium.be/nl/themas_en_dossiers/gevangenissen/belgische_gevangenissen/gevangenissen/adres_gevangenis_antwerpen_0",
+      "checked_on": "2026-11-03",
+      "parent": "Directoraat-generaal Penitentiaire Inrichtingen",
+      "notes": "Named as a second Drone-in-a-Box test site (Inside Unmanned Systems, 4 Sep 2025: \"The technology will also be tested at Antwerp Prison\"; Le Soir subheading \"Expérimentation à Haren et Anvers\"). Saved page b0892ec6."
+    },
+    {
+      "name": "Bruges Penitentiary Complex",
+      "native_name": "Penitentiair complex van Brugge",
+      "country": "BE",
+      "agency_type": "corrections",
+      "region": "West-Vlaanderen",
+      "domain": null,
+      "proof_url": "https://justitie.belgium.be/nl/themas_en_dossiers/gevangenissen/belgische_gevangenissen/gevangenissen/adres_gevangenis_brugge",
+      "checked_on": "2026-11-03",
+      "parent": "Directoraat-generaal Penitentiaire Inrichtingen",
+      "notes": "VRT NWS 28 Apr 2026: the Justice minister starts a drone pilot (\"drone-in-the-box technologie\") to watch the walls; the article is about Bruges prison but does not state the pilot site. Saved page a9f834df."
+    }
+  ]
+}

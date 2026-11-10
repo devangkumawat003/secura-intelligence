@@ -1,0 +1,86 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 3feb04dc-4ded-4b25-8a1e-94274cb372f0 · General Inspectorate of the Romanian Gendarmerie | Inspectoratul General al Jandarmeriei Române · 7 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Belgische politie zette nieuw antidronesysteem in tijdens bezoek Biden | Dronewatch · https://www.dronewatch.nl/2021/06/17/belgische-politie-zette-nieuw-antidronesysteem-in-tijdens-bezoek-biden/ · published ? · [7685bae8-781e-4780-a7b7-8eadcf63b294]
+   - stage = "procurement" · words: "De Skywall 100 en de bijbehorende drone jammers werden vorig jaar aangeschaft als onderdeel van het Europese subsidieproject Skyfall. Aan dat project deden naast de landelijke politie van België ook de politiezone Brussel-Hoofdstad-Elsene en de Roemeense politie Jandarmeria Romana mee."
+     EN: "The Skywall 100 and accompanying drone jammers were purchased last year as part of the European grant project Skyfall. The Belgian national police also took part in that project, alongside the Brussels-Capital-Ixelles police zone and the Romanian police Jandarmeria Romana."
+     second reader: The page explicitly says the equipment was purchased.
+   ids: 790db2a9-271a-4ceb-9f4e-92be40737638
+
+#2 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Filajul vine și de sus: Instituțiile de forță ale statului se echipează cu drone pentru misiuni de supraveghere aeriană video · https://jurnalul.ro/special-jurnalul/anchete/jandarmeria-romana-politia-capitalei-drone-misiuni-de-supraveghere-aeriana-video-972817.html · published ? · [391b9989-b4b8-44f6-8047-08eec3876fe4]
+   - stage = "intent" · words: "intenționează să încheie un acord-cadru în vederea furnizării de 15 complete de sisteme de vehicule aeriene fără echipaj uman la bord (UAV)"
+     EN: "intends to conclude a framework agreement for the supply of 15 complete unmanned aerial vehicle (UAV) systems"
+     second reader: The page says the Gendarmerie intends to conclude a framework agreement for supplying 15 UAV systems.
+   ids: 2e57cbe5-1d3b-4c08-9c12-402887e7ad05
+
+#3 stage · second reader: ok · {"stage":"procurement"} · (seen)
+   page: Filajul vine și de sus: Instituțiile de forță ale statului se echipează cu drone pentru misiuni de supraveghere aeriană video · https://jurnalul.ro/special-jurnalul/anchete/jandarmeria-romana-politia-capitalei-drone-misiuni-de-supraveghere-aeriana-video-972817.html · published ? · [391b9989-b4b8-44f6-8047-08eec3876fe4]
+   - stage = "procurement" · words: "La data de 15 martie 2024, Poliția Capitalei a încheiat cu SC Nermano Distribution SRL un contract de 832.000 de lei fără TVA pentru furnizarea a opt sisteme de supraveghere video aeriană."
+     EN: "On March 15, 2024, Bucharest Police concluded a contract with SC Nermano Distribution SRL worth 832,000 lei excluding VAT for the supply of eight aerial video surveillance systems."
+     second reader: The passage states that Bucharest Police concluded a contract on 15 March 2024.
+   ids: df1e5da3-1675-4971-bec3-96a0a2283802
+
+#4 stage · second reader: wrong · {"stage":"intent"} · (seen)
+   page: Jandarmeria Română consultă piața cu privire la achiziția de drone - Economica.net · https://www.economica.net/jandarmeria-romana-consulta-piata-cu-privire-la-achizitia-de-drone_704787.html · published ? · [c734ae85-665d-490d-9bdb-159e9e53af10]
+   - stage = "intent" · words: "Jandarmeria Română consultă piața cu privire la achiziția a zece drone pentru transmiterea de imagini către unul sau mai mulți operatori în cadrul misiunilor specifice instituției, potrivit unei proceduri lansate în sistemul de achiziții publice."
+     EN: "The Romanian Gendarmerie is consulting the market regarding the acquisition of ten drones to transmit images to one or more operators during the institution’s specific missions, according to a procedure launched in the public procurement system."
+     second reader: The market consultation regarding the acquisition supports an intent stage.
+   - stage = "procurement" · words: "potrivit unei proceduri lansate în sistemul de achiziții publice"
+     EN: "according to a procedure launched in the public procurement system"
+     second reader: The text describes a market consultation about a possible acquisition, not a tender or approved purchase.
+   ids: 1ccd5785-d503-475b-a66d-ae9e9db9d4a2,075f40b1-2017-4f63-9fc6-e0d3f4ed8449
+
+#5 money/grant · second reader: ok · {"grant.programme":"Skyfall"}
+   page: Belgische politie zette nieuw antidronesysteem in tijdens bezoek Biden | Dronewatch · https://www.dronewatch.nl/2021/06/17/belgische-politie-zette-nieuw-antidronesysteem-in-tijdens-bezoek-biden/ · published ? · [7685bae8-781e-4780-a7b7-8eadcf63b294]
+   - grant.programme = "Skyfall" · words: "als onderdeel van het Europese subsidieproject Skyfall. Aan dat project deden naast de landelijke politie van België ook de politiezone Brussel-Hoofdstad-Elsene en de Roemeense politie Jandarmeria Romana mee."
+     EN: "as part of the European grant project Skyfall. The Belgian national police also took part in that project, alongside the Brussels-Capital-Ixelles police zone and the Romanian police Jandarmeria Romana."
+     second reader: The page names Skyfall as the European subsidy project.
+   ids: 7fafac6d-54ea-412f-8523-0c5c91556c43
+
+#6 money/tender · second reader: ok · {"tender.deadline":"2024-07-10","tender.estimatedValue":"1.250.000,00 lei fără TVA"} · (seen)
+   page: Acord-cadru de furnizare produse ,,Sisteme de vehicule aeriene fără echipaj uman la bord (UAV)" · https://ted.europa.eu/en/notice/-/detail/334072-2024 · published ? · [425fa12c-5799-4d86-8f35-016eb9a36091]
+   - tender.deadline = "2024-07-10" · words: "Deadline for tenders: 2024-07-10"
+     second reader: The page states the tender deadline as 2024-07-10.
+   - tender.estimatedValue = "1.250.000,00 lei fără TVA" · words: "Valoarea estimată a celui mai mare contract subsecvent care se anticipează că va fi atribuit pe durata acordului-cadru: 1.250.000,00 lei fără TVA."
+     EN: "The estimated value of the largest subsequent contract anticipated to be awarded during the framework agreement: 1,250,000.00 lei excluding VAT."
+     second reader: The quoted Romanian text states the estimated value exactly as proposed.
+   ids: 8d9231b5-9ce8-4152-8bf4-224296182a9b,70af6a83-ce15-4cc4-9d88-57b9ce3d946c
+
+#7 money/tender · second reader: ok · {"tender.estimatedValue":"3.750.000 de lei fără TVA"} · (seen)
+   page: Filajul vine și de sus: Instituțiile de forță ale statului se echipează cu drone pentru misiuni de supraveghere aeriană video · https://jurnalul.ro/special-jurnalul/anchete/jandarmeria-romana-politia-capitalei-drone-misiuni-de-supraveghere-aeriana-video-972817.html · published ? · [391b9989-b4b8-44f6-8047-08eec3876fe4]
+   - tender.estimatedValue = "3.750.000 de lei fără TVA" · words: "Valoarea pe care instituția contractantă a pus-o la bătaie pentru această afacere este estimată la 3.750.000 de lei fără TVA"
+     EN: "The value the contracting institution put up for this deal is estimated at 3,750,000 lei excluding VAT"
+     second reader: The stated estimated tender value is 3,750,000 lei excluding VAT.
+   ids: bf370fa7-fb17-408e-86d3-e5e5857cc3be
+
+========== ACCOUNT 5f3e45e8-0c29-4b0a-b69b-a9e08ad89147 · General Inspectorate of the Border Police | Inspectoratul General al Poliției de Frontieră · 3 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"intent"} · (seen)
+   page: Poliția de Frontieră vrea să achiziționeze 240 de drone de supraveghere și 24 de sisteme de detectare a dronelor · https://www.profit.ro/perspective/politia-de-frontiera-vrea-sa-achizitioneze-240-de-drone-de-supraveghere-si-24-de-sisteme-de-detectare-a-dronelor-22256641 · published ? · [840ec003-5822-4bd6-bbca-08ad341f1146]
+   - stage = "intent" · words: "Poliția de Frontieră Română derulează în prezent demersuri pentru achiziționarea a 240 de sisteme UAS cu rază lungă, medie și scurtă de acțiune, precum și 24 de sisteme Counter-UAS"
+     EN: "The Romanian Border Police is currently undertaking efforts to purchase 240 long-, medium- and short-range UAS systems, as well as 24 Counter-UAS systems."
+     second reader: The page says the agency is currently taking steps to acquire the systems, which supports intent.
+   - date = "2030" · words: "în cadrul proiectului Readiness 2030"
+     EN: "within the Readiness 2030 project"
+     second reader: “Readiness 2030” is the project name, not a date.
+   ids: 30b15672-5dc5-4293-b937-82754bf8cd13,0cb1e223-6e71-49c9-b5f0-485887fe39d0  (date row: 0cb1e223-6e71-49c9-b5f0-485887fe39d0)
+
+#2 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: Două drone de tip avion, cu decolare verticală, au intrat în dotarea Poliției de Frontieră Române · https://www.mai.gov.ro/doua-drone-de-tip-avion-cu-decolare-verticala-au-intrat-in-dotarea-politiei-de-frontiera-romane/ · published ? · [9e0b8a99-e9e4-4a22-9c8b-addf153e1dd6]
+   - stage = "procurement" · words: "au intrat în dotarea Poliţiei de Frontieră Române două drone de tip avion, cu decolare verticală."
+     EN: "two fixed-wing drones with vertical take-off entered the equipment of the Romanian Border Police."
+     second reader: The words say the drones entered the agency’s equipment inventory; they do not establish a purchase, tender, or approved contract.
+   - date = "2024-04-17" · words: "Astăzi, 17.04.2024, în Portul Mangalia, la sediul Grupului de Nave Mangalia din cadrul Gărzii de Coastă, în prezența domnului secretar de stat, chestor general de poliție BOGDAN DESPESCU și a inspectorului general al Poliției de Frontieră Române, chestor de poliție CORNEL-LAURIAN STOICA, a avut loc"
+     EN: "Today, 17.04.2024, at Mangalia Port, at the headquarters of the Mangalia Vessel Group within the Coast Guard, in the presence of the Secretary of State, Police Chief Commissioner BOGDAN DESPESCU, and the Inspector General of the Romanian Border Police, Police Commissioner CORNEL-LAURIAN STOICA, the event took place"
+     second reader: The passage states 17.04.2024, matching the proposed date.
+   ids: 02ceec8c-7014-4865-9336-f32b97c0d948,9ef03d6a-8a26-4095-bafc-10b875805aa0  (date row: 9ef03d6a-8a26-4095-bafc-10b875805aa0)
+
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: ORD DE URGENTA       110 08/12/2023 - Portal Legislativ · https://legislatie.just.ro/public/DetaliiDocument/277155 · published ? · [185184f2-b3d5-4e23-923f-813b1b245f3e]
+   - stage = "pilot" · words: "Ministerul Transporturilor și Infrastructurii și Ministerul Afacerilor Interne desfășoară un program-pilot de cooperare"
+     EN: "The Ministry of Transport and Infrastructure and the Ministry of Internal Affairs are conducting a cooperation pilot programme"
+     second reader: The text explicitly says the two ministries conduct a pilot cooperation programme.
+   ids: 97fa386b-8552-49d9-968d-46519f31bdd0

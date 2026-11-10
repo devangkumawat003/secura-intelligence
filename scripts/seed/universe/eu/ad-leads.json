@@ -1,0 +1,28 @@
+{
+  "country": "AD",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/ad/country-map.md (transparencia.ad, policia.ad, news)",
+  "rows": [
+    {
+      "name": "Andorra Fire Service",
+      "native_name": "Cos de Bombers",
+      "country": "AD",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "bombers.ad",
+      "proof_url": "https://www.transparencia.ad/documents/d/guest/memoria-2024-depeis-transparencia-pdf",
+      "checked_on": "2026-11-07",
+      "notes": "2024 annual report of the Departament de Prevenció i Extinció d'Incendis i Salvaments (be87bdc5): '121 ... adscrites al Cos de Bombers (CPEIS)'. Drone support group since Feb 2021 (El Periòdic f6c3f97d). National, so it covers Andorra la Vella."
+    },
+    {
+      "name": "Andorra Police",
+      "native_name": "Policia d'Andorra",
+      "country": "AD",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policia.ad",
+      "proof_url": "https://www.policia.ad/ca/",
+      "checked_on": "2026-11-07",
+      "notes": "Own site 7c6657bb; one national force. No drone on a saved page."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "country": "GB",
+  "not_included": [
+    {
+      "native_name": "Local resilience forums (England: LRFs; Wales: LRFs; Scotland: Regional and Local Resilience Partnerships; Northern Ireland: Emergency Preparedness Groups)",
+      "proof_url": "https://www.gov.uk/api/organisations/cabinet-office",
+      "reason": "Civil protection in the UK is a duty of the Category 1 responders (police, fire, ambulance, councils, coastguard, Environment Agency), which are all accounts. Resilience forums are partnerships of those bodies, not legal buyers, so no civil protection accounts are added. Cabinet Office and the UK Resilience Academy (GOV.UK register, sub organisation of the Cabinet Office) set policy and training only."
+    },
+    {
+      "native_name": "Scottish Police Authority; British Transport Police Authority; Civil Nuclear Police Authority; Police and Crime Commissioners; Mayor's Office for Policing and Crime",
+      "proof_url": "https://data.police.uk/api/forces",
+      "reason": "Governing and contracting bodies of the forces already added; their names are matched to the force in Match review."
+    },
+    {
+      "native_name": "Home Office Immigration Enforcement; UK Visas and Immigration",
+      "proof_url": "https://www.gov.uk/api/organisations/home-office",
+      "reason": "Not border-guard field units; Border Force is the frontline body."
+    }
+  ]
+}

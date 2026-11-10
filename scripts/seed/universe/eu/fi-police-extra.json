@@ -1,0 +1,18 @@
+{
+  "country": "FI",
+  "source_list": "polamk.fi; Finlex 110/1992 § 1 — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Police University College",
+      "native_name": "Poliisiammattikorkeakoulu",
+      "country": "FI",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "polamk.fi",
+      "proof_url": "https://polamk.fi/tietoa-meista",
+      "checked_on": "2026-11-06",
+      "notes": "National unit under the National Police Board (110/1992 § 1). Earlier left out as a training body (fi-not-included.json), added now because it runs the police 'Drone in a box' project: a weather-proof docking station on the Polamk roof in Tampere flown from the Sisä-Suomi police situation centre, Aug 2025 to Dec 2026 (9f474b13, 7f49585a), and hosts the national UAS coordinator (a01a2d16). Region blank. Swedish: Polisyrkeshögskolan.",
+      "parent": "Poliisihallitus"
+    }
+  ]
+}

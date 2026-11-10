@@ -1,0 +1,135 @@
+Le DJI Dock 3 transforme les opérations de drone en un service continu et autonome. Plus besoin de pilote sur site : la station déploie, recharge et range le drone automatiquement, 24 heures sur 24. Pour les gestionnaires d’infrastructures, les zones de police et les entreprises d’énergie, c’est le passage du drone ponctuel au Drone-as-a-Service.
+
+Qu’est-ce que le DJI Dock 3 ?
+
+Le Dock 3 est une station drone autonome de 3e génération. Elle intègre un drone DJI Matrice 4TD (IP55, caméra thermique + zoom + grand-angle + télémètre laser) dans un boîtier étanche qui assure le décollage, l’atterrissage, la recharge et la protection contre les intempéries.
+
+Caractéristiques principales
+
+Caractéristique Spécification
+
+Indice de protection IP55
+
+Plage de température -20°C à +50°C
+
+Résistance au vent Jusqu’à 50 km/h
+
+Rayon d’action Jusqu’à 10 km du dock
+
+Temps de recharge 25-30 minutes
+
+Autonomie de vol 54 minutes max (49 minutes en usage réel)
+
+Drone intégré DJI Matrice 4TD (thermique + zoom + grand-angle + laser)
+
+Pilotage FlightHub 2 (cloud ou On-Premises)
+
+Déploiement Opérationnel en 1 jour
+
+Découvrir le DJI Dock 3 sur notre boutique | Pack Drone-in-the-Box complet
+
+Drone-in-the-Box : comment ça fonctionne ?
+
+Le concept Drone-in-the-Box repose sur un cycle entièrement automatisé :
+
+Programmation : l’opérateur définit les missions dans FlightHub 2: waypoints, zones d’intérêt, fréquence de patrouille, déclenchement sur événement (alarme, détection de mouvement).
+
+Déclenchement : la mission se lance automatiquement selon le planning défini ou sur commande manuelle à distance.
+
+Décollage : le Dock 3 ouvre son toit, le Matrice 4TD décolle et rejoint le premier waypoint.
+
+Exécution : le drone exécute la mission: patrouille, inspection, orbite autour d’un point d’intérêt, suivi de cible.
+
+Retour : mission terminée, le drone retourne au dock, atterrit avec une précision centimétrique.
+
+Recharge : 25 à 30 minutes de recharge automatique, puis le drone est prêt pour la mission suivante.
+
+Pour les infrastructures critiques qui ne souhaitent pas envoyer leurs données vers un cloud externe, FlightHub 2 On-Premises permet un déploiement 100 % local. Cette option est particulièrement pertinente pour les opérateurs ferroviaires (Infrabel), les gestionnaires portuaires, les centrales électriques et les sites militaires.
+
+Cas d’usage
+
+Sécurité publique et surveillance
+
+Le Dock 3 répond aux besoins des forces de sécurité et de secours. Plusieurs zones de police belges ont déjà validé le déploiement de stations Dock pour la surveillance de périmètres sensibles, la gestion d’événements sportifs et le soutien aux interventions d’urgence.
+
+Le Pack Intervention Police DJI Matrice 4TD offre une solution clé en main : drone thermique multicapteur, station d’accueil, formation des opérateurs et maintenance incluse.
+
+Inspection d’infrastructures
+
+Les lignes électriques, voies ferrées, pipelines et éoliennes nécessitent des inspections régulières et récurrentes. Le Dock 3 automatise ces cycles d’inspection : même mission, même parcours, même qualité de données, sans mobiliser de pilote. Les données sont transmises en temps réel à l’équipe d’inspection qui peut déclencher une intervention ciblée si une anomalie est détectée.
+
+Surveillance de sites industriels
+
+Ports, raffineries, centrales électriques et sites pétrochimiques : le Dock 3 assure des rondes automatiques combinant imagerie thermique et visible. La caméra thermique du Matrice 4TD détecte les échauffements anormaux, les fuites thermiques et les intrusions, de jour comme de nuit. Les algorithmes d’intelligence artificielle intégrés à FlightHub 2 permettent la détection automatique d’anomalies et le déclenchement d’alertes.
+
+Gestion d’événements
+
+Stades, festivals, manifestations : le Dock 3 fournit une surveillance aérienne continue avec relais vidéo en temps réel vers le poste de commandement. La capacité de vol automatique permet de maintenir une couverture aérienne permanente sans rotation de pilotes, avec un retour au dock pour recharge toutes les 49 minutes environ en usage réel (54 minutes maximum en conditions contrôlées).
+
+FlightHub 2 : le cerveau du Dock 3
+
+DJI FlightHub 2 est la plateforme logicielle qui pilote l’ensemble de l’écosystème Dock 3 :
+
+Planification de missions : création de parcours, définition de points d’intérêt, programmation horaire ou événementielle.
+
+Déclenchement automatique : lancement de mission sur planning, sur alarme externe (via API) ou sur commande manuelle à distance.
+
+Livestream : flux vidéo en direct depuis le drone vers n’importe quel poste de supervision connecté.
+
+Gestion de flotte multi-docks : supervision de plusieurs Dock 3 depuis une interface unique, avec tableau de bord consolidé.
+
+Intégration API : connexion aux systèmes tiers (VMS, SCADA, ERP) pour automatiser les déclenchements et la remontée de données.
+
+Version On-Premises : déploiement local pour les infrastructures critiques, sans dépendance au cloud DJI.
+
+Déploiement et installation
+
+L’installation d’un Dock 3 nécessite trois prérequis :
+
+Dalle béton : surface plane et stable pour ancrer la station (dimensions minimales fournies par DJI).
+
+Alimentation électrique : raccordement au réseau électrique du site.
+
+Connexion réseau : 4G ou fibre pour la communication entre le dock et FlightHub 2.
+
+Drone Parts Center propose l’installation clé en main au Benelux :
+
+Étude de site et évaluation des besoins
+
+Installation physique du dock et mise en service
+
+Configuration FlightHub 2 (missions, alertes, intégrations)
+
+Formation des opérateurs
+
+Contrat de maintenance et support technique via Drone Clinic
+
+Réglementation : SORA et opérations BVLOS
+
+Le Dock 3 opère en BVLOS (Beyond Visual Line of Sight) – le drone vole hors de la vue directe du pilote. Ce type d’opération relève de la catégorie spécifique de la réglementation européenne EASA et nécessite une autorisation basée sur une évaluation des risques SORA (Specific Operations Risk Assessment).
+
+La procédure d’autorisation implique :
+
+Définition du volume d’opération (zone géographique, altitude)
+
+Évaluation des risques sol et air (SORA)
+
+Dépôt du dossier auprès de l’autorité nationale (DGTA en Belgique, ILT aux Pays-Bas, DGAC en France)
+
+Obtention de l’autorisation d’exploitation
+
+Drone Parts Center accompagne ses clients dans le montage complet du dossier SORA : de l’évaluation initiale des risques à l’obtention de l’autorisation. Notre équipe a l’expérience des dossiers BVLOS auprès de la DGTA belge et peut accélérer significativement le processus.
+
+Formations drone professionnel disponibles pour préparer vos équipes aux opérations autonomes.
+
+Prix et modèles commerciaux
+
+Le DJI Dock 3 représente un investissement significatif, adapté aux organisations qui ont un besoin récurrent de surveillance ou d’inspection aérienne. Drone Parts Center propose trois modèles commerciaux :
+
+Achat : acquisition complète du système (dock + drone + FlightHub 2 + installation). Prix sur devis selon la configuration.
+
+Location longue durée : contrat de 24 à 48 mois incluant le matériel, l’installation, la maintenance et le support.
+
+DaaS (Drone-as-a-Service) : PIM Consult, notre société mère spécialisée en solutions drone intégrées, gère l’ensemble de l’opération: matériel, autorisations, pilotage, maintenance. Le client reçoit les données et rapports sans se soucier de l’infrastructure.
+
+Vous souhaitez déployer un Dock 3 ? Demandez une étude de site gratuite

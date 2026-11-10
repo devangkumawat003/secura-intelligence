@@ -1,0 +1,39 @@
+{
+  "country": "LU",
+  "source_list": "lux-airport.lu legal page, ana.gouvernement.lu contact page, portmertert.lu contact page — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Luxembourg Airport Company (lux-Airport)",
+      "native_name": "Société de l'Aéroport de Luxembourg S.A.",
+      "country": "LU",
+      "agency_type": "airport_operator",
+      "region": "Luxembourg",
+      "domain": "lux-airport.lu",
+      "proof_url": "https://www.lux-airport.lu/legal/",
+      "checked_on": "2026-11-06",
+      "notes": "Airport operator. Legal page: 'Name: Société de l'Aéroport de Luxembourg S.A. DBA: lux-Airport … Address: 4, rue de Trêves / L-2632 Luxembourg … Commercial Register: B 80.712'. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (postcode 2632 FINDEL → locality Findel → commune Sandweiler, canton 04)."
+    },
+    {
+      "name": "Air Navigation Administration",
+      "native_name": "Administration de la navigation aérienne",
+      "country": "LU",
+      "agency_type": "airport_operator",
+      "region": "Luxembourg",
+      "domain": "ana.gouvernement.lu",
+      "proof_url": "https://ana.gouvernement.lu/fr/support/contact.html",
+      "checked_on": "2026-11-06",
+      "notes": "State air navigation administration at the airport (party to the 2018 airspace Letter of Agreement with Army, LAR and Police, country map page 64694eac). Type set to airport_operator as the nearest type; it is not the airport company. Address '1, Avenue de l'Aéroport L-1110 Senningerberg'. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Senningerberg → commune Niederanven, canton 04)."
+    },
+    {
+      "name": "Port of Mertert Company",
+      "native_name": "Société du Port de Mertert S.A.",
+      "country": "LU",
+      "agency_type": "port_authority",
+      "region": "Grevenmacher",
+      "domain": "portmertert.lu",
+      "proof_url": "https://www.portmertert.lu/fr/contact",
+      "checked_on": "2026-11-06",
+      "notes": "'La Société du Port de Mertert S.A. est concessionnaire de l'Etat et assume le rôle d'autorité portuaire.' Address 'Direction du Port L - 6688 Mertert'. RCS number not on its pages ⚠. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Mertert → commune Mertert, canton 12)."
+    }
+  ]
+}

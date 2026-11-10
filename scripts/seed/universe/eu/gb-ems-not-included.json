@@ -1,0 +1,25 @@
+{
+  "country": "GB",
+  "not_included": [
+    {
+      "native_name": "Isle of Wight NHS Trust (ambulance service)",
+      "proof_url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations?Name=ambulance&Status=Active&Limit=100",
+      "reason": "The Isle of Wight ambulance service is run inside a combined community trust, not an ambulance trust; its ODS entry is an NHS trust site (\"AMBULANCE SERVICE\", PO30 5TG). Left for a later pass."
+    },
+    {
+      "native_name": "Air ambulance charities (e.g. East Anglian Air Ambulance, Thames Valley Air Ambulance, The Great North Air Ambulance Service)",
+      "proof_url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations?Name=ambulance&Status=Active&Limit=100",
+      "reason": "Independent charities listed in ODS as non-NHS or independent sector providers; not public buyers. Left out of this pass."
+    },
+    {
+      "native_name": "Private ambulance companies (Falck UK Ambulance Service Ltd and others in ODS)",
+      "proof_url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations?Name=ambulance&Status=Active&Limit=100",
+      "reason": "Private providers, not public-safety agencies."
+    },
+    {
+      "native_name": "St John Ambulance",
+      "proof_url": "https://directory.spineservices.nhs.uk/ORD/2-0-0/organisations?Name=ambulance&Status=Active&Limit=100",
+      "reason": "Voluntary first-aid charity; not an emergency ambulance service."
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+
+========== ACCOUNT 6bf198a5-3b00-468a-b8da-5fe8e6117dbb · Federal Ministry of the Interior | Bundesministerium für Inneres · 5 new facts (5 waiting)
+
+#1 dock · second reader: wrong · {"count":265}
+   page: Unmanned Aircraft Systems · https://www.bmi.gv.at/magazin/2025_11_12/04_unmanned_aircraft_systems.html · published ? · [33c76f87-cae7-4e9a-9df5-b982350131f1]
+   - count = 265 · words: "Derzeit stehen dem Innenressort rund 265 Drohnen – Unmanned Aircraft Systems (UAS) – zur Verfügung"
+     EN: "The Interior Ministry currently has around 265 drones – Unmanned Aircraft Systems (UAS) – at its disposal"
+     second reader: The words count approximately 265 drones, not docks.
+   ids: 452fb31b-c39e-495b-bc34-eb03e80a8d44
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Flugpolizei · https://www.bmi.gv.at/202/flugpolizei/start.html · published ? · [1b58ff08-9eac-4329-a905-a3fc4b2869db]
+   - stage = "deployed" · words: "Seit 2018 wurde der Einsatz von Drohnen im BMI sukzessive ausgeweitet."
+     EN: "Since 2018, the use of drones in the BMI has been progressively expanded."
+     second reader: The page says drone use has been progressively expanded since 2018; under the stage rules, this supports expanded, not deployed.
+   - date = "2018" · words: "Seit 2018 wurde der Einsatz von Drohnen im BMI sukzessive ausgeweitet."
+     EN: "Since 2018, the use of drones in the BMI has been progressively expanded."
+     second reader: The page states that drone use in the BMI has been progressively expanded since 2018.
+   ids: 996aa439-f72f-4fd0-b8a9-e6314cc92d17,651c0e21-cf09-4877-b9c4-04c4afcd47e1  (date row: 651c0e21-cf09-4877-b9c4-04c4afcd47e1)
+
+#3 money/grant · second reader: wrong · {"grant.amount":"280.000 Euro"}
+   page: Polizei hat 76 Drohnen · https://www.salzburg24.at/news/oesterreich/polizei-hat-76-drohnen-art-218477 · published ? · [2dfeee45-f377-4b30-8832-9ab83ae0b3e1]
+   - grant.amount = "280.000 Euro" · words: "Diese wurden im Rahmen eines Pilotprojekts um insgesamt 280.000 Euro angeschafft"
+     EN: "These were acquired as part of a pilot project for a total of 280,000 euros."
+     second reader: The €280,000 is stated as the cost of acquiring the drones, not as a grant amount.
+   ids: 68f9fdb8-e5da-4345-8175-4394dbd332d0
+
+#4 people · second reader: wrong · {"role":"damaligen FPÖ-Innenminister","proofType":"named_in_case_study","championRole":"running"}
+   page: Polizei hat 76 Drohnen · https://www.salzburg24.at/news/oesterreich/polizei-hat-76-drohnen-art-218477 · published ? · [2dfeee45-f377-4b30-8832-9ab83ae0b3e1]
+   - role = "damaligen FPÖ-Innenminister" · words: "Das Pilotprojekt wurde unter dem damaligen FPÖ-Innenminister Herbert Kickl gestartet."
+     EN: "The pilot project was launched under the then FPÖ Interior Minister Herbert Kickl."
+     second reader: The passage names Herbert Kickl next to the role “damaligen FPÖ-Innenminister.”
+   - proofType = "named_in_case_study" · words: "Das Pilotprojekt wurde unter dem damaligen FPÖ-Innenminister Herbert Kickl gestartet."
+     EN: "The pilot project was launched under the then FPÖ Interior Minister Herbert Kickl."
+     second reader: The passage identifies Kickl in connection with the pilot project; it does not describe this as a case study.
+   - championRole = "running" · words: "Das Pilotprojekt wurde unter dem damaligen FPÖ-Innenminister Herbert Kickl gestartet."
+     EN: "The pilot project was launched under the then FPÖ Interior Minister Herbert Kickl."
+     second reader: The passage says the project was launched under Kickl, not that his role was “running.”
+   ids: 9f2583f2-8189-4ebf-848a-4b40daa0fa58,9251a0f8-82d2-43a0-a30d-ee84e364d904,d71f65a7-70ae-4a32-afbb-8c2f05b2e365
+
+#5 date · second reader: ok · {}
+   page: Polizei hat 76 Drohnen · https://www.salzburg24.at/news/oesterreich/polizei-hat-76-drohnen-art-218477 · published ? · [2dfeee45-f377-4b30-8832-9ab83ae0b3e1]
+   - date = "2018-03" · words: "Gestartet wurde das Projekt im März 2018."
+     EN: "The project started in March 2018."
+     second reader: The page says the project started in March 2018.
+   ids: 4e7a7740-50b1-4ef7-885c-aa9776a8342f  (date row: 4e7a7740-50b1-4ef7-885c-aa9776a8342f)
+
+========== ACCOUNT 79afd065-2b82-47da-b61c-71fbdfaf89be · Vienna Regional Police Directorate | Landespolizeidirektion Wien · 7 new facts (7 waiting)
+
+#1 dock · second reader: wrong · {"count":2}
+   page: Polizei setzt vermehrt Drohnen ein · https://wien.orf.at/stories/3003928/ · published ? · [99e1b360-0952-4ea5-a762-6f0762461de3]
+   - count = 2 · words: "Seit 1. April testet die Wiener Polizei den Einsatz von zwei Drohnen."
+     EN: "Since 1 April, the Vienna Police has been testing the use of two drones."
+     second reader: The passage says two drones; a drone count is not a dock count.
+   ids: 704edd3d-76b9-4378-af85-576224a2987e
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"Phantom 4 Pro+"}
+   page: Polizei setzt vermehrt Drohnen ein · https://wien.orf.at/stories/3003928/ · published ? · [99e1b360-0952-4ea5-a762-6f0762461de3]
+   - vendor = "DJI" · words: "Die Drohnen vom Typ „DJI Phantom 4 Pro+“ sind zu Bild-, Video-und Livebild-Aufnahmen fähig."
+     EN: "The drones of the type “DJI Phantom 4 Pro+” are capable of taking photos, video and live images."
+     second reader: The page identifies the drones as DJI models.
+   - model = "Phantom 4 Pro+" · words: "Die Drohnen vom Typ „DJI Phantom 4 Pro+“ sind zu Bild-, Video-und Livebild-Aufnahmen fähig."
+     EN: "The drones of the type “DJI Phantom 4 Pro+” are capable of taking photos, video and live images."
+     second reader: The page gives the model as DJI Phantom 4 Pro+.
+   ids: 32875679-5cf8-4a88-80c1-b996cf4ad147,67ef54bf-c744-42bc-8db6-1516d93a1ec8
+
+#3 dock · second reader: wrong · {"count":11}
+   page: Polizei setzt vermehrt Drohnen ein · https://wien.orf.at/stories/3003928/ · published ? · [99e1b360-0952-4ea5-a762-6f0762461de3]
+   - count = 11 · words: "Derzeit kommen auf die zwei Drohnen in Wien elf Piloten."
+     EN: "There are currently eleven pilots for the two drones in Vienna."
+     second reader: Eleven is the number of pilots, not docks.
+   ids: 6dd76846-3e12-43ce-bcae-186e9ce09aa5
+
+#4 dock · second reader: wrong · {"count":18}
+   page: Polizei setzt vermehrt Drohnen ein · https://wien.orf.at/stories/3003928/ · published ? · [99e1b360-0952-4ea5-a762-6f0762461de3]
+   - count = 18 · words: "Insgesamt 18 Polizeidrohnen sind landesweit im Einsatz"
+     EN: "A total of 18 police drones are in use nationwide."
+     second reader: Eighteen is the nationwide number of police drones, not a dock count.
+   ids: 9d091ad1-f87e-4742-a25c-e85971eaf619
+
+#5 stage · second reader: ok · {"stage":"pilot"}
+   page: Polizei setzt vermehrt Drohnen ein · https://wien.orf.at/stories/3003928/ · published ? · [99e1b360-0952-4ea5-a762-6f0762461de3]
+   - stage = "pilot" · words: "Seit 1. April testet die Wiener Polizei den Einsatz von zwei Drohnen."
+     EN: "Since 1 April, the Vienna Police has been testing the use of two drones."
+     second reader: The page says the Vienna police have been testing the use of two drones since 1 April.
+   ids: a880aaa8-474c-4733-a983-4cffa3bc4495
+
+#6 people · second reader: not_supported · {"role":"Leiter der Landesverkehrsabteilung Wien","proofType":"quoted","championRole":"running"}
+   page: Polizei setzt vermehrt Drohnen ein · https://wien.orf.at/stories/3003928/ · published ? · [99e1b360-0952-4ea5-a762-6f0762461de3]
+   - role = "Leiter der Landesverkehrsabteilung Wien" · words: "„Die Drohnen sind ein zusätzliches Ausrüstungsstück, das wir unkompliziert, rasch, kostengünstig und vielfältig einsetzen können“, sagte Michael Takacs, Leiter der Landesverkehrsabteilung Wien."
+     EN: "“The drones are an additional piece of equipment that we can use simply, quickly, cost-effectively and in many ways,” said Michael Takacs, head of the Vienna State Traffic Department."
+     second reader: The passage gives Michael Takacs's role as Leiter der Landesverkehrsabteilung Wien.
+   - proofType = "quoted" · words: "„Die Drohnen sind ein zusätzliches Ausrüstungsstück, das wir unkompliziert, rasch, kostengünstig und vielfältig einsetzen können“, sagte Michael Takacs, Leiter der Landesverkehrsabteilung Wien."
+     EN: "“The drones are an additional piece of equipment that we can use simply, quickly, cost-effectively and in many ways,” said Michael Takacs, head of the Vienna State Traffic Department."
+     second reader: The passage says Michael Takacs said the quoted words.
+   - championRole = "running" · words: "„Der Probebetrieb läuft bis Ende des Jahres. Dann wird evaluiert und geschaut, was künftig passiert“, erklärte Takacs."
+     EN: "“The trial operation runs until the end of the year. Then it will be evaluated and it will be seen what happens in the future,” Takacs explained."
+     second reader: The passage says the trial is running, but does not establish that Takacs's champion role is 'running'.
+   ids: da1e983c-dc57-408c-8085-5425ecf10c43,f9da7c45-e748-47ad-8c2a-97da8b192dcd,ab3dbe00-535c-41a0-a168-d80a0a97e4c0
+
+#7 people · second reader: ok · {"role":"Abteilungsleiterin","proofType":"quoted"}
+   page: Wiener Polizei-Drohnen durchnittlich einmal pro Tag im Einsatz · https://www.vienna.at/wiener-polizei-drohnen-durchnittlich-einmal-pro-tag-im-einsatz/9057967 · published ? · [ba8b721c-2b1b-4cde-b1d0-5064af341e7c]
+   - role = "Abteilungsleiterin" · words: "Etwa 350 Einsätze sind es im Jahr, berichtete Abteilungsleiterin Xenia Zauner am Mittwoch."
+     EN: "There are about 350 operations a year, department head Xenia Zauner reported on Wednesday."
+     second reader: Xenia Zauner is identified as Abteilungsleiterin.
+   - proofType = "quoted" · words: "Etwa 350 Einsätze sind es im Jahr, berichtete Abteilungsleiterin Xenia Zauner am Mittwoch."
+     EN: "There are about 350 operations a year, department head Xenia Zauner reported on Wednesday."
+     second reader: The report says Xenia Zauner reported the figure, supporting quoted.
+   - role = "einer der Piloten" · words: "Der dunkelgraue Kleinbus wurde „für unsere Bedürfnisse umgebaut“, berichtete Simon Lehmann, einer der Piloten, die UAS Operator genannt werden"
+     EN: "The dark grey minibus was “converted for our needs,” reported Simon Lehmann, one of the pilots who are called UAS operators."
+     second reader: The page identifies Simon Lehmann as einer der Piloten.
+   - role = "ein weiterer Drohnen-Pilot der Wiener Polizei" · words: "Dort jagen Tauben immer wieder die Drohne, berichtete Michael Müller, ein weiterer Drohnen-Pilot der Wiener Polizei."
+     EN: "Pigeons repeatedly chase the drone there, reported Michael Müller, another drone pilot with the Vienna Police."
+     second reader: The page identifies Michael Müller as ein weiterer Drohnen-Pilot der Wiener Polizei.
+   ids: 70488dcb-1dc6-480f-919a-2b2ac16cde6c,232551da-0229-4c5a-99b6-3de792ce7273,61800d51-9072-4f19-bdf2-d80835b86ace,aa503b67-662e-4cb5-922d-9393468e1f27
+
+========== ACCOUNT 8b65c3d3-3e86-45c5-9f0e-cb9b21127168 · Austrian Fire Brigades Association | Österreichischer Bundesfeuerwehrverband · 2 new facts (2 waiting)
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: BOS-Drohnen – ÖBFV · https://www.bundesfeuerwehrverband.at/service/bos-drohnen/ · published ? · [1e89e4ff-6071-48c5-82ae-098b8dbefcae]
+   - stage = "intent" · words: "Sie soll Empfehlungen für eine gemeinsame Vorgehensweise für den geregelten Drohneneinsatz durch BOS in Österreich erarbeiten."
+     EN: "It is intended to develop recommendations for a joint approach to the regulated use of drones by BOS in Austria."
+     second reader: „soll … erarbeiten“ expresses an intended task, so intent is justified.
+   - date = "2019" · words: "wurde 2019 auf Initiative des Österreichischen Bundesfeuerwehrverbandes eine organisationsübergreifende Projektgruppe gebildet."
+     EN: "In 2019, an inter-organizational project group was formed at the initiative of the Austrian Federal Fire Brigade Association."
+     second reader: The passage explicitly says the project group was formed in 2019.
+   ids: 4eee4546-357e-472d-81fb-e5343af2d051,8b3ef68b-b39a-40c8-893d-38a14f417c68  (date row: 8b3ef68b-b39a-40c8-893d-38a14f417c68)
+
+#2 stage · second reader: missed · {"stage":"pilot"}
+   page: BOS-Drohnen – ÖBFV · https://www.bundesfeuerwehrverband.at/service/bos-drohnen/ · published ? · [1e89e4ff-6071-48c5-82ae-098b8dbefcae]
+   - stage = "pilot" · words: "Mitte Mai 2021 fand erstmals ein gemeinsamer Lehrgang von mehreren BOS (Behörden und Organisationen mit Sicherheitsaufgaben) zum Thema Drohnen in der Feuerwehr- und Zivilschutzschule Steiermark statt. Dieser Pilotlehrgang war der erste Schritt der vom ÖBFV initiierten Arbeitsgruppe, um eine einheitl"
+     second reader: Found by the second reader.
+   ids: 1817d52d-f4ee-40a0-bbcf-7fa27553f831
+
+========== ACCOUNT cd4eaa36-d680-46ee-b052-8cc2854982b9 · Michelhausen Volunteer Fire Brigade | Freiwillige Feuerwehr Michelhausen · 2 new facts (2 waiting)
+
+#1 dock · second reader: ok · {"model":"DJI Matrice 4TD"}
+   page: Michelhausen: 4.000 Euro für Feuerwehr-Drohne | austria.com · https://www.austria.com/artikel/michelhausen-foerdert-einsatzdrohne-der-feuerwehr/10006036 · published ? · [e7f84b7d-c62d-4f7c-afb1-6857763e4086]
+   - model = "DJI Matrice 4TD" · words: "Die Freiwillige Feuerwehr Michelhausen erhält eine neue Einsatzdrohne vom Typ DJI Matrice 4TD."
+     EN: "The Michelhausen Volunteer Fire Brigade is receiving a new operational drone of the DJI Matrice 4TD type."
+     second reader: The page identifies the new drone as a DJI Matrice 4TD.
+   ids: 7344e60c-9bd0-482c-835f-0fb28c6e8597
+
+#2 money/grant · second reader: ok · {"grant.amount":"4.000 Euro"}
+   page: Michelhausen: 4.000 Euro für Feuerwehr-Drohne | austria.com · https://www.austria.com/artikel/michelhausen-foerdert-einsatzdrohne-der-feuerwehr/10006036 · published ? · [e7f84b7d-c62d-4f7c-afb1-6857763e4086]
+   - grant.amount = "4.000 Euro" · words: "Die Marktgemeinde Michelhausen unterstützt die Freiwillige Feuerwehr mit 4.000 Euro bei der Anschaffung einer Einsatzdrohne."
+     EN: "The market municipality of Michelhausen is supporting the volunteer fire brigade with 4,000 euros for the purchase of an operational drone."
+     second reader: The page states that the municipality contributes 4,000 euros toward the drone purchase.
+   ids: 5527115a-171e-4c62-8bdd-1b117c14b1a6
+
+========== ACCOUNT 8cd3a6ce-69ec-4c0b-804c-95c780b482f1 · Austrian Mountain Rescue | Österreichischer Bergrettungsdienst · 2 new facts (2 waiting)
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: DJI-Drohnentechnologie verändert die Möglichkeiten der österreichischen Bergrettung · https://www.prnewswire.com/de/pressemitteilungen/dji-drohnentechnologie-verandert-die-moglichkeiten-der-osterreichischen-bergrettung-302458951.html · published ? · [ce1bc8ea-10cc-4c6d-9d8f-25dafb1916f3]
+   - stage = "intent" · words: "Mit Blick auf die Zukunft sieht der Österreichische Bergrettungsdienst Potenzial in Drohnen-Andockstationen"
+     EN: "Looking to the future, Austrian Mountain Rescue sees potential in drone docking stations"
+     second reader: Seeing potential in docking stations does not state a plan or intent to implement them.
+   ids: 2b8d1408-27b6-4eaa-9a8f-90956e1eeade
+
+#2 people · second reader: ok · {"role":"Geschäftsführer des Österreichischen Bergrettungsdienstes","proofType":"quoted"}
+   page: DJI-Drohnentechnologie verändert die Möglichkeiten der österreichischen Bergrettung · https://www.prnewswire.com/de/pressemitteilungen/dji-drohnentechnologie-verandert-die-moglichkeiten-der-osterreichischen-bergrettung-302458951.html · published ? · [ce1bc8ea-10cc-4c6d-9d8f-25dafb1916f3]
+   - role = "Geschäftsführer des Österreichischen Bergrettungsdienstes" · words: "Martin Gurdet, Geschäftsführer des Österreichischen Bergrettungsdienstes, betont die Bedeutung von Innovation"
+     EN: "Martin Gurdet, Managing Director of Austrian Mountain Rescue, emphasizes the importance of innovation"
+     second reader: The passage names Martin Gurdet and gives this role.
+   - proofType = "quoted" · words: "Martin Gurdet, Geschäftsführer des Österreichischen Bergrettungsdienstes, betont die Bedeutung von Innovation: „2019 haben wir Drohnen in unsere Einsätze integriert"
+     EN: "Martin Gurdet, Managing Director of Austrian Mountain Rescue, emphasizes the importance of innovation: “In 2019, we integrated drones into our operations"
+     second reader: The passage presents Gurdet’s statement as a direct quotation.
+   ids: e5139f93-3d8a-476a-9b59-bf129e624dac,971c9e38-29c5-4383-ba30-6d34d2048acb
+
+========== ACCOUNT 0c6afc61-7ec5-4779-8b20-c90301112943 · Vienna Red Cross | Wiener Rotes Kreuz · 2 new facts (2 waiting)
+
+#1 people · second reader: wrong · {"role":"Landesrettungskommandant des Wiener Roten Kreuzes","proofType":"quoted","championRole":"running"}
+   page: Neue Ära der Einsatzunterstützung: Wiener Rotes Kreuz etabliert innovative Drohnenstaffel · https://aviation.direct/neue-aera-der-einsatzunterstuetzung-wiener-rotes-kreuz-etabliert-innovative-drohnenstaffel · published ? · [e6df3bd7-480c-43e9-9e60-9b0aeefcf055]
+   - role = "Landesrettungskommandant des Wiener Roten Kreuzes" · words: "Laut Georg Geczek, Landesrettungskommandant des Wiener Roten Kreuzes, erweitert die neue Staffel die Kapazitäten insbesondere in den Bereichen Personenrettung, Katastrophenhilfe und Veranstaltungssicherheit."
+     EN: "According to Georg Geczek, regional rescue commander of the Vienna Red Cross, the new unit expands capacity particularly in the areas of search and rescue, disaster relief, and event safety."
+     second reader: The passage gives Georg Geczek this role.
+   - proofType = "quoted" · words: "Laut Georg Geczek, Landesrettungskommandant des Wiener Roten Kreuzes, erweitert die neue Staffel die Kapazitäten insbesondere in den Bereichen Personenrettung, Katastrophenhilfe und Veranstaltungssicherheit."
+     EN: "According to Georg Geczek, regional rescue commander of the Vienna Red Cross, the new unit expands capacity particularly in the areas of search and rescue, disaster relief, and event safety."
+     second reader: The sentence reports Geczek's statement but does not quote him directly.
+   - championRole = "running" · words: "Armin Fauland, der die Staffel ehrenamtlich leitet, betont die zentrale Rolle dieser Technologien für die präzise Lagebeurteilung in Echtzeit."
+     EN: "Armin Fauland, who leads the unit on a voluntary basis, emphasizes the central role of these technologies for precise real-time situational assessment."
+     second reader: Fauland is stated to lead the staff voluntarily, supporting the running champion role.
+   - role = "der die Staffel ehrenamtlich leitet" · words: "Armin Fauland, der die Staffel ehrenamtlich leitet, betont die zentrale Rolle dieser Technologien für die präzise Lagebeurteilung in Echtzeit."
+     EN: "Armin Fauland, who leads the unit on a voluntary basis, emphasizes the central role of these technologies for precise real-time situational assessment."
+     second reader: The passage says he leads the staff voluntarily.
+   ids: 2ef01f46-cc9e-4fec-9d32-57ef226b2b78,5b82ce08-77a0-4ac9-9753-4338d2539a1a,c351ef5a-9834-44fb-93ed-87a9d0ac24a7,19f4e385-92ee-4ee9-a67c-6584a86087e0
+
+#2 date · second reader: ok · {}
+   page: Neue Ära der Einsatzunterstützung: Wiener Rotes Kreuz etabliert innovative Drohnenstaffel · https://aviation.direct/neue-aera-der-einsatzunterstuetzung-wiener-rotes-kreuz-etabliert-innovative-drohnenstaffel · published ? · [e6df3bd7-480c-43e9-9e60-9b0aeefcf055]
+   - date = "2026" · words: "Die Drohnenstaffel wird ab dem ersten Quartal 2026 rund um die Uhr einsatzbereit sein."
+     EN: "The drone unit will be ready for deployment around the clock from the first quarter of 2026."
+     second reader: The page states the staff will be ready from the first quarter of 2026.
+   ids: a218d021-6130-4229-b632-b6c0532f75ad  (date row: a218d021-6130-4229-b632-b6c0532f75ad)
+
+========== ACCOUNT 194f8976-0d3b-47c4-9c4d-61e637f57601 · Upper Austria Fire Brigades Association | Oberösterreichischer Landes-Feuerwehrverband · 8 new facts (8 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"DJI Matrice 4TD"}
+   page: Verwendung von (PDF) · https://www.ooelfv.at/downloadcenter/01_Technik_und_Ausruestung/1.1_Fahrzeug_und_Geraete/1.1.026_RL_Drohnen.pdf · published ? · [7ce1a0c4-9668-433b-bba2-06acfc690088]
+   - vendor = "DJI" · words: "Der Oö. Landes-Feuerwehrverband hat sich bei seiner Auswahl für Produkte der Fa. DJI entschieden"
+     EN: "The Upper Austrian State Fire Brigade Association has selected products from DJI."
+     second reader: The passage says the association selected products from DJI.
+   - model = "DJI Matrice 4TD" · words: "Zum Beispiel DJI Matrice 4TD, DJI Matrice 30T oder vergleichbare Nachfolgemodelle"
+     EN: "For example, DJI Matrice 4TD, DJI Matrice 30T or comparable successor models."
+     second reader: The passage names DJI Matrice 4TD as an example for UAS class C2.
+   - model = "DJI Matrice 30T" · words: "Zum Beispiel DJI Matrice 4TD, DJI Matrice 30T oder vergleichbare Nachfolgemodelle"
+     EN: "For example, DJI Matrice 4TD, DJI Matrice 30T or comparable successor models."
+     second reader: The passage names DJI Matrice 30T as an example for UAS class C2.
+   - model = "DJI Matrice 300 RTK" · words: "Zum Beispiel DJI Matrice 300 RTK, DJI Matrice 400 oder vergleichbare Nachfolgemodelle"
+     EN: "For example, DJI Matrice 300 RTK, DJI Matrice 400 or comparable successor models."
+     second reader: The passage names DJI Matrice 300 RTK as an example for UAS class C3.
+   - model = "DJI Matrice 400" · words: "Zum Beispiel DJI Matrice 300 RTK, DJI Matrice 400 oder vergleichbare Nachfolgemodelle"
+     EN: "For example, DJI Matrice 300 RTK, DJI Matrice 400 or comparable successor models."
+     second reader: The passage names DJI Matrice 400 as an example for UAS class C3.
+   ids: 291d4444-d053-4736-bb87-fde9ed8779f4,c6c1c881-56a8-48d9-9184-acc337fb5b95,5fe15b94-f613-44d9-b6c8-421e17479b7a,5671fa35-1b8a-4bf6-ac90-ca3d70d4c1ab,a4289045-bf70-4191-8b5e-cbc57a375ca4
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Land Oberösterreich - LRin Langer-Weninger und LBD Robert Mayer: Drohnen sind in Oberösterreich gelandet: Neues Zeitalter der Brandbekämpfung beginnt · https://www.land-oberoesterreich.gv.at/280335.htm · published ? · [e8f070dd-1438-4bf5-81f6-c904e3b8b2bf]
+   - stage = "deployed" · words: "Eine der neuen Feuerwehrdrohnen leistete hier bereits wertvolle Unterstützung."
+     EN: "One of the new fire brigade drones had already provided valuable support here."
+     second reader: The passage says a new fire-service drone already provided support at an incident.
+   - date = "2022" · words: "(Presseaussendung vom 24.5.2022)"
+     EN: "(press release dated 24 May 2022)"
+     second reader: The page gives the full date as 24.5.2022, not just 2022.
+   ids: eb4bb230-44d2-4ca5-a55b-4ad6167fe003,7b6f6355-0b03-4f9c-bf41-0584bf6cfc41  (date row: 7b6f6355-0b03-4f9c-bf41-0584bf6cfc41)
+
+#3 stage · second reader: wrong · {"stage":"expanded"}
+   page: PRESSEUNTERLAGE (PDF) · https://www.ooelfv.at/fileadmin/ooelfv/Presse_und_Jahresbilanzen/Presseaussendungen/20220927_PALandes-Feuerwehrkommando_OOE.pdf · published ? · [b903c62f-27a5-42c5-9e02-86fbca095b1e]
+   - stage = "expanded" · words: "2022 wurden davon 6 Stk. angeschafft."
+     EN: "In 2022, 6 units of these were acquired."
+     second reader: The text says six large drones were purchased in 2022, which supports procurement, not expansion.
+   - date = "2022" · words: "2022 wurden davon 6 Stk. angeschafft."
+     EN: "In 2022, 6 units of these were acquired."
+     second reader: The quoted sentence explicitly states the purchase was in 2022.
+   ids: 0e27c173-c3e4-49bb-9407-b502f053d080,01c1f6c2-52be-4259-9a1d-b4092b40259d  (date row: 01c1f6c2-52be-4259-9a1d-b4092b40259d)
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: PRESSEUNTERLAGE (PDF) · https://www.ooelfv.at/fileadmin/ooelfv/Presse_und_Jahresbilanzen/Presseaussendungen/20220927_PALandes-Feuerwehrkommando_OOE.pdf · published ? · [b903c62f-27a5-42c5-9e02-86fbca095b1e]
+   - stage = "intent" · words: "2023 kommen sechs weitere hinzu."
+     EN: "Six more will be added in 2023."
+     second reader: “2023 kommen sechs weitere hinzu” describes six more small drones being added in the future, an intent.
+   - date = "2023" · words: "2023 kommen sechs weitere hinzu."
+     EN: "Six more will be added in 2023."
+     second reader: The quoted sentence explicitly names 2023.
+   ids: c01708ab-004f-4a2e-93a9-9972aa864208,5ab11b1b-1e69-444f-bb30-d30759beed3f  (date row: 5ab11b1b-1e69-444f-bb30-d30759beed3f)
+
+#5 money/grant · second reader: ok · {"grant.amount":"320.000 Euro"}
+   page: Land Oberösterreich - LRin Langer-Weninger und LBD Robert Mayer: Drohnen sind in Oberösterreich gelandet: Neues Zeitalter der Brandbekämpfung beginnt · https://www.land-oberoesterreich.gv.at/280335.htm · published ? · [e8f070dd-1438-4bf5-81f6-c904e3b8b2bf]
+   - grant.amount = "320.000 Euro" · words: "Insgesamt werden 320.000 Euro in die Hand genommen."
+     EN: "A total of 320,000 euros is being spent."
+     second reader: The page states that 320.000 Euro will be spent.
+   ids: 7c5898f3-b91b-49f1-9c7d-a421583f7bc1
+
+#6 money/tender · second reader: wrong · {"tender.estimatedValue":"€ 17.000.-"}
+   page: Umsetzung Drohnen bei der Feuerwehr in OÖ (PDF) · https://www.ooelfv.at/downloadcenter/03_Aus_und_Weiterbildung/3.06_Ausbildungs-Webinare_und_Videos/Fuehrungskraefte-Weiterbildung_2023/Kommandanten-Weiterbildungswebinar_20230126/3.6.059_AU_KDTW_Drohnen_20230126.pdf · published ? · [bbfce7bc-d232-40c8-9902-4acf25f4f68c]
+   - tender.estimatedValue = "€ 17.000.-" · words: "Stückpreis ca. € 17.000.-"
+     EN: "Unit price approx. €17,000"
+     second reader: The page calls this an approximate unit price, not a tender estimated value.
+   ids: 7dece091-093b-4def-ae4d-12919654519b
+
+#7 money/grant · second reader: missed · {"grant.amount":"€ 64.000.-"}
+   page: Umsetzung Drohnen bei der Feuerwehr in OÖ (PDF) · https://www.ooelfv.at/downloadcenter/03_Aus_und_Weiterbildung/3.06_Ausbildungs-Webinare_und_Videos/Fuehrungskraefte-Weiterbildung_2023/Kommandanten-Weiterbildungswebinar_20230126/3.6.059_AU_KDTW_Drohnen_20230126.pdf · published ? · [bbfce7bc-d232-40c8-9902-4acf25f4f68c]
+   - grant.amount = "€ 64.000.-" · words: "Mehrkosten € 64.000.-; kann gedeckt werden durch KAT-Mittel"
+     second reader: Found by the second reader.
+   ids: 640dfe4b-c26c-42a3-aecc-eac46603ad27
+
+#8 people · second reader: ok · {"role":"Feuerwehr-Landesrätin"}
+   page: Land Oberösterreich - LRin Langer-Weninger und LBD Robert Mayer: Drohnen sind in Oberösterreich gelandet: Neues Zeitalter der Brandbekämpfung beginnt · https://www.land-oberoesterreich.gv.at/280335.htm · published ? · [e8f070dd-1438-4bf5-81f6-c904e3b8b2bf]
+   - role = "Feuerwehr-Landesrätin" · words: "so Feuerwehr-Landesrätin Michaela Langer-Weninger und Landesbranddirektor (LBD) Robert Mayer."
+     EN: "said Fire Brigade State Councillor Michaela Langer-Weninger and State Fire Director (LBD) Robert Mayer."
+     second reader: The passage names Michaela Langer-Weninger as Feuerwehr-Landesrätin.
+   - role = "Landesbranddirektor (LBD)" · words: "so Feuerwehr-Landesrätin Michaela Langer-Weninger und Landesbranddirektor (LBD) Robert Mayer."
+     EN: "said Fire Brigade State Councillor Michaela Langer-Weninger and State Fire Director (LBD) Robert Mayer."
+     second reader: The page names Robert Mayer as Landesbranddirektor (LBD).
+   - role = "Landesbranddirektor-Stv." · words: "Landesbranddirektor-Stv. Michael Hutterer sieht den Oö. LFV damit am richtigen Weg"
+     EN: "Deputy State Fire Director Michael Hutterer sees the Upper Austrian Fire Brigade Association on the right track"
+     second reader: The page names Michael Hutterer with the role Landesbranddirektor-Stv.
+   - role = "Landes-Feuerwehrkommandant" · words: "meint Landes-Feuerwehrkommandant Robert Mayer"
+     EN: "says State Fire Brigade Commander Robert Mayer"
+     second reader: The page names Robert Mayer with the role Landes-Feuerwehrkommandant.
+   ids: a4ce961e-620e-4d49-b066-9a345bff38f5,9b0e3a49-417d-4e3a-ade7-a88359ee3b11,a1534963-1511-4e71-9b7c-adbcbe467087,54a235f7-6c4e-4651-9be0-a2204732512e
+
+========== ACCOUNT 3e75c4e4-bd4b-43d0-9ac8-e429e133db13 · Styria Fire Brigades Association | Landesfeuerwehrverband Steiermark · 2 new facts (2 waiting)
+
+#1 stage · second reader: missed · {"stage":"procurement"}
+   page: 25 Millionen Euro für die steirischen Feuerwehren · https://www.news.steiermark.at/cms/beitrag/12952619/154271055/ · published ? · [f8e97690-4c7f-4ec3-bd24-1b561f90bebf]
+   - stage = "procurement" · words: "Dafür werden 17 weitere Drohnen beschafft werden."
+     second reader: Found by the second reader.
+   ids: 5d115b11-e796-4ddb-91e0-aa0632a078ab
+
+#2 money/grant · second reader: missed · {"grant.amount":"rund 5,36 Millionen Euro"}
+   page: 25 Millionen Euro für die steirischen Feuerwehren · https://www.news.steiermark.at/cms/beitrag/12952619/154271055/ · published ? · [f8e97690-4c7f-4ec3-bd24-1b561f90bebf]
+   - grant.amount = "rund 5,36 Millionen Euro" · words: "Für diese Projekte und Anschaffungen von Fahrzeugen und Ausrüstung für den Katastrophenhilfsdienst werden rund 5,36 Millionen Euro investiert."
+     second reader: Found by the second reader.
+   ids: 9d2678bf-4813-4f86-8b4e-092869d26cf4

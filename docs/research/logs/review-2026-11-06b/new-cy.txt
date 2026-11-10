@@ -1,0 +1,136 @@
+
+========== ACCOUNT 3e2ebfca-8db6-42af-b647-83e64628b5e9 · Cyprus Police | Αστυνομία Κύπρου · 7 new facts (7 waiting)
+
+#1 dock · second reader: wrong · {"count":9}
+   page: Τα «εναέρια μάτια» της Αστυνομίας – Δείτε εικόνες που κατέγραψαν τα drones · https://www.sigmalive.com/news/local/785153/ta-enaeria-matia-tis-astynomias-deite-eikones-pou-kategrapsan-ta-drones · published ? · [3dff849f-2549-406b-800e-24224da114ad]
+   - count = 9 · words: "η συνολική ομάδα αποτελείται από 9 χειριστές"
+     EN: "the whole team consists of 9 operators"
+     second reader: 9 is the number of operators, not a count of drone docks.
+   ids: 9783357b-f547-46c3-9b0e-b25daf50c15b
+
+#2 stage · second reader: wrong · {"stage":"procurement"}
+   page: eProcurement - Επισκόπηση Διαγωνισμού · https://www.eprocurement.gov.cy/epps/cft/prepareViewCfTWS.do?resourceId=9040942 · published ? · [006d71ad-a238-46a6-b586-2e34cae7b5a3]
+   - stage = "procurement" · words: "Ο διαγωνισμός αφορά:Δημόσια Σύμβαση"
+     EN: "The tender concerns: Public Contract"
+     second reader: The page identifies this as a public contract, supporting procurement stage.
+   - date = "2026-06-17" · words: "Ημερομηνία δημοσίευσης/πρόσκλησης: 17/06/2026 11:26"
+     EN: "Publication/invitation date: 17/06/2026 11:26"
+     second reader: The page states the date as 17/06/2026; the proposed value uses a different format.
+   ids: a9265ee8-3536-4f9b-8933-ffa40215c00f,a4e3ea5c-5f12-4a9a-bbae-c0630c28b940  (date row: a4e3ea5c-5f12-4a9a-bbae-c0630c28b940)
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: Τα «εναέρια μάτια» της Αστυνομίας – Δείτε εικόνες που κατέγραψαν τα drones · https://www.sigmalive.com/news/local/785153/ta-enaeria-matia-tis-astynomias-deite-eikones-pou-kategrapsan-ta-drones · published ? · [3dff849f-2549-406b-800e-24224da114ad]
+   - stage = "deployed" · words: "Τα drones είναι η νέα τεχνολογική προσθήκη της Αστυνομίας"
+     EN: "The drones are the Police's new technological addition"
+     second reader: The quoted words say drones are a new addition, but do not establish that they are currently deployed.
+   ids: 571f0e0b-5289-4a74-9810-1d5d65c815de
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Τα «εναέρια μάτια» της Αστυνομίας – Δείτε εικόνες που κατέγραψαν τα drones · https://www.sigmalive.com/news/local/785153/ta-enaeria-matia-tis-astynomias-deite-eikones-pou-kategrapsan-ta-drones · published ? · [3dff849f-2549-406b-800e-24224da114ad]
+   - stage = "intent" · words: "Στόχος της Αστυνομίας εντός του έτους είναι και η εξασφάλιση ειδικών συστημάτων καθήλωσης drones"
+     EN: "The Police's goal within the year is also to obtain special systems for grounding drones"
+     second reader: The page states that the police aim to secure anti-drone systems within the year, which supports intent.
+   ids: 32f5991e-0cc3-4b15-8386-e57ae7daa31e
+
+#5 stage · second reader: wrong · {"stage":"pilot"}
+   page: Κοινή άσκηση έρευνας και διάσωσης από Αστυνομία, Πολιτική Άμυνα και Πανεπιστήμιο Κύπρου – Cyprus Police News · https://www.cypruspolicenews.com/archives/14951 · published ? · [a15ad327-468a-4102-93fa-724f9648c995]
+   - stage = "pilot" · words: "Η άσκηση έρευνας και διάσωσης πραγματοποιήθηκε την περασμένη Τετάρτη, 27 Ιουλίου"
+     EN: "The search and rescue exercise took place last Wednesday, July 27"
+     second reader: The passage describes a search-and-rescue exercise; an exercise alone does not establish a pilot stage.
+   ids: 410cca1b-f2e7-4181-acd6-7221d96291ca
+
+#6 money/tender · second reader: ok · {"tender.estimatedValue":360505}
+   page: Κατάλογος Δημοσίων Συμβάσεων που κατακυρώθηκαν 2026 (drone rows) (text from the publisher's data feed) · secura://pasted_text/536aa0a303a3f68a17df30232cc222a8d3ca357a3ef8437e8a8685555746be44 · published ? · [d872df5d-a0ca-49b1-be7f-86e124d46ec8]
+   - tender.estimatedValue = 360505 · words: "360505"
+     EN: "360505"
+     second reader: 360505 is the estimated value in the Cyprus Police Δ.Ο 15/2025 row.
+   - date = "2026-06-17" · words: "17-06-2026 13:26:38"
+     EN: "17-06-2026 13:26:38"
+     second reader: This is the award date shown for Cyprus Police tender Δ.Ο 15/2025.
+   ids: 1d192181-c4cf-443b-8dfc-7bd7f3ddc69a,dc063bbf-c0e2-4521-8724-6e00cf71a533  (date row: dc063bbf-c0e2-4521-8724-6e00cf71a533)
+
+#7 money/tender · second reader: ok · {"tender.reference":"Δ.Ο 5/2026","tender.estimatedValue":81760}
+   page: Κατάλογος Δημοσίων Συμβάσεων που κατακυρώθηκαν 2026 (drone rows) (text from the publisher's data feed) · secura://pasted_text/536aa0a303a3f68a17df30232cc222a8d3ca357a3ef8437e8a8685555746be44 · published ? · [d872df5d-a0ca-49b1-be7f-86e124d46ec8]
+   - tender.reference = "Δ.Ο 5/2026" · words: "Δ.Ο 5/2026 ΠΡΟΣΦΟΡΑ ΓΙΑ ΤΗΝ ΠΡΟΜΗΘΕΙΑ ΕΞΟΠΛΙΣΜΟΥ ΜΕ ΣΚΟΠΟ ΤΗΝ ΚΑΤΑΣΚΕΥΗ ΣΥΣΤΗΜΑΤΟΣ ΠΡΟΣΤΑΣΙΑΣ ΑΠΟ ΜΗ ΕΠΑΝΔΡΩΜΕΝΑ ΑΕΡΟΣΚΑΦΗ ΓΙΑ ΤΙΣ ΑΝΑΓΚΕΣ ΤΗΣ ΑΣΤΥΝΟΜΙΑΣ"
+     EN: "Tender 5/2026 for the supply of equipment for the construction of an unmanned aircraft protection system for the needs of the Police"
+     second reader: The tender reference is Δ.Ο 5/2026.
+   - tender.estimatedValue = 81760 · words: "81760"
+     EN: "81760"
+     second reader: 81760 is the estimated value in the Cyprus Police Δ.Ο 5/2026 row.
+   ids: ee70d706-fb0c-4c69-a8ce-4393ce4b7d7c,892409f6-a989-408d-a560-1aaa203fc314
+
+========== ACCOUNT 3272c9ff-6705-4486-a0d6-eef10b97f67f · Cyprus Fire Service | Πυροσβεστική Υπηρεσία Κύπρου · 4 new facts (4 waiting)
+
+#1 stage · second reader: wrong · {"stage":"expanded"}
+   page: Πρόληψη πυρκαγιών: Εντατικοποιεί περιπολίες με χρήση drone η Πυροσβεστική · https://www.kathimerini.com.cy/gr/kypros/prolipsi-pyrkagiwn-entatikopoiei-peripolies-me-xrisi-drone-i-pyrosbestiki · published ? · [6cae460f-9658-4a25-a716-7cb745e87125]
+   - stage = "expanded" · words: "αύξηση των περιπολιών της ομάδας ΣμηΕΑ της Πυροσβεστικής Υπηρεσίας με ολοήμερες περιπολίες σε περιοχές δυνητικά επικίνδυνες"
+     EN: "increase in patrols by the Fire Service’s UAS team, with all-day patrols in areas potentially at risk"
+     second reader: The page says patrols are increasing, but does not state that sites or drones expanded.
+   ids: f2c94371-22b8-4d97-a5fd-c18d3a76520e
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: Κατάλογος Δημοσίων Συμβάσεων που κατακυρώθηκαν 2026 (drone rows) (text from the publisher's data feed) · secura://pasted_text/536aa0a303a3f68a17df30232cc222a8d3ca357a3ef8437e8a8685555746be44 · published ? · [d872df5d-a0ca-49b1-be7f-86e124d46ec8]
+   - stage = "procurement" · words: "Διαδικασία Διαπραγμάτευσης 21/2026 Αγορά υπηρεσιών για την ασφαλιστική κάλυψη των συστημάτων μη επανδρωμένων αεροσκαφών ΣΜΕΑ της Πυροσβεστικής Υπηρεσίας"
+     EN: "Negotiation procedure 21/2026: purchase of insurance coverage services for the Fire Service's unmanned aircraft systems"
+     second reader: The awarded tender is a procurement of insurance services for the Fire Service's unmanned aircraft systems.
+   - date = "2026-07-20" · words: "20-07-2026 09:00:00"
+     EN: "20-07-2026 09:00:00"
+     second reader: This is the award date shown for the Fire Service tender.
+   ids: 501da080-38c5-4218-ae93-245fb273c084,43280390-0ef6-49fe-815e-36f46ff61d3d  (date row: 43280390-0ef6-49fe-815e-36f46ff61d3d)
+
+#3 money/tender · second reader: ok · {"tender.reference":"Δ.Δ.21/2026","tender.estimatedValue":8481}
+   page: Κατάλογος Δημοσίων Συμβάσεων που κατακυρώθηκαν 2026 (drone rows) (text from the publisher's data feed) · secura://pasted_text/536aa0a303a3f68a17df30232cc222a8d3ca357a3ef8437e8a8685555746be44 · published ? · [d872df5d-a0ca-49b1-be7f-86e124d46ec8]
+   - tender.reference = "Δ.Δ.21/2026" · words: "Δ.Δ.21/2026"
+     EN: "Tender 21/2026"
+     second reader: Δ.Δ.21/2026 is the tender reference shown in the row.
+   - tender.estimatedValue = 8481 · words: "8481"
+     EN: "8481"
+     second reader: 8481 is the estimated value in the Fire Service row.
+   ids: 2e42edd9-a4ea-44cd-99bf-790dae5dc32c,710cf07e-5739-4dcb-be5f-7729761a7cf6
+
+#4 money/tender · second reader: ok · {"tender.title":"Διαδικασία Διαπραγμάτευσης 10/2025 για την αγορά υπηρεσιών για την ασφαλιστική κάλυψη των Συστημάτων μη επανδρωμένων αεροσκα-φών ΣμηΕΑ (Drones) της Πυροσβεστικής Υπηρεσίας"}
+   page: Κατάλογος Δημοσίων Συμβάσεων που κατακυρώθηκαν 2025 (drone rows) (text from the publisher's data feed) · secura://pasted_text/a6abf8d6bcb8a894b0f27f686178329992d112666b570c5b8b8c4075aea786cd · published ? · [343ae2fd-0d26-4d4b-96e8-a56a7cecd3d3]
+   - tender.title = "Διαδικασία Διαπραγμάτευσης 10/2025 για την αγορά υπηρεσιών για την ασφαλιστική κάλυψη των Συστημάτων μη επανδρωμένων αεροσκα-φών ΣμηΕΑ (Drones) της Πυροσβεστικής Υπηρεσίας" · words: "Διαδικασία Διαπραγμάτευσης 10/2025 για την αγορά υπηρεσιών για την ασφαλιστική κάλυψη των Συστημάτων μη επανδρωμένων αεροσκα-φών ΣμηΕΑ (Drones) της Πυροσβεστικής Υπηρεσίας"
+     EN: "Negotiation procedure 10/2025 for the purchase of insurance coverage services for the Fire Service's unmanned aircraft systems (drones)"
+     second reader: The title appears verbatim in the Cyprus Fire Service row.
+   - date = "2025-07-25" · words: "25-07-2025 09:00:00"
+     EN: "25-07-2025 09:00:00"
+     second reader: The date appears as 25-07-2025 in the Fire Service award-date column.
+   ids: 41ba6058-871d-4536-bf45-cf2238de9cff,a9908ebc-efd7-40ce-8506-293b92d0e5c1  (date row: a9908ebc-efd7-40ce-8506-293b92d0e5c1)
+
+========== ACCOUNT 3eba33c5-bc63-448d-a1c2-239b5b70fa8a · Cyprus Civil Defence | Πολιτική Άμυνα · 2 new facts (2 waiting)
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Περιπολίες και drones: Σε πλήρη ετοιμότητα πυροσβεστική και Πολιτική Άμυνα για πυρκαγιές | AlphaNews · https://www.alphanews.live/cyprus/peripolies-kai-drones-se-pliri-etoimotita-pyrosvestiki-kai-politiki-amyna-gia-pyrkagies/ · published ? · [8dbdb648-45a3-43f3-a5f9-05d583e8ee43]
+   - stage = "deployed" · words: "μέλη της Δύναμης με τέσσερα οχήματα πραγματοποιούν περιπολίες για σκοπούς πρόληψης πυρκαγιών και άμεσης επέμβασης αν και εφόσον χρειαστεί"
+     EN: "members of the Force with four vehicles are conducting patrols for fire prevention and immediate intervention if and when needed"
+     second reader: The passage says Civil Defence members patrol in four vehicles; it does not say drones are in use.
+   ids: 5de7b706-cbe2-4430-abb3-8816c859010b
+
+#2 stage · second reader: wrong · {"stage":"pilot"}
+   page: Κοινή άσκηση έρευνας και διάσωσης από Αστυνομία, Πολιτική Άμυνα και Πανεπιστήμιο Κύπρου – Cyprus Police News · https://www.cypruspolicenews.com/archives/14951 · published ? · [a15ad327-468a-4102-93fa-724f9648c995]
+   - stage = "pilot" · words: "Η άσκηση έρευνας και διάσωσης πραγματοποιήθηκε την περασμένη Τετάρτη, 27 Ιουλίου"
+     EN: "The search and rescue exercise took place last Wednesday, July 27"
+     second reader: The passage describes a search-and-rescue exercise; an exercise alone does not establish a pilot stage.
+   ids: 4cdb5b7e-396a-435a-ab10-b918494f868c
+
+========== ACCOUNT 159ba251-d07b-4942-94ae-8ab8ebade9a9 · Department of Forests | Τμήμα Δασών · 3 new facts (3 waiting)
+
+#1 dock · second reader: missed · {"vendor":"Exness Global Limited"}
+   page: Το Τμήμα Δασών παρέλαβε μη Επανδρωμένα Αεροσκάφη από την εταιρεία Exness και το Ινστιτούτο Κύπρου - Gov.cy · https://www.gov.cy/georgia-agrotiki-anaptyxi-perivallon/to-tmima-dason-parelave-mi-epandromena-aeroskafi-apo-tin-etaireia-exness-kai-to-institouto-kyprou/ · published ? · [9d046826-80f0-4eec-89a7-afb37389adb3]
+   - vendor = "Exness Global Limited" · words: "παραλήφθηκαν δύο μη επανδρωμένα αεροσκάφη, τα οποία αφορούν δωρεά της εταιρείας Exness Global Limited."
+     second reader: Found by the second reader.
+   ids: 6e6ed9f9-3160-4fd2-81f7-480cbd31f73f
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Το Τμήμα Δασών παρέλαβε μη Επανδρωμένα Αεροσκάφη από την εταιρεία Exness και το Ινστιτούτο Κύπρου - Gov.cy · https://www.gov.cy/georgia-agrotiki-anaptyxi-perivallon/to-tmima-dason-parelave-mi-epandromena-aeroskafi-apo-tin-etaireia-exness-kai-to-institouto-kyprou/ · published ? · [9d046826-80f0-4eec-89a7-afb37389adb3]
+   - stage = "deployed" · words: "η χρήση τεχνολογίας των μη επανδρωμένων αεροσκαφών στη διαχείριση δασικών πυρκαγιών θα αποτελέσει ένα επιπρόσθετο μέτρο"
+     EN: "the use of unmanned aircraft technology in forest fire management will be an additional measure"
+     second reader: The quoted words say drone use will be an additional measure; they do not support deployed. The page reports aircraft received, which supports procurement.
+   ids: e6e6996c-8954-4770-aea8-4db87d53f0a2
+
+#3 stage · second reader: missed · {"stage":"procurement"}
+   page: Το Τμήμα Δασών παρέλαβε μη Επανδρωμένα Αεροσκάφη από την εταιρεία Exness και το Ινστιτούτο Κύπρου - Gov.cy · https://www.gov.cy/georgia-agrotiki-anaptyxi-perivallon/to-tmima-dason-parelave-mi-epandromena-aeroskafi-apo-tin-etaireia-exness-kai-to-institouto-kyprou/ · published ? · [9d046826-80f0-4eec-89a7-afb37389adb3]
+   - stage = "procurement" · words: "το Τμήμα Δασών παρέλαβε άλλα τέσσερα μη επανδρωμένα αεροσκάφη από το ΙΚυ που αφορούν στην υλοποίηση σύμβασης που έχει συνομολογηθεί με το ΙΚυ."
+     second reader: Found by the second reader.
+   ids: 47729c0d-65c9-48da-b4db-0725dca206b7

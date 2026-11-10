@@ -1,0 +1,39 @@
+{
+  "country": "LU",
+  "source_list": "anf.gouvernement.lu, aev.gouvernement.lu, eau.gouvernement.lu contact pages — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Nature and Forest Agency",
+      "native_name": "Administration de la nature et des forêts",
+      "country": "LU",
+      "agency_type": "forestry",
+      "region": "Diekirch",
+      "domain": "anf.gouvernement.lu",
+      "proof_url": "https://anf.gouvernement.lu/fr/support/contact.html",
+      "checked_on": "2026-11-06",
+      "notes": "Contact page: 'Administration de la nature et des forêts Adresse : 81, rue de la Gare 9233 Diekirch'. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Diekirch → commune Diekirch, canton 07)."
+    },
+    {
+      "name": "Environment Agency",
+      "native_name": "Administration de l'environnement",
+      "country": "LU",
+      "agency_type": "environment_agency",
+      "region": "Esch-sur-Alzette",
+      "domain": "aev.gouvernement.lu",
+      "proof_url": "https://aev.gouvernement.lu/fr/support/contact.html",
+      "checked_on": "2026-11-06",
+      "notes": "Contact page: 'Administration de l'environnement Adresse : 1, Avenue du Rock'n'Roll L-4361 Esch-sur-Alzette'. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Esch-sur-Alzette → commune Esch-sur-Alzette, canton 03)."
+    },
+    {
+      "name": "Water Management Agency",
+      "native_name": "Administration de la gestion de l'eau",
+      "country": "LU",
+      "agency_type": "environment_agency",
+      "region": "Esch-sur-Alzette",
+      "domain": "eau.gouvernement.lu",
+      "proof_url": "https://eau.gouvernement.lu/fr.html",
+      "checked_on": "2026-11-06",
+      "notes": "Page: 'Administration de la gestion de l'eau Adresse : 1, avenue du Rock'n'Roll L-4361 Esch-sur-Alzette'. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Esch-sur-Alzette → commune Esch-sur-Alzette, canton 03)."
+    }
+  ]
+}

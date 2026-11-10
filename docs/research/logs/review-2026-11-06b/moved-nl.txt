@@ -1,0 +1,401 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT d81a8f91-d7b0-4118-a008-0b7c64d39b3c · Police Regional Unit East Netherlands | Regionale Eenheid Oost-Nederland · 9 facts waiting
+
+#1 dock · second reader: wrong · {"model":"Avy Aera 4"}
+   page: Politie test noodhulpdrone in Twente en vraagt input op hoogteplafond | Dronewatch · https://www.dronewatch.nl/2025/12/22/politie-test-noodhulpdrone-in-twente-en-vraagt-input-op-hoogteplafond/ · published ? · [42eebcc2-bd73-4b10-8b61-b12a93dda833]
+   - model = "Avy Aera 4" · words: "Voor de proef wordt gevlogen met de Avy Aera 4, uitgerust met ADS-B out"
+     EN: "For the trial, flights will be conducted with the Avy Aera 4, equipped with ADS-B out."
+     second reader: Avy Aera 4 is named as the aircraft flown in the trial, not as a dock model.
+   ids: 009c92c5-643d-4129-9518-2479b5433bdd
+
+#2 stage · second reader: - · {"stage":"ended"}
+   page: Jaar later nog altijd geen duidelijkheid over vermeende drones boven gasstation Ommen | Dronewatch · https://www.dronewatch.nl/2026/10/28/jaar-later-nog-altijd-geen-duidelijkheid-over-drones-boven-gasstation-ommen/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=jaar-later-nog-altijd-geen-duidelijkheid-over-drones-boven-gasstation-ommen · published ? · [697eee15-e88e-49e7-a215-50fda7957c31]
+   - stage = "ended" · words: "De politie heeft het onderzoek inmiddels gestaakt"
+     EN: "The police have since discontinued the investigation."
+   ids: f35762ed-3d8a-4fb0-81e2-b31548089ed2
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Jan vliegt met zijn politiedrone boven grote incidenten: "Zijn leven gered" · https://www.oost.nl/nieuws/2390058/jan-vliegt-met-zijn-politiedrone-boven-grote-incidenten-zijn-leven-gered · published ? · [5d96b1b4-351b-4ffe-bbb3-69adcafba2d6]
+   - stage = "deployed" · words: "Sinds enkele jaren wordt dan ook het droneteam ingevlogen, dat van bovenaf alles duidelijk in kaart kan brengen."
+     EN: "For several years now, the drone team has also been called in, which can clearly map everything from above."
+     second reader: The text says the drone team has been called in for several years, supporting that it is deployed.
+   ids: 3a41b538-a58c-445a-8fbc-1f096d20fbe6
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Noodhulpdrone claimt eigen luchtruim boven Twente voor unieke proef (Wayback Machine copy of 2026-01-07) · https://web.archive.org/web/20260107074842/https://www.tubantia.nl/hellendoorn/noodhulpdrone-claimt-eigen-luchtruim-boven-twente-voor-unieke-proef~a15c19fb/ · published ? · [113fdc3e-87a7-46ad-b5f6-8bb63f025523]
+   - stage = "intent" · words: "De politie in Oost-Nederland wil rondom Nijverdal een jaar lang ervaring opdoen met een drone die buiten het zicht van de piloot naar incidenten vliegt."
+     EN: "The police in the Eastern Netherlands wants to gain a year's experience with a drone around Nijverdal that flies to incidents beyond the pilot's line of sight."
+     second reader: “wil ... ervaring opdoen” expresses an intention.
+   ids: 7da2e0fc-ae6a-46dd-b5fd-652470bb7250
+
+#5 stage · second reader: ok · {"stage":"pilot"}
+   page: Noodhulpdrone claimt eigen luchtruim boven Twente voor unieke proef (Wayback Machine copy of 2026-01-07) · https://web.archive.org/web/20260107074842/https://www.tubantia.nl/hellendoorn/noodhulpdrone-claimt-eigen-luchtruim-boven-twente-voor-unieke-proef~a15c19fb/ · published ? · [113fdc3e-87a7-46ad-b5f6-8bb63f025523]
+   - stage = "pilot" · words: "Met een dergelijke drone is op de Twente Safety Campus, bij de voormalige vliegbasis in Enschede, twee jaar getest en geoefend."
+     EN: "A similar drone was tested and practised with for two years at the Twente Safety Campus, at the former airbase in Enschede."
+     second reader: The page says the drone was tested and practiced with for two years.
+   ids: a6ff785d-ffc3-4318-9570-e7a61d86a4d6
+
+#6 people · second reader: - · {"role":"politiewoordvoerder","proofType":"quoted"}
+   page: Jaar later nog altijd geen duidelijkheid over vermeende drones boven gasstation Ommen | Dronewatch · https://www.dronewatch.nl/2026/10/28/jaar-later-nog-altijd-geen-duidelijkheid-over-drones-boven-gasstation-ommen/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=jaar-later-nog-altijd-geen-duidelijkheid-over-drones-boven-gasstation-ommen · published ? · [697eee15-e88e-49e7-a215-50fda7957c31]
+   - role = "politiewoordvoerder" · words: "„We hebben destijds niet kunnen achterhalen waar de drones vandaan kwamen of door wie ze bestuurd werden en dus ook niet of het ging om professionele drones of die van hobbyisten”, zegt politiewoordvoerder Remco van Straaten tegen De Stentor."
+     EN: "“At the time, we were unable to determine where the drones came from or who was controlling them, and therefore also whether they were professional drones or hobbyist ones,” police spokesperson Remco van Straaten tells De Stentor."
+   - proofType = "quoted" · words: "„We hebben destijds niet kunnen achterhalen waar de drones vandaan kwamen of door wie ze bestuurd werden en dus ook niet of het ging om professionele drones of die van hobbyisten”, zegt politiewoordvoerder Remco van Straaten tegen De Stentor."
+     EN: "“At the time, we were unable to determine where the drones came from or who was controlling them, and therefore also whether they were professional drones or hobbyist ones,” police spokesperson Remco van Straaten tells De Stentor."
+   ids: 9f9b5fe7-3c85-436a-a265-ea934a2adcbe,9ab86951-188d-4726-bcc2-772ffaae9f56
+
+#7 people · second reader: ok · {"role":"operationeel specialist bij de Nationale Politie en verantwoordelijk voor de implementatie van het DFR-concept","proofType":"quoted"}
+   page: Politie test noodhulpdrone in Twente en vraagt input op hoogteplafond | Dronewatch · https://www.dronewatch.nl/2025/12/22/politie-test-noodhulpdrone-in-twente-en-vraagt-input-op-hoogteplafond/ · published ? · [42eebcc2-bd73-4b10-8b61-b12a93dda833]
+   - role = "operationeel specialist bij de Nationale Politie en verantwoordelijk voor de implementatie van het DFR-concept" · words: "Volgens Remco Aagtjes, operationeel specialist bij de Nationale Politie en verantwoordelijk voor de implementatie van het DFR-concept"
+     EN: "According to Remco Aagtjes, operational specialist at the National Police and responsible for implementing the DFR concept."
+     second reader: The passage states this role for Remco Aagtjes.
+   - proofType = "quoted" · words: "“We willen niet nodeloos dronevliegers hinderen, maar hebben wel een stabiele testomgeving nodig om in alle seizoenen, weersomstandigheden en dagen van de week betrouwbare resultaten te krijgen,” aldus Aagtjes."
+     EN: "“We do not want to unnecessarily hinder drone pilots, but we do need a stable test environment to obtain reliable results in all seasons, weather conditions and days of the week,” Aagtjes said."
+     second reader: The passage contains Aagtjes’s direct quotation.
+   ids: 5e6ac650-3859-455e-9cc7-e51811849a8e,72bd153d-1fe3-4767-9788-d7b29c10b772
+
+#8 people · second reader: ok · {"role":"dronepiloot","proofType":"quoted","championRole":"running"}
+   page: Jan vliegt met zijn politiedrone boven grote incidenten: "Zijn leven gered" · https://www.oost.nl/nieuws/2390058/jan-vliegt-met-zijn-politiedrone-boven-grote-incidenten-zijn-leven-gered · published ? · [5d96b1b4-351b-4ffe-bbb3-69adcafba2d6]
+   - role = "dronepiloot" · words: "Jan Eltink is dronepiloot bij het team van de politie in Oost-Nederland."
+     EN: "Jan Eltink is a drone pilot with the team of the police in East Netherlands."
+     second reader: The page identifies Jan Eltink as a drone pilot with the East Netherlands police team.
+   - proofType = "quoted" · words: ""Wij worden dan vanuit Apeldoorn opgeroepen om die kant op te gaan", legt Eltink uit."
+     EN: "“We are then called from Apeldoorn to go that way,” Eltink explains."
+     second reader: Eltink is directly quoted, and the text attributes the explanation to him.
+   - championRole = "running" · words: "Jan Eltink is dronepiloot bij het team van de politie in Oost-Nederland. Bijna dagelijks rukt hij met zijn team uit naar grote incidenten."
+     EN: "Jan Eltink is a drone pilot with the team of the police in East Netherlands. Almost daily he and his team respond to major incidents."
+     second reader: The page says he goes out to major incidents with his team almost daily.
+   - role = "een van de werkzame agenten" · words: "Deman Kaplan is daar een van de werkzame agenten."
+     EN: "Deman Kaplan is one of the officers working there."
+     second reader: The page calls Deman Kaplan one of the working agents there.
+   ids: 1eaf6af5-fa52-4fb3-92a8-364af5c1a2ec,f267dcd1-b5d7-49fe-8d90-c70d2658293c,73a64615-58fd-4b2c-9f2b-dd565b53c967,8dc56dc9-9b5f-4f88-8122-f34cc534bf7a
+
+#9 people · second reader: not_supported · {"role":"Projectleider","championRole":"running"}
+   page: Noodhulpdrone claimt eigen luchtruim boven Twente voor unieke proef (Wayback Machine copy of 2026-01-07) · https://web.archive.org/web/20260107074842/https://www.tubantia.nl/hellendoorn/noodhulpdrone-claimt-eigen-luchtruim-boven-twente-voor-unieke-proef~a15c19fb/ · published ? · [113fdc3e-87a7-46ad-b5f6-8bb63f025523]
+   - role = "Projectleider" · words: "Projectleider Remco Aagtjes is in elk geval optimistisch over de meerwaarde voor de burger."
+     EN: "Project leader Remco Aagtjes is optimistic about the benefits for citizens."
+     second reader: The passage identifies Remco Aagtjes as Projectleider.
+   - championRole = "running" · words: "Projectleider Remco Aagtjes is in elk geval optimistisch over de meerwaarde voor de burger."
+     EN: "Project leader Remco Aagtjes is optimistic about the benefits for citizens."
+     second reader: The passage says he is optimistic, not that his role is “running”.
+   ids: 15d1ec9a-0d24-47da-bbd0-099a01ebc49e,589ca008-28ea-418a-897d-59b3910b8269
+
+========== ACCOUNT c86e8214-df9a-426f-9a94-5ca5188e2ef8 · Safety Region Midden- en West-Brabant | Veiligheidsregio Midden- en West-Brabant · 6 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Begroting 2027 (PDF) · https://api1.ibabs.eu/publicdownload.aspx?site=drimmelen&id=f85520fe-fb05-4eef-ba80-947993a4900d · published ? · [bf940868-7c16-4aea-9f4e-d43fd192e280]
+   - stage = "intent" · words: "We voeren experimenten uit, zoals toepassingen van robotica, drones, en kunstmatige intelligentie."
+     EN: "We will carry out experiments, such as applications of robotics, drones, and artificial intelligence."
+     second reader: The text says they are carrying out experiments, which supports the pilot stage, not intent.
+   ids: 95f5fc4f-7f22-4e46-8449-a8332cab88f7
+
+#2 stage · second reader: ok · {"stage":"pilot"}
+   page: Succes Brabantse brandweerdrone zorgt nu voor landelijk netwerk: 'Collega's stonden versteld' · https://www.omroepbrabant.nl/nieuws/2698731/succes-brabantse-brandweerdrone-zorgt-nu-voor-landelijk-netwerk-collegas-stonden-versteld · published ? · [cde0ec8c-6a86-40a7-8ee0-65426b114088]
+   - stage = "pilot" · words: "De proef met onder meer de drone van de brandweer Midden- en West-Brabant is succesvol gebleken."
+     EN: "The trial, which included the drone of the Midden- and West-Brabant Fire Service, proved successful."
+     second reader: The passage explicitly describes the drone as part of a successful trial (proef).
+   ids: ee00cde7-ccc5-400e-a450-5563b9b7d4ad
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Succes Brabantse brandweerdrone zorgt nu voor landelijk netwerk: 'Collega's stonden versteld' · https://www.omroepbrabant.nl/nieuws/2698731/succes-brabantse-brandweerdrone-zorgt-nu-voor-landelijk-netwerk-collegas-stonden-versteld · published ? · [cde0ec8c-6a86-40a7-8ee0-65426b114088]
+   - stage = "deployed" · words: "Het korps Midden- en West-Brabant deed de afgelopen jaren ervaring op met de drone. Recent nog bij de natuurbrand in de Deurnese Peel."
+     EN: "The Midden- and West-Brabant corps gained experience with the drone in recent years. Most recently at the wildfire in the Deurnese Peel."
+     second reader: The passage says the corps gained experience with the drone over recent years and used it recently at the Peel wildfire.
+   ids: bb4a7fb5-b959-43c8-931e-a0fe50c8b78c
+
+#4 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Drones en robots van Team Digitale Verkenning afgelopen jaar 330 keer gealarmeerd · https://nipv.nl/nieuws/drones-en-robots-van-team-digitale-verkenning-afgelopen-jaar-330-keer-gealarmeerd/ · published ? · [cfa4e7ae-f5ab-4dc8-a505-522e34d42f3f]
+   - stage = "deployed" · words: "De teams van Veiligheidsregio Zuid-Limburg en Veiligheidsregio Midden- en West-Brabant ondersteunden daarbij met beelden van de outdoor drone. Vervolgens gaven ze uitleg van die beelden."
+     EN: "The teams from South Limburg Safety Region and Midden- en West-Brabant Safety Region supported the operation with images from the outdoor drone. They then explained those images."
+     second reader: The passage says these teams supported the operation with outdoor-drone images.
+   ids: 7b2b65a2-1e2c-4432-bf92-a088a11efe0e
+
+#5 people · second reader: ok · {"role":"commandant","proofType":"quoted"}
+   page: Succes Brabantse brandweerdrone zorgt nu voor landelijk netwerk: 'Collega's stonden versteld' · https://www.omroepbrabant.nl/nieuws/2698731/succes-brabantse-brandweerdrone-zorgt-nu-voor-landelijk-netwerk-collegas-stonden-versteld · published ? · [cde0ec8c-6a86-40a7-8ee0-65426b114088]
+   - role = "commandant" · words: "Volgens commandant Diemer Kransen van de brandweer Midden- en West-Brabant zijn de extra ogen in de lucht van onschatbare waarde bij de bestrijding van branden"
+     EN: "According to commander Diemer Kransen of the Midden- and West-Brabant Fire Service, the extra eyes in the sky are invaluable in fighting fires"
+     second reader: The passage identifies Diemer Kransen as commandant; the role value is stated in the words.
+   - proofType = "quoted" · words: "Volgens commandant Diemer Kransen van de brandweer Midden- en West-Brabant zijn de extra ogen in de lucht van onschatbare waarde bij de bestrijding van branden maar ook bij grote calamiteiten: "Die dingen zitten in no-time in de lucht en geven ontzettend veel informatie aan de mensen op de grond."
+     EN: "According to commander Diemer Kransen of the Midden- and West-Brabant Fire Service, the extra eyes in the sky are invaluable in fighting fires and major disasters: "Those things are up in the air in no time and give the people on the ground a tremendous amount of information."
+     second reader: Kransen is directly quoted in the passage.
+   ids: e24ddedf-d5c9-4c8e-82b6-e06c1507b024,a1ca7def-24e9-4385-aa4e-db5585a77a24
+
+#6 people · second reader: wrong · {"role":"drone-piloot"}
+   page: Succes Brabantse brandweerdrone zorgt nu voor landelijk netwerk: 'Collega's stonden versteld' · https://www.omroepbrabant.nl/nieuws/2698731/succes-brabantse-brandweerdrone-zorgt-nu-voor-landelijk-netwerk-collegas-stonden-versteld · published ? · [cde0ec8c-6a86-40a7-8ee0-65426b114088]
+   - role = "drone-piloot" · words: "legt drone-piloot Cees smits uit."
+     EN: "drone pilot Cees smits explains."
+     second reader: The role is stated, but the passage names the drone pilot as Cees smits, not null.
+   ids: 4da4a18e-947f-4699-94d7-bd809706d4e4
+
+========== ACCOUNT 456168c5-ea3a-41c2-ace4-cc98d636246a · Netherlands Police | Politie · 32 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"Avy","model":"Aera 4"}
+   page: Politie mag verkenningsdrone buiten zichtafstand gaan testvliegen in Twente | Dronewatch · https://www.dronewatch.nl/2024/04/15/politie-test-in-twente-automatische-drone-voor-snellere-noodhulp/ · published ? · [2bc5f867-a14d-4580-9116-98b51d57135a]
+   - vendor = "Avy" · words: "De drone waarmee de politie gaat vliegen, is de Aera 4 van de Nederlandse dronebouwer Avy."
+     EN: "The drone the police will fly is the Aera 4 from Dutch drone manufacturer Avy."
+     second reader: The page names Avy as the Dutch drone manufacturer.
+   - model = "Aera 4" · words: "De drone waarmee de politie gaat vliegen, is de Aera 4 van de Nederlandse dronebouwer Avy."
+     EN: "The drone the police will fly is the Aera 4 from Dutch drone manufacturer Avy."
+     second reader: The page identifies the drone model as Aera 4.
+   ids: 8905a44a-4791-47d0-85a2-264fd811bea0,ced077df-7d69-4678-9fc8-b02586b4fb1d
+
+#2 dock · second reader: ok · {"site":"voormalige vliegbasis Twente"}
+   page: Politie mag verkenningsdrone buiten zichtafstand gaan testvliegen in Twente | Dronewatch · https://www.dronewatch.nl/2024/04/15/politie-test-in-twente-automatische-drone-voor-snellere-noodhulp/ · published ? · [2bc5f867-a14d-4580-9116-98b51d57135a]
+   - site = "voormalige vliegbasis Twente" · words: "De tests vinden plaats rondom de voormalige vliegbasis Twente, waar de drone in een gebied van 6 vierkante kilometer mag opereren."
+     EN: "The tests take place around the former Twente air base, where the drone may operate in an area of 6 square kilometres."
+     second reader: The cited passage explicitly locates the tests around former Twente airbase.
+   ids: 90a728cc-77ae-4bb0-ba44-17a06f515a01
+
+#3 dock · second reader: missed · {"count":1,"site":"politiebureau in Nijverdal"}
+   page: Politie mag verkenningsdrone buiten zichtafstand gaan testvliegen in Twente | Dronewatch · https://www.dronewatch.nl/2024/04/15/politie-test-in-twente-automatische-drone-voor-snellere-noodhulp/ · published ? · [2bc5f867-a14d-4580-9116-98b51d57135a]
+   - count = 1 · words: "Het opstijgen gebeurt automatisch vanuit een docking station."
+     second reader: Found by the second reader.
+   - site = "politiebureau in Nijverdal" · words: "Dat moet gaan gebeuren vanaf het politiebureau in Nijverdal."
+     second reader: Found by the second reader.
+   ids: cdc2f65d-e08b-414b-943f-10c50f61dc6b,87872c78-99dc-451d-90e6-a33adc91b19b
+
+#4 dock · second reader: ok · {"count":46}
+   page: Oﬃciële naam: Politie (PDF) · https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/445249/pdf · published ? · [fc8aaef5-75ab-48d1-9059-dd755f2045b2]
+   - count = 46 · words: "Hoeveelheid: 46 stuk"
+     EN: "Quantity: 46 units"
+     second reader: The lot quantity is explicitly stated as 46 pieces.
+   ids: 03eeb8a5-4cf7-4f26-ae8c-2a8de9a1acc5
+
+#5 dock · second reader: missed · {"vendor":"Politie","site":"Nederland"}
+   page: Oﬃciële naam: Politie (PDF) · https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/445249/pdf · published ? · [fc8aaef5-75ab-48d1-9059-dd755f2045b2]
+   - vendor = "Politie" · words: "Officiële naam: Politie"
+     second reader: Found by the second reader.
+   - site = "Nederland" · words: "Land: Nederland"
+     second reader: Found by the second reader.
+   ids: 63a73550-8c9f-4eef-9091-6d493510d327,84c9a8a0-c7de-4589-8f40-480ddf510b82
+
+#6 dock · second reader: missed · {"vendor":"Dutch Drone Group B.V."}
+   page: I. II. IV. V. VI. (PDF) · https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/248609/pdf · published ? · [e6bd5ddb-2e9b-4cfa-8fc7-58ed84b9f751]
+   - vendor = "Dutch Drone Group B.V." · words: "Officiële benaming: Dutch Drone Group B.V."
+     second reader: Found by the second reader.
+   ids: 54788380-41d4-4deb-9187-1ead81c5b0ee
+
+#7 stage · second reader: - · {"stage":"deployed"}
+   page: Nu ook in Nederlands-Limburg: zwerm grote drones bij NAVO-hoofdkwartier vlak over de grens | HBVL · https://www.hbvl.be/buitenland/nu-ook-in-nederlands-limburg-zwerm-grote-drones-bij-navo-hoofdkwartier-vlak-over-de-grens/104188523.html · published ? · [a2fb9d3d-b6e6-4175-b728-5d0bd02f0d47]
+   - stage = "deployed" · words: "De politie, die vrijdagavond en helikopter heeft ingezet, bevestigt het nieuws."
+     EN: "The police, who deployed a helicopter on Friday evening, confirm the news."
+   ids: 1f865dcf-8a2c-4f54-9a14-1b7854dc1db9
+
+#8 stage · second reader: - · {"stage":"deployed"}
+   page: Politie houdt verdachte aan voor vliegen met drone boven Eemshaven (update) · https://www.rtvnoord.nl/112/1448866/politie-houdt-verdachte-aan-voor-vliegen-met-drone-boven-eemshaven-update · published ? · [58de52a8-334d-45ef-a3be-a3155e33556f]
+   - stage = "deployed" · words: "De politie heeft een man aangehouden voor vliegen met een drone boven de Eemshaven."
+     EN: "The police arrested a man for flying a drone above the Eemshaven."
+   ids: ee59230f-1728-4ec1-bc7a-d8b03a108f91
+
+#9 stage · second reader: - · {"stage":"deployed"}
+   page: Sprekers – Drone Summit · https://dronesummit2024.jaarverslag.org/3-sprekers/ · published ? · [e7c85e17-d1fe-448e-b161-657129031e2c]
+   - stage = "deployed" · words: "De Nationale Politie in Nederland verlegt grenzen met hun innovatieve droneteams. Van de stadsstraten tot de landelijke gebieden, deze teams staan paraat voor visualisatie, toezicht en handhaving, waardoor de gemeenschappen veiliger worden."
+     EN: "The National Police in the Netherlands is pushing boundaries with its innovative drone teams. From city streets to rural areas, these teams are ready for visualization, surveillance and enforcement, making communities safer."
+   ids: cd19b612-617d-4d84-8db4-a8e8c1d10aaa
+
+#10 stage · second reader: wrong · {"stage":"pilot"}
+   page: Politie mag verkenningsdrone buiten zichtafstand gaan testvliegen in Twente | Dronewatch · https://www.dronewatch.nl/2024/04/15/politie-test-in-twente-automatische-drone-voor-snellere-noodhulp/ · published ? · [2bc5f867-a14d-4580-9116-98b51d57135a]
+   - stage = "pilot" · words: "De eerste proefvluchten met de automatische drone zijn in het voorjaar van 2022 gestart."
+     EN: "The first test flights with the automatic drone started in the spring of 2022."
+     second reader: The page says the first test flights started in spring 2022, supporting pilot.
+   - date = "2022" · words: "De eerste proefvluchten met de automatische drone zijn in het voorjaar van 2022 gestart."
+     EN: "The first test flights with the automatic drone started in the spring of 2022."
+     second reader: The passage states spring 2022, not the standalone year as the exact date value.
+   ids: 1e8ebd18-7229-4420-b1a1-29ef97e4c16e,77c91794-e9b2-46a2-a2bc-3f384d706394  (date row: 77c91794-e9b2-46a2-a2bc-3f384d706394)
+
+#11 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Tweede Kamer der Staten-Generaal (PDF) · https://zoek.officielebekendmakingen.nl/ah-tk-20212022-398.pdf · published ? · [60168207-d9c7-4c2c-b9bf-6ce5411ef1c0]
+   - stage = "deployed" · words: "de politie en Rijkswaterstaat toch gebruik maken van deze drones?"
+     EN: "the police and Rijkswaterstaat nevertheless use these drones?"
+     second reader: This is a question that presupposes use; it does not independently establish that the police has deployed the drones.
+   ids: b4176ff0-71f5-4e0d-99c1-45d23e16244e
+
+#12 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Netherlands-Rotterdam: Non-piloted aircraft · https://ted.europa.eu/en/notice/-/detail/207204-2020 · published ? · [8eddad0e-cc4a-49bf-8499-86a8817491e1]
+   - stage = "procurement" · words: "Contract nature: supplies"
+     second reader: “Contract nature: supplies” does not establish an approved contract, purchase, or tender stage.
+   ids: 0f68ff5b-dbaf-4eba-9bea-c8d0179be9e0
+
+#13 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Netherlands-Zwolle: Non-piloted aircraft · https://ted.europa.eu/en/notice/-/detail/348745-2020 · published ? · [73010a72-ee17-43dc-9339-301454eb28c6]
+   - stage = "procurement" · words: "Title: Netherlands-Zwolle: Non-piloted aircraft"
+     second reader: The quoted title names non-piloted aircraft but does not itself establish a procurement stage.
+   ids: dbf41cfa-2317-461c-9c18-b704fb585220
+
+#14 stage · second reader: wrong · {"stage":"procurement"}
+   page: Netherlands-Apeldoorn: Non-piloted aircraft · https://ted.europa.eu/en/notice/-/detail/557456-2020 · published ? · [93985b53-f812-4115-8faf-e28d7836888e]
+   - stage = "procurement" · words: "Contract nature: supplies"
+     EN: "Contract nature: supplies"
+     second reader: “Contract nature: supplies” does not establish an approved contract, purchase, or tender; the procurement stage is not justified.
+   ids: 75e7f268-5bb8-439b-a953-6fffa1bee6f8
+
+#15 stage · second reader: ok · {"stage":"intent"}
+   page: luchtvloot verzekering (helikopters en drones) · https://ted.europa.eu/en/notice/-/detail/416434-2024 · published ? · [4df6b5ad-a364-4aed-a5f8-67e16ef89fca]
+   - stage = "intent" · words: "Politie wil graag een luchtvlootverzekering afsluiten."
+     EN: "The Police would like to take out fleet insurance."
+     second reader: The Dutch sentence says the Police would like to take out an aerial fleet insurance policy, indicating intent.
+   - date = "2024-09-20" · words: "Deadline for tenders: 2024-09-20"
+     second reader: The deadline is stated as 2024-09-20.
+   ids: 82064f88-fa5f-4086-ad71-626b00bf997e,39d236ca-85f7-4ecc-b7b0-aa495715ca9b  (date row: 39d236ca-85f7-4ecc-b7b0-aa495715ca9b)
+
+#16 stage · second reader: wrong · {"stage":"deployed"}
+   page: Ministerie van Infrastructuur (PDF) · https://www.tweedekamer.nl/downloads/document?id=2024D23129 · published ? · [98d1c0cf-b12a-43bd-862f-4fd5f7b995af]
+   - stage = "deployed" · words: "zoals de recente goedkeuring voor BVLOS-operatie van de politie op Twente Airport"
+     EN: "such as the recent approval for BVLOS operation by the police at Twente Airport"
+     second reader: The page says an exemption approval for a BVLOS operation, not that the operation is deployed or currently in use.
+   ids: 437359f8-8aca-4bac-9431-d698dec9922e
+
+#17 stage · second reader: wrong · {"stage":"deployed"}
+   page: Mag elke agent met een drone vliegen? | politie.nl · https://www.politie.nl/informatie/mag-elke-agent-met-een-drone-vliegen.html · published ? · [b0b8ca3d-0280-47c3-84c9-518d800ce31a]
+   - stage = "deployed" · words: "We zetten onze drones alleen in als dit noodzakelijk is."
+     EN: "We only deploy our drones when this is necessary."
+     second reader: The text says drones are used only when necessary; that does not establish that they are currently deployed.
+   ids: a3ddc66a-eca7-415b-af8d-936682b475bc
+
+#18 stage · second reader: wrong · {"stage":"intent"}
+   page: Oﬃciële naam: Politie (PDF) · https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/445249/pdf · published ? · [fc8aaef5-75ab-48d1-9059-dd755f2045b2]
+   - stage = "intent" · words: "De Politie wil u van harte uitnodigen om in te schrijven op deze Europese aanbesteding."
+     EN: "The Police would like to warmly invite you to submit a bid for this European tender."
+     second reader: The invitation is part of an active open tender, which supports procurement, not intent.
+   ids: f0608c09-f7f3-46f9-b26b-b0ac6f555770
+
+#19 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Netherlands-Rotterdam: Non-piloted aircraft · https://ted.europa.eu/en/notice/-/detail/606742-2020 · published ? · [0e9347be-c994-47f9-89f0-25fcdfe928a1]
+   - stage = "procurement" · words: "Buyer: Politie Nederland (NLD), Rotterdam Published: 2020-12-16 Contract nature: supplies"
+     second reader: The quoted buyer, publication date, and contract nature do not establish a procurement stage.
+   - date = "2020-12-16" · words: "Published: 2020-12-16"
+     second reader: The page states the publication date as 2020-12-16.
+   ids: 1e32884d-0009-4bb3-8046-18f5bab66eca,02ccf1e3-4cf7-4efc-a58a-123b7039af6c  (date row: 02ccf1e3-4cf7-4efc-a58a-123b7039af6c)
+
+#20 stage · second reader: ok · {"stage":"pilot"}
+   page: Technology Base and Twente Airport ideal location for drone activities | Twente Airport · https://www.twente-airport.nl/en/news/technology-base-and-twente-airport-ideal-location-for-drone-activities · published ? · [c3b471eb-4e38-46fd-ac39-b8a97c7ecdd8]
+   - stage = "pilot" · words: "allow test flights around the drone's home port at Twente Airport"
+     second reader: The page describes test flights around the drone's home port, supporting a pilot stage.
+   ids: 3ad7a676-12b5-4909-bde7-b58825b2be4e
+
+#21 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Netherlands-Apeldoorn: Non-piloted aircraft · https://ted.europa.eu/en/notice/-/detail/349340-2020 · published ? · [7be78c63-9785-4469-b806-8400af4e519c]
+   - stage = "procurement" · words: "Contract nature: supplies"
+     second reader: “Contract nature: supplies” describes the contract but does not establish that procurement has occurred.
+   ids: 79944b4f-fd14-4818-b860-3fb590264961
+
+#22 stage · second reader: ok · {"stage":"procurement"}
+   page: I. II. IV. V. VI. (PDF) · https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/248609/pdf · published ? · [e6bd5ddb-2e9b-4cfa-8fc7-58ed84b9f751]
+   - stage = "procurement" · words: "Een opdracht/perceel wordt gegund: ja"
+     EN: "A contract/lot is awarded: yes"
+     second reader: The notice states that a contract/lot is awarded, supporting procurement.
+   ids: ff4888b6-dad9-48e6-a552-23a24752f2d6
+
+#23 stage · second reader: ok · {"stage":"intent"}
+   page: I. II. IV. VI. (PDF) · https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/308028/pdf · published ? · [00ed63b4-0e32-41df-a56c-836f833b0746]
+   - stage = "intent" · words: "Het doel van de marktconsultatie is tweeledig. Enerzijds tracht de Politie hiermee inzicht te krijgen in de samenstelling van de markt en het aantal mogelijk geïnteresseerde opdrachtnemers om de beoogde opdracht uit te voeren. Anderzijds hoopt de Politie op input vanuit de markt om de opdracht en"
+     EN: "The purpose of the market consultation is twofold. On the one hand, the Police seeks to gain insight into the composition of the market and the number of potentially interested contractors to carry out the intended assignment. On the other hand, the Police hopes for input from the market to help shape the assignment and"
+     second reader: The passage describes a market consultation to inform a prospective assignment and tender, supporting intent.
+   ids: 2d73bafb-7715-489a-bb0c-ce28fa2fb442
+
+#24 stage · second reader: ok · {"stage":"intent"}
+   page: Twente krijgt landelijke primeur met automatische drone van politie: ‘Dit is politiewerk van de toekomst’ (Wayback Machine copy of 2023-02-09) · https://web.archive.org/web/20230209210331/https://www.tubantia.nl/hellendoorn/twente-krijgt-landelijke-primeur-met-automatische-drone-van-politie-dit-is-politiewerk-van-de-toekomst~a059196c/ · published ? · [cabbf95b-98de-4c66-a21f-969855885089]
+   - stage = "intent" · words: "Twente krijgt de eerste automatische politiedrone van Nederland. Vanuit Nijverdal wordt er een jaar getest met het toestel"
+     EN: "Twente gets the first automatic police drone in the Netherlands. The aircraft will be tested for a year from Nijverdal"
+     second reader: The passage says a year of testing will take place, which supports intent, not a running pilot.
+   ids: f1b03bbd-a0c2-4159-ad7f-ee713832f754
+
+#25 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Tussenstand Drone2Go: veel bereikt, maar ook nog veel te doen | Dronewatch · https://www.dronewatch.nl/2021/03/24/tussenstand-drone2go-veel-bereikt-maar-ook-nog-veel-te-doen/ · published ? · [996630ca-ba37-427e-8c91-bba078c5641b]
+   - stage = "intent" · words: "Het doel is dat Politie, Brandweer, NVWA, ILT Aerosensing en Rijkswaterstaat vanuit de meldkamer automatisch inspecties kunnen laten uitvoeren of drones naar calamiteiten kunnen sturen"
+     EN: "The aim is for the Police, Fire Brigade, NVWA, ILT Aerosensing and Rijkswaterstaat to be able to have inspections carried out automatically from the control room or send drones to emergencies"
+     second reader: “Het doel is” describes a goal, supporting intent rather than a more advanced stage.
+   ids: 71462979-a6ef-4127-b869-634af1b49407
+
+#26 money/tender · second reader: ok · {"tender.portal":"TenderNed"}
+   page: Tweede Kamer der Staten-Generaal (PDF) · https://zoek.officielebekendmakingen.nl/ah-tk-20212022-753.pdf · published ? · [88cb3d06-80a1-481a-9aa1-393331a509d9]
+   - tender.portal = "TenderNed" · words: "De aanbestedingsstukken zijn destijds gepubliceerd op TenderNed."
+     EN: "The tender documents were published on TenderNed at the time."
+     second reader: The cited words state the police tender documents were published on TenderNed.
+   ids: f509938a-db55-428d-ae64-09156e20c4d6
+
+#27 money/tender · second reader: ok · {"tender.title":"Netherlands-Apeldoorn: Non-piloted aircraft","tender.reference":"148458-2019"}
+   page: Netherlands-Apeldoorn: Non-piloted aircraft · https://ted.europa.eu/en/notice/-/detail/148458-2019 · published ? · [6f8cad41-b4fc-4b70-b61c-32e7f5ee0d3b]
+   - tender.title = "Netherlands-Apeldoorn: Non-piloted aircraft" · words: "Title: Netherlands-Apeldoorn: Non-piloted aircraft"
+     second reader: The title matches the page text.
+   - tender.reference = "148458-2019" · words: "TED notice 148458-2019 (pin-only)"
+     second reader: The notice reference matches the page text.
+   - date = "2019-04-01" · words: "Published: 2019-04-01"
+     second reader: The published date matches the page text.
+   ids: 864f36a1-6988-413a-a47b-dab0983d3d61,42152a6c-c611-4f30-9d29-42dc0c926f50,a94cf772-625d-4ea7-9dd1-5918324f55a9  (date row: a94cf772-625d-4ea7-9dd1-5918324f55a9)
+
+#28 money/tender · second reader: ok · {"tender.title":"Netherlands-Zwolle: Non-piloted aircraft"}
+   page: Netherlands-Zwolle: Non-piloted aircraft · https://ted.europa.eu/en/notice/-/detail/348745-2020 · published ? · [73010a72-ee17-43dc-9339-301454eb28c6]
+   - tender.title = "Netherlands-Zwolle: Non-piloted aircraft" · words: "Title: Netherlands-Zwolle: Non-piloted aircraft"
+     second reader: The title matches the page text exactly.
+   ids: 6c078373-000c-4b6f-a17a-91dc01b9c008
+
+#29 money/tender · second reader: ok · {"tender.title":"Overdekt Drijvende Dokken","tender.reference":"TN-619486","tender.portal":"https://s2c.mercell.com/today/237426","tender.estimatedValue":"2 400 000 Euro"}
+   page: Oﬃciële naam: Politie (PDF) · https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/445249/pdf · published ? · [fc8aaef5-75ab-48d1-9059-dd755f2045b2]
+   - tender.title = "Overdekt Drijvende Dokken" · words: "Titel: Overdekt Drijvende Dokken"
+     EN: "Title: Covered Floating Docks"
+     second reader: The title is stated exactly as proposed.
+   - tender.reference = "TN-619486" · words: "TN-619486 - 20 okt 2026"
+     EN: "TN-619486 - 20 Oct 2026"
+     second reader: The reference number appears exactly in the cited words.
+   - tender.portal = "https://s2c.mercell.com/today/237426" · words: "Adres voor indiening: https://s2c.mercell.com/today/237426"
+     EN: "Submission address: https://s2c.mercell.com/today/237426"
+     second reader: The submission address matches the proposed portal URL.
+   - tender.estimatedValue = "2 400 000 Euro" · words: "Geraamde waarde exclusief btw: 2 400 000 Euro"
+     EN: "Estimated value excluding VAT: 2,400,000 euros"
+     second reader: The estimated value is stated exactly as proposed.
+   ids: c7a31619-a8f0-431d-a976-22a7943b80bf,51ea4c02-3fc8-4dde-adfd-9a74007adb84,d98267bb-437d-44be-b6f6-f94e4b3a3313,bf0990a6-7870-4340-a98a-85125b4e37e4
+
+#30 money/tender · second reader: missed · {"tender.estimatedValue":1500000}
+   page: I. II. IV. V. VI. (PDF) · https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/248609/pdf · published ? · [e6bd5ddb-2e9b-4cfa-8fc7-58ed84b9f751]
+   - tender.estimatedValue = 1500000 · words: "Totale waarde van de aanbesteding (exclusief btw) Waarde: 1 500 000,00 Munt: EUR"
+     second reader: Found by the second reader.
+   ids: f36c0439-c904-4015-a3ed-09ee30429d78
+
+#31 people · second reader: wrong · {"role":"projectleider politie","championRole":"running"}
+   page: Twente krijgt landelijke primeur met automatische drone van politie: ‘Dit is politiewerk van de toekomst’ (Wayback Machine copy of 2023-02-09) · https://web.archive.org/web/20230209210331/https://www.tubantia.nl/hellendoorn/twente-krijgt-landelijke-primeur-met-automatische-drone-van-politie-dit-is-politiewerk-van-de-toekomst~a059196c/ · published ? · [cabbf95b-98de-4c66-a21f-969855885089]
+   - role = "projectleider politie" · words: "Remco Aagtjes, projectleider politie"
+     EN: "Remco Aagtjes, police project leader"
+     second reader: The page names Remco Aagtjes as “projectleider politie.”
+   - championRole = "running" · words: "Remco Aagtjes, projectleider politie"
+     EN: "Remco Aagtjes, police project leader"
+     second reader: The words name a police project leader, not a “running” champion role.
+   ids: e84ed235-2543-4a60-8122-214e9254b4fe,433b4259-ad5f-4a0a-92a5-84bc99bbef68
+
+#32 date · second reader: - · {}
+   page: Politie jaagt met drones op hangjongeren in Paddepoel en smijt met gebiedsverboden. ‘De grens is bereikt’ | Sikkom · https://www.sikkom.nl/nieuws/politie-jaagt-met-drones-op-hangjongeren-in-paddepoel-en-smijt-met-gebiedsverboden.-de-grens-is-bereikt/157599306.html · published ? · [18baf334-29a0-470d-8694-d541af34e0f5]
+   - date = "2026-06-15" · words: "15 juni 2026, 13:36"
+     EN: "15 June 2026, 13:36"
+   ids: 3e6b5423-3d62-4dc1-b3a0-90e3948443bd  (date row: 3e6b5423-3d62-4dc1-b3a0-90e3948443bd)
+
+========== ACCOUNT ab8b836f-aacd-4641-a993-fbe7ae182bb0 · Safety Region Gelderland-Zuid | Veiligheidsregio Gelderland-Zuid · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"pilot"}
+   page: "Binnen 30 minuten beeldvorming met dronebeelden" · https://nipv.nl/nieuws/binnen-30-minuten-beeldvorming-met-dronebeelden/ · published ? · [a3c38d0d-1df4-44c7-86b3-d6653cdb5fa6]
+   - stage = "pilot" · words: "We zien dat Utrecht, Rotterdam-Rijnmond en Gelderland-Zuid al aan het experimenteren zijn met onderwaterdrones"
+     EN: "We see that Utrecht, Rotterdam-Rijnmond and Gelderland-Zuid are already experimenting with underwater drones."
+     second reader: “Aan het experimenteren” supports a pilot stage for the named regions.
+   ids: 837ead50-b353-4e66-ae97-7899611a2fe6
+
+========== ACCOUNT 56da2724-41ad-44af-9f73-37ecbf5bb389 · Safety Region Rotterdam-Rijnmond | Veiligheidsregio Rotterdam-Rijnmond · 3 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones en robots van Team Digitale Verkenning afgelopen jaar 330 in actie - Securitymanagement.nl - · https://www.securitymanagement.nl/drones-en-robots-van-team-digitale-verkenning-afgelopen-jaar-330-in-actie/ · published ? · [95aff1c4-b833-4ee4-af9f-cd917a872211]
+   - stage = "deployed" · words: "Datzelfde deden collega’s van Veiligheidsregio Flevoland, Veiligheidsregio IJsselland en Veiligheidsregio Rotterdam-Rijnmond eerder in Rutten. Blusrobots Brutus en Fikthor konden met camera’s veilig het pand in."
+     EN: "The same was done earlier in Rutten by colleagues from Flevoland Safety Region, IJsselland Safety Region and Rotterdam-Rijnmond Safety Region. Firefighting robots Brutus and Fikthor could safely enter the building with cameras."
+     second reader: It says Rotterdam-Rijnmond colleagues used the systems in Rutten.
+   ids: b515fca0-50c8-4e5f-811b-093077bfdf2f
+
+#2 stage · second reader: ok · {"stage":"pilot"}
+   page: "Binnen 30 minuten beeldvorming met dronebeelden" · https://nipv.nl/nieuws/binnen-30-minuten-beeldvorming-met-dronebeelden/ · published ? · [a3c38d0d-1df4-44c7-86b3-d6653cdb5fa6]
+   - stage = "pilot" · words: "We zien dat Utrecht, Rotterdam-Rijnmond en Gelderland-Zuid al aan het experimenteren zijn met onderwaterdrones"
+     EN: "We see that Utrecht, Rotterdam-Rijnmond and Gelderland-Zuid are already experimenting with underwater drones."
+     second reader: The passage says the named regions are experimenting with underwater drones.
+   ids: b96d917a-f53b-4e04-a3e4-691cb228df41
+
+#3 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Drones en robots van Team Digitale Verkenning afgelopen jaar 330 keer gealarmeerd · https://nipv.nl/nieuws/drones-en-robots-van-team-digitale-verkenning-afgelopen-jaar-330-keer-gealarmeerd/ · published ? · [cfa4e7ae-f5ab-4dc8-a505-522e34d42f3f]
+   - stage = "deployed" · words: "collega’s van Veiligheidsregio Flevoland, Veiligheidsregio IJsselland en Veiligheidsregio Rotterdam-Rijnmond eerder in Rutten. Blusrobots Brutus en Fikthor konden met camera’s veilig het pand in. Via die camera’s en die van de outdoor drone zagen we precies waar ze moesten blussen."
+     EN: "colleagues from Flevoland Safety Region, IJsselland Safety Region and Rotterdam-Rijnmond Safety Region earlier in Rutten. Firefighting robots Brutus and Fikthor could safely enter the building with cameras. Through those cameras and those of the outdoor drone, we saw exactly where they had to extinguish the fire."
+     second reader: The passage says these regions' colleagues used the robots and outdoor drone during the Rutten incident.
+   ids: 54133c44-4d32-4c4f-a703-3386e19e477b

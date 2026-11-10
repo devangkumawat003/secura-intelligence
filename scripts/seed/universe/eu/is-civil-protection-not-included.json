@@ -1,0 +1,20 @@
+{
+  "country": "IS",
+  "not_included": [
+    {
+      "native_name": "Almannavarnanefndir (municipal civil protection committees)",
+      "proof_url": "https://www.althingi.is/lagas/nuna/2008082.html",
+      "reason": "Lög 82/2008: 'Í hverju sveitarfélagi starfar almannavarnanefnd'; 'Sveitarstjórnir ráða starfsmenn almannavarnanefnda og greiða kostnað' (page d7ec264e). Committees, not buyers; the municipality pays. Covered by the municipality accounts."
+    },
+    {
+      "native_name": "Húsnæðis-, mannvirkja- og skipulagsstofnun (HMS)",
+      "proof_url": "https://www.hms.is",
+      "reason": "National supervisor of fire services (approves each brunavarnaáætlun, page 9b554689); a regulator, not a fire service or buyer of fire equipment for operations. Left out; owner may add."
+    },
+    {
+      "native_name": "Samgöngustofa",
+      "proof_url": "https://www.skatturinn.is/fyrirtaekjaskra/leit/kennitala/5405131040",
+      "reason": "Civil aviation and drone regulator (kt. 5405131040); a permit authority, not a public-safety operator."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "country": "DE",
+  "not_included": [
+    {
+      "native_name": "ForstBW",
+      "proof_url": "https://www.forstbw.de/impressum/",
+      "reason": "Imprint URL returned 404; not confirmed."
+    },
+    {
+      "native_name": "Landesforsten Rheinland-Pfalz",
+      "proof_url": "https://www.wald.rlp.de/impressum",
+      "reason": "Imprint URL returned 404; not confirmed."
+    },
+    {
+      "native_name": "Staatsbetrieb Sachsenforst",
+      "proof_url": "https://www.sachsenforst.de/impressum.html",
+      "reason": "Imprint URL returned 404; not confirmed."
+    },
+    {
+      "native_name": "Schleswig-Holsteinische Landesforsten, SaarForst Landesbetrieb, Landesforstbetrieb Sachsen-Anhalt",
+      "proof_url": "https://www.sh-landesforsten.de/",
+      "reason": "No response in Phase 0 (manual-sources #27)."
+    },
+    {
+      "native_name": "16 national park administrations",
+      "proof_url": "https://naturparke.de/files/2025/02/Factsheet-NNL_Stand-01-2025.pdf",
+      "reason": "Counted on the NNL factsheet (page 7b62795d) but names and legal forms not read; later pass."
+    }
+  ]
+}

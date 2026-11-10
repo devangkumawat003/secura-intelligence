@@ -1,0 +1,25 @@
+{
+  "country": "DK",
+  "not_included": [
+    {
+      "native_name": "Industrial and private ports on SKIB23 (Avedøreværkets Havn, Avedøre Råstofhavn, Stålvalseværkets Havn, Asnæsværkets Havn, Asnæs/Stigsnæs/Ensted/Gulfhavnen Inter Terminals, Statoil-havnen, Stigsnæsværkets Havn, Ensted Bulk Terminal, Studstrupværkets Havn, Aalborg Portland Havn, Nordjyllandsværkets Havn)",
+      "proof_url": "https://api.statbank.dk/v1/tableinfo/SKIB23?lang=da&format=JSON",
+      "reason": "Company-owned industrial ports, not public port authorities."
+    },
+    {
+      "native_name": "Tunnelhavn Rødbyhavn",
+      "proof_url": "https://api.statbank.dk/v1/tableinfo/SKIB23?lang=da&format=JSON",
+      "reason": "Femern construction harbour; not a port authority."
+    },
+    {
+      "native_name": "Copenhagen Malmö Port AB",
+      "proof_url": "https://datacvr.virk.dk/enhed/virksomhed/25996011",
+      "reason": "Swedish company (Danish branch) operating Copenhagen's terminals; By & Havn is the Danish owner and is included."
+    },
+    {
+      "native_name": "Other aerodromes in AIP Denmark (Kolding/Vamdrup, Stauning) and military bases (Karup, Skrydstrup)",
+      "proof_url": "https://aim.naviair.dk/media/files/h45ggos3ryb/EK_AD_0_6_en.pdf",
+      "reason": "Not on Danmarks Statistik's list of public served airports; military bases are units of Forsvaret."
+    }
+  ]
+}

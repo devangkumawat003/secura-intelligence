@@ -1,0 +1,480 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 1d04d265-a11e-484c-a25c-ccc8266c05c7 · Östersund Municipality | Östersunds kommun · 2 facts waiting
+
+#1 stage · second reader: - · {"stage":"intent"}
+   page: røros, røros lufthavn | Flyplassene i Røros og Østersund kan bli treningsfelt for sjølstyrende droner og elektriske fly i Midt-Skandinavia · https://www.retten.no/flyplassene-i-roros-og-ostersund-kan-bli-treningsfelt-for-sjolstyrende-droner-og-elektriske-fly-i-midt-skandinavia/s/5-44-305999 · published ? · [25ebb9f9-82a7-4c60-87e5-e19d11f7a30c]
+   - stage = "intent" · words: "Røros flyplass kan sammen med Østersund flyplass bli testområde og øvingsfelt for selvstyrende droner og elektriske fly."
+     EN: "Røros Airport could, together with Östersund Airport, become a test area and training field for autonomous drones and electric aircraft."
+   ids: 2ba606a1-bd13-49b7-8f40-a4567171c4bf
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Green Flyway2.0: Zero emission Urban and Rural Air Mobility Cross Border - Interreg Sverige-Norge · https://www.interreg-sverige-norge.com/no/projekt/green-flyway2-0-zero-emission-urban-and-rural-air-mobility-cross-border/ · published ? · [f5a26761-03ca-49f6-9ba5-871e464bc017]
+   - stage = "deployed" · words: "I Green Flyway 1.0 utviklet vi Green Flyway til en internasjonal testarena for elektriske fly, droner og UTM-systemer knyttet til en luftromskorridor mellom Röros, Trondheim og Östersund."
+     EN: "In Green Flyway 1.0 we developed Green Flyway into an international test arena for electric aircraft, drones and UTM systems connected to an airspace corridor between Röros, Trondheim and Östersund."
+     second reader: The text describes a test arena developed in an earlier phase; it does not establish that the programme is currently in use.
+   ids: ef246292-147d-4d04-b94c-94b894125da6
+
+========== ACCOUNT 2b61191d-4203-4920-85d9-63b43cd20061 · Swedish Coast Guard | Kustbevakningen · 8 facts waiting
+
+#1 stage · second reader: - · {"stage":"procurement"}
+   page: Ramavtal UAS · https://ted.europa.eu/en/notice/-/detail/565703-2026 · published ? · [026aa253-c5fc-4b4d-86c2-39f6257da81c]
+   - stage = "procurement" · words: "Upphandlingen avser leda fram till ett ramavtal med en leverantör för att säkerställa effektiv och pålitlig tillgång till modern och framtidssäkrad UAS-förmåga."
+     EN: "The procurement is intended to lead to a framework agreement with one supplier to ensure effective and reliable access to modern and future-proof UAS capability."
+   ids: 56ba46bc-05e4-4fee-bb17-a4a776fca3c4
+
+#2 stage · second reader: - · {"stage":"procurement"}
+   page: Doffin 2021-311301: Dronesystemer (UAS) · https://www.doffin.no/notices/2021-311301 · published ? · [90e1a009-ba23-4d07-8ec8-fcff50205d14]
+   - stage = "procurement" · words: "skal sammen med Polismyndigheten og Kustbevakningen i Sverige inngå rammeavtaler for anskaffelse av dronesystemer/unmanned aerial systems (UAS)"
+     EN: "shall enter into framework agreements together with the Swedish Police Authority and the Swedish Coast Guard for the procurement of drone systems/unmanned aerial systems (UAS)"
+   - date = "2021-04-23" · words: "Deadline for receipt of tenders: 23.04.2021 12:00:00+02:00"
+   ids: f31b989a-9353-4b03-9ec6-2951433850ce,45783f42-3af0-408d-b0a3-02cc47928622  (date row: 45783f42-3af0-408d-b0a3-02cc47928622)
+
+#3 stage · second reader: - · {"stage":"procurement"}
+   page: Doffin 2021-336915: Dronesystemer (UAS) · https://www.doffin.no/notices/2021-336915 · published ? · [150a8904-9c33-4c6b-8d60-d95ec82e9e55]
+   - stage = "procurement" · words: "skal sammen med Polismyndigheten og Kustbevakningen i Sverige inngå rammeavtaler for anskaffelse av dronesystemer"
+     EN: "shall enter into framework agreements together with the Swedish Police Authority and the Swedish Coast Guard for the procurement of drone systems"
+   ids: 7dc23699-d789-4787-9459-a55b70fc1829
+
+#4 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Doffin 2021-311301: Dronesystemer (UAS) · https://www.doffin.no/notices/2021-311301 · published ? · [11a0e9e5-4dd4-4140-98e7-19afb902b036]
+   - stage = "procurement" · words: "skal sammen med Polismyndigheten og Kustbevakningen i Sverige inngå rammeavtaler for anskaffelse av dronesystemer/unmanned aerial systems (UAS)."
+     EN: "will, together with the Swedish Police Authority and the Swedish Coast Guard, enter into framework agreements for the procurement of drone systems/unmanned aerial systems (UAS)."
+     second reader: The agency is blank, so the proposal does not identify which agency the procurement stage concerns.
+   ids: 4ee700c1-6bfe-4a91-b965-3cc4c5660122
+
+#5 stage · second reader: wrong · {"stage":"procurement"}
+   page: Doffin 2021-336915: Dronesystemer (UAS) · https://www.doffin.no/notices/2021-336915 · published ? · [954b7f47-93fa-45e0-b6b3-27f68409dc5e]
+   - stage = "procurement" · words: "Politiets Fellestjenester (PFT) i Norge, heretter kalt oppdragsgiver, skal sammen med Polismyndigheten og Kustbevakningen i Sverige inngå rammeavtaler for anskaffelse av dronesystemer/unmanned aerial systems (UAS)."
+     EN: "Politiets Fellestjenester (PFT) in Norway, hereafter called the contracting authority, is to enter into framework agreements for the procurement of drone systems/unmanned aerial systems (UAS) together with Polismyndigheten and Kustbevakningen in Sweden."
+     second reader: The quoted sentence says the framework agreements are to be entered into; future intent alone does not establish procurement.
+   ids: 91829109-a6aa-4a97-ac10-44f72cb311d8
+
+#6 stage · second reader: wrong · {"stage":"intent"} · (seen)
+   page: https://data.riksdagen.se/dokument/HEB145.html · https://data.riksdagen.se/dokument/HEB145.html · published ? · [2b66dc3f-1e11-4b54-8b88-d68ffb9c52ac]
+   - stage = "intent" · words: "Kustbevakningen har framhållit att myndigheten ser behov av förändringar i regelverket om elektronisk kommunikation för att möjliggöra användning av störsändare som skydd mot drönare."
+     EN: "The Swedish Coast Guard has stated that it sees a need for changes to the electronic communications regulations to enable the use of jammers as protection against drones."
+     second reader: The Coast Guard identifies a need for regulatory changes to enable jammer use; it does not state an intent to launch a programme.
+   ids: 08ac0ae8-a384-4a3b-baaf-4d8a7fb9a42f
+
+#7 money/tender · second reader: - · {"tender.deadline":"2026-09-14","tender.estimatedValue":"8000000 SEK","tender.title":"Ramavtal UAS"}
+   page: Ramavtal UAS · https://ted.europa.eu/en/notice/-/detail/565703-2026 · published ? · [026aa253-c5fc-4b4d-86c2-39f6257da81c]
+   - tender.deadline = "2026-09-14" · words: "Deadline for tenders: 2026-09-14"
+   - tender.estimatedValue = "8000000 SEK" · words: "Estimated value: 8000000 SEK"
+   - tender.title = "Ramavtal UAS" · words: "Title: Ramavtal UAS"
+   - date = "2026-08-14" · words: "Published: 2026-08-14"
+   ids: 20e725e0-e5a3-4a93-aa9f-9babe7b9b57d,fa9d702d-4f51-4de2-b273-7de5b76e6ce2,9785fc53-75d8-4e7d-9695-478b1477a10d,4a35834e-63b0-4f15-96d7-789d1cb9344a  (date row: 4a35834e-63b0-4f15-96d7-789d1cb9344a)
+
+#8 money/tender · second reader: - · {"tender.title":"Dronesystemer (UAS)","tender.reference":"2021-311301","tender.deadline":"2021-04-23","tender.portal":"http://eu.eu-supply.com/app/rfq/rwlentrance_s.asp?PID=296293&B=POLITIET","tender.estimatedValue":"160 000 000 NOK"}
+   page: Doffin 2021-311301: Dronesystemer (UAS) · https://www.doffin.no/notices/2021-311301 · published ? · [90e1a009-ba23-4d07-8ec8-fcff50205d14]
+   - tender.title = "Dronesystemer (UAS)" · words: "Title: Dronesystemer (UAS)"
+   - tender.reference = "2021-311301" · words: "Procedure identifier: 2021-311301"
+   - tender.deadline = "2021-04-23" · words: "Deadline for receipt of tenders: 23.04.2021 12:00:00+02:00"
+   - tender.portal = "http://eu.eu-supply.com/app/rfq/rwlentrance_s.asp?PID=296293&B=POLITIET" · words: "Address for submission: http://eu.eu-supply.com/app/rfq/rwlentrance_s.asp?PID=296293&B=POLITIET"
+   - tender.estimatedValue = "160 000 000 NOK" · words: "Estimated value excluding VAT: 160 000 000 NOK"
+   ids: 62e5984f-664d-4dfe-9594-c489a2f0f15d,f7b117ae-4757-4be5-a17e-22ec10bfe991,d0f74773-6677-4e13-a0b8-a6d9afcd0646,8dbefe16-38ac-43bb-a838-02dd4efe0d5b,37b32c72-281a-4156-94af-af4a77c6e0bf
+
+========== ACCOUNT 437b572d-23ae-4b36-8c0d-b7bc76fc7167 · Swedish Sea Rescue Society | Sjöräddningssällskapet · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: UNC2025 - UAS Norway · https://www.uasnorway.no/unc2025/ · published ? · [3c169bec-6bc9-4db0-9eeb-11de4d576d06]
+   - stage = "deployed" · words: "S has pioneered the use of drones to enhance situational awareness and efficiency in rescue missions. By"
+     second reader: SSRS has pioneered drone use in rescue missions, supporting a deployed stage.
+   ids: 4e97709a-883c-4f8b-8939-78d02515506e
+
+#2 people · second reader: ok · {"role":"Head of Innovation","proofType":"speaking"}
+   page: UNC2025 - UAS Norway · https://www.uasnorway.no/unc2025/ · published ? · [3c169bec-6bc9-4db0-9eeb-11de4d576d06]
+   - role = "Head of Innovation" · words: "drik Falkman Head of Innovation at Swedish Sea Rescue Society Ma"
+     second reader: Fredrik Falkman is listed with the role Head of Innovation.
+   - proofType = "speaking" · words: "Fredrik Falkman - Head of Innovation at Swedish Sea Rescue Society Fr"
+     second reader: The page lists Fredrik Falkman as a speaker.
+   ids: e1e4440a-6c33-4ca9-9a9e-f06b70483807,53b0c425-ca2c-4ea8-a41b-584fa16b4b57
+
+========== ACCOUNT 4ef3c7d0-0604-4892-8abb-18bb1c103ce7 · Swedish Armed Forces | Försvarsmakten · 7 facts waiting
+
+#1 stage · second reader: - · {"stage":"procurement"}
+   page: Droner leveres til Heimevernet · https://nordicdefencesector.com/no/article/dronare-levereras-till-hemvarnet · published ? · [efe09d6a-7070-4762-8048-445eaa11e2fb]
+   - stage = "procurement" · words: "Forsvarets Materielverk (FMV) har på oppdrag fra Försvarsmakten (Svenske Forsvaret) anskaffet RPAS (droner) til Hemvärnet (Svenske Heimevernet)."
+     EN: "The Swedish Defence Materiel Administration (FMV) has, on behalf of the Swedish Armed Forces, procured RPAS (drones) for the Swedish Home Guard."
+   ids: 18f6bb0c-41b6-49ae-935e-5c6394e55071
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones Delivered to the Home Guard · https://nordicdefencesector.com/en/article/dronare-levereras-till-hemvarnet · published ? · [c0a16526-2085-4938-b7bb-b21788d367f7]
+   - stage = "deployed" · words: "That the Home Guard is now the first to widely use remotely controlled aircraft is very timely."
+     second reader: “Is now the first to widely use” supports that the system is in use.
+   ids: 0c61719c-15fc-442b-a98b-cc0412d449cf
+
+#3 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: https://data.riksdagen.se/dokument/HEB145.html · https://data.riksdagen.se/dokument/HEB145.html · published ? · [2b66dc3f-1e11-4b54-8b88-d68ffb9c52ac]
+   - stage = "deployed" · words: "Försvarsmakten har det huvudsakliga ansvaret att försvara Sverige mot hot från luften och har därför förmåga att aktivt kunna bekämpa drönare med avancerade vapensystem."
+     EN: "The Swedish Armed Forces have the primary responsibility for defending Sweden against threats from the air and therefore have the capability to actively combat drones with advanced weapons systems."
+     second reader: The passage describes the Armed Forces’ air-defence capability, not a deployed drone programme.
+   ids: dbe99ace-ba83-4813-aa06-e9d62171448b
+
+#4 stage · second reader: ok · {"stage":"procurement"} · (seen)
+   page: Över 5,3 miljarder kronor till bred drönar- och rymdförmåga · https://www.regeringen.se/pressmeddelanden/2026/01/over-53-miljarder-kronor-till-bred-dronar--och-rymdformaga/ · published ? · [6867b908-8b11-44bc-9ad0-b125e5337580]
+   - stage = "procurement" · words: "Regeringen har beslutat att satsa över fyra miljarder kronor på att utrusta Försvarsmaktens krigsförband med obemannade system."
+     EN: "The Government has decided to invest over four billion kronor in equipping the Swedish Armed Forces’ combat units with unmanned systems."
+     second reader: The government decided on acquisition to equip the Armed Forces’ units, which supports procurement.
+   - date = "2026" · words: "Den materiel som planeras att anskaffas beräknas kunna levereras med start 2026 fram till 2028."
+     EN: "The equipment planned for procurement is estimated to be deliverable starting in 2026 through 2028."
+     second reader: The words state deliveries are expected to start in 2026.
+   ids: b90fa492-1e64-4cf4-8c02-44aa78021cc0,8e16a7c6-571b-4e91-9a28-6f7827862b9b  (date row: 8e16a7c6-571b-4e91-9a28-6f7827862b9b)
+
+#5 money/grant · second reader: missed · {"grant.amount":"över fyra miljarder kronor"} · (seen)
+   page: Över 5,3 miljarder kronor till bred drönar- och rymdförmåga · https://www.regeringen.se/pressmeddelanden/2026/01/over-53-miljarder-kronor-till-bred-dronar--och-rymdformaga/ · published ? · [6867b908-8b11-44bc-9ad0-b125e5337580]
+   - grant.amount = "över fyra miljarder kronor" · words: "Regeringen har beslutat att satsa över fyra miljarder kronor till anskaffning av olika typer av obemannade system till Försvarsmaktens krigsförband."
+     second reader: Found by the second reader.
+   ids: b2f982a2-eafb-4a19-84a2-87cf60ca96da
+
+#6 people · second reader: - · {"role":"sjef ved Rikshemvärnsstabens støtteavdeling","proofType":"quoted"}
+   page: Droner leveres til Heimevernet · https://nordicdefencesector.com/no/article/dronare-levereras-till-hemvarnet · published ? · [efe09d6a-7070-4762-8048-445eaa11e2fb]
+   - role = "sjef ved Rikshemvärnsstabens støtteavdeling" · words: "sier oberstløytnant Jan-Åke Andersson, sjef ved Rikshemvärnsstabens støtteavdeling, i Försvarsmaktens pressemelding."
+     EN: "says Lieutenant Colonel Jan-Åke Andersson, head of the Swedish Home Guard Headquarters support department, in the Swedish Armed Forces' press release."
+   - proofType = "quoted" · words: "sier oberstløytnant Jan-Åke Andersson, sjef ved Rikshemvärnsstabens støtteavdeling, i Försvarsmaktens pressemelding."
+     EN: "says Lieutenant Colonel Jan-Åke Andersson, head of the Swedish Home Guard Headquarters support department, in the Swedish Armed Forces' press release."
+   ids: fdc17237-13de-44f2-9478-86f28e894750,49928058-9522-4e25-976a-f1f2a009168f
+
+#7 people · second reader: ok · {"role":"Lieutenant Colonel","proofType":"quoted"}
+   page: Drones Delivered to the Home Guard · https://nordicdefencesector.com/en/article/dronare-levereras-till-hemvarnet · published ? · [c0a16526-2085-4938-b7bb-b21788d367f7]
+   - role = "Lieutenant Colonel" · words: "says Lieutenant Colonel Jan-Åke Andersson, head of the National Home Guard Staff's support department"
+     second reader: The passage identifies Jan-Åke Andersson as a Lieutenant Colonel.
+   - proofType = "quoted" · words: "says Lieutenant Colonel Jan-Åke Andersson, head of the National Home Guard Staff's support department"
+     second reader: The passage attributes the statement to Jan-Åke Andersson with “says,” supporting quoted.
+   ids: 1bd15e31-da3a-4d7e-8660-634d45f874ee,cc7d9b64-1e92-49f3-a8b5-991ed826a560
+
+========== ACCOUNT 79d0d691-1ffa-430d-9f2e-74eba4960282 · Police Region Stockholm | Polisregion Stockholm · 1 facts waiting
+
+#1 stage · second reader: not_supported · {"stage":"intent"}
+   page: https://data.riksdagen.se/dokument/HD11396.html · https://data.riksdagen.se/dokument/HD11396.html · published ? · [1857919a-e834-4347-9777-b0fdb18cb274]
+   - stage = "intent" · words: "Vilka åtgärder planeras för att Stockholmspolisen ska kunna utveckla drönarverksamheten i linje med verksamheten i Malmö?"
+     EN: "What measures are planned so that Stockholm Police can develop drone operations in line with the operations in Malmö?"
+     second reader: The passage asks what measures are planned; it does not state that a plan or intent exists.
+   ids: dd4efdef-cbd4-4ad4-bd42-9e72f2de11b7
+
+========== ACCOUNT a60d5fc8-c1b0-49f8-b27e-7d95e0a91827 · Police Region Syd | Polisregion Syd · 2 facts waiting
+
+#1 people · second reader: ok · {"role":"flygsamordningsansvarig och gruppchef, regionala UAS-gruppen vid Polismyndigheten region Syd"}
+   page: Drone in a box – workshop 27 maj – Green Flyway · https://www.greenflyway.se/archives/4308 · published ? · [193cb7d5-c169-41b7-8bc2-79cb4594adc2]
+   - role = "flygsamordningsansvarig och gruppchef, regionala UAS-gruppen vid Polismyndigheten region Syd" · words: "Johan Dahlén, flygsamordningsansvarig och gruppchef, regionala UAS-gruppen vid Polismyndigheten region Syd"
+     EN: "Johan Dahlén, flight coordination lead and group manager, regional UAS group at Polismyndigheten region Syd"
+     second reader: The quoted text gives Johan Dahlén this role and affiliation verbatim.
+   ids: aeceefcb-1f1d-4887-8a68-cc25b0ffe38a
+
+#2 people · second reader: ok · {"proofType":"speaking"}
+   page: Drone in a box – workshop 27 maj – Green Flyway · https://www.greenflyway.se/archives/4308 · published ? · [193cb7d5-c169-41b7-8bc2-79cb4594adc2]
+   - proofType = "speaking" · words: "13.45-14.15 Erfarenheter av drönaranvändning, Johan Dahlén, Polismyndigheten region Syd."
+     EN: "13.45-14.15 Experiences of drone use, Johan Dahlén, Polismyndigheten region Syd."
+     second reader: The programme lists Johan Dahlén’s 13.45–14.15 presentation on drone-use experiences.
+   ids: 0aab9faf-9584-4341-9c8e-6eeed8c14cfb
+
+========== ACCOUNT a88b9809-7455-4d6d-80d8-cc5dabd913f2 · Swedish Police Authority | Polismyndigheten · 24 facts waiting
+
+#1 dock · second reader: - · {"count":350}
+   page: Top Public Safety Drone Programs in Europe · https://enterprise-insights.dji.com/blog/top-public-safety-drone-programs-in-europe · published ? · [39fbe53e-486e-4633-ba12-5a24238237c1]
+   - count = 350 · words: "With over 350 active drones, the Swedish Police Department has found a quick and cost-effective way to enhance their operations."
+   ids: 01a703a2-8479-463b-b020-a65f2025c58b
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"DJI M30"} · (seen)
+   page: Upphandling av batterier för DJI M30 system och fallskärmar för DJI M30 samt DJI M300/350 system, ramavtal till Polismyndigheten · https://ted.europa.eu/en/notice/-/detail/604464-2025 · published ? · [fbf50ab4-3d68-4dff-927f-b822f575f5ba]
+   - vendor = "DJI" · words: "Upphandlingen avser ett ramavtal som ska tillgodose Polismyndighetens behov nationellt av batterier för Polismyndighetens befintliga DJI M30 system och fallskärmar för DJI M30 och DJI M300/350 system."
+     EN: "The procurement concerns a framework agreement to meet the Swedish Police Authority’s nationwide needs for batteries for its existing DJI M30 system and parachutes for the DJI M30 and DJI M300/350 systems."
+     second reader: DJI is explicitly named in the passage as the maker of the systems.
+   - model = "DJI M30" · words: "Upphandlingen avser ett ramavtal som ska tillgodose Polismyndighetens behov nationellt av batterier för Polismyndighetens befintliga DJI M30 system och fallskärmar för DJI M30 och DJI M300/350 system."
+     EN: "The procurement concerns a framework agreement to meet the Swedish Police Authority’s nationwide needs for batteries for its existing DJI M30 system and parachutes for the DJI M30 and DJI M300/350 systems."
+     second reader: DJI M30 is explicitly named as a system model.
+   - model = "DJI M300/350" · words: "Upphandlingen avser ett ramavtal som ska tillgodose Polismyndighetens behov nationellt av batterier för Polismyndighetens befintliga DJI M30 system och fallskärmar för DJI M30 och DJI M300/350 system."
+     EN: "The procurement concerns a framework agreement to meet the Swedish Police Authority’s nationwide needs for batteries for its existing DJI M30 system and parachutes for the DJI M30 and DJI M300/350 systems."
+     second reader: DJI M300/350 is explicitly named as a system model.
+   ids: 0ac51a74-aa9b-4eb9-a142-1b889dfb16a8,f2652ecd-06ba-4f93-8670-02fae65336b7,c47a9ce6-5611-44ee-a512-d1c723fb379e
+
+#3 dock · second reader: wrong · {"vendor":"DJI","model":"Matrice M300/350"} · (seen)
+   page: Upphandling av batterier för DJI M300/350 system och batteristation för TB65 batterier, ramavtal till Polismyndigheten · https://ted.europa.eu/en/notice/-/detail/98499-2026 · published ? · [5425f3e8-764f-42f2-9cf1-3260b6909a14]
+   - vendor = "DJI" · words: "Upphandlingen avser ett ramavtal som ska tillgodose Polismyndighetens behov nationellt av batterier för Polismyndighetens befintliga DJI Matrice M300/350 system och batteristation för TB65 batterier."
+     EN: "The procurement concerns a framework agreement to meet the Swedish Police Authority's national need for batteries for the Swedish Police Authority's existing DJI Matrice M300/350 systems and a battery station for TB65 batteries."
+     second reader: The procedure text explicitly names DJI.
+   - model = "Matrice M300/350" · words: "Upphandlingen avser ett ramavtal som ska tillgodose Polismyndighetens behov nationellt av batterier för Polismyndighetens befintliga DJI Matrice M300/350 system och batteristation för TB65 batterier."
+     EN: "The procurement concerns a framework agreement to meet the Swedish Police Authority's national need for batteries for the Swedish Police Authority's existing DJI Matrice M300/350 systems and a battery station for TB65 batteries."
+     second reader: The text names the existing DJI Matrice M300/350 system.
+   - model = "TB65" · words: "Upphandlingen avser ett ramavtal som ska tillgodose Polismyndighetens behov nationellt av batterier för Polismyndighetens befintliga DJI Matrice M300/350 system och batteristation för TB65 batterier."
+     EN: "The procurement concerns a framework agreement to meet the Swedish Police Authority's national need for batteries for the Swedish Police Authority's existing DJI Matrice M300/350 systems and a battery station for TB65 batteries."
+     second reader: TB65 identifies the batteries, not a dock model; the text only says a battery station for TB65 batteries.
+   ids: 0ab50169-fb18-4044-99ad-228d0dc42345,e4522e9c-f029-4d75-9675-0575ab9767bc,959118e6-7e19-4538-8832-21c4eb898bf3
+
+#4 dock · second reader: missed · {"vendor":"DJI","model":"Matrice 30","site":"Malmö"} · (seen)
+   page: Drönare för polis | Swedron · https://swedron.se/droenare-foer-polis-och-oevervakning · published ? · [c75cea03-587d-4978-aa11-57717ba44cfe]
+   - vendor = "DJI" · words: "I upphandlingsannonser 2025 och 2026 nämns däremot myndighetens befintliga DJI Matrice 30 och Matrice 300/350 (TED 604464-2025, TED 98499-2026)."
+     second reader: Found by the second reader.
+   - model = "Matrice 30" · words: "I upphandlingsannonser 2025 och 2026 nämns däremot myndighetens befintliga DJI Matrice 30 och Matrice 300/350 (TED 604464-2025, TED 98499-2026)."
+     second reader: Found by the second reader.
+   - model = "Matrice 300/350" · words: "I upphandlingsannonser 2025 och 2026 nämns däremot myndighetens befintliga DJI Matrice 30 och Matrice 300/350 (TED 604464-2025, TED 98499-2026)."
+     second reader: Found by the second reader.
+   - site = "Malmö" · words: "I Malmö står polisens drönare på hustak sedan våren 2024 och styrs från polisens kamerabevakningscentral."
+     second reader: Found by the second reader.
+   - site = "Helsingborg" · words: "Arbetssättet finns också i Helsingborg och Norrköping"
+     second reader: Found by the second reader.
+   - site = "Norrköping" · words: "Arbetssättet finns också i Helsingborg och Norrköping"
+     second reader: Found by the second reader.
+   ids: d6bba580-1515-403e-bec0-0caa4e30cd8b,0ddbccf7-a4f1-4e49-9d23-7ff42da17441,bc5599cf-c614-414d-bdad-95ba8067dab2,056199b3-82dd-4138-b8be-388d0cb44328,f031e38b-3a9d-4755-be19-257550866d50,1e62ad33-1310-4967-9796-aa25b5eef278
+
+#5 dock · second reader: missed · {"site":"Malmö"} · (seen)
+   page: Från drönare i bakluckan till autonoma insatsresurser – så använder Polismyndigheten drönare – Green Flyway · https://www.greenflyway.se/archives/4663 · published ? · [4cca00d4-7314-4fd4-ba8b-09c02bd95b6d]
+   - site = "Malmö" · words: "Testades under Eurovision Song Contest Förstudien genomfördes under 2023–2024 och avslutades med ett skarpt test under Eurovision Song Contest i Malmö våren 2024."
+     second reader: Found by the second reader.
+   ids: 5f65fc01-98aa-4255-a4ab-92532cbd1b8b
+
+#6 stage · second reader: - · {"stage":"procurement"}
+   page: Upphandling av ramavtal för obemannade luftfartyg och kringutrustning (UAS) · https://ted.europa.eu/en/notice/-/detail/582323-2026 · published ? · [2ca6e126-080e-4f86-a716-81cba0b703ec]
+   - stage = "procurement" · words: "Upphandlingen avser ett ramavtal som ska tillgodose Polismyndighetens behov av obemannade luftfartyg, i fortsättningen benämns som UAS, samt kringutrustning och tillhörande tjänster."
+     EN: "The procurement concerns a framework agreement to meet the Swedish Police Authority’s needs for unmanned aircraft, hereafter referred to as UAS, as well as associated equipment and related services."
+   ids: 0cca3ede-0239-47b0-b6dd-d5db2629ddfc
+
+#7 stage · second reader: - · {"stage":"deployed"}
+   page: Top Public Safety Drone Programs in Europe · https://enterprise-insights.dji.com/blog/top-public-safety-drone-programs-in-europe · published ? · [39fbe53e-486e-4633-ba12-5a24238237c1]
+   - stage = "deployed" · words: "With over 350 active drones, the Swedish Police Department has found a quick and cost-effective way to enhance their operations."
+   ids: d7f4fe60-5d79-422c-aee6-18c439ca0e52
+
+#8 stage · second reader: - · {"stage":"intent"} · (seen)
+   page: Doffin 2020-381661: Droner (UAS) · https://www.doffin.no/notices/2020-381661 · published ? · [2ee668f8-7f85-4d9a-bc42-d35b38a8848f]
+   - stage = "intent" · words: "Norwegian Police Shared Services(PFT) søker på vegne av norsk og svensk politi informasjon fra markedet om droner/unmanned aerial systems(UAS)."
+     EN: "Norwegian Police Shared Services (PFT) seeks information from the market about drones/unmanned aerial systems (UAS) on behalf of Norwegian and Swedish police."
+   ids: ed542067-a2eb-49e3-b3f7-9194d716e6ea
+
+#9 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: Doffin 2021-336915: Dronesystemer (UAS) · https://www.doffin.no/notices/2021-336915 · published ? · [954b7f47-93fa-45e0-b6b3-27f68409dc5e]
+   - stage = "procurement" · words: "Politiets Fellestjenester (PFT) i Norge, heretter kalt oppdragsgiver, skal sammen med Polismyndigheten og Kustbevakningen i Sverige inngå rammeavtaler for anskaffelse av dronesystemer/unmanned aerial systems (UAS)."
+     EN: "Politiets Fellestjenester (PFT) in Norway, hereafter called the contracting authority, is to enter into framework agreements for the procurement of drone systems/unmanned aerial systems (UAS) together with Polismyndigheten and Kustbevakningen in Sweden."
+     second reader: The quoted sentence says the framework agreements are to be entered into; future intent alone does not establish procurement.
+   ids: 534853cf-7400-4ef8-9092-5fcc099a217f
+
+#10 stage · second reader: wrong · {"stage":"intent"} · (seen)
+   page: Swedish Police Pioneer a Trial Drone First Responder System · https://www.heliguy.com/blogs/posts/swedish-police-pioneer-a-trial-drone-first-responder-system/ · published ? · [ce55efaf-8468-48fa-8eab-0f46ec22801c]
+   - stage = "intent" · words: "expects drones as first responders (DFR) to be an incredibly useful tool"
+     second reader: The passage expresses an expectation of usefulness, not a programme stage of intent.
+   ids: 43481b91-32c7-4605-b800-36266fcabc43
+
+#11 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: Utökad förmåga med drönare på tak i Södertälje | Polisen · https://polisen.se/aktuellt/nyheter/stockholm/2026/oktober/utokad-formaga-med-dronare-pa-tak-i-sodertalje/ · published ? · [d2db918d-5422-442b-b69b-7dd9f7204a61]
+   - stage = "deployed" · words: "Från den 19 oktober kan polisen använda de utplacerade drönarna."
+     EN: "From 19 October, the police can use the deployed drones."
+     second reader: The cited sentence says police can use the drones from 19 October; future-tense wording does not justify deployed.
+   - date = "2026-10-19" · words: "Publicerad 19 oktober 2026 10.02"
+     EN: "Published 19 October 2026 10:02"
+     second reader: The page gives the publication date as 19 October 2026.
+   ids: 6f0a0581-8fd1-4364-a5cd-3158750aedff,c95b20ab-c38f-4dc9-b5b5-dae58bada6fb  (date row: c95b20ab-c38f-4dc9-b5b5-dae58bada6fb)
+
+#12 stage · second reader: wrong · {"stage":"deployed"} · (seen)
+   page: https://data.riksdagen.se/dokument/HEB145.html · https://data.riksdagen.se/dokument/HEB145.html · published ? · [2b66dc3f-1e11-4b54-8b88-d68ffb9c52ac]
+   - stage = "deployed" · words: "I Polismyndighetens uppdrag ingår att förebygga, förhindra och utreda brott som begås med drönare."
+     EN: "The Swedish Police Authority's mission includes preventing, averting and investigating crimes committed using drones."
+     second reader: The passage describes the Police Authority’s crime-prevention duties, not a drone programme in use.
+   ids: 43432914-3478-441d-be53-ace5ae2941ce
+
+#13 money/tender · second reader: - · {"tender.estimatedValue":"350000000 SEK"}
+   page: Upphandling av ramavtal för obemannade luftfartyg och kringutrustning (UAS) · https://ted.europa.eu/en/notice/-/detail/582323-2026 · published ? · [2ca6e126-080e-4f86-a716-81cba0b703ec]
+   - tender.estimatedValue = "350000000 SEK" · words: "Estimated value: 350000000 SEK"
+   ids: 3a5123ae-ef41-4363-a746-be52ac921612
+
+#14 money/tender · second reader: missed · {"tender.reference":"585424-2025"} · (seen)
+   page: Upphandling UAS · https://ted.europa.eu/en/notice/-/detail/585424-2025 · published ? · [02f3f9f5-f60f-41b3-b2e0-52c7cfb175e8]
+   - tender.reference = "585424-2025" · words: "TED notice 585424-2025 (cn-standard)"
+     second reader: Found by the second reader.
+   ids: b1a579c1-0ade-4792-951b-8399452494d3
+
+#15 money/tender · second reader: ok · {"tender.deadline":"2025-10-17","tender.estimatedValue":"2750000 SEK"} · (seen)
+   page: Upphandling av batterier för DJI M30 system och fallskärmar för DJI M30 samt DJI M300/350 system, ramavtal till Polismyndigheten · https://ted.europa.eu/en/notice/-/detail/604464-2025 · published ? · [fbf50ab4-3d68-4dff-927f-b822f575f5ba]
+   - tender.deadline = "2025-10-17" · words: "Deadline for tenders: 2025-10-17"
+     second reader: The stated tender deadline is 2025-10-17.
+   - tender.estimatedValue = "2750000 SEK" · words: "Estimated value: 2750000 SEK"
+     second reader: The stated estimated value is 2750000 SEK.
+   ids: 0604d6ba-5fa3-4802-8c67-5642d33291cf,1d255979-bbd3-44d7-b693-d111e28d2e3a
+
+#16 money/tender · second reader: ok · {"tender.deadline":"2026-03-19"} · (seen)
+   page: Upphandling av batterier för DJI M300/350 system och batteristation för TB65 batterier, ramavtal till Polismyndigheten · https://ted.europa.eu/en/notice/-/detail/98499-2026 · published ? · [5425f3e8-764f-42f2-9cf1-3260b6909a14]
+   - tender.deadline = "2026-03-19" · words: "Deadline for tenders: 2026-03-19"
+     second reader: The page gives the tender deadline as 2026-03-19.
+   - date = "2026-03-19" · words: "Deadline for tenders: 2026-03-19"
+     second reader: The page gives this full date with year as the tender deadline.
+   ids: 9101c4bd-1090-4e27-b7fb-e39680eb52ff,ab7bb720-bd15-455e-9092-e8b6ac5fb9b4  (date row: ab7bb720-bd15-455e-9092-e8b6ac5fb9b4)
+
+#17 money/tender · second reader: ok · {"tender.estimatedValue":8200000} · (seen)
+   page: Upphandling av batterier för DJI M300/350 system och batteristation för TB65 batterier, ramavtal till Polismyndigheten · https://ted.europa.eu/en/notice/-/detail/98499-2026 · published ? · [5425f3e8-764f-42f2-9cf1-3260b6909a14]
+   - tender.estimatedValue = 8200000 · words: "Estimated value: 8200000 SEK"
+     second reader: The page states an estimated value of 8200000 SEK.
+   ids: 8fcceaa2-9170-4fb7-914d-baf63b1ba494
+
+#18 money/tender · second reader: ok · {"tender.deadline":"2024-05-30","tender.estimatedValue":"35000000 SEK"} · (seen)
+   page: Upphandling av UAS system B2 och tillbehör, ramavtal till Polismyndigheten · https://ted.europa.eu/en/notice/-/detail/254191-2024 · published ? · [ac2084c7-65ce-41c8-bd5d-b87d11d7f6c4]
+   - tender.deadline = "2024-05-30" · words: "Deadline for tenders: 2024-05-30"
+     second reader: The page states the tender deadline as 2024-05-30.
+   - tender.estimatedValue = "35000000 SEK" · words: "Estimated value: 35000000 SEK"
+     second reader: The page states the estimated value as 35000000 SEK.
+   ids: b671f947-49af-4dae-9774-c5cd65cd2d71,2e47ec6e-e8ee-44ff-b4ca-19e30d3770e1
+
+#19 money/tender · second reader: ok · {"tender.estimatedValue":35000000} · (seen)
+   page: Upphandling av UAS system B2 och tillbehör, ramavtal till Polismyndigheten · https://ted.europa.eu/en/notice/-/detail/103572-2025 · published ? · [018953cd-a8c3-4239-8c70-1ef886ee1a8d]
+   - tender.estimatedValue = 35000000 · words: "Estimated value: 35000000 SEK"
+     second reader: The estimated value is listed as 35000000 SEK.
+   ids: 382c4d10-1581-4496-8660-e9aa4b43beb6
+
+#20 money/tender · second reader: missed · {"tender.estimatedValue":"13 000 000 kronor"} · (seen)
+   page: Upphandling av UAS system Nano, Micro, tillbehör och reservdelar, ramavtal till Polismyndigheten och Tullverket · https://ted.europa.eu/en/notice/-/detail/58085-2025 · published ? · [096add9d-128c-42df-9d71-22dcf0c161f0]
+   - tender.estimatedValue = "13 000 000 kronor" · words: "Avtalsområde 1, UAS system Nano, tillbehör och reservdelar Högsta värde Maximalt värde som kan komma att avropas för avtalsområde 1 Polismyndigheten 13 000 000 kronor"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "113 600 000 kronor" · words: "Avtalsområde 2, UAS system Micro, tillbehör och reservdelar Högsta värde Maximalt värde som kan komma att avropas för avtalsområde 2 Polismyndigheten 113 600 000 kronor"
+     second reader: Found by the second reader.
+   ids: 75bf4111-0164-4274-822c-8b4cf5ea4f2e,ba581582-745a-4717-b37c-768637643bce
+
+#21 money/tender · second reader: wrong · {"tender.reference":"TED 604464-2025"} · (seen)
+   page: Drönare för polis | Swedron · https://swedron.se/droenare-foer-polis-och-oevervakning · published ? · [c75cea03-587d-4978-aa11-57717ba44cfe]
+   - tender.reference = "TED 604464-2025" · words: "I upphandlingsannonser 2025 och 2026 nämns däremot myndighetens befintliga DJI Matrice 30 och Matrice 300/350 (TED 604464-2025, TED 98499-2026)."
+     EN: "However, procurement notices in 2025 and 2026 mention the authority's existing DJI Matrice 30 and Matrice 300/350 (TED 604464-2025, TED 98499-2026)."
+     second reader: The page spells the reference “TED 604464-2025”; the proposed value adds a space after TED.
+   - tender.reference = "TED 98499-2026" · words: "I upphandlingsannonser 2025 och 2026 nämns däremot myndighetens befintliga DJI Matrice 30 och Matrice 300/350 (TED 604464-2025, TED 98499-2026)."
+     EN: "However, procurement notices in 2025 and 2026 mention the authority's existing DJI Matrice 30 and Matrice 300/350 (TED 604464-2025, TED 98499-2026)."
+     second reader: The page spells the reference “TED 98499-2026”; the proposed value adds a space after TED.
+   - date = "2025" · words: "I upphandlingsannonser 2025 och 2026 nämns däremot myndighetens befintliga DJI Matrice 30 och Matrice 300/350 (TED 604464-2025, TED 98499-2026)."
+     EN: "However, procurement notices in 2025 and 2026 mention the authority's existing DJI Matrice 30 and Matrice 300/350 (TED 604464-2025, TED 98499-2026)."
+     second reader: The passage states that the procurement notices are from 2025 and 2026.
+   ids: 3b7af8b6-f124-4a7a-8ec6-a3da3d642535,f7305dbc-8ca0-4417-af51-88df7a265506,533120ee-05e6-4eea-b94b-acb487f0c038  (date row: 533120ee-05e6-4eea-b94b-acb487f0c038)
+
+#22 people · second reader: ok · {"proofType":"speaking"}
+   page: SAM-Sweden Air Mobility 2026 · https://www.transportforetagen.se/utbildningar-och-event/sam-sweden-air-mobility-2026/ · published ? · [fc7f8387-becb-4414-ade5-4c6193494441]
+   - proofType = "speaking" · words: "Rickard Henningsson Polisinspektör på NOA."
+     EN: "Rickard Henningsson Police Inspector at NOA."
+     second reader: Rickard Henningsson is listed under “Talare”; the passage also states his police role.
+   ids: 52219e62-ca0e-40bc-9361-b0ccb12fb256
+
+#23 date · second reader: - · {} · (seen)
+   page: Doffin 2021-311301: Dronesystemer (UAS) · https://www.doffin.no/notices/2021-311301 · published ? · [90e1a009-ba23-4d07-8ec8-fcff50205d14]
+   - date = "2021-04-23" · words: "Deadline for receipt of tenders: 23.04.2021 12:00:00+02:00"
+   ids: 56b4bcb8-4709-46bf-ad99-4feb06bf1717  (date row: 56b4bcb8-4709-46bf-ad99-4feb06bf1717)
+
+#24 date · second reader: ok · {} · (seen)
+   page: Drönare för polis | Swedron · https://swedron.se/droenare-foer-polis-och-oevervakning · published ? · [c75cea03-587d-4978-aa11-57717ba44cfe]
+   - date = "2026-09-01" · words: "Sedan 1 september 2026 kan polisen flyga drönare dygnet runt i delar av Norrköping"
+     EN: "Since 1 September 2026 the police can fly drones around the clock in parts of Norrköping"
+     second reader: The page states 1 September 2026; the proposed ISO-formatted date represents that date.
+   ids: 565d10ea-fd9f-458c-8621-f6c801af0c4b  (date row: 565d10ea-fd9f-458c-8621-f6c801af0c4b)
+
+========== ACCOUNT b04cbb09-5755-4e7e-b07a-d47eacbc50b2 · SOS Alarm | SOS Alarm Sverige AB · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"pilot"}
+   page: Everdrone project - EENA · https://eena.org/everdrone-project/ · published ? · [6ffc19f8-fc5a-4cd4-957b-4889e1652e40]
+   - stage = "pilot" · words: "EENA and Everdrone partnered with Sweden’s Karolinska Institutet and SOS Alarm to trial a cutting-edge system where drones equipped with AEDs are dispatched alongside ambulances."
+     second reader: The page says the partners trialled the system, which supports the pilot stage.
+   - date = "2020" · words: "In a 2020 pilot study covering 80,000 residents in suburban Sweden, AED-equipped drones were dispatched to 12 real emergency alerts."
+     second reader: The page explicitly identifies this as a 2020 pilot study.
+   ids: 1b1b4130-8880-423f-9ecc-96c712c85e2e,1b152327-2c1c-4790-ace5-03d4416c49e6  (date row: 1b152327-2c1c-4790-ace5-03d4416c49e6)
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Flyga hjärtstartare med drönare - Räddningstjänsten Jämtland · https://www.rtjamtland.se/nyheter/2022/03/30/flyga-hjartstartare-med-dronare/ · published ? · [6fe4b38f-5058-467c-b511-3ddcee459db8]
+   - stage = "intent" · words: "Under år 2022 med start 1 april kommer ett drönarsystem med hjärtstartare att kunna nå invånare i centrala Östersund."
+     EN: "During 2022, starting April 1, a drone system with a defibrillator will be able to reach residents in central Östersund."
+     second reader: Texten säger att systemet kommer att kunna nå invånare från 1 april 2022, vilket motiverar intent.
+   ids: 415a9374-ceab-4560-9d09-0f10f6a52179
+
+========== ACCOUNT c59f98d8-5f9c-4010-8617-153c474dcd86 · Swedish Home Guard | Hemvärnet · 2 facts waiting
+
+#1 stage · second reader: - · {"stage":"procurement"}
+   page: Droner leveres til Heimevernet · https://nordicdefencesector.com/no/article/dronare-levereras-till-hemvarnet · published ? · [efe09d6a-7070-4762-8048-445eaa11e2fb]
+   - stage = "procurement" · words: "Forsvarets Materielverk (FMV) har på oppdrag fra Försvarsmakten (Svenske Forsvaret) anskaffet RPAS (droner) til Hemvärnet (Svenske Heimevernet)."
+     EN: "The Swedish Defence Materiel Administration (FMV) has, on behalf of the Swedish Armed Forces, procured RPAS (drones) for the Swedish Home Guard."
+   ids: df9e6bbb-6b15-4508-8a4e-1d30bb3dad37
+
+#2 people · second reader: - · {"role":"systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel","proofType":"quoted"}
+   page: Droner leveres til Heimevernet · https://nordicdefencesector.com/no/article/dronare-levereras-till-hemvarnet · published ? · [efe09d6a-7070-4762-8048-445eaa11e2fb]
+   - role = "systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel" · words: "sier Peter Wilhelmsson, systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel, i FMVs pressemelding."
+     EN: "says Peter Wilhelmsson, system leader for the Home Guard at FMV's Army Materiel business area, in FMV's press release."
+   - proofType = "quoted" · words: "sier Peter Wilhelmsson, systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel, i FMVs pressemelding."
+     EN: "says Peter Wilhelmsson, system leader for the Home Guard at FMV's Army Materiel business area, in FMV's press release."
+   - role = "sjef ved Rikshemvärnsstabens støtteavdeling" · words: "sier oberstløytnant Jan-Åke Andersson, sjef ved Rikshemvärnsstabens støtteavdeling, i Försvarsmaktens pressemelding."
+     EN: "says Lieutenant Colonel Jan-Åke Andersson, head of the Swedish Home Guard Headquarters support department, in the Swedish Armed Forces' press release."
+   ids: 0c8d1c8f-f5e3-4c11-ad1c-5392373722e3,59b94567-167f-4567-9cb8-3d6411cc9b6c,82cfb088-37f4-4250-a286-493ed7194419
+
+========== ACCOUNT df3bee72-07a6-4a16-84f0-e1f1b1aef1af · Skåne Nordväst Rescue Service | Räddningstjänsten Skåne Nordväst · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Här testar räddningstjänsten i nordvästra Skåne drönarmöjligheter · https://www.svt.se/nyheter/lokalt/helsingborg/har-testar-raddningstjansten-dronarmojligheter · published ? · [e816366e-2e5c-45d1-bb1e-5746eb1b2697]
+   - stage = "intent" · words: "I Ängelholm övar räddningstjänsten och SOS Alarm i ett utvecklingsprojekt för att se hur självkörande drönare kan användas för att utveckla räddningsarbetet."
+     EN: "In Ängelholm, the rescue service and SOS Alarm are taking part in a development project to see how autonomous drones can be used to develop rescue work."
+     second reader: Projektet undersöker hur drönare kan användas, vilket stöder intent.
+   ids: 4d172b8e-5b11-4e4c-961e-48b781ffb41f
+
+#2 people · second reader: ok · {"role":"brandingenjör och verksamhetsstrateg","proofType":"quoted"}
+   page: Här testar räddningstjänsten i nordvästra Skåne drönarmöjligheter · https://www.svt.se/nyheter/lokalt/helsingborg/har-testar-raddningstjansten-dronarmojligheter · published ? · [e816366e-2e5c-45d1-bb1e-5746eb1b2697]
+   - role = "brandingenjör och verksamhetsstrateg" · words: "säger Jonas Nylén brandingenjör och verksamhetsstrateg på räddningstjänsten nordväst."
+     EN: "says Jonas Nylén, fire engineer and operations strategist at the Northwest Rescue Service."
+     second reader: Texten anger Jonas Nyléns roll som brandingenjör och verksamhetsstrateg.
+   - proofType = "quoted" · words: "– Vid Tranarpsolyckan så tog det jättelång tid för att skapa en lägesbild både på plats och inne i ledningscentralen. Med autonoma drönare kan vi se omfattningen och dimensionera insatsen väldigt snabbt, säger Jonas Nylén brandingenjör och verksamhetsstrateg på räddningstjänsten nordväst."
+     EN: "“At the Tranarps accident, it took a very long time to create a situational picture both at the scene and inside the command centre. With autonomous drones, we can see the extent and size the response very quickly,” says Jonas Nylén, fire engineer and operations strategist at the Northwest Rescue Service."
+     second reader: Jonas Nylén uttrycker rollen i ett direkt citat.
+   ids: 0fb441a8-a5c9-461f-98be-15f92b3eb0a2,282498f2-328f-4565-95c7-89473d2b9009
+
+========== ACCOUNT e26c9b98-001a-4a98-83ec-faea644e90fd · Region Stockholm | Region Stockholm · 4 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Drönare till AISAB · https://ted.europa.eu/en/notice/-/detail/430131-2025 · published ? · [c01f59aa-c637-4508-a3b1-09accaf07fc9]
+   - stage = "procurement" · words: "Procedure: Drönartjänst till den prehospitala sjukvården"
+     EN: "Procedure: Drone service for prehospital healthcare"
+     second reader: The page identifies a procedure, supporting procurement.
+   ids: e14f2214-9efa-4fbd-b036-743c22262a00
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: Drönare till AISAB · https://ted.europa.eu/en/notice/-/detail/741119-2025 · published ? · [bc146940-82f1-4d6d-a7af-89cb5eb21b7e]
+   - stage = "procurement" · words: "Awarded to: Everdrone AB Awarded value: 3000000 SEK Contract concluded: 2025-09-30"
+     second reader: The notice records an award, awarded value, and concluded contract, supporting procurement.
+   - date = "2025-09-30" · words: "Contract concluded: 2025-09-30"
+     second reader: The page gives the contract conclusion date as 2025-09-30.
+   ids: c4bdd9b3-da3f-4da9-b472-8e8c40fa0c14,0966b989-fddf-4bb3-9e72-20a722a4e158  (date row: 0966b989-fddf-4bb3-9e72-20a722a4e158)
+
+#3 money/tender · second reader: ok · {"tender.title":"Drönartjänst till den prehospitala sjukvården","tender.reference":"430131-2025","tender.deadline":"2025-08-14","tender.portal":"TED","tender.estimatedValue":2500000}
+   page: Drönare till AISAB · https://ted.europa.eu/en/notice/-/detail/430131-2025 · published ? · [c01f59aa-c637-4508-a3b1-09accaf07fc9]
+   - tender.title = "Drönartjänst till den prehospitala sjukvården" · words: "Procedure: Drönartjänst till den prehospitala sjukvården"
+     EN: "Procedure: Drone service for prehospital healthcare"
+     second reader: The procedure title matches the Swedish text exactly.
+   - tender.reference = "430131-2025" · words: "TED notice 430131-2025 (cn-standard)"
+     second reader: The notice reference matches the page.
+   - tender.deadline = "2025-08-14" · words: "Deadline for tenders: 2025-08-14"
+     second reader: The deadline and date match the page.
+   - tender.portal = "TED" · words: "TED notice 430131-2025 (cn-standard)"
+     second reader: The notice identifier line names TED.
+   - tender.estimatedValue = 2500000 · words: "Estimated value: 2500000 SEK"
+     second reader: The estimated value is stated as 2500000 SEK.
+   ids: 7e315cf1-ab22-459f-a737-ce552fa9ed5f,e37e9b6d-875c-4282-8795-9100479970b9,5f90861c-043e-4a7d-b263-c62b659701e2,9179bee1-210e-464c-9635-5f7e6d4a6877,c07781c0-6ced-4a81-870e-95b1496ae325
+
+#4 money/tender · second reader: ok · {"tender.estimatedValue":"2500000 SEK"}
+   page: Drönare till AISAB · https://ted.europa.eu/en/notice/-/detail/741119-2025 · published ? · [bc146940-82f1-4d6d-a7af-89cb5eb21b7e]
+   - tender.estimatedValue = "2500000 SEK" · words: "Estimated value: 2500000 SEK"
+     second reader: The page gives the estimated value as 2500000 SEK.
+   ids: 6c3e6738-2e9b-40ad-b49e-19ec927e2885
+
+========== ACCOUNT fd5828a5-ce07-400f-9233-02accba00d9d · Swedish Defence Materiel Administration | Försvarets materielverk · 4 facts waiting
+
+#1 stage · second reader: - · {"stage":"procurement"}
+   page: Droner leveres til Heimevernet · https://nordicdefencesector.com/no/article/dronare-levereras-till-hemvarnet · published ? · [efe09d6a-7070-4762-8048-445eaa11e2fb]
+   - stage = "procurement" · words: "Forsvarets Materielverk (FMV) har på oppdrag fra Försvarsmakten (Svenske Forsvaret) anskaffet RPAS (droner) til Hemvärnet (Svenske Heimevernet)."
+     EN: "The Swedish Defence Materiel Administration (FMV) has, on behalf of the Swedish Armed Forces, procured RPAS (drones) for the Swedish Home Guard."
+   ids: 2b5dbd04-f940-48fa-8c12-dce43fecc691
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: Drones Delivered to the Home Guard · https://nordicdefencesector.com/en/article/dronare-levereras-till-hemvarnet · published ? · [c0a16526-2085-4938-b7bb-b21788d367f7]
+   - stage = "procurement" · words: "The Swedish Defence Materiel Administration has procured RPAS (drones) for the Home Guard on behalf of the Swedish Armed Forces."
+     second reader: The passage explicitly says FMV “has procured” the drones.
+   ids: c8a95929-4877-4330-9736-29417de0bbfe
+
+#3 people · second reader: - · {"role":"systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel","proofType":"quoted"}
+   page: Droner leveres til Heimevernet · https://nordicdefencesector.com/no/article/dronare-levereras-till-hemvarnet · published ? · [efe09d6a-7070-4762-8048-445eaa11e2fb]
+   - role = "systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel" · words: "sier Peter Wilhelmsson, systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel, i FMVs pressemelding."
+     EN: "says Peter Wilhelmsson, system leader for the Home Guard at FMV's Army Materiel business area, in FMV's press release."
+   - proofType = "quoted" · words: "sier Peter Wilhelmsson, systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel, i FMVs pressemelding."
+     EN: "says Peter Wilhelmsson, system leader for the Home Guard at FMV's Army Materiel business area, in FMV's press release."
+   ids: e1adc6ae-5d60-4382-97e8-48e64d545255,2da52a17-7448-45a3-82d8-692dc0c8741f
+
+#4 people · second reader: ok · {"role":"system manager for the Home Guard at FMV's Army Materiel division","proofType":"quoted"}
+   page: Drones Delivered to the Home Guard · https://nordicdefencesector.com/en/article/dronare-levereras-till-hemvarnet · published ? · [c0a16526-2085-4938-b7bb-b21788d367f7]
+   - role = "system manager for the Home Guard at FMV's Army Materiel division" · words: "says Peter Wilhelmsson, system manager for the Home Guard at FMV's Army Materiel division"
+     second reader: The passage states Peter Wilhelmsson’s system-manager role as given.
+   - proofType = "quoted" · words: "says Peter Wilhelmsson, system manager for the Home Guard at FMV's Army Materiel division"
+     second reader: The passage attributes Peter Wilhelmsson’s statement with “says,” supporting quoted.
+   ids: 696c769a-4b4a-417d-b15a-f05832c65a0f,29257d1a-c254-444d-8105-685167cbc5bc

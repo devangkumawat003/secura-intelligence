@@ -1,0 +1,20 @@
+{
+  "country": "IE",
+  "not_included": [
+    {
+      "native_name": "Dún Laoghaire Harbour; Wicklow Port; New Ross; Greenore; Killybegs and other fishery harbour centres",
+      "proof_url": "https://www.dublinport.ie/",
+      "reason": "Smaller council, private or Department of Agriculture harbours; no official national port list saved this pass (gov.ie National Ports Policy not saved). Gap."
+    },
+    {
+      "native_name": "AirNav Ireland",
+      "proof_url": "https://www.daa.ie/",
+      "reason": "Air navigation service, not an airport operator; no saved page. Relevant to drone airspace (U-space) only."
+    },
+    {
+      "native_name": "Waterford Airport; Sligo Airport",
+      "proof_url": "https://www.irelandwestairport.com/",
+      "reason": "Not on a saved page this pass."
+    }
+  ]
+}

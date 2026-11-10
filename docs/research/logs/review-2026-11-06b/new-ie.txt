@@ -1,0 +1,112 @@
+
+========== ACCOUNT 44678361-b084-4355-80dc-7d6b553d19e2 · Dublin City Council | Dublin City Council · 2 new facts (7 waiting)
+
+#4 stage · second reader: wrong · {"stage":"pilot"}
+   page: MU leads drone river rescue exercise on the Liffey · https://www.maynoothuniversity.ie/news-events/mu-leads-drone-river-rescue-exercise-liffey · published ? · [54c0a81d-30e3-44b7-b2e5-e8faceae6542]
+   - stage = "pilot" · words: "The live demonstration, part of a national Drone Innovation Partnership led by Maynooth University (MU) in collaboration with Dublin City Council (DCC), the Irish Aviation Authority (IAA), and Dublin Fire Brigade, simulated a water emergency incident on the River Liffey."
+     second reader: A live demonstration simulating an incident is not a running pilot.
+   - date = "2025-11-10" · words: "Monday, November 10, 2025 - 15:00"
+     second reader: The page gives Monday, November 10, 2025 - 15:00.
+   ids: f167454e-95da-481b-b550-27ab624985da,2b0c15a4-ce79-4a74-97da-ef2f93c11d88  (date row: 2b0c15a4-ce79-4a74-97da-ef2f93c11d88)
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: MU partners in drone study to shape future urban air mobility · https://www.maynoothuniversity.ie/national-centre-geocomputation-ncg/news/mu-partners-drone-study-shape-future-urban-air-mobility · published ? · [549ccc4f-87de-45cd-84c4-e62900cde3bd]
+   - stage = "intent" · words: "This unique drone innovation partnership will contribute to Dublin City Council’s Drone and Urban Air Mobility Strategy 2024-2029"
+     second reader: The partnership will contribute to the strategy, supporting intent.
+   ids: 15b3e4ca-b3d5-417e-9b39-7e14a4579104
+
+========== ACCOUNT 7a74eee5-daf4-4e48-a1c7-908333056c94 · Dublin Fire Brigade | Dublin Fire Brigade · 6 new facts (12 waiting)
+
+#2 dock · second reader: ok · {"site":"Poolbeg"}
+   page: Drones that support emergency services could be ‘revolutionary’ · https://www.irishtimes.com/ireland/2025/11/09/drones-that-support-emergency-services-could-be-revolutionary/ · published ? · [c108b69b-21bf-4084-a9f0-5b67df8652bf]
+   - site = "Poolbeg" · words: "An automated drone was launched from a docking station at Poolbeg, autonomously navigated to the scene"
+     second reader: The passage explicitly names Poolbeg as the location of the docking station.
+   ids: c9e32da2-e6e6-40a0-888c-fca5ea407c94
+
+#3 dock · second reader: missed · {"vendor":"GeoAerospace"}
+   page: Drones that support emergency services could be ‘revolutionary’ · https://www.irishtimes.com/ireland/2025/11/09/drones-that-support-emergency-services-could-be-revolutionary/ · published ? · [c108b69b-21bf-4084-a9f0-5b67df8652bf]
+   - vendor = "GeoAerospace" · words: "Drone taking off on a flying mission from the GeoAerospace dockstation near Poolbeg, Dublin"
+     second reader: Found by the second reader.
+   ids: d26ef859-41da-46d1-87f6-312104f6cba5
+
+#9 stage · second reader: wrong · {"stage":"pilot"}
+   page: MU leads drone river rescue exercise on the Liffey · https://www.maynoothuniversity.ie/news-events/mu-leads-drone-river-rescue-exercise-liffey · published ? · [54c0a81d-30e3-44b7-b2e5-e8faceae6542]
+   - stage = "pilot" · words: "The live demonstration, part of a national Drone Innovation Partnership led by Maynooth University (MU) in collaboration with Dublin City Council (DCC), the Irish Aviation Authority (IAA), and Dublin Fire Brigade, simulated a water emergency incident on the River Liffey."
+     second reader: A live demonstration simulating an incident is not a running pilot.
+   - date = "2025-11-10" · words: "Monday, November 10, 2025 - 15:00"
+     second reader: The page gives Monday, November 10, 2025 - 15:00.
+   ids: 33f12a5b-a4d4-460d-bfb3-3065968c0645,89a02f2d-f504-460c-9bff-8110a027131e  (date row: 89a02f2d-f504-460c-9bff-8110a027131e)
+
+#10 stage · second reader: missed · {"stage":"deployed"}
+   page: MU leads drone river rescue exercise on the Liffey · https://www.maynoothuniversity.ie/news-events/mu-leads-drone-river-rescue-exercise-liffey · published ? · [54c0a81d-30e3-44b7-b2e5-e8faceae6542]
+   - stage = "deployed" · words: "In the demonstration, Dublin Fire Brigade personnel responded to a report of a person entering the water. An automated drone launched from a remote docking station, autonomously navigated to the scene, and streamed high-resolution data and video to incident command teams."
+     second reader: Found by the second reader.
+   ids: 999908ae-e134-4717-989f-ee2c1bc8b97a
+
+#11 stage · second reader: ok · {"stage":"pilot"}
+   page: Drones that support emergency services could be ‘revolutionary’ · https://www.irishtimes.com/ireland/2025/11/09/drones-that-support-emergency-services-could-be-revolutionary/ · published ? · [c108b69b-21bf-4084-a9f0-5b67df8652bf]
+   - stage = "pilot" · words: "in a pilot research project as part of a drone innovation partnership"
+     second reader: The page describes the simulated emergency as part of a pilot research project.
+   ids: 2928693e-31b9-48b6-b1f9-34aabd6732d4
+
+#12 stage · second reader: wrong · {"stage":"deployed"}
+   page: GeoAerospace — Autonomous Drone Operations & Aerial Intelligence · https://geoaerospace.com/solutions/emergency · published ? · [4a6679ee-d807-4faa-8431-674be3de1005]
+   - stage = "deployed" · words: "A research project with Dublin Fire Brigade demonstrated how GeoAIR helps first responders rapidly locate and understand casualties — with crews running live operations from the GeoAerospace remote operator workstation."
+     second reader: The passage describes a research project and demonstration; a demonstration alone does not justify deployed.
+   ids: 9c4f83fd-46ab-41f6-819c-92d0be7d4994
+
+========== ACCOUNT 7d9756d6-7aef-4e36-bda5-52b72314bfc8 · An Garda Síochána | An Garda Síochána · 2 new facts (15 waiting)
+
+#11 stage · second reader: wrong · {"stage":"deployed"}
+   page: Gardai establish new drone unit to help police Ireland from the skies · https://www.dublinlive.ie/news/dublin-news/gardai-establish-new-drone-unit-33694666 · published ? · [3acf5cb5-f081-4d85-881f-34e5f4cf9f59]
+   - stage = "deployed" · words: "the new unit has already been created"
+     second reader: The unit has been created, but the page says it will be used in the near future; it does not say it is deployed now.
+   ids: 48bd8ae8-4ed7-4f22-b383-06c91a2797fb
+
+#12 stage · second reader: ok · {"stage":"intent"}
+   page: Gardai establish new drone unit to help police Ireland from the skies · https://www.dublinlive.ie/news/dublin-news/gardai-establish-new-drone-unit-33694666 · published ? · [3acf5cb5-f081-4d85-881f-34e5f4cf9f59]
+   - stage = "intent" · words: "should be fully up and running by the end of the year"
+     second reader: The quoted words describe a future target, supporting intent.
+   ids: 4f987869-e2a2-4463-a399-154c2a296a61
+
+========== ACCOUNT cf9f756c-818f-4d58-b9b2-f4e2371d94fd · Laois Civil Defence | Laois Civil Defence · 2 new facts (2 waiting)
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Concern that Tracks and Trails viewers are getting lost in Laois mountains · https://www.ireland-live.ie/midlands/laois-live/concern-that-tracks-and-trails-viewers-are-getting-lost-in-laois-mountains-9304929 · published ? · [d9eccc28-3705-446f-85a0-93edee9c2dd8]
+   - stage = "deployed" · words: "Laois Civil Defence responded to 32 missing person and Search and Rescue requests between January 1 and October 6, 2026."
+     second reader: The sentence reports responses to requests; it does not say a drone programme is deployed.
+   - date = "2026" · words: "Laois Civil Defence responded to 32 missing person and Search and Rescue requests between January 1 and October 6, 2026."
+     second reader: The quoted sentence gives the period ending October 6, 2026.
+   ids: ea79f1cf-82b0-4f27-87fd-9f830c481ccc,23ab9111-2ceb-472f-a216-89c62aa69b24  (date row: 23ab9111-2ceb-472f-a216-89c62aa69b24)
+
+#2 people · second reader: wrong · {"role":"Laois Civil Defence Officer","proofType":"quoted"}
+   page: Concern that Tracks and Trails viewers are getting lost in Laois mountains · https://www.ireland-live.ie/midlands/laois-live/concern-that-tracks-and-trails-viewers-are-getting-lost-in-laois-mountains-9304929 · published ? · [d9eccc28-3705-446f-85a0-93edee9c2dd8]
+   - role = "Laois Civil Defence Officer" · words: "[Laois Civil Defence Officer Damien Dollard]"
+     second reader: The page identifies Damien Dollard as Laois Civil Defence Officer.
+   - proofType = "quoted" · words: "Mr Dollard told the Leinster Express / Laois Live that Laois Civil Defence’s activity this year has been comparable to last year, with the 32 missing person and Search and Rescue responses not representing any significant deviation from the norm."
+     second reader: The words show Dollard was quoted, but quoted is not a role he holds.
+   ids: 8ee516b8-3d57-4a73-b7bb-29648ff17385,36a668e4-b878-4eda-8ca5-230f0471cc9f
+
+========== ACCOUNT 3076824f-7bdd-45a0-a769-221bfcf25b46 · Irish Coast Guard | Irish Coast Guard · 3 new facts (4 waiting)
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Doolin Coast Guard unit drone team goes live - The Clare Herald · https://clareherald.com/news/aviation/doolin-coast-guard-unit-drone-team-goes-live-89530/ · published ? · [113fae64-f002-4b4d-a2f3-af9085ad9eae]
+   - stage = "deployed" · words: "The Irish Coast Guard confirmed today that three newly established UAS (unmanned aerial system) teams have entered service in Doolin Co Clare, Cleggan Co Galway and Ballyglass in Mayo."
+     second reader: “Have entered service” supports deployed.
+   ids: 3c3e77a5-89d0-4e5f-b4c1-72a21a388d88
+
+#3 people · second reader: ok · {"role":"Acting operations manager with the Irish Coast Guard","proofType":"quoted"}
+   page: Doolin Coast Guard unit drone team goes live - The Clare Herald · https://clareherald.com/news/aviation/doolin-coast-guard-unit-drone-team-goes-live-89530/ · published ? · [113fae64-f002-4b4d-a2f3-af9085ad9eae]
+   - role = "Acting operations manager with the Irish Coast Guard" · words: "Acting operations manager with the Irish Coast Guard, Derek Flanagan said:"
+     second reader: The passage gives Derek Flanagan the stated role.
+   - proofType = "quoted" · words: "Acting operations manager with the Irish Coast Guard, Derek Flanagan said: “The drones have a number of functions which will greatly enhance search operations as well as the safely of search team members."
+     second reader: The passage directly quotes Derek Flanagan.
+   ids: 02cf0575-84eb-45f2-bdf9-6ec706f4fd45,0d7ed345-621e-4331-9939-f7e702d8c22e
+
+#4 people · second reader: wrong · {"proofType":"quoted","championRole":"running"}
+   page: Drones Aiding Search and Rescue – December 3rd, 2020 | RadioKerry.ie · https://www.radiokerry.ie/podcasts/kerry-today/drones-aiding-search-rescue-december-3rd-2020-225851 · published ? · [be917e2e-9f6a-4223-aca6-e3dbe4aa547b]
+   - proofType = "quoted" · words: "Derek Flanagan of the Irish Coast Guard explains how drones are providing valuable assistance to its operations and helping to reduce the risk to coast guard members."
+     second reader: The page says Derek Flanagan explains the assistance drones provide; it does not say he was quoted.
+   - championRole = "running" · words: "Derek Flanagan of the Irish Coast Guard explains how drones are providing valuable assistance to its operations"
+     second reader: The page says he explains the drones’ assistance, not that he is running the programme.
+   ids: 8ab7dd42-5dae-42c3-97b7-0047ab2ef76d,688024c2-5261-4962-b062-a4cc5077c29c

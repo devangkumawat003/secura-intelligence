@@ -1,0 +1,64 @@
+{
+  "country": "EE",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/ee/country-map.md (politsei.ee, rescue.ee, 112.ee, keskkonnaamet.ee, siseministeerium.ee, TED)",
+  "rows": [
+    {
+      "name": "Ministry of the Interior of Estonia",
+      "native_name": "Siseministeerium",
+      "country": "EE",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "siseministeerium.ee",
+      "proof_url": "https://www.siseministeerium.ee/uudised/siseminister-taro-droonitorje-fookus-laieneb-nuud-kogu-eestile",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 367eb5cd. PPA and Päästeamet are 'Siseministeeriumi valitsemisalas' (PPVS § 4 (1), dd3a33c5)."
+    },
+    {
+      "name": "Police and Border Guard Board",
+      "native_name": "Politsei- ja Piirivalveamet",
+      "country": "EE",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "politsei.ee",
+      "proof_url": "https://www.politsei.ee/et/ppa-lugu-ja-vaeaertused",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 20cf96cd; PPVS § 4 (1) dd3a33c5. Drone awards on TED (2de2f911); drone search 604dc4f3.",
+      "parent": "Siseministeerium"
+    },
+    {
+      "name": "Estonian Rescue Board",
+      "native_name": "Päästeamet",
+      "country": "EE",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "rescue.ee",
+      "proof_url": "https://www.rescue.ee/et/paeaestekomandode-kaart",
+      "checked_on": "2026-11-07",
+      "notes": "Own page a4ee7a02 (71 state stations, incl. the capital's). Drone buys on TED 6f3881b6, aa93e7fb, 242354e5. The capital's fire service is part of Päästeamet.",
+      "parent": "Siseministeerium"
+    },
+    {
+      "name": "Emergency Response Centre",
+      "native_name": "Häirekeskus",
+      "country": "EE",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "112.ee",
+      "proof_url": "https://www.112.ee/et/haeirekeskus",
+      "checked_on": "2026-11-07",
+      "notes": "Own page c26f1c79; a rescue body by PäästeS § 4 (1) (f97391c9).",
+      "parent": "Siseministeerium"
+    },
+    {
+      "name": "Environmental Board",
+      "native_name": "Keskkonnaamet",
+      "country": "EE",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": "keskkonnaamet.ee",
+      "proof_url": "https://www.keskkonnaamet.ee/keskkonnateadlikkus-avalikustamised/kaugseire/droonide-kasutamine",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 2a6351ed: 'ligi 50 drooni', 'peamiselt DJI tooted'."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "country": "CH",
+  "source_list": "UID register (uid.admin.ch) and vtg.admin.ch — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Federal Department of Defence, Civil Protection and Sport (DDPS)",
+      "native_name": "Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport",
+      "country": "CH",
+      "agency_type": "ministry_of_defence",
+      "region": "BE",
+      "domain": "vbs.admin.ch",
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-132.071.565",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-132.071.565 'Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport (VBS)', Bern BE (active). Region: canton of the UID register address."
+    },
+    {
+      "name": "armasuisse",
+      "native_name": "armasuisse",
+      "country": "CH",
+      "agency_type": "ministry_of_defence",
+      "region": "BE",
+      "domain": "ar.admin.ch",
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-424.195.422",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-424.195.422 'armasuisse', Bern BE (active). Region: canton of the UID register address. Federal procurement office for defence; runs the MUAS drone framework (Phase 0 pages 1bd78805, b33619d7).",
+      "parent": "Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport"
+    },
+    {
+      "name": "Military Police Command",
+      "native_name": "Kommando Militärpolizei",
+      "country": "CH",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.vtg.admin.ch/de/militaerpolizei",
+      "checked_on": "2026-11-06",
+      "notes": "No active UID register entry of its own found (search 6 Nov 2026), so no register number and region blank. Army military police command, on the army page (Phase 0 page e6d60727). Part of the Swiss Armed Forces under the DDPS.",
+      "parent": "Eidgenössisches Departement für Verteidigung, Bevölkerungsschutz und Sport"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+Une force de police moderne achète un flux de travail. Le drone n'en est qu'une partie.
+
+Cette distinction est plus importante qu'il n'y paraît. Un drone seul n'est qu'un capteur au bout d'une perche. Un programme de drones est un ensemble de décisions reliées entre elles. Un appel arrive, un aéronef décolle, un flux vidéo parvient à l'opérateur, une unité au sol agit en conséquence, l'espace aérien reste sûr, les preuves sont préservées, la flotte reste prête. Le drone est un composant de cette chaîne. La plateforme qui maintient la chaîne unie est le système que le chef de service est réellement en train de se procurer.
+
+Voici comment devraient se dérouler les opérations de drones de sécurité publique de bout en bout en 2026. C'est le modèle sur lequel AirHub est construit. La police de Dubaï l'exploite déjà en tant que réseau de drones de premier secours opérationnel à l'échelle de la ville, et c'est la direction vers laquelle se dirigent les équipes de sécurité publique à travers l'Europe et le Moyen-Orient.
+
+Le scénario, en un paragraphe
+
+Un appel d'urgence signale un individu armé dans une station de transport. La répartition assistée par ordinateur (CAD) crée l'incident. AirHub reçoit le ticket, identifie la station d'accueil sur toit la plus proche, lance un aéronef de manière autonome et transmet le flux vidéo à l'opérateur de garde en quelques secondes. La couche d'IA signale une personne correspondant à la description. La couche de lutte anti-drone (C-UAS) confirme l'absence de drones hostiles dans la zone. Le flux vidéo apparaît dans la salle de contrôle aux côtés des caméras de surveillance de la station, et est envoyé aux unités d'intervention sur leurs appareils mobiles. Chaque action, chaque image, chaque commande est enregistrée. L'aéronef retourne à sa station d'accueil, se recharge et se tient prêt avant le prochain incident. Un pilote supervise le tout, sans avoir à se déplacer sur les lieux.
+
+Voilà pour la boucle. Voici ce qui se passe en coulisses.
+
+Étape 1 : Le CAD intègre l'incident dans le flux de travail
+
+Le déclencheur est toujours un système de répartition. La répartition assistée par ordinateur (CAD), qu'il s'agisse de Hexagon, de Frequentis ou d'une plateforme régionale, est le lieu où un appel au 112 ou au 911 devient un incident structuré : localisation, type, priorité, unités assignées.
+
+Pour qu'un programme de drones soit pertinent sur le plan opérationnel, le système de répartition doit joindre automatiquement la plateforme de drones. Un flux de travail manuel, où un répartiteur voit un appel, décroche son téléphone et demande un drone, ajoute des minutes précieuses dont l'opération ne dispose pas. Dans les déploiements de drones de premier secours, le temps de réponse cible se mesure en dizaines de secondes. La police de Dubaï opère avec un objectif de moins de quatre-vingt-dix secondes sur l'ensemble de la ville, et cet objectif s'effondre sans intégration du CAD.
+
+AirHub se connecte aux systèmes de répartition via son API ouverte, de sorte qu'un incident créé dans une plateforme CAD peut attribuer une tâche à un drone automatiquement. Le type d'incident et la localisation déterminent quelle station d'accueil est la plus proche, quel profil d'altitude adopter pour le vol, quel angle de caméra configurer par défaut et quels capteurs activer en chemin.
+
+Le principe est ici très simple. Le répartiteur continue de travailler en tant que répartiteur. Le drone devient une unité supplémentaire qu'il peut mobiliser.
+
+Étape 2 : La station d'accueil prend le relais
+
+L'étape suivante est le lancement. Dans un programme d'envergure, cela se produit sans que personne n’ait à se rendre sur le toit.
+
+Une station d'accueil, qu'il s'agisse d'un DJI Dock, d'un Skydio Dock ou d'un autre système de drone en boîte (drone-in-a-box) orchestré par AirHub, est installée sur le toit d'un commissariat, une tour ou un mât périphérique. Lorsque la tâche déclenchée par le CAD arrive, la station s'ouvre, l'appareil décolle, monte à l'altitude configurée et se dirige vers l'incident. L'opérateur de garde voit la confirmation de lancement, le flux en direct et la télémétrie quelques secondes après la création de l'appel.
+
+L'appareil ne vole pas à l'aveugle. AirHub a déjà vérifié l'espace aérien, validé la barrière géographique (geofence), appliqué la zone opérationnelle et le volume d'urgence pertinents, et sélectionné une trajectoire de vol qui respecte la marge de risque au sol. Le pilote, officiellement le pilote à distance commandant de bord, supervise le vol. C'est ce que prévoit le cadre réglementaire, et c'est ce qui permet à un programme de se développer au-delà des limites du pilotage manuel.
+
+Pour les programmes qui mélangent des équipements en station d'accueil et des équipements déployés sur le terrain, le même flux de travail s'exécute en parallèle. Une unité de patrouille équipée d'une radiocommande dans son véhicule peut se voir attribuer une tâche via AirHub de la même manière qu'une station d'accueil. Le répartiteur n'a pas besoin de savoir lequel est le plus proche. La plateforme le sait pour lui.
+
+Étape 3 : La reconnaissance d'images par IA rend le flux vidéo exploitable
+
+Un flux vidéo en direct est utile. Un flux en direct qui signale automatiquement les objets d'intérêt est décisif.
+
+L'IA intégrée à l'aéronef et à la plateforme peut détecter et classifier des objets tels que des personnes, des véhicules et des anomalies, avec des modules spécifiques à chaque mission. L'appareil capte la scène visuelle et la couche d'IA la transforme en événements structurés. Une personne correspondant à un signalement devient une alerte horodatée, localisée et associée à une image clé, plutôt que de rester noyée dans vingt minutes de séquences de vol stationnaire.
+
+Pour l'opérateur, cela transforme l'observation passive en recherche active. Un officier de garde peut superviser plusieurs flux en direct à la fois lorsque l'IA se charge de la détection.
+
+Pour les enquêteurs, par la suite, la couche d'IA de la plateforme permet d'effectuer des recherches dans les enregistrements. Une requête du type « montrez-moi tous les véhicules passés par l'entrée sud entre 22 h 00 et 23 h 00 » devient une tâche rapide plutôt qu'une longue revue manuelle.
+
+Le point important est que l'IA est un outil d'assistance. La plateforme fait remonter l'information et l'humain prend la décision. AirHub est délibérément conçu autour de cette frontière, et c'est ainsi que nous construisons des programmes capables de résister à l'examen des procureurs, des médiateurs et des auditeurs de marchés publics.
+
+Étape 4 : La détection et l'évitement C-UAS assurent la sécurité de l'espace aérien
+
+Une fois qu'un drone de sécurité publique est en l'air, une seconde question tout aussi importante se pose. Qu'y a-t-il d'autre dans l'espace aérien environnant ?
+
+C'est là que la couche de lutte anti-drone (C-UAS) entre dans le flux de travail. Les capteurs de détection, notamment les radars, les radiofréquences (RF), les capteurs acoustiques, les récepteurs Remote ID et les systèmes visuels, alimentent la même carte opérationnelle sur laquelle le drone évolue. Le trafic habité coopératif apparaît via l'ADS-B, les planeurs et l'aviation légère via le système FLARM, et les drones non coopératifs via les capteurs C-UAS.
+
+Pour l'opérateur qui gère la mission, cela apporte deux choses. La première est la résolution de conflit. Si un hélicoptère de police arrive, le drone descend ou se repositionne avant même que l'un des pilotes n'ait besoin de passer un appel radio. La seconde est la conscience de la menace. Un drone non identifié s'approchant du même incident devient une trace sur la carte, avec une classification, un cap et un indice de confiance.
+
+Dans l'écosystème AirHub, il s'agit de la couche SecHub, un moteur de fusion de capteurs et de lutte anti-drone indépendant du matériel, qui intègre la détection, l'évaluation et la réponse dans la même image opérationnelle que le drone ami. Pour la sécurité publique, cette combinaison est de plus en plus essentielle. Un programme qui ignore la dimension de lutte anti-drone finira inévitablement par se heurter à un problème qu'il n'aura pas vu venir.
+
+Étape 5 : L'intégration VMS transmet le flux vidéo aux personnes qui en ont besoin
+
+La salle de contrôle qui gère l'incident est rarement dédiée uniquement aux drones. C'est une salle de sécurité ou de commandement qui fonctionne avec un système de gestion vidéo (VMS) comme Genetec Security Center, Milestone XProtect ou Hexagon HxGN OnCall. L'opérateur sur place a passé des années à maîtriser ce VMS, lui demander de le quitter pour utiliser une vue de drone séparée est une erreur de conception.
+
+La bonne architecture intègre le flux du drone directement dans le VMS en tant que source vidéo native, aux côtés des caméras de surveillance fixes, des caméras piétons, des caméras LAPI (ANPR) et de toute autre fenêtre avec laquelle l'opérateur travaille déjà. AirHub diffuse via des protocoles ouverts tels que RTSP et RTMP, permettant ainsi à un VMS de recevoir le flux comme une source vidéo standard sans développement spécifique pour chaque site.
+
+L'impact pour l'opérateur est majeur. Le flux du drone s'affiche à côté des caméras de vidéosurveillance périphériques. La détection C-UAS apparaît comme une couche d'alerte. La caméra piéton de l'agent intervenant sur le terrain s'affiche dans la fenêtre voisine. Un seul opérateur, un seul outil, une seule image opérationnelle.
+
+C'est également à ce niveau que SecHub ferme la boucle. Le même VMS qui affiche le flux du drone montre également les détections de lutte anti-drone, de sorte que l'opérateur qui identifie la menace est celui qui peut agir.
+
+Étape 6 : Le partage de vidéo intègre le terrain à l'opération
+
+Toutes les personnes qui ont besoin de voir le flux ne se trouvent pas dans la salle de contrôle. Qu'il s'agisse de l'unité de patrouille en route, du superviseur dans le véhicule de commandement, de l'équipe tactique en périphérie, du procureur de permanence ou de l'agence partenaire lors d'une opération conjointe, tous peuvent avoir besoin d'un accès, avec des niveaux d'autorisation différents et pour des durées variables.
+
+Une plateforme de drones moderne traite le partage vidéo comme une fonctionnalité de premier plan. Un lien en direct, un jeton d'accès temporaire, un ensemble d'autorisations qui détermine qui peut voir quoi, et une interface adaptée aux mobiles qui fonctionne sur l'appareil que l'utilisateur de terrain possède déjà. AirHub permet à l'opérateur de la salle de contrôle d'envoyer le flux aux bonnes personnes en quelques secondes, sans copier de fichiers, sans envoyer d'enregistrements d'écran et sans perdre le fil de qui a consulté quoi.
+
+Le principe reste le même que pour le reste du flux de travail. Le flux vidéo suit le cours de l'opération, transmis aux personnes concernées, aussi longtemps que nécessaire.
+
+Étape 7 : Enregistrement de la chaîne de preuves et piste d'audit
+
+Tout ce qui se passe dans le flux de travail est enregistré. Ces données sont capturées en tant que propriété structurelle de la plateforme, intégrée dès le départ.
+
+Journaux de vol, identification des pilotes, autorisations de l'espace aérien, applications de geofencing, définitions des volumes d'urgence, paramètres des marges de risque au sol, événements d'IA, détections anti-drones, segments vidéo, identité des personnes ayant visionné tel flux à telle heure, et identité des patrouilles ayant eu un accès et pour quelle durée. Tout est capturé, horodaté et consultable.
+
+Cela importe pour trois publics. Le premier est le procureur, car les images provenant d'un drone ne sont utiles que si la chaîne de traçabilité qui les entoure est irréprochable. Le deuxième est le régulateur, car chaque approbation BVLOS (hors vue directe), survol de population et autorisation spéciale s'accompagne de l'obligation de démontrer que l'opération s'est déroulée conformément aux règles approuvées. Le troisième est le chef de service, car le bilan annuel du programme devrait se résumer à une simple requête plutôt qu'à mobiliser six personnes pendant un mois de recherches minutieuses.
+
+AirHub traite les journaux d'activité comme la mémoire institutionnelle du programme. Ils permettent à une opération de résister à tout examen approfondi.
+
+Étape 8 : La gestion de flotte maintient les stations d'accueil prêtes pour le prochain appel
+
+Cette dernière étape détermine s'il y aura un prochain flux de travail.
+
+Un drone en station d’accueil n’est utile que s’il est prêt dès que le prochain appel se présente. Cela implique des batteries chargées et respectant les limites de cycles, des hélices en bon état d'usage, des capteurs calibrés, des micrologiciels à jour, des barrières géographiques valides, des conditions météo conformes aux limites opérationnelles, une connectivité vérifiée, des pilotes planifiés et à jour dans leurs qualifications, ainsi qu'une maintenance planifiée avant qu'elle ne soit en retard.
+
+Pour une flotte de dix stations d'accueil, cela reste gérable manuellement. Pour une flotte d'une centaine, cela détermine la capacité du programme à monter en charge.
+
+AirHub traite la gestion de flotte comme une fonction essentielle. Chaque station d'accueil, appareil, batterie, radiocommande et pilote a un statut d'état visible par le responsable du programme en un seul endroit, avec des alertes proactives avant qu'un problème ne survienne. Les créneaux de maintenance sont planifiés en fonction de la demande attendue. Les plannings des pilotes sont alignés sur la disponibilité des stations d'accueil. Les cycles de batterie sont suivis par rapport aux recommandations du fabricant.
+
+Le flux de travail est le produit
+
+Lorsque l'on discute de programmes de drones de sécurité publique, il est tentant de se focaliser sur l'appareil. L'aéronef est la partie visible. C'est pourtant la plus petite partie du système que l'opérateur acquiert réellement.
+
+Ce qu'une force de sécurité publique d'envergure achète, c'est une plateforme qui maintient toute cette chaîne unie, de l'appel du citoyen jusqu'à la clôture du dossier d'enquête. L'intégration du CAD en amont. Le lancement autonome au milieu. L'IA, la lutte anti-drone, l'intégration VMS, le partage, la traçabilité et la gestion de flotte intégrés de bout en bout. Cette plateforme reste souveraine et sur site (on-premise) si l'utilisateur l'exige, et indépendante du matériel, qu'il s'agisse de DJI, Skydio, Parrot ou du monde des protocoles ouverts.
+
+C'est ce qu'AirHub, SecHub et notre écosystème de partenaires sont conçus pour offrir. Le drone est une partie du tableau. Le tableau est le produit.
+
+Vous souhaitez savoir comment AirHub gère ce flux de travail de bout en bout pour les équipes de sécurité publique ? Réservez une démonstration avec l'un de nos experts.

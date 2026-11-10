@@ -1,0 +1,294 @@
+
+========== ACCOUNT 00d3df56-5229-4690-bdda-26e6ab7df608 · Main Directorate of the National Police in Kyiv Oblast | Головне управління Національної поліції в Київській області · 6 new facts (6 waiting)
+
+#1 dock · second reader: missed · {"model":"Autel EVO Max 4T"}
+   page: 34710000-7 - Вертольоти, літаки, космічні та інші літальні апарати з двигуном (Квадрокоптер AUTEL EVO MAX 4T) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-26-013764-a · published ? · [1ce57488-9ea6-4e64-b81d-906dba5904b4]
+   - model = "Autel EVO Max 4T" · words: "Назва<br>Квадрокоптер Autel EVO Max 4T"
+     second reader: Found by the second reader.
+   ids: 2a88d846-2314-4fdd-b1e6-32abaa1ecea8
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"Matrice 4T"}
+   page: 34710000-7 — Вертольоти, літаки, космічні та інші літальні апарати з двигуном (Квадрокоптер DJI Matrice 4T) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-11-04-014837-a · published ? · [82494bcb-413f-447c-a905-c899df21b4d7]
+   - vendor = "DJI" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     EN: "Quadcopter DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The item name identifies DJI as the maker.
+   - model = "Matrice 4T" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     EN: "Quadcopter DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The item name states DJI Matrice 4T.
+   ids: ae144814-0674-4977-be1c-164cade26e3f,c13dfea5-06ed-4e6e-955a-805580469c18
+
+#3 stage · second reader: wrong · {"stage":"procurement"}
+   page: 34710000-7 - Вертольоти, літаки, космічні та інші літальні апарати з двигуном (Квадрокоптер AUTEL EVO MAX 4T) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-26-013764-a · published ? · [1ce57488-9ea6-4e64-b81d-906dba5904b4]
+   - stage = "procurement" · words: "Квадрокоптер Autel EVO Max 4T"
+     EN: "Autel EVO Max 4T quadcopter"
+     second reader: The quoted product name alone does not establish procurement stage; the page's tender and contract status would support procurement.
+   - date = "2026" · words: "Кінцевий строк подання тендерних пропозицій: 28 жовтня 2026 р.18:00"
+     EN: "Deadline for submitting tender proposals: 28 October 2026, 18:00"
+     second reader: The words state the full deadline, 28 October 2026 at 18:00, not just the year.
+   ids: e6f7964e-5990-465d-b021-928de53c2963,e104f9d2-a808-468f-8c48-13a6bed66719  (date row: e104f9d2-a808-468f-8c48-13a6bed66719)
+
+#4 money/tender · second reader: ok · {"tender.estimatedValue":"2205720"}
+   page: 34710000-7 - Вертольоти, літаки, космічні та інші літальні апарати з двигуном (Квадрокоптер AUTEL EVO MAX 4T) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-26-013764-a · published ? · [1ce57488-9ea6-4e64-b81d-906dba5904b4]
+   - tender.estimatedValue = "2205720" · words: "Очікувана вартість: 2 205 720,00 UAH без ПДВ"
+     EN: "Expected value: 2,205,720.00 UAH excluding VAT"
+     second reader: The page states an expected value of 2,205,720.00 UAH excluding VAT; the proposed numeric value matches.
+   ids: 87e0ffc9-81c9-4abe-8fea-6f7dab0a00a2
+
+#5 money/tender · second reader: missed · {"tender.estimatedValue":"2 201 760,00 UAH"}
+   page: 34710000-7 - Вертольоти, літаки, космічні та інші літальні апарати з двигуном (Квадрокоптер AUTEL EVO MAX 4T) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-26-013764-a · published ? · [1ce57488-9ea6-4e64-b81d-906dba5904b4]
+   - tender.estimatedValue = "2 201 760,00 UAH" · words: "Вартість договору:<br>2 201 760,00 UAH"
+     second reader: Found by the second reader.
+   ids: 384fe8d9-4b5d-441f-9610-9e5370db9bdd
+
+#6 money/tender · second reader: ok · {"tender.estimatedValue":"5 490 000,00 UAH без ПДВ"}
+   page: 34710000-7 — Вертольоти, літаки, космічні та інші літальні апарати з двигуном (Квадрокоптер DJI Matrice 4T) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-11-04-014837-a · published ? · [82494bcb-413f-447c-a905-c899df21b4d7]
+   - tender.estimatedValue = "5 490 000,00 UAH без ПДВ" · words: "Очікувана вартість: 5 490 000,00 UAH без ПДВ"
+     EN: "Expected value: 5,490,000.00 UAH excluding VAT"
+     second reader: The expected value is stated as 5 490 000,00 UAH without VAT.
+   ids: 444ac244-87a8-484b-b786-bc9677b7df12
+
+========== ACCOUNT 2dd5899b-c7ba-4fc4-835e-44b5986643f4 · Patrol Police Department | Департамент патрульної поліції · 2 new facts (2 waiting)
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Безпілотні літальні апарати | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-06-08-013202-a · published ? · [55bc3a29-7d05-42e2-a703-b4d6388d56fa]
+   - stage = "procurement" · words: "Інформація про закупівлю Обгрунтування та план закупівлі UA-P-2026-06-08-016608-a"
+     EN: "Procurement information Justification and procurement plan UA-P-2026-06-08-016608-a"
+     second reader: The page identifies this as procurement and provides tender information, supporting the procurement stage.
+   ids: 59fb1ce6-c260-4725-9780-b48f9a369fd0
+
+#2 money/tender · second reader: not_supported · {"tender.reference":"UA-2026-06-08-013202-a","tender.portal":"prozorro.gov.ua","tender.estimatedValue":"1 187 500,02 UAH без ПДВ"}
+   page: Безпілотні літальні апарати | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-06-08-013202-a · published ? · [55bc3a29-7d05-42e2-a703-b4d6388d56fa]
+   - tender.reference = "UA-2026-06-08-013202-a" · words: "https://prozorro.gov.ua/uk/tender/UA-2026-06-08-013202-a"
+     second reader: The exact reference URL is not in the page text; the displayed URL includes a lot-specific suffix.
+   - tender.portal = "prozorro.gov.ua" · words: "https://prozorro.gov.ua/uk/tender/UA-2026-06-08-013202-a"
+     second reader: The quoted URL is not an exact passage in the page text.
+   - tender.estimatedValue = "1 187 500,02 UAH без ПДВ" · words: "Очікувана вартість: 1 187 500,02 UAH без ПДВ"
+     EN: "Estimated value: 1,187,500.02 UAH excluding VAT"
+     second reader: The expected value is stated exactly as quoted.
+   ids: c82ae193-7902-450a-a31d-f23ce90bd904,5493623e-79f3-4ed3-a973-2aa563125aac,f2832616-122e-48bc-97e5-7f920e0f1ec4
+
+========== ACCOUNT 51e8e24c-3a01-4dc3-b4ae-50df8425c1dc · State Emergency Service of Ukraine | Державна служба України з надзвичайних ситуацій · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Від розвідки до гасіння масштабних пожеж: понад 12 тисяч разів застосовували рятувальники безпілотні та роботизовані системи у своїй роботі з початку 2025 року · https://dsns.gov.ua/news/ostanni-novini/vid-rozvidki-do-gasinnia-masstabnix-pozez-ponad-12-tisiac-raziv-zastosovuvali-riatuvalniki-bezpilotni-ta-robotizovani-sistemi-u-svoyii-roboti-z-pocatku-2025-roku · published ? · [8dbb44f8-ea1f-4b1f-8793-1ff7a91abeb1]
+   - stage = "deployed" · words: "ДСНС України активно застосовує новітні технології для виконання рятувальних та спеціальних завдань"
+     EN: "The State Emergency Service of Ukraine actively uses the latest technologies to carry out rescue and special tasks."
+     second reader: The page says the State Emergency Service actively applies new technologies in rescue and special tasks, supporting a deployed stage.
+   ids: 7de35861-6ed2-419d-a7ec-9200bd9bbd3b
+
+========== ACCOUNT fcab9dfd-7139-4da8-be11-9a6b493909e3 · Main Directorate of the State Emergency Service in Chernihiv Oblast | Головне управління Державної служби України з надзвичайних ситуацій у Чернігівській області · 4 new facts (4 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Matrice 4T"}
+   page: Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-22-003721-a · published ? · [871541bf-7696-4ab6-9fdc-5138060675e0]
+   - vendor = "DJI" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     EN: "Quadcopter DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The item name explicitly identifies DJI.
+   - model = "Matrice 4T" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     EN: "Quadcopter DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The item name explicitly gives the model Matrice 4T.
+   ids: 3a70c8ba-34a1-4616-aa1c-a712834eaa7b,4119a6d2-578b-401f-963e-966a4e17ac76
+
+#2 dock · second reader: missed · {"site":"14037, Україна, Чернігівська область, місто Чернігів, проспект Миру 190-А"}
+   page: Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-22-003721-a · published ? · [871541bf-7696-4ab6-9fdc-5138060675e0]
+   - site = "14037, Україна, Чернігівська область, місто Чернігів, проспект Миру 190-А" · words: "Місце поставки<br>14037, Україна, Чернігівська область, місто Чернігів, проспект Миру 190-А"
+     second reader: Found by the second reader.
+   ids: d735c4a4-a502-4efa-bf86-47308332cae1
+
+#3 money/tender · second reader: wrong · {"tender.reference":"UA-2026-10-22-003721-a","tender.estimatedValue":"175663.33"}
+   page: Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-22-003721-a · published ? · [871541bf-7696-4ab6-9fdc-5138060675e0]
+   - tender.reference = "UA-2026-10-22-003721-a" · words: "Договір: UA-2026-10-22-003721-a-a1<br> Перейти на сторінку договору"
+     EN: "Contract: UA-2026-10-22-003721-a-a1<br> Go to the contract page"
+     second reader: The quoted words give contract reference UA-2026-10-22-003721-a-a1, not the proposed tender reference.
+   - tender.estimatedValue = "175663.33" · words: "Очікувана вартість: 175 663,33 UAH без ПДВ"
+     EN: "Expected value: 175,663.33 UAH excluding VAT"
+     second reader: The page gives the expected value as 175 663,33 UAH without VAT.
+   ids: 8d3b6fce-8020-4587-b918-31941ca4108a,b4cfea9b-0ff8-422a-9cec-eb1e344dc751
+
+#4 money/tender · second reader: missed · {"tender.estimatedValue":"171 000,00 UAH"}
+   page: Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-22-003721-a · published ? · [871541bf-7696-4ab6-9fdc-5138060675e0]
+   - tender.estimatedValue = "171 000,00 UAH" · words: "Вартість договору:<br>171 000,00 UAH"
+     second reader: Found by the second reader.
+   ids: 2d40e90e-0c90-4b16-8ee9-471e56795a30
+
+========== ACCOUNT b65e779c-27e0-4b0a-acf1-2ea37ce435aa · 1st State Fire and Rescue Unit, SES Main Directorate in Zhytomyr Oblast | 1 державний пожежно-рятувальний загін Головного управління Державної служби України з надзвичайних ситуацій у Житомирській області · 3 new facts (3 waiting)
+
+#1 dock · second reader: wrong · {"vendor":"DJI","model":"Matrice 4T (CP.EN.00000546.02)","count":4,"site":"Житомир, С.Ріхтера, 33"}
+   page: Квадрокоптери (код згідно з ДК 021-2015 34710000-7 Вертольоти, літаки, космічні та інші літальні апарати з двигуном) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-22-013537-a · published ? · [312b4d9f-7a0a-401a-994d-4de894aebbbf]
+   - vendor = "DJI" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     EN: "Quadcopter DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The item name explicitly identifies DJI.
+   - model = "Matrice 4T (CP.EN.00000546.02)" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     EN: "Quadcopter DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The item name gives the model and its product code exactly as proposed.
+   - count = 4 · words: "Кількість/Одиниці виміру<br>4 штука"
+     EN: "Quantity/unit of measurement<br>4 pieces"
+     second reader: 4 is the quantity of quadcopters, not a stated count of docks.
+   - site = "Житомир, С.Ріхтера, 33" · words: "10008, Україна, Житомирська область, Житомир, С.Ріхтера, 33"
+     EN: "10008, Ukraine, Zhytomyr Oblast, Zhytomyr, S. Rikhtera, 33"
+     second reader: The delivery location includes Житомир, С.Ріхтера, 33.
+   ids: 5fde4fda-92d4-4f7c-92db-a725b4a2b0f0,ce9554dd-7171-4a70-8c2b-c4eba8f2da80,28fd4e39-60e0-4c2e-b2cf-588929157b26,fd4a6520-29d8-4463-98bf-189567e5b03c
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":"719 333,33 UAH без ПДВ"}
+   page: Квадрокоптери (код згідно з ДК 021-2015 34710000-7 Вертольоти, літаки, космічні та інші літальні апарати з двигуном) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-22-013537-a · published ? · [312b4d9f-7a0a-401a-994d-4de894aebbbf]
+   - tender.estimatedValue = "719 333,33 UAH без ПДВ" · words: "Очікувана вартість: 719 333,33 UAH без ПДВ"
+     EN: "Expected value: 719,333.33 UAH excluding VAT"
+     second reader: The quoted expected value matches the page.
+   ids: 6da194a8-5bdc-4694-af07-08e2e15ed528
+
+#3 money/tender · second reader: wrong · {"tender.reference":"UA-2026-10-22-013537-a","tender.estimatedValue":"708 000,00 UAH"}
+   page: Квадрокоптери (код згідно з ДК 021-2015 34710000-7 Вертольоти, літаки, космічні та інші літальні апарати з двигуном) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-22-013537-a · published ? · [312b4d9f-7a0a-401a-994d-4de894aebbbf]
+   - tender.reference = "UA-2026-10-22-013537-a" · words: "Договір: UA-2026-10-22-013537-a-a1<br> Перейти на сторінку договору"
+     EN: "Contract: UA-2026-10-22-013537-a-a1<br> Go to contract page"
+     second reader: The contract reference shown is UA-2026-10-22-013537-a-a1, not UA-2026-10-22-013537-a.
+   - tender.estimatedValue = "708 000,00 UAH" · words: "Вартість договору:<br>708 000,00 UAH"
+     EN: "Contract value:<br>708,000.00 UAH"
+     second reader: The contract value is stated as 708 000,00 UAH.
+   ids: be7fa159-44a5-4baa-8dab-a20e5344223b,a7b8d9c8-833e-40ae-ae8a-c75738717f31
+
+========== ACCOUNT f8be5a60-a7e0-47f0-a172-184a4ac7351a · State Border Guard Service of Ukraine | Державна прикордонна служба України · 5 new facts (5 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Matrice 4T (CP.EN.00000546.02)","count":100}
+   page: Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-06-23-003173-a · published ? · [177e7d2f-e353-4044-bd37-7b900fe31a17]
+   - vendor = "DJI" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The listed item name explicitly identifies DJI.
+   - model = "Matrice 4T (CP.EN.00000546.02)" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The item name explicitly states Matrice 4T (CP.EN.00000546.02).
+   - count = 100 · words: "Кількість/Одиниці виміру<br>100 штука"
+     EN: "Quantity/Units of measurement<br>100 pieces"
+     second reader: The quantity is explicitly 100 units.
+   ids: 14b32ac5-823c-4fe4-8799-48a7dbbcc0be,d9954c45-ae58-48a3-a5ac-22a003876032,5e1d303f-c80c-431e-b466-347db8d1e302
+
+#2 dock · second reader: ok · {"model":"Spectator-M"}
+   page: Національна поліція отримала понад 30 нових БПЛА (фото) | Defense Express · https://defence-ua.com/news/natsionalna_politsija_otrimala_ponad_30_novih_bpla_foto-2537.html · published ? · [9f6deb89-4905-417a-906b-68b725ab2ce1]
+   - model = "Spectator-M" · words: "БпАК Spectator-M та "Лелека 100" Держприкордонслужби"
+     EN: "Spectator-M and Leleka 100 UAV systems of the State Border Guard Service."
+     second reader: The passage names the Spectator-M system.
+   - model = "Лелека 100" · words: "БпАК Spectator-M та "Лелека 100" Держприкордонслужби"
+     EN: "Spectator-M and Leleka 100 UAV systems of the State Border Guard Service."
+     second reader: The passage names the Leleka 100 system.
+   ids: 2812c553-63de-4276-a40d-51ec3c668978,9a997c28-c644-4c3f-9e31-511d5cf54ee9
+
+#3 dock · second reader: ok · {"model":"DJI Matrice серії 200"}
+   page: Національна поліція отримала понад 30 нових БПЛА (фото) | Defense Express · https://defence-ua.com/news/natsionalna_politsija_otrimala_ponad_30_novih_bpla_foto-2537.html · published ? · [9f6deb89-4905-417a-906b-68b725ab2ce1]
+   - model = "DJI Matrice серії 200" · words: "Окрім численних квадрокоптерів типу DJI Matrice серії 200 та DJI Mavic 2 Enterprise Dual, які дозволяють вести запис оперативного відео у форматі 4К з висоти до 6 кілометрів, ДПСУ також використовують і вітчизняні комплекси."
+     EN: "In addition to numerous DJI Matrice 200 series and DJI Mavic 2 Enterprise Dual quadcopters, which allow operational video recording in 4K from an altitude of up to 6 kilometres, the State Border Guard Service also uses domestically produced systems."
+     second reader: The passage explicitly names DJI Matrice series 200.
+   - model = "DJI Mavic 2 Enterprise Dual" · words: "Окрім численних квадрокоптерів типу DJI Matrice серії 200 та DJI Mavic 2 Enterprise Dual, які дозволяють вести запис оперативного відео у форматі 4К з висоти до 6 кілометрів, ДПСУ також використовують і вітчизняні комплекси."
+     EN: "In addition to numerous DJI Matrice 200 series and DJI Mavic 2 Enterprise Dual quadcopters, which allow operational video recording in 4K from an altitude of up to 6 kilometres, the State Border Guard Service also uses domestically produced systems."
+     second reader: The passage explicitly names DJI Mavic 2 Enterprise Dual.
+   ids: 7ba9562a-1963-4d9a-b1ae-d540ee38bcb7,026fad32-55f8-45d4-ba78-627503cb268d
+
+#4 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-06-23-003173-a · published ? · [177e7d2f-e353-4044-bd37-7b900fe31a17]
+   - stage = "procurement" · words: "ДЕРЖАВНА ОРГАНІЗАЦІЯ (УСТАНОВА, ЗАКЛАД) 10 МОБІЛЬНИЙ ПРИКОРДОННИЙ ЗАГІН ДЕРЖАВНОЇ ПРИКОРДОННОЇ СЛУЖБИ УКРАЇНИ (ВІЙСЬКОВА ЧАСТИНА 1496)"
+     EN: "10th Mobile Border Detachment of the State Border Guard Service of Ukraine (Military Unit 1496)"
+     second reader: The quoted words identify the buyer; they do not establish a procurement stage. The page does show a concluded contract.
+   ids: 51da17c0-0742-4423-8d39-bedaaf556294
+
+#5 money/tender · second reader: ok · {"tender.estimatedValue":"18 230 000,00 UAH без ПДВ"}
+   page: Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-06-23-003173-a · published ? · [177e7d2f-e353-4044-bd37-7b900fe31a17]
+   - tender.estimatedValue = "18 230 000,00 UAH без ПДВ" · words: "Очікувана вартість: 18 230 000,00 UAH без ПДВ"
+     EN: "Expected value: 18,230,000.00 UAH excluding VAT"
+     second reader: The expected value is stated as 18 230 000,00 UAH excluding VAT.
+   ids: 2c837f9f-fc32-4678-9a83-c65da881c93c
+
+========== ACCOUNT 5eb93b91-b2fd-413a-9226-4466ee40cda7 · Municipal Guard of Kherson City Council | Комунальне підприємство "Муніципальна варта" Херсонської міської ради · 3 new facts (3 waiting)
+
+#1 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Квадрокоптер  DJI Mavic 3 Pro Fly More Combo with DJI RC (CP.MA.00000660.01) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2025-12-05-016927-a · published ? · [df048dab-4efe-423a-a351-d565a0e6b87b]
+   - stage = "procurement" · words: "Інформація про закупівлю"
+     EN: "Procurement information"
+     second reader: “Інформація про закупівлю” is only a section heading and does not establish procurement stage.
+   ids: d51fc782-741e-4e7d-ac3d-3775d22552fd
+
+#2 money/tender · second reader: wrong · {"tender.title":"Квадрокоптер DJI Mavic 3 Pro Fly More Combo with DJI RC (CP.MA.00000660.01)","tender.reference":"UA-2025-12-05-016927-a","tender.estimatedValue":"135 000,00 UAH без ПДВ"}
+   page: Квадрокоптер  DJI Mavic 3 Pro Fly More Combo with DJI RC (CP.MA.00000660.01) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2025-12-05-016927-a · published ? · [df048dab-4efe-423a-a351-d565a0e6b87b]
+   - tender.title = "Квадрокоптер DJI Mavic 3 Pro Fly More Combo with DJI RC (CP.MA.00000660.01)" · words: "Квадрокоптер DJI Mavic 3 Pro Fly More Combo with DJI RC (CP.MA.00000660.01)"
+     second reader: The product name exactly matches the tender item title.
+   - tender.reference = "UA-2025-12-05-016927-a" · words: "Договір: UA-2025-12-05-016927-a-b1"
+     EN: "Contract: UA-2025-12-05-016927-a-b1"
+     second reader: The passage gives the contract reference UA-2025-12-05-016927-a-b1, not the proposed tender reference.
+   - tender.estimatedValue = "135 000,00 UAH без ПДВ" · words: "Очікувана вартість: 135 000,00 UAH без ПДВ"
+     EN: "Expected value: 135,000.00 UAH excluding VAT"
+     second reader: The page states the expected value as 135 000,00 UAH без ПДВ.
+   ids: b41f0e30-9113-410b-ad9b-1215ec776273,24513a07-30d8-4219-b28a-6281df5d27ef,bb7e7a0b-3c29-49bf-a5df-b82f9ec29fa1
+
+#3 money/tender · second reader: missed · {"tender.reference":"UA-2025-12-05-016927-a-b1"}
+   page: Квадрокоптер  DJI Mavic 3 Pro Fly More Combo with DJI RC (CP.MA.00000660.01) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2025-12-05-016927-a · published ? · [df048dab-4efe-423a-a351-d565a0e6b87b]
+   - tender.reference = "UA-2025-12-05-016927-a-b1" · words: "Договір: UA-2025-12-05-016927-a-b1"
+     second reader: Found by the second reader.
+   ids: fd040f0e-fca8-4cbe-b2a8-943e22ca06ae
+
+========== ACCOUNT 815f4d10-26c5-44fb-8636-3a1281843655 · Executive Committee of Kovel City Council | Виконавчий комітет Ковельської міської ради · 4 new facts (4 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Matrice 4T"}
+   page: Квадрокоптер DJI Matrice 4T | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-28-003674-a · published ? · [b8ab846b-46f1-44f9-94b6-b2f561e5dd4e]
+   - vendor = "DJI" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     EN: "Quadcopter DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The item name explicitly identifies DJI.
+   - model = "Matrice 4T" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     EN: "Quadcopter DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The item name explicitly identifies the model Matrice 4T.
+   ids: 05ad4ef2-8a43-4186-905c-7b2888e98f25,af6c7197-8fe3-47c7-a982-cc2c73b1ea02
+
+#2 dock · second reader: ok · {"site":"Ковель, вул. Незалежності, 73"}
+   page: Квадрокоптер DJI Matrice 4T | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-28-003674-a · published ? · [b8ab846b-46f1-44f9-94b6-b2f561e5dd4e]
+   - site = "Ковель, вул. Незалежності, 73" · words: "45008, Україна, Волинська область, Ковель, вул. Незалежності, 73"
+     EN: "45008, Ukraine, Volyn Oblast, Kovel, 73 Nezalezhnosti Street"
+     second reader: The delivery location states Ковель, вул. Незалежності, 73.
+   ids: 80c2d525-75d5-4b12-86d9-5fccfe78aec0
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: Квадрокоптер DJI Matrice 4T | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-28-003674-a · published ? · [b8ab846b-46f1-44f9-94b6-b2f561e5dd4e]
+   - stage = "procurement" · words: "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     EN: "Quadcopter DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: The page describes an active tender to purchase the listed quadcopters, which is procurement.
+   ids: 4f04d161-2825-44e5-ac8e-0a35305834eb
+
+#4 money/tender · second reader: ok · {"tender.estimatedValue":"2 655 000,00 UAH без ПДВ"}
+   page: Квадрокоптер DJI Matrice 4T | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-10-28-003674-a · published ? · [b8ab846b-46f1-44f9-94b6-b2f561e5dd4e]
+   - tender.estimatedValue = "2 655 000,00 UAH без ПДВ" · words: "Очікувана вартість: 2 655 000,00 UAH без ПДВ"
+     EN: "Expected value: 2,655,000.00 UAH excluding VAT"
+     second reader: The page lists the expected value as 2 655 000,00 UAH без ПДВ.
+   ids: 09058ca0-a688-439d-8b5e-9adb636a83d2
+
+========== ACCOUNT 622f74c6-5add-4d86-a79d-e9b0bcce03d2 · Executive Committee of Novovolynsk City Council | Виконавчий комітет Нововолинської міської ради · 4 new facts (4 waiting)
+
+#1 dock · second reader: missed · {"vendor":"DJI","model":"DJI Mavic 3T Enterprise (Thermal) (CP.EN.00000415.01)","site":"45400, Україна, Волинська область, м.Нововолинськ, проспект Дружби, буд.27"}
+   page: Квадрокоптери DJI Matrice 4T; DJI Mavic 3T (Thermal) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-01-23-014603-a · published ? · [17b178cf-cb4d-4d40-961e-c9d81e73dc44]
+   - vendor = "DJI" · words: "Назва<br>Квадрокоптер DJI Mavic 3T Enterprise (Thermal) (CP.EN.00000415.01))"
+     second reader: Found by the second reader.
+   - model = "DJI Mavic 3T Enterprise (Thermal) (CP.EN.00000415.01)" · words: "Назва<br>Квадрокоптер DJI Mavic 3T Enterprise (Thermal) (CP.EN.00000415.01))"
+     second reader: Found by the second reader.
+   - site = "45400, Україна, Волинська область, м.Нововолинськ, проспект Дружби, буд.27" · words: "Місце поставки<br>45400, Україна, Волинська область, м.Нововолинськ, проспект Дружби, буд.27"
+     second reader: Found by the second reader.
+   - model = "DJI Matrice 4T (CP.EN.00000546.02)" · words: "Назва<br>Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: Found by the second reader.
+   ids: e520dbbb-d64b-4800-9a1b-a9827166e71f,151bcd20-8d13-4afc-acf6-dacd7fe89c59,74f36e65-6a5f-40e7-aff9-2df2fe62ba90,373d0942-2814-424d-a541-1eb66a0c4f72
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: Квадрокоптери DJI Matrice 4T; DJI Mavic 3T (Thermal) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-01-23-014603-a · published ? · [17b178cf-cb4d-4d40-961e-c9d81e73dc44]
+   - stage = "procurement" · words: "Інформація про закупівлю Реєстр Обгрунтування та план закупівлі UA-P-2026-01-23-018511-a"
+     EN: "Procurement information Register Justification and procurement plan UA-P-2026-01-23-018511-a"
+     second reader: The page shows an active procurement and a tender contract, supporting procurement stage.
+   ids: 5068a269-bb04-45b0-83a3-7421d8454a8c
+
+#3 money/tender · second reader: wrong · {"tender.reference":"UA-2026-01-23-014603-a","tender.estimatedValue":"890000"}
+   page: Квадрокоптери DJI Matrice 4T; DJI Mavic 3T (Thermal) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-01-23-014603-a · published ? · [17b178cf-cb4d-4d40-961e-c9d81e73dc44]
+   - tender.reference = "UA-2026-01-23-014603-a" · words: "Договір: UA-2026-01-23-014603-a-a1"
+     EN: "Contract: UA-2026-01-23-014603-a-a1"
+     second reader: The quoted words identify the contract as UA-2026-01-23-014603-a-a1, not the tender reference proposed.
+   - tender.estimatedValue = "890000" · words: "Очікувана вартість: 890 000,00 UAH без ПДВ"
+     EN: "Expected value: 890,000.00 UAH excluding VAT"
+     second reader: The page gives an expected value of 890,000.00 UAH excluding VAT.
+   ids: beac65ac-4350-4754-8f2e-88f530b4a44d,688ed49c-2a5f-4e4b-8201-17b6790164be
+
+#4 money/tender · second reader: missed · {"tender.title":"Квадрокоптер DJI Mavic 3T Enterprise (Thermal) (CP.EN.00000415.01))","tender.estimatedValue":"838 000,00 UAH"}
+   page: Квадрокоптери DJI Matrice 4T; DJI Mavic 3T (Thermal) | Закупівля | Prozorro · https://prozorro.gov.ua/uk/tender/UA-2026-01-23-014603-a · published ? · [17b178cf-cb4d-4d40-961e-c9d81e73dc44]
+   - tender.title = "Квадрокоптер DJI Mavic 3T Enterprise (Thermal) (CP.EN.00000415.01))" · words: "Назва<br>Квадрокоптер DJI Mavic 3T Enterprise (Thermal) (CP.EN.00000415.01))"
+     second reader: Found by the second reader.
+   - tender.title = "Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)" · words: "Назва<br>Квадрокоптер DJI Matrice 4T (CP.EN.00000546.02)"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "838 000,00 UAH" · words: "Вартість договору:<br>838 000,00 UAH"
+     second reader: Found by the second reader.
+   ids: a8a5d8d0-312b-4dcd-8613-5b0c6e07ba39,1e4e7cf4-b82c-48ab-83ba-cb956ecbbcde,aaec6476-a27b-4417-8470-8e4028df310f

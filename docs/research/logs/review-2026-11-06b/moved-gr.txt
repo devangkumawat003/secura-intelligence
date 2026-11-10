@@ -1,0 +1,134 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 7d8d7218-9cb4-4e68-a58f-7937a3e51125 · Ministry of Climate Crisis and Civil Protection | Υπουργείο Κλιματικής Κρίσης και Πολιτικής Προστασίας · 7 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Αττική: Με 25 υπερσύγχρονα drones η επιτήρηση και ο εντοπισμός πυρκαγιών - Δείτε βίντεο · https://www.protothema.gr/greece/article/1512076/attiki-me-25-upersughrona-drones-i-epitirisi-kai-o-edopismos-purkagion-deite-video/ · published ? · [75f9eaa8-935c-453a-92d5-a158f91e35b5]
+   - stage = "deployed" · words: "εικόνες που μεταφέρονται live στο Κέντρο Επιχειρήσεων του υπουργείου Κλιματικής Κρίσης και Πολιτικής Προστασίας"
+     EN: "images are transmitted live to the Operations Centre of the Ministry of Climate Crisis and Civil Protection"
+     second reader: The page says images are transferred live to the ministry’s Operations Centre, supporting current deployment.
+   ids: 69d4395a-3ba7-47be-94a7-5b6a5a10e72e
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Αττική: Με 25 υπερσύγχρονα drones η επιτήρηση και ο εντοπισμός πυρκαγιών - Δείτε βίντεο · https://www.protothema.gr/greece/article/1512076/attiki-me-25-upersughrona-drones-i-epitirisi-kai-o-edopismos-purkagion-deite-video/ · published ? · [75f9eaa8-935c-453a-92d5-a158f91e35b5]
+   - stage = "intent" · words: "Στόχος του Υπουργείου Κλιματικής Κρίσης και Πολιτικής Προστασίας είναι να προστεθούν και άλλα σημεία και να επεκταθούν σε όλη την επικράτεια."
+     EN: "The goal of the Ministry of Climate Crisis and Civil Protection is to add more sites and expand across the country."
+     second reader: The stated goal to add sites and expand nationwide supports intent.
+   ids: 945b11ae-f794-444c-a0be-c4ce264283f7
+
+#3 stage · second reader: missed · {"stage":"procurement"} · (seen)
+   page: RTF Template · https://www.hellenicparliament.gr/UserFiles/67715b2c-ec81-4f0c-ad6a-476a34d732bd/12645807.pdf · published ? · [8aa00170-b94c-46b6-bf62-c0c24bfea77f]
+   - stage = "procurement" · words: "που αφορά την προμήθεια Συστημάτων μη Επανδρωμένων Εναέριων Αεροσκαφών (ΣμηΕΑ) για το Πυροσβεστικό Σώμα"
+     second reader: Found by the second reader.
+   ids: f5d01064-21c7-4b86-9476-f1b91587e12c
+
+#4 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Βασίλης Κικίλιας: Νέα, υπερσύγχρονα drones πετούν μέρα- νύχτα στους ορεινούς όγκους της Αττικής για τον εντοπισμό πυρκαγιών αλλά και εμπρηστών - 147.000 δηλώσεις για καθαρισμούς οικοπέδων στην πλατφόρμα http://akatharista.apps.gov.gr · https://civilprotection.gov.gr/deltia-tupou/basilis-kikilias-nea-ypersyghrona-drones-petoyn-mera-nyhta-stoys-oreinoys-ogkoys-tis · published ? · [ee1db3a8-1d09-43fa-b882-ecfbc6cc39a3]
+   - stage = "deployed" · words: "Πετούν μέρα και νύχτα ασταμάτητα σε όλους τους ορεινούς όγκους και τις ημιαστικές- ημιδασικές περιοχές της Αττικής."
+     EN: "They fly continuously day and night across all the mountainous areas and semi-urban, semi-forested areas of Attica."
+     second reader: The present-tense statement says the drones fly continuously across the named areas, supporting that they are deployed.
+   ids: 2eadc853-d91f-417e-afc1-6741aef75c10
+
+#5 stage · second reader: ok · {"stage":"intent"} · (seen)
+   page: Προμήθεια μη επανδρωμένων εναέριων οχημάτων (UAV – Drones) για εναέρια επιτήρηση - Ελλάδα 2.0 (Wayback Machine copy of 2026-09-17) · https://web.archive.org/web/20260917193435/https://greece20.gov.gr/?projects=promitheia-mi-epandromenon-enaerion-ochimaton-uav-drones-gia-enaeria-epitirisi · published ? · [0f7b9e05-b7fd-4c49-a614-b6bd97d31574]
+   - stage = "intent" · words: "Το εν λόγω έργο πρόκειται να δημοπρατηθεί σε τμήματα."
+     EN: "The project in question is to be put out to tender in sections."
+     second reader: The project is to be put out to tender in sections, which supports intent.
+   ids: 31ea3cdd-5176-47e6-842a-c4ebf7c8257a
+
+#6 money/grant · second reader: not_supported · {"grant.amount":"2 εκατ. ευρώ"} · (seen)
+   page: RTF Template · https://www.hellenicparliament.gr/UserFiles/67715b2c-ec81-4f0c-ad6a-476a34d732bd/12645807.pdf · published ? · [8aa00170-b94c-46b6-bf62-c0c24bfea77f]
+   - grant.amount = "2 εκατ. ευρώ" · words: "προϋπολογισμού 2 εκατ. ευρώ."
+     EN: "budgeted at 2 million euros."
+     second reader: The quoted words are not on the page; the Antinero I passage says «2εκ. €», not «2 εκατ. ευρώ».
+   - grant.amount = "9 εκατ. ευρώ" · words: "προϋπολογισμού 9 εκατ. ευρώ."
+     EN: "budgeted at 9 million euros."
+     second reader: The page states «προϋπολογισμού 9 εκατ. ευρώ» for the aircraft project.
+   - grant.amount = "24 εκατ. ευρώ" · words: "προϋπολογισμού 24 εκατ. ευρώ."
+     EN: "budgeted at 24 million euros."
+     second reader: The page states «προϋπολογισμού 24 εκατ. ευρώ» for the radar project.
+   - grant.amount = "12 εκατ. ευρώ" · words: "προϋπολογισμού 12 εκατ. ευρώ."
+     EN: "budgeted at 12 million euros."
+     second reader: The page states «προϋπολογισμού 12 εκατ. ευρώ» for the fire-detection and firefighting system.
+   - grant.amount = "6 εκατ. ευρώ" · words: "προϋπολογισμού 6 εκατ. ευρώ."
+     EN: "budgeted at 6 million euros."
+     second reader: The page states «προϋπολογισμού 6 εκατ. ευρώ» for the weather-station project.
+   - grant.amount = "4 εκατ. ευρώ" · words: "προϋπολογισμού 4 εκατ. ευρώ."
+     EN: "budgeted at 4 million euros."
+     second reader: The page states «προϋπολογισμού 4 εκατ. ευρώ» for the GPS fleet-management system.
+   - grant.amount = "78 εκατ. ευρώ" · words: "προϋπολογισμού 78 εκατ. ευρώ."
+     EN: "budgeted at 78 million euros."
+     second reader: The page states «προϋπολογισμού 78 εκατ. ευρώ» for the amphibious aircraft project.
+   - grant.amount = "50 εκατ. ευρώ" · words: "προϋπολογισμού 50 εκατ. ευρώ."
+     EN: "budgeted at 50 million euros."
+     second reader: The page states «προϋπολογισμού 50 εκατ. ευρώ» for the medical-helicopter project.
+   - grant.amount = "43 εκατ. ευρώ" · words: "προϋπολογισμού 43 εκατ. ευρώ."
+     EN: "budgeted at 43 million euros."
+     second reader: The page states «προϋπολογισμού 43 εκατ. ευρώ» for the Canadair upgrade project.
+   - grant.amount = "25 εκατ. ευρώ" · words: "προϋπολογισμού 25 εκατ. ευρώ."
+     EN: "budgeted at 25 million euros."
+     second reader: The page states «προϋπολογισμού 25 εκατ. ευρώ» for the incident-management helicopter.
+   - grant.amount = "3 εκατ. ευρώ" · words: "προϋπολογισμού 3 εκατ. ευρώ."
+     EN: "budgeted at 3 million euros."
+     second reader: The page states «προϋπολογισμού 3 εκατ. ευρώ» for the Super Puma upgrade.
+   - grant.amount = "81 εκατ. ευρώ" · words: "προϋπολογισμού 81 εκατ. ευρώ."
+     EN: "budgeted at 81 million euros."
+     second reader: The page states «προϋπολογισμού 81 εκατ. ευρώ» for the firefighting vehicles project.
+   - grant.amount = "44 εκατ. ευρώ" · words: "προϋπολογισμού 44 εκατ. ευρώ."
+     EN: "budgeted at 44 million euros."
+     second reader: The page states «προϋπολογισμού 44 εκατ. ευρώ» for the vehicle project.
+   - grant.amount = "16 εκατ. ευρώ" · words: "προϋπολογισμού 16 εκατ. ευρώ."
+     EN: "budgeted at 16 million euros."
+     second reader: The page states «προϋπολογισμού 16 εκατ. ευρώ» for the Bailey bridges project.
+   ids: ec7b429f-3959-4a4b-b111-df2113460e0e,441cfa5d-c90e-46a2-8b69-d95b54063c0a,7da54532-7e7d-4d07-9bc1-8582d9295804,d15e78b5-cfff-49e0-9352-7cbaa352d24b,bae1d38b-7aac-4e41-851b-4bbddbe63c26,317e2660-c0a4-41a0-bd61-4fe4caa2191d,fc0a1e04-7b25-41a1-9750-ac86761acd77,9a197b1f-3822-4060-a2bf-5280c8efd773,e4593401-1dd6-42dc-a3b9-910f0e6b704c,5b387e32-5ab0-4769-b541-be1fe74590df,9e9092d9-d275-4fda-bd6c-c7173a6b1fbc,9b929997-c88f-47d4-91a1-fbdc7bed3ee3,d7a7f28d-3069-4310-8d9e-3f65d662706c,51b64a6d-1b5f-4136-ae5c-d3bf3d69b223
+
+#7 money/grant · second reader: ok · {"grant.amount":"2.378.900 €"} · (seen)
+   page: Προμήθεια μη επανδρωμένων εναέριων οχημάτων (UAV – Drones) για εναέρια επιτήρηση - Ελλάδα 2.0 (Wayback Machine copy of 2026-09-17) · https://web.archive.org/web/20260917193435/https://greece20.gov.gr/?projects=promitheia-mi-epandromenon-enaerion-ochimaton-uav-drones-gia-enaeria-epitirisi · published ? · [0f7b9e05-b7fd-4c49-a614-b6bd97d31574]
+   - grant.amount = "2.378.900 €" · words: "Προϋπολογισμός Ταμείου: 2.378.900 €"
+     EN: "Facility budget: €2,378,900"
+     second reader: The page states the fund budget is 2.378.900 €.
+   ids: 8040c40b-99d0-438f-9d12-29e85da9f1cf
+
+========== ACCOUNT 5efb18eb-fe41-4248-9f77-6355e7e84740 · Hellenic Police | Ελληνική Αστυνομία · 3 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"DJI Matrice 4D"} · (seen)
+   page: Εναέρια Μέσα Σωμάτων Ασφαλείας | Ελληνική Αστυνομία · https://www.astynomia.gr/elliniki-astynomia/eidikes-ypiresies/enaeria-mesa-somaton-asfaleias/ · published ? · [eefe7adf-3609-4a3b-948f-6616a908150e]
+   - vendor = "DJI" · words: "Σειρά DJI Matrice 4D: Πολυκόπτερα με οπτικές κάμερες και θερμική απεικόνιση, καθώς και αυξημένη προστασία έναντι περιβαλλοντικών συνθηκών."
+     EN: "DJI Matrice 4D series: Multicopters with optical cameras and thermal imaging, as well as increased protection against environmental conditions."
+     second reader: The model name in the passage includes DJI.
+   - model = "DJI Matrice 4D" · words: "Σειρά DJI Matrice 4D: Πολυκόπτερα με οπτικές κάμερες και θερμική απεικόνιση, καθώς και αυξημένη προστασία έναντι περιβαλλοντικών συνθηκών."
+     EN: "DJI Matrice 4D series: Multicopters with optical cameras and thermal imaging, as well as increased protection against environmental conditions."
+     second reader: The passage names the DJI Matrice 4D series.
+   - model = "DJI Matrice 300 RTK" · words: "DJI Matrice 300 RTK και 350 RTK: Πλατφόρμες με δυνατότητα εγκατάστασης διαφορετικών αισθητήρων, για εναέρια παρατήρηση και επιχειρησιακή υποστήριξη."
+     EN: "DJI Matrice 300 RTK and 350 RTK: Platforms capable of installing different sensors, for aerial observation and operational support."
+     second reader: The passage names DJI Matrice 300 RTK.
+   - model = "350 RTK" · words: "DJI Matrice 300 RTK και 350 RTK: Πλατφόρμες με δυνατότητα εγκατάστασης διαφορετικών αισθητήρων, για εναέρια παρατήρηση και επιχειρησιακή υποστήριξη."
+     EN: "DJI Matrice 300 RTK and 350 RTK: Platforms capable of installing different sensors, for aerial observation and operational support."
+     second reader: The passage names 350 RTK.
+   - model = "DJI Mavic" · words: "Σειρά DJI Mavic: Φορητά πολυκόπτερα για γρήγορη ανάπτυξη στο πεδίο και λήψη εικόνας."
+     EN: "DJI Mavic series: Portable multicopters for rapid field deployment and image capture."
+     second reader: The passage names the DJI Mavic series.
+   - model = "OCTOPUS" · words: "OCTOPUS: Οκτακόπτερο ειδικών αποστολών, με οπτικό και θερμικό εξοπλισμό καθώς και αισθητήρα ανίχνευσης ραδιολογικών υλικών."
+     EN: "OCTOPUS: Special-mission octocopter, with optical and thermal equipment as well as a sensor for detecting radiological materials."
+     second reader: The passage names OCTOPUS.
+   - model = "EDOMON UAS" · words: "EDOMON UAS: Αεροσκάφος σταθερής πτέρυγας με κάθετη απογείωση και προσγείωση, για εναέρια παρατήρηση εκτεταμένων περιοχών."
+     EN: "EDOMON UAS: Fixed-wing aircraft with vertical take-off and landing, for aerial observation of extensive areas."
+     second reader: The passage names EDOMON UAS.
+   - model = "ATLAS 204" · words: "ATLAS 204: Πολυκόπτερο για εναέρια παρατήρηση και υποστήριξη αστυνομικών αποστολών."
+     EN: "ATLAS 204: Multicopter for aerial observation and support of police missions."
+     second reader: The passage names ATLAS 204.
+   ids: 205cb378-30dd-4162-819b-82209b281fd3,3debdf06-3ded-41c4-a123-ace099ea0ab5,f3a2ec5f-e327-49aa-97d4-8b7d0ce4237d,a3382b4c-cbce-4d87-a28c-e86089888adc,30d5b036-da88-49bd-aea4-28363da1e7f7,ce7fd8ea-3639-47ee-8a41-88c1f6f2a3b3,2dbddbf1-76a8-45b3-8ad7-13a520a468b5,61b4f2e4-5c7e-4adb-8f9a-d94feb437b69
+
+#2 stage · second reader: ok · {"stage":"procurement"} · (seen)
+   page: ΑΔΑ: 9Μ4Ζ46ΜΤΛΒ-9ΧΛ (PDF) · https://diavgeia.gov.gr/doc/9Μ4Ζ46ΜΤΛΒ-9ΧΛ · published ? · [d89845d6-0c2f-4ebe-9293-aeceabc40353]
+   - stage = "procurement" · words: "ανατέθηκε στον Ανάδοχο η ανωτέρω προμήθεια σύμφωνα με τους όρους και τις προϋποθέσεις της παρούσας Σύμβασης"
+     EN: "the above procurement was awarded to the Contractor in accordance with the terms and conditions of this Contract"
+     second reader: The passage says the supply was awarded to the contractor under the contract terms, establishing procurement.
+   ids: 14302d01-b852-4a92-9cce-1f05626e1419
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: Ministry of Digitally signed by Ministry (PDF) · https://diavgeia.gov.gr/doc/63ΜΘ7ΛΡ-1Θ7 · published ? · [bb9fe04b-232b-4ecb-a1bd-a56ae9c16377]
+   - stage = "procurement" · words: "Το Περιφερειακό Συμβούλιο μετά από διαλογική συζήτηση Λαμβάνοντας υπόψη τις προτάσεις και Αποφασίζει Να εγκρίνει τη δωρεάν παραχώρηση χρήσης, για χρονικό διάστημα δέκα (10) ετών, τριών (3) Συστημάτων μη Επανδρωμένων Αεροσκαφών (ΣμηΕΑ – drones) προς το Ελληνικό Δημόσιο, για αποκλειστική χρήση από τη"
+     EN: "The Regional Council, after discussion Having considered the proposals and Decides to approve the free-of-charge grant of use, for a period of ten (10) years, of three (3) Unmanned Aircraft Systems (UAS – drones) to the Hellenic State, for exclusive use by"
+     second reader: The Regional Council explicitly approves the free-use concession of three drone systems, which supports procurement.
+   ids: 904b28d3-a78b-428a-92e0-3d86e3468dea

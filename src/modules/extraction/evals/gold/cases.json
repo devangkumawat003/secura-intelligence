@@ -1,0 +1,569 @@
+{
+ "version": 1,
+ "note": "Gold set (P10a): pages of the six audited agencies with their audited answers. A case lists only what its page states; a reader that proposes more is scored on precision, less on recall.",
+ "cases": [
+  {
+   "id": "NSW Police Force – POLAIR Remote (Moree)|5857ee1f272d",
+   "url": "https://aaus.org.au/page-18718",
+   "page": "pages/5857ee1f272d.txt",
+   "agency": {
+    "name": "NSW Police Force – POLAIR Remote (Moree)",
+    "country": "AU"
+   },
+   "people": [
+    "Chris Nicholson"
+   ],
+   "expected": [
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Commander of the Aviation Command",
+     "words": "Superintendent Chris Nicholson has been in the NSW Police Force for over 30 years and is currently the Commander of the Aviation Command, otherwise known as POLAIR.",
+     "person": "Chris Nicholson"
+    },
+    {
+     "question": "people",
+     "field": "championRole",
+     "value": "running",
+     "words": "Superintendent Chris Nicholson has been in the NSW Police Force for over 30 years and is currently the Commander of the Aviation Command, otherwise known as POLAIR.",
+     "person": "Chris Nicholson"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "NSW Police Force – POLAIR Remote (Moree)|383443ee716f",
+   "url": "https://aaus.org.au/page-18720",
+   "page": "pages/383443ee716f.txt",
+   "agency": {
+    "name": "NSW Police Force – POLAIR Remote (Moree)",
+    "country": "AU"
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "speaking",
+     "words": "1405 “POLAIR – Remote” – policing in a regional community Superintendent Chris Nicholson (NSW Police Force)",
+     "person": "Chris Nicholson"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "NSW Police Force – POLAIR Remote (Moree)|df03c6b66ab9",
+   "url": "https://moreeonlinenews.com.au/2026/02/21/de-vries-moree-police-drones-improve-staff-morale-and-increase-efficiency",
+   "page": "pages/df03c6b66ab9.txt",
+   "agency": {
+    "name": "NSW Police Force – POLAIR Remote (Moree)",
+    "country": "AU"
+   },
+   "people": [
+    "Dwayne De Vries"
+   ],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "MOREE Police Inspector Dwayne De Vries said the installation of the PolAir-Remote drone trial – officially launched in Moree on Thursday – has improve staff morale and increased efficiency.",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Moree Police Inspector",
+     "words": "NSW Police Superintendent Chris Nicholson (left) with Moree Police Inspector Dwayne De Vries on the Moree Police Station rooftop with one of the drones used in the PolAir-Remote trial",
+     "person": "Dwayne De Vries"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "MOREE Police Inspector Dwayne De Vries said the installation of the PolAir-Remote drone trial – officially launched in Moree on Thursday – has improve staff morale and increased efficiency.",
+     "person": "Dwayne De Vries"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Politiet (Norwegian Police Service)|491f72d066b4",
+   "url": "https://www.dronemag.no/politidronen-rykker-ut-for-politibilen-na-skal-politiet-vurdere-oppdraget-fra-luften-pa-to-minutter",
+   "page": "pages/491f72d066b4.txt",
+   "agency": {
+    "name": "Politiet (Norwegian Police Service)",
+    "country": "NO"
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "expanded",
+     "words": "Vi går nå fra å ha vært i ett politidistrikt, altså rundt Oslo, og sånn cirka en gang i uka, ofte litt sjeldnere, til at vi nå dekker en del områder i fire politidistrikt 40 timer i uka.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Foreløpig er det likevel DJI Dock 3 som er den konkrete plattformen i den utrullingen politiet nå er i gang med.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "Foreløpig er det likevel DJI Dock 3 som er den konkrete plattformen i den utrullingen politiet nå er i gang med.",
+     "person": null
+    },
+    {
+     "question": "money",
+     "field": "tender.estimatedValue",
+     "value": "inntil 300 millioner kroner",
+     "words": "I april skrev Dronemagasinet at politiet har inngått dronekontrakter med en ramme på inntil 300 millioner kroner, med varighet på 2 + 2 år.",
+     "person": null
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Politiet (Norwegian Police Service)|4be21266c383",
+   "url": "https://www.dronemag.no/politiet-vil-ha-to-minutters-drone-respons-i-byer/",
+   "page": "pages/4be21266c383.txt",
+   "agency": {
+    "name": "Politiet (Norwegian Police Service)",
+    "country": "NO"
+   },
+   "people": [
+    "Jørgen Lunde Rogne"
+   ],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "expanded",
+     "words": "Nå tar norsk politi et nytt steg når DFR-konseptet skaleres opp i tre politidistrikter.",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "leder for Politiets droneprogram",
+     "words": "Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram, på den nordiske dronekonferansen UNC 2026 i Oslo.",
+     "person": "Jørgen Lunde Rogne"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "speaking",
+     "words": "Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram, på den nordiske dronekonferansen UNC 2026 i Oslo.",
+     "person": "Jørgen Lunde Rogne"
+    },
+    {
+     "question": "people",
+     "field": "championRole",
+     "value": "running",
+     "words": "Vi tester nå en modell med ett nasjonalt kommandosenter for droner. Det er et stort organisatorisk skifte. Dette handler ikke lenger primært om luftfart eller teknologi, men om politifag, ledelse og kommandostrukturer, sier Rogne.",
+     "person": "Jørgen Lunde Rogne"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Polizei Hamburg|2d99fb1023e3",
+   "url": "https://taz.de/Drohnenueberwachung-der-Polizei-in-Hamburg-Neue-Augen-in-der-Luft/!6207282",
+   "page": "pages/2d99fb1023e3.txt",
+   "agency": {
+    "name": "Polizei Hamburg",
+    "country": "DE"
+   },
+   "people": [
+    "Falk Schnabel"
+   ],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "intent",
+     "words": "„Ziel ist es, ein flächendeckendes Drohnennetz über Hamburg zu spannen“, sagte der Polizeichef dem Hamburger Abendblatt. Diese werden stadtweit auf Dächern von Polizeiwachen geparkt und per Fernbedienung von der Polizei-Einsatzzentrale in Hamburg-Alsterdorf gesteuert.",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Polizeipräsident",
+     "words": "Was das bedeutet, hat nun Polizeipräsident Falk Schnabel bekanntgegeben.",
+     "person": "Falk Schnabel"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "Was das bedeutet, hat nun Polizeipräsident Falk Schnabel bekanntgegeben.",
+     "person": "Falk Schnabel"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Polizei Hamburg|7f99d511da2f",
+   "url": "https://www.polizei.hamburg/droneport-connect-2026-1194454",
+   "page": "pages/7f99d511da2f.txt",
+   "agency": {
+    "name": "Polizei Hamburg",
+    "country": "DE"
+   },
+   "people": [],
+   "expected": [],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Polizei Hamburg|6b4a4779b4af",
+   "url": "https://www.welt.de/regionales/hamburg/article6a1014c8af9f246e56410b28/innovation-wie-ein-autonomes-drohnenkonzept-die-polizeiarbeit-in-hamburg-revolutionieren-soll.html",
+   "page": "pages/6b4a4779b4af.txt",
+   "agency": {
+    "name": "Polizei Hamburg",
+    "country": "DE"
+   },
+   "people": [
+    "Sebastian Krause"
+   ],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "Es ist Teil eines Pilotprojekts, das die Hamburger Polizei derzeit erprobt.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Das System, das die Hamburger Polizei testet, stammt von DJI aus China, dem weltweit bekanntesten Hersteller ziviler Kameradrohnen. Am Anhänger steht „Dock 3“, im Inneren liegt eine Drohne der Matrice-Baureihe.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "Das System, das die Hamburger Polizei testet, stammt von DJI aus China, dem weltweit bekanntesten Hersteller ziviler Kameradrohnen. Am Anhänger steht „Dock 3“, im Inneren liegt eine Drohne der Matrice-Baureihe.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 2,
+     "words": "Zwei Drohnendocks haben die Polizisten auf den Aludeckel eines Pkw-Anhängers geschraubt.",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "leitet die Grundsatzabteilung der Hamburger Schutzpolizei",
+     "words": "„Der Einsatz von Drohnen ist für uns eigentlich schon Alltag“, sagt Sebastian Krause. Der 43-Jährige leitet die Grundsatzabteilung der Hamburger Schutzpolizei.",
+     "person": "Sebastian Krause"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "„Der Einsatz von Drohnen ist für uns eigentlich schon Alltag“, sagt Sebastian Krause. Der 43-Jährige leitet die Grundsatzabteilung der Hamburger Schutzpolizei.",
+     "person": "Sebastian Krause"
+    },
+    {
+     "question": "people",
+     "field": "championRole",
+     "value": "running",
+     "words": "„Der Einsatz von Drohnen ist für uns eigentlich schon Alltag“, sagt Sebastian Krause. Der 43-Jährige leitet die Grundsatzabteilung der Hamburger Schutzpolizei. Ihr ist auch das Luftkompetenzzentrum zugeordnet, in dem die Polizei ihre Drohnenprojekte bündelt.",
+     "person": "Sebastian Krause"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Alberta RCMP (K Division)|5690e20e4709",
+   "url": "https://rcmp.ca/en/alberta/news/2026/05/4353215",
+   "page": "pages/5690e20e4709.txt",
+   "agency": {
+    "name": "Alberta RCMP (K Division)",
+    "country": "CA"
+   },
+   "people": [
+    "Jay Jestings"
+   ],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "This endeavour dates back to May of 2024 when the Red Deer RCMP was part of a DFR pilot program held by K Division RCMP Air Services",
+     "person": null
+    },
+    {
+     "question": "date",
+     "field": "date",
+     "value": "2024-05",
+     "words": "This endeavour dates back to May of 2024",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "S/Sgt.",
+     "words": "says S/Sgt. Jay Jestings, Red Deer RCMP",
+     "person": "Jay Jestings"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "says S/Sgt. Jay Jestings, Red Deer RCMP",
+     "person": "Jay Jestings"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Alberta RCMP (K Division)|89c29cecc454",
+   "url": "https://rcmp.ca/en/alberta/news/2026/10/4357682",
+   "page": "pages/89c29cecc454.txt",
+   "agency": {
+    "name": "Alberta RCMP (K Division)",
+    "country": "CA"
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "Launched on June 18, 2026, the DFR program deploys drones to calls for service with responding personnel",
+     "person": null
+    },
+    {
+     "question": "date",
+     "field": "date",
+     "value": "2026-06-18",
+     "words": "Launched on June 18, 2026",
+     "person": null
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Alberta RCMP (K Division)|98ddece01585",
+   "url": "https://rcmp.ca/en/gazette/alberta-rcmp-expanding-use-drones-respond-calls-service",
+   "page": "pages/98ddece01585.txt",
+   "agency": {
+    "name": "Alberta RCMP (K Division)",
+    "country": "CA"
+   },
+   "people": [
+    "Paul Bruce"
+   ],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "RCMP tested the drones—referred to as Remotely Piloted Aircraft Systems (RPAS)— in the communities of Lac La Biche, Red Deer, and Stoney Nakoda First Nation.",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "the manager for the drone program at the RCMP's Air Services Branch",
+     "words": "says Paul Bruce, the manager for the drone program at the RCMP's Air Services Branch",
+     "person": "Paul Bruce"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "says Paul Bruce, the manager for the drone program at the RCMP's Air Services Branch",
+     "person": "Paul Bruce"
+    },
+    {
+     "question": "people",
+     "field": "championRole",
+     "value": "running",
+     "words": "says Paul Bruce, the manager for the drone program at the RCMP's Air Services Branch",
+     "person": "Paul Bruce"
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "in charge of Air Services in Alberta",
+     "words": "according to Inspector Corey Blize, who is in charge of Air Services in Alberta",
+     "person": "Corey Blize"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "according to Inspector Corey Blize, who is in charge of Air Services in Alberta",
+     "person": "Corey Blize"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Alberta RCMP (K Division)|1a5a9ab38dca",
+   "url": "https://www.canadianinstitute.com/rtcc-west/agenda",
+   "page": "pages/1a5a9ab38dca.txt",
+   "agency": {
+    "name": "Alberta RCMP (K Division)",
+    "country": "CA"
+   },
+   "people": [
+    "Corey Blize"
+   ],
+   "expected": [
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Inspector",
+     "words": "Inspector Corey BlizeOfficer in Charge, K Air ServicesAlberta RCMP",
+     "person": "Corey Blize"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "speaking",
+     "words": "Inspector Corey BlizeOfficer in Charge, K Air ServicesAlberta RCMP",
+     "person": "Corey Blize"
+    },
+    {
+     "question": "people",
+     "field": "championRole",
+     "value": "running",
+     "words": "Inspector Corey BlizeOfficer in Charge, K Air ServicesAlberta RCMP",
+     "person": "Corey Blize"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "York Regional Police|4e4056778003",
+   "url": "https://blueline.ca/events/oacp-blue-line-expo-2026",
+   "page": "pages/4e4056778003.txt",
+   "agency": {
+    "name": "York Regional Police",
+    "country": "CA"
+   },
+   "people": [
+    "Jim MacSween"
+   ],
+   "expected": [
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Chief",
+     "words": "Chief Jim MacSween, York Regional Police",
+     "person": "Jim MacSween"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "speaking",
+     "words": "Chief Jim MacSween, York Regional Police",
+     "person": "Jim MacSween"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "York Regional Police|77ddbbd21fe3",
+   "url": "https://canadianinstitute.com/rtcc/agenda",
+   "page": "pages/77ddbbd21fe3.txt",
+   "agency": {
+    "name": "York Regional Police",
+    "country": "CA"
+   },
+   "people": [
+    "Jason Hayes"
+   ],
+   "expected": [
+    {
+     "question": "people",
+     "field": "role",
+     "value": "S/Sgt.",
+     "words": "S/Sgt. Jason HayesReal Time Operations CentreYork Regional Police",
+     "person": "Jason Hayes"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "speaking",
+     "words": "S/Sgt. Jason HayesReal Time Operations CentreYork Regional Police",
+     "person": "Jason Hayes"
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "York Regional Police|cbddb07e96c7",
+   "url": "https://www.yrp.ca/explore/our-work/drone-first-responder",
+   "page": "pages/cbddb07e96c7.txt",
+   "agency": {
+    "name": "York Regional Police",
+    "country": "CA"
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "intent",
+     "words": "York Regional Police is launching a Drone First Responder pilot program.",
+     "person": null
+    },
+    {
+     "question": "date",
+     "field": "date",
+     "value": "2026-05",
+     "words": "During the pilot project, beginning in May 2026, drones will be deployed in select locations in Newmarket, Markham and Vaughan.",
+     "person": null
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Medicine Hat Police Service|1a5a9ab38dca",
+   "url": "https://www.canadianinstitute.com/rtcc-west/agenda",
+   "page": "pages/1a5a9ab38dca.txt",
+   "agency": {
+    "name": "Medicine Hat Police Service",
+    "country": "CA"
+   },
+   "people": [
+    "Raj Saini"
+   ],
+   "expected": [],
+   "audited": "31 Oct 2026, independent reader"
+  },
+  {
+   "id": "Medicine Hat Police Service|5e3fe2f402e5",
+   "url": "https://www.mhps.ca/posts/post/71293",
+   "page": "pages/5e3fe2f402e5.txt",
+   "agency": {
+    "name": "Medicine Hat Police Service",
+    "country": "CA"
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "The Medicine Hat Police Service, in partnership with Skydio, a drone technology provider, is conducting a three-day remotely operated drone pilot program to evaluate the operational feasibility of using drones piloted from police headquarters to support police response.",
+     "person": null
+    }
+   ],
+   "audited": "31 Oct 2026, independent reader"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+  "country": "LU",
+  "source_list": "police.public.lu: À propos de la Police, Trouver un commissariat, the four Directions régionales, Services et unités — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Grand Ducal Police",
+      "native_name": "Police grand-ducale",
+      "country": "LU",
+      "agency_type": "police_national",
+      "region": "Luxembourg",
+      "domain": "police.public.lu",
+      "proof_url": "https://police.public.lu/fr/votre-police/postes-police.html",
+      "checked_on": "2026-11-06",
+      "notes": "National police; its site writes 'Direction générale de la Police grand-ducale, 1 A-F, rue de Trèves L-2632 Findel'. Led by a directeur général (Pascal Peters since 2024, per À propos de la Police). No public business register number for state bodies. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (postcode 2632 FINDEL → locality Findel → commune Sandweiler, canton 04)."
+    },
+    {
+      "name": "Grand Ducal Police Regional Directorate Capital",
+      "native_name": "Direction régionale Capitale",
+      "country": "LU",
+      "agency_type": "police_local",
+      "region": "Luxembourg-Ville",
+      "domain": null,
+      "proof_url": "https://police.public.lu/fr/votre-police/postes-police/direction-region-capitale.html",
+      "checked_on": "2026-11-06",
+      "notes": "The page writes 'Direction régionale \"…\"' (with quotes). One of four regional directorates of the Police grand-ducale ('La Région Capitale avec siège à Luxembourg-Ville comprend les commissariats …'). Internal unit, not a separate legal body. Address 1, rue Marie et Pierre Curie L-1369 Luxembourg. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Luxembourg → commune Luxembourg, canton 00).",
+      "parent": "Police grand-ducale"
+    },
+    {
+      "name": "Grand Ducal Police Regional Directorate Centre-East",
+      "native_name": "Direction régionale Centre-Est",
+      "country": "LU",
+      "agency_type": "police_local",
+      "region": "Grevenmacher",
+      "domain": null,
+      "proof_url": "https://police.public.lu/fr/votre-police/postes-police/direction-region-centre-est.html",
+      "checked_on": "2026-11-06",
+      "notes": "The page writes 'Direction régionale \"…\"' (with quotes). One of four regional directorates ('La Région Centre-Est avec siège à Grevenmacher'). Internal unit. Address 48, rue de Machtum L-6753 Grevenmacher. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Grevenmacher → commune Grevenmacher, canton 12).",
+      "parent": "Police grand-ducale"
+    },
+    {
+      "name": "Grand Ducal Police Regional Directorate North",
+      "native_name": "Direction régionale Nord",
+      "country": "LU",
+      "agency_type": "police_local",
+      "region": "Diekirch",
+      "domain": null,
+      "proof_url": "https://police.public.lu/fr/votre-police/postes-police/direction-region-nord.html",
+      "checked_on": "2026-11-06",
+      "notes": "The page writes 'Direction régionale \"…\"' (with quotes). One of four regional directorates ('La Région Nord avec siège à Diekirch'). Internal unit. Address 8, rue Alexis Heck L-9242 Diekirch. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Diekirch → commune Diekirch, canton 07).",
+      "parent": "Police grand-ducale"
+    },
+    {
+      "name": "Grand Ducal Police Regional Directorate South-West",
+      "native_name": "Direction régionale Sud-Ouest",
+      "country": "LU",
+      "agency_type": "police_local",
+      "region": "Esch-sur-Alzette",
+      "domain": null,
+      "proof_url": "https://police.public.lu/fr/votre-police/postes-police/direction-region-sud-ouest.html",
+      "checked_on": "2026-11-06",
+      "notes": "The page writes 'Direction régionale \"…\"' (with quotes). One of four regional directorates ('La Région Sud-Ouest avec siège à Esch-sur-Alzette'). Internal unit. Address 104, boulevard Kennedy L-4171 Esch/Alzette. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Esch-sur-Alzette → commune Esch-sur-Alzette, canton 03).",
+      "parent": "Police grand-ducale"
+    },
+    {
+      "name": "Grand Ducal Police Air Support (SUPA)",
+      "native_name": "Support aérien (SUPA)",
+      "country": "LU",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://police.public.lu/fr/votre-police/services-et-unites/supa.html",
+      "checked_on": "2026-11-06",
+      "notes": "The police drone and helicopter service: 'Il utilise deux moyens complémentaires : les hélicoptères et les drones … Les drones complètent depuis 2024 ces capacités'; 'Le Service support aérien fait partie de l'Unité de garde et d'appui opérationnel — UGAO'. Internal unit; no address on its page, so region blank.",
+      "parent": "Police grand-ducale"
+    },
+    {
+      "name": "Grand Ducal Police Special Unit (USP)",
+      "native_name": "Unité spéciale de la Police (USP)",
+      "country": "LU",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://police.public.lu/fr/votre-police/services-et-unites/usp.html",
+      "checked_on": "2026-11-06",
+      "notes": "Special intervention unit of the Police grand-ducale. Internal unit; no address on its page, so region blank.",
+      "parent": "Police grand-ducale"
+    },
+    {
+      "name": "Grand Ducal Police Airport Unit (UPA)",
+      "native_name": "Unité de la police de l'aéroport (UPA)",
+      "country": "LU",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://police.public.lu/fr/votre-police/services-et-unites/upa.html",
+      "checked_on": "2026-11-06",
+      "notes": "Police unit at Luxembourg airport (Findel): airport security and border control for non-Schengen travel. Internal unit; no address on its page, so region blank. The only border-control body found in Luxembourg (no separate border guard).",
+      "parent": "Police grand-ducale"
+    }
+  ]
+}

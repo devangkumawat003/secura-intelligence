@@ -1,0 +1,20 @@
+{
+  "country": "NL",
+  "not_included": [
+    {
+      "native_name": "Veiligheidsberaad",
+      "proof_url": "https://www.veiligheidsberaad.nl/samenstelling-en-leden",
+      "reason": "'de voorzitters van de veiligheidsregio’s gezamenlijk' (Wvr, page b1933f32): a meeting of chairs, not a legal body or buyer."
+    },
+    {
+      "native_name": "GHOR (per veiligheidsregio)",
+      "proof_url": "https://wetten.overheid.nl/BWBR0027466",
+      "reason": "Part of each veiligheidsregio (Wvr art. 10), not a separate body; the 25 regions are already accounts."
+    },
+    {
+      "native_name": "Nationaal Crisiscentrum",
+      "proof_url": "https://organisaties.overheid.nl/98010/Nationaal_Coordinator_Terrorismebestrijding_en_Veiligheid/",
+      "reason": "Part of the NCTV; not a separate register row."
+    }
+  ]
+}

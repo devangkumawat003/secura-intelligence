@@ -1,0 +1,688 @@
+
+========== ACCOUNT 0440dbc4-4808-4e9e-bbc6-366476550801 · Danish Defence Acquisition and Logistics Organisation (DALO/FMI) | Forsvarsministeriets Materiel- og Indkøbsstyrelse · 41 facts waiting
+#1 dock · second reader: - · {"vendor":"Saab AB","count":26,"site":"Søværnets skibe"}
+   page: Anskaffelse af Remote Weapon Stations · https://ted.europa.eu/en/notice/-/detail/713421-2026 · published ? · [17341ad2-c522-41e0-8fd8-571e863c6e84]
+   - vendor = "Saab AB" · words: "agter at indgå en kontrakt med Saab AB om anskaffelse af i alt 26 stk. fjernbetjente våbenstationer"
+     EN: "intends to enter into a contract with Saab AB for the procurement of a total of 26 remote weapon stations"
+   - count = 26 · words: "anskaffelse af i alt 26 stk. fjernbetjente våbenstationer"
+     EN: "procurement of a total of 26 remote weapon stations"
+   - site = "Søværnets skibe" · words: "til brug på Søværnets skibe"
+     EN: "for use on the Danish Navy's ships"
+   ids: f6ca67f5-2383-4bd4-b6ab-2b9bc123e12d,d30dacee-cb64-492e-a47d-46a60b16e95a,6cd4d8da-bb3c-40ed-9566-f39bf19ac6a8
+
+#2 stage · second reader: - · {"stage":"procurement"}
+   page: Acquisition and support of Drone Remote ID (DRID) sensors · https://ted.europa.eu/en/notice/-/detail/580597-2026 · published ? · [46ff4bbc-b384-4cbe-a977-c739d9d1fe86]
+   - stage = "procurement" · words: "Procedure: Drone remote ID (DRID) sensors and support solution for 4 years."
+   ids: 51d82cba-40b2-4d6f-862a-63ae5264aef5
+
+#3 stage · second reader: - · {"stage":"procurement"}
+   page: NATO Class 1 mini/micro multirotor Strike UAS for the Danish Defence · https://ted.europa.eu/en/notice/-/detail/731527-2026 · published ? · [20cbe014-7feb-4787-8ef8-6099838f7335]
+   - stage = "procurement" · words: "Under the awarded contract, DALO has purchased ten sets of unmanned aerial systems ("UAS") with strike ability."
+   ids: 77a86a15-2b9b-40bd-92aa-c3561fffe3d8
+
+#4 stage · second reader: - · {"stage":"intent"}
+   page: Anskaffelse af Remote Weapon Stations · https://ted.europa.eu/en/notice/-/detail/713421-2026 · published ? · [17341ad2-c522-41e0-8fd8-571e863c6e84]
+   - stage = "intent" · words: "Forsvarsministeriets Materiel- og Indkøbsstyrelses (herefter ”FMI”) agter at indgå en kontrakt med Saab AB om anskaffelse af i alt 26 stk. fjernbetjente våbenstationer"
+     EN: "The Danish Ministry of Defence Acquisition and Logistics Organisation (hereinafter “FMI”) intends to enter into a contract with Saab AB for the procurement of a total of 26 remote weapon stations"
+   ids: 2ea7359d-76d9-4cb6-ac0f-e6ea12c1bccc
+
+#5 stage · second reader: ok · {"stage":"procurement"}
+   page: Acquisition of NATO Class 1, Small, Unmanned Aircraft Systems (UAS), including sustainment, support and training · https://ted.europa.eu/en/notice/-/detail/175084-2025 · published ? · [de9f25b6-3384-408b-a729-540c2336995a]
+   - stage = "procurement" · words: "The framework agreement covers the purchase of NATO Class I, Small, Unmanned Aircraft System (hereafter UAS) for the Danish MoD."
+     second reader: The framework agreement covers a purchase, which qualifies as procurement.
+   - date = "2025-02-07" · words: "Contract concluded: 2025-02-07"
+     second reader: The page states the contract was concluded on 2025-02-07.
+   ids: e079a033-f3c3-4101-a501-9e60d55612db,96624aee-5904-4a55-8f86-b0d05a59804c  (date row: 96624aee-5904-4a55-8f86-b0d05a59804c)
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: Market dialog regarding the acquisition of Area denial Weapon · https://ted.europa.eu/en/notice/-/detail/478683-2026 · published ? · [ff9dfacf-1247-4465-9996-a03d591249fc]
+   - stage = "intent" · words: "The Danish Ministry of Defence Acquisition and Logistics Organisation (DALO) is planning to acquire an area denial weapon system for the engagement of armoured vehicles, including main battle tanks."
+     second reader: The page says DALO is planning to acquire the system, which supports intent.
+   ids: bf4eb02c-3e56-4e3a-b25d-afe7fc64c74f
+
+#7 stage · second reader: ok · {"stage":"procurement"}
+   page: Micro FPV-training UAS for the Danish Defence · https://ted.europa.eu/en/notice/-/detail/485937-2026 · published ? · [b63fd5ee-0c9a-4faa-97a5-83f1edf57602]
+   - stage = "procurement" · words: "DALO has purchased 25 sets of micro FPV unmanned aerial systems from AA Defence ApS."
+     second reader: The page says DALO has purchased the systems, which supports procurement.
+   - date = "2026-06-01" · words: "Contract concluded: 2026-06-01"
+     second reader: The page states the contract was concluded on 2026-06-01.
+   ids: 2cec2d8b-bf2e-46cd-988e-3d5e64db7dc0,02dad2d7-3557-47dc-aca6-786452bfa3ee  (date row: 02dad2d7-3557-47dc-aca6-786452bfa3ee)
+
+#8 stage · second reader: wrong · {"stage":"procurement"}
+   page: Military Droneguardian shotguns · https://ted.europa.eu/en/notice/-/detail/635288-2026 · published ? · [fa0848f1-1471-4c24-9b83-d268bd0c486e]
+   - stage = "procurement" · words: "FMI skal anskaffe militære antidrone haglgeværer herunder reservedele og tilhørende ammunition, til at inddække et akut behov for at opbygge Forsvarets kapacitet på området."
+     EN: "FMI is to procure military anti-drone shotguns including spare parts and associated ammunition, to cover an urgent need to build up the Danish Defence's capacity in this area."
+     second reader: The quoted Danish says FMI shall acquire the equipment, which indicates intent; it does not establish procurement under the stage rules.
+   ids: 43148aae-f157-4891-80dd-5d30017f8e67
+
+#9 stage · second reader: ok · {"stage":"procurement"}
+   page: NATO Class 1 mini/micro multirotor Strike UAS for the Danish Defence · https://ted.europa.eu/en/notice/-/detail/731527-2026 · published ? · [272fa75a-77c2-421e-a3e4-f952a0ccb7ed]
+   - stage = "procurement" · words: "Under the awarded contract, DALO has purchased ten sets of unmanned aerial systems ("UAS") with strike ability."
+     second reader: The awarded contract and purchase justify procurement.
+   - date = "2026-10-16" · words: "Contract concluded: 2026-10-16"
+     second reader: The page states the contract was concluded on 2026-10-16.
+   ids: ae854108-eceb-4f4d-bdfe-2a54bf96e48f,fb95478d-355f-487b-a9b5-442821a7333b  (date row: fb95478d-355f-487b-a9b5-442821a7333b)
+
+#10 stage · second reader: ok · {"stage":"intent"}
+   page: Markedsdialog i forbindelse med anskaffelse af nyt fartøj til Marinehjemmeværnet · https://ted.europa.eu/en/notice/-/detail/216809-2026 · published ? · [e60cf285-cf6a-4f8a-95e5-7bb0684a4bec]
+   - stage = "intent" · words: "Forsvarsministeriets Materiel- og Indkøbsstyrelse (FMI) skal anskaffe nyt fartøj til Marinehjemmeværnet"
+     EN: "The Danish Ministry of Defence Acquisition and Logistics Organisation (FMI) is to acquire a new vessel for the Home Guard at Sea"
+     second reader: The page says FMI shall acquire a new vessel; this supports intent, though drones are mentioned only as possible future equipment.
+   ids: 14d5c80c-9525-4c50-89fd-02d6ea13b23a
+
+#11 stage · second reader: not_supported · {"stage":"intent"}
+   page: Dansk dronekonference udvides og sætter spot på brugen af droner inden for sikkerhed og forsvar | Odense Robotics · https://via.ritzau.dk/pressemeddelelse/14298993/dansk-dronekonference-udvides-og-saetter-spot-pa-brugen-af-droner-inden-for-sikkerhed-og-forsvar?publisherId=13562528&lang=da · published ? · [4138d65f-97b2-4d9e-aaaa-96faf9f81a1c]
+   - stage = "intent" · words: "vil forklare, hvordan virksomheder – også dem uden tidligere erfaring i forsvarssektoren – kan samarbejde med FMI om nye droneløsninger."
+     EN: "will explain how companies—including those without prior experience in the defence sector—can collaborate with FMI on new drone solutions."
+     second reader: This describes what Nerup will explain, not an intent or stage for an agency drone programme.
+   ids: bb89c777-9130-47ae-8151-098b52a01d4a
+
+#12 stage · second reader: wrong · {"stage":"ended"}
+   page: 661266-2021 - Resultater See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/661266-2021/pdf · published ? · [e0384096-b603-4dd2-a4cd-ebac39dc54a5]
+   - stage = "ended" · words: "FMI har dog, grundet dennes ændringer i behovet for indkøbet af droner, ønsket at træde ud af kontrakten."
+     EN: "FMI has, however, due to its changed need for the purchase of drones, wished to withdraw from the contract."
+     second reader: The passage says FMI wished to withdraw from the contract; it does not say the programme ended.
+   - date = "2021-12-21" · words: "21/12/2021"
+     EN: "21/12/2021"
+     second reader: The date appears as 21/12/2021.
+   ids: a043083e-e341-4f94-85a9-422e14a96ba0,365fe8a6-18a8-4b8f-b402-a348497eb993  (date row: 365fe8a6-18a8-4b8f-b402-a348497eb993)
+
+#13 stage · second reader: not_supported · {"stage":"intent"}
+   page: Jobannonce: Tre fuldmægtige til nyt team for Forsvarets droneplan og internationalt samarbejde om UAS og Counter-UAS · https://jobnet.dk/find-job/214e2029-c4eb-4baf-840a-36f20a98f9ee · published ? · [84a80ec5-f97e-48fc-82e3-b0a363b48632]
+   - stage = "intent" · words: "Det nye team skal varetage forretningsområdets tværgående koordination: arbejdet med Forsvarets droneplan, sagsbehandlingen af vores internationale samarbejder på droneområdet og udviklingen af vores interne IT-understøttelse, bl.a. inden for ledelsesinformation."
+     EN: "The new team will handle the business area's cross-functional coordination: work on the Danish Defence drone plan, processing our international cooperation in the drone field and development of our internal IT support, including management information."
+     second reader: The passage describes the new team's responsibilities but does not say the drone programme is planned or otherwise establish a stage.
+   - date = "2026-11-11" · words: "Ansøgningsfristen er onsdag, den 11. november 2026."
+     EN: "The application deadline is Wednesday, November 11, 2026."
+     second reader: The page gives the application deadline as Wednesday, 11 November 2026.
+   ids: 15c6e2c3-57d3-458f-b1ec-0f91f733097f,ee147580-3db7-4fb0-9950-e8ba4e8ff2d4  (date row: ee147580-3db7-4fb0-9950-e8ba4e8ff2d4)
+
+#14 stage · second reader: ok · {"stage":"procurement"}
+   page: See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/467577-2025/pdf · published ? · [0c726ae5-27fc-45b2-bef6-64cb19241b05]
+   - stage = "procurement" · words: "Dato for indgåelse af kontrakten: 12/05/2025"
+     EN: "Date of conclusion of the contract: 12/05/2025"
+     second reader: The page says the contract was concluded on 12/05/2025, supporting procurement.
+   ids: b5538d54-86e0-4c48-be7c-9c06a23093f6
+
+#15 stage · second reader: ok · {"stage":"procurement"}
+   page: 535740-2021 - Konkurrencevilkår See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/535740-2021/pdf · published ? · [cff4611d-c731-4698-971c-6cbdb2c409db]
+   - stage = "procurement" · words: "Rigspolitiet udbyder hermed på vegne af dansk politi og Forsvarsministeriets Materiel- og Indkøbsstyrelse en Rammeaftale om levering af droner."
+     EN: "Rigspolitiet hereby tenders, on behalf of the Danish police and the Danish Ministry of Defence Acquisition and Logistics Organisation, a framework agreement for the supply of drones."
+     second reader: The notice says Rigspolitiet is tendering a framework agreement for drone delivery.
+   - date = "2021-11-19" · words: "Dato: 19/11/2021 Tidspunkt: 12:00"
+     EN: "Date: 19/11/2021 Time: 12:00"
+     second reader: The deadline date is 19/11/2021, corresponding to 2021-11-19.
+   ids: 7b58de41-8153-40aa-a10f-af3d3cba45db,fd178bc1-e797-49b3-a14f-b20431a24959  (date row: fd178bc1-e797-49b3-a14f-b20431a24959)
+
+#16 stage · second reader: ok · {"stage":"procurement"}
+   page: See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/403428-2025/pdf · published ? · [95e357c0-9101-4934-9f4d-ef637712e80d]
+   - stage = "procurement" · words: "DALO and the Danish National Police seek to purchase unmanned aerial systems which fall under the scope of said directive."
+     second reader: The stated intent to purchase supports the procurement stage.
+   ids: 130b897a-2aa0-4766-bc44-05919b9a88cc
+
+#17 stage · second reader: not_supported · {"stage":"intent"}
+   page: Denmark to present defence drone plan to industry - Unmanned airspace · https://www.unmannedairspace.info/latest-news-and-information/denmark-to-present-defence-drone-plan-to-industry/ · published ? · [25435f8e-8523-4c71-b2d2-aa88c6666862]
+   - stage = "intent" · words: "DALO/FMI will present the drone plan"
+     second reader: The quoted words are not on the page; it says, “DALO/FMI will present the drone plan.”
+   ids: 07e15dad-4f44-43f3-92ef-156f1c69ef21
+
+#18 stage · second reader: ok · {"stage":"procurement"}
+   page: Terma wins Danish nationwide counter-drone contract, linking military and civilian sensors into sovereign AI-enabled defence network · https://defence-industry.eu/terma-wins-danish-nationwide-counter-drone-contract-linking-military-and-civilian-sensors-into-sovereign-ai-enabled-defence-network/ · published ? · [578ef1b2-66d1-4625-919e-61825358a219]
+   - stage = "procurement" · words: "The Danish Ministry of Defence Acquisition and Logistics Organisation, DALO, awarded the agreement as part of Denmark’s wider effort to build an integrated counter-drone capability."
+     second reader: DALO awarded the agreement, which supports procurement.
+   ids: 31f79e07-7870-4733-93c3-45dd13a0fc39
+
+#19 stage · second reader: ok · {"stage":"pilot"}
+   page: A Danish drone boat sitting at anchor in the Baltic filmed a 330-foot Russian corvette running past at 650 feet with its transponder off, tagged the crew and the helicopter on the pad, and got the quadcopter wrong, from a hull 39 feet long that travels on a trailer · https://www.autonocion.com/us/danish-drone-boat-baltic-russian/ · published ? · [db2c9a11-2dcf-4b84-83f1-644e417cd14d]
+   - stage = "pilot" · words: "Saildrone ran four Voyager uncrewed vessels for the Danish Ministry of Defence Acquisition and Logistics Organisation and published the tally in February."
+     second reader: The page says Saildrone ran four vessels for the Danish defence organisation; the experiment supports a pilot stage.
+   ids: f1bbf89e-2d8e-4198-adbb-4d8493ec6b00
+
+#20 stage · second reader: ok · {"stage":"procurement"}
+   page: Dynamic Purchasing System for Unmanned Aerial Systems · https://ted.europa.eu/en/notice/-/detail/403428-2025 · published ? · [b462a90f-5cf8-4255-8ab3-88b49d635b10]
+   - stage = "procurement" · words: "This Dynamic Purchasing System (DPS) is established by DALO and the National Danish Police for the acquisition of Unmanned Aerial Systems (UAS)."
+     second reader: The DPS is established for acquisition of UAS, which supports procurement.
+   ids: 4a66575e-a493-4439-9f79-2ad05d6b0ba2
+
+#21 stage · second reader: ok · {"stage":"procurement"}
+   page: FPV-training UAS for the Danish Defence · https://ted.europa.eu/en/notice/-/detail/484223-2026 · published ? · [8e3efb58-d98f-417e-b388-afa7b2e29577]
+   - stage = "procurement" · words: "DALO has purchased fifty sets of FPV unmanned aerial systems from Upteko ApS."
+     second reader: The page states that DALO has purchased the systems, supporting procurement.
+   ids: 790b3d36-cd54-48cd-aa6b-1eac149a5c40
+
+#22 stage · second reader: ok · {"stage":"procurement"}
+   page: Denmark-Ballerup: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/112317-2023 · published ? · [0dd9d559-df10-419b-84ec-877aa33a67b2]
+   - stage = "procurement" · words: "Title: Denmark-Ballerup: Unmanned aerial vehicles Buyer: Danish Ministry of Defence Acquisition and Logistics Organisation (DNK), Ballerup Published: 2023-02-22 Contract nature: supplies"
+     second reader: The TED contract notice identifies a supplies procurement for unmanned aerial vehicles.
+   - date = "2023-02-22" · words: "Published: 2023-02-22"
+     second reader: The publication date is stated as 2023-02-22.
+   ids: 513317ef-8d46-408e-8d23-fcdcf2d77d96,650ab7d6-fdc9-40a6-b18b-7ef041d143f6  (date row: 650ab7d6-fdc9-40a6-b18b-7ef041d143f6)
+
+#23 stage · second reader: ok · {"stage":"procurement"}
+   page: Airborne Maritime Pollution Surveillance · https://ted.europa.eu/en/notice/-/detail/567242-2026 · published ? · [504396bf-5748-48bc-9c6e-9d1331dcbb90]
+   - stage = "procurement" · words: "This tender concerns a contract for Airborne Maritime Pollution Surveillance."
+     second reader: The contract tender supports the procurement stage.
+   ids: 425ef687-ae65-4aef-9baf-364181445f8f
+
+#24 stage · second reader: ok · {"stage":"procurement"}
+   page: UAVs for training · https://ted.europa.eu/en/notice/-/detail/287546-2024 · published ? · [6b8b4ed2-a9fa-4a08-b068-cb52522aa68b]
+   - stage = "procurement" · words: "DALO has acquired 10 UAVs with EO/IR sensor and search light."
+     second reader: The notice says DALO has acquired the UAVs, which supports procurement.
+   - date = "2024-05-07" · words: "Contract concluded: 2024-05-07"
+     second reader: The contract conclusion date is stated as 2024-05-07.
+   ids: 8deda1f9-78a2-45ba-8853-1001d86a72b8,a55ec20f-b048-4577-be56-7ea02af99124  (date row: a55ec20f-b048-4577-be56-7ea02af99124)
+
+#25 stage · second reader: ok · {"stage":"procurement"}
+   page: Surveillance UAVs · https://ted.europa.eu/en/notice/-/detail/687765-2024 · published ? · [289343e1-f0e8-486a-a26e-af50a740e53e]
+   - stage = "procurement" · words: "The Danish Defence has acquired 10 cyber secure unmanned aerial systems."
+     second reader: “Has acquired” supports procurement under the stage rules.
+   ids: 9cb4050b-35a8-44ef-b9b4-2e084bfac527
+
+#26 stage · second reader: ok · {"stage":"intent"}
+   page: Maintenance agreement for MQ-9B SeaGuardian · https://ted.europa.eu/en/notice/-/detail/311477-2026 · published ? · [a05a2c30-922a-44f0-bf4e-0e1e0360e47e]
+   - stage = "intent" · words: "The Danish Ministry of Defence Acquisition and Logistics Organisation (DALO) wishes to engage in market dialogue regarding an agreement for maintenance of the MQ-9B SeaGuardian by OEM General Atomics for the Danish Armed Forces."
+     second reader: The RFI and market-dialogue wording supports intent; no contract or deployment is stated.
+   ids: 4e9a3f87-c305-4245-8384-627724e05878
+
+#27 money/tender · second reader: - · {"tender.deadline":"2026-09-21","tender.estimatedValue":8026000}
+   page: Acquisition and support of Drone Remote ID (DRID) sensors · https://ted.europa.eu/en/notice/-/detail/580597-2026 · published ? · [46ff4bbc-b384-4cbe-a977-c739d9d1fe86]
+   - tender.deadline = "2026-09-21" · words: "Deadline for tenders: 2026-09-21"
+   - tender.estimatedValue = 8026000 · words: "Estimated value: 8026000 EUR"
+   - date = "2026-08-21" · words: "Published: 2026-08-21"
+   ids: f2f083c4-6605-483f-a002-3899616f1967,81c5dabd-61f7-4522-8d89-bdcd9b201a98,97e71925-da88-4c3d-89d1-dae4b9ad07b0  (date row: 97e71925-da88-4c3d-89d1-dae4b9ad07b0)
+
+#28 money/tender · second reader: ok · {"tender.estimatedValue":1300000000}
+   page: Acquisition of NATO Class 1, Small, Unmanned Aircraft Systems (UAS), including sustainment, support and training · https://ted.europa.eu/en/notice/-/detail/175084-2025 · published ? · [de9f25b6-3384-408b-a729-540c2336995a]
+   - tender.estimatedValue = 1300000000 · words: "Estimated value: 1300000000 DKK"
+     second reader: The page states an estimated value of 1300000000 DKK.
+   ids: 2bdd0471-eb52-4984-8f47-1b8b9674de50
+
+#29 money/tender · second reader: wrong · {"tender.estimatedValue":"77260 EUR"}
+   page: NATO Class 1 mini/micro multirotor Strike UAS for the Danish Defence · https://ted.europa.eu/en/notice/-/detail/731527-2026 · published ? · [272fa75a-77c2-421e-a3e4-f952a0ccb7ed]
+   - tender.estimatedValue = "77260 EUR" · words: "Awarded value: 77260 EUR"
+     second reader: The page calls this the awarded value, not the estimated value.
+   ids: 87f37e9e-6d43-48a0-8660-d91cd9ea4c14
+
+#30 money/tender · second reader: not_supported · {"tender.title":"Rammeaftale vedr. levering af droner (II)","tender.estimatedValue":"DKK 20 mio."}
+   page: 661266-2021 - Resultater See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/661266-2021/pdf · published ? · [e0384096-b603-4dd2-a4cd-ebac39dc54a5]
+   - tender.title = "Rammeaftale vedr. levering af droner (II)" · words: "Rammeaftale vedr. levering af droner (II)"
+     EN: "Framework agreement concerning the supply of drones (II)"
+     second reader: The title is stated, but the proposal classifies it as money rather than a tender title.
+   - tender.estimatedValue = "DKK 20 mio." · words: "FMI's forventede forbrug i aftaleperioden er DKK 20 mio."
+     EN: "FMI's expected consumption during the agreement period is DKK 20 million."
+     second reader: The passage states FMI's expected consumption during the agreement period is DKK 20 million.
+   ids: 78a979ab-08fd-468a-8fcb-84a1f05f8fe7,af8a2b1b-f762-47a8-9d83-cc78475e5694
+
+#31 money/tender · second reader: ok · {"tender.title":"Rammeaftale vedr. levering af droner (II)","tender.estimatedValue":"33 000 000,00 DKK"}
+   page: 535740-2021 - Konkurrencevilkår See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/535740-2021/pdf · published ? · [cff4611d-c731-4698-971c-6cbdb2c409db]
+   - tender.title = "Rammeaftale vedr. levering af droner (II)" · words: "Rammeaftale vedr. levering af droner (II)"
+     EN: "Framework agreement concerning the supply of drones (II)"
+     second reader: The title appears exactly as quoted.
+   - tender.estimatedValue = "33 000 000,00 DKK" · words: "Værdi eksklusive moms: 33 000 000,00 DKK"
+     EN: "Value excluding VAT: 33,000,000.00 DKK"
+     second reader: The estimated value is stated as 33 000 000,00 DKK.
+   ids: 753ca801-f66a-401d-8d85-fb123c15d641,03df8820-881a-4133-a5e7-139e21ef6365
+
+#32 money/tender · second reader: ok · {"tender.title":"Dynamic Purchasing System for Unmanned Aerial Systems","tender.reference":"2025/014327","tender.deadline":"2031-12-31","tender.estimatedValue":"24 000 000,00 EUR"}
+   page: See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/403428-2025/pdf · published ? · [95e357c0-9101-4934-9f4d-ef637712e80d]
+   - tender.title = "Dynamic Purchasing System for Unmanned Aerial Systems" · words: "Titel: Dynamic Purchasing System for Unmanned Aerial Systems"
+     second reader: The title is stated exactly as proposed.
+   - tender.reference = "2025/014327" · words: "Intern ID: 2025/014327"
+     second reader: The passage states the internal ID as 2025/014327.
+   - tender.deadline = "2031-12-31" · words: "Frist for modtagelse af anmodninger om deltagelse: 31/12/2031 22:00:00 (UTC+00:00) vesteuropæisk tid, GMT"
+     EN: "Deadline for receipt of requests to participate: 31/12/2031 22:00:00 (UTC+00:00) Western European Time, GMT"
+     second reader: The deadline passage gives 31/12/2031.
+   - tender.estimatedValue = "24 000 000,00 EUR" · words: "Anslået værdi eksklusiv moms: 24 000 000,00 EUR"
+     EN: "Estimated value excluding VAT: 24 000 000,00 EUR"
+     second reader: The passage states the estimated value as 24 000 000,00 EUR.
+   ids: 5cf0c933-033c-4b76-a128-de5bddf3741b,26503e18-4f7b-4118-90cd-c437db69d752,115f2db6-b751-473f-96a5-bfd1067d9588,33633ddf-f9ba-4ff5-a6df-da22f493d72c
+
+#33 money/tender · second reader: ok · {"tender.estimatedValue":24000000}
+   page: Dynamic Purchasing System for Unmanned Aerial Systems · https://ted.europa.eu/en/notice/-/detail/403428-2025 · published ? · [b462a90f-5cf8-4255-8ab3-88b49d635b10]
+   - tender.estimatedValue = 24000000 · words: "Estimated value: 24000000 EUR"
+     second reader: The stated estimated value is 24000000 EUR.
+   - date = "2025-06-24" · words: "Published: 2025-06-24"
+     second reader: The page gives the publication date as 2025-06-24.
+   ids: 68aa10c5-ad0a-4971-bfcd-7db5aef5a434,e589579d-e27f-4deb-8a29-e06fbdea7b52  (date row: e589579d-e27f-4deb-8a29-e06fbdea7b52)
+
+#34 money/tender · second reader: wrong · {"tender.estimatedValue":"470250 EUR"}
+   page: FPV-training UAS for the Danish Defence · https://ted.europa.eu/en/notice/-/detail/484223-2026 · published ? · [8e3efb58-d98f-417e-b388-afa7b2e29577]
+   - tender.estimatedValue = "470250 EUR" · words: "Awarded value: 470250 EUR"
+     second reader: The page calls 470250 EUR the awarded value, not the estimated value.
+   ids: 683d16d0-d20b-49a1-bbd7-d5c6558f8b37
+
+#35 money/tender · second reader: ok · {"tender.title":"Denmark-Ballerup: Unmanned aerial vehicles"}
+   page: Denmark-Ballerup: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/112317-2023 · published ? · [0dd9d559-df10-419b-84ec-877aa33a67b2]
+   - tender.title = "Denmark-Ballerup: Unmanned aerial vehicles" · words: "Title: Denmark-Ballerup: Unmanned aerial vehicles"
+     second reader: The title is stated exactly as proposed.
+   ids: 1003dd15-6461-497d-9d24-ee62dbf9309b
+
+#36 money/tender · second reader: ok · {"tender.deadline":"2026-09-22","tender.estimatedValue":"500000000 DKK"}
+   page: Airborne Maritime Pollution Surveillance · https://ted.europa.eu/en/notice/-/detail/567242-2026 · published ? · [504396bf-5748-48bc-9c6e-9d1331dcbb90]
+   - tender.deadline = "2026-09-22" · words: "Deadline for tenders: 2026-09-22"
+     second reader: The page states this tender deadline exactly.
+   - tender.estimatedValue = "500000000 DKK" · words: "Estimated value: 500000000 DKK"
+     second reader: The page states the estimated value as 500000000 DKK.
+   ids: d7e132f4-8571-4eb3-b863-48baeef9dea2,00e26273-a9f8-4f24-adfc-3b94433e6c6f
+
+#37 money/tender · second reader: ok · {"tender.title":"Maintenance agreement for MQ-9B SeaGuardian"}
+   page: Maintenance agreement for MQ-9B SeaGuardian · https://ted.europa.eu/en/notice/-/detail/311477-2026 · published ? · [a05a2c30-922a-44f0-bf4e-0e1e0360e47e]
+   - tender.title = "Maintenance agreement for MQ-9B SeaGuardian" · words: "Title: Maintenance agreement for MQ-9B SeaGuardian"
+     second reader: The title matches the page exactly.
+   ids: 141b83c1-854a-4333-acfb-7493ddf37e9c
+
+#38 people · second reader: ok · {"role":"Major og chef for Forsvarets Industrikontor","proofType":"speaking"}
+   page: Dansk dronekonference udvides og sætter spot på brugen af droner inden for sikkerhed og forsvar | Odense Robotics · https://via.ritzau.dk/pressemeddelelse/14298993/dansk-dronekonference-udvides-og-saetter-spot-pa-brugen-af-droner-inden-for-sikkerhed-og-forsvar?publisherId=13562528&lang=da · published ? · [4138d65f-97b2-4d9e-aaaa-96faf9f81a1c]
+   - role = "Major og chef for Forsvarets Industrikontor" · words: "Major Aske Nerup, Major og chef for Forsvarets Industrikontor i Forsvarsministeriets Materiel- og Indkøbsstyrelse"
+     EN: "Major Aske Nerup, Major and head of the Defence Industry Office in the Danish Ministry of Defence Acquisition and Logistics Organisation"
+     second reader: The stated role matches the title given for Major Aske Nerup.
+   - proofType = "speaking" · words: "Major Aske Nerup, Major og chef for Forsvarets Industrikontor i Forsvarsministeriets Materiel- og Indkøbsstyrelse, vil forklare"
+     EN: "Major Aske Nerup, Major and head of the Defence Industry Office in the Danish Ministry of Defence Acquisition and Logistics Organisation, will explain"
+     second reader: The text says Major Aske Nerup will explain, supporting that he is speaking.
+   ids: 5c3bd6b0-7516-4a2f-bff2-3a8e0d67231c,56b520a7-360d-4af2-8bdd-76c514d5b5b4
+
+#39 people · second reader: not_supported · {"role":"souschef"}
+   page: Jobannonce: Tre fuldmægtige til nyt team for Forsvarets droneplan og internationalt samarbejde om UAS og Counter-UAS · https://jobnet.dk/find-job/214e2029-c4eb-4baf-840a-36f20a98f9ee · published ? · [84a80ec5-f97e-48fc-82e3-b0a363b48632]
+   - role = "souschef" · words: "Hvis du vil høre mere om stillingerne, er du velkommen til at kontakte souschef Johan på telefon 4013 3135."
+     EN: "If you would like to hear more about the positions, you are welcome to contact deputy head Johan by phone at 4013 3135."
+     second reader: The contact is called souschef Johan, but the proposal omits his full name; the role alone is not stated with this value as a person-role pair.
+   - role = "HR-konsulent" · words: "Har du spørgsmål til løn- og ansættelsesvilkår er du velkommen til at kontakte Personelkommandoen, HR-konsulent Birgit Jepsen på telefon 3266 5811."
+     EN: "If you have questions about salary and employment terms, you are welcome to contact the Personnel Command, HR consultant Birgit Jepsen by phone at 3266 5811."
+     second reader: The passage identifies Birgit Jepsen as HR-konsulent; the proposal omits the named person's identity.
+   ids: 2b1a067e-2d25-4157-8562-c5edb68575d8,5a7d4759-32cc-4b77-91b5-c315a4269a3b
+
+#40 people · second reader: wrong · {"role":"Chief of DALO","proofType":"signing"}
+   page: Terma wins Danish nationwide counter-drone contract, linking military and civilian sensors into sovereign AI-enabled defence network · https://defence-industry.eu/terma-wins-danish-nationwide-counter-drone-contract-linking-military-and-civilian-sensors-into-sovereign-ai-enabled-defence-network/ · published ? · [578ef1b2-66d1-4625-919e-61825358a219]
+   - role = "Chief of DALO" · words: "Lieutenant General Per Pugholm Olsen, Chief of DALO"
+     second reader: The passage names Lieutenant General Per Pugholm Olsen and gives his role as Chief of DALO.
+   - proofType = "signing" · words: "“I am pleased to sign this agreement, which will strengthen Denmark’s ability to maintain an up-to-date drone situational picture,” said Lieutenant General Per Pugholm Olsen, Chief of DALO."
+     second reader: The quote says he is pleased to sign the agreement; it does not state that the signing itself is proof of the programme.
+   ids: 6b7d0dcb-4b60-4801-9946-d47d64f37fdd,b1437968-c2d0-4ab3-96fb-def79b06ad14
+
+#41 date · second reader: - · {}
+   page: NATO Class 1 mini/micro multirotor Strike UAS for the Danish Defence · https://ted.europa.eu/en/notice/-/detail/731527-2026 · published ? · [20cbe014-7feb-4787-8ef8-6099838f7335]
+   - date = "2026-10-22" · words: "Published: 2026-10-22"
+   ids: 76afce77-32f8-4f61-bb2f-91f1e513b9d1  (date row: 76afce77-32f8-4f61-bb2f-91f1e513b9d1)
+
+
+========== ACCOUNT 22da698d-b985-4e0e-8188-2cd1845adc3c · South and Southern Jutland Police | Syd- og Sønderjyllands Politi · 7 facts waiting
+#1 dock · second reader: ok · {"vendor":"Globe"}
+   page: Politi-drone skal patruljere ved den dansk-tyske grænse · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/politi-drone-skal-patruljere-ved-den-dansk-tyske-graense · published ? · [4c569012-1c71-44d6-b75c-f976db695baa]
+   - vendor = "Globe" · words: "Der er tale om en fastvinget drone, leveret af den tyske producent Globe"
+     EN: "It is a fixed-wing drone, supplied by the German manufacturer Globe."
+     second reader: The passage identifies Globe as the German manufacturer that supplied the drone.
+   ids: 17768813-c878-4c23-85dd-880fc537a111
+
+#2 dock · second reader: ok · {"site":"Udlændingekontrolafdeling Vest (UKA Vest) i Padborg"}
+   page: Politi-drone skal patruljere ved den dansk-tyske grænse · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/politi-drone-skal-patruljere-ved-den-dansk-tyske-graense · published ? · [4c569012-1c71-44d6-b75c-f976db695baa]
+   - site = "Udlændingekontrolafdeling Vest (UKA Vest) i Padborg" · words: "Dronen får fast base i Udlændingekontrolafdeling Vest (UKA Vest) i Padborg, hvor betjente er særligt uddannede i at betjene dronen og kameraet"
+     EN: "The drone will have a permanent base at the West Immigration Control Department (UKA Vest) in Padborg, where officers are specially trained to operate the drone and camera."
+     second reader: The passage names UKA Vest in Padborg as the drone's base.
+   ids: a06686af-d8d7-4871-b721-fa2d64b728a0
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drones disrupt flights at second Danish airport in a week | Reuters · https://www.reuters.com/business/aerospace-defense/denmarks-aalborg-airport-closed-due-drones-airspace-2025-09-24/ · published ? · [48480788-74ef-442b-9629-c62a3233a75b]
+   - stage = "deployed" · words: "Southern Jutland police said in a post on X that drones had also been observed near the airports in the Danish towns of Esbjerg, Sonderborg and Skrydstrup."
+     second reader: This passage reports drone sightings near airports; it does not establish an agency drone programme in deployment.
+   ids: 68b091e9-53eb-422b-88fd-0bc3191ebd7c
+
+#5 stage · second reader: ok · {"stage":"procurement"}
+   page: Politi-drone skal patruljere ved den dansk-tyske grænse · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/politi-drone-skal-patruljere-ved-den-dansk-tyske-graense · published ? · [4c569012-1c71-44d6-b75c-f976db695baa]
+   - stage = "procurement" · words: "Som den første politikreds i Danmark har Syd- & Sønderjyllands Politi anskaffet en fastvinget drone."
+     EN: "As the first police district in Denmark, Syd- & Sønderjyllands Politi has acquired a fixed-wing drone."
+     second reader: Anskaffet means acquired, which supports procurement.
+   ids: ef86891f-3c9b-4d50-a9f1-ad3cbd83504e
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: Politi-drone skal patruljere ved den dansk-tyske grænse · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/politi-drone-skal-patruljere-ved-den-dansk-tyske-graense · published ? · [4c569012-1c71-44d6-b75c-f976db695baa]
+   - stage = "intent" · words: "En nyindkøbt fastvinget drone skal fra mandag supplere politiets indsats ved den dansk-tyske grænse."
+     EN: "A newly purchased fixed-wing drone is to supplement the police effort at the Danish-German border from Monday."
+     second reader: The future-tense sentence that the drone is to supplement police efforts supports intent.
+   ids: 2597b3cd-1ead-4405-9f2c-120dd0e803bb
+
+#7 people · second reader: ok · {"role":"politidirektør"}
+   page: Politi-drone skal patruljere ved den dansk-tyske grænse · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/politi-drone-skal-patruljere-ved-den-dansk-tyske-graense · published ? · [4c569012-1c71-44d6-b75c-f976db695baa]
+   - role = "politidirektør" · words: "oplyser politidirektør Frits Kjeldsen fra Syd- & Sønderjyllands Politi."
+     EN: "police director Frits Kjeldsen from Syd- & Sønderjyllands Politi states."
+     second reader: The passage gives Frits Kjeldsen the role of politidirektør.
+   - role = "kontorchef" · words: "fortæller kontorchef Signe Finderup Slot."
+     EN: "office manager Signe Finderup Slot relates."
+     second reader: The passage gives Signe Finderup Slot the role of kontorchef.
+   ids: da99092f-6614-42d1-a457-0b7dc6aefae7,430128e9-ce02-4576-ae5d-28bc7a70a7d1
+
+
+========== ACCOUNT 3c9dcf1e-ab8d-4005-a4fe-8de78c4d8db9 · North Jutland Police | Nordjyllands Politi · 3 facts waiting
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drones disrupt flights at second Danish airport in a week | Reuters · https://www.reuters.com/business/aerospace-defense/denmarks-aalborg-airport-closed-due-drones-airspace-2025-09-24/ · published ? · [48480788-74ef-442b-9629-c62a3233a75b]
+   - stage = "deployed" · words: "Northern Jutland police told reporters "more than one drone" had been sighted near Aalborg airport and they were flying with lights on."
+     second reader: This passage describes drones sighted near the airport, not an agency drone programme in deployment.
+   ids: f4fa2b51-eb49-4d5d-ad17-a6f402a87dd5
+
+#3 people · second reader: ok · {"proofType":"quoted"}
+   page: Second Danish airport shuts down after drone sightings, two days after Copenhagen disruption · https://www.firstpost.com/world/second-danish-airport-shuts-down-after-drone-sightings-two-days-after-copenhagen-disruption-13936686.html · published ? · [9d483449-631b-47dc-9891-d165371350d8]
+   - proofType = "quoted" · words: "“It is too early to say what the goal of the drones is and who is the actor behind it,” a police official said."
+     second reader: The page contains this quote and attributes it to a police official.
+   ids: 0b339294-2578-4d40-889e-94a05c162d32
+
+
+========== ACCOUNT 405a3100-1ff0-4311-b589-c860480f5d90 · Capital Region Emergency Medical Services | Region Hovedstadens Akutberedskab · 10 facts waiting
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://rn.dk/service/nyhedsbase-rn/2022/06/foerste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [2b3508b8-7fa4-4cd4-ad1e-4b07581f04cc]
+   - stage = "intent" · words: "Fra den 22. juni vil dronen foretage de første indledende testflyvninger, mens det forventes, at dronen vil være i operativ drift i uge 26, hvorefter den forhåbentlig kan være med til at redde liv i det nordjyske."
+     EN: "From 22 June, the drone will make its first initial test flights, while it is expected that the drone will be in operational service in week 26, after which it may hopefully help save lives in North Jutland."
+     second reader: The flights and expected operational start are future events, supporting intent.
+   ids: c9b6ebfd-c3a3-436b-8d79-d0a5c6342c3f
+
+#2 stage · second reader: ok · {"stage":"ended"}
+   page: Slut med nordjysk hjertestarter-drone · https://www.beredskabsinfo.dk/praehospital/slut-med-nordjysk-hjertestarter-drone/ · published ? · [d616d3fa-8766-4f2f-8f96-b4dab2ee46f5]
+   - stage = "ended" · words: "men nu lukker forsøgsordningen."
+     EN: "but now the trial arrangement is closing."
+     second reader: The page says the trial arrangement is closing.
+   ids: 5958deea-3155-4ed5-b459-48e7f10680c3
+
+#3 stage · second reader: ok · {"stage":"ended"}
+   page: Danmarks første hjertestarterdrone-projekt afsluttes for nu · https://rn.dk/service/nyhedsbase-rn/2023/04/danmarks-foerste-hjertestarterdrone-projekt-afsluttes-for-nu · published ? · [1cc847f6-2cae-44dd-9d76-14262dd23c05]
+   - stage = "ended" · words: "Hjertestarterdronen, der har fløjet rundt i Aalborg i snart et år, har vist sit værd, og afprøvningen afsluttes derfor som planlagt."
+     EN: "The defibrillator drone, which has been flying around Aalborg for almost a year, has proved its worth, and the trial is therefore concluded as planned."
+     second reader: The sentence says the trial is being concluded as planned, supporting ended.
+   ids: 31ec2b24-3221-4cde-873a-e278149d1924
+
+#4 stage · second reader: wrong · {"stage":"pilot"}
+   page: 
+	
+    Hjertestarteren kommer flyvende
+
+ · https://www.akutberedskabet-regionh.dk/nyheder/sider/droner.aspx · published ? · [4a313b86-5bfe-42a5-a695-5cbb2bcff1a3]
+   - stage = "pilot" · words: "I en testperiode på ti måneder i 2022-23 blev en drone i Aalborg sendt ud 16 gange med en hjertestarter, når der var mistanke om hjertestop."
+     EN: "During a test period of ten months in 2022–23, a drone in Aalborg was sent out 16 times with a defibrillator when cardiac arrest was suspected."
+     second reader: The ten-month test period and drone flights support the pilot stage.
+   - date = "2022" · words: "I en testperiode på ti måneder i 2022-23 blev en drone i Aalborg sendt ud 16 gange med en hjertestarter, når der var mistanke om hjertestop."
+     EN: "During a test period of ten months in 2022–23, a drone in Aalborg was sent out 16 times with a defibrillator when cardiac arrest was suspected."
+     second reader: The passage states the period as 2022-23, not just 2022.
+   ids: e6efead6-b32a-48ca-9f82-99ef802f1386,0f12856e-177c-4c39-8183-807d98afb85f  (date row: 0f12856e-177c-4c39-8183-807d98afb85f)
+
+#5 people · second reader: ok · {"proofType":"quoted","role":"anæstesilæge og PhD-studerende"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://rn.dk/service/nyhedsbase-rn/2022/06/foerste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [2b3508b8-7fa4-4cd4-ad1e-4b07581f04cc]
+   - proofType = "quoted" · words: "siger Louise Kollander."
+     EN: "says Louise Kollander."
+     second reader: The passage says “siger Louise Kollander” after her quoted statement.
+   - role = "anæstesilæge og PhD-studerende" · words: "Louise Kollander, der er anæstesilæge og PhD-studerende ved Region Hovedstadens Akutberedskab."
+     EN: "Louise Kollander, who is an anaesthesiologist and PhD student at the Emergency Medical Services, Capital Region of Denmark."
+     second reader: The passage gives Louise Kollander the stated role.
+   - role = "forsker og professor" · words: "Fredrik Folke, der er forsker og professor ved Region Hovedstadens Akutberedskab"
+     EN: "Fredrik Folke, who is a researcher and professor at the Emergency Medical Services, Capital Region of Denmark"
+     second reader: The passage gives Fredrik Folke the stated roles.
+   ids: 1e0355fe-daea-4b1e-b51b-ed4aa287d654,37683679-1ff6-4167-83fd-af8d04d01550,fd0c17ad-9ffe-417b-b862-935e96acba36
+
+#6 people · second reader: ok · {"role":"overlæge og forskningsleder i Region Hovedstadens Akutberedskab"}
+   page: Slut med nordjysk hjertestarter-drone · https://www.beredskabsinfo.dk/praehospital/slut-med-nordjysk-hjertestarter-drone/ · published ? · [d616d3fa-8766-4f2f-8f96-b4dab2ee46f5]
+   - role = "overlæge og forskningsleder i Region Hovedstadens Akutberedskab" · words: "siger Fredrik Folke, der er overlæge og forskningsleder i Region Hovedstadens Akutberedskab."
+     EN: "Fredrik Folke says, who is a senior physician and research director at Capital Region Emergency Medical Services."
+     second reader: The quoted passage gives Fredrik Folke this role.
+   ids: 6ed2bc96-e572-406e-ae28-5205d435d37d
+
+#7 people · second reader: ok · {"role":"overlæge og forskningsleder","proofType":"quoted"}
+   page: Danmarks første hjertestarterdrone-projekt afsluttes for nu · https://rn.dk/service/nyhedsbase-rn/2023/04/danmarks-foerste-hjertestarterdrone-projekt-afsluttes-for-nu · published ? · [1cc847f6-2cae-44dd-9d76-14262dd23c05]
+   - role = "overlæge og forskningsleder" · words: "siger Fredrik Folke, overlæge og forskningsleder i Region Hovedstadens Akutberedskab."
+     EN: "says Fredrik Folke, senior physician and research director in the Emergency Medical Services of the Capital Region."
+     second reader: The passage gives Fredrik Folke the role “overlæge og forskningsleder.”
+   - proofType = "quoted" · words: "siger Fredrik Folke, overlæge og forskningsleder i Region Hovedstadens Akutberedskab."
+     EN: "says Fredrik Folke, senior physician and research director in the Emergency Medical Services of the Capital Region."
+     second reader: The passage attributes the statement to Fredrik Folke with “siger,” supporting quoted.
+   ids: 878d9e0f-07e7-4f16-87a9-1f20e19a735a,9a1e9b79-6b69-4a42-b52a-67ac5f02e4f4
+
+#8 people · second reader: ok · {"role":"anæstesilæge og Ph.d.-studerende i Akutberedskabet"}
+   page: 
+	
+    Hjertestarteren kommer flyvende
+
+ · https://www.akutberedskabet-regionh.dk/nyheder/sider/droner.aspx · published ? · [4a313b86-5bfe-42a5-a695-5cbb2bcff1a3]
+   - role = "anæstesilæge og Ph.d.-studerende i Akutberedskabet" · words: "forklarer Louise Kollander Jakobsen, anæstesilæge og Ph.d.-studerende i Akutberedskabet:"
+     EN: "Louise Kollander Jakobsen explains, anesthesiologist and PhD student in the Emergency Medical Services:"
+     second reader: The passage gives this exact role for Louise Kollander Jakobsen.
+   ids: b25a45b0-f084-4e9b-89df-129c592bac54
+
+#9 people · second reader: ok · {"role":"researcher, and professor","proofType":"quoted"}
+   page: Aalborg, Denmark, next in line for Everdrone’s lifesaving drone system | Everdrone · https://everdrone.com/news-article/aalborg-denmark-next-in-line-for-everdrones-lifesaving-drone-system · published ? · [3470e223-100c-4587-91cd-94d24b92086e]
+   - role = "researcher, and professor" · words: "says Fredrik Folke, researcher, and professor at Region Hovedstadens Akutberedskab."
+     second reader: The page gives Fredrik Folke’s role as researcher and professor.
+   - proofType = "quoted" · words: "“The last couple of years, the survival rate for cardiac arrest patients has increased in Denmark. But still, we see a huge potential to be even better which is why we see it as important to try out new technology, to get facts on how drone deliveries can play its part”, says Fredrik Folke,"
+     second reader: The passage is a direct quotation attributed to Fredrik Folke.
+   ids: 892cd533-97e4-47ca-bddb-98f9016e01b7,de35a099-e5f4-40fe-bacc-0495f38c511c
+
+#10 people · second reader: ok · {"role":"anaesthesiologist, and researcher"}
+   page: Aalborg, Denmark, next in line for Everdrone’s lifesaving drone system | Everdrone · https://everdrone.com/news-article/aalborg-denmark-next-in-line-for-everdrones-lifesaving-drone-system · published ? · [3470e223-100c-4587-91cd-94d24b92086e]
+   - role = "anaesthesiologist, and researcher" · words: "Louise Kollander, anaesthesiologist, and researcher at Region Hovedstadens Akutberedskab."
+     second reader: The page gives Louise Kollander’s role as anaesthesiologist and researcher.
+   ids: 96817d90-6e12-4e5f-9932-e502860083d3
+
+
+========== ACCOUNT 4a63b951-27ff-411c-acf8-7c45e6b79664 · North Denmark Region | Region Nordjylland · 4 facts waiting
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://rn.dk/service/nyhedsbase-rn/2022/06/foerste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [2b3508b8-7fa4-4cd4-ad1e-4b07581f04cc]
+   - stage = "intent" · words: "Fra den 22. juni vil dronen foretage de første indledende testflyvninger, mens det forventes, at dronen vil være i operativ drift i uge 26, hvorefter den forhåbentlig kan være med til at redde liv i det nordjyske."
+     EN: "From 22 June, the drone will make its first initial test flights, while it is expected that the drone will be in operational service in week 26, after which it may hopefully help save lives in North Jutland."
+     second reader: The passage describes test flights and operational service as future events, supporting intent.
+   ids: 55dbc5f2-c9e3-4da7-9373-edf60133998e
+
+#3 stage · second reader: wrong · {"stage":"pilot"}
+   page: 
+	
+    Hjertestarteren kommer flyvende
+
+ · https://www.akutberedskabet-regionh.dk/nyheder/sider/droner.aspx · published ? · [4a313b86-5bfe-42a5-a695-5cbb2bcff1a3]
+   - stage = "pilot" · words: "Region Hovedstadens Akutberedskab har sammen med Region Nordjylland gennemført et stort projekt, der undersøger, om droner kan levere hjertestartere ved hjertestop uden for hospital."
+     EN: "The Emergency Medical Services of the Capital Region, together with the North Denmark Region, have carried out a major project investigating whether drones can deliver defibrillators in cardiac arrests outside hospitals."
+     second reader: This passage says a project examined the question; by itself, it does not establish a pilot.
+   ids: 42773f19-9c0c-4100-aa89-e0b7c97e3edb
+
+#4 people · second reader: ok · {"proofType":"quoted","role":"formand for udvalget for Det Nære Sundhedsvæsen"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://rn.dk/service/nyhedsbase-rn/2022/06/foerste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [2b3508b8-7fa4-4cd4-ad1e-4b07581f04cc]
+   - proofType = "quoted" · words: "siger Pia Buus Pinstrup (K), der er formand for udvalget for Det Nære Sundhedsvæsen i Region Nordjylland."
+     EN: "says Pia Buus Pinstrup (K), who is chair of the Committee for Local Healthcare in the North Denmark Region."
+     second reader: The passage says “siger” after Pia Buus Pinstrup’s quoted statement.
+   - role = "formand for udvalget for Det Nære Sundhedsvæsen" · words: "Pia Buus Pinstrup (K), der er formand for udvalget for Det Nære Sundhedsvæsen i Region Nordjylland."
+     EN: "Pia Buus Pinstrup (K), who is chair of the Committee for Local Healthcare in the North Denmark Region."
+     second reader: The passage gives Pia Buus Pinstrup the stated committee-chair role.
+   ids: b65b7bcd-2a0f-421c-8f16-2f74efe1cddb,c9500e83-de8f-49c5-b42c-b04976e7a757
+
+
+========== ACCOUNT 7d29f251-efb4-404f-9b42-188366623620 · Danish Nature Agency | Naturstyrelsen · 1 facts waiting
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drone technology for European forest fires will also be used for heath fires - CFPA Europe · https://cfpa-e.eu/drone-technology-for-european-forest-fires-will-also-be-used-for-heath-fires/ · published ? · [e7371b1c-ae61-463b-9e12-516efe953333]
+   - stage = "deployed" · words: "the company began feeding artificial intelligence with data from natural fires, it initially came from controlled burns at Skallerup, which were carried out by the Danish Nature Agency Thy and North Jutland Emergency Services. And the solution received its christening by fire the following year"
+     second reader: The passage says the solution received its “christening by fire,” but that alone does not establish that it was deployed.
+   ids: 434fe240-8559-4133-b694-b690e1eff6d5
+
+
+========== ACCOUNT 8d014d70-86a4-42e4-857d-426ceafa3936 · Aalborg Airport | Aalborg Lufthavn A.m.b.a. · 3 facts waiting
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: Danish airports affected by drone sightings · https://travelweekly.co.uk/news/danish-airports-affected-by-drone-sightings · published ? · [da3a8b12-2ca9-402d-b12e-54b90ba1116c]
+   - stage = "deployed" · words: "Aalborg airport in Denmark was closed due to drones in its airspace overnight, according to local reports."
+     second reader: The passage reports an airport closure due to drone activity, not drones deployed as part of a programme.
+   ids: a2de0b25-de74-4cc5-ab10-82bad19a7dc7
+
+
+========== ACCOUNT 9e428939-9233-42dc-994a-ff3b9703b7a7 · Prehospital Services North Denmark Region | Den Præhospitale Virksomhed · 5 facts waiting
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://rn.dk/service/nyhedsbase-rn/2022/06/foerste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [2b3508b8-7fa4-4cd4-ad1e-4b07581f04cc]
+   - stage = "intent" · words: "Fra den 22. juni vil dronen foretage de første indledende testflyvninger, mens det forventes, at dronen vil være i operativ drift i uge 26"
+     EN: "From 22 June, the drone will make its first initial test flights, while it is expected that the drone will be in operational service in week 26"
+     second reader: The passage describes test flights and operational service as future events, supporting intent.
+   ids: fcaf61cc-8255-4177-bca8-31f3ffd0e54a
+
+#2 stage · second reader: ok · {"stage":"ended"}
+   page: Slut med nordjysk hjertestarter-drone · https://www.beredskabsinfo.dk/praehospital/slut-med-nordjysk-hjertestarter-drone/ · published ? · [d616d3fa-8766-4f2f-8f96-b4dab2ee46f5]
+   - stage = "ended" · words: "Med forsøgsordningen afsluttet, kan vi også begynde at kigge ind i de fremtidige perspektiver i forhold til brug af droner."
+     EN: "With the trial arrangement concluded, we can also begin looking into the future prospects for drone use."
+     second reader: The passage explicitly says the trial arrangement is concluded.
+   ids: 2b980db8-fc60-466c-8950-fe18f03949e2
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/forste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [547e3fab-cdb0-4947-8bfb-5952fcf6206d]
+   - stage = "intent" · words: "Dronen vil i første omgang flyve i og omkring Aalborg by som en del af et forskningsprojekt."
+     EN: "The drone will initially fly in and around Aalborg as part of a research project."
+     second reader: The sentence says the drone will fly in and around Aalborg as part of a research project.
+   ids: c498973b-3d8f-4dae-a334-faf96c1cf731
+
+#4 stage · second reader: wrong · {"stage":"pilot"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/forste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [547e3fab-cdb0-4947-8bfb-5952fcf6206d]
+   - stage = "pilot" · words: "Fra den 22. juni vil dronen foretage de første indledende testflyvninger"
+     EN: "From June 22, the drone will make its first preliminary test flights"
+     second reader: The test flights are stated in future tense, so they justify intent, not a pilot.
+   ids: cb789405-b71b-4a77-a906-700dc0a9c08a
+
+#5 people · second reader: ok · {"role":"præhospital lægefaglig direktør i Den Præhospitale Virksomhed"}
+   page: Slut med nordjysk hjertestarter-drone · https://www.beredskabsinfo.dk/praehospital/slut-med-nordjysk-hjertestarter-drone/ · published ? · [d616d3fa-8766-4f2f-8f96-b4dab2ee46f5]
+   - role = "præhospital lægefaglig direktør i Den Præhospitale Virksomhed" · words: "Det fortæller præhospital lægefaglig direktør i Den Præhospitale Virksomhed, Martin Rostgaard-Knudsen:"
+     EN: "This is told by prehospital medical director in the Prehospital Service, Martin Rostgaard-Knudsen:"
+     second reader: The quoted passage gives Martin Rostgaard-Knudsen this role.
+   ids: f75e0cf7-7508-4f5d-8d6a-8c0d9077d3c2
+
+
+========== ACCOUNT cd69100f-6bb3-4d9d-a2cf-c069a9209a14 · Danish Emergency Management Agency | Beredskabsstyrelsen · 5 facts waiting
+#3 stage · second reader: wrong · {"stage":"procurement"}
+   page: See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/238795-2024/pdf · published ? · [90006a9c-ca26-4d85-aef1-938ff08d4c78]
+   - stage = "procurement" · words: "DALO will purchase 10 UAVs with EO/IR camera. The UAVs will be used by the Danish Emergency Agency."
+     second reader: The quoted future-tense wording supports intent, not procurement; it does not itself establish an approved contract or purchase.
+   ids: 171d8a74-7c9b-4a84-95ab-f89d05c7bcf3
+
+#4 stage · second reader: wrong · {"stage":"intent"}
+   page: Drones with EO/IR camera · https://ted.europa.eu/en/notice/-/detail/238795-2024 · published ? · [229e56a0-d905-4695-8f58-44f8ecf1988e]
+   - stage = "intent" · words: "DALO will purchase 10 UAVs with EO/IR camera. The UAVs will be used by the Danish Emergency Agency."
+     second reader: The future purchase wording supports intent.
+   - stage = "procurement" · words: "DALO will purchase 10 UAVs with EO/IR camera."
+     second reader: The words describe a future purchase, which supports intent, not procurement.
+   ids: e4e984c5-306f-41a7-94ff-1df652909441,18a87f04-674a-403e-a1e6-6090ea528c16
+
+
+========== ACCOUNT d875acc9-6fc3-4a0b-acc1-b2037c5108b9 · Port Esbjerg | Den Kommunale Selvstyrehavn Esbjerg Havn · 2 facts waiting
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: udbud.dk: 1 Køber 1.1 Køber Officielt navn :  Den Kommunale Selvstyrehavn Esbjerg Havn · https://udbud.dk/detaljevisning?noticeId=f526da31-2dec-489b-8451-0559143071d9&noticeVersion=01 · published ? · [da6be5f0-6c38-437c-ac83-fff2749b8e89]
+   - stage = "procurement" · words: "we are looking for a supplier that can deliver the equipment and installation of 4 new operator workstations, a new extended videowall, an interactive board and the system to connect them all"
+     second reader: Seeking a supplier to deliver and install equipment is a tender/procurement.
+   - date = "2025-07-20" · words: "Frist for modtagelse af tilbud : 20-07-2025 23:00 +02:00"
+     EN: "Deadline for receipt of tenders: 20-07-2025 23:00 +02:00"
+     second reader: The deadline passage gives 20-07-2025.
+   ids: b8610b38-cb10-407a-ad64-1e4beea9602b,2abef945-ed4d-46a0-8efa-0e582bd5b669  (date row: 2abef945-ed4d-46a0-8efa-0e582bd5b669)
+
+#2 money/tender · second reader: ok · {"tender.title":"Udbud af kontrakt om indkøb af IT løsninger til kontrolrum udvidelse","tender.reference":"3dee3ebc-f782-457b-8717-16bba59af5d4","tender.portal":"https://api.udbud.dk/udbud/vedhaeftning/f526da31-2dec-489b-8451-0559143071d9/01/fil/16d979e3-c4c0-4d7f-b0a3-de82d3400ddf/Appendix_1-_Detail_specifications_Control_Room_-_Control_Solutions-FINAL.xlsx","tender.estimatedValue":"200.000 Euro"}
+   page: udbud.dk: 1 Køber 1.1 Køber Officielt navn :  Den Kommunale Selvstyrehavn Esbjerg Havn · https://udbud.dk/detaljevisning?noticeId=f526da31-2dec-489b-8451-0559143071d9&noticeVersion=01 · published ? · [da6be5f0-6c38-437c-ac83-fff2749b8e89]
+   - tender.title = "Udbud af kontrakt om indkøb af IT løsninger til kontrolrum udvidelse" · words: "Titel : Udbud af kontrakt om indkøb af IT løsninger til kontrolrum udvidelse"
+     EN: "Tender for a contract to purchase IT solutions for control room expansion"
+     second reader: The words state this exact tender title.
+   - tender.reference = "3dee3ebc-f782-457b-8717-16bba59af5d4" · words: "Identifikator for proceduren : 3dee3ebc-f782-457b-8717-16bba59af5d4"
+     EN: "Procedure identifier: 3dee3ebc-f782-457b-8717-16bba59af5d4"
+     second reader: The passage gives this exact procedure identifier.
+   - tender.portal = "https://api.udbud.dk/udbud/vedhaeftning/f526da31-2dec-489b-8451-0559143071d9/01/fil/16d979e3-c4c0-4d7f-b0a3-de82d3400ddf/Appendix_1-_Detail_specifications_Control_Room_-_Control_Solutions-FINAL.xlsx" · words: "Adresse på udbudsdokumenterne : https://api.udbud.dk/udbud/vedhaeftning/f526da31-2dec-489b-8451-0559143071d9/01/fil/16d979e3-c4c0-4d7f-b0a3-de82d3400ddf/Appendix_1-_Detail_specifications_Control_Room_-_Control_Solutions-FINAL.xlsx"
+     EN: "Address of the procurement documents: https://api.udbud.dk/udbud/vedhaeftning/f526da31-2dec-489b-8451-0559143071d9/01/fil/16d979e3-c4c0-4d7f-b0a3-de82d3400ddf/Appendix_1-_Detail_specifications_Control_Room_-_Control_Solutions-FINAL.xlsx"
+     second reader: The document-address passage contains this exact URL.
+   - tender.estimatedValue = "200.000 Euro" · words: "Anslået værdi eksklusiv moms : 200.000 Euro"
+     EN: "Estimated value excluding VAT: 200.000 Euro"
+     second reader: The passage states an estimated value of 200.000 Euro excluding VAT.
+   ids: 002fb752-417f-41fb-9bb5-46de8be0d4be,aa0c40ff-f586-4d6d-9ea8-e31b383781d1,36e8e59b-b8be-4f75-aea1-51bc4a7e18a8,8cfdef4b-31d5-4af7-a806-fa30f2b28c3d
+
+
+========== ACCOUNT dc22541f-8eb9-4c0a-b63c-f647e9b5dc0f · Copenhagen Airports | Københavns Lufthavne A/S · 3 facts waiting
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drones disrupt Copenhagen Airport in Denmark’s worst infrastructure attack · https://www.scmp.com/news/world/europe/article/3326565/mystery-drones-over-copenhagen-airport-spark-sabotage-fears-massive-delays · published ? · [f12d427b-cc9e-4a53-9d09-eaf04bf94c78]
+   - stage = "deployed" · words: "Large drones that flew over Copenhagen Airport for hours and caused it to shut down"
+     second reader: The passage describes drones flying over the airport, not drones in use as part of an agency programme; it does not justify the stage deployed.
+   ids: 3e521a97-b7a9-4aad-82ed-807210233e7c
+
+#2 stage · second reader: wrong · {"stage":"intent"}
+   page: Denmark’s transport minister “wants to give ports, airports power to shoot down drones” - Unmanned airspace · https://www.unmannedairspace.info/uncategorized/denmarks-transport-minister-wants-to-give-ports-airports-power-to-shoot-down-drones/ · published ? · [a08d7435-442e-4100-bd80-e603e4b8f259]
+   - stage = "intent" · words: "The bill is being well received at Copenhagen Airports."
+     second reader: Being well received is not a programme stage; the passage does not say Copenhagen Airports plans or intends to operate a drone programme.
+   ids: 3b6c9b7f-488c-406e-a60c-67aa72bbbdeb
+
+#3 people · second reader: ok · {"role":"Operations Director","proofType":"quoted"}
+   page: Denmark’s transport minister “wants to give ports, airports power to shoot down drones” - Unmanned airspace · https://www.unmannedairspace.info/uncategorized/denmarks-transport-minister-wants-to-give-ports-airports-power-to-shoot-down-drones/ · published ? · [a08d7435-442e-4100-bd80-e603e4b8f259]
+   - role = "Operations Director" · words: "writes Kristoffer Plenge-Brandt, Operations Director at Copenhagen Airport, in a written response."
+     second reader: The passage names Kristoffer Plenge-Brandt and gives his role as Operations Director.
+   - proofType = "quoted" · words: "writes Kristoffer Plenge-Brandt, Operations Director at Copenhagen Airport, in a written response."
+     second reader: The passage attributes the written response to Plenge-Brandt, supporting that the information is quoted.
+   ids: e111a76f-a4cd-49f5-9785-413abd18f2d0,3ae4196e-197d-4e3b-975d-bc81cb39c327
+
+
+========== ACCOUNT e0bcfebf-ab18-4f84-a33b-d633878c3551 · Port of Aarhus | Aarhus Havn A/S · 2 facts waiting
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Aarhus Havn intensiverer droneovervågning · https://www.maritimedanmark.dk/aarhus-havn-intensiverer-droneovervagning · published ? · [c18b2f51-dc3c-44d3-92a0-568fff0186e2]
+   - stage = "deployed" · words: "Luftrummet over havnen bliver i dag overvåget med nye systemer, der giver sikkerhedspersonalet mulighed for at opdage uvedkommende droner over det ISPS-sikrede område."
+     EN: "The airspace over the port is currently monitored with new systems that enable security staff to detect unauthorized drones over the ISPS-secured area."
+     second reader: The page says the airspace is monitored today with new systems, supporting deployed.
+   ids: 5b1c0e1e-20fc-47a5-a285-9e0c29087c92
+
+#2 people · second reader: ok · {"role":"Head of Communications & Press"}
+   page: Aarhus Havn intensiverer droneovervågning · https://www.maritimedanmark.dk/aarhus-havn-intensiverer-droneovervagning · published ? · [c18b2f51-dc3c-44d3-92a0-568fff0186e2]
+   - role = "Head of Communications & Press" · words: "siger Daniel Møller Jensen, der er Head of Communications & Press hos Aarhus Havn."
+     EN: "says Daniel Møller Jensen, who is Head of Communications & Press at Aarhus Port."
+     second reader: The passage names Daniel Møller Jensen and gives his role as Head of Communications & Press.
+   ids: a2a529ee-2c2d-476b-addb-c4c69264ea7e
+
+
+========== ACCOUNT e5b81e09-af23-4538-b9d2-862da03713d5 · Danish Defence | Forsvaret · 15 facts waiting
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: Regeringen har fået Folketingets opbakning til at købe yderligere droner og antidrone-kapaciteter · https://www.forsvaret.dk/da/nyheder/2026/regeringen-har-faet-folketingets-opbakning-til-at-ko-be-yderligere-droner-og-antidrone-kapaciteter/ · published ? · [4b7ed1f6-3437-4f76-b8b7-cb5bcf8d006e]
+   - stage = "procurement" · words: "Regeringen har derfor fået Folketingets Finansudvalgs (FIU) tilslutning til indkøb af en række kapaciteter."
+     EN: "The government has therefore received the Finance Committee of the Folketing's (FIU) approval to purchase a number of capabilities."
+     second reader: FIU tilslutning til indkøb justifies procurement.
+   ids: d2533489-9526-4fec-82dc-249e766b6ed8
+
+#4 stage · second reader: ok · {"stage":"procurement"}
+   page: Regeringen begynder yderligere indkøb af dronesystemer · https://www.dkindkob.dk/artikel/regeringen-begynder-yderligere-indkoeb-af-dronesystemer · published ? · [6e63993a-d324-4ea7-8bd8-eb5b700faa2a]
+   - stage = "procurement" · words: "Et ukendt antal nye droner og dronesystemer skal nu indkøbes af regeringen til Forsvaret, melder ministeriet."
+     EN: "An unknown number of new drones and drone systems are now to be procured by the government for Danish Defence, the ministry reports."
+     second reader: The text says the drones and systems are to be procured now, which supports procurement.
+   ids: 3d0bdb8c-e098-48a5-ab62-f463ae2c86ab
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: Terma wins Danish nationwide counter-drone contract, linking military and civilian sensors into sovereign AI-enabled defence network · https://defence-industry.eu/terma-wins-danish-nationwide-counter-drone-contract-linking-military-and-civilian-sensors-into-sovereign-ai-enabled-defence-network/ · published ? · [578ef1b2-66d1-4625-919e-61825358a219]
+   - stage = "intent" · words: "The sovereign system will use AI-supported processing to help the Danish Armed Forces and other authorities detect, classify and respond to drone threats in real time."
+     second reader: The future-tense wording (“will use”) supports intent, not deployment.
+   ids: 1b0435fe-1926-4fb8-a6dd-74da6fda73cb
+
+#12 people · second reader: ok · {"role":"forsvarsminister"}
+   page: Regeringen har fået Folketingets opbakning til at købe yderligere droner og antidrone-kapaciteter · https://www.forsvaret.dk/da/nyheder/2026/regeringen-har-faet-folketingets-opbakning-til-at-ko-be-yderligere-droner-og-antidrone-kapaciteter/ · published ? · [4b7ed1f6-3437-4f76-b8b7-cb5bcf8d006e]
+   - role = "forsvarsminister" · words: "siger forsvarsminister Jeppe Bruus"
+     EN: "says Minister of Defence Jeppe Bruus"
+     second reader: The page names Jeppe Bruus as “forsvarsminister”.
+   - role = "viceforsvarschef generalløjtnant" · words: "siger viceforsvarschef generalløjtnant Henrik Berg"
+     EN: "says Deputy Chief of Defence Lieutenant General Henrik Berg"
+     second reader: The page names Henrik Berg with the role and rank “viceforsvarschef generalløjtnant”.
+   ids: 55fa1f6d-4ec9-47ad-b78a-8b3a099a873d,2518fca7-ad3c-4569-a19d-a083423c71a9
+
+
+========== ACCOUNT ec6b1643-64cf-4958-beca-8de25136919c · Danish Home Guard | Hjemmeværnet · 6 facts waiting
+#1 dock · second reader: ok · {"site":"Finderup Training Area near Viborg"}
+   page: Danish Air Force Home Guard adds drones to annual exercise · https://nordicdefencesector.com/en/article/danish-air-force-home-guard-adds-drones-to-annual-exercise · published ? · [9f5a24aa-a7a7-4f91-9c28-cd91404250a6]
+   - site = "Finderup Training Area near Viborg" · words: "The exercise runs from 6 to 8 November at Finderup Training Area near Viborg."
+     second reader: The passage names Finderup Training Area near Viborg as the exercise site.
+   ids: e8e26f48-292d-46e2-bec5-7f3cab69f011
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Hjemmeværnet starter ny droneuddannelse · https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/8.-august/ny-drone-uddannelse/ · published ? · [ba3529ce-749f-4ffd-9a42-89945df0dfa3]
+   - stage = "intent" · words: "fra i morgen starte på Hjemmeværnets nye grunduddannelse i droner"
+     EN: "will start the Home Guard’s new basic drone training tomorrow"
+     second reader: The course is due to start tomorrow, so intent is supported.
+   ids: aa73f426-579c-4cc1-84e5-85b9e3ce141c
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Danish Air Force Home Guard adds drones to annual exercise · https://nordicdefencesector.com/en/article/danish-air-force-home-guard-adds-drones-to-annual-exercise · published ? · [9f5a24aa-a7a7-4f91-9c28-cd91404250a6]
+   - stage = "intent" · words: "The Danish Air Force Home Guard (Flyverhjemmeværnet) will use drones in its annual exercise for the first time."
+     second reader: “Will use” describes future intent, not a current deployment.
+   ids: 549db0ad-0a49-4bd2-97a3-f9ad48004481
+
+#6 people · second reader: ok · {"role":"generalmajor Gunner Arpe Nielsen, chef for Hjemmeværnet","proofType":"quoted"}
+   page: Hjemmeværnet starter ny droneuddannelse · https://www.hjemmevaernet.dk/da/aktuelt/nyheder/2026/8.-august/ny-drone-uddannelse/ · published ? · [ba3529ce-749f-4ffd-9a42-89945df0dfa3]
+   - role = "generalmajor Gunner Arpe Nielsen, chef for Hjemmeværnet" · words: "siger generalmajor Gunner Arpe Nielsen, chef for Hjemmeværnet."
+     EN: "says Major General Gunner Arpe Nielsen, head of the Home Guard."
+     second reader: The passage gives Gunner Arpe Nielsen’s role as chef for Hjemmeværnet.
+   - proofType = "quoted" · words: ""Vi står i en alvorlig sikkerhedspolitisk situation, og det stiller nye krav til Hjemmeværnets kapaciteter. Droner er blevet et afgørende redskab på den moderne kampplads, og med den nye uddannelse øger vi vores evne til at styrke Forsvarets opgaveløsning," siger generalmajor Gunner Arpe Nielsen,"
+     EN: ""We are in a serious security policy situation, and this places new demands on the Home Guard’s capabilities. Drones have become a crucial tool on the modern battlefield, and with the new training we are increasing our ability to strengthen the Defence’s mission," says Major General Gunner Arpe Nielsen,"
+     second reader: The passage contains a direct quotation attributed to Gunner Arpe Nielsen.
+   - role = "forsvarsminister Jeppe Bruus" · words: "siger forsvarsminister Jeppe Bruus og fortsætter,"
+     EN: "says Defence Minister Jeppe Bruus and continues,"
+     second reader: The passage identifies Jeppe Bruus as forsvarsminister.
+   ids: b9993190-568f-442b-8595-6e33886ccaf4,d77df2b1-f3c4-4296-adb5-4598be20dd9a,2a8faa90-9cab-4c3b-9ccd-eb7fd0b73edf
+

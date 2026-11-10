@@ -1,0 +1,32 @@
+/**
+ * Closed vocabularies owned by the champions module (PRD 5, 9.6, 9.8,
+ * FR-CHAMP-2/3/4, G.2 `champion`). The database CHECK lists must match these exactly.
+ */
+
+/** Status ladder (9.8, FR-CHAMP-3): Candidate → Engaged → Champion → Lost. */
+export const CHAMPION_STATUSES = ["candidate", "engaged", "champion", "lost"] as const;
+export type ChampionStatus = (typeof CHAMPION_STATUSES)[number];
+
+/** Champion role: the person's relation to the DFR program (glossary, 9.3 table). */
+export const CHAMPION_ROLES = ["researching", "evaluating", "running"] as const;
+export type ChampionRole = (typeof CHAMPION_ROLES)[number];
+
+/** Buying roles (9.6). */
+export const BUYING_ROLES = ["champion", "coach", "influencer", "economic_buyer", "user"] as const;
+export type BuyingRole = (typeof BUYING_ROLES)[number];
+
+/** What each buying role does (9.6 table, verbatim). */
+export const BUYING_ROLE_DESCRIPTIONS: Record<BuyingRole, string> = {
+  champion: "Influences the decision and pushes for Secura",
+  coach: "Gives inside information but will not push",
+  influencer: "Shapes opinion: technical advisor, consultant, SI, association leader",
+  economic_buyer: "Signs off on the money",
+  user: "Flies the drones; may have no say in buying",
+};
+
+/**
+ * Proof of involvement types (FR-CHAMP-4): quoted in an article, named in a
+ * case study, speaking, filmed, posting, signing a document.
+ */
+export const PROOF_TYPES = ["quoted", "named_in_case_study", "speaking", "filmed", "posting", "signing"] as const;
+export type ProofType = (typeof PROOF_TYPES)[number];

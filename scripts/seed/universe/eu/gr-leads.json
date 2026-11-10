@@ -1,0 +1,119 @@
+{
+  "country": "GR",
+  "source_list": "Leads-first pass GR (7 Nov 2026): strongest accounts from docs/research/gr/country-map.md, checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of Citizen Protection",
+      "native_name": "Υπουργείο Προστασίας του Πολίτη",
+      "country": "GR",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "mopocp.gov.gr",
+      "proof_url": "https://www.mopocp.gov.gr/",
+      "checked_on": "2026-11-06",
+      "notes": "Ministry over the Ελληνική Αστυνομία (page 72c0e6b3). Region blank: no register address read."
+    },
+    {
+      "name": "Hellenic Police",
+      "native_name": "Ελληνική Αστυνομία",
+      "country": "GR",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "astynomia.gr",
+      "proof_url": "https://www.astynomia.gr/",
+      "checked_on": "2026-11-06",
+      "notes": "National police; drone unit Υ.Μ.Ε.Α. (page eefe7adf). Region blank: no register address read.",
+      "parent": "Υπουργείο Προστασίας του Πολίτη"
+    },
+    {
+      "name": "Hellenic Police Unmanned Aircraft Service",
+      "native_name": "Υπηρεσία Μη Επανδρωμένων Αεροσκαφών",
+      "country": "GR",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.astynomia.gr/elliniki-astynomia/eidikes-ypiresies/enaeria-mesa-somaton-asfaleias/",
+      "checked_on": "2026-11-06",
+      "notes": "Υ.Μ.Ε.Α. fleet lists 'Σειρά DJI Matrice 4D' (page eefe7adf); bought Matrice 4TD batteries (page d89845d6). Shared host, domain blank. Region blank: no register address read.",
+      "parent": "Ελληνική Αστυνομία"
+    },
+    {
+      "name": "Ministry of Climate Crisis and Civil Protection",
+      "native_name": "Υπουργείο Κλιματικής Κρίσης και Πολιτικής Προστασίας",
+      "country": "GR",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "civilprotection.gov.gr",
+      "proof_url": "https://civilprotection.gov.gr/",
+      "checked_on": "2026-11-06",
+      "notes": "Runs the Fire Service drone buys (pages 0f7b9e05, f3c08939) and the Γενική Γραμματεία Πολιτικής Προστασίας (page 39c56ec4). Region blank: no register address read."
+    },
+    {
+      "name": "Hellenic Fire Service",
+      "native_name": "Πυροσβεστικό Σώμα",
+      "country": "GR",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "fireservice.gr",
+      "proof_url": "https://www.fireservice.gr/",
+      "checked_on": "2026-11-06",
+      "notes": "National fire service, also the capital's (page f3c08939). Region blank: no register address read.",
+      "parent": "Υπουργείο Κλιματικής Κρίσης και Πολιτικής Προστασίας"
+    },
+    {
+      "name": "Hellenic Coast Guard",
+      "native_name": "Λιμενικό Σώμα - Ελληνική Ακτοφυλακή",
+      "country": "GR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": "hcg.gr",
+      "proof_url": "https://www.hcg.gr/",
+      "checked_on": "2026-11-06",
+      "notes": "20,000,000 EUR drone tender run by the state holding company (page b5f5d0d6). Region blank: no register address read."
+    },
+    {
+      "name": "Region of North Aegean",
+      "native_name": "Περιφέρεια Βορείου Αιγαίου",
+      "country": "GR",
+      "agency_type": "regional_government",
+      "region": null,
+      "domain": "pvaigaiou.gov.gr",
+      "proof_url": "https://diavgeia.gov.gr/doc/ΡΚΜΛ7ΛΩ-ΚΚΚ",
+      "checked_on": "2026-11-06",
+      "notes": "Tender for 'DJI Dock 3 (σταθμός/βάση + drone)', lot 4, 341,880.27 EUR before VAT (page 52caa4c1). Region blank: no register address read."
+    },
+    {
+      "name": "Region of Central Macedonia",
+      "native_name": "Περιφέρεια Κεντρικής Μακεδονίας",
+      "country": "GR",
+      "agency_type": "regional_government",
+      "region": null,
+      "domain": "pkm.gov.gr",
+      "proof_url": "https://diavgeia.gov.gr/doc/6ΔΘΖ7ΛΛ-Κ06",
+      "checked_on": "2026-11-06",
+      "notes": "Funding bid listing 'DJI Dock 3 + Matrice 4TD Drone σε σταθερή βάση' (page 193080b4). Region blank: no register address read."
+    },
+    {
+      "name": "Region of Thessaly",
+      "native_name": "Περιφέρεια Θεσσαλίας",
+      "country": "GR",
+      "agency_type": "regional_government",
+      "region": null,
+      "domain": "thessaly.gov.gr",
+      "proof_url": "https://diavgeia.gov.gr/doc/63ΜΘ7ΛΡ-1Θ7",
+      "checked_on": "2026-11-06",
+      "notes": "Lent the police two Matrice 4TD (page bb9fe04b). Region blank: no register address read."
+    },
+    {
+      "name": "Municipality of Palaio Faliro",
+      "native_name": "Δήμος Παλαιού Φαλήρου",
+      "country": "GR",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "palaiofaliro.gr",
+      "proof_url": "https://diavgeia.gov.gr/doc/Ψ7Μ4ΩΞΕ-3Ι3",
+      "checked_on": "2026-11-06",
+      "notes": "Council voted to prepare a droneport with 'UAV / Drone-in-a-box λειτουργία' (page 36824ba3). Region blank: no register address read."
+    }
+  ]
+}

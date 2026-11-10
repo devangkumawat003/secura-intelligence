@@ -1,0 +1,171 @@
+{
+  "country": "PT",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/pt/country-map.md (BASE contracts, TED, Portal Autárquico, own pages)",
+  "rows": [
+    {
+      "name": "National Republican Guard",
+      "native_name": "Guarda Nacional Republicana",
+      "country": "PT",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": "gnr.pt",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/601701-2025",
+      "checked_on": "2026-11-07",
+      "notes": "TED 601701-2025 (page 162a3a0e): UAS for the GNR Unidade de Emergência de Proteção e Socorro. DJI Dock 2 at the Unidade de Intervenção per a DJI webinar (fdde3a09, 92b96b50)."
+    },
+    {
+      "name": "Public Security Police",
+      "native_name": "Polícia de Segurança Pública",
+      "country": "PT",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "psp.pt",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=850630",
+      "checked_on": "2026-11-07",
+      "notes": "BASE contract 850630 (page e2ac9dc2), adjudicante 'Polícia de Segurança Pública (NIF 600006662)'."
+    },
+    {
+      "name": "Judicial Police",
+      "native_name": "Polícia Judiciária",
+      "country": "PT",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policiajudiciaria.pt",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=11054625",
+      "checked_on": "2026-11-07",
+      "notes": "BASE contract 11054625 (page 7af861a3), 'Polícia Judiciária (NIF 600011712)': 'Aquisição de material operacional para a UAS'."
+    },
+    {
+      "name": "National Emergency and Civil Protection Authority",
+      "native_name": "Autoridade Nacional de Emergência e Proteção Civil",
+      "country": "PT",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "prociv.gov.pt",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/581911-2026",
+      "checked_on": "2026-11-07",
+      "notes": "TED 581911-2026 (page 6a596573): drones for the Força Especial de Proteção Civil (PRR)."
+    },
+    {
+      "name": "Municipality of Vila do Bispo",
+      "native_name": "Município de Vila do Bispo",
+      "country": "PT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "cm-viladobispo.pt",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/municipios/",
+      "checked_on": "2026-11-07",
+      "notes": "NIF 506730573 (BASE contract 15480957, page ad4baf4b: 'sistema de vigilância aérea autónoma para deteção de incêndios'). Municipality list: Portal Autárquico (59fa54a0)."
+    },
+    {
+      "name": "Municipality of Portimão",
+      "native_name": "Município de Portimão",
+      "country": "PT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "cm-portimao.pt",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/municipios/",
+      "checked_on": "2026-11-07",
+      "notes": "NIF 505309939 (BASE contract 15578158, page c3da6a0a). Portal Autárquico (59fa54a0)."
+    },
+    {
+      "name": "Municipality of Lagos",
+      "native_name": "Município de Lagos",
+      "country": "PT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "cm-lagos.pt",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/municipios/",
+      "checked_on": "2026-11-07",
+      "notes": "NIF 505170876 (BASE contract 15877295, page a9846df7). Portal Autárquico (59fa54a0)."
+    },
+    {
+      "name": "Municipality of Albufeira",
+      "native_name": "Município de Albufeira",
+      "country": "PT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "cm-albufeira.pt",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/municipios/",
+      "checked_on": "2026-11-07",
+      "notes": "NIF 503539473 (BASE contract 15566012, page e6638626). Portal Autárquico (59fa54a0)."
+    },
+    {
+      "name": "Municipality of Aveiro",
+      "native_name": "Município de Aveiro",
+      "country": "PT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "cm-aveiro.pt",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/municipios/",
+      "checked_on": "2026-11-07",
+      "notes": "BASE contract 15609072 (page 95e8ad6f): DJI Matrice 4TD. Portal Autárquico (59fa54a0)."
+    },
+    {
+      "name": "Municipality of Soure",
+      "native_name": "Município de Soure",
+      "country": "PT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "cm-soure.pt",
+      "proof_url": "https://cm-soure.pt/soure-recebe-formacao-especializada-em-operacao-de-drones-para-protecao-civil/",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 92affa5d: DJI Matrice 4TD training for civil protection. Portal Autárquico (59fa54a0)."
+    },
+    {
+      "name": "Municipality of Cascais",
+      "native_name": "Município de Cascais",
+      "country": "PT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "cascais.pt",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/municipios/",
+      "checked_on": "2026-11-07",
+      "notes": "NIF 505187531 (BASE contract 10536892, page bd1886e9: DJI Matrice 30T). Portal Autárquico (59fa54a0)."
+    },
+    {
+      "name": "Municipality of Lisbon",
+      "native_name": "Município de Lisboa",
+      "country": "PT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "lisboa.pt",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/municipios/",
+      "checked_on": "2026-11-07",
+      "notes": "Capital; runs the Regimento de Sapadores Bombeiros. Portal Autárquico (59fa54a0)."
+    },
+    {
+      "name": "Intermunicipal Community of the Coimbra Region",
+      "native_name": "Comunidade Intermunicipal da Região de Coimbra",
+      "country": "PT",
+      "agency_type": "regional_government",
+      "region": null,
+      "domain": "cim-regiaodecoimbra.pt",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=11799826",
+      "checked_on": "2026-11-07",
+      "notes": "NIF 508354617 (BASE contract 11799826, page 1b310335: 'módulo de drones para apoio às operações de Proteção Civil')."
+    },
+    {
+      "name": "National Maritime Authority",
+      "native_name": "Autoridade Marítima Nacional",
+      "country": "PT",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": "amn.pt",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=15138190",
+      "checked_on": "2026-11-07",
+      "notes": "BASE contract 15138190 (page beaca7bf): '3026001162-AMN - Fornecimento de Veículo Aéreo Não Tripulado Fundos FSI', bought by 'Ministério da Defesa Nacional - Marinha (NIF 600012662)'."
+    },
+    {
+      "name": "Madeira Regional Civil Protection Service",
+      "native_name": "Serviço Regional de Proteção Civil, IP-RAM",
+      "country": "PT",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "procivmadeira.pt",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=11847078",
+      "checked_on": "2026-11-07",
+      "notes": "NIF 509079911 (BASE contract 11847078, page 897abd4e: 'AQUISIÇÃO DE DRONE MATRICE 4T')."
+    }
+  ]
+}

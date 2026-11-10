@@ -1,0 +1,29 @@
+{
+  "country": "BE",
+  "source_list": "KBO (kbopub.economie.fgov.be) entity pages and SOWAER pages, checked 3 Nov 2026",
+  "status_note": "HELD for the owner: no agency type fits (S-n draft, docs/research/drafts/be-other-C-schema.md). Do not run make-universe-eu.ts on this file until the type is approved.",
+  "rows": [
+    {
+      "name": "Brussels South Charleroi Airport",
+      "native_name": "BRUSSELS SOUTH CHARLEROI AIRPORT",
+      "country": "BE",
+      "agency_type": "airport_operator",
+      "region": "Hainaut",
+      "domain": "brussels-charleroi-airport.com",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0444556344",
+      "checked_on": "2026-11-03",
+      "notes": "KBO: Naamloze vennootschap, active. Public stake: listed on SOWAER's participations page (https://www.sowaer.be/fr/participations); majority holder not checked. No drone evidence found beyond drone-incident closures (counter-drone, not DFR)."
+    },
+    {
+      "name": "Liège Airport",
+      "native_name": "Liege airport",
+      "country": "BE",
+      "agency_type": "airport_operator",
+      "region": "Liège",
+      "domain": "liegeairport.com",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0440516788",
+      "checked_on": "2026-11-03",
+      "notes": "KBO: Naamloze vennootschap, active (name as KBO writes it). Public stake: named on SOWAER's site (https://www.sowaer.be/); share not checked. No drone evidence beyond drone-incident closures (counter-drone)."
+    }
+  ]
+}

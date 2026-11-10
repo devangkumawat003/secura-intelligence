@@ -1,0 +1,97 @@
+
+========== ACCOUNT d38fee08-0275-44b7-b19d-8e8c757f7f30 · Police and Border Guard Board | Politsei- ja Piirivalveamet · 2 new facts (2 waiting)
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: DROONID MASSILISELT POLITSEI KASUTUSSE?! „Nii on võimalik suuremat ala katta ja riske hinnata.“ · https://www.ohtuleht.ee/1153612/droonid-massiliselt-politsei-kasutusse-nii-on-voimalik-suuremat-ala-katta-ja-riske-hinnata- · published ? · [8650c72f-0267-4217-8e42-c4e00a2fea29]
+   - stage = "intent" · words: "Toonase plaani kohaselt võiks tulevikus tekkida võimalus teha seda teavitamata."
+     EN: "Under the plan at the time, it could in the future become possible to do this without notifying people."
+     second reader: The future possibility is explicitly conditional, supporting intent rather than deployment.
+   ids: ae2a37ec-f8be-4176-877d-100e6f5b2273
+
+#2 date · second reader: ok · {}
+   page: Kaheksa drooni ostmine (vette maanduv ja veest õhku tõusev) · https://ted.europa.eu/en/notice/-/detail/572880-2026 · published ? · [2de2f911-8d7d-4f53-8e2e-7d6d3ec5782e]
+   - date = "2026-08-19" · words: "Published: 2026-08-19"
+     EN: "Published: 2026-08-19"
+     second reader: The page states Published: 2026-08-19.
+   ids: 0ba2d612-28b1-4403-ac32-67f39a5fab41  (date row: 0ba2d612-28b1-4403-ac32-67f39a5fab41)
+
+========== ACCOUNT 598999b9-aedf-49c2-b7a0-b9b0c214c382 · Estonian Rescue Board | Päästeamet · 5 new facts (5 waiting)
+
+#1 dock · second reader: wrong · {"count":12}
+   page: Päästeamet saatis Ukrainale droone - Uudised · https://www.rescue.ee/et/uudised/paeaesteamet-saatis-ukrainale-droone-2068 · published ? · [9ef11ef7-60f1-415e-806e-c308d7811171]
+   - count = 12 · words: "Päästeamet saatis Ukraina politsei demineerimisüksustele 12 drooni"
+     EN: "The Estonian Rescue Board sent 12 drones to the Ukrainian police demining units"
+     second reader: The text says 12 drones, not 12 docks.
+   ids: fa471a30-44f1-4d1a-a0ce-e20eb74737cd
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Päästeamet saatis Ukrainale droone - Uudised · https://www.rescue.ee/et/uudised/paeaesteamet-saatis-ukrainale-droone-2068 · published ? · [9ef11ef7-60f1-415e-806e-c308d7811171]
+   - stage = "deployed" · words: "Päästeamet saatis Ukraina politsei demineerimisüksustele 12 drooni ning viis nende kasutamiseks kohapeal läbi ka vajaliku väljaõppe."
+     EN: "The Estonian Rescue Board sent 12 drones to the Ukrainian police demining units and also provided the necessary on-site training for their use."
+     second reader: The text says drones were sent and training was provided, but does not establish that they are in use.
+   ids: 2fbaa57d-ff6f-41c8-b0af-3bb80e3c5076
+
+#3 money/grant · second reader: ok · {"grant.amount":214500}
+   page: Päästeamet saatis Ukrainale droone - Uudised · https://www.rescue.ee/et/uudised/paeaesteamet-saatis-ukrainale-droone-2068 · published ? · [9ef11ef7-60f1-415e-806e-c308d7811171]
+   - grant.amount = 214500 · words: "Välisministeerium eraldab 2023. aasta eelarves arengu- ja humanitaarabiks ettenähtud vahenditest 214 500 eurot droonide saatmiseks Ukraina politsei demineerimisüksustele ja uute droonide asemele hankimiseks."
+     EN: "The Ministry of Foreign Affairs allocates 214,500 euros from the funds provided for development and humanitarian aid in the 2023 budget to send drones to the Ukrainian police demining units and procure replacement drones."
+     second reader: The words state that €214,500 was allocated for sending drones and procuring replacements.
+   - date = "2023" · words: "Välisministeerium eraldab 2023. aasta eelarves arengu- ja humanitaarabiks ettenähtud vahenditest 214 500 eurot droonide saatmiseks Ukraina politsei demineerimisüksustele ja uute droonide asemele hankimiseks."
+     EN: "The Ministry of Foreign Affairs allocates 214,500 euros from the funds provided for development and humanitarian aid in the 2023 budget to send drones to the Ukrainian police demining units and procure replacement drones."
+     second reader: The words explicitly refer to the 2023 budget.
+   ids: 0e2fb66f-1533-49d3-a30b-d23400e49ec3,b8a4a718-568b-41ea-bd63-acb06083fb5c  (date row: b8a4a718-568b-41ea-bd63-acb06083fb5c)
+
+#4 money/tender · second reader: ok · {"tender.deadline":"2025-10-27","tender.estimatedValue":600000}
+   page: Mehitamata õhusõidukite ostmine (kordus) · https://ted.europa.eu/en/notice/-/detail/665805-2025 · published ? · [aa93e7fb-cad0-450a-b33e-1157d198b069]
+   - tender.deadline = "2025-10-27" · words: "Deadline for tenders: 2025-10-27"
+     second reader: The page gives the tender deadline as 2025-10-27.
+   - tender.estimatedValue = 600000 · words: "Estimated value: 600000.00 EUR"
+     second reader: The estimated value is 600000.00 EUR.
+   - date = "2025-10-27" · words: "Deadline for tenders: 2025-10-27"
+     second reader: The page states the full deadline date, including the year.
+   ids: 2f876eff-4ce0-4300-b9c4-449d1102d051,e031c34a-2390-4579-85f9-9c301c828c62,279d6e44-cb89-463a-9c23-e8a20cbd3fb2  (date row: 279d6e44-cb89-463a-9c23-e8a20cbd3fb2)
+
+#5 people · second reader: not_supported · {"role":"Aravete päästekomando juht","proofType":"quoted","championRole":"running"}
+   page: Päästjad kasutavad pääste- ja otsingutöödel järjest rohkem drooni · https://jarvateataja.postimees.ee/8539205/paastjad-kasutavad-paaste-ja-otsingutoodel-jarjest-rohkem-drooni · published ? · [593ba547-a366-43f6-b8e9-e866a44cfaad]
+   - role = "Aravete päästekomando juht" · words: "Aravete päästekomando juht Lauri Ilves ütles, et drooni on komando oodanud juba mõnda aega"
+     EN: "Aravete rescue brigade chief Lauri Ilves said that the brigade had been waiting for the drone for some time."
+     second reader: The page names Lauri Ilves as the Aravete rescue-team leader.
+   - proofType = "quoted" · words: "Aravete päästekomando juht Lauri Ilves ütles, et drooni on komando oodanud juba mõnda aega"
+     EN: "Aravete rescue brigade chief Lauri Ilves said that the brigade had been waiting for the drone for some time."
+     second reader: The text attributes the statement about awaiting the drone to Lauri Ilves.
+   - championRole = "running" · words: "Aravete päästekomando juht Lauri Ilves ütles, et drooni on komando oodanud juba mõnda aega"
+     EN: "Aravete rescue brigade chief Lauri Ilves said that the brigade had been waiting for the drone for some time."
+     second reader: The passage says Ilves is the team leader and that the team had awaited the drone, not that he is running the programme.
+   ids: 2ff80e17-1f32-4047-88d5-14597f9c9a62,2af34a65-0b71-416c-bd3b-dcef6d7acb58,33c8e140-302c-46c3-a35d-101dd6e0c762
+
+========== ACCOUNT c39f3340-77d9-4b31-ac5c-fee748af8eeb · Environmental Board | Keskkonnaamet · 3 new facts (3 waiting)
+
+#1 dock · second reader: wrong · {"count":50}
+   page: Droonide kasutamine · https://www.keskkonnaamet.ee/keskkonnateadlikkus-avalikustamised/kaugseire/droonide-kasutamine · published ? · [2a6351ed-421d-4059-9b6a-a58907d0f4f6]
+   - count = 50 · words: "Keskkonnaamet kasutab oma töö efektiivsemaks muutmisel drooniparki, kuhu kuulub ligi 50 drooni."
+     EN: "The Estonian Environment Agency uses a drone fleet to make its work more efficient, comprising nearly 50 drones."
+     second reader: The page says “ligi 50” (nearly 50), not exactly 50.
+   ids: 437bf9de-8745-4c60-9059-b31d3eee0d30
+
+#2 dock · second reader: ok · {"vendor":"DJI"}
+   page: Droonide kasutamine · https://www.keskkonnaamet.ee/keskkonnateadlikkus-avalikustamised/kaugseire/droonide-kasutamine · published ? · [2a6351ed-421d-4059-9b6a-a58907d0f4f6]
+   - vendor = "DJI" · words: "Kasutatavad droonid on peamiselt DJI tooted:"
+     EN: "The drones used are mainly DJI products:"
+     second reader: The page says the drones are mainly DJI products.
+   ids: c63a414c-3419-4417-a552-286873968806
+
+#3 dock · second reader: ok · {"model":"Mavic Air 2"}
+   page: Droonide kasutamine · https://www.keskkonnaamet.ee/keskkonnateadlikkus-avalikustamised/kaugseire/droonide-kasutamine · published ? · [2a6351ed-421d-4059-9b6a-a58907d0f4f6]
+   - model = "Mavic Air 2" · words: "Mavic Air 2"
+     second reader: Mavic Air 2 is listed among the drones.
+   - model = "Mavic 2 Zoom" · words: "Mavic 2 Zoom"
+     second reader: Mavic 2 Zoom is listed among the drones.
+   - model = "Mavic 2 Enterprise" · words: "Mavic 2 Enterprise"
+     second reader: Mavic 2 Enterprise is listed among the drones.
+   - model = "Mavic 3 E ja T" · words: "Mavic 3 E ja T"
+     EN: "Mavic 3 E and T"
+     second reader: The listed drone models include “Mavic 3 E ja T”.
+   - model = "Matrice 4 E ja T" · words: "Matrice 4 E ja T"
+     EN: "Matrice 4 E and T"
+     second reader: The listed drone models include “Matrice 4 E ja T”.
+   ids: a5961309-1f8c-49b9-aab1-eac1b9c6a3ef,113e5129-42eb-4e10-824d-45d8ce506e4a,b5dc024d-7893-44c2-82f2-1390a2c1796d,57571375-4925-40dc-bb8b-216a18c54b50,466befe9-03d8-4369-94f0-2d6993ea3d18

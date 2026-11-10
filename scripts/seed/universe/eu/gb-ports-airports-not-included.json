@@ -1,0 +1,75 @@
+{
+  "country": "GB",
+  "not_included": [
+    {
+      "native_name": "Birmingham Airport",
+      "proof_url": "https://www.birminghamairport.co.uk/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "Bristol Airport",
+      "proof_url": "https://www.bristolairport.co.uk/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "Glasgow Airport",
+      "proof_url": "https://www.glasgowairport.com/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "Belfast International Airport",
+      "proof_url": "https://www.belfastairport.com/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "Newcastle International Airport",
+      "proof_url": "https://www.newcastleairport.com/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "London City Airport",
+      "proof_url": "https://www.londoncityairport.com/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "George Best Belfast City Airport",
+      "proof_url": "https://www.belfastcityairport.com/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "Bournemouth Airport",
+      "proof_url": "https://www.bournemouthairport.com/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "The Bristol Port Company",
+      "proof_url": "https://www.bristolport.co.uk/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "Forth Ports",
+      "proof_url": "https://www.forthports.co.uk/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "Port of London Authority",
+      "proof_url": "https://www.pla.co.uk/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "Hutchison Ports UK",
+      "proof_url": "https://www.hutchisonports.co.uk/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "DP World (UK)",
+      "proof_url": "https://www.dpworld.com/",
+      "reason": "On the source list, but its own website answered a bot check (Cloudflare 403) on 6 Nov 2026 and the Wayback API answered 429, so the exact name was not checked. Add in the next pass."
+    },
+    {
+      "native_name": "The other 33 airports in CAA Table 01 (under 1 million passengers in 2025) and the other UK ports and harbours",
+      "proof_url": "https://www.caa.co.uk/data-and-analysis/uk-aviation-market/airports/uk-airport-data/uk-airport-data-2025/annual-2025/",
+      "reason": "Choice for this pass: airports with over 1 million passengers and the major port groups (UKMPG) plus Dover. Smaller ones can be added later."
+    }
+  ]
+}

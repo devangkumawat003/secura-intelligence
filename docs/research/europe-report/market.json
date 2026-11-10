@@ -1,0 +1,490 @@
+{
+  "BE": {
+    "name": "Belgium",
+    "agency_types": ["Police zones", "Federal Police", "Fire and rescue zones", "Civil protection", "Crisis management (NCCN)", "Prisons", "Search and rescue and coast (MDK, Shipping Police)", "Ambulance and EMS (112 centres)", "Ports and airports", "Customs", "Municipalities"],
+    "who_decides": [
+      {"layer": "Federal", "text": "FPS Home Affairs sets the flight rules. The minister's circular of 17 July 2026 also covers automatic flights, drone-in-a-box and tethered drones. Every state drone goes in the FPS Interior register. The Federal Police runs its own drone unit and some frameworks. Federal dotations pay about 36% of local police money."},
+      {"layer": "Zone", "text": "Since the 2026 police reform (law of 25 May 2026, in force early July 2026) the police college of mayors decides on purchases and the police council is gone. The chief of police (korpschef) can buy alone under €30,000 excl. VAT on delegation. In fire zones the zone council of mayors (zoneraad) approves a purchase list every month and the zone commander (zonecommandant) runs the service."},
+      {"layer": "Municipality", "text": "Municipalities pay about 64% of a police zone's budget and fund the fire zones by dotation. Each municipal council gives prior permission before a zone uses a drone camera in its area. The provincial governor approves zone budgets. In Wallonia the provinces take over the municipal share of fire funding step by step, 15% in 2026."},
+      {"layer": "Support", "text": "PLOT in Genk trains state drone pilots. skeyes and SkeyDrone coordinate airspace. DJI dealers (DroneLand, Drone Parts Center/PIM Consult) win the orders. Citymesh offers a dock and pilot network as a service."}
+    ],
+    "how_to_buy": [
+      {"step": "Need in the safety plan", "text": "The zone's 6-year zonal safety plan (zonaal veiligheidsplan) or budget names drones. The Ministers of Interior and Justice approve the plan."},
+      {"step": "Proposal and budget", "text": "The drone team or logistics writes the explanatory note. The money must be in the zone budget."},
+      {"step": "Procedure by amount", "text": "Under €30,000 excl. VAT: accepted invoice. Under €140,000: negotiated procedure without publication. Up to €216,000: a published Belgian procedure. From €216,000: EU tender on TED."},
+      {"step": "Or join a framework", "text": "Antwerp police runs drone frameworks other zones join. Liège joined PZA/2023/462 on 30 Mar 2026."},
+      {"step": "Award", "text": "The police college awards. The award appears in council papers with supplier, price and date."},
+      {"step": "Camera permission", "text": "Each municipal council gives permission before the first flight. A new permission is needed if the camera type or use changes."},
+      {"step": "Register, pilots, airspace", "text": "FPS Interior register, PLOT pilot training, skeyes airspace."}
+    ],
+    "thresholds_note": "Belgian procurement law (law of 17 June 2016, art. 92) and the EU thresholds for 2026 and 2027, excl. VAT. A bill to raise the €30,000 accepted-invoice limit to a €75,000 estimate (bill 56-1785) went to the Chamber on 9 Oct 2026 with urgency. It is not law yet. Ports, airports and other utilities: accepted invoice under €30,000, EU threshold €432,000.",
+    "frameworks": [
+      {"name": "First response drone-in-a-box solution", "run_by": "Police zone Antwerpen (tender run by AG Digipolis Antwerpen)", "covers": "Drone-in-a-box for incidents, public order and operations, flown 24/7 by its own pilots. €5M estimate.", "used_by": "Antwerp police. The notice says Antwerp wants to make it available to other police zones. Bids closed 19 Mar 2026; award pending.", "source_ids": [], "source_urls": []},
+      {"name": "Drone rental (DIAB network), 2 lots", "run_by": "Police zone Brussels-Capital-Ixelles", "covers": "Lot 1: rental of a dock network with flight system, maintenance, insurance, training and operational support.", "used_by": "The zone itself; other Brussels zones may order from it. Bids closed 6 Jul 2026.", "source_ids": [], "source_urls": []},
+      {"name": "Operational drone capacity", "run_by": "Port of Antwerp-Bruges", "covers": "Renewal of its drone-as-a-service network in the port. €3M ceiling; relaunched in June 2026 (TED 426265-2026).", "used_by": "The port authority.", "source_ids": [], "source_urls": []},
+      {"name": "Drone-in-a-Box technology services", "run_by": "FPS Justice", "covers": "Drone-in-a-box for prisons (TED 629245-2025).", "used_by": "Federal prisons (DG EPI).", "source_ids": [], "source_urls": []},
+      {"name": "PZA/2023/462 open framework for drone interception equipment", "run_by": "Police zone Antwerpen, as central purchasing body", "covers": "Drones and related equipment, awarded to COBBS BELUX.", "used_by": "Police zone Liège joined on 30 Mar 2026 to buy 3 drones. Antwerp call-offs in Nov and Dec 2025.", "source_ids": ["94349b08"], "source_urls": []},
+      {"name": "PZA/2019/363 drone interception equipment", "run_by": "Police zone Antwerpen", "covers": "Drone equipment, accessories, training and maintenance.", "used_by": "Antwerp call-offs from 2021 to 2024.", "source_ids": [], "source_urls": []},
+      {"name": "RPAS framework for fire services", "run_by": "Brandweerzone Centrum (Ghent)", "covers": "Remote piloted aircraft systems.", "used_by": "Zone 1 joined (zone council, Oct 2023).", "source_ids": [], "source_urls": []}
+    ],
+    "framework_takeaways": [
+      "Antwerp is building the largest dock buy in Belgium, with a €5M estimate. If other zones can order from it directly, as they can from PZA/2023/462, any Belgian police zone could get docks without a tender of its own.",
+      "Brussels-Ixelles is re-tendering its dock network after the police watchdog stopped its civilian-piloted flights.",
+      "Fire zones share frameworks too: Zone 1 buys through Brandweerzone Centrum's.",
+      "None of these frameworks names a brand, as Belgian procurement law requires."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "Drones appear in the zonal safety plan or budget."},
+      {"stage": "Pilot", "text": "A test with a loaned drone or a dock trial (Dendermonde, Brasschaat), often a proof of concept on accepted invoice (CARMA, €10,460.90)."},
+      {"stage": "Procurement", "text": "Invoice under €30,000, negotiated under €140,000, published Belgian procedure to €216,000, EU tender above, or join a framework. Before the first flight: camera permission from each municipal council, register, PLOT pilots, skeyes airspace."},
+      {"stage": "Deployed", "text": "Drones fly real operations."},
+      {"stage": "Expanding", "text": "More drones, then often a dock. Fire zones often get the dock from a network provider (Citymesh) instead of buying one."}
+    ],
+    "still_to_check": "Whether other zones can order directly from Antwerp's dock framework (the specification would say). The awards for Antwerp and Brussels-Ixelles. Which other zones joined PZA/2023/462 or the Ghent fire framework. The thresholds of the defence and security royal decree (23 Jan 2012) and the utilities royal decree (18 Jun 2017). Whether Red Cross bodies are covered by procurement law.",
+    "sources_note": "docs/research/be/buying-process.md, buying-tracks.md, other-authorities.md. Law texts from Justel: law of 17 June 2016 (312a05aa), royal decree of 18 April 2017 (09237e67). Accepted-invoice band: UVCW d9756d0a. Camera permission: BeSafe 71311a7d."
+  },
+  "NO": {
+    "name": "Norway",
+    "agency_types": ["Police (POD, 12 districts, special units)", "PST (security police)", "Fire and rescue (municipal and inter-municipal IKS)", "Civil protection (DSB, Sivilforsvaret)", "Search and rescue (HRS) and volunteer rescue (Røde Kors, Redningsselskapet, Norsk Folkehjelp)", "Hospital trusts and EMS", "Coast Guard and Kystverket", "Customs (Tolletaten)", "Prisons (Kriminalomsorgen)", "Military police and Heimevernet", "Airports and ports", "Municipalities and counties", "Environment (Miljødirektoratet, NVE)"],
+    "who_decides": [
+      {"layer": "State", "text": "Parliament (Stortinget) votes the budget and each ministry sends its agency an allocation letter (tildelingsbrev). The 2026 letter to the police says they must further develop drone capacity. The police central purchasing body PFT ran the NOK 300M police drone framework. Forsvarsmateriell buys for the armed forces. Sykehusinnkjøp HF buys for all hospital trusts. DFØ's common state agreements have no drone agreement."},
+      {"layer": "Municipality", "text": "The municipal council (kommunestyre) adopts the four-year plan and the yearly budget and a delegation rule. The executive committee (formannskap) prepares. The chief municipal executive (kommunedirektør) runs procurement within the budget. Many municipalities buy through purchasing partnerships or a host municipality."},
+      {"layer": "Inter-municipal fire service (IKS)", "text": "The owners' assembly (representantskap) adopts the budget, plan and investment plan. The board proposes. The fire and rescue chief, as managing director, spends within the budget. An IKS buys in its own name."},
+      {"layer": "Flight and coordination", "text": "The Civil Aviation Authority (Luftfartstilsynet) takes a declaration or issues an operating permit under the state drone rule in force since 15 Jul 2026. A dock flying BVLOS needs a specific-category permit based on SORA. Near airports the air traffic unit decides (5 km zone); in a rescue area, HRS; in an incident area, the incident commander."}
+    ],
+    "how_to_buy": [
+      {"step": "Risk picture", "text": "The municipality's risk and vulnerability analysis (ROS-analyse) sets what the fire service must handle."},
+      {"step": "Need and proposal", "text": "The fire chief or drone project lead writes a case paper to the board or council."},
+      {"step": "Budget", "text": "An IKS budget goes from the chief to the board to the owners' assembly, then each owner council votes its share. A municipal fire service is budgeted by the council."},
+      {"step": "Procedure by amount", "text": "Under NOK 500,000 excl. VAT: outside procurement law, but most municipal rules still ask three written quotes from NOK 100,000. NOK 500,000 to 1.3M: basic principles and a protocol, no notice. From NOK 1.3M: notice in Doffin. From NOK 1.63M (state) or 2.5M (municipalities, IKS, hospital trusts): EEA procedure on Doffin and TED."},
+      {"step": "Or a framework", "text": "Only buyers named in the framework notice may call off. Call-offs need no award notice, so they rarely show in public."},
+      {"step": "Register and permit", "text": "Register on flydrone.no, send the declaration to Luftfartstilsynet, and for a dock get a specific-category operating permit."}
+    ],
+    "thresholds_note": "The floor rose from NOK 100,000 to NOK 500,000 on 1 Jul 2026. The EEA thresholds for 2026 and 2027 came in on 21 Apr 2026 (NOK 1.63M state, 2.5M others, 5M utilities and defence). Renting or leasing a drone or dock counts as a goods contract under the same bands. Open-ended service or leasing is valued at 48 months.",
+    "frameworks": [
+      {"name": "Drone systems (TED 769513-2025)", "run_by": "Politiets fellestjenester (PFT), with PST and Forsvarsmateriell", "covers": "NOK 300M, 2 years plus 1 plus 1. Lot 1 drone systems NOK 120M (Equipnor, ELEFUN, AMKVO). Lot 2 indoor drones NOK 30M (ArmaTech, HeatSec). Lot 3 Drone as the first response NOK 150M (Equipnor, ELEFUN, Nokia Solutions and Networks Norge).", "used_by": "Only PFT, PST and Forsvarsmateriell. Fire services cannot call off.", "source_ids": ["0aeb71e3", "f6c80c10"], "source_urls": []},
+      {"name": "DPS Drone Systems (RPAS), 2023021252", "run_by": "Forsvaret (Forsvarets logistikkorganisasjon)", "covers": "Purchase and hire of drones, estimated NOK 600M over 120 months, from Sep 2024.", "used_by": "Forsvaret. The notice says it can also be used by buyers not listed, but which ones is not stated.", "source_ids": ["788141d5"], "source_urls": []},
+      {"name": "Drones and drone equipment", "run_by": "Innlandet fylkeskommune", "covers": "Framework without reopening, open procedure, NOK 8M.", "used_by": "Innlandet county.", "source_ids": ["b26d2b0f"], "source_urls": []},
+      {"name": "Framework agreement for supply and service of drones", "run_by": "Statnett (utility rules)", "covers": "Drones and service, NOK 35M.", "used_by": "Statnett.", "source_ids": ["527907c1"], "source_urls": []},
+      {"name": "RPAS framework (Doffin 2018-316594)", "run_by": "Kystverket, with Sjøfartsdirektoratet, Statens strålevern and Kystvakten", "covers": "Remotely piloted aircraft, open procedure, 2018.", "used_by": "The four named state bodies.", "source_ids": ["15cac48b"], "source_urls": []}
+    ],
+    "framework_takeaways": [
+      "The police have a NOK 150M lot just for drone as first responder. All three lot 3 suppliers are competitor docks or DJI resellers.",
+      "POD said on 22 Jun 2026 that drones in automated hangars on selected buildings cover about 23% of the population in a national DFR pilot that runs to 2028. Which dock is in the hangars is not stated.",
+      "Fire services and municipalities have no drone framework. They buy below NOK 500,000 on their own rules, or with an operator who holds the flight permit (KBR with UAS Norway).",
+      "No municipal purchasing partnership framework for drones was found."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "Drones named in a ROS analysis, an allocation letter (police 2026: develop drone capacity) or an IKS investment plan."},
+      {"stage": "Pilot", "text": "A research or pilot project: SINTEF's U-space and drone hangars at Røros (2026 to 2029) with Midt-Norge 110-sentral IKS; the POD national DFR pilot to 2028."},
+      {"stage": "Procurement", "text": "A buy under NOK 500,000, a Doffin or TED notice (Finnmark county: up to three drones plus three years of flight service, TED 411667-2025), or a call-off from the PFT framework for police."},
+      {"stage": "Deployed", "text": "Declaration or operating permit in place and flights logged. KBR runs drone-in-a-box (drone i boks) with UAS Norway holding the flight operations responsibility."},
+      {"stage": "Expanding", "text": "More docks, often from the same supplier as a compatible add-on without competition (FOA § 13-4 b, c)."}
+    ],
+    "still_to_check": "The date the NOK 1.3M national threshold took effect. Municipal and IKS purchasing rules rewritten for the new NOK 500,000 floor (none found yet). Which dock is in the POD DFR hangars. Who else may use Forsvaret's DPS. Whether Røde Kors, Redningsselskapet and Norsk Folkehjelp are mainly publicly financed and so bound by procurement law. Whether rundskriv G-120/91 on gifts to the police still applies.",
+    "sources_note": "docs/research/no/buying-process.md, buying-tracks.md, money-flows.md. Law: LOA b0e6d3d7, FOA 261790a1, state drone rule 7f37ef2b. POD DFR pilot 7ca4cb8a. Police allocation letter 4d7919f3."
+  },
+  "GB": {
+    "name": "United Kingdom",
+    "agency_types": ["Police forces (PCCs and chief constables)", "British Transport Police", "Fire and rescue authorities", "Ambulance trusts (NHS)", "HM Coastguard (MCA)", "Border Force", "Prisons (HMPPS)", "Councils", "Ports and airports", "Mountain and lowland rescue and RNLI (charities)", "Police Scotland, SFRS, PSNI and NIFRS"],
+    "who_decides": [
+      {"layer": "National", "text": "The Cabinet Office owns the Procurement Act 2023 and Find a Tender. The Home Office pays the police grant and over £11m for the NPCC Drones Programme, which runs DFR nationally; the Met buys the docks for it. BlueLight Commercial buys for police, and the NFCC Procurement Hub for fire. The Crown Commercial Service joined the Government Commercial Agency on 1 Apr 2026."},
+      {"layer": "Police force", "text": "The PCC or mayor sets the budget and precept and signs large contracts. The chief constable signs within the scheme of delegation. Dorset: up to £500,000 the chief constable's CFO, £500,000 to £1m the chief constable, over £1m the PCC. A police white paper of 26 Jan 2026 plans to abolish PCCs in 2028."},
+      {"layer": "Fire and councils", "text": "Fire and rescue authorities (combined fire authority, county council, PFCC or mayor) approve buys. West Yorkshire Fire uses a Procurement Approval Document (PAD). Councils buy under their contract procedure rules."},
+      {"layer": "Devolved", "text": "Scotland has its own law (PCSR 2015 and the Procurement Reform (Scotland) Act 2014). Wales uses the Act with Welsh rules and Sell2Wales. Northern Ireland uses the Act with NI control limits and eTendersNI."},
+      {"layer": "Support", "text": "Framework owners any public body may call off from: YPO, KCS (Kent County Council), ESPO. The CAA and NATS handle airspace, such as the Met's Temporary Danger Area for DFR BVLOS."}
+    ],
+    "how_to_buy": [
+      {"step": "Need", "text": "The force drone unit or control room, or nationally the NPCC Drones Programme (BVLOS Pathway)."},
+      {"step": "Approval and budget", "text": "A business case or Procurement Approval Document. The PCC sets the budget; Home Office DFR money comes through the NPCC programme."},
+      {"step": "Small buy", "text": "Below £30,000 incl. VAT (sub-central) or £12,000 (central) there is no notice duty. Force rules still apply: Derbyshire asks three quotes from £5,000 and a tender above £25,000."},
+      {"step": "Below-threshold notice", "text": "£30,000 to £207,720 incl. VAT for police, fire and councils; £12,000 to £135,018 for central bodies. Notice on Find a Tender."},
+      {"step": "Full Act procedure", "text": "From £207,720 incl. VAT (sub-central) or £135,018 (central). Utilities and defence from £415,440."},
+      {"step": "Or call off a framework or DPS", "text": "YPO DPS 1148 or KCS Y23046 Lot 4. A call-off above the notice band still gets a contract details notice."},
+      {"step": "Airspace", "text": "BVLOS DFR flies in a Temporary Danger Area agreed through the CAA airspace process."}
+    ],
+    "thresholds_note": "Under the Procurement Act 2023 (in force 24 Feb 2025) thresholds include VAT; the 2026 values apply from 1 Jan 2026. Scotland's 2014 Act band is £50,000 excl. VAT for goods. Northern Ireland: two prices up to £10,000, written quotes £10,000 to £50,000, eTendersNI competition above £50,000 (excl. VAT).",
+    "frameworks": [
+      {"name": "Drones and Associated Services DPS 1148 (Lot 1 supply of drones, Lot 2 drone services)", "run_by": "YPO", "covers": "Drones and drone services.", "used_by": "All public sector bodies, under a Customer Access Agreement. The Met bought NPCC DFR docks and drones from Colena through it (£363,353.54); also WMFS and Leicestershire Police.", "source_ids": ["63564b65", "bff49f37", "b50d597d"], "source_urls": []},
+      {"name": "Y23046 Emergency Response, Rescue Equipment and Associated Services, Lot 4 Drones and Thermal Imaging", "run_by": "KCS (Kent County Council)", "covers": "Drones and thermal imaging, to 30 June 2027.", "used_by": "All public bodies. BTP Project Falcon called off DJI Dock 3 from iRed (£286,587).", "source_ids": ["dd69a2e3", "47d42175", "f3f1a85f"], "source_urls": []},
+      {"name": "Drone and Drone Services (1356)", "run_by": "YPO", "covers": "New tender in Oct 2026, the likely successor to DPS 1148. Lots not read yet.", "used_by": "Not read yet.", "source_ids": [], "source_urls": []},
+      {"name": "Managed service for unmanned aircraft", "run_by": "BlueLight Commercial", "covers": "Managed service (Schiebel) on Contracts Finder. Not confirmed on a saved page.", "used_by": "Police forces.", "source_ids": ["81bca6df"], "source_urls": []}
+    ],
+    "framework_takeaways": [
+      "Docks in the UK are bought through open frameworks, not single-force tenders. Both known dock buys (the Met for the NPCC, and BTP) were call-offs, from YPO and KCS.",
+      "The national DFR programme means one force buys for many. The Met holds the NPCC dock contract.",
+      "YPO's new framework 1356 is out to tender now, so the supplier list for the next years is being set."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "A force or PCC paper, a police and crime panel question (Cleveland, 3 Feb 2026), or talks with the NPCC Drones Programme."},
+      {"stage": "Pilot", "text": "A DFR trial with partners, such as Norfolk with the NPCC, Home Office and UEA."},
+      {"stage": "Procurement", "text": "A PCC decision record or a call-off notice from YPO or KCS. Cambridgeshire PCC bought 2 DJI M4TD drones for its training team."},
+      {"stage": "Deployed", "text": "DFR flights live, often under a Temporary Danger Area."},
+      {"stage": "Expanding", "text": "More docks or forces under the NPCC programme."}
+    ],
+    "still_to_check": "MOPAC (Met) signing limits (behind a bot check). Police signing limits beyond Dorset and Derbyshire. Which ports and airports are covered utilities. Mountain and lowland rescue charities as buyers (the RNLI is mainly donation funded, so on our reading not a contracting authority). YPO 1356 lots and buyers. BlueLight Commercial framework list. Scottish Police Authority £ limits.",
+    "sources_note": "docs/research/gb/buying-process.md and buying-tracks.md. Thresholds: PPN 023 a48a715f, Act s.87 62d90e6c, below-threshold guidance 3e73447b. Dorset delegation 7eac1b86. Derbyshire CSOs b6137ba6."
+  },
+  "DE": {
+    "name": "Germany",
+    "agency_types": ["Land police forces", "Bundespolizei", "Fire services (city and volunteer)", "Rescue services and rescue unions (ZRF)", "Civil protection", "Municipalities and districts (Landkreise)", "Airports and ports", "Customs"],
+    "who_decides": [
+      {"layer": "Federal", "text": "Federal buyers follow § 55 BHO and the federal buying platform (Kaufhaus des Bundes), which bundles federal frameworks on evergabe-online.de. The BMI procurement office (Beschaffungsamt des BMI) buys for the Bundespolizei and ran drone framework 0405/22/VV for up to 67 systems."},
+      {"layer": "Land", "text": "Each Land sets its own small-purchase limits and buys for its police. Polizei BW has a framework for DJI Matrice 4 TD (up to 150). Niedersachsen's logistics centre (LZN) buys for all direct Land bodies. LZPD NRW tendered drone systems."},
+      {"layer": "Local", "text": "Cities and districts run fire and rescue. Signing limits sit in each main bylaw (Hauptsatzung): the district head (Landrat) of Barnim signs supplies up to €200,000, of Bautzen up to €1M; in Gütersloh a committee decides awards above €30,000. Budgets are adopted in public council sessions."},
+      {"layer": "Support", "text": "Skyflow supplies drone and docking station as a service at a monthly fixed price (Munich city and county, Wiesbaden, Essen). A contractor needs its own flight permit from the LBA or the Land aviation authority."}
+    ],
+    "how_to_buy": [
+      {"step": "Need", "text": "A report from the drone unit or fire chief to the council (Berichtsvorlage), in the council information system."},
+      {"step": "Money", "text": "A line in the budget (Haushaltsplan), adopted in public session."},
+      {"step": "Direct award (Direktauftrag)", "text": "Below the Land or federal limit, no procedure: Bund €50,000; most Länder €100,000; Niedersachsen €20,000; Rheinland-Pfalz €10,000; Hamburg €5,000. One dock set (DJI Dock 3 kits from about €20,000 retail) fits under it almost everywhere."},
+      {"step": "National procedure", "text": "Restricted or negotiated procedure under the UVgO up to the EU threshold, on service.bund.de or Land platforms."},
+      {"step": "EU procedure", "text": "From €140,000 (top federal bodies) or €216,000 (Länder, municipalities, Land police) on TED. Utilities and defence/security from €432,000. A dock network with service, counted over up to 48 months, usually goes above €216,000."},
+      {"step": "Or call off a framework", "text": "Only buyers named in the framework notice may call off."}
+    ],
+    "thresholds_note": "EU thresholds from 1 Jan 2026 (BAnz AT 18.12.2025 B4). Below them each Land sets its own bands, and 22 bands were checked against saved pages. Many changed in the last 24 months (NI, BB, SL, ST, NW, MV, SH, HE, Bund, HB). Saxony's band is not on an official page; Thuringia's text is behind a CAPTCHA. Amounts excl. VAT.",
+    "frameworks": [
+      {"name": "Drone framework (Rahmenvertrag Drohnen)", "run_by": "Polizei Baden-Württemberg (PTLS Pol)", "covers": "DJI Matrice 4 TD, up to 150 systems.", "used_by": "BW police.", "source_ids": ["8598a8cf"], "source_urls": []},
+      {"name": "Drone framework 0405/22/VV", "run_by": "Beschaffungsamt des BMI", "covers": "Up to 67 drone systems.", "used_by": "Federal bodies named in the notice.", "source_ids": ["0b9a399c"], "source_urls": []},
+      {"name": "LZN central buying", "run_by": "Logistik Zentrum Niedersachsen", "covers": "Buys for all direct Land bodies of Niedersachsen.", "used_by": "Niedersachsen Land bodies; whether municipalities can use it is not confirmed.", "source_ids": ["0fc45298"], "source_urls": []}
+    ],
+    "framework_takeaways": [
+      "Police drones are bought Land by Land. BW already has a DJI Matrice 4 TD framework for up to 150 systems.",
+      "Fire services lean on drone as a service: Skyflow supplies drone and dock for a monthly fee in Munich, Wiesbaden and Essen.",
+      "Hessen police named DJI under § 15 VSVgV (defence and security rules)."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "A council report or question names drones."},
+      {"stage": "Pilot", "text": "A short paid test, such as Essen's three-month Skyflow test from city funds, or a research project (PD Lüneburg with DroneResponseNet, Bonn's drone port)."},
+      {"stage": "Procurement", "text": "A direct award under the Land limit, or a TED tender (Branddirektion München automated drone system, Jul 2025; Berliner Feuerwehr award to Globe UAV, €624,665)."},
+      {"stage": "Deployed", "text": "The drone or dock service is in use, reported in press or city pages."},
+      {"stage": "Expanding", "text": "More docks added, possibly as a compatible add-on without notice (VgV § 14)."}
+    ],
+    "still_to_check": "Saxony's direct-award band (no official text saved). Thuringia's ThürVVöA of 27 Mar 2025 (behind a CAPTCHA, owner to add by hand). Berlin's supplies band. Saarland Land bodies. Who may call off the Kaufhaus des Bundes and LZN frameworks.",
+    "sources_note": "docs/research/de/buying-process.md and buying-tracks.md. EU thresholds b23d3b19. § 55 BHO 7761ff8c. Dock price fed6f248. Skyflow 3fc2fbcb, 4f9a4e91."
+  },
+  "NL": {
+    "name": "Netherlands",
+    "agency_types": ["Politie (one national force)", "Safety regions (25 veiligheidsregio's: fire, GHOR, crisis)", "Ambulance (20 RAV bodies)", "Koninklijke Marechaussee and Kustwacht (Defensie)", "Customs (Douane)", "Prisons (Dienst Justitiële Inrichtingen)", "Rijkswaterstaat, Staatsbosbeheer, NVWA, ILT", "Provinces, water boards and municipalities", "Ports and airports", "KNRM and Reddingsbrigade (volunteer rescue)"],
+    "who_decides": [
+      {"layer": "National", "text": "The Politie is one legal buyer for all 10 regional units and the control rooms, with one budget from Justice and Security (€9.39bn in 2027). Defensie buys for the Marechaussee and runs the Kustwacht. A shared state framework run by IUC Belastingdienst supplies drones to Customs, FIOD, NVWA, ILT and Rijkswaterstaat."},
+      {"layer": "Safety region", "text": "Each of the 25 safety regions is a joint body of its municipalities and buys fire equipment. A draft framework letter (kaderbrief) goes to councils by 30 April and the budget to the province by 15 September. Municipalities pay about 85%, the state grant (BDuR) about 15% (€276M in 2026). In Haaglanden directors sign up to €100,000 and heads of department up to €25,000."},
+      {"layer": "Local", "text": "Municipalities do not buy fire equipment, because the fire service is part of the safety region. Ambulance bodies are paid by health insurers under NZa budgets."},
+      {"layer": "Flight", "text": "Police, fire and customs fly under the national ROABL rules. BVLOS needs an exemption from the inspectorate (ILT), and every change of place or time needs a new assessment."}
+    ],
+    "how_to_buy": [
+      {"step": "Need", "text": "The fire service or a Digital Reconnaissance Team (Team Digitale Verkenning) notices the need. Seven regions had such a team in early 2024."},
+      {"step": "Budget", "text": "Framework letter by 30 April, draft budget to the councils for comment, adoption, sent to the province by 15 September."},
+      {"step": "Single quote", "text": "Below the buyer's own limit, usually €50,000. The state uses €50,000 for supplies and services since 1 Jan 2025. Safety region Zuid-Limburg allows free buying to €5,000."},
+      {"step": "Several quotes", "text": "€50,000 to the EU threshold: three to five firms invited, no notice."},
+      {"step": "EU tender", "text": "From €140,000 (state) or €216,000 (regions, municipalities). Utilities from €432,000. TenderNed and TED."},
+      {"step": "Permit", "text": "ILT exemption for BVLOS before a dock can fly."}
+    ],
+    "thresholds_note": "EU amounts for 2026 and 2027 apply automatically (Aw 2012 art. 2.7). Below them each buyer sets its own bands within the binding Proportionality Guide (Gids Proportionaliteit). One dock or a small service contract usually fits under a director's mandate and the several-quotes band, so it needs no public notice. Amounts excl. VAT.",
+    "frameworks": [
+      {"name": "State drone framework (Rijk)", "run_by": "IUC Belastingdienst", "covers": "Drones, €4,836,744, from 1 Aug 2023, about 285 drones.", "used_by": "Customs, FIOD, BCN, NVWA, ILT and Rijkswaterstaat.", "source_ids": ["a1fddf77"], "source_urls": []},
+      {"name": "Police drone framework", "run_by": "Politie", "covers": "Drones from Dutch Drone Group B.V., €1,500,000, signed 1 Dec 2021.", "used_by": "Politie.", "source_ids": ["e6bd5ddb"], "source_urls": []}
+    ],
+    "framework_takeaways": [
+      "No framework covers docks.",
+      "Fire DFR so far runs as a service: the Veenendaal fire pilot uses Dronebotics' private dock network, and Dronebotics rents a DJI Dock 3 on a trailer.",
+      "There is no ban on Chinese drones. The minister said in 2021 the procurement law gives no basis to exclude DJI products (De Aanbestedingswet 2012 biedt geen basis om producten van het bedrijf DJI uit te sluiten), but buyers must weigh national security."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "Drones named in a safety region's budget or framework letter, or a parliament question."},
+      {"stage": "Pilot", "text": "Drone2Go trials (police BVLOS for 112 calls, POC4); the police emergency drone (noodhulpdrone) from Nijverdal, twelve months with a TNO evaluation; the Veenendaal fire pilot; Interreg Emergency Drone with safety region Twente (€5,209,498.48, to 30 Sep 2027)."},
+      {"stage": "Procurement", "text": "A buy under the several-quotes band, or a TenderNed and TED tender above €216,000."},
+      {"stage": "Deployed", "text": "Drones fly under ROABL; for docks, an ILT BVLOS exemption is in place."},
+      {"stage": "Expanding", "text": "More docks from the same supplier as an add-on without notice (art. 2.32 and 2.33), normally for up to three years."}
+    ],
+    "still_to_check": "The 2026 defence and security (ADV) amounts. Whether the Politie uses the ADV route for drones. Internal police signing limits. Whether KNRM and Reddingsbrigade count as public buyers. Whether any ambulance body has bought a drone.",
+    "sources_note": "docs/research/nl/buying-process.md and buying-tracks.md. Aanbestedingswet e4f3f8ff. Rijk bands 44314a71. Haaglanden mandates fe3179e1, ec9b0485. Rijk drone framework a1fddf77."
+  },
+  "DK": {
+    "name": "Denmark",
+    "agency_types": ["Police (Rigspolitiet and 12 districts)", "Fire services (single-municipality and 19 joint § 60 services)", "Civil protection (Beredskabsstyrelsen)", "Regions and ambulance services", "Prisons (Danmarks Fængsler)", "Customs (Toldstyrelsen)", "Defence, Home Guard and military police", "Airports and ports", "Municipalities", "Volunteer rescue (DSRS, volunteer fire brigades)", "Environment (Naturstyrelsen, Miljøstyrelsen)"],
+    "who_decides": [
+      {"layer": "State", "text": "Parliament (Folketinget) votes the budget; the police 2026 to 2030 agreement names strengthening police drone capacity. Rigspolitiet buys for all police through its group procurement (Koncernindkøb). FMI/DALO buys for Defence and the Home Guard and runs a UAS dynamic purchasing system with the police. The state purchasing circular makes state bodies use central agreements first."},
+      {"layer": "Region", "text": "Five regions until 31 Dec 2026, four from 1 Jan 2027. They plan ambulance services and have tendered ambulance operation since 2020."},
+      {"layer": "Municipality and fire service", "text": "98 municipal councils adopt budgets by 15 October. 19 of 32 fire services are joint § 60 bodies: a commission of mayors adopts the budget and large buys, and the fire director signs within limits (Beredskab Fyn up to DKK 2M, Hovedstadens Beredskab up to DKK 5M)."},
+      {"layer": "Flight", "text": "State drone flights for police, fire and regions run under a § 26 agreement with the Danish Civil Aviation and Railway Authority (Trafikstyrelsen)."}
+    ],
+    "how_to_buy": [
+      {"step": "Risk-based plan", "text": "The fire service's risk-based plan (RBD) sets vehicles and equipment. Frederiksborg's names replacing an aerial drone."},
+      {"step": "Budget", "text": "The commission drafts the budget by 1 June (Fyn) or 1 July (Trekantbrand). Municipal budgets have their second reading by 15 October."},
+      {"step": "Below DKK 500,000", "text": "Outside the procedures; only sound administration. Own rules may ask for offers lower down (Albertslund from DKK 100,000)."},
+      {"step": "DKK 500,000 to the EU threshold", "text": "Buy on market terms: a market check plus one offer, two or more offers, or an advert, and write it down. With clear cross-border interest, advertise on udbud.dk."},
+      {"step": "EU procedure", "text": "From DKK 1,044,400 (state) or DKK 1,611,360 (regions, municipalities, § 60 fire services). Utilities and defence from DKK 3,222,720."},
+      {"step": "Fly", "text": "§ 26 agreement with Trafikstyrelsen."}
+    ],
+    "thresholds_note": "EU thresholds from 1 Jan 2026 come from the KFST page, not the law text, which still prints older values. Renting and leasing count as supply contracts; open-ended leases are valued at 48 months. Bill L 11 (tabled 7 Oct 2026, mostly in force 1 Jul 2027 if passed) leaves the DKK 500,000 floor for supplies unchanged. Amounts excl. VAT (moms).",
+    "frameworks": [
+      {"name": "Dynamic Purchasing System for Unmanned Aerial Systems", "run_by": "DALO and the Danish National Police", "covers": "UAS, estimated €24M, under the defence directive 2009/81. Category 1 over about €410,000, category 2 under. Third-country suppliers may be refused. Call-off: fifty FPV sets from Upteko, €470,250 (2 Jun 2026).", "used_by": "Only DALO and the police are named.", "source_ids": ["b462a90f", "8e3efb58"], "source_urls": []},
+      {"name": "SKI central agreements", "run_by": "SKI (55% state, 45% KL)", "covers": "Central agreements for state, regions and municipalities, with mini-tenders. No drone or dock agreement found.", "used_by": "State bodies (obligatory agreements first) and municipalities.", "source_ids": ["8ada82ad", "b39b51b8"], "source_urls": []}
+    ],
+    "framework_takeaways": [
+      "There is no SKI, state or joint municipal framework for drones or docks. Fire services buy on their own, mostly under DKK 500,000 or within the director's limit.",
+      "The police drone route is the UAS DPS with DALO, which can refuse third-country suppliers. That is a risk for DJI.",
+      "Naviair tendered a national drone platform on TED on 10 Jul 2026.",
+      "Fire services already buy jointly: Frederiksborg bought tank trucks in a tender with 11 other fire services."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "Drones named in a fire service's risk-based plan, or in the police 2026 to 2030 agreement."},
+      {"stage": "Pilot", "text": "No Danish dock pilot is named in the buying files. Innovation partnership is allowed but no drone case was found."},
+      {"stage": "Procurement", "text": "A buy under DKK 500,000 or within the director's limit, a market-terms buy below the EU threshold, or a TED tender (Rigspolitiet drone supply tender, Oct 2021)."},
+      {"stage": "Deployed", "text": "Flying under a § 26 agreement with Trafikstyrelsen."},
+      {"stage": "Expanding", "text": "Same-make docks added from the original supplier when a change would cause technical incompatibility, normally up to 3 years (§ 81)."}
+    ],
+    "still_to_check": "Any SKI or joint municipal drone framework (SKI's list is a script app). Signing limits beyond Fyn, Hovedstadens Beredskab and Nordjylland. Whether DSRS is a public-law body. Who buys for Beredskabsstyrelsen after its ministry move. The status page of the utilities order BEK 1078.",
+    "sources_note": "docs/research/dk/buying-process.md and buying-tracks.md. Udbudsloven 47a34b0d. KFST thresholds e25ec32e. UAS DPS b462a90f. Fyn limit deb262e6, HBR limit c16ff26d."
+  },
+  "FI": {
+    "name": "Finland",
+    "agency_types": ["Police (Poliisihallitus, 11 departments)", "Rescue services (21 wellbeing services counties and Helsinki)", "EMS (counties, HUS, FinnHEMS)", "Border Guard", "Customs (Tulli)", "Defence Forces", "Volunteer fire brigades and Meripelastusseura", "Airports (Finavia) and ports", "Municipalities"],
+    "who_decides": [
+      {"layer": "State", "text": "The Ministry of the Interior steers rescue services, police and border guard. The National Police Board (Poliisihallitus) buys for all police and runs the UAS framework. The Border Guard buys for its 9 units. Hansel is the central buyer for the state, and counties and municipalities may join. Traficom sets the state drone rule OPS M1-35."},
+      {"layer": "Wellbeing services county", "text": "Since 1 Jan 2023 the 21 counties and Helsinki run rescue and EMS. The county council adopts the budget, investment plan and the service level decision (palvelutasopäätös). The rescue chief (pelastusjohtaja) signs purchases under €0.5M to €1M in the counties sampled (Itä-Uusimaa under €500,000, Pohjois-Savo up to €1M)."},
+      {"layer": "Municipality", "text": "308 municipalities have no rescue or EMS role since 2023."},
+      {"layer": "Volunteers and grants", "text": "About 700 contract volunteer fire brigades work for the rescue services. The Fire Protection Fund (Palosuojelurahasto) gives about €15M a year, including equipment grants of up to 50% for a unit price of at least €40,000."}
+    ],
+    "how_to_buy": [
+      {"step": "Service level decision", "text": "The need appears in the county's service level decision, prepared by a committee with the rescue chief."},
+      {"step": "Budget", "text": "The yearly budget and four-year investment plan, adopted by year end."},
+      {"step": "Below €60,000", "text": "Outside the procurement law; the buyer's own rules. Vantaa ja Kerava: under €9,000 an e-mail offer, under €30,000 a price request."},
+      {"step": "National procedure", "text": "€60,000 to the EU threshold: own procedure, notice on HILMA."},
+      {"step": "EU procedure", "text": "From €140,000 (state central bodies) or €216,000 (counties, municipalities). Utilities from €432,000. HILMA to TED."},
+      {"step": "Fly", "text": "State aviation under OPS M1-35: the operator notifies Traficom and writes an operations manual. BVLOS from a dock needs a reserved area or a Traficom exemption."}
+    ],
+    "thresholds_note": "The procurement law reform 519/2026 came into force on 18 Jun 2026 and adds security conditions and a lot-splitting rule from 1 Oct 2026. EU thresholds from 1 Jan 2026. Defence and security national threshold €100,000. Open-ended leases are valued at 48 months: Skydata's Skybox (DJI Dock 3 on FlytBase) from €3,290 a month gives €157,920, above the national threshold and below €216,000 (our arithmetic). Amounts excl. VAT.",
+    "frameworks": [
+      {"name": "UAS equipment framework (UAS-laitteet puitejärjestely)", "run_by": "Poliisihallitus (National Police Board)", "covers": "UAS equipment, 4 years from 2026, awarded 17 Jun 2026 to Mikkelin Valokuvausliike Oy, Skydata Oy and Lidarite Oy. No dock words and no ceiling on the notice.", "used_by": "Police, Åland police (Ålands polismyndighet) and Customs (Tulli) only.", "source_ids": ["7dfb20ba", "cfbc58ab"], "source_urls": []},
+      {"name": "Electronics dynamic purchasing system", "run_by": "Hansel", "covers": "Electronics including CPV 34711200. No drone framework found.", "used_by": "State agencies; counties and municipalities may join.", "source_ids": ["f84fcc5f", "c7214e18"], "source_urls": []}
+    ],
+    "framework_takeaways": [
+      "The police framework includes Skydata, which sells the Skybox dock package on DJI Dock 3, but the notice names no docks.",
+      "Rescue services have no drone framework. A dock network well below €500,000 sits with the rescue chief in every county sampled (4 of 21 plus Helsinki read).",
+      "Other drone tenders: police camera copters €3,439,480.62 (2023), Border Guard UAS I1 €2M (Dec 2025), rescEU UAV/UGV via the National Emergency Supply Agency (estimated €11M)."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "Drones in a county service level decision or investment plan. No service level decision with drones has been read yet."},
+      {"stage": "Pilot", "text": "Police University College's Drone in a box project with two police departments (Aug 2025 to Dec 2026, no outside funding); trial-use agreements (koekäyttösopimukset) in Pohjois-Pohjanmaa."},
+      {"stage": "Procurement", "text": "A rescue chief's decision under €60,000, a HILMA notice, a call-off from the police framework, or a lease such as Skybox."},
+      {"stage": "Deployed", "text": "Flying under OPS M1-35. Lapland rescue service bought hand-flown drones for about €8,000 each (noin 8 000 euroa kappaleelta). Port of Hanko runs a RumbleTools Skynest dock."},
+      {"stage": "Expanding", "text": "Docks added to an installed network from the original supplier (§ 41), normally up to 3 years."}
+    ],
+    "still_to_check": "Whether Poliisihallitus and the Border Guard use the €140,000 or €216,000 threshold. The 2026 defence and security EU value. Signing limits inside the police. Whether contract fire brigades and Meripelastusseura are public buyers. A service level decision that names drones.",
+    "sources_note": "docs/research/fi/buying-process.md and buying-tracks.md. Procurement law 8d967ea8, reform a929b7ac. EU thresholds c9e99944. County limits 7dedfff6, 5b984ba0. Skybox 7a0b1f98, 72521d49."
+  },
+  "SE": {
+    "name": "Sweden",
+    "agency_types": ["Police (Polismyndigheten)", "Security police (Säkerhetspolisen)", "Fire and rescue (131 services)", "Civil protection (MCF, county boards, municipalities)", "Search and rescue (Sjöfartsverket, police) and volunteers (SSRS, FFK)", "EMS (21 regions, SOS Alarm)", "Coast Guard (Kustbevakningen)", "Customs (Tullverket)", "Prisons (Kriminalvården)", "Military police and Home Guard (Försvarsmakten, FMV)", "Ports and airports (Swedavia)", "Environment and forestry"],
+    "who_decides": [
+      {"layer": "State", "text": "The police are one national buyer with a 2026 appropriation of SEK 48.4bn. They decided to roll out drone first on scene (drönare först på plats), starting in the Syd, Väst, Öst and Stockholm regions, and buy through national UAS frameworks. MCF runs a government inquiry on drones (Dir. 2026:45). FMV buys for the armed forces."},
+      {"layer": "Region", "text": "The 21 regions run ambulance care. Region Stockholm bought an AED drone service from Everdrone for its ambulance operator AISAB (SEK 3M)."},
+      {"layer": "Fire service", "text": "The rescue action programme (handlingsprogram) lists capability and resources. The rescue chief proposes to the board (direktion), which sets the budget. Signing limits seen: the RSG director up to SEK 20M per decision; Piteå and Älvsbyn 15 price base amounts. A drone or a few docks sit under the chief officer's own limit in every sample read."},
+      {"layer": "Flight", "text": "State flights need special conditions from the Swedish Transport Agency. A dock BVLOS needs a temporary restricted area (D-område) and a geographic UAS zone per city, which took about five months in Norrköping. No camera permit since 1 Apr 2025; the body documents its own assessment."}
+    ],
+    "how_to_buy": [
+      {"step": "Capability plan", "text": "The rescue action programme or the police national decision sets the need."},
+      {"step": "Decision", "text": "An officer's report (tjänsteskrivelse) to the board, recorded in the minutes."},
+      {"step": "Direct award", "text": "Under SEK 100,000 no documentation duty. Under SEK 700,000 direct award under the buyer's own guidelines; many ask three firms from SEK 100,000."},
+      {"step": "National procedure", "text": "SEK 700,000 to the EU threshold, advertised in a registered notice database, not TED."},
+      {"step": "EU tender", "text": "From SEK 1,589,140 for state buyers (police, coast guard, customs, prisons) or SEK 2,451,816 for municipalities, regions and fire associations. Utilities and defence from SEK 4,903,632."},
+      {"step": "Airspace", "text": "Restricted area plus UAS zone for each new dock city."}
+    ],
+    "thresholds_note": "EU thresholds from 1 Jan 2026. The SEK 700,000 direct-award limit is older than 24 months. Leasing or service with no fixed term is valued at 48 months. Utilities and defence direct award under SEK 1.2M. Amounts excl. VAT (moms).",
+    "frameworks": [
+      {"name": "Police national UAS frameworks", "run_by": "Polismyndigheten", "covers": "UAS for the police and other agencies nationally: SEK 162M (Sep 2025), a new SEK 350M framework (Aug 2026), B1/B2 lots of SEK 35.2M and SEK 35M. Winners include Airolit, Scandinavianphoto, Upteko, Oskar Pedersen, Swedron, ALTUS LSA, Equipnor.", "used_by": "Police and the other agencies named in each notice.", "source_ids": ["02f3f9f5", "2ca6e126", "199de440", "ac2084c7", "018953cd"], "source_urls": []},
+      {"name": "Police and customs Nano/Micro framework", "run_by": "Polismyndigheten", "covers": "Nano and micro drones, SEK 95.4M.", "used_by": "Police; Tullverket may call off.", "source_ids": ["096add9d"], "source_urls": []},
+      {"name": "Guarding and alarm centre services 2027 (Bevakning- och larmcentralstjänster 2027)", "run_by": "Kammarkollegiet, Statens inköpscentral", "covers": "Security services including drones and remote pilot (Drönare och fjärrpilot), ceiling SEK 1.95bn.", "used_by": "State buyers that sign up.", "source_ids": ["bca31183"], "source_urls": []},
+      {"name": "UAS framework (Ramavtal UAS)", "run_by": "Kustbevakningen", "covers": "UAS, SEK 8M.", "used_by": "Coast Guard.", "source_ids": ["026aa253"], "source_urls": []},
+      {"name": "UAS, ROV and automated docking station", "run_by": "Sjöfartsverket", "covers": "UAS, ROV and an automated docking station (automatiserad dockningsstation), SEK 6M, tenders due 6 Nov 2026.", "used_by": "Maritime Administration.", "source_ids": ["a4afcc26"], "source_urls": []}
+    ],
+    "framework_takeaways": [
+      "The police buy drones nationally and the new SEK 350M framework sets the suppliers for the DFR rollout.",
+      "Sjöfartsverket's tender is the only Swedish framework that names a docking station. Bids are due 6 Nov 2026.",
+      "Kammarkollegiet's security services framework includes drones with remote pilots, so state bodies can buy drone service without a tender of their own.",
+      "The municipal purchasing body Adda has no drone framework. No ban on Chinese drones was found."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "Drones in a rescue action programme, or the MCF drone inquiry."},
+      {"stage": "Pilot", "text": "The police trial with LFV in Norrköping; the RSG and Everdrone project; Vinnova drone projects."},
+      {"stage": "Procurement", "text": "A direct award under SEK 700,000, a national notice, or a TED framework (police UAS, Sjöfartsverket)."},
+      {"stage": "Deployed", "text": "Restricted area and UAS zone granted for the city and flights started. Region Stockholm's AED drone service runs through AISAB."},
+      {"stage": "Expanding", "text": "Each new city needs its own airspace decision. Docks can be added from the same supplier without notice (LOU 6 kap. 14 § and 17 §)."}
+    ],
+    "still_to_check": "The outcome of Ds 2025:29 on excluding third-country suppliers. The start date of the SEK 700,000 limit. Notice databases behind logins (e-Avrop, Mercell/TendSign, Visma). Säkerhetspolisen's own buying. Whether Stockholm city money for police drone stations on roofs is real (one member's statement only).",
+    "sources_note": "docs/research/se/buying-process.md and buying-tracks.md. LOU 4a749e27. EU thresholds e974616a. Police rollout 0bc16161. Airspace f97ec986."
+  },
+  "CH": {
+    "name": "Switzerland",
+    "agency_types": ["Cantonal police (26)", "City police (Zürich, Winterthur, St. Gallen, Lausanne, Genève, Lugano)", "Federal police (fedpol)", "Customs and border (BAZG)", "Civil protection (BABS and cantons)", "Fire brigades (communal and 17 career brigades)", "Cantonal building insurers", "Rescue (Rega, Alpine Rettung Schweiz, REDOG, SLRG, Air Zermatt, Air-Glaciers)", "Military police (Kommando Militärpolizei)", "Airports and Rhine ports"],
+    "who_decides": [
+      {"layer": "Federal", "text": "Federal buyers (fedpol, BAZG, BABS, armasuisse) follow the federal procurement law (BöB). armasuisse runs a CHF 324.3M drone framework for the army. The army requires the Blue Label, which means no Chinese components (keine chinesischen Komponenten), for mini-drones. A DJI dock would not pass it."},
+      {"layer": "Canton", "text": "Each canton runs its police corps and civil protection and buys under the intercantonal agreement (IVöB). Spending power by amount: Basel-Stadt departments approve new spending up to CHF 200,000 and the government up to CHF 300,000; Zug's government up to CHF 500,000; Bern's government up to CHF 1M."},
+      {"layer": "Commune and insurer", "text": "Communes run local fire brigades and some city police. In 19 cantons the cantonal building insurer (Gebäudeversicherung) funds fire vehicles, materials and equipment, together CHF 260M a year. For fire equipment the insurer is the funder to know."},
+      {"layer": "Flight", "text": "Police, customs, fire and rescue flights are exempt from civil aviation rules while the state aviation ordinance (StLFV) is drafted. They still need leave near aerodromes. Swisscom Broadcast flies for clients from its own docks under its own BAZL permits."}
+    ],
+    "how_to_buy": [
+      {"step": "Proposal", "text": "The police corps, city police or career brigade proposes it in the department budget or task plan."},
+      {"step": "Approval", "text": "The canton approves at department, government or parliament level by amount."},
+      {"step": "Direct award", "text": "Cantons and communes: under CHF 150,000 for goods (under CHF 100,000 where the old IVöB 2001 still applies). Federal: under CHF 150,000. Schutz & Rettung Zürich bought drones for about CHF 25,000 (2020)."},
+      {"step": "Invitation", "text": "Cantons: CHF 150,000 to 250,000, at least three offers where possible, no public notice."},
+      {"step": "Open tender", "text": "From CHF 250,000 in cantons, CHF 230,000 for central federal buyers, on simap.ch; above the treaty threshold also on TED."},
+      {"step": "Privacy", "text": "Basel-Stadt needed a legal basis and a prior check by its data protection officer."}
+    ],
+    "thresholds_note": "Cantonal thresholds are unchanged for 2026 and 2027; the federal Annex 4 values are in force since 1 Jan 2026. Which cantons have joined the IVöB 2019 is not confirmed. Amounts in CHF excl. VAT; 37 of 37 quotes checked against saved pages.",
+    "frameworks": [
+      {"name": "Kapo Bern drone framework", "run_by": "Kantonspolizei Bern", "covers": "Two suppliers (Remote Vision GmbH, Swisscom Broadcast AG), 4 years plus a 1-year option, awarded 3 Mar 2025.", "used_by": "Kapo Bern only.", "source_ids": ["e57b4643"], "source_urls": []},
+      {"name": "MUAS framework", "run_by": "armasuisse", "covers": "CHF 324,300,000, mini tenders among the partners.", "used_by": "The army only.", "source_ids": ["1bd78805", "b33619d7"], "source_urls": []},
+      {"name": "Unmanned air support (Unbemannte luftgestützte Einsatzunterstützung)", "run_by": "Kantonspolizei Aargau", "covers": "Flights from drone ports (aus Drone-ports), tender on simap 30 Apr 2026 (TED 302316-2026), after an RFI for an autonomous drone system.", "used_by": "Kapo Aargau.", "source_ids": ["d086f7b1", "2420b8a6", "194b2985"], "source_urls": []}
+    ],
+    "framework_takeaways": [
+      "Kapo Aargau is tendering drone-port flights, the clearest Swiss dock buy so far.",
+      "Swisscom Broadcast is the incumbent: it holds a place on the Bern framework and flies from its own docks for clients such as Gemeinde Blatten.",
+      "Adding docks to an existing network can go by direct award to the incumbent (IVöB Art. 21 Abs. 2 e).",
+      "No central buyer or joint police drone tender between cantons was found."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "Parliament questions (Basel-Stadt, Bern, Zug) or a budget line."},
+      {"stage": "Pilot", "text": "Basel-Stadt ran its police drones as a pilot trial (Pilotversuch) under its own ordinance; Kapo Aargau ran an RFI; prototypes may be direct awarded (IVöB Art. 21 Abs. 2 f)."},
+      {"stage": "Procurement", "text": "Direct award under CHF 150,000, invitation, or a simap tender (Kapo Aargau 2026, Kapo Bern Multikopter TED 743120-2024)."},
+      {"stage": "Deployed", "text": "Kapo Bern has 100 drone pilots."},
+      {"stage": "Expanding", "text": "Docks added to the incumbent's network by direct award."}
+    ],
+    "still_to_check": "Which cantons have joined IVöB 2019. A dock price on a saved page. Whether drone as a service is bought under the same bands. Whether drones qualify for building-insurer subsidies. Ambulance funding. City spending limits (Zürich, Bern). Whether police face any Blue Label rule.",
+    "sources_note": "docs/research/ch/buying-process.md and buying-tracks.md. IVöB 1d2a6e4f, BöB 676c19db, cantonal bands 28d6c264. Building insurers 7cf17310, b7668e64. Blue Label e647fce8."
+  },
+  "IE": {
+    "name": "Ireland",
+    "agency_types": ["An Garda Síochána", "Fire services (31 local authorities)", "Civil Defence (county units)", "Defence Forces", "Irish Coast Guard", "Prisons", "Revenue", "HSE National Ambulance Service", "Inland Fisheries Ireland", "Ports and airports", "Volunteer rescue (Mountain Rescue Ireland, ICRO, Community Rescue Boats, Red Cross, Order of Malta)"],
+    "who_decides": [
+      {"layer": "State", "text": "The Office of Government Procurement sets rules, runs eTenders and central frameworks with sector partners in Education, Health, Defence and Local Government. The Garda Commissioner buys for the Garda, and the minister has no role. The Department of Defence buys for the Defence Forces. The Department of Housing funds the Fire Services Capital Programme (€328.5M for 2026 to 2030)."},
+      {"layer": "Garda", "text": "The Garda Air Support Unit sits under the Assistant Commissioner, Organised and Serious Crime, and the Detective Chief Superintendent, Operational Support Services. It bought 21 drones for evaluation in 2023. A Garda Drone Unit was reported on 1 Apr 2026."},
+      {"layer": "Local authority", "text": "The chief executive prepares the budget and runs procurement; the elected council adopts it. The council is the fire authority and runs the Civil Defence unit with money from the Department of Defence's Civil Defence Branch."},
+      {"layer": "Flight", "text": "The Irish Aviation Authority's drone order covers fire, SAR and Coast Guard drones as civil. Garda, Defence Forces and Revenue drones are outside it. Councils register as UAS operators. The Garda code for aerial platforms came into force on 1 Jul 2026."}
+    ],
+    "how_to_buy": [
+      {"step": "Business case or budget", "text": "Civil Defence makes a business case to the Department of Defence; a fire service needs a line in the council budget."},
+      {"step": "Under €5,000", "text": "Verbal or written quotes from one or more suppliers."},
+      {"step": "€5,000 to €50,000", "text": "At least three written quotes, or an electronic request for quotes on eTenders. Clare Civil Defence's all-weather drone, about €30,000, sat here."},
+      {"step": "€50,000 to the EU threshold", "text": "Advertise on eTenders. Award details published over €25,000."},
+      {"step": "EU tender", "text": "From €140,000 (central government, including the Garda) or €216,000 (local authorities). Utilities from €432,000. eTenders and TED."}
+    ],
+    "thresholds_note": "National bands are those of Circular 05/2023, restated in Wexford County Council's note of 15 Dec 2025. EU thresholds apply from 1 Jan 2026 to 31 Dec 2027. The current defence and security figure is not on a saved page (€412,000 as made in 2012). Amounts excl. VAT.",
+    "frameworks": [],
+    "framework_takeaways": [
+      "No OGP or Local Government drone framework was found. Inland Fisheries Ireland ran its own three-lot drone RFT (€190,000).",
+      "The best-known dock work is a research trial: Dublin Fire Brigade's 2025 DJI Dock 2 trial was flown by GeoAerospace and funded through Lero. Phase 2 plans a dock on Dublin Fire Brigade HQ at Tara Street, to Sep 2027.",
+      "36% of local government have bought external drone services, so service contracts are a common route."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "A Civil Defence business case or a council budget line."},
+      {"stage": "Pilot", "text": "The Dublin Fire Brigade dock trial (research, Drone Innovation Partnership of Maynooth, Dublin City Council and the IAA); Garda drones bought for evaluation in 2023."},
+      {"stage": "Procurement", "text": "Quotes under €50,000, an eTenders notice, or a TED tender (Inland Fisheries, Department of Transport UAV award 2022, Army UAS restricted procedure from a Mar 2025 notice)."},
+      {"stage": "Deployed", "text": "Registered with the IAA as operator (civil users) or under the Garda code."},
+      {"stage": "Expanding", "text": "Dublin's Phase 2 dock at Tara Street is a plan, not a deployment."}
+    ],
+    "still_to_check": "The 2026 defence and security threshold. Any OGP or Local Government drone framework. Council delegation orders. Whether voluntary rescue bodies count as public buyers. gov.ie pages (403). eTenders documents (behind a login).",
+    "sources_note": "docs/research/ie/buying-process.md and buying-tracks.md. Circular 05/2023 4ab92de2, thresholds note 7a4ea16e, S.I. 284/2016 ccc8ae3f. Garda 62647b72. Dublin trial 989ce8c5, 1dd83041."
+  },
+  "LU": {
+    "name": "Luxembourg",
+    "agency_types": ["Police grand-ducale", "CGDIS (national fire, rescue and ambulance)", "Army", "Customs", "Prisons", "Crisis coordination (HCPN)", "Nature and water agencies (ANF, AEV, AGE)", "lux-Airport and Port de Mertert", "Communes"],
+    "who_decides": [
+      {"layer": "State", "text": "The Ministry of Mobility and Public Works owns procurement law and the tender portal pmp.lu. The Ministry of Internal Affairs oversees the police, CGDIS and the communes. The Defence Directorate buys for the Army. The DAC supervises state aviation."},
+      {"layer": "National operators", "text": "The police buy for themselves; drones sit in the air support unit (SUPA). CGDIS is a public body with its own board and budget: the board adopts the yearly budget and multi-year investment plans with the minister's approval, and the logistics directorate runs its tenders. Its drone group is GATO."},
+      {"layer": "Communes", "text": "100 communes have no fire service of their own since 2018. They co-fund CGDIS and elect board members by zone."}
+    ],
+    "how_to_buy": [
+      {"step": "Need and budget", "text": "A CGDIS or police need goes into the budget and investment plan."},
+      {"step": "Below €79,000", "text": "Negotiated or restricted procedure without notice, no other justification. Purchases of the same kind from one supplier in a year are added up."},
+      {"step": "€79,000 to €144,986.80", "text": "The same procedures with at least three candidates (central bodies only up to €140,000)."},
+      {"step": "National open procedure", "text": "For sub-central buyers from €144,986.80 up to €216,000, notice on pmp.lu."},
+      {"step": "EU procedure", "text": "From €140,000 (ministries and administrations: police, customs, prisons, Army) or €216,000 (communes, CGDIS). Utilities from €432,000."},
+      {"step": "Flight approval", "text": "State aviation under DAC supervision; operational authorisation for the specific category."}
+    ],
+    "thresholds_note": "The no-justification band rose from €60,000 to €79,000 on 11 Jun 2024. EU thresholds fell on 1 Jan 2026. The three-candidate band moves with the price index every 1 Jan. Whether CGDIS counts as sub-central is our reading. Amounts excl. VAT.",
+    "frameworks": [],
+    "framework_takeaways": [
+      "No Luxembourg drone framework or central drone purchase was found. CGDIS runs its own frameworks for other kit (pagers, breathing equipment).",
+      "The only Luxembourg drone tenders on TED are the Army's: twelve micro UAS in 2023 (€258,620.69, Tworx B.V.) and micro UAS in 2026 (TED 462816-2026).",
+      "CGDIS has 77 TED notices since 2024 and none for drones, which fits buying drones below €79,000."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "A CGDIS multi-year investment plan or a police annual report names drones."},
+      {"stage": "Pilot", "text": "Research and trial purchases may use the negotiated procedure at any amount (art. 20 (1) c). No drone case found."},
+      {"stage": "Procurement", "text": "Most likely a buy below €79,000 by CGDIS GATO or police SUPA, which stays invisible until the annual report or press."},
+      {"stage": "Deployed", "text": "Police SUPA flies drones since 2024; CGDIS GATO does remote aerial reconnaissance of incident sites."},
+      {"stage": "Expanding", "text": "SUPA moves in 2026 into rented space in Luxembourg Air Rescue's hangar 3 at Findel, with storage areas for drones."}
+    ],
+    "still_to_check": "The 2026 defence and security thresholds. The 2025 value of the indexed band. Whether CGDIS is sub-central. EU fund pages listed by the police. Review courts and procedure.",
+    "sources_note": "docs/research/lu/buying-process.md and buying-tracks.md. Law of 8 April 2018 30de68cb, RGD art. 151 c011a0fc, 0ce7af17. CGDIS law 3589da99. Police report b2c128fe."
+  },
+  "IS": {
+    "name": "Iceland",
+    "agency_types": ["Police (9 districts, National Commissioner)", "Fire services (31)", "Coast Guard (LHG)", "Civil protection (Almannavarnir)", "Prisons", "Ambulance (fire services, health institutions, Red Cross)", "Airports (Isavia) and ports", "Municipalities", "Volunteer rescue (Slysavarnafélagið Landsbjörg)"],
+    "who_decides": [
+      {"layer": "State", "text": "Parliament (Alþingi) votes the budget. Fjársýsla ríkisins has been the state central purchasing body since 1 Aug 2024 and runs state tenders and frameworks. The National Commissioner of Police (Ríkislögreglustjóri) oversees police equipment buying."},
+      {"layer": "Police district", "text": "The district police chief (lögreglustjóri) sets the need and can ask municipalities to co-fund. The North East police asked six municipalities for ISK 2.5M each for a DJI Dock 3 trial; Akureyrarbær and Dalvíkurbyggð agreed and Norðurþing refused. A proposal would cut nine districts to three from 1 Jan 2028."},
+      {"layer": "Municipality and fire", "text": "61 municipalities pay for fire. The council adopts the budget by 15 December. The fire chief writes a five-year fire protection plan (brunavarnaáætlun) on equipment and staffing, approved by HMS. Five joint municipal bodies (byggðasamlög) buy for their members."},
+      {"layer": "Flight", "text": "Samgöngustofa handles registration and BVLOS authorisation. Police, Coast Guard and civil protection may skip the permit and risk assessment when needed (regulation 1360/2024)."}
+    ],
+    "how_to_buy": [
+      {"step": "Plan and budget", "text": "Fire protection plan, then the municipal budget; spending outside it needs an annex (viðauki)."},
+      {"step": "Below the thresholds", "text": "Compare as many suppliers as possible. Municipal rules add a written price request (from ISK 1,000,000 in Grímsnes- og Grafningshreppur)."},
+      {"step": "EEA tender", "text": "Goods and services from ISK 20,657,000 (state) or ISK 31,871,000 (municipalities). The national threshold for goods and services equals the EEA one since 29 Jun 2024. State tenders run through Fjársýslan, on utbodsvefur.is and TED."},
+      {"step": "Register and fly", "text": "Register with Samgöngustofa; BVLOS needs authorisation unless the police exemption applies."}
+    ],
+    "thresholds_note": "Thresholds from regulation 495/2026, in force 19 May 2026. A North East dock drone costs three million (kostar þrjár milljónir) and the trial equipment was 15 million ISK, so police dock buys so far sit below the state goods threshold and need no TED notice (our reading). Amounts excl. VAT.",
+    "frameworks": [],
+    "framework_takeaways": [
+      "No drone framework or dynamic purchasing system was found. Fjársýslan's contract list is a script page and was not saved.",
+      "Iceland's dock market so far is the police: North East police ordered six drones with equipment (DJI Dock 3) for a two-year ISK 30M trial, co-funded by municipalities.",
+      "No Icelandic drone notice is on TED."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "Drones in a fire protection plan or a police district's request to municipalities."},
+      {"stage": "Pilot", "text": "North East police two-year trial (tilraunaverkefni til tveggja ára) with DJI Dock 3."},
+      {"stage": "Procurement", "text": "A direct buy below the threshold, with municipal co-funding decided in each council's minutes."},
+      {"stage": "Deployed", "text": "Docks are launched by the National Commissioner's communications centre, and its staff have access to the same drones. The police filed a privacy impact assessment and keep footage for ninety days."},
+      {"stage": "Expanding", "text": "More docks on an existing network by negotiated add-on without notice (39. gr.), normally up to three years (our reading)."}
+    ],
+    "still_to_check": "Utilities and defence and security regulations (not saved). The leasing article of the law. Fjárlög lines per police office. Municipal council minutes on the police grant. Whether Landsbjörg is a public buyer. Who signed the North East order.",
+    "sources_note": "docs/research/is/buying-process.md and buying-tracks.md. Law 120/2016 a78dd130, regulation 495/2026 12484a3d, Fjársýslan 1fe9f3e2. North East trial b3725c6c, 327d74fe."
+  },
+  "LI": {
+    "name": "Liechtenstein",
+    "agency_types": ["Landespolizei (one national force)", "Prison (Landesgefängnis Vaduz)", "Civil protection (Amt für Bevölkerungsschutz)", "Fire brigades (11 Gemeinden, Vaduz as national base)", "Rescue associations (Bergrettung, Wasserrettung, Rettungshunde, Red Cross, AP3 air rescue, Samariter)", "Environment offices", "Municipalities (Gemeinden)"],
+    "who_decides": [
+      {"layer": "State", "text": "The Ministry of Home Affairs is responsible for security, civil protection and rescue. The Landespolizei buys in its own name and runs the 144 ambulance call line. The Land pays investment and running costs of the Vaduz fire brigade as the national base (Stützpunkt)."},
+      {"layer": "Municipality", "text": "Each of the 11 Gemeinden keeps and pays for its fire brigade. The mayor (Gemeindevorsteher) may spend up to CHF 10,000 per case, or CHF 30,000 if the bylaw allows. Above that the council (Gemeinderat) decides, and spending above its cap of CHF 100,000 to 300,000 can go to a referendum."},
+      {"layer": "Fire brigade", "text": "The fire commission assesses equipment purchases and the commander carries them out."},
+      {"layer": "Not Liechtenstein buyers", "text": "Customs and the border are Swiss (BAZG). There is no army, airport or port. Drone pilots need permission from the Swiss BAZL and the Office for Building and Spatial Planning."}
+    ],
+    "how_to_buy": [
+      {"step": "Request", "text": "The commander and fire commission ask for it; the equipment must meet the government's technical rules."},
+      {"step": "Budget", "text": "The council puts it in the budget (Voranschlag)."},
+      {"step": "Direct award", "text": "Up to CHF 100,000 at market terms, no notice. The likely route for a drone and probably for one dock."},
+      {"step": "Negotiated procedure", "text": "Below CHF 132,849 with no notice."},
+      {"step": "National or EEA tender", "text": "Gemeinden: national notice from CHF 132,849, TED from CHF 204,967. The Land goes to TED from CHF 132,849."}
+    ],
+    "thresholds_note": "EEA thresholds and the negotiated-procedure limit were cut on 21 Mar 2026, mainly because of the exchange rate. The CHF 100,000 direct-award limit has not changed since 2008. No saved page says whether amounts include VAT. Subsidised rescue bodies must follow the rules when at least 30% and CHF 300,000 of their money is public, or over 50%.",
+    "frameworks": [],
+    "framework_takeaways": [
+      "No Liechtenstein drone framework or central purchasing body was found.",
+      "Gemeinden do use TED for fire vehicles (Balzers, Mauren, Planken, CHF 500,000 to 650,000), so a dock network would land there too.",
+      "To check: whether Liechtenstein bodies are named in Swiss frameworks, since the Landespolizei sits in the Swiss police commanders' conference.",
+      "The AP3 air rescue foundation funds rescue equipment, so a SAR drone could come as a gift with no tender."
+    ],
+    "stage_path": [
+      {"stage": "Evaluating", "text": "A commander's request or a council budget line."},
+      {"stage": "Pilot", "text": "None found."},
+      {"stage": "Procurement", "text": "A direct award up to CHF 100,000, visible only in council minutes or the budget."},
+      {"stage": "Deployed", "text": "No agency with a drone program was found on a saved page."},
+      {"stage": "Expanding", "text": "Not applicable yet."}
+    ],
+    "still_to_check": "Internal signing limits in the Landesverwaltung and the Landespolizei. Each Gemeinde's council cap. Whether amounts include VAT. The eAmtsblatt on llv.li (403 to plain fetch). Complaints procedure. The name of the Vaduz fire commander.",
+    "sources_note": "docs/research/li/buying-process.md and buying-tracks.md. ÖAWV 16577c4e, c072a61e. Thresholds d9c59404. Gemeindegesetz c20379de. Fire law 53c0c121."
+  }
+}

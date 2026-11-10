@@ -1,0 +1,30 @@
+{
+  "country": "GB",
+  "not_included": [
+    {
+      "native_name": "Police and Crime Commissioners (and mayors with PCC functions: Greater Manchester, West Yorkshire, York and North Yorkshire, South Yorkshire; Mayor's Office for Policing and Crime; Police, Fire and Crime Commissioners)",
+      "proof_url": "https://data.police.uk/api/forces",
+      "reason": "The PCC is the legal contracting body of its force (Phase 0 pages 97a33fb7, c765832b). One account per force; the PCC name is matched to the force in Match review rather than added as a second account, so evidence is not split."
+    },
+    {
+      "native_name": "Scottish Police Authority",
+      "proof_url": "https://www.scotland.police.uk/",
+      "reason": "Governing body of Police Scotland; matched to Police Scotland."
+    },
+    {
+      "native_name": "College of Policing",
+      "proof_url": "https://www.gov.uk/api/organisations/home-office",
+      "reason": "Professional body for training and Authorised Professional Practice, not an operational force. Kept as a source (layer 4), not an account."
+    },
+    {
+      "native_name": "Regional organised crime units; South West Police Procurement Service and other force collaborations",
+      "proof_url": "https://data.police.uk/api/forces",
+      "reason": "Collaborations of forces already added; buying names are matched to the lead force in Match review."
+    },
+    {
+      "native_name": "States of Jersey Police; Guernsey Police; Isle of Man Constabulary",
+      "proof_url": "https://data.police.uk/api/forces",
+      "reason": "Crown Dependencies, not part of the United Kingdom; not on the data.police.uk list."
+    }
+  ]
+}

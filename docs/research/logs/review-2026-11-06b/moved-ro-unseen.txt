@@ -1,0 +1,22 @@
+========== ACCOUNT 3feb04dc-4ded-4b25-8a1e-94274cb372f0 · General Inspectorate of the Romanian Gendarmerie | Inspectoratul General al Jandarmeriei Române · 7 facts waiting
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Belgische politie zette nieuw antidronesysteem in tijdens bezoek Biden | Dronewatch · https://www.dronewatch.nl/2021/06/17/belgische-politie-zette-nieuw-antidronesysteem-in-tijdens-bezoek-biden/ · published ? · [7685bae8-781e-4780-a7b7-8eadcf63b294]
+   - stage = "procurement" · words: "De Skywall 100 en de bijbehorende drone jammers werden vorig jaar aangeschaft als onderdeel van het Europese subsidieproject Skyfall. Aan dat project deden naast de landelijke politie van België ook de politiezone Brussel-Hoofdstad-Elsene en de Roemeense politie Jandarmeria Romana mee."
+     EN: "The Skywall 100 and accompanying drone jammers were purchased last year as part of the European grant project Skyfall. The Belgian national police also took part in that project, alongside the Brussels-Capital-Ixelles police zone and the Romanian police Jandarmeria Romana."
+     second reader: The page explicitly says the equipment was purchased.
+   ids: 790db2a9-271a-4ceb-9f4e-92be40737638
+
+#5 money/grant · second reader: ok · {"grant.programme":"Skyfall"}
+   page: Belgische politie zette nieuw antidronesysteem in tijdens bezoek Biden | Dronewatch · https://www.dronewatch.nl/2021/06/17/belgische-politie-zette-nieuw-antidronesysteem-in-tijdens-bezoek-biden/ · published ? · [7685bae8-781e-4780-a7b7-8eadcf63b294]
+   - grant.programme = "Skyfall" · words: "als onderdeel van het Europese subsidieproject Skyfall. Aan dat project deden naast de landelijke politie van België ook de politiezone Brussel-Hoofdstad-Elsene en de Roemeense politie Jandarmeria Romana mee."
+     EN: "as part of the European grant project Skyfall. The Belgian national police also took part in that project, alongside the Brussels-Capital-Ixelles police zone and the Romanian police Jandarmeria Romana."
+     second reader: The page names Skyfall as the European subsidy project.
+   ids: 7fafac6d-54ea-412f-8523-0c5c91556c43
+
+========== ACCOUNT 5f3e45e8-0c29-4b0a-b69b-a9e08ad89147 · General Inspectorate of the Border Police | Inspectoratul General al Poliției de Frontieră · 3 facts waiting
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: ORD DE URGENTA       110 08/12/2023 - Portal Legislativ · https://legislatie.just.ro/public/DetaliiDocument/277155 · published ? · [185184f2-b3d5-4e23-923f-813b1b245f3e]
+   - stage = "pilot" · words: "Ministerul Transporturilor și Infrastructurii și Ministerul Afacerilor Interne desfășoară un program-pilot de cooperare"
+     EN: "The Ministry of Transport and Infrastructure and the Ministry of Internal Affairs are conducting a cooperation pilot programme"
+     second reader: The text explicitly says the two ministries conduct a pilot cooperation programme.
+   ids: 97fa386b-8552-49d9-968d-46519f31bdd0

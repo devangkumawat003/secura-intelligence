@@ -1,0 +1,117 @@
+
+========== ACCOUNT 540d9c11-8a76-4f56-8973-0b0d878b4fe0 · Storstockholms brandförsvar | Storstockholms brandförsvar · 5 new facts (5 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drönare/UAS | Ledarna · https://www.ledarna.se/branschforeningar/ledarna-inom-raddningstjansten/podcast-det-operativa-ledarskapet/dronareuas/ · published ? · [69c27a26-169f-43d7-8824-64c935c56c28]
+   - stage = "deployed" · words: "Mikael ger oss många tips och råd om Drönar samt ger exempel på när SSBF har använt den i skarpläge."
+     EN: "Mikael gives us many tips and advice about drones and gives examples of when SSBF has used it in a real-life situation."
+     second reader: Texten säger att SSBF har använt drönaren i skarpt läge, vilket stödjer deployed.
+   ids: 95a7251a-3b9f-4802-9af8-5036b9159edb
+
+#2 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Ny EU-förordning om drönare bidrar till säkrare räddningsinsatser - Storstockholms brandförsvar · https://www.storstockholm.brand.se/nyheter/aktuellt/2021/april/ny-eu-forordning-om-dronare-bidrar-till-sakrare-raddningsinsatser/ · published ? · [ec1cad91-ddef-4488-8ce2-720208ed08d8]
+   - stage = "deployed" · words: "Att kunna se räddningsinsatser från ovan genom att använda drönare har blivit en stor fördel för oss i våra räddningsinsatser"
+     EN: "Being able to see rescue operations from above using drones has become a great advantage for us in our rescue operations"
+     second reader: The words express a benefit of using drones, not that the agency's programme is deployed.
+   ids: c88819d8-3f0b-47e9-9058-9d1dd0c14bf5
+
+#3 people · second reader: ok · {"role":"Flygsystemsansvarig","proofType":"speaking"}
+   page: Aktuellt från SBB - UAS (Drönare) - Samspelet mellan teknik och människa · https://www.brandbefal.se/system/nyheter.asp?hid=1110&HSID=23119&do=show&nyhetsID=598&NyhetsKategoriID=23 · published ? · [018211b1-768c-45f2-9cd2-b7a46828b7d3]
+   - role = "Flygsystemsansvarig" · words: "Mikael Aspelin, Flygsystemsansvarig på Storstockholms Brandförsvar"
+     EN: "Mikael Aspelin, Flight Systems Manager at Storstockholms Brandförsvar"
+     second reader: The page explicitly identifies Mikael Aspelin as “Flygsystemsansvarig” at Storstockholms Brandförsvar.
+   - proofType = "speaking" · words: "Mikael Aspelin, Flygsystemsansvarig på Storstockholms Brandförsvar gör en genomflygning av ämnet."
+     EN: "Mikael Aspelin, Flight Systems Manager at Storstockholms Brandförsvar gives an overview of the subject."
+     second reader: The page describes a lecture and lunch webinar and says Mikael Aspelin will give an overview of the subject.
+   ids: 9c3b38fd-3c3b-489d-8375-4a44325fd356,6ab9e564-36aa-499a-a871-d07a05eb4565
+
+#4 people · second reader: ok · {"role":"ansvarar för just drönare/UAS","proofType":"quoted","championRole":"running"}
+   page: Drönare/UAS | Ledarna · https://www.ledarna.se/branschforeningar/ledarna-inom-raddningstjansten/podcast-det-operativa-ledarskapet/dronareuas/ · published ? · [69c27a26-169f-43d7-8824-64c935c56c28]
+   - role = "ansvarar för just drönare/UAS" · words: "Mikael Aspelin på Storstockholms Brandförsvar som ansvarar för just drönare/UAS"
+     EN: "Mikael Aspelin at Storstockholms Brandförsvar, who is responsible for drones/UAS"
+     second reader: Texten anger att Mikael Aspelin ansvarar för drönare/UAS.
+   - proofType = "quoted" · words: "Vi träffar Mikael Aspelin på Storstockholms Brandförsvar"
+     EN: "We meet Mikael Aspelin at Storstockholms Brandförsvar"
+     second reader: Texten säger att de träffar Mikael Aspelin.
+   - championRole = "running" · words: "Mikael Aspelin på Storstockholms Brandförsvar som ansvarar för just drönare/UAS"
+     EN: "Mikael Aspelin at Storstockholms Brandförsvar, who is responsible for drones/UAS"
+     second reader: Texten anger att Mikael Aspelin ansvarar för drönare/UAS, vilket stöder rollen.
+   ids: 3a43c75b-5149-4f41-ac8c-71404e908cdd,1ad3be02-d505-49f9-8baa-3541ccab8fa8,23f6d643-d87c-4a69-bfee-2ebdcd99c077
+
+#5 people · second reader: ok · {"role":"flygsystemansvarig","proofType":"quoted"}
+   page: Ny EU-förordning om drönare bidrar till säkrare räddningsinsatser - Storstockholms brandförsvar · https://www.storstockholm.brand.se/nyheter/aktuellt/2021/april/ny-eu-forordning-om-dronare-bidrar-till-sakrare-raddningsinsatser/ · published ? · [ec1cad91-ddef-4488-8ce2-720208ed08d8]
+   - role = "flygsystemansvarig" · words: "säger Mikael Aspelin, flygsystemansvarig på Storstockholms brandförsvar."
+     EN: "says Mikael Aspelin, flight systems manager at Storstockholms brandförsvar."
+     second reader: The passage identifies Mikael Aspelin as flygsystemansvarig.
+   - proofType = "quoted" · words: "säger Mikael Aspelin, flygsystemansvarig på Storstockholms brandförsvar."
+     EN: "says Mikael Aspelin, flight systems manager at Storstockholms brandförsvar."
+     second reader: The passage includes Mikael Aspelin's quoted statement.
+   ids: 1ecd6651-7aab-43d2-94c8-fb8a143c0004,7d40e816-4526-434d-a37d-9c0bc2b30084
+
+========== ACCOUNT 5c52d816-15e5-4538-b0c5-589d5c625ede · Södertörns brandförsvarsförbund | Södertörns brandförsvarsförbund · 1 new facts (1 waiting)
+
+#1 people · second reader: not_supported · {"role":"förbundsdirektör","championRole":"running"}
+   page: När brandförsvaret rustar för krig räcker inte gamla arbetssätt · https://kvalitetsmagasinet.se/sa-rustar-sodertorns-brandforsvar-for-krig-med-nya-beredskapskrav/ · published ? · [0b3774d7-45bc-48ee-91fb-2ab55172431a]
+   - role = "förbundsdirektör" · words: "Cecilia Uneram, förbundsdirektör på Södertörns randförsvarsförbund"
+     EN: "Cecilia Uneram, executive director of Södertörn Fire and Rescue Association"
+     second reader: The page identifies Cecilia Uneram as förbundsdirektör.
+   - championRole = "running" · words: "Cecilia Uneram började själv inom räddningstjänsten på 1990-talet och har sett utvecklingen gå åt två helt olika håll."
+     EN: "Cecilia Uneram herself began in the fire and rescue service in the 1990s and has seen development go in two completely different directions."
+     second reader: The passage describes her career history; it does not establish a running role in a drone programme.
+   ids: 73bed996-b84e-43d4-b49e-813de82e185d,1ab51f3c-32cc-4bbd-b3a3-99de5acf8867
+
+========== ACCOUNT 89eb72eb-6ce9-440f-bc7c-a247b95f4b1e · Police Region Väst | Polisregion Väst · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Hotet från ovan – drönare bland kriminella och terrorister | Kaliber | Podplay · https://www.podplay.com/sv-se/podcasts/kaliber-15655/episodes/hotet-fran-ovan-dronare-bland-kriminella-och-terrorister-778654304 · published ? · [5ad8f3ab-02de-4a31-9836-f6cb9f4f57d5]
+   - stage = "deployed" · words: "Han säger att polisen har antidrönarförmåga, där man kan störa ut drönare, men att den, som en insatsstyrka, inte finns överallt."
+     EN: "He says that the police have counter-drone capability, which can disrupt drones, but that it, like a tactical response unit, is not everywhere."
+     second reader: The passage says police have counter-drone capability and can disrupt drones, indicating a capability in use now.
+   ids: a1d040ce-48a5-4034-b40a-0cded9eeff01
+
+========== ACCOUNT 437b572d-23ae-4b36-8c0d-b7bc76fc7167 · Swedish Sea Rescue Society | Sjöräddningssällskapet · 4 new facts (4 waiting)
+
+#1 stage · second reader: wrong · {"stage":"pilot"}
+   page: GP Världens gång - reportage av John Brovik: Fredrik ritade Sjöräddningens unika drönare | Göteborgs-Posten · https://www.gp.se/kultur/varldens-gang/fredrik-ritade-sjoraddningens-unika-dronare.5c7dcbff-13ff-4c0d-a75f-9d4ae337e28a · published ? · [abf59ac6-8ec5-41f7-a411-fbe568e97733]
+   - stage = "pilot" · words: "För ett tag sedan hamnade vi rätt i provskjutningen av drönaren."
+     EN: "Some time ago, we happened upon the drone's test launch."
+     second reader: The page describes a test firing, but says the project remains in an initial phase; this does not establish a running pilot.
+   ids: 2edafc62-1384-447f-9d48-1142052d135b
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: GP Världens gång - reportage av John Brovik: Fredrik ritade Sjöräddningens unika drönare | Göteborgs-Posten · https://www.gp.se/kultur/varldens-gang/fredrik-ritade-sjoraddningens-unika-dronare.5c7dcbff-13ff-4c0d-a75f-9d4ae337e28a · published ? · [abf59ac6-8ec5-41f7-a411-fbe568e97733]
+   - stage = "intent" · words: "Men i sommar planerar vi för skarpa insatser på Långedrag."
+     EN: "But this summer we are planning operational missions at Långedrag."
+     second reader: The sentence says they plan serious operations at Långedrag this summer, supporting intent.
+   ids: 51712f2a-14a4-463f-8f1e-b0a8a0d6f278
+
+#3 stage · second reader: wrong · {"stage":"procurement"}
+   page: Swedish Sea Rescue Society submits SORA 2.5 application for BVLOS drone operations - Unmanned airspace · https://www.unmannedairspace.info/uncategorized/swedish-sea-rescue-society-submits-sora-2-5-application-for-bvlos-drone-operations/ · published ? · [cff7a6da-f41c-4568-a528-f99c79e47717]
+   - stage = "procurement" · words: "The Swedish Sea Rescue Society has submitted a SORA 2.5 application to the Swedish Transport Authority for authorisation of coastal beyond visual line of sight (BVLOS) drone operations without segregated airspace."
+     second reader: The page says an SORA application was submitted; that is not an approved contract, purchase, or tender, so it does not establish procurement.
+   ids: 91c86988-c7a2-406d-aa03-7f33d0257608
+
+#4 stage · second reader: ok · {"stage":"pilot"}
+   page: Så gick det för Sjöräddningens drönarprojekt (Wayback Machine copy of 2024-08-07) · https://web.archive.org/web/20240807085101/https://www.praktisktbatagande.se/batnytt/sa-gick-det-for-sjoraddningens-dronarprojekt · published ? · [c7b2eddb-37bf-4497-9183-5dfae564d71e]
+   - stage = "pilot" · words: "Hittills under de här två veckorna har vi flugit 110 kilometer, kors och tvärs genom Göteborgs skärgård."
+     EN: "So far during these two weeks, we have flown 110 kilometers, criss-crossing the Gothenburg archipelago."
+     second reader: The two weeks of drone flights support an ongoing pilot.
+   ids: 0aa3e0d3-9d03-4429-ab09-a2baf5b9f736
+
+========== ACCOUNT 35ef5926-d8d1-4be0-ae62-639ff1e206ff · Falun Municipality | Falu kommun · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drönare i kommunal verksamhet (first 15 of 90 pages) · https://extra.skr.se/download/18.535996f717ee3b80ec93de91/1645106810189/Dronare-i-kommunal-verksamhet.pdf · published ? · [6d8c6fdb-d7da-4ba0-a055-3ac40de9b34c]
+   - stage = "deployed" · words: "Falu kommun använder punktmoln skapade av drönare för att snabbt och noggrant kunna kontrollera olika massor."
+     EN: "Falun Municipality uses point clouds created by drones to quickly and accurately check different materials."
+     second reader: The text says Falu municipality uses drone-created point clouds to check material volumes.
+   ids: 7727a0cc-fee0-4537-9d65-94a6365dc29c
+
+========== ACCOUNT 7bf16e72-b92f-43a2-968d-c1e83ce4f6f0 · Säffle Municipality | Säffle kommun · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"pilot"}
+   page: Drönare i kommunal verksamhet (first 15 of 90 pages) · https://extra.skr.se/download/18.535996f717ee3b80ec93de91/1645106810189/Dronare-i-kommunal-verksamhet.pdf · published ? · [6d8c6fdb-d7da-4ba0-a055-3ac40de9b34c]
+   - stage = "pilot" · words: "Säffle kommun har testat inspektion av asfaltsvägar"
+     EN: "Säffle Municipality has tested inspection of asphalt roads."
+     second reader: “Har testat” says Säffle municipality has tested the inspection, supporting pilot stage.
+   ids: eada005f-5072-4f6e-af03-2ff3e6b8a3d5

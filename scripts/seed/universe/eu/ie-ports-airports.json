@@ -1,0 +1,174 @@
+{
+  "country": "IE",
+  "source_list": "Port company and airport operator sites (7 ports, daa, Shannon Airport Group, 3 regional airports) — checked 6 Nov 2026; CRO numbers not available (bot check)",
+  "rows": [
+    {
+      "name": "Dublin Port Company",
+      "native_name": "Dublin Port Company",
+      "country": "IE",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "dublinport.ie",
+      "proof_url": "https://www.dublinport.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "State port company (site footer 'Copyright © 2026 Dublin Port Company'; the saved text keeps only the body, so the footer is not in it). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Port of Cork Company",
+      "native_name": "Port of Cork Company",
+      "country": "IE",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "portofcork.ie",
+      "proof_url": "https://www.portofcork.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "State port company ('The Port of Cork Company', portofcork.ie). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Shannon Foynes Port Company",
+      "native_name": "Shannon Foynes Port Company",
+      "country": "IE",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "sfpc.ie",
+      "proof_url": "https://sfpc.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "State port company (sfpc.ie). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Port of Waterford",
+      "native_name": "Port of Waterford",
+      "country": "IE",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "portofwaterford.com",
+      "proof_url": "https://www.portofwaterford.com/",
+      "checked_on": "2026-11-06",
+      "notes": "Port company (portofwaterford.com 'Explore Port of Waterford'). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Drogheda Port Company",
+      "native_name": "Drogheda Port Company",
+      "country": "IE",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "droghedaport.ie",
+      "proof_url": "https://www.droghedaport.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "Port company (page title 'Drogheda Port Company is Ireland's premier north east port'). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Port of Galway",
+      "native_name": "Port of Galway",
+      "country": "IE",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "theportofgalway.ie",
+      "proof_url": "https://theportofgalway.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "Port company ('About the Port of Galway'; galwayharbour.com redirects here). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Rosslare Europort",
+      "native_name": "Rosslare Europort",
+      "country": "IE",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "rosslareeuroport.ie",
+      "proof_url": "https://www.rosslareeuroport.ie/en-ie",
+      "checked_on": "2026-11-06",
+      "notes": "Port run by Iarnród Éireann ('General Manager, Iarnród Éireann, Port Authority for Rosslare Europort'). Iarnród Éireann not added (rail company). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "daa",
+      "native_name": "daa",
+      "country": "IE",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "daa.ie",
+      "proof_url": "https://www.daa.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "'daa's principal activities include the operation and management of Dublin and Cork airports ... The company is State-owned' (daa.ie). Parent of Dublin Airport and Cork Airport. CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Dublin Airport",
+      "native_name": "Dublin Airport",
+      "country": "IE",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "dublinairport.com",
+      "proof_url": "https://www.dublinairport.com/",
+      "checked_on": "2026-11-06",
+      "notes": "Airport run by daa (daa.ie). No own register record found. Region blank.",
+      "parent": "daa"
+    },
+    {
+      "name": "Cork Airport",
+      "native_name": "Cork Airport",
+      "country": "IE",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "corkairport.com",
+      "proof_url": "https://www.corkairport.com/",
+      "checked_on": "2026-11-06",
+      "notes": "Airport run by daa (daa.ie). Region blank.",
+      "parent": "daa"
+    },
+    {
+      "name": "The Shannon Airport Group",
+      "native_name": "The Shannon Airport Group",
+      "country": "IE",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "snnairportgroup.ie",
+      "proof_url": "https://www.snnairportgroup.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "'At The Shannon Airport Group, we own and operate Shannon Airport' (snnairportgroup.ie; shannongroup.ie redirects here). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Shannon Airport",
+      "native_name": "Shannon Airport",
+      "country": "IE",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "shannonairport.ie",
+      "proof_url": "https://www.snnairportgroup.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "Owned and run by The Shannon Airport Group (same page; shannonairport.ie saved unreadable, 887bff65). Region blank.",
+      "parent": "The Shannon Airport Group"
+    },
+    {
+      "name": "Ireland West Airport",
+      "native_name": "Ireland West Airport",
+      "country": "IE",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "irelandwestairport.com",
+      "proof_url": "https://www.irelandwestairport.com/",
+      "checked_on": "2026-11-06",
+      "notes": "Regional airport (site footer 'Copyright © Ireland West Airport'; saved text thin). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Kerry Airport",
+      "native_name": "Kerry Airport",
+      "country": "IE",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "kerryairport.ie",
+      "proof_url": "https://kerryairport.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "Regional airport; funded 'under the Regional Airports Programme' (kerryairport.ie). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    },
+    {
+      "name": "Donegal Airport",
+      "native_name": "Donegal Airport",
+      "country": "IE",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "donegalairport.ie",
+      "proof_url": "https://donegalairport.ie/",
+      "checked_on": "2026-11-06",
+      "notes": "Regional airport ('Aerfort Dhún na nGall - Donegal Airport'). CRO company number not recorded: core.cro.ie is behind a Cloudflare bot check and the CRO API needs a key (owner decision); not solved. Region blank."
+    }
+  ]
+}

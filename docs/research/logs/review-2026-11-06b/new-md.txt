@@ -1,0 +1,102 @@
+
+========== ACCOUNT 3fe36984-2609-4dd5-b326-45ff9fcb8c07 · Ministry of Internal Affairs of Moldova | Ministerul Afacerilor Interne · 3 new facts (3 waiting)
+
+#1 dock · second reader: wrong · {"count":81}
+   page: (FOTO) MAI din R. Moldova, donație de 81 de drone · https://voceabasarabiei.md/foto-mai-din-r-moldova-donatie-de-81-de-drone/ · published ? · [6808171c-44d7-4e75-8971-7fa9821dd28a]
+   - count = 81 · words: "donație de 81 de drone"
+     EN: "donation of 81 drones"
+     second reader: 81 is the number of donated drones, not a count of docks.
+   ids: f5a2ce95-eed9-4454-9bb6-b5590b344d3a
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: (FOTO) MAI din R. Moldova, donație de 81 de drone · https://voceabasarabiei.md/foto-mai-din-r-moldova-donatie-de-81-de-drone/ · published ? · [6808171c-44d7-4e75-8971-7fa9821dd28a]
+   - stage = "deployed" · words: "Noile sisteme aeriene fără pilot vor fi folosite de subdiviziunile MAI în misiuni de supraveghere a frontierei, menținere a ordinii publice, intervenție în situații de urgență, căutare și salvare, precum și pentru protecția infrastructurilor critice."
+     EN: "The new unmanned aerial systems will be used by MAI subdivisions in border surveillance missions, maintaining public order, emergency response, search and rescue, as well as protecting critical infrastructure."
+     second reader: The future-tense “vor fi folosite” says the drones will be used, not that they are deployed now.
+   - stage = "procurement" · words: "Ministerul Afacerilor Interne a primit astăzi o donație de 81 de drone de monitorizare și supraveghere"
+     EN: "The Ministry of Internal Affairs received a donation of 81 monitoring and surveillance drones today."
+     second reader: The text says the ministry received a donation; it does not say there was an approved purchase, contract, or tender.
+   ids: 0eb2bbbd-52ab-4209-afd5-1a518ccde5b1,c4660a90-e95d-47a2-80ea-7f884327d3fd
+
+#3 people · second reader: ok · {"role":"Minister of the Interior"}
+   page: Moldova’s Interior Ministry Academy opens drone training lab · https://logos-pres.md/en/news/a-drone-control-laboratory-has-been-opened-at-the-ministry-of-internal-affairs-academy/ · published ? · [b76bbf45-78a6-45d1-bf64-59e9386460f1]
+   - role = "Minister of the Interior" · words: "Minister of the Interior Daniella Misail-Nichitin"
+     second reader: The passage names Daniella Misail-Nichitin as Minister of the Interior.
+   ids: a1123875-f138-4643-9f6b-e698f4261e2b
+
+========== ACCOUNT 4bc9f0a5-1520-419c-a24f-59c4c4e4f227 · General Inspectorate of Border Police | Inspectoratul General al Poliției de Frontieră · 3 new facts (3 waiting)
+
+#1 dock · second reader: missed · {"site":"MD-2059, MOLDOVA, mun.Chişinău, mun.Chişinău, str. Petricani 19"}
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1771242507247?tab=contract-notice · published ? · [d0379c03-5166-44e2-aac7-da058e57ade8]
+   - site = "MD-2059, MOLDOVA, mun.Chişinău, mun.Chişinău, str. Petricani 19" · words: "Locul livrării MD-2059, MOLDOVA, mun.Chişinău, mun.Chişinău, str. Petricani 19"
+     second reader: Found by the second reader.
+   ids: b7a0eab3-2a80-45ed-8dfd-5f5a237186dd
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":3000000,"tender.deadline":"2026-03-23"}
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1771242507247?tab=contract-notice · published ? · [d0379c03-5166-44e2-aac7-da058e57ade8]
+   - tender.estimatedValue = 3000000 · words: "Valoarea totală estimată fără TVA 3 000 000.00 MDL"
+     EN: "Total estimated value excluding VAT 3,000,000.00 MDL"
+     second reader: The quoted text states an estimated total of 3,000,000.00 MDL excluding VAT.
+   - tender.deadline = "2026-03-23" · words: "Termen limită pentru primirea ofertelor sau a cererilor de participare 23.03.2026 / 09:00"
+     EN: "Deadline for receipt of tenders or requests to participate 23.03.2026 / 09:00"
+     second reader: The quoted deadline is 23.03.2026.
+   ids: bd0e4fb2-2152-467f-b14c-e2633430f3d6,af9e1210-2f51-4577-929c-f23cf75c5cc0
+
+#3 money/tender · second reader: missed · {"tender.estimatedValue":"2 940 000.00 MDL"}
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1771242507247?tab=contract-notice · published ? · [d0379c03-5166-44e2-aac7-da058e57ade8]
+   - tender.estimatedValue = "2 940 000.00 MDL" · words: "Valoarea estimată a achiziției fără TVA 2 940 000.00 MDL"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "60 000.00 MDL" · words: "Valoarea estimată a achiziției fără TVA 60 000.00 MDL"
+     second reader: Found by the second reader.
+   ids: f41a02d8-9b64-4bd2-9f70-6d7146288dcd,0c50119a-f08b-4d18-8572-6a4a4dd8c6ef
+
+========== ACCOUNT 7814b46d-cf9e-4a1b-b5ee-6d8698a1a5b0 · Moldsilva Agency | Agenția „Moldsilva” · 3 new facts (3 waiting)
+
+#1 dock · second reader: wrong · {"count":2}
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1786103671162?tab=contract-notice · published ? · [12acc22e-9b71-4e2b-9b15-c23378d3914f]
+   - count = 2 · words: "Cantitate/ Unitate de măsură 2 Bucata"
+     EN: "Quantity / Unit of measure 2 pieces"
+     second reader: The 2-unit quantity is for drones, not docks.
+   ids: 8592487d-5924-45da-aa34-217ac442f238
+
+#2 dock · second reader: wrong · {"count":10}
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1786103671162?tab=contract-notice · published ? · [12acc22e-9b71-4e2b-9b15-c23378d3914f]
+   - count = 10 · words: "Cantitate/ Unitate de măsură 10 Bucata"
+     EN: "Quantity / Unit of measure 10 pieces"
+     second reader: The 10-unit quantity is for drones, not docks.
+   ids: df30a37c-62e6-4858-801a-f6b0ec160771
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1786103671162?tab=contract-notice · published ? · [12acc22e-9b71-4e2b-9b15-c23378d3914f]
+   - stage = "procurement" · words: "Achiziționarea aeronave fără pilot (drone) agricole și de inspectare"
+     EN: "Purchase of agricultural and inspection unmanned aircraft (drones)"
+     second reader: The page describes an open tender for purchasing drones, which supports procurement.
+   - stage = "ended" · words: "Statutul procedurii Procedură anulată"
+     EN: "Procedure status Cancelled procedure"
+     second reader: The procedure status is explicitly “Procedură anulată” (cancelled procedure).
+   ids: d2c1e0bc-ba75-486b-87c7-3523dcefc3ee,81c2144a-d454-4ba7-a6a4-a92b87658c44
+
+========== ACCOUNT a6cd3c2b-3f75-4c9a-86d0-703c1d7bd100 · General Police Inspectorate | Inspectoratul General al Poliției · 3 new facts (3 waiting)
+
+#1 dock · second reader: missed · {"site":"MD-2001, MOLDOVA, mun.Chişinău, mun.Chişinău, str.Tiraspol 11/1"}
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747?tab=contract-notice · published ? · [75e9a64a-b432-43b5-bddf-4f2fbc98d881]
+   - site = "MD-2001, MOLDOVA, mun.Chişinău, mun.Chişinău, str.Tiraspol 11/1" · words: "Locul livrării MD-2001, MOLDOVA, mun.Chişinău, mun.Chişinău, str.Tiraspol 11/1"
+     second reader: Found by the second reader.
+   ids: 2af8b59b-0453-475a-ae82-e60aa827e8b9
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":"520 000.00 MDL"}
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747?tab=contract-notice · published ? · [75e9a64a-b432-43b5-bddf-4f2fbc98d881]
+   - tender.estimatedValue = "520 000.00 MDL" · words: "Valoarea totală estimată fără TVA 520 000.00 MDL"
+     EN: "Estimated total value excluding VAT 520 000.00 MDL"
+     second reader: The page states the estimated total value without VAT as 520 000.00 MDL.
+   ids: a06f84a9-8877-47aa-9444-fc15ca94e8ea
+
+#3 money/tender · second reader: ok · {"tender.reference":"OCDS-B3WDP1-MD-1667307566747","tender.portal":"mtender.gov.md"}
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747?tab=contract-notice · published ? · [75e9a64a-b432-43b5-bddf-4f2fbc98d881]
+   - tender.reference = "OCDS-B3WDP1-MD-1667307566747" · words: "Numărul de notificări OCDS-B3WDP1-MD-1667307566747"
+     EN: "Notification number OCDS-B3WDP1-MD-1667307566747"
+     second reader: The notification number is stated as OCDS-B3WDP1-MD-1667307566747.
+   - tender.portal = "mtender.gov.md" · words: "mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747"
+     EN: "mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747"
+     second reader: The page lists this exact URL as the direct link for accessing the procurement documents.
+   ids: 5ddde067-2ba8-4b93-9081-cfa4f2af8e9b,cd5dfde6-3c69-488f-90bb-89a490a96bd2

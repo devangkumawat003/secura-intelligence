@@ -1,0 +1,98 @@
+{
+  "country": "CZ",
+  "source_list": "Leads-first pass CZ (7 Nov 2026): strongest accounts from docs/research/cz/country-map.md; IČO from ARES, checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of the Interior",
+      "native_name": "Ministerstvo vnitra",
+      "country": "CZ",
+      "agency_type": "ministry_of_interior",
+      "region": "Hlavní město Praha",
+      "domain": "mvcr.cz",
+      "proof_url": "https://www.mvcr.cz/",
+      "checked_on": "2026-11-06",
+      "notes": "IČO 00007064, Nad štolou 936/3, Praha 7, kraj Hlavní město Praha (ARES (ares.gov.cz), checked 6 Nov 2026)."
+    },
+    {
+      "name": "Police of the Czech Republic",
+      "native_name": "Policie České republiky",
+      "country": "CZ",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policie.gov.cz",
+      "proof_url": "https://www.policie.gov.cz/",
+      "checked_on": "2026-11-06",
+      "notes": "Police: 'využívají bezpilotní systémy DJI od roku 2017' (page 9f92495a). No own IČO found for the Policejní prezidium; region blank.",
+      "parent": "Ministerstvo vnitra"
+    },
+    {
+      "name": "Fire Rescue Service of the Czech Republic",
+      "native_name": "Hasičský záchranný sbor České republiky",
+      "country": "CZ",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "hzscr.gov.cz",
+      "proof_url": "https://hzscr.gov.cz/",
+      "checked_on": "2026-11-06",
+      "notes": "National fire service, its Generální ředitelství sits in the Ministerstvo vnitra (IČO 00007064); 'drony DJI využívá' (page 9f92495a). Region blank.",
+      "parent": "Ministerstvo vnitra"
+    },
+    {
+      "name": "Prague Fire Rescue Service",
+      "native_name": "Hasičský záchranný sbor hlavního města Prahy",
+      "country": "CZ",
+      "agency_type": "fire",
+      "region": "Hlavní město Praha",
+      "domain": null,
+      "proof_url": "https://hzscr.gov.cz/hasicsky-zachranny-sbor-hlavniho-mesta-prahy.aspx",
+      "checked_on": "2026-11-06",
+      "notes": "Capital fire service; IČO 70886288, Argentinská 1630/34a, Praha 7 (ARES (ares.gov.cz), checked 6 Nov 2026). Shared host hzscr.gov.cz, domain blank.",
+      "parent": "Hasičský záchranný sbor České republiky"
+    },
+    {
+      "name": "Prison Service of the Czech Republic",
+      "native_name": "Vězeňská služba České republiky",
+      "country": "CZ",
+      "agency_type": "corrections",
+      "region": "Hlavní město Praha",
+      "domain": "vscr.cz",
+      "proof_url": "https://www.vscr.cz/",
+      "checked_on": "2026-11-06",
+      "notes": "IČO 00212423, Soudní 1672/1a, Praha 4 (ARES (ares.gov.cz), checked 6 Nov 2026). SecuDrone partner; Matrice 4TD demo at Věznice Pardubice 10 Dec 2025 (page 7b335085)."
+    },
+    {
+      "name": "Kladno",
+      "native_name": "Statutární město Kladno",
+      "country": "CZ",
+      "agency_type": "municipality",
+      "region": "Středočeský kraj",
+      "domain": "kladno.cz",
+      "proof_url": "https://kladno.cz/",
+      "checked_on": "2026-11-06",
+      "notes": "IČO 00234516, náměstí starosty Pavla 44, Kladno (ARES (ares.gov.cz), checked 6 Nov 2026). Buyer of the city police 'Dronové centrum' (pages f3c6dc44, 06bd6950)."
+    },
+    {
+      "name": "Kladno City Police",
+      "native_name": "Městská policie Kladno",
+      "country": "CZ",
+      "agency_type": "police_local",
+      "region": "Středočeský kraj",
+      "domain": null,
+      "proof_url": "https://kladno.cz/",
+      "checked_on": "2026-11-06",
+      "notes": "City police of the Statutární město Kladno (region from the city's register address); 'Dronové centrum' with four DJI drones (pages f3c6dc44, 64556642).",
+      "parent": "Statutární město Kladno"
+    },
+    {
+      "name": "Ústí nad Labem",
+      "native_name": "Statutární město Ústí nad Labem",
+      "country": "CZ",
+      "agency_type": "municipality",
+      "region": "Ústecký kraj",
+      "domain": "usti-nad-labem.cz",
+      "proof_url": "https://www.usti-nad-labem.cz/",
+      "checked_on": "2026-11-06",
+      "notes": "IČO 00081531, Velká Hradební 2336/8, Ústí nad Labem (ARES (ares.gov.cz), checked 6 Nov 2026). 5G drone centre awarded to AgentFly Technologies (page 8a7c0a71)."
+    }
+  ]
+}

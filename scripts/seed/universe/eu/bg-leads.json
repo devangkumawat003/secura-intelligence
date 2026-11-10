@@ -1,0 +1,75 @@
+{
+  "country": "BG",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/bg/country-map.md (mvr.bg, TED, burgas.bg)",
+  "rows": [
+    {
+      "name": "Ministry of Interior of Bulgaria",
+      "native_name": "Министерство на вътрешните работи",
+      "country": "BG",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "mvr.bg",
+      "proof_url": "https://mvr.bg/%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D0%BD%D0%B0-%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F/%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D0%BD%D0%B0-%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8/44394",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 2d4c49dd. Central drone tenders (TED 5308-2026, page 43202093)."
+    },
+    {
+      "name": "General Directorate National Police",
+      "native_name": "Главна дирекция „Национална полиция“",
+      "country": "BG",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "mvr.bg",
+      "proof_url": "https://mvr.bg/%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D0%BD%D0%B0-%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F/%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D0%BD%D0%B0-%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8/44394",
+      "checked_on": "2026-11-07",
+      "notes": "Own MВР page 2d4c49dd (ГДНП flies drones since 2017).",
+      "parent": "Министерство на вътрешните работи"
+    },
+    {
+      "name": "General Directorate Border Police",
+      "native_name": "Главна дирекция „Гранична полиция“",
+      "country": "BG",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": "mvr.bg",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/2681-2025",
+      "checked_on": "2026-11-07",
+      "notes": "TED 2681-2025 (page 1e6169a0): three tethered drone systems; TED 53559-2025 (8bf6e937): 30 VTOL drones; TED 160562-2024 (153a4b69).",
+      "parent": "Министерство на вътрешните работи"
+    },
+    {
+      "name": "General Directorate Fire Safety and Civil Protection",
+      "native_name": "Главна дирекция „Пожарна безопасност и защита на населението“",
+      "country": "BG",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "mvr.bg",
+      "proof_url": "https://www.mvr.bg/gdpbzn",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 01458d21. TED 266741-2026 (d469e632); 29 thermal drones from EU funds (news 2de85596).",
+      "parent": "Министерство на вътрешните работи"
+    },
+    {
+      "name": "Customs Agency",
+      "native_name": "Агенция „Митници“",
+      "country": "BG",
+      "agency_type": "customs",
+      "region": null,
+      "domain": "customs.bg",
+      "proof_url": "https://plovdiv365.bg/mitniceski-sluziteli-ot-novoto-dron-zveno-km-borba-s-narkotrafika-polucixa-svidetelstva-za-distancionno-upravlyavashh-pilot",
+      "checked_on": "2026-11-07",
+      "notes": "Drone unit with eight drones (news ddf62d7b). Official page not saved ⚠."
+    },
+    {
+      "name": "Burgas Municipality",
+      "native_name": "Община Бургас",
+      "country": "BG",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "burgas.bg",
+      "proof_url": "https://www.burgas.bg/bg/novini/obshtina-burgas-dari-visokotehnologichen-dron-s-termokamera-noshtno-vizhdane-i-3d-zasnemane-na-pozharnata/",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 8f4f11de: gave a thermal drone to the Burgas fire directorate (Horizon Europe)."
+    }
+  ]
+}

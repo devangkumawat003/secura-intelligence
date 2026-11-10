@@ -1,0 +1,20 @@
+{
+  "country": "IE",
+  "not_included": [
+    {
+      "native_name": "St John Ambulance Ireland",
+      "proof_url": "https://www.stjohnireland.ie/",
+      "reason": "Site certificate expired; no proof page saved. Add later."
+    },
+    {
+      "native_name": "National Emergency Operations Centre (NEOC)",
+      "proof_url": "https://neoc.ie/local/staticpage/view.php?page=about-neoc",
+      "reason": "'the nerve center of the National Ambulance Service': part of NAS, covered by that account."
+    },
+    {
+      "native_name": "Dublin Fire Brigade (ambulance)",
+      "proof_url": "https://neoc.ie/local/staticpage/view.php?page=about-neoc",
+      "reason": "Imported as a fire account (ie-fire.json)."
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+
+========== ACCOUNT 9bd1671d-6b10-436d-b0fb-001da43db409 · Lancashire Constabulary | Lancashire Constabulary · 1 new facts (7 waiting)
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Commissioner praises drone team helping keep Lancashire safe · https://www.lancashire-pcc.gov.uk/2025/03/05/commissioner-praises-drone-team-helping-keep-lancashire-safe/ · published ? · [5d1d0c82-cb2f-4064-8cf4-01abc0cc45ef]
+   - stage = "deployed" · words: "In 2024, drones were deployed to 1,394 incidents across Lancashire."
+     second reader: The page says drones were deployed to incidents in 2024, supporting the deployed stage.
+   - date = "2024" · words: "In 2024, drones were deployed to 1,394 incidents across Lancashire."
+     second reader: The passage explicitly states “In 2024.”
+   ids: 4044bcff-395e-4455-bab4-8bde56235d09,a7e9db44-b4c8-4f17-8c0c-9b9c66359e1f  (date row: a7e9db44-b4c8-4f17-8c0c-9b9c66359e1f)
+
+========== ACCOUNT 49633f17-a88c-4543-8bc8-80cd9f8f8006 · Lincolnshire Police | Lincolnshire Police · 2 new facts (8 waiting)
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: ‘There are people alive today who wouldn’t be without drones!’ How the police’s eye in the sky offers ‘the best bang for buck’ · https://www.lincsonline.co.uk/spalding/news/there-are-people-alive-today-who-wouldn-t-be-without-drones-9391432/ · published ? · [601b592f-9b32-48c8-a940-cacec321eb63]
+   - stage = "deployed" · words: "The eyes in the sky were deployed around 1400 times in 2023, with the majority either missing persons or searches for suspects."
+     second reader: The page says the drones were deployed around 1400 times in 2023, supporting deployed stage.
+   - date = "2023" · words: "The eyes in the sky were deployed around 1400 times in 2023, with the majority either missing persons or searches for suspects."
+     second reader: The quoted passage explicitly states the year 2023.
+   ids: 90190552-9e4d-4e88-b02b-825c6a20d710,119763f1-642d-4488-b9c1-dd9c54422e49  (date row: 119763f1-642d-4488-b9c1-dd9c54422e49)
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Meet the drone pilots keeping Lincolnshire safe from above · https://www.lincolnshirelive.co.uk/news/lincoln-news/meet-drone-pilots-keeping-lincolnshire-9705859 · published ? · [1216eaad-2c36-4f60-ba7a-b997c25d17c4]
+   - stage = "deployed" · words: "The eyes in the sky were deployed around 1400 times in 2023, with the majority either missing persons or searches for suspects."
+     second reader: The page says the drones were deployed around 1400 times in 2023, supporting the deployed stage.
+   - date = "2023" · words: "The eyes in the sky were deployed around 1400 times in 2023, with the majority either missing persons or searches for suspects."
+     second reader: The quoted passage explicitly states the year 2023.
+   ids: 8abdce67-64bb-45d6-af21-3750d3a6c3c5,ced7d68c-19ba-4a7d-a792-191aa73ac49d  (date row: ced7d68c-19ba-4a7d-a792-191aa73ac49d)
+
+========== ACCOUNT b281171e-67c2-4690-a732-0fdbdf0a3f47 · Norfolk Constabulary | Norfolk Constabulary · 1 new facts (6 waiting)
+
+#2 stage · second reader: ok · {"stage":"pilot"}
+   page: Veiko Randlaine: pesadroonid tooks avalikus teenistuses targema reageerimise · https://www.err.ee/1610066392/veiko-randlaine-pesadroonid-tooks-avalikus-teenistuses-targema-reageerimise · published ? · [de4626e6-0739-44e0-9aa1-8773eef6362f]
+   - stage = "pilot" · words: "Norfolk Constabulary katsetuses paikneb droon ilmastikukindlas pesas hoone katusel"
+     EN: "In the Norfolk Constabulary trial, a drone is located in a weatherproof dock on the roof of a building."
+     second reader: The passage explicitly describes the Norfolk Constabulary example as a trial.
+   ids: f11498d2-bc83-488a-91de-70ad6b848dab
+
+========== ACCOUNT ce2b5d07-6552-4c72-954e-01d732eba005 · Northumbria Police | Northumbria Police · 3 new facts (3 waiting)
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Police chief vows drone crackdown on 'dementor-like' off-road bike menace · https://www.chroniclelive.co.uk/news/north-east-news/police-drone-off-road-bikes-27859219 · published ? · [e440b8ab-cece-4888-b9e7-8054479d76c4]
+   - stage = "intent" · words: "All of our pilots will be fully trained by November, they are already undergoing that training."
+     second reader: The future training and deployment wording supports intent, not a completed deployment.
+   ids: b2020613-f02f-47b7-b5dd-b5ec118819db
+
+#2 money/grant · second reader: missed · {"grant.programme":"Home Office funding"}
+   page: Police chief vows drone crackdown on 'dementor-like' off-road bike menace · https://www.chroniclelive.co.uk/news/north-east-news/police-drone-off-road-bikes-27859219 · published ? · [e440b8ab-cece-4888-b9e7-8054479d76c4]
+   - grant.programme = "Home Office funding" · words: "Northumbria Police and Crime Commissioner Kim McGuinness called the bikes “really insidious” and said she had applied for Home Office funding to run a bespoke operation against them."
+     second reader: Found by the second reader.
+   ids: 336f60f9-3f7c-4667-8bf7-1768ef6f4f39
+
+#3 people · second reader: ok · {"role":"chief constable of Northumbria Police","proofType":"quoted"}
+   page: Police chief vows drone crackdown on 'dementor-like' off-road bike menace · https://www.chroniclelive.co.uk/news/north-east-news/police-drone-off-road-bikes-27859219 · published ? · [e440b8ab-cece-4888-b9e7-8054479d76c4]
+   - role = "chief constable of Northumbria Police" · words: "Vanessa Jardine, chief constable of Northumbria Police"
+     second reader: The page names Vanessa Jardine with this exact role.
+   - proofType = "quoted" · words: "Vanessa Jardine, chief constable of Northumbria Police, told councillors in Newcastle"
+     second reader: The page says Jardine told councillors and includes her direct quotations.
+   ids: 57c70281-4e48-4442-9ff2-732254079b09,001c17b5-7a99-4e51-8646-fc44f485872d
+
+========== ACCOUNT 26ea6088-9cda-4c90-aaa2-9b3fc734ff87 · Nottinghamshire Police | Nottinghamshire Police · 2 new facts (2 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Stolen Telehandler found by police drone pilot | Nottinghamshire Police · https://www.nottinghamshire.police.uk/news/nottinghamshire/news/news/2026/may/stolen-telehandler-found-by-police-drone-pilot/ · published ? · [644b370d-0513-4b58-9bbe-29c03f29b9e5]
+   - stage = "deployed" · words: "a police drone pilot was deployed to an area close to the A46 to begin a targeted search."
+     second reader: The article describes an operational search in which the drone pilot located the stolen machine.
+   ids: da233d04-e4a3-4359-b77d-03ce5753c2a5
+
+#2 people · second reader: ok · {"role":"Chief Drone Pilot","proofType":"quoted","championRole":"running"}
+   page: Stolen Telehandler found by police drone pilot | Nottinghamshire Police · https://www.nottinghamshire.police.uk/news/nottinghamshire/news/news/2026/may/stolen-telehandler-found-by-police-drone-pilot/ · published ? · [644b370d-0513-4b58-9bbe-29c03f29b9e5]
+   - role = "Chief Drone Pilot" · words: "Sergeant Vince Saunders, Chief Drone Pilot at Nottinghamshire Police, said:"
+     second reader: The page states his role as “Chief Drone Pilot”.
+   - proofType = "quoted" · words: "Sergeant Vince Saunders, Chief Drone Pilot at Nottinghamshire Police, said:"
+     second reader: The page identifies Saunders and introduces the following statement with “said:”.
+   - championRole = "running" · words: "Sergeant Vince Saunders, Chief Drone Pilot at Nottinghamshire Police, said:"
+     second reader: “Chief Drone Pilot” supports Saunders as a person responsible for the drone programme.
+   ids: 37c22247-9b64-4329-afee-046e7a73e39d,55756f51-8a12-4ce4-a033-3a4313afa71c,10aee08f-cf18-4665-bd85-9cc7ff505aae
+
+========== ACCOUNT fd76185b-8ade-43d8-8925-73831627d905 · British Transport Police | British Transport Police · 10 new facts (28 waiting)
+
+#8 dock · second reader: ok · {"count":2,"site":"Manchester"}
+   page: Why police are flying drones over Manchester's railway tracks · https://www.bbc.co.uk/news/articles/c62qy2pxp7lo · published ? · [1fe0a259-3214-4660-aa05-57e3af67753e]
+   - count = 2 · words: "The Manchester site has two weatherproof boxes which house and charge the drones when they are not in use."
+     second reader: The text states there are two boxes that house and charge the drones.
+   - site = "Manchester" · words: "The Manchester site has two weatherproof boxes which house and charge the drones when they are not in use."
+     second reader: The page explicitly names the Manchester site.
+   ids: 608c6146-2315-4755-85f9-a7c1549a760d,27326daf-65c7-4ebb-bfe8-37631915460c
+
+#9 dock · second reader: ok · {"vendor":"DJI"}
+   page: Drones watching over the rail network and keeping the public safe - Emergency Services Times · https://emergencyservicestimes.com/2026/07/27/drones-watching-over-the-rail-network-and-keeping-the-public-safe/ · published ? · [7365213f-7426-4ccc-8822-33390ff2cee6]
+   - vendor = "DJI" · words: "BTP is using DJI drones and DJI software"
+     second reader: The page explicitly says BTP is using DJI drones and DJI software.
+   - date = "2026-07-27" · words: "Catherine Levin 27 July 2026"
+     second reader: The page gives 27 July 2026 as the article date.
+   ids: 43e80137-0bdb-465e-b579-71bcf7fe5f7a,8db4e60b-4fa1-4cac-bf4d-e8355708b7d4  (date row: 8db4e60b-4fa1-4cac-bf4d-e8355708b7d4)
+
+#10 dock · second reader: wrong · {"count":2}
+   page: Drones watching over the rail network and keeping the public safe - Emergency Services Times · https://emergencyservicestimes.com/2026/07/27/drones-watching-over-the-rail-network-and-keeping-the-public-safe/ · published ? · [7365213f-7426-4ccc-8822-33390ff2cee6]
+   - count = 2 · words: "at each location there are two drones, so one is always available for use."
+     second reader: Two drones are stated per location, not two docks.
+   ids: 3ac170b2-55f9-442c-83fb-b558ce3c70da
+
+#11 dock · second reader: missed · {"site":"Selhurst DFR"}
+   page: Drones watching over the rail network and keeping the public safe - Emergency Services Times · https://emergencyservicestimes.com/2026/07/27/drones-watching-over-the-rail-network-and-keeping-the-public-safe/ · published ? · [7365213f-7426-4ccc-8822-33390ff2cee6]
+   - site = "Selhurst DFR" · words: "For my visit we get eyes on the Selhurst DFR, which is in Croydon, South London."
+     second reader: Found by the second reader.
+   - site = "Croydon, South London" · words: "For my visit we get eyes on the Selhurst DFR, which is in Croydon, South London."
+     second reader: Found by the second reader.
+   ids: 820b149c-0957-4e7b-be74-6d28b9255511,fa8280c1-50c0-4d56-9151-1415ccb2865a
+
+#14 stage · second reader: ok · {"stage":"deployed"}
+   page: Why police are flying drones over Manchester's railway tracks · https://www.bbc.co.uk/news/articles/c62qy2pxp7lo · published ? · [1fe0a259-3214-4660-aa05-57e3af67753e]
+   - stage = "deployed" · words: "The drones can be launched remotely and flown by pilots based in London"
+     second reader: The page says the drones are launched remotely by pilots, indicating the system is in use.
+   ids: ee6c734e-af2b-4a26-9968-f3629a4e3f35
+
+#15 stage · second reader: ok · {"stage":"expanded"}
+   page: Why police are flying drones over Manchester's railway tracks · https://www.bbc.co.uk/news/articles/c62qy2pxp7lo · published ? · [1fe0a259-3214-4660-aa05-57e3af67753e]
+   - stage = "expanded" · words: "Since the British Transport Police (BTP) launched its first site in Leeds in April 2025, four sites have been introduced across south London, as well as sites in Leicester and Manchester."
+     second reader: The page describes additional sites introduced after the first site launched.
+   ids: af3fa262-1493-4a29-8810-794c03ce3c38
+
+#16 stage · second reader: missed · {"stage":"intent"}
+   page: Why police are flying drones over Manchester's railway tracks · https://www.bbc.co.uk/news/articles/c62qy2pxp7lo · published ? · [1fe0a259-3214-4660-aa05-57e3af67753e]
+   - stage = "intent" · words: "BTP hopes to establish further sites in the North West as it expands the programme, although no additional locations have been announced so far."
+     second reader: Found by the second reader.
+   ids: 8048b35a-5b44-4b0e-8726-af68fd855b6f
+
+#17 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones watching over the rail network and keeping the public safe - Emergency Services Times · https://emergencyservicestimes.com/2026/07/27/drones-watching-over-the-rail-network-and-keeping-the-public-safe/ · published ? · [7365213f-7426-4ccc-8822-33390ff2cee6]
+   - stage = "deployed" · words: "British Transport Police is using drones as first responders (DFR) to watch over the rail network"
+     second reader: The page says BTP is using drones as first responders, establishing current deployment.
+   ids: 4cc499c7-a0f3-468b-a7df-5e90668de308
+
+#18 stage · second reader: ok · {"stage":"deployed"}
+   page: 'Drones in a box' deployed to find rail trespassers · https://www.bbc.co.uk/news/articles/cx2d40kwv1eo · published ? · [09b9ac40-fd42-4786-b12f-c632a32d36c9]
+   - stage = "deployed" · words: "The drones in Leicester are the first of their kind in the East Midlands and are being deployed in an area where trespassing has been reported previously."
+     second reader: The page says the drones in Leicester are being deployed.
+   ids: b98b7b11-7027-44ba-8cec-0db800f3308c
+
+#19 stage · second reader: wrong · {"stage":"deployed"}
+   page: Police chief vows drone crackdown on 'dementor-like' off-road bike menace · https://www.chroniclelive.co.uk/news/north-east-news/police-drone-off-road-bikes-27859219 · published ? · [e440b8ab-cece-4888-b9e7-8054479d76c4]
+   - stage = "deployed" · words: "has previously partnered with the British Transport Police to use a drone in locating them"
+     second reader: The page describes a previous partnership, not a currently deployed British Transport Police programme.
+   ids: af34c730-10f8-4a16-97c0-8d6d1baeaec7
+
+========== ACCOUNT e5d33a12-6fb7-4f05-82ec-0ee4b6b21233 · South Yorkshire Police | South Yorkshire Police · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Police use drone to target contraband smuggling into Doncaster jail · https://www.doncasterfreepress.co.uk/news/crime/police-use-drone-to-target-contraband-smuggling-into-doncaster-jail-5225596 · published ? · [cd0a4033-3c89-4652-9d35-1d532f3bc142]
+   - stage = "deployed" · words: "A drone was also flown above HMP Moorland by officers to scan the perimeter and ensure no items were thrown over the walls, with drones considered a threat to national security at prisons across the country."
+     second reader: The page says officers flew a drone above HMP Moorland, so deployed is supported.
+   ids: c9a75eb0-3495-4454-b54f-86538a57364a
+
+========== ACCOUNT 24d12312-8acb-4e8e-86db-f93ec5b03870 · Norfolk Fire and Rescue Service | Norfolk Fire and Rescue Service · 6 new facts (6 waiting)
+
+#1 dock · second reader: - · {"site":"Wymondham Fire Station"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published ? · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - site = "Wymondham Fire Station" · words: "The drone is available from today and will be based at Wymondham Fire Station."
+   ids: 14ceddf3-b0f2-497a-81f1-c2b2a0777ed8
+
+#2 dock · second reader: wrong · {"count":7}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published ? · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - count = 7 · words: "A team of seven pilots have had months of training."
+     second reader: Seven is the number of pilots, not the number of docks.
+   ids: 78e2ca60-2149-4aae-92f2-ca035960ec2b
+
+#3 stage · second reader: missed · {"stage":"deployed"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published ? · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - stage = "deployed" · words: "Firefighters can now call on a drone to help them tackle fires, floods and searches in Norfolk."
+     second reader: Found by the second reader.
+   ids: 9d1b1d74-02cb-4e16-b760-37f8413c63b0
+
+#4 money/grant · second reader: wrong · {"grant.amount":"£250,000"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published ? · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - grant.amount = "£250,000" · words: "The drone, along with a new mobile command centre, which have cost about £250,000, will be used by Norfolk Fire and Rescue Service to deal with a wide range of work."
+     second reader: About £250,000 is stated as the cost of the drone and command centre together, not as a grant amount.
+   ids: 87cc51dd-018c-4dac-9449-263df5dcd044
+
+#5 money/grant · second reader: missed · {"grant.amount":"about £250,000"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published ? · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - grant.amount = "about £250,000" · words: "The drone, along with a new mobile command centre, which have cost about £250,000, will be used by Norfolk Fire and Rescue Service to deal with a wide range of work."
+     second reader: Found by the second reader.
+   ids: d4c09170-291e-4347-bce5-4ee84fe36b13
+
+#6 people · second reader: not_supported · {"proofType":"quoted","role":"chief fire officer","championRole":"running"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published ? · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - proofType = "quoted" · words: "Norfolk's chief fire officer David Ashworth said: 'This is an exciting piece of technology and will assist our incident commanders in understanding exactly what fire support is needed and the sheer area that an incident covers.'"
+     second reader: The passage quotes David Ashworth directly.
+   - role = "chief fire officer" · words: "Norfolk's chief fire officer David Ashworth said:"
+     second reader: The passage identifies David Ashworth as chief fire officer.
+   - championRole = "running" · words: "Norfolk's chief fire officer David Ashworth said: 'This is an exciting piece of technology and will assist our incident commanders in understanding exactly what fire support is needed and the sheer area that an incident covers.'"
+     second reader: The quotation describes benefits of the technology but does not establish that Ashworth is running the programme.
+   ids: 2d896a25-eb47-48b9-a52e-fc0c56b0e191,5a6857a7-1331-4b51-bb05-e16929aadaa3,e1d48a05-fd1c-4c67-93bc-2a76fcb4cde3
+
+========== ACCOUNT 0dd544f0-bdcd-4179-81d0-480e72d2375e · South Wales Fire and Rescue Service | South Wales Fire and Rescue Service · 8 new facts (8 waiting)
+
+#1 stage · second reader: - · {"stage":"pilot"}
+   page: Drones proving to be a powerful asset for high-rise building fire safety - Emergency Services Times · https://emergencyservicestimes.com/2026/05/19/drones-proving-to-be-a-powerful-asset-for-high-rise-building-fire-safety/ · published ? · [eec766fa-e973-4426-b8d8-f188c92b2a2e]
+   - stage = "pilot" · words: "South Wales Fire and Rescue Service(SWFRS) is among the first fire and rescue services in the UK to trial a new, advanced drone"
+   ids: 621cbf64-aaad-4ede-be02-e3acc66d5b95
+
+#2 stage · second reader: - · {"stage":"deployed"}
+   page: Drones proving to be a powerful asset for high-rise building fire safety - Emergency Services Times · https://emergencyservicestimes.com/2026/05/19/drones-proving-to-be-a-powerful-asset-for-high-rise-building-fire-safety/ · published ? · [eec766fa-e973-4426-b8d8-f188c92b2a2e]
+   - stage = "deployed" · words: "SWFRS says that it has already used it as part of the response to large wildfires."
+   ids: 4e8ec7cc-5813-42eb-b661-22f7db4d55a3
+
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: South Wales Fire and Rescue Service launches new high-rise safety campaign supported by cutting-edge drone technology - South Wales Fire and Rescue Service · https://www.southwales-fire.gov.uk/newsroom/news/south-wales-fire-and-rescue-service-launches-new-high-rise-safety-campaign-supported-by-cutting-edge-drone-technology/ · published ? · [7a1cc1ef-bf5a-4536-acf7-75f244105c89]
+   - stage = "pilot" · words: "SWFRS is among the first fire and rescue services in the UK to trial a new, advanced drone designed to support incident response, particularly in high-rise environments."
+     second reader: The page explicitly says SWFRS is trialling the drone, supporting the pilot stage.
+   ids: 12ec081f-ef9b-4c6f-877b-134503575b78
+
+#4 stage · second reader: ok · {"stage":"deployed"}
+   page: South Wales Fire and Rescue Service launches new high-rise safety campaign supported by cutting-edge drone technology - South Wales Fire and Rescue Service · https://www.southwales-fire.gov.uk/newsroom/news/south-wales-fire-and-rescue-service-launches-new-high-rise-safety-campaign-supported-by-cutting-edge-drone-technology/ · published ? · [7a1cc1ef-bf5a-4536-acf7-75f244105c89]
+   - stage = "deployed" · words: "The technology has already been utilised at incidents attend by the Service, including large-scale wildfires, helping crews build a clearer operational picture while reducing risk."
+     second reader: The page says the technology has already been utilised at incidents.
+   ids: dfef602d-68c5-4628-9ce4-19929f3d8ae5
+
+#5 stage · second reader: wrong · {"stage":"pilot"}
+   page: DroneControl Featured on ITV as South Wales Fire and Rescue Service Trials Next-Generation Drone Operations · https://www.dronecontrol.co/post/dronecontrol-featured-on-itv-as-south-wales-fire-and-rescue-service-trials-next-generation-drone-ope · published ? · [73f06be8-55d1-42e9-803a-218c4991d6aa]
+   - stage = "pilot" · words: "the service becoming one of the first in the UK to trial advanced new drone capabilities to support emergency response operations"
+     second reader: The passage says the service was among the first in the UK to trial these capabilities, supporting pilot.
+   - stage = "deployed" · words: "DroneControl’s live streaming and operational management capabilities formed part of the deployed workflow"
+     second reader: “Deployed workflow” describes how the capabilities featured in the workflow; it does not state the service's programme is deployed.
+   ids: 50067b59-0d33-40ec-a09e-2fdcaa77eb65,b794b184-50cf-4361-a97a-04a8b929ca82
+
+#6 people · second reader: - · {"role":"Drone Operator"}
+   page: Drones proving to be a powerful asset for high-rise building fire safety - Emergency Services Times · https://emergencyservicestimes.com/2026/05/19/drones-proving-to-be-a-powerful-asset-for-high-rise-building-fire-safety/ · published ? · [eec766fa-e973-4426-b8d8-f188c92b2a2e]
+   - role = "Drone Operator" · words: "Kev Dite, Drone Operator, SWFRS."
+   ids: 4ba64954-0a5e-460f-9914-d1a3f184ed34
+
+#7 people · second reader: not_supported · {"role":"Firefighter and Drone Operator","proofType":"quoted","championRole":"running"}
+   page: South Wales Fire and Rescue Service launches new high-rise safety campaign supported by cutting-edge drone technology - South Wales Fire and Rescue Service · https://www.southwales-fire.gov.uk/newsroom/news/south-wales-fire-and-rescue-service-launches-new-high-rise-safety-campaign-supported-by-cutting-edge-drone-technology/ · published ? · [7a1cc1ef-bf5a-4536-acf7-75f244105c89]
+   - role = "Firefighter and Drone Operator" · words: "Firefighter and Drone Operator, Kev Dite, said:"
+     second reader: Kev Dite is identified as a Firefighter and Drone Operator.
+   - proofType = "quoted" · words: "Firefighter and Drone Operator, Kev Dite, said: “When we arrive at an incident, every second matters."
+     second reader: The passage says Kev Dite said the quoted remarks.
+   - championRole = "running" · words: "Firefighter and Drone Operator, Kev Dite"
+     second reader: The words identify Kev Dite's job title but do not establish that he is running the programme.
+   ids: 972f3c55-0259-4db4-ad4b-629f873f0a32,887a2a00-bb15-4b41-b34e-09c40404ffd4,a4e8e2fc-9008-45ba-9ee9-10d146a0db01
+
+#8 people · second reader: ok · {"role":"lead drone pilot","proofType":"named_in_case_study"}
+   page: DroneControl Featured on ITV as South Wales Fire and Rescue Service Trials Next-Generation Drone Operations · https://www.dronecontrol.co/post/dronecontrol-featured-on-itv-as-south-wales-fire-and-rescue-service-trials-next-generation-drone-ope · published ? · [73f06be8-55d1-42e9-803a-218c4991d6aa]
+   - role = "lead drone pilot" · words: "lead drone pilot Kev Dite"
+     second reader: The page names Kev Dite as lead drone pilot.
+   - proofType = "named_in_case_study" · words: "A special thank you goes to lead drone pilot Kev Dite and the entire South Wales Fire drone unit for their support, professionalism, and continued willingness to push operational innovation forward."
+     second reader: The page names Kev Dite in the article and identifies him as lead drone pilot.
+   ids: 9e04d0bf-fb5f-4985-9080-54a12599e00a,c7003962-bc51-49ab-8279-7bc73ae32691

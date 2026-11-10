@@ -1,0 +1,34 @@
+// Public entry of the leads module. Other modules and routes import only this.
+export * from "./rules/vocab";
+export {
+  checkApproachable,
+  DEFAULT_APPROACHABLE_PARAMS,
+  NOT_APPROACHABLE_REASONS,
+  type ApproachableInput,
+  type ApproachableParams,
+  type ApproachableResult,
+  type NotApproachableReason,
+} from "./rules/approachable";
+export {
+  leadCandidate,
+  isDockVendor,
+  DEFAULT_LEAD_PARAMS,
+  type DockClaimInput,
+  type LeadCandidateInput,
+  type LeadCandidateResult,
+  type LeadChampionInput,
+  type LeadMissingPart,
+  type LeadParams,
+} from "./rules/qualification";
+export {
+  ACTIVITY_STATUS,
+  canAdvance,
+  disqualify,
+  isOpenLead,
+  isTerminal,
+  progressFromActivity,
+  type DisqualifyInput,
+  type DisqualifyResult,
+  type TransitionResult,
+} from "./rules/progress";
+export type * from "./server/types";

@@ -1,0 +1,52 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 9ebe057b-3e0e-4a70-8c7b-f9e86ca79ae0 · Malta Police Force | Malta Police Force · 7 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"procurement"} · (seen)
+   page: Untitled (first 15 of 40 pages) · https://pulizija.gov.mt/wp-content/uploads/2024/12/Blue-Lives-2023.pdf · published ? · [ecb810af-c997-4016-ba39-aa4d3479500a]
+   - stage = "procurement" · words: "Today, as I pen this editorial, I do so wearing our new uniform, amidst a backdrop of remarkable investments, including an Unmanned Aerial Vehicle (UAV) and two impressive RHIBs (Rigid-Hulled Inflatable Boats)."
+     second reader: The passage says the UAV is among investments, but does not say it was purchased, tendered, or otherwise procured.
+   ids: 1c36e1f9-b4d0-44e2-9adb-efda129b7536
+
+#2 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: European Union Funding | The Malta Police Force · https://pulizija.gov.mt/en/european-union-funding/ · published ? · [32df9d76-2e34-465b-8957-88e4a8f73667]
+   - stage = "deployed" · words: "The Malta Police Force (MPF) implemented the Automated Border Control System (ABC) at Malta International Airport (MIA)"
+     second reader: The page says MPF implemented the system, supporting deployed.
+   - stage = "intent" · words: "The Drone SAR Project is a groundbreaking initiative aimed at enhancing search and rescue operations in Malta through the use of advanced drone technology. Led by the Malta Rescue Corps (MRC) in collaboration with the Emergency Fire & Rescue Unit (EFRU) and the Malta Police Forensic Science"
+     second reader: “Aimed at enhancing” expresses intent; the project is also described in future-tense terms.
+   ids: 990128b4-b287-48e2-bfe3-8c59d82bc51f,50c270ed-a654-4beb-815c-fd10e4d4b907
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: Police Used Drone To Catch Gozo Cannabis Farmer Who Is Currently In Prison After Being Denied Bail · https://lovinmalta.com/lifestyle/cannabis/police-used-drone-to-catch-gozo-cannabis-farmer-who-is-currently-in-prison-after-being-denied-bail/ · published ? · [701e6303-6338-4c37-85e8-1a1cde8a6954]
+   - stage = "deployed" · words: "the flying of a police drone over the man’s Xewkija field"
+     EN: "the flying of a police drone over the man’s Xewkija field"
+     second reader: A past drone flight in one operation does not establish that the programme is currently deployed.
+   ids: ff2e473f-aeb3-432b-b086-b95ba4404591
+
+#4 money/tender · second reader: ok · {"tender.estimatedValue":730000} · (seen)
+   page: CT3021/2025 - Procurement Of Two Tethered Unmanned Aircraft System (UAS) Including One Surveillance Van for The Malta Police Force · https://ted.europa.eu/en/notice/-/detail/822036-2025 · published ? · [30792f67-2cd3-4c3e-aad7-91c41614fc0d]
+   - tender.estimatedValue = 730000 · words: "Estimated value: 730000 EUR"
+     second reader: Estimated value is stated as 730000 EUR.
+   ids: 17e77c24-f5f2-4a65-8511-6e1d7468ac0b
+
+#5 money/grant · second reader: missed · {"grant.programme":"Voluntary Organisations Project Scheme (VOPS)"} · (seen)
+   page: European Union Funding | The Malta Police Force · https://pulizija.gov.mt/en/european-union-funding/ · published ? · [32df9d76-2e34-465b-8957-88e4a8f73667]
+   - grant.programme = "Voluntary Organisations Project Scheme (VOPS)" · words: "This initiative has been made possible through funding from the Voluntary Organisations Project Scheme (VOPS), managed by the Malta Council for the Voluntary Sector (MCVS), with support from the Ministry for Inclusion and the Voluntary Sector (MIV)."
+     second reader: Found by the second reader.
+   ids: 29ea9782-5c32-46db-a905-dde5a107fdf1
+
+#6 people · second reader: wrong · {"role":"Inspector","proofType":"quoted"}
+   page: Police Used Drone To Catch Gozo Cannabis Farmer Who Is Currently In Prison After Being Denied Bail · https://lovinmalta.com/lifestyle/cannabis/police-used-drone-to-catch-gozo-cannabis-farmer-who-is-currently-in-prison-after-being-denied-bail/ · published ? · [701e6303-6338-4c37-85e8-1a1cde8a6954]
+   - role = "Inspector" · words: "Inspector Mark Mercieca"
+     EN: "Inspector Mark Mercieca"
+     second reader: The passage identifies Mark Mercieca as an Inspector.
+   - proofType = "quoted" · words: "Inspector Mark Mercieca from the police drug squad testified"
+     EN: "Inspector Mark Mercieca from the police drug squad testified"
+     second reader: The passage says Mercieca testified; it does not say he was quoted.
+   ids: 8937da6f-55d0-46a9-89e3-b2a6e59c4653,3b06a805-a8e9-48f5-a768-1a8c704534f0
+
+#7 date · second reader: ok · {} · (seen)
+   page: Electronic Tendering - View CfT Workspace · https://www.etenders.gov.mt/epps/cft/prepareViewCfTWS.do?resourceId=12244624 · published ? · [7df42696-a868-4dd1-b241-82076c13072a]
+   - date = "2025-07-17" · words: "Time-limit for receipt of tenders or requests to participate: 17/07/2025 09:30"
+     second reader: The tender receipt deadline is 17/07/2025.
+   ids: 48098449-325a-4dfb-8ee2-06bd3dceef23  (date row: 48098449-325a-4dfb-8ee2-06bd3dceef23)

@@ -1,0 +1,28 @@
+{
+  "country": "LU",
+  "source_list": "hcpn.gouvernement.lu and maint.gouvernement.lu contact pages — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "High Commission for National Protection (HCPN)",
+      "native_name": "Haut-Commissariat à la protection nationale",
+      "country": "LU",
+      "agency_type": "emergency_management",
+      "region": "Luxembourg",
+      "domain": "hcpn.gouvernement.lu",
+      "proof_url": "https://hcpn.gouvernement.lu/fr/support/contact.html",
+      "checked_on": "2026-11-06",
+      "notes": "National crisis coordination body; runs the Centre National de Crise (CNC). Contact page: 'Haut-Commissariat à la protection nationale (HCPN) Centre National de Crise (CNC) Adresse : 46, rue du château L-6961 Senningen'. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Senningen → commune Niederanven, canton 04)."
+    },
+    {
+      "name": "Ministry of Internal Affairs",
+      "native_name": "Ministère des Affaires intérieures",
+      "country": "LU",
+      "agency_type": "ministry_of_interior",
+      "region": "Luxembourg-Ville",
+      "domain": "maint.gouvernement.lu",
+      "proof_url": "https://maint.gouvernement.lu/fr/support/contact.html",
+      "checked_on": "2026-11-06",
+      "notes": "Ministry responsible for the police and for communes; holds the 'Direction générale de la sécurité civile' and the 'Direction générale de la sécurité intérieure' (contact page). Address 32, rue Gernsback L-1652 Luxembourg. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Luxembourg → commune Luxembourg, canton 00)."
+    }
+  ]
+}

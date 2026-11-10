@@ -1,0 +1,72 @@
+{
+  "country": "LV",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/lv/country-map.md (vp.gov.lv, vugd.gov.lv, nva.iem.gov.lv, TED)",
+  "rows": [
+    {
+      "name": "State Police",
+      "native_name": "Valsts policija",
+      "country": "LV",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "vp.gov.lv",
+      "proof_url": "https://www.vp.gov.lv/lv/jaunums/riga-aizvadita-starptautiska-konference-ar-pirmajam-valsts-policijas-dronu-sacensibam",
+      "checked_on": "2026-11-07",
+      "notes": "Own page adbdbca3 (drone conference); traffic watch 3b2ee307; 'Dronu iegāde' TED c66cd7f5 (114,610.36 EUR), 6411a5aa. Par policiju art. 15 (95f6d297)."
+    },
+    {
+      "name": "State Fire and Rescue Service",
+      "native_name": "Valsts ugunsdzēsības un glābšanas dienests",
+      "country": "LV",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "vugd.gov.lv",
+      "proof_url": "https://www.vugd.gov.lv/lv/jaunums/ugunsdzeseji-glabeji-turpmak-izsaukumos-vares-izmantot-dronus",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 412232ee: 43 drones under EMERG_TECH (LLI-267). National fire service, incl. the capital Riga."
+    },
+    {
+      "name": "State Border Guard",
+      "native_name": "Valsts robežsardze",
+      "country": "LV",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": "rs.gov.lv",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/341250-2024",
+      "checked_on": "2026-11-07",
+      "notes": "TED awards for drones 156c1ca7, 06344978 (BELSS); counter-drone 6f1d0c30."
+    },
+    {
+      "name": "Provision State Agency",
+      "native_name": "Nodrošinājuma valsts aģentūra",
+      "country": "LV",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "nva.iem.gov.lv",
+      "proof_url": "https://www.nva.iem.gov.lv/lv/par-mums",
+      "checked_on": "2026-11-07",
+      "notes": "Own page dbcd4620: 'iekšlietu ministra pakļautībā esoša tiešās pārvaldes iestāde'; buys for the interior sector."
+    },
+    {
+      "name": "Jelgava City Municipality",
+      "native_name": "Jelgavas valstspilsētas pašvaldība",
+      "country": "LV",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "jelgava.lv",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/571235-2026",
+      "checked_on": "2026-11-07",
+      "notes": "TED b949e378: one drone for the city police from Baltic Drone Group, 4,375.00 EUR (2026)."
+    },
+    {
+      "name": "Latvia's State Forests",
+      "native_name": "Latvijas valsts meži",
+      "country": "LV",
+      "agency_type": "forestry",
+      "region": null,
+      "domain": "lvm.lv",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/185129-2026",
+      "checked_on": "2026-11-07",
+      "notes": "TED 88cb15cf: drones from Baltic Drone Group, 519,000.00 EUR (2026)."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+
+========== ACCOUNT 00576f67-feb3-4b68-86aa-d227c3b1cd72 · Ministry of Internal Affairs of North Macedonia | Министерство за внатрешни работи · 2 new facts (2 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI"}
+   page: МВР со специјализирани DJI дронови лови пиромани и криминалци · https://it.mk/mvr-so-spetsijalizirani-dji-dronovi-lovi-piromani-i-kriminaltsi/ · published ? · [f39cf070-adc0-4054-bb36-bb3c128a9ffa]
+   - vendor = "DJI" · words: "Дронови произведени од DJI и помагаат на македонската полиција при детектирањето и гаснењето на пожари и кога се прават поголеми полициски акции"
+     EN: "Drones manufactured by DJI assist the Macedonian police in detecting and extinguishing fires and during larger police operations"
+     second reader: The passage explicitly says the drones are manufactured by DJI.
+   ids: 4f38658d-3146-413a-bb14-d6d07f1dccaf
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Известување до граѓаните и операторите на беспилотни воздухоплови (дронови) - Новости - Односи со јавност - Министерство за внатрешни работи - Република Северна Македонија · https://mvr.gov.mk/mk-MK/odnosi-so-javnost/novosti/izvestuvanje-do-gragjanite-i-operatorite-na-bespilotni-vozduxoplovi-dronovi · published ? · [5bd27896-03a9-450c-a390-09c423f710b0]
+   - stage = "deployed" · words: "интензивниот ангажман на хеликоптерите на МВР во активности за гасење пожари, извидување, транспорт и други оперативни задачи на целата територија на државата"
+     EN: "the intensive engagement of the Ministry of Interior helicopters in activities for firefighting, reconnaissance, transport and other operational tasks throughout the territory of the country"
+     second reader: The passage describes active Ministry helicopters, not a drone programme; it does not support the drone stage “deployed.”
+   ids: 914b75d3-5d0e-414e-afe2-eddae80c85d0
+
+========== ACCOUNT c1c1d3aa-cc86-4e55-8752-8f8ead8d1388 · Municipality of Struga | Општина Струга · 1 new facts (1 waiting)
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Противпожарната единица во Струга доби донација- професионална униформа, дрон и компресор - StrugaOnline · https://strugaonline.mk/vesti/lokalni/protivpozharnata-edinica-vo-struga-dobi-donacija-profesionalna-uniforma-dron-i-kompresor/ · published ? · [5e69f685-fe39-454b-a168-c63696b1fe02]
+   - stage = "deployed" · words: "Противпожарна единица во Струга доби донација што се состои од професионална униформа за шумски пожари, алатки и дрон за рано детектираење на шумските пожари, како и компресор за полнење на дишни апарати."
+     EN: "The Struga Firefighting Unit received a donation consisting of a professional uniform for forest fires, tools and a drone for early detection of forest fires, as well as a compressor for filling breathing apparatus."
+     second reader: The page says the fire unit received a donation including a drone, but does not say the drone is in use.
+   ids: 73f58d21-f115-47a6-9a55-35c80857bfe4

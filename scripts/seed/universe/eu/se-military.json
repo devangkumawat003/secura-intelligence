@@ -1,0 +1,52 @@
+{
+  "country": "SE",
+  "source_list": "SCB Myndighetsregistret (saved [27f5c539]); förordning 2024:1333 (saved [026cd12a]); forsvarsmakten.se (saved [2114ea76], [96988051]) — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Swedish Armed Forces",
+      "native_name": "Försvarsmakten",
+      "country": "SE",
+      "agency_type": "ministry_of_defence",
+      "region": "Stockholms län",
+      "domain": "forsvarsmakten.se",
+      "proof_url": "https://www.forsvarsmakten.se/sv/",
+      "checked_on": "2026-11-06",
+      "notes": "State agency (instruktion förordning 2024:1333, saved [026cd12a]). Typed ministry_of_defence as the national defence body, as Norway's Forsvaret. Parent of Hemvärnet and Militärpolisbataljon 1. SCB Myndighetsregistret organisationsnummer 202100-4615; postal address STOCKHOLM (saved [27f5c539]). Region: county of the SCB register postal address (STOCKHOLM, the town of the Stockholms stad office in SKR's kommun list, SCB code 0180)."
+    },
+    {
+      "name": "Swedish Defence Materiel Administration",
+      "native_name": "Försvarets materielverk",
+      "country": "SE",
+      "agency_type": "ministry_of_defence",
+      "region": "Stockholms län",
+      "domain": "fmv.se",
+      "proof_url": "https://data.riksdagen.se/dokument/sfs-2007-854.text",
+      "checked_on": "2026-11-06",
+      "notes": "Defence procurement agency (SCB register SFS 2007:854); buys for Försvarsmakten. Named with Försvarsmakten in LUFS security exemptions (saved [870d0697]). SCB Myndighetsregistret organisationsnummer 202100-0340; postal address STOCKHOLM (saved [27f5c539]). Region: county of the SCB register postal address (STOCKHOLM, the town of the Stockholms stad office in SKR's kommun list, SCB code 0180)."
+    },
+    {
+      "name": "Swedish Home Guard",
+      "native_name": "Hemvärnet",
+      "country": "SE",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.forsvarsmakten.se/sv/",
+      "checked_on": "2026-11-06",
+      "notes": "'Hemvärnet ingår i Försvarsmakten'; 'Deltagande i hemvärnet är frivilligt' (saved [96988051]); 'Hemvärnsbataljon 40' in the annex of förordning 2024:1333 (saved [026cd12a]). Not a separate legal body; no register number of its own. Page on Försvarsmakten's host, so domain blank. Region blank.",
+      "parent": "Försvarsmakten"
+    },
+    {
+      "name": "Military Police Battalion 1",
+      "native_name": "Militärpolisbataljon 1",
+      "country": "SE",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.riksdagen.se/dokument/sfs-2024-1333.text",
+      "checked_on": "2026-11-06",
+      "notes": "Listed as 'Militärpolisbataljon 1' in the annex of Försvarsmakten's instruction, förordning 2024:1333 (saved [026cd12a]). A unit of Försvarsmakten, not a separate body; no register number of its own. Region blank.",
+      "parent": "Försvarsmakten"
+    }
+  ]
+}

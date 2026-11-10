@@ -1,0 +1,661 @@
+
+========== ACCOUNT a1b4f1d1-bf72-4351-8049-e8d77c9fb41c · Police General Headquarters | Komenda Główna Policji · 10 new facts (10 waiting)
+
+#1 dock · second reader: wrong · {"model":"DJI Matrice 200"}
+   page: Drony polskiej policji szpiegują? Jest odpowiedź – Wprost · https://www.wprost.pl/kraj/10090570/drony-polskiej-policji-szpieguja-jest-odpowiedz.html · published ? · [c0bece26-38ce-4685-8f99-353e93fa13d7]
+   - model = "DJI Matrice 200" · words: "wycofaniu z użycia chińskich dronów DJI Matrice 200 przez Departament Obrony USA"
+     EN: "withdrawal from use of Chinese DJI Matrice 200 drones by the US Department of Defense"
+     second reader: DJI Matrice 200 refers to drones withdrawn by the U.S. Department of Defense, not the Polish police’s planned purchase.
+   ids: f3965a11-898f-4207-abcb-ef601d9bc5f1
+
+#2 dock · second reader: wrong · {"count":25}
+   page: Policja ponownie stawia na chińskie drony · https://infosecurity24.pl/sluzby-mundurowe/policja/policja-ponownie-stawia-na-chinskie-drony · published ? · [0138e3c4-ca61-4d6c-afda-6edeaf93dc81]
+   - count = 25 · words: "Komenda Główna Policji zamierza kupić nawet 25 sztuk bezzałogowych statków powietrznych."
+     EN: "The Police Headquarters intends to buy up to 25 unmanned aerial vehicles."
+     second reader: 25 is the number of drones to be bought, not a count of docks.
+   ids: 66c29d8a-f5b9-44cc-92d7-a2449e24b4ae
+
+#3 dock · second reader: wrong · {"count":5}
+   page: Policja kupuje drony dla służby kryminalnej · https://infosecurity24.pl/sluzby-mundurowe/policja/policja-kupuje-drony-dla-sluzby-kryminalnej · published ? · [9c7c21a7-2632-4ba4-80d1-0b99e07dbb23]
+   - count = 5 · words: "Chodzi dokładnie o 5 ich sztuk, a raczej kompletów."
+     EN: "It is exactly 5 of them, or rather sets."
+     second reader: The five are drones or sets, not docking stations.
+   ids: 7a51fdb4-5b6b-4c17-94ba-d2bf81b221c3
+
+#4 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 3"}
+   page: Dron automatyczny dla policji i PSP - jak działa DFR w Polsce? · https://megadron.pl/pl/blog/dron-automatyczny-dla-policji-i-psp-jak-dziala-dfr-w-polsce-1777906636.html · published ? · [ee00872a-824e-444e-96a4-90c4eba95640]
+   - vendor = "DJI" · words: "DJI Dock 3 automatyzuje ten typ operacji - dron startuje sam, bez czekania na pilota."
+     EN: "DJI Dock 3 automates this type of operation—the drone launches by itself, without waiting for a pilot."
+     second reader: Fragment podaje DJI jako producenta/modelu stacji.
+   - model = "DJI Dock 3" · words: "DJI Dock 3 automatyzuje ten typ operacji - dron startuje sam, bez czekania na pilota."
+     EN: "DJI Dock 3 automates this type of operation—the drone launches by itself, without waiting for a pilot."
+     second reader: Fragment wymienia model DJI Dock 3.
+   ids: f73e41bb-c344-4679-baf2-631f68dd5b2d,393c6596-f3a2-4b3c-a02f-f108ffbbd28c
+
+#5 stage · second reader: wrong · {"stage":"procurement"}
+   page: Reforma lotnictwa Policji i Straży Granicznej coraz bliżej · https://infosecurity24.pl/sluzby-mundurowe/reforma-lotnictwa-policji-i-strazy-granicznej-coraz-blizej · published ? · [851aaad3-a18b-4ebc-a03a-17e138763d93]
+   - stage = "procurement" · words: "Sejm przyjął ustawę o zmianie niektórych ustaw w związku z uregulowaniem funkcjonowania lotnictwa służb porządku publicznego"
+     EN: "The Sejm adopted the act amending certain acts in connection with regulating the operation of public-order services aviation."
+     second reader: The Sejm adopted a bill; that is not a drone purchase, approved contract, or tender.
+   ids: b013e663-61a8-45b7-b49d-d07b3b348b75
+
+#6 stage · second reader: not_supported · {"stage":"intent"}
+   page: Reforma lotnictwa Policji i Straży Granicznej coraz bliżej · https://infosecurity24.pl/sluzby-mundurowe/reforma-lotnictwa-policji-i-strazy-granicznej-coraz-blizej · published ? · [851aaad3-a18b-4ebc-a03a-17e138763d93]
+   - stage = "intent" · words: "Ustawa obejmuje także bezzałogowe statki powietrzne. Nowe przepisy wprowadzają jasny status prawny dronów wykorzystywanych przez służby oraz określają zasady ich używania."
+     EN: "The act also covers unmanned aircraft. The new provisions introduce a clear legal status for drones used by the services and set out rules for their use."
+     second reader: The text describes legal rules for drones, but does not state an intent or a stage of a drone programme.
+   ids: 699c851a-90ca-418e-b402-c718a1263aad
+
+#7 stage · second reader: not_supported · {"stage":"intent"}
+   page: Dron automatyczny dla policji i PSP - jak działa DFR w Polsce? · https://megadron.pl/pl/blog/dron-automatyczny-dla-policji-i-psp-jak-dziala-dfr-w-polsce-1777906636.html · published ? · [ee00872a-824e-444e-96a4-90c4eba95640]
+   - stage = "intent" · words: "Integracja z polskimi systemami: Auto Dispatch integruje się przez standardowe API z systemami CAD i VMS używanymi przez Policję i PSP. Dispatcher widzi alarm, dron automatycznie startuje - bez dodatkowej obsługi."
+     EN: "Integration with Polish systems: Auto Dispatch integrates via standard API with CAD and VMS systems used by the Police and PSP. The dispatcher sees the alarm, the drone launches automatically—without additional handling."
+     second reader: Opisuje funkcjonalność Auto Dispatch, ale nie stwierdza, że program agencji jest na etapie intent.
+   ids: 6a8214f7-9791-4980-8289-624ba5f95ce2
+
+#8 money/tender · second reader: ok · {"tender.estimatedValue":"2,75 mln złotych"}
+   page: Policja ponownie stawia na chińskie drony · https://infosecurity24.pl/sluzby-mundurowe/policja/policja-ponownie-stawia-na-chinskie-drony · published ? · [0138e3c4-ca61-4d6c-afda-6edeaf93dc81]
+   - tender.estimatedValue = "2,75 mln złotych" · words: "Na zakup KGP miała zamiar przeznaczyć nie więcej niż 2,75 mln złotych."
+     EN: "For the purchase, the Police Headquarters intended to allocate no more than 2.75 million zlotys."
+     second reader: The page states the planned maximum amount as 2.75 million złotych.
+   ids: 2a701703-b813-4887-bf5f-652b4a9a4448
+
+#9 money/tender · second reader: ok · {"tender.estimatedValue":"ponad 2,038 mln złotych brutto"}
+   page: Policja ponownie stawia na chińskie drony · https://infosecurity24.pl/sluzby-mundurowe/policja/policja-ponownie-stawia-na-chinskie-drony · published ? · [0138e3c4-ca61-4d6c-afda-6edeaf93dc81]
+   - tender.estimatedValue = "ponad 2,038 mln złotych brutto" · words: "Firma wyceniła realizację dostaw dronów na ponad 2,038 mln złotych brutto, ale tylko w przypadku złożenia przez policję zamówienia na część podstawową, czyli 17 BSP."
+     EN: "The company priced delivery of the drones at more than 2.038 million zlotys gross, but only if the police placed an order for the basic portion, namely 17 UAVs."
+     second reader: The quoted amount for the basic order of 17 drones is stated as over 2.038 million złotych gross.
+   ids: 162e43c0-ba5c-4c2a-af5d-2565883a09fb
+
+#10 money/tender · second reader: missed · {"tender.estimatedValue":"ponad 3,1 mln złotych brutto"}
+   page: Policja ponownie stawia na chińskie drony · https://infosecurity24.pl/sluzby-mundurowe/policja/policja-ponownie-stawia-na-chinskie-drony · published ? · [0138e3c4-ca61-4d6c-afda-6edeaf93dc81]
+   - tender.estimatedValue = "ponad 3,1 mln złotych brutto" · words: "Cena dostawy w wypadku skorzystania z prawa opcji (8 BSP) wzrasta już bowiem do ponad 3,1 mln złotych brutto."
+     second reader: Found by the second reader.
+   ids: fd673e51-16cc-4a8b-a8a8-e9746881cfb9
+
+========== ACCOUNT 5511e7b1-3490-4fe4-b6ea-517a2cd60fb0 · State Fire Service Headquarters | Komenda Główna Państwowej Straży Pożarnej · 7 new facts (7 waiting)
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Zatwierdzono kierunki rozwoju Bezzałogowych Statków Powietrznych w PSP - Komenda Główna Państwowej Straży Pożarnej - Portal Gov.pl · https://www.gov.pl/web/kgpsp/zatwierdzono-kierunki-rozwoju-bezzalogowych-statkow-powietrznych-w-psp · published ? · [4ae31e00-eeaa-4ea5-8813-8479256e5c74]
+   - stage = "intent" · words: "Zakłada on utworzenie Grup Dronowych KSRG (GD KSRG) na poziomie powiatowym oraz Specjalistycznych Grup Dronowych PSP (SGD PSP) na poziomie wojewódzkim i krajowym."
+     EN: "It envisages the creation of KSRG Drone Groups (GD KSRG) at county level and PSP Specialist Drone Groups (SGD PSP) at provincial and national level."
+     second reader: The sentence says the document assumes the creation of the drone groups, supporting intent.
+   - date = "2025" · words: "29.08.2025"
+     EN: "29.08.2025"
+     second reader: The page gives the full date 29.08.2025, not just the year.
+   ids: 11d586c5-0d70-4972-a7ac-0a0544fd98b1,955c72b8-51d5-4a4e-8c8d-741b1721b2ec  (date row: 955c72b8-51d5-4a4e-8c8d-741b1721b2ec)
+
+#2 stage · second reader: wrong · {"stage":"expanded"}
+   page: Dron automatyczny dla policji i PSP - jak działa DFR w Polsce? · https://megadron.pl/pl/blog/dron-automatyczny-dla-policji-i-psp-jak-dziala-dfr-w-polsce-1777906636.html · published ? · [ee00872a-824e-444e-96a4-90c4eba95640]
+   - stage = "expanded" · words: "Państwowa Straż Pożarna realizuje ambitny program rozbudowy floty BSP: każda komenda powiatowa i miejska PSP zostaje wyposażona w minimum jednego drona"
+     EN: "The State Fire Service is carrying out an ambitious programme to expand its UAV fleet: every county and city PSP command is being equipped with at least one drone."
+     second reader: Tekst opisuje program rozbudowy jako trwający, ale nie stwierdza wdrożenia po wcześniejszym wdrożeniu, wymaganego dla expanded.
+   ids: ecc9152c-c033-48bf-9923-add31962303a
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Dron automatyczny dla policji i PSP - jak działa DFR w Polsce? · https://megadron.pl/pl/blog/dron-automatyczny-dla-policji-i-psp-jak-dziala-dfr-w-polsce-1777906636.html · published ? · [ee00872a-824e-444e-96a4-90c4eba95640]
+   - stage = "intent" · words: "W czterech województwach - podlaskim, pomorskim, wielkopolskim i śląskim - planowane są drony klasy C6 do specjalistycznych operacji taktycznych."
+     EN: "In four voivodeships—Podlaskie, Pomeranian, Greater Poland, and Silesian—C6-class drones are planned for specialist tactical operations."
+     second reader: Tekst mówi, że drony klasy C6 są planowane w czterech województwach.
+   ids: 7f08437d-10b5-4d69-8f68-6f12486abe0c
+
+#4 people · second reader: ok · {"role":"komendant główny Państwowej Straży Pożarnej","proofType":"quoted"}
+   page: PSP stawia na drony. Bezzałogowiec trafi do każdej komendy · https://infosecurity24.pl/sluzby-mundurowe/straz-pozarna/psp-stawia-na-drony-bezzalogowiec-trafi-do-kazdej-komendy · published ? · [31ebf9c0-12eb-43f1-8015-3db65f191e64]
+   - role = "komendant główny Państwowej Straży Pożarnej" · words: "komendant główny Państwowej Straży Pożarnej nadbryg. Wojciech Kruczek"
+     EN: "Chief Commandant of the State Fire Service, Wojciech Kruczek"
+     second reader: The words state this exact role next to Wojciech Kruczek's name.
+   - proofType = "quoted" · words: "zapowiedział w rozmowie z InfoSecurity24.pl komendant główny Państwowej Straży Pożarnej nadbryg. Wojciech Kruczek."
+     EN: "said in an interview with InfoSecurity24.pl the Chief Commandant of the State Fire Service, Wojciech Kruczek."
+     second reader: The words say Kruczek announced this in an interview with InfoSecurity24.pl, supporting the quoted proof type.
+   ids: e3a81fc7-434a-45f0-9f88-c27d4028ff91,a318c437-f250-415d-80db-a3644c58a1b2
+
+#5 people · second reader: not_supported · {"role":"zastępca dyrektora Krajowego Centrum Koordynacji Ratownictwa KG PSP","proofType":"named_in_case_study"}
+   page: Rozwój grup dronowych w PSP · https://www.ppoz.pl/czytelnia/ratownictwo-i-ochrona-ludnosci/Rozwoj-grup-dronowych-w-PSP/idn:3393 · published ? · [c00b26b9-319e-4bfb-a904-0e6bc6ed7cff]
+   - role = "zastępca dyrektora Krajowego Centrum Koordynacji Ratownictwa KG PSP" · words: "st. bryg. Marcin KUCHARSKI jest zastępcą dyrektora Krajowego Centrum Koordynacji Ratownictwa KG PSP"
+     EN: "Senior Brigadier Marcin KUCHARSKI is deputy director of the National Rescue Coordination Centre of the National Headquarters of the State Fire Service."
+     second reader: The passage states this exact role for st. bryg. Marcin KUCHARSKI.
+   - proofType = "named_in_case_study" · words: "st. bryg. Marcin KUCHARSKI jest zastępcą dyrektora Krajowego Centrum Koordynacji Ratownictwa KG PSP"
+     EN: "Senior Brigadier Marcin KUCHARSKI is deputy director of the National Rescue Coordination Centre of the National Headquarters of the State Fire Service."
+     second reader: The passage names the person and role, but does not identify the text as a case study.
+   ids: 7ebdf283-5627-4f7a-87b9-dcd3fb0fe6bf,919af941-c6b9-4e1c-ba7c-4ed224b082d6
+
+#6 people · second reader: wrong · {"championRole":"running","role":"krajowym koordynatorem ds. systemów bezzałogowych statków powietrznych w PSP"}
+   page: Rozwój grup dronowych w PSP · https://www.ppoz.pl/czytelnia/ratownictwo-i-ochrona-ludnosci/Rozwoj-grup-dronowych-w-PSP/idn:3393 · published ? · [c00b26b9-319e-4bfb-a904-0e6bc6ed7cff]
+   - championRole = "running" · words: "kpt. Marcin KLECZ – krajowym koordynatorem ds. systemów bezzałogowych statków powietrznych w PSP"
+     EN: "Captain Marcin KLECZ – the national coordinator for unmanned aerial systems in the State Fire Service."
+     second reader: The passage gives Marcin KLECZ a coordinator role; it does not state that he is a “running” champion.
+   - role = "krajowym koordynatorem ds. systemów bezzałogowych statków powietrznych w PSP" · words: "kpt. Marcin KLECZ – krajowym koordynatorem ds. systemów bezzałogowych statków powietrznych w PSP"
+     EN: "Captain Marcin KLECZ – the national coordinator for unmanned aerial systems in the State Fire Service."
+     second reader: The passage states this exact role for kpt. Marcin KLECZ.
+   ids: a19c6a77-e8e6-4745-9924-56282df9dc02,9bebba04-58b5-48e0-a476-e998c878bb53
+
+#7 people · second reader: ok · {"role":"starszym specjalistą w Krajowym Centrum Koordynacji Ratownictwa KG PSP"}
+   page: Rozwój grup dronowych w PSP · https://www.ppoz.pl/czytelnia/ratownictwo-i-ochrona-ludnosci/Rozwoj-grup-dronowych-w-PSP/idn:3393 · published ? · [c00b26b9-319e-4bfb-a904-0e6bc6ed7cff]
+   - role = "starszym specjalistą w Krajowym Centrum Koordynacji Ratownictwa KG PSP" · words: "kpt. Emil KOZŁOWSKI – starszym specjalistą w Krajowym Centrum Koordynacji Ratownictwa KG PSP"
+     EN: "Captain Emil KOZŁOWSKI – senior specialist at the National Rescue Coordination Centre of the National Headquarters of the State Fire Service."
+     second reader: The passage states this exact role for kpt. Emil KOZŁOWSKI.
+   ids: c6725469-cf82-4454-aba0-ebfc5e1ce12c
+
+========== ACCOUNT 8821cb74-9635-4312-ad8a-35ede10c5e55 · Gdańsk Regional State Fire Service HQ | Komenda Wojewódzka Państwowej Straży Pożarnej w Gdańsku · 3 new facts (3 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 3"}
+   page: Pomorska straż szkoli się z dronów. To już nie tylko gaszenie pożarów | Dziennik Bałtycki · https://dziennikbaltycki.pl/strazacy-z-pomorza-ucza-sie-obslugi-dronow-nowoczesne-technologie-w-akcji/ar/c1p2-28764961 · published ? · [ae46bffb-cc5b-4ad3-84cb-32ed0dbcd19f]
+   - vendor = "DJI" · words: "Strażacy uczyli się pracy na stacji dokującej DJI Dock 3 wraz z dronem DJI Matrice 4TD oraz systemem zarządzania lotami DJI FlightHub 2."
+     EN: "Firefighters learned to work on the DJI Dock 3 docking station together with the DJI Matrice 4TD drone and the DJI FlightHub 2 flight management system."
+     second reader: The named docking station is DJI Dock 3.
+   - model = "DJI Dock 3" · words: "Strażacy uczyli się pracy na stacji dokującej DJI Dock 3 wraz z dronem DJI Matrice 4TD oraz systemem zarządzania lotami DJI FlightHub 2."
+     EN: "Firefighters learned to work on the DJI Dock 3 docking station together with the DJI Matrice 4TD drone and the DJI FlightHub 2 flight management system."
+     second reader: The passage explicitly names DJI Dock 3 as the docking station.
+   ids: acffa24c-06c9-4675-8f36-8ca6e04c690a,1ba8b069-20f5-4de4-9bf5-c4bb4935d3f5
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 3"}
+   page: Szkolenie specjalistyczne dla grupy dronowej - Komenda Wojewódzka Państwowej Straży Pożarnej w Gdańsku - Portal Gov.pl · https://www.gov.pl/web/kwpsp-gdansk/szkolenie-specjalistyczne-dla-grupy-dronowej · published ? · [a1f5375e-8871-4cac-ad23-f6addc3c63bd]
+   - vendor = "DJI" · words: "stacji dokującej DJI Dock 3"
+     EN: "DJI Dock 3 docking station"
+     second reader: The passage names DJI as the dock maker.
+   - model = "DJI Dock 3" · words: "stacji dokującej DJI Dock 3"
+     EN: "DJI Dock 3 docking station"
+     second reader: The passage names the dock model as DJI Dock 3.
+   ids: b959dce6-4a11-4d75-b06a-e05fd535ee27,32a7fbfa-7783-41df-81c0-33bfd4254efb
+
+#3 stage · second reader: wrong · {"stage":"pilot"}
+   page: Pomorska straż szkoli się z dronów. To już nie tylko gaszenie pożarów | Dziennik Bałtycki · https://dziennikbaltycki.pl/strazacy-z-pomorza-ucza-sie-obslugi-dronow-nowoczesne-technologie-w-akcji/ar/c1p2-28764961 · published ? · [ae46bffb-cc5b-4ad3-84cb-32ed0dbcd19f]
+   - stage = "pilot" · words: "Szkolenie obejmowało pełną konfigurację sprzętu, jego kalibrację oraz pierwsze loty testowe."
+     EN: "The training included full equipment configuration, calibration, and the first test flights."
+     second reader: The passage describes training and first test flights, not a running trial or pilot programme.
+   ids: 8a23d8c7-17cf-43de-b521-cd45ab32b6c0
+
+========== ACCOUNT 006f564f-1b6e-4189-b913-eb58b3ff66e4 · Border Guard Headquarters | Komenda Główna Straży Granicznej · 1 new facts (1 waiting)
+
+#1 people · second reader: ok · {"role":"zastępca komendanta głównego Straży Granicznej"}
+   page: SG "wzbogaci się" o nowy sprzęt. W planach zakupy m.in. pojazdów, dronów i broni · https://infosecurity24.pl/sluzby-mundurowe/straz-graniczna/sg-wzbogaci-sie-o-nowy-sprzet-w-planach-zakupy-min-pojazdow-dronow-i-broni · published ? · [dac593f5-8743-45f3-a600-c97b85229f97]
+   - role = "zastępca komendanta głównego Straży Granicznej" · words: "zastępca komendanta głównego Straży Granicznej gen. bryg. SG Wioleta Gorzkowska"
+     EN: "Deputy Commander-in-Chief of the Border Guard, Brigadier General Wioleta Gorzkowska"
+     second reader: The quoted passage names Wioleta Gorzkowska and gives her role as deputy chief commander of the Border Guard.
+   ids: 6887c3bf-396d-45a2-8472-04854501b70c
+
+========== ACCOUNT 776573d0-5155-4204-bc27-3cac4c66c718 · Tatra Volunteer Mountain Rescue | Tatrzańskie Ochotnicze Pogotowie Ratunkowe · 49 new facts (49 waiting)
+
+#1 dock · second reader: wrong · {"vendor":"DJI","model":"DOCK3","count":3}
+   page: Drony TOPR pomagają ratować ludzi w Tatrach. Testy nowych stacji dokuj — tylkoMałopolska · https://tylkomalopolska.pl/drony-topr-pomagaja-ratowac-ludzi-w-tatrach-testy-nowych-stacji-dokujacych-zakonczone · published ? · [5dea3780-c884-418c-ad8b-95cfdbaee129]
+   - vendor = "DJI" · words: "Tatrzańskie Ochotnicze Pogotowie Ratunkowe przez pół roku testowało zaawansowany system trzech stacji dokujących DJI DOCK3 i jedną DOCK4 w Tatrach."
+     EN: "Tatra Volunteer Search and Rescue tested an advanced system of three DJI DOCK3 docking stations and one DOCK4 in the Tatras for half a year."
+     second reader: The text identifies DJI as the maker.
+   - model = "DOCK3" · words: "Tatrzańskie Ochotnicze Pogotowie Ratunkowe przez pół roku testowało zaawansowany system trzech stacji dokujących DJI DOCK3 i jedną DOCK4 w Tatrach."
+     EN: "Tatra Volunteer Search and Rescue tested an advanced system of three DJI DOCK3 docking stations and one DOCK4 in the Tatras for half a year."
+     second reader: The text names DJI DOCK3.
+   - count = 3 · words: "Tatrzańskie Ochotnicze Pogotowie Ratunkowe przez pół roku testowało zaawansowany system trzech stacji dokujących DJI DOCK3 i jedną DOCK4 w Tatrach."
+     EN: "Tatra Volunteer Search and Rescue tested an advanced system of three DJI DOCK3 docking stations and one DOCK4 in the Tatras for half a year."
+     second reader: Three DOCK3 stations and one DOCK4 station are stated, making four in total.
+   - model = "DOCK4" · words: "Tatrzańskie Ochotnicze Pogotowie Ratunkowe przez pół roku testowało zaawansowany system trzech stacji dokujących DJI DOCK3 i jedną DOCK4 w Tatrach."
+     EN: "Tatra Volunteer Search and Rescue tested an advanced system of three DJI DOCK3 docking stations and one DOCK4 in the Tatras for half a year."
+     second reader: The text names DOCK4.
+   ids: 0cd25039-6ec5-4861-a38f-c394cedd8fed,2e1b39e5-4771-419b-896b-6f55a20387cd,341d70ca-83e9-4f2c-a072-6e26235f2550,afb73a2f-903f-486a-8065-c20612b0bc5f
+
+#2 dock · second reader: ok · {"site":"schronisku nad Morskim Okiem"}
+   page: Drony TOPR pomagają ratować ludzi w Tatrach. Testy nowych stacji dokuj — tylkoMałopolska · https://tylkomalopolska.pl/drony-topr-pomagaja-ratowac-ludzi-w-tatrach-testy-nowych-stacji-dokujacych-zakonczone · published ? · [5dea3780-c884-418c-ad8b-95cfdbaee129]
+   - site = "schronisku nad Morskim Okiem" · words: "Drony zainstalowane przy schronisku nad Morskim Okiem, schronisku 5 Stawów Polskich i Centrali TOPR działały nieprzerwanie, latając zdalnie sterowane przez pilotów z Centrali TOPR."
+     EN: "The drones installed by the shelter above Morskie Oko, the 5 Polish Lakes shelter and TOPR Headquarters operated continuously, remotely piloted by pilots from TOPR Headquarters."
+     second reader: The text names the shelter above Morskie Oko as a location where drones were installed.
+   - site = "schronisku 5 Stawów Polskich" · words: "Drony zainstalowane przy schronisku nad Morskim Okiem, schronisku 5 Stawów Polskich i Centrali TOPR działały nieprzerwanie, latając zdalnie sterowane przez pilotów z Centrali TOPR."
+     EN: "The drones installed by the shelter above Morskie Oko, the 5 Polish Lakes shelter and TOPR Headquarters operated continuously, remotely piloted by pilots from TOPR Headquarters."
+     second reader: The text names the 5 Polish Lakes shelter as a location where drones were installed.
+   - site = "Centrali TOPR" · words: "Drony zainstalowane przy schronisku nad Morskim Okiem, schronisku 5 Stawów Polskich i Centrali TOPR działały nieprzerwanie, latając zdalnie sterowane przez pilotów z Centrali TOPR."
+     EN: "The drones installed by the shelter above Morskie Oko, the 5 Polish Lakes shelter and TOPR Headquarters operated continuously, remotely piloted by pilots from TOPR Headquarters."
+     second reader: The text names TOPR headquarters as a location where drones were installed.
+   ids: c8aa733c-83b4-41ed-82d9-92b9981a07e1,19ea74e7-f595-4f6b-b33f-3bad4a9e8ef3,801f0ea0-3dce-4c80-951c-6a05566b5e12
+
+#3 dock · second reader: ok · {"model":"DOCK4"}
+   page: Testy DJI DOCK3 i DOCK4 w TOPR · https://topr.pl/testy-dji-dock3-i-dock4-w-topr/ · published ? · [bea5a677-00a8-4682-9f5b-6c1ddc435ae2]
+   - model = "DOCK4" · words: "systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach"
+     EN: "system of three DJI DOCK3 docking stations and one DJI DOCK4 in the Tatras"
+     second reader: The passage explicitly names DJI DOCK4.
+   ids: 58fee842-c883-42b6-ad1b-2dc9c380185f
+
+#4 dock · second reader: ok · {"site":"schronisko nad Morskim Okiem"}
+   page: Testy DJI DOCK3 i DOCK4 w TOPR · https://topr.pl/testy-dji-dock3-i-dock4-w-topr/ · published ? · [bea5a677-00a8-4682-9f5b-6c1ddc435ae2]
+   - site = "schronisko nad Morskim Okiem" · words: "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR"
+     EN: "The system operated continuously for 6 months at the locations: the shelter above Morskie Oko, the Five Polish Ponds shelter and TOPR Headquarters"
+     second reader: This site is named among the locations used by the system.
+   - site = "schronisko 5 Stawów Polskich" · words: "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR"
+     EN: "The system operated continuously for 6 months at the locations: the shelter above Morskie Oko, the Five Polish Ponds shelter and TOPR Headquarters"
+     second reader: This site is named among the locations used by the system.
+   - site = "Centrala TOPR" · words: "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR"
+     EN: "The system operated continuously for 6 months at the locations: the shelter above Morskie Oko, the Five Polish Ponds shelter and TOPR Headquarters"
+     second reader: Centrala TOPR is named among the system's locations.
+   ids: d72733dc-6f43-44d9-a325-ff1528299b91,21190e10-d0c8-4a8c-877d-ceb980e85de3,14b0ff99-b43e-4bd9-a134-d0e90dfa0d89
+
+#5 dock · second reader: wrong · {"vendor":"DJI","model":"Matrice 4TD"}
+   page: Nowe stacje dokujące dronów w służbie TOPR - jak przebiegły testy? · https://portaltatrzanski.pl/aktualnosci/nowe-stacje-dokujace-dronow-w-sluzbie-topr-jak-przebiegly-testy,7874 · published ? · [de4ba1b8-2b9a-4f87-97f3-d8030999e9ed]
+   - vendor = "DJI" · words: "Zdalnie sterowane maszyny DJI Matrice 4TD i 5TD"
+     second reader: DJI is named for the drones, not as the maker of the docking stations.
+   - model = "Matrice 4TD" · words: "Zdalnie sterowane maszyny DJI Matrice 4TD i 5TD"
+     second reader: Matrice 4TD is identified as a remotely controlled aircraft, not as the docking-station model.
+   ids: 70b2ccbc-faa3-4509-9fa3-5bff7bfc8e40,8008aa6b-d372-44b7-a37f-8c8b1b93c33e
+
+#6 dock · second reader: missed · {"site":"przy centrali w Zakopanem"}
+   page: Nowe stacje dokujące dronów w służbie TOPR - jak przebiegły testy? · https://portaltatrzanski.pl/aktualnosci/nowe-stacje-dokujace-dronow-w-sluzbie-topr-jak-przebiegly-testy,7874 · published ? · [de4ba1b8-2b9a-4f87-97f3-d8030999e9ed]
+   - site = "przy centrali w Zakopanem" · words: "które ulokowano przy centrali w Zakopanem"
+     second reader: Found by the second reader.
+   - site = "w schroniskach nad Morskim Okiem" · words: "oraz w schroniskach nad Morskim Okiem i w Dolinie Pięciu Stawów Polskich"
+     second reader: Found by the second reader.
+   - site = "w Dolinie Pięciu Stawów Polskich" · words: "oraz w schroniskach nad Morskim Okiem i w Dolinie Pięciu Stawów Polskich"
+     second reader: Found by the second reader.
+   - site = "Kasprowy Wierch" · words: "w tym Kasprowy Wierch oraz doliny Kościeliską i Chochołowską"
+     second reader: Found by the second reader.
+   - site = "doliny Kościeliską" · words: "w tym Kasprowy Wierch oraz doliny Kościeliską i Chochołowską"
+     second reader: Found by the second reader.
+   - site = "Chochołowską" · words: "w tym Kasprowy Wierch oraz doliny Kościeliską i Chochołowską"
+     second reader: Found by the second reader.
+   ids: e6df266a-33cb-4ef5-b97e-0a40be857a6b,63f62465-62bd-40c3-8f59-3e87a5736c60,a1084b93-7533-4135-bbb5-5ed2f90c43e4,d6584942-95e7-4015-b99f-d4d8e050680e,0442eec9-c9d7-4ad3-a73c-23eff575b1ce,cbb21ceb-af2e-4d84-9642-cea6df9918c2
+
+#7 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock"}
+   page: Monitoring bez operatora, czyli całodobowy system dla służb · https://infosecurity24.pl/sluzby-mundurowe/monitoring-bez-operatora-czyli-calodobowy-system-dla-sluzb · published ? · [9a2398b8-448b-4801-8962-cd960ce1dcce]
+   - vendor = "DJI" · words: "Po wdrożeniu systemu DJI Dock czas uruchomienia bezzałogowca skrócono do kilku minut."
+     second reader: The passage names DJI as part of the DJI Dock system described as implemented by TOPR.
+   - model = "DJI Dock" · words: "Po wdrożeniu systemu DJI Dock czas uruchomienia bezzałogowca skrócono do kilku minut."
+     second reader: The passage explicitly names the implemented system as DJI Dock.
+   ids: e9fa4218-685a-4a8f-855b-557285aa2b28,1b6b86e6-632b-4c97-9fe5-e9240c0a2b2d
+
+#8 dock · second reader: missed · {"model":"DJI Dock 3","site":"na dachu budynku"}
+   page: Zautomatyzowane technologie dronowe wprowadzają kolejne zmiany w ratownictwie górskim w Polsce · https://www.prnewswire.com/pl/komunikat-prasowy/zautomatyzowane-technologie-dronowe-wprowadzaj-kolejne-zmiany-w-ratownictwie-gorskim-w-polsce-302928235.html · published ? · [2d4265a8-4f0d-49b8-aed2-f2c60d02f596]
+   - model = "DJI Dock 3" · words: "Po udanym wdrożeniu urządzeń DJI Enterprise, takich jak DJI Dock 3, TOPR rozpoczął niedawno program pilotażowy"
+     second reader: Found by the second reader.
+   - site = "na dachu budynku" · words: "dron może wystartować z automatycznej stacji dokującej umieszczonej na dachu budynku,"
+     second reader: Found by the second reader.
+   ids: a4f8bd63-1df9-43ad-8a92-be5d1cf5391a,ac0c4bc6-1230-4c24-bec7-678825fbfc66
+
+#9 dock · second reader: ok · {"model":"DJI Dock 4","site":"dachu budynku"}
+   page: TOPR wykorzystuje zautomatyzowane drony w ratownictwie górskim - Executive Magazine - magazyn i portal biznesowy dla przedsiębiorców · https://executivemagazine.pl/nowe-technologie/topr-wykorzystuje-zautomatyzowane-drony-w-ratownictwie-gorskim/ · published ? · [0cdd274d-e6b9-493f-8804-45021f7b2fc8]
+   - model = "DJI Dock 4" · words: "W ramach programu pilotażowego wykorzystują nową stację dokującą DJI Dock 4."
+     EN: "As part of the pilot programme, they are using the new DJI Dock 4 docking station."
+     second reader: The passage explicitly names DJI Dock 4.
+   - site = "dachu budynku" · words: "System umożliwia automatyczny start drona z dachu budynku, zanim zespół ratowniczy opuści bazę."
+     EN: "The system enables the drone to take off automatically from the roof of the building before the rescue team leaves the base."
+     second reader: The quoted system description names the building roof as the drone launch site.
+   ids: d81b6acd-7962-4eb2-98e8-2d2598a35584,c4e6647a-2525-455e-b586-cd8d47d2a23a
+
+#10 dock · second reader: missed · {"model":"DJI Matrice 5TD"}
+   page: TOPR wykorzystuje zautomatyzowane drony w ratownictwie górskim - Executive Magazine - magazyn i portal biznesowy dla przedsiębiorców · https://executivemagazine.pl/nowe-technologie/topr-wykorzystuje-zautomatyzowane-drony-w-ratownictwie-gorskim/ · published ? · [0cdd274d-e6b9-493f-8804-45021f7b2fc8]
+   - model = "DJI Matrice 5TD" · words: "W działaniach TOPR uczestniczy także dron DJI Matrice 5TD."
+     second reader: Found by the second reader.
+   ids: afc2efcf-d5ce-4241-9efd-17c1200f27f8
+
+#11 dock · second reader: wrong · {"vendor":"DJI","model":"DJI DOCK3","count":3}
+   page: Testy DJI DOCK3 i DOCK4 w TOPR · https://dlapilota.pl/wiadomosci/polska/testy-dji-dock3-i-dock4-w-topr · published ? · [6e4dc7a0-1d93-42f5-a78e-3a4c1b921278]
+   - vendor = "DJI" · words: "testów systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach"
+     EN: "tests of a system of three DJI DOCK3 docking stations and one DJI DOCK4 in the Tatras"
+     second reader: The passage identifies the tested docking stations as DJI.
+   - model = "DJI DOCK3" · words: "testów systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach"
+     EN: "tests of a system of three DJI DOCK3 docking stations and one DJI DOCK4 in the Tatras"
+     second reader: The passage names three DJI DOCK3 stations.
+   - count = 3 · words: "testów systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach"
+     EN: "tests of a system of three DJI DOCK3 docking stations and one DJI DOCK4 in the Tatras"
+     second reader: Three is the count of DOCK3 stations; the passage also states there was one DOCK4 station.
+   ids: 0f22f562-1e22-4ae8-90a2-36713e14ba0c,c7dfefbb-028c-415a-a360-97bb2d66ff3e,f9b0c198-82c9-4a70-985f-9817bcac70cc
+
+#12 dock · second reader: ok · {"model":"DJI DOCK4"}
+   page: Testy DJI DOCK3 i DOCK4 w TOPR · https://dlapilota.pl/wiadomosci/polska/testy-dji-dock3-i-dock4-w-topr · published ? · [6e4dc7a0-1d93-42f5-a78e-3a4c1b921278]
+   - model = "DJI DOCK4" · words: "testów systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach"
+     EN: "tests of a system of three DJI DOCK3 docking stations and one DJI DOCK4 in the Tatras"
+     second reader: The passage names one DJI DOCK4 station.
+   ids: 38077cf6-9846-4c70-af4e-01f11c9b0428
+
+#13 dock · second reader: missed · {"site":"schronisko nad Morskim Okiem"}
+   page: Testy DJI DOCK3 i DOCK4 w TOPR · https://dlapilota.pl/wiadomosci/polska/testy-dji-dock3-i-dock4-w-topr · published ? · [6e4dc7a0-1d93-42f5-a78e-3a4c1b921278]
+   - site = "schronisko nad Morskim Okiem" · words: "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR"
+     second reader: Found by the second reader.
+   - site = "schronisko 5 Stawów Polskich" · words: "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR"
+     second reader: Found by the second reader.
+   - site = "Centrala TOPR" · words: "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR"
+     second reader: Found by the second reader.
+   ids: eea4a9e1-4a99-4fe7-993d-d07923932477,5549f90c-bd77-4318-8eaf-9ff7a9becc51,bcc85cfc-b0b0-47d9-84e5-bd82b4c347ae
+
+#14 dock · second reader: missed · {"site":"Pięciu Stawach"}
+   page: Drony w TOPR – nowe technologie w Tatrach - wiadomości Magazyn Na Szczycie  · https://magazynnaszczycie.pl/artykul/w-osiem-minut-na-rysy-n2026007 · published ? · [0205b0a1-4afc-43ff-aa0b-a8f58d9de411]
+   - site = "Pięciu Stawach" · words: "Na stałe dron jest tylko w Pięciu Stawach, ponieważ tam trudno wwieźć sprzęt."
+     second reader: Found by the second reader.
+   - site = "w centrali" · words: "Na co dzień drony stacjonują w centrali."
+     second reader: Found by the second reader.
+   ids: efcf5a03-221b-4249-94b4-a76fbb8f52f2,48b8c21c-4246-4370-a520-9fc0d8a01c7b
+
+#15 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 3"}
+   page: Mountain rescuers turn to automated DJI drones to save time · https://dronedj.com/2026/11/03/dji-drone-poland-mountain-rescue/ · published ? · [e03150b4-8dd0-4d28-827f-c6ce33e36c03]
+   - vendor = "DJI" · words: "The team has been using DJI Enterprise equipment, including the DJI Dock 3"
+     EN: "The team has been using DJI Enterprise equipment, including the DJI Dock 3"
+     second reader: The passage identifies the equipment, including the dock, as DJI.
+   - model = "DJI Dock 3" · words: "The team has been using DJI Enterprise equipment, including the DJI Dock 3"
+     EN: "The team has been using DJI Enterprise equipment, including the DJI Dock 3"
+     second reader: The passage explicitly identifies DJI Dock 3.
+   ids: a24cc3a3-247d-48c6-bedd-93cb8e3c1671,e0aa5aaa-98b8-4b81-ab27-bb112874775f
+
+#16 dock · second reader: ok · {"model":"DJI Dock 4"}
+   page: Mountain rescuers turn to automated DJI drones to save time · https://dronedj.com/2026/11/03/dji-drone-poland-mountain-rescue/ · published ? · [e03150b4-8dd0-4d28-827f-c6ce33e36c03]
+   - model = "DJI Dock 4" · words: "a pilot program involving the newly introduced DJI Dock 4"
+     EN: "a pilot program involving the newly introduced DJI Dock 4"
+     second reader: The passage explicitly identifies DJI Dock 4.
+   ids: 0724d825-1172-498a-a6e2-a1f49bc9b28e
+
+#17 dock · second reader: ok · {"vendor":"DJI","model":"Dock 3","count":3}
+   page: DJI Docks Put Tatra Rescuers Over Poland's Highest Peak in 6 Minutes · https://dronexl.co/2026/11/04/topr-dji-dock-4-tatra-mountain-rescue-six-minutes-rysy/ · published ? · [90066996-1fec-44a7-af14-5d6d5a87b5d5]
+   - vendor = "DJI" · words: "three DJI Dock 3 stations and one DJI Dock 4"
+     second reader: The page identifies the dock stations as DJI.
+   - model = "Dock 3" · words: "three DJI Dock 3 stations and one DJI Dock 4"
+     second reader: The page explicitly names three DJI Dock 3 stations.
+   - count = 3 · words: "three DJI Dock 3 stations"
+     second reader: The page says there are three DJI Dock 3 stations.
+   - model = "Dock 4" · words: "one DJI Dock 4"
+     second reader: The page explicitly names one DJI Dock 4.
+   - count = 1 · words: "one DJI Dock 4"
+     second reader: The page says there is one DJI Dock 4.
+   ids: 7a074c01-78b9-4953-bce0-06bfd546a2a5,cca4ed2f-0a50-4f6f-ae09-f532af68c573,9f486f75-0edb-4188-af9a-bf1dd93b78ad,a41f51ed-a793-422e-b923-402fe04336f2,3d015338-bb9a-4517-a903-b1034c104eb5
+
+#18 dock · second reader: ok · {"site":"Morskie Oko mountain hut"}
+   page: DJI Docks Put Tatra Rescuers Over Poland's Highest Peak in 6 Minutes · https://dronexl.co/2026/11/04/topr-dji-dock-4-tatra-mountain-rescue-six-minutes-rysy/ · published ? · [90066996-1fec-44a7-af14-5d6d5a87b5d5]
+   - site = "Morskie Oko mountain hut" · words: "The docks sat at the Morskie Oko mountain hut, the hut in the Valley of Five Polish Ponds and TOPR’s headquarters in Zakopane."
+     second reader: The words name the Morskie Oko mountain hut as a dock site.
+   - site = "Valley of Five Polish Ponds" · words: "The docks sat at the Morskie Oko mountain hut, the hut in the Valley of Five Polish Ponds and TOPR’s headquarters in Zakopane."
+     second reader: The words name the hut in the Valley of Five Polish Ponds as a dock site.
+   - site = "Zakopane" · words: "The docks sat at the Morskie Oko mountain hut, the hut in the Valley of Five Polish Ponds and TOPR’s headquarters in Zakopane."
+     second reader: The words name TOPR’s headquarters in Zakopane as a dock site.
+   ids: 0cd2da07-189c-4cee-a946-21e12d2ffd4e,a4bf4686-2318-486d-b152-d0f19b1f5b20,11cd00b6-a914-4537-94cf-b40983fd7301
+
+#19 dock · second reader: wrong · {"model":"Matrice 4TD"}
+   page: DJI Docks Put Tatra Rescuers Over Poland's Highest Peak in 6 Minutes · https://dronexl.co/2026/11/04/topr-dji-dock-4-tatra-mountain-rescue-six-minutes-rysy/ · published ? · [90066996-1fec-44a7-af14-5d6d5a87b5d5]
+   - model = "Matrice 4TD" · words: "TOPR’s pilots launched Matrice 4TD and Matrice 5TD drones from the three sites"
+     second reader: The words name drone models, not dock models.
+   - model = "Matrice 5TD" · words: "TOPR’s pilots launched Matrice 4TD and Matrice 5TD drones from the three sites"
+     second reader: The words name drone models, not dock models.
+   ids: 106b81c7-f033-4110-849f-3fd28fcf59ad,d9d09872-92fd-4574-9131-f2f6f39e4be7
+
+#20 stage · second reader: ok · {"stage":"deployed"}
+   page: https://civil-protection-knowledge-network.europa.eu/system/files/2024-10/attachment_0-3-1.pdf (first 40 of 56 pages) · https://civil-protection-knowledge-network.europa.eu/system/files/2024-10/attachment_0-3-1.pdf · published ? · [f1e4249c-642d-4c14-8933-00a1ec9e0cae]
+   - stage = "deployed" · words: "Polish TOPR (Tatra Volunteer Mountain Rescue Service), in severe weather conditions, used off-the-shelf professional quadrocopter to find and then supply tourists trapped under the summit of Kopa Kondracka"
+     second reader: The passage describes TOPR using a drone in an actual rescue and delivery operation.
+   - date = "2022-01-21" · words: "One of the first high-profile delivery action was on 21.01.2022, when Polish TOPR (Tatra Volunteer Mountain Rescue Service), in severe weather conditions, used off-the-shelf professional quadrocopter"
+     second reader: The page gives the date as 21.01.2022, equivalent to 2022-01-21.
+   ids: 4fee799a-3978-40a9-80f1-65bf95f18be8,86365b30-cc28-40ad-b20c-e756f126e4a8  (date row: 86365b30-cc28-40ad-b20c-e756f126e4a8)
+
+#21 stage · second reader: ok · {"stage":"pilot"}
+   page: Drony TOPR pomagają ratować ludzi w Tatrach. Testy nowych stacji dokuj — tylkoMałopolska · https://tylkomalopolska.pl/drony-topr-pomagaja-ratowac-ludzi-w-tatrach-testy-nowych-stacji-dokujacych-zakonczone · published ? · [5dea3780-c884-418c-ad8b-95cfdbaee129]
+   - stage = "pilot" · words: "Tatrzańskie Ochotnicze Pogotowie Ratunkowe przez pół roku testowało zaawansowany system trzech stacji dokujących DJI DOCK3 i jedną DOCK4 w Tatrach."
+     EN: "Tatra Volunteer Search and Rescue tested an advanced system of three DJI DOCK3 docking stations and one DOCK4 in the Tatras for half a year."
+     second reader: Testing the system for six months supports the pilot stage.
+   ids: 3d79fea7-5f0a-49f2-9103-97c6b5d4d60b
+
+#22 stage · second reader: ok · {"stage":"deployed"}
+   page: Drony TOPR pomagają ratować ludzi w Tatrach. Testy nowych stacji dokuj — tylkoMałopolska · https://tylkomalopolska.pl/drony-topr-pomagaja-ratowac-ludzi-w-tatrach-testy-nowych-stacji-dokujacych-zakonczone · published ? · [5dea3780-c884-418c-ad8b-95cfdbaee129]
+   - stage = "deployed" · words: "Drony zainstalowane przy schronisku nad Morskim Okiem, schronisku 5 Stawów Polskich i Centrali TOPR działały nieprzerwanie, latając zdalnie sterowane przez pilotów z Centrali TOPR."
+     EN: "The drones installed by the shelter above Morskie Oko, the 5 Polish Lakes shelter and TOPR Headquarters operated continuously, remotely piloted by pilots from TOPR Headquarters."
+     second reader: The text says the installed drones operated continuously, supporting deployed.
+   ids: 4e1544d5-da64-42b7-bba6-57a729e50c30
+
+#23 stage · second reader: ok · {"stage":"intent"}
+   page: Drony TOPR pomagają ratować ludzi w Tatrach. Testy nowych stacji dokuj — tylkoMałopolska · https://tylkomalopolska.pl/drony-topr-pomagaja-ratowac-ludzi-w-tatrach-testy-nowych-stacji-dokujacych-zakonczone · published ? · [5dea3780-c884-418c-ad8b-95cfdbaee129]
+   - stage = "intent" · words: "TOPR planuje rozbudowę systemu na kolejne lokalizacje w Tatrach"
+     EN: "TOPR plans to expand the system to additional locations in the Tatras."
+     second reader: “Plans to expand” supports intent, not a later stage.
+   ids: 2a913d67-9627-4943-83e2-999de2ea95ad
+
+#24 stage · second reader: ok · {"stage":"deployed"}
+   page: [CASE STUDY] TOPR wdraża stacje DJI DOCK 3 w celu zwiększenia efektywności akcji poszukiwawczo ratowniczych (SAR) - IRONSKY.PL · https://ironsky.pl/wdrozenie-dji-dock-topr-sar/ · published ? · [48fe35a9-6077-4c07-8f04-304b7732471a]
+   - stage = "deployed" · words: "Wdrożenie systemu DJI Dock 3 zmieniło definicję zwrotu z inwestycji (ROI) w działaniach TOPR."
+     EN: "The deployment of the DJI Dock 3 system changed the definition of return on investment (ROI) in TOPR's operations."
+     second reader: The page says the DJI Dock 3 implementation changed TOPR operations, supporting a deployed stage.
+   ids: 2baacfb8-4912-4bb8-91bd-4b6fe01606dd
+
+#25 stage · second reader: ok · {"stage":"deployed"}
+   page: Monitoring bez operatora, czyli całodobowy system dla służb · https://infosecurity24.pl/sluzby-mundurowe/monitoring-bez-operatora-czyli-calodobowy-system-dla-sluzb · published ? · [9a2398b8-448b-4801-8962-cd960ce1dcce]
+   - stage = "deployed" · words: "Po wdrożeniu systemu DJI Dock czas uruchomienia bezzałogowca skrócono do kilku minut."
+     second reader: “Po wdrożeniu” says the system was implemented, supporting deployed.
+   ids: 9196cdf3-cfb0-4c1c-9d43-826e2f5cd1f6
+
+#26 stage · second reader: wrong · {"stage":"deployed"}
+   page: Zautomatyzowane technologie dronowe wprowadzają kolejne zmiany w ratownictwie górskim w Polsce · https://www.prnewswire.com/pl/komunikat-prasowy/zautomatyzowane-technologie-dronowe-wprowadzaj-kolejne-zmiany-w-ratownictwie-gorskim-w-polsce-302928235.html · published ? · [2d4265a8-4f0d-49b8-aed2-f2c60d02f596]
+   - stage = "deployed" · words: "Po udanym wdrożeniu urządzeń DJI Enterprise, takich jak DJI Dock 3, TOPR rozpoczął niedawno program pilotażowy z wykorzystaniem nowej stacji dokującej DJI Dock 4."
+     EN: "After the successful deployment of DJI Enterprise devices, such as DJI Dock 3, TOPR recently began a pilot program using the new DJI Dock 4 docking station."
+     second reader: The passage says DJI Dock 3 was successfully deployed, but the current DJI Dock 4 programme is a pilot, not deployed.
+   ids: ae0fbe5d-7ae7-4bd7-a49d-3e5109df1aad
+
+#27 stage · second reader: ok · {"stage":"pilot"}
+   page: Zautomatyzowane technologie dronowe wprowadzają kolejne zmiany w ratownictwie górskim w Polsce · https://www.prnewswire.com/pl/komunikat-prasowy/zautomatyzowane-technologie-dronowe-wprowadzaj-kolejne-zmiany-w-ratownictwie-gorskim-w-polsce-302928235.html · published ? · [2d4265a8-4f0d-49b8-aed2-f2c60d02f596]
+   - stage = "pilot" · words: "TOPR rozpoczął niedawno program pilotażowy z wykorzystaniem nowej stacji dokującej DJI Dock 4."
+     EN: "TOPR recently began a pilot program using the new DJI Dock 4 docking station."
+     second reader: The passage explicitly says TOPR began a pilot programme using DJI Dock 4.
+   ids: 6c1c0567-c44a-43de-8ab2-00903934947d
+
+#28 stage · second reader: missed · {"stage":"procurement"}
+   page: Zautomatyzowane technologie dronowe wprowadzają kolejne zmiany w ratownictwie górskim w Polsce · https://www.prnewswire.com/pl/komunikat-prasowy/zautomatyzowane-technologie-dronowe-wprowadzaj-kolejne-zmiany-w-ratownictwie-gorskim-w-polsce-302928235.html · published ? · [2d4265a8-4f0d-49b8-aed2-f2c60d02f596]
+   - stage = "procurement" · words: "Po udanym wdrożeniu urządzeń DJI Enterprise, takich jak DJI Dock 3,"
+     second reader: Found by the second reader.
+   ids: 5a7aeba3-2194-4f7c-b594-d205f3b7c70c
+
+#29 stage · second reader: wrong · {"stage":"deployed"}
+   page: TOPR wykorzystuje zautomatyzowane drony w ratownictwie górskim - Executive Magazine - magazyn i portal biznesowy dla przedsiębiorców · https://executivemagazine.pl/nowe-technologie/topr-wykorzystuje-zautomatyzowane-drony-w-ratownictwie-gorskim/ · published ? · [0cdd274d-e6b9-493f-8804-45021f7b2fc8]
+   - stage = "deployed" · words: "Po wdrożeniu rozwiązań DJI Enterprise, w tym DJI Dock 3, ratownicy rozpoczęli testy kolejnej generacji technologii."
+     EN: "After implementing DJI Enterprise solutions, including DJI Dock 3, rescuers began testing the next generation of technology."
+     second reader: The passage says they began testing the next generation after implementing DJI Enterprise solutions; it does not establish that the programme is currently deployed.
+   ids: d5142603-2663-4e5c-9933-4ac6113f7f57
+
+#30 stage · second reader: ok · {"stage":"pilot"}
+   page: TOPR wykorzystuje zautomatyzowane drony w ratownictwie górskim - Executive Magazine - magazyn i portal biznesowy dla przedsiębiorców · https://executivemagazine.pl/nowe-technologie/topr-wykorzystuje-zautomatyzowane-drony-w-ratownictwie-gorskim/ · published ? · [0cdd274d-e6b9-493f-8804-45021f7b2fc8]
+   - stage = "pilot" · words: "W ramach programu pilotażowego wykorzystują nową stację dokującą DJI Dock 4."
+     EN: "As part of the pilot programme, they are using the new DJI Dock 4 docking station."
+     second reader: The passage explicitly says the DJI Dock 4 is used within a pilot programme.
+   ids: 6fb75eec-c224-482a-ac24-785bdc92851d
+
+#31 stage · second reader: ok · {"stage":"pilot"}
+   page: Testy DJI DOCK3 i DOCK4 w TOPR · https://dlapilota.pl/wiadomosci/polska/testy-dji-dock3-i-dock4-w-topr · published ? · [6e4dc7a0-1d93-42f5-a78e-3a4c1b921278]
+   - stage = "pilot" · words: "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR"
+     EN: "The system operated continuously for 6 months based at the locations: the shelter above Morskie Oko, the Five Polish Lakes shelter, and TOPR Headquarters"
+     second reader: The six-month period of system testing supports the pilot stage.
+   ids: 6462fc3b-bc61-41ad-b946-93e7d705f74f
+
+#32 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Testy DJI DOCK3 i DOCK4 w TOPR · https://dlapilota.pl/wiadomosci/polska/testy-dji-dock3-i-dock4-w-topr · published ? · [6e4dc7a0-1d93-42f5-a78e-3a4c1b921278]
+   - stage = "deployed" · words: "Po tych ponad 5-ciu latach uwagę ratowników TOPR przyciągnął system stacji dokujących DJI DOCK 3 i 4"
+     EN: "After these more than 5 years, the DJI DOCK 3 and 4 docking station system caught the attention of TOPR rescuers"
+     second reader: The passage says the system attracted rescuers' attention; it does not say the docks were deployed.
+   ids: ef2d39a1-9182-4c87-bd95-38c6750b52cf
+
+#33 stage · second reader: wrong · {"stage":"expanded"}
+   page: Testy DJI DOCK3 i DOCK4 w TOPR · https://dlapilota.pl/wiadomosci/polska/testy-dji-dock3-i-dock4-w-topr · published ? · [6e4dc7a0-1d93-42f5-a78e-3a4c1b921278]
+   - stage = "expanded" · words: "Po czasie testów i analizie udziału systemów DJI Dock 3 i 4 w akcjach ratunkowych pojawiły się nowe potrzeby i lokalizacje w Tatrach. Być może już w przyszłym roku takie stacje dokujące znajdą się również w innych lokalizacjach tatrzańskich."
+     EN: "After the testing period and analysis of the participation of DJI Dock 3 and 4 systems in rescue operations, new needs and locations in the Tatras emerged. Perhaps as soon as next year such docking stations will also be found in other locations in the Tatras."
+     second reader: The passage says additional locations may be added in the future, not that the programme has expanded.
+   ids: cbcc5232-ed2f-4ccc-961f-29d1aebb3b07
+
+#34 stage · second reader: missed · {"stage":"intent"}
+   page: Testy DJI DOCK3 i DOCK4 w TOPR · https://dlapilota.pl/wiadomosci/polska/testy-dji-dock3-i-dock4-w-topr · published ? · [6e4dc7a0-1d93-42f5-a78e-3a4c1b921278]
+   - stage = "intent" · words: "Być może już w przyszłym roku takie stacje dokujące znajdą się również w innych lokalizacjach tatrzańskich."
+     second reader: Found by the second reader.
+   ids: 3320d082-65aa-4c14-9e4d-8c5dd932bf3b
+
+#35 stage · second reader: wrong · {"stage":"deployed"}
+   page: TOPR dostało nowe drony. Jeden z nich ma szczególne zastosowanie · https://podroze.onet.pl/aktualnosci/topr-bedzie-ratowalo-jeszcze-skuteczniej-ratownicy-dostali-nowy-sprzet/xq0v5cv · published ? · [140b943a-e574-4bea-827f-5ac8524343fd]
+   - stage = "deployed" · words: "TOPR otrzymał nowoczesny sprzęt"
+     EN: "TOPR received modern equipment"
+     second reader: The page says TOPR received equipment, but does not say it is in use; receipt alone does not justify deployed.
+   ids: a87cb11f-7e39-4415-86c2-938615e34177
+
+#36 stage · second reader: ok · {"stage":"deployed"}
+   page: Drony w TOPR – nowe technologie w Tatrach - wiadomości Magazyn Na Szczycie  · https://magazynnaszczycie.pl/artykul/w-osiem-minut-na-rysy-n2026007 · published ? · [0205b0a1-4afc-43ff-aa0b-a8f58d9de411]
+   - stage = "deployed" · words: "doszliśmy do tego, czym TOPR obecnie dysponuje."
+     EN: "we arrived at what TOPR currently has at its disposal."
+     second reader: The quote says TOPR currently has the drones it developed its programme to use, supporting a deployed stage.
+   ids: 82993061-a667-4a18-a1c3-01e94d534232
+
+#37 stage · second reader: ok · {"stage":"deployed"}
+   page: Mountain rescuers turn to automated DJI drones to save time · https://dronedj.com/2026/11/03/dji-drone-poland-mountain-rescue/ · published ? · [e03150b4-8dd0-4d28-827f-c6ce33e36c03]
+   - stage = "deployed" · words: "The team has been using DJI Enterprise equipment, including the DJI Dock 3"
+     EN: "The team has been using DJI Enterprise equipment, including the DJI Dock 3"
+     second reader: The team has been using the equipment, supporting a deployed stage.
+   ids: b7ffa60f-1fa9-42f0-a7b5-055cdd9bef18
+
+#38 stage · second reader: ok · {"stage":"pilot"}
+   page: Mountain rescuers turn to automated DJI drones to save time · https://dronedj.com/2026/11/03/dji-drone-poland-mountain-rescue/ · published ? · [e03150b4-8dd0-4d28-827f-c6ce33e36c03]
+   - stage = "pilot" · words: "a pilot program involving the newly introduced DJI Dock 4"
+     EN: "a pilot program involving the newly introduced DJI Dock 4"
+     second reader: The words explicitly describe a pilot program.
+   ids: 09709469-4153-4b2f-8609-f3d2cd82e3e6
+
+#39 stage · second reader: ok · {"stage":"pilot"}
+   page: DJI Docks Put Tatra Rescuers Over Poland's Highest Peak in 6 Minutes · https://dronexl.co/2026/11/04/topr-dji-dock-4-tatra-mountain-rescue-six-minutes-rysy/ · published ? · [90066996-1fec-44a7-af14-5d6d5a87b5d5]
+   - stage = "pilot" · words: "TOPR has started a pilot program with Dock 4"
+     second reader: The page explicitly says TOPR started a pilot program with Dock 4.
+   ids: 2686e1cc-b1e4-44d2-bb5e-b90f57c941bf
+
+#40 stage · second reader: missed · {"stage":"ended"}
+   page: DJI Docks Put Tatra Rescuers Over Poland's Highest Peak in 6 Minutes · https://dronexl.co/2026/11/04/topr-dji-dock-4-tatra-mountain-rescue-six-minutes-rysy/ · published ? · [90066996-1fec-44a7-af14-5d6d5a87b5d5]
+   - stage = "ended" · words: "TOPR, the volunteer rescue service for Poland’s Tatra Mountains, has finished a six-month test of three DJI Dock 3 stations and one DJI Dock 4."
+     second reader: Found by the second reader.
+   - stage = "intent" · words: "More docks may follow as soon as next year, TOPR says, at the IMGW weather station on Kasprowy Wierch and at huts in the Kościeliska and Chochołowska valleys."
+     second reader: Found by the second reader.
+   ids: 2f990bd5-42d2-423a-a4b6-0214733f7874,5518304b-036f-4827-94c1-1676aa9ed6a0
+
+#41 stage · second reader: ok · {"stage":"deployed"}
+   page: Drony w Tatrach ratują i dostarczają sprzęt na Rysy. Nowa sekcja w TOPR · https://tech.wp.pl/drony-w-tatrach-ratuja-i-dostarczaja-nosze-na-rysy-nowa-sekcja-dronowa-w-topr,7096440384387680a · published ? · [e4aa6f30-da1e-4722-a8be-6ed7bc9658b3]
+   - stage = "deployed" · words: "TOPR zaczął używać dronów w 2021 roku."
+     EN: "TOPR began using drones in 2021."
+     second reader: The page says TOPR began using drones in 2021, supporting deployed.
+   - date = "2021" · words: "TOPR zaczął używać dronów w 2021 roku."
+     EN: "TOPR began using drones in 2021."
+     second reader: The quoted sentence explicitly gives the year 2021.
+   ids: 319e0be4-1133-4f65-a6a9-95c1ac212c96,76c879a6-aeef-4603-8718-458f410647c9  (date row: 76c879a6-aeef-4603-8718-458f410647c9)
+
+#42 stage · second reader: ok · {"stage":"intent"}
+   page: Drony w Tatrach ratują i dostarczają sprzęt na Rysy. Nowa sekcja w TOPR · https://tech.wp.pl/drony-w-tatrach-ratuja-i-dostarczaja-nosze-na-rysy-nowa-sekcja-dronowa-w-topr,7096440384387680a · published ? · [e4aa6f30-da1e-4722-a8be-6ed7bc9658b3]
+   - stage = "intent" · words: "Plany na przyszłość obejmują zakup drona podobnego do tych używanych w Himalajach do transportu odpadów spod Mount Everestu."
+     EN: "Future plans include purchasing a drone similar to those used in the Himalayas to transport waste from below Mount Everest."
+     second reader: The sentence says future plans include purchasing a drone, supporting intent.
+   ids: c2939ea3-86e8-42ae-a067-dd29259b0363
+
+#43 stage · second reader: missed · {"stage":"pilot"}
+   page: Drony w Tatrach ratują i dostarczają sprzęt na Rysy. Nowa sekcja w TOPR · https://tech.wp.pl/drony-w-tatrach-ratuja-i-dostarczaja-nosze-na-rysy-nowa-sekcja-dronowa-w-topr,7096440384387680a · published ? · [e4aa6f30-da1e-4722-a8be-6ed7bc9658b3]
+   - stage = "pilot" · words: "odbyły się testy drona zdolnego przetransportować ekwipunek ważący nawet 30-40 kilogramów"
+     second reader: Found by the second reader.
+   ids: 1391a0b2-425e-4a84-b9e3-b53379e5b3a5
+
+#44 stage · second reader: ok · {"stage":"deployed"}
+   page: TOPR schodzi pod wodę. Ratownicy kupili drona podwodnego! Będzie przeszukiwał tatrzańskie stawy i zalane jaskinie · https://gazetakrakowska.pl/topr-schodzi-pod-wode-ratownicy-kupili-drona-podwodnego-bedzie-przeszukiwal-tatrzanskie-stawy-i-zalane-jaskinie/ar/c1p2-29141381 · published ? · [af5df95d-d399-47d7-bd61-ed9538f40bfd]
+   - stage = "deployed" · words: "Drony w TOPR są od 2021 roku."
+     EN: "Drones have been in use at TOPR since 2021."
+     second reader: “Drony w TOPR są od 2021 roku” says drones have been in use since 2021.
+   - date = "2021" · words: "Drony w TOPR są od 2021 roku."
+     EN: "Drones have been in use at TOPR since 2021."
+     second reader: The passage says TOPR has had drones since 2021.
+   ids: 13a72f4a-7981-45c0-aca8-273faa3b12d3,a799961a-92fe-4d16-b6d0-cd5f77e939c5  (date row: a799961a-92fe-4d16-b6d0-cd5f77e939c5)
+
+#45 stage · second reader: ok · {"stage":"procurement"}
+   page: TOPR schodzi pod wodę. Ratownicy kupili drona podwodnego! Będzie przeszukiwał tatrzańskie stawy i zalane jaskinie · https://gazetakrakowska.pl/topr-schodzi-pod-wode-ratownicy-kupili-drona-podwodnego-bedzie-przeszukiwal-tatrzanskie-stawy-i-zalane-jaskinie/ar/c1p2-29141381 · published ? · [af5df95d-d399-47d7-bd61-ed9538f40bfd]
+   - stage = "procurement" · words: "ratownicy właśnie wzbogacili swoją flotę o bezzałogowego drona podwodnego."
+     EN: "rescuers have just added an unmanned underwater drone to their fleet."
+     second reader: The page describes the underwater drone as a new acquisition added to the rescue service’s fleet.
+   ids: ebaf8a43-6600-47a4-ae14-a411531ae89f
+
+#46 stage · second reader: ok · {"stage":"pilot"}
+   page: TOPR schodzi pod wodę. Ratownicy kupili drona podwodnego! Będzie przeszukiwał tatrzańskie stawy i zalane jaskinie · https://gazetakrakowska.pl/topr-schodzi-pod-wode-ratownicy-kupili-drona-podwodnego-bedzie-przeszukiwal-tatrzanskie-stawy-i-zalane-jaskinie/ar/c1p2-29141381 · published ? · [af5df95d-d399-47d7-bd61-ed9538f40bfd]
+   - stage = "pilot" · words: "Testowaliśmy drona z udźwigiem do 100 kilogramów, ale jego zasięgi jak na razie są na tyle krótkie, że nie zamierzamy go wprowadzić."
+     EN: "We tested a drone with a payload capacity of up to 100 kilograms, but its range is currently so short that we do not intend to introduce it."
+     second reader: The passage says they tested the 100-kilogram-capacity drone, supporting a test/pilot stage.
+   ids: 13c80ef6-a00a-4adb-af0a-2072fd6a624a
+
+#47 stage · second reader: ok · {"stage":"intent"}
+   page: PZU partnerem TOPR. Specjalistyczne drony i nowoczesna technologia dla ratowników - rp.pl · https://www.rp.pl/ubezpieczenia/art43721801-pzu-partnerem-topr-nowoczesne-technologie-wspomoga-ratownikow · published ? · [f166edd0-64c8-4045-8788-a9bd3b90a7ea]
+   - stage = "intent" · words: "Dzięki środkom z funduszu prewencyjnego PZU ratownicy otrzymają zaawansowane drony przystosowane do pracy w ekstremalnych warunkach górskich."
+     EN: "With funds from PZU's prevention fund, rescuers will receive advanced drones adapted to work in extreme mountain conditions."
+     second reader: „Otrzymają” states that the equipment will be received in the future, supporting intent.
+   ids: ed1d37a2-3bbe-4545-8fc2-91d428827999
+
+#48 stage · second reader: ok · {"stage":"intent"}
+   page: Tatry: specjalistyczny pojazd podwodny oraz AI wspomogą działania TOPR · https://www.radiomaryja.pl/informacje/tatry-specjalistyczny-pojazd-podwodny-oraz-ai-wspomoga-dzialania-topr/ · published ? · [9f5a348f-ea27-493b-9979-a4289ab20c9b]
+   - stage = "intent" · words: "to najnowsze narzędzia, które trafią do TOPR, zwiększając skuteczność akcji ratunkowych w Tatrach."
+     EN: "the latest tools that will go to TOPR, increasing the effectiveness of rescue operations in the Tatras."
+     second reader: „trafią do TOPR” indicates the tools will arrive, supporting intent.
+   ids: 84f2cf29-838a-4ddb-a74c-f9cdd19d10f1
+
+#49 people · second reader: ok · {"role":"Szef sekcji Cyber-Tech TOPR","proofType":"quoted","championRole":"running"}
+   page: [CASE STUDY] TOPR wdraża stacje DJI DOCK 3 w celu zwiększenia efektywności akcji poszukiwawczo ratowniczych (SAR) - IRONSKY.PL · https://ironsky.pl/wdrozenie-dji-dock-topr-sar/ · published ? · [48fe35a9-6077-4c07-8f04-304b7732471a]
+   - role = "Szef sekcji Cyber-Tech TOPR" · words: "Marcin Józefowicz, Szef sekcji Cyber-Tech TOPR, Starszy Instruktor TOPR, Pilot BSP, tak podsumowuje wdrożenie systemu dokującego w TOPR:"
+     EN: "Marcin Józefowicz, Head of the TOPR Cyber-Tech section, Senior TOPR Instructor, UAV Pilot, summarizes the deployment of the docking system at TOPR:"
+     second reader: The passage gives Marcin Józefowicz the role Szef sekcji Cyber-Tech TOPR.
+   - proofType = "quoted" · words: "Marcin Józefowicz, Szef sekcji Cyber-Tech TOPR, Starszy Instruktor TOPR, Pilot BSP, tak podsumowuje wdrożenie systemu dokującego w TOPR:"
+     EN: "Marcin Józefowicz, Head of the TOPR Cyber-Tech section, Senior TOPR Instructor, UAV Pilot, summarizes the deployment of the docking system at TOPR:"
+     second reader: The passage introduces Marcin Józefowicz’s summary, followed by a direct quotation.
+   - championRole = "running" · words: "W strukturach TOPR ważną rolę odgrywa sekcja Cyber-Tech, którą kieruje Marcin Józefowicz — Starszy Instruktor i Ratownik TOPR."
+     EN: "Within TOPR, the Cyber-Tech section plays an important role, and it is led by Marcin Józefowicz — Senior Instructor and TOPR Rescuer."
+     second reader: The passage says Marcin Józefowicz directs the Cyber-Tech section, supporting a running role.
+   ids: c3cab384-93cb-433b-b766-23b4edb6df85,889c3d92-d8d2-49d5-82ce-be0eda031ebf,7b081c8a-a15e-4360-b03b-7f5a49e235be
+
+========== ACCOUNT b86e62bc-21df-4188-9388-9cfc6064661d · Bodzanowice Volunteer Fire Brigade | Ochotnicza Straż Pożarna w Bodzanowicach · 5 new facts (5 waiting)
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drony dla strażaków z Bodzanowic - OOL24.pl · https://ool24.pl/2026/06/12/drony-dla-strazakow-z-bodzanowic/ · published ? · [2b3ce19b-59a2-4618-8afc-a85f92086ebb]
+   - stage = "deployed" · words: "OSP Bodzanowice otrzymała dwa nowoczesne drony, wspierające działania ratownicze."
+     EN: "Bodzanowice Volunteer Fire Brigade received two modern drones supporting rescue operations."
+     second reader: The page says the OSP received the drones, but does not establish that they are in use.
+   ids: ddc8133e-c7f3-4e8e-9e1d-4a98e15c8613
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Nowoczesne drony dla OSP Bodzanowice · https://olesno.pl/13240/nowoczesne-drony-dla-osp-bodzanowice.html · published ? · [8344053a-b22b-444b-b76b-7396e383369b]
+   - stage = "deployed" · words: "do jednostki trafiły dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3"
+     EN: "two unmanned aerial vehicles DJI Enterprise Matrice 4TD together with the DJI Dock 3 docking station were delivered to the unit"
+     second reader: The passage says the equipment arrived at the unit, supporting deployed status.
+   ids: 406a2b4c-9b0d-411d-9f1a-862492e7c668
+
+#3 money/grant · second reader: ok · {"grant.programme":"Funduszy Europejskich dla Opolskiego 2021–2027","grant.amount":"prawie 111,5 tys. zł (95%)"}
+   page: Drony dla strażaków z Bodzanowic - OOL24.pl · https://ool24.pl/2026/06/12/drony-dla-strazakow-z-bodzanowic/ · published ? · [2b3ce19b-59a2-4618-8afc-a85f92086ebb]
+   - grant.programme = "Funduszy Europejskich dla Opolskiego 2021–2027" · words: "dofinansowanie ze środków Funduszy Europejskich dla Opolskiego 2021–2027"
+     EN: "funding from the European Funds for Opolskie 2021–2027"
+     second reader: The programme name appears in the quoted passage.
+   - grant.amount = "prawie 111,5 tys. zł (95%)" · words: "prawie 111,5 tys. zł (95%) stanowi dofinansowanie ze środków Funduszy Europejskich dla Opolskiego 2021–2027"
+     EN: "almost PLN 111.5 thousand (95%) is funding from the European Funds for Opolskie 2021–2027"
+     second reader: The quoted passage states this grant amount and share.
+   ids: 6c29d027-6125-4b24-a8ac-85a70d6b6e55,7ac2710a-f61a-4c92-b5b8-28e9605ffc1d
+
+#4 money/grant · second reader: ok · {"grant.amount":"111 459,80 zł"}
+   page: Nowoczesne drony dla OSP Bodzanowice · https://olesno.pl/13240/nowoczesne-drony-dla-osp-bodzanowice.html · published ? · [8344053a-b22b-444b-b76b-7396e383369b]
+   - grant.amount = "111 459,80 zł" · words: "111 459,80 zł (95,19%) stanowi dofinansowanie ze środków Funduszy Europejskich dla Opolskiego 2021–2027"
+     EN: "PLN 111,459.80 (95.19%) is co-financing from European Funds for Opolskie 2021–2027"
+     second reader: The passage states this amount is the funding contribution.
+   ids: c7cca4c2-36de-41cb-b05b-04a0e67deb01
+
+#5 money/grant · second reader: missed · {"grant.amount":"6 282 992,74 PLN"}
+   page: Nowoczesne drony dla OSP Bodzanowice · https://olesno.pl/13240/nowoczesne-drony-dla-osp-bodzanowice.html · published ? · [8344053a-b22b-444b-b76b-7396e383369b]
+   - grant.amount = "6 282 992,74 PLN" · words: "Wysokość wkładu Funduszy Europejskich – FEO 2021-2027: 6 282 992,74 PLN"
+     second reader: Found by the second reader.
+   - grant.amount = "9 251 516,17 PLN" · words: "Całkowity koszt projektu: 9 251 516,17 PLN"
+     second reader: Found by the second reader.
+   ids: bb900064-f10c-44bb-926d-d2aa481b9f48,1c72294c-85fd-41b6-94f2-d9e53669f6de
+
+========== ACCOUNT a2e3a5cd-2abd-45c2-9029-07adfef5fabb · Węgierska Górka Municipality | Gmina Węgierska Górka · 1 new facts (1 waiting)
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Strażacy z gminy Lipowa otrzymają nowoczesne drony. Trwają szkolenia - zywiecinfo.pl · https://zywiecinfo.pl/pl/807_wiadomosci-z-gmin-powiatu-zywieckiego/820_lipowa/124121_strazacy-z-gminy-lipowa-otrzymaja-nowoczesne-drony-trwaja-szkolenia.html · published ? · [886786e1-7794-40ac-8cf0-e4579e91c72d]
+   - stage = "intent" · words: "Zakup dronów i szkolenia realizowane są w ramach międzynarodowego projektu „Ochrona klimatu z użyciem nowych technologii”."
+     EN: "The purchase of drones and training are carried out as part of the international project “Climate protection using new technologies”."
+     second reader: The words say drone purchases are being carried out within the project, which supports procurement rather than intent.
+   ids: 616a3e46-c073-4cad-8758-251d9ffc2cdd
+
+========== ACCOUNT b4051ce6-d0e1-4fdd-94d0-de9be8252d3d · Lipowa Municipality | Gmina Lipowa · 3 new facts (3 waiting)
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Strażacy z gminy Lipowa otrzymają nowoczesne drony. Trwają szkolenia - zywiecinfo.pl · https://zywiecinfo.pl/pl/807_wiadomosci-z-gmin-powiatu-zywieckiego/820_lipowa/124121_strazacy-z-gminy-lipowa-otrzymaja-nowoczesne-drony-trwaja-szkolenia.html · published ? · [886786e1-7794-40ac-8cf0-e4579e91c72d]
+   - stage = "intent" · words: "Gmina Lipowa przygotowuje się do wdrożenia nowych technologii"
+     EN: "Lipowa Municipality is preparing to implement new technologies"
+     second reader: The municipality is preparing to implement the technology; the equipment is still expected to arrive, so intent is supported.
+   ids: 9941bc2c-c04f-42f4-92de-01268e31c52c
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Nowe drony w Gminie Lipowa. Technologia wesprze bezpieczeństwo. - SzczyrkInfo.pl · https://szczyrkinfo.pl/wiadomosci/nowe-drony-w-gminie-lipowa-technologia-wesprze-bezpieczenstwo/ · published ? · [66c2b787-f30e-439c-96c2-7daadaf0b882]
+   - stage = "deployed" · words: "Gmina Lipowa będzie mogła korzystać z technologii dronowej w działaniach związanych z ochroną środowiska, bezpieczeństwem oraz reagowaniem na sytuacje kryzysowe."
+     EN: "Lipowa Municipality will be able to use drone technology in activities related to environmental protection, safety and responding to crisis situations."
+     second reader: The sentence says the municipality will be able to use the technology; future use does not establish deployment.
+   ids: 54a655c3-61f8-4809-8404-656212fba295
+
+#3 money/grant · second reader: wrong · {"grant.programme":"Ochrona klimatu z użyciem nowych technologii"}
+   page: Nowe drony w Gminie Lipowa. Technologia wesprze bezpieczeństwo. - SzczyrkInfo.pl · https://szczyrkinfo.pl/wiadomosci/nowe-drony-w-gminie-lipowa-technologia-wesprze-bezpieczenstwo/ · published ? · [66c2b787-f30e-439c-96c2-7daadaf0b882]
+   - grant.programme = "Ochrona klimatu z użyciem nowych technologii" · words: "Gmina Lipowa zakończyła pierwszy etap projektu „Ochrona klimatu z użyciem nowych technologii”, w ramach którego samorząd otrzymał nowoczesny sprzęt do monitorowania środowiska oraz prowadzenia działań związanych z bezpieczeństwem."
+     EN: "Lipowa Municipality completed the first stage of the “Climate protection using new technologies” project, under which the local government received modern equipment for environmental monitoring and safety-related activities."
+     second reader: The quoted title is explicitly the name of a project, not a stated grant programme.
+   ids: a6d30990-f9f4-4ec1-ab45-b522604f4aaf

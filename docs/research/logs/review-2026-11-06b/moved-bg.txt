@@ -1,0 +1,16 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT ba021d9e-0117-4ec9-8b4a-cf3e2c15883b · Ministry of Interior of Bulgaria | Министерство на вътрешните работи · 2 facts waiting
+
+#1 dock · second reader: wrong · {"count":20} · (seen)
+   page: Осигуряване на съвременни технически средства за мониторинг на пътнотранспортни произшествия с две обособени позиции · https://ted.europa.eu/en/notice/-/detail/5308-2026 · published ? · [43202093-dbd0-4c90-a3cb-6aaed0abf5f1]
+   - count = 20 · words: "доставка на 20 броя безпилотни летателни системи и периферно оборудване"
+     EN: "delivery of 20 unmanned aerial systems and peripheral equipment"
+     second reader: The passage counts 20 unmanned aircraft systems, not docks.
+   ids: bee2550d-fb85-4159-b3e0-8e1cff8663da
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":1000000} · (seen)
+   page: Осигуряване на съвременни технически средства за мониторинг на пътнотранспортни произшествия с две обособени позиции · https://ted.europa.eu/en/notice/-/detail/5308-2026 · published ? · [43202093-dbd0-4c90-a3cb-6aaed0abf5f1]
+   - tender.estimatedValue = 1000000 · words: "Estimated value: 1000000.00 BGN"
+     second reader: The estimated value is 1000000.00 BGN, equivalent to the proposed amount.
+   ids: 399d93f6-d3dc-410c-9cbd-fdb48cebc554

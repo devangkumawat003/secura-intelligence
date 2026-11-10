@@ -1,0 +1,76 @@
+{
+  "country": "IE",
+  "source_list": "gov.ie Department of Defence; military.ie 'Who We Are' (Army, Naval Service, Air Corps, Army Corps) — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Department of Defence",
+      "native_name": "Department of Defence",
+      "country": "IE",
+      "agency_type": "ministry_of_defence",
+      "region": "Kildare",
+      "domain": "gov.ie/en/department-of-defence",
+      "proof_url": "https://www.gov.ie/en/department-of-defence/",
+      "checked_on": "2026-11-06",
+      "notes": "Government department; page address 'Department of Defence, Station Road, Newbridge, Co. Kildare, W12 AD93' (region = that county). Runs the Office of Emergency Planning and funds Civil Defence. Ran the 2025 Army UAS Prior Information Notice (country-map 2903904f, bc3cb3f3). No national register number: a public body, not a company (core.cro.ie is behind a bot check in any case). Website is on the shared gov.ie host, so domain blank."
+    },
+    {
+      "name": "Defence Forces",
+      "native_name": "Defence Forces",
+      "country": "IE",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": "military.ie",
+      "proof_url": "https://www.military.ie/en/who-we-are/",
+      "checked_on": "2026-11-06",
+      "notes": "Irish name Óglaigh na hÉireann (not on the saved page). Typed ministry_of_defence as the national defence body (as Norway's Forsvaret). Branches: Army, Naval Service, Air Corps (military.ie). Not given a parent: the Department buys for it (country-map C). No national register number: a public body, not a company (core.cro.ie is behind a bot check in any case). No address on the page, so region blank."
+    },
+    {
+      "name": "Army",
+      "native_name": "Army",
+      "country": "IE",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.military.ie/en/who-we-are/army/",
+      "checked_on": "2026-11-06",
+      "notes": "Branch of the Defence Forces (military.ie 'Army'). Its Corps of Engineers operate the Army UAS (country-map f22f4fea). Site shared with military.ie, so domain blank; region blank.",
+      "parent": "Defence Forces"
+    },
+    {
+      "name": "Naval Service",
+      "native_name": "Naval Service",
+      "country": "IE",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.military.ie/en/who-we-are/naval-service/",
+      "checked_on": "2026-11-06",
+      "notes": "'The Naval Service is the State's principal seagoing agency' (military.ie). Uses UAS 'daily in the maritime domain' (country-map 2903904f). Domain and region blank (shared site, no address).",
+      "parent": "Defence Forces"
+    },
+    {
+      "name": "Air Corps",
+      "native_name": "Air Corps",
+      "country": "IE",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.military.ie/en/who-we-are/air-corps/",
+      "checked_on": "2026-11-06",
+      "notes": "Branch of the Defence Forces (military.ie 'Air Corps'). Domain and region blank (shared site, no address).",
+      "parent": "Defence Forces"
+    },
+    {
+      "name": "Military Police Corps",
+      "native_name": "Military Police Corps",
+      "country": "IE",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.military.ie/en/who-we-are/army/army-corps/military-police-corps/",
+      "checked_on": "2026-11-06",
+      "notes": "Army corps: 'The Military Police are responsible for the prevention and investigation of offences, the enforcement of discipline and the general policing of the Defence Forces' (military.ie). Domain and region blank.",
+      "parent": "Army"
+    }
+  ]
+}

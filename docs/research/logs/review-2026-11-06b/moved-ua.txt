@@ -1,0 +1,24 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 92f1c6b5-5e54-44d7-9dce-a5c62328f8dd · National Police of Ukraine | Національна поліція України · 3 facts waiting
+
+#1 dock · second reader: ok · {"model":"DJI Mavic 2"}
+   page: Національна поліція отримала понад 30 нових БПЛА (фото) | Defense Express · https://defence-ua.com/news/natsionalna_politsija_otrimala_ponad_30_novih_bpla_foto-2537.html · published ? · [9f6deb89-4905-417a-906b-68b725ab2ce1]
+   - model = "DJI Mavic 2" · words: "В основному це добре знайомі працівникам МВС безпілотники DJI Mavic 2."
+     EN: "These are mainly DJI Mavic 2 drones, well known to Ministry of Internal Affairs employees."
+     second reader: The passage explicitly names DJI Mavic 2.
+   ids: 4521ba17-e010-401d-8a43-50c22438d10a
+
+#2 stage · second reader: wrong · {"stage":"procurement"}
+   page: Національна поліція отримала понад 30 нових БПЛА (фото) | Defense Express · https://defence-ua.com/news/natsionalna_politsija_otrimala_ponad_30_novih_bpla_foto-2537.html · published ? · [9f6deb89-4905-417a-906b-68b725ab2ce1]
+   - stage = "procurement" · words: "Управлінню авіації та поліції на воді поставлені нові безпілотні літальні апарати"
+     EN: "New unmanned aerial vehicles have been supplied to the Aviation and Water Police Department."
+     second reader: The passage says the aircraft were supplied; it does not state an approved contract, purchase, or tender.
+   ids: 1fd71278-0d46-4d58-803d-d36c560d7a87
+
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: Національна поліція отримала понад 30 нових БПЛА (фото) | Defense Express · https://defence-ua.com/news/natsionalna_politsija_otrimala_ponad_30_novih_bpla_foto-2537.html · published ? · [9f6deb89-4905-417a-906b-68b725ab2ce1]
+   - stage = "pilot" · words: "Управління авіації та поліції на воді Національної поліції України спільно з Науково-виробничим підприємством "Спайтек" з Одеси провели випробувальні польоти БпАК Windhover і Sparrow."
+     EN: "The Aviation and Water Police Department of the National Police of Ukraine, together with the Odesa-based Spaytek Research and Production Enterprise, conducted test flights of the Windhover and Sparrow UAV systems."
+     second reader: The passage explicitly says test flights were conducted, supporting pilot stage.
+   ids: b131302e-f87c-4db5-9bed-213dcfe7a2f7

@@ -1,0 +1,41 @@
+{
+  "country": "VA",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/va/country-map.md (vaticanstate.va)",
+  "rows": [
+    {
+      "name": "Directorate of Security Services and Civil Protection",
+      "native_name": "Direzione dei Servizi di Sicurezza e Protezione Civile",
+      "country": "VA",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "vaticanstate.va",
+      "proof_url": "https://vaticanstate.va/it/le-direzioni/direzione-dei-servizi-di-sicurezza-e-protezione-civile.html",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 64457825: 'comprende il Corpo della Gendarmeria ed il Corpo dei Vigili del Fuoco'. No drone use found."
+    },
+    {
+      "name": "Vatican Gendarmerie Corps",
+      "native_name": "Corpo della Gendarmeria",
+      "country": "VA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "vaticanstate.va",
+      "proof_url": "https://vaticanstate.va/it/le-direzioni/direzione-dei-servizi-di-sicurezza-e-protezione-civile/corpo-della-gendarmeria.html",
+      "checked_on": "2026-11-07",
+      "notes": "Own page fed05724: 'compiti istituzionali di polizia, compresi quelli di frontiera'. Part of the Direzione (64457825).",
+      "parent": "Direzione dei Servizi di Sicurezza e Protezione Civile"
+    },
+    {
+      "name": "Vatican Fire Brigade",
+      "native_name": "Corpo dei Vigili del Fuoco",
+      "country": "VA",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "vaticanstate.va",
+      "proof_url": "https://vaticanstate.va/it/le-direzioni/direzione-dei-servizi-di-sicurezza-e-protezione-civile/corpo-dei-vigili-del-fuoco.html",
+      "checked_on": "2026-11-07",
+      "notes": "Own page dcce68e3: 'l'organico è composto da 30 Vigili'. Part of the Direzione (64457825).",
+      "parent": "Direzione dei Servizi di Sicurezza e Protezione Civile"
+    }
+  ]
+}

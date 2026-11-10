@@ -1,0 +1,73 @@
+{
+  "country": "LT",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/lt/country-map.md (pagd.lrv.lt, governance.lt, osp.stat.gov.lt, TED)",
+  "rows": [
+    {
+      "name": "Vilnius City Municipality",
+      "native_name": "Vilniaus miesto savivaldybė",
+      "country": "LT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "vilnius.lt",
+      "proof_url": "https://governance.lt/svi/id-vilnius/",
+      "checked_on": "2026-11-07",
+      "notes": "Named as the representing institution of UAB ID Vilnius on the state-enterprise register page b8793a6c ('Atstovaujanti institucija Vilniaus miesto savivaldybė'). Police DFR pilot with the city (6039c7a6)."
+    },
+    {
+      "name": "ID Vilnius",
+      "native_name": "UAB \"ID Vilnius\"",
+      "country": "LT",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "idvilnius.lt",
+      "proof_url": "https://governance.lt/svi/id-vilnius/",
+      "checked_on": "2026-11-07",
+      "notes": "State-owned enterprise register page b8793a6c (100% Vilnius city). Base-station (dock) rental, 1,899,956.16 EUR, IT logika (fa489f5b, 2bd103ea); DBOX LUC (5d1934a9, 98a5ebd7).",
+      "parent": "Vilniaus miesto savivaldybė"
+    },
+    {
+      "name": "Police Department under the Ministry of the Interior",
+      "native_name": "Policijos departamentas prie Lietuvos Respublikos vidaus reikalų ministerijos",
+      "country": "LT",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policija.lrv.lt",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/567919-2026",
+      "checked_on": "2026-11-07",
+      "notes": "TED bd6156f5: drone kit from UAB Promaksa, 120,000.00 EUR (2026); Interreg drones (dc100dce, 275f19c1)."
+    },
+    {
+      "name": "Fire and Rescue Department under the Ministry of the Interior",
+      "native_name": "Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Vidaus reikalų ministerijos",
+      "country": "LT",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "pagd.lrv.lt",
+      "proof_url": "https://pagd.lrv.lt/lt/naujienos/dronai-ugniagesiams-gelbetojams-pades-greiciau-ivertinti-situacija-ir-reaguoti/",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 23223bb6: 10 drones under Interreg (2020). National fire service, incl. Vilnius."
+    },
+    {
+      "name": "State Border Guard Service",
+      "native_name": "Valstybės sienos apsaugos tarnyba prie Lietuvos Respublikos vidaus reikalų ministerijos",
+      "country": "LT",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": "vsat.lrv.lt",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/484831-2024",
+      "checked_on": "2026-11-07",
+      "notes": "TED 423d8b1f: drone systems from Edge Autonomy Riga, 1,918,000 EUR (2024); 459676f5."
+    },
+    {
+      "name": "Public Security Service",
+      "native_name": "Viešojo saugumo tarnyba prie Vidaus reikalų ministerijos",
+      "country": "LT",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "vst.lt",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/443590-2024",
+      "checked_on": "2026-11-07",
+      "notes": "TED 4dad831c: drones from UAB Deftools, 218,719.60 EUR (2024); beef1237."
+    }
+  ]
+}

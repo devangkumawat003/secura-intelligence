@@ -1,0 +1,26 @@
+{
+  "country": "FI",
+  "not_included": [
+    {
+      "native_name": "Poliisiammattikorkeakoulu",
+      "proof_url": "https://www.finlex.fi/fi/lainsaadanto/1992/110",
+      "reason": "Police University College: a national unit under the National Police Board (Act 110/1992 § 1) but a training institution, not an operational police agency."
+    },
+    {
+      "native_name": "Suojelupoliisi",
+      "proof_url": "https://www.finlex.fi/fi/lainsaadanto/1992/110",
+      "reason": "Finnish Security and Intelligence Service: national unit directly under the Ministry of the Interior (Act 110/1992 § 1); security intelligence, not public-safety policing/DFR buyer."
+    },
+    {
+      "native_name": "Ålands polismyndighet",
+      "proof_url": "https://www.finlex.fi/fi/lainsaadanto/1992/110",
+      "reason": "Åland police falls under the autonomous Åland government, not the National Police Board; not within the 110/1992 structure and its official site was not checked in this pass. Not proven here."
+    },
+    {
+      "native_name": "Ålands räddningsväsende (Mariehamns stads räddningsverk / Ålands räddningsområde)",
+      "proof_url": "https://pelastustoimi.fi/pelastuslaitokset",
+      "reason": "Åland's rescue services are organised under Åland's own legislation and are not among the 21 departments on pelastustoimi.fi; not verified from an official Åland source in this pass."
+    }
+  ],
+  "scope_note": "Scope: police under Act 110/1992 (Poliisihallitus + KRP + 11 poliisilaitos, all listed on poliisi.fi/yhteystiedot), the 21 rescue departments on pelastustoimi.fi (20 run for the 21 wellbeing services counties, Keski-Uusimaa serving also Vantaa-Kerava, plus the City of Helsinki) (pelastustoimi.fi/pelastuslaitokset), the Border Guard (maritime SAR) and the Emergency Response Centre Agency. Ministry of the Interior (Sisäministeriö), Defence Forces, Customs, Criminal Sanctions Agency, volunteer fire brigades (VPK/sopimuspalokunnat) and Åland bodies were outside this pass. Domains: only poliisi.fi (Poliisihallitus), raja.fi and 112.fi belong to the body itself; every police department and rescue department page sits on a shared host (poliisi.fi, pelastustoimi.fi, pohjanmaanhyvinvointi.fi), so domain is null."
+}

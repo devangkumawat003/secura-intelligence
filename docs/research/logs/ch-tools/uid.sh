@@ -1,0 +1,3 @@
+#!/bin/sh
+# uid.sh "<organisation name>"  -> raw SOAP response from the public UID register search
+curl -s -m 30 -X POST https://www.uid-wse.admin.ch/V5.0/PublicServices.svc -H 'Content-Type: text/xml; charset=utf-8' -H 'SOAPAction: "http://www.uid.admin.ch/xmlns/uid-wse/IPublicServices/Search"' --data "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:uid=\"http://www.uid.admin.ch/xmlns/uid-wse\" xmlns:v5=\"http://www.uid.admin.ch/xmlns/uid-wse/5\"><soapenv:Body><uid:Search><uid:searchParameters><v5:uidEntitySearchParameters><v5:organisationName>$1</v5:organisationName></v5:uidEntitySearchParameters></uid:searchParameters></uid:Search></soapenv:Body></soapenv:Envelope>"

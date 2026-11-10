@@ -1,0 +1,25 @@
+{
+  "country": "NO",
+  "not_included": [
+    {
+      "native_name": "Tønsberg (TEN-T port)",
+      "proof_url": "https://www.kystverket.no/contentassets/6c363a3eb1e742c29577253aff306263/invitasjon-til-a-melde-om-interesser-for-ten-t-status-18-mars-2025.docx",
+      "reason": "On the TEN-T port list, but no separate port authority or company found in brreg (searched 'Tønsberg havn' and port services in Tønsberg). The port may be run by Tønsberg kommune (in no-municipalities.json). Check by hand."
+    },
+    {
+      "native_name": "Haugesund lufthavn",
+      "proof_url": "https://www.haugesund-airport.no/",
+      "reason": "Not on Avinor's list, so privately run, but its site could not be fetched and the operating company was not proven in brreg (only 997689550 LUFTHAVNDRIFT AS in Karmøy, unconfirmed). Check by hand."
+    },
+    {
+      "native_name": "Notodden lufthavn / Fagernes lufthavn Leirin / Moss lufthavn Rygge / Skien lufthavn Geiteryggen / Ny-Ålesund",
+      "proof_url": "https://www.luftfartstilsynet.no/aktorer/flyplass/",
+      "reason": "Smaller or closed non-Avinor airfields. No official current list of certified airports found on luftfartstilsynet.no; brreg has Notodden Lufthavn AS (984413661) and Rygge Sivile Lufthavn AS (980924130). Not added without a list."
+    },
+    {
+      "native_name": "Stamnetthavner (32 core-network ports)",
+      "proof_url": "https://www.kystverket.no/contentassets/6c363a3eb1e742c29577253aff306263/invitasjon-til-a-melde-om-interesser-for-ten-t-status-18-mars-2025.docx",
+      "reason": "No current official list found online; older documents mention 32 stamnetthavner. The TEN-T list (16 ports) was used instead. Kystverket's new TEN-T recommendation (after 30 April 2025) was not found."
+    }
+  ]
+}

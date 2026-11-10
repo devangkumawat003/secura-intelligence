@@ -1,0 +1,168 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 47ae700b-2204-44ea-95a9-7deb583a17bf · National Commissioner of the Icelandic Police | Ríkislögreglustjóri · 3 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Nýta dróna til að stórefla löggæsluna · https://www.mbl.is/frettir/innlent/2026/02/05/nyta_drona_til_ad_storefla_loggaesluna/ · published ? · [2356291f-4802-40be-8e5e-559a1639618f]
+   - stage = "deployed" · words: "Fjórir drónar eru þegar komnir í notkun og hafa verið nýttir í um 80 verkefnum lögreglunnar."
+     EN: "Four drones are already in use and have been used in about 80 police operations."
+     second reader: The passage says the four drones are already in use, supporting deployed.
+   ids: 67b775f3-a911-4bdc-aa39-d88257c2d6d5
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drónar og öryggi | Háskólinn í Reykjavík · https://www.ru.is/vidburdir/dronar-og-oryggi · published ? · [d11a8da2-49fd-4576-896b-67c217a5dedb]
+   - stage = "deployed" · words: "Reynslan af notkun dróna í tengslum við eldgos"
+     EN: "Experience of using drones in connection with volcanic eruptions"
+     second reader: This is the title of a talk about experience using drones; it does not establish that drones are currently deployed.
+   ids: f98315c7-5063-4fb9-b31f-98f7c65a669f
+
+#3 people · second reader: ok · {"proofType":"speaking"}
+   page: Drónar og öryggi | Háskólinn í Reykjavík · https://www.ru.is/vidburdir/dronar-og-oryggi · published ? · [d11a8da2-49fd-4576-896b-67c217a5dedb]
+   - proofType = "speaking" · words: "Kristín Alda Jónsdóttir, yfirlögfræðingur Ríkislögreglustjóra: Legal framework for the use of drones by Icelandic police"
+     EN: "Kristín Alda Jónsdóttir, Chief Legal Officer of the National Commissioner: Legal framework for the use of drones by Icelandic police"
+     second reader: The page lists Kristín Alda Jónsdóttir with this presentation title, supporting that she is speaking.
+   ids: 75cd95ec-6109-48ec-b399-2d05cd7e4acc
+
+========== ACCOUNT 7c0e994c-2987-4182-9bba-6d9a5729c97a · Police Commissioner for Northeast Iceland | Lögreglustjórinn á Norðurlandi eystra · 12 facts waiting
+
+#1 dock · second reader: wrong · {"vendor":"DJI","model":"DJI Dock 3"} · (seen)
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - vendor = "DJI" · words: "sex flugdrónum af gerðinni „DJI Dock 3“"
+     EN: "six drones of the “DJI Dock 3” type"
+     second reader: The stated model name “DJI Dock 3” supports DJI as the maker.
+   - model = "DJI Dock 3" · words: "sex flugdrónum af gerðinni „DJI Dock 3“"
+     EN: "six drones of the “DJI Dock 3” type"
+     second reader: The page calls these six drones of model DJI Dock 3, not six docks; Dock 3 is stated in the quoted model name.
+   ids: da972a1d-1409-4283-b3fb-8dc07cef274a,b8bb622d-2094-45f3-9490-078b93d1dd6d
+
+#2 dock · second reader: missed · {"site":"Akureyri"} · (seen)
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - site = "Akureyri" · words: "Drónarnir verða staðsettir á lykilstöðum í umdæminu þar sem ekki er mönnuð löggæsla allan sólarhringinn, en einnig á Akureyri þar sem umsvif eru mest."
+     second reader: Found by the second reader.
+   ids: 7a826f53-18d6-4f5c-9822-c747eab1d2e3
+
+#3 dock · second reader: ok · {"site":"Hrísey"}
+   page: Drónar sinna löggæslu í Hrísey og Grímsey - RÚV.is · https://www.ruv.is/frettir/innlent/2026-05-23-dronar-sinna-loggaeslu-i-hrisey-og-grimsey-476233 · published ? · [552ee562-af34-4a39-951b-eb4c248a5219]
+   - site = "Hrísey" · words: "Tveir löggæsludrónar verða teknir í notkun í Hrísey og Grímsey á næstu vikum."
+     EN: "Two law-enforcement drones will be put into use in Hrísey and Grímsey in the coming weeks."
+     second reader: Hrísey is explicitly named as a location for the planned use.
+   - site = "Grímsey" · words: "Tveir löggæsludrónar verða teknir í notkun í Hrísey og Grímsey á næstu vikum."
+     EN: "Two law-enforcement drones will be put into use in Hrísey and Grímsey in the coming weeks."
+     second reader: Grímsey is explicitly named as a location for the planned use.
+   ids: d43749ad-ce1b-40b7-89e4-7074c4c220a2,941164b4-dd77-4665-b04d-eae69b4413d8
+
+#4 stage · second reader: ok · {"stage":"procurement"}
+   page: Bæjarráð Akureyrar tekur þátt í drónaverkefni lögreglunnar · https://www.vikubladid.is/is/moya/news/baejarrad-akureyrar-tekur-thatt-i-dronaverkefni-logreglunnar · published ? · [e8180baa-487c-4ffb-b29f-b2974d357c9c]
+   - stage = "procurement" · words: "Verkefnið felur í sér kaup, uppsetningu og uppbyggingu á fjarstýrðum löggæsludrónum."
+     EN: "The project involves the purchase, installation and development of remotely controlled law-enforcement drones."
+     second reader: The text explicitly says the project includes purchase (kaup) of the drones, which justifies procurement.
+   ids: 69a435d6-19e1-4f23-b5f2-1a41e2504b8d
+
+#5 stage · second reader: ok · {"stage":"pilot"}
+   page: Bæjarráð Akureyrar tekur þátt í drónaverkefni lögreglunnar · https://www.vikubladid.is/is/moya/news/baejarrad-akureyrar-tekur-thatt-i-dronaverkefni-logreglunnar · published ? · [e8180baa-487c-4ffb-b29f-b2974d357c9c]
+   - stage = "pilot" · words: "Um er að ræða tilraunaverkefni embættis Lögreglustjórans á Norðurlandi eystra um að taka upp fjarstýrða flugdróna"
+     EN: "This is a pilot project of the office of the Northeastern Iceland Police Commissioner to introduce remotely controlled drones."
+     second reader: The passage explicitly calls it a tilraunaverkefni (trial project), supporting pilot.
+   ids: da9872f0-3a4a-45e3-92d1-de2f3a7c084a
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: Drónar sinna löggæslu í Hrísey og Grímsey - RÚV.is · https://www.ruv.is/frettir/innlent/2026-05-23-dronar-sinna-loggaeslu-i-hrisey-og-grimsey-476233 · published ? · [552ee562-af34-4a39-951b-eb4c248a5219]
+   - stage = "intent" · words: "Tveir löggæsludrónar verða teknir í notkun í Hrísey og Grímsey á næstu vikum."
+     EN: "Two law-enforcement drones will be put into use in Hrísey and Grímsey in the coming weeks."
+     second reader: The future-tense launch in the coming weeks supports intent.
+   ids: 0529ae02-4341-4f62-af6d-e3626d283d6c
+
+#7 money/grant · second reader: ok · {"grant.amount":"30 milljónir króna"} · (seen)
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - grant.amount = "30 milljónir króna" · words: "Heildarkostnaður verkefnisins er áætlaður um 30 milljónir króna"
+     EN: "The total cost of the project is estimated at around 30 million króna"
+     second reader: The passage estimates total project cost at about 30 million Icelandic króna.
+   ids: e5a5e9ec-c828-43a1-8d9b-355e2cb591ff
+
+#8 money/grant · second reader: ok · {"grant.amount":"15 milljónir"} · (seen)
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - grant.amount = "15 milljónir" · words: "þar af 15 milljónir í fyrstu kaup."
+     EN: "of which 15 million is for the first purchase."
+     second reader: The page says 15 million toward the initial purchases.
+   ids: 5764b2ff-3cae-4c3c-a5ac-0bc709420907
+
+#9 money/grant · second reader: ok · {"grant.amount":"2,5 milljónir"} · (seen)
+   page: Lögreglan á Norðurlandi eystra tekur dróna til notkunar í eftirlitstilgangi - Útvarp Saga · https://utvarpsaga.is/logreglan-a-nordurlandi-eystra-tekur-drona-til-notkunar-i-eftirlitstilgangi/ · published ? · [84390bf6-afac-45e3-a1b6-660b1b03ee8a]
+   - grant.amount = "2,5 milljónir" · words: "Sveitarfélögunum sex er boðið að leggja fram 2,5 milljónir hvert í stofnkostnað"
+     EN: "The six municipalities are invited to contribute 2.5 million each toward the initial costs"
+     second reader: The passage says each of the six municipalities is invited to contribute 2.5 million toward setup.
+   ids: ec339d24-fe5b-41bb-a8ff-99c523553598
+
+#10 money/grant · second reader: ok · {"grant.amount":"2,5 milljóna króna"} · (seen)
+   page: Hyggst gera til­raun með lög­reglu­dróna í héraði - Vísir · https://www.visir.is/g/20252777730d/hyggst-gera-til-raun-med-log-reglu-drona-i-heradi · published ? · [b3725c6c-6f94-4880-9e85-9ebf20a7e5de]
+   - grant.amount = "2,5 milljóna króna" · words: "óskað eftir 2,5 milljóna króna styrk á hverju um sig"
+     EN: "a grant of 2.5 million krónur is requested from each"
+     second reader: The quoted text states a requested grant of 2.5 million krónur from each municipality.
+   ids: c147f12e-cabc-40da-9c94-7c3d68e094f9
+
+#11 money/tender · second reader: ok · {"tender.estimatedValue":"2,5 milljónir króna"}
+   page: Bæjarráð Akureyrar tekur þátt í drónaverkefni lögreglunnar · https://www.vikubladid.is/is/moya/news/baejarrad-akureyrar-tekur-thatt-i-dronaverkefni-logreglunnar · published ? · [e8180baa-487c-4ffb-b29f-b2974d357c9c]
+   - tender.estimatedValue = "2,5 milljónir króna" · words: "þátttöku í stofnkostnaði að fjárhæð 2,5 milljónir króna"
+     EN: "participation in initial costs in the amount of 2.5 million krónur"
+     second reader: The passage states the requested contribution to initial costs is 2.5 million króna.
+   ids: d4816cb2-2d79-423b-aec9-1299d4b8d059
+
+#12 people · second reader: ok · {"role":"yfirlögregluþjónn á Norðurlandi eystra"}
+   page: Drónar sinna löggæslu í Hrísey og Grímsey - RÚV.is · https://www.ruv.is/frettir/innlent/2026-05-23-dronar-sinna-loggaeslu-i-hrisey-og-grimsey-476233 · published ? · [552ee562-af34-4a39-951b-eb4c248a5219]
+   - role = "yfirlögregluþjónn á Norðurlandi eystra" · words: "Bergur Jónsson, yfirlögregluþjónn á Norðurlandi eystra, segir þetta mikilvægt landsbyggðarmál"
+     EN: "Bergur Jónsson, chief superintendent in the Northeastern Police District, says this is an important rural issue"
+     second reader: The passage names Bergur Jónsson and explicitly gives this role.
+   ids: 55d76e4e-b8f9-4c2b-9296-5689450b4771
+
+========== ACCOUNT b06fbc1b-f19f-4206-af10-431b49006e14 · Police Commissioner for the Capital Region | Lögreglustjórinn á höfuðborgarsvæðinu · 4 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones now first responders in Capital Region policing system - RÚV.is · https://www.ruv.is/english/2026-06-19-drones-now-first-responders-in-capital-region-policing-system-478756 · published ? · [1aeb9732-eabb-4905-b69d-b06ba8997ad7]
+   - stage = "deployed" · words: "The Metropolitan Police currently operates five drones that serve as the first reconnaissance tool at the scene of incidents."
+     second reader: The page says the five drones currently serve as the first reconnaissance tool, supporting deployed status.
+   ids: b9ab7504-a6dd-49c1-a3da-32951aabdfd1
+
+#2 people · second reader: not_supported · {"role":"aðstoðarlögreglustjóra","championRole":"running"} · (seen)
+   page: BYLGJAN - Lög­reglan beitir drónum sem fyrsta við­bragði – nær yfir nánast allt höfuð­borgar­svæðið · https://bylgjan.visir.is/g/20262860406d · published ? · [0f3a2655-c64a-410c-8d77-97e71924c4ab]
+   - role = "aðstoðarlögreglustjóra" · words: "Að sögn Ásgeirs Þórs Ásgeirssonar aðstoðarlögreglustjóra er markmiðið að nýta dróna sem fyrsta viðbragð í útköllum."
+     EN: "According to Ásgeir Þórs Ásgeirsson, assistant police commissioner, the aim is to use drones as the first response to calls."
+     second reader: The passage identifies Ásgeir Þór Ásgeirsson as aðstoðarlögreglustjóri.
+   - championRole = "running" · words: "Að sögn Ásgeirs Þórs Ásgeirssonar aðstoðarlögreglustjóra er markmiðið að nýta dróna sem fyrsta viðbragð í útköllum."
+     EN: "According to Ásgeir Þórs Ásgeirsson, assistant police commissioner, the aim is to use drones as the first response to calls."
+     second reader: The words identify Ásgeir's job title but do not state that he is a running champion.
+   ids: 5d57a632-28e1-4cf5-926c-eb6efbc507b3,225fc373-2c74-4a24-911b-06829701609f
+
+#3 people · second reader: wrong · {"proofType":"quoted"} · (seen)
+   page: Nýta dróna til að stórefla löggæsluna · https://www.mbl.is/frettir/innlent/2026/02/05/nyta_drona_til_ad_storefla_loggaesluna/ · published ? · [2356291f-4802-40be-8e5e-559a1639618f]
+   - proofType = "quoted" · words: "Að sögn Rafns Hilmars Guðmundssonar"
+     EN: "According to Rafn Hilmar Guðmundsson"
+     second reader: The passage attributes the information to Rafn but does not say he was quoted; it is indirect attribution.
+   ids: f2b5952c-7265-4a96-9f4c-3a604a01ea4a
+
+#4 people · second reader: ok · {"role":"duty officer at the communications centre","proofType":"quoted"}
+   page: Drones now first responders in Capital Region policing system - RÚV.is · https://www.ruv.is/english/2026-06-19-drones-now-first-responders-in-capital-region-policing-system-478756 · published ? · [1aeb9732-eabb-4905-b69d-b06ba8997ad7]
+   - role = "duty officer at the communications centre" · words: "said Gunnar Ingi Þorsteinsson, duty officer at the communications centre."
+     second reader: The quoted passage explicitly gives Gunnar Ingi Þorsteinsson this role.
+   - proofType = "quoted" · words: "“Basically every day we see how widely this system is used in a variety of cases,” said Gunnar Ingi Þorsteinsson, duty officer at the communications centre."
+     second reader: The words show Gunnar Ingi Þorsteinsson making a direct quoted statement.
+   - role = "Deputy Chief Inspector of the Capital Area Police" · words: "According to Deputy Chief Inspector of the Capital Area Police, Ásgeir Þór Ásgeirsson, the system covers almost the entire region."
+     second reader: The passage explicitly gives Ásgeir Þór Ásgeirsson the Deputy Chief Inspector role.
+   ids: 0f34e78a-2cc9-4c57-9648-c7165e203935,e502a5b9-9b20-433c-8751-d88e50ee3322,3366a914-8e8b-42a1-bf32-25fcfa8c3b84
+
+========== ACCOUNT bfdc961b-141e-410e-8d7b-1ef312409390 · Norðurþing | Norðurþing · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"pilot"}
+   page: Norðurþing declines to fund Police Drones | Húsavík.com · https://www.husavik.com/2025/09/nordurthing-declines-to-fund-police-drones/ · published ? · [a25f066e-5410-4aa2-91b3-540d2a0ff43a]
+   - stage = "pilot" · words: "officials stress it remains a trial program."
+     second reader: The page says it remains a trial program, which supports the pilot stage.
+   ids: 7b5d7791-e058-483c-a4fb-bdd7a870f584
+
+#2 people · second reader: wrong · {"role":"Police Commissioner","proofType":"named_in_case_study","championRole":"evaluating"}
+   page: Norðurþing declines to fund Police Drones | Húsavík.com · https://www.husavik.com/2025/09/nordurthing-declines-to-fund-police-drones/ · published ? · [a25f066e-5410-4aa2-91b3-540d2a0ff43a]
+   - role = "Police Commissioner" · words: "Police Commissioner Páley Borgþórsdóttir"
+     second reader: The passage gives Páley Borgþórsdóttir’s role as Police Commissioner.
+   - proofType = "named_in_case_study" · words: "The initiative, proposed by Police Commissioner Páley Borgþórsdóttir, aims to test drones for law enforcement purposes across the region"
+     second reader: The passage names the commissioner and describes the initiative, but does not call it a case study.
+   - championRole = "evaluating" · words: "The initiative, proposed by Police Commissioner Páley Borgþórsdóttir, aims to test drones for law enforcement purposes across the region"
+     second reader: The passage says she proposed the initiative; it does not say she is evaluating it.
+   ids: 7e5d129f-f991-49b1-866b-284fcb2a8636,2d82441a-7bbc-4a1d-9e90-5dab403a2ca4,cb8f0a96-c419-4b38-a7b8-658b6601b2cc

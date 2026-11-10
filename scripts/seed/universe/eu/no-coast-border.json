@@ -1,0 +1,29 @@
+{
+  "country": "NO",
+  "source_list": "forsvaret.no Kystvakten page; brreg Enhetsregisteret — checked 3 Nov 2026",
+  "rows": [
+    {
+      "name": "Norwegian Coast Guard",
+      "native_name": "Kystvakten",
+      "country": "NO",
+      "agency_type": "coast_guard",
+      "region": "Vestland",
+      "domain": null,
+      "proof_url": "https://www.forsvaret.no/om-forsvaret/organisasjon/sjoforsvaret/kystvakten",
+      "checked_on": "2026-11-03",
+      "notes": "Part of the Royal Norwegian Navy (Sjøforsvaret, brreg 988517720 ORGL under Forsvaret 986105174). brreg sub-unit 986147756 KYSTVAKTEN KV, Sortland. Page lists Ytre kystvakt helikopterbærende, Ytre kystvakt and Indre kystvakt. Parent Forsvaret is in no-military.json, so import that file first. Page on shared host forsvaret.no, so domain blank. Region: county of the brreg address (988517720: kommune 4601 BERGEN, SSB classification 104).",
+      "parent": "Forsvaret"
+    },
+    {
+      "name": "Norwegian Coastal Administration",
+      "native_name": "Kystverket",
+      "country": "NO",
+      "agency_type": "port_authority",
+      "region": "Møre og Romsdal",
+      "domain": "kystverket.no",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/874783242",
+      "checked_on": "2026-11-03",
+      "notes": "brreg 874783242 KYSTVERKET (ORGL under Nærings- og fiskeridepartementet 912660680), Ålesund. State agency for ports policy, fairways, vessel traffic services and the national oil-spill response; typed port_authority as the nearest type. Region: county of the brreg address (874783242: kommune 1508 ÅLESUND, SSB classification 104)."
+    }
+  ]
+}

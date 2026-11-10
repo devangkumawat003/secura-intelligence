@@ -1,0 +1,124 @@
+
+========== ACCOUNT 5bc15f46-4453-49cc-9ba1-96d50abbff86 · Ministry of Interior of the Slovak Republic | Ministerstvo vnútra Slovenskej republiky · 2 new facts (2 waiting)
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Drony budú mať kľúčovú úlohu pri ochrane hraníc a kritickej infraštruktúry, ministerstvo vnútra plánuje ich rozšírenie, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=drony-budu-mat-klucovu-ulohu-pri-ochrane-hranic-a-kritickej-infrastruktury-ministerstvo-vnutra-planuje-ich-rozsirenie · published ? · [1995fb42-a2a0-4bff-83cd-58d9e4cb90f4]
+   - stage = "intent" · words: "Ministerstvo vnútra plánuje rozšíriť využívanie bezpilotných prostriedkov (dronov) pri ochrane štátu"
+     EN: "The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state"
+     second reader: „plánuje“ indicates intent, not an active deployment.
+   ids: 17520289-782b-42e7-b5b0-a412cd40b953
+
+#2 people · second reader: ok · {"role":"minister vnútra","proofType":"quoted"}
+   page: Drony budú mať kľúčovú úlohu pri ochrane hraníc a kritickej infraštruktúry, ministerstvo vnútra plánuje ich rozšírenie, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=drony-budu-mat-klucovu-ulohu-pri-ochrane-hranic-a-kritickej-infrastruktury-ministerstvo-vnutra-planuje-ich-rozsirenie · published ? · [1995fb42-a2a0-4bff-83cd-58d9e4cb90f4]
+   - role = "minister vnútra" · words: "uviedol minister vnútra Matúš Šutaj Eštok"
+     EN: "said Interior Minister Matúš Šutaj Eštok"
+     second reader: The passage identifies him as minister of the interior.
+   - proofType = "quoted" · words: "„Využívanie dronov je dnes svetovým aj európskym trendom. Moderné technológie nám umožňujú efektívnejšie chrániť hranice, monitorovať situáciu a rýchlo reagovať na krízové situácie,“ uviedol minister vnútra Matúš Šutaj Eštok"
+     EN: "“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok"
+     second reader: The passage includes a direct quotation attributed to the minister.
+   ids: 7f8f189a-d407-44e8-b2a7-24c656de3e76,364bec2f-4e61-40a4-aee4-19967b2764d3
+
+========== ACCOUNT 464464c5-5fc3-4177-97c9-c4551cf201e2 · Police Force | Policajný zbor · 3 new facts (3 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drony budú mať kľúčovú úlohu pri ochrane hraníc a kritickej infraštruktúry, ministerstvo vnútra plánuje ich rozšírenie, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=drony-budu-mat-klucovu-ulohu-pri-ochrane-hranic-a-kritickej-infrastruktury-ministerstvo-vnutra-planuje-ich-rozsirenie · published ? · [1995fb42-a2a0-4bff-83cd-58d9e4cb90f4]
+   - stage = "deployed" · words: "Technológie využívajú Policajný zbor, Hasičský a záchranný zbor aj zložky krízového riadenia pri monitorovaní situácie, pátraní, záchranných operáciách či dohľade nad bezpečnosťou."
+     EN: "The technologies are used by the Police Force, the Fire and Rescue Corps and crisis-management units to monitor the situation, search, conduct rescue operations and oversee security."
+     second reader: The text says the Police Force uses the technologies.
+   ids: 00136acd-cc51-47e0-8657-b132d0984b24
+
+#2 stage · second reader: not_supported · {"stage":"pilot"}
+   page: TELINK společně se slovenskými hasiči testoval, jak využít drony v horském prostředí · https://www.djitelink.cz/telink-spolecne-se-slovenskymi-hasici-testoval-jak-vyuzit-drony-v-horskem-prostredi-p26356/ · published ? · [7a696491-24ec-4000-b3e3-f048e750b5c9]
+   - stage = "pilot" · words: "Usporiadateľ : Odbor akvizícií a inovácií Prezídia Policajného zboru MV SR v spolupráci s TELINK, spol. s. r. o."
+     EN: "Organizer: Acquisitions and Innovation Department of the Presidium of the Police Corps of the Ministry of Interior of the Slovak Republic, in cooperation with TELINK, Ltd."
+     second reader: The organizer information does not establish a pilot stage; the page describes an event and tests.
+   ids: 00a060fe-419e-4997-b5e3-3ba692262f4a
+
+#3 people · second reader: not_supported · {"role":"riaditeľ Okresného riaditeľstva PZ v Liptovskom Mikuláši","championRole":"running"}
+   page: FOTO: Polícia čoraz častejšie využíva drony, školenie je nevyhnutné · https://www.teraz.sk/slovensko/policia-vyuziva-drony-pri-dokumentova/963978-clanok.html · published ? · [63d0bd68-dc60-42c1-9a5b-e0d025ce25a6]
+   - role = "riaditeľ Okresného riaditeľstva PZ v Liptovskom Mikuláši" · words: "riaditeľ Okresného riaditeľstva PZ v Liptovskom Mikuláši Jozef Bargel"
+     EN: "director of the District Police Directorate in Liptovský Mikuláš Jozef Bargel"
+     second reader: The passage states this exact role immediately before naming Jozef Bargel.
+   - championRole = "running" · words: "Bargel podotkol, že drony používajú aj pri pátraní po hľadaných a nezvestných osobách"
+     EN: "Bargel noted that drones are also used in searches for wanted and missing persons"
+     second reader: The passage says Bargel noted that drones are used in searches; it does not establish a programme-running role.
+   ids: 4e1a7e07-e892-4749-9f09-baee9d941139,e0b11180-6097-4f40-ae16-190692545e12
+
+========== ACCOUNT c9556d5a-89ad-4281-a43f-7e21afb9e1b8 · Fire and Rescue Corps | Hasičský a záchranný zbor · 4 new facts (4 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"MAVIC 2 Zoom"}
+   page: Hasičský a záchranný zbor má ďalšie štátne bezpilotné lietadlo – dron, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy-3&sprava=hasicsky-a-zachranny-zbor-ma-dalsie-statne-bezpilotne-lietadlo-dron · published ? · [621aaa19-90d7-425a-815d-bd9f0fb4f345]
+   - vendor = "DJI" · words: "Hasičský a záchranný zbor dostal ďalšie štátne bezpilotné lietadlo – dron DJI MAVIC 2 Zoom"
+     EN: "Fire and Rescue Corps received another state unmanned aircraft – DJI MAVIC 2 Zoom drone"
+     second reader: The passage identifies the drone as DJI.
+   - model = "MAVIC 2 Zoom" · words: "Hasičský a záchranný zbor dostal ďalšie štátne bezpilotné lietadlo – dron DJI MAVIC 2 Zoom"
+     EN: "Fire and Rescue Corps received another state unmanned aircraft – DJI MAVIC 2 Zoom drone"
+     second reader: The passage names the model MAVIC 2 Zoom.
+   ids: c5602185-afbd-49b7-b11d-1a9c6b915a29,f5ee2f69-94d2-45bd-9e50-7c6b7498664f
+
+#2 dock · second reader: missed · {"site":"Krajskom riaditeľstve HaZZ v Košiciach"}
+   page: Hasičský a záchranný zbor má ďalšie štátne bezpilotné lietadlo – dron, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy-3&sprava=hasicsky-a-zachranny-zbor-ma-dalsie-statne-bezpilotne-lietadlo-dron · published ? · [621aaa19-90d7-425a-815d-bd9f0fb4f345]
+   - site = "Krajskom riaditeľstve HaZZ v Košiciach" · words: "dron DJI MAVIC 2 Zoom, ktorý je dislokovaný na Krajskom riaditeľstve HaZZ v Košiciach."
+     second reader: Found by the second reader.
+   ids: 336fefca-4b6e-4245-af87-2b2b2e55ad6f
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Drony budú mať kľúčovú úlohu pri ochrane hraníc a kritickej infraštruktúry, ministerstvo vnútra plánuje ich rozšírenie, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=drony-budu-mat-klucovu-ulohu-pri-ochrane-hranic-a-kritickej-infrastruktury-ministerstvo-vnutra-planuje-ich-rozsirenie · published ? · [1995fb42-a2a0-4bff-83cd-58d9e4cb90f4]
+   - stage = "deployed" · words: "Technológie využívajú Policajný zbor, Hasičský a záchranný zbor aj zložky krízového riadenia pri monitorovaní situácie, pátraní, záchranných operáciách či dohľade nad bezpečnosťou."
+     EN: "The technologies are used by the Police Force, the Fire and Rescue Corps and crisis-management units to monitor the situation, search, conduct rescue operations and oversee security."
+     second reader: The text says the Fire and Rescue Corps uses the technologies.
+   ids: 2ded3316-4ae8-4b29-83c4-601d6547197a
+
+#4 stage · second reader: ok · {"stage":"pilot"}
+   page: TELINK společně se slovenskými hasiči testoval, jak využít drony v horském prostředí · https://www.djitelink.cz/telink-spolecne-se-slovenskymi-hasici-testoval-jak-vyuzit-drony-v-horskem-prostredi-p26356/ · published ? · [7a696491-24ec-4000-b3e3-f048e750b5c9]
+   - stage = "pilot" · words: "Hlavním zadáním testů bylo ověřování parametrů bezpilotního letadla FlyCart 30 v těžko přístupném horském terénu. Testy se prováděly společně s příslušníky Hasičského záchranného sboru SR a Horské záchranné služby SR."
+     EN: "The main task of the tests was to verify the parameters of the FlyCart 30 unmanned aircraft in hard-to-access mountain terrain. The tests were carried out jointly with members of the Fire and Rescue Service of the Slovak Republic and the Mountain Rescue Service of the Slovak Republic."
+     second reader: The text describes tests verifying FlyCart 30 parameters, which supports a pilot.
+   ids: 91a5e58d-e478-435a-9d8c-7c2a627aea89
+
+========== ACCOUNT 1d569e3c-1e4d-4ead-a2f7-7491b510d160 · Mountain Rescue Service | Horská záchranná služba · 6 new facts (6 waiting)
+
+#1 dock · second reader: ok · {"vendor":"DJI","count":4,"model":"DJI M 30T"}
+   page: Bilancia na záver roka · https://hzs.sk/bilancia-na-zaver-roka/ · published ? · [c6e77312-af61-41cb-b48e-714570e93cd1]
+   - vendor = "DJI" · words: "V tomto roku boli zaobstarané z finančných prostriedkov čerpaných z fondov EÚ 4 nové drony DJI M 30T pre potreby oblastných stredísk v Malej a Veľkej Fatre a v Nízkych a Vysokých Tatrách a dron DJI MATRICE 350 RTK, ktorý slúži práve ako nosič pre zariadenie Lifeseeker."
+     EN: "This year, 4 new DJI M 30T drones were acquired with funds drawn from EU funds for the needs of regional centres in the Malá and Veľká Fatra and in the Nízke and Vysoké Tatry, and a DJI MATRICE 350 RTK drone, which serves as the carrier for the Lifeseeker device."
+     second reader: Both named drone models are DJI.
+   - count = 4 · words: "V tomto roku boli zaobstarané z finančných prostriedkov čerpaných z fondov EÚ 4 nové drony DJI M 30T"
+     EN: "This year, 4 new DJI M 30T drones were acquired with funds drawn from EU funds."
+     second reader: The passage explicitly states that four new drones were acquired.
+   - model = "DJI M 30T" · words: "4 nové drony DJI M 30T"
+     EN: "4 new DJI M 30T drones"
+     second reader: The passage names four new drones as DJI M 30T.
+   ids: 606b0f0a-7766-4069-a7a0-4cd3fa859f3e,194a5f29-875e-4d1d-a3a9-2d8647d74109,8229446f-1a81-4f60-b524-542ff44bae7b
+
+#2 dock · second reader: ok · {"model":"DJI MATRICE 350 RTK"}
+   page: Bilancia na záver roka · https://hzs.sk/bilancia-na-zaver-roka/ · published ? · [c6e77312-af61-41cb-b48e-714570e93cd1]
+   - model = "DJI MATRICE 350 RTK" · words: "dron DJI MATRICE 350 RTK"
+     EN: "DJI MATRICE 350 RTK drone"
+     second reader: The passage names the drone as DJI MATRICE 350 RTK.
+   ids: f9c5c82d-dbdf-4dd1-8039-af0e94391402
+
+#3 dock · second reader: missed · {"site":"oblastných stredísk v Malej a Veľkej Fatre a v Nízkych a Vysokých Tatrách"}
+   page: Bilancia na záver roka · https://hzs.sk/bilancia-na-zaver-roka/ · published ? · [c6e77312-af61-41cb-b48e-714570e93cd1]
+   - site = "oblastných stredísk v Malej a Veľkej Fatre a v Nízkych a Vysokých Tatrách" · words: "4 nové drony DJI M 30T pre potreby oblastných stredísk v Malej a Veľkej Fatre a v Nízkych a Vysokých Tatrách"
+     second reader: Found by the second reader.
+   ids: e79830e9-13f0-4e28-be23-43983eef014c
+
+#4 stage · second reader: ok · {"stage":"procurement"}
+   page: Bilancia na záver roka · https://hzs.sk/bilancia-na-zaver-roka/ · published ? · [c6e77312-af61-41cb-b48e-714570e93cd1]
+   - stage = "procurement" · words: "Horská záchranná služba zatiaľ neukončila všetky obstarávania týkajúce sa zariadenia Lifeseeker, ktoré by sa následne malo uviesť do praxe."
+     EN: "The Mountain Rescue Service has not yet completed all procurements concerning the Lifeseeker device, which should subsequently be put into practice."
+     second reader: It says procurement concerning Lifeseeker is not yet complete, supporting the procurement stage.
+   ids: 45807768-19a9-459e-a030-2e7a44e58762
+
+#5 money/grant · second reader: missed · {"grant.amount":"takmer 19,5 mil. eur"}
+   page: Bilancia na záver roka · https://hzs.sk/bilancia-na-zaver-roka/ · published ? · [c6e77312-af61-41cb-b48e-714570e93cd1]
+   - grant.amount = "takmer 19,5 mil. eur" · words: "V rámci realizácie uvedených projektov boli z fondov EÚ čerpané finančné prostriedky v celkovej výške takmer 19,5 mil. eur."
+     second reader: Found by the second reader.
+   ids: f0afbc53-e66e-43f0-aa67-278bf28dbf01
+
+#6 money/tender · second reader: missed · {"tender.estimatedValue":"takmer 700 tisíc eur"}
+   page: Bilancia na záver roka · https://hzs.sk/bilancia-na-zaver-roka/ · published ? · [c6e77312-af61-41cb-b48e-714570e93cd1]
+   - tender.estimatedValue = "takmer 700 tisíc eur" · words: "V roku 2023 Horská záchranná služba obstarávala viacero podlimitných zákaziek, ktorých celková spoločná predpokladaná hodnota bola takmer 700 tisíc eur"
+     second reader: Found by the second reader.
+   ids: c355f3b1-14f5-48eb-b989-51ae528ccc24

@@ -1,0 +1,29 @@
+{
+  "country": "LU",
+  "source_list": "armee.public.lu and defense.gouvernement.lu contact pages — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Directorate of Defence",
+      "native_name": "Direction de la défense",
+      "country": "LU",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": "defense.gouvernement.lu",
+      "proof_url": "https://defense.gouvernement.lu/fr/support/contact.html",
+      "checked_on": "2026-11-06",
+      "notes": "Defence directorate of the Ministry of Foreign and European Affairs; the buyer on Army tenders ('MAEE-Direction de la Défense', country map page a2689f60). Contact page gives only a postal box (B.P. 212 L-2012 Luxembourg), so region blank."
+    },
+    {
+      "name": "Luxembourg Army",
+      "native_name": "Armée luxembourgeoise",
+      "country": "LU",
+      "agency_type": "ministry_of_defence",
+      "region": "Diekirch",
+      "domain": "armee.public.lu",
+      "proof_url": "https://armee.public.lu/fr/support/contact.html",
+      "checked_on": "2026-11-06",
+      "notes": "Contact page: 'Centre Militaire Adresse Caserne Grand-Duc Jean L-9330 Herrenberg, Diekirch'. No military police unit found on armee.public.lu (see lu-not-included.json). Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Herrenberg, Diekirch: L-9330 Diekirch → commune Diekirch, canton 07).",
+      "parent": "Direction de la défense"
+    }
+  ]
+}

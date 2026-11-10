@@ -1,0 +1,35 @@
+{
+  "country": "NL",
+  "not_included": [
+    {
+      "native_name": "Caribisch Nederland (PI)",
+      "proof_url": "https://www.dji.nl/locaties",
+      "reason": "Caribbean Netherlands, left out for now (country map block J.1)."
+    },
+    {
+      "native_name": "PI Veenhuizen - Locatie JJI De Haven",
+      "proof_url": "https://www.dji.nl/locaties",
+      "reason": "Youth institution site (listed both under Jeugdinrichtingen and Penitentiaire Inrichtingen); youth institutions are left out (below)."
+    },
+    {
+      "native_name": "Justitieel Complex Vlissingen (JCV)",
+      "proof_url": "https://www.dji.nl/locaties",
+      "reason": "Listed under 'Nieuwbouw': being built, not operating."
+    },
+    {
+      "native_name": "Forensisch Psychiatrische Centra en Klinieken (11 entries)",
+      "proof_url": "https://www.dji.nl/locaties",
+      "reason": "Forensic psychiatric care clinics, not prisons; outside this segment."
+    },
+    {
+      "native_name": "Jeugdinrichtingen (11 entries: JJI Lelystad, KVJJ Amsterdam, Den Haag, Noord, Rijnmond, Zuid, RJJI De Hartelborgt, De Hunnerberg, Den Hey-Acker, Teylingereind)",
+      "proof_url": "https://www.dji.nl/locaties",
+      "reason": "Youth custody and small-scale youth facilities; left out of the prisons segment for now (owner may add)."
+    },
+    {
+      "native_name": "Divisie Forensische zorg / Justitiële Jeugdinrichtingen",
+      "proof_url": "https://organisaties.overheid.nl/13080/Dienst_Justitiele_Inrichtingen/",
+      "reason": "Internal division for the forensic and youth sites above."
+    }
+  ]
+}

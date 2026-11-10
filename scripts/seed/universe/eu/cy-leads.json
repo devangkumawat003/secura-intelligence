@@ -1,0 +1,61 @@
+{
+  "country": "CY",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/cy/country-map.md (eprocurement.gov.cy, cylaw.org, gov.cy, cpa.gov.cy, news)",
+  "rows": [
+    {
+      "name": "Cyprus Police",
+      "native_name": "Αστυνομία Κύπρου",
+      "country": "CY",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "police.gov.cy",
+      "proof_url": "https://www.eprocurement.gov.cy/epps/cft/prepareViewCfTWS.do?resourceId=9040942",
+      "checked_on": "2026-11-07",
+      "notes": "Buyer on tender Δ.Ο 51/2026 (4 drones + 'ΣΥΣΤΗΜΑΤΟΣ ΣΤΑΘΜΟΥ ΒΑΣΗΣ Μ.Ε.Α', 006d71ad); award to RAR ALL DIGITAL LTD (d872df5d); drone buys 2025 (343ae2fd); 15/2025 (e35dd4bc)."
+    },
+    {
+      "name": "Cyprus Fire Service",
+      "native_name": "Πυροσβεστική Υπηρεσία Κύπρου",
+      "country": "CY",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "fs.gov.cy",
+      "proof_url": "https://www.cylaw.org/nomoi/enop/non-ind/2021_1_100/full.html",
+      "checked_on": "2026-11-07",
+      "notes": "Law 100(I)/2021 (8b132246): autonomous service under the Αρχιπύραρχος; national, so the capital's fire service is part of it. Donated drones (f9652ac8)."
+    },
+    {
+      "name": "Cyprus Civil Defence",
+      "native_name": "Πολιτική Άμυνα",
+      "country": "CY",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.cypruspolicenews.com/archives/14951",
+      "checked_on": "2026-11-07",
+      "notes": "Joint search and rescue exercise with drones, police and University of Cyprus (a15ad327). Own page not saved ⚠."
+    },
+    {
+      "name": "Department of Forests",
+      "native_name": "Τμήμα Δασών",
+      "country": "CY",
+      "agency_type": "forestry",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.cy/georgia-agrotiki-anaptyxi-perivallon/to-tmima-dason-parelave-mi-epandromena-aeroskafi-apo-tin-etaireia-exness-kai-to-institouto-kyprou/",
+      "checked_on": "2026-11-07",
+      "notes": "Official gov.cy page (9d046826): donated drones with three pilots paid for two years."
+    },
+    {
+      "name": "Cyprus Ports Authority",
+      "native_name": "Αρχή Λιμένων Κύπρου",
+      "country": "CY",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "cpa.gov.cy",
+      "proof_url": "https://www.cpa.gov.cy/el/security-issues",
+      "checked_on": "2026-11-07",
+      "notes": "Own page (fffab7f7): drone flight rules in its ports."
+    }
+  ]
+}

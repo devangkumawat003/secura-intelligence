@@ -1,0 +1,143 @@
+
+========== ACCOUNT d82051da-a675-47eb-b53a-8c721a1a75f3 · Hungarian National Police Headquarters | Országos Rendőr-főkapitányság · 10 new facts (10 waiting)
+
+#1 dock · second reader: wrong · {"vendor":"DJI","model":"Matrice"}
+   page: Fokozza a legmodernebb ellenőrzéseket a rendőrség · https://www.vezess.hu/magazin/2026/06/08/dron-sebessegmeres-ellenorzes-rendorseg/ · published ? · [2821fed9-cafb-43d4-9ee3-bf213dc65e95]
+   - vendor = "DJI" · words: "a DJI gyártó különböző termékcsaládjait (Matrice, Mavic, Mini) használja"
+     EN: "uses various product families from the manufacturer DJI (Matrice, Mavic, Mini)"
+     second reader: The passage identifies DJI as the manufacturer.
+   - model = "Matrice" · words: "a DJI gyártó különböző termékcsaládjait (Matrice, Mavic, Mini) használja"
+     EN: "uses various product families from the manufacturer DJI (Matrice, Mavic, Mini)"
+     second reader: Matrice is named as a drone product family, not as a dock model.
+   - model = "Mavic" · words: "a DJI gyártó különböző termékcsaládjait (Matrice, Mavic, Mini) használja"
+     EN: "uses various product families from the manufacturer DJI (Matrice, Mavic, Mini)"
+     second reader: Mavic is named as a drone product family, not as a dock model.
+   - model = "Mini" · words: "a DJI gyártó különböző termékcsaládjait (Matrice, Mavic, Mini) használja"
+     EN: "uses various product families from the manufacturer DJI (Matrice, Mavic, Mini)"
+     second reader: Mini is named as a drone product family, not as a dock model.
+   ids: 28cc43c0-3858-496b-9cec-4e4b1f3e4489,737bb196-9267-4101-a5c5-f348ade0d81e,ebdd0021-3395-4687-960d-50b4746d1938,f993be98-37f3-4cd9-988e-5b44fce06361
+
+#2 dock · second reader: wrong · {"count":129}
+   page: Fokozza a legmodernebb ellenőrzéseket a rendőrség · https://www.vezess.hu/magazin/2026/06/08/dron-sebessegmeres-ellenorzes-rendorseg/ · published ? · [2821fed9-cafb-43d4-9ee3-bf213dc65e95]
+   - count = 129 · words: "A rendőrség jelenleg 129 darab drónnal rendelkezik"
+     EN: "The police currently have 129 drones."
+     second reader: 129 is the number of drones, not docks.
+   ids: 9010519a-582b-45f6-8378-e26aac22db7b
+
+#3 dock · second reader: ok · {"count":1}
+   page: Korszerű mobil hőképfelderítő rendszerek · https://ted.europa.eu/en/notice/-/detail/298748-2026 · published ? · [6b68bbeb-7b2c-42f2-b271-fcb3aed4d4fc]
+   - count = 1 · words: "a készletébe tartozó 1 darab B/1 kategóriájú vezetékes dokkolóval kiegészített"
+     EN: "including 1 category B/1 wired dock as part of its equipment"
+     second reader: The Hungarian text explicitly states one B/1-category wired dock.
+   ids: 12f110e1-6d2b-48cf-98f0-2203a129a5f5
+
+#4 dock · second reader: wrong · {"count":14}
+   page: Korszerű mobil hőképfelderítő rendszerek · https://ted.europa.eu/en/notice/-/detail/129773-2026 · published ? · [c2f45358-e9db-4d9f-a499-b8a244cb5792]
+   - count = 14 · words: "Mobil drónplatform - 14 db"
+     EN: "Mobile drone platform - 14 units"
+     second reader: 14 counts mobile drone platforms, not docks; the text specifies one dock per platform.
+   ids: 090f4630-b900-4323-88e8-148f0e2d19fa
+
+#5 stage · second reader: wrong · {"stage":"deployed"}
+   page: Fokozza a legmodernebb ellenőrzéseket a rendőrség · https://www.vezess.hu/magazin/2026/06/08/dron-sebessegmeres-ellenorzes-rendorseg/ · published ? · [2821fed9-cafb-43d4-9ee3-bf213dc65e95]
+   - stage = "deployed" · words: "2026 év első negyedévében 1433 esetben használt drónt a rendőrség közlekedésrendészeti ellenőrzések céljából"
+     EN: "In the first quarter of 2026, the police used a drone in 1,433 cases for traffic law enforcement checks."
+     second reader: The page says police used drones for traffic enforcement 1,433 times in the first quarter of 2026.
+   - date = "2026" · words: "2026 év első negyedévében 1433 esetben használt drónt a rendőrség közlekedésrendészeti ellenőrzések céljából"
+     EN: "In the first quarter of 2026, the police used a drone in 1,433 cases for traffic law enforcement checks."
+     second reader: The passage gives the first quarter of 2026, not a full date.
+   ids: 016ac74e-a212-452e-bb57-8f1b7dc787f4,6a833956-c740-446f-8ab3-9494d5ef224c  (date row: 6a833956-c740-446f-8ab3-9494d5ef224c)
+
+#6 stage · second reader: missed · {"stage":"procurement"}
+   page: Fokozza a legmodernebb ellenőrzéseket a rendőrség · https://www.vezess.hu/magazin/2026/06/08/dron-sebessegmeres-ellenorzes-rendorseg/ · published ? · [2821fed9-cafb-43d4-9ee3-bf213dc65e95]
+   - stage = "procurement" · words: "Beszerzés éve Mennyiség (darab) Bruttó költség (forint) 2022 3 3 028 055 2023 5 9 260 174 2024 46 75 229 139 2025 38 44 537 721 2026 5 11 414 627"
+     second reader: Found by the second reader.
+   - stage = "expanded" · words: "A drónhasználatok negyedéves száma és a használati idejük is jelentősen megnövekedett 2025-höz képest, az ORFK-tól általunk most és korábban kikért adatokból tisztán látszik a folyamatos és egyértelmű növekedés."
+     second reader: Found by the second reader.
+   ids: 87114075-cbb1-4f76-b895-fbb441fda5a2,76b9a8e5-89ca-4185-89d6-ec276c405245
+
+#7 stage · second reader: ok · {"stage":"procurement"}
+   page: Korszerű mobil hőképfelderítő rendszerek · https://ted.europa.eu/en/notice/-/detail/298748-2026 · published ? · [6b68bbeb-7b2c-42f2-b271-fcb3aed4d4fc]
+   - stage = "procurement" · words: "Deadline for tenders: 2026-05-05"
+     second reader: The tender deadline supports procurement under the tender-stage rules.
+   ids: 9f73ef86-3a4c-4340-9a8d-3745f651328f
+
+#8 money/tender · second reader: missed · {"tender.title":"Korszerű mobil hőképfelderítő rendszerek"}
+   page: Korszerű mobil hőképfelderítő rendszerek · https://ted.europa.eu/en/notice/-/detail/298748-2026 · published ? · [6b68bbeb-7b2c-42f2-b271-fcb3aed4d4fc]
+   - tender.title = "Korszerű mobil hőképfelderítő rendszerek" · words: "Title: Korszerű mobil hőképfelderítő rendszerek"
+     second reader: Found by the second reader.
+   ids: 47d54ec8-68b9-472d-9e5d-926530b882f4
+
+#9 money/tender · second reader: ok · {"tender.deadline":"2026-04-09"}
+   page: Korszerű mobil hőképfelderítő rendszerek · https://ted.europa.eu/en/notice/-/detail/129773-2026 · published ? · [c2f45358-e9db-4d9f-a499-b8a244cb5792]
+   - tender.deadline = "2026-04-09" · words: "Deadline for tenders: 2026-04-09"
+     second reader: The page states the tender deadline as 2026-04-09.
+   ids: 1bf4dfd0-d008-478d-925f-9e147a92b5e7
+
+#10 money/tender · second reader: missed · {"tender.title":"Korszerű mobil hőképfelderítő rendszerek","tender.reference":"129773-2026"}
+   page: Korszerű mobil hőképfelderítő rendszerek · https://ted.europa.eu/en/notice/-/detail/129773-2026 · published ? · [c2f45358-e9db-4d9f-a499-b8a244cb5792]
+   - tender.title = "Korszerű mobil hőképfelderítő rendszerek" · words: "Title: Korszerű mobil hőképfelderítő rendszerek"
+     second reader: Found by the second reader.
+   - tender.reference = "129773-2026" · words: "TED notice 129773-2026 (cn-standard)"
+     second reader: Found by the second reader.
+   ids: ff066f77-77a5-46cf-b18e-5a3415bbe07f,f5bff03a-c05e-42f4-a4a7-5f250e18f272
+
+========== ACCOUNT 1c29ff27-9464-4c69-b3cf-4860641bafea · Hungarian Riot Police | Készenléti Rendőrség · 2 new facts (2 waiting)
+
+#1 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Pilóta nélküli légijárművek beszerzése (migráció) · https://ted.europa.eu/en/notice/-/detail/604372-2026 · published ? · [1be6242d-dc89-4b19-afdb-feaa2cbacb8f]
+   - stage = "procurement" · words: "A Készenléti Rendőrség feltételes közbeszerzési eljárást folytat"
+     EN: "The Készenléti Rendőrség is conducting a conditional public procurement procedure"
+     second reader: The quoted words differ from the page, which says “Az Készenléti Rendőrség…”, not “A Készenléti Rendőrség…”.
+   - date = "2026-10-01" · words: "Deadline for tenders: 2026-10-01"
+     second reader: The page states the full date 2026-10-01.
+   ids: d5d98ff3-f217-47cc-b370-75d93bf60644,62b4ac75-9317-435c-8b3d-196ccddd9808  (date row: 62b4ac75-9317-435c-8b3d-196ccddd9808)
+
+#2 money/tender · second reader: wrong · {"tender.title":"Pilóta nélküli légijárművek (migráció)","tender.reference":"604372-2026","tender.deadline":"2026-10-01"}
+   page: Pilóta nélküli légijárművek beszerzése (migráció) · https://ted.europa.eu/en/notice/-/detail/604372-2026 · published ? · [1be6242d-dc89-4b19-afdb-feaa2cbacb8f]
+   - tender.title = "Pilóta nélküli légijárművek (migráció)" · words: "„Pilóta nélküli légijárművek (migráció)” tárgyban"
+     EN: "concerning “Unmanned aircraft (migration)”"
+     second reader: The page’s full tender title is “Pilóta nélküli légijárművek beszerzése (migráció)”.
+   - tender.reference = "604372-2026" · words: "TED notice 604372-2026 (cn-standard)"
+     second reader: The notice reference matches the page.
+   - tender.deadline = "2026-10-01" · words: "Deadline for tenders: 2026-10-01"
+     second reader: The deadline and date match the page exactly.
+   ids: 3b0c2736-8fd1-433f-bb86-7b1c56843d14,f98c1eb8-10e6-483c-b9d7-a9a3cd51a8f1,1beb7127-9a21-44fc-b09a-0cc2c9cdc4e3
+
+========== ACCOUNT 436f43ae-9c55-4d60-bcb5-00fd464f61e7 · National Directorate General for Disaster Management | Belügyminisztérium Országos Katasztrófavédelmi Főigazgatóság · 2 new facts (2 waiting)
+
+#1 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Hungary-Budapest: Non-piloted aircraft · https://ted.europa.eu/en/notice/-/detail/87525-2022 · published ? · [cc28513b-4c14-48d4-b2fa-2428873dccfc]
+   - stage = "procurement" · words: "Contract nature: supplies"
+     EN: "Contract nature: supplies"
+     second reader: “Contract nature: supplies” does not by itself establish an approved contract, purchase, or tender.
+   ids: 5836f943-80fa-456f-9eda-2f09b7bbec1b
+
+#2 money/tender · second reader: missed · {"tender.title":"Pilóta nélküli légijárművek 2."}
+   page: Pilóta nélküli légijárművek 2. · https://ted.europa.eu/en/notice/-/detail/765585-2023 · published ? · [6d4f0921-43bb-4327-b777-2c8aec7df1e3]
+   - tender.title = "Pilóta nélküli légijárművek 2." · words: "Title: Pilóta nélküli légijárművek 2."
+     second reader: Found by the second reader.
+   ids: 2789bf2e-e87a-4f66-a372-97031b4c5a7c
+
+========== ACCOUNT ad7efc1c-4657-4557-8c1d-f73f9a839e21 · National Tax and Customs Administration | Nemzeti Adó- és Vámhivatal · 3 new facts (3 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Technikai erősítést kaptak a NAV drónjai - Nemzeti Adó- és Vámhivatal · https://nav.gov.hu/print/sajtoszoba/hirek/Technikai_erositest_kaptak_a_NAV_dronjai · published ? · [a2f9e492-c1a8-4b15-8a32-b1838dd4252f]
+   - stage = "deployed" · words: "A drónok már élesben is bizonyítottak"
+     EN: "The drones have already proved themselves in operational use."
+     second reader: The page says the drones have already proven themselves in live operation, supporting deployed.
+   ids: cb813c77-2a0e-49d2-9ffd-a04011099f35
+
+#2 stage · second reader: wrong · {"stage":"procurement"}
+   page: Technikai erősítést kaptak a NAV drónjai - Nemzeti Adó- és Vámhivatal · https://nav.gov.hu/print/sajtoszoba/hirek/Technikai_erositest_kaptak_a_NAV_dronjai · published ? · [a2f9e492-c1a8-4b15-8a32-b1838dd4252f]
+   - stage = "procurement" · words: "a korábban a NAV szervek részére biztosított drónokhoz egy kiegészítő csomagot, amely drón-akkumulátorokat, töltésbiztosító energiaforrást és beépíthető drónhordozó eszközöket tartalmazott"
+     EN: "an accessory package for the drones previously provided to NAV bodies, containing drone batteries, a charging-secure power source and installable drone-carrying equipment"
+     second reader: This describes donated equipment for previously supplied drones, not an approved contract, purchase, or tender.
+   ids: ed6d470c-4c0c-4754-b634-348d6d8537c4
+
+#3 money/grant · second reader: wrong · {"grant.amount":"16 millió forint"}
+   page: Technikai erősítést kaptak a NAV drónjai - Nemzeti Adó- és Vámhivatal · https://nav.gov.hu/print/sajtoszoba/hirek/Technikai_erositest_kaptak_a_NAV_dronjai · published ? · [a2f9e492-c1a8-4b15-8a32-b1838dd4252f]
+   - grant.amount = "16 millió forint" · words: "összesen mintegy 16 millió forint értékben adott át tolmácsgépeket, valamint a korábban a NAV szervek részére biztosított drónokhoz egy kiegészítő csomagot"
+     EN: "handed over interpreter devices and an accessory package for drones previously provided to NAV bodies, worth approximately 16 million forints in total"
+     second reader: The amount is stated as “mintegy 16 millió forint” (approximately 16 million), not exactly 16 million.
+   ids: 295ec78e-2d80-40ab-be1f-aae46ea2c27f

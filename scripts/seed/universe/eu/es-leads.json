@@ -1,0 +1,182 @@
+{
+  "country": "ES",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/es/country-map.md (BOE law pages, TED notices, own pages, INE municipality register)",
+  "rows": [
+    {
+      "name": "Port Authority of Barcelona",
+      "native_name": "Autoritat Portuària de Barcelona",
+      "country": "ES",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "portdebarcelona.cat",
+      "proof_url": "https://www.portdebarcelona.cat/en/node/1606908",
+      "checked_on": "2026-11-07",
+      "notes": "Port of general interest in Annex I TRLPEMM ('Tarragona y Barcelona en Cataluña', page 5270cfcf). Own page d0091281: DJI Dock 3 flown by the Policia Portuària."
+    },
+    {
+      "name": "Sant Josep de sa Talaia Town Council",
+      "native_name": "Ajuntament de Sant Josep de sa Talaia",
+      "country": "ES",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "santjosep.org",
+      "proof_url": "https://www.santjosep.org/es/tu-ayuntamiento/proyectos-financiados-con-fondos-europeos/implantacion-de-ecosistema-de-vigilancia-aerea-con-drones/",
+      "checked_on": "2026-11-07",
+      "notes": "Own page a0edc640 (dock bases for the Policía Local). Municipality in the INE register (e63a4d93)."
+    },
+    {
+      "name": "Sant Antoni de Portmany Town Council",
+      "native_name": "Ajuntament de Sant Antoni de Portmany",
+      "country": "ES",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "santantoni.net",
+      "proof_url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177031&menu=ultiDatos&idp=1254734710990",
+      "checked_on": "2026-11-07",
+      "notes": "Municipality in the INE Relación de municipios (page e63a4d93). Planned DJI Dock 2 (Hosteltur 829e861f)."
+    },
+    {
+      "name": "Santa Eulària des Riu Town Council",
+      "native_name": "Ajuntament de Santa Eulària des Riu",
+      "country": "ES",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "santaeulariadesriu.com",
+      "proof_url": "https://santaeulariadesriu.com/es/actualidad/noticias/9619-la-policia-local-de-santa-eulalia-inicia-un-proyecto-pionero-de-patrulla-aerea-con-drones-autonomos",
+      "checked_on": "2026-11-07",
+      "notes": "Own page 704b2e1c (autonomous drone trial with Wolf Avionic). Municipality in the INE register (e63a4d93)."
+    },
+    {
+      "name": "Getafe City Council",
+      "native_name": "Ayuntamiento de Getafe",
+      "country": "ES",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "getafe.es",
+      "proof_url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177031&menu=ultiDatos&idp=1254734710990",
+      "checked_on": "2026-11-07",
+      "notes": "Municipality in the INE register (e63a4d93). Plans an autonomous drone patrol (press d44748c4)."
+    },
+    {
+      "name": "Madrid City Council",
+      "native_name": "Ayuntamiento de Madrid",
+      "country": "ES",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "madrid.es",
+      "proof_url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177031&menu=ultiDatos&idp=1254734710990",
+      "checked_on": "2026-11-07",
+      "notes": "Capital. Runs the Cuerpo de Bomberos del Ayuntamiento de Madrid and the Policía Municipal (drone section). Municipality in the INE register (e63a4d93)."
+    },
+    {
+      "name": "Fire Service of the Community of Madrid",
+      "native_name": "Cuerpo de Bomberos de la Comunidad de Madrid",
+      "country": "ES",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "comunidad.madrid",
+      "proof_url": "https://www.comunidad.madrid/noticias/2025/05/12/comunidad-madrid-duplica-drones-e-incorpora-cinco-nuevos-operadores-su-unidad-especializada-cuerpo-bomberos",
+      "checked_on": "2026-11-07",
+      "notes": "Regional fire service (DLeg 1/2006 art. 3, page 2fdd57c2). Own page 60c551bb: drone unit."
+    },
+    {
+      "name": "Mossos d'Esquadra (Catalan police)",
+      "native_name": "Policia de la Generalitat - Mossos d'Esquadra",
+      "country": "ES",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "mossos.gencat.cat",
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1994-18777/texto/bloque/a1",
+      "checked_on": "2026-11-07",
+      "notes": "Ley 10/1994 de la Policía de la Generalidad-«Mossos d'Esquadra» (page 6a6c0bef). Regional police, typed like the German Landespolizei."
+    },
+    {
+      "name": "Ertzaintza (Basque police)",
+      "native_name": "Ertzaintza",
+      "country": "ES",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "ertzaintza.euskadi.eus",
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2020-9740/texto/bloque/a2",
+      "checked_on": "2026-11-07",
+      "notes": "DLeg 1/2020 Ley de Policía del País Vasco art. 2: 'El Cuerpo de Policía de la Comunidad Autónoma de Euskadi o Ertzaintza' (page 67c4b83f)."
+    },
+    {
+      "name": "National Police",
+      "native_name": "Policía Nacional",
+      "country": "ES",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policia.es",
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1986-6859/texto/bloque/anoveno",
+      "checked_on": "2026-11-07",
+      "notes": "LO 2/1986 art. 9 (page 8c6e06c8): 'Instituto Armado de naturaleza civil, dependiente del Ministro del Interior'."
+    },
+    {
+      "name": "Civil Guard",
+      "native_name": "Guardia Civil",
+      "country": "ES",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "guardiacivil.es",
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1986-6859/texto/bloque/anoveno",
+      "checked_on": "2026-11-07",
+      "notes": "LO 2/1986 art. 9 (page 8c6e06c8): 'Instituto Armado de naturaleza militar'. Insures 500 drones (TED f48cb309)."
+    },
+    {
+      "name": "General Secretariat for Civil Protection and Emergencies",
+      "native_name": "Secretaría General de Protección Civil y Emergencias",
+      "country": "ES",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "proteccioncivil.es",
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-3793/texto/bloque/a8-2",
+      "checked_on": "2026-11-07",
+      "notes": "RD 207/2024 art. 8 bis (page 78eac760), Ministerio del Interior."
+    },
+    {
+      "name": "Island Council of Gran Canaria",
+      "native_name": "Cabildo de Gran Canaria",
+      "country": "ES",
+      "agency_type": "regional_government",
+      "region": null,
+      "domain": "grancanaria.com",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/756653-2026",
+      "checked_on": "2026-11-07",
+      "notes": "TED 756653-2026 (page 912c7dfb), buyer 'Consejería de Área de Medio Ambiente, Clima, Energía y Conocimiento del Cabildo de Gran Canaria': Alertagran 7, sistema Integral de Drones de Emergencias."
+    },
+    {
+      "name": "Cantabria Regional Ministry of the Presidency, Justice and Security",
+      "native_name": "Consejería de Presidencia, Justicia, Seguridad y Simplificación Administrativa de la Comunidad Autónoma de Cantabria",
+      "country": "ES",
+      "agency_type": "regional_government",
+      "region": null,
+      "domain": "cantabria.es",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/712307-2024",
+      "checked_on": "2026-11-07",
+      "notes": "Buyer of TED 712307-2024 (page 906ba1df), emergency drone service; award 425340-2025 (62b6c663) to AEROMEDIA UAV."
+    },
+    {
+      "name": "Alcoi City Council",
+      "native_name": "Ajuntament d'Alcoi",
+      "country": "ES",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": "alcoi.org",
+      "proof_url": "https://www.alcoi.org/es/portal/noticias2025/noticia_0517.html",
+      "checked_on": "2026-11-07",
+      "notes": "Own page cc736975: four DJI drones for emergencies. Municipality in the INE register (e63a4d93)."
+    },
+    {
+      "name": "Foral Police of Navarre",
+      "native_name": "Policía Foral de Navarra",
+      "country": "ES",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policiaforal.navarra.es",
+      "proof_url": "https://www.navarra.es/es/-/nota-prensa/la-policia-foral-movilizara-a-342-agentes-y-se-realizara-vigilancia-del-trafico-con-drones-y-helicoptero-durante-las-javieradas-2025",
+      "checked_on": "2026-11-07",
+      "notes": "Gobierno de Navarra press note (page a9cca1d2): the Policía Foral uses drones for traffic watch. 16th row, added because the owner asked for the regional police where drones are shown."
+    }
+  ]
+}

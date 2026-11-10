@@ -1,0 +1,110 @@
+
+========== ACCOUNT ba021d9e-0117-4ec9-8b4a-cf3e2c15883b · Ministry of Interior of Bulgaria | Министерство на вътрешните работи · 2 new facts (2 waiting)
+
+#1 dock · second reader: wrong · {"count":20}
+   page: Осигуряване на съвременни технически средства за мониторинг на пътнотранспортни произшествия с две обособени позиции · https://ted.europa.eu/en/notice/-/detail/5308-2026 · published ? · [43202093-dbd0-4c90-a3cb-6aaed0abf5f1]
+   - count = 20 · words: "доставка на 20 броя безпилотни летателни системи и периферно оборудване"
+     EN: "delivery of 20 unmanned aerial systems and peripheral equipment"
+     second reader: The passage counts 20 unmanned aircraft systems, not docks.
+   ids: bee2550d-fb85-4159-b3e0-8e1cff8663da
+
+#2 money/tender · second reader: ok · {"tender.estimatedValue":1000000}
+   page: Осигуряване на съвременни технически средства за мониторинг на пътнотранспортни произшествия с две обособени позиции · https://ted.europa.eu/en/notice/-/detail/5308-2026 · published ? · [43202093-dbd0-4c90-a3cb-6aaed0abf5f1]
+   - tender.estimatedValue = 1000000 · words: "Estimated value: 1000000.00 BGN"
+     second reader: The estimated value is 1000000.00 BGN, equivalent to the proposed amount.
+   ids: 399d93f6-d3dc-410c-9cbd-fdb48cebc554
+
+========== ACCOUNT f8199999-c6ef-4ba9-838d-410d4cf6bdea · General Directorate National Police | Главна дирекция „Национална полиция“ · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Новини · https://mvr.bg/%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D0%BD%D0%B0-%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F/%D0%B0%D0%BA%D1%82%D1%83%D0%B0%D0%BB%D0%BD%D0%B0-%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F/%D0%BD%D0%BE%D0%B2%D0%B8%D0%BD%D0%B8/44394 · published ? · [2d4c49dd-3956-43f0-bfa0-e1dcc72a6e6c]
+   - stage = "intent" · words: "Той ще бъде използван като допълнително явно техническо средство за придобиване на картина в реално време за работата на полицейските екипи в столицата и страната"
+     EN: "It will be used as an additional overt technical means to obtain a real-time picture of the work of police teams in the capital and the country"
+     second reader: „ще бъде използван“ expresses a future intention, supporting the intent stage.
+   ids: c4cc439d-6f04-4b51-aaaa-164640ddba72
+
+========== ACCOUNT 197512b2-1217-43fe-880c-b95b33152f90 · General Directorate Fire Safety and Civil Protection | Главна дирекция „Пожарна безопасност и защита на населението“ · 4 new facts (4 waiting)
+
+#1 money/grant · second reader: ok · {"grant.programme":"Програма „Развитие на човешките ресурси“ 2021–2027 г."}
+   page: Българските пожарникари получават дронове, нова техника и оборудване за борба с горски пожари и бедствия (България, Новини) · https://balkanec.bg/balgarskite-pozharnikari-poluchavat-dronove-nova-tehnika-i-oborudvane-za-borba-s-gorski-pozhari-i-bedstviya-74803.html · published ? · [2de85596-c150-47c8-b554-7c009ff38202]
+   - grant.programme = "Програма „Развитие на човешките ресурси“ 2021–2027 г." · words: "се реализират по Програма „Развитие на човешките ресурси“ 2021–2027 г."
+     EN: "are being implemented under the Human Resources Development Programme 2021–2027."
+     second reader: The quoted text explicitly names the programme and its 2021–2027 period.
+   ids: b76a0491-b7f3-4d6a-a091-f3c4b6ef264f
+
+#2 money/grant · second reader: missed · {"grant.amount":"над 7 милиона евро"}
+   page: Българските пожарникари получават дронове, нова техника и оборудване за борба с горски пожари и бедствия (България, Новини) · https://balkanec.bg/balgarskite-pozharnikari-poluchavat-dronove-nova-tehnika-i-oborudvane-za-borba-s-gorski-pozhari-i-bedstviya-74803.html · published ? · [2de85596-c150-47c8-b554-7c009ff38202]
+   - grant.amount = "над 7 милиона евро" · words: "Проектите са на обща стойност над 7 милиона евро"
+     second reader: Found by the second reader.
+   ids: b04cc54f-1873-41fa-9a2a-94acd66703fd
+
+#3 money/tender · second reader: ok · {"tender.reference":"266741-2026","tender.deadline":"2026-05-18","tender.estimatedValue":"10225.84 EUR"}
+   page: Доставка на безпилотна летателна система за заснемане на публични събития · https://ted.europa.eu/en/notice/-/detail/266741-2026 · published ? · [d469e632-93a3-4927-81b7-d325004d6739]
+   - tender.reference = "266741-2026" · words: "TED notice 266741-2026 (cn-standard)"
+     EN: "TED notice 266741-2026 (cn-standard)"
+     second reader: The notice reference is stated exactly.
+   - tender.deadline = "2026-05-18" · words: "Deadline for tenders: 2026-05-18"
+     second reader: The page states this tender deadline exactly.
+   - tender.estimatedValue = "10225.84 EUR" · words: "Estimated value: 10225.84 EUR"
+     second reader: The estimated tender value is stated exactly.
+   - date = "2026-05-18" · words: "Deadline for tenders: 2026-05-18"
+     second reader: The page states this tender deadline exactly.
+   ids: 6eb1831e-ddbe-46fd-9564-dd8610715d5a,4fe89476-04d7-4bb7-897d-2e8ba2d4050d,09a64618-37ce-4093-a6f9-4b18ab3a83ad,f95e7cad-b3f5-47d6-ac87-910699285c89  (date row: f95e7cad-b3f5-47d6-ac87-910699285c89)
+
+#4 money/grant · second reader: wrong · {"grant.programme":"Програма „Околна среда“ 2021 – 2027 г.","grant.amount":"10225.84 EUR"}
+   page: Доставка на безпилотна летателна система за заснемане на публични събития · https://ted.europa.eu/en/notice/-/detail/266741-2026 · published ? · [d469e632-93a3-4927-81b7-d325004d6739]
+   - grant.programme = "Програма „Околна среда“ 2021 – 2027 г." · words: "финансиран по Програма „Околна среда“ 2021 – 2027 г."
+     EN: "funded under the Environment Programme 2021–2027"
+     second reader: The text names this programme as the project's funding programme.
+   - grant.amount = "10225.84 EUR" · words: "Estimated value: 10225.84 EUR"
+     second reader: 10225.84 EUR is the estimated value of the tender, not a grant amount.
+   ids: 7c5fb008-b69f-4115-a893-0e8075600c3c,1eb23a21-bb85-4ab7-a7af-bf82acb08cb3
+
+========== ACCOUNT 3037bacf-78ee-407e-9b1a-80293dc1983e · Burgas Municipality | Община Бургас · 3 new facts (3 waiting)
+
+#1 stage · second reader: wrong · {"stage":"procurement"}
+   page: Община Бургас дари високотехнологичен дрон с термокамера, нощно виждане и 3D заснемане на Пожарната | Община Бургас · https://www.burgas.bg/bg/novini/obshtina-burgas-dari-visokotehnologichen-dron-s-termokamera-noshtno-vizhdane-i-3d-zasnemane-na-pozharnata/ · published ? · [8f4f11de-f68d-4c4d-bf0a-050c475741a7]
+   - stage = "procurement" · words: "Община Бургас дари високотехнологичен дрон с термокамера, нощно виждане и 3D заснемане на Пожарната"
+     EN: "Burgas Municipality donated a high-tech drone with a thermal camera, night vision and 3D imaging to the Fire Department"
+     second reader: Заглавието казва, че общината е дарила дрона; это не закупка или тендер. Stage «procurement» не подтверждён.
+   ids: eb87ce29-9917-4c8c-8d94-19b24ed833f7
+
+#2 stage · second reader: missed · {"stage":"deployed"}
+   page: Община Бургас дари високотехнологичен дрон с термокамера, нощно виждане и 3D заснемане на Пожарната | Община Бургас · https://www.burgas.bg/bg/novini/obshtina-burgas-dari-visokotehnologichen-dron-s-termokamera-noshtno-vizhdane-i-3d-zasnemane-na-pozharnata/ · published ? · [8f4f11de-f68d-4c4d-bf0a-050c475741a7]
+   - stage = "deployed" · words: "Община Бургас дари високотехнологичен дрон с термокамера, нощно виждане и 3D заснемане на Пожарната"
+     second reader: Found by the second reader.
+   ids: 8cbbe46c-3a72-4f8d-8d6c-0ad4c3b15505
+
+#3 money/grant · second reader: wrong · {"grant.programme":"Хоризонт Европа 2021-2027","grant.amount":"101157707"}
+   page: Община Бургас дари високотехнологичен дрон с термокамера, нощно виждане и 3D заснемане на Пожарната | Община Бургас · https://www.burgas.bg/bg/novini/obshtina-burgas-dari-visokotehnologichen-dron-s-termokamera-noshtno-vizhdane-i-3d-zasnemane-na-pozharnata/ · published ? · [8f4f11de-f68d-4c4d-bf0a-050c475741a7]
+   - grant.programme = "Хоризонт Европа 2021-2027" · words: "който се осъществява с финансовата подкрепа на ЕС по програма Хоризонт Европа 2021-2027"
+     EN: "which is implemented with financial support from the EU under the Horizon Europe 2021–2027 programme"
+     second reader: В тексте прямо указано, что проект поддержан ЕС по программе «Хоризонт Европа 2021-2027».
+   - grant.amount = "101157707" · words: "проект „Повишаване на устойчивостта на критичната инфраструктура в Средиземноморието чрез изпълнение на инженерни природосъобразни решения“ (Med-IREN) No 101157707"
+     EN: "project “Increasing the resilience of critical infrastructure in the Mediterranean through the implementation of nature-based engineering solutions” (Med-IREN) No 101157707"
+     second reader: 101157707 обозначен как номер проекта Med-IREN, а не как сумма гранта.
+   ids: 0c0efaab-7957-4c3e-966d-4fa42fc4cd3e,47290385-16b3-4c15-80d4-cf7b7b2762e4
+
+========== ACCOUNT 92d447f1-ae9d-4166-96bc-b5abaaa9b4be · General Directorate Border Police | Главна дирекция „Гранична полиция“ · 3 new facts (3 waiting)
+
+#1 dock · second reader: wrong · {"count":3}
+   page: "Доставка и гаранционна поддръжка на привързани безпилотни летателни системи" · https://ted.europa.eu/en/notice/-/detail/2681-2025 · published ? · [1e6169a0-3eb3-42d2-bc90-c82b796fb62c]
+   - count = 3 · words: "доставка и гаранционна поддръжка на 3 (три) броя привързани безпилотни летателни системи"
+     EN: "delivery and warranty support of 3 (three) tethered unmanned aerial systems"
+     second reader: The count is of tethered unmanned aircraft systems, not docks.
+   ids: d9943b3f-c062-4d5c-af5e-fd98a6113600
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Новите дронове на "Гранична полиция" влизат в експлоатация от утре - По света и у нас - БНТ Новини · https://bntnews.bg/news/novite-dronove-na-granichna-policiya-vlizat-v-eksploataciya-ot-utre-1338582news.html · published ? · [89f9e410-db34-4c37-bf1c-b29bd98531e4]
+   - stage = "intent" · words: "Новите дронове, представени днес в академията на МВР в Пазарджик, започват работа от утре."
+     EN: "The new drones, presented today at the Ministry of Interior academy in Pazardzhik, start work tomorrow."
+     second reader: „започват работа от утре“ indicates the drones are intended to start operating tomorrow, not that they are already deployed.
+   ids: 26597b4a-5d89-4585-9e61-04afe69330d4
+
+#3 money/tender · second reader: wrong · {"tender.estimatedValue":1677525,"tender.deadline":"2024-12-18"}
+   page: "Доставка и гаранционна поддръжка на привързани безпилотни летателни системи" · https://ted.europa.eu/en/notice/-/detail/2681-2025 · published ? · [1e6169a0-3eb3-42d2-bc90-c82b796fb62c]
+   - tender.estimatedValue = 1677525 · words: "Estimated value: 1677525.00 BGN"
+     second reader: The stated estimated value is 1677525.00 BGN.
+   - tender.deadline = "2024-12-18" · words: "Contract concluded: 2024-12-18"
+     second reader: The date is stated as the contract conclusion date, not a tender deadline.
+   ids: d2edf81c-cd35-4b11-a452-45a38c98ca44,03768401-4702-4f6d-aeec-e946c0b0f45c

@@ -1,0 +1,396 @@
+
+========== ACCOUNT 20f6e094-6649-4cda-a6f6-5ea7264b2ef4 · Kymenlaakso Rescue Department | Kymenlaakson pelastuslaitos · 3 facts waiting
+#2 people · second reader: wrong · {"role":"pelastuspäällikkö","proofType":"posting","championRole":"running"}
+   page: Miehittämättömät ilma-alukset pelastustoimen suorituskykynä - Pelastustieto · https://pelastustieto.fi/pelastustieto-blogi/miehittamattomat-ilma-alukset-pelastustoimen-suorituskykyna/ · published ? · [950a8e3d-7453-4fd3-94b2-141deecb969f]
+   - role = "pelastuspäällikkö" · words: "Kymenlaakson pelastuslaitoksen pelastuspäällikkö Teemu Veneskari tarkastelee blogissaan pelastusrobotiikkaa suomalaisen pelastustoimen näkökulmasta."
+     EN: "Kymenlaakso Rescue Department chief of rescue"
+     second reader: “pelastuspäällikkö” is stated next to Teemu Veneskari’s name.
+   - proofType = "posting" · words: "Kymenlaakson pelastuslaitoksen pelastuspäällikkö Teemu Veneskari tarkastelee blogissaan pelastusrobotiikkaa suomalaisen pelastustoimen näkökulmasta."
+     EN: "Kymenlaakso Rescue Department chief of rescue Teemu Veneskari examines rescue robotics in his blog from the perspective of Finnish rescue services."
+     second reader: The passage says Teemu Veneskari discusses the subject in his blog, supporting “posting.”
+   - championRole = "running" · words: "Kymenlaakson pelastuslaitoksen pelastuspäällikkö Teemu Veneskari tarkastelee blogissaan pelastusrobotiikkaa suomalaisen pelastustoimen näkökulmasta."
+     EN: "Kymenlaakso Rescue Department chief of rescue Teemu Veneskari examines rescue robotics in his blog from the perspective of Finnish rescue services."
+     second reader: The passage identifies him as a rescue chief and blog author, not as having a “running” role.
+   ids: 4d20f670-a1a2-4ee2-a3fe-493d33a5484f,034a954a-75c3-4e2f-b456-68458bf16995,e5861879-5818-4202-b39d-80ac399b3e13
+
+#3 people · second reader: ok · {"role":"pelastuspäällikkö","proofType":"posting"}
+   page: Pelastusrobotiikka osaksi modernia pelastustoimea - Pelastustieto · https://pelastustieto.fi/pelastustieto-blogi/pelastusrobotiikka-osaksi-modernia-pelastustoimea/ · published ? · [78cbbdec-b610-467a-9326-6f1b8d5390c5]
+   - role = "pelastuspäällikkö" · words: "Kymenlaakson pelastuslaitoksen pelastuspäällikkö Teemu Veneskari tarkastelee blogissaan pelastusrobotiikkaa suomalaisen pelastustoimen näkökulmasta."
+     EN: "Kymenlaakso Rescue Department's rescue chief Teemu Veneskari examines rescue robotics in his blog from the perspective of Finnish rescue services."
+     second reader: The passage explicitly identifies Teemu Veneskari as pelastuspäällikkö.
+   - proofType = "posting" · words: "Teksti Teemu Veneskari"
+     EN: "Text by Teemu Veneskari"
+     second reader: “Teksti Teemu Veneskari” is the page’s text/byline credit.
+   ids: 39551e81-70cf-442d-b1e3-9c70d20fea43,20e10aa1-3095-49d4-8a94-9292f1592c2f
+
+
+========== ACCOUNT 2bff3ff7-b9e5-41aa-8145-be2dd580ffe1 · Helsinki City Rescue Department | Helsingin kaupungin pelastuslaitos · 4 facts waiting
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drooni voi jopa pelastaa ihmisen hengen – Pyhtäällä aiotaan testata, miten homma toimii · https://yle.fi/a/74-20073908 · published ? · [1cd01913-be75-4264-bf88-c8758bf9faa1]
+   - stage = "deployed" · words: "Esimerkiksi Helsingin pelastuslaitoksella on drooneja kolmella paloasemalla."
+     EN: "For example, Helsinki Rescue Department has drones at three fire stations."
+     second reader: It says the Helsinki Rescue Department has drones at three fire stations, supporting deployed status.
+   ids: 439b61ba-2d8d-4978-8049-f448fb36cbdc
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Malmin rivitalon sammuttamisessa auttoi drooni: tässä syyt, miksi lennokki on niin suuri apu · https://yle.fi/a/74-20016348 · published ? · [075d3435-7db1-42a5-a9fe-6a673623974f]
+   - stage = "deployed" · words: "Helsingin pelastuslaitos sai ensimmäiset drooninsa vuonna 2020."
+     EN: "Helsinki Rescue Department got its first drones in 2020."
+     second reader: Receiving the first drones in 2020 supports a deployed stage.
+   - date = "2020" · words: "Helsingin pelastuslaitos sai ensimmäiset drooninsa vuonna 2020."
+     EN: "Helsinki Rescue Department got its first drones in 2020."
+     second reader: The passage gives the year 2020, not a full date including month and day.
+   ids: 71092d03-97fb-4a20-8a4b-c82ce3ee7a33,981b2d91-a518-48cf-84b6-d1152ba13d5c  (date row: 981b2d91-a518-48cf-84b6-d1152ba13d5c)
+
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: Helsinki: Drones give water rescue teams a new advantage - Interreg Baltic Sea Region · https://interreg-baltic.eu/project-pilots/cityam/drones-give-water-rescue-teams-a-new-advantage/ · published ? · [1545831c-4761-4e57-a192-6284b2e6d118]
+   - stage = "pilot" · words: "At the end of August, in Helsinki, a pilot was conducted to see if a drone could transport a rescue buoy, a flotation device that opens upon water contact."
+     second reader: The page explicitly describes the Helsinki activity as a pilot.
+   ids: d19adfb7-1581-45a9-9fbd-533d1ef372e8
+
+#4 people · second reader: ok · {"role":"päivystävä palomestari","proofType":"quoted"}
+   page: Malmin rivitalon sammuttamisessa auttoi drooni: tässä syyt, miksi lennokki on niin suuri apu · https://yle.fi/a/74-20016348 · published ? · [075d3435-7db1-42a5-a9fe-6a673623974f]
+   - role = "päivystävä palomestari" · words: "Helsingin kaupungin pelastuslaitoksen päivystävä palomestari Toni Kannikoski kertoo, että droonia käytetään palopaikalla tiedusteluun."
+     EN: "The on-duty fire chief of Helsinki City Rescue Department, Toni Kannikoski, says that the drone is used for reconnaissance at the scene of a fire."
+     second reader: The named role is written next to Toni Kannikoski.
+   - proofType = "quoted" · words: "Helsingin kaupungin pelastuslaitoksen päivystävä palomestari Toni Kannikoski kertoo, että droonia käytetään palopaikalla tiedusteluun."
+     EN: "The on-duty fire chief of Helsinki City Rescue Department, Toni Kannikoski, says that the drone is used for reconnaissance at the scene of a fire."
+     second reader: Passage names Toni Kannikoski and reports him describing the drone’s use at fire scenes.
+   - role = "viestintäasiantuntija" · words: "Pelastuslaitoksen viestintäasiantuntija Antti Salminen kertoo, että droonien määrää on tarkoitus lisätä."
+     EN: "Rescue Department communications specialist Antti Salminen says that the number of drones is intended to be increased."
+     second reader: The named role viestintäasiantuntija is written next to Antti Salminen.
+   ids: 0e544d09-36a7-4428-bc22-157846cd541d,85ca0ad9-685b-47de-b4a5-6129da641567,647577ee-3e00-4eee-b212-2d485f6b9a9b
+
+
+========== ACCOUNT 2c354d9e-2fde-41d0-a357-ead440fe9918 · Ostrobothnia Police Department | Pohjanmaan poliisilaitos · 3 facts waiting
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Pohjanmaan poliisikin lennättää yhä useammin droonia – suurin hyöty liikenneonnettomuuksissa ja kadonneen etsinnöissä · https://yle.fi/a/74-20044217 · published ? · [725539a6-6d30-4e71-8739-3af8bc647132]
+   - stage = "deployed" · words: "Kauko-ohjattavaa kaveria lennätetään Pohjanmaan alueella jo päivittäin, muun muassa onnettomuustilanteissa ja etsinnöissä."
+     EN: "A remotely controlled companion is already flown daily in the Ostrobothnia region, including at accident scenes and during searches."
+     second reader: The text says drones are flown in the region daily, supporting that they are in use.
+   ids: 47c9fde6-b965-489e-ab6e-33ebe4dce37b
+
+#2 stage · second reader: ok · {"stage":"expanded"}
+   page: Pohjanmaan poliisikin lennättää yhä useammin droonia – suurin hyöty liikenneonnettomuuksissa ja kadonneen etsinnöissä · https://yle.fi/a/74-20044217 · published ? · [725539a6-6d30-4e71-8739-3af8bc647132]
+   - stage = "expanded" · words: "Pohjalaismaakunnissa drooneja on lennätetty nyt pari kolme vuotta, ja käyttö on laajentunut koko ajan."
+     EN: "Drones have been flown in the Ostrobothnia regions for two or three years now, and their use has continued to expand."
+     second reader: The text says drone use has expanded continuously in the Ostrobothnian regions.
+   ids: 33f76293-b657-4c57-a253-06b6bcf1111a
+
+#3 people · second reader: ok · {"role":"komisario","proofType":"quoted"}
+   page: Pohjanmaan poliisikin lennättää yhä useammin droonia – suurin hyöty liikenneonnettomuuksissa ja kadonneen etsinnöissä · https://yle.fi/a/74-20044217 · published ? · [725539a6-6d30-4e71-8739-3af8bc647132]
+   - role = "komisario" · words: "vahvistaa komisario Pauli Latvanen Pohjanmaan poliisista."
+     EN: "Commissioner Pauli Latvanen of the Ostrobothnia Police Department confirms."
+     second reader: The passage identifies Pauli Latvanen as a komisario.
+   - proofType = "quoted" · words: "– Drooni on uusi laite, jota poliisi käyttää tehtävillään ahkerasti, vahvistaa komisario Pauli Latvanen Pohjanmaan poliisista."
+     EN: "“The drone is a new device that the police use actively in their duties,” confirms Commissioner Pauli Latvanen of the Ostrobothnia Police Department."
+     second reader: The passage directly quotes and attributes the statement to Pauli Latvanen.
+   ids: 32c9a856-d67b-49d3-b23b-b82a4128fe52,ec96b792-6c89-4fbb-9b80-149b60c5f8a0
+
+
+========== ACCOUNT 3c38ddaf-35ef-45f3-bf0f-69e3ff521a4d · Finnish Border Guard | Rajavartiolaitos · 15 facts waiting
+#3 stage · second reader: - · {"stage":"ended"}
+   page: Micro-UAS Procurement · https://ted.europa.eu/en/notice/-/detail/730122-2026 · published ? · [3bebe928-8bd8-422d-b1b3-c5ca007e1b81]
+   - stage = "ended" · words: "The Contracting Authority has found the set technical requirements of the procurement to be unnecessarily strict, and will thus cancel the procurement."
+   ids: 6d516496-7c56-4911-be6e-2b3360b30eeb
+
+#8 stage · second reader: ok · {"stage":"procurement"}
+   page: Micro-UAS Procurement · https://ted.europa.eu/en/notice/-/detail/353099-2026 · published ? · [a91218d3-8fff-403d-80d3-2bdaea346189]
+   - stage = "procurement" · words: "The Finnish Border Guard (later also Contracting Authority) is launching a restricted procurement procedure for the procurement of small unmanned aircraft systems (hereinafter referred to as the UAS) and is inviting suppliers to request participation."
+     second reader: The page says the Border Guard is launching a restricted procurement procedure.
+   ids: 63900b49-6e81-4b15-ae6d-26dfc9ff75b0
+
+#9 money/tender · second reader: - · {"tender.estimatedValue":"450000 EUR"}
+   page: Micro-UAS Procurement · https://ted.europa.eu/en/notice/-/detail/730122-2026 · published ? · [3bebe928-8bd8-422d-b1b3-c5ca007e1b81]
+   - tender.estimatedValue = "450000 EUR" · words: "Estimated value: 450000 EUR"
+   ids: 6e84c80e-4966-41e2-ad5c-929478fa7386
+
+#13 money/tender · second reader: ok · {"tender.estimatedValue":"450 000 €"}
+   page: Micro-UAS Procurement · https://ted.europa.eu/en/notice/-/detail/353099-2026 · published ? · [a91218d3-8fff-403d-80d3-2bdaea346189]
+   - tender.estimatedValue = "450 000 €" · words: "The total estimated value of this procurement is 450 000 €."
+     second reader: The quoted sentence states the estimated value as 450 000 €.
+   ids: 69745377-077f-4d77-bb4b-f0499e2f6544
+
+
+========== ACCOUNT 3f201bf0-ae0c-4786-b7f4-ff3a5230e911 · Central Finland Police Department | Sisä-Suomen poliisilaitos · 8 facts waiting
+#2 dock · second reader: ok · {"site":"lägescentralen vid polisinrättningen i Inre Finland"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Poliisiammattikorkeakoulu · https://polamk.fi/-/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=sv_SE · published ? · [24aec02d-2cbe-41e4-9728-c1cf1924455b]
+   - site = "lägescentralen vid polisinrättningen i Inre Finland" · words: "I projektet installeras en väderskyddad dockningsstation på taket i Polisyrkeshögskolans byggnad, som fjärrstyrs från lägescentralen vid polisinrättningen i Inre Finland."
+     EN: "In the project, a weather-protected docking station will be installed on the roof of the Police University College building, remotely controlled from the situation centre at the Central Finland Police Department."
+     second reader: Texten anger fjärrstyrning från lägescentralen vid polisinrättningen i Inre Finland.
+   ids: e3eb1f46-7915-4ee4-874e-94c1abc19c2b
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Poliisiammattikorkeakoulu · https://polamk.fi/-/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=sv_SE · published ? · [24aec02d-2cbe-41e4-9728-c1cf1924455b]
+   - stage = "intent" · words: "Avsikten är att testningen av systemet i praktiken ska inledas i början av 2026."
+     EN: "The intention is for practical testing of the system to begin at the start of 2026."
+     second reader: Avsikten att inleda testningen i början av 2026 visar intent.
+   - date = "2026" · words: "Avsikten är att testningen av systemet i praktiken ska inledas i början av 2026."
+     EN: "The intention is for practical testing of the system to begin at the start of 2026."
+     second reader: Texten anger uttryckligen 2026.
+   ids: b31c3991-78c5-4ac8-a46b-2496873578ca,13c351aa-b85b-4f39-8354-4fb4866ee5bd  (date row: 13c351aa-b85b-4f39-8354-4fb4866ee5bd)
+
+#6 stage · second reader: ok · {"stage":"pilot"}
+   page: Drone in a box - Poliisiammattikorkeakoulu · https://polamk.fi/drone-in-a-box- · published ? · [7f49585a-bcd8-4e2b-b098-c958fa890f17]
+   - stage = "pilot" · words: "Projekti sisältää käytännön kokeilun ja sen arvioinnin sekä suositukset jatkotoimista."
+     EN: "The project includes a practical trial and its evaluation, as well as recommendations for further action."
+     second reader: The project explicitly includes a practical trial and its evaluation, supporting pilot.
+   - stage = "intent" · words: "Kokeilu monistetaan Kaakkois-Suomen poliisilaitoksen testialueelle."
+     EN: "The trial will be replicated in the test area of the Southeast Finland Police Department."
+     second reader: “Kokeilu monistetaan” describes a planned replication, so intent is justified.
+   ids: 117da23f-d0a6-4437-8032-2889a0e61f41,40bc58b5-a1c7-481e-b5a0-c973a50f66bb
+
+
+========== ACCOUNT 42459861-066f-4172-a7cb-35c16e146421 · Pyhtää | Pyhtää · 1 facts waiting
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Drooni voi jopa pelastaa ihmisen hengen – Pyhtäällä aiotaan testata, miten homma toimii · https://yle.fi/a/74-20073908 · published ? · [1cd01913-be75-4264-bf88-c8758bf9faa1]
+   - stage = "intent" · words: "Droonien testilennot alkaisivat Pyhtään lentokentällä aikataulun mukaan vuonna 2026."
+     EN: "Drone test flights would begin at Pyhtää Airport according to schedule in 2026."
+     second reader: Scheduled future test flights support intent, not a completed deployment.
+   - date = "2026" · words: "Droonien testilennot alkaisivat Pyhtään lentokentällä aikataulun mukaan vuonna 2026."
+     EN: "Drone test flights would begin at Pyhtää Airport according to schedule in 2026."
+     second reader: The passage states that test flights would begin in 2026 according to schedule.
+   ids: 27c82835-86a4-4290-a9e6-c14eebbd1783,2df0a305-dff8-4e13-8a04-0edba631f8d8  (date row: 2df0a305-dff8-4e13-8a04-0edba631f8d8)
+
+
+========== ACCOUNT 4654504d-e460-490e-b067-77579ae6f048 · Lapland Police Department | Lapin poliisilaitos · 3 facts waiting
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Lapin poliisin toimenkuva laajenee – virkavaltaa tarvitaan valvomaan sotilasliikennettä ja havainnoimaan drooneja · https://yle.fi/a/74-20188159 · published ? · [5c006cf0-bc73-492d-8a2f-47eef1f68e1a]
+   - stage = "deployed" · words: "Lapin poliisilla on muiden Suomen poliisilaitosten tavoin valmius havainnoida drooneja ja pysäyttää ne."
+     EN: "Lapland Police Department, like other Finnish police departments, is prepared to observe drones and stop them."
+     second reader: The page says Lapland Police has readiness to detect drones and stop them, supporting an in-use capability.
+   ids: 05a79919-a8e7-46dd-b6c7-4872705ad429
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Lapin poliisin toimenkuva laajenee – virkavaltaa tarvitaan valvomaan sotilasliikennettä ja havainnoimaan drooneja · https://yle.fi/a/74-20188159 · published ? · [5c006cf0-bc73-492d-8a2f-47eef1f68e1a]
+   - stage = "intent" · words: "Ja sitä suorituskykyä ollaan hankkimassa lisää."
+     EN: "And more of that capability is being acquired."
+     second reader: The page says they are acquiring more of that capability, which supports intent.
+   ids: 7132d2ce-aa6b-4610-bea8-d00517f5808c
+
+#3 people · second reader: not_supported · {"championRole":"running"}
+   page: Lapin poliisin toimenkuva laajenee – virkavaltaa tarvitaan valvomaan sotilasliikennettä ja havainnoimaan drooneja · https://yle.fi/a/74-20188159 · published ? · [5c006cf0-bc73-492d-8a2f-47eef1f68e1a]
+   - championRole = "running" · words: "Poliisiylitarkastajana toimiva Vesa Pihajoki aloittaa Lapin poliisin johdossa vuoden vaihteessa"
+     EN: "Senior Police Inspector Vesa Pihajoki will begin leading Lapland Police at the turn of the year."
+     second reader: The words name Pihajoki and his upcoming leadership role, but do not state that his role is “running” the programme.
+   ids: 87447330-9c40-4433-b7f5-17442213889a
+
+
+========== ACCOUNT 6e5294c4-1197-45af-b188-b28de3a7130c · Imatra | Imatra · 1 facts waiting
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Droonivalvontaa ilman lennättäjää Imatralla - Reserviläinen · https://reservilainen.fi/droonivalvontaa-ilman-lennattajaa-imatralla/ · published ? · [aa823bf5-d664-4fc5-b21a-61d7eea8e0dd]
+   - stage = "deployed" · words: "Imatran kaupungin riskienhallinta- ja turvallisuuspäällikön Samuel Venäläisen mukaan järjestelmä on nyt ollut noin vuoden käytössä."
+     EN: "According to Samuel Venäläinen, risk management and security manager of the City of Imatra, the system has now been in use for about a year."
+     second reader: The passage says the system has been in use for about a year, supporting deployed.
+   ids: 77636a52-e728-4d6c-92e6-3271f740f96f
+
+
+========== ACCOUNT 7c9b1996-abe9-43c2-b257-bc62080459e8 · Voluntary Rescue Service (Vapepa) | Vapaaehtoinen pelastuspalvelu · 3 facts waiting
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Egen drönare med värmekamera hjälper Frivilliga räddningstjänsten att hitta försvunna personer · https://yle.fi/a/7-10085180 · published ? · [f8398dc4-937c-40bf-a153-c62121391200]
+   - stage = "procurement" · words: "organisationen tack vare bidrag kunnat införskaffa."
+     EN: "the organization has been able to acquire thanks to a grant"
+     second reader: The text says the organization acquired the drone thanks to a grant, supporting procurement.
+   ids: 1d2a1610-c05e-4126-b21c-1675e064fd90
+
+#3 people · second reader: wrong · {"role":"Dagens övning leds av","proofType":"quoted"}
+   page: Egen drönare med värmekamera hjälper Frivilliga räddningstjänsten att hitta försvunna personer · https://yle.fi/a/7-10085180 · published ? · [f8398dc4-937c-40bf-a153-c62121391200]
+   - role = "Dagens övning leds av" · words: "Dagens övning leds av Roger Norrgård"
+     EN: "Today's exercise is led by Roger Norrgård"
+     second reader: The words say Roger Norrgård leads the exercise; the proposed value is a phrase, not a role.
+   - proofType = "quoted" · words: "– Det är inte så hemskt svårt. När jag har undervisat en grupp i skolan har alla lärt sig flyga drönare och ingen har underkänts. Alla lär sig, säger Holm."
+     EN: "“It’s not that terribly difficult. When I’ve taught a group at school, everyone has learned to fly drones and no one has failed. Everyone learns,” says Holm."
+     second reader: The passage is a direct quotation attributed to Holm.
+   ids: db5286b9-a8eb-4acb-874b-5d4713b23c0c,a6a7c586-f1a2-4ad1-8bca-87bf88afcdd4
+
+
+========== ACCOUNT a09a5561-2a94-433a-824e-97fbd3fed340 · Police University College | Poliisiammattikorkeakoulu · 13 facts waiting
+#6 stage · second reader: - · {"stage":"intent"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published ? · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - stage = "intent" · words: "The Police University College is investigating how a remote controlled unmanned aerial vehicle (drone-in-a-box) system could be utilized in operational police work."
+   ids: 0aced353-0417-4a46-b60e-17f3358ee517
+
+#10 people · second reader: - · {"role":"Superintendent","proofType":"quoted"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published ? · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - role = "Superintendent" · words: "According to Superintendent Sami Hätönen, a drone-in-a-box system provides undeniable benefits to police work."
+   - proofType = "quoted" · words: "According to Superintendent Sami Hätönen, a drone-in-a-box system provides undeniable benefits to police work."
+   ids: 96859c5d-4418-4cfd-97ea-ec67fa3115e2,41889322-0189-4e37-a2f1-cc7f6c825970
+
+#11 date · second reader: - · {}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published ? · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - date = "2026" · words: "The plan is to begin the practical testing phase of the system in early 2026."
+   ids: be20157d-87b9-4f11-aca9-264e67bec943  (date row: be20157d-87b9-4f11-aca9-264e67bec943)
+
+
+========== ACCOUNT a6894ff8-0044-4666-9520-ec35f33f9f58 · Pohjois-Pohjanmaan hyvinvointialue | Pohjois-Pohjanmaan hyvinvointialue · 2 facts waiting
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Pohjois-Pohjanmaalla harjoiteltiin hybridivaikuttamisen torjuntaa – drooni-iskut ja erikoisjoukot mukana · https://yle.fi/a/74-20212564 · published ? · [e64e69fd-e401-490e-a8b2-fd256f160846]
+   - stage = "deployed" · words: "Ensimmäistä kertaa harjoituksessa oli mukana Pohjois-Pohjanmaan hyvinvointialue Pohde, joka vastasi evakuointikeskuksen perustamisesta Tyrnävälle."
+     EN: "For the first time, the North Ostrobothnia wellbeing services county Pohde took part in the exercise and was responsible for establishing an evacuation centre in Tyrnävä."
+     second reader: The passage describes Pohde taking part in an exercise and setting up an evacuation centre; it does not establish a deployed drone programme.
+   - date = "2026" · words: "28.2.2026 13:05"
+     EN: "28 February 2026 13:05"
+     second reader: The passage gives the full date 28.2.2026, not just the year.
+   ids: c8eab8a4-868d-4a8d-a2b1-6fb7c9b6cd88,876091cc-3fc4-4a56-92f3-6016b01bd8a7  (date row: 876091cc-3fc4-4a56-92f3-6016b01bd8a7)
+
+#2 people · second reader: ok · {"role":"Pohteen vastuuyksikköpäällikkö","proofType":"quoted"}
+   page: Pohjois-Pohjanmaalla harjoiteltiin hybridivaikuttamisen torjuntaa – drooni-iskut ja erikoisjoukot mukana · https://yle.fi/a/74-20212564 · published ? · [e64e69fd-e401-490e-a8b2-fd256f160846]
+   - role = "Pohteen vastuuyksikköpäällikkö" · words: "Tämä on meille ensimmäinen kerta, niin olemme oppimassa uutta. Täällä on paljon tuttua asiaa, kuten asiakkaiden kohtaaminen, kertoi Pohteen vastuuyksikköpäällikkö Tarja Kinnunen."
+     EN: "“This is our first time, so we are learning new things. There is a lot here that is familiar, such as meeting clients,” said Pohde service unit manager Tarja Kinnunen."
+     second reader: The passage identifies Tarja Kinnunen as Pohde's vastuuyksikköpäällikkö.
+   - proofType = "quoted" · words: "Tämä on meille ensimmäinen kerta, niin olemme oppimassa uutta. Täällä on paljon tuttua asiaa, kuten asiakkaiden kohtaaminen, kertoi Pohteen vastuuyksikköpäällikkö Tarja Kinnunen."
+     EN: "“This is our first time, so we are learning new things. There is a lot here that is familiar, such as meeting clients,” said Pohde service unit manager Tarja Kinnunen."
+     second reader: The words explicitly say Tarja Kinnunen kertoi the quoted statement.
+   ids: a886a8ef-4b29-48e4-abaa-8990274c34d4,e975df6d-0c3e-4fcf-8bb1-df21ff4307d7
+
+
+========== ACCOUNT c405baf6-1e70-4f61-b390-014cf32afce8 · National Emergency Supply Agency | Huoltovarmuuskeskus · 2 facts waiting
+#1 stage · second reader: - · {"stage":"intent"}
+   page: Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment · https://ted.europa.eu/en/notice/-/detail/607448-2026 · published ? · [2865862f-41bf-4d48-8584-6573eda76a4b]
+   - stage = "intent" · words: "the National Emergency Supply Agency (hereinafter "NESA") is preparing in cooperation with Radiation and Nuclear Safety Authority (hereinafter "STUK") the procurement of remotely operated ground and aerial platforms equipped with ionizing radiation measurement devices."
+   - date = "2026" · words: "following quantities will be procured during 2026"
+   ids: ce648806-c3ae-42ec-af44-1f4550bd572e,60441753-aae4-4bef-984e-27ec20ce9d02  (date row: 60441753-aae4-4bef-984e-27ec20ce9d02)
+
+#2 money/tender · second reader: - · {"tender.estimatedValue":"11000000 EUR"}
+   page: Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment · https://ted.europa.eu/en/notice/-/detail/607448-2026 · published ? · [2865862f-41bf-4d48-8584-6573eda76a4b]
+   - tender.estimatedValue = "11000000 EUR" · words: "Estimated value: 11000000 EUR"
+   ids: e89134b0-48dc-4d9c-ac33-3323610df1e3
+
+
+========== ACCOUNT c64e7cfc-720a-4c83-81b0-80051a78175c · Southeast Finland Police Department | Kaakkois-Suomen poliisilaitos · 13 facts waiting
+#1 dock · second reader: ok · {"site":"Kouvolan pääpoliisiaseman katolle"}
+   page: Poliisi ottaa Kouvolassa käyttöön etäohjattavat droonit – Apuna vaarallisissa tehtävissä | Paikalliset | Kouvolan Sanomat · https://www.kouvolansanomat.fi/paikalliset/9526334 · published ? · [0afc6bb4-bf99-46b4-ae50-6f7d34b7204f]
+   - site = "Kouvolan pääpoliisiaseman katolle" · words: "Drooni-laatikko sijoitetaan Kouvolan pääpoliisiaseman katolle."
+     EN: "The drone box will be placed on the roof of the Kouvola main police station."
+     second reader: The text explicitly places the drone box on the roof of Kouvola main police station.
+   ids: d0a7ca04-28f1-46c6-994a-995c07b140c0
+
+#2 stage · second reader: - · {"stage":"intent"}
+   page: Drone in a box - Police University College · https://polamk.fi/en/drone-in-a-box-en · published ? · [b1fbaede-4b4d-4a36-b255-26273a3f20de]
+   - stage = "intent" · words: "These trials will be replicated in the test area of Southeastern Finland Police Department."
+   ids: 536ce216-678c-4656-9a4b-c6b2de3b8236
+
+#3 stage · second reader: - · {"stage":"intent"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published ? · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - stage = "intent" · words: "In addition to Tampere, similar testing will be carried out in the area of Southeastern Finland Police Department."
+   - date = "2026" · words: "The plan is to begin the practical testing phase of the system in early 2026. In addition to Tampere, similar testing will be carried out in the area of Southeastern Finland Police Department."
+   ids: 199cadf1-0faa-4ddf-aa66-87363b4ba34c,6b5d6c72-1268-4762-9c90-dbd7e356cd60  (date row: 6b5d6c72-1268-4762-9c90-dbd7e356cd60)
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Poliisiammattikorkeakoulu · https://polamk.fi/-/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=sv_SE · published ? · [24aec02d-2cbe-41e4-9728-c1cf1924455b]
+   - stage = "intent" · words: "Avsikten är att testningen av systemet i praktiken ska inledas i början av 2026. Utöver Tammerfors utförs motsvarande testning inom polisinrättningen i Sydöstra Finland."
+     EN: "The intention is for practical testing of the system to begin at the start of 2026. In addition to Tampere, corresponding testing will be carried out within the Southeastern Finland Police Department."
+     second reader: Testningen ska inledas senare; formuleringen visar intent.
+   - date = "2026" · words: "Avsikten är att testningen av systemet i praktiken ska inledas i början av 2026."
+     EN: "The intention is for practical testing of the system to begin at the start of 2026."
+     second reader: Texten anger uttryckligen 2026.
+   ids: 05ae7c69-021f-470e-bbe4-2db55c2249c7,c3c4e894-fefa-43c0-86c0-feddce536a48  (date row: c3c4e894-fefa-43c0-86c0-feddce536a48)
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: Drone in a box - Poliisiammattikorkeakoulu · https://polamk.fi/drone-in-a-box- · published ? · [7f49585a-bcd8-4e2b-b098-c958fa890f17]
+   - stage = "intent" · words: "Kokeilu monistetaan Kaakkois-Suomen poliisilaitoksen testialueelle."
+     EN: "The trial will be replicated in the test area of the Southeast Finland Police Department."
+     second reader: “Kokeilu monistetaan” describes a planned replication, so intent is justified.
+   ids: 1a8c78df-e272-4b24-b6c3-0f7c6fa79ae7
+
+#6 stage · second reader: ok · {"stage":"pilot"}
+   page: Poliisilla uusi droonikokeilu – vakavat terveiset Ukrainasta · https://www.is.fi/kotimaa/art-2000012069936.html · published ? · [f1c6677f-77b5-45d6-a493-75f1bb82ea25]
+   - stage = "pilot" · words: "Poliisi kokeilee droonien käyttöä uudella tavalla Tampereella ja Kouvolassa."
+     EN: "The police are testing a new way to use drones in Tampere and Kouvola."
+     second reader: The quoted sentence supports a pilot stage, though the proposal does not identify an agency.
+   ids: f6b2ebb6-b075-4eef-90cd-e7254b5f516f
+
+#8 stage · second reader: ok · {"stage":"intent"}
+   page: Poliisi ottaa uudenlaisia lentäviä drooneja käyttöön Kouvolassa · https://yle.fi/a/74-20210152 · published ? · [bdc7dfc6-89ef-4d5c-bdf5-19e14531bcda]
+   - stage = "intent" · words: "Kaakkois-Suomen poliisi ottaa käyttöönsä etäohjattavia drooneja."
+     EN: "Southeastern Finland Police Department is taking remotely piloted drones into use."
+     second reader: The page describes a planned introduction; operational drone use follows installation.
+   - date = "2026" · words: "13.2.2026 14:03"
+     EN: "13.2.2026 14:03"
+     second reader: The page date is 13.2.2026 14:03.
+   ids: bc4e375a-a057-4d8c-ac8d-5a8ac6413c00,8d268d3f-0d65-4578-ac8d-f62d5d7b6d11  (date row: 8d268d3f-0d65-4578-ac8d-f62d5d7b6d11)
+
+#9 stage · second reader: ok · {"stage":"intent"}
+   page: Poliisi ottaa Kouvolassa käyttöön etäohjattavat droonit – Apuna vaarallisissa tehtävissä | Paikalliset | Kouvolan Sanomat · https://www.kouvolansanomat.fi/paikalliset/9526334 · published ? · [0afc6bb4-bf99-46b4-ae50-6f7d34b7204f]
+   - stage = "intent" · words: "Kaakkois-Suomen poliisin käyttöön tulee etäohjattavia drooneja."
+     EN: "Remotely controlled drones will be introduced for the use of the Southeastern Finland Police Department."
+     second reader: The sentence says the drones will come into use, supporting intent.
+   ids: 5754025e-2c3b-4eb6-89b6-84a57b5c6bf5
+
+#10 stage · second reader: ok · {"stage":"pilot"}
+   page: Poliisi voi nyt lähettää droonin edeltä rikospaikalle Kouvolassa ja Tampereella · https://yle.fi/a/74-20231075 · published ? · [d84afe1f-a6a1-4ba3-aae9-41c9437db9f7]
+   - stage = "pilot" · words: "Kyseessä on Kouvolan poliisiaseman ja Poliisiammattikorkeakoulun (Polamk) pilottikokeilu."
+     EN: "This is a pilot trial by Kouvola Police Station and the Police University College (Polamk)."
+     second reader: The text explicitly calls it a pilot experiment.
+   ids: e5916119-52fa-4e31-bcf0-55604a7a9843
+
+#11 people · second reader: wrong · {"role":"Ylikomisario","proofType":"quoted","championRole":"running"}
+   page: Poliisi ottaa uudenlaisia lentäviä drooneja käyttöön Kouvolassa · https://yle.fi/a/74-20210152 · published ? · [bdc7dfc6-89ef-4d5c-bdf5-19e14531bcda]
+   - role = "Ylikomisario" · words: "Ylikomisario Jukka Lankinen kertoo, että Kaakkois-Suomen poliisissa ei ole nimetty tehtäviä, joita erityisesti suoritettaisiin drooneilla."
+     EN: "Chief Superintendent Jukka Lankinen says that the Southeastern Finland Police has not designated tasks that would especially be carried out with drones."
+     second reader: The passage names Jukka Lankinen as Ylikomisario.
+   - proofType = "quoted" · words: "– Drooneja tullaan käyttämään erilaisissa poliisitehtävissä laidasta laitaan, Lankinen sanoo."
+     EN: "“Drones will be used across a wide range of police tasks,” Lankinen says."
+     second reader: The passage is a direct quotation attributed to Lankinen.
+   - championRole = "running" · words: "Ylikomisario Jukka Lankinen kertoo, että Kaakkois-Suomen poliisissa ei ole nimetty tehtäviä, joita erityisesti suoritettaisiin drooneilla."
+     EN: "Chief Superintendent Jukka Lankinen says that the Southeastern Finland Police has not designated tasks that would especially be carried out with drones."
+     second reader: The passage says no particular drone tasks have been named; it does not establish a running champion role.
+   ids: 8452911e-258d-4e82-a471-16114e0e2325,ce108e6c-6943-4986-8a06-b51651003a96,35f22d5f-b78a-41da-adf8-bbde8ab8ddbc
+
+#12 people · second reader: wrong · {"championRole":"running","role":"Pilottikokeilun ohjausryhmän puheenjohtaja, ylikomisario","proofType":"quoted"}
+   page: Poliisi voi nyt lähettää droonin edeltä rikospaikalle Kouvolassa ja Tampereella · https://yle.fi/a/74-20231075 · published ? · [d84afe1f-a6a1-4ba3-aae9-41c9437db9f7]
+   - championRole = "running" · words: "Pilottikokeilun ohjausryhmän puheenjohtaja, ylikomisario Asko Sartanen kertoo"
+     EN: "The chair of the pilot trial's steering group, Chief Superintendent Asko Sartanen, says"
+     second reader: The words identify Asko Sartanen as steering-group chair, not as 'running' the programme.
+   - role = "Pilottikokeilun ohjausryhmän puheenjohtaja, ylikomisario" · words: "Pilottikokeilun ohjausryhmän puheenjohtaja, ylikomisario Asko Sartanen kertoo"
+     EN: "The chair of the pilot trial's steering group, Chief Superintendent Asko Sartanen, says"
+     second reader: The passage gives this title and rank next to Asko Sartanen's name.
+   - role = "ylikomisario" · words: "ylikomisario Jukka Lankinen Kaakkois-Suomen poliisista"
+     EN: "Chief Superintendent Jukka Lankinen of the Southeast Finland Police"
+     second reader: The text identifies Jukka Lankinen as ylikomisario.
+   - proofType = "quoted" · words: "Droonia voi käyttää samoihin tehtäviin kuin muitakin poliisipartioiden drooneja, kertoo ylikomisario Jukka Lankinen Kaakkois-Suomen poliisista."
+     EN: "The drone can be used for the same tasks as other police patrol drones, says Chief Superintendent Jukka Lankinen of the Southeast Finland Police."
+     second reader: The passage attributes the statement to Jukka Lankinen.
+   ids: ad290142-958f-48fb-8f8c-c6050ce2b58f,c0f98752-660a-4d0e-88d1-fb6fef4e5fb6,50fd59a2-8e03-4e97-94f1-4038de378452,4352ddb5-abbb-4d5c-8c4a-bd16d49715cb
+
+
+========== ACCOUNT c9b72576-df4d-4281-9295-4c5a6f867732 · Western Uusimaa Police Department | Länsi-Uudenmaan poliisilaitos · 2 facts waiting
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Poliisi nostaa droonin ilmaan jopa 150 kertaa vuodessa Lohjan seudulla – drooneista tuli viranomaisten korvaamaton työväline · https://www.lansi-uusimaa.fi/paikalliset/9590524 · published ? · [aff4a141-b9ef-41a6-ab21-f2c708444d26]
+   - stage = "deployed" · words: "Poliisin drooni nousee Lohjan ja Raaseporin alueella ilmaan keskimäärin lähes joka toinen päivä."
+     EN: "The police drone takes off in the Lohja and Raasepori area on average almost every other day."
+     second reader: The drone regularly takes off in the stated area, supporting that it is currently deployed.
+   ids: 9649937b-3784-4866-a663-5284b2c2468a
+
+#2 date · second reader: ok · {}
+   page: Poliisi nostaa droonin ilmaan jopa 150 kertaa vuodessa Lohjan seudulla – drooneista tuli viranomaisten korvaamaton työväline · https://www.lansi-uusimaa.fi/paikalliset/9590524 · published ? · [aff4a141-b9ef-41a6-ab21-f2c708444d26]
+   - date = "2026-07-09" · words: "9.7.2026 5:00"
+     EN: "9 July 2026 5:00"
+     second reader: The page states the date and time as 9.7.2026 5:00.
+   ids: c026886e-bc16-4921-8b5f-3b3ca7fdcfe7  (date row: c026886e-bc16-4921-8b5f-3b3ca7fdcfe7)
+
+
+========== ACCOUNT cf0be3e8-06cd-47a4-98c7-6a28f4105a8c · Rovaniemi | Rovaniemi · 1 facts waiting
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Skal styrke transport og beredskap i nordområdene · https://www.narvik.kommune.no/nyheter/skal-styrke-transport-og-beredskap-i-nordomradene.6560.aspx · published ? · [f7d03f22-4963-4c0f-808b-226ccb0d2bbd]
+   - stage = "intent" · words: "Utforske bruk av droner til logistikk, overvåking og nødhjelpsinnsatser i avsidesliggende og vanskelig tilgjengelige områder."
+     EN: "Explore the use of drones for logistics, surveillance and emergency response in remote and difficult-to-access areas."
+     second reader: The text says to explore drone use, which supports intent.
+   ids: 17eb88a9-85dc-40c0-8985-e89eced2a27d
+
+
+========== ACCOUNT d56d91ea-0094-49b2-b709-8748ea303842 · Southwest Finland Rescue Department | Varsinais-Suomen pelastuslaitos · 2 facts waiting
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drönare i brandkårens tjänst – ny teknik kan rädda liv | Åbo Underrättelser · https://www.abounderrattelser.fi/artikel/dronare-i-brandkarens-tjanst-ny-teknik-kan-radda-liv/ · published ? · [24700409-771a-4332-a8bf-f9d178a5a99a]
+   - stage = "deployed" · words: "Drönarna är till stor hjälp vid olika sorters räddningsuppdrag."
+     EN: "The drones are a great help in various kinds of rescue missions."
+     second reader: The page says the drones are a great help in different kinds of rescue missions, supporting that they are in use.
+   ids: dc128d89-4ac3-4f1f-a6fb-3d6747d7cadd
+
+#2 people · second reader: wrong · {"proofType":"filmed"}
+   page: Drönare i brandkårens tjänst – ny teknik kan rädda liv | Åbo Underrättelser · https://www.abounderrattelser.fi/artikel/dronare-i-brandkarens-tjanst-ny-teknik-kan-radda-liv/ · published ? · [24700409-771a-4332-a8bf-f9d178a5a99a]
+   - proofType = "filmed" · words: "Eemu Hyvönen på Egentliga Finlands räddningsverk förevisar en av de många drönare som räddningsverket har skaffat de senaste åren."
+     EN: "Eemu Hyvönen at the Southwest Finland Rescue Department demonstrates one of the many drones the department has acquired in recent years."
+     second reader: The passage says Hyvönen presents a drone; it does not say the drone was filmed.
+   ids: e3e6fb29-b9b2-4392-8d1f-6b7f68be2ba5
+

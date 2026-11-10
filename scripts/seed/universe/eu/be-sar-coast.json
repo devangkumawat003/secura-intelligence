@@ -1,0 +1,40 @@
+{
+  "country": "BE",
+  "source_list": "Agentschap MDK (MRCC page), the Federal Police site, IKWV's own site and the Belgian Coast Guard partner list (kustwacht.be), checked 3 Nov 2026",
+  "rows": [
+    {
+      "name": "Maritime Rescue Coordination Centre Ostend (MRCC Oostende)",
+      "native_name": "Maritiem Reddings- en Coördinatiecentrum",
+      "country": "BE",
+      "agency_type": "search_and_rescue",
+      "region": "West-Vlaanderen",
+      "domain": null,
+      "proof_url": "https://www.agentschapmdk.be/nl/noodgevallen-op-zee-mrcc",
+      "checked_on": "2026-11-03",
+      "notes": "The page names it 'MRCC Oostende'; its SAR area is the Belgian part of the North Sea. Run by Agentschap MDK (Flemish agency; held back, no type fits). Website is MDK's, so left blank."
+    },
+    {
+      "name": "Federal Police: Shipping Police",
+      "native_name": "Scheepvaartpolitie",
+      "country": "BE",
+      "agency_type": "police_national",
+      "region": "West-Vlaanderen",
+      "domain": null,
+      "proof_url": "https://www.politie.be/5998/nl/over-ons/federale-politie/bestuurlijke-politie/directie-van-de-scheepvaartpolitie",
+      "checked_on": "2026-11-03",
+      "notes": "Federal Police directorate (page title 'Directie van de scheepvaartpolitie'; the page calls it 'de Scheepvaartpolitie'). Police in the sea ports, main marinas, inland waterways and Belgian waters. Read through Firecrawl (our fetch got 403), saved as item 40f8ab21. Also a Coast Guard partner (kustwacht.be/nl/partners). Also Police de la navigation.",
+      "parent": "Federale Politie"
+    },
+    {
+      "name": "Intercommunal Coastal Rescue Service West Flanders (IKWV)",
+      "native_name": "IKWV",
+      "country": "BE",
+      "agency_type": "search_and_rescue",
+      "region": "West-Vlaanderen",
+      "domain": "ikwv.be",
+      "proof_url": "https://www.ikwv.be/over-ikwv",
+      "checked_on": "2026-11-03",
+      "notes": "Beach lifeguard service owned by the 10 coastal municipalities ('De 10 kustgemeenten zijn onze vennoten'). Its own pages use only 'IKWV'; the full name 'Intercommunale Kustreddingsdienst West-Vlaanderen' is from De Zondag (item 7f9de9a5), so add it as an alias after checking the statutes (ikwv.be links them)."
+    }
+  ]
+}

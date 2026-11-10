@@ -1,0 +1,25 @@
+{
+  "country": "DK",
+  "not_included": [
+    {
+      "native_name": "Arrester (about 35, e.g. Aarhus Arrest, Blegdamsvejens Arrest, Bornholm Arrest)",
+      "proof_url": "https://xn--danmarksfngsler-5lb.dk/om-os/steder-og-kontakt/",
+      "reason": "Local remand jails, mostly in town centres. Units of Danmarks Fængsler, not buyers; left out to keep the list to prisons. Owner may add them."
+    },
+    {
+      "native_name": "Udslusningsfængsler (8: Brøndbyhus, Engelsborg, Hammer Bakker, Hvidovre, Kværndrup, Lyng, Maribo, Skejby)",
+      "proof_url": "https://xn--danmarksfngsler-5lb.dk/om-os/steder-og-kontakt/",
+      "reason": "Small open halfway houses. Units, not buyers; left out. Owner may add them."
+    },
+    {
+      "native_name": "KIF offices, tilsyn, fodlænke, ungetilsyn, transport, uddannelsescentre, Udrejsecenter Kærshovedgård and Sjælsmark",
+      "proof_url": "https://xn--danmarksfngsler-5lb.dk/om-os/steder-og-kontakt/",
+      "reason": "Probation, transport, training and departure-centre units. Left out; owner may add the departure centres."
+    },
+    {
+      "native_name": "Grønlands Fængsler; Tórshavn Arrest",
+      "proof_url": "https://xn--danmarksfngsler-5lb.dk/om-os/",
+      "reason": "Greenland and Faroe Islands: outside Denmark proper (country-map.md recommends out)."
+    }
+  ]
+}

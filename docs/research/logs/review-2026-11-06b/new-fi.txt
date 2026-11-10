@@ -1,0 +1,39 @@
+
+========== ACCOUNT a4b3217e-bc10-4581-b529-08bbab515ff7 · Ministry of the Interior | Sisäministeriö · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Sisäisen turvallisuuden viranomaisten miehittämätöntä ilma-alustoimintaa yhdenmukaistetaan · https://pelastustoimi.fi/-/1410869/sisaisen-turvallisuuden-viranomaisten-miehittamatonta-ilma-alustoimintaa-yhdenmukaistetaan · published ? · [9667bdb3-8937-4b3b-a15b-28be35db6958]
+   - stage = "intent" · words: "Pelastustoimelle, Poliisille ja Rajavartiolaitokselle esitetään seitsemän suositusta, joiden avulla yhdenmukaistetaan miehittämättömien ilma-alusten kutsutunnuksia, koulutusta, käyttöä, tilastointia sekä käsitteistöä."
+     EN: "Seven recommendations are proposed for rescue services, the Police and the Border Guard, to harmonise unmanned aircraft call signs, training, use, statistics and terminology."
+     second reader: The recommendations are proposed, so they support intent.
+   ids: 03ce1924-6e82-474e-b17e-e3ec9efcc0a1
+
+========== ACCOUNT a09a5561-2a94-433a-824e-97fbd3fed340 · Police University College | Poliisiammattikorkeakoulu · 4 new facts (14 waiting)
+
+#4 dock · second reader: missed · {"site":"Tampereelle"}
+   page: Katso, miten poliisin drooni nousee laatikosta ilmaan hetkessä – kokeilu alkaa Hervannassa · https://yle.fi/a/74-20193344 · published ? · [423d9350-26d8-412f-b7e9-93a347ffde26]
+   - site = "Tampereelle" · words: "Testausvaiheessa hankitaan todennäköisesti yksi laatikko Tampereelle ja toinen Kaakkois-Suomen poliisilaitoksen alueelle."
+     second reader: Found by the second reader.
+   - site = "Kaakkois-Suomen poliisilaitoksen alueelle" · words: "Testausvaiheessa hankitaan todennäköisesti yksi laatikko Tampereelle ja toinen Kaakkois-Suomen poliisilaitoksen alueelle."
+     second reader: Found by the second reader.
+   ids: 05ee5c50-4b20-48a7-854d-26f7c48c72cc,86558617-0c22-4509-86cb-a70d98895c67
+
+#8 stage · second reader: ok · {"stage":"intent"}
+   page: Katso, miten poliisin drooni nousee laatikosta ilmaan hetkessä – kokeilu alkaa Hervannassa · https://yle.fi/a/74-20193344 · published ? · [423d9350-26d8-412f-b7e9-93a347ffde26]
+   - stage = "intent" · words: "Tampereen Hervannassa kokeillaan pian uudenlaista poliisitoiminnan tehostamista ensimmäisenä Suomessa, kun Poliisiammattikorkeakoulun katolle asennetaan etäohjattava droonijärjestelmä."
+     EN: "In Tampere's Hervanta, a new kind of police-efficiency measure will soon be tested for the first time in Finland, when a remotely operated drone system is installed on the roof of the Police University College."
+     second reader: “Kokeillaan pian” says the trial is planned for the near future, supporting intent rather than an active pilot.
+   ids: 11ab3ae6-4b4a-4532-b76d-e53331163917
+
+#9 stage · second reader: ok · {"stage":"pilot"}
+   page: Tampereella testattiin drooneja, jotka voivat mullistaa monta asiaa: ”Vihollinen tekee kaikkensa, jotta teknologia ei toimisi” · https://www.tivi.fi/uutiset/a/e6be95ba-8505-4778-ba64-ff470e7b6f9d · published ? · [aadc33d6-f150-4277-aa59-c5828ec79cac]
+   - stage = "pilot" · words: "Poliisiammattikorkeakoululla on käynnissä Drone in the Box -hanke, jossa käytetään etäohjattavaa järjestelmää ja testataan sen soveltumista poliisin operatiiviseen kenttätoimintaan."
+     EN: "The Police University College has an ongoing Drone in the Box project, in which a remotely operated system is used and its suitability for the police's operational field work is tested."
+     second reader: “käynnissä” and testing the system’s suitability for police operations support an ongoing pilot.
+   ids: ee6a1bad-3b02-484d-b600-769c454cda29
+
+#10 money/grant · second reader: missed · {"grant.amount":"joistain kymmenistä tuhansista euroista"}
+   page: Katso, miten poliisin drooni nousee laatikosta ilmaan hetkessä – kokeilu alkaa Hervannassa · https://yle.fi/a/74-20193344 · published ? · [423d9350-26d8-412f-b7e9-93a347ffde26]
+   - grant.amount = "joistain kymmenistä tuhansista euroista" · words: "– Kyse ei ole kuin joistain kymmenistä tuhansista euroista. Hinta-laatusuhde tässä toiminnassa on aivan loistava, Hätönen toteaa."
+     second reader: Found by the second reader.
+   ids: f21a4f67-40e7-409c-86cb-9f846f2d516a

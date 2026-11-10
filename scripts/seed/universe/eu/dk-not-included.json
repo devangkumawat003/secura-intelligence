@@ -1,0 +1,36 @@
+{
+  "country": "DK",
+  "not_included": [
+    {
+      "native_name": "Færøernes Politi",
+      "proof_url": "https://politi.dk/politikredse",
+      "reason": "Police district of the Faroe Islands (Føroya Politi): outside Denmark proper, country code FO. Owner decides later."
+    },
+    {
+      "native_name": "Grønlands Politi",
+      "proof_url": "https://politi.dk/politikredse",
+      "reason": "Police district of Greenland: outside Denmark proper, country code GL. Owner decides later."
+    },
+    {
+      "native_name": "Politiets Efterretningstjeneste (PET)",
+      "proof_url": "https://politi.dk/virksomheden",
+      "reason": "Security and intelligence service, out of scope (not a public-safety DFR buyer). Not separately verified."
+    },
+    {
+      "native_name": "Sorø Kommunes Beredskab",
+      "proof_url": "https://beredskab.slagelse.dk/da/kontakt/",
+      "reason": "Named separately on BRS's 'Find dit brandvæsen' map (8 Jul 2025) but not in RBIS; Slagelse Brand og Redning states Slagelse and Sorø merged their services into one unit at the end of 2020. Covered by the Slagelse Brand og Redning row; not a separate organisation."
+    },
+    {
+      "native_name": "Brand & Redning Solrød",
+      "proof_url": "https://www.brkss.dk/om-os/organisationen",
+      "reason": "Named separately on BRS's map, but served by the joint Brand & Redning Køge-Solrød-Stevns (included). Not a separate organisation."
+    },
+    {
+      "native_name": "Brand & Redning Stevns",
+      "proof_url": "https://www.brkss.dk/om-os/organisationen",
+      "reason": "Named separately on BRS's map, but served by the joint Brand & Redning Køge-Solrød-Stevns (included). Not a separate organisation."
+    }
+  ],
+  "scope_note": "Police: Rigspolitiet (parent) + 12 geographic politikredse + NSK as children; districts are not separate authorities (stations registered under Rigspolitiet's CVR 17143611). Fire: the 29 municipal/joint-municipal rescue services that together cover all 98 municipalities (BRS map 8 Jul 2025 cross-checked with RBIS and each service's own site). Other: Beredskabsstyrelsen. Not researched (out of the given scope): Ministeriet for Samfundssikkerhed og Beredskab, Forsvaret/Hjemmeværnet, Kriminalforsorgen, alarm centres, private Falck stations. Regions use today's 5 Danish regions (Hovedstaden and Sjælland merge into Region Østdanmark on 1 Jan 2027)."
+}

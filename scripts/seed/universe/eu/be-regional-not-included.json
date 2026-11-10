@@ -1,0 +1,26 @@
+{
+  "country": "BE",
+  "rows": [
+    {
+      "name": "Roads and Traffic Agency",
+      "native_name": "Agentschap Wegen en Verkeer",
+      "proof_url": "https://wegenenverkeer.be/",
+      "checked_on": "2026-11-03",
+      "reason": "Name proven on its site, but no drone evidence found (1 search)."
+    },
+    {
+      "name": "Brussels Mobility",
+      "native_name": "Brussel Mobiliteit",
+      "proof_url": "https://mobilite-mobiliteit.brussels/nl",
+      "checked_on": "2026-11-03",
+      "reason": "Site did not answer a plain fetch; part of Gewestelijke Overheidsdienst Brussel (KBO 0316381039). Drone evidence only as a user of safe.brussels' drones (page 9171b66c) and a 2019 traffic drone flight (page 2cdedce4)."
+    },
+    {
+      "name": "Department of Mobility and Public Works",
+      "native_name": "Departement Mobiliteit en Openbare Werken",
+      "proof_url": "https://dienstverlening-mow.vlaanderen.be/diensten/drones-monitoring-survey-en-inspectie",
+      "checked_on": "2026-11-03",
+      "reason": "Exact name not checked on its own page. Runs a drone service (NeXperta, page 9d81a228); TED 392112-2022 (Waterbouwkundig Laboratorium)."
+    }
+  ]
+}

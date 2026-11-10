@@ -1,0 +1,96 @@
+{
+  "country": "HR",
+  "source_list": "Leads-first pass HR (7 Nov 2026): strongest accounts from docs/research/hr/country-map.md, checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of the Interior",
+      "native_name": "Ministarstvo unutarnjih poslova",
+      "country": "HR",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "mup.gov.hr",
+      "proof_url": "https://mup.gov.hr/",
+      "checked_on": "2026-11-06",
+      "notes": "Buys police drones centrally (pages bb7c0460, fc5b5af8). Region blank: no register address read."
+    },
+    {
+      "name": "Police Directorate",
+      "native_name": "Ravnateljstvo policije",
+      "country": "HR",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policija.gov.hr",
+      "proof_url": "https://policija.gov.hr/",
+      "checked_on": "2026-11-06",
+      "notes": "Traffic police drones since 29 Oct 2025 (page 76003e65). Region blank: no register address read.",
+      "parent": "Ministarstvo unutarnjih poslova"
+    },
+    {
+      "name": "Civil Protection Directorate",
+      "native_name": "Ravnateljstvo civilne zaštite",
+      "country": "HR",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": "civilna-zastita.gov.hr",
+      "proof_url": "https://civilna-zastita.gov.hr/",
+      "checked_on": "2026-11-06",
+      "notes": "Civil protection directorate of the MUP (page 8b1c6d2d). Region blank: no register address read.",
+      "parent": "Ministarstvo unutarnjih poslova"
+    },
+    {
+      "name": "Croatian Firefighting Association",
+      "native_name": "Hrvatska vatrogasna zajednica",
+      "country": "HR",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "hvz.hr",
+      "proof_url": "https://www.hvz.hr/",
+      "checked_on": "2026-11-06",
+      "notes": "Fire drone instruction, UAS coordinators and 'UAS Registar' (page 9527db77). Region blank: no register address read."
+    },
+    {
+      "name": "Zagreb Public Fire Brigade",
+      "native_name": "Javna vatrogasna postrojba Grada Zagreba",
+      "country": "HR",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "vatrogasci.zagreb.hr",
+      "proof_url": "https://vatrogasci.zagreb.hr/",
+      "checked_on": "2026-11-06",
+      "notes": "Capital city public fire brigade (country-map B); own site title 'Javna vatrogasna postrojba Grada Zagreba'. Region blank: no register address read."
+    },
+    {
+      "name": "Croatian Mountain Rescue Service",
+      "native_name": "Hrvatska gorska služba spašavanja",
+      "country": "HR",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "hgss.hr",
+      "proof_url": "https://www.hgss.hr/",
+      "checked_on": "2026-11-06",
+      "notes": "Tested 'prototipa sustava DJI Dock 4' (15 Oct 2026, page ed7839d2). Region blank: no register address read."
+    },
+    {
+      "name": "Trnje Volunteer Fire Society",
+      "native_name": "Dobrovoljno vatrogasno društvo Trnje",
+      "country": "HR",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "dvdtrnje.hr",
+      "proof_url": "https://dvdtrnje.hr/dron-tim/",
+      "checked_on": "2026-11-06",
+      "notes": "Drone team with 'DJI bespilotne letjelice' (page aef6fe90). Region blank: no register address read."
+    },
+    {
+      "name": "Osijek Public Fire Brigade",
+      "native_name": "Javna vatrogasna postrojba Grada Osijeka",
+      "country": "HR",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "vatrogasci-osijek.hr",
+      "proof_url": "https://www.vatrogasci-osijek.hr/pristup-informacijama/nabava/dokumentacija-o-nabavi-bespilotna-letjelica-dron",
+      "checked_on": "2026-11-06",
+      "notes": "Own procurement page: 'Dokumentacija o nabavi bespilotna letjelica - dron 08.07.2025.' (page f4b58fb5). Site title is the native name. Region blank: no register address read."
+    }
+  ]
+}

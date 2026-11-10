@@ -1,0 +1,117 @@
+{
+  "country": "AT",
+  "source_list": "Leads-first pass AT (7 Nov 2026): strongest accounts from docs/research/at/country-map.md, checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Federal Ministry of the Interior",
+      "native_name": "Bundesministerium für Inneres",
+      "country": "AT",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "bmi.gv.at",
+      "proof_url": "https://www.bmi.gv.at/",
+      "checked_on": "2026-11-06",
+      "notes": "Police drones: 'rund 265 Drohnen' (BMI magazine, page 33c76f87). Region blank: no register address read."
+    },
+    {
+      "name": "Vienna Regional Police Directorate",
+      "native_name": "Landespolizeidirektion Wien",
+      "country": "AT",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.polizei.gv.at/wien/",
+      "checked_on": "2026-11-06",
+      "notes": "Federal police directorate for Vienna; about 350 drone flights a year, 26 pilots (page ba8b721c); DJI Phantom 4 Pro+ (page 99e1b360). Shared host polizei.gv.at, domain blank. Region blank: no register address read.",
+      "parent": "Bundesministerium für Inneres"
+    },
+    {
+      "name": "Austrian Fire Brigades Association",
+      "native_name": "Österreichischer Bundesfeuerwehrverband",
+      "country": "AT",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "bundesfeuerwehrverband.at",
+      "proof_url": "https://www.bundesfeuerwehrverband.at/",
+      "checked_on": "2026-11-06",
+      "notes": "National fire association; drone guidance Info E-35 (page aee98f85). Region blank: no register address read."
+    },
+    {
+      "name": "Vienna Professional Fire Brigade",
+      "native_name": "Berufsfeuerwehr Wien",
+      "country": "AT",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "feuerwehr.wien.gv.at",
+      "proof_url": "https://www.feuerwehr.wien.gv.at/",
+      "checked_on": "2026-11-06",
+      "notes": "Capital city fire service; drone trial since Aug 2022, 40 pilots (page 76714efb). Region blank: no register address read."
+    },
+    {
+      "name": "Upper Austria Fire Brigades Association",
+      "native_name": "Oberösterreichischer Landes-Feuerwehrverband",
+      "country": "AT",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "ooelfv.at",
+      "proof_url": "https://www.ooelfv.at/",
+      "checked_on": "2026-11-06",
+      "notes": "Chose 'Produkte der Fa. DJI', bought via the BBG (page 7ce1a0c4); drone bases (page e8f070dd). Region blank: no register address read."
+    },
+    {
+      "name": "Styria Fire Brigades Association",
+      "native_name": "Landesfeuerwehrverband Steiermark",
+      "country": "AT",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "lfv.steiermark.at",
+      "proof_url": "https://www.lfv.steiermark.at/",
+      "checked_on": "2026-11-06",
+      "notes": "'17 weitere Drohnen' in the base system (page f8e97690). Region blank: no register address read."
+    },
+    {
+      "name": "Michelhausen Volunteer Fire Brigade",
+      "native_name": "Freiwillige Feuerwehr Michelhausen",
+      "country": "AT",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.austria.com/artikel/michelhausen-foerdert-einsatzdrohne-der-feuerwehr/10006036",
+      "checked_on": "2026-11-06",
+      "notes": "Gets a 'DJI Matrice 4TD' for about 10,000 EUR (page e7f84b7d); proof is that press page,. Region blank: no register address read."
+    },
+    {
+      "name": "Austrian Mountain Rescue",
+      "native_name": "Österreichischer Bergrettungsdienst",
+      "country": "AT",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "bergrettung.at",
+      "proof_url": "https://www.bergrettung.at/",
+      "checked_on": "2026-11-06",
+      "notes": "DJI Matrice 4T; sees 'Potenzial in Drohnen-Andockstationen' (DJI release, page ce1bc8ea). Region blank: no register address read."
+    },
+    {
+      "name": "Vienna Red Cross",
+      "native_name": "Wiener Rotes Kreuz",
+      "country": "AT",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.roteskreuz.at/wien",
+      "checked_on": "2026-11-06",
+      "notes": "Drone squadron presented Oct 2025 (page e6df3bd7). Shared host roteskreuz.at, domain blank. Region blank: no register address read."
+    },
+    {
+      "name": "Austrian Customs Office",
+      "native_name": "Zollamt Österreich",
+      "country": "AT",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.bmf.gv.at/",
+      "checked_on": "2026-11-06",
+      "notes": "Drones for 'das Zollamt Österreich' fly under the EU drone rules (§ 24j LFG, page bb739142). Shared host bmf.gv.at, domain blank. Region blank: no register address read."
+    }
+  ]
+}

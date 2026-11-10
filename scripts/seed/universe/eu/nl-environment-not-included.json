@@ -1,0 +1,20 @@
+{
+  "country": "NL",
+  "not_included": [
+    {
+      "native_name": "Nederlandse Voedsel- en Warenautoriteit",
+      "proof_url": "https://organisaties.overheid.nl/Agentschappen/",
+      "reason": "Food and product safety inspectorate; uses drones under the Rijk framework (page a1fddf77) but is not a listed segment. Owner may add."
+    },
+    {
+      "native_name": "Inspectie Leefomgeving en Transport",
+      "proof_url": "https://organisaties.overheid.nl/Agentschappen/",
+      "reason": "The drone regulator (grants BVLOS exemptions, page 9a8976ce), not a buyer segment."
+    },
+    {
+      "native_name": "Natuurmonumenten, provinciale landschappen",
+      "proof_url": "https://www.natuurmonumenten.nl/",
+      "reason": "Private nature trusts; outside the public account list for now (country map J.11)."
+    }
+  ]
+}

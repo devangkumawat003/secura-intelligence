@@ -1,0 +1,20 @@
+{
+  "country": "CH",
+  "not_included": [
+    {
+      "native_name": "EuroAirport Basel-Mulhouse-Freiburg",
+      "proof_url": "https://www.bazl.admin.ch/de/landesflughaefen",
+      "reason": "Binational airport under the 1949 Swiss-French treaty, operated under French law (BAZL page 6e88af5c)."
+    },
+    {
+      "native_name": "Lugano Airport SA",
+      "proof_url": "https://www.uid.admin.ch/",
+      "reason": "UID entry is \"in liquidazione\"."
+    },
+    {
+      "native_name": "Skyguide",
+      "proof_url": "https://www.uid.admin.ch/",
+      "reason": "Air navigation service, not an airport or public-safety body."
+    }
+  ]
+}

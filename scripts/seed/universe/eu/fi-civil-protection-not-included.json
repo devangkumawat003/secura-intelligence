@@ -1,0 +1,25 @@
+{
+  "country": "FI",
+  "not_included": [
+    {
+      "native_name": "Pelastusopisto",
+      "proof_url": "https://www.pelastusopisto.fi/",
+      "reason": "Emergency Services Academy: training body (runs UAS courses, dad735b6), not operational."
+    },
+    {
+      "native_name": "Sopimuspalokunnat (about 700 contract fire brigades)",
+      "proof_url": "https://web.archive.org/web/20260415221118/https://valtioneuvosto.fi/-/1410869/yhteistyo-on-pelastustoimen-perusta-sopimuspalokuntien-merkitys-on-entistakin-tarkeampi",
+      "reason": "'noin 700 sopimuspalokuntaa': associations under contract with the rescue services; no official list saved. Owner decision whether to add them."
+    },
+    {
+      "native_name": "Hyvinvointialueyhtiö Hyvil Oy",
+      "proof_url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=3324881-1",
+      "reason": "Company owned by the counties linked to the rescue services' partnership network; not shown to buy equipment ⚠."
+    },
+    {
+      "native_name": "Lupa- ja valvontavirasto; elinvoimakeskukset",
+      "proof_url": "https://elinvoimakeskus.fi/",
+      "reason": "State permit and regional development agencies from 2026; preparedness role not shown on a saved page. Left out of this pass."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+
+========== ACCOUNT 268facbb-7637-498c-a9e4-cf7fb52c401a · North Jutland Emergency Services | Nordjyllands Beredskab · 2 new facts (4 waiting)
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Underjordisk brand i Nordjylland er så godt som slukket · https://www.avisen.dk/underjordisk-brand-i-nordjylland-er-saa-godt-som-slu_509041.aspx · published ? · [6f7e6a57-a7ba-4885-8d2c-e690766bf772]
+   - stage = "deployed" · words: "Så har vi en drone, der styres af én mand derude."
+     EN: "Then we have a drone, operated by one man out there."
+     second reader: The page says a drone is currently operating at the fire, supporting deployed.
+   ids: 3e1f3679-5f8c-4ebb-b33f-9967d5457af2
+
+#4 people · second reader: ok · {"role":"beredskabschef","proofType":"quoted"}
+   page: Underjordisk brand i Nordjylland er så godt som slukket · https://www.avisen.dk/underjordisk-brand-i-nordjylland-er-saa-godt-som-slu_509041.aspx · published ? · [6f7e6a57-a7ba-4885-8d2c-e690766bf772]
+   - role = "beredskabschef" · words: "Per Vedsted, beredskabschef ved Nordjyllands Beredskab."
+     EN: "Per Vedsted, emergency management chief at Nordjyllands Beredskab."
+     second reader: The page identifies Per Vedsted as beredskabschef at Nordjyllands Beredskab.
+   - proofType = "quoted" · words: "Det siger Per Vedsted, beredskabschef ved Nordjyllands Beredskab."
+     EN: "Per Vedsted, emergency management chief at Nordjyllands Beredskab, says."
+     second reader: The passage explicitly says Per Vedsted is the source of the statement.
+   ids: 653e6461-86dd-40bd-9421-44842069fabe,f601d96c-9130-4748-aa60-3830c8723337
+
+========== ACCOUNT 0f6374ba-cbbe-447e-bd82-30c3e1eda911 · West Zealand Fire Service | Vestsjællands Brandvæsen · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drone var afgørende for slukning af sygehusbrand · https://www.avisen.dk/drone-var-afgoerende-for-slukning-af-sygehusbrand_501703.aspx · published ? · [c416eda6-c705-4ad1-b097-efe85e61f609]
+   - stage = "deployed" · words: "Hans folk anvender dronen, der blandt andet har et godt optisk kamera og et termisk kamera, cirka en gang om måneden."
+     EN: "His people use the drone, which has, among other things, a good optical camera and a thermal camera, about once a month."
+     second reader: The monthly-use statement supports that the drone is currently in use.
+   - date = "2014" · words: "Siden 2014 har Vestsjællands Brandvæsen haft adgang til dronen"
+     EN: "Since 2014, Vestsjællands Brandvæsen has had access to the drone"
+     second reader: The passage explicitly says the fire service had access to the drone since 2014.
+   ids: 316d4b4a-c781-433d-8a2c-9d8a2f31e66a,932ce32b-e46c-411d-98f8-3a9b7c980615  (date row: 932ce32b-e46c-411d-98f8-3a9b7c980615)
+
+========== ACCOUNT 16e77e40-54fb-4e09-8cdd-e93dddd59b37 · Greater Copenhagen Fire Department | Hovedstadens Beredskab · 1 new facts (6 waiting)
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: Tim Ole Simonsen: Sekunderne tæller - Radio Update · https://www.radioupdate.dk/nyheder.asp?page=4857 · published ? · [c7f20743-129d-400a-a21d-123682d21e07]
+   - stage = "intent" · words: "Udrykningen opgraderes til niveau 3, og om et par minutter vil der komme flere biler, mere mandskab og ikke mindst droner."
+     EN: "The response is upgraded to level 3, and in a couple of minutes more vehicles, more personnel and, not least, drones will arrive."
+     second reader: The passage says drones will arrive in a couple of minutes, which supports intent under the future-tense rule.
+   - date = "2024-04-16" · words: "Men vi begynder ved alarmen tirsdag den 16. april 2024, klokken 07.36."
+     EN: "But we begin with the alarm on Tuesday, April 16, 2024, at 07:36."
+     second reader: The passage states Tuesday, 16 April 2024.
+   ids: 6855db54-0953-43a4-87f9-d07442410666,137676bc-1f86-423e-ae87-c8ea6bfaf2c6  (date row: 137676bc-1f86-423e-ae87-c8ea6bfaf2c6)
+
+========== ACCOUNT 0d34c9b4-ddc1-4c9b-ae43-9ad8797c5456 · Fire & Rescue MidtVest | Brand & Redning MidtVest · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: https://cdn.herning.dk/herningkommune/media/53850/brmv-aarsberetning-mar22-web.pdf · https://cdn.herning.dk/herningkommune/media/53850/brmv-aarsberetning-mar22-web.pdf · published ? · [be88695d-cd0e-43a3-a12a-c58c1561a6a9]
+   - stage = "deployed" · words: "En drone blev sendt i luften, og ved hjælp af dronens kamera, kunne ISL konstatere"
+     EN: "A drone was sent into the air, and using the drone’s camera, the incident commander could determine"
+     second reader: The passage describes a drone being sent up and its camera used during an actual rescue operation, supporting deployed use.
+   - date = "2021" · words: "I 2021 deltog Brand & Redning MidtVest"
+     EN: "In 2021, Brand & Redning MidtVest participated"
+     second reader: The cited text explicitly states the year 2021.
+   ids: a19673e9-5a8a-4d59-87b0-ba01532f37fc,93078a47-17bd-4b6f-92a8-eef3111a3c0b  (date row: 93078a47-17bd-4b6f-92a8-eef3111a3c0b)
+
+========== ACCOUNT 22da698d-b985-4e0e-8188-2cd1845adc3c · South and Southern Jutland Police | Syd- og Sønderjyllands Politi · 3 new facts (8 waiting)
+
+#5 stage · second reader: ok · {"stage":"procurement"}
+   page: Ny politi-drone skal hjælpe med grænsekontrol · https://www.dr.dk/nyheder/indland/ny-politi-drone-skal-hjaelpe-med-graensekontrol · published ? · [d195ed60-2c40-4c29-99cf-94c4b06e2f3b]
+   - stage = "procurement" · words: "Syd- og Sønderjyllands Politi har indkøbt en drone"
+     EN: "South Jutland and Southern Jutland Police have purchased a drone"
+     second reader: The page says the police have purchased a drone, which supports procurement.
+   ids: 2392c0be-e973-4e3e-9363-6fade1f04287
+
+#6 stage · second reader: missed · {"stage":"intent"}
+   page: Ny politi-drone skal hjælpe med grænsekontrol · https://www.dr.dk/nyheder/indland/ny-politi-drone-skal-hjaelpe-med-graensekontrol · published ? · [d195ed60-2c40-4c29-99cf-94c4b06e2f3b]
+   - stage = "intent" · words: "Og planen er, at dronen skal bruge meget af sin tid i luften"
+     second reader: Found by the second reader.
+   ids: 1b877866-9883-4c62-8bf4-eb77c8a7e7db
+
+#8 people · second reader: ok · {"role":"politidirektør"}
+   page: Ny politi-drone skal hjælpe med grænsekontrol · https://www.dr.dk/nyheder/indland/ny-politi-drone-skal-hjaelpe-med-graensekontrol · published ? · [d195ed60-2c40-4c29-99cf-94c4b06e2f3b]
+   - role = "politidirektør" · words: "siger Frits Kjeldsen, der er politidirektør ved Syd- og Sønderjyllands Politi."
+     EN: "says Frits Kjeldsen, who is police director at South Jutland and Southern Jutland Police."
+     second reader: The passage identifies Frits Kjeldsen as politidirektør at the police district.
+   ids: 5c12c055-c2d7-473a-ac41-fcc433624f9d
+
+========== ACCOUNT 4a63b951-27ff-411c-acf8-7c45e6b79664 · North Denmark Region | Region Nordjylland · 4 new facts (7 waiting)
+
+#2 dock · second reader: missed · {"vendor":"Everdrone","site":"dronehangaren i Aalborg"}
+   page: Store muligheder: Drone kan måske bruges ved større ulykker · https://nordjyske.dk/nyheder/sundhed/store-muligheder-drone-kan-maaske-bruges-ved-stoerre-ulykker/4367258 · published ? · [0eb06f7b-2658-4a65-9827-dd24fa3e68dd]
+   - vendor = "Everdrone" · words: "Everdrone, som vi arbejder sammen med, arbejder på at gøre den endnu hurtigere."
+     second reader: Found by the second reader.
+   - site = "dronehangaren i Aalborg" · words: "Dronen har lettet fra dronehangaren i Aalborg"
+     second reader: Found by the second reader.
+   ids: 33dfa1a9-ef0e-475c-a8ea-62133fdc7cb9,c2d429a5-866c-4f9f-9a09-22a8e72751e9
+
+#4 stage · second reader: wrong · {"stage":"pilot"}
+   page: Store muligheder: Drone kan måske bruges ved større ulykker · https://nordjyske.dk/nyheder/sundhed/store-muligheder-drone-kan-maaske-bruges-ved-stoerre-ulykker/4367258 · published ? · [0eb06f7b-2658-4a65-9827-dd24fa3e68dd]
+   - stage = "pilot" · words: "Forsøget skal nu endeligt evalueres."
+     EN: "The trial is now to be finally evaluated."
+     second reader: The passage calls it a trial (“Forsøget”) and says it is to be evaluated, supporting pilot stage.
+   - stage = "ended" · words: "det er derfor lukker ordningen planmæssigt ned fra 30. april i år."
+     EN: "the scheme is therefore being closed as planned from 30 April this year."
+     second reader: The wording says the arrangement will close from April 30; it does not say it has ended.
+   ids: abedd805-b76d-4fc3-b7f2-55d66c921c34,a9ce934a-ab7c-40c7-ba42-3ac86941c943
+
+#5 money/grant · second reader: missed · {"grant.programme":"NovoNordisk Fonden og TrygFonden"}
+   page: Store muligheder: Drone kan måske bruges ved større ulykker · https://nordjyske.dk/nyheder/sundhed/store-muligheder-drone-kan-maaske-bruges-ved-stoerre-ulykker/4367258 · published ? · [0eb06f7b-2658-4a65-9827-dd24fa3e68dd]
+   - grant.programme = "NovoNordisk Fonden og TrygFonden" · words: "Forsøgsordningen har været støttet økonomisk af NovoNordisk Fonden og TrygFonden."
+     second reader: Found by the second reader.
+   ids: c8d7721a-03ee-4fdd-b75e-dcaa59763682
+
+#7 people · second reader: ok · {"proofType":"quoted","role":"præhospital lægefaglig direktør"}
+   page: Store muligheder: Drone kan måske bruges ved større ulykker · https://nordjyske.dk/nyheder/sundhed/store-muligheder-drone-kan-maaske-bruges-ved-stoerre-ulykker/4367258 · published ? · [0eb06f7b-2658-4a65-9827-dd24fa3e68dd]
+   - proofType = "quoted" · words: "siger Martin Rostgaard-Knudsen, præhospital lægefaglig direktør"
+     EN: "says Martin Rostgaard-Knudsen, pre-hospital medical director"
+     second reader: The passage says “siger” (says), supporting that he is quoted.
+   - role = "præhospital lægefaglig direktør" · words: "siger Martin Rostgaard-Knudsen, præhospital lægefaglig direktør"
+     EN: "says Martin Rostgaard-Knudsen, pre-hospital medical director"
+     second reader: The passage names Martin Rostgaard-Knudsen and gives this role.
+   ids: ede732a1-baed-4e3e-97ae-dd718ac9f947,9b0ffb01-4c1a-466e-87bf-a40e9dc2453b
+
+========== ACCOUNT 405a3100-1ff0-4311-b589-c860480f5d90 · Capital Region Emergency Medical Services | Region Hovedstadens Akutberedskab · 2 new facts (8 waiting)
+
+#5 stage · second reader: ok · {"stage":"pilot"}
+   page: Semi-automatiske droner kan fragte hjertestartere hurtigt frem ved... · https://sciencenews.dk/da/semi-automatiske-droner-kan-fragte-hjertestartere-hurtigt-frem-ved-hjertestop · published ? · [44909c6b-7cc2-4848-864f-313dd5e01000]
+   - stage = "pilot" · words: "Som et pilotstudie foregik forsøget i kontrolleret luftrum"
+     EN: "As a pilot study, the experiment took place in controlled airspace."
+     second reader: Passagen beskriver forsøget udtrykkeligt som et pilotstudie.
+   ids: a50a2086-8349-475e-8242-b7fa3be9def1
+
+#8 people · second reader: ok · {"role":"læge og ph.d.-studerende"}
+   page: Semi-automatiske droner kan fragte hjertestartere hurtigt frem ved... · https://sciencenews.dk/da/semi-automatiske-droner-kan-fragte-hjertestartere-hurtigt-frem-ved-hjertestop · published ? · [44909c6b-7cc2-4848-864f-313dd5e01000]
+   - role = "læge og ph.d.-studerende" · words: "læge og ph.d.-studerende Louise Kollander Jakobsen"
+     EN: "doctor and PhD student Louise Kollander Jakobsen"
+     second reader: Teksten angiver Louise Kollander Jakobsen som læge og ph.d.-studerende.
+   ids: 9752f6d1-8c8c-4bc4-b2b5-a8ab06862aee

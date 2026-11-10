@@ -1,0 +1,84 @@
+
+========== ACCOUNT 0bb63a70-fd37-41f0-a164-88ccec5cb8f1 · Border Police of Bosnia and Herzegovina | Granična policija Bosne i Hercegovine · 3 new facts (3 waiting)
+
+#1 dock · second reader: wrong · {"count":25}
+   page: EU donira opremu visoke tehnologije vrijednu 1,4 miliona KM za jačanje operativnih kapaciteta Granične policije BiH · https://granpol.gov.ba/bs/portal/objava/eu-donira-opremu-visoke-tehnologije-vrijednu-14-miliona-km-za-jacanje-operativnih-kapaciteta-granicne-policije-bih-638856324000000000 · published ? · [88439b44-e368-40cb-a17a-c22d4ee31b44]
+   - count = 25 · words: "Oprema uključuje 25 dronova kratkog i srednjeg dometa"
+     EN: "The equipment includes 25 short- and medium-range drones"
+     second reader: The count is 25 drones, not 25 docks.
+   ids: 28b287a5-497f-4c3e-b8d5-f6c2414a0c8b
+
+#2 stage · second reader: wrong · {"stage":"procurement"}
+   page: EU donira opremu visoke tehnologije vrijednu 1,4 miliona KM za jačanje operativnih kapaciteta Granične policije BiH · https://granpol.gov.ba/bs/portal/objava/eu-donira-opremu-visoke-tehnologije-vrijednu-14-miliona-km-za-jacanje-operativnih-kapaciteta-granicne-policije-bih-638856324000000000 · published ? · [88439b44-e368-40cb-a17a-c22d4ee31b44]
+   - stage = "procurement" · words: "Evropska unija danas je donirala specijaliziranu opremu vrijednu 1,4 miliona KM Graničnoj policiji Bosne i Hercegovine, s ciljem unaprjeđenja njihovih operativnih kapaciteta."
+     EN: "The European Union today donated specialized equipment worth 1.4 million KM to the Border Police of Bosnia and Herzegovina, with the aim of improving its operational capacities."
+     second reader: The passage says the EU donated the equipment; it does not state that the programme is at the procurement stage.
+   - date = "2025-06-16" · words: "(Sarajevo, 16. juni 2025. godine)"
+     EN: "(Sarajevo, 16 June 2025)"
+     second reader: The passage gives the date as 16 June 2025.
+   ids: c27ec4c1-d1e0-4458-98e9-213c0c2b0989,047c1ff1-ae5a-41cd-ac25-9b0e081db8ee  (date row: 047c1ff1-ae5a-41cd-ac25-9b0e081db8ee)
+
+#3 money/grant · second reader: ok · {"grant.amount":"1,4 miliona KM"}
+   page: EU donira opremu visoke tehnologije vrijednu 1,4 miliona KM za jačanje operativnih kapaciteta Granične policije BiH · https://granpol.gov.ba/bs/portal/objava/eu-donira-opremu-visoke-tehnologije-vrijednu-14-miliona-km-za-jacanje-operativnih-kapaciteta-granicne-policije-bih-638856324000000000 · published ? · [88439b44-e368-40cb-a17a-c22d4ee31b44]
+   - grant.amount = "1,4 miliona KM" · words: "Evropska unija danas je donirala specijaliziranu opremu vrijednu 1,4 miliona KM Graničnoj policiji Bosne i Hercegovine"
+     EN: "The European Union today donated specialized equipment worth 1.4 million KM to the Border Police of Bosnia and Herzegovina"
+     second reader: The passage states the donated equipment was worth 1.4 million KM.
+   ids: e5f23193-68ef-4125-9385-c8b07986388b
+
+========== ACCOUNT 444f7f57-65fa-40a1-9456-78ea1fac2999 · Ministry of Interior of Republika Srpska | Ministarstvo unutrašnjih poslova Republike Srpske · 1 new facts (1 waiting)
+
+#1 money/grant · second reader: ok · {"grant.amount":"3.000.000 KM"}
+   page: Vlada RS-a za nabavku dronova i antidron sistema za policiju izdvaja tri miliona KM · https://www.klix.ba/vijesti/bih/vlada-rs-a-za-nabavku-dronova-i-antidron-sistema-za-policiju-izdvaja-tri-miliona-km/261022120 · published ? · [86f070ff-8cd7-4faf-9ed7-95deeeeed18a]
+   - grant.amount = "3.000.000 KM" · words: "Ministarstvo finansija i MUP RS zadužila je da u budžetu za 2026. godinu za to osiguraju 3.000.000 KM."
+     EN: "It tasked the Ministry of Finance and the RS Ministry of Internal Affairs with ensuring 3,000,000 KM for this in the 2026 budget."
+     second reader: Iznos od 3.000.000 KM nalazi se u navedenom odlomku.
+   - date = "2026" · words: "Ministarstvo finansija i MUP RS zadužila je da u budžetu za 2026. godinu za to osiguraju 3.000.000 KM."
+     EN: "It tasked the Ministry of Finance and the RS Ministry of Internal Affairs with ensuring 3,000,000 KM for this in the 2026 budget."
+     second reader: Odlomak navodi 2026. godinu.
+   ids: f1f1d6bc-50ab-4c0b-9ee7-216d7e580d30,b62afb0d-9e6f-4a96-b779-ab02070c1e64  (date row: b62afb0d-9e6f-4a96-b779-ab02070c1e64)
+
+========== ACCOUNT e66b0e5b-480a-44a3-8d68-a2be09063fa4 · Ministry of Interior of Tuzla Canton | Ministarstvo unutrašnjih poslova Tuzlanskog kantona · 2 new facts (2 waiting)
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: MUP TK-a: Dronovi neće zamijeniti policajce, ali mijenjaju način intervencija · https://federalna.ba/mup-tk-a-dronovi-nece-zamijeniti-policajce-ali-mijenjaju-nacin-intervencija-q48ym · published ? · [c83bb234-b27a-414e-ab62-602c47149928]
+   - stage = "deployed" · words: "Već je nabavljeno i nekoliko dronova."
+     EN: "Several drones have already been acquired."
+     second reader: The page says several drones have been acquired, which supports procurement, not deployment.
+   ids: 980aff26-9549-4b19-90ec-7c3613d12b29
+
+#2 people · second reader: ok · {"role":"inspektor za edukaciju u Upravi policije Ministarstva unutrašnjih poslova Tuzlanskog kantona","proofType":"quoted"}
+   page: MUP TK-a: Dronovi neće zamijeniti policajce, ali mijenjaju način intervencija · https://federalna.ba/mup-tk-a-dronovi-nece-zamijeniti-policajce-ali-mijenjaju-nacin-intervencija-q48ym · published ? · [c83bb234-b27a-414e-ab62-602c47149928]
+   - role = "inspektor za edukaciju u Upravi policije Ministarstva unutrašnjih poslova Tuzlanskog kantona" · words: "Admir Ketanović, inspektor za edukaciju u Upravi policije Ministarstva unutrašnjih poslova Tuzlanskog kantona."
+     EN: "Admir Ketanović, inspector for education in the Police Administration of the Ministry of Internal Affairs of Tuzla Canton."
+     second reader: The page gives Admir Ketanović this exact role.
+   - proofType = "quoted" · words: "„To nam je prioritet, da zaštitimo policijske službenike prilikom intervencija, a samim time povećamo sigurnost i bezbjednost građana Tuzlanskog kantona upotrebom ovih bespilotnih letjelica“, kazao je Admir Ketanović"
+     EN: "“It is our priority to protect police officers during interventions, and thereby increase the safety and security of the citizens of Tuzla Canton through the use of these unmanned aircraft,” said Admir Ketanović"
+     second reader: The passage contains a direct quotation attributed to Admir Ketanović.
+   - role = "komandir Operativne jedinice u Jedinici policije za specijalnu podršku Ministarstva unutrašnjih poslova Tuzlanskog kantona" · words: "Said Begić, komandir Operativne jedinice u Jedinici policije za specijalnu podršku Ministarstva unutrašnjih poslova Tuzlanskog kantona."
+     EN: "Said Begić, commander of the Operational Unit in the Special Support Police Unit of the Ministry of Internal Affairs of Tuzla Canton."
+     second reader: The page gives Said Begić this exact role.
+   - role = "direktor Uprave policije Ministarstva unutrašnjih poslova Tuzlanskog kantona" · words: "Elvir Mahmutović, direktor Uprave policije Ministarstva unutrašnjih poslova Tuzlanskog kantona."
+     EN: "Elvir Mahmutović, director of the Police Administration of the Ministry of Internal Affairs of Tuzla Canton."
+     second reader: The page gives Elvir Mahmutović this exact role.
+   ids: 04b5230b-fd99-41e1-91a4-aadc0a874962,30bb092f-623b-4e01-93ea-f8f880f2c430,449dc6ed-6ba0-4d07-843b-5ab3be28b0e1,ef5c9c7b-5822-45f3-8009-5b2469c1f387
+
+========== ACCOUNT 411d68dc-305e-4d00-b612-a0e2d68d1f28 · Ministry of Interior of Zenica-Doboj Canton | Ministarstvo unutrašnjih poslova Zeničko-dobojskog kantona · 1 new facts (1 waiting)
+
+#1 people · second reader: ok · {"role":"glasnogovornica MUP-a ZDK","proofType":"quoted"}
+   page: Od 1.000 do 50.000 KM: Zenička policija jedina u FBiH koristi dronove u svojim akcijama · https://www.klix.ba/vijesti/bih/od-1-000-do-50-000-km-zenicka-policija-jedina-u-fbih-koristi-dronove-u-svojim-akcijama/170904018 · published ? · [a30348fc-33ec-4a6b-bc5b-0cf746a0c82e]
+   - role = "glasnogovornica MUP-a ZDK" · words: "glasnogovornica MUP-a ZDK Aldina Ahmić je izjavila kako žele pratiti trend policijskih infrastruktura u modernijim državama."
+     EN: "spokesperson for the Zenica-Doboj Canton Ministry of Internal Affairs Aldina Ahmić stated that they want to follow the trend of police infrastructure in more modern countries."
+     second reader: The passage identifies Aldina Ahmić as the spokesperson of the ZDK Ministry of Interior.
+   - proofType = "quoted" · words: "glasnogovornica MUP-a ZDK Aldina Ahmić je izjavila kako žele pratiti trend policijskih infrastruktura u modernijim državama."
+     EN: "spokesperson for the Zenica-Doboj Canton Ministry of Internal Affairs Aldina Ahmić stated that they want to follow the trend of police infrastructure in more modern countries."
+     second reader: The passage says Aldina Ahmić stated this; the quoted-speaker proof type is supported.
+   ids: 86404566-57c2-4870-8627-581d2f254ee3,0e255c26-2693-472e-852f-3b092e5dc877
+
+========== ACCOUNT 6bdee17b-5e8e-41e2-82ef-613071230ef9 · Federal Civil Protection Administration | Federalna uprava civilne zaštite · 1 new facts (1 waiting)
+
+#1 money/tender · second reader: ok · {"tender.estimatedValue":"gotovo 180.000 KM"}
+   page: Civilna zaštita kupuje dronove s termovizijskim kamerama · https://www.vecernji.ba/vijesti/civilna-zastita-kupuje-dronove-s-termovizijskim-kamerama-1622570 · published ? · [bf17db51-5f7e-441e-b5f2-a882641fe358]
+   - tender.estimatedValue = "gotovo 180.000 KM" · words: "za koje je planirano gotovo 180.000 KM"
+     EN: "for which almost 180,000 KM is planned"
+     second reader: The passage states that almost 180,000 KM was planned for the drones and additional equipment.
+   ids: 9c3abddb-efa6-4dcf-972f-ad0df286320b

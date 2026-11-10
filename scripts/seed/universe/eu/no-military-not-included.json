@@ -1,0 +1,15 @@
+{
+  "country": "NO",
+  "not_included": [
+    {
+      "native_name": "Militærpolitiet (as one body)",
+      "proof_url": "https://www.forsvaret.no/om-forsvaret/organisasjon/haeren/haerens-avdelinger",
+      "reason": "No body called 'Militærpolitiet' found on forsvaret.no; the official unit is Militærpolitiregimentet (included)."
+    },
+    {
+      "native_name": "Forsvarets fellestjenester, Hæren, Luftforsvaret, Sjøforsvaret and other branches",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter?overordnetEnhet=986105174",
+      "reason": "Other Forsvaret ORGL units exist in brreg (15 in all); only the ones asked for were added."
+    }
+  ]
+}

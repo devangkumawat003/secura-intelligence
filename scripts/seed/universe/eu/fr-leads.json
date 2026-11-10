@@ -1,0 +1,177 @@
+{
+  "country": "FR",
+  "source_list": "Leads-first pass FR (7 Nov 2026): strongest accounts from docs/research/fr/country-map.md; SIREN from recherche-entreprises.api.gouv.fr, checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of the Interior",
+      "native_name": "Ministère de l'Intérieur",
+      "country": "FR",
+      "agency_type": "ministry_of_interior",
+      "region": "Île-de-France",
+      "domain": "interieur.gouv.fr",
+      "proof_url": "https://www.interieur.gouv.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "SIREN 110014016 (Recherche d'entreprises, annuaire des entreprises, siège Hôtel de Beauvau, place Beauvau 75008 Paris; region from that address). Parent of Police nationale, Gendarmerie nationale, DGSCGC and Préfecture de police. Site answers 403 to plain fetches (country-map J5)."
+    },
+    {
+      "name": "National Police",
+      "native_name": "Police nationale",
+      "country": "FR",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.police-nationale.interieur.gouv.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "State force under the Ministère de l'Intérieur; '830 drones' (Senate report 812, page 0fc881b7). No own SIREN found; region blank.",
+      "parent": "Ministère de l'Intérieur"
+    },
+    {
+      "name": "National Gendarmerie",
+      "native_name": "Gendarmerie nationale",
+      "country": "FR",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gendarmerie.interieur.gouv.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "Military force under the Ministère de l'Intérieur; 'parc de 1 350 drones recensés en mai 2026' (Senate report 812, page 0fc881b7). Region blank.",
+      "parent": "Ministère de l'Intérieur"
+    },
+    {
+      "name": "Directorate General for Civil Security and Crisis Management",
+      "native_name": "Direction générale de la sécurité civile et de la gestion des crises",
+      "country": "FR",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.interieur.gouv.fr/Le-ministere/Securite-civile",
+      "checked_on": "2026-11-06",
+      "notes": "DGSCGC, '29 drones' (page 0fc881b7); 'autorité d'emploi' for SIS drones from 2026 (page e6f9361c). Region blank.",
+      "parent": "Ministère de l'Intérieur"
+    },
+    {
+      "name": "Paris Police Prefecture",
+      "native_name": "Préfecture de police",
+      "country": "FR",
+      "agency_type": "police_national",
+      "region": "Île-de-France",
+      "domain": "prefecturedepolice.interieur.gouv.fr",
+      "proof_url": "https://www.prefecturedepolice.interieur.gouv.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "SIREN 177501517 'PREFECTURE DE POLICE DE PARIS', 9 boulevard du Palais 75004 Paris (region from that address). Buyer of the 'drones de capacité nationale' framework (pages 083b7e5e, 3832c8c5).",
+      "parent": "Ministère de l'Intérieur"
+    },
+    {
+      "name": "Paris Fire Brigade",
+      "native_name": "Brigade de sapeurs-pompiers de Paris",
+      "country": "FR",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "pompiersparis.fr",
+      "proof_url": "https://www.pompiersparis.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "BSPP, military fire service of Paris and the three inner départements; budget in the Préfecture de police 'budget spécial' (page 55d6582f), so parent is the Préfecture de police. No own SIREN found; region blank.",
+      "parent": "Préfecture de police"
+    },
+    {
+      "name": "Marseille Navy Fire Battalion",
+      "native_name": "Bataillon de marins-pompiers de Marseille",
+      "country": "FR",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.marseille.fr/prevention-et-securite/bataillon-de-marins-pompiers",
+      "checked_on": "2026-11-06",
+      "notes": "BMPM, Navy unit serving Marseille (in the DGSCGC 2024 interventions file, page 044895da). No own SIREN found (only associations); region blank; shared host so domain blank."
+    },
+    {
+      "name": "Rhône and Lyon Metropolis Fire and Rescue Service",
+      "native_name": "Service départemental-métropolitain d'incendie et de secours",
+      "country": "FR",
+      "agency_type": "fire",
+      "region": "Auvergne-Rhône-Alpes",
+      "domain": "sdmis.fr",
+      "proof_url": "https://www.sdmis.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "SIREN 286912001 'SERVICE DEPARTEMENTAL-METROPOLITAIN D'INCENDIE ET DE SECOURS (SDMIS)', 17 rue Rabelais 69003 Lyon (region from that address). Rooftop drone box trial at the Corneille station (page 0f816c32)."
+    },
+    {
+      "name": "Gard Fire and Rescue Service",
+      "native_name": "Service départemental d'incendie et de secours du Gard",
+      "country": "FR",
+      "agency_type": "fire",
+      "region": "Occitanie",
+      "domain": "sdis30.fr",
+      "proof_url": "https://www.sdis30.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "SIREN 283000016, 281 avenue Pavlov 30900 Nîmes (region from that address). TED 188099-2024 'ACQUISITION DE DRONES ET ACCESSOIRES' (page 5e3f6249)."
+    },
+    {
+      "name": "Haute-Corse Fire and Rescue Service",
+      "native_name": "Service d'incendie et de secours de la Haute-Corse",
+      "country": "FR",
+      "agency_type": "fire",
+      "region": "Corse",
+      "domain": "sis2b.corsica",
+      "proof_url": "https://www.sis2b.corsica/",
+      "checked_on": "2026-11-06",
+      "notes": "SIREN 282000025, lieu-dit Casetta 20600 Furiani (region from that address). Site title 'SIS 2B Service d'Incendie et de Secours de la Haute Corse'. TED 139681-2025 LARGO heavy-lift drone (page dee14b53)."
+    },
+    {
+      "name": "Maine-et-Loire Fire and Rescue Service",
+      "native_name": "Service départemental d'incendie et de secours de Maine-et-Loire",
+      "country": "FR",
+      "agency_type": "fire",
+      "region": "Pays de la Loire",
+      "domain": "sdis49.fr",
+      "proof_url": "https://www.sdis49.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "SIREN 284900016, 6 avenue du Grand Périgné 49070 Beaucouzé (region from that address). Drone team page a35464cb."
+    },
+    {
+      "name": "Nièvre Fire and Rescue Service",
+      "native_name": "Service départemental d'incendie et de secours de la Nièvre",
+      "country": "FR",
+      "agency_type": "fire",
+      "region": "Bourgogne-Franche-Comté",
+      "domain": "sdis58.fr",
+      "proof_url": "https://www.sdis58.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "SIREN 285800017, rue du Colonel Rimailho 58640 Varennes-Vauzelles (region from that address). Permanent drone authorisation withdrawn 19 Jan 2026 (page c4fb6f41)."
+    },
+    {
+      "name": "Port of Dunkirk",
+      "native_name": "Grand port maritime de Dunkerque",
+      "country": "FR",
+      "agency_type": "port_authority",
+      "region": "Hauts-de-France",
+      "domain": "dunkerque-port.fr",
+      "proof_url": "https://www.dunkerque-port.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "SIREN 783595036, Terre-plein Guillain 59140 Dunkerque (region from that address). Port drone surveillance service contract, TED (page 1ea98d2e)."
+    },
+    {
+      "name": "Évry-Courcouronnes",
+      "native_name": "Commune d'Évry-Courcouronnes",
+      "country": "FR",
+      "agency_type": "municipality",
+      "region": "Île-de-France",
+      "domain": "evrycourcouronnes.fr",
+      "proof_url": "https://www.evrycourcouronnes.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "SIREN 200083525 'COMMUNE DE EVRY-COURCOURONNES', Hôtel de ville, place des Droits-de-l'Homme-et-du-Citoyen 91000 (region from that address). Employer of the municipal police; DJI Dock 3 lead from an Instagram snippet only (country-map I1, J3)."
+    },
+    {
+      "name": "Évry-Courcouronnes Municipal Police",
+      "native_name": "Police municipale d'Évry-Courcouronnes",
+      "country": "FR",
+      "agency_type": "police_local",
+      "region": "Île-de-France",
+      "domain": null,
+      "proof_url": "https://www.evrycourcouronnes.fr/",
+      "checked_on": "2026-11-06",
+      "notes": "Municipal police of the Commune d'Évry-Courcouronnes (SIREN 200083525, region from the commune's register address). Named in Le Parisien 2023 ('La police municipale d'Évry-Courcouronnes'). Shared host with the commune, so domain blank.",
+      "parent": "Commune d'Évry-Courcouronnes"
+    }
+  ]
+}

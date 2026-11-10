@@ -1,0 +1,35 @@
+
+========== ACCOUNT 2d085091-cf1c-46b0-939f-82dc0a905ce9 · Monaco Public Security Department | Direction de la Sûreté Publique · 3 new facts (3 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Sécurité du territoire : la police monégasque s’équipe de drones - L'Observateur de Monaco · https://lobservateurdemonaco.com/infos/securite-police-monegasque-unite-drones/ · published ? · [90ffd3f0-f820-493f-bd73-8e2c2a157d80]
+   - stage = "deployed" · words: "La police monégasque a très récemment créé une unité drones."
+     EN: "The Monégasque police recently created a drone unit."
+     second reader: The page says the police created the unit and that its equipment had already been received.
+   - date = "2021" · words: "le directeur de la Sûreté publique Richard Marangoni, a en effet annoncé la création en 2021 « d’une unité drone et de lutte anti-drone. »"
+     EN: "the director of Public Security Richard Marangoni indeed announced the creation in 2021 of a “drone and anti-drone unit.”"
+     second reader: The passage states the unit was announced for creation in 2021.
+   ids: c181dccc-210d-472c-8b2c-5abcf2859592,bc66d9ca-1774-4e27-8e0b-05f434a092c9  (date row: bc66d9ca-1774-4e27-8e0b-05f434a092c9)
+
+#2 people · second reader: ok · {"role":"directeur de la Sûreté publique","proofType":"named_in_case_study"}
+   page: Sécurité du territoire : la police monégasque s’équipe de drones - L'Observateur de Monaco · https://lobservateurdemonaco.com/infos/securite-police-monegasque-unite-drones/ · published ? · [90ffd3f0-f820-493f-bd73-8e2c2a157d80]
+   - role = "directeur de la Sûreté publique" · words: "le directeur de la Sûreté publique Richard Marangoni"
+     EN: "the director of Public Security Richard Marangoni"
+     second reader: The passage gives Richard Marangoni this exact role.
+   - proofType = "named_in_case_study" · words: "le directeur de la Sûreté publique Richard Marangoni, a en effet annoncé la création en 2021 « d’une unité drone et de lutte anti-drone. »"
+     EN: "the director of Public Security Richard Marangoni indeed announced the creation in 2021 of a “drone and anti-drone unit.”"
+     second reader: The words identify Richard Marangoni announcing the unit’s creation.
+   - role = "commissaire à Monaco" · words: "constate Christophe Haget, commissaire à Monaco"
+     EN: "observes Christophe Haget, commissioner in Monaco"
+     second reader: The passage identifies Christophe Haget as « commissaire à Monaco ».
+   - proofType = "quoted" · words: "« Les dommages que peuvent causer les drones sont impressionnants. Les dernières attaques que ce soit au Yémen ou dans le Golfe persique en témoignent », constate Christophe Haget, commissaire à Monaco ."
+     EN: "“The damage drones can cause is impressive. The latest attacks, whether in Yemen or in the Persian Gulf, bear witness to this,” observes Christophe Haget, commissioner in Monaco."
+     second reader: The passage contains Christophe Haget’s quoted remarks about drones.
+   ids: 1cd83548-e49e-43ff-b3b2-702e58b06e89,558a94fe-588b-470f-9e67-ef75a6d95a7a,a088ffa3-dbbf-44db-b988-1fe80f107343,0cb2ce00-7f4f-4971-a3a9-14495e27220f
+
+#3 date · second reader: ok · {}
+   page: La police monégasque utilise des drones à Monaco : on vous dit pourquoi - L'Observateur de Monaco · https://lobservateurdemonaco.com/infos/la-police-monegasque-utilise-des-drones-a-monaco/ · published ? · [d5ff841e-96ad-4b77-9e9d-404fc5591eed]
+   - date = "2019-03" · words: "en mars 2019, la police monégasque a décidé de monter encore d’un cran son arsenal sécuritaire en créant une unité de drone et de lutte anti-drone."
+     EN: "in March 2019, the Monegasque police decided to step up its security arsenal by creating a drone and anti-drone unit."
+     second reader: The text says the decision was made in March 2019.
+   ids: 675c1fe3-9ada-42d8-83ce-10be93f39a18  (date row: 675c1fe3-9ada-42d8-83ce-10be93f39a18)

@@ -1,0 +1,93 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 4bc9f0a5-1520-419c-a24f-59c4c4e4f227 · General Inspectorate of Border Police | Inspectoratul General al Poliției de Frontieră · 6 facts waiting
+
+#1 dock · second reader: missed · {"site":"MD-2059, MOLDOVA, mun.Chişinău, mun.Chişinău, str. Petricani 19"} · (seen)
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1771242507247?tab=contract-notice · published ? · [d0379c03-5166-44e2-aac7-da058e57ade8]
+   - site = "MD-2059, MOLDOVA, mun.Chişinău, mun.Chişinău, str. Petricani 19" · words: "Locul livrării MD-2059, MOLDOVA, mun.Chişinău, mun.Chişinău, str. Petricani 19"
+     second reader: Found by the second reader.
+   ids: b7a0eab3-2a80-45ed-8dfd-5f5a237186dd
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Poliția de Frontieră a primit un lot de drone · https://www.moldpres.md/rom/societate/politia-de-frontiera-a-primit-un-lot-de-drone · published ? · [48a12039-9c6e-458f-814f-dca26b9152c4]
+   - stage = "deployed" · words: "Subdiviziunile Inspectoratului General al Poliției de Frontieră (IGPF) au primit un lot de aeronave fără pilot la bord"
+     EN: "Subdivisions of the General Inspectorate of Border Police (IGPF) received a batch of unmanned aircraft."
+     second reader: Receiving the drones does not establish that they are in use; the page supports procurement, not deployed.
+   ids: 4f59ca5d-ca59-4c9f-a672-67b977052839
+
+#3 money/grant · second reader: ok · {"grant.amount":"peste 7 mln de lei (350 mii de euro)"}
+   page: Poliția de Frontieră a primit un lot de drone · https://www.moldpres.md/rom/societate/politia-de-frontiera-a-primit-un-lot-de-drone · published ? · [48a12039-9c6e-458f-814f-dca26b9152c4]
+   - grant.amount = "peste 7 mln de lei (350 mii de euro)" · words: "în valoare totală de peste 7 mln de lei (350 mii de euro)"
+     EN: "with a total value of over 7 million lei (350 thousand euros)"
+     second reader: The passage states the total value as over 7 million lei (350 thousand euros).
+   ids: b6a52678-fbc9-4b2c-87c2-c3f8f6281f6d
+
+#4 money/tender · second reader: ok · {"tender.estimatedValue":3000000,"tender.deadline":"2026-03-23"} · (seen)
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1771242507247?tab=contract-notice · published ? · [d0379c03-5166-44e2-aac7-da058e57ade8]
+   - tender.estimatedValue = 3000000 · words: "Valoarea totală estimată fără TVA 3 000 000.00 MDL"
+     EN: "Total estimated value excluding VAT 3,000,000.00 MDL"
+     second reader: The quoted text states an estimated total of 3,000,000.00 MDL excluding VAT.
+   - tender.deadline = "2026-03-23" · words: "Termen limită pentru primirea ofertelor sau a cererilor de participare 23.03.2026 / 09:00"
+     EN: "Deadline for receipt of tenders or requests to participate 23.03.2026 / 09:00"
+     second reader: The quoted deadline is 23.03.2026.
+   ids: bd0e4fb2-2152-467f-b14c-e2633430f3d6,af9e1210-2f51-4577-929c-f23cf75c5cc0
+
+#5 money/tender · second reader: missed · {"tender.estimatedValue":"2 940 000.00 MDL"} · (seen)
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1771242507247?tab=contract-notice · published ? · [d0379c03-5166-44e2-aac7-da058e57ade8]
+   - tender.estimatedValue = "2 940 000.00 MDL" · words: "Valoarea estimată a achiziției fără TVA 2 940 000.00 MDL"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "60 000.00 MDL" · words: "Valoarea estimată a achiziției fără TVA 60 000.00 MDL"
+     second reader: Found by the second reader.
+   ids: f41a02d8-9b64-4bd2-9f70-6d7146288dcd,0c50119a-f08b-4d18-8572-6a4a4dd8c6ef
+
+#6 people · second reader: ok · {"role":"șeful Poliției de Frontieră","proofType":"quoted"}
+   page: Poliția de Frontieră a primit un lot de drone · https://www.moldpres.md/rom/societate/politia-de-frontiera-a-primit-un-lot-de-drone · published ? · [48a12039-9c6e-458f-814f-dca26b9152c4]
+   - role = "șeful Poliției de Frontieră" · words: "șeful Poliției de Frontieră, Rosian Vasiloi"
+     EN: "the head of the Border Police, Rosian Vasiloi"
+     second reader: The passage identifies Rosian Vasiloi as șeful Poliției de Frontieră.
+   - proofType = "quoted" · words: "a menționat șeful Poliției de Frontieră, Rosian Vasiloi"
+     EN: "the head of the Border Police, Rosian Vasiloi, noted"
+     second reader: The article attributes a statement to Rosian Vasiloi and presents it as a direct quotation.
+   - role = "Ministrul Afacerilor Interne" · words: "Ministrul Afacerilor Interne, Adrian Efros, a afirmat"
+     EN: "The Minister of Internal Affairs, Adrian Efros, stated"
+     second reader: The passage gives Adrian Efros the role Ministrul Afacerilor Interne.
+   ids: 11f47b12-6eb5-4558-86d8-b89cd41a1c53,5f0628a1-3bb4-4bfb-b785-e17e21f1b95b,64e33843-2a22-44c1-ada2-67444741a278
+
+========== ACCOUNT a6cd3c2b-3f75-4c9a-86d0-703c1d7bd100 · General Police Inspectorate | Inspectoratul General al Poliției · 5 facts waiting
+
+#1 dock · second reader: missed · {"site":"MD-2001, MOLDOVA, mun.Chişinău, mun.Chişinău, str.Tiraspol 11/1"} · (seen)
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747?tab=contract-notice · published ? · [75e9a64a-b432-43b5-bddf-4f2fbc98d881]
+   - site = "MD-2001, MOLDOVA, mun.Chişinău, mun.Chişinău, str.Tiraspol 11/1" · words: "Locul livrării MD-2001, MOLDOVA, mun.Chişinău, mun.Chişinău, str.Tiraspol 11/1"
+     second reader: Found by the second reader.
+   ids: 2af8b59b-0453-475a-ae82-e60aa827e8b9
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Poliția folosește drone pentru monitorizarea circulației și supravegherea de sus a șoferilor · https://moldova1.md/p/55538/politia-foloseste-drone-pentru-monitorizarea-circulatiei-si-supravegherea-de-sus-a-soferilor · published ? · [d50447d3-8071-444f-84bb-2ad8721c7365]
+   - stage = "deployed" · words: "Poliția a lansat 16 drone în mai multe localități ale țării, pentru a depista și documenta abaterile din trafic."
+     EN: "The Police launched 16 drones in several localities across the country to detect and document traffic violations."
+     second reader: The page says police launched 16 drones for traffic enforcement, supporting deployment.
+   ids: 0140fe2a-5d8f-4ecd-82f7-7f39951b1fbf
+
+#3 money/tender · second reader: ok · {"tender.estimatedValue":"520 000.00 MDL"} · (seen)
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747?tab=contract-notice · published ? · [75e9a64a-b432-43b5-bddf-4f2fbc98d881]
+   - tender.estimatedValue = "520 000.00 MDL" · words: "Valoarea totală estimată fără TVA 520 000.00 MDL"
+     EN: "Estimated total value excluding VAT 520 000.00 MDL"
+     second reader: The page states the estimated total value without VAT as 520 000.00 MDL.
+   ids: a06f84a9-8877-47aa-9444-fc15ca94e8ea
+
+#4 money/tender · second reader: ok · {"tender.reference":"OCDS-B3WDP1-MD-1667307566747","tender.portal":"mtender.gov.md"} · (seen)
+   page: MTender Public Portal   · https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747?tab=contract-notice · published ? · [75e9a64a-b432-43b5-bddf-4f2fbc98d881]
+   - tender.reference = "OCDS-B3WDP1-MD-1667307566747" · words: "Numărul de notificări OCDS-B3WDP1-MD-1667307566747"
+     EN: "Notification number OCDS-B3WDP1-MD-1667307566747"
+     second reader: The notification number is stated as OCDS-B3WDP1-MD-1667307566747.
+   - tender.portal = "mtender.gov.md" · words: "mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747"
+     EN: "mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747"
+     second reader: The page lists this exact URL as the direct link for accessing the procurement documents.
+   ids: 5ddde067-2ba8-4b93-9081-cfa4f2af8e9b,cd5dfde6-3c69-488f-90bb-89a490a96bd2
+
+#5 people · second reader: ok · {"role":"șef interimar al Direcției Securitate Rutieră"}
+   page: Poliția folosește drone pentru monitorizarea circulației și supravegherea de sus a șoferilor · https://moldova1.md/p/55538/politia-foloseste-drone-pentru-monitorizarea-circulatiei-si-supravegherea-de-sus-a-soferilor · published ? · [d50447d3-8071-444f-84bb-2ad8721c7365]
+   - role = "șef interimar al Direcției Securitate Rutieră" · words: "a menționat Pavel Apostol, șef interimar al Direcției Securitate Rutieră de la Inspectoratul Național pentru Securitate Publică."
+     EN: "Pavel Apostol, interim head of the Road Safety Directorate at the National Public Security Inspectorate, said."
+     second reader: The stated role matches Pavel Apostol’s title in the passage.
+   ids: cc7fbc81-5145-44ae-ac11-1d44f32b66af

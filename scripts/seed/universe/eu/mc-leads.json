@@ -1,0 +1,28 @@
+{
+  "country": "MC",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/mc/country-map.md (pompiers.gouv.mc, l'Observateur de Monaco)",
+  "rows": [
+    {
+      "name": "Monaco Fire Brigade",
+      "native_name": "Corps des Sapeurs-Pompiers de Monaco",
+      "country": "MC",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "pompiers.gouv.mc",
+      "proof_url": "https://pompiers.gouv.mc/organisation/nos-engins/moyens-speciaux-d-appui-et-d-interventions-diverses/drac",
+      "checked_on": "2026-11-07",
+      "notes": "Own site, drone page DRAC 'Drone de Reconnaissance et d'Aide au Commandement' (a6fac7df). Name as on its own 'Les innovations - Corps des sapeurs-pompiers de Monaco' page. Auto-drone video (Monaco Info 0ee4b1e3)."
+    },
+    {
+      "name": "Monaco Public Security Department",
+      "native_name": "Direction de la Sûreté Publique",
+      "country": "MC",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://lobservateurdemonaco.com/infos/la-police-monegasque-utilise-des-drones-a-monaco/",
+      "checked_on": "2026-11-07",
+      "notes": "Press page d5ff841e: drone and counter-drone unit 'Opérationnelle depuis 2020', 'sept télépilotes'; also 90ffd3f0. Own page not saved ⚠."
+    }
+  ]
+}

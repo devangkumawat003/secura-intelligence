@@ -1,0 +1,96 @@
+
+========== ACCOUNT 97c49267-aaec-4100-84e7-a36c8ca14d15 · armasuisse | armasuisse · 2 new facts (11 waiting)
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: Codename Eiger: Schweiz plant zivil-militärisches Drohnenzentrum · https://esut.de/2026/08/meldungen/74411/schweiz-drohnenzentrum-eiger/ · published ? · [de3493a2-ce12-43f7-b2f2-570e4b55b9c6]
+   - stage = "intent" · words: "Das geplante Zentrum stützt sich im Kern auf zwei strategische Säulen."
+     EN: "The planned centre is based on two strategic pillars."
+     second reader: „geplante Zentrum“ supports intent; the quoted words appear on the page.
+   ids: 0f1f7341-c550-483f-ba3d-faa1ff8fd0c6
+
+#7 stage · second reader: ok · {"stage":"intent"}
+   page: Die Drohne ist die Waffe der Stunde: Nun kommt sie allmählich in der Schweizer Armee an · https://www.nzz.ch/schweiz/die-drohne-ist-die-waffe-der-stunde-nun-nutzt-sie-auch-die-schweizer-armee-ld.10007442 · published ? · [d5514041-53b0-462e-9392-2cc6c986f1be]
+   - stage = "intent" · words: "Zusammen mit der Rüstungsbehörde Armasuisse plant die Armee ein einheimisches «Drohnen-Ökosystem», das im Krisenfall aktiviert werden soll"
+     EN: "Together with the armaments agency armasuisse, the Army is planning a domestic “drone ecosystem” that is to be activated in a crisis."
+     second reader: The passage says the army plans this jointly with Armasuisse, supporting intent.
+   ids: 96734d1e-b6cf-4c9d-bff2-f9a07c827a87
+
+========== ACCOUNT 62d598cf-03b0-4d56-a59d-483de757de21 · Basel-Stadt Cantonal Police | Kantonspolizei Basel-Stadt · 1 new facts (7 waiting)
+
+#6 stage · second reader: ok · {"stage":"pilot"}
+   page: Schweizer Polizeien setzen immer öfter auf Drohnenflüge | Nau.ch · https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970 · published ? · [c0e94c16-badd-412e-a0c5-b40fa2eebc70]
+   - stage = "pilot" · words: "In Basel-Stadt läuft derzeit noch ein Pilotversuch."
+     second reader: The passage explicitly says a pilot trial is currently underway.
+   ids: c5853f06-669f-46c5-bbfa-f1374d241949
+
+========== ACCOUNT 0a751417-e362-4e1c-b7b1-853d82b0641e · Bern Cantonal Police | Kantonspolizei Bern · 7 new facts (16 waiting)
+
+#4 dock · second reader: wrong · {"count":60}
+   page: Viertägige Übung von Polizei und Armee - Wenn der Regierungsrat Drohnen ins Visier nimmt … · https://www.plattformj.ch/artikel/246658/ · published ? · [d0c43eb0-f662-4158-8a65-3535924d102f]
+   - count = 60 · words: "Die Berner Polizei verfügt über rund 60 Drohnen"
+     EN: "Bern police has around 60 drones"
+     second reader: The page says the police have about 60 drones, not 60 docks.
+   ids: e39b8285-cf5b-47ef-9fa0-1eb909938a9d
+
+#5 dock · second reader: wrong · {"count":60}
+   page: Schweizer Polizeien setzen immer öfter auf Drohnenflüge | Nau.ch · https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970 · published ? · [c0e94c16-badd-412e-a0c5-b40fa2eebc70]
+   - count = 60 · words: "Die Kapo Bern hat kürzlich 60 neue Drohnen erworben"
+     second reader: The 60 counted items are drones, not docks.
+   ids: 58f175ff-a3e5-4b45-9ba0-c813c54da70e
+
+#7 stage · second reader: wrong · {"stage":"deployed"}
+   page: Viertägige Übung von Polizei und Armee - Wenn der Regierungsrat Drohnen ins Visier nimmt … · https://www.plattformj.ch/artikel/246658/ · published ? · [d0c43eb0-f662-4158-8a65-3535924d102f]
+   - stage = "deployed" · words: "Die Berner Polizei verfügt über rund 60 Drohnen und hat rund 100 Angestellte, die sie bedienen können."
+     EN: "Bern police has around 60 drones and around 100 employees who can operate them."
+     second reader: This passage states the fleet size and operator capacity, not that the drones are in use.
+   ids: ede0e866-3298-4c94-a9c0-42093e9fa974
+
+#8 stage · second reader: ok · {"stage":"deployed"}
+   page: Schweizer Polizeien setzen immer öfter auf Drohnenflüge | Nau.ch · https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970 · published ? · [c0e94c16-badd-412e-a0c5-b40fa2eebc70]
+   - stage = "deployed" · words: "Die Kantonspolizei Bern hat beispielsweise ihre Drohneneinsätze innerhalb eines Jahres verdreifacht"
+     second reader: The passage describes Bern’s drone operations as already increasing.
+   - date = "2023" · words: "von 256 Flügen im Jahr 2023 auf beeindruckende 852 Einsätze im Jahr 2024"
+     second reader: The passage explicitly gives 2023 as the year.
+   ids: d09ebedd-cab1-4647-a8bc-e8306bf609e2,82fe1adb-6017-4321-9e25-4f579f27bc45  (date row: 82fe1adb-6017-4321-9e25-4f579f27bc45)
+
+#9 stage · second reader: missed · {"stage":"expanded"}
+   page: Schweizer Polizeien setzen immer öfter auf Drohnenflüge | Nau.ch · https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970 · published ? · [c0e94c16-badd-412e-a0c5-b40fa2eebc70]
+   - stage = "expanded" · words: "Die Kapo Bern hat kürzlich 60 neue Drohnen erworben, um ältere Modelle zu ersetzen und ihre Flotte zu erweitern."
+     second reader: Found by the second reader.
+   ids: b7fb9255-f565-4a80-a667-cb9bc942cda1
+
+#12 money/grant · second reader: wrong · {"grant.amount":"rund 400'000 Franken"}
+   page: Schweizer Polizeien setzen immer öfter auf Drohnenflüge | Nau.ch · https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970 · published ? · [c0e94c16-badd-412e-a0c5-b40fa2eebc70]
+   - grant.amount = "rund 400'000 Franken" · words: "Die Kosten für die Investition belaufen sich auf rund 400'000 Franken."
+     second reader: The passage states an investment cost, not a grant amount.
+   ids: 6d12bd1d-dd7a-4c93-86c3-278140571da0
+
+#13 people · second reader: ok · {"proofType":"quoted","role":"Polizeisprecher"}
+   page: Schweizer Polizeien setzen immer öfter auf Drohnenflüge | Nau.ch · https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970 · published ? · [c0e94c16-badd-412e-a0c5-b40fa2eebc70]
+   - proofType = "quoted" · words: "Polizeisprecher Gian Petschen sagt zu SRF: «An vorderster Front erleben die Einsatzkräfte, wie wirkungsvoll Drohnen in der Polizeiarbeit sein können."
+     second reader: The passage identifies Gian Petschen as a spokesperson and includes his quotation.
+   - role = "Polizeisprecher" · words: "Polizeisprecher Gian Petschen"
+     second reader: The page gives Gian Petschen’s role as Polizeisprecher.
+   ids: 93a7148e-35b9-4267-895b-87b3f3dfbddb,3210bdc3-4526-4ccc-a039-f477cb868204
+
+========== ACCOUNT f72f3e4a-73ad-45f5-8a4f-3d9f1b367940 · St. Gallen Cantonal Police | Kantonspolizei St.Gallen · 3 new facts (15 waiting)
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Drohnen statt Blitzer – jetzt jagt die Kantonspolizei Temposünder mit Hightechgeräten | Südostschweiz · https://www.suedostschweiz.ch/linth/drohnen-statt-blitzer-jetzt-jagt-die-kantonspolizei-temposuender-mit-hightechgeraeten-2190120 · published ? · [a29df731-682f-49c8-8c34-eb1670061df4]
+   - stage = "intent" · words: "Die Kantonspolizei St. Gallen will Schnellfahrer mit Drohnen und Videos aus dem Verkehr ziehen."
+     EN: "The St. Gallen Cantonal Police intends to take speeding drivers off the road with drones and videos."
+     second reader: The page says the St. Gallen Cantonal Police will use drones and videos to catch speeding drivers, supporting intent.
+   ids: 1f270d17-6db8-41e8-8a14-4e0a0a26105f
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: So funktioniert die Raserjagd mit Drohnen · https://www.streetlife.ch/artikel/so-funktioniert-die-raserjagd-mit-drohnen · published ? · [0872990a-9b58-4d9d-a787-39c63ac30c66]
+   - stage = "deployed" · words: "hat die Kantonspolizei St. Gallen dieses Jahr verschiedentlich Verkehrskontrollen mit einer Drohne durchgeführt."
+     EN: "carried out traffic checks with a drone several times this year"
+     second reader: The page says the police conducted drone traffic controls this year, supporting deployed.
+   ids: e29bafab-1e09-4208-bc5f-65d3ccea7d62
+
+#12 people · second reader: missed · {"role":"Leiter der Verkehrspolizei"}
+   page: So funktioniert die Raserjagd mit Drohnen · https://www.streetlife.ch/artikel/so-funktioniert-die-raserjagd-mit-drohnen · published ? · [0872990a-9b58-4d9d-a787-39c63ac30c66]
+   - role = "Leiter der Verkehrspolizei" · words: "hält der Leiter der Verkehrspolizei, Philipp Sennhauser, fest."
+     second reader: Found by the second reader.
+   ids: 95c1103b-3327-4d9c-8530-51af74f3c8e7

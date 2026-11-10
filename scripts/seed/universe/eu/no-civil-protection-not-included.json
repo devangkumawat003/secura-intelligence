@@ -1,0 +1,20 @@
+{
+  "country": "NO",
+  "not_included": [
+    {
+      "native_name": "Statsforvalterens fellestjenester",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/enheter/921627009",
+      "reason": "Shared services for the Statsforvalter offices (brreg 921627009 ORGL). Internal IT/admin, not a regional body."
+    },
+    {
+      "native_name": "Sivilforsvaret (as its own account)",
+      "proof_url": "https://www.sivilforsvaret.no/sivilforsvarsdistriktene/",
+      "reason": "Not a separate legal body: 'Sivilforsvaret er underlagt Direktoratet for samfunnssikkerhet og beredskap (DSB)'. DSB is already in no.json; the 20 districts are its children."
+    },
+    {
+      "native_name": "Sivilforsvarets utdannings- og kompetansesenter",
+      "proof_url": "https://data.brreg.no/enhetsregisteret/api/underenheter/925555630",
+      "reason": "Training centre (brreg sub-unit 925555630 under DSB), not an operational district."
+    }
+  ]
+}

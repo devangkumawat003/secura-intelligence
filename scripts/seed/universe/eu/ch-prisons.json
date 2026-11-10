@@ -1,0 +1,66 @@
+{
+  "country": "CH",
+  "source_list": "UID register (uid.admin.ch); a selection of large prisons with an active UID entry, not a complete list — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Lenzburg Prison",
+      "native_name": "Justizvollzugsanstalt Lenzburg",
+      "country": "CH",
+      "agency_type": "corrections",
+      "region": "AG",
+      "domain": null,
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-114.871.616",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-114.871.616 'Justizvollzugsanstalt Lenzburg, Strafanstalt', Lenzburg AG (active). Region: canton of the UID register address.",
+      "parent": "Kanton Aargau"
+    },
+    {
+      "name": "Orbe Plain Prisons",
+      "native_name": "Etablissements de la Plaine de l'Orbe",
+      "country": "CH",
+      "agency_type": "corrections",
+      "region": "VD",
+      "domain": null,
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-114.872.426",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-114.872.426 'Etablissements de la Plaine de l'Orbe, pénitencier', Orbe VD (active). Region: canton of the UID register address.",
+      "parent": "Canton de Vaud"
+    },
+    {
+      "name": "Champ-Dollon Prison",
+      "native_name": "Prison de Champ-Dollon",
+      "country": "CH",
+      "agency_type": "corrections",
+      "region": "GE",
+      "domain": null,
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-114.869.878",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-114.869.878 'République et Canton de Genève, Prison de Champ-Dollon', Puplinge GE (active). Region: canton of the UID register address.",
+      "parent": "République et Canton de Genève"
+    },
+    {
+      "name": "Solothurn Prison",
+      "native_name": "Justizvollzugsanstalt Solothurn",
+      "country": "CH",
+      "agency_type": "corrections",
+      "region": "SO",
+      "domain": null,
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-116.014.586",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-116.014.586 'Amt für Justizvollzug Justizvollzugsanstalt Solothurn', Deitingen SO (active). Region: canton of the UID register address. UID entry 'Amt für Justizvollzug', additional name 'Justizvollzugsanstalt Solothurn'.",
+      "parent": "Kanton Solothurn"
+    },
+    {
+      "name": "Saxerriet Prison",
+      "native_name": "Strafanstalt Saxerriet",
+      "country": "CH",
+      "agency_type": "corrections",
+      "region": "SG",
+      "domain": null,
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-108.960.163",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-108.960.163 'Strafanstalt Saxerriet, Buchhaltung', Salez SG (active). Region: canton of the UID register address. The only active UID entry is its accounts unit ('Buchhaltung').",
+      "parent": "Kanton St.Gallen"
+    }
+  ]
+}

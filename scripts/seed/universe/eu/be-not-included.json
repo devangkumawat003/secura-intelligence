@@ -1,0 +1,21 @@
+{
+  "country": "BE",
+  "not_included": [
+    {
+      "native_name": "Lokale Politie Vaste Commissie",
+      "proof_url": "https://www.politie.be/5806/nl",
+      "reason": "Umbrella body of the local police zones (Vaste Commissie Lokale Politie), not a police zone that buys."
+    },
+    {
+      "native_name": "Politiezone Zwijndrecht (5346)",
+      "proof_url": "https://nl.wikipedia.org/wiki/Politiezone_Zwijndrecht",
+      "reason": "Former zone: described in the past tense (\"was\"); politie.be/5346 did not load. Not proven to exist today."
+    },
+    {
+      "native_name": "Zone 5927",
+      "proof_url": "https://www.police.be/fr/5927",
+      "reason": "Zone number does not exist (page not found)."
+    }
+  ],
+  "gap_note": "Official figures differ: BeSafe (FPS Interior, page of Sept 2026) says \"Intussen staat de teller op 178 politiezones\"; police.be said 178 on 1 Jan 2025; the Dutch Wikipedia list says 176. After the 1 Nov 2026 audit we hold 175 zones + the Federal Police (3 zones added that the first scan missed: 5287, 5292, 5456). Zwijndrecht (5346) merged into Scheldewaas. The remaining difference to 178 is not explained by any page we could read; the 2026 mergers (new zones 5962-5966) likely make 178 out of date, but this is not proven."
+}

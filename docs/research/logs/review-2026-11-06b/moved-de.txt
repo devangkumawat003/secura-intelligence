@@ -1,0 +1,334 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 2e770820-7eb5-471c-b2df-f0576fbdcd24 · München Fire Department (Berufsfeuerwehr) | Berufsfeuerwehr München · 39 facts waiting
+
+#1 dock · second reader: wrong · {"count":2}
+   page: Automatisierte Drohnen für die Gefahrenabwehr · https://ru.muenchen.de/2026/44/Automatisierte-Drohnen-fuer-die-Gefahrenabwehr-123306 · published ? · [7b3af95a-6806-475c-8e52-1bd912c559d3]
+   - count = 2 · words: "In der Stadt München kommen bereits seit vergangenem Dezember sehr erfolgreich zwei automatisierte Drohnen zum Einsatz."
+     EN: "In the city of Munich, two automated drones have already been in successful use since last December."
+     second reader: Two automated drones are stated, but this is a drone count, not a dock count.
+   ids: 488262db-ff88-4eed-8cdb-ca4c601f8ad6
+
+#2 dock · second reader: ok · {"vendor":"Skyflow"}
+   page: Landeshauptstadt (PDF) · https://cache.pressmailing.net/content/e370c8ca-7017-458b-a966-1a099509ed4f/2025_12_01_Presseber~_Drohnenprojekt.pdf · published ? · [d646612a-3e64-45fc-9bbc-5e90616f9146]
+   - vendor = "Skyflow" · words: "Das Unternehmen Skyflow setzt den Drohnenbetrieb im Auftrag der Branddirektion technisch um"
+     EN: "The company Skyflow technically implements drone operations on behalf of the fire department"
+     second reader: The page names Skyflow as the company implementing drone operations technically on behalf of the Branddirektion.
+   ids: bb694424-5587-4f1f-bd05-82ea23d7ecd4
+
+#3 dock · second reader: ok · {"vendor":"Skyflow","site":"Feuerwachen Schwabing und Ramersdorf"}
+   page: Feuerwehr München setzt jetzt auf Super-Drohnen – „zukunftsweisender Schritt“ · https://www.tz.de/muenchen/stadt/feuerwehr-muenchen-setzt-jetzt-auf-neue-super-drohnen-94062978.html · published ? · [d1615fcb-cdda-4557-ba6b-879d301bac9b]
+   - vendor = "Skyflow" · words: "Die beiden Drohnen der Firma Skyflow sind ab Mittwoch (3. Dezember) im Einsatz."
+     EN: "The two drones from Skyflow will be in operation from Wednesday (December 3)."
+     second reader: The passage identifies the two drones as being from Skyflow.
+   - site = "Feuerwachen Schwabing und Ramersdorf" · words: "Sie werden an den Feuerwachen Schwabing und Ramersdorf stationiert."
+     EN: "They will be stationed at the Schwabing and Ramersdorf fire stations."
+     second reader: The passage names Feuerwachen Schwabing and Ramersdorf as their locations.
+   ids: 6c5212bf-e789-4aec-8271-69f08b9016fc,4146adad-97e8-473b-a981-328e87454132
+
+#4 dock · second reader: - · {"vendor":"Skyflow","site":"Feuerwache 4 in Schwabing"}
+   page: In München fliegen nun selbständige Feuerwehr-Drohnen · https://www.sueddeutsche.de/muenchen/muenchen-feuerwehr-drohnen-einsatz-li.3347373 · published ? · [1dd8e8e9-5a9f-49bb-a2fb-b8e4ab177f1b]
+   - vendor = "Skyflow" · words: "die von der Berliner Firma Skyflow entwickelten Drohnen installiert"
+     EN: "install the drones developed by the Berlin company Skyflow"
+   - site = "Feuerwache 4 in Schwabing" · words: "in der Feuerwache 4 in Schwabing und der Feuerwache 5 in Ramersdorf"
+     EN: "at Fire Station 4 in Schwabing and Fire Station 5 in Ramersdorf"
+   - site = "Feuerwache 5 in Ramersdorf" · words: "in der Feuerwache 4 in Schwabing und der Feuerwache 5 in Ramersdorf"
+     EN: "at Fire Station 4 in Schwabing and Fire Station 5 in Ramersdorf"
+   ids: 541f3397-3141-40a6-8e02-a69a5a285687,57359bb4-f2e4-4252-90f0-3f6e47f681e5,557607da-e1a7-49a9-9292-1c4d361b0589
+
+#5 dock · second reader: ok · {"site":"Kirchheim"}
+   page: Erfolgreicher Test: Feuerwehr München setzt mehr Drohnen ein · https://www.radioarabella.de/erfolgreicher-test-feuerwehr-muenchen-setzt-mehr-drohnen-ein-3128847/ · published ? · [f08ce25d-a949-46e2-a171-47d6e41a07e1]
+   - site = "Kirchheim" · words: "Es wird in Kirchheim stationiert"
+     EN: "It will be stationed in Kirchheim"
+     second reader: The page says the drone will be stationed in Kirchheim.
+   ids: a6a8a026-3f2c-4afc-8414-aeb9c06d7acc
+
+#6 dock · second reader: missed · {"site":"Heimstetten"}
+   page: Erfolgreicher Test: Feuerwehr München setzt mehr Drohnen ein · https://www.radioarabella.de/erfolgreicher-test-feuerwehr-muenchen-setzt-mehr-drohnen-ein-3128847/ · published ? · [f08ce25d-a949-46e2-a171-47d6e41a07e1]
+   - site = "Heimstetten" · words: "Bei der im Kirchheimer Gemeindeteil Heimstetten stationierten Drohne wird sie direkt vom Einsatzleitrechner übermittelt."
+     second reader: Found by the second reader.
+   ids: d25cba30-db5a-44d4-86e4-dc1c1dcbf07f
+
+#7 stage · second reader: ok · {"stage":"intent"}
+   page: München: Feuerwehr will Drohnenprojekt ausweiten · https://www.sueddeutsche.de/muenchen/muenchen-drohnen-feuerwehr-einsatz-brand-li.3393614 · published ? · [868fd2b9-23bc-4a62-8012-15a856601600]
+   - stage = "intent" · words: "Die müssen dann entscheiden, ob es bei einem einmaligen, zeitlich befristeten Projekt bleibt – oder ob das Drohnensystem auf Dauer angeschafft und in den Rettungsdienst integriert werden soll."
+     EN: "They will then have to decide whether it remains a one-off, time-limited project—or whether the drone system should be permanently acquired and integrated into the emergency services."
+     second reader: The passage says decision-makers must decide whether to make the system a permanent purchase, so this is still intent.
+   ids: e58bd23e-ce27-4a02-8084-a0345b2b4652
+
+#8 stage · second reader: - · {"stage":"deployed"}
+   page: Feuerwehr München erweitert Drohnenflotte: Automatisierte Systeme liefern Einsatzbilder · https://www.tz.de/muenchen/stadt/feuerwehr-muenchen-erweitert-drohneneinsatz-automatisierte-systeme-liefern-lagebilder-vor-ankunft-der-einsatzkraefte-94201551.html · published ? · [12a3664c-f5e5-499a-b9cc-2f91e275075d]
+   - stage = "deployed" · words: "In der Stadt München sind bereits seit Dezember vergangenen Jahres zwei automatisierte Drohnen im Einsatz"
+     EN: "In the city of Munich, two automated drones have already been in use since December of last year."
+   ids: 4d470a0c-ffa2-44f6-9dc2-d761fbec59d5
+
+#9 stage · second reader: - · {"stage":"expanded"}
+   page: Feuerwehr München erweitert Drohnenflotte: Automatisierte Systeme liefern Einsatzbilder · https://www.tz.de/muenchen/stadt/feuerwehr-muenchen-erweitert-drohneneinsatz-automatisierte-systeme-liefern-lagebilder-vor-ankunft-der-einsatzkraefte-94201551.html · published ? · [12a3664c-f5e5-499a-b9cc-2f91e275075d]
+   - stage = "expanded" · words: "nun ergänzt eine weitere Drohne in Kirchheim-Heimstetten im Landkreis das Projekt."
+     EN: "now another drone in Kirchheim-Heimstetten in the district is supplementing the project."
+   ids: 861a346b-80a0-4c49-9353-5501976a3792
+
+#10 stage · second reader: wrong · {"stage":"expanded"}
+   page: Erfolgreicher Einsatz der automatisierten Drohnen · https://ru.muenchen.de/2026/22/Erfolgreicher-Einsatz-der-automatisierten-Drohnen-122654 · published ? · [3fc2fbcb-0c96-4e55-85a8-c02f6b04cf87]
+   - stage = "expanded" · words: "Für das erste Quartal in 2026 ist eine Ausdehnung des Projektes durch einen dritten Drohnenstandort im Landkreis München mit den zuständigen Fachdiensten im Landratsamt München vorbesprochen und in der Umsetzungsphase."
+     EN: "For the first quarter of 2026, an expansion of the project through a third drone location in the district of Munich has been discussed in advance with the responsible specialist services in the Munich District Office and is in the implementation phase."
+     second reader: The third site is a planned expansion, not an expansion already carried out.
+   - date = "2026" · words: "Für das erste Quartal in 2026 ist eine Ausdehnung des Projektes durch einen dritten Drohnenstandort im Landkreis München"
+     EN: "For the first quarter of 2026, an expansion of the project through a third drone location in the district of Munich"
+     second reader: The page specifies the first quarter of 2026.
+   ids: 51d449d8-9d73-4587-830a-5b9962908d73,85a19f30-8d81-4c87-8b7d-0a6324c75379  (date row: 85a19f30-8d81-4c87-8b7d-0a6324c75379)
+
+#11 stage · second reader: ok · {"stage":"deployed"}
+   page: Automatisierte Drohnen für die Gefahrenabwehr · https://ru.muenchen.de/2026/44/Automatisierte-Drohnen-fuer-die-Gefahrenabwehr-123306 · published ? · [7b3af95a-6806-475c-8e52-1bd912c559d3]
+   - stage = "deployed" · words: "In der Stadt München kommen bereits seit vergangenem Dezember sehr erfolgreich zwei automatisierte Drohnen zum Einsatz."
+     EN: "In the city of Munich, two automated drones have already been in successful use since last December."
+     second reader: It says two automated drones have been in use in Munich since the previous December.
+   ids: 37381997-2efb-4691-a7d9-ee7848ab5cfc
+
+#12 stage · second reader: wrong · {"stage":"deployed"}
+   page: Skyflow – Vollautomatisierte Drohnen-Netzwerke für Feuerwehr-Leitstellen · https://flyskyflow.com/ · published ? · [4f9a4e91-8737-430a-9061-57460e9c513b]
+   - stage = "deployed" · words: "Seit 2025Die Praxis ## Über150EinsätzeimMonat."
+     EN: "Since 2025, in operation ## Over 150 missions per month."
+     second reader: „Seit 2025“ and over 150 missions per month describe an operating programme.
+   - date = "2025" · words: "Seit 2025Die Praxis ## Über150EinsätzeimMonat."
+     EN: "Since 2025, in operation ## Over 150 missions per month."
+     second reader: The passage gives the year 2025, not a complete date with month and day.
+   ids: 1f330da9-1dd2-48ef-b737-8eaf8b79f8ff,604b1422-d04a-48d4-83c9-5cf7ba4d1bdc  (date row: 604b1422-d04a-48d4-83c9-5cf7ba4d1bdc)
+
+#13 stage · second reader: ok · {"stage":"deployed"}
+   page: Landeshauptstadt (PDF) · https://cache.pressmailing.net/content/e370c8ca-7017-458b-a966-1a099509ed4f/2025_12_01_Presseber~_Drohnenprojekt.pdf · published ? · [d646612a-3e64-45fc-9bbc-5e90616f9146]
+   - stage = "deployed" · words: "Die Feuerwehr München nutzt die Drohnen für Einsätze, bei denen Drohnen einen schnellen Überblick über die Einsatzstelle liefern können"
+     EN: "Munich Fire Department uses the drones for operations where drones can provide a quick overview of the incident site"
+     second reader: The page says the Munich Fire Department uses the drones for operational deployments, supporting deployed status.
+   ids: 49f8f9d0-78ba-4972-9274-e41938d509a1
+
+#14 stage · second reader: wrong · {"stage":"deployed"}
+   page: Zunehmend autonom: Drohnen in der Brandbekämpfung · https://protector.de/zunehmend-autonom-drohnen-in-der-brandbekaempfung · published ? · [94507b8a-e24d-4520-9cd8-2621c3ab9d4b]
+   - stage = "deployed" · words: "Seit Ende 2025 sind im Stadtgebiet zwei solcher Systeme im Einsatz, ergänzt durch eine weitere Drohne im Landkreis München."
+     EN: "Since the end of 2025, two such systems have been in use in the city area, supplemented by another drone in the district of Munich."
+     second reader: “im Einsatz” indicates the systems are in use.
+   - date = "2025" · words: "Seit Ende 2025 sind im Stadtgebiet zwei solcher Systeme im Einsatz, ergänzt durch eine weitere Drohne im Landkreis München."
+     EN: "Since the end of 2025, two such systems have been in use in the city area, supplemented by another drone in the district of Munich."
+     second reader: The passage says “Seit Ende 2025,” not just “2025”; the proposed value omits the stated date detail.
+   ids: a4c713f9-f401-40a2-b25e-88b028d9489a,1eb0a8f8-318f-48c7-85ae-7d9e2c4400a0  (date row: 1eb0a8f8-318f-48c7-85ae-7d9e2c4400a0)
+
+#15 stage · second reader: ok · {"stage":"pilot"}
+   page: Zunehmend autonom: Drohnen in der Brandbekämpfung · https://protector.de/zunehmend-autonom-drohnen-in-der-brandbekaempfung · published ? · [94507b8a-e24d-4520-9cd8-2621c3ab9d4b]
+   - stage = "pilot" · words: "Der Projektverlauf ist bewusst als Pilot angelegt."
+     EN: "The project is deliberately designed as a pilot."
+     second reader: The page explicitly says the project is deliberately set up as a pilot.
+   ids: f754ff02-c720-40b4-8319-316d485bbcf8
+
+#16 stage · second reader: ok · {"stage":"deployed"}
+   page: Feuerwehr-Drohne startet vom Taufkirchener Rathaus · https://www.sueddeutsche.de/muenchen/landkreismuenchen/taufkirchen-drohne-feuerwehr-muenchen-automatisiert-li.3486275 · published ? · [fad6f39e-2b4b-449f-9ebf-333df334d123]
+   - stage = "deployed" · words: "In der Stadt München und in Heimstetten sind dafür bereits zwei automatisierte Drohnen im Einsatz."
+     second reader: Die Passage sagt ausdrücklich, dass zwei automatisierte Drohnen bereits im Einsatz sind.
+   ids: 67aab3d2-8dbd-4321-ad44-bec2cb55f425
+
+#17 stage · second reader: ok · {"stage":"pilot"}
+   page: Feuerwehr-Drohne startet vom Taufkirchener Rathaus · https://www.sueddeutsche.de/muenchen/landkreismuenchen/taufkirchen-drohne-feuerwehr-muenchen-automatisiert-li.3486275 · published ? · [fad6f39e-2b4b-449f-9ebf-333df334d123]
+   - stage = "pilot" · words: "Sie ergänzt die bereits laufende Testphase in Heimstetten."
+     second reader: Die Passage nennt eine bereits laufende Testphase in Heimstetten, also einen Pilot.
+   ids: eb05ed99-8673-4e33-984d-8a653d793e87
+
+#18 stage · second reader: ok · {"stage":"deployed"}
+   page: Landkreis München: Automatisierte Drohnen für die Gefahrenabwehr · https://www.landkreis-muenchen.de/artikel/automatisierte-drohnen-fuer-die-gefahrenabwehr/ · published ? · [1365616c-6a40-4434-be76-c9ea0165b020]
+   - stage = "deployed" · words: "In der Landeshauptstadt München kommen bereits seit vergangenem Dezember sehr erfolgreich zwei automatisierte Drohnen zum Einsatz."
+     second reader: The page says two automated drones have already been in use in Munich since last December.
+   ids: cf685fdf-f33a-4b8b-8fdb-3fb1bae939da
+
+#19 stage · second reader: wrong · {"stage":"intent"}
+   page: Feuerwehr München startet Pilotbetrieb mit automatisierten Drohnen · https://www.feuerwehrmagazin.de/nachrichten/feuerwehr-muenchen-startet-pilotbetrieb-mit-automatisierten-drohnen-140332 · published ? · [3b6bc349-1880-42c3-bc34-c603a3001666]
+   - stage = "intent" · words: "Eine mögliche Erweiterung um einen dritten Drohnenstandort im Landkreis München ist bereits für Anfang 2026 vorbesprochen."
+     EN: "A possible expansion to a third drone site in the district of Munich has already been discussed in advance for early 2026."
+     second reader: A possible third location has only been discussed in advance, supporting intent rather than a later stage.
+   - date = "2026" · words: "Eine mögliche Erweiterung um einen dritten Drohnenstandort im Landkreis München ist bereits für Anfang 2026 vorbesprochen."
+     EN: "A possible expansion to a third drone site in the district of Munich has already been discussed in advance for early 2026."
+     second reader: The page says “Anfang 2026,” not simply the date “2026.”
+   ids: c4ab9b95-19db-4759-9b14-c406a2db02d0,d2aafce6-697f-4e9b-af3c-81e12d02d916  (date row: d2aafce6-697f-4e9b-af3c-81e12d02d916)
+
+#20 stage · second reader: ok · {"stage":"deployed"}
+   page: Landeshauptstadt (PDF) · https://lhm.muenchen.swm.de/dam/jcr:2229b7f7-f0cf-48b2-8c24-8d851d7d29d0/FAQ_Drohnenprojekt_122025.pdf · published ? · [337e11b5-0309-4e07-a8dd-8dd788207650]
+   - stage = "deployed" · words: "Die Feuerwehr München nutzt die Drohnen für Einsätze, bei denen Drohnen einen schnellen Überblick über die Einsatzstelle liefern können oder der Einsatzort in schwer zugänglichen Bereichen liegt – zum Beispiel bei Bränden, Hochwasser, Verkehrsunfällen oder Personensuchen."
+     EN: "Munich Fire Department uses the drones for operations where drones can provide a quick overview of the incident site or where the operation site is in hard-to-access areas—for example, fires, floods, traffic accidents, or searches for people."
+     second reader: The page says the Munich fire brigade uses the drones for operational incidents, supporting deployed status.
+   ids: c1a4fa3e-1129-44a6-834c-bd1a98b79ed9
+
+#21 stage · second reader: wrong · {"stage":"deployed"}
+   page: Feuerwehr München setzt jetzt auf Super-Drohnen – „zukunftsweisender Schritt“ · https://www.tz.de/muenchen/stadt/feuerwehr-muenchen-setzt-jetzt-auf-neue-super-drohnen-94062978.html · published ? · [d1615fcb-cdda-4557-ba6b-879d301bac9b]
+   - stage = "deployed" · words: "Die beiden Drohnen der Firma Skyflow sind ab Mittwoch (3. Dezember) im Einsatz."
+     EN: "The two drones from Skyflow will be in operation from Wednesday (December 3)."
+     second reader: “ab Mittwoch … im Einsatz” describes a future start, so it does not support deployed under the stage rules.
+   ids: 78182f10-638a-4f87-990b-9320988de39f
+
+#22 stage · second reader: - · {"stage":"pilot"}
+   page: In München fliegen nun selbständige Feuerwehr-Drohnen · https://www.sueddeutsche.de/muenchen/muenchen-feuerwehr-drohnen-einsatz-li.3347373 · published ? · [1dd8e8e9-5a9f-49bb-a2fb-b8e4ab177f1b]
+   - stage = "pilot" · words: "An diesem Mittwoch startet die hiesige Feuerwehr nun ein Pilotprojekt zum Drohneneinsatz"
+     EN: "This Wednesday, the local fire department is launching a pilot project for drone operations."
+   ids: 66c75532-6496-464b-b6b6-fdc7ff4b7c43
+
+#23 stage · second reader: - · {"stage":"intent"}
+   page: In München fliegen nun selbständige Feuerwehr-Drohnen · https://www.sueddeutsche.de/muenchen/muenchen-feuerwehr-drohnen-einsatz-li.3347373 · published ? · [1dd8e8e9-5a9f-49bb-a2fb-b8e4ab177f1b]
+   - stage = "intent" · words: "Für Anfang 2026 sei eine Ausdehnung des Projektes durch einen dritten Drohnenstandort im Landkreis München mit dem Landratsamt bereits besprochen"
+     EN: "An expansion of the project with a third drone location in the Munich district had already been discussed with the district office for early 2026."
+   - date = "2026" · words: "Für Anfang 2026 sei eine Ausdehnung des Projektes durch einen dritten Drohnenstandort im Landkreis München mit dem Landratsamt bereits besprochen"
+     EN: "An expansion of the project with a third drone location in the Munich district had already been discussed with the district office for early 2026."
+   ids: d054b394-884d-4919-ad9e-d936fd2a955a,c72ebf0a-ed68-4842-89e0-95dd9de396fe  (date row: c72ebf0a-ed68-4842-89e0-95dd9de396fe)
+
+#24 stage · second reader: wrong · {"stage":"expanded"}
+   page: Erfolgreicher Test: Feuerwehr München setzt mehr Drohnen ein · https://www.radioarabella.de/erfolgreicher-test-feuerwehr-muenchen-setzt-mehr-drohnen-ein-3128847/ · published ? · [f08ce25d-a949-46e2-a171-47d6e41a07e1]
+   - stage = "expanded" · words: "nimmt die Feuerwehr München ein drittes Gerät in den Dienst."
+     EN: "is putting a third device into service"
+     second reader: A third device is being put into service after two were already supporting the department, justifying expansion.
+   - stage = "pilot" · words: "Bereits seit Dezember unterstützen zwei Drohnen die Münchner Feuerwehr."
+     EN: "Since December, two drones have been supporting the Munich Fire Department."
+     second reader: These words say two drones have been supporting the department; they do not establish a running pilot.
+   ids: 8c44f882-cc72-44bb-9ea8-7f515100ed48,9d5a1995-205e-4ba4-ab02-0b4bcab413ba
+
+#25 money/tender · second reader: wrong · {"tender.title":"Fernerkundungssystem mittels automatisiert gesteuerter Drohne","tender.reference":"452385-2025"}
+   page: Fernerkundungssystem mittels automatisiert gesteuerter Drohne für die Branddirektion München · https://ted.europa.eu/en/notice/-/detail/452385-2025 · published ? · [a2d7bd72-51ce-475e-a5c7-ec6dc4ac8722]
+   - tender.title = "Fernerkundungssystem mittels automatisiert gesteuerter Drohne" · words: "Procedure: Fernerkundungssystem mittels automatisiert gesteuerter Drohne"
+     EN: "Procedure: Remote sensing system using an automatically controlled drone"
+     second reader: The notice title includes “für die Branddirektion München”; the proposed value is only the shorter procedure label.
+   - tender.reference = "452385-2025" · words: "TED notice 452385-2025 (cn-standard)"
+     second reader: The notice reference is stated exactly as 452385-2025.
+   ids: 7c044c03-b81b-4fa0-a936-669308d91a69,32352392-829b-400f-bbf3-265621bd8f42
+
+#26 money/grant · second reader: ok · {"grant.programme":"Förderprogrammen des Freistaats Bayern"}
+   page: Landeshauptstadt (PDF) · https://lhm.muenchen.swm.de/dam/jcr:2229b7f7-f0cf-48b2-8c24-8d851d7d29d0/FAQ_Drohnenprojekt_122025.pdf · published ? · [337e11b5-0309-4e07-a8dd-8dd788207650]
+   - grant.programme = "Förderprogrammen des Freistaats Bayern" · words: "Die notwendigen Anschaffungen und der Betrieb werden aus städtischen Haushaltsmitteln und, wenn zukünftig verfügbar, aus Förderprogrammen des Freistaats Bayern finanziert."
+     EN: "The necessary purchases and operation are financed from municipal budget funds and, if available in the future, from funding programmes of the Free State of Bavaria."
+     second reader: The programme name appears in the text, but funding from it is conditional on being available in the future.
+   ids: 672a3323-c60e-4810-bc40-99a357fe8a0e
+
+#27 money/grant · second reader: wrong · {"grant.amount":"mittleren fünfstelligen Bereich"}
+   page: Erfolgreicher Test: Feuerwehr München setzt mehr Drohnen ein · https://www.radioarabella.de/erfolgreicher-test-feuerwehr-muenchen-setzt-mehr-drohnen-ein-3128847/ · published ? · [f08ce25d-a949-46e2-a171-47d6e41a07e1]
+   - grant.amount = "mittleren fünfstelligen Bereich" · words: "Das Projekt koste die Stadt eine Summe im mittleren fünfstelligen Bereich, einen weiteren Anteil zahlt der Freistaat."
+     EN: "The project costs the city a sum in the mid five-figure range, with a further share paid by the Free State."
+     second reader: This is a project cost, not a stated grant amount; the Freistaat's share is unspecified.
+   ids: 397f8546-185c-439f-a9f6-83c1311fb298
+
+#28 people · second reader: not_supported · {"role":"Leiter der Abteilung \"Einsatz-Informations- und Kommunikationstechnik\" bei der Feuerwehr München","proofType":"quoted","championRole":"running"}
+   page: FW-M: Zusammenarbeit zwischen Stadt und Landkreis: automatisierte Drohnen für die Gefahrenabwehr · https://www.presseportal.de/blaulicht/pm/131419/6229634 · published ? · [01b5a292-350e-4ac6-80ba-d0e5bdd9d31e]
+   - role = "Leiter der Abteilung \"Einsatz-Informations- und Kommunikationstechnik\" bei der Feuerwehr München" · words: "Christian Schnepf, Leiter der Abteilung "Einsatz-Informations- und Kommunikationstechnik" bei der Feuerwehr München ging bei der Pressekonferenz auf die Vorteile der automatisierten Drohnen für die Einsatzkräfte ein"
+     second reader: Christian Schnepf wird mit genau dieser Leitungsfunktion bei der Feuerwehr München genannt.
+   - proofType = "quoted" · words: "Christian Schnepf, Leiter der Abteilung "Einsatz-Informations- und Kommunikationstechnik" bei der Feuerwehr München ging bei der Pressekonferenz auf die Vorteile der automatisierten Drohnen für die Einsatzkräfte ein: "Durch die Übertragung von Bildern der Einsatzstelle in die Führungsfahrzeuge kann"
+     second reader: Auf die Rollenangabe folgt ein direktes Zitat von Christian Schnepf.
+   - championRole = "running" · words: "Christian Schnepf, Leiter der Abteilung "Einsatz-Informations- und Kommunikationstechnik" bei der Feuerwehr München ging bei der Pressekonferenz auf die Vorteile der automatisierten Drohnen für die Einsatzkräfte ein"
+     second reader: Der Text nennt Schnepfs Leitungsfunktion, aber keine Rolle als laufender Projekt-Champion.
+   ids: f0f9b8cb-a8d0-4770-bd15-c88986ecbe05,432d5b53-3f3f-4d7f-8583-e34de85f60e2,33e9c462-cd9a-4683-83be-e9139d0f47c2
+
+#29 people · second reader: ok · {"proofType":"quoted"}
+   page: München: Feuerwehr will Drohnenprojekt ausweiten · https://www.sueddeutsche.de/muenchen/muenchen-drohnen-feuerwehr-einsatz-brand-li.3393614 · published ? · [868fd2b9-23bc-4a62-8012-15a856601600]
+   - proofType = "quoted" · words: "Der Münchner Projektleiter Schnepf spricht von einem „mittleren fünfstelligen Betrag“ für seine beiden Drohnen"
+     EN: "Munich project lead Schnepf speaks of a “mid five-figure amount” for his two drones"
+     second reader: The passage directly quotes project leader Schnepf discussing the cost of his two drones.
+   ids: 6d889d42-08e4-492c-9a1e-34f78fb7ee0c
+
+#30 people · second reader: ok · {"championRole":"running"}
+   page: München: Feuerwehr will Drohnenprojekt ausweiten · https://www.sueddeutsche.de/muenchen/muenchen-drohnen-feuerwehr-einsatz-brand-li.3393614 · published ? · [868fd2b9-23bc-4a62-8012-15a856601600]
+   - championRole = "running" · words: "Projektleiter Christian Schnepf, der IT-Chef der Münchner Feuerwehr"
+     EN: "Project lead Christian Schnepf, the IT chief of Munich's fire department"
+     second reader: Christian Schnepf is described as project leader and IT chief of the Munich fire department.
+   ids: cdf9fe51-530a-4310-8aa8-3c7b40920d99
+
+#31 people · second reader: ok · {"role":"Kreisbrandrat"}
+   page: München: Feuerwehr will Drohnenprojekt ausweiten · https://www.sueddeutsche.de/muenchen/muenchen-drohnen-feuerwehr-einsatz-brand-li.3393614 · published ? · [868fd2b9-23bc-4a62-8012-15a856601600]
+   - role = "Kreisbrandrat" · words: "der Kreisbrandrat Harald Stoiber"
+     EN: "the district fire chief Harald Stoiber"
+     second reader: The text identifies Harald Stoiber as Kreisbrandrat.
+   ids: 7a56faf4-6422-46aa-858a-963906c78575
+
+#32 people · second reader: - · {"role":"Oberbranddirektor","proofType":"named_in_case_study"}
+   page: Feuerwehr München erweitert Drohnenflotte: Automatisierte Systeme liefern Einsatzbilder · https://www.tz.de/muenchen/stadt/feuerwehr-muenchen-erweitert-drohneneinsatz-automatisierte-systeme-liefern-lagebilder-vor-ankunft-der-einsatzkraefte-94201551.html · published ? · [12a3664c-f5e5-499a-b9cc-2f91e275075d]
+   - role = "Oberbranddirektor" · words: "Oberbranddirektor Wolfgang Schäuble"
+     EN: "Chief Fire Director Wolfgang Schäuble"
+   - proofType = "named_in_case_study" · words: "Schulterschluss für eine moderne Gefahrenabwehr mit (v. li.) Landrat Christoph Göbel, Kreisverwaltungsreferentin Dr. Hanna Sammüller und Oberbranddirektor Wolfgang Schäuble."
+     EN: "Joint effort for modern hazard prevention with (from left) District Administrator Christoph Göbel, Municipal Administration Officer Dr. Hanna Sammüller and Chief Fire Director Wolfgang Schäuble."
+   - date = "2026-03-05" · words: "Stand: 05.03.2026, 14:12 Uhr"
+     EN: "As of: 05.03.2026, 14:12."
+   ids: b2c2297a-80c0-4e81-9a69-58942d94222d,6ae129eb-f391-4fbf-a56b-f9811660a206,884402f6-1001-4b9b-8a0e-05b969c99271  (date row: 884402f6-1001-4b9b-8a0e-05b969c99271)
+
+#33 people · second reader: wrong · {"role":"Oberbranddirektor","proofType":"quoted","championRole":"running"}
+   page: Erfolgreicher Einsatz der automatisierten Drohnen · https://ru.muenchen.de/2026/22/Erfolgreicher-Einsatz-der-automatisierten-Drohnen-122654 · published ? · [3fc2fbcb-0c96-4e55-85a8-c02f6b04cf87]
+   - role = "Oberbranddirektor" · words: "sagt Oberbranddirektor Wolfgang Schäuble, Leiter der Feuerwehr München."
+     EN: "says Chief Fire Director Wolfgang Schäuble, head of the Munich Fire Department."
+     second reader: The page gives Wolfgang Schäuble's role as Oberbranddirektor.
+   - proofType = "quoted" · words: "„Unser erstes Zwischenfazit nach zwei Monaten Testbetrieb ist sehr positiv“, sagt Oberbranddirektor Wolfgang Schäuble, Leiter der Feuerwehr München."
+     EN: "“Our initial assessment after two months of testing is very positive,” says Chief Fire Director Wolfgang Schäuble, head of the Munich Fire Department."
+     second reader: The quoted statement is attributed to Wolfgang Schäuble.
+   - championRole = "running" · words: "sagt Oberbranddirektor Wolfgang Schäuble, Leiter der Feuerwehr München."
+     EN: "says Chief Fire Director Wolfgang Schäuble, head of the Munich Fire Department."
+     second reader: The words identify Schäuble as fire department director, not as having a 'running' champion role.
+   ids: f3df6ee3-33ae-4425-9d68-34cd00c14206,3f8d0c70-daf4-4902-ab9b-5f03103be18b,584c94ec-bc93-4aca-a461-88e00afa62a9
+
+#34 people · second reader: not_supported · {"role":"Ltd. BD"}
+   page: Panel: Welche Drohnensysteme sind heute wirklich einsatzbereit? · https://www.feuerwehrmagazin.de/nachrichten/news/panel-welche-drohnensysteme-sind-heute-wirklich-einsatzbereit-145043 · published ? · [5a18a23a-b977-47cd-b798-4eb7d42643ba]
+   - role = "Ltd. BD" · words: "td. BD Christian Schnepf"
+     second reader: The quoted words omit the initial “L”; that exact passage does not appear on the page.
+   - date = "2026-09-22" · words: "22. September 2026, 12:30–13:15 Uhr 📍"
+     EN: "Tue, 22 September 2026, 12:30–13:15"
+     second reader: The page gives 22. September 2026, matching the proposed date.
+   ids: 88b4ee90-e4f9-4878-afb6-42ec3d6d8939,b608ce7a-8db9-4760-a2b9-0f843f823d8a  (date row: b608ce7a-8db9-4760-a2b9-0f843f823d8a)
+
+#35 people · second reader: ok · {"proofType":"quoted","role":"Kreisverwaltungsreferentin"}
+   page: Landkreis München: Automatisierte Drohnen für die Gefahrenabwehr · https://www.landkreis-muenchen.de/artikel/automatisierte-drohnen-fuer-die-gefahrenabwehr/ · published ? · [1365616c-6a40-4434-be76-c9ea0165b020]
+   - proofType = "quoted" · words: "Auch Kreisverwaltungsreferentin Dr. Hanna Sammüller hebt die Bedeutung des Projekts für die Sicherheit der Landeshauptstadt München hervor: „In Ausnahmesituationen wie großen Bränden, Überschwemmungen oder schweren Verkehrsunfällen zählt jede Minute."
+     second reader: The passage identifies Dr. Hanna Sammüller and includes her direct quotation.
+   - role = "Kreisverwaltungsreferentin" · words: "Kreisverwaltungsreferentin Dr. Hanna Sammüller"
+     second reader: The page gives this title next to Dr. Hanna Sammüller’s name.
+   - role = "Leiter der Abteilung Einsatz-Informations- und Kommunikationstechnik bei der Feuerwehr München" · words: "Christian Schnepf, Leiter der Abteilung Einsatz-Informations- und Kommunikationstechnik bei der Feuerwehr München"
+     second reader: The page gives this role next to Christian Schnepf’s name.
+   ids: 3ceea0e7-ec65-4646-a56d-80e62109405b,98570b2c-eeae-450e-a04f-ba9159faf43b,9e4b7d39-622c-4115-815f-2d7d1f462a61
+
+#36 people · second reader: not_supported · {"proofType":"quoted","championRole":"running"}
+   page: Feuerwehr München startet Pilotbetrieb mit automatisierten Drohnen · https://www.feuerwehrmagazin.de/nachrichten/feuerwehr-muenchen-startet-pilotbetrieb-mit-automatisierten-drohnen-140332 · published ? · [3b6bc349-1880-42c3-bc34-c603a3001666]
+   - proofType = "quoted" · words: "„Mit den automatisierten Drohnen erhalten wir schon auf der Anfahrt ein deutlich besseres Lagebild“, so Christian Schnepf, Leiter der Abteilung Einsatz-Informations- und Kommunikationstechnik der Feuerwehr München."
+     EN: "“With the automated drones, we already get a significantly better picture of the situation while en route,” said Christian Schnepf, head of the Department of Operations Information and Communication Technology of Munich Fire Department."
+     second reader: The words include Christian Schnepf’s direct quotation.
+   - championRole = "running" · words: "„Mit den automatisierten Drohnen erhalten wir schon auf der Anfahrt ein deutlich besseres Lagebild“, so Christian Schnepf, Leiter der Abteilung Einsatz-Informations- und Kommunikationstechnik der Feuerwehr München."
+     EN: "“With the automated drones, we already get a significantly better picture of the situation while en route,” said Christian Schnepf, head of the Department of Operations Information and Communication Technology of Munich Fire Department."
+     second reader: The quotation does not establish that Schnepf is a running champion of the programme.
+   ids: 8a3567d4-8262-4a59-bb6a-862316a64933,0e6b1dec-e0c0-4c31-bc34-328970e9e998
+
+#37 people · second reader: - · {"role":"der Leiter der IT-Abteilung bei der Münchner Feuerwehr","proofType":"quoted","championRole":"running"}
+   page: In München fliegen nun selbständige Feuerwehr-Drohnen · https://www.sueddeutsche.de/muenchen/muenchen-feuerwehr-drohnen-einsatz-li.3347373 · published ? · [1dd8e8e9-5a9f-49bb-a2fb-b8e4ab177f1b]
+   - role = "der Leiter der IT-Abteilung bei der Münchner Feuerwehr" · words: "hofft Christian Schnepf, der Leiter der IT-Abteilung bei der Münchner Feuerwehr."
+     EN: "Christian Schnepf, the head of the IT department at the Munich Fire Department, hopes."
+   - proofType = "quoted" · words: "hofft Christian Schnepf, der Leiter der IT-Abteilung bei der Münchner Feuerwehr. Er glaubt: „Das hilft uns, den Einsatzort zu verifizieren, Gefahren frühzeitig besser einzuschätzen und unsere Einsatzkräfte gezielter einzusetzen.“"
+     EN: "Christian Schnepf, the head of the IT department at the Munich Fire Department, hopes. He believes: “That helps us verify the incident location, assess dangers earlier and better, and deploy our responders more precisely.”"
+   - championRole = "running" · words: "hofft Christian Schnepf, der Leiter der IT-Abteilung bei der Münchner Feuerwehr."
+     EN: "Christian Schnepf, the head of the IT department at the Munich Fire Department, hopes."
+   ids: 7d20ab69-4d34-49c8-8e06-ee06ecc6e4a9,c6ea00a8-7933-4c7b-8b20-60dd0c08d22a,ff9c8319-6bc5-4cb6-9dd2-726aa4d1ff19
+
+#38 date · second reader: - · {}
+   page: Feuerwehr München erweitert Drohnenflotte: Automatisierte Systeme liefern Einsatzbilder · https://www.tz.de/muenchen/stadt/feuerwehr-muenchen-erweitert-drohneneinsatz-automatisierte-systeme-liefern-lagebilder-vor-ankunft-der-einsatzkraefte-94201551.html · published ? · [12a3664c-f5e5-499a-b9cc-2f91e275075d]
+   - date = "2026" · words: "Stand: 05.03.2026, 14:12 Uhr"
+     EN: "As of: 05.03.2026, 14:12."
+   ids: 96aa0119-9287-4c42-975b-198d99225a02  (date row: 96aa0119-9287-4c42-975b-198d99225a02)
+
+#39 date · second reader: ok · {}
+   page: Feuerwehr München setzt jetzt auf Super-Drohnen – „zukunftsweisender Schritt“ · https://www.tz.de/muenchen/stadt/feuerwehr-muenchen-setzt-jetzt-auf-neue-super-drohnen-94062978.html · published ? · [d1615fcb-cdda-4557-ba6b-879d301bac9b]
+   - date = "2026" · words: "Anfang 2026 will die Feuerwehr eine dritte Drohne einsetzen."
+     EN: "At the beginning of 2026, the fire department plans to deploy a third drone."
+     second reader: The passage explicitly states the year 2026.
+   ids: 0b809768-cdea-4b0a-98e8-ab944d33c623  (date row: 0b809768-cdea-4b0a-98e8-ab944d33c623)
+
+========== ACCOUNT cc64110b-da4d-449f-9480-c54051394fc9 · City of Oldenburg (Oldb) | Stadt Oldenburg (Oldb) · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Einblicke von oben: Drohnengruppe Feuerwehr unverzichtbar in Hochwasserlage · https://www.oldenburg.de/metanavigation/presse/pressemitteilung/news/einblicke-von-oben-drohnengruppe-feuerwehr-unverzichtbar-in-hochwasserlage.html · published ? · [5b9c712f-c78e-4b37-83f9-89cbc64a5253]
+   - stage = "deployed" · words: "seitdem ist, neben vielen anderen Einsatzkräften diverser Organisationen und Freiwilliger Feuerwehren sowie dem Katastrophenschutz-Stab der Stadt Oldenburg, ein weiteres Team nahezu im Dauereinsatz: die Drohnengruppe der städtischen Feuerwehr."
+     EN: "since then, alongside many other emergency personnel from various organisations and volunteer fire brigades, as well as the City of Oldenburg's disaster management staff, another team has been almost continuously deployed: the municipal fire department's drone group."
+     second reader: The text says the drone group has been nearly continuously deployed since the flood situation began.
+   ids: 84789360-a5ed-43cf-93cd-d310a6ebaf5f
+
+#2 people · second reader: ok · {"role":"Leiter Einsatz Katastrophenschutz-Stab der Stadt Oldenburg","proofType":"quoted"}
+   page: Einblicke von oben: Drohnengruppe Feuerwehr unverzichtbar in Hochwasserlage · https://www.oldenburg.de/metanavigation/presse/pressemitteilung/news/einblicke-von-oben-drohnengruppe-feuerwehr-unverzichtbar-in-hochwasserlage.html · published ? · [5b9c712f-c78e-4b37-83f9-89cbc64a5253]
+   - role = "Leiter Einsatz Katastrophenschutz-Stab der Stadt Oldenburg" · words: "Dazu sagt Stefan Thate, Leiter Einsatz Katastrophenschutz-Stab der Stadt Oldenburg: „Die Arbeit des dreiköpfigen Teams liefert eine unverzichtbare Arbeit"
+     EN: "Stefan Thate, head of operations for the City of Oldenburg's disaster management staff, says: “The work of the three-person team provides an indispensable contribution"
+     second reader: Stefan Thate is explicitly identified with this role.
+   - proofType = "quoted" · words: "Dazu sagt Stefan Thate, Leiter Einsatz Katastrophenschutz-Stab der Stadt Oldenburg: „Die Arbeit des dreiköpfigen Teams liefert eine unverzichtbare Arbeit"
+     EN: "Stefan Thate, head of operations for the City of Oldenburg's disaster management staff, says: “The work of the three-person team provides an indispensable contribution"
+     second reader: The passage introduces Stefan Thate and then quotes his statement.
+   ids: 20dad0b5-d7a4-459d-b48e-f81e16e153a6,9c9363ee-14f4-4bd1-9e36-b7dfe372321c

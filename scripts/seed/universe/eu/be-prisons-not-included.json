@@ -1,0 +1,16 @@
+{
+  "country": "BE",
+  "not_included": [
+    {
+      "native_name": "Federale Overheidsdienst Justitie",
+      "proof_url": "https://justitie.belgium.be/nl/overheidsdienst_justitie/organisatie/directoraten-generaal/penitentiaire_inrichtingen",
+      "reason": "The ministry (FPS Justice / SPF Justice) places the tenders for DG EPI, but no agency type fits a justice ministry (corrections is the prison service; ministry_of_interior is wrong). DG EPI is the row; the ministry waits for the owner's type decision."
+    },
+    {
+      "native_name": "Gevangenis van Turnhout / Prison d'Andenne / Gevangenis van Hasselt and other prisons",
+      "proof_url": "https://www.vrt.be/vrtnws/nl/2026/04/07/drones-ingezet-om-gsm-s-binnen-te-smokkelen-in-gevangenis-turnho/",
+      "reason": "Pages name drones only as smuggling by criminals, a detection system (counter-drone) or a no-fly zone. None says the prison flies or tests a drone, so they are not added."
+    }
+  ],
+  "scope_note": "Only DG EPI and the prisons a page names as a drone or Drone-in-a-Box site. Counter-drone (RF detection, Haren detection system 2024) is not DFR."
+}

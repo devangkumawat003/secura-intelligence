@@ -1,0 +1,64 @@
+{
+  "country": "MD",
+  "source_list": "Leads-first pass (7 Nov 2026): strongest accounts from the Phase 0 map docs/research/md/country-map.md (MTender, news)",
+  "rows": [
+    {
+      "name": "Ministry of Internal Affairs of Moldova",
+      "native_name": "Ministerul Afacerilor Interne",
+      "country": "MD",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": "mai.gov.md",
+      "proof_url": "https://voceabasarabiei.md/foto-mai-din-r-moldova-donatie-de-81-de-drone/",
+      "checked_on": "2026-11-07",
+      "notes": "81 donated drones (news 6808171c). Official page not saved ⚠."
+    },
+    {
+      "name": "General Inspectorate of Border Police",
+      "native_name": "Inspectoratul General al Poliției de Frontieră",
+      "country": "MD",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": "border.gov.md",
+      "proof_url": "https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1771242507247?tab=contract-notice",
+      "checked_on": "2026-11-07",
+      "notes": "Yearly quadcopter tender, 3 000 000.00 MDL (MTender d0379c03). Own page border.gov.md 16b8fa85 (Interreg drone projects); state-funded lot (Moldpres 48a12039).",
+      "parent": "Ministerul Afacerilor Interne"
+    },
+    {
+      "name": "General Police Inspectorate",
+      "native_name": "Inspectoratul General al Poliției",
+      "country": "MD",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "politia.md",
+      "proof_url": "https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747?tab=contract-notice",
+      "checked_on": "2026-11-07",
+      "notes": "Buyer on MTender drone request for quotes, 520 000.00 MDL (2022, 75e9a64a). '16 drone' for traffic patrols (Moldova 1 d50447d3, TV8 c1d9d2ad).",
+      "parent": "Ministerul Afacerilor Interne"
+    },
+    {
+      "name": "General Inspectorate for Emergency Situations",
+      "native_name": "Inspectoratul General pentru Situații de Urgență",
+      "country": "MD",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "dse.md",
+      "proof_url": "https://logos-pres.md/noutati/in-cadrul-igsu-va-fi-creat-serviciul-aeronave-fara-pilot-la-bord/",
+      "checked_on": "2026-11-07",
+      "notes": "New drone service (news 169d1799). Capital's fire service is part of it. Official page not saved ⚠.",
+      "parent": "Ministerul Afacerilor Interne"
+    },
+    {
+      "name": "Moldsilva Agency",
+      "native_name": "Agenția „Moldsilva”",
+      "country": "MD",
+      "agency_type": "forestry",
+      "region": null,
+      "domain": "moldsilva.gov.md",
+      "proof_url": "https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1786103671162?tab=contract-notice",
+      "checked_on": "2026-11-07",
+      "notes": "Buyer 'Agentia ”Moldsilva”' on MTender 12acc22e: 12 drones, 2 500 000.00 MDL (cancelled, Aug 2026)."
+    }
+  ]
+}

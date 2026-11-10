@@ -1,0 +1,29 @@
+{
+  "country": "NL",
+  "source_list": "Register van Overheidsorganisaties (organisaties.overheid.nl, BZK), CSV export and organisation pages — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of Defence",
+      "native_name": "Defensie",
+      "country": "NL",
+      "agency_type": "ministry_of_defence",
+      "region": "Zuid-Holland",
+      "domain": "defensie.nl",
+      "proof_url": "https://organisaties.overheid.nl/4958/Defensie/",
+      "checked_on": "2026-11-06",
+      "notes": "Register van Overheidsorganisaties (BZK): 'Defensie', type Ministerie; KvK 27370985, TOOI mnre1018. Region: provincieAfkorting ZH of the register's bezoekadres (Den Haag). The register's official name is 'Defensie' (type Ministerie). Buys for the Koninklijke Marechaussee and manages the Kustwacht ('De Minister van Defensie is verantwoordelijk voor de organisatie en het beheer', page bee92824)."
+    },
+    {
+      "name": "Defence Materiel and IT Command (COMMIT)",
+      "native_name": "Commando Materieel en IT",
+      "country": "NL",
+      "agency_type": "ministry_of_defence",
+      "region": "Utrecht",
+      "domain": null,
+      "proof_url": "https://organisaties.overheid.nl/6522/Commando_Materieel_en_IT/",
+      "checked_on": "2026-11-06",
+      "notes": "Register van Overheidsorganisaties (BZK): 'Commando Materieel en IT', type Organisatieonderdeel, part of 'Defensie'; no KvK, OIN or TOOI number in the register row. Region: provincieAfkorting UT of the register's bezoekadres (Utrecht). Defence buyer of military UAS (TED notices under Directive 2009/81/EC, page 21191328).",
+      "parent": "Defensie"
+    }
+  ]
+}

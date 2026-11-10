@@ -1,0 +1,108 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 9c7fa830-d0c1-450a-847c-0e89c729fa64 · National Gendarmerie | Gendarmerie nationale · 6 facts waiting
+
+#1 dock · second reader: ok · {"model":"DT46"}
+   page: Montée en puissance de la gendarmerie sur l’appui drone avec la création de deux unités dédiées en Guadeloupe et dans le Nord - Gendinfo, Gendarmerie nationale · https://www.gendarmerie.interieur.gouv.fr/gendinfo/actualites/2026/montee-en-puissance-de-la-gendarmerie-sur-l-appui-drone-avec-la-creation-de-deux-unites-dediees-en-guadeloupe-et-dans-le-nord · published ? · [9ad18f92-3230-488d-96cc-cf357cce9338]
+   - model = "DT46" · words: "la CAD met en œuvre le drone à voilure fixe DT46."
+     EN: "the CAD operates the DT46 fixed-wing drone."
+     second reader: The page identifies the fixed-wing drone model as DT46.
+   ids: caa0fa27-9d71-4401-b046-2098cde98c86
+
+#2 dock · second reader: wrong · {"count":2}
+   page: Montée en puissance de la gendarmerie sur l’appui drone avec la création de deux unités dédiées en Guadeloupe et dans le Nord - Gendinfo, Gendarmerie nationale · https://www.gendarmerie.interieur.gouv.fr/gendinfo/actualites/2026/montee-en-puissance-de-la-gendarmerie-sur-l-appui-drone-avec-la-creation-de-deux-unites-dediees-en-guadeloupe-et-dans-le-nord · published ? · [9ad18f92-3230-488d-96cc-cf357cce9338]
+   - count = 2 · words: "Chaque unité dispose d’un système de drones composé de deux aéronefs et d’une station de vol."
+     EN: "Each unit has a drone system consisting of two aircraft and a flight station."
+     second reader: The two are aircraft, not docks; the passage says each unit has one flight station.
+   ids: 9c021e24-bda1-4a8e-8a64-f4db1fded7d1
+
+#3 stage · second reader: - · {"stage":"deployed"}
+   page: Meuse | Coronavirus. Les gendarmes utilisent des drones pour faire respecter le confinement · https://www.estrepublicain.fr/edition-bar-le-duc/2020/03/24/les-gendarmes-utilisent-des-drones-pour-faire-respecter-le-confinement · published ? · [3888e4ca-7d98-4f1d-85b9-20f4bc41409a]
+   - stage = "deployed" · words: "C’est un moyen utilisé ponctuellement par la compagnie de Commercy pour la gestion d’accidents de la circulation, à Bure, pour la recherche de personnes disparues"
+     EN: "It is a means used occasionally by the Commercy company to manage traffic accidents, at Bure, and to search for missing people"
+   ids: 80e558bf-f657-4b9b-a689-d52845b347bb
+
+#4 stage · second reader: ok · {"stage":"deployed"}
+   page: Montée en puissance de la gendarmerie sur l’appui drone avec la création de deux unités dédiées en Guadeloupe et dans le Nord - Gendinfo, Gendarmerie nationale · https://www.gendarmerie.interieur.gouv.fr/gendinfo/actualites/2026/montee-en-puissance-de-la-gendarmerie-sur-l-appui-drone-avec-la-creation-de-deux-unites-dediees-en-guadeloupe-et-dans-le-nord · published ? · [9ad18f92-3230-488d-96cc-cf357cce9338]
+   - stage = "deployed" · words: "Ces deux unités sont désormais entrées dans la phase de mise en service opérationnel"
+     EN: "These two units have now entered the operational commissioning phase"
+     second reader: The units have entered operational commissioning, supporting deployed status.
+   ids: f37c51d7-53ff-432e-947e-04b809be7cf5
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: Sécurité : sur autorisation de la préfecture, la gendarmerie déploie un drone dans le Nord-Grande-Terre - Outre-mer La 1ère · https://la1ere.franceinfo.fr/guadeloupe/securite-sur-autorisation-de-la-prefecture-la-gendarmerie-deploie-un-drone-dans-le-nord-grande-terre-1730113.html · published ? · [4d3fd534-5e75-4cbb-a7ba-7a079c057c63]
+   - stage = "intent" · words: "un drone doit être mobilisé à Morne-à-l’Eau et à Port-Louis"
+     EN: "a drone is to be deployed in Morne-à-l’Eau and Port-Louis"
+     second reader: “doit être mobilisé” describes a future planned use, supporting intent.
+   - date = "2026-08-22" · words: "ce samedi 22 août 2026, un drone doit être mobilisé à Morne-à-l’Eau et à Port-Louis"
+     EN: "this Saturday, August 22, 2026, a drone is to be deployed in Morne-à-l’Eau and Port-Louis"
+     second reader: The passage states the full date, including the year, and the planned drone use at both communes.
+   ids: ca37b7ef-fb3f-4936-8550-15711114d389,cfc74335-ef74-43b4-9c03-c029f1745ce8  (date row: cfc74335-ef74-43b4-9c03-c029f1745ce8)
+
+#6 people · second reader: - · {"role":"commandant de la compagnie de gendarmerie de Commercy","proofType":"quoted"}
+   page: Meuse | Coronavirus. Les gendarmes utilisent des drones pour faire respecter le confinement · https://www.estrepublicain.fr/edition-bar-le-duc/2020/03/24/les-gendarmes-utilisent-des-drones-pour-faire-respecter-le-confinement · published ? · [3888e4ca-7d98-4f1d-85b9-20f4bc41409a]
+   - role = "commandant de la compagnie de gendarmerie de Commercy" · words: "le chef d’escadron Marco Levasseur, commandant de la compagnie de gendarmerie de Commercy"
+     EN: "Squadron leader Marco Levasseur, commander of the Commercy Gendarmerie Company"
+   - proofType = "quoted" · words: "« C’est un moyen utilisé ponctuellement par la compagnie de Commercy pour la gestion d’accidents de la circulation, à Bure, pour la recherche de personnes disparues », détaille le chef d’escadron Marco Levasseur"
+     EN: "“It is a means used occasionally by the Commercy company to manage traffic accidents, at Bure, and to search for missing people,” explains Squadron leader Marco Levasseur"
+   - role = "Commandant du groupement de gendarmerie de la Meuse" · words: "Commandant du groupement de gendarmerie de la Meuse, le colonel Mark Evans"
+     EN: "Commander of the Meuse Gendarmerie Group, Colonel Mark Evans"
+   ids: a6567f2f-cc42-4535-b738-c2e64dcb719e,18c66fca-b765-41b2-9acd-9a57d425dd29,708e9c70-98ca-4f1a-aa8e-2a3e71cfe88c
+
+========== ACCOUNT c2e1f223-9831-4b85-9671-a382750b0d76 · Paris Fire Brigade | Brigade de sapeurs-pompiers de Paris · 8 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"Azur Drones","model":"Skeyetech"}
+   page: Première mondiale : La Brigade de Sapeurs-Pompiers de Paris déploie des drones autonomes en zone urbaine - Zone Militaire · https://www.opex360.com/2022/11/30/premiere-mondiale-la-brigade-de-sapeurs-pompiers-de-paris-deploie-des-drones-autonomes-en-zone-urbaine/ · published ? · [806ed444-af21-48fc-becc-cdaee0fc40d3]
+   - vendor = "Azur Drones" · words: "en se dotant de drones autonomes Skeyetech auprès du constructeur Azur Drones"
+     EN: "by equipping itself with autonomous Skeyetech drones from the manufacturer Azur Drones"
+     second reader: The passage names Azur Drones as the manufacturer.
+   - model = "Skeyetech" · words: "en se dotant de drones autonomes Skeyetech auprès du constructeur Azur Drones"
+     EN: "by equipping itself with autonomous Skeyetech drones from the manufacturer Azur Drones"
+     second reader: The passage identifies the autonomous drones as Skeyetech.
+   ids: 463d8933-be86-43c3-94ae-7cbd673c6cd4,f5545cb3-ca23-4a71-abd2-3e0169d576e1
+
+#2 dock · second reader: missed · {"vendor":"Azur Drones"}
+   page: La BSPP expérimente les drones pour le sauvetage en Seine · https://www.defense.gouv.fr/terre/actualites/bspp-experimente-drones-sauvetage-seine · published ? · [3194a942-4352-44ce-9054-156ad63725fe]
+   - vendor = "Azur Drones" · words: "Cette solution innovante a été réalisée par la société française Azur Drones, leader européen du drone sans pilote."
+     second reader: Found by the second reader.
+   ids: c3e9b862-8bca-4c83-b7c3-576fe1879457
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: Première mondiale : La Brigade de Sapeurs-Pompiers de Paris déploie des drones autonomes en zone urbaine - Zone Militaire · https://www.opex360.com/2022/11/30/premiere-mondiale-la-brigade-de-sapeurs-pompiers-de-paris-deploie-des-drones-autonomes-en-zone-urbaine/ · published ? · [806ed444-af21-48fc-becc-cdaee0fc40d3]
+   - stage = "deployed" · words: "La BSPP devient ainsi la première unité d’incendie et de secours du monde à déployer une solution autonome en zone urbaine"
+     EN: "The BSPP thus becomes the world's first fire and rescue unit to deploy an autonomous solution in an urban area"
+     second reader: The page describes the Brigade acquiring the system, while its operational use is framed as future; this supports procurement, not deployed.
+   ids: fc5ceebd-ebd1-4705-9fd3-549f10c92356
+
+#4 stage · second reader: missed · {"stage":"procurement"}
+   page: Première mondiale : La Brigade de Sapeurs-Pompiers de Paris déploie des drones autonomes en zone urbaine - Zone Militaire · https://www.opex360.com/2022/11/30/premiere-mondiale-la-brigade-de-sapeurs-pompiers-de-paris-deploie-des-drones-autonomes-en-zone-urbaine/ · published ? · [806ed444-af21-48fc-becc-cdaee0fc40d3]
+   - stage = "procurement" · words: "vient d’en faire encore la démonstration en se dotant de drones autonomes Skeyetech auprès du constructeur Azur Drones"
+     second reader: Found by the second reader.
+   ids: 00fa0e09-3124-4e33-8be1-62106a69c259
+
+#5 stage · second reader: wrong · {"stage":"deployed"}
+   page: La BSPP expérimente les drones pour le sauvetage en Seine · https://www.defense.gouv.fr/terre/actualites/bspp-experimente-drones-sauvetage-seine · published ? · [3194a942-4352-44ce-9054-156ad63725fe]
+   - stage = "deployed" · words: "La BSPP, unité de l’armée de Terre, devient ainsi la première unité d’incendie et de secours à déployer une solution autonome en zone urbaine."
+     EN: "The BSPP, a unit of the Army, thus becomes the first fire and rescue unit to deploy an autonomous solution in an urban area."
+     second reader: The page says the brigade experimented with the drone and that it becomes the first unit to deploy a solution; this does not establish that it is already in use.
+   ids: 63e5a142-06d2-4c22-90d4-97c76ea78fa7
+
+#6 stage · second reader: missed · {"stage":"pilot"}
+   page: La BSPP expérimente les drones pour le sauvetage en Seine · https://www.defense.gouv.fr/terre/actualites/bspp-experimente-drones-sauvetage-seine · published ? · [3194a942-4352-44ce-9054-156ad63725fe]
+   - stage = "pilot" · words: "La brigade de sapeurs-pompiers de Paris a expérimenté, le 30 novembre 2022, le largage d’une bouée de sauvetage par le drone Skeyetech"
+     second reader: Found by the second reader.
+   ids: 11b57e55-c2a6-4be9-a979-ec34e7c871d6
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: Le drone, une révolution copernicienne pour les sapeurs-pompiers de France. — avionslegendaires.net · https://www.avionslegendaires.net/2023/08/actu/le-drone-une-revolution-copernicienne-pour-les-sapeurs-pompiers-de-france/ · published ? · [a03d169a-6b89-4a99-a544-3e818ea9abb2]
+   - stage = "deployed" · words: "les drones sont employés avant tout comme des caméras volantes"
+     EN: "drones are used primarily as flying cameras"
+     second reader: The passage names the BSPP and says drones are employed in the services as cameras, supporting current deployment.
+   ids: 27730653-b212-43e5-b5ff-35924e94f916
+
+#8 date · second reader: wrong · {}
+   page: Le drone, une révolution copernicienne pour les sapeurs-pompiers de France. — avionslegendaires.net · https://www.avionslegendaires.net/2023/08/actu/le-drone-une-revolution-copernicienne-pour-les-sapeurs-pompiers-de-france/ · published ? · [a03d169a-6b89-4a99-a544-3e818ea9abb2]
+   - date = "2019" · words: "Celui-ci a eu lieu à Paris le lundi 15 avril 2019."
+     EN: "It took place in Paris on Monday, April 15, 2019."
+     second reader: The passage gives the full date as Monday 15 April 2019, not just 2019.
+   ids: 8b58599b-0b81-4e4a-a4bf-e1736fe12b89  (date row: 8b58599b-0b81-4e4a-a4bf-e1736fe12b89)

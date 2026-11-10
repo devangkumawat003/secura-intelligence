@@ -1,0 +1,517 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 52c9465a-1ebe-4c6a-bc46-02252f388af5 · Danish National Police | Rigspolitiet · 23 facts waiting
+
+#1 dock · second reader: wrong · {"vendor":"SZ DJI Technology","count":36}
+   page: REU, Alm.del - 2018-19 (1. samling) - Endeligt svar på spørgsmål 398: Spm. om Rigspolitiets indkøb af kinesiske droner, til justitsministeren · https://www.ft.dk/samling/20181/almdel/reu/spm/398/svar/1567910/2034396/index.htm · published ? · [09debc0c-cc5e-49c2-a279-9a25a3136eb0]
+   - vendor = "SZ DJI Technology" · words: "36 droner fra producenten SZ DJI Technology."
+     EN: "36 drones from the manufacturer SZ DJI Technology."
+     second reader: This names the producer of drones, not a dock vendor.
+   - count = 36 · words: "36 droner fra producenten SZ DJI Technology."
+     EN: "36 drones from the manufacturer SZ DJI Technology."
+     second reader: The passage counts 36 drones, not 36 docks.
+   - vendor = "Chasing Innovation Technology" · words: "1 drone fra producenten Chasing Innovation Technology."
+     EN: "1 drone from the manufacturer Chasing Innovation Technology."
+     second reader: This names the producer of a drone, not a dock vendor.
+   - count = 1 · words: "1 drone fra producenten Chasing Innovation Technology."
+     EN: "1 drone from the manufacturer Chasing Innovation Technology."
+     second reader: The passage counts one drone, not one dock.
+   - vendor = "Zero Tech" · words: "1 drone fra producenten af Zero Tech."
+     EN: "1 drone from the manufacturer of Zero Tech."
+     second reader: Zero Tech is given as a drone producer, not a dock vendor.
+   - date = "2016-01-01" · words: "Oplysningerne vedrører perioden 1. januar 2016 – 28. februar 2019."
+     EN: "The information concerns the period 1 January 2016 – 28 February 2019."
+     second reader: The stated period begins on 1 January 2016.
+   ids: e4778a07-bbe5-4270-b372-36e9de97c538,5c94eb85-bce4-4488-ad52-9278d1d72034,f89693ac-23f0-4e35-a6ee-c6ddab4658fc,a1693d73-f62d-4341-9af4-5fadf814939e,71f3bea1-0436-4a7c-b328-4c6e42e448d2,bb8fee87-7331-4f54-9264-2481be05adcf  (date row: bb8fee87-7331-4f54-9264-2481be05adcf)
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: UAV and Ground Control System for South Jutland Police · https://ted.europa.eu/en/notice/-/detail/467577-2025 · published ? · [1900cae6-c8e2-4918-b817-eb4f94dd1b05]
+   - stage = "procurement" · words: "Awarded to: Guardian Solution ApS"
+     second reader: The page says the contract was awarded to Guardian Solution ApS, supporting procurement.
+   - date = "2025-05-12" · words: "Contract concluded: 2025-05-12"
+     second reader: The page states the contract was concluded on 2025-05-12.
+   ids: 064b42f8-20fa-4cc7-b21c-265401efc960,5eafbc48-08a6-4a18-910d-2b1dab212613  (date row: 5eafbc48-08a6-4a18-910d-2b1dab212613)
+
+#3 stage · second reader: wrong · {"stage":"procurement"}
+   page: REU, Alm.del - 2018-19 (1. samling) - Endeligt svar på spørgsmål 398: Spm. om Rigspolitiets indkøb af kinesiske droner, til justitsministeren · https://www.ft.dk/samling/20181/almdel/reu/spm/398/svar/1567910/2034396/index.htm · published ? · [09debc0c-cc5e-49c2-a279-9a25a3136eb0]
+   - stage = "procurement" · words: "Rigspolitiet har til brug for besvarelsen indhentet oplysninger fra både Rigspolitiets områder og samtlige politikredse (inkl. Grønlands og Færøernes Politi) om indkøb og brugen af droner."
+     EN: "The Danish National Police obtained information from both its areas and all police districts (including Greenland and the Faroe Islands Police) about the purchase and use of drones."
+     second reader: These words say information was collected about purchases; they do not establish an approved contract, purchase or tender.
+   ids: 8bfcee0f-37a8-407d-a2cd-4817c4236e25
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: REU Almdel  endeligt svar på spørgsmål 243 Besvarelse af spørgsmål nr 243 Alm del REUpdf · https://www.ft.dk/samling/20251/almdel/reu/spm/243/svar/2197228/3126820.pdf · published ? · [fac09cd0-0f97-4639-a19a-626302ebbd0d]
+   - stage = "intent" · words: "Rigspolitiet er i færd med at styrke politiets kapaciteter til at detektere og i nødvendigt omfang neutralisere droner"
+     EN: "The Danish National Police is in the process of strengthening the police’s capabilities to detect and, where necessary, neutralize drones."
+     second reader: The police are currently strengthening their drone-detection and neutralization capacities; this does not state that they are deployed.
+   ids: bf83d552-0e91-4f45-80da-ccdeaccdaee7
+
+#5 stage · second reader: wrong · {"stage":"ended"}
+   page: 661266-2021 - Resultater See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/661266-2021/pdf · published ? · [e0384096-b603-4dd2-a4cd-ebac39dc54a5]
+   - stage = "ended" · words: "Rigspolitiet udbyder hermed på vegne af dansk politi og Forsvarsministeriets Materiel- og Indkøbsstyrelse en Rammeaftale om levering af droner."
+     EN: "Rigspolitiet is hereby tendering, on behalf of the Danish police and the Danish Ministry of Defence Acquisition and Logistics Organisation, a framework agreement for the supply of drones."
+     second reader: The passage describes a tender for a framework agreement, not an ended stage.
+   - date = "2021-12-21" · words: "21/12/2021"
+     EN: "21/12/2021"
+     second reader: The date passage does not identify the Danish National Police.
+   ids: 1ac48bc2-c56c-480d-b427-6ce8ed323bf0,c3bb9390-033a-4363-b227-735978da9fde  (date row: c3bb9390-033a-4363-b227-735978da9fde)
+
+#6 stage · second reader: wrong · {"stage":"intent"}
+   page: UDF Almdel  endeligt svar på spørgsmål 46 Besvarelse af spørgsmål nr 7 Alm del REUpdf · https://www.ft.dk/samling/20252/almdel/udf/spm/46/svar/2228409/3182223.pdf · published ? · [8dbf14ff-310a-44dd-a639-f36bea11bfb4]
+   - stage = "intent" · words: "Derfor har politiet siden da arbejdet intensivt på at opruste med mere og bedre udstyr til blandt andet detektering og neutralisering af droner samt uddannelse af politifolk i brugen af det nye udstyr."
+     EN: "Therefore, since then the police have been working intensively to strengthen their capabilities with more and better equipment for, among other things, detecting and neutralising drones, as well as training police officers in the use of the new equipment."
+     second reader: The quoted text says police have worked to build up equipment and training since then; this is ongoing action, not merely intent.
+   ids: e06b3132-c3cc-4906-9672-f2098644955d
+
+#7 stage · second reader: missed · {"stage":"deployed"}
+   page: UDF Almdel  endeligt svar på spørgsmål 46 Besvarelse af spørgsmål nr 7 Alm del REUpdf · https://www.ft.dk/samling/20252/almdel/udf/spm/46/svar/2228409/3182223.pdf · published ? · [8dbf14ff-310a-44dd-a639-f36bea11bfb4]
+   - stage = "deployed" · words: "Derfor har politiet siden da arbejdet intensivt på at opruste med mere og bedre udstyr til blandt andet detektering og neutralisering af droner samt uddannelse af politifolk i brugen af det nye udstyr."
+     second reader: Found by the second reader.
+   ids: 2c56b791-316d-4a7d-a205-550b06e65583
+
+#8 stage · second reader: ok · {"stage":"procurement"}
+   page: See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/467577-2025/pdf · published ? · [0c726ae5-27fc-45b2-bef6-64cb19241b05]
+   - stage = "procurement" · words: "Dato for indgåelse af kontrakten: 12/05/2025"
+     EN: "Date of conclusion of the contract: 12/05/2025"
+     second reader: The page says the contract was concluded on 12/05/2025, supporting procurement.
+   ids: 820afdd0-ff2f-4bdb-9d8a-a82788d09eaa
+
+#9 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drones disrupt flights at second Danish airport in a week | Reuters · https://www.reuters.com/business/aerospace-defense/denmarks-aalborg-airport-closed-due-drones-airspace-2025-09-24/ · published ? · [48480788-74ef-442b-9629-c62a3233a75b]
+   - stage = "deployed" · words: "Danish national police said the drones followed a similar pattern to the ones that had halted flights at Copenhagen airport for four hours a few days earlier."
+     second reader: The passage describes drone sightings and a comparison with Copenhagen, not an Aalborg police drone programme in deployment.
+   ids: d6a74319-67bd-4221-8a82-85aa00667a6c
+
+#10 stage · second reader: not_supported · {"stage":"procurement"}
+   page: Denmark-Copenhagen: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/535740-2021 · published ? · [b08554b7-85db-4b06-8d98-8a614d18e074]
+   - stage = "procurement" · words: "Contract nature: supplies"
+     second reader: “Contract nature: supplies” does not establish a procurement stage.
+   - date = "2021-10-22" · words: "Published: 2021-10-22"
+     second reader: The publication date is stated exactly, including the year.
+   ids: 6f4e2d3d-5e03-449a-96e0-05455d35e0a7,75c2b21a-9708-45ff-9e4d-9d111c780f87  (date row: 75c2b21a-9708-45ff-9e4d-9d111c780f87)
+
+#11 stage · second reader: ok · {"stage":"intent"}
+   page: REU Almdel  endeligt svar på spørgsmål 782 Besvarelse af 782 REUpdf · https://www.ft.dk/samling/20222/almdel/reu/spm/782/svar/1966149/2724186.pdf · published ? · [a3a88882-d881-456a-91f5-4edd0722cee8]
+   - stage = "intent" · words: "Politiet arbejder på udviklingen af et dronekoncept, der skal øge anvendelsen af droner i grænsekontrollen med primært fokus på landegrænsen til Tyskland."
+     EN: "The police are working on the development of a drone concept that is to increase the use of drones in border control, primarily focusing on the land border with Germany."
+     second reader: The cited Danish text says police are working on developing a drone concept to increase drone use at border control, indicating intent.
+   ids: ef4580f9-b2d3-4f21-898e-6cddd947bba2
+
+#12 stage · second reader: wrong · {"stage":"intent"}
+   page: REU Almdel  endeligt svar på spørgsmål 713 Besvarelse af spørgsmål nr 711 Alm del fra Folketingets Retsudvalgpdf · https://www.ft.dk/samling/20222/almdel/reu/spm/713/svar/1962129/2715722.pdf · published ? · [f46ee4b4-af39-4a1a-b2bb-87f566333d1f]
+   - stage = "intent" · words: "Der vil eksempelvis kunne anvendes droner i øget omfang ved kriminalitetskontroller"
+     EN: "Drones could, for example, be used to a greater extent in criminality checks"
+     second reader: “vil kunne anvendes” describes possible future use, supporting intent.
+   - date = "2023-05" · words: "omlægningen af den midlertidige grænsekontrol mod Tyskland pr. 12. maj 2023"
+     EN: "the restructuring of temporary border control against Germany as of 12 May 2023"
+     second reader: The words specify 12 May 2023; the proposed value gives only the month.
+   ids: 7008437e-2f78-4612-976b-5dc1943473f3,bfb62d83-67ce-46fc-af26-8b07cd871c41  (date row: bfb62d83-67ce-46fc-af26-8b07cd871c41)
+
+#13 stage · second reader: ok · {"stage":"procurement"}
+   page: Politiet har styrket indsatsen på droneområdet | Nyheder | Rigspolitiet · https://politi.dk/rigspolitiet/nyhedsliste/politiet-har-styrket-indsatsen-paa-droneomraadet/2026/06/25 · published ? · [afbfd7d2-58a9-41aa-812e-7cc95c5c3b12]
+   - stage = "procurement" · words: "Rigspolitiet har bl.a. indkøbt termiske kikkerter, som er sendt ud i politikredsene."
+     EN: "The Danish National Police has, among other things, purchased thermal binoculars, which have been sent out to the police districts."
+     second reader: “Indkøbt” means purchased, which supports procurement.
+   ids: 1fed94a5-7ecd-47b7-9a38-9fba85f7d096
+
+#14 stage · second reader: wrong · {"stage":"procurement"}
+   page: Kinesiske droner flyver i stort set alle dele af Danmark · https://nyheder.tv2.dk/business/2025-01-24-kinesiske-droner-flyver-i-stort-set-alle-dele-af-danmark · published ? · [aeb61362-8822-4fa8-890b-5d7750e37f34]
+   - stage = "procurement" · words: "Rigspolitiets indkøb af 130 droner"
+     EN: "The National Police's purchase of 130 drones"
+     second reader: The page explicitly describes the National Police's purchase of 130 drones.
+   - date = "2023" · words: "Rigspolitiets indkøb af 130 droner fik i 2023 PET til at komme med en generel advarsel"
+     EN: "The National Police's purchase of 130 drones led PET to issue a general warning in 2023"
+     second reader: The passage states the year 2023, but the proposed date omits the year and is not a full date.
+   ids: f89d3ba0-3464-45bd-a9e2-682f3c533c77,ef6cb55f-7922-440c-929c-08991980a73f  (date row: ef6cb55f-7922-440c-929c-08991980a73f)
+
+#15 money/tender · second reader: not_supported · {"tender.title":"Rammeaftale vedr. levering af droner (II)"}
+   page: 661266-2021 - Resultater See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/661266-2021/pdf · published ? · [e0384096-b603-4dd2-a4cd-ebac39dc54a5]
+   - tender.title = "Rammeaftale vedr. levering af droner (II)" · words: "Rammeaftale vedr. levering af droner (II)"
+     EN: "Framework agreement concerning the supply of drones (II)"
+     second reader: The title is stated, but the proposal classifies it as money rather than a tender title.
+   ids: 3472577a-ceb0-4107-8838-43adf4d79c08
+
+#16 money/tender · second reader: missed · {"tender.estimatedValue":"ikke offentliggjort"}
+   page: See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/467577-2025/pdf · published ? · [0c726ae5-27fc-45b2-bef6-64cb19241b05]
+   - tender.estimatedValue = "ikke offentliggjort" · words: "Værdien af alle kontrakter tildelt i denne bekendtgørelse: ikke offentliggjort"
+     second reader: Found by the second reader.
+   ids: a742fa18-a460-4a07-85b8-33f87dde636c
+
+#17 money/tender · second reader: missed · {"tender.deadline":"2021-11-19","tender.reference":"535740-2021"}
+   page: 535740-2021 - Konkurrencevilkår See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/535740-2021/pdf · published ? · [cff4611d-c731-4698-971c-6cbdb2c409db]
+   - tender.deadline = "2021-11-19" · words: "Dato: 19/11/2021 Tidspunkt: 12:00"
+     second reader: Found by the second reader.
+   - tender.reference = "535740-2021" · words: "535740-2021 - Konkurrencevilkår"
+     second reader: Found by the second reader.
+   ids: c8ee3529-3825-4d43-9304-d2e1512bef04,7dcef228-278e-4a67-8c46-e0f737d2f315
+
+#18 money/tender · second reader: ok · {"tender.title":"Denmark-Copenhagen: Unmanned aerial vehicles"}
+   page: Denmark-Copenhagen: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/535740-2021 · published ? · [b08554b7-85db-4b06-8d98-8a614d18e074]
+   - tender.title = "Denmark-Copenhagen: Unmanned aerial vehicles" · words: "Title: Denmark-Copenhagen: Unmanned aerial vehicles"
+     second reader: The title is stated exactly in the quoted text.
+   ids: 651ee4dc-83ef-40cc-80cf-3fa622dabf68
+
+#19 money/tender · second reader: missed · {"tender.reference":"535740-2021"}
+   page: Denmark-Copenhagen: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/535740-2021 · published ? · [b08554b7-85db-4b06-8d98-8a614d18e074]
+   - tender.reference = "535740-2021" · words: "TED notice 535740-2021 (cn-standard)"
+     second reader: Found by the second reader.
+   ids: 07cceb7d-acc9-4a75-83ca-90c7e1b390ce
+
+#20 money/tender · second reader: ok · {"tender.title":"Unmanned aerial vehicles"}
+   page: Denmark-Copenhagen: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/661266-2021 · published ? · [d4c4307a-3bf4-4164-93ae-7414354a34af]
+   - tender.title = "Unmanned aerial vehicles" · words: "Title: Denmark-Copenhagen: Unmanned aerial vehicles"
+     second reader: The title matches the stated notice title.
+   - date = "2021-12-24" · words: "Published: 2021-12-24"
+     second reader: The publication date is stated exactly as 2021-12-24.
+   ids: ef690898-5bd0-400e-86d9-d346490a7731,d4ad2365-407a-4f34-85f5-fe02d01a86af  (date row: d4ad2365-407a-4f34-85f5-fe02d01a86af)
+
+#21 money/tender · second reader: missed · {"tender.reference":"661266-2021"}
+   page: Denmark-Copenhagen: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/661266-2021 · published ? · [d4c4307a-3bf4-4164-93ae-7414354a34af]
+   - tender.reference = "661266-2021" · words: "TED notice 661266-2021 (can-standard)"
+     second reader: Found by the second reader.
+   ids: c739d97d-c1a6-4ea3-9eee-932f31e9559b
+
+#22 money/tender · second reader: ok · {"tender.estimatedValue":24000000}
+   page: Dynamic Purchasing System for Unmanned Aerial Systems · https://ted.europa.eu/en/notice/-/detail/403428-2025 · published ? · [b462a90f-5cf8-4255-8ab3-88b49d635b10]
+   - tender.estimatedValue = 24000000 · words: "Estimated value: 24000000 EUR"
+     second reader: The page states an estimated value of 24000000 EUR.
+   - date = "2025-06-24" · words: "Published: 2025-06-24"
+     second reader: The page gives the publication date as 2025-06-24.
+   ids: 5addb58f-b8e3-4745-bd06-fa9354f03519,96ca7c77-0b72-462b-aa41-d7d15dd085d7  (date row: 96ca7c77-0b72-462b-aa41-d7d15dd085d7)
+
+#23 date · second reader: ok · {}
+   page: 535740-2021 - Konkurrencevilkår See the notice on TED website (PDF) · https://ted.europa.eu/da/notice/535740-2021/pdf · published ? · [cff4611d-c731-4698-971c-6cbdb2c409db]
+   - date = "2021-11-19" · words: "Dato: 19/11/2021 Tidspunkt: 12:00"
+     EN: "Date: 19/11/2021 Time: 12:00"
+     second reader: The deadline date is 19/11/2021, corresponding to 2021-11-19.
+   ids: 573e0400-cc3a-47c4-b04d-33d1c3589def  (date row: 573e0400-cc3a-47c4-b04d-33d1c3589def)
+
+========== ACCOUNT 268facbb-7637-498c-a9e4-cf7fb52c401a · North Jutland Emergency Services | Nordjyllands Beredskab · 2 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Slut med nordjysk hjertestarter-drone · https://www.beredskabsinfo.dk/praehospital/slut-med-nordjysk-hjertestarter-drone/ · published ? · [d616d3fa-8766-4f2f-8f96-b4dab2ee46f5]
+   - stage = "deployed" · words: "Nordjyllands Beredskab har stået for servicering af dronerne i den daglige drift."
+     EN: "North Jutland Emergency Services has handled servicing the drones in daily operations."
+     second reader: Servicing drones during daily operations does not establish that the programme was deployed; the page describes a trial.
+   ids: 06c5c3cb-bbcd-4762-b012-554f430a4b36
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drone technology for European forest fires will also be used for heath fires - CFPA Europe · https://cfpa-e.eu/drone-technology-for-european-forest-fires-will-also-be-used-for-heath-fires/ · published ? · [e7371b1c-ae61-463b-9e12-516efe953333]
+   - stage = "deployed" · words: "the company began feeding artificial intelligence with data from natural fires, it initially came from controlled burns at Skallerup, which were carried out by the Danish Nature Agency Thy and North Jutland Emergency Services. And the solution received its christening by fire the following year"
+     second reader: The passage mentions North Jutland Emergency Services carrying out controlled burns, but does not establish deployment by that agency.
+   ids: 62aa7ca6-5fdb-4302-a3d0-368f29a9e777
+
+========== ACCOUNT 0b3c02a4-cecd-4923-bb9e-b3ab6d696abe · Triangle Region Fire Service (TrekantBrand) | Trekantområdets Brandvæsen · 1 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"pilot"}
+   page: TrekantBrand og Sydvestjysk Brandvæsen trænede med dronerne sammen - TrekantBrand · https://trekantbrand.dk/trekantbrand-og-sydvestjysk-brandvaesen-traenede-med-dronerne-sammen/ · published ? · [7b8c75cc-3cf3-42ce-ab79-f92d9734248a]
+   - stage = "pilot" · words: "dronepiloter fra TrekantBrand og Sydvestjysk Brandvæsen mødtes til fælles øvelse og sparring ved virksomheden Solar i Vejen tidligere på ugen."
+     EN: "Drone pilots from TrekantBrand and Sydvestjysk Brandvæsen met for a joint exercise and discussion at the company Solar in Vejen earlier in the week."
+     second reader: The page describes a joint exercise and exchange, not a running trial or pilot.
+   ids: ebc36378-ebd0-4d20-93b7-cc86d55cd7d7
+
+========== ACCOUNT ba53ca20-e2bd-408b-9042-4aedaa68982f · Central and South Zealand Fire & Rescue | Midt- og Sydsjællands Brand & Redning · 1 facts waiting
+
+#1 money/grant · second reader: ok · {"grant.amount":"209.601 kr."}
+   page: Frivilligt droneberedskab · https://tryghed.dk/saadan-stoetter-vi/projekter-og-donationer/frivilligt-droneberedskab-35866 · published ? · [23dc0336-a6f6-456a-b9c4-d4c6ae31ce98]
+   - grant.amount = "209.601 kr." · words: "209.601 kr."
+     EN: "DKK 209,601"
+     second reader: The page lists the awarded support as 209.601 kr.
+   - date = "2021" · words: "2021"
+     second reader: 2021 appears on the page as the support year.
+   ids: a69a94cc-21e5-4c51-a999-417cc292408b,22736eb2-0ee9-46e2-86cb-8f812341990d  (date row: 22736eb2-0ee9-46e2-86cb-8f812341990d)
+
+========== ACCOUNT 16e77e40-54fb-4e09-8cdd-e93dddd59b37 · Greater Copenhagen Fire Department | Hovedstadens Beredskab · 5 facts waiting
+
+#1 dock · second reader: ok · {"model":"DJI Matrice 30T"}
+   page: Droner i Hovedstadens Beredskab - Hovedstadens Beredskab · https://hbr.dk/beredskabet/brand-og-redning/droner-i-hovedstadens-beredskab/ · published ? · [72539ede-9093-447a-a364-edf3531785f9]
+   - model = "DJI Matrice 30T" · words: "Vi anvender modellen DJI Matrice 30T, som er særligt velegnet til beredskabsmæssige formål."
+     EN: "We use the DJI Matrice 30T model, which is particularly suitable for emergency response purposes."
+     second reader: The page names the model as DJI Matrice 30T.
+   ids: a827cbc0-04f0-406c-b569-4eb942b701cf
+
+#2 dock · second reader: missed · {"site":"udvalgte stationer i byen"}
+   page: Droner i Hovedstadens Beredskab - Hovedstadens Beredskab · https://hbr.dk/beredskabet/brand-og-redning/droner-i-hovedstadens-beredskab/ · published ? · [72539ede-9093-447a-a364-edf3531785f9]
+   - site = "udvalgte stationer i byen" · words: "Droneberedskabet bemandes af særligt uddannet personale og er tilknyttet udvalgte stationer i byen."
+     second reader: Found by the second reader.
+   ids: 72f2bd6c-9017-4e28-9a1f-0463fce16932
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: RISIKOBASERET (PDF) · https://hbr.dk/wp-content/uploads/2025/07/rbd-2025-1.pdf · published ? · [4a77a453-3cb8-4100-986b-b5dc74b58a21]
+   - stage = "deployed" · words: "Implementering af nyt udstyr og materiel som f.eks. droner, en større båd, fjernbetjent specialkøretøj til sluknings- og ventilationsarbejde (LUF60) samt fjernstyret enhed til bugsering af biler (crawler)."
+     EN: "Implementation of new equipment and materiel such as drones, a larger boat, a remote-controlled specialist vehicle for firefighting and ventilation work (LUF60), and a remote-controlled unit for towing cars (crawler)."
+     second reader: Passagen reports implementation as part of past development, but the words alone do not establish that the drone programme is currently in use (deployed).
+   ids: 6a70ab96-15f5-4def-b79f-66a4eaa80af9
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Udmøntning af midler til ekstraordinære kommunale beredskabsindsatser i 2026 · https://www.kk.dk/dagsordener-og-referater/%C3%98konomiudvalget/m%C3%B8de-08092026/referat/punkt-4 · published ? · [8e96990d-db27-49b5-beb4-6278732b49ae]
+   - stage = "intent" · words: "Bestyrelsen for Hovedstadens Beredskab (HBR) anbefaler, at ejerkommunernes andel af de 220 mio. kr. til ekstraordinære beredskabsindsatser, gives HBR som en tillægsbevilling i 2026."
+     EN: "The board of the Capital Region Fire and Rescue Service (HBR) recommends that the owner municipalities’ share of the DKK 220 million for extraordinary emergency preparedness initiatives be given to HBR as a supplementary appropriation in 2026."
+     second reader: The board recommends the funding; it is not stated as approved or already in use.
+   ids: 2e73fa0a-e460-4c3c-9d9d-6c7c240e6aaa
+
+#5 money/grant · second reader: missed · {"grant.amount":"270 millioner kroner"}
+   page: Udmøntning af midler til ekstraordinære kommunale beredskabsindsatser i 2026 · https://www.kk.dk/dagsordener-og-referater/%C3%98konomiudvalget/m%C3%B8de-08092026/referat/punkt-4 · published ? · [8e96990d-db27-49b5-beb4-6278732b49ae]
+   - grant.amount = "270 millioner kroner" · words: "Regeringen og KL har indgået en aftale, som tilfører 270 millioner kroner til det kommunale beredskab"
+     second reader: Found by the second reader.
+   - grant.amount = "220 mio. kr." · words: "herunder 220 mio. kr. til ekstraordinære beredskabsindsatser"
+     second reader: Found by the second reader.
+   - grant.amount = "50 mio. kr." · words: "og 50 mio. kr. målrettet ældreområdet"
+     second reader: Found by the second reader.
+   - grant.amount = "30,10 mio. kr." · words: "de modtagne midler i sagen om midtvejsreguleringen af budget 2026 på i alt 30,10 mio. kr."
+     second reader: Found by the second reader.
+   - grant.amount = "ca. 35 mio. kr." · words: "de ca. 35 mio. kr., som på dette tidspunkt forventedes at udgøre ejerkommunernes samlede andel af de 220 mio. kr."
+     second reader: Found by the second reader.
+   - grant.amount = "30,2 mio. kr." · words: "30,2 mio. kr. til øget robustgørelse af HBR"
+     second reader: Found by the second reader.
+   - grant.amount = "4,8 mio. kr." · words: "de øvrige 4,8 mio. kr. til øget uddannelse mv. af ejerkommunernes krisefunktioner"
+     second reader: Found by the second reader.
+   - grant.amount = "36,07 mio. kr." · words: "ejerkommunernes samlede andel af de 220 mio. kr. til ekstraordinære beredskabsindsatser ved den efterfølgende udmøntning er korrigeret fra ca. 35 mio. kr. til 36,07 mio. kr."
+     second reader: Found by the second reader.
+   - grant.amount = "ca. 5,9 mio. kr." · words: "som dermed udgør ca. 5,9 mio. kr."
+     second reader: Found by the second reader.
+   - grant.amount = "5,57 mio. kr." · words: "kommunens andel af midlerne til ekstraordinære beredskabsindsatser på ældreområdet på 5,57 mio. kr."
+     second reader: Found by the second reader.
+   - grant.amount = "5,6 mio. kr." · words: "kommunens andel af midlerne til ældreområdet på 5,6 mio. kr."
+     second reader: Found by the second reader.
+   ids: 29303ffa-cd1c-48e0-b821-ed1a11617c09,3dcf94b4-5357-4e9e-8787-1ea3b4974d7d,24869793-327d-4eaf-9ebb-90ab7fedd1c0,c377d1eb-c2dd-4ef0-befd-b4e57437d3a8,840e2f40-7243-4c2a-9bd5-4ba4f8642c7e,c78e2b1f-a80f-46a1-99b4-801f0b82a9d4,b986382e-c234-4685-bc7c-f843f62b459e,e9eb08bc-268b-4dfd-9bad-1e96a6b6d664,6104b5f6-670b-45d1-bfdb-8e5483351874,4d089482-eb20-4e07-8684-57d47dd0955d,805e7d10-f1fe-4c27-abce-b3d976d50aa3
+
+========== ACCOUNT 699188d4-427b-4e24-9fef-b9d6c81088f2 · Frederiksborg Fire & Rescue | Frederiksborg Brand & Redning · 1 facts waiting
+
+#1 dock · second reader: wrong · {"model":"dronevogn"}
+   page: Den fælles Beredskabskommission (PDF) · https://fbbr.dk/wp-content/uploads/Referat-Beredskabskommission-3.-december-2025_aaben-dagsorden.pdf · published ? · [666c1afc-9364-4618-aed7-6100093fc6b5]
+   - model = "dronevogn" · words: "St. Hillerøds servicekøretøj (HIFE) overgår til St. Holmen og ombyg- ges til dronevogn"
+     EN: "St. Hillerød's service vehicle (HIFE) is transferred to St. Holmen and converted into a drone vehicle"
+     second reader: “dronevogn” is stated, but it describes a converted service vehicle, not a drone dock model.
+   ids: c0308ecd-8119-4937-999f-6e0dc8da6fa9
+
+========== ACCOUNT 11e80726-aa9f-4515-9995-c83f3ab8e7b9 · East Jutland Fire Service | Østjyllands Brandvæsen · 1 facts waiting
+
+#1 dock · second reader: ok · {"site":"Station Aarhus City"}
+   page: Droneberedskab · https://www.ostbv.dk/specialer/droneberedskab · published ? · [4a2d2032-59ab-41d7-ad7b-c92282abc980]
+   - site = "Station Aarhus City" · words: "Specialet er placeret hos deltidsmandskabet på Station Aarhus City."
+     EN: "The specialist capability is based with the part-time crew at Station Aarhus City."
+     second reader: The page explicitly places the specialist function at Station Aarhus City.
+   ids: b59adcd3-550c-458b-9c6f-90df212d582c
+
+========== ACCOUNT b3182b18-44d5-4736-8cb5-211d9e08750f · Copenhagen Police | Københavns Politi · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"ended"}
+   page: UDF Almdel  endeligt svar på spørgsmål 46 Besvarelse af spørgsmål nr 7 Alm del REUpdf · https://www.ft.dk/samling/20252/almdel/udf/spm/46/svar/2228409/3182223.pdf · published ? · [8dbf14ff-310a-44dd-a639-f36bea11bfb4]
+   - stage = "ended" · words: "Med Københavns Politis afslutning af efterforskningen er alle efterforskninger nu afsluttet i samtlige af landets politikredse."
+     EN: "With Copenhagen Police’s conclusion of the investigation, all investigations have now been concluded in all of the country’s police districts."
+     second reader: The text states that with Copenhagen Police concluding its investigation, all investigations are now concluded.
+   ids: 739d0b55-c591-4ab8-b5de-7218ee65170f
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: REU Alm.del endeligt svar på spørgsmål 86 : Besvarelse.docx · https://www.ft.dk/samling/20171/almdel/reu/spm/86/svar/1445205/1821864.pdf · published ? · [54ae14ae-2cb2-4b01-8d71-83c9967fdcc1]
+   - stage = "deployed" · words: "På anmodning fra Rigspolitiet har Forsvaret indsat luftkapaciteter til støtte for Københavns Politi i form af fastvingede fly og helikoptere."
+     EN: "At the request of the National Police, the Danish Defence has deployed air capabilities in support of Copenhagen Police in the form of fixed-wing aircraft and helicopters."
+     second reader: The passage explicitly says the capabilities were deployed in support of Copenhagen Police.
+   ids: b09fa36b-d0c6-48ff-90d1-13b71ea746dd
+
+========== ACCOUNT 3c9dcf1e-ab8d-4005-a4fe-8de78c4d8db9 · North Jutland Police | Nordjyllands Politi · 1 facts waiting
+
+#1 stage · second reader: not_supported · {"stage":"ended"}
+   page: UDF Almdel  endeligt svar på spørgsmål 46 Besvarelse af spørgsmål nr 7 Alm del REUpdf · https://www.ft.dk/samling/20252/almdel/udf/spm/46/svar/2228409/3182223.pdf · published ? · [8dbf14ff-310a-44dd-a639-f36bea11bfb4]
+   - stage = "ended" · words: "Med Københavns Politis afslutning af efterforskningen er alle efterforskninger nu afsluttet i samtlige af landets politikredse."
+     EN: "With Copenhagen Police’s conclusion of the investigation, all investigations have now been concluded in all of the country’s police districts."
+     second reader: The quoted passage says all investigations ended, but does not identify North Jutland Police as having ended its investigation; it says those investigations remain inconclusive.
+   ids: 0468ed15-e0bf-4dd9-8375-542b50b9d067
+
+========== ACCOUNT 22da698d-b985-4e0e-8188-2cd1845adc3c · South and Southern Jutland Police | Syd- og Sønderjyllands Politi · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: REU Almdel  endeligt svar på spørgsmål 713 Besvarelse af spørgsmål nr 711 Alm del fra Folketingets Retsudvalgpdf · https://www.ft.dk/samling/20222/almdel/reu/spm/713/svar/1962129/2715722.pdf · published ? · [f46ee4b4-af39-4a1a-b2bb-87f566333d1f]
+   - stage = "intent" · words: "Det er politikredsens vurdering, at en øget anvendelse af droner vil være med til at styrke politikredsens indsats i grænseområderne"
+     EN: "The police district assesses that increased use of drones will help strengthen its efforts in the border areas"
+     second reader: The district says increased drone use would strengthen its efforts, supporting intent.
+   ids: 795cf3f1-969c-455d-83b6-df3d32938dd4
+
+========== ACCOUNT 94795383-ae92-41b7-a821-5e3b88508708 · Southwest Jutland Fire Service | Sydvestjysk Brandvæsen · 1 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"pilot"}
+   page: TrekantBrand og Sydvestjysk Brandvæsen trænede med dronerne sammen - TrekantBrand · https://trekantbrand.dk/trekantbrand-og-sydvestjysk-brandvaesen-traenede-med-dronerne-sammen/ · published ? · [7b8c75cc-3cf3-42ce-ab79-f92d9734248a]
+   - stage = "pilot" · words: "dronepiloter fra TrekantBrand og Sydvestjysk Brandvæsen mødtes til fælles øvelse og sparring ved virksomheden Solar i Vejen tidligere på ugen."
+     EN: "Drone pilots from TrekantBrand and Sydvestjysk Brandvæsen met for a joint exercise and discussion at the company Solar in Vejen earlier in the week."
+     second reader: The page describes a joint exercise and exchange, not a running trial or pilot.
+   ids: 174d22f3-a568-466b-b98c-9fb855aecd5e
+
+========== ACCOUNT e5b81e09-af23-4538-b9d2-862da03713d5 · Danish Defence | Forsvaret · 11 facts waiting
+
+#1 dock · second reader: missed · {"model":"CL-604"}
+   page: REU Alm.del endeligt svar på spørgsmål 86 : Besvarelse.docx · https://www.ft.dk/samling/20171/almdel/reu/spm/86/svar/1445205/1821864.pdf · published ? · [54ae14ae-2cb2-4b01-8d71-83c9967fdcc1]
+   - model = "CL-604" · words: "De kapaciteter, der på skift har været og fortsat planlægges indsat, er transportfly af typen CL-604 og helikoptere af typerne Fennec og EH101 Merlin."
+     second reader: Found by the second reader.
+   - model = "Fennec" · words: "De kapaciteter, der på skift har været og fortsat planlægges indsat, er transportfly af typen CL-604 og helikoptere af typerne Fennec og EH101 Merlin."
+     second reader: Found by the second reader.
+   - model = "EH101 Merlin" · words: "De kapaciteter, der på skift har været og fortsat planlægges indsat, er transportfly af typen CL-604 og helikoptere af typerne Fennec og EH101 Merlin."
+     second reader: Found by the second reader.
+   ids: fe6063e3-0224-489c-b5b0-e2489ec5d0f1,93ae759b-45b3-4fbe-9ef4-7e8c431383d7,fd33d3c8-97e3-4ad8-a7e1-8480d6d56d1e
+
+#2 dock · second reader: missed · {"model":"MQ-9B Sea Guardian","site":"Aalborg Air Base"}
+   page: New squadron in the Danish Air Force to house long-range drones · https://www.forsvaret.dk/en/news/2026/ny-eskadrille-i-flyvevabnet-til-langtrakkende-droner/ · published ? · [404e33a6-8bea-4abc-8a10-8fa126b95c42]
+   - model = "MQ-9B Sea Guardian" · words: "The squadron and the new aircraft, with the designation MQ-9B Sea Guardian, is a part of the Danish Defence’ ongoing build up."
+     second reader: Found by the second reader.
+   - site = "Aalborg Air Base" · words: "The new 729 squadron will be part of Air Transport Wing and will physically be based at Aalborg Air Base."
+     second reader: Found by the second reader.
+   ids: 15b4c2fd-afc7-4bde-a5c4-6c055a1c3a53,8654de2a-27bb-487e-98f3-3cb6d2e3fcff
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: REU Alm.del endeligt svar på spørgsmål 86 : Besvarelse.docx · https://www.ft.dk/samling/20171/almdel/reu/spm/86/svar/1445205/1821864.pdf · published ? · [54ae14ae-2cb2-4b01-8d71-83c9967fdcc1]
+   - stage = "deployed" · words: "På anmodning fra Rigspolitiet har Forsvaret indsat luftkapaciteter til støtte for Københavns Politi i form af fastvingede fly og helikoptere."
+     EN: "At the request of the National Police, the Danish Defence has deployed air capabilities in support of Copenhagen Police in the form of fixed-wing aircraft and helicopters."
+     second reader: Forsvaret states it has deployed aircraft capabilities in support of Copenhagen Police.
+   ids: 8730eec5-9207-490b-aab2-5b188ef892e9
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: REU Alm.del endeligt svar på spørgsmål 86 : Besvarelse.docx · https://www.ft.dk/samling/20171/almdel/reu/spm/86/svar/1445205/1821864.pdf · published ? · [54ae14ae-2cb2-4b01-8d71-83c9967fdcc1]
+   - stage = "intent" · words: "De kapaciteter, der på skift har været og fortsat planlægges indsat, er transportfly af typen CL-604 og helikoptere af typerne Fennec og EH101 Merlin."
+     EN: "The capabilities that have been deployed in rotation and continue to be planned for deployment are transport aircraft of the CL-604 type and helicopters of the Fennec and EH101 Merlin types."
+     second reader: The passage says these aircraft have been deployed in rotation and continue to be planned for deployment.
+   ids: 1ec88e51-82f4-4b91-8005-23a859a5f4c7
+
+#5 stage · second reader: wrong · {"stage":"deployed"}
+   page: FOU Almdel  endeligt svar på spørgsmål 1 Bilag 1  Talepapir  Samråd O om hændelsen med droneaktivitet omkring Københavns Lufthavnpdf · https://www.ft.dk/samling/20251/almdel/fou/spm/1/svar/2169518/3079388.pdf · published ? · [e4523ce8-6559-4e87-ac23-480ee5656946]
+   - stage = "deployed" · words: "Under den konkrete hændelse ved Københavns Lufthavn, og i de efterfølgende hændelser ved anden civil infrastruktur, har Forsvaret været indsat som støtte for politiet."
+     EN: "During the specific incident at Copenhagen Airport, and in the subsequent incidents involving other civilian infrastructure, the Danish Defence was deployed in support of the police."
+     second reader: The passage describes operational police support during incidents, not deployment of a drone programme.
+   ids: 54a55bb6-0d5a-45f8-a781-8bafd388b3d0
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: FOU Almdel  endeligt svar på spørgsmål 1 Bilag 1  Talepapir  Samråd O om hændelsen med droneaktivitet omkring Københavns Lufthavnpdf · https://www.ft.dk/samling/20251/almdel/fou/spm/1/svar/2169518/3079388.pdf · published ? · [e4523ce8-6559-4e87-ac23-480ee5656946]
+   - stage = "intent" · words: "Der er derfor nu en række spor, som vi allerede har igangsat til at anskaffe yderligere kapaciteter på meget kort sigt."
+     EN: "There are therefore now a number of tracks that we have already initiated to acquire additional capabilities in the very short term."
+     second reader: The page says initiatives have already been initiated to acquire additional capabilities, supporting intent.
+   ids: 9e311415-4c93-400e-87fe-c505043349ef
+
+#7 stage · second reader: missed · {"stage":"procurement"}
+   page: FOU Almdel  endeligt svar på spørgsmål 1 Bilag 1  Talepapir  Samråd O om hændelsen med droneaktivitet omkring Københavns Lufthavnpdf · https://www.ft.dk/samling/20251/almdel/fou/spm/1/svar/2169518/3079388.pdf · published ? · [e4523ce8-6559-4e87-ac23-480ee5656946]
+   - stage = "procurement" · words: "Regeringen har sammen med forsvarsforligskredsen også truffet beslutning om en markant investering i jordbaserede luftforsvarssystemer."
+     second reader: Found by the second reader.
+   ids: 53e3a4ce-24d8-4b28-bc27-44084ab1c96a
+
+#8 stage · second reader: ok · {"stage":"intent"}
+   page: New squadron in the Danish Air Force to house long-range drones · https://www.forsvaret.dk/en/news/2026/ny-eskadrille-i-flyvevabnet-til-langtrakkende-droner/ · published ? · [404e33a6-8bea-4abc-8a10-8fa126b95c42]
+   - stage = "intent" · words: "It is Denmark’s ambition to expand the monitoring and surveillance in the Arctic and Greenland and 729 Squadron and the new long-range aircraft will contribute to that ambition."
+     second reader: The stated ambition to expand monitoring supports the intent stage.
+   ids: 37d151f3-3d1b-4d7a-92f4-62a11e3ffc08
+
+#9 date · second reader: wrong · {}
+   page: REU Alm.del endeligt svar på spørgsmål 86 : Besvarelse.docx · https://www.ft.dk/samling/20171/almdel/reu/spm/86/svar/1445205/1821864.pdf · published ? · [54ae14ae-2cb2-4b01-8d71-83c9967fdcc1]
+   - date = "2017" · words: "Retsudvalget 2017-18"
+     EN: "Legal Affairs Committee 2017-18"
+     second reader: The cited heading says 2017-18, not the value 2017 as a full date/year for this field.
+   ids: e0c7bab2-b9da-436c-91eb-21977bf1e15d  (date row: e0c7bab2-b9da-436c-91eb-21977bf1e15d)
+
+#10 date · second reader: ok · {}
+   page: FOU Almdel  endeligt svar på spørgsmål 1 Bilag 1  Talepapir  Samråd O om hændelsen med droneaktivitet omkring Københavns Lufthavnpdf · https://www.ft.dk/samling/20251/almdel/fou/spm/1/svar/2169518/3079388.pdf · published ? · [e4523ce8-6559-4e87-ac23-480ee5656946]
+   - date = "2025-03" · words: "Vi har i marts 2025 oprettet Forsvarets Dronecenter"
+     EN: "In March 2025, we established the Danish Defence Drone Centre."
+     second reader: The page states the Defence Drone Centre was established in March 2025.
+   ids: 4a2fccc2-d247-421c-b6c1-1d47c2e2bdef  (date row: 4a2fccc2-d247-421c-b6c1-1d47c2e2bdef)
+
+#11 date · second reader: ok · {}
+   page: New squadron in the Danish Air Force to house long-range drones · https://www.forsvaret.dk/en/news/2026/ny-eskadrille-i-flyvevabnet-til-langtrakkende-droner/ · published ? · [404e33a6-8bea-4abc-8a10-8fa126b95c42]
+   - date = "2028" · words: "The aircraft will be delivered to Denmark from 2028."
+     second reader: The page says the aircraft will be delivered to Denmark from 2028.
+   ids: 6fb2bf98-b501-4bf7-b4c0-87741109cf1e  (date row: 6fb2bf98-b501-4bf7-b4c0-87741109cf1e)
+
+========== ACCOUNT ec6b1643-64cf-4958-beca-8de25136919c · Danish Home Guard | Hjemmeværnet · 3 facts waiting
+
+#1 dock · second reader: missed · {"model":"Defender"}
+   page: REU Alm.del endeligt svar på spørgsmål 86 : Besvarelse.docx · https://www.ft.dk/samling/20171/almdel/reu/spm/86/svar/1445205/1821864.pdf · published ? · [54ae14ae-2cb2-4b01-8d71-83c9967fdcc1]
+   - model = "Defender" · words: "Udover Forsvarets egne luftkapaciteter har Hjemmeværnets flyvende kapacitet, Defender, også været indsat og vil fortsat planlægges indsat til støtte for politiet."
+     second reader: Found by the second reader.
+   ids: 8c8177a2-0078-486d-93c2-42711c9f8009
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: REU Alm.del endeligt svar på spørgsmål 86 : Besvarelse.docx · https://www.ft.dk/samling/20171/almdel/reu/spm/86/svar/1445205/1821864.pdf · published ? · [54ae14ae-2cb2-4b01-8d71-83c9967fdcc1]
+   - stage = "intent" · words: "Udover Forsvarets egne luftkapaciteter har Hjemmeværnets flyvende kapacitet, Defender, også været indsat og vil fortsat planlægges indsat til støtte for politiet."
+     EN: "In addition to the Danish Defence's own air capabilities, the Home Guard's flying capability, Defender, has also been deployed and will continue to be planned for deployment in support of the police."
+     second reader: The passage says the Home Guard Defender has been deployed and will continue to be planned for deployment.
+   ids: 90ee98ac-9bd3-47a7-895e-d62e236cf82e
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Danish Home Guard launches new drone training · https://nordicdefencesector.com/en/article/danish-home-guard-launches-new-training-for-drone-pilots · published ? · [9474228a-90ec-4a63-b73e-7e54b588be45]
+   - stage = "intent" · words: "The plan is for the training to be offered to more volunteer soldiers across Denmark in the coming years."
+     second reader: The future plan to offer training to more soldiers supports intent, not a later stage.
+   ids: d2b83ba3-b014-4b61-9b5a-78b0bb1f2051
+
+========== ACCOUNT 4a63b951-27ff-411c-acf8-7c45e6b79664 · North Denmark Region | Region Nordjylland · 1 facts waiting
+
+#1 dock · second reader: missed · {"site":"Aalborg"}
+   page: Første danske drone flyver nu ud med hjertestarter · https://www.securityworldmarket.com/dk/Nyheder/Erhvervsnyheder/forste-danske-drone-flyver-nu-ud-med-hjertestarter · published ? · [547e3fab-cdb0-4947-8bfb-5952fcf6206d]
+   - site = "Aalborg" · words: "I første omgang kun i og omkring Aalborg."
+     second reader: Found by the second reader.
+   ids: 5b14b04a-cd11-4db9-9207-ec46faf171fc
+
+========== ACCOUNT ab3f4e3a-d79b-4e45-bad9-dab932dd341c · Vejle Municipality | Vejle Kommune · 2 facts waiting
+
+#1 money/grant · second reader: ok · {"grant.amount":"ca. 4,5 mio. kr."}
+   page: Monrad · https://monrad.app/agenda_items/112078 · published ? · [4cb3c4de-5e62-4bf0-8357-a4f4ba30683f]
+   - grant.amount = "ca. 4,5 mio. kr." · words: "Vejle Kommunes andel forventes at udgøre ca. 4,5 mio. kr."
+     EN: "Vejle Municipality’s share is expected to amount to approx. DKK 4.5 million."
+     second reader: The passage states that Vejle Municipality’s expected share is approximately 4.5 million kroner.
+   - date = "2026" · words: "Regeringen har afsat midler til en akutpakke på beredskabsområdet i 2026."
+     EN: "The government has allocated funds for an emergency package for the emergency preparedness area in 2026."
+     second reader: The passage explicitly says the emergency package is for 2026.
+   ids: c9312795-2670-4684-aab0-5dd7dfc0bf1f,5afe361c-68d9-43cd-bd83-565a816e32eb  (date row: 5afe361c-68d9-43cd-bd83-565a816e32eb)
+
+#2 money/grant · second reader: missed · {"grant.amount":"220 mio. kr."}
+   page: Monrad · https://monrad.app/agenda_items/112078 · published ? · [4cb3c4de-5e62-4bf0-8357-a4f4ba30683f]
+   - grant.amount = "220 mio. kr." · words: "Der afsættes i alt 220 mio. kr. til ekstraordinære kommunale beredskabsindsatser i 2026."
+     second reader: Found by the second reader.
+   ids: 9a2b43e2-0462-470e-bf2c-f4134cc00e1e
+
+========== ACCOUNT cd69100f-6bb3-4d9d-a2cf-c069a9209a14 · Danish Emergency Management Agency | Beredskabsstyrelsen · 3 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Vagthavende specialist i Beredskabsstyrelsen | jobdanmark · https://jobdanmark.dk/job/vagthavende-specialist-i-beredskabsstyrelsen · published ? · [ec88d770-bb17-453d-9651-a39f067a9292]
+   - stage = "intent" · words: "Du vil blive ansat med grad af beredskabskonstabel og vil gennemgå en omfattende uddannelse"
+     EN: "You will be employed at the rank of emergency management corporal and will undergo comprehensive training"
+     second reader: The passage describes employment and training, but does not establish a stage for the agency’s drone programme.
+   - date = "2027-02-01" · words: "Du ansættes med virkning fra: 1. februar 2027"
+     EN: "You will be employed effective from: 1 February 2027"
+     second reader: The page states “1. februar 2027,” not the ISO-formatted value “2027-02-01”; it concerns the job, not a drone programme.
+   ids: 91557097-622e-4b62-8898-a26b862caff4,ae1e6fcb-81a5-4ab2-89db-6ea194abca37  (date row: ae1e6fcb-81a5-4ab2-89db-6ea194abca37)
+
+#2 stage · second reader: not_supported · {"stage":"intent"}
+   page: Operativ Vagthavende Specialist – Dronepilot & HazMat Expert | Herning | JobLeads.com · https://www.jobleads.com/dk/job/operativ-vagthavende-specialist-dronepilot-hazmat-expert--herning--ef641c531989536994665ef170a017b80 · published ? · [dd66bb15-56ab-46d7-bf3d-65945fda7128]
+   - stage = "intent" · words: "Efter uddannelsen til vagthavende specialist tilføres du fast tjeneste ved et af Beredskabsstyrelsens operative centre."
+     EN: "After the training as an on-duty specialist, you will be assigned to permanent service at one of the Danish Emergency Management Agency’s operational centres."
+     second reader: The passage describes a job assignment after training, not the stage of a drone programme.
+   ids: 0108ca0c-1c27-47b9-ba6e-47995bb48f88
+
+#3 date · second reader: wrong · {}
+   page: Vagthavende specialist i Beredskabsstyrelsen | jobdanmark · https://jobdanmark.dk/job/vagthavende-specialist-i-beredskabsstyrelsen · published ? · [ec88d770-bb17-453d-9651-a39f067a9292]
+   - date = "2027" · words: "Du vil derfor tidligst kunne indtræde i operativ vagt i efteråret 2027"
+     EN: "You will therefore be able to enter operational duty no earlier than autumn 2027"
+     second reader: The words give a timing of “in autumn 2027,” not the standalone date value “2027”; they also concern the job, not a drone programme.
+   ids: d099489a-5185-4fdf-8df4-4881be84d36f  (date row: d099489a-5185-4fdf-8df4-4881be84d36f)
+
+========== ACCOUNT 8d014d70-86a4-42e4-857d-426ceafa3936 · Aalborg Airport | Aalborg Lufthavn A.m.b.a. · 2 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Danish officials believe drone flyovers at 4 airports meant to sow fear · https://www.npr.org/2025/09/25/nx-s1-5553244/denmark-drones-airports · published ? · [134b119c-9c61-4de3-a576-12f793bfe8c3]
+   - stage = "deployed" · words: "Drones flew over Aalborg Airport in northern Denmark overnight Wednesday into Thursday"
+     second reader: The page reports drone flyovers, not an agency drone programme being used; a flyover does not establish deployed stage.
+   - date = "2025-09-25" · words: "People walk outside Aalborg Airport in Denmark on Thursday, Sept. 25, 2025"
+     second reader: The caption explicitly dates the scene Thursday, Sept. 25, 2025.
+   ids: 89740236-2cca-4291-b9b3-949b1a71117b,f4688369-0331-429d-99dc-da65cb7805cf  (date row: f4688369-0331-429d-99dc-da65cb7805cf)
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drones disrupt flights at second Danish airport in a week | Reuters · https://www.reuters.com/business/aerospace-defense/denmarks-aalborg-airport-closed-due-drones-airspace-2025-09-24/ · published ? · [48480788-74ef-442b-9629-c62a3233a75b]
+   - stage = "deployed" · words: "Drones sighted at Aalborg airport in incident lasting about three hours, police say"
+     second reader: The headline reports a drone incident at the airport; it does not establish that an airport drone programme is deployed.
+   - date = "2025-09-24" · words: "A screen capture of a post on X by FlightRadar24 on September 24, 2025 shows diverted flights after Denmark's Aalborg airport was closed due to drones in its airspace."
+     second reader: The caption gives the date as September 24, 2025.
+   ids: a3cdb7ff-5031-4dad-9b2b-cdc9aa509081,1b72a813-5ce1-4dee-8f66-dfe1ec779ffa  (date row: 1b72a813-5ce1-4dee-8f66-dfe1ec779ffa)
+
+========== ACCOUNT e1c8bbbf-20af-44ef-a6f1-3ec90889f33a · Port of Køge | Køge Havn · 1 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Denmark’s transport minister “wants to give ports, airports power to shoot down drones” - Unmanned airspace · https://www.unmannedairspace.info/uncategorized/denmarks-transport-minister-wants-to-give-ports-airports-power-to-shoot-down-drones/ · published ? · [a08d7435-442e-4100-bd80-e603e4b8f259]
+   - stage = "intent" · words: "At the Port of Køge, Director Thomas Kampmann also welcomes the proposal."
+     second reader: Welcoming the proposal does not establish an intent-stage drone programme at the Port of Køge.
+   ids: bca2e720-6375-44bc-ab1c-8e49c31ee61d

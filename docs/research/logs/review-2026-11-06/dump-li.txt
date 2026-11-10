@@ -1,0 +1,83 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 8b9fcdf7-da74-444a-845b-a12a95a785d6 · National Police of Liechtenstein | Landespolizei des Fürstentums Liechtenstein · 5 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Polizeihelikopter «Libelle» fliegt neu Einsätze in Liechtenstein (Abo) · https://www.vaterland.li/liechtenstein/gesellschaft/polizeihelikopter-libelle-fliegt-neu-einsaetze-in-liechtenstein-art-527794 · published ? · [0b1d65c1-b176-4e16-b4f0-7d504c606d6f]
+   - stage = "deployed" · words: "Die Landespolizei kann den Polizeihelikopter «Libelle» aus Vorarlberg ab sofort für Einsätze aufbieten."
+     EN: "The National Police can call out the police helicopter “Libelle” from Vorarlberg for operations effective immediately."
+     second reader: The text says the helicopter can be called out for missions «ab sofort» (immediately), supporting operational deployment.
+   ids: e140ea17-d88d-43ad-9630-6eff76a99bc0
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: Wochenendbilanz der Landespolizei (text from the publisher's data feed) · secura://pasted_text/a5c92994ad544a835782e3dd11cfeee5749e471dab9313ddca4e2dbb36d17a11 · published ? · [98f23add-46f5-4844-8727-940aeb4e8288]
+   - stage = "deployed" · words: "Die Erfahrungen der vergangenen Jahre zeigen, dass sich deren Einsatz bei entsprechenden Lagen sehr bewährt hat."
+     EN: "Experience from recent years shows that their use in relevant situations has proven very effective."
+     second reader: Der Satz sagt, dass der Drohneneinsatz sich bewährt hat; er belegt nicht, dass das Programm aktuell eingesetzt wird.
+   ids: 8cf72cf4-ccc4-4cb9-be07-73ad331c3a52
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: Einsätze rund um den Staatsfeiertag (text from the publisher's data feed) · secura://pasted_text/7e3848796beec719b208a47134756166df82938a890cc6f360a16940475a00cd · published ? · [bd8c5730-2cc7-4f26-847e-eb02be69015a]
+   - stage = "deployed" · words: "Aufgrund der unklaren Situation und der gemeldeten Gefährdungslage wurden mehrere Polizeipatrouillen sowie die Drohnengruppe aufgeboten."
+     EN: "Due to the unclear situation and the reported danger, several police patrols and the drone group were called out."
+     second reader: The passage says the drone group was called out, not that the programme or drones were in use.
+   ids: 3ae821b6-26e4-4787-9ab5-6a4e6a9b39ea
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: Mehrere Polizeieinsätze über das verlängerte Wochenende (text from the publisher's data feed) · secura://pasted_text/832cf1a95a2ec56733521a3df946ff3a5103d9ce00f10d9139809530d5248cab · published ? · [3942510b-e691-4e26-9238-d39b52cd59ce]
+   - stage = "deployed" · words: "Die Alpinpolizei sowie die Drohnengruppe der Landespolizei wurden für die Tatbestandsaufnahme im unwegsamen Gelände aufgeboten."
+     EN: "The alpine police and the drone group of the National Police were dispatched to record the facts in difficult terrain."
+     second reader: The passage says the drone group was called out, but does not establish that drones were in use.
+   - date = "2025-08-15" · words: "Am Freitagnachmittag (15.08.2025) ging um 14:20 Uhr bei der Landespolizei die Meldung ein, dass in Triesenberg ein Gleitschirm abgestürzt ist."
+     EN: "On Friday afternoon (15.08.2025), at 14:20, the National Police received a report that a paraglider had crashed in Triesenberg."
+     second reader: The passage gives the incident date as 15.08.2025.
+   ids: 1777b1e7-230c-4e25-ae63-0941463ffa54,6aea9b6e-15c2-4e26-a380-022013f6fecf  (date row: 6aea9b6e-15c2-4e26-a380-022013f6fecf)
+
+#5 date · second reader: ok · {}
+   page: Gemeinsames Training - «Suchaktion in unwegsamen Gelände» (text from the publisher's data feed) · secura://pasted_text/3c18e0753bbc40769e8490fd277f1188abe027705325e7d9cf1170172f7a3dc9 · published ? · [72ff445b-c27b-467a-ada0-a16ae3d02a8a]
+   - date = "2024-06-08" · words: "Am Samstag (08.06.2024) fand die Übung «CONEXIO» in Triesen statt."
+     second reader: The passage states the exercise took place on 08.06.2024, matching 2024-06-08.
+   ids: a24d0eb7-37ba-42c2-853b-ce7915bde4e6  (date row: a24d0eb7-37ba-42c2-853b-ce7915bde4e6)
+
+========== ACCOUNT c3a1aa82-4d32-409c-85ab-fc8c14da3d5f · Balzers Volunteer Fire Brigade | Feuerwehr Balzers · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Beschaffung neuer Rüstwagen der Feuerwehr Balzers · https://ted.europa.eu/en/notice/-/detail/376139-2025 · published ? · [68f0afe0-24b1-450d-bb17-50a6daf2a393]
+   - stage = "procurement" · words: "Gegenstand dieser Ausschreibung ist die Beschaffung eines neuen Rüstwagens für die Feuerwehr Balzers."
+     EN: "The subject of this tender is the procurement of a new rescue vehicle for the Balzers Volunteer Fire Brigade."
+     second reader: The words state that the tender is for the procurement of a new equipment truck for the Balzers fire brigade.
+   ids: 25f76575-5db4-4c6f-8239-148952b6eff9
+
+#2 money/tender · second reader: missed · {"tender.title":"Beschaffung neuer Rüstwagen der Feuerwehr Balzers","tender.reference":"376139-2025","tender.portal":"TED","tender.estimatedValue":"500000 CHF"}
+   page: Beschaffung neuer Rüstwagen der Feuerwehr Balzers · https://ted.europa.eu/en/notice/-/detail/376139-2025 · published ? · [68f0afe0-24b1-450d-bb17-50a6daf2a393]
+   - tender.title = "Beschaffung neuer Rüstwagen der Feuerwehr Balzers" · words: "Title: Beschaffung neuer Rüstwagen der Feuerwehr Balzers"
+     second reader: Found by the second reader.
+   - tender.reference = "376139-2025" · words: "TED notice 376139-2025 (can-standard)"
+     second reader: Found by the second reader.
+   - tender.portal = "TED" · words: "TED notice 376139-2025 (can-standard)"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "500000 CHF" · words: "Estimated value: 500000 CHF"
+     second reader: Found by the second reader.
+   ids: 6cb11338-c68d-49a7-8dad-6b11ab0094c5,3a50241c-e491-470c-93ef-692fd8b53e44,87f61851-0905-4eae-89d8-3881b5a84ba8,057fea1c-4975-4ff0-a48a-e3dacbf3b41c
+
+========== ACCOUNT 20be19d0-5712-43a1-87df-154c4d6c7d00 · AP3 Air Rescue Liechtenstein | AP3 - Luftrettung Liechtenstein AG · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Kleine Anfrage (PDF) · https://www.landtag.li/kleineanfragenprint.aspx?id=14839&v=2 · published ? · [226db75b-f0e0-4095-a518-43b4eb510912]
+   - stage = "intent" · words: "Gemäss den Verantwortlichen der AP3 Luftrettung soll der Betrieb bereits im Dezember 2018 aufgenommen werden"
+     EN: "According to the people responsible for AP3 Air Rescue, operations are to begin in December 2018."
+     second reader: The passage says AP3 plans to begin operations in December 2018, which supports intent.
+   - date = "2018-12" · words: "Gemäss den Verantwortlichen der AP3 Luftrettung soll der Betrieb bereits im Dezember 2018 aufgenommen werden"
+     EN: "According to the people responsible for AP3 Air Rescue, operations are to begin in December 2018."
+     second reader: The passage explicitly gives December 2018 as the planned start date.
+   ids: 134c3f8a-0461-407c-aaf6-56c9c1273e35,ad52af52-e7be-4694-9ea3-6066da1a5af1  (date row: ad52af52-e7be-4694-9ea3-6066da1a5af1)
+
+#2 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Regierung genehmigt Tarifvertrag mit der AP3 Luftrettung · https://www.llv.li/de/medienmitteilungen/regierung-genehmigt-tarifvertrag-mit-der-ap3-luftrettung · published ? · [48aa0255-84a9-4cce-bb70-5ca5f7bfcbda]
+   - stage = "deployed" · words: "Die AP3 Luftrettung hat im Jahr 2018 den Betrieb in Liechtenstein aufgenommen."
+     EN: "AP3 Air Rescue began operations in Liechtenstein in 2018."
+     second reader: The passage describes AP3 air-rescue operations, not a drone programme or drone deployment.
+   - date = "2018" · words: "Die AP3 Luftrettung hat im Jahr 2018 den Betrieb in Liechtenstein aufgenommen."
+     EN: "AP3 Air Rescue began operations in Liechtenstein in 2018."
+     second reader: The page states that AP3 Air Rescue began operations in Liechtenstein in 2018.
+   ids: 5ad35e1e-e07a-43b6-a446-9a1076c2ed90,32f93053-1500-4f21-a37a-4666a90ac678  (date row: 32f93053-1500-4f21-a37a-4666a90ac678)

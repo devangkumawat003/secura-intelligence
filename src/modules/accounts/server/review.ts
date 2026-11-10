@@ -1,0 +1,402 @@
+import "server-only";
+import { cache } from "react";
+import { z } from "zod";
+import { DOCK_VENDOR_UNKNOWN, SOURCE_TIERS, factWhen, vendorMentions } from "@/modules/claims";
+import { readSnapshot } from "@/modules/extraction/server";
+import { requireUser } from "@/shared/auth/session";
+import { createClient } from "@/shared/supabase/server";
+import {
+  agreedGroups,
+  answerOriginSchema,
+  canonicalField,
+  conflictingGroupKeys,
+  draftFromGroup,
+  groupAnswerIds,
+  groupAnswers,
+  groupAsDisagreementFact,
+  reviewGaps,
+  reviewQuestionSchema,
+  showValue,
+  verifierVerdictSchema,
+  withAnswersAccepted,
+  REVIEW_QUESTIONS,
+  type AnswerGroup,
+  type ReviewAnswer,
+  type ReviewQuestion,
+} from "../rules/answers";
+import { findDisagreements } from "../rules/disagreements";
+import { scubaTotal, suggestScuba, tierFor, type ScubaManual } from "../rules/scuba";
+import { countryName, formatDate } from "./format";
+import { getAccountClaims, getAccountCore, toDisagreementFact } from "./queries";
+import { loadScubaInput, loadScubaRules } from "./scuba";
+import { guessPersonName } from "../rules/person-guess";
+import { REVIEW_LABELS } from "../ui/review/labels";
+import type { ClaimView } from "./types";
+import type {
+  AgencyReviewLookup,
+  EditKind,
+  KnownFactView,
+  ReviewAnswerView,
+  ReviewGroupView,
+  ReviewQueuePage,
+  ScoreSnapshot,
+} from "./review-types";
+
+// The agency review screen (owner decision 10, S-local-13b): open
+// `research_answer` rows for one agency, grouped into proposed facts, beside
+// what is already accepted. Read-only; decisions go through review-actions.ts.
+
+type Supabase = Awaited<ReturnType<typeof createClient>>;
+
+const answerRowSchema = z.object({
+  id: z.uuid(),
+  account_id: z.uuid(),
+  person_id: z.uuid().nullable(),
+  question: reviewQuestionSchema,
+  field: z.string(),
+  value: z.unknown(),
+  words: z.string(),
+  words_en: z.string().nullable().optional(),
+  source_item_id: z.uuid(),
+  quote_start: z.number().int().nullable().optional(),
+  quote_end: z.number().int().nullable().optional(),
+  group_key: z.string().nullable(),
+  origin: answerOriginSchema,
+  verifier_verdict: verifierVerdictSchema.nullable(),
+  verifier_note: z.string().nullable(),
+  created_at: z.string(),
+  source_item: z
+    .object({
+      url: z.string(),
+      title: z.string().nullable(),
+      tier: z.enum(SOURCE_TIERS),
+      publish_date: z.string().nullable(),
+      fetched_at: z.string(),
+    })
+    .nullable(),
+});
+
+const ANSWER_COLUMNS =
+  "id, account_id, person_id, question, field, value, words, words_en, source_item_id, quote_start, quote_end, group_key, origin, verifier_verdict, verifier_note, created_at, source_item(url, title, tier, publish_date, fetched_at)";
+
+function toAnswer(r: z.infer<typeof answerRowSchema>): ReviewAnswer {
+  const si = r.source_item;
+  return {
+    id: r.id,
+    question: r.question,
+    field: r.field,
+    value: r.value,
+    words: r.words,
+    wordsEnglish: r.words_en ?? null,
+    sourceItemId: r.source_item_id,
+    personId: r.person_id,
+    groupKey: r.group_key,
+    origin: r.origin,
+    verdict: r.verifier_verdict,
+    verifierNote: r.verifier_note,
+    createdAt: r.created_at,
+    page: si
+      ? {
+          title: si.title,
+          url: si.url,
+          tier: si.tier,
+          seenDate: si.publish_date ?? si.fetched_at.slice(0, 10),
+          seenFromPublishDate: si.publish_date !== null,
+        }
+      : null,
+  };
+}
+
+/** Open answers of one agency (≤ 1000, oldest first). */
+export async function loadOpenAnswers(supabase: Supabase, accountId: string, ids?: string[]): Promise<ReviewAnswer[]> {
+  let query = supabase.from("research_answer").select(ANSWER_COLUMNS).eq("account_id", accountId).eq("status", "proposed");
+  if (ids) query = query.in("id", ids);
+  const { data, error } = await query.order("created_at").limit(1000);
+  if (error) throw new Error(`Could not load answers: ${error.message}`);
+  return z.array(answerRowSchema).parse(data).map(toAnswer);
+}
+
+// ---------------------------------------------------------------------------
+// The screen
+// ---------------------------------------------------------------------------
+
+const QUESTION_CLAIM_TYPES: Record<Exclude<ReviewQuestion, "date">, string[]> = {
+  dock: ["dock_deployment"],
+  stage: ["stage"],
+  money: ["tender", "grant"],
+  people: ["person_role"],
+};
+
+const EDIT_KIND: Record<string, EditKind> = {
+  count: "number",
+  stage: "stage",
+  date: "date",
+  "tender.deadline": "date",
+  proofType: "proofType",
+  championRole: "championRole",
+};
+
+/** Fields a person may fix, per question (filled with what the answers say). */
+const EDITABLE_FIELDS: Record<ReviewQuestion, string[]> = {
+  dock: ["vendor", "model", "count", "site"],
+  stage: ["stage"],
+  money: [],
+  people: ["role", "proofType"],
+  date: [],
+};
+
+function summaryOf(g: AnswerGroup, personName: string | null): string {
+  const values = Object.values(g.fields).map(String);
+  if (g.question === "people") return [personName ?? "Someone not matched yet", ...values.slice(0, 1)].join(" · ");
+  if (g.question === "date" && g.date) return showValue("date", g.date);
+  const base = values.join(" · ") || "an answer";
+  return g.date ? `${base} · ${showValue("date", g.date)}` : base;
+}
+
+function answerView(a: ReviewAnswer): ReviewAnswerView {
+  return {
+    id: a.id,
+    field: canonicalField(a.question, a.field),
+    value: showValue(a.question, a),
+    words: a.words,
+    wordsEnglish: a.wordsEnglish ?? null,
+    verdict: a.verdict,
+    verifierNote: a.verifierNote,
+    origin: a.origin,
+  };
+}
+
+function groupView(
+  g: AnswerGroup,
+  conflicts: Set<string>,
+  agreed: Set<string>,
+  personNames: Map<string, string>,
+  markedPeople: Map<string, string[]>,
+  pageVendors: Map<string, string[]> = new Map(),
+): ReviewGroupView {
+  const draft = draftFromGroup(g);
+  const personName = g.personId ? (personNames.get(g.personId) ?? null) : null;
+  const fields = g.question === "money" ? Object.keys(g.fields) : EDITABLE_FIELDS[g.question];
+  const editable: ReviewGroupView["editable"] = fields.map((field) => ({
+    field,
+    value: field === "proofType" ? String(g.fields[field] ?? "named_in_case_study") : String(g.fields[field] ?? ""),
+    kind: EDIT_KIND[field] ?? "text",
+  }));
+  // Dock vendor: the vendor in the words (if any), vendors the page names, and Unknown.
+  const vendorEdit = g.question === "dock" ? editable.find((e) => e.field === "vendor") : undefined;
+  if (vendorEdit) {
+    vendorEdit.kind = "vendor";
+    vendorEdit.options = [...new Set([...(vendorEdit.value ? [vendorEdit.value] : []), ...(pageVendors.get(g.sourceItemId) ?? []), DOCK_VENDOR_UNKNOWN])];
+  }
+  if (g.date) editable.push({ field: "date", value: showValue("date", g.date), kind: "date" });
+  return {
+    key: g.key,
+    question: g.question,
+    summary: summaryOf(g, personName),
+    answers: g.answers.map(answerView),
+    date: g.date ? answerView(g.date) : null,
+    page: g.page
+      ? {
+          title: g.page.title ?? g.page.url,
+          url: g.page.url,
+          // Opens the saved page at the first answer's words (R1: the live highlight).
+          href: `/pages/${g.sourceItemId}?answer=${g.answers[0]?.id ?? g.date?.id ?? ""}`,
+          tier: g.page.tier,
+          seen: g.page.seenDate
+            ? factWhen({ eventDate: null, datePrecision: null, seenDate: g.page.seenDate, seenFromPublishDate: g.page.seenFromPublishDate })
+            : null,
+        }
+      : null,
+    origin: g.origin,
+    verdict: g.verdict,
+    personId: g.personId,
+    personName,
+    personGuess:
+      g.question === "people" && !g.personId
+        ? guessPersonName({ words: g.answers.map((a) => a.words), role: typeof g.fields.role === "string" ? g.fields.role : null, markedNames: markedPeople.get(g.sourceItemId) ?? [] })
+        : null,
+    answerIds: groupAnswerIds(g),
+    blocker: draft.ok
+      ? null
+      : {
+          problem: draft.problem,
+          // A dock with no vendor in its words: point to the Vendor picker instead of the schema's wording.
+          message: g.question === "dock" && draft.problem === "bad_value" && !g.fields.vendor ? REVIEW_LABELS.vendorMissing : draft.message,
+        },
+    dateLeftOpen: draft.ok ? draft.dateLeftOpen : false,
+    conflict: conflicts.has(g.key),
+    agreed: agreed.has(g.key),
+    editable,
+  };
+}
+
+function knownView(c: ClaimView): KnownFactView {
+  return { id: c.id, sentence: c.sentence, when: c.when, confidence: c.confidence, disputed: c.disputed };
+}
+
+function snapshot(total: number | null, cutoffs: { tier1Min: number; tier2Min: number }): ScoreSnapshot {
+  return { total, tier: total === null ? null : tierFor(total, cutoffs) };
+}
+
+/** Person names marked on these pages (any resolution but dismissed), for the Who leads pre-fill. */
+async function markedPeopleOf(supabase: Supabase, itemIds: string[]): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
+  if (itemIds.length === 0) return out;
+  const { data } = await supabase.from("mention").select("source_item_id, raw_text").eq("entity_kind", "person").neq("resolution", "dismissed").in("source_item_id", itemIds.slice(0, 200)).limit(1000);
+  for (const m of data ?? []) if (m.source_item_id) out.set(m.source_item_id, [...(out.get(m.source_item_id) ?? []), m.raw_text]);
+  return out;
+}
+
+/** Vendors each dock suggestion's saved page names (the Vendor picker; owner, 3 Nov 2026). At most 20 pages. */
+async function pageVendorsOf(supabase: Supabase, itemIds: string[]): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
+  if (itemIds.length === 0) return out;
+  const { data } = await supabase.from("source_item").select("id, snapshot_path").in("id", itemIds.slice(0, 20));
+  await Promise.all(
+    (data ?? []).map(async (row) => {
+      try {
+        const text = await readSnapshot(supabase, row.snapshot_path ?? null);
+        out.set(row.id, text ? vendorMentions(text).map((m) => m.vendor) : []);
+      } catch {
+        out.set(row.id, []); // unreadable page: only Unknown is offered
+      }
+    }),
+  );
+  return out;
+}
+
+async function personNamesOf(supabase: Supabase, ids: string[]): Promise<Map<string, string>> {
+  if (ids.length === 0) return new Map();
+  const { data, error } = await supabase.from("person").select("id, full_name").in("id", ids.slice(0, 200));
+  if (error) throw new Error(`Could not load people: ${error.message}`);
+  return new Map(z.array(z.object({ id: z.uuid(), full_name: z.string() })).parse(data).map((p) => [p.id, p.full_name]));
+}
+
+/** Everything the agency review screen shows. */
+export const getAgencyReview = cache(async (accountId: string): Promise<AgencyReviewLookup> => {
+  const lookup = await getAccountCore(accountId);
+  if (lookup.status !== "found") return lookup;
+  const account = lookup.account;
+  const supabase = await createClient();
+
+  const [claims, answers] = await Promise.all([getAccountClaims(account.id), loadOpenAnswers(supabase, account.id)]);
+  const groups = groupAnswers(answers);
+  const facts = claims.map(toDisagreementFact);
+  const conflicts = conflictingGroupKeys(groups, facts, account.anchorClaimId);
+  const agreed = new Set(agreedGroups(groups, conflicts).map((g) => g.key));
+  const [personNames, markedPeople, pageVendors] = await Promise.all([
+    personNamesOf(supabase, [...new Set(groups.flatMap((g) => (g.personId ? [g.personId] : [])))]),
+    markedPeopleOf(supabase, [...new Set(groups.filter((g) => g.question === "people" && !g.personId).map((g) => g.sourceItemId))]),
+    pageVendorsOf(supabase, [...new Set(groups.filter((g) => g.question === "dock").map((g) => g.sourceItemId))]),
+  ]);
+
+  const questions = REVIEW_QUESTIONS.map((question) => {
+    const known =
+      question === "date"
+        ? claims.filter((c) => c.when && c.claimType !== "person_role").map(knownView)
+        : claims.filter((c) => QUESTION_CLAIM_TYPES[question].includes(c.claimType)).map(knownView);
+    return {
+      question,
+      known,
+      groups: groups.filter((g) => g.question === question).map((g) => groupView(g, conflicts, agreed, personNames, markedPeople, pageVendors)),
+    };
+  });
+
+  const pseudo = groups.flatMap((g) => {
+    const f = groupAsDisagreementFact(g, account.name, formatDate(g.page?.seenDate ?? null));
+    return f ? [f] : [];
+  });
+  const contradictions = findDisagreements({ facts: [...facts, ...pseudo], provenStageFactId: account.anchorClaimId });
+
+  const gaps = reviewGaps(
+    claims.map((c) => ({
+      claimType: c.claimType,
+      statedDate: c.eventDateIso,
+      dockVendor: c.dock?.vendor ?? null,
+      proofPageIds: c.proof.filter((p) => p.stance === "supports").map((p) => p.sourceId),
+    })),
+    groups,
+  );
+
+  let impact: { before: ScoreSnapshot; after: ScoreSnapshot } | null = null;
+  const loaded = await loadScubaInput(supabase, account.id);
+  if (loaded) {
+    const rules = await loadScubaRules(supabase);
+    const today = new Date();
+    const manual: ScubaManual = loaded.manual;
+    const before = scubaTotal(suggestScuba(loaded.input, rules.params, today), manual);
+    const after = scubaTotal(suggestScuba(withAnswersAccepted(loaded.input, groups), rules.params, today), manual);
+    impact = { before: snapshot(before, rules.cutoffs), after: snapshot(after, rules.cutoffs) };
+  }
+
+  return {
+    status: "found",
+    review: {
+      account: {
+        id: account.id,
+        name: account.name,
+        countryName: account.countryName,
+        researchStatus: account.researchStatus,
+        researchedOn: account.researchedOn,
+      },
+      questions,
+      contradictions,
+      gaps,
+      impact,
+      openCount: answers.length,
+    },
+  };
+});
+
+// ---------------------------------------------------------------------------
+// Review queue (rendered by the To do module)
+// ---------------------------------------------------------------------------
+
+export const REVIEW_QUEUE_PAGE_SIZE = 50;
+
+const queueRowSchema = z.object({
+  account_id: z.uuid(),
+  canonical_name: z.string(),
+  country_code: z.string().nullable(),
+  open_answers: z.number().int(),
+  lead_answers: z.number().int(),
+  flagged_answers: z.number().int(),
+  oldest_at: z.string(),
+});
+
+/**
+ * Agencies with open answers, ranked: answers that can make a lead (docks,
+ * stage) first, then flagged answers, then the oldest. Paged (≤ 50 per page).
+ */
+export async function listReviewQueue({ page = 1 }: { page?: number } = {}): Promise<ReviewQueuePage> {
+  await requireUser();
+  const p = z.number().int().min(1).max(10_000).catch(1).parse(page);
+  const supabase = await createClient();
+  const from = (p - 1) * REVIEW_QUEUE_PAGE_SIZE;
+  const { data, error, count } = await supabase
+    .from("v_review_queue")
+    .select("account_id, canonical_name, country_code, open_answers, lead_answers, flagged_answers, oldest_at", { count: "exact" })
+    .order("lead_answers", { ascending: false })
+    .order("flagged_answers", { ascending: false })
+    .order("oldest_at", { ascending: true })
+    .order("account_id")
+    .range(from, from + REVIEW_QUEUE_PAGE_SIZE - 1);
+  if (error && error.code !== "PGRST103") throw new Error(`Could not load the review list: ${error.message}`);
+  const rows = error ? [] : z.array(queueRowSchema).parse(data);
+  return {
+    rows: rows.map((r) => ({
+      accountId: r.account_id,
+      name: r.canonical_name,
+      countryCode: r.country_code,
+      countryName: countryName(r.country_code),
+      openAnswers: r.open_answers,
+      leadAnswers: r.lead_answers,
+      flaggedAnswers: r.flagged_answers,
+      oldestAt: r.oldest_at,
+      oldest: formatDate(r.oldest_at),
+    })),
+    total: count ?? rows.length,
+    page: p,
+    pageSize: REVIEW_QUEUE_PAGE_SIZE,
+  };
+}

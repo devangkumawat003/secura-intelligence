@@ -1,0 +1,25 @@
+{
+  "country": "GB",
+  "not_included": [
+    {
+      "native_name": "Dartmoor Prison",
+      "proof_url": "https://www.gov.uk/guidance/dartmoor-prison",
+      "reason": "GOV.UK page: 'Dartmoor prison has been temporarily closed for mitigation and investigation works related to radon.' Not operating; add back if it reopens."
+    },
+    {
+      "native_name": "Immigration removal centres (Home Office)",
+      "proof_url": "https://www.gov.uk/government/collections/prisons-in-england-and-wales",
+      "reason": "Not in the prisons list; run for the Home Office, not HMPPS. Outside this file."
+    },
+    {
+      "native_name": "Probation regions and the Probation Service",
+      "proof_url": "https://www.gov.uk/government/organisations/hm-prison-and-probation-service",
+      "reason": "Probation, not prisons; no drone use expected. Left out."
+    },
+    {
+      "native_name": "Prison Service College (NI) / SPS College",
+      "proof_url": "https://www.justice-ni.gov.uk/articles/about-northern-ireland-prison-service",
+      "reason": "Training colleges, not operational establishments."
+    }
+  ]
+}

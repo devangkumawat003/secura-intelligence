@@ -1,0 +1,62 @@
+{
+  "country": "BE",
+  "source_list": "KBO (kbopub.economie.fgov.be) entity pages and the bodies' own sites, checked 3 Nov 2026. Only bodies whose own (non-police) service has drone evidence.",
+  "status_note": "HELD for the owner: no agency type fits (S-n draft, docs/research/drafts/be-other-C-schema.md). Do not run make-universe-eu.ts on this file until the type is approved.",
+  "rows": [
+    {
+      "name": "Blankenberge",
+      "native_name": "Stad Blankenberge",
+      "country": "BE",
+      "agency_type": "municipality",
+      "region": "West-Vlaanderen",
+      "domain": "blankenberge.be",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0206684927",
+      "checked_on": "2026-11-03",
+      "notes": "Beach and rescue service (Strand- en reddingsdienst) bought a drone by urgency; council took note 21 Sep 2021 (page 343c59b4); DJI Mavic 2 Enterprise per page 7f9de9a5. Plain drone, not a dock."
+    },
+    {
+      "name": "Aalter",
+      "native_name": "Gemeente Aalter",
+      "country": "BE",
+      "agency_type": "municipality",
+      "region": "Oost-Vlaanderen",
+      "domain": "aalter.be",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0697608063",
+      "checked_on": "2026-11-03",
+      "notes": "College decision 22 Apr 2024 on using drones in emergencies, on the safety cell's advice (page 04ad668f; title only)."
+    },
+    {
+      "name": "Ghent",
+      "native_name": "Stad Gent",
+      "country": "BE",
+      "agency_type": "municipality",
+      "region": "Oost-Vlaanderen",
+      "domain": "stad.gent",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0207451227",
+      "checked_on": "2026-11-03",
+      "notes": "Mobiliteitsbedrijf van de stad Gent flies drones almost weekly over junctions since January 2025 for traffic studies (VRT 16 Apr 2025, page a29fe5e5)."
+    },
+    {
+      "name": "Temse",
+      "native_name": "Gemeente Temse",
+      "country": "BE",
+      "agency_type": "municipality",
+      "region": "Oost-Vlaanderen",
+      "domain": "temse.be",
+      "proof_url": "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=0207464588",
+      "checked_on": "2026-11-03",
+      "notes": "College 5 Dec 2023: traffic study Kouterstraat, drone flight (page c20d7bff; title only, operator not stated)."
+    },
+    {
+      "name": "Province of West Flanders",
+      "native_name": "Provincie West-Vlaanderen",
+      "country": "BE",
+      "agency_type": "regional_government",
+      "region": "West-Vlaanderen",
+      "domain": "west-vlaanderen.be",
+      "proof_url": "https://www.west-vlaanderen.be/",
+      "checked_on": "2026-11-03",
+      "notes": "Name found on its own site. Deputation decisions: insurance for a temporary drone for the MiNaWa service (8 Nov 2023, page 4a5fcddc); co-financing 'Drone Station' (10 Jan 2024, page 083ea298). Its development agency POM West-Vlaanderen runs the Drone Dock Oostende test site (TED 650257-2025): a test site, not a dock deployment. Typed regional_government, as Norway types its county councils (fylkeskommune)."
+    }
+  ]
+}

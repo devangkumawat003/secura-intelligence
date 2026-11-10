@@ -1,0 +1,57 @@
+
+========== ACCOUNT 62d598cf-03b0-4d56-a59d-483de757de21 · Basel-Stadt Cantonal Police | Kantonspolizei Basel-Stadt · 6 facts waiting
+#5 stage · second reader: wrong · {"stage":"pilot"}
+   page: Regierungsrat des Kantons Basel-Stadt (PDF) · https://www.bs.ch/api/government-resolutions/document/198614fc2f064e30b72442bb1db68fa4-332/3/Dokument · published ? · [4edfe2c3-e5f1-4da9-8c47-6d8683e35bb4]
+   - stage = "pilot" · words: "Der Pilotversuch wurde in allen Einsatzbereichen im Jahr 2025 vollständig gestartet und verläuft ist bis dato vielversprechend."
+     EN: "The pilot was fully launched in all areas of operation in 2025 and has been promising to date."
+     second reader: The passage identifies it as a pilot trial and says it was fully launched across all operational areas.
+   - date = "2025" · words: "Der Pilotversuch wurde in allen Einsatzbereichen im Jahr 2025 vollständig gestartet und verläuft ist bis dato vielversprechend."
+     EN: "The pilot was fully launched in all areas of operation in 2025 and has been promising to date."
+     second reader: The passage gives a year, not a full date; it says the pilot was fully launched in 2025.
+   ids: aa947859-db8a-4f37-8288-96b32279935d,d1a49e4f-d3cb-463b-8284-e1ded4f2120c  (date row: d1a49e4f-d3cb-463b-8284-e1ded4f2120c)
+
+
+========== ACCOUNT 97c49267-aaec-4100-84e7-a36c8ca14d15 · armasuisse | armasuisse · 9 facts waiting
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: https://www.simap.ch/api/publications/v1/project/bf34885d-326e-4b17-a541-f08fd6242de5/publication-details/d558ba0a-61ea-4be9-98e0-1ef536f65238 (text of the organiser's page) · secura://pasted_text/bd0dfcb16d7b2ea24f7a173bc38620ed90cff4876c4710811639fdabc8edc9cf · published ? · [35779ed1-210c-4c30-a5ce-a649f3b570e4]
+   - stage = "intent" · words: "The Taskforce is to function as a permanent testbed until at least 2027."
+     second reader: “Is to function” describes a planned future role, supporting intent.
+   - date = "2027" · words: "The Taskforce is to function as a permanent testbed until at least 2027."
+     second reader: The quoted sentence states the year 2027.
+   ids: 86c15cda-9cea-48b7-aa19-4952f37de0ba,fc1414e0-1a51-40ad-bf92-86a65b33934f  (date row: fc1414e0-1a51-40ad-bf92-86a65b33934f)
+
+
+========== ACCOUNT b34d3a97-2a77-4193-9f93-83c2f054459d · Aargau Cantonal Police | Kantonspolizei Aargau · 11 facts waiting
+#4 stage · second reader: not_supported · {"stage":"intent"}
+   page: 1,7 Millionen für Polizeidrohnen: Aargauer Kantonspolizei will sie ab 2028 fliegen lassen · https://www.aargauerzeitung.ch/aargau/kanton-aargau/artikel-ld.4233686 · published ? · [d6183401-a210-408f-ad03-728593fc287f]
+   - stage = "intent" · words: "Die Fluggeräte sollen Einsatzorte innert 15 Minuten erreichen – und bei Notrufen, Fahndungen und Vermisstensuchen helfen."
+     EN: "The aircraft are intended to reach operation sites within 15 minutes—and help with emergency calls, searches for suspects, and searches for missing persons."
+     second reader: These words describe the drones’ intended capabilities, but do not themselves state a programme stage.
+   ids: 96d19695-8c85-4a03-ae7a-68834a680791
+
+#10 money/grant · second reader: not_supported · {"grant.amount":"1,7 Millionen Franken"}
+   page: 1,7 Millionen für Polizeidrohnen: Aargauer Kantonspolizei will sie ab 2028 fliegen lassen · https://www.aargauerzeitung.ch/aargau/kanton-aargau/artikel-ld.4233686 · published ? · [d6183401-a210-408f-ad03-728593fc287f]
+   - grant.amount = "1,7 Millionen Franken" · words: "Der Regierungsrat will 2027 rund 1,7 Millionen Franken in ein neues Drohnensystem der Kantonspolizei investieren."
+     EN: "The cantonal government intends to invest around 1.7 million francs in 2027 in a new drone system for the cantonal police."
+     second reader: The quote says the government wants to invest the money in 2027; this is a proposed investment, not a grant.
+   - date = "2027" · words: "Der Regierungsrat will 2027 rund 1,7 Millionen Franken in ein neues Drohnensystem der Kantonspolizei investieren."
+     EN: "The cantonal government intends to invest around 1.7 million francs in 2027 in a new drone system for the cantonal police."
+     second reader: The passage explicitly states 2027.
+   ids: 4b795130-47c3-4121-820a-457cbcd9c0cf,a418d899-cbe5-4f54-bb47-03d68f7d2a9a  (date row: a418d899-cbe5-4f54-bb47-03d68f7d2a9a)
+
+
+========== ACCOUNT f72f3e4a-73ad-45f5-8a4f-3d9f1b367940 · St. Gallen Cantonal Police | Kantonspolizei St.Gallen · 15 facts waiting
+#4 stage · second reader: ok · {"stage":"deployed"}
+   page: Controlli di velocità con i droni, la polizia sangallese è soddisfatta · https://www.bluewin.ch/it/attualita/svizzera/controlli-di-velocita-con-i-droni-la-polizia-sangallese-e-soddisfatta-li.3638128 · published ? · [a1f6cd87-9f1c-4780-b0d1-254819a1f51f]
+   - stage = "deployed" · words: "Da quest'anno la polizia cantonale di San Gallo si affida ai droni per effettuare controlli stradali, in particolare per individuare eccessi di velocità e comportamenti pericolosi alla guida."
+     EN: "Since this year, the cantonal police of St. Gallen have relied on drones to carry out road checks, in particular to detect speeding and dangerous driving."
+     second reader: The page says the drones are officially used for targeted road checks from this year.
+   ids: c03f339d-8c93-481a-88d9-a1749c51e7a7
+
+#15 date · second reader: ok · {}
+   page: Controlli di velocità con i droni, la polizia sangallese è soddisfatta · https://www.bluewin.ch/it/attualita/svizzera/controlli-di-velocita-con-i-droni-la-polizia-sangallese-e-soddisfatta-li.3638128 · published ? · [a1f6cd87-9f1c-4780-b0d1-254819a1f51f]
+   - date = "2020" · words: "Dal 2020 a San Gallo la polizia si avvale dei droni per la ricerca di persone scomparse"
+     EN: "Since 2020 in St. Gallen, the police have used drones to search for missing people"
+     second reader: The passage explicitly states that the police have used drones for these purposes since 2020.
+   ids: 95c77926-7074-452c-9e5b-704332d7f177  (date row: 95c77926-7074-452c-9e5b-704332d7f177)
+

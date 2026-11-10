@@ -1,0 +1,319 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT ada17df3-e36c-411f-aeed-e9e19454273d · Metropolitan Police Service | Metropolitan Police Service · 24 facts waiting
+
+#1 dock · second reader: ok · {"site":"Islington"}
+   page: Metropolitan Police runs drone programme | UKAuthority · https://www.ukauthority.com/articles/metropolitan-police-runs-drone-programme · published ? · [18008378-6849-466b-ba56-d9c2e8eea1f4]
+   - site = "Islington" · words: "The project has initially launched in Islington, with the Met aiming to roll it out to two more sites covering the West End and Hyde Park before the end of the year."
+     second reader: The passage names Islington as the initial launch site.
+   ids: 5c59d6f1-8431-4ef1-b693-ff99b174c624
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"Dock 3","site":"Islington Police station"}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published ? · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - vendor = "DJI" · words: "The DFR program seemingly utilises an off the shelf variant of the DJI Matrice 4TD Thermal Drone and an accompanying Dock 3, which is situated onto the roof of Islington Police station."
+     second reader: The passage names DJI as the drone maker.
+   - model = "Dock 3" · words: "The DFR program seemingly utilises an off the shelf variant of the DJI Matrice 4TD Thermal Drone and an accompanying Dock 3, which is situated onto the roof of Islington Police station."
+     second reader: The page names the accompanying Dock 3.
+   - site = "Islington Police station" · words: "The DFR program seemingly utilises an off the shelf variant of the DJI Matrice 4TD Thermal Drone and an accompanying Dock 3, which is situated onto the roof of Islington Police station."
+     second reader: The passage names Islington Police station as the dock site.
+   ids: 85924b82-4957-49ab-b4bc-e9c9aca1801d,53d91fc9-82cd-4a9d-9576-512025a6a457,e5f7bf1f-b07c-4f0f-8b00-5eac8a6655e0
+
+#3 dock · second reader: ok · {"vendor":"DJI"}
+   page: Police forces still using Chinese drones despite MI5 warning of spying risks · https://inews.co.uk/news/police-forces-still-using-chinese-drones-despite-mi5-warning-of-spying-risks-3646519 · published ? · [6efa5959-fa28-4b41-b137-28ec4049acd0]
+   - vendor = "DJI" · words: "The Metropolitan Police, Greater Manchester Police, Police Scotland, and West Midlands Police use DJI drones as part of their “frontline fleet”."
+     second reader: The passage explicitly says all four named forces use DJI drones.
+   ids: 8d040edd-7945-4786-9855-b35e86416520
+
+#4 dock · second reader: missed · {"vendor":"Colena Ltd"}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/a8876fda-e717-4428-88fd-12153454bb92.json (text of the organiser's page) · secura://pasted_text/dadbe8203f425be25d333545f43fa6a8fd61dc460bba4f118c83b2df07c777ad · published ? · [ac4a3420-1e93-4f8f-b892-3d50bf52960b]
+   - vendor = "Colena Ltd" · words: ""name": "Colena Ltd""
+     second reader: Found by the second reader.
+   ids: a401ae9a-8b27-4303-a3ce-4374e3c7912f
+
+#5 dock · second reader: ok · {"vendor":"DJI","model":"Matrice 4TD","site":"Islington"}
+   page: Policja chce, by to dron był pierwszy na miejscu przestępstwa. Testy właśnie ruszyły · https://spidersweb.pl/2025/11/policja-chce-by-to-dron-byl-pierwszy-na-miejscu-przestepstwa.html · published ? · [9331969c-150f-40e7-a976-72e1ce309feb]
+   - vendor = "DJI" · words: "Za całą operacją stoi nowoczesny system DJI Matrice 4TD, czyli dron wyposażony w kamerę termowizyjną i system dokujący Dock 3."
+     EN: "The entire operation is based on the modern DJI Matrice 4TD system, a drone equipped with a thermal camera and a Dock 3 docking system."
+     second reader: The passage names DJI Matrice 4TD and its Dock 3 system.
+   - model = "Matrice 4TD" · words: "Za całą operacją stoi nowoczesny system DJI Matrice 4TD, czyli dron wyposażony w kamerę termowizyjną i system dokujący Dock 3."
+     EN: "The entire operation is based on the modern DJI Matrice 4TD system, a drone equipped with a thermal camera and a Dock 3 docking system."
+     second reader: The passage names the drone model as Matrice 4TD.
+   - model = "Dock 3" · words: "Za całą operacją stoi nowoczesny system DJI Matrice 4TD, czyli dron wyposażony w kamerę termowizyjną i system dokujący Dock 3."
+     EN: "The entire operation is based on the modern DJI Matrice 4TD system, a drone equipped with a thermal camera and a Dock 3 docking system."
+     second reader: Dock 3 is explicitly named as the docking system.
+   - site = "Islington" · words: "To właśnie ta stacja dokująca, zamontowana na dachu komisariatu w Islington, stanowi coś w rodzaju stacji bazowej."
+     EN: "This docking station, mounted on the roof of the police station in Islington, serves as a kind of base station."
+     second reader: The passage says the dock is mounted on the roof of the Islington police station.
+   ids: 193fe50b-7c34-4126-9870-8a82e2366461,a5e27b53-23f5-4161-8a3b-129c72ec194d,b282e548-fdc6-4665-b066-b8604299ad9e,b7b6516e-dd57-4af5-a7ed-a8a9304a6dcd
+
+#6 stage · second reader: wrong · {"stage":"pilot"}
+   page: Drones to reach crime scenes before human officers in cutting edge police trial · https://www.edp24.co.uk/news/26559369.drones-reach-crime-scenes-first-norfolk-police-trial/ · published ? · [f4b5c61f-916b-46bb-8c92-0a43b78d8636]
+   - stage = "pilot" · words: "It was previously trailed by the Metropolitan Police in Islington, the West End and Hyde Park areas of London"
+     second reader: The Metropolitan Police passage says it was previously trialled and proved successful; that describes a past trial, not a current pilot stage.
+   ids: 57d25b75-fe1c-4e3e-9a8e-25ad788646f4
+
+#7 stage · second reader: wrong · {"stage":"pilot"}
+   page: Drone network part of Met Police's London-wide tech push · https://www.bbc.co.uk/news/articles/ckg43nvej20o · published ? · [f3cd2ab9-538c-465e-b7af-c1ef375946d1]
+   - stage = "pilot" · words: "The use of drones in to respond to emergencies, which Big Brother Watch described as "alarming", is an expansion of an existing pilot scheme in Islington."
+     second reader: The passage describes an expansion of the existing pilot scheme, supporting expanded rather than pilot.
+   ids: c89db452-dec8-4a87-8257-e9433cd459a6
+
+#8 stage · second reader: wrong · {"stage":"pilot"}
+   page: Met Police roll out ‘eye in the sky’ drones to fight crime in London · https://www.standard.co.uk/news/crime/met-police-drones-crime-london-islington-west-end-b1254336.html · published ? · [f5b976d9-4bbe-4c54-a11f-d6a02cc130ef]
+   - stage = "pilot" · words: "A new Scotland Yard trial will see drones launched remotely in London to support police officers responding to 999 calls, solving crime and locating fugitives."
+     second reader: The sentence says the trial will happen; future-tense plans support intent, not pilot.
+   ids: 6863cf97-f3a9-4a60-8912-74c02c148b02
+
+#9 stage · second reader: not_supported · {"stage":"pilot"}
+   page: Drone as First Responder expands across UK Police Forces · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-police-update/ · published ? · [8c1e372f-4592-4899-8f9c-0705ab9328c2]
+   - stage = "pilot" · words: "Other DFR trials and early adopter sites being overseen by the NPCC include Norfolk Constabulary, Thames Valley Police/Hampshire & Isle of Wight Constabulary, North Yorkshire Police, Cheshire Police and the Metropolitan Police."
+     second reader: The page lists the other trials and early adopter sites, but no agency is supplied in the proposal.
+   ids: 85a7ea79-3cc0-4941-881c-e567d3978d46
+
+#10 stage · second reader: wrong · {"stage":"deployed"}
+   page: DFR in action: Advancing frontline policing with drone in a box technology · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-policing/ · published ? · [86ca9826-fda7-4a77-adae-d74a78f306b4]
+   - stage = "deployed" · words: "In October 2025, DFR went live in London, with Met Police deploying DJI drone-in-a-box systems in Islington."
+     second reader: The page says DFR went live and Met Police deployed systems in Islington.
+   - date = "2025-10" · words: "In October 2025, DFR went live in London, with Met Police deploying DJI drone-in-a-box systems in Islington."
+     second reader: The page states “October 2025”; the value uses a normalized YYYY-MM format rather than the date as written.
+   ids: b51eb711-7c05-4fc0-acb7-35c83cfe9686,2ad8a68f-a426-4823-af3e-4f992f8b41ec  (date row: 2ad8a68f-a426-4823-af3e-4f992f8b41ec)
+
+#11 stage · second reader: ok · {"stage":"intent"}
+   page: A disturbance in the Force (police) · https://www.suasnews.com/2025/10/a-disturbance-in-the-force-police/ · published ? · [63913b42-9a47-45a2-a9dd-40db5f587cdd]
+   - stage = "intent" · words: "If I were a betting man I would put money on the Met Police and NPCC trying to run a trial as a state operated aircraft without the full blessing of the Civil Aviation Authority (CAA)."
+     second reader: The proposed trial is speculative (“would put money on” and “trying to run a trial”), so intent is appropriate.
+   ids: f641cc01-513c-480d-9138-fed923591c45
+
+#12 stage · second reader: wrong · {"stage":"intent"}
+   page: London Drone Flyers – Temporary Danger Area Islington · https://www.suasnews.com/2025/10/london-drone-flyers-temporary-danger-area-islington/ · published ? · [d48171a4-7b8c-47f0-8f31-a3da410cbee0]
+   - stage = "intent" · words: "I have no idea what this BVLOS trial is, my best guess one of those awful Drone In A Box (DIAB), Drones as a First Responder gigs. (DFR)."
+     second reader: The passage expresses uncertainty and guesses about what the trial might be; it does not state an intent.
+   ids: 4bdd01b4-0ff4-4e57-908a-6fb5f83b71ae
+
+#13 stage · second reader: wrong · {"stage":"pilot"}
+   page: Police Professional | MPS to pilot ‘drones as first responder’ · https://policeprofessional.com/news/mps-to-pilot-drones-as-first-responder/ · published ? · [2b482498-f621-4998-91a3-cc271de2b554]
+   - stage = "pilot" · words: "The Metropolitan Police Service (MPS) is to trial the use of ‘first responder’ drones in emergencies."
+     second reader: “Is to trial” states a future intention; under the stage rules it supports intent, not pilot.
+   ids: 39618a2c-e931-43af-ae50-32d874c8949c
+
+#14 stage · second reader: ok · {"stage":"intent"}
+   page: Drone network part of Met Police's London-wide tech push · https://www.bbc.com/news/articles/ckg43nvej20o · published ? · [fb6829f4-9843-413c-b796-6032639e48d6]
+   - stage = "intent" · words: "Met Commissioner Sir Mark Rowley will lay out plans to expand an existing programme into a "city-wide drone network"."
+     second reader: The page says he will lay out plans to expand the existing programme, which supports intent.
+   - stage = "pilot" · words: "The use of drones in to respond to emergencies, which Big Brother Watch described as "alarming", is an expansion of an existing pilot scheme in Islington."
+     second reader: The page explicitly calls the Islington scheme an existing pilot scheme.
+   - stage = "deployed" · words: "It is now operating three drone bases across London, with nine drones attending around 200 incidents each week."
+     second reader: The page says the Met is operating three bases and drones attend incidents, supporting in-use deployment.
+   - stage = "expanded" · words: "Eight months into the pilot, the force said the programme has grown significantly."
+     second reader: The page says the programme grew significantly and now operates bases across London after the Islington pilot.
+   ids: 91743db2-3cfc-4125-8802-9d8fe47368f7,c15b0edd-9082-4452-a7e6-c59f143a2f31,2100b96d-b35b-4a31-95f2-eb31597e527d,b96dcc32-2437-4b6f-81d1-c57211cfe973
+
+#15 stage · second reader: wrong · {"stage":"intent"}
+   page: Met Police to send up drones in response to 999 calls · https://www.telegraph.co.uk/news/2025/10/23/met-to-send-up-drones-in-response-to-999-calls/ · published ? · [d946c3ab-4119-421b-9239-09badcfa8bc4]
+   - stage = "intent" · words: "The trial, entitled drone as first responder (DFR), has already launched in Islington and will be rolled out across the West End and Hyde Park in the coming weeks."
+     second reader: The words say the trial has already launched, supporting pilot rather than intent.
+   ids: b4ba2123-a661-45ec-87ee-e8d1560f21c5
+
+#16 stage · second reader: ok · {"stage":"pilot"}
+   page: Policja chce, by to dron był pierwszy na miejscu przestępstwa. Testy właśnie ruszyły · https://spidersweb.pl/2025/11/policja-chce-by-to-dron-byl-pierwszy-na-miejscu-przestepstwa.html · published ? · [9331969c-150f-40e7-a976-72e1ce309feb]
+   - stage = "pilot" · words: "To nie futurystyczny eksperyment, lecz realny projekt testowany właśnie w londyńskim Islington."
+     EN: "This is not a futuristic experiment, but a real project currently being tested in London's Islington."
+     second reader: The project is described as currently being tested in Islington, supporting pilot.
+   ids: e19c12d9-7d64-4e4e-8ae3-db0b35d4b13a
+
+#17 stage · second reader: ok · {"stage":"intent"}
+   page: Policja chce, by to dron był pierwszy na miejscu przestępstwa. Testy właśnie ruszyły · https://spidersweb.pl/2025/11/policja-chce-by-to-dron-byl-pierwszy-na-miejscu-przestepstwa.html · published ? · [9331969c-150f-40e7-a976-72e1ce309feb]
+   - stage = "intent" · words: "Jeśli pilotaż w Islington zakończy się sukcesem, program ma zostać rozszerzony na West End i Hyde Park do końca 2025 r."
+     EN: "If the pilot in Islington is successful, the programme is to be expanded to the West End and Hyde Park by the end of 2025."
+     second reader: Expansion is conditional and planned, which supports intent.
+   - date = "2025" · words: "Jeśli pilotaż w Islington zakończy się sukcesem, program ma zostać rozszerzony na West End i Hyde Park do końca 2025 r."
+     EN: "If the pilot in Islington is successful, the programme is to be expanded to the West End and Hyde Park by the end of 2025."
+     second reader: The passage states the planned expansion is by the end of 2025.
+   ids: f8041072-32ab-4500-a959-02c569823c2b,84e092ee-7a35-43ee-af53-e10c6b373ac4  (date row: 84e092ee-7a35-43ee-af53-e10c6b373ac4)
+
+#18 people · second reader: ok · {"proofType":"quoted"}
+   page: Met Police to launch drones in response to 999 calls · https://www.bbc.co.uk/news/articles/cp3xyrk261wo · published ? · [f0b2680a-5b5c-4f12-85d2-c2457a985027]
+   - proofType = "quoted" · words: "Mr Taylor said the Our Drone as First Responder programme "will assist in tracing suspects, locating missing people and delivering intelligence to our officers as they respond to Londoners when they need us most"."
+     second reader: The passage is a direct quote attributed to Mr Taylor.
+   ids: 1541d663-9af0-4a89-839c-40c83db720e4
+
+#19 people · second reader: not_supported · {"role":"Assistant Commissioner","proofType":"quoted"}
+   page: Met Police roll out ‘eye in the sky’ drones to fight crime in London · https://www.standard.co.uk/news/crime/met-police-drones-crime-london-islington-west-end-b1254336.html · published ? · [f5b976d9-4bbe-4c54-a11f-d6a02cc130ef]
+   - role = "Assistant Commissioner" · words: "Assistant Commissioner Laurence Taylor believes the technology can be quicker, quieter, cheaper and more environmentally friendly than existing police helicopters, while delivering the same operational effects."
+     second reader: The passage gives Laurence Taylor's title as Assistant Commissioner.
+   - proofType = "quoted" · words: "Assistant Commissioner Laurence Taylor believes the technology can be quicker, quieter, cheaper and more environmentally friendly than existing police helicopters, while delivering the same operational effects."
+     second reader: The passage reports what Taylor believes but does not quote his words directly.
+   ids: 028929de-39d8-4fe0-81c7-c9b41bfed993,35656133-5af6-4878-aebf-e5daa975fac3
+
+#20 people · second reader: ok · {"role":"Assistant commissioner","proofType":"quoted","championRole":"running"}
+   page: Police send drones out to scene of 999 calls · https://www.islingtontribune.co.uk/article/police-send-drones-out-to-scene-of-999-calls · published ? · [ad307cce-7739-49a9-956b-033a189560d4]
+   - role = "Assistant commissioner" · words: "Assistant commissioner Laurence Taylor"
+     second reader: The passage names Laurence Taylor as assistant commissioner.
+   - proofType = "quoted" · words: "Assistant commissioner Laurence Taylor, the national lead for drones, said: “Our Drone as First Responder programme will see police resources arriving at crime scenes across London quicker."
+     second reader: The passage directly quotes Laurence Taylor.
+   - championRole = "running" · words: "Superintendent Taryn Evans, who leads the police Drones Programme and the pilot for the Met"
+     second reader: The page says Evans leads the programme and the Met pilot, supporting a running role.
+   - role = "Superintendent" · words: "Superintendent Taryn Evans"
+     second reader: The passage names Taryn Evans as superintendent.
+   ids: 65878041-e74a-4991-b171-505ffd4b2ca7,779eb004-38b0-4730-b9c3-be45592f0f76,91f97f8c-8846-4f94-9e1a-57368d81236e,92b1aa96-73eb-434d-9d77-965c7a84a681
+
+#21 people · second reader: ok · {"role":"Assistant Commissioner","proofType":"quoted","championRole":"running"}
+   page: Police Professional | MPS to pilot ‘drones as first responder’ · https://policeprofessional.com/news/mps-to-pilot-drones-as-first-responder/ · published ? · [2b482498-f621-4998-91a3-cc271de2b554]
+   - role = "Assistant Commissioner" · words: "Assistant Commissioner Laurence Taylor, the national lead for drones"
+     second reader: The passage gives Laurence Taylor’s title as Assistant Commissioner.
+   - proofType = "quoted" · words: "Assistant Commissioner Laurence Taylor, the national lead for drones, said: “Our DFR programme will see police resources arriving at crime scenes across London quicker."
+     second reader: The passage quotes Laurence Taylor speaking about the DFR programme.
+   - championRole = "running" · words: "Superintendent Taryn Evans, who leads the NPCC Drones Programme and the pilot for the MPS"
+     second reader: The passage says Evans leads the NPCC Drones Programme and the pilot for the MPS.
+   - role = "Superintendent" · words: "Superintendent Taryn Evans, who leads the NPCC Drones Programme and the pilot for the MPS"
+     second reader: The passage names Superintendent Taryn Evans and says she leads the NPCC Drones Programme and the MPS pilot.
+   ids: f55e2539-2dbd-4013-8b30-07e569de7baf,fc2e8951-7042-421c-91f7-e0787d54366e,c32d1c9d-ed2c-4119-afb3-6ccd0aee60ec,0a58e239-e62e-4bfd-a887-d452f45e9412
+
+#22 people · second reader: ok · {"role":"Asystent komisarza","proofType":"quoted"}
+   page: Policja chce, by to dron był pierwszy na miejscu przestępstwa. Testy właśnie ruszyły · https://spidersweb.pl/2025/11/policja-chce-by-to-dron-byl-pierwszy-na-miejscu-przestepstwa.html · published ? · [9331969c-150f-40e7-a976-72e1ce309feb]
+   - role = "Asystent komisarza" · words: "- tłumaczy Asystent komisarza Laurence Taylor, odpowiedzialny za politykę użycia dronów w Wielkiej Brytanii, tłumaczy asystent komisarza Laurence Taylor."
+     EN: "— explains Assistant Commissioner Laurence Taylor, responsible for drone-use policy in the United Kingdom, Assistant Commissioner Laurence Taylor explains."
+     second reader: The passage identifies Laurence Taylor as Asystent komisarza.
+   - proofType = "quoted" · words: "To nie jest system nadzoru. To narzędzie wspierające działania policji. Drony pomagają nam szybciej reagować na zagrożenia, odnajdywać zaginionych ludzi czy zabezpieczać dowody - tłumaczy Asystent komisarza Laurence Taylor"
+     EN: "This is not a surveillance system. It is a tool supporting police operations. Drones help us respond to threats faster, find missing people, and secure evidence — says Assistant Commissioner Laurence Taylor"
+     second reader: The quoted statement is attributed to Assistant Commissioner Laurence Taylor.
+   ids: 3c686052-e615-46c5-b98d-8fccf4753501,52ac6ae1-7ad1-4dfa-8762-1f669e07bf71
+
+#23 date · second reader: ok · {}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published ? · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - date = "2025" · words: "there are plans to expand the West End and Hyde Park by the end of 2025"
+     second reader: The page says the planned expansion is by the end of 2025.
+   ids: 78d985d1-2639-4fee-acf0-63f0d834c706  (date row: 78d985d1-2639-4fee-acf0-63f0d834c706)
+
+#24 date · second reader: ok · {}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/a8876fda-e717-4428-88fd-12153454bb92.json (text of the organiser's page) · secura://pasted_text/dadbe8203f425be25d333545f43fa6a8fd61dc460bba4f118c83b2df07c777ad · published ? · [ac4a3420-1e93-4f8f-b892-3d50bf52960b]
+   - date = "2026-04-01" · words: ""startDate": "2026-04-01T00:00:00+01:00""
+     second reader: The contract period starts on 2026-04-01.
+   ids: 9cdf6fa5-3952-47cb-a949-4a0e29428660  (date row: 9cdf6fa5-3952-47cb-a949-4a0e29428660)
+
+========== ACCOUNT 1527250f-6726-404d-85da-9cfdb8198bb2 · Avon and Somerset Constabulary | Avon and Somerset Constabulary · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Police using drones to track down Somerset criminals · https://www.somersetlive.co.uk/news/somerset-news/police-using-drones-track-down-8715403 · published ? · [965569a8-c1f3-4236-bdfd-956b71a9d0a3]
+   - stage = "deployed" · words: "Police are using drones to track down people using e-scooters illegally in Somerset, Bristol, and South Gloucestershire."
+     second reader: The page says police are using drones to track illegal e-scooter users.
+   ids: fd282ec5-f245-41a5-a149-cc12df572969
+
+#2 people · second reader: ok · {"role":"Chief Constable","proofType":"quoted"}
+   page: Police using drones to track down Somerset criminals · https://www.somersetlive.co.uk/news/somerset-news/police-using-drones-track-down-8715403 · published ? · [965569a8-c1f3-4236-bdfd-956b71a9d0a3]
+   - role = "Chief Constable" · words: "Chief Constable of Avon and Somerset Police Sarah Crew said:"
+     second reader: The passage identifies Sarah Crew as Chief Constable.
+   - proofType = "quoted" · words: "Chief Constable of Avon and Somerset Police Sarah Crew said: “If people are using those scooters, you might not see us visible, but be assured that we are eyes in the sky.”"
+     second reader: The quoted statement is attributed to Chief Constable Sarah Crew.
+   - role = "Police and Crime Commissioner" · words: "Police and Crime Commissioner Mark Shelford told Chief Constable Crew:"
+     second reader: The passage names Mark Shelford as Police and Crime Commissioner.
+   ids: 40aa9d9d-b330-484b-b24a-485e0d2c6d62,9a1d4154-56b5-4127-8f7a-80b6180b201a,be51799c-0752-43cf-b54a-15dc81451a9e
+
+========== ACCOUNT 67c3f665-e9c4-40d7-80ea-b97c89df4797 · Hampshire Constabulary | Hampshire Constabulary · 7 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones strengthening city centre policing · https://news.npcc.police.uk/releases/drones-strengthening-city-centre-policing · published ? · [2c0e754f-be8b-4ed5-a7d3-347d20c5cbc1]
+   - stage = "deployed" · words: "In Southampton, a drone is situated on a rooftop where it can be deployed from the force control room to give a real time picture of incidents."
+     second reader: A drone is situated on a rooftop and can be deployed from the control room, supporting deployed status.
+   ids: f58296b0-7bb2-4d6a-b15e-b2d6177c829b
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Police Professional | Forces integrate DFR technology into control rooms in first UK trial · https://policeprofessional.com/news/forces-integrate-dfr-technology-into-control-rooms-in-first-uk-trial/ · published ? · [67077af6-1cc1-45d7-88a9-d48dfb9f8d41]
+   - stage = "deployed" · words: "In Southampton, a drone is situated on a rooftop where it can be deployed from the force control room to give a real-time picture of incidents."
+     second reader: The drone is situated on a rooftop and can be deployed from the force control room.
+   ids: 85782193-8fbf-441b-8c27-1d38829c8b39
+
+#3 stage · second reader: not_supported · {"stage":"pilot"}
+   page: Drone as First Responder expands across UK Police Forces · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-police-update/ · published ? · [8c1e372f-4592-4899-8f9c-0705ab9328c2]
+   - stage = "pilot" · words: "Other DFR trials and early adopter sites being overseen by the NPCC include Norfolk Constabulary, Thames Valley Police/Hampshire & Isle of Wight Constabulary, North Yorkshire Police, Cheshire Police and the Metropolitan Police."
+     second reader: The page lists the other trials and early adopter sites, but no agency is supplied in the proposal.
+   ids: 2b7c53f2-5083-4f93-a1ac-0a30fa106516
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drone as First Responder trials underway in Norwich · https://news.npcc.police.uk/releases/drone-as-first-responder-trials-underway-in-norwich · published ? · [0473df3e-ff8c-4d9e-aba5-2ea11fff41b8]
+   - stage = "deployed" · words: "a simulated DFR capability was deployed alongside the force’s routine police drones resource."
+     second reader: This describes a simulated capability at a trial event; deployed overstates the stage.
+   ids: 1c843de3-43d3-4987-a2bb-cf8b9a63ca0d
+
+#5 stage · second reader: wrong · {"stage":"pilot"}
+   page: Police Trial Drones As First Responders · https://www.heliguy.com/blogs/posts/police-trial-drones-as-first-responders/ · published ? · [9433f618-b0ce-4ad4-a6e9-3ea6b116254f]
+   - stage = "pilot" · words: "the first led by Hampshire and Isle of Wight Constabulary and Thames Valley Police at the Isle of Wight Festival where a simulated DFR capability was deployed alongside the force’s routine police drones resource."
+     second reader: The Isle of Wight Festival passage describes a simulated DFR capability as part of the trials, supporting pilot.
+   - stage = "deployed" · words: "where a simulated DFR capability was deployed alongside the force’s routine police drones resource."
+     second reader: This describes a simulated capability in a demonstration; the page does not establish DFR as deployed in use.
+   ids: 5403a281-dc6c-4f49-ab1b-43a3c4d0e1b9,a2c709ed-1e5f-42c7-bfa4-3c3c19e0f031
+
+#6 stage · second reader: wrong · {"stage":"pilot"}
+   page: Policja chce, by to dron był pierwszy na miejscu przestępstwa. Testy właśnie ruszyły · https://spidersweb.pl/2025/11/policja-chce-by-to-dron-byl-pierwszy-na-miejscu-przestepstwa.html · published ? · [9331969c-150f-40e7-a976-72e1ce309feb]
+   - stage = "pilot" · words: "W 2024 r. podobne drony wykorzystywała policja z Hampshire i Isle of Wight do zabezpieczania festiwalu muzycznego na wyspie Wight."
+     EN: "In 2024, police from Hampshire and the Isle of Wight used similar drones to provide security at a music festival on the Isle of Wight."
+     second reader: The passage says the drones were used to secure a festival; that wording does not establish a pilot stage.
+   - date = "2024" · words: "W 2024 r. podobne drony wykorzystywała policja z Hampshire i Isle of Wight do zabezpieczania festiwalu muzycznego na wyspie Wight."
+     EN: "In 2024, police from Hampshire and the Isle of Wight used similar drones to provide security at a music festival on the Isle of Wight."
+     second reader: The passage explicitly gives the year as 2024.
+   ids: e3147d30-6777-4e6d-b21a-6080781750ff,c258896f-4ffb-4528-95ef-259047dee779  (date row: c258896f-4ffb-4528-95ef-259047dee779)
+
+#7 people · second reader: wrong · {"role":"Joint Operations Manager for Thames Valley Police and Hampshire and Isle of Wight Constabulary","championRole":"running"}
+   page: Drones strengthening city centre policing · https://news.npcc.police.uk/releases/drones-strengthening-city-centre-policing · published ? · [2c0e754f-be8b-4ed5-a7d3-347d20c5cbc1]
+   - role = "Joint Operations Manager for Thames Valley Police and Hampshire and Isle of Wight Constabulary" · words: "Superintendent Adrian Hall is Joint Operations Manager for Thames Valley Police and Hampshire and Isle of Wight Constabulary, said:"
+     second reader: The page gives Adrian Hall this Joint Operations Manager role.
+   - championRole = "running" · words: "Superintendent Adrian Hall is Joint Operations Manager for Thames Valley Police and Hampshire and Isle of Wight Constabulary"
+     second reader: The passage identifies Hall as Joint Operations Manager, not as running or championing the drone programme.
+   ids: a773893a-50f5-43c6-8a33-28d356fa84df,6db51dee-4149-425c-abf2-a45ec5d90a16
+
+========== ACCOUNT 9f8a4424-a215-4901-aae6-acbc4d5baae1 · Moorland prison | Moorland prison · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Police use drone to target contraband smuggling into Doncaster jail · https://www.doncasterfreepress.co.uk/news/crime/police-use-drone-to-target-contraband-smuggling-into-doncaster-jail-5225596 · published ? · [cd0a4033-3c89-4652-9d35-1d532f3bc142]
+   - stage = "deployed" · words: "A drone was also flown above HMP Moorland by officers to scan the perimeter and ensure no items were thrown over the walls, with drones considered a threat to national security at prisons across the country."
+     second reader: The quoted words say a drone was flown above HMP Moorland, supporting deployed.
+   ids: 61006b76-7f07-421d-8768-f4aa46812d5b
+
+========== ACCOUNT b281171e-67c2-4690-a732-0fdbdf0a3f47 · Norfolk Constabulary | Norfolk Constabulary · 7 facts waiting
+
+#1 stage · second reader: not_supported · {"stage":"pilot"}
+   page: Drone as First Responder trials underway in Norwich · https://news.npcc.police.uk/releases/drone-as-first-responder-trials-underway-in-norwich · published ? · [0473df3e-ff8c-4d9e-aba5-2ea11fff41b8]
+   - stage = "pilot" · words: "Norfolk Constabulary’s Drones Team show how an emergency call about a ‘missing person’ could be tasked to a drone stationed in a weatherproof box on a roof nearby."
+     second reader: The passage describes a demonstration of how the response could work; a demonstration alone does not establish a pilot.
+   ids: a81dbf74-0c0f-482c-9783-9c852e75cb9a
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published ? · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - stage = "deployed" · words: "It is part of a joint project with Norfolk police, which already has a drone."
+     second reader: These words say the police already have a drone; they do not establish the fire service's stage.
+   ids: fe45e061-8817-4618-881c-f793fd967099
+
+#3 stage · second reader: ok · {"stage":"pilot"} · (seen)
+   page: Veiko Randlaine: pesadroonid tooks avalikus teenistuses targema reageerimise · https://www.err.ee/1610066392/veiko-randlaine-pesadroonid-tooks-avalikus-teenistuses-targema-reageerimise · published ? · [de4626e6-0739-44e0-9aa1-8773eef6362f]
+   - stage = "pilot" · words: "Norfolk Constabulary katsetuses paikneb droon ilmastikukindlas pesas hoone katusel"
+     EN: "In the Norfolk Constabulary trial, a drone is located in a weatherproof dock on the roof of a building."
+     second reader: The passage explicitly describes the Norfolk Constabulary example as a trial.
+   ids: f11498d2-bc83-488a-91de-70ad6b848dab
+
+#4 money/tender · second reader: ok · {"tender.estimatedValue":"£0 to £80,000"}
+   page: Unmanned Aerial Aircraft - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/045476b6-05f8-43ff-b930-a4337c287659 · published ? · [b851a0b9-931f-4be1-b2cc-907df0d28b50]
+   - tender.estimatedValue = "£0 to £80,000" · words: "£0 to £80,000"
+     second reader: The contract summary states the value as £0 to £80,000.
+   ids: c8eb9615-4a00-4f4a-a58d-9f331392acf8
+
+#5 money/tender · second reader: ok · {"tender.reference":"6089681"}
+   page: Supply of Drones - Find a Tender · https://www.find-tender.service.gov.uk/Notice/016429-2026 · published ? · [c765832b-6e85-4a58-8936-74fcbc3f6b39]
+   - tender.reference = "6089681" · words: "### Reference 6089681"
+     second reader: The reference is stated as 6089681.
+   ids: 4625fdbf-f23c-455f-b613-7b8fce01b390
+
+#6 money/tender · second reader: ok · {"tender.estimatedValue":"£69,793 including VAT"}
+   page: Supply of Drones - Find a Tender · https://www.find-tender.service.gov.uk/Notice/016429-2026 · published ? · [c765832b-6e85-4a58-8936-74fcbc3f6b39]
+   - tender.estimatedValue = "£69,793 including VAT" · words: "- £69,793 including VAT"
+     second reader: The contract value is stated as £69,793 including VAT.
+   ids: 915b4f5a-f30f-4bb4-934f-5b41dee01f52
+
+#7 people · second reader: not_supported · {"role":"Drone Coordinator","proofType":"named_in_case_study","championRole":"running"}
+   page: Drones – five things you need to know | College of Policing · https://www.college.police.uk/article/drones-five-things-you-need-know · published ? · [951e0738-6954-4882-a7d5-eca09aa93f94]
+   - role = "Drone Coordinator" · words: "Written by Jake Fitzsimmons, Drone Coordinator, Norfolk Constabulary"
+     second reader: The page identifies Jake Fitzsimmons as Drone Coordinator at Norfolk Constabulary.
+   - proofType = "named_in_case_study" · words: "Written by Jake Fitzsimmons, Drone Coordinator, Norfolk Constabulary"
+     second reader: The quoted words establish authorship and role, but do not call this a case study.
+   - championRole = "running" · words: "Written by Jake Fitzsimmons, Drone Coordinator, Norfolk Constabulary"
+     second reader: The page gives his title as Drone Coordinator but does not state that he is running the programme.
+   ids: 18b62a37-a4e4-4d65-801d-345f5b201327,3f518972-e0dd-4053-8d6d-62b2b80f3335,83f611cb-64b3-4dd8-8fb2-7bf015b5ff79

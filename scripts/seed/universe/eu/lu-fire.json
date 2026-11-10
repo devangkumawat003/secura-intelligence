@@ -1,0 +1,89 @@
+{
+  "country": "LU",
+  "source_list": "112.public.lu: Le CGDIS, Les bureaux des zones de secours, CSU-112, Groupes d'intervention spécialisés — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Grand Ducal Fire and Rescue Corps (CGDIS)",
+      "native_name": "Corps grand-ducal d'incendie et de secours",
+      "country": "LU",
+      "agency_type": "fire",
+      "region": "Luxembourg-Ville",
+      "domain": "112.public.lu",
+      "proof_url": "https://112.public.lu/fr/organisation.html",
+      "checked_on": "2026-11-06",
+      "notes": "The single national fire, rescue and ambulance body (the page: 'le service ambulancier et le service incendie sont regroupés au sein des Centres d'Incendie et de Secours'); also covers civil-protection groups. Own board and budget (country map, page ae0aca63). Address: Centre National d'Incendie et de Secours (CNIS), 3, boulevard de Kockelscheuer, L-1821 Luxembourg. No public business register number found. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Luxembourg → commune Luxembourg, canton 00)."
+    },
+    {
+      "name": "CGDIS Rescue Zone Centre",
+      "native_name": "Zone de secours Centre",
+      "country": "LU",
+      "agency_type": "fire",
+      "region": "Luxembourg-Ville",
+      "domain": null,
+      "proof_url": "https://112.public.lu/fr/organisation/lesbureauxdeszonesdesecours.html",
+      "checked_on": "2026-11-06",
+      "notes": "One of the four zones de secours of CGDIS. Internal unit. Address 3, boulevard de Kockelscheuer, L-1821 Luxembourg. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Luxembourg → commune Luxembourg, canton 00).",
+      "parent": "Corps grand-ducal d'incendie et de secours"
+    },
+    {
+      "name": "CGDIS Rescue Zone East",
+      "native_name": "Zone de secours Est",
+      "country": "LU",
+      "agency_type": "fire",
+      "region": "Grevenmacher",
+      "domain": null,
+      "proof_url": "https://112.public.lu/fr/organisation/lesbureauxdeszonesdesecours.html",
+      "checked_on": "2026-11-06",
+      "notes": "One of the four zones de secours of CGDIS. Internal unit. Address 11, Zone artisanale um Lënster Bierg L-6125 Junglinster. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Junglinster → commune Junglinster, canton 12).",
+      "parent": "Corps grand-ducal d'incendie et de secours"
+    },
+    {
+      "name": "CGDIS Rescue Zone North",
+      "native_name": "Zone de secours Nord",
+      "country": "LU",
+      "agency_type": "fire",
+      "region": "Diekirch",
+      "domain": null,
+      "proof_url": "https://112.public.lu/fr/organisation/lesbureauxdeszonesdesecours.html",
+      "checked_on": "2026-11-06",
+      "notes": "One of the four zones de secours of CGDIS. Internal unit. Address 4, avenue J.F. Kennedy L-9053 Ettelbruck. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Ettelbruck → commune Ettelbruck, canton 07).",
+      "parent": "Corps grand-ducal d'incendie et de secours"
+    },
+    {
+      "name": "CGDIS Rescue Zone South",
+      "native_name": "Zone de secours Sud",
+      "country": "LU",
+      "agency_type": "fire",
+      "region": "Esch-sur-Alzette",
+      "domain": null,
+      "proof_url": "https://112.public.lu/fr/organisation/lesbureauxdeszonesdesecours.html",
+      "checked_on": "2026-11-06",
+      "notes": "One of the four zones de secours of CGDIS. Internal unit. Address 5, rue Jules Ferry L-4368 Belvaux. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Belvaux → commune Sanem, canton 03).",
+      "parent": "Corps grand-ducal d'incendie et de secours"
+    },
+    {
+      "name": "CGDIS Emergency Call Centre 112 (CSU-112)",
+      "native_name": "Central des secours d'urgences-112 (CSU-112)",
+      "country": "LU",
+      "agency_type": "emergency_management",
+      "region": "Luxembourg-Ville",
+      "domain": null,
+      "proof_url": "https://112.public.lu/fr/organisation/csu.html",
+      "checked_on": "2026-11-06",
+      "notes": "Native name as the page writes it ('Le central des secours d'urgences-112 (CSU-112)'). 'Le central des secours d'urgences-112 (CSU-112) du CGDIS qui se trouve dans les locaux du Centre National d'Incendie et de Secours (CNIS) est l'unique point d'entrée pour les appels de secours.' Internal unit, at the CNIS address. Region: canton of the address on the body's own page, via the CACLR locality/postcode record (Luxembourg → commune Luxembourg, canton 00).",
+      "parent": "Corps grand-ducal d'incendie et de secours"
+    },
+    {
+      "name": "CGDIS Operational Technology Support Group (GATO)",
+      "native_name": "Groupe d'appui technologique opérationnel (GATO)",
+      "country": "LU",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://112.public.lu/fr/organisation/groupes/gato.html",
+      "checked_on": "2026-11-06",
+      "notes": "The CGDIS drone group: missions include 'l'exploration et la reconnaissance à distance du site d'intervention par voie aérienne'. Specialised group (GIS) of CGDIS, internal unit; no address on its page, so region blank. Set up 19 Nov 2020 (country map, page 60b60710).",
+      "parent": "Corps grand-ducal d'incendie et de secours"
+    }
+  ]
+}

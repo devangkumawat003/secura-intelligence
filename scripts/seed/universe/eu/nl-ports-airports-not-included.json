@@ -1,0 +1,25 @@
+{
+  "country": "NL",
+  "not_included": [
+    {
+      "native_name": "Luchtverkeersleiding Nederland",
+      "proof_url": "https://organisaties.overheid.nl/28212316/Luchtverkeersleiding_Nederland/",
+      "reason": "Air traffic control (ZBO, KvK 34367959), not an airport operator; no agency type for it. Relevant for drone airspace (GoDrone)."
+    },
+    {
+      "native_name": "Havenbedrijf Den Helder, Zeeland smaller ports, inland ports",
+      "proof_url": "https://www.rijksoverheid.nl/themas/verkeer-en-vervoer/scheepvaart-en-havens/havennota-2020-2030",
+      "reason": "Not ports of national interest in the Havennota 2020-2030 (page a15f40b1); left out for now."
+    },
+    {
+      "native_name": "Twente Airport",
+      "proof_url": "https://www.zuid-holland.nl/onderwerpen/luchtvaart/nationale-luchtvaart",
+      "reason": "Not on the list of 'vliegveld van nationale betekenis'; used as a drone test site (page 9cf42920)."
+    },
+    {
+      "native_name": "Gemeenschappelijke regeling Havenschap Groningen Seaports; bedrijfsvoeringsorganisatie Havenschap Moerdijk",
+      "proof_url": "https://organisaties.overheid.nl/Gemeenschappelijke_regelingen/",
+      "reason": "Public owners' arrangements behind the port companies; the companies themselves are the buyers."
+    }
+  ]
+}

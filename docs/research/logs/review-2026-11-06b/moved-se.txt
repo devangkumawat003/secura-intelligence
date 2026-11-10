@@ -1,0 +1,148 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT a60d5fc8-c1b0-49f8-b27e-7d95e0a91827 · Police Region Syd | Polisregion Syd · 3 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Polisens senaste vapen mot det dödliga våldet: takdrönare · https://www.nyteknik.se/samhalle/polisens-senaste-vapen-mot-det-dodliga-valdet-takdronare/4244493 · published ? · [2d0c82c6-7f63-4185-804c-90d3a8fd825d]
+   - stage = "intent" · words: "Polisen i Malmö kommer att placera drönare på stadens tak"
+     EN: "Malmö Police will place drones on the city's rooftops"
+     second reader: The page calls this a pilot project, not merely intent.
+   - date = "2024" · words: "Metoden kommer testas under 2024 för att sedan utvärderas."
+     EN: "The method will be tested during 2024 and then evaluated."
+     second reader: The passage states that the method will be tested during 2024.
+   ids: 1563c7b4-f8d0-4dae-ba29-2f543377993a,87dc0eb3-fa12-476d-b34f-3c4de971c293  (date row: 87dc0eb3-fa12-476d-b34f-3c4de971c293)
+
+#2 people · second reader: ok · {"proofType":"speaking"}
+   page: Drone in a box – workshop 27 maj – Green Flyway · https://www.greenflyway.se/archives/4308 · published ? · [193cb7d5-c169-41b7-8bc2-79cb4594adc2]
+   - proofType = "speaking" · words: "13.45-14.15 Erfarenheter av drönaranvändning, Johan Dahlén, Polismyndigheten region Syd."
+     EN: "13.45-14.15 Experiences of drone use, Johan Dahlén, Polismyndigheten region Syd."
+     second reader: The programme lists Johan Dahlén’s 13.45–14.15 presentation on drone-use experiences.
+   ids: 0aab9faf-9584-4341-9c8e-6eeed8c14cfb
+
+#3 people · second reader: ok · {"role":"vid polisen","proofType":"quoted"}
+   page: Polisens senaste vapen mot det dödliga våldet: takdrönare · https://www.nyteknik.se/samhalle/polisens-senaste-vapen-mot-det-dodliga-valdet-takdronare/4244493 · published ? · [2d0c82c6-7f63-4185-804c-90d3a8fd825d]
+   - role = "vid polisen" · words: "säger Jimmy Lindin vid polisen."
+     EN: "says Jimmy Lindin with the police."
+     second reader: The page identifies Jimmy Lindin as being with the police.
+   - proofType = "quoted" · words: "– Det är ett helt nytt verktyg i kampen mot det dödliga våldet, säger Jimmy Lindin vid polisen."
+     EN: "“It is a completely new tool in the fight against deadly violence,” says Jimmy Lindin with the police."
+     second reader: The passage directly quotes Jimmy Lindin.
+   ids: bf192857-e9b5-416f-a564-3374960e64aa,4de3b241-c1bb-4c64-ad2c-68af8fd5efc3
+
+========== ACCOUNT 89eb72eb-6ce9-440f-bc7c-a247b95f4b1e · Police Region Väst | Polisregion Väst · 5 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Polisens nya vapen i Göteborg: Drönare med blåljus | Göteborgs-Posten · https://www.gp.se/krim/polisens-nya-vapen-i-goteborg-dronare-med-blaljus.c65f8454-6c7f-492d-8003-477edaa42259 · published ? · [67170671-0986-4363-aeb7-be4b8b8093a2]
+   - stage = "intent" · words: "Drönare med blåljus, fallskärm och mörkerkamera ska kunna rycka ut på några minuter."
+     EN: "Drones with blue lights, parachute and night-vision camera are to be able to respond within a few minutes."
+     second reader: “ska kunna rycka ut” describes a planned capability, so intent is justified.
+   ids: 5578c847-8e73-4e2d-a95a-6d6f59e52f35
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Polisen storsatsar på drönare – ska bekämpa brott · https://www.svt.se/nyheter/lokalt/vast/polisen-storsatsar-pa-kameraovervakning-kan-leda-till-fler-losta-brott-i-utsatta-omraden · published ? · [84f550ac-e912-463f-a3b5-5efcc3c69fc4]
+   - stage = "deployed" · words: "Polisens nya avdelning för kameraövervakning har varit igång sedan i juni i år."
+     EN: "The police’s new camera-surveillance department has been operating since June this year."
+     second reader: It says the new division has been operating since June, supporting deployed.
+   ids: ea0a15ed-81e5-460a-8dd7-ca5c33090979
+
+#3 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Hotet från ovan – drönare bland kriminella och terrorister | Kaliber | Podplay · https://www.podplay.com/sv-se/podcasts/kaliber-15655/episodes/hotet-fran-ovan-dronare-bland-kriminella-och-terrorister-778654304 · published ? · [5ad8f3ab-02de-4a31-9836-f6cb9f4f57d5]
+   - stage = "deployed" · words: "Han säger att polisen har antidrönarförmåga, där man kan störa ut drönare, men att den, som en insatsstyrka, inte finns överallt."
+     EN: "He says that the police have counter-drone capability, which can disrupt drones, but that it, like a tactical response unit, is not everywhere."
+     second reader: The passage says police have counter-drone capability and can disrupt drones, indicating a capability in use now.
+   ids: a1d040ce-48a5-4034-b40a-0cded9eeff01
+
+#4 people · second reader: ok · {"role":"sektionschef för polisens kamerasektion","proofType":"quoted"}
+   page: Polisens nya vapen i Göteborg: Drönare med blåljus | Göteborgs-Posten · https://www.gp.se/krim/polisens-nya-vapen-i-goteborg-dronare-med-blaljus.c65f8454-6c7f-492d-8003-477edaa42259 · published ? · [67170671-0986-4363-aeb7-be4b8b8093a2]
+   - role = "sektionschef för polisens kamerasektion" · words: "säger Tobias Stenström, sektionschef för polisens kamerasektion."
+     EN: "says Tobias Stenström, head of the police camera section."
+     second reader: The quoted passage identifies Tobias Stenström as sektionschef för polisens kamerasektion.
+   - proofType = "quoted" · words: "– Vi kommer vara där betydligt fortare än en radiobil, säger Tobias Stenström, sektionschef för polisens kamerasektion."
+     EN: "“We will be there considerably faster than a patrol car,” says Tobias Stenström, head of the police camera section."
+     second reader: The page directly quotes Tobias Stenström.
+   ids: 616c0f5d-6320-4035-8d31-6f5b56e2bd8b,8649d65f-5179-411d-8d1c-adcee089c47a
+
+#5 people · second reader: wrong · {"proofType":"quoted","championRole":"running","role":"kommissarie och regionalt kameraansvarig"}
+   page: Polisen storsatsar på drönare – ska bekämpa brott · https://www.svt.se/nyheter/lokalt/vast/polisen-storsatsar-pa-kameraovervakning-kan-leda-till-fler-losta-brott-i-utsatta-omraden · published ? · [84f550ac-e912-463f-a3b5-5efcc3c69fc4]
+   - proofType = "quoted" · words: "– Vi har gått från i princip ingenting till en väldigt god förmåga, säger kommissarien Tobias Stenström."
+     EN: "“We have gone from virtually nothing to a very good capability,” says Commissioner Tobias Stenström."
+     second reader: The passage quotes Tobias Stenström directly.
+   - championRole = "running" · words: "säger Tobias Stenström, kommissarie och regionalt kameraansvarig vid Polisen region Väst."
+     EN: "says Tobias Stenström, commissioner and regional camera-responsibility officer at Police Region West."
+     second reader: The passage identifies him as regional camera-responsible, not as “running.”
+   - role = "kommissarie och regionalt kameraansvarig" · words: "säger Tobias Stenström, kommissarie och regionalt kameraansvarig vid Polisen region Väst."
+     EN: "says Tobias Stenström, commissioner and regional camera-responsibility officer at Police Region West."
+     second reader: The passage gives this role next to Tobias Stenström’s name.
+   ids: 162dadc9-57b1-4795-a327-a474d3de96d4,fd77b354-23a2-49b5-ab7f-ee404e25072b,e49ee1af-0dcc-45e7-8f28-f875a8318292
+
+========== ACCOUNT 416e9fe9-fcf1-4918-9133-dc421e3cc423 · Hagfors Rescue Service | Räddningstjänsten Hagfors · 2 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Efter Ekshäradsbranden förra sommaren: ”Nu har vi skaffat drönare” · https://www.svt.se/nyheter/lokalt/varmland/efter-eksharadsbranden-forra-sommaren-nu-har-vi-skaffat-dronare · published ? · [c2edb0df-0986-4dfb-8a6d-4c2d9dcff03e]
+   - stage = "deployed" · words: "Därför har vi nu skaffat en drönare som kan vara till hjälp när sådant händer."
+     EN: "Therefore, we have now acquired a drone that can be of help when such things happen."
+     second reader: “Skaffat” says they acquired a drone; it does not establish that it is in use now.
+   ids: ee1a6280-75ac-45f5-a595-32a5f64c478a
+
+#2 people · second reader: ok · {"role":"brandmannen och insatsledaren"}
+   page: Efter Ekshäradsbranden förra sommaren: ”Nu har vi skaffat drönare” · https://www.svt.se/nyheter/lokalt/varmland/efter-eksharadsbranden-forra-sommaren-nu-har-vi-skaffat-dronare · published ? · [c2edb0df-0986-4dfb-8a6d-4c2d9dcff03e]
+   - role = "brandmannen och insatsledaren" · words: "berättar brandmannen och insatsledaren Staffan Ågren."
+     EN: "firefighter and incident commander Staffan Ågren tells."
+     second reader: The passage gives Staffan Ågren the role “brandmannen och insatsledaren.”
+   ids: 6cba80c4-f378-4297-aaf2-b9311008bda1
+
+========== ACCOUNT 540d9c11-8a76-4f56-8973-0b0d878b4fe0 · Storstockholms brandförsvar | Storstockholms brandförsvar · 6 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"} · (seen)
+   page: Drönare/UAS | Ledarna · https://www.ledarna.se/branschforeningar/ledarna-inom-raddningstjansten/podcast-det-operativa-ledarskapet/dronareuas/ · published ? · [69c27a26-169f-43d7-8824-64c935c56c28]
+   - stage = "deployed" · words: "Mikael ger oss många tips och råd om Drönar samt ger exempel på när SSBF har använt den i skarpläge."
+     EN: "Mikael gives us many tips and advice about drones and gives examples of when SSBF has used it in a real-life situation."
+     second reader: Texten säger att SSBF har använt drönaren i skarpt läge, vilket stödjer deployed.
+   ids: 95a7251a-3b9f-4802-9af8-5036b9159edb
+
+#2 stage · second reader: not_supported · {"stage":"deployed"} · (seen)
+   page: Ny EU-förordning om drönare bidrar till säkrare räddningsinsatser - Storstockholms brandförsvar · https://www.storstockholm.brand.se/nyheter/aktuellt/2021/april/ny-eu-forordning-om-dronare-bidrar-till-sakrare-raddningsinsatser/ · published ? · [ec1cad91-ddef-4488-8ce2-720208ed08d8]
+   - stage = "deployed" · words: "Att kunna se räddningsinsatser från ovan genom att använda drönare har blivit en stor fördel för oss i våra räddningsinsatser"
+     EN: "Being able to see rescue operations from above using drones has become a great advantage for us in our rescue operations"
+     second reader: The words express a benefit of using drones, not that the agency's programme is deployed.
+   ids: c88819d8-3f0b-47e9-9058-9d1dd0c14bf5
+
+#3 people · second reader: ok · {"proofType":"speaking"}
+   page: Stockholms räddningstjänst – Workshop för räddningstjänster · https://academy.swedron.se/webbinar/ssbf---workshop-for-raddningstjanster · published ? · [27a6c9bd-b6d2-426f-9dbd-aa6b14f285da]
+   - proofType = "speaking" · words: "Mikael Aspelin från Storstockholms Räddningstjänst håller drönarworkshop för räddningstjänster."
+     EN: "Mikael Aspelin from Greater Stockholm Fire and Rescue Service holds a drone workshop for rescue services."
+     second reader: The page says Mikael Aspelin holds a drone workshop for rescue services, supporting speaking involvement.
+   ids: 7e16dd5b-d76b-4fc4-8a83-7104bdf4c726
+
+#4 people · second reader: ok · {"role":"Flygsystemsansvarig","proofType":"speaking"} · (seen)
+   page: Aktuellt från SBB - UAS (Drönare) - Samspelet mellan teknik och människa · https://www.brandbefal.se/system/nyheter.asp?hid=1110&HSID=23119&do=show&nyhetsID=598&NyhetsKategoriID=23 · published ? · [018211b1-768c-45f2-9cd2-b7a46828b7d3]
+   - role = "Flygsystemsansvarig" · words: "Mikael Aspelin, Flygsystemsansvarig på Storstockholms Brandförsvar"
+     EN: "Mikael Aspelin, Flight Systems Manager at Storstockholms Brandförsvar"
+     second reader: The page explicitly identifies Mikael Aspelin as “Flygsystemsansvarig” at Storstockholms Brandförsvar.
+   - proofType = "speaking" · words: "Mikael Aspelin, Flygsystemsansvarig på Storstockholms Brandförsvar gör en genomflygning av ämnet."
+     EN: "Mikael Aspelin, Flight Systems Manager at Storstockholms Brandförsvar gives an overview of the subject."
+     second reader: The page describes a lecture and lunch webinar and says Mikael Aspelin will give an overview of the subject.
+   ids: 9c3b38fd-3c3b-489d-8375-4a44325fd356,6ab9e564-36aa-499a-a871-d07a05eb4565
+
+#5 people · second reader: ok · {"role":"ansvarar för just drönare/UAS","proofType":"quoted","championRole":"running"} · (seen)
+   page: Drönare/UAS | Ledarna · https://www.ledarna.se/branschforeningar/ledarna-inom-raddningstjansten/podcast-det-operativa-ledarskapet/dronareuas/ · published ? · [69c27a26-169f-43d7-8824-64c935c56c28]
+   - role = "ansvarar för just drönare/UAS" · words: "Mikael Aspelin på Storstockholms Brandförsvar som ansvarar för just drönare/UAS"
+     EN: "Mikael Aspelin at Storstockholms Brandförsvar, who is responsible for drones/UAS"
+     second reader: Texten anger att Mikael Aspelin ansvarar för drönare/UAS.
+   - proofType = "quoted" · words: "Vi träffar Mikael Aspelin på Storstockholms Brandförsvar"
+     EN: "We meet Mikael Aspelin at Storstockholms Brandförsvar"
+     second reader: Texten säger att de träffar Mikael Aspelin.
+   - championRole = "running" · words: "Mikael Aspelin på Storstockholms Brandförsvar som ansvarar för just drönare/UAS"
+     EN: "Mikael Aspelin at Storstockholms Brandförsvar, who is responsible for drones/UAS"
+     second reader: Texten anger att Mikael Aspelin ansvarar för drönare/UAS, vilket stöder rollen.
+   ids: 3a43c75b-5149-4f41-ac8c-71404e908cdd,1ad3be02-d505-49f9-8baa-3541ccab8fa8,23f6d643-d87c-4a69-bfee-2ebdcd99c077
+
+#6 people · second reader: ok · {"role":"flygsystemansvarig","proofType":"quoted"} · (seen)
+   page: Ny EU-förordning om drönare bidrar till säkrare räddningsinsatser - Storstockholms brandförsvar · https://www.storstockholm.brand.se/nyheter/aktuellt/2021/april/ny-eu-forordning-om-dronare-bidrar-till-sakrare-raddningsinsatser/ · published ? · [ec1cad91-ddef-4488-8ce2-720208ed08d8]
+   - role = "flygsystemansvarig" · words: "säger Mikael Aspelin, flygsystemansvarig på Storstockholms brandförsvar."
+     EN: "says Mikael Aspelin, flight systems manager at Storstockholms brandförsvar."
+     second reader: The passage identifies Mikael Aspelin as flygsystemansvarig.
+   - proofType = "quoted" · words: "säger Mikael Aspelin, flygsystemansvarig på Storstockholms brandförsvar."
+     EN: "says Mikael Aspelin, flight systems manager at Storstockholms brandförsvar."
+     second reader: The passage includes Mikael Aspelin's quoted statement.
+   ids: 1ecd6651-7aab-43d2-94c8-fb8a143c0004,7d40e816-4526-434d-a37d-9c0bc2b30084

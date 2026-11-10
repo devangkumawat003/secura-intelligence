@@ -1,0 +1,25 @@
+{
+  "country": "FI",
+  "not_included": [
+    {
+      "native_name": "Maarianhamina lentoasema (Mariehamns flygplats)",
+      "proof_url": "https://www.finavia.fi/fi/lentoasemat/maarianhamina",
+      "reason": "Finavia airport on Åland; Åland recommended out of scope (country-map.md § A5). Owner decision."
+    },
+    {
+      "native_name": "Aava Shipping Oy; Fortum Power and Heat Oy Inkoon voimalaitos; InkooShipping Oy Ab; Outokumpu Stainless Oy; Yara Suomi Oy; Seaport Logistics SL Oy",
+      "proof_url": "https://www.satamaliitto.fi/jasenet/",
+      "reason": "Suomen Satamat ry members that are private industrial or shipping companies, not public bodies."
+    },
+    {
+      "native_name": "Port of Tolkkinen Oy; Lappeenranta Free Zone Oy Ltd",
+      "proof_url": "https://www.satamaliitto.fi/jasenet/",
+      "reason": "Members whose ownership (public or private) is not shown on a saved page; left out until checked."
+    },
+    {
+      "native_name": "Kuopion satamatoimi; Merikarvian satama; Savonlinnan kaupunki satamapalvelut; Varkauden kaupunki/Satamalaitos",
+      "proof_url": "https://www.satamaliitto.fi/jasenet/",
+      "reason": "Municipal port units, not separate legal bodies; the municipality is the account (fi-municipalities.json)."
+    }
+  ]
+}

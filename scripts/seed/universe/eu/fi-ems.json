@@ -1,0 +1,28 @@
+{
+  "country": "FI",
+  "source_list": "Finlex 615/2021 (HUS-yhtymä); finnhems.fi; PRH YTJ open data API — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "HUS Group (Helsinki University Hospital)",
+      "native_name": "HUS-yhtymä",
+      "country": "FI",
+      "agency_type": "ems",
+      "region": null,
+      "domain": "hus.fi",
+      "proof_url": "https://www.finlex.fi/api/media/statute/693591/mainPdf/main.pdf",
+      "checked_on": "2026-11-06",
+      "notes": "'HUS-yhtymä on hyvinvointialueesta annetun lain 58 §:ssä tarkoitettu hyvinvointiyhtymä' (615/2021, 1172f1aa); the Uusimaa counties and Helsinki must belong to it. Sets EMS response targets for the Uusimaa counties (ccfd3c0d). Typed ems for its EMS role. Register number not on a saved page; region blank."
+    },
+    {
+      "name": "FinnHEMS",
+      "native_name": "FinnHEMS Oy",
+      "country": "FI",
+      "agency_type": "ems",
+      "region": "Uusimaa",
+      "domain": "finnhems.fi",
+      "proof_url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=2347340-9",
+      "checked_on": "2026-11-06",
+      "notes": "PRH YTJ 2347340-9 FinnHEMS Oy (Aktiebolag / osakeyhtiö), registered address in kunta 092. Region: maakunta of that kunta (Tilastokeskus kunta–maakunta key 2026): Uusimaa. 'valtakunnallinen lääkärihelikopteri-toiminnasta vastaava valtionyhtiö' (finnhems.fi, 3586ee1f)."
+    }
+  ]
+}

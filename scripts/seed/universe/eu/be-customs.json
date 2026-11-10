@@ -1,0 +1,18 @@
+{
+  "country": "BE",
+  "source_list": "KBO (kbopub.economie.fgov.be) and FPS Finance pages, checked 3 Nov 2026",
+  "status_note": "HELD for the owner: no agency type fits (S-n draft, docs/research/drafts/be-other-C-schema.md). Do not run make-universe-eu.ts on this file until the type is approved.",
+  "rows": [
+    {
+      "name": "General Administration of Customs and Excise (AAD&A)",
+      "native_name": "Algemene Administratie van de Douane en Accijnzen",
+      "country": "BE",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://financien.belgium.be/nl/douane_accijnzen",
+      "checked_on": "2026-11-03",
+      "notes": "FR: Administration générale des Douanes et Accises (found on https://finances.belgium.be/fr/douanes_accises). Website left blank: lives on the FPS Finance host. Drone evidence: 2017 open tender S&L/DA/2017/106 (page 25700c2a), TED 388586-2017 (page 1c79f28a), first own drone presented 28 Aug 2019 (page 454ead0a)."
+    }
+  ]
+}

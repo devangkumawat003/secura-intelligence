@@ -1,0 +1,245 @@
+
+========== ACCOUNT 456168c5-ea3a-41c2-ace4-cc98d636246a · Netherlands Police | Politie · 1 new facts (30 waiting)
+
+#24 stage · second reader: ok · {"stage":"intent"}
+   page: Tussenstand Drone2Go: veel bereikt, maar ook nog veel te doen | Dronewatch · https://www.dronewatch.nl/2021/03/24/tussenstand-drone2go-veel-bereikt-maar-ook-nog-veel-te-doen/ · published ? · [996630ca-ba37-427e-8c91-bba078c5641b]
+   - stage = "intent" · words: "Het doel is dat Politie, Brandweer, NVWA, ILT Aerosensing en Rijkswaterstaat vanuit de meldkamer automatisch inspecties kunnen laten uitvoeren of drones naar calamiteiten kunnen sturen"
+     EN: "The aim is for the Police, Fire Brigade, NVWA, ILT Aerosensing and Rijkswaterstaat to be able to have inspections carried out automatically from the control room or send drones to emergencies"
+     second reader: “Het doel is” describes a goal, supporting intent rather than a more advanced stage.
+   ids: 71462979-a6ef-4127-b869-634af1b49407
+
+========== ACCOUNT 62ef707d-f42d-4bd9-a827-f2a96dc6d762 · Safety Region Flevoland | Veiligheidsregio Flevoland · 1 new facts (2 waiting)
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones en robots van Team Digitale Verkenning afgelopen jaar 330 keer gealarmeerd · https://nipv.nl/nieuws/drones-en-robots-van-team-digitale-verkenning-afgelopen-jaar-330-keer-gealarmeerd/ · published ? · [cfa4e7ae-f5ab-4dc8-a505-522e34d42f3f]
+   - stage = "deployed" · words: "collega’s van Veiligheidsregio Flevoland, Veiligheidsregio IJsselland en Veiligheidsregio Rotterdam-Rijnmond eerder in Rutten. Blusrobots Brutus en Fikthor konden met camera’s veilig het pand in. Via die camera’s en die van de outdoor drone zagen we precies waar ze moesten blussen."
+     EN: "colleagues from Flevoland Safety Region, IJsselland Safety Region and Rotterdam-Rijnmond Safety Region earlier in Rutten. Firefighting robots Brutus and Fikthor could safely enter the building with cameras. Through those cameras and those of the outdoor drone, we saw exactly where they had to extinguish the fire."
+     second reader: The passage says these regions' colleagues used the robots and outdoor drone during the Rutten incident.
+   ids: d0c184ed-f712-4fae-bc4d-dea9f8fd49d8
+
+========== ACCOUNT 860d6d8b-6ef0-4691-bdd9-530aefb5cad2 · Safety Region Amsterdam-Amstelland | Veiligheidsregio Amsterdam-Amstelland · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: "Binnen 30 minuten beeldvorming met dronebeelden" · https://nipv.nl/nieuws/binnen-30-minuten-beeldvorming-met-dronebeelden/ · published ? · [a3c38d0d-1df4-44c7-86b3-d6653cdb5fa6]
+   - stage = "intent" · words: "Veiligheidsregio Utrecht en Veiligheidsregio Amsterdam-Amstelland hebben inmiddels ook examen gedaan en maken hun voertuigen klaar om met TDV te starten."
+     EN: "Utrecht Safety Region and Amsterdam-Amstelland Safety Region have also now taken the exam and are preparing their vehicles to start with TDV."
+     second reader: The passage says the region is preparing vehicles to start TDV, supporting intent.
+   ids: a4ba35a5-bdb2-42c9-9693-a52b5be18b6d
+
+========== ACCOUNT 40f7329e-2987-4f08-87c9-8f81858d1a88 · Safety Region Fryslân | Veiligheidsregio Fryslân · 4 new facts (4 waiting)
+
+#1 dock · second reader: wrong · {"vendor":"buitendrone"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - vendor = "buitendrone" · words: "Onze buitendrone heeft verschillende camera’s en live datastreaming."
+     EN: "Our outdoor drone has various cameras and live data streaming."
+     second reader: “Buitendrone” describes the drone, but does not name its vendor.
+   ids: 7115995f-5db9-4bae-9917-5ec98714f4c0
+
+#2 dock · second reader: wrong · {"count":6}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - count = 6 · words: "Op dit moment heeft het TDV bij 6 grotere incidenten de meerwaarde al bewezen."
+     EN: "At this time, the TDV has already demonstrated its added value at 6 larger incidents."
+     second reader: Six is the number of larger incidents, not a dock count.
+   ids: 634cac99-051b-4895-9097-c4452d0dd840
+
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - stage = "pilot" · words: "Sinds eind januari experimenteert het Friese Team digitale verkenning met drones"
+     EN: "Since the end of January, the Frisian Digital Reconnaissance Team has been experimenting with drones"
+     second reader: The page says the Fryslân team is experimenting with drone use, which supports pilot.
+   ids: 282350fb-6fd0-4b40-a180-6ce9b726b2e7
+
+#4 people · second reader: ok · {"proofType":"quoted"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - proofType = "quoted" · words: "Teamleden Taco Machiela en Wouter Titsing: “Onze buitendrone heeft verschillende camera’s en live datastreaming."
+     EN: "Team members Taco Machiela and Wouter Titsing: “Our outdoor drone has various cameras and live data streaming."
+     second reader: The passage names Taco Machiela and introduces their words as a quote.
+   - proofType = "quoted" · words: "Teamleden Taco Machiela en Wouter Titsing: “Onze buitendrone heeft verschillende camera’s en live datastreaming."
+     EN: "Team members Taco Machiela and Wouter Titsing: “Our outdoor drone has various cameras and live data streaming."
+     second reader: The passage names Wouter Titsing and introduces the words as a quote.
+   ids: 466870fc-13c2-44b8-8ca3-c0c57eeb226b,50ec8138-35d8-4686-bd0d-b61a09618dfd
+
+========== ACCOUNT c86e8214-df9a-426f-9a94-5ca5188e2ef8 · Safety Region Midden- en West-Brabant | Veiligheidsregio Midden- en West-Brabant · 1 new facts (2 waiting)
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones en robots van Team Digitale Verkenning afgelopen jaar 330 keer gealarmeerd · https://nipv.nl/nieuws/drones-en-robots-van-team-digitale-verkenning-afgelopen-jaar-330-keer-gealarmeerd/ · published ? · [cfa4e7ae-f5ab-4dc8-a505-522e34d42f3f]
+   - stage = "deployed" · words: "De teams van Veiligheidsregio Zuid-Limburg en Veiligheidsregio Midden- en West-Brabant ondersteunden daarbij met beelden van de outdoor drone. Vervolgens gaven ze uitleg van die beelden."
+     EN: "The teams from South Limburg Safety Region and Midden- en West-Brabant Safety Region supported the operation with images from the outdoor drone. They then explained those images."
+     second reader: The passage says these teams supported the operation with outdoor-drone images.
+   ids: 7b2b65a2-1e2c-4432-bf92-a088a11efe0e
+
+========== ACCOUNT 5cb6993a-a5f0-4896-808f-666bed41a19a · Safety Region Groningen | Veiligheidsregio Groningen · 2 new facts (2 waiting)
+
+#1 dock · second reader: missed · {"site":"post Winsum"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - site = "post Winsum" · words: "Het team is actief vanuit post Winsum."
+     second reader: Found by the second reader.
+   ids: eefdd4b0-0ad6-49b6-a419-f8d47ba958f7
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - stage = "deployed" · words: "Sinds 1 september 2024 is TDV Groningen operationeel."
+     EN: "TDV Groningen has been operational since 1 September 2024."
+     second reader: The page says TDV Groningen became operational on 1 September 2024.
+   - date = "2024-09-01" · words: "Sinds 1 september 2024 is TDV Groningen operationeel."
+     EN: "TDV Groningen has been operational since 1 September 2024."
+     second reader: The page gives the full date as 1 September 2024.
+   ids: 9ff0b875-8c3f-4ab0-9595-fefb50121806,dbea9536-21f4-4022-b03c-1f6794dfe21e  (date row: dbea9536-21f4-4022-b03c-1f6794dfe21e)
+
+========== ACCOUNT 56da2724-41ad-44af-9f73-37ecbf5bb389 · Safety Region Rotterdam-Rijnmond | Veiligheidsregio Rotterdam-Rijnmond · 1 new facts (2 waiting)
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones en robots van Team Digitale Verkenning afgelopen jaar 330 keer gealarmeerd · https://nipv.nl/nieuws/drones-en-robots-van-team-digitale-verkenning-afgelopen-jaar-330-keer-gealarmeerd/ · published ? · [cfa4e7ae-f5ab-4dc8-a505-522e34d42f3f]
+   - stage = "deployed" · words: "collega’s van Veiligheidsregio Flevoland, Veiligheidsregio IJsselland en Veiligheidsregio Rotterdam-Rijnmond eerder in Rutten. Blusrobots Brutus en Fikthor konden met camera’s veilig het pand in. Via die camera’s en die van de outdoor drone zagen we precies waar ze moesten blussen."
+     EN: "colleagues from Flevoland Safety Region, IJsselland Safety Region and Rotterdam-Rijnmond Safety Region earlier in Rutten. Firefighting robots Brutus and Fikthor could safely enter the building with cameras. Through those cameras and those of the outdoor drone, we saw exactly where they had to extinguish the fire."
+     second reader: The passage says these regions' colleagues used the robots and outdoor drone during the Rutten incident.
+   ids: 54133c44-4d32-4c4f-a703-3386e19e477b
+
+========== ACCOUNT 5c651449-65ae-4da5-9229-ee06d35f8e5f · Safety Region Utrecht | Veiligheidsregio Utrecht · 4 new facts (8 waiting)
+
+#3 dock · second reader: wrong · {"count":2}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - count = 2 · words: "Sinds september 2024 beschikt ons team van tien operators over twee ROV-systemen (Remotely Operated Vehicles)"
+     EN: "Since September 2024, our team of ten operators has had two ROV systems (Remotely Operated Vehicles)"
+     second reader: Two is the count of ROV systems, not docks.
+   - date = "2024-09" · words: "Sinds september 2024 beschikt ons team van tien operators over twee ROV-systemen (Remotely Operated Vehicles)"
+     EN: "Since September 2024, our team of ten operators has had two ROV systems (Remotely Operated Vehicles)"
+     second reader: The page states the team has had the systems since September 2024.
+   ids: bafce573-e7d4-4dde-bfd3-86aa7cc75cb1,c2809118-62e6-4c81-89a9-0d91cb0c2992  (date row: c2809118-62e6-4c81-89a9-0d91cb0c2992)
+
+#5 stage · second reader: ok · {"stage":"procurement"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - stage = "procurement" · words: "Het team schaft drones aan, ontwikkelt procedures en test de inzet in de praktijk."
+     EN: "The team is purchasing drones, developing procedures and testing their use in practice."
+     second reader: The team is buying drones, which qualifies as procurement under the stage rules.
+   ids: f341e209-d592-479e-ada8-f2fac2fe8b9e
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: "Binnen 30 minuten beeldvorming met dronebeelden" · https://nipv.nl/nieuws/binnen-30-minuten-beeldvorming-met-dronebeelden/ · published ? · [a3c38d0d-1df4-44c7-86b3-d6653cdb5fa6]
+   - stage = "intent" · words: "Veiligheidsregio Utrecht en Veiligheidsregio Amsterdam-Amstelland hebben inmiddels ook examen gedaan en maken hun voertuigen klaar om met TDV te starten."
+     EN: "Utrecht Safety Region and Amsterdam-Amstelland Safety Region have also now taken the exam and are preparing their vehicles to start with TDV."
+     second reader: They have prepared vehicles to start TDV, which supports intent.
+   ids: 871071c5-0dac-4f91-b53b-7fa434d0fb62
+
+#7 stage · second reader: ok · {"stage":"pilot"}
+   page: "Binnen 30 minuten beeldvorming met dronebeelden" · https://nipv.nl/nieuws/binnen-30-minuten-beeldvorming-met-dronebeelden/ · published ? · [a3c38d0d-1df4-44c7-86b3-d6653cdb5fa6]
+   - stage = "pilot" · words: "We zien dat Utrecht, Rotterdam-Rijnmond en Gelderland-Zuid al aan het experimenteren zijn met onderwaterdrones"
+     EN: "We see that Utrecht, Rotterdam-Rijnmond and Gelderland-Zuid are already experimenting with underwater drones."
+     second reader: “Aan het experimenteren” supports a pilot stage for Utrecht.
+   ids: f90489a2-c00e-4f10-857b-1cb76b01c45c
+
+========== ACCOUNT 65234066-8884-4662-aaed-d227950cbcbb · Safety Region Drenthe | Veiligheidsregio Drenthe · 4 new facts (5 waiting)
+
+#2 dock · second reader: ok · {"model":"DJI M30t"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - model = "DJI M30t" · words: "Het droneteam heeft de beschikking over een DJI M30t."
+     EN: "The drone team has access to a DJI M30t."
+     second reader: The page says the Drenthe drone team has a DJI M30t.
+   ids: 134fc7b8-8697-4277-b7c6-c53490b614a3
+
+#3 dock · second reader: wrong · {"count":6}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - count = 6 · words: "TDV bestaat bij ons uit zes leden die brandweervrijwilliger zijn bij de post Rolde."
+     EN: "Our TDV consists of six members who are volunteer firefighters at the Rolde station."
+     second reader: Six is the number of TDV members, not a dock count.
+   ids: 67f5a8aa-5aa4-4cfe-ae69-4b745f21fcb1
+
+#4 dock · second reader: missed · {"site":"post Rolde"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - site = "post Rolde" · words: "TDV bestaat bij ons uit zes leden die brandweervrijwilliger zijn bij de post Rolde."
+     second reader: Found by the second reader.
+   ids: 0ff79879-93b2-46c4-9075-33697337d64a
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - stage = "deployed" · words: "TDV Drenthe dat sinds 30 maart inzetbaar is"
+     EN: "TDV Drenthe, which has been deployable since 30 March"
+     second reader: The page says TDV Drenthe has been deployable since 30 March.
+   ids: 54b4dbe3-71aa-4ed7-ba0b-10114c75430e
+
+========== ACCOUNT eaa63e66-e3d7-425d-998f-5d57ae42045c · Safety Region Zuid-Limburg | Veiligheidsregio Zuid-Limburg · 1 new facts (1 waiting)
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones en robots van Team Digitale Verkenning afgelopen jaar 330 keer gealarmeerd · https://nipv.nl/nieuws/drones-en-robots-van-team-digitale-verkenning-afgelopen-jaar-330-keer-gealarmeerd/ · published ? · [cfa4e7ae-f5ab-4dc8-a505-522e34d42f3f]
+   - stage = "deployed" · words: "De teams van Veiligheidsregio Zuid-Limburg en Veiligheidsregio Midden- en West-Brabant ondersteunden daarbij met beelden van de outdoor drone. Vervolgens gaven ze uitleg van die beelden."
+     EN: "The teams from South Limburg Safety Region and Midden- en West-Brabant Safety Region supported the operation with images from the outdoor drone. They then explained those images."
+     second reader: The passage says these teams supported the operation with outdoor-drone images.
+   ids: 8cf4783c-51f9-4076-8f3b-e90cdd8c537d
+
+========== ACCOUNT 6c844c55-234b-4748-bd25-08f6564a7fe4 · Safety Region IJsselland | Veiligheidsregio IJsselland · 1 new facts (2 waiting)
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones en robots van Team Digitale Verkenning afgelopen jaar 330 keer gealarmeerd · https://nipv.nl/nieuws/drones-en-robots-van-team-digitale-verkenning-afgelopen-jaar-330-keer-gealarmeerd/ · published ? · [cfa4e7ae-f5ab-4dc8-a505-522e34d42f3f]
+   - stage = "deployed" · words: "collega’s van Veiligheidsregio Flevoland, Veiligheidsregio IJsselland en Veiligheidsregio Rotterdam-Rijnmond eerder in Rutten. Blusrobots Brutus en Fikthor konden met camera’s veilig het pand in. Via die camera’s en die van de outdoor drone zagen we precies waar ze moesten blussen."
+     EN: "colleagues from Flevoland Safety Region, IJsselland Safety Region and Rotterdam-Rijnmond Safety Region earlier in Rutten. Firefighting robots Brutus and Fikthor could safely enter the building with cameras. Through those cameras and those of the outdoor drone, we saw exactly where they had to extinguish the fire."
+     second reader: The passage says these regions' colleagues used the robots and outdoor drone during the Rutten incident.
+   ids: e627f431-8419-4376-8160-63a05dad83e2
+
+========== ACCOUNT 4d8043d7-817e-4657-b764-25dc7aae8869 · Safety Region Limburg-Noord | Veiligheidsregio Limburg-Noord · 1 new facts (2 waiting)
+
+#2 stage · second reader: ok · {"stage":"pilot"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - stage = "pilot" · words: "In 2025 onderzoeken we onder het mom van een pilot de meest effectieve vorm van TDV voor de regio."
+     EN: "In 2025, as a pilot, we are investigating the most effective form of TDV for the region."
+     second reader: The page explicitly describes the planned investigation as a pilot.
+   - date = "2025" · words: "In 2025 onderzoeken we onder het mom van een pilot de meest effectieve vorm van TDV voor de regio."
+     EN: "In 2025, as a pilot, we are investigating the most effective form of TDV for the region."
+     second reader: The passage explicitly places the planned pilot investigation in 2025.
+   ids: 7694303b-1993-4274-b633-aa1513f5947d,8e8d1afb-330c-4381-87ce-8cf6981260ae  (date row: 8e8d1afb-330c-4381-87ce-8cf6981260ae)
+
+========== ACCOUNT bedc4cd5-60cd-4093-9e32-febffc186773 · Rijkswaterstaat (Directorate-General for Public Works and Water Management) | Rijkswaterstaat · 3 new facts (14 waiting)
+
+#11 stage · second reader: ok · {"stage":"intent"}
+   page: Tussenstand Drone2Go: veel bereikt, maar ook nog veel te doen | Dronewatch · https://www.dronewatch.nl/2021/03/24/tussenstand-drone2go-veel-bereikt-maar-ook-nog-veel-te-doen/ · published ? · [996630ca-ba37-427e-8c91-bba078c5641b]
+   - stage = "intent" · words: "Het doel is dat Politie, Brandweer, NVWA, ILT Aerosensing en Rijkswaterstaat vanuit de meldkamer automatisch inspecties kunnen laten uitvoeren of drones naar calamiteiten kunnen sturen"
+     EN: "The aim is for the Police, Fire Brigade, NVWA, ILT Aerosensing and Rijkswaterstaat to be able to have inspections carried out automatically from the control room or send drones to emergencies"
+     second reader: “Het doel is” describes a goal, supporting intent rather than a more advanced stage.
+   ids: aba37945-15de-41ef-bf69-cf7457934fc1
+
+#13 people · second reader: ok · {"proofType":"quoted","role":"Rijkswaterstaat"}
+   page: Dutch Drone Delta lanceert checklist voor drone-in-a-box: Eerste integrale leidraad voor veilige en schaalbare drone-locaties - Emerce · https://www.emerce.nl/wire/dutch-drone-delta-lanceert-checklist-droneinabox-eerste-integrale-leidraad-veilige-schaalbare-dronelocaties · published ? · [9669e7aa-463c-40cf-878a-94d96b633b62]
+   - proofType = "quoted" · words: "Ariea Vermeulen (Rijkswaterstaat): “Er was nog geen heldere, eenduidige richtlijn."
+     EN: "Ariea Vermeulen (Rijkswaterstaat): “There was no clear, uniform guideline yet."
+     second reader: The passage contains a direct quotation from Ariea Vermeulen.
+   - role = "Rijkswaterstaat" · words: "Ariea Vermeulen (Rijkswaterstaat): “Er was nog geen heldere, eenduidige richtlijn."
+     EN: "Ariea Vermeulen (Rijkswaterstaat): “There was no clear, uniform guideline yet."
+     second reader: Rijkswaterstaat is written next to Ariea Vermeulen.
+   ids: b3b3a759-b300-431f-bea9-74d6fd18967a,9dc99e4d-9715-43fa-a359-b087e356331a
+
+#14 people · second reader: ok · {"role":"coördinator drones bij Rijkswaterstaat","proofType":"quoted"}
+   page: Tussenstand Drone2Go: veel bereikt, maar ook nog veel te doen | Dronewatch · https://www.dronewatch.nl/2021/03/24/tussenstand-drone2go-veel-bereikt-maar-ook-nog-veel-te-doen/ · published ? · [996630ca-ba37-427e-8c91-bba078c5641b]
+   - role = "coördinator drones bij Rijkswaterstaat" · words: "aldus Ariea Vermeulen, coördinator drones bij Rijkswaterstaat."
+     EN: "said Ariea Vermeulen, drone coordinator at Rijkswaterstaat."
+     second reader: The passage gives this role next to Ariea Vermeulen’s name.
+   - proofType = "quoted" · words: "aldus Ariea Vermeulen, coördinator drones bij Rijkswaterstaat."
+     EN: "said Ariea Vermeulen, drone coordinator at Rijkswaterstaat."
+     second reader: The passage attributes a direct quotation to Ariea Vermeulen.
+   ids: 48eff65c-e7a3-4c9f-8988-5bcf48d74622,6282417a-98e6-4eb5-8605-63b5f494f80a
+
+========== ACCOUNT 9293759e-457d-4684-be75-0fb10e4d3896 · Netherlands Institute for Public Safety (NIPV) | Nederlands Instituut Publieke Veiligheid · 2 new facts (4 waiting)
+
+#1 dock · second reader: wrong · {"count":375}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - count = 375 · words: "Met 375 uitrukken in 2024"
+     EN: "With 375 call-outs in 2024"
+     second reader: 375 is the number of callouts in 2024, not a dock count.
+   - date = "2024" · words: "Met 375 uitrukken in 2024"
+     EN: "With 375 call-outs in 2024"
+     second reader: The passage states that the 375 callouts were in 2024.
+   ids: 1c147b53-abc4-4f9c-ab6b-6c5a96b6675e,e27820e0-618b-4cf6-bcf4-b5fc4353b1c0  (date row: e27820e0-618b-4cf6-bcf4-b5fc4353b1c0)
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - stage = "deployed" · words: "drones en robots nu niet meer weg te denken tijdens incidenten."
+     EN: "drones and robots are now an indispensable part of incidents."
+     second reader: This is a general statement about drones and robots, not evidence that the NIPV programme is deployed.
+   ids: f8c83440-5977-478c-b23a-fa2cac51b274
+
+========== ACCOUNT 10276574-9f35-457e-8bb8-27dbcc0df8fd · Municipality of Zeewolde | Gemeente Zeewolde · 1 new facts (1 waiting)
+
+#1 stage · second reader: not_supported · {"stage":"intent"}
+   page: Blijf op de hoogte van het nieuw uit de regio Flevoland Dro... · https://lokaleomroepzeewolde.nl/zeewolde-nieuws/regionieuws-uit-flevoland/drones-gaan-toezien-op-veiligheid-van-bedrijventerreinen-zeewolde · published ? · [899b992a-87f0-4d88-8a43-9210739c34a2]
+   - stage = "intent" · words: "Binnenkort wordt hiervoor een ‘kick-off’ event georganiseerd door SBBF, Bedrijfskring Zeewolde, Trigion en de gemeente Zeewolde."
+     EN: "A kick-off event for this will soon be organized by SBBF, Bedrijfskring Zeewolde, Trigion and Zeewolde Municipality."
+     second reader: The passage says a kick-off event will be organized, but does not state that the municipality's programme stage is intent.
+   ids: b024f7b4-eafe-4689-bd7a-cb204c383a7a

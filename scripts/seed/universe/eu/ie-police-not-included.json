@@ -1,0 +1,20 @@
+{
+  "country": "IE",
+  "not_included": [
+    {
+      "native_name": "Garda districts and 569 stations",
+      "proof_url": "https://www.garda.ie/en/about-us/organisational-structure/",
+      "reason": "'each division is then divided into districts commanded by a Superintendent'; districts and stations are below the buying level (the Commissioner buys)."
+    },
+    {
+      "native_name": "Other national bureaux (GNBCI, Drugs & Organised Crime, Economic Crime, Cyber Crime, Protective Services, Technical Bureau, Special Detective Unit, Special Tactics & Operations Command, Criminal Assets Bureau)",
+      "proof_url": "https://www.garda.ie/en/about-us/organisational-structure/national-organisation-structure-9-26.pdf",
+      "reason": "Investigation and security units with no drone role on a saved page; can be added later from the same chart."
+    },
+    {
+      "native_name": "DMR Roads Policing; Garda National Roads Policing Bureau",
+      "proof_url": "https://www.garda.ie/en/about-us/organisational-structure/national-organisation-structure-9-26.pdf",
+      "reason": "Roads policing units; not a separate buyer. Kept out for now."
+    }
+  ]
+}

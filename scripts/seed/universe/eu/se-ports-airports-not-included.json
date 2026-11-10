@@ -1,0 +1,15 @@
+{
+  "country": "SE",
+  "not_included": [
+    {
+      "native_name": "Other riksintresse ports (about 40 more in Trafikverket's 2024 list, e.g. Luleå, Helsingborg, Halmstad, Oxelösund, Umeå, Ystad, Varberg, Kalmar)",
+      "proof_url": "https://bransch.trafikverket.se/for-dig-i-branschen/Planera-och-utreda/samhallsplanering/Riksintressen/trafikverkets-beslutade-riksintressen/",
+      "reason": "Choice: only ports whose operating company is named on a page fetched in this pass were added. Trafikverket says the riksintresse 'är inte kopplat till vem som äger eller förvaltar den anläggning'. The rest need each operator's own page (oxhamn.se 403, Helsingborg did not answer)."
+    },
+    {
+      "native_name": "Municipal and private airports outside Swedavia (e.g. Västerås, Örebro, Skellefteå, Halmstad)",
+      "proof_url": "https://www.transportstyrelsen.se/",
+      "reason": "No official airport list saved in this pass."
+    }
+  ]
+}

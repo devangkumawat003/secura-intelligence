@@ -1,0 +1,10 @@
+{
+  "country": "SE",
+  "not_included": [
+    {
+      "native_name": "Anstalter, häkten and frivårdskontor (each site)",
+      "proof_url": "https://www.kriminalvarden.se/kontakt/kontakta-kriminalvarden/",
+      "reason": "The official site list on kriminalvarden.se loads by script; plain fetch, Firecrawl (proxy error) and the Wayback copy (2 Oct 2026) return no site names. Kriminalvården buys centrally (one organisationsnummer, 202100-0225). Add the sites when a list page can be saved."
+    }
+  ]
+}

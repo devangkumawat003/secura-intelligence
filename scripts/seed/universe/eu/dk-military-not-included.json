@@ -1,0 +1,20 @@
+{
+  "country": "DK",
+  "not_included": [
+    {
+      "native_name": "Arktisk Kommando",
+      "proof_url": "https://www.forsvaret.dk/da/om-os/organisation/",
+      "reason": "Joint command for Greenland and the Faroe Islands: outside Denmark proper (Faroe and Greenland recommended out in country-map.md). Owner decides."
+    },
+    {
+      "native_name": "Flyvestation Karup / Flyvestation Skrydstrup",
+      "proof_url": "https://aim.naviair.dk/media/files/h45ggos3ryb/EK_AD_0_6_en.pdf",
+      "reason": "Military air bases (EKKA, EKSP in AIP Denmark). Units of Forsvaret, not separate buyers; the civil part of Karup is Midtjyllands Lufthavn A/S (dk-ports-airports.json)."
+    },
+    {
+      "native_name": "Forsvarskommandoen",
+      "proof_url": "https://datacvr.virk.dk/enhed/virksomhed/38683322",
+      "reason": "Defence Command: the leadership of Forsvaret, covered by the Forsvaret row. The register hit 38683322 is a 'Digital Post' mailbox entity, not a separate body."
+    }
+  ]
+}

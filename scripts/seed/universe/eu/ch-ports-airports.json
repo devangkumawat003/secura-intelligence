@@ -1,0 +1,73 @@
+{
+  "country": "CH",
+  "source_list": "BAZL national airports page (bazl.admin.ch/de/landesflughaefen) and the UID register — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Zurich Airport",
+      "native_name": "Flughafen Zürich AG",
+      "country": "CH",
+      "agency_type": "airport_operator",
+      "region": "ZH",
+      "domain": "flughafen-zuerich.ch",
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-101.921.104",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-101.921.104 'Flughafen Zürich AG', Zürich ZH (active). Region: canton of the UID register address. National airport (BAZL page 6e88af5c)."
+    },
+    {
+      "name": "Geneva Airport",
+      "native_name": "Aéroport International de Genève",
+      "country": "CH",
+      "agency_type": "airport_operator",
+      "region": "GE",
+      "domain": "gva.ch",
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-108.913.293",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-108.913.293 'Aéroport International de Genève', Cointrin GE (active). Region: canton of the UID register address. National airport, 'einer selbstständigen öffentlich-rechtlichen Anstalt' (BAZL page 6e88af5c)."
+    },
+    {
+      "name": "Bern Airport",
+      "native_name": "Flughafen Bern AG",
+      "country": "CH",
+      "agency_type": "airport_operator",
+      "region": "BE",
+      "domain": "flughafenbern.ch",
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-102.166.221",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-102.166.221 'Flughafen Bern AG', Bern BE (active). Region: canton of the UID register address. Regional airport."
+    },
+    {
+      "name": "St. Gallen-Altenrhein Airport",
+      "native_name": "Airport Altenrhein AG",
+      "country": "CH",
+      "agency_type": "airport_operator",
+      "region": "SG",
+      "domain": "peoples.ch",
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-105.518.032",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-105.518.032 'Airport Altenrhein AG', Altenrhein SG (active). Region: canton of the UID register address. Regional airport."
+    },
+    {
+      "name": "Swiss Rhine Ports",
+      "native_name": "Schweizerische Rheinhäfen",
+      "country": "CH",
+      "agency_type": "port_authority",
+      "region": "BL",
+      "domain": "port-of-switzerland.ch",
+      "proof_url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-114.454.804",
+      "checked_on": "2026-11-06",
+      "notes": "UID register CHE-114.454.804 'Schweizerische Rheinhäfen', Birsfelden BL (active). Region: canton of the UID register address. Public-law institution of BS and BL running the Rhine ports."
+    },
+    {
+      "name": "Geneva Airport Rescue and Firefighting Service (SSLIA)",
+      "native_name": "Genève Aéroport Service de Sauvetage et de Lutte contre les Incendies Aéroportuaires",
+      "country": "CH",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.swissfire.ch/berufsfeuerwehr",
+      "checked_on": "2026-11-06",
+      "notes": "No active UID register entry of its own found (search 6 Nov 2026), so no register number and region blank. One of the 17 career fire brigades on the swissfire.ch list (page 79c67d53).",
+      "parent": "Aéroport International de Genève"
+    }
+  ]
+}

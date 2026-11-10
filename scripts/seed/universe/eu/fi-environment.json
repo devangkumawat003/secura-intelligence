@@ -1,0 +1,28 @@
+{
+  "country": "FI",
+  "source_list": "PRH YTJ open data API; metsa.fi; syke.fi — checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Metsähallitus",
+      "native_name": "Metsähallitus",
+      "country": "FI",
+      "agency_type": "forestry",
+      "region": "Uusimaa",
+      "domain": "metsa.fi",
+      "proof_url": "https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0116726-7",
+      "checked_on": "2026-11-06",
+      "notes": "PRH YTJ 0116726-7 Metsähallitus (Public business / valtion liikelaitos), registered address in kunta 091. Region: maakunta of that kunta (Tilastokeskus kunta–maakunta key 2026): Uusimaa. 'valtion liikelaitos' that runs state land and water areas (metsa.fi, 88ff5032)."
+    },
+    {
+      "name": "Finnish Environment Institute",
+      "native_name": "Suomen ympäristökeskus",
+      "country": "FI",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": "syke.fi",
+      "proof_url": "https://www.syke.fi/fi/tietoa-meista",
+      "checked_on": "2026-11-06",
+      "notes": "SYKE: state research institute; a buyer in the TED 'Aerial drone fleet with docking station' award (595625-2024, 5b9136d1) ⚠ its exact role in that notice to be read. Region blank. Swedish: Finlands miljöcentral."
+    }
+  ]
+}

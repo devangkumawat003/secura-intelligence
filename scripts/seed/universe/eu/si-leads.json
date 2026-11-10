@@ -1,0 +1,96 @@
+{
+  "country": "SI",
+  "source_list": "Leads-first pass SI (7 Nov 2026): strongest accounts from docs/research/si/country-map.md, checked 6 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of the Interior",
+      "native_name": "Ministrstvo za notranje zadeve",
+      "country": "SI",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.si/drzavni-organi/ministrstva/ministrstvo-za-notranje-zadeve/",
+      "checked_on": "2026-11-06",
+      "notes": "Bought five DJI drone types in 2018 (page 5636f8d7). Shared host gov.si, domain blank. Region blank: no register address read."
+    },
+    {
+      "name": "Slovenian Police",
+      "native_name": "Policija",
+      "country": "SI",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": "policija.si",
+      "proof_url": "https://www.policija.si/",
+      "checked_on": "2026-11-06",
+      "notes": "Drone use in law, 114.a člen ZNPPol (page 2242b824). Region blank: no register address read.",
+      "parent": "Ministrstvo za notranje zadeve"
+    },
+    {
+      "name": "Ministry of Defence",
+      "native_name": "Ministrstvo za obrambo",
+      "country": "SI",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.si/drzavni-organi/ministrstva/ministrstvo-za-obrambo/",
+      "checked_on": "2026-11-06",
+      "notes": "Issued the 2023 Pravilnik on drones for disaster tasks (page 5fde50c0). Shared host gov.si, domain blank. Region blank: no register address read."
+    },
+    {
+      "name": "Administration for Civil Protection and Disaster Relief",
+      "native_name": "Uprava Republike Slovenije za zaščito in reševanje",
+      "country": "SI",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gov.si/drzavni-organi/organi-v-sestavi/uprava-za-zascito-in-resevanje/",
+      "checked_on": "2026-11-06",
+      "notes": "URSZR keeps the list of ZRP drone operators (page 5fde50c0). Shared host gov.si, domain blank. Region blank: no register address read.",
+      "parent": "Ministrstvo za obrambo"
+    },
+    {
+      "name": "Firefighting Association of Slovenia",
+      "native_name": "Gasilska zveza Slovenije",
+      "country": "SI",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "gasilec.net",
+      "proof_url": "https://www.gasilec.net/",
+      "checked_on": "2026-11-06",
+      "notes": "Flies a donated 'DJI Matrice 30T' (page ffb50b2a). Region blank: no register address read."
+    },
+    {
+      "name": "Ljubljana Fire Brigade",
+      "native_name": "Gasilska brigada Ljubljana",
+      "country": "SI",
+      "agency_type": "fire",
+      "region": null,
+      "domain": "gbl.si",
+      "proof_url": "https://www.gbl.si/",
+      "checked_on": "2026-11-06",
+      "notes": "Capital city professional fire brigade (country-map B). Region blank: no register address read."
+    },
+    {
+      "name": "Port of Koper",
+      "native_name": "Luka Koper, d.d.",
+      "country": "SI",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "luka-kp.si",
+      "proof_url": "https://www.luka-kp.si/",
+      "checked_on": "2026-11-06",
+      "notes": "Bought drones 'z avtomatskim vzletanjem in pristajanjem iz fiksne platforme' from ONEDRONE, 130,830 EUR (TED 736414-2025, page 7f9dcaa3). Region blank: no register address read."
+    },
+    {
+      "name": "Mountain Rescue Association of Slovenia",
+      "native_name": "Gorska reševalna zveza Slovenije",
+      "country": "SI",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": "grzs.si",
+      "proof_url": "https://www.grzs.si/",
+      "checked_on": "2026-11-06",
+      "notes": "National mountain rescue association (country-map B). Region blank: no register address read."
+    }
+  ]
+}

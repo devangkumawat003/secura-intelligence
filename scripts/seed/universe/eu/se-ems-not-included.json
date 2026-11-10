@@ -1,0 +1,20 @@
+{
+  "country": "SE",
+  "not_included": [
+    {
+      "native_name": "Ambulanssjukvården i Storstockholm AB (AISAB)",
+      "proof_url": "https://www.aisab.se/",
+      "reason": "Buyer of the Everdrone AED service on TED (saved [c01f59aa], [bc146940]), but its own saved home page [3fd4a90a] carries no name or owner text; add once a page states the company name and its owner."
+    },
+    {
+      "native_name": "Sjukvårdens larmcentral",
+      "proof_url": "https://data.riksdagen.se/",
+      "reason": "Named in Riksrevisionen's text (saved [2b4706e5]) as the regions' own dispatch for Uppsala, Västmanland and Södermanland; legal form and register number not found."
+    },
+    {
+      "native_name": "Regional ambulance units (prehospital units of each region) and private ambulance operators",
+      "proof_url": "https://catalog.skl.se/store/1/resource/169",
+      "reason": "Internal units of the regions or contractors; the region is the buyer. Not listed one by one."
+    }
+  ]
+}
