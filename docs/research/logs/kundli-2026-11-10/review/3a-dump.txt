@@ -1,0 +1,970 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT bedc4cd5-60cd-4093-9e32-febffc186773 · Rijkswaterstaat (Directorate-General for Public Works and Water Management) | Rijkswaterstaat · 49 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI"}
+   page: Tweede Kamer der Staten-Generaal (PDF) · https://zoek.officielebekendmakingen.nl/ah-tk-20212022-765.pdf · published ? · [f28de2ff-e449-4be3-bcfc-469a4fb8104d]
+   - vendor = "DJI" · words: "De DJI-drones die Rijkswaterstaat op dit moment gebruikt"
+     EN: "The DJI drones that Rijkswaterstaat currently uses"
+     second reader: The passage explicitly identifies these as DJI drones currently used by Rijkswaterstaat.
+   - date = "2017" · words: "De DJI-drones die Rijkswaterstaat op dit moment gebruikt zijn in 2017 aangeschaft ten behoeve van een pilot."
+     EN: "The DJI drones that Rijkswaterstaat currently uses were purchased in 2017 for a pilot."
+     second reader: The passage explicitly states the drones were purchased in 2017.
+   ids: 7263ebe9-a415-47ef-804d-08a3185d2638,676c62c9-fe64-40da-9857-0b3f405d0933  (date row: 676c62c9-fe64-40da-9857-0b3f405d0933)
+
+#2 dock · second reader: ok · {"vendor":"DJI"}
+   page: Tweede Kamer der Staten-Generaal (PDF) · https://zoek.officielebekendmakingen.nl/ah-tk-20212022-753.pdf · published ? · [88cb3d06-80a1-481a-9aa1-393331a509d9]
+   - vendor = "DJI" · words: "Rijkswaterstaat maakt nog gebruik van de DJI-drones."
+     second reader: The cited words identify the drones as DJI drones.
+   ids: 74f6acd4-4736-4206-8909-59cb080c36f2
+
+#3 dock · second reader: ok · {"site":"Kooysluis"}
+   page: Rijkswaterstaat tests new drones for faster incident response · https://www.rijkswaterstaat.nl/en/news/archive/2026/02/rijkswaterstaat-tests-remotely-operated-drones-for-faster-incident-response · published ? · [c9c32fef-7489-4d57-8618-e6a003777fb3]
+   - site = "Kooysluis" · words: "Although the drone has a range of 15 km, it will not fly more than 2 km from its base station at Kooysluis during the trial."
+     second reader: Kooysluis is explicitly named as the base-station site.
+   ids: 60b0b645-b453-4748-93dd-d29e9d6668f8
+
+#4 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 3","site":"Den Helder"}
+   page: Case study: Automatische drone-inzet bij incidenten in Den Helder, in samenwerking met Rijkswaterstaat – Dronebotics B.V. · https://nl.dronebotics.nl/dronebotics-rijkswaterstaat-drone2go-den-helder/ · published ? · [20fa0442-8733-4dda-91e0-fa92d7c9e4b9]
+   - vendor = "DJI" · words: "Voor de proef is een complete drone-in-a-box oplossing geleverd, bestaande uit een DJI Dock 3 met een weerbestendige Matrice 4 TD drone."
+     EN: "For the trial, a complete drone-in-a-box solution was supplied, consisting of a DJI Dock 3 with a weather-resistant Matrice 4 TD drone."
+     second reader: The supplied dock is explicitly identified as DJI.
+   - model = "DJI Dock 3" · words: "Voor de proef is een complete drone-in-a-box oplossing geleverd, bestaande uit een DJI Dock 3 met een weerbestendige Matrice 4 TD drone."
+     EN: "For the trial, a complete drone-in-a-box solution was supplied, consisting of a DJI Dock 3 with a weather-resistant Matrice 4 TD drone."
+     second reader: The supplied hardware is explicitly identified as a DJI Dock 3.
+   - site = "Den Helder" · words: "De dronebox staat op een veilige plek opgesteld in de buurt van Den Helder."
+     EN: "The drone box is set up in a secure location near Den Helder."
+     second reader: The dronebox is stated to be located near Den Helder.
+   ids: 593eb3cf-1bbb-46ee-9684-ac68062bbb4a,be6d2571-ee87-48cc-bcd0-ef13b2dbbd26,a8eb3007-bb4f-4737-b318-072dc7d2ff7b
+
+#5 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 2","site":"Kooy Sluis in Den Helder"}
+   page: Waar mag een drone-in-a-box staan? - Dutch Drone Delta · https://www.dutchdronedelta.nl/waar-mag-een-drone-in-a-box-staan/ · published ? · [fca26628-263f-4d69-8c44-eefa662989e1]
+   - vendor = "DJI" · words: "Daar werkt Rijkswaterstaat samen met de Provincie Noord-Holland en het Nationale Databank Wegverkeer met een DJI Dock 2, onder meer voor incidentmanagement op weg en water."
+     EN: "There, Rijkswaterstaat works with the Province of North Holland and the National Databank Wegverkeer with a DJI Dock 2, including for incident management on road and water."
+     second reader: The passage explicitly names DJI.
+   - model = "DJI Dock 2" · words: "Daar werkt Rijkswaterstaat samen met de Provincie Noord-Holland en het Nationale Databank Wegverkeer met een DJI Dock 2, onder meer voor incidentmanagement op weg en water."
+     EN: "There, Rijkswaterstaat works with the Province of North Holland and the National Databank Wegverkeer with a DJI Dock 2, including for incident management on road and water."
+     second reader: The passage explicitly names a DJI Dock 2.
+   - site = "Kooy Sluis in Den Helder" · words: "Getoetst aan de praktijk in Den Helder De checklist is niet alleen theoretisch opgesteld, maar getoetst aan een concrete praktijkcasus: de Kooy Sluis in Den Helder. Daar werkt Rijkswaterstaat samen met de Provincie Noord-Holland en het Nationale Databank Wegverkeer met een DJI Dock 2, onder meer"
+     EN: "Tested in practice in Den Helder The checklist was not only drawn up theoretically, but tested against a concrete practical case: the Kooy Sluis in Den Helder. There, Rijkswaterstaat works with the Province of North Holland and the National Databank Wegverkeer with a DJI Dock 2, including"
+     second reader: The passage identifies the practice case as Kooy Sluis in Den Helder.
+   ids: 4d7f3342-4a53-4470-b295-bafea25ed8a2,345baf6f-e142-4ff2-9345-036b8ff7e742,ade0360c-7e08-4458-8ec8-205863f80fbc
+
+#6 dock · second reader: missed · {"site":"Den Helder"}
+   page: Jaarplan Smart Patrol 2026 · https://open.rijkswaterstaat.nl/publish/pages/222736/jaarplan_2026_smart_patrol.pdf · published ? · [75a87f04-44aa-4e96-80e6-ea435123b447]
+   - site = "Den Helder" · words: "Den Helder – Op afstand bestuurde drones voor RWS"
+     second reader: Found by the second reader.
+   - site = "Scheveningen" · words: "Scheveningen – Op afstand bestuurde drones voor RWS"
+     second reader: Found by the second reader.
+   - site = "Offshore Expertise Center" · words: "Offshore Expertise Center – Op afstand bestuurde drones voor RWS"
+     second reader: Found by the second reader.
+   ids: 0ae04333-a323-4538-a9ca-45ea1c879f8f,a1ef993a-3a7d-4dbb-b52f-0ac039ccd58b,f8658c26-a7d8-4d72-a8b1-c518f0845492
+
+#7 stage · second reader: wrong · {"stage":"pilot"}
+   page: Automatische dronebox moet brandweer en Rijkswaterstaat gaan ondersteunen | Dronewatch · https://www.dronewatch.nl/2020/12/09/automatische-dronebox-moet-brandweer-en-rijkswaterstaat-gaan-ondersteunen/ · published ? · [c771bd1a-6aa0-402b-a62d-6f368a37a4e9]
+   - stage = "pilot" · words: "Rijkswaterstaat heeft ook een aantal use cases in gedachten. Zo staat er een proefproject op stapel bij een truck parking in Venlo."
+     EN: "Rijkswaterstaat also has a number of use cases in mind. A pilot project is planned at a truck parking area in Venlo."
+     second reader: “Proefproject op stapel” describes a planned project, so it supports intent, not a running pilot.
+   ids: a29b8f38-80f4-44ed-8d96-4fc32d23fde2
+
+#8 stage · second reader: wrong · {"stage":"pilot"}
+   page: Succesvolle proef met drone voor incidenten krijgt vervolg · https://www.noord-holland.nl/Actueel/Archief/2025/November_2025/Succesvolle_proef_met_drone_voor_incidenten_krijgt_vervolg · published ? · [369fce0c-eaa9-42e8-a8a8-6967d32bcd10]
+   - stage = "pilot" · words: "De komende maanden testen de provincie Noord-Holland, Rijkswaterstaat en Nationaal Dataportaal Wegverkeer om de drone te besturen op afstand; de dronepiloot bestuurt de drone vanaf de computer."
+     EN: "In the coming months, the province of North Holland, Rijkswaterstaat and the National Road Traffic Data Portal will test remotely controlling the drone; the drone pilot controls the drone from the computer."
+     second reader: The page says Rijkswaterstaat will take part in the upcoming tests, supporting a pilot.
+   - date = "2026-04" · words: "De proef duurt tot april 2026."
+     EN: "The trial runs until April 2026."
+     second reader: The page states “april 2026”; the proposed value is a normalized date, not the date as written.
+   ids: b0aaf5a4-21ec-4ca3-97c8-4eeff7c0eb42,d904f611-78c7-4dfb-b1a3-2c745f0f56bc  (date row: d904f611-78c7-4dfb-b1a3-2c745f0f56bc)
+
+#9 stage · second reader: wrong · {"stage":"pilot"}
+   page: Tweede Kamer der Staten-Generaal (PDF) · https://zoek.officielebekendmakingen.nl/ah-tk-20212022-765.pdf · published ? · [f28de2ff-e449-4be3-bcfc-469a4fb8104d]
+   - stage = "pilot" · words: "De DJI-drones die Rijkswaterstaat op dit moment gebruikt zijn in 2017 aangeschaft ten behoeve van een pilot."
+     EN: "The DJI drones that Rijkswaterstaat currently uses were purchased in 2017 for a pilot."
+     second reader: The passage says the drones were acquired for a pilot in 2017; it does not say the programme is currently a pilot.
+   ids: 1d5f9332-8334-49ed-a5c5-e7f8a3568e91
+
+#10 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Tweede Kamer der Staten-Generaal (PDF) · https://zoek.officielebekendmakingen.nl/ah-tk-20212022-398.pdf · published ? · [60168207-d9c7-4c2c-b9bf-6ce5411ef1c0]
+   - stage = "deployed" · words: "de politie en Rijkswaterstaat toch gebruik maken van deze drones?"
+     EN: "the police and Rijkswaterstaat nevertheless use these drones?"
+     second reader: This is a question that presupposes use; it does not independently establish that Rijkswaterstaat has deployed the drones.
+   ids: ea0eae49-20b7-4273-9436-9df130e84f83
+
+#11 stage · second reader: ok · {"stage":"procurement"}
+   page: I. II. IV. V. V. VI. (PDF) · https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/308115/pdf · published ? · [a1fddf77-5c6c-4aff-8676-991343cbe6ba]
+   - stage = "procurement" · words: "Een opdracht/perceel wordt gegund: ja"
+     EN: "A contract/lot is awarded: yes"
+     second reader: The notice says the contract/lot is awarded; procurement is justified.
+   ids: fd50937f-fe4d-4474-a2fd-52ac48b3a08c
+
+#12 stage · second reader: ok · {"stage":"deployed"}
+   page: Dronebox plaatsen? Deze checklist helpt om een goede plek te kiezen | Dronewatch · https://www.dronewatch.nl/2026/02/04/dronebox-plaatsen-deze-checklist-helpt-om-een-goede-plek-te-kiezen/ · published ? · [c3b9bcdc-2c0f-40c9-b3e8-4163bf16abe0]
+   - stage = "deployed" · words: "Daar werkt Rijkswaterstaat samen met de provincie Noord-Holland en het Nationale Databank Wegverkeer met een DJI Dock 2 voor toepassingen zoals incidentmanagement op weg en water."
+     EN: "There Rijkswaterstaat works with the province of North Holland and the National Road Traffic Data Portal with a DJI Dock 2 for applications such as incident management on road and water."
+     second reader: “Werkt ... met een DJI Dock 2” describes current operational use, supporting deployed.
+   ids: 6655c887-f2a9-4fed-a024-be11f8f05bef
+
+#13 stage · second reader: wrong · {"stage":"pilot"}
+   page: Jaarverslag 2024 (PDF) · https://open.rijkswaterstaat.nl/publish/pages/212010/drone2go_jaarverslag_2024_v11.pdf · published ? · [04d27ca2-a608-41e6-b6d7-9e5e34c4e111]
+   - stage = "pilot" · words: "Rijkswaterstaat gaat op deze locatie BVLOS-vluchten (vliegen buiten het zicht van de piloot) testen."
+     EN: "Rijkswaterstaat will test BVLOS flights (flying beyond the pilot's sight) at this location."
+     second reader: The passage says Rijkswaterstaat will test BVLOS flights; this is a planned test, which supports intent, not a pilot.
+   - date = "2025" · words: "We starten in 2025 met het testen van de op afstand bestuurde drone."
+     EN: "We will start testing the remotely piloted drone in 2025."
+     second reader: The words explicitly state that testing starts in 2025.
+   ids: 293df9d3-7597-4f05-b72b-9dcb208b98f2,ee0aa6db-dc88-4928-ae84-b18f783a4f07  (date row: ee0aa6db-dc88-4928-ae84-b18f783a4f07)
+
+#14 stage · second reader: ok · {"stage":"intent"}
+   page: Tussenstand Drone2Go: veel bereikt, maar ook nog veel te doen | Dronewatch · https://www.dronewatch.nl/2021/03/24/tussenstand-drone2go-veel-bereikt-maar-ook-nog-veel-te-doen/ · published ? · [996630ca-ba37-427e-8c91-bba078c5641b]
+   - stage = "intent" · words: "Het doel is dat Politie, Brandweer, NVWA, ILT Aerosensing en Rijkswaterstaat vanuit de meldkamer automatisch inspecties kunnen laten uitvoeren of drones naar calamiteiten kunnen sturen"
+     EN: "The aim is for the Police, Fire Brigade, NVWA, ILT Aerosensing and Rijkswaterstaat to be able to have inspections carried out automatically from the control room or send drones to emergencies"
+     second reader: “Het doel is” describes a goal, supporting intent rather than a more advanced stage.
+   ids: aba37945-15de-41ef-bf69-cf7457934fc1
+
+#15 stage · second reader: ok · {"stage":"deployed"}
+   page: Een landelijk netwerk van automatische drones | Magazines Rijkswaterstaat · https://www.magazinesrijkswaterstaat.nl/actueel/magazines/smartmobility/2025/05/drone2go · published ? · [4a333753-e654-4647-aa99-11f3176c13e0]
+   - stage = "deployed" · words: "Ondanks de huidige reistijd, wordt het droneteam van Rijkswaterstaat steeds vaker ingezet bij incidenten."
+     EN: "Despite the current travel time, Rijkswaterstaat’s drone team is increasingly being deployed at incidents."
+     second reader: The page says Rijkswaterstaat’s drone team is increasingly used at incidents, supporting deployed.
+   ids: 685012c2-de16-4ed5-8412-8a1807e69ca4
+
+#16 stage · second reader: ok · {"stage":"intent"}
+   page: Een landelijk netwerk van automatische drones | Magazines Rijkswaterstaat · https://www.magazinesrijkswaterstaat.nl/actueel/magazines/smartmobility/2025/05/drone2go · published ? · [4a333753-e654-4647-aa99-11f3176c13e0]
+   - stage = "intent" · words: "In 2025 starten we met praktijktesten in heel Nederland"
+     EN: "In 2025 we will start practical tests throughout the Netherlands"
+     second reader: Starting practical tests in 2025 is a future plan, supporting intent.
+   - date = "2025" · words: "In 2025 starten we met praktijktesten in heel Nederland"
+     EN: "In 2025 we will start practical tests throughout the Netherlands"
+     second reader: The passage explicitly gives the year 2025.
+   ids: 3bb249e8-112e-4319-9529-66dcedbe29ac,00e1b522-3592-4cea-9bc8-9d3406d900e1  (date row: 00e1b522-3592-4cea-9bc8-9d3406d900e1)
+
+#17 stage · second reader: wrong · {"stage":"pilot"}
+   page: Case study: Automatische drone-inzet bij incidenten in Den Helder, in samenwerking met Rijkswaterstaat – Dronebotics B.V. · https://nl.dronebotics.nl/dronebotics-rijkswaterstaat-drone2go-den-helder/ · published ? · [20fa0442-8733-4dda-91e0-fa92d7c9e4b9]
+   - stage = "pilot" · words: "De huidige proef, die loopt tot mei 2027, bouwt voort op een eerdere pilotstudie van de Provincie Noord-Holland, Rijkswaterstaat en het Nationaal Dataportaal Wegverkeer."
+     EN: "The current trial, which runs until May 2027, builds on an earlier pilot study by the Province of North Holland, Rijkswaterstaat, and the National Traffic Data Portal."
+     second reader: The text explicitly calls the current activity a proef (trial), supporting pilot stage.
+   - stage = "deployed" · words: "In de huidige proef wordt de volgende stap gezet: inzet van de drone bij daadwerkelijke incidenten."
+     EN: "In the current trial, the next step is being taken: deploying the drone at actual incidents."
+     second reader: The text describes deployment during the current trial; a running proef supports pilot, not deployed stage.
+   - date = "2027-05" · words: "De huidige proef, die loopt tot mei 2027"
+     EN: "The current trial, which runs until May 2027"
+     second reader: The current trial is stated to run until May 2027.
+   ids: d48b35be-188e-4e3b-8590-51975d1f37ce,6b3f6a0f-746f-4819-85f4-a855057b2bdc,86b1dfe7-682a-4a28-a64b-0440454d83bc  (date row: 86b1dfe7-682a-4a28-a64b-0440454d83bc)
+
+#18 stage · second reader: ok · {"stage":"pilot"}
+   page: Den Helder krijgt drone die op weg- en waterincidenten afvliegt | Dronewatch · https://www.dronewatch.nl/2025/07/02/den-helder-krijgt-drone-die-op-weg-en-waterincidenten-afvliegt/ · published ? · [658a1df6-857b-4016-bbcd-2990c840b98f]
+   - stage = "pilot" · words: "Rijkswaterstaat experimenteert al sinds enkele jaren onder de naam Drone2Go met automatisch vliegende drones die kunnen worden ingezet bij incidenten."
+     EN: "Rijkswaterstaat has been experimenting for several years under the name Drone2Go with automatically flying drones that can be deployed at incidents."
+     second reader: Rijkswaterstaat has been experimenting with the drones, supporting a pilot stage.
+   ids: a2d88185-306c-4219-885c-d4d3b16e5198
+
+#19 stage · second reader: ok · {"stage":"pilot"}
+   page: Onze droneproef in Noord-Holland krijgt een vervolg - Smart Patrol · https://smartpatrol.nl/nieuws/onze-droneproef-in-noord-holland-krijgt-een-vervolg · published ? · [9ae35694-5f4d-4e98-8894-12a52d6831e8]
+   - stage = "pilot" · words: "In de afgelopen maanden heeft de provincie Noord-Holland samen met Rijkswaterstaat en het Nationaal Dataportaal Wegverkeer de drone getest."
+     EN: "In recent months, the province of North Holland, together with Rijkswaterstaat and the National Road Traffic Data Portal, tested the drone."
+     second reader: The page says Rijkswaterstaat participated in testing the drone, supporting a pilot.
+   - date = "2025-07" · words: "Van juli 2025 tot april 2026 vond de proef plaats rondom de Kooy in Den Helder."
+     EN: "From July 2025 to April 2026, the trial took place around De Kooy in Den Helder."
+     second reader: The passage states the trial ran from July 2025; 2025-07 matches.
+   ids: f1d0053d-6015-4d17-9c01-1bd90181565e,aceec5c1-266b-421f-b44e-08c524627635  (date row: aceec5c1-266b-421f-b44e-08c524627635)
+
+#20 stage · second reader: ok · {"stage":"intent"}
+   page: De Rijksoverheid zoekt: Stage communicatie Smart Patrol · https://www.werkenvoornederland.nl/vacatures/stage-communicatie-smart-patrol-RWS-2026-3335 · published ? · [fe128c0e-ae7c-4dc7-a27f-0cee564938cd]
+   - stage = "intent" · words: "We ontwikkelen bijvoorbeeld drones die op grote afstand bestuurd kunnen worden en in de toekomst zelfs zelfstandig naar incidenten kunnen vliegen."
+     EN: "For example, we are developing drones that can be remotely controlled over long distances and in the future may even fly autonomously to incidents."
+     second reader: The page says the drones may fly to incidents autonomously in the future, supporting intent.
+   ids: 3c08616c-48db-40bf-9d4b-51a4028cdfff
+
+#21 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drones nemen bij Rijkswaterstaat een hoge vlucht - Computable.nl · https://www.computable.nl/2020/06/26/drones-nemen-bij-rijkswaterstaat-een-hoge-vlucht/ · published ? · [225556d0-8850-4899-8334-2b0f61cf6fe1]
+   - stage = "deployed" · words: "sinds afgelopen najaar heeft Rijkswaterstaat (RWS) een professionele luchtvaartorganisatie met een droneteam."
+     EN: "since last autumn Rijkswaterstaat (RWS) has had a professional aviation organization with a drone team."
+     second reader: The words say RWS has a professional aviation organisation with a drone team; they do not establish that the programme is deployed.
+   ids: 1d665343-2532-4363-9b7e-5e0725e704ed
+
+#22 stage · second reader: wrong · {"stage":"pilot"}
+   page: Drones nemen bij Rijkswaterstaat een hoge vlucht - Computable.nl · https://www.computable.nl/2020/06/26/drones-nemen-bij-rijkswaterstaat-een-hoge-vlucht/ · published ? · [225556d0-8850-4899-8334-2b0f61cf6fe1]
+   - stage = "pilot" · words: "Als eerste wordt bij de Waal in de omgeving van de verkeerspost Nijmegen een praktijkgebied geopend waar de nieuwe dienst wordt getest."
+     EN: "First, a test area is being opened by the Waal near the Nijmegen traffic post where the new service will be tested."
+     second reader: The words describe a practice area that will be opened and tested, so this is intent, not a running pilot.
+   ids: f54df3cf-adae-46ac-8773-62ab73d291ce
+
+#23 stage · second reader: ok · {"stage":"intent"}
+   page: Drone2Go · https://www.rijkswaterstaat.nl/zakelijk/innovatie/informatievoorziening/gebruik-van-drones-bij-rijkswaterstaat/drone2go · published ? · [0c43d72d-316e-47cb-b818-7a5fd351a0e9]
+   - stage = "intent" · words: "We willen de op afstand bestuurde drones op verschillende locaties gaan stationeren, zodat ze razendsnel kunnen uitrukken."
+     EN: "We want to station the remotely operated drones at various locations so that they can be deployed very quickly."
+     second reader: “We willen … gaan stationeren” states a future intention.
+   ids: c58e481b-18d4-4031-bd5c-d1619cb8a51b
+
+#24 stage · second reader: ok · {"stage":"pilot"}
+   page: Drone2Go · https://www.rijkswaterstaat.nl/zakelijk/innovatie/informatievoorziening/gebruik-van-drones-bij-rijkswaterstaat/drone2go · published ? · [0c43d72d-316e-47cb-b818-7a5fd351a0e9]
+   - stage = "pilot" · words: "In 2025 zijn we gestart met gezamenlijke praktijktesten op meerdere locaties in Nederland."
+     EN: "In 2025 we started joint field tests at multiple locations in the Netherlands."
+     second reader: The page says joint practical tests started in 2025, supporting the pilot stage.
+   - date = "2025" · words: "In 2025 zijn we gestart met gezamenlijke praktijktesten op meerdere locaties in Nederland."
+     EN: "In 2025 we started joint field tests at multiple locations in the Netherlands."
+     second reader: The passage explicitly states the year 2025.
+   ids: 3bde7bd4-d627-454b-9dba-eb6b787428b6,775668ba-2f23-43cb-9b8f-64d895e3fd68  (date row: 775668ba-2f23-43cb-9b8f-64d895e3fd68)
+
+#25 stage · second reader: ok · {"stage":"deployed"}
+   page: Datadialoog: Datadeling Drones (06-11-2025) · Datadialogen · Realisatie IBDS · https://realisatieibds.nl/groups/view/9613b137-db71-4500-9063-4814d0f6b704/datadialogen/wiki/view/36fa5e9f-7d52-4a50-8e5b-4635fe0bb94c/datadialoog-datadeling-drones · published ? · [f9ebf9e7-2c0f-4387-9fea-09d05afecc8d]
+   - stage = "deployed" · words: "Deze overheidsorganisaties zetten drones in voor inspectie- en toezichtstaken."
+     EN: "These government organizations use drones for inspection and supervision tasks."
+     second reader: The page says these government organizations use drones for inspection and supervision tasks; Rijkswaterstaat is named among them.
+   ids: 22a48bec-c5ef-49c5-9fa4-c6fa0e5c0f12
+
+#26 stage · second reader: ok · {"stage":"deployed"}
+   page: Met een drone houdt Rijkswaterstaat ‘omrijders’ rond Eindhoven in de gaten tijdens het werk aan de A2/N2 (Wayback Machine copy of 2022-09-30) · https://web.archive.org/web/20220930032757/https://www.ed.nl/best-meierijstad-en-son/met-een-drone-houdt-rijkswaterstaat-omrijders-rond-eindhoven-in-de-gaten-tijdens-het-werk-aan-de-a2-n2~a532b34f/ · published ? · [99b06172-3a70-49cf-92c4-e51d61f11112]
+   - stage = "deployed" · words: "Met drones monitort een team van Rijkswaterstaat de verkeers situatie rondom afslag A2"
+     EN: "A team from Rijkswaterstaat monitors the traffic situation around exit A2 with drones"
+     second reader: The page says Rijkswaterstaat monitors traffic with drones, supporting a deployed stage.
+   ids: 5129e995-2f8d-4ec0-896a-91254f0580e8
+
+#27 stage · second reader: ok · {"stage":"deployed"}
+   page: De inzet van drones bij incidenten · https://rwsinnoveert.nl/@304692/inzet-drones-incidenten/ · published ? · [b09da0fe-f842-4108-b9b9-2c012fc5133a]
+   - stage = "deployed" · words: "Rijkswaterstaat zet drones in bij incidenten, op water- en snelwegen."
+     EN: "Rijkswaterstaat deploys drones at incidents, on waterways and highways."
+     second reader: The passage says Rijkswaterstaat uses drones at incidents, on waterways and highways.
+   ids: 89150f77-7329-4e03-82e9-75903cca4348
+
+#28 stage · second reader: ok · {"stage":"intent"}
+   page: De inzet van drones bij incidenten · https://rwsinnoveert.nl/@304692/inzet-drones-incidenten/ · published ? · [b09da0fe-f842-4108-b9b9-2c012fc5133a]
+   - stage = "intent" · words: "In 2025 starten hiervoor praktijktesten op meerdere locaties in Nederland."
+     EN: "In 2025, field tests for this will start at several locations in the Netherlands."
+     second reader: The future start of practical tests supports intent, not a running pilot.
+   - date = "2025" · words: "In 2025 starten hiervoor praktijktesten op meerdere locaties in Nederland."
+     EN: "In 2025, field tests for this will start at several locations in the Netherlands."
+     second reader: The passage explicitly says the practical tests start in 2025.
+   ids: cac13cb6-320b-4013-9a1b-97cbc7166005,40ae268f-46e4-4030-9ea8-21f4bd347c28  (date row: 40ae268f-46e4-4030-9ea8-21f4bd347c28)
+
+#29 stage · second reader: ok · {"stage":"deployed"}
+   page: Waar mag een drone-in-a-box staan? - Dutch Drone Delta · https://www.dutchdronedelta.nl/waar-mag-een-drone-in-a-box-staan/ · published ? · [fca26628-263f-4d69-8c44-eefa662989e1]
+   - stage = "deployed" · words: "Daar werkt Rijkswaterstaat samen met de Provincie Noord-Holland en het Nationale Databank Wegverkeer met een DJI Dock 2, onder meer voor incidentmanagement op weg en water."
+     EN: "There, Rijkswaterstaat works with the Province of North Holland and the National Databank Wegverkeer with a DJI Dock 2, including for incident management on road and water."
+     second reader: The present-tense passage says Rijkswaterstaat works with the named partners using a DJI Dock 2.
+   ids: 9baa71ed-b33e-4d83-9c86-03945e08c0d8
+
+#30 stage · second reader: wrong · {"stage":"pilot"}
+   page: Start proef met drones voor snelle afhandeling van incidenten op weg en water - Smart Patrol · https://smartpatrol.nl/nieuws/start-proef-met-drones-voor-snelle-afhandeling-van-incidenten-op-weg-en-water · published ? · [0c259560-fc08-46b6-8a11-a9e3f05ce4fa]
+   - stage = "pilot" · words: "Voor Rijkswaterstaat is het testen met op afstand bestuurde drones van grote meerwaarde."
+     EN: "For Rijkswaterstaat, testing remotely controlled drones is of great value."
+     second reader: This says testing is valuable to Rijkswaterstaat; it does not establish that Rijkswaterstaat is running a pilot.
+   - date = "2026-04" · words: "De proef vindt plaats bij de Kooybrug in Den Helder en loopt vanaf 8 juli tot en met april 2026."
+     EN: "The trial takes place at the Kooybrug in Den Helder and runs from 8 July through April 2026."
+     second reader: The passage explicitly says the trial runs through April 2026.
+   ids: 85acfae6-d329-4850-b174-97e17cfe66cf,3d12fa37-fa84-4198-be55-578746a4caf5  (date row: 3d12fa37-fa84-4198-be55-578746a4caf5)
+
+#31 stage · second reader: ok · {"stage":"deployed"}
+   page: RWS droneteam - Smart Patrol · https://smartpatrol.nl/rws-droneteam · published ? · [c27edafe-ccab-4a7b-befc-e39cf61c8664]
+   - stage = "deployed" · words: "Sinds 2020 is het RWS-droneteam een vast onderdeel van de Rijkswaterstaat-organisatie."
+     EN: "Since 2020, the RWS drone team has been a permanent part of the Rijkswaterstaat organisation."
+     second reader: Since 2020 the team has been a permanent part of the Rijkswaterstaat organization, supporting deployed status.
+   - date = "2020" · words: "Sinds 2020 is het RWS-droneteam een vast onderdeel van de Rijkswaterstaat-organisatie."
+     EN: "Since 2020, the RWS drone team has been a permanent part of the Rijkswaterstaat organisation."
+     second reader: The cited passage explicitly gives 2020.
+   ids: 3d7cfe7c-e667-47d4-8258-3b8ab5f3b40e,bd140b23-8479-4f91-9144-4ac49cb95f17  (date row: bd140b23-8479-4f91-9144-4ac49cb95f17)
+
+#32 stage · second reader: ok · {"stage":"pilot"}
+   page: Sneller ter plaatse met drone bij pech-of ongeval · https://www.noord-holland.nl/Actueel/Archief/2026/April_2026/Sneller_ter_plaatse_met_drone_bij_pech_of_ongeval · published ? · [496ba582-9121-41d8-a1a9-ae42a9ba891a]
+   - stage = "pilot" · words: "Dat gebeurt in samenwerking met Rijkswaterstaat en Nationaal Dataportaal wegverkeer."
+     EN: "This is being done in collaboration with Rijkswaterstaat and the National Road Traffic Data Portal."
+     second reader: Rijkswaterstaat is explicitly named as a partner in the extended trial.
+   ids: 21224c23-eabf-4382-80bc-bf9fc13f3d64
+
+#33 stage · second reader: ok · {"stage":"deployed"}
+   page: Hoe Rijkswaterstaat Drones Gebruikt Tijdens Incidenten met AirHub | AirHub · https://www.airhub.app/nl/resources/how-rijkswaterstaat-uses-drones-during-incidents · published ? · [f3dea2a1-64e8-4735-88b1-da3c183f6b9a]
+   - stage = "deployed" · words: "Voordat Rijkswaterstaat AirHub gebruikte, hielden ze al hun vluchten bij in Excel-sheets. Dit was niet alleen een tijdrovende taak, maar ook minder nauwkeurig. Nu is het voornaamste gebruik van de AirHub-software door Rijkswaterstaat om compliant te blijven."
+     EN: "Before Rijkswaterstaat used AirHub, they kept track of all their flights in Excel sheets. This was not only time-consuming, but also less accurate. Now the primary use of the AirHub software by Rijkswaterstaat is to remain compliant."
+     second reader: The page says AirHub is currently used by Rijkswaterstaat, supporting the deployed stage.
+   ids: 1ca47bf6-939e-4d97-8850-ad01748892da
+
+#34 stage · second reader: ok · {"stage":"pilot"}
+   page: https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=4242d2df-0fe4-4b0e-81d4-7e25cc6e6b6d · https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=4242d2df-0fe4-4b0e-81d4-7e25cc6e6b6d · published ? · [9f3faaa4-5c3e-4569-9fcf-e6bc32cc551e]
+   - stage = "pilot" · words: "De pilot wordt uitgevoerd in samenwerking met Rijkswaterstaat (programma Drone2Go) en het Nationaal Dataportaal Wegverkeer (NDW)."
+     second reader: The page explicitly describes the project as a pilot carried out with Rijkswaterstaat and NDW.
+   ids: d5b5d76a-fb3c-411c-bcdd-cc7da9b6a3d4
+
+#35 stage · second reader: missed · {"stage":"intent"}
+   page: Hoe Rijkswaterstaat Drones Gebruikt Tijdens Incidenten met AirHub | AirHub · https://www.airhub.app/nl/resources/how-rijkswaterstaat-uses-drones-during-incidents · published ? · [f3dea2a1-64e8-4735-88b1-da3c183f6b9a]
+   - stage = "intent" · words: "Binnenkort zullen ze ook onze trainingsomgeving implementeren om hun ervaring nog verder te verbeteren."
+     second reader: Found by the second reader.
+   ids: 30b16f4c-f09a-4239-812b-e1ae3e3440f9
+
+#36 stage · second reader: ok · {"stage":"deployed"}
+   page: Zomerschool Drones in de infrasector | Platform WOW · https://platformwow.nl/terugblikken/2024/08/zomerschool-drones-in-de-infrasector · published ? · [159e4206-5abb-441d-bc43-8b6a1d262e4a]
+   - stage = "deployed" · words: "Rijkswaterstaat met 25 piloten werkt, die samen 24 uur per dag, 7 dagen per week beschikbaar zijn"
+     EN: "Rijkswaterstaat works with 25 pilots, who together are available 24 hours a day, 7 days a week"
+     second reader: The page says Rijkswaterstaat works with 25 pilots who are available around the clock, supporting that drones are in use.
+   ids: cfb2fe25-df9c-47a2-937c-82dc6500f73f
+
+#37 stage · second reader: ok · {"stage":"pilot"}
+   page: Jaarplan Smart Patrol 2026 · https://open.rijkswaterstaat.nl/publish/pages/222736/jaarplan_2026_smart_patrol.pdf · published ? · [75a87f04-44aa-4e96-80e6-ea435123b447]
+   - stage = "pilot" · words: "Dit jaar ronden we onze praktijkproef in Noord-Holland af. Op andere locaties blijven we doorgaan met testen in de praktijk."
+     EN: "This year we will complete our practical trial in North Holland. At other locations, we will continue testing in practice."
+     second reader: The page says the Noord-Holland praktijkproef is being completed and practical testing continues elsewhere, supporting pilot stage.
+   - date = "2026" · words: "Resultaatverwachting 2026"
+     EN: "Expected results 2026"
+     second reader: “Resultaatverwachting 2026” states the year 2026.
+   ids: 5619709e-5485-4d86-b3de-e08357149d7b,304383aa-bd60-4b5c-bef9-ea3520e453f1  (date row: 304383aa-bd60-4b5c-bef9-ea3520e453f1)
+
+#38 stage · second reader: ok · {"stage":"pilot"}
+   page: Intertraffic · https://www.noord-holland.nl/Onderwerpen/Verkeer_vervoer/Innovatie_verkeer_en_vervoer/Intertraffic · published ? · [2de5dd69-d8db-4251-8e64-e41bc81dd0b6]
+   - stage = "pilot" · words: "De eerste tests met het inzetten van drones bij pech en ongevallen op weg en water zijn succesvol verlopen. De proef vindt plaats bij de Kooybrug in Den Helder"
+     EN: "The first tests of using drones for breakdowns and accidents on roads and waterways have been successful. The trial is taking place at the Kooy Bridge in Den Helder"
+     second reader: The text describes tests and a trial taking place, which supports pilot.
+   - date = "2026-04" · words: "De proef loopt tot april 2026."
+     EN: "The trial runs until April 2026."
+     second reader: The text says the trial runs until April 2026.
+   ids: 1cce7d16-874e-45aa-9569-2dfea3438fb1,fa9a15ba-a737-4ac8-9ff2-01febe55d133  (date row: fa9a15ba-a737-4ac8-9ff2-01febe55d133)
+
+#39 stage · second reader: ok · {"stage":"pilot"}
+   page: Succesvolle proef met drones bij pech of ongeval in Noord-Holland · https://stadszaken.nl/artikel/8517/succesvolle-proef-met-drones-bij-pech-of-ongeval-in-noord-holland · published ? · [ae45adb4-7072-43c1-817f-475d7f702ed4]
+   - stage = "pilot" · words: "De komende maanden testen Noord-Holland, Rijkswaterstaat en het Nationaal Dataportaal Wegverkeer of de drone volledig op afstand en autonoom inzetbaar is bij incidenten."
+     EN: "In the coming months, North Holland, Rijkswaterstaat and the National Road Traffic Data Portal will test whether the drone can be deployed fully remotely and autonomously in incidents."
+     second reader: The passage says Rijkswaterstaat is testing whether the drone can be used autonomously.
+   - date = "2026-04" · words: "De proef loopt tot april 2026."
+     EN: "The trial runs until April 2026."
+     second reader: The page states that the trial runs until April 2026.
+   ids: f9f94a6e-c371-4cbf-bf39-e66e56599cf1,de722814-5c7a-487c-bec7-4fe53867bd79  (date row: de722814-5c7a-487c-bec7-4fe53867bd79)
+
+#40 stage · second reader: ok · {"stage":"pilot"}
+   page: Rijkswaterstaat test in Den Helder met drone die naar incidenten vliegt - Smart Patrol · https://smartpatrol.nl/nieuws/rijkswaterstaat-test-in-den-helder-met-drone-die-naar-incidenten-vliegt · published ? · [1636d076-6696-4146-8e60-123845d7cdd9]
+   - stage = "pilot" · words: "Nu begint de volgende fase van het project, waarbij Rijkswaterstaat samen met de provincie Noord-Holland en het Nationaal Dataportaal Wegverkeer onderzoekt of de drone ook op grote afstand via een computer bestuurd kan worden."
+     EN: "The next phase of the project now begins, in which Rijkswaterstaat, together with the province of Noord-Holland and the National Data Portal for Road Traffic, is investigating whether the drone can also be controlled remotely via a computer."
+     second reader: The page describes an ongoing project phase investigating remote control of the drone, supporting pilot.
+   - date = "2026-04" · words: "De proef loopt tot en met april 2026."
+     EN: "The trial runs through April 2026."
+     second reader: The page says the trial runs through April 2026.
+   ids: 239775a6-db1b-4708-8510-d77f97145ab5,97675d3f-8b5e-4d3e-83df-f1e833c8c0c7  (date row: 97675d3f-8b5e-4d3e-83df-f1e833c8c0c7)
+
+#41 stage · second reader: ok · {"stage":"deployed"}
+   page: Rijkswaterstaat test in Den Helder met drone die naar incidenten vliegt - Smart Patrol · https://smartpatrol.nl/nieuws/rijkswaterstaat-test-in-den-helder-met-drone-die-naar-incidenten-vliegt · published ? · [1636d076-6696-4146-8e60-123845d7cdd9]
+   - stage = "deployed" · words: "Bij Rijkswaterstaat maken we al jaren gebruik van drones."
+     EN: "At Rijkswaterstaat, we have been using drones for years."
+     second reader: The page says Rijkswaterstaat has used drones for years, supporting deployed status.
+   ids: 82044754-7661-4089-a968-f13fd366c97c
+
+#42 money/grant · second reader: missed · {"grant.programme":"Smart Patrol"}
+   page: Rijkswaterstaat tests new drones for faster incident response · https://www.rijkswaterstaat.nl/en/news/archive/2026/02/rijkswaterstaat-tests-remotely-operated-drones-for-faster-incident-response · published ? · [c9c32fef-7489-4d57-8618-e6a003777fb3]
+   - grant.programme = "Smart Patrol" · words: "The drone tests are part of our Smart Patrol shipping innovation programme."
+     second reader: Found by the second reader.
+   ids: 4dc57a56-91a6-4f91-868b-bd6a146ed1b4
+
+#43 people · second reader: ok · {"proofType":"quoted","role":"Rijkswaterstaat"}
+   page: Dutch Drone Delta lanceert checklist voor drone-in-a-box: Eerste integrale leidraad voor veilige en schaalbare drone-locaties - Emerce · https://www.emerce.nl/wire/dutch-drone-delta-lanceert-checklist-droneinabox-eerste-integrale-leidraad-veilige-schaalbare-dronelocaties · published ? · [9669e7aa-463c-40cf-878a-94d96b633b62]
+   - proofType = "quoted" · words: "Ariea Vermeulen (Rijkswaterstaat): “Er was nog geen heldere, eenduidige richtlijn."
+     EN: "Ariea Vermeulen (Rijkswaterstaat): “There was no clear, uniform guideline yet."
+     second reader: The passage contains a direct quotation from Ariea Vermeulen.
+   - role = "Rijkswaterstaat" · words: "Ariea Vermeulen (Rijkswaterstaat): “Er was nog geen heldere, eenduidige richtlijn."
+     EN: "Ariea Vermeulen (Rijkswaterstaat): “There was no clear, uniform guideline yet."
+     second reader: Rijkswaterstaat is written next to Ariea Vermeulen.
+   ids: b3b3a759-b300-431f-bea9-74d6fd18967a,9dc99e4d-9715-43fa-a359-b087e356331a
+
+#44 people · second reader: wrong · {"role":"coördinator van het droneprogramma bij Rijkswaterstaat","proofType":"quoted","championRole":"running"}
+   page: Een landelijk netwerk van automatische drones | Magazines Rijkswaterstaat · https://www.magazinesrijkswaterstaat.nl/actueel/magazines/smartmobility/2025/05/drone2go · published ? · [4a333753-e654-4647-aa99-11f3176c13e0]
+   - role = "coördinator van het droneprogramma bij Rijkswaterstaat" · words: "Ariea Vermeulen, coördinator van het droneprogramma bij Rijkswaterstaat"
+     EN: "Ariea Vermeulen, coordinator of the drone programme at Rijkswaterstaat"
+     second reader: The page names Ariea Vermeulen as coordinator of Rijkswaterstaat’s drone programme.
+   - proofType = "quoted" · words: "“We zien grote maatschappelijke meerwaarde in deze ontwikkeling, daarom werken we samen met andere overheidspartners aan dit netwerk”, legt Ariea Vermeulen uit."
+     EN: "“We see great societal value in this development, which is why we are working with other government partners on this network,” explains Ariea Vermeulen."
+     second reader: The passage attributes a direct quotation to Ariea Vermeulen.
+   - championRole = "running" · words: "Ariea Vermeulen, coördinator van het droneprogramma bij Rijkswaterstaat"
+     EN: "Ariea Vermeulen, coordinator of the drone programme at Rijkswaterstaat"
+     second reader: The passage identifies her as programme coordinator but does not say she is running it.
+   ids: e12ed2b4-669e-4ab5-8d22-47c3f2011bf5,8044bbdc-21f0-4cc4-91d9-016304a0c314,bc3fc71c-f1ca-4245-92d2-a17f14c6476b
+
+#45 people · second reader: ok · {"role":"betrokken bij het Drone2Go-project"}
+   page: Dronesector kritisch op DroneBoost: ‘Innoveren met de handrem erop’ | Dronewatch · https://www.dronewatch.nl/2025/03/07/dronesector-kritisch-op-droneboost/ · published ? · [51ca81df-bf43-4423-b526-e204464fa4e9]
+   - role = "betrokken bij het Drone2Go-project" · words: "Ariea Vermeulen, betrokken bij het Drone2Go-project van Rijkswaterstaat."
+     second reader: The page identifies Ariea Vermeulen as involved in Rijkswaterstaat’s Drone2Go project.
+   ids: 36524a12-6a70-42f0-a417-22c58aa562e1
+
+#46 people · second reader: ok · {"role":"van Rijkswaterstaat","proofType":"quoted"}
+   page: Waar mag een drone-in-a-box staan? - Dutch Drone Delta · https://www.dutchdronedelta.nl/waar-mag-een-drone-in-a-box-staan/ · published ? · [fca26628-263f-4d69-8c44-eefa662989e1]
+   - role = "van Rijkswaterstaat" · words: "Volgens Ariea Vermeulen van Rijkswaterstaat was de aanleiding eenvoudig."
+     EN: "According to Ariea Vermeulen of Rijkswaterstaat, the reason was simple."
+     second reader: The passage identifies Ariea Vermeulen as being from Rijkswaterstaat.
+   - proofType = "quoted" · words: "Volgens Ariea Vermeulen van Rijkswaterstaat was de aanleiding eenvoudig. “Er was nog niks. Geen heldere, eenduidige richtlijn waar je aan moet voldoen."
+     EN: "According to Ariea Vermeulen of Rijkswaterstaat, the reason was simple. “There was nothing yet. No clear, unambiguous guideline that you have to meet."
+     second reader: The passage directly quotes Ariea Vermeulen.
+   ids: c6901e34-ad99-425b-b423-1f70615c39ad,a108abef-4527-41b1-b129-0e657d57d8d2
+
+#47 people · second reader: ok · {"role":"Ariea Vermeulen"}
+   page: Zomerschool Drones in de infrasector | Platform WOW · https://platformwow.nl/terugblikken/2024/08/zomerschool-drones-in-de-infrasector · published ? · [159e4206-5abb-441d-bc43-8b6a1d262e4a]
+   - role = "Ariea Vermeulen" · words: "Ariea Vermeulen vertelde dat Rijkswaterstaat met 25 piloten werkt"
+     EN: "Ariea Vermeulen said that Rijkswaterstaat works with 25 pilots"
+     second reader: The passage names Ariea Vermeulen and attributes the statement about Rijkswaterstaat's pilots to her.
+   ids: 38c3d57e-f9b1-4eb8-bbf4-ab7eaae5f40c
+
+#48 people · second reader: ok · {"role":"Trekker"}
+   page: Jaarplan Smart Patrol 2026 · https://open.rijkswaterstaat.nl/publish/pages/222736/jaarplan_2026_smart_patrol.pdf · published ? · [75a87f04-44aa-4e96-80e6-ea435123b447]
+   - role = "Trekker" · words: "Trekker: Ariea Vermeulen"
+     EN: "Lead: Ariea Vermeulen"
+     second reader: The page gives “Trekker: Ariea Vermeulen.”
+   ids: 493914ae-792d-4ed1-a156-e06299d2a70e
+
+#49 date · second reader: ok · {}
+   page: Case study: Automatische drone-inzet bij incidenten in Den Helder, in samenwerking met Rijkswaterstaat – Dronebotics B.V. · https://nl.dronebotics.nl/dronebotics-rijkswaterstaat-drone2go-den-helder/ · published ? · [20fa0442-8733-4dda-91e0-fa92d7c9e4b9]
+   - date = "2025-07" · words: "tussen juli 2025 en april 2026"
+     EN: "between July 2025 and April 2026"
+     second reader: The passage states the period began in July 2025.
+   ids: b2d9fbbc-802b-49d3-8325-b683a9bc55eb  (date row: b2d9fbbc-802b-49d3-8325-b683a9bc55eb)
+
+========== ACCOUNT a7419a4f-ed3d-4c0c-8c6d-7642bc81a0a8 · Municipality of Breda | Gemeente Breda · 29 facts waiting
+
+#1 dock · second reader: missed · {"site":"Bedrijventerrein Hazeldonk"}
+   page: Ondernemend Breda (PDF, all 43 pages) · https://breda.begrotingsapp.nl/Data/babdfcb2-4331-49d6-876c-d1d8366d0768/Public/jaarstukken-2024%20-%20ondernemend-breda.pdf · published ? · [956162b3-cf04-40fb-b916-38917019c843]
+   - site = "Bedrijventerrein Hazeldonk" · words: "Op bedrijventerrein Hazeldonk heeft in 2024 meerdere keren per dag een op afstand bestuurde drone gevlogen."
+     second reader: Found by the second reader.
+   ids: 3f61dd28-b86b-4678-88f6-2f02f4c8af5c
+
+#2 dock · second reader: missed · {"site":"bedrijventerrein Hazeldonk"}
+   page: Privacyverklaring technische test inzet vliegende drone met camera | Gemeente Breda · https://www.breda.nl/privacyverklaring-technische-test-inzet-vliegende-drone-met-camera · published ? · [9f608ad9-1cc5-43c5-937d-10f42ae5f871]
+   - site = "bedrijventerrein Hazeldonk" · words: "De gemeente Breda test het gebruik van een geautomatiseerd vliegende drone met een camera (hierna: drone) op bedrijventerrein Hazeldonk."
+     second reader: Found by the second reader.
+   ids: 052bd86d-11cc-4bd1-9526-29be21191283
+
+#3 dock · second reader: ok · {"site":"bedrijventerrein Hazeldonk"}
+   page: BredaVandaag: Criminelen betrappen met een drone-bij Hazeldonk gaat Breda het testen – BREDATA · https://bredata.nl/criminelen-betrappen-met-een-drone-bij-hazeldonk-gaat-breda-het-testen/ · published ? · [ed320404-680f-4681-8ddf-ab0b5a7b99c1]
+   - site = "bedrijventerrein Hazeldonk" · words: "Op het dak van één van de bedrijven op bedrijventerrein Hazeldonk staat sinds kort een ‘box’ met daarin een op afstandbestuurbare drone."
+     EN: "On the roof of one of the businesses at the Hazeldonk business park there has recently been a ‘box’ containing a remotely controlled drone."
+     second reader: The passage names bedrijventerrein Hazeldonk as the site.
+   ids: e8f5926c-9260-4ab7-be54-feb12c0699c5
+
+#4 stage · second reader: wrong · {"stage":"pilot"}
+   page: Proeftuin Bedrijventerreinen Breda, proeftuin Hazeldonk · https://vng.nl/praktijkvoorbeelden/proeftuin-bedrijventerreinen-breda-proeftuin-hazeldonk · published ? · [72301c90-1019-49fd-a6d3-8da5f810573a]
+   - stage = "pilot" · words: "In de pilot is het terrein Hazeldonk ingericht als proeftuin voor bedrijventerreinen."
+     EN: "In the pilot, the Hazeldonk site was set up as a testing ground for business parks."
+     second reader: The passage explicitly describes Hazeldonk as set up as a pilot.
+   - stage = "deployed" · words: "Een belangrijke rol ligt bij de inzet van de drone. Hiermee zijn 5 projecten uitgevoerd."
+     EN: "An important role is played by the use of the drone. Five projects have been carried out with it."
+     second reader: The passage says five projects were carried out, but does not establish that the drone is currently in use; it supports a pilot stage.
+   ids: 92d380b4-df80-4ac6-9e7b-db60ef456138,65a65d62-fcf4-4837-a180-411b796f8e2d
+
+#5 stage · second reader: ok · {"stage":"ended"}
+   page: Proeftuin Bedrijventerreinen Breda, proeftuin Hazeldonk · https://vng.nl/praktijkvoorbeelden/proeftuin-bedrijventerreinen-breda-proeftuin-hazeldonk · published ? · [72301c90-1019-49fd-a6d3-8da5f810573a]
+   - stage = "ended" · words: "December 2024 zijn de lopende pilots afgerond."
+     EN: "The ongoing pilots were completed in December 2024."
+     second reader: It states that the ongoing pilots were completed in December 2024, supporting ended for those pilots.
+   - date = "2024-12" · words: "December 2024 zijn de lopende pilots afgerond."
+     EN: "The ongoing pilots were completed in December 2024."
+     second reader: The passage states December 2024.
+   ids: a09bce47-6f07-4f77-bd5e-174a07bd8109,69150fc2-dd1e-47dc-a4e1-892100107fa9  (date row: 69150fc2-dd1e-47dc-a4e1-892100107fa9)
+
+#6 stage · second reader: wrong · {"stage":"deployed"}
+   page: Bredata droneproject · https://www.mapture.ai/nl/portfolio-collections/consultancy-services/bredata-drone-inzet · published ? · [b25feed3-aab8-4e1c-a9c8-6f90340f6f2c]
+   - stage = "deployed" · words: "Op 21 juni 2024 kon wethouder Carla Kranenborg-van Eerd de drone met één druk op de knop vanaf het stadhuis lanceren, zodat deze over het bedrijventerrein bij de Belgische grens kon vliegen."
+     EN: "On 21 June 2024, alderwoman Carla Kranenborg-van Eerd could launch the drone with one press of a button from the town hall, so it could fly over the business park near the Belgian border."
+     second reader: The passage describes the ability to launch the drone, not that it was deployed.
+   - date = "2024-06-21" · words: "Op 21 juni 2024 kon wethouder Carla Kranenborg-van Eerd de drone met één druk op de knop vanaf het stadhuis lanceren, zodat deze over het bedrijventerrein bij de Belgische grens kon vliegen."
+     EN: "On 21 June 2024, alderwoman Carla Kranenborg-van Eerd could launch the drone with one press of a button from the town hall, so it could fly over the business park near the Belgian border."
+     second reader: The passage gives the date as 21 June 2024.
+   ids: 9b62a159-9411-4ef2-90e5-6764f9d111a5,251dec9d-2270-4938-9798-5c53d39bdbc1  (date row: 251dec9d-2270-4938-9798-5c53d39bdbc1)
+
+#7 stage · second reader: ok · {"stage":"pilot"}
+   page: Ondernemend Breda (PDF, all 43 pages) · https://breda.begrotingsapp.nl/Data/babdfcb2-4331-49d6-876c-d1d8366d0768/Public/jaarstukken-2024%20-%20ondernemend-breda.pdf · published ? · [956162b3-cf04-40fb-b916-38917019c843]
+   - stage = "pilot" · words: "In 2025 denken we na over een mogelijk vervolg op deze pilot."
+     EN: "In 2025 we will consider a possible follow-up to this pilot."
+     second reader: The page calls the possible continuation a pilot, supporting the proposed pilot stage.
+   ids: f9e92493-c090-4aa8-9221-f8fd47f452f0
+
+#8 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://bredata.nl/wp-content/uploads/2025/04/Drone-regels-Gemeente-Breda.pdf · https://bredata.nl/wp-content/uploads/2025/04/Drone-regels-Gemeente-Breda.pdf · published ? · [45274d12-b305-4489-8a76-6baa35e3f8c1]
+   - stage = "deployed" · words: "De gemeente Breda werkt uiteraard alleen met uitvoerders, die zich houden aan de regels."
+     EN: "The municipality of Breda, of course, only works with operators who comply with the rules."
+     second reader: The sentence says Breda works only with operators who follow the rules; it does not establish that a drone programme is deployed.
+   ids: 578ae1b6-df3f-4656-bfa0-ecb1b70587a2
+
+#9 stage · second reader: ok · {"stage":"pilot"}
+   page: Privacyverklaring technische test inzet vliegende drone met camera | Gemeente Breda · https://www.breda.nl/privacyverklaring-technische-test-inzet-vliegende-drone-met-camera · published ? · [9f608ad9-1cc5-43c5-937d-10f42ae5f871]
+   - stage = "pilot" · words: "Er vindt vooralsnog alleen een test plaats voor zowel de bruikbaarheid van de drone als de beelden."
+     EN: "For the time being, a test is being carried out only for the usability of the drone and the images."
+     second reader: The page describes an ongoing test, which supports the pilot stage.
+   - date = "2024-11-30" · words: "De test duurt tot 30 november 2024."
+     EN: "The test runs until 30 November 2024."
+     second reader: The page states that the test lasts until 30 November 2024.
+   ids: d1c0a0c0-23ae-432f-86d5-b1b62fed9d7c,57f65ac0-fc99-4f5f-af88-0d0a452afab5  (date row: 57f65ac0-fc99-4f5f-af88-0d0a452afab5)
+
+#10 stage · second reader: ok · {"stage":"pilot"}
+   page: AI in beeldherkenning vanuit de drone · https://connectedworlds.nl/cases/ai-in-beeldherkenning-vanuit-de-drone/ · published ? · [b7264592-cbdf-4823-aaef-673375123c74]
+   - stage = "pilot" · words: "Met de pilots wordt de technische werking van innovatieve toepassingen uitgeprobeerd."
+     EN: "The technical operation of innovative applications is being tested through the pilots."
+     second reader: The page says the pilots test the technical operation of innovative applications.
+   ids: 1d6b307a-3a40-4be2-81a7-d80a5fe17b6b
+
+#11 stage · second reader: ok · {"stage":"deployed"}
+   page: AI in beeldherkenning vanuit de drone · https://connectedworlds.nl/cases/ai-in-beeldherkenning-vanuit-de-drone/ · published ? · [b7264592-cbdf-4823-aaef-673375123c74]
+   - stage = "deployed" · words: "Een van de meest aansprekende innovaties is het meervoudig gebruik van een drone die permanent op Hazeldonk gestationeerd is."
+     EN: "One of the most striking innovations is the multiple use of a drone that is permanently stationed at Hazeldonk."
+     second reader: The drone is described as permanently stationed at Hazeldonk and used for routes.
+   ids: 99521959-44f6-4058-be42-b995c4a23c9f
+
+#12 stage · second reader: ok · {"stage":"pilot"}
+   page: Drone blijkt effectief middel voor veiliger en schoner Hazeldonk: ‘Maar de wetgeving blijft krom’ · https://www.bredavandaag.nl/algemeen/algemeen/444692/drone-blijkt-effectief-middel-voor-veiliger-en-schoner-hazeld · published ? · [7c409462-f4a8-4bd3-a967-c8ddddadb9e7]
+   - stage = "pilot" · words: "Bijna een jaar heeft Breda bij Hazeldonk tests uitgevoerd met een multi-inzetbare drone."
+     EN: "For almost a year, Breda conducted tests with a multi-purpose drone at Hazeldonk."
+     second reader: The text says Breda conducted tests for almost a year, supporting a pilot stage.
+   - date = "2024" · words: "Op het dak van één van de bedrijven op bedrijventerrein Hazeldonk heeft sinds het voorjaar van 2024 een ‘box’ gestaan"
+     EN: "Since spring 2024, a ‘box’ has stood on the roof of one of the businesses at the Hazeldonk business park"
+     second reader: The quoted passage explicitly names 2024.
+   ids: 8cd43322-2858-450c-9f5f-a5d584d4c42d,7244c2a7-1733-4fb8-a679-7dbdec1d74da  (date row: 7244c2a7-1733-4fb8-a679-7dbdec1d74da)
+
+#13 stage · second reader: ok · {"stage":"ended"}
+   page: Drone blijkt effectief middel voor veiliger en schoner Hazeldonk: ‘Maar de wetgeving blijft krom’ · https://www.bredavandaag.nl/algemeen/algemeen/444692/drone-blijkt-effectief-middel-voor-veiliger-en-schoner-hazeld · published ? · [7c409462-f4a8-4bd3-a967-c8ddddadb9e7]
+   - stage = "ended" · words: "De test met de drone bij Hazeldonk is nu afgelopen."
+     EN: "The test with the drone at Hazeldonk has now ended."
+     second reader: The text explicitly says the test at Hazeldonk has now ended.
+   ids: b1d22d32-ba25-46f4-88f1-622c824b0d1c
+
+#14 stage · second reader: ok · {"stage":"pilot"}
+   page: Een drone boven de stad, wat komt daarbij kijken? · https://stadszaken.nl/artikel/6778/een-drone-boven-de-stad-wat-komt-daarbij-kijken · published ? · [5aaa5f36-0e99-420f-9997-c8934378d125]
+   - stage = "pilot" · words: "Vooralsnog betreft het een technische test zonder acties."
+     EN: "For the time being, it concerns a technical test without actions."
+     second reader: De technische test zonder acties ondersteunt de fase pilot.
+   ids: 35753e0e-d8db-4551-b894-3e38819c07bc
+
+#15 stage · second reader: wrong · {"stage":"pilot"}
+   page: BredaVandaag: Criminelen betrappen met een drone-bij Hazeldonk gaat Breda het testen – BREDATA · https://bredata.nl/criminelen-betrappen-met-een-drone-bij-hazeldonk-gaat-breda-het-testen/ · published ? · [ed320404-680f-4681-8ddf-ab0b5a7b99c1]
+   - stage = "pilot" · words: "Met die vluchten gaat Breda testen hoe de drone ingezet kan worden om de veiligheid op het bedrijventerrein te verhogen."
+     EN: "With these flights, Breda will test how the drone can be used to increase safety at the business park."
+     second reader: The passage explicitly describes testing how the drone can be used.
+   - stage = "deployed" · words: "Die drone gaat vanaf vandaag meerdere keren per week op ‘missie’, zoals dat bij drones heet, boven het gebied."
+     EN: "From today, the drone will go on a ‘mission’ several times a week over the area, as it is called with drones."
+     second reader: The drone is starting missions as part of tests; the page does not establish operational deployment.
+   ids: 3ce5379b-c903-4783-87cd-3db2dceffb81,7237092a-6eed-44a5-85df-483e5148c439
+
+#16 stage · second reader: - · {"stage":"pilot"}
+   page: https://bredata.nl/wp-content/uploads/2024/11/Verslag-2e-workshop-begeleidingsethiek-Hazeldonk.pdf · https://bredata.nl/wp-content/uploads/2024/11/Verslag-2e-workshop-begeleidingsethiek-Hazeldonk.pdf · published ? · [1a33588f-e9a5-4120-8174-d4e89142b6de]
+   - stage = "pilot" · words: "Op 17 september 2024 organiseerde Bredata op initiatief van Hans Nouwens een sessie begeleidingsethiek over de pilot met betrekking tot inzet van drones op Hazeldonk."
+     EN: "On 17 September 2024, Bredata organized a session on ethics guidance, at the initiative of Hans Nouwens, about the pilot concerning the use of drones at Hazeldonk."
+   - date = "2024-09-17" · words: "Op 17 september 2024 organiseerde Bredata op initiatief van Hans Nouwens een sessie begeleidingsethiek over de pilot met betrekking tot inzet van drones op Hazeldonk."
+     EN: "On 17 September 2024, Bredata organized a session on ethics guidance, at the initiative of Hans Nouwens, about the pilot concerning the use of drones at Hazeldonk."
+   ids: 3eb8497b-9d59-4492-94c9-c8f5e4c71f7c,e1c672c0-df89-4b6f-bf28-7a2c75da9e9b  (date row: e1c672c0-df89-4b6f-bf28-7a2c75da9e9b)
+
+#17 stage · second reader: wrong · {"stage":"intent"}
+   page: https://bredata.nl/wp-content/uploads/2023/04/Verslag-workshop-Begeleidingsethiek-Drones-Hazeldonk-21-9-2022.pdf · https://bredata.nl/wp-content/uploads/2023/04/Verslag-workshop-Begeleidingsethiek-Drones-Hazeldonk-21-9-2022.pdf · published ? · [b9dfea29-0e48-4544-8bdf-563aec71826f]
+   - stage = "intent" · words: "Onderzocht wordt of door de inzet van een drone met daaraan toegevoegd hardware & software zoals camera’s en sensoriek waar onder meer zwerfafval, foutparkeerders, ondermijnende activiteiten en wegdekslijtage kan worden opgespoord."
+     EN: "It is being investigated whether the deployment of a drone with added hardware & software such as cameras and sensors can detect litter, illegal parking, subversive activities and road surface wear."
+     second reader: The passage describes research into whether a drone could be used, not a programme explicitly at the intent stage; it also says this is one of four pilots.
+   ids: 32f4eaf6-41ff-4cde-8a7e-e574b74c451d
+
+#18 stage · second reader: ok · {"stage":"pilot"}
+   page: Proeftuin Hazeldonk-Gastveilige Bedrijventerreinen – BREDATA · https://bredata.nl/project/proeftuin-hazeldonk-gastveilige-bedrijventerreinen/ · published ? · [a03b5d0f-c25a-469e-bf86-aaebbec158b6]
+   - stage = "pilot" · words: "In de proeftuin worden diverse technologieën getest."
+     EN: "Various technologies are being tested in the testing ground."
+     second reader: The page says technologies are tested in the proefuin, supporting a pilot stage.
+   ids: c303b7db-9254-41c3-800a-10d4ccc857af
+
+#19 stage · second reader: wrong · {"stage":"intent"}
+   page: Initiatiefnemers | Drone Netwerk Gemeenten · https://dronenetwerkgemeenten.nl/initiatiefnemers/ · published ? · [82002d70-e40f-4936-b503-bd4d4330245a]
+   - stage = "intent" · words: "in 2021 het initiatief hebben genomen om hun samenwerking op het gebied van drones te bundelen"
+     EN: "took the initiative in 2021 to bundle their cooperation in the field of drones"
+     second reader: The passage describes a collaboration already initiated in 2021 and a current network, not an intent-only stage.
+   - date = "2021" · words: "Het Drone Netwerk Gemeenten bestaat inmiddels uit acht Nederlandse gemeenten die in 2021 het initiatief hebben genomen om hun samenwerking op het gebied van drones te bundelen."
+     EN: "The Drone Network of Municipalities now consists of eight Dutch municipalities that took the initiative in 2021 to bundle their cooperation in the field of drones."
+     second reader: The passage states that the initiative was taken in 2021.
+   ids: d7a75aa8-9237-4b79-9d42-e298a8950d51,5ca09a16-9923-444e-a0ee-36c8e56a216f  (date row: 5ca09a16-9923-444e-a0ee-36c8e56a216f)
+
+#20 stage · second reader: ok · {"stage":"pilot"}
+   page: Druk bezochte Talk of the Town ‘Drones: Innovatie in de leefomgeving!’ – BREDATA · https://bredata.nl/druk-bezochte-talk-of-the-town-drones-innovatie-in-de-leefomgeving/ · published ? · [6b9f3ae5-7d5b-4bc7-8e1e-6a9f85dfd1e0]
+   - stage = "pilot" · words: "de tweejarige dronetesten op Logistiek Centrum Hazeldonk"
+     EN: "the two-year drone tests at Logistics Centre Hazeldonk"
+     second reader: The two-year drone tests are explicitly mentioned, supporting a pilot stage.
+   ids: 7b48f5e1-ffd6-4270-b2ae-1790c31d9f21
+
+#21 stage · second reader: ok · {"stage":"deployed"}
+   page: Bredata drone project · https://www.mapture.ai/portfolio-collections/consultancy-services/bredata-drone-inzet · published ? · [2df1f104-33e3-4a59-a8b7-c04082fae9e2]
+   - stage = "deployed" · words: "On June 21, 2024, Alderman Carla Kranenborg-van Eerd was able to launch the drone from City Hall with the press of a button, allowing it to fly over the business park near the Belgian border."
+     second reader: The passage describes launching the drone and flying it over the business park, supporting deployed.
+   - date = "2024-06-21" · words: "On June 21, 2024, Alderman Carla Kranenborg-van Eerd was able to launch the drone from City Hall with the press of a button, allowing it to fly over the business park near the Belgian border."
+     second reader: The passage explicitly gives June 21, 2024.
+   ids: 4d34e914-825c-4606-bb3a-e721eb28e8f1,a0c8127e-1583-4942-a036-9daf5ed2c7e6  (date row: a0c8127e-1583-4942-a036-9daf5ed2c7e6)
+
+#22 stage · second reader: ok · {"stage":"pilot"}
+   page: Succesvolle bijeenkomst 16 april ‘Deep Dive Proeftuin Bedrijventerreinen’ bij Avans+ – BREDATA · https://bredata.nl/succesvolle-bijeenkomst-16-april-deep-dive-proeftuin-bedrijventerreinen-bij-avans/ · published ? · [7f1d1da0-b28c-4430-9267-f22c2e89f5b0]
+   - stage = "pilot" · words: "De afgelopen twee jaar zijn een aantal pilots uitgevoerd met toepassing van een drone, digital twin, kunstmatige intelligentie, sensoriek en diverse andere toepassingen."
+     EN: "Over the past two years, a number of pilots have been carried out using a drone, digital twin, artificial intelligence, sensors and various other applications."
+     second reader: The text says pilots using a drone were carried out over the past two years.
+   ids: 879dec80-f550-4767-ad2a-2669307bd407
+
+#23 stage · second reader: ok · {"stage":"intent"}
+   page: Succesvolle bijeenkomst 16 april ‘Deep Dive Proeftuin Bedrijventerreinen’ bij Avans+ – BREDATA · https://bredata.nl/succesvolle-bijeenkomst-16-april-deep-dive-proeftuin-bedrijventerreinen-bij-avans/ · published ? · [7f1d1da0-b28c-4430-9267-f22c2e89f5b0]
+   - stage = "intent" · words: "Nieuwe pilots zullen worden gestart"
+     EN: "New pilots will be started"
+     second reader: The text says new pilots will be started, which supports intent.
+   ids: 468c2d0c-72fd-4fb6-bc2c-9eea2e841b72
+
+#24 stage · second reader: ok · {"stage":"pilot"}
+   page: Municipality of Breda and ARVOO Imaging Products Use Drone Beyond Visual Line of Sight · https://www.parking.net/parking-news/arvoo-imaging-products-b-v/municipality-breda-use-drone-beyond-visual-line-of-sight · published ? · [ecc0d58e-1b3c-4785-bc30-ccae86856677]
+   - stage = "pilot" · words: "Bredata – part of the municipality of Breda – and collaborating parties are now testing the use of a drone in incidents such as traffic accidents and situations in which the fire alarm goes off."
+     second reader: The page says they are now testing the drone, which supports the pilot stage.
+   ids: 4a8864da-a43b-4f34-bc98-fd3dec39f07a
+
+#25 stage · second reader: ok · {"stage":"intent"}
+   page: Gemeente Breda - Inzet Drones Hazeldonk - Begeleidingsethiek · https://begeleidingsethiek.nl/cases/gemeente-breda-inzet-drones-hazeldonk/ · published ? · [2504ff8c-74d7-4fa6-8041-222c40a4b4c4]
+   - stage = "intent" · words: "Onderzocht wordt of door de inzet van een drone onder meer zwerfaval, foutparkeerders, ondermijnende activiteiten en wegdekslijtage kan worden opgespoord."
+     EN: "It is being investigated whether the use of a drone can detect, among other things, littering, illegal parking, subversive activities and road-surface wear."
+     second reader: “Onderzocht wordt of” describes an investigation into possible drone use, supporting intent.
+   ids: 14b45212-4827-40eb-9765-1367edbfbf3d
+
+#26 people · second reader: ok · {"role":"wethouder","proofType":"named_in_case_study"}
+   page: Bredata droneproject · https://www.mapture.ai/nl/portfolio-collections/consultancy-services/bredata-drone-inzet · published ? · [b25feed3-aab8-4e1c-a9c8-6f90340f6f2c]
+   - role = "wethouder" · words: "wethouder Carla Kranenborg-van Eerd"
+     EN: "alderwoman Carla Kranenborg-van Eerd"
+     second reader: The page identifies Carla Kranenborg-van Eerd as wethouder.
+   - proofType = "named_in_case_study" · words: "Op 21 juni 2024 kon wethouder Carla Kranenborg-van Eerd de drone met één druk op de knop vanaf het stadhuis lanceren"
+     EN: "On 21 June 2024, alderwoman Carla Kranenborg-van Eerd could launch the drone with one press of a button from the town hall"
+     second reader: The passage names the official in the case-study text.
+   ids: 88edc3ad-db9d-41dd-a8b9-ef28a73a7ab4,0e95d33a-f144-4ab2-956e-8ccc7559d7e2
+
+#27 people · second reader: ok · {"role":"wethouder"}
+   page: Drone blijkt effectief middel voor veiliger en schoner Hazeldonk: ‘Maar de wetgeving blijft krom’ · https://www.bredavandaag.nl/algemeen/algemeen/444692/drone-blijkt-effectief-middel-voor-veiliger-en-schoner-hazeld · published ? · [7c409462-f4a8-4bd3-a967-c8ddddadb9e7]
+   - role = "wethouder" · words: "wethouder Carla Kranenborg - van Eerd"
+     EN: "alderwoman Carla Kranenborg - van Eerd"
+     second reader: The words identify Carla Kranenborg - van Eerd as a wethouder.
+   - role = "projectleider Bredata" · words: "Hans Nouwens, projectleider Bredata"
+     EN: "Hans Nouwens, Bredata project leader"
+     second reader: The words identify Hans Nouwens as projectleider Bredata.
+   - role = "dronepiloot" · words: "dronepiloot Niels Klink"
+     EN: "drone pilot Niels Klink"
+     second reader: The words identify Niels Klink as a dronepiloot.
+   ids: 045277bd-7b6c-4d3f-8b80-eafb22f8f952,f1d7bbbc-1656-4bac-8875-db67d0765d6d,e79ad9a9-07fa-4fd4-bdb6-8dcb2819bbfa
+
+#28 people · second reader: ok · {"role":"wethouder","proofType":"quoted"}
+   page: BredaVandaag: Criminelen betrappen met een drone-bij Hazeldonk gaat Breda het testen – BREDATA · https://bredata.nl/criminelen-betrappen-met-een-drone-bij-hazeldonk-gaat-breda-het-testen/ · published ? · [ed320404-680f-4681-8ddf-ab0b5a7b99c1]
+   - role = "wethouder" · words: "”Maar de mogelijkheden zijn onbeperkt”, benadrukt wethouder Carla Kranenborg- Van Eerd."
+     EN: "“But the possibilities are unlimited,” emphasizes alderwoman Carla Kranenborg- Van Eerd."
+     second reader: The page identifies Carla Kranenborg- Van Eerd as a wethouder.
+   - proofType = "quoted" · words: "”Maar de mogelijkheden zijn onbeperkt”, benadrukt wethouder Carla Kranenborg- Van Eerd."
+     EN: "“But the possibilities are unlimited,” emphasizes alderwoman Carla Kranenborg- Van Eerd."
+     second reader: The passage directly quotes the named wethouder.
+   ids: d5e67fa2-aeb3-4792-b0d8-dc56bd0673a4,6c7790c8-394a-4cf8-b478-85d380c48189
+
+#29 people · second reader: ok · {"role":"Alderman"}
+   page: Bredata drone project · https://www.mapture.ai/portfolio-collections/consultancy-services/bredata-drone-inzet · published ? · [2df1f104-33e3-4a59-a8b7-c04082fae9e2]
+   - role = "Alderman" · words: "Alderman Carla Kranenborg-van Eerd"
+     second reader: The passage names Carla Kranenborg-van Eerd as an Alderman.
+   ids: 9887ca39-6c80-4840-b462-2703a9c764fa
+
+========== ACCOUNT ee052410-d734-4401-a498-3c7c3aa0f3e4 · Province of Noord-Holland | Provincie Noord-Holland · 32 facts waiting
+
+#1 dock · second reader: missed · {"site":"bij de Kooysluis"}
+   page: Succesvolle proef met drone voor incidenten krijgt vervolg · https://www.noord-holland.nl/Actueel/Archief/2025/November_2025/Succesvolle_proef_met_drone_voor_incidenten_krijgt_vervolg · published ? · [369fce0c-eaa9-42e8-a8a8-6967d32bcd10]
+   - site = "bij de Kooysluis" · words: "De drone heeft een bereik van 15 kilometer, omdat het om een proef gaat vliegt die drone niet verder dan 2 kilometer vanuit zijn basisstation bij de Kooysluis."
+     second reader: Found by the second reader.
+   ids: f1878f33-b9bf-479e-b23e-98d1b025050b
+
+#2 dock · second reader: ok · {"site":"Kooybrug in Den Helder"}
+   page: Zoekresultaten · https://www.noord-holland.nl/Home/Beheer/Zoekresultaten?q=drone · published ? · [12052443-8a1d-499a-bf2f-942aaf3ce513]
+   - site = "Kooybrug in Den Helder" · words: "Tijdens deze testen werd de drone bij de Kooybrug in Den Helder bestuurd door een dronepiloot die met afstandsbediening in de hand op dezelfde locatie stond."
+     EN: "During these tests, the drone at the Kooybrug in Den Helder was operated by a drone pilot standing at the same location with a remote control in hand."
+     second reader: The passage names the Kooybrug in Den Helder as the test location.
+   - date = "2025-11-24" · words: "Nieuws - Publicatiedatum: 24 november 2025"
+     EN: "News - Publication date: 24 November 2025"
+     second reader: The publication date is 24 November 2025.
+   ids: 5ef43d73-baf8-4a10-8b08-eafc97bbda42,a40fc0f9-c678-4845-b118-ece603542651  (date row: a40fc0f9-c678-4845-b118-ece603542651)
+
+#3 dock · second reader: missed · {"site":"Kooysluis"}
+   page: https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=4242d2df-0fe4-4b0e-81d4-7e25cc6e6b6d · https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=4242d2df-0fe4-4b0e-81d4-7e25cc6e6b6d · published ? · [9f3faaa4-5c3e-4569-9fcf-e6bc32cc551e]
+   - site = "Kooysluis" · words: "De dronevluchten zullen plaatsvinden vanaf een vaste locatie bij de Kooysluis."
+     second reader: Found by the second reader.
+   ids: 46068e1c-3941-46ed-8fc9-c3381cd1c1e6
+
+#4 dock · second reader: wrong · {"site":"de Rijks- en provinciale wegen N9, N99 en N250 en het Noordhollandsch Kanaal rond de Kooybrug in Den Helder"}
+   page: Besluitenlijst GS-vergadering 1 juli 2025 · https://www.noord-holland.nl/bestanden/pdf/Bestuur/Openbare%20besluitenlijst%20GS%201%20juli%202025.pdf · published ? · [c444ec8b-bc8f-4499-bba4-ff2c7ee05afa]
+   - site = "de Rijks- en provinciale wegen N9, N99 en N250 en het Noordhollandsch Kanaal rond de Kooybrug in Den Helder" · words: "De pilot vindt plaats op de Rijks- en provinciale wegen N9, N99 en N250 en het Noordhollandsch Kanaal rond de Kooybrug in Den Helder."
+     EN: "The pilot takes place on the national and provincial roads N9, N99 and N250 and the Noordhollandsch Kanaal around the Kooybrug in Den Helder."
+     second reader: The passage names these roads, the Noordhollandsch Kanaal, and the Kooybrug area in Den Helder as the pilot location.
+   - date = "2025-07" · words: "De pilot start in juli 2025 en eindigt april 2026."
+     EN: "The pilot starts in July 2025 and ends in April 2026."
+     second reader: The text gives a start in July 2025 and an end in April 2026; value 2025-07 omits the full date/year format requested.
+   ids: 105a3c85-ddfe-4e19-ab8d-e0aeb50e7472,019d714b-54f5-4b2f-8114-540c694fe314  (date row: 019d714b-54f5-4b2f-8114-540c694fe314)
+
+#5 stage · second reader: wrong · {"stage":"pilot"}
+   page: Succesvolle proef met drone voor incidenten krijgt vervolg · https://www.noord-holland.nl/Actueel/Archief/2025/November_2025/Succesvolle_proef_met_drone_voor_incidenten_krijgt_vervolg · published ? · [369fce0c-eaa9-42e8-a8a8-6967d32bcd10]
+   - stage = "pilot" · words: "De komende maanden testen de provincie Noord-Holland, Rijkswaterstaat en Nationaal Dataportaal Wegverkeer om de drone te besturen op afstand; de dronepiloot bestuurt de drone vanaf de computer."
+     EN: "In the coming months, the province of North Holland, Rijkswaterstaat and the National Road Traffic Data Portal will test remotely controlling the drone; the drone pilot controls the drone from the computer."
+     second reader: The page says the parties will test remote operation in the coming months, which supports a pilot.
+   - date = "2026-04" · words: "De proef duurt tot april 2026."
+     EN: "The trial runs until April 2026."
+     second reader: The page states “april 2026”; the proposed value is a normalized date, not the date as written.
+   ids: 12c3acef-08c0-426a-8577-2df5ea92984a,239e23e4-b016-4c93-a41e-1eb506045563  (date row: 239e23e4-b016-4c93-a41e-1eb506045563)
+
+#6 stage · second reader: ok · {"stage":"deployed"}
+   page: Dronebox plaatsen? Deze checklist helpt om een goede plek te kiezen | Dronewatch · https://www.dronewatch.nl/2026/02/04/dronebox-plaatsen-deze-checklist-helpt-om-een-goede-plek-te-kiezen/ · published ? · [c3b9bcdc-2c0f-40c9-b3e8-4163bf16abe0]
+   - stage = "deployed" · words: "Daar werkt Rijkswaterstaat samen met de provincie Noord-Holland en het Nationale Databank Wegverkeer met een DJI Dock 2 voor toepassingen zoals incidentmanagement op weg en water."
+     EN: "There Rijkswaterstaat works with the province of North Holland and the National Road Traffic Data Portal with a DJI Dock 2 for applications such as incident management on road and water."
+     second reader: The province is named as working with Rijkswaterstaat and the Databank with the dock, supporting current use.
+   ids: 497da771-8593-40ea-a575-48e8e7acf429
+
+#7 stage · second reader: ok · {"stage":"pilot"}
+   page: Den Helder krijgt drone die op weg- en waterincidenten afvliegt | Dronewatch · https://www.dronewatch.nl/2025/07/02/den-helder-krijgt-drone-die-op-weg-en-waterincidenten-afvliegt/ · published ? · [658a1df6-857b-4016-bbcd-2990c840b98f]
+   - stage = "pilot" · words: "Vanaf 8 juli 2025 test de provincie Noord-Holland een toepassing van dronetechnologie in en rond Den Helder."
+     EN: "From 8 July 2025, the province of North Holland is testing an application of drone technology in and around Den Helder."
+     second reader: “test” and “proef” describe a running trial, supporting pilot.
+   - date = "2025-07-08" · words: "Vanaf 8 juli 2025 test de provincie Noord-Holland een toepassing van dronetechnologie in en rond Den Helder."
+     EN: "From 8 July 2025, the province of North Holland is testing an application of drone technology in and around Den Helder."
+     second reader: The passage states the test starts on 8 July 2025.
+   ids: dbdd3217-00a6-4fb0-965b-8715d780d696,a222c4c3-ec63-4ed1-aa75-94d97b99fde2  (date row: a222c4c3-ec63-4ed1-aa75-94d97b99fde2)
+
+#8 stage · second reader: ok · {"stage":"pilot"}
+   page: Onze droneproef in Noord-Holland krijgt een vervolg - Smart Patrol · https://smartpatrol.nl/nieuws/onze-droneproef-in-noord-holland-krijgt-een-vervolg · published ? · [9ae35694-5f4d-4e98-8894-12a52d6831e8]
+   - stage = "pilot" · words: "In de afgelopen maanden heeft de provincie Noord-Holland samen met Rijkswaterstaat en het Nationaal Dataportaal Wegverkeer de drone getest."
+     EN: "In recent months, the province of North Holland, together with Rijkswaterstaat and the National Road Traffic Data Portal, tested the drone."
+     second reader: The page says the province, Rijkswaterstaat and the data portal tested the drone; this supports a pilot.
+   - date = "2025-07" · words: "Van juli 2025 tot april 2026 vond de proef plaats rondom de Kooy in Den Helder."
+     EN: "From July 2025 to April 2026, the trial took place around De Kooy in Den Helder."
+     second reader: The passage states the trial ran from July 2025; 2025-07 matches.
+   ids: f34c0487-538e-4b09-a52a-b927bf371e29,c233979e-f40d-4dfd-90f7-ad35bfb29689  (date row: c233979e-f40d-4dfd-90f7-ad35bfb29689)
+
+#9 stage · second reader: ok · {"stage":"intent"}
+   page: Onze droneproef in Noord-Holland krijgt een vervolg - Smart Patrol · https://smartpatrol.nl/nieuws/onze-droneproef-in-noord-holland-krijgt-een-vervolg · published ? · [9ae35694-5f4d-4e98-8894-12a52d6831e8]
+   - stage = "intent" · words: "Daarom gaat de provincie op zoek naar een tweede testlocatie in Noord-Holland."
+     EN: "Therefore, the province will look for a second test location in North Holland."
+     second reader: The page says the province will search for a second test location, supporting intent.
+   ids: fe630f56-3bc6-4f40-be92-517e3948ff14
+
+#10 stage · second reader: ok · {"stage":"pilot"}
+   page: Zoekresultaten · https://www.noord-holland.nl/Home/Beheer/Zoekresultaten?q=drone · published ? · [12052443-8a1d-499a-bf2f-942aaf3ce513]
+   - stage = "pilot" · words: "De eerste testen met het inzetten van een drone bij een pech- of ongeval op weg en water zijn succesvol verlopen."
+     EN: "The first tests deploying a drone at a breakdown or accident on road and water have been successful."
+     second reader: The passage describes the first successful tests, and the article calls it a proef (trial).
+   ids: f3433336-4cf5-46aa-94f0-88e779205309
+
+#11 stage · second reader: ok · {"stage":"pilot"}
+   page: Innovatieve Luchtvaart · https://www.noord-holland.nl/Onderwerpen/Verkeer_vervoer/Luchtvaart/Innovatieve_Luchtvaart · published ? · [8b82e132-c73b-4158-82c2-5b7bfa9cc90a]
+   - stage = "pilot" · words: "SAMLab deelt kennis, test toepassingen in de praktijk en verkent bijpassend beleid."
+     EN: "SAMLab shares knowledge, tests applications in practice and explores appropriate policy."
+     second reader: “test toepassingen in de praktijk” supports a pilot stage.
+   ids: 96234221-cb20-4924-bbc2-3174c1c6841c
+
+#12 stage · second reader: ok · {"stage":"pilot"}
+   page: Focus Smart Mobility (PDF, all 40 pages) · https://www.noord-holland.nl/bestanden/pdf/Verkeer_Vervoer/Eindrapportage%20resultaten%20Focus%20Smart%20Mobility%202022-2025.pdf · published ? · [ec79b381-0e55-4f5e-9438-251d56bb4acf]
+   - stage = "pilot" · words: "Sinds de zomer van 2025 wordt het vliegen met drone getest."
+     EN: "Since the summer of 2025, flying the drone has been tested."
+     second reader: The text describes drone flying being tested, which supports a pilot stage.
+   - date = "2025" · words: "Sinds de zomer van 2025 wordt het vliegen met drone getest."
+     EN: "Since the summer of 2025, flying the drone has been tested."
+     second reader: The quoted text says the drone test began in the summer of 2025.
+   ids: 5ce238e7-da64-4627-ac62-c8179468d7d1,a580aca3-e8a5-4feb-b5f8-02f089931a67  (date row: a580aca3-e8a5-4feb-b5f8-02f089931a67)
+
+#13 stage · second reader: not_supported · {"stage":"intent"}
+   page: De inzet van drones bij incidenten · https://rwsinnoveert.nl/@304692/inzet-drones-incidenten/ · published ? · [b09da0fe-f842-4108-b9b9-2c012fc5133a]
+   - stage = "intent" · words: "In 2025 starten hiervoor praktijktesten op meerdere locaties in Nederland. De proeven starten in Den Helder en Stellendam. In Den Helder test RWS samen met de provincie Noord-Holland"
+     EN: "In 2025, field tests for this will start at several locations in the Netherlands. The trials will start in Den Helder and Stellendam. In Den Helder, RWS tests together with the province of Noord-Holland"
+     second reader: The passage describes future trials involving RWS and the province, supporting intent.
+   - date = "2025" · words: "In 2025 starten hiervoor praktijktesten op meerdere locaties in Nederland."
+     EN: "In 2025, field tests for this will start at several locations in the Netherlands."
+     second reader: The quoted sentence does not name the Province of Noord-Holland or link it to the 2025 date.
+   ids: 68865967-d693-4443-860e-83d1ab0db93f,43fb1955-90d5-47ad-a6ad-6db9e1e4a1b0  (date row: 43fb1955-90d5-47ad-a6ad-6db9e1e4a1b0)
+
+#14 stage · second reader: ok · {"stage":"pilot"}
+   page: Noord-Holland test drones bij incidenten op N-wegen en vaarroute - Mobiliteit · https://www.mobiliteit.nl/beleid/2025/07/07/noord-holland-test-drones-bij-incidenten-op-n-wegen-en-vaarroute/ · published ? · [c7a4d5e5-3404-44d1-a2b1-495a1c01db19]
+   - stage = "pilot" · words: "is maandag begonnen met een proef waarbij drones worden ingezet bij verkeersincidenten"
+     EN: "has started a trial deploying drones at traffic incidents"
+     second reader: The page says the province has begun a trial using drones at traffic incidents, supporting pilot.
+   ids: 0bf67f80-a243-4318-a7cf-1781688ad9cc
+
+#15 stage · second reader: wrong · {"stage":"pilot"}
+   page: Start proef met drones voor snelle afhandeling van incidenten op weg en water - Smart Patrol · https://smartpatrol.nl/nieuws/start-proef-met-drones-voor-snelle-afhandeling-van-incidenten-op-weg-en-water · published ? · [0c259560-fc08-46b6-8a11-a9e3f05ce4fa]
+   - stage = "pilot" · words: "Provincie Noord-Holland gaat samen met Rijkswaterstaat en het Nationaal Dataportaal Wegverkeer een proef uitvoeren met drones."
+     EN: "North Holland Province will conduct a trial with drones together with Rijkswaterstaat and the National Road Traffic Data Portal."
+     second reader: The page says the province and partners will conduct a trial, which indicates intent, not an active pilot.
+   - date = "2026-04" · words: "De proef vindt plaats bij de Kooybrug in Den Helder en loopt vanaf 8 juli tot en met april 2026."
+     EN: "The trial takes place at the Kooybrug in Den Helder and runs from 8 July through April 2026."
+     second reader: The passage explicitly says the trial runs through April 2026.
+   ids: dfc17a8b-ee8b-4fe5-aa65-843cb1cfd96a,bce11a4c-cc5c-4649-9f62-543ccad1096d  (date row: bce11a4c-cc5c-4649-9f62-543ccad1096d)
+
+#16 stage · second reader: ok · {"stage":"pilot"}
+   page: Innovatieve test met drones voor snelle afhandeling van incidenten op weg en water | NDW · https://www.ndw.nu/actueel/nieuws/2025/7/2/drone2go · published ? · [be0fb286-dc13-4aaf-9b2b-7abf96ae086f]
+   - stage = "pilot" · words: "De provincie Noord-Holland test vanaf 8 juli 2025 de inzet van drones bij incidenten"
+     EN: "The province of North Holland tests the use of drones at incidents from 8 July 2025."
+     second reader: The text describes a practice trial and later explicitly calls it a pilot.
+   - date = "2025-07-08" · words: "test vanaf 8 juli 2025 de inzet van drones"
+     EN: "tests the use of drones from 8 July 2025"
+     second reader: The text says the province tests drone use starting 8 July 2025.
+   ids: ce072fcd-cee1-40df-bcb6-7718b0d993f3,5c1f8358-3dd2-457e-8a2c-23d3e7531404  (date row: 5c1f8358-3dd2-457e-8a2c-23d3e7531404)
+
+#17 stage · second reader: ok · {"stage":"pilot"}
+   page: Sneller ter plaatse met drone bij pech-of ongeval · https://www.noord-holland.nl/Actueel/Archief/2026/April_2026/Sneller_ter_plaatse_met_drone_bij_pech_of_ongeval · published ? · [496ba582-9121-41d8-a1a9-ae42a9ba891a]
+   - stage = "pilot" · words: "Daarom verlengt de provincie de proef bij de Kooy in Den Helder."
+     EN: "Therefore, the province is extending the trial at De Kooy in Den Helder."
+     second reader: The page explicitly says the province extends the trial at De Kooy.
+   ids: e98b7896-e0b8-445b-b096-18c37904499e
+
+#18 stage · second reader: ok · {"stage":"intent"}
+   page: Sneller ter plaatse met drone bij pech-of ongeval · https://www.noord-holland.nl/Actueel/Archief/2026/April_2026/Sneller_ter_plaatse_met_drone_bij_pech_of_ongeval · published ? · [496ba582-9121-41d8-a1a9-ae42a9ba891a]
+   - stage = "intent" · words: "De provincie wil de drone dan inzetten bij echte incidenten"
+     EN: "The province wants to use the drone for real incidents then"
+     second reader: “wil” indicates an intention to use the drone at real incidents.
+   ids: d32d2f5b-7b08-4521-a71f-9491dbbdfcf6
+
+#19 stage · second reader: wrong · {"stage":"pilot"}
+   page: https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=4242d2df-0fe4-4b0e-81d4-7e25cc6e6b6d · https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=4242d2df-0fe4-4b0e-81d4-7e25cc6e6b6d · published ? · [9f3faaa4-5c3e-4569-9fcf-e6bc32cc551e]
+   - stage = "pilot" · words: "In deze pilot onderzoeken we de meerwaarde van drones voor de provinciale rol als wegbeheerder en als verantwoordelijke voor de regionale bereikbaarheid."
+     EN: "In this pilot, we are investigating the added value of drones for the province's role as road manager and as the party responsible for regional accessibility."
+     second reader: The quoted sentence explicitly identifies this work as a pilot.
+   - date = "2025-07" · words: "De pilot start in juli 2025 en loopt door tot april 2026."
+     EN: "The pilot starts in July 2025 and runs until April 2026."
+     second reader: The page states “juli 2025”; the proposed ISO-formatted value is not the date as written.
+   ids: a150648e-e486-4f99-b8e5-dc7c6d9ae867,b122be64-8aec-4825-9734-f6e397b14012  (date row: b122be64-8aec-4825-9734-f6e397b14012)
+
+#20 stage · second reader: ok · {"stage":"pilot"}
+   page: Provincie blijft innovaties inzetten voor veiliger en beter bereikbaar Noord-Holland · https://www.noord-holland.nl/Actueel/Archief/2026/Mei_2026/Provincie_blijft_innovaties_inzetten_voor_veiliger_en_beter_bereikbaar_Noord_Holland · published ? · [a55eae4f-9774-4f7d-9659-52f16ebd89f9]
+   - stage = "pilot" · words: "Een opvallend voorbeeld is de proef in Den Helder waarbij een drone werd ingezet bij incidenten op de weg."
+     EN: "A notable example is the trial in Den Helder in which a drone was deployed at road incidents."
+     second reader: “proef” describes a trial, which supports the pilot stage.
+   ids: 504f07ef-c7e8-40e4-84c4-0a500fac42b6
+
+#21 stage · second reader: ok · {"stage":"pilot"}
+   page: Besluitenlijst GS-vergadering 1 juli 2025 · https://www.noord-holland.nl/bestanden/pdf/Bestuur/Openbare%20besluitenlijst%20GS%201%20juli%202025.pdf · published ? · [c444ec8b-bc8f-4499-bba4-ff2c7ee05afa]
+   - stage = "pilot" · words: "De provincie Noord-Holland, in samenwerking met RWS en het NDW, start een pilot met drones bij verkeersincidenten."
+     EN: "The Province of North Holland, in cooperation with RWS and NDW, starts a pilot with drones at traffic incidents."
+     second reader: The passage explicitly says the province starts a pilot with drones at traffic incidents.
+   ids: f2f4e53b-4f4f-439e-9169-a4a055b9284a
+
+#22 stage · second reader: ok · {"stage":"pilot"}
+   page: Intertraffic · https://www.noord-holland.nl/Onderwerpen/Verkeer_vervoer/Innovatie_verkeer_en_vervoer/Intertraffic · published ? · [2de5dd69-d8db-4251-8e64-e41bc81dd0b6]
+   - stage = "pilot" · words: "De eerste tests met het inzetten van drones bij pech en ongevallen op weg en water zijn succesvol verlopen. De proef vindt plaats bij de Kooybrug in Den Helder"
+     EN: "The first tests of using drones for breakdowns and accidents on roads and waterways have been successful. The trial is taking place at the Kooy Bridge in Den Helder"
+     second reader: The text describes tests and a trial taking place, which supports pilot.
+   - date = "2026-04" · words: "De proef loopt tot april 2026."
+     EN: "The trial runs until April 2026."
+     second reader: The text says the trial runs until April 2026.
+   ids: 94447092-b5f3-48b6-b3f1-314cc5045df4,3bfb3286-9e8c-4c1b-8799-30e057e58582  (date row: 3bfb3286-9e8c-4c1b-8799-30e057e58582)
+
+#23 stage · second reader: wrong · {"stage":"deployed"}
+   page: Succesvolle proef met drones bij pech of ongeval in Noord-Holland · https://stadszaken.nl/artikel/8517/succesvolle-proef-met-drones-bij-pech-of-ongeval-in-noord-holland · published ? · [ae45adb4-7072-43c1-817f-475d7f702ed4]
+   - stage = "deployed" · words: "Het systeem is 23 keer ingezet tussen april en september dit jaar."
+     EN: "The system was deployed 23 times between April and September this year."
+     second reader: The page says the system has been used 23 times; this supports deployment.
+   - stage = "expanded" · words: "De provincie onderzoekt of de inzet van drones is uit te breiden naar andere locaties en toepassingen, zoals bij evenementen of grote infrastructurele projecten."
+     EN: "The province is investigating whether drone use can be expanded to other locations and applications, such as events or major infrastructure projects."
+     second reader: The province is only investigating possible expansion; this supports intent, not expanded.
+   ids: 16d05f0c-105f-4961-b047-f75c23fae818,76644f6a-0b31-43ea-9a4f-9e2717aeda40
+
+#24 stage · second reader: ok · {"stage":"pilot"}
+   page: Succesvolle proef met drones bij pech of ongeval in Noord-Holland · https://stadszaken.nl/artikel/8517/succesvolle-proef-met-drones-bij-pech-of-ongeval-in-noord-holland · published ? · [ae45adb4-7072-43c1-817f-475d7f702ed4]
+   - stage = "pilot" · words: "De komende maanden testen Noord-Holland, Rijkswaterstaat en het Nationaal Dataportaal Wegverkeer of de drone volledig op afstand en autonoom inzetbaar is bij incidenten."
+     EN: "In the coming months, North Holland, Rijkswaterstaat and the National Road Traffic Data Portal will test whether the drone can be deployed fully remotely and autonomously in incidents."
+     second reader: The passage says the named parties are testing the drone, supporting pilot stage.
+   - date = "2026-04" · words: "De proef loopt tot april 2026."
+     EN: "The trial runs until April 2026."
+     second reader: The page states that the trial runs until April 2026.
+   ids: 2facf8a7-fe40-4d56-87aa-80a37a930ad3,bae96747-6ccb-4645-8c82-da5693c36184  (date row: bae96747-6ccb-4645-8c82-da5693c36184)
+
+#25 stage · second reader: ok · {"stage":"pilot"}
+   page: Rijkswaterstaat test in Den Helder met drone die naar incidenten vliegt - Smart Patrol · https://smartpatrol.nl/nieuws/rijkswaterstaat-test-in-den-helder-met-drone-die-naar-incidenten-vliegt · published ? · [1636d076-6696-4146-8e60-123845d7cdd9]
+   - stage = "pilot" · words: "Nu begint de volgende fase van het project, waarbij Rijkswaterstaat samen met de provincie Noord-Holland en het Nationaal Dataportaal Wegverkeer onderzoekt of de drone ook op grote afstand via een computer bestuurd kan worden."
+     EN: "The next phase of the project now begins, in which Rijkswaterstaat, together with the province of Noord-Holland and the National Data Portal for Road Traffic, is investigating whether the drone can also be controlled remotely via a computer."
+     second reader: The page describes an ongoing project phase investigating remote control of the drone, supporting pilot.
+   - date = "2026-04" · words: "De proef loopt tot en met april 2026."
+     EN: "The trial runs through April 2026."
+     second reader: The page says the trial runs through April 2026.
+   ids: 4508e20a-74d3-41a6-b555-ccc284ab1659,622867c7-8f96-439c-ac40-6676296b2fc7  (date row: 622867c7-8f96-439c-ac40-6676296b2fc7)
+
+#26 stage · second reader: ok · {"stage":"pilot"}
+   page: https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=ebdb2c54-3c7d-4a6e-8327-c72f7d5343d2 · https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=ebdb2c54-3c7d-4a6e-8327-c72f7d5343d2 · published ? · [8738ad91-770e-40a8-8e5f-9cac73f5a860]
+   - stage = "pilot" · words: "een pilot met een drone voor incidentmanagement"
+     EN: "a pilot with a drone for incident management"
+     second reader: The page explicitly describes a pilot with a drone for incident management.
+   ids: 22210b73-b8f1-4cfb-b90f-f1f322e4941d
+
+#27 stage · second reader: ok · {"stage":"procurement"}
+   page: ​N241: gegund op samenwerking · https://gww-bouw.nl/wegenbouw/n241-gegund-op-samenwerking/ · published ? · [3ae68fc7-21b2-42ca-a993-50507818b888]
+   - stage = "procurement" · words: "Na een vrij zwaar aanbestedingstraject rolde Boskalis uiteindelijk als beste uit de bus."
+     EN: "After a fairly intensive tender process, Boskalis ultimately came out on top."
+     second reader: The passage says Boskalis came out best after a tendering process.
+   ids: a956ce74-45fc-4c1e-82ce-2dd64160a438
+
+#28 money/grant · second reader: missed · {"grant.amount":8766440}
+   page: https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=ebdb2c54-3c7d-4a6e-8327-c72f7d5343d2 · https://api1.ibabs.eu/publicdownload.aspx?site=NoordHolland&id=ebdb2c54-3c7d-4a6e-8327-c72f7d5343d2 · published ? · [8738ad91-770e-40a8-8e5f-9cac73f5a860]
+   - grant.amount = 8766440 · words: "Voor de uitvoering van de Focus is € 8.766.440 beschikbaar gesteld door PS in 2021."
+     second reader: Found by the second reader.
+   - grant.amount = 2233560 · words: "Ter waarde van € 2.233.560 hebben partners "in-kind"-bijdragen geleverd."
+     second reader: Found by the second reader.
+   - grant.amount = 11000000 · words: "De totale begroting kwam daarmee op € 11.000.000."
+     second reader: Found by the second reader.
+   - grant.amount = 5064940 · words: "Van de beschikbare provinciale middelen ten bedrage van € 8.766.440 is € 5.064.940 (+ in-kind € 2.233.560) uitgegeven."
+     second reader: Found by the second reader.
+   ids: 6416e30f-be41-4d9a-b883-724f04772650,93b0b5fb-0256-4a26-90e0-f6b63cbf729d,430f79f9-41aa-4489-9238-ad8ca3c02109,082ab369-6036-467f-bcc8-3db58cac0ebb
+
+#29 people · second reader: wrong · {"role":"programmamanager"}
+   page: ​N241: gegund op samenwerking · https://gww-bouw.nl/wegenbouw/n241-gegund-op-samenwerking/ · published ? · [3ae68fc7-21b2-42ca-a993-50507818b888]
+   - role = "programmamanager" · words: "Sjoerd van Houten, programmamanager bij Provincie Noord-Holland"
+     EN: "Sjoerd van Houten, programme manager at North Holland Province"
+     second reader: The role is stated, but the page spells the name “Sjoerd van Houten,” not “Sjoerd Van Houten.”
+   ids: 062e970a-7347-4537-9589-a6a1f5579a10
+
+#30 date · second reader: ok · {}
+   page: Den Helder krijgt drone die op weg- en waterincidenten afvliegt | Dronewatch · https://www.dronewatch.nl/2025/07/02/den-helder-krijgt-drone-die-op-weg-en-waterincidenten-afvliegt/ · published ? · [658a1df6-857b-4016-bbcd-2990c840b98f]
+   - date = "2026-04" · words: "en duurt tot en met april 2026."
+     EN: "and lasts through April 2026."
+     second reader: The passage says the trial runs through April 2026.
+   ids: a2f09535-2438-4e67-9990-9c0e7c5ec44d  (date row: a2f09535-2438-4e67-9990-9c0e7c5ec44d)
+
+#31 date · second reader: ok · {}
+   page: Zoekresultaten · https://www.noord-holland.nl/Home/Beheer/Zoekresultaten?q=drone · published ? · [12052443-8a1d-499a-bf2f-942aaf3ce513]
+   - date = "2026-04-23" · words: "Nieuws - Publicatiedatum: 23 april 2026"
+     EN: "News - Publication date: 23 April 2026"
+     second reader: The publication date is 23 April 2026.
+   ids: ef291a27-aa40-4e9d-abe8-1e0278e1bf37  (date row: ef291a27-aa40-4e9d-abe8-1e0278e1bf37)
+
+#32 date · second reader: ok · {}
+   page: Innovatieve test met drones voor snelle afhandeling van incidenten op weg en water | NDW · https://www.ndw.nu/actueel/nieuws/2025/7/2/drone2go · published ? · [be0fb286-dc13-4aaf-9b2b-7abf96ae086f]
+   - date = "2026-04" · words: "De praktijkproef vindt plaats op de N9, N99, de N250 en het Noordhollandsch Kanaal rond de Kooybrug in Den Helder en duurt tot en met april 2026."
+     EN: "The practical trial takes place on the N9, N99, the N250 and the North Holland Canal around the Kooybrug in Den Helder and lasts through April 2026."
+     second reader: The trial is stated to last through April 2026.
+   ids: 4c0ed2a7-03a0-4fee-81c1-8341b7d86d20  (date row: 4c0ed2a7-03a0-4fee-81c1-8341b7d86d20)
+
+========== ACCOUNT bbc5f7ff-6baf-4cd2-85b0-3683f5fb17d7 · Netherlands Coastguard | Kustwacht Nederland · 2 facts waiting
+
+#1 stage · second reader: not_supported · {"stage":"intent"}
+   page: Rijkswaterstaat breidt Drone2Go uit: Kustwacht en Douane sluiten zich aan | Dronewatch · https://www.dronewatch.nl/2024/01/18/rijkswaterstaat-breidt-drone2go-uit-kustwacht-en-douane-sluiten-zich-aan/ · published ? · [a6caaa54-58b5-4e04-a475-84d166549961]
+   - stage = "intent" · words: "de Kustwacht en de Douane. De ondertekening, die plaatsvond in Nieuwegein, symboliseert een versterking van de gezamenlijke ambities van de betrokken partijen"
+     EN: "the Coast Guard and Customs. The signing, which took place in Nieuwegein, symbolizes a strengthening of the joint ambitions of the parties involved"
+     second reader: These words mention ambitions and the signing location, but not an intent declaration or another stage.
+   - date = "2024-01-17" · words: "Op 17 januari 2024 zette Rijkswaterstaat een belangrijke stap in de ontwikkeling van Drone2Go door een intentieverklaring te ondertekenen met twee nieuwe partners: de Kustwacht en de Douane."
+     EN: "On 17 January 2024, Rijkswaterstaat took an important step in the development of Drone2Go by signing a statement of intent with two new partners: the Coast Guard and Customs."
+     second reader: The passage states that the declaration was signed on 17 January 2024.
+   ids: c6156ab5-a174-48f6-a9ef-f71d41adab35,9b0db83f-5b6b-47ab-a0ce-881cdef5c807  (date row: 9b0db83f-5b6b-47ab-a0ce-881cdef5c807)
+
+#2 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Datadialoog: Datadeling Drones (06-11-2025) · Datadialogen · Realisatie IBDS · https://realisatieibds.nl/groups/view/9613b137-db71-4500-9063-4814d0f6b704/datadialogen/wiki/view/36fa5e9f-7d52-4a50-8e5b-4635fe0bb94c/datadialoog-datadeling-drones · published ? · [f9ebf9e7-2c0f-4387-9fea-09d05afecc8d]
+   - stage = "deployed" · words: "Deze overheidsorganisaties zetten drones in voor inspectie- en toezichtstaken."
+     EN: "These government organizations use drones for inspection and supervision tasks."
+     second reader: The agency is blank, so the page passage does not identify which organization this proposal concerns.
+   ids: d44cfd40-e0f9-4455-8c66-ab039fde13e4
+
+========== ACCOUNT 9293759e-457d-4684-be75-0fb10e4d3896 · Netherlands Institute for Public Safety (NIPV) | Nederlands Instituut Publieke Veiligheid · 4 facts waiting
+
+#1 dock · second reader: wrong · {"count":375}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - count = 375 · words: "Met 375 uitrukken in 2024"
+     EN: "With 375 call-outs in 2024"
+     second reader: 375 is the number of callouts in 2024, not a dock count.
+   - date = "2024" · words: "Met 375 uitrukken in 2024"
+     EN: "With 375 call-outs in 2024"
+     second reader: The passage states that the 375 callouts were in 2024.
+   ids: 1c147b53-abc4-4f9c-ab6b-6c5a96b6675e,e27820e0-618b-4cf6-bcf4-b5fc4353b1c0  (date row: e27820e0-618b-4cf6-bcf4-b5fc4353b1c0)
+
+#2 stage · second reader: not_supported · {"stage":"pilot"}
+   page: Control room tests deployment of drones at incidents in Veenendaal · https://www.suasnews.com/2026/06/control-room-tests-deployment-of-drones-at-incidents-in-veenendaal/ · published ? · [549b80cf-6f88-43f6-99cf-5c61733ffff7]
+   - stage = "pilot" · words: "For this, the Central Netherlands Control Room is collaborating with the Veenendaal fire station, the National Digital Reconnaissance Specialism Team (TDV), the Netherlands Institute for Public Safety (NIPV), Dronebotics, and entrepreneurs at the involved business parks."
+     second reader: The passage describes collaboration but does not state or justify a pilot stage.
+   ids: c58daf39-7eb9-44cf-bedc-126534a51995
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones en robots van Team Digitale Verkenning afgelopen jaar 330 in actie - Securitymanagement.nl - · https://www.securitymanagement.nl/drones-en-robots-van-team-digitale-verkenning-afgelopen-jaar-330-in-actie/ · published ? · [95aff1c4-b833-4ee4-af9f-cd917a872211]
+   - stage = "deployed" · words: "Team Digitale Verkenning is een van de landelijke specialismen die de brandweer in Nederland ondersteunen. Het NIPV coördineert en stimuleert onder meer de samenwerking en adviseert over het opzetten van een team."
+     EN: "Team Digital Reconnaissance is one of the national specialisms that support the fire service in the Netherlands. NIPV coordinates and encourages cooperation, among other things, and advises on setting up a team."
+     second reader: The passage describes the active support role of this national firefighting specialism.
+   ids: 6d65563f-b525-451f-859b-f2145ed78e98
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: Steeds vaker inzet van drones en robots tijdens incidenten · https://nipv.nl/nieuws/steeds-vaker-inzet-van-drones-en-robots-tijdens-incidenten/ · published ? · [ccb1eb9f-9302-4c74-aec4-958db03be17a]
+   - stage = "deployed" · words: "drones en robots nu niet meer weg te denken tijdens incidenten."
+     EN: "drones and robots are now an indispensable part of incidents."
+     second reader: This is a general statement about drones and robots, not evidence that the NIPV programme is deployed.
+   ids: f8c83440-5977-478c-b23a-fa2cac51b274

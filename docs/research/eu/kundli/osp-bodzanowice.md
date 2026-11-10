@@ -59,7 +59,11 @@ This is not a big account. It is a reference point: the first Polish OSP with a 
 
 ## 2. Internal History (Secura CRM)
 
-To be filled from Secura's CRM link table by the main session.
+Read from Secura's CRM link table (Argus, read-only) on 2026-11-10.
+
+- Argus: no record linked to this agency (not a customer, partner, prospect or contact on file).
+- FlytForce: not in FlytForce (checked by the Europe report on 10 Nov 2026; that is why this agency is in the top leads).
+- Warm paths: none suggested by the app.
 
 ## 3. Organisation Deep Dive
 

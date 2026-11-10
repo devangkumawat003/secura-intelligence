@@ -1,0 +1,1170 @@
+motion() is deprecated. Use motion.create() instead.
+
+========== ACCOUNT 6fdc4029-228c-4852-b8f3-cfd343777a25 · Croatian Mountain Rescue Service | Hrvatska gorska služba spašavanja · 45 facts waiting
+
+#1 dock · second reader: - · {"count":300}
+   page: Top Public Safety Drone Programs in Europe · https://enterprise-insights.dji.com/blog/top-public-safety-drone-programs-in-europe · published ? · [39fbe53e-486e-4633-ba12-5a24238237c1]
+   - count = 300 · words: "Their early adoption and their more than 300 missions per year have made them the go-to resource for any aspiring drone program in Croatia and beyond."
+   ids: 826a51d6-2cfe-409d-9fb0-af8445152914
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 4"}
+   page: HGSS i DJI testiraju tehnologiju koja bi mogla promijeniti spašavanje - stijena.info · https://stijena.info/hgss-i-dji/ · published ? · [d52ec79d-2230-40c6-bbf3-e32d842cd1ec]
+   - vendor = "DJI" · words: "Najnoviji primjer takvog rada je ispitivanje sustava DJI Dock 4 s letjelicom Matrice 5TD."
+     EN: "The latest example of this work is testing the DJI Dock 4 system with the Matrice 5TD aircraft."
+     second reader: The system name identifies DJI as the vendor.
+   - model = "DJI Dock 4" · words: "Najnoviji primjer takvog rada je ispitivanje sustava DJI Dock 4 s letjelicom Matrice 5TD."
+     EN: "The latest example of this work is testing the DJI Dock 4 system with the Matrice 5TD aircraft."
+     second reader: The passage explicitly names the system as DJI Dock 4.
+   ids: 01d3d4e3-fd77-498e-adac-0b327babffa3,bb5b35c6-bdf4-4196-acfd-4c3d78c28603
+
+#3 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 4"}
+   page: HGSS i DJI: dugogodišnja suradnja u razvoju novih tehnologija spašavanja · https://zastita.info/hr/novosti/hgss-i-dji-dugogodisnja-suradnja-u-razvoju-novih-tehnologija-spasavanja,41432.html · published ? · [1ad58661-6ce6-4a64-a76b-e21191d12324]
+   - vendor = "DJI" · words: "Najnoviji primjer suradnje je sudjelovanje HGSS-a u testiranju prototipa sustava DJI Dock 4 i bespilotne letjelice Matrice 5TD, prije njihova službenog predstavljanja na tržištu."
+     EN: "The latest example of cooperation is HGSS's participation in testing the prototype DJI Dock 4 system and the Matrice 5TD unmanned aircraft, before their official market launch."
+     second reader: The passage identifies DJI as the company in the collaboration and names the DJI Dock 4.
+   - model = "DJI Dock 4" · words: "Najnoviji primjer suradnje je sudjelovanje HGSS-a u testiranju prototipa sustava DJI Dock 4 i bespilotne letjelice Matrice 5TD, prije njihova službenog predstavljanja na tržištu."
+     EN: "The latest example of cooperation is HGSS's participation in testing the prototype DJI Dock 4 system and the Matrice 5TD unmanned aircraft, before their official market launch."
+     second reader: The passage explicitly names the prototype system DJI Dock 4.
+   ids: f43907e4-ce1c-4d92-b797-acac78be9595,bdb97b3a-8f2a-4cbc-850a-bd650dbea96f
+
+#4 dock · second reader: wrong · {"model":"Matrice 210"}
+   page: Drones Elevate Search and Rescue Operations in Croatia · https://enterprise-insights.dji.com/user-stories/drones-elevate-sar-in-croatia · published ? · [c06819bc-6b79-4d7f-8522-14ecceae9e68]
+   - model = "Matrice 210" · words: "Only through their drone solution, a Matrice 210 (latest version Matrice 300 RTK) with a loudspeaker mounted, could they successfully locate the distressed woman."
+     second reader: Matrice 210 is named as a drone solution, not as a dock model.
+   ids: b98b0ee6-a169-4f4f-9ff9-a6bf46453ca5
+
+#5 stage · second reader: wrong · {"stage":"deployed"}
+   page: Obrana i sigurnost – Dronovi u sustavu domovinske sigurnosti · https://obris.org/hrvatska/dronovi-u-sustavu-domovinske-sigurnosti/ · published ? · [8b1c6d2d-aec3-4d8c-88c9-e64557090510]
+   - stage = "deployed" · words: "HGSS je svoje dronove u početku nabavio za traganje, no u međuvremenu se primjena proširila i na brojne napredne zadaće"
+     EN: "HGSS initially acquired its drones for search, but in the meantime their use has expanded to numerous advanced tasks"
+     second reader: The passage says use expanded to advanced tasks after initial acquisition, which supports expanded rather than deployed.
+   ids: 8ebf344a-cff7-4844-aae7-209ac79c3b26
+
+#6 stage · second reader: missed · {"stage":"expanded"}
+   page: Obrana i sigurnost – Dronovi u sustavu domovinske sigurnosti · https://obris.org/hrvatska/dronovi-u-sustavu-domovinske-sigurnosti/ · published ? · [8b1c6d2d-aec3-4d8c-88c9-e64557090510]
+   - stage = "expanded" · words: "HGSS je svoje dronove u početku nabavio za traganje, no u međuvremenu se primjena proširila i na brojne napredne zadaće"
+     second reader: Found by the second reader.
+   ids: 92525eb9-ad60-4e73-8d7f-76d2b81391cd
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: HGSS u promotivnom videu kompanije DJI - HGSS - Hrvatska gorska služba spašavanja · https://hgss.hr/hgss-u-promotivnom-videu-kompanije-dji/ · published ? · [09ec5681-312f-41d4-a001-ad011df7c358]
+   - stage = "deployed" · words: "bespilotnim letjelicama u proteklih nekoliko godina pronašli smo 19 osoba."
+     EN: "with drones in the past several years we found 19 people."
+     second reader: Finding 19 people with drones over several years supports that the programme is deployed.
+   ids: 33429d6a-f1c4-4275-95ec-397b71bb42a0
+
+#8 stage · second reader: ok · {"stage":"deployed"}
+   page: Odjel bespilotnih sustava HGSS-a na skupu "Drone Days" u Biogradu - HGSS - Hrvatska gorska služba spašavanja · https://hgss.hr/odjel-bespilotnih-sustava-hgss-a-na-skupu-drone-days-u-biogradu/ · published ? · [28bac72f-bdd8-41a3-8cba-6178b8fdbbea]
+   - stage = "deployed" · words: "bespilotnih sustava koje primjenjuje HGSS"
+     EN: "drone systems used by HGSS"
+     second reader: The page says HGSS applies these unmanned systems, supporting that they are deployed.
+   ids: 2af39ad6-dff6-4b53-b9a2-650bb32c01c4
+
+#9 stage · second reader: missed · {"stage":"procurement"}
+   page: 2020-OJS2-1214-hr · https://ted.europa.eu/hr/notice/1214-2020/pdf · published ? · [ba29faa8-a598-485a-9ae9-ab630f260fe0]
+   - stage = "procurement" · words: "Obavijest o nadmetanju Roba"
+     second reader: Found by the second reader.
+   ids: c5a6a63c-6156-42f7-9a52-72a30298bd8c
+
+#10 stage · second reader: wrong · {"stage":"deployed"}
+   page: Trening Odjela bespilotnih sustava HGSS-a u Kaštelima - HGSS - Hrvatska gorska služba spašavanja · https://hgss.hr/trening-odjela-bespilotnih-sustava-hgss-a-u-kastelima/ · published ? · [8fe4eafc-737f-49f4-ab76-5ad25e8ef0ef]
+   - stage = "deployed" · words: "članovi su se detaljno upoznali s različitim tipovima bespilotnih letjelica, tehnikama letenja te njihovom primjenom u potražnim akcijama."
+     EN: "members became thoroughly acquainted with different types of unmanned aircraft, flying techniques and their application in search operations."
+     second reader: The passage describes training and learning about drones; it does not establish that the programme is deployed.
+   ids: 33038c18-7291-49ea-9498-f2a65d54b6f1
+
+#11 stage · second reader: wrong · {"stage":"pilot"}
+   page: Certifikacijska vježba kapaciteta bespilotnih sustava – EU MODEX Denmark 2026 - HGSS - Hrvatska gorska služba spašavanja · https://hgss.hr/certifikacijska-vjezba-kapaciteta-bespilotnih-sustava-eu-modex-denmark-2026/ · published ? · [2a258ddf-629d-43a0-ab26-13dbaedca870]
+   - stage = "pilot" · words: "Tijekom vježbe obavljeno je 18 misija kroz 36 sati sa 7 ozbiljnih letjelica"
+     EN: "During the exercise, 18 missions were carried out over 36 hours with 7 serious aircraft"
+     second reader: The text describes missions during a certification exercise, not a running trial or pilot.
+   ids: 9bd6244c-0b86-440b-a23a-f0ad460b63ca
+
+#12 stage · second reader: wrong · {"stage":"deployed"}
+   page: Potvrđeno: kapacitet bespilotnih sustava uspješno je certificiran u okviru Mehanizma Unije za civilnu zaštitu - HGSS - Hrvatska gorska služba spašavanja · https://hgss.hr/certifikacijska-vjezba-kapaciteta-bespilotnih-sustava-eu-modex-denmark-2026-2/ · published ? · [40a4eca9-40af-41f2-bf62-618fd9f4fb3a]
+   - stage = "deployed" · words: "Tijekom vježbe, pripadnici HGSS-a su uz pomoć bespilotnih sustava pružali potporu timovima iz Francuske, Mađarske, Španjolske, Poljske i Litve."
+     EN: "During the exercise, members of HGSS used unmanned systems to support teams from France, Hungary, Spain, Poland and Lithuania."
+     second reader: The support occurred during a certification exercise; that supports a pilot, not ongoing deployment.
+   ids: 61cdb5ac-b2ff-4122-8472-49b97f02b8b8
+
+#13 stage · second reader: ok · {"stage":"procurement"}
+   page: Uvođenje tehnološki naprednijeg drona za učinkovitije akcije potrage – HGSS Stanica Zadar unapređuje postojeći resurs bespilotnih letjelica - HGSS - Hrvatska gorska služba spašavanja · https://hgss.hr/uvodenje-tehnoloski-naprednijeg-drona-za-ucinkovitije-akcije-potrage-hgss-stanica-zadar-unapreduje-postojeci-resurs-bespilotnih-letjelica/ · published ? · [48c5b706-e6b2-4530-bf2c-32f31c161909]
+   - stage = "procurement" · words: "omogućile nabavu nove bespilotne letjelice"
+     EN: "enabled the procurement of a new unmanned aircraft"
+     second reader: The page says the donations enabled the acquisition of a new unmanned aircraft, supporting procurement.
+   ids: 8848fc3b-583c-47b1-8ba3-c72a781539ce
+
+#14 stage · second reader: ok · {"stage":"intent"}
+   page: HRVATSKI  PLANINARSKI  SAVEZ · https://hgss.hr/wp-content/uploads/2026/07/Financijski-plan-HGSS-a-za-2026.pdf · published ? · [8acce694-8347-4846-a0f9-d4dfaa8bc19e]
+   - stage = "intent" · words: "U 2026. godini planira se nabava: • osobnih vozila, • teretnog kombija, • medicinske opreme, • bespilotnih sustava, • quadova, • gumenih čamaca."
+     EN: "In 2026, the procurement is planned of: • passenger vehicles, • a cargo van, • medical equipment, • unmanned systems, • quad bikes, • rubber boats."
+     second reader: “Planira se nabava” states a planned purchase, so intent is justified.
+   - date = "2026" · words: "U 2026. godini planira se nabava: • osobnih vozila, • teretnog kombija, • medicinske opreme, • bespilotnih sustava, • quadova, • gumenih čamaca."
+     EN: "In 2026, the procurement is planned of: • passenger vehicles, • a cargo van, • medical equipment, • unmanned systems, • quad bikes, • rubber boats."
+     second reader: The passage says “U 2026. godini,” supporting the year 2026.
+   ids: 70e83191-b85d-4cff-a8d6-b157754c76fc,4ba56b63-5ab4-44ec-8db4-0ce9988a3760  (date row: 4ba56b63-5ab4-44ec-8db4-0ce9988a3760)
+
+#15 stage · second reader: ok · {"stage":"procurement"}
+   page: 2020-OJS219-537206-hr · https://ted.europa.eu/hr/notice/537206-2020/pdf · published ? · [10887c7c-7da9-49f4-a02e-8485344d5634]
+   - stage = "procurement" · words: "Obavijest o nadmetanju Roba"
+     EN: "Goods contract notice"
+     second reader: The notice is an invitation to tender for goods, supporting procurement.
+   ids: f8b225c0-29cf-4ac4-8cb3-fda466e671b9
+
+#16 stage · second reader: ok · {"stage":"procurement"}
+   page: 2020-OJS227-557403-hr · https://ted.europa.eu/hr/notice/557403-2020/pdf · published ? · [b639a586-3e3f-4212-8ef3-0a8d27ac62a3]
+   - stage = "procurement" · words: "Ugovor/grupa je dodijeljen(a): da"
+     EN: "The contract/lot has been awarded: yes"
+     second reader: The notice says the contract/lot was awarded; this supports procurement.
+   ids: 1d9db0d7-81cf-490a-94ce-36fe069d83d0
+
+#17 stage · second reader: ok · {"stage":"deployed"}
+   page: AMC Portal kao vrijedan alat u potresima – Crocontrol · https://www.crocontrol.hr/mediji/novosti/amc-portal-kao-vrijedan-alat-u-potresima/ · published ? · [0ac6528a-c1ce-46b6-9e4d-cead92b5920a]
+   - stage = "deployed" · words: "Zračnim prostorom letjeli su brojni bespilotni zrakoplovi državnih službi (civilna zaštita/vatrogasci, HGSS, policija, carina, MORH)"
+     EN: "Numerous unmanned aircraft of state services flew in the airspace (civil protection/firefighters, HGSS, police, customs, MORH)."
+     second reader: The passage says UAVs of state services, including HGSS, flew in the airspace.
+   ids: 1a35cdbc-0239-4e5c-8864-fbb63f0f11b3
+
+#18 stage · second reader: ok · {"stage":"deployed"}
+   page: HGSS i DJI testiraju tehnologiju koja bi mogla promijeniti spašavanje - stijena.info · https://stijena.info/hgss-i-dji/ · published ? · [d52ec79d-2230-40c6-bbf3-e32d842cd1ec]
+   - stage = "deployed" · words: "HGSS je bespilotne sustave počeo upotrebljavati još 2013. godine, znatno prije nego što su takve letjelice postale uobičajen alat brojnih žurnih službi."
+     EN: "HGSS began using unmanned systems as early as 2013, long before such aircraft became a common tool for many emergency services."
+     second reader: The page says HGSS began using unmanned systems in 2013, supporting current use (deployed).
+   - date = "2013" · words: "HGSS je bespilotne sustave počeo upotrebljavati još 2013. godine, znatno prije nego što su takve letjelice postale uobičajen alat brojnih žurnih službi."
+     EN: "HGSS began using unmanned systems as early as 2013, long before such aircraft became a common tool for many emergency services."
+     second reader: The passage explicitly gives the year 2013.
+   ids: 760e925c-f2bd-4439-8277-c113932917f8,fc704f96-ed7b-4f79-84c7-e6315ae68287  (date row: fc704f96-ed7b-4f79-84c7-e6315ae68287)
+
+#19 stage · second reader: ok · {"stage":"pilot"}
+   page: HGSS i DJI testiraju tehnologiju koja bi mogla promijeniti spašavanje - stijena.info · https://stijena.info/hgss-i-dji/ · published ? · [d52ec79d-2230-40c6-bbf3-e32d842cd1ec]
+   - stage = "pilot" · words: "Najnoviji primjer takvog rada je ispitivanje sustava DJI Dock 4 s letjelicom Matrice 5TD."
+     EN: "The latest example of this work is testing the DJI Dock 4 system with the Matrice 5TD aircraft."
+     second reader: The passage describes examining and testing the system, supporting a pilot stage.
+   ids: 1e0c1fde-4273-478e-80ee-9ee5afd12a28
+
+#20 stage · second reader: ok · {"stage":"pilot"}
+   page: HGSS i DJI: dugogodišnja suradnja u razvoju novih tehnologija spašavanja · https://zastita.info/hr/novosti/hgss-i-dji-dugogodisnja-suradnja-u-razvoju-novih-tehnologija-spasavanja,41432.html · published ? · [1ad58661-6ce6-4a64-a76b-e21191d12324]
+   - stage = "pilot" · words: "Najnoviji primjer suradnje je sudjelovanje HGSS-a u testiranju prototipa sustava DJI Dock 4 i bespilotne letjelice Matrice 5TD, prije njihova službenog predstavljanja na tržištu."
+     EN: "The latest example of cooperation is HGSS's participation in testing the prototype DJI Dock 4 system and the Matrice 5TD unmanned aircraft, before their official market launch."
+     second reader: Testing a prototype before market launch supports a pilot stage.
+   ids: 42d2566e-e980-4d3e-9794-c3b60362a494
+
+#21 stage · second reader: ok · {"stage":"deployed"}
+   page: HGSS i DJI: dugogodišnja suradnja u razvoju novih tehnologija spašavanja · https://zastita.info/hr/novosti/hgss-i-dji-dugogodisnja-suradnja-u-razvoju-novih-tehnologija-spasavanja,41432.html · published ? · [1ad58661-6ce6-4a64-a76b-e21191d12324]
+   - stage = "deployed" · words: "Njihova uporaba započela je još 2013. godine"
+     EN: "Their use began back in 2013"
+     second reader: The passage says use began in 2013, supporting that the programme is deployed.
+   - date = "2013" · words: "Njihova uporaba započela je još 2013. godine"
+     EN: "Their use began back in 2013"
+     second reader: The passage says their use began in 2013.
+   ids: d41eb593-c838-48ea-827a-ce22faf79874,847a2c65-22b9-4a31-ba5e-372f291fdd7a  (date row: 847a2c65-22b9-4a31-ba5e-372f291fdd7a)
+
+#22 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones Elevate Search and Rescue Operations in Croatia · https://enterprise-insights.dji.com/user-stories/drones-elevate-sar-in-croatia · published ? · [c06819bc-6b79-4d7f-8522-14ecceae9e68]
+   - stage = "deployed" · words: "The Croatian Mountain Rescue Service was an early adopter of drones, deploying them first in 2013"
+     second reader: The page says HGSS deployed drones starting in 2013, supporting a deployed stage.
+   - date = "2013" · words: "The Croatian Mountain Rescue Service was an early adopter of drones, deploying them first in 2013"
+     second reader: The page says they first deployed drones in 2013.
+   ids: d290792d-9830-4fa3-9591-8280732a9186,fe155193-d27e-4072-96d5-bc3f53667c64  (date row: fe155193-d27e-4072-96d5-bc3f53667c64)
+
+#23 stage · second reader: ok · {"stage":"procurement"}
+   page: Croatian Mountain Rescue Service Gets Five New Drones - Total Croatia · https://total-croatia-news.com/lifestyle/croatian-mountain-rescue-service-gets-five-new-drones/ · published ? · [6114c5ac-8542-43ee-9c3e-d9d7a240a8f4]
+   - stage = "procurement" · words: "HGSS has decided to modernise its equipment and buy five new unmanned drones"
+     second reader: The page says HGSS decided to buy five drones, supporting procurement.
+   - date = "2017-06-14" · words: "HGSS has decided to modernise its equipment and buy five new unmanned drones, adapted specifically to the needs of its rescue teams. Allianz, the new partner of HGSS, helped with the financing, reports ICTBusiness.info on June 14, 2017."
+     second reader: The quoted passage gives June 14, 2017.
+   ids: d7772d6e-2e3d-4635-ad57-d7e2c5258ace,8f26d7ae-56f2-47b1-85fe-1ce3c12d7d0a  (date row: 8f26d7ae-56f2-47b1-85fe-1ce3c12d7d0a)
+
+#24 stage · second reader: ok · {"stage":"deployed"}
+   page: Filip Biočić – DroneDays · https://dronedays.fer.hr/en/speaker/filip-biocic-4/ · published ? · [7ba68ae1-6eba-49bc-b068-cc4ca17c8fc5]
+   - stage = "deployed" · words: "unmanned systems used by the Croatian Mountain Rescue Service (HGSS)"
+     second reader: The page says the systems are used by HGSS, supporting that they are in use.
+   ids: 2ca02269-6c86-4a7f-bc60-360b3b581288
+
+#25 stage · second reader: wrong · {"stage":"deployed"}
+   page: Oči s neba važan su dio HGSS-a: Flota koju imaju jedna je od najvećih u Europskoj uniji · https://dnevnik.hr/vijesti/hrvatska/imamo-jednu-od-vecih-flota-bespilotnih-sustava-u-eu-policija-ih-koristi-u-nadzoru-granica-i-traganju-za-bjeguncima---790533.html · published ? · [cb15fbcc-f062-4793-85a4-325ce7feae62]
+   - stage = "deployed" · words: "HGSS ima jednu od najvećih takvih flota u Europskoj uniji"
+     EN: "HGSS has one of the largest such fleets in the European Union."
+     second reader: The passage says HGSS has a large fleet, but does not state that its drones are in use; possession alone does not establish deployed.
+   ids: c876e796-7474-47cd-b8e7-a4498fd44eee
+
+#26 stage · second reader: not_supported · {"stage":"intent"}
+   page: https://www.hgss.hr/wp-content/uploads/2024/01/PLAN-NABAVE-2024-4.pdf · https://www.hgss.hr/wp-content/uploads/2024/01/PLAN-NABAVE-2024-4.pdf · published ? · [628295c2-7e9d-4bac-bc23-5f7fb633dd69]
+   - stage = "intent" · words: "Planirani početak postupka"
+     EN: "Planned start of the procedure"
+     second reader: The words are a column heading; by themselves they do not establish an intent stage for the drone programme.
+   ids: 56d53bab-f37a-4e5e-ad12-03694c676f5c
+
+#27 money/tender · second reader: ok · {"tender.title":"Nabava opreme i softwera bespilotnih sustava","tender.reference":"35-2026","tender.estimatedValue":"79.840,00 €"}
+   page: https://hgss.hr/wp-content/uploads/2026/02/PLAN-NABAVE-2026-2.pdf · https://hgss.hr/wp-content/uploads/2026/02/PLAN-NABAVE-2026-2.pdf · published ? · [7036adee-2e91-4234-967a-ccb458cc1e2c]
+   - tender.title = "Nabava opreme i softwera bespilotnih sustava" · words: "| 35-2026 | Nabava opreme i softwera bespilotnih sustava | 34711200 | 79.840,00 € | Otvoreni postupak nabave | NE | Ugovor | I. kvartal | 12 mjeseci | NE |"
+     EN: "| 35-2026 | Procurement of equipment and software for unmanned systems | 34711200 | €79,840.00 | Open procurement procedure | NO | Contract | 1st quarter | 12 months | NO |"
+     second reader: The row states the title exactly as proposed.
+   - tender.reference = "35-2026" · words: "| 35-2026 | Nabava opreme i softwera bespilotnih sustava | 34711200 | 79.840,00 € | Otvoreni postupak nabave | NE | Ugovor | I. kvartal | 12 mjeseci | NE |"
+     EN: "| 35-2026 | Procurement of equipment and software for unmanned systems | 34711200 | €79,840.00 | Open procurement procedure | NO | Contract | 1st quarter | 12 months | NO |"
+     second reader: The row states the procurement reference as 35-2026.
+   - tender.estimatedValue = "79.840,00 €" · words: "| 35-2026 | Nabava opreme i softwera bespilotnih sustava | 34711200 | 79.840,00 € | Otvoreni postupak nabave | NE | Ugovor | I. kvartal | 12 mjeseci | NE |"
+     EN: "| 35-2026 | Procurement of equipment and software for unmanned systems | 34711200 | €79,840.00 | Open procurement procedure | NO | Contract | 1st quarter | 12 months | NO |"
+     second reader: The row states the estimated value as 79.840,00 €.
+   ids: e66650db-3a9d-46a2-bc5e-b167224ec844,7645888f-c2f1-47d8-8df4-9489b7ea0599,3e04173c-37db-4b29-9126-004abf6cc73f
+
+#28 money/tender · second reader: missed · {"tender.reference":"36-2026","tender.title":"Nabava rezervnih potrošnih dijelova za bespilotne sustave","tender.estimatedValue":"4.400,00 €"}
+   page: https://hgss.hr/wp-content/uploads/2026/02/PLAN-NABAVE-2026-2.pdf · https://hgss.hr/wp-content/uploads/2026/02/PLAN-NABAVE-2026-2.pdf · published ? · [7036adee-2e91-4234-967a-ccb458cc1e2c]
+   - tender.reference = "36-2026" · words: "| 36-2026 | Nabava rezervnih potrošnih dijelova za bespilotne sustave | 34730000 | 4.400,00 € | Postupak jednostavne nabave | NE | Narudžbenica | I. kvartal | 2 mjeseca | NE |"
+     second reader: Found by the second reader.
+   - tender.title = "Nabava rezervnih potrošnih dijelova za bespilotne sustave" · words: "| 36-2026 | Nabava rezervnih potrošnih dijelova za bespilotne sustave | 34730000 | 4.400,00 € | Postupak jednostavne nabave | NE | Narudžbenica | I. kvartal | 2 mjeseca | NE |"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "4.400,00 €" · words: "| 36-2026 | Nabava rezervnih potrošnih dijelova za bespilotne sustave | 34730000 | 4.400,00 € | Postupak jednostavne nabave | NE | Narudžbenica | I. kvartal | 2 mjeseca | NE |"
+     second reader: Found by the second reader.
+   - tender.reference = "38-2026" · words: "| 38-2026 | Edukacija iz područja bespilotnih sustava | 80510000 | 5.760,00 € | Postupak jednostavne nabave | NE | Narudžbenica | II. Kvartal | 2 mjeseca | NE |"
+     second reader: Found by the second reader.
+   - tender.title = "Edukacija iz područja bespilotnih sustava" · words: "| 38-2026 | Edukacija iz područja bespilotnih sustava | 80510000 | 5.760,00 € | Postupak jednostavne nabave | NE | Narudžbenica | II. Kvartal | 2 mjeseca | NE |"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "5.760,00 €" · words: "| 38-2026 | Edukacija iz područja bespilotnih sustava | 80510000 | 5.760,00 € | Postupak jednostavne nabave | NE | Narudžbenica | II. Kvartal | 2 mjeseca | NE |"
+     second reader: Found by the second reader.
+   ids: c25e1715-8744-4344-a77c-a30b8eeccf8c,42895663-bac3-457c-a61b-5cbba1c8659c,dd760d8b-7f72-4d78-8473-ea8ca01ba0ea,ab6685b0-49ee-4e79-ae2e-909807774e28,017a884d-55a4-4ef5-995c-42b23aceda04,4c33f97a-66ef-44af-871f-a0457f4b1693
+
+#29 money/tender · second reader: ok · {"tender.title":"Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“"}
+   page: PLANET IX društvo s ograničenom odgovornošću za usluge… · https://ponude.hr/tvrtka/081121449 · published ? · [33f7e9ff-39fa-414d-a9ba-6e66281657b8]
+   - tender.title = "Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“" · words: "Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“"
+     EN: "Equipping rescue teams as part of the project “Strengthening the capacities of HGSS Sigurna.HR”"
+     second reader: The exact tender title appears in the page under the Croatian Mountain Rescue Service.
+   ids: 33883cb5-d108-4338-9458-9a281574fb92
+
+#30 money/tender · second reader: ok · {"tender.title":"Nabava opreme bespilotnog sustava"}
+   page: PLANET IX društvo s ograničenom odgovornošću za usluge… · https://ponude.hr/tvrtka/081121449 · published ? · [33f7e9ff-39fa-414d-a9ba-6e66281657b8]
+   - tender.title = "Nabava opreme bespilotnog sustava" · words: "Nabava opreme bespilotnog sustava"
+     EN: "Procurement of unmanned system equipment"
+     second reader: The exact tender title appears in the page under the Croatian Mountain Rescue Service.
+   ids: 93254c02-ef17-44c7-8c47-ea55ac79e39c
+
+#31 money/tender · second reader: missed · {"tender.estimatedValue":"556.000 HRK"}
+   page: PLANET IX društvo s ograničenom odgovornošću za usluge… · https://ponude.hr/tvrtka/081121449 · published ? · [33f7e9ff-39fa-414d-a9ba-6e66281657b8]
+   - tender.estimatedValue = "556.000 HRK" · words: "Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“ HRVATSKA GORSKA SLUŽBA SPAŠAVANJA · 10. studenoga 2020. 556.000 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "534.593,75 HRK" · words: "Nabava opreme bespilotnog sustava HRVATSKA GORSKA SLUŽBA SPAŠAVANJA · 27. siječnja 2020. 534.593,75 HRK"
+     second reader: Found by the second reader.
+   ids: 36aca69f-0c9a-48d2-a8e5-3249b0ae8edd,54a4ee77-bffc-4109-9bbd-3a9a145094f9
+
+#32 money/tender · second reader: not_supported · {"tender.title":"Nabava opreme za potrage i spašavanje","tender.reference":"28/2019","tender.portal":"https://eojn.nn.hr/SPIN/application/ipn/DocumentManagement/DokumentPodaciFrm.aspx?OznakaDokumenta=2019/S+0F2-0050845","tender.estimatedValue":"739 392,11 HRK"}
+   page: 2020-OJS2-1214-hr · https://ted.europa.eu/hr/notice/1214-2020/pdf · published ? · [ba29faa8-a598-485a-9ae9-ab630f260fe0]
+   - tender.title = "Nabava opreme za potrage i spašavanje" · words: "Nabava opreme za potrage i spašavanje"
+     EN: "Procurement of search and rescue equipment"
+     second reader: The tender title is stated exactly as proposed.
+   - tender.reference = "28/2019" · words: "Referentni broj: 28/2019"
+     EN: "Reference number: 28/2019"
+     second reader: The reference number is stated exactly as 28/2019.
+   - tender.portal = "https://eojn.nn.hr/SPIN/application/ipn/DocumentManagement/DokumentPodaciFrm.aspx?OznakaDokumenta=2019/S+0F2-0050845" · words: "Dokumentacija o nabavi dostupna je besplatno i može joj se u potpunosti pristupiti izravno i neograničeno na: https://eojn.nn.hr/SPIN/application/ipn/DocumentManagement /DokumentPodaciFrm.aspx?OznakaDokumenta=2019/S+0F2-0050845"
+     EN: "The procurement documents are available free of charge and can be accessed directly and without restriction at: https://eojn.nn.hr/SPIN/application/ipn/DocumentManagement/DokumentPodaciFrm.aspx?OznakaDokumenta=2019/S+0F2-0050845"
+     second reader: The URL is split by a line break and whitespace in the cited words; the proposed continuous URL is joined text.
+   - tender.estimatedValue = "739 392,11 HRK" · words: "Vrijednost bez PDV-a: 739 392,11 HRK"
+     EN: "Value excluding VAT: 739 392,11 HRK"
+     second reader: The estimated total value is stated exactly as 739 392,11 HRK.
+   ids: 17450516-0239-40a3-a5f2-d5dcd097e037,09cf5886-84d7-4c6a-84be-a77e174862e2,b8f002cd-c1d2-48c0-805b-fc5bc56dcc20,53f33250-d746-4dee-9121-35d51b270a35
+
+#33 money/tender · second reader: missed · {"tender.estimatedValue":"143 515,28 HRK"}
+   page: 2020-OJS2-1214-hr · https://ted.europa.eu/hr/notice/1214-2020/pdf · published ? · [ba29faa8-a598-485a-9ae9-ab630f260fe0]
+   - tender.estimatedValue = "143 515,28 HRK" · words: "Vrijednost bez PDV-a: 143 515,28 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "162 672,80 HRK" · words: "Vrijednost bez PDV-a: 162 672,80 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "73 222,44 HRK" · words: "Vrijednost bez PDV-a: 73 222,44 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "22 600,10 HRK" · words: "Vrijednost bez PDV-a: 22 600,10 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "188 000,00 HRK" · words: "Vrijednost bez PDV-a: 188 000,00 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "36 588,68 HRK" · words: "Vrijednost bez PDV-a: 36 588,68 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "38 004,81 HRK" · words: "Vrijednost bez PDV-a: 38 004,81 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "74 788,00 HRK" · words: "Vrijednost bez PDV-a: 74 788,00 HRK"
+     second reader: Found by the second reader.
+   ids: 6b835656-c365-4132-bd8f-02cd5030dea5,728bc66a-0013-4a00-bf91-c71f96107459,379d45ac-48ab-4def-9d44-09a717dbd25d,9c363931-17cc-41dc-bd76-5d40506df82d,62cfafdb-1980-4391-97ee-550c4540756c,bc9181cb-0936-47e8-9eff-3be127de1281,fe33d8a2-13c0-4b4e-a770-e16fac592ee7,876e0ab3-2ab8-413a-816c-c25fcf949358
+
+#34 money/tender · second reader: ok · {"tender.title":"Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“","tender.reference":"30/2020","tender.portal":"https://eojn.nn.hr/Oglasnik","tender.estimatedValue":"3 175 930,60 HRK"}
+   page: 2020-OJS219-537206-hr · https://ted.europa.eu/hr/notice/537206-2020/pdf · published ? · [10887c7c-7da9-49f4-a02e-8485344d5634]
+   - tender.title = "Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“" · words: "Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“"
+     EN: "Equipping rescue teams as part of the project “Strengthening the capacities of HGSS Sigurna.HR”"
+     second reader: The proposed title matches the tender title passage.
+   - tender.reference = "30/2020" · words: "Referentni broj: 30/2020"
+     EN: "Reference number: 30/2020"
+     second reader: The reference number is explicitly 30/2020.
+   - tender.portal = "https://eojn.nn.hr/Oglasnik" · words: "Ponude ili zahtjevi za sudjelovanje moraju se podnijeti elektronički na: https://eojn.nn.hr /Oglasnik"
+     EN: "Tenders or requests to participate must be submitted electronically at: https://eojn.nn.hr /Oglasnik"
+     second reader: The passage names the electronic submission portal as https://eojn.nn.hr/Oglasnik.
+   - tender.estimatedValue = "3 175 930,60 HRK" · words: "Vrijednost bez PDV-a: 3 175 930,60 HRK"
+     EN: "Value excluding VAT: 3 175 930,60 HRK"
+     second reader: The stated estimated value is 3 175 930,60 HRK.
+   ids: d086b01d-df02-4444-aacd-80f783877630,132dff4f-82bf-4856-9bab-eb64ebff0d06,ab94f571-cbe9-4fb0-a066-e8bcb0786c71,99f7ce92-025f-4239-a2e7-1ce71a74febe
+
+#35 money/grant · second reader: ok · {"grant.programme":"Jačanje kapaciteta HGSS-a – Sigurna.HR"}
+   page: 2020-OJS219-537206-hr · https://ted.europa.eu/hr/notice/537206-2020/pdf · published ? · [10887c7c-7da9-49f4-a02e-8485344d5634]
+   - grant.programme = "Jačanje kapaciteta HGSS-a – Sigurna.HR" · words: "Projekt „Jačanje kapaciteta HGSS-a – Sigurna.HR“ (KK.05.2.1.08) je sufinancirala Europska unija"
+     EN: "The project “Strengthening the capacities of HGSS – Sigurna.HR” (KK.05.2.1.08) was co-financed by the European Union"
+     second reader: The project name is stated in the quoted funding passage.
+   ids: a3283a0a-9b29-4fdb-ae15-9a23afb5c524
+
+#36 money/tender · second reader: missed · {"tender.estimatedValue":"268 933,60 HRK"}
+   page: 2020-OJS219-537206-hr · https://ted.europa.eu/hr/notice/537206-2020/pdf · published ? · [10887c7c-7da9-49f4-a02e-8485344d5634]
+   - tender.estimatedValue = "268 933,60 HRK" · words: "Vrijednost bez PDV-a: 268 933,60 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "485 198,60 HRK" · words: "Vrijednost bez PDV-a: 485 198,60 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "2 421 798,40 HRK" · words: "Vrijednost bez PDV-a: 2 421 798,40 HRK"
+     second reader: Found by the second reader.
+   ids: 0304a881-98ed-4835-a609-f750d345e1fe,6740edaf-6fee-403c-ab13-df1931d66848,7d8d5f92-0cc9-4408-af42-bb0beff0d117
+
+#37 money/tender · second reader: ok · {"tender.title":"Oprema za bespilotne sustave","tender.reference":"30/2020","tender.estimatedValue":"461 312,00 HRK"}
+   page: 2020-OJS227-557403-hr · https://ted.europa.eu/hr/notice/557403-2020/pdf · published ? · [b639a586-3e3f-4212-8ef3-0a8d27ac62a3]
+   - tender.title = "Oprema za bespilotne sustave" · words: "Oprema za bespilotne sustave"
+     EN: "Equipment for unmanned systems"
+     second reader: This is the exact title of lot 5.
+   - tender.reference = "30/2020" · words: "Referentni broj: 30/2020"
+     EN: "Reference number: 30/2020"
+     second reader: The notice states the reference number as 30/2020.
+   - tender.estimatedValue = "461 312,00 HRK" · words: "Početna procijenjena ukupna vrijednost ugovora/grupe: 461 312,00 HRK"
+     EN: "Initial estimated total value of the contract/lot: 461 312,00 HRK"
+     second reader: The quoted passage gives the estimated value as 461 312,00 HRK.
+   ids: 2e2b43ce-b470-4aa3-bd72-f1fd63dce9e2,7703e518-6770-4401-b73a-705003f0f421,1be0acae-2263-4b11-aeb9-0cf78b2f24e7
+
+#38 money/tender · second reader: missed · {"tender.title":"Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“","tender.estimatedValue":"3 320 242,55 HRK"}
+   page: 2020-OJS227-557403-hr · https://ted.europa.eu/hr/notice/557403-2020/pdf · published ? · [b639a586-3e3f-4212-8ef3-0a8d27ac62a3]
+   - tender.title = "Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“" · words: "Opremanje spasiteljskih timova u sklopu projekta „Jačanje kapaciteta HGSS-a Sigurna.HR“"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "3 320 242,55 HRK" · words: "Ukupna vrijednost nabave Vrijednost bez PDV-a: 3 320 242,55 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "2 110 248,00 HRK" · words: "Početna procijenjena ukupna vrijednost ugovora/grupe: 2 110 248,00 HRK Ukupna vrijednost ugovora/grupe: 1 849 352,55 HRK"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "1 026 240,00 HRK" · words: "Početna procijenjena ukupna vrijednost ugovora/grupe: 1 026 240,00 HRK Ukupna vrijednost ugovora/grupe: 1 026 090,00 HRK"
+     second reader: Found by the second reader.
+   ids: cfba0600-ce5a-495a-ad55-312cdce7c855,c24260c1-f374-4240-9979-86b863ccb5ba,97506d98-9ab8-45ec-9368-4cf22dd8f760,47297f48-7dff-4c78-a72f-c02cacf24089
+
+#39 money/grant · second reader: missed · {"grant.programme":"„Jačanje kapaciteta HGSS-a - Sigurna.HR“ (KK.05.2.1.08)"}
+   page: 2020-OJS227-557403-hr · https://ted.europa.eu/hr/notice/557403-2020/pdf · published ? · [b639a586-3e3f-4212-8ef3-0a8d27ac62a3]
+   - grant.programme = "„Jačanje kapaciteta HGSS-a - Sigurna.HR“ (KK.05.2.1.08)" · words: "Broj ili uputa na projekt: „Jačanje kapaciteta HGSS-a - Sigurna.HR“ (KK.05.2.1.08) je sufinancirala Europska unija"
+     second reader: Found by the second reader.
+   ids: 71910450-78ed-477c-8deb-38bf93d1282e
+
+#40 people · second reader: ok · {"role":"voditelj HGSS-ovog Odjela bespilotnih sustava"}
+   page: HGSS uz pomoć bespilotne letjelice nakon samo dva sata pronašao nestalu osobu, objavili su snimku · https://www.telegram.hr/politika-kriminal/hgss-uz-pomoc-bespilotne-letjelice-nakon-samo-dva-sata-pronasao-nestalu-osobu-objavili-su-snimku/ · published ? · [f432bd9c-09b2-49ff-93b0-a9eb1dd6741c]
+   - role = "voditelj HGSS-ovog Odjela bespilotnih sustava" · words: "kaže Filip Biočić, voditelj HGSS-ovog Odjela bespilotnih sustava."
+     EN: "says Filip Biočić, head of HGSS's Unmanned Systems Department."
+     second reader: The quoted words identify Filip Biočić as head of HGSS's Unmanned Systems Department.
+   ids: b9493017-cccc-4545-b878-308f95f1d6c4
+
+#41 people · second reader: ok · {"proofType":"speaking"}
+   page: Forum o uporabi zračnog prostora – Crocontrol · https://www.crocontrol.hr/mediji/novosti/forum-o-uporabi-zracnog-prostora/ · published ? · [41c8a018-e1ab-421f-8c91-3ac6e78260a2]
+   - proofType = "speaking" · words: "Bespilotni sustavi u HGSS-u (HGSS – Filip Biočić)"
+     EN: "Unmanned systems in HGSS (HGSS – Filip Biočić)"
+     second reader: Listed as a presentation with Filip Biočić named.
+   ids: 3e7348d7-be7c-42f0-a556-21f5df56682b
+
+#42 people · second reader: not_supported · {"role":"Head of Unmanned System Department","proofType":"quoted","championRole":"running"}
+   page: Drones Elevate Search and Rescue Operations in Croatia · https://enterprise-insights.dji.com/user-stories/drones-elevate-sar-in-croatia · published ? · [c06819bc-6b79-4d7f-8522-14ecceae9e68]
+   - role = "Head of Unmanned System Department" · words: "- Filip B., Head of Unmanned System Department"
+     second reader: The quoted signature gives the role “Head of Unmanned System Department” next to Filip B.
+   - proofType = "quoted" · words: "“After several years of using drones, we can guarantee that it’s the fastest-growing program within CMRS. It is also the most applicable technology for civil protection."
+     second reader: The passage is an on-page quotation supporting the proof type “quoted”.
+   - championRole = "running" · words: "- Filip B., Head of Unmanned System Department"
+     second reader: The words identify a department-head role but do not say the role is “running.”
+   ids: 479ef70f-d54d-4728-978f-c8e4d5ac03b9,5117e961-ab6c-4ef0-a555-3e2be79c4044,4a169e7d-786b-4ea8-9beb-4f78ed042d9c
+
+#43 people · second reader: not_supported · {"role":"the head of the Unmanned Systems Department","proofType":"speaking"}
+   page: Filip Biočić – DroneDays · https://dronedays.fer.hr/en/speaker/filip-biocic-4/ · published ? · [7ba68ae1-6eba-49bc-b068-cc4ca17c8fc5]
+   - role = "the head of the Unmanned Systems Department" · words: "Filip Biočić is the head of the Unmanned Systems Department."
+     second reader: The page states that Filip Biočić is the head of the Unmanned Systems Department.
+   - proofType = "speaking" · words: "All sessions by Filip Biočić"
+     second reader: The text is a heading for sessions, but does not state that Biočić is speaking.
+   ids: 038ae87a-d831-498e-86d0-458b48b64ccc,58bb562c-4699-463e-bf9e-fb67ee24eb09
+
+#44 people · second reader: ok · {"role":"Pročelnik HGSS-a"}
+   page: https://www.hgss.hr/wp-content/uploads/2024/01/PLAN-NABAVE-2024-4.pdf · https://www.hgss.hr/wp-content/uploads/2024/01/PLAN-NABAVE-2024-4.pdf · published ? · [628295c2-7e9d-4bac-bc23-5f7fb633dd69]
+   - role = "Pročelnik HGSS-a" · words: "Pročelnik HGSS-a: Josip Brozičević"
+     EN: "Head of HGSS: Josip Brozičević"
+     second reader: The stated role, “Pročelnik HGSS-a,” appears next to Josip Brozičević.
+   ids: 01b903db-80d8-4aa2-9f41-9cd06cb60467
+
+#45 date · second reader: - · {}
+   page: Top Public Safety Drone Programs in Europe · https://enterprise-insights.dji.com/blog/top-public-safety-drone-programs-in-europe · published ? · [39fbe53e-486e-4633-ba12-5a24238237c1]
+   - date = "2013" · words: "The Croatian Mountain Rescue Service (HGSS), the largest Search and Rescue organization in Croatia, is a pioneer in deploying drone solutions for public safety use cases, having done so already in the year 2013."
+   ids: 51cd68c1-224c-49e9-afa7-a1a2cd72a709  (date row: 51cd68c1-224c-49e9-afa7-a1a2cd72a709)
+
+========== ACCOUNT b4051ce6-d0e1-4fdd-94d0-de9be8252d3d · Lipowa Municipality | Gmina Lipowa · 14 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"DOCK 2"}
+   page: Ponad 600 000 zł dofinansowania dla jednostek OSP Gminy Lipowa! – Gmina Lipowa · https://lipowa.pl/ponad-600-000-zl-dofinansowania-dla-jednostek-osp-gminy-lipowa/ · published ? · [6aa240c7-5bb2-4c1a-91e1-82eeaa945f85]
+   - vendor = "DJI" · words: "Stacjonarny zestaw DJI DOCK 2, który pozwoli na szybszą reakcję w sytuacjach kryzysowych,"
+     EN: "A stationary DJI DOCK 2 set, which will allow a faster response in crisis situations,"
+     second reader: The passage names DJI as the dock maker.
+   - model = "DOCK 2" · words: "Stacjonarny zestaw DJI DOCK 2, który pozwoli na szybszą reakcję w sytuacjach kryzysowych,"
+     EN: "A stationary DJI DOCK 2 set, which will allow a faster response in crisis situations,"
+     second reader: The passage names the dock model as DJI DOCK 2.
+   ids: 4e52ac7b-ab54-4f2d-8b4b-3d8d0a846ec3,787b0cbf-ddf9-407a-a04c-27f99e441a60
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"DJI Dock 3","count":1}
+   page: Nowe technologie w służbie bezpieczeństwa i ochrony środowiska w Gminie Lipowa! – Gmina Lipowa · https://lipowa.pl/nowe-technologie-w-sluzbie-bezpieczenstwa-i-ochrony-srodowiska-w-gminie-lipowa/ · published ? · [4ad1f0a9-6813-4b87-803a-0f45dbf77395]
+   - vendor = "DJI" · words: "1 zestaw ze stacją dokującą DJI Dock 3 – pozwalający na w pełni zautomatyzowane, zaplanowane operacje lotnicze."
+     EN: "1 set with a DJI Dock 3 docking station – enabling fully automated, planned flight operations."
+     second reader: DJI is explicitly named in the docking-station description.
+   - model = "DJI Dock 3" · words: "1 zestaw ze stacją dokującą DJI Dock 3 – pozwalający na w pełni zautomatyzowane, zaplanowane operacje lotnicze."
+     EN: "1 set with a DJI Dock 3 docking station – enabling fully automated, planned flight operations."
+     second reader: The passage names the model DJI Dock 3.
+   - count = 1 · words: "1 zestaw ze stacją dokującą DJI Dock 3 – pozwalający na w pełni zautomatyzowane, zaplanowane operacje lotnicze."
+     EN: "1 set with a DJI Dock 3 docking station – enabling fully automated, planned flight operations."
+     second reader: The words state one set with a docking station.
+   ids: a77c32bc-883e-4c9e-8a17-4bf1cc65b4d4,5455ae3f-020a-4f79-aee6-854bed794eca,e61135c4-806a-4e77-9912-aff88242a704
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Strażacy z gminy Lipowa otrzymają nowoczesne drony. Trwają szkolenia - zywiecinfo.pl · https://zywiecinfo.pl/pl/807_wiadomosci-z-gmin-powiatu-zywieckiego/820_lipowa/124121_strazacy-z-gminy-lipowa-otrzymaja-nowoczesne-drony-trwaja-szkolenia.html · published ? · [886786e1-7794-40ac-8cf0-e4579e91c72d]
+   - stage = "intent" · words: "Gmina Lipowa przygotowuje się do wdrożenia nowych technologii"
+     EN: "Lipowa Municipality is preparing to implement new technologies"
+     second reader: The municipality is preparing to implement the technology; the equipment is still expected to arrive, so intent is supported.
+   ids: 9941bc2c-c04f-42f4-92de-01268e31c52c
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: Nowe drony w Gminie Lipowa. Technologia wesprze bezpieczeństwo. - SzczyrkInfo.pl · https://szczyrkinfo.pl/wiadomosci/nowe-drony-w-gminie-lipowa-technologia-wesprze-bezpieczenstwo/ · published ? · [66c2b787-f30e-439c-96c2-7daadaf0b882]
+   - stage = "deployed" · words: "Gmina Lipowa będzie mogła korzystać z technologii dronowej w działaniach związanych z ochroną środowiska, bezpieczeństwem oraz reagowaniem na sytuacje kryzysowe."
+     EN: "Lipowa Municipality will be able to use drone technology in activities related to environmental protection, safety and responding to crisis situations."
+     second reader: The sentence says the municipality will be able to use the technology; future use does not establish deployment.
+   ids: 54a655c3-61f8-4809-8404-656212fba295
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: Ponad 600 000 zł dofinansowania dla jednostek OSP Gminy Lipowa! – Gmina Lipowa · https://lipowa.pl/ponad-600-000-zl-dofinansowania-dla-jednostek-osp-gminy-lipowa/ · published ? · [6aa240c7-5bb2-4c1a-91e1-82eeaa945f85]
+   - stage = "intent" · words: "Stacjonarny zestaw DJI DOCK 2, który pozwoli na szybszą reakcję w sytuacjach kryzysowych,"
+     EN: "A stationary DJI DOCK 2 set, which will allow a faster response in crisis situations,"
+     second reader: The future-tense description of the dock supports intent.
+   ids: e279c5a6-7df5-4581-bf92-616c243800ba
+
+#6 stage · second reader: wrong · {"stage":"procurement"}
+   page: Nowe technologie w służbie bezpieczeństwa i ochrony środowiska w Gminie Lipowa! – Gmina Lipowa · https://lipowa.pl/nowe-technologie-w-sluzbie-bezpieczenstwa-i-ochrony-srodowiska-w-gminie-lipowa/ · published ? · [4ad1f0a9-6813-4b87-803a-0f45dbf77395]
+   - stage = "procurement" · words: "3 profesjonalne drony DJI Enterprise:"
+     EN: "3 professional DJI Enterprise drones:"
+     second reader: The quoted inventory lists drones but does not establish a purchase or tender.
+   - stage = "deployed" · words: "Zakupione rozwiązania będą wykorzystywane przede wszystkim do:"
+     EN: "The purchased solutions will be used primarily for:"
+     second reader: The future-use wording indicates intended use, not that the solutions are currently deployed.
+   ids: c9ecdab7-ec5d-4115-b700-841ca06d9e91,7a0c7e51-62cb-422f-bbc6-09f46e075a2a
+
+#7 stage · second reader: ok · {"stage":"intent"}
+   page: Ochrona klimatu z użyciem nowych technologii – Gmina Lipowa · https://lipowa.pl/klimat/ · published ? · [be51b6ff-1b0d-4333-96b7-0ec1bfe412f1]
+   - stage = "intent" · words: "realizuje projekt pn. „Ochrona klimatu z użyciem nowych technologii”"
+     EN: "is carrying out the project entitled “Climate protection using new technologies”"
+     second reader: The page names Lipowa as a project partner; the drone system is described as a future result.
+   - date = "2025-10-01" · words: "Okres realizacji: 01.10.2025- 30.09.2027"
+     EN: "Implementation period: 01.10.2025- 30.09.2027"
+     second reader: The stated project period begins on 01.10.2025.
+   ids: c5859c06-8567-48e5-bc7e-07225af6647f,aba8ca3f-165a-4961-9d13-9e224ec9fa09  (date row: aba8ca3f-165a-4961-9d13-9e224ec9fa09)
+
+#8 stage · second reader: ok · {"stage":"procurement"}
+   page: 298121-2026 - Procedura konkurencyjna · https://ted.europa.eu/pl/notice/298121-2026/pdf · published ? · [3d28404e-9aea-4f4c-bf29-1e5301e5c59c]
+   - stage = "procurement" · words: "Tytuł: Dostawa sprzętu dla potrzeb projektu pn.: „Ochrona klimatu z użyciem nowych technologii”"
+     EN: "Title: Delivery of equipment for the project entitled “Climate protection using new technologies”"
+     second reader: The notice title identifies a supply procurement; this supports the procurement stage.
+   ids: adf013c0-231e-4e54-95a5-36ae1fcfc201
+
+#9 stage · second reader: ok · {"stage":"intent"}
+   page: Strażacy z Gminy Lipowa szkolą się w obsłudze nowoczesnych dronów dla bezpieczeństwa - wiadomości Żywiec  · https://dzikieradio.pl/artykul/strazacy-z-gminy-lipowa-n2506629 · published ? · [6fcd244e-6202-44a0-88e8-744510707d27]
+   - stage = "intent" · words: "a w najbliższym czasie do gminy ma trafić nowy sprzęt bezzałogowy"
+     EN: "and in the near future new unmanned equipment is to be delivered to the municipality"
+     second reader: „ma trafić” indicates the equipment is expected in the future, so intent is justified.
+   ids: 851d5706-9fac-4d48-97cf-97d5c20035b3
+
+#10 money/grant · second reader: wrong · {"grant.programme":"Ochrona klimatu z użyciem nowych technologii"}
+   page: Nowe drony w Gminie Lipowa. Technologia wesprze bezpieczeństwo. - SzczyrkInfo.pl · https://szczyrkinfo.pl/wiadomosci/nowe-drony-w-gminie-lipowa-technologia-wesprze-bezpieczenstwo/ · published ? · [66c2b787-f30e-439c-96c2-7daadaf0b882]
+   - grant.programme = "Ochrona klimatu z użyciem nowych technologii" · words: "Gmina Lipowa zakończyła pierwszy etap projektu „Ochrona klimatu z użyciem nowych technologii”, w ramach którego samorząd otrzymał nowoczesny sprzęt do monitorowania środowiska oraz prowadzenia działań związanych z bezpieczeństwem."
+     EN: "Lipowa Municipality completed the first stage of the “Climate protection using new technologies” project, under which the local government received modern equipment for environmental monitoring and safety-related activities."
+     second reader: The quoted title is explicitly the name of a project, not a stated grant programme.
+   ids: a6d30990-f9f4-4ec1-ab45-b522604f4aaf
+
+#11 money/grant · second reader: ok · {"grant.amount":"ponad 600.000 zł"}
+   page: Ponad 600 000 zł dofinansowania dla jednostek OSP Gminy Lipowa! – Gmina Lipowa · https://lipowa.pl/ponad-600-000-zl-dofinansowania-dla-jednostek-osp-gminy-lipowa/ · published ? · [6aa240c7-5bb2-4c1a-91e1-82eeaa945f85]
+   - grant.amount = "ponad 600.000 zł" · words: "pozyskaliśmy ponad 600.000 zł"
+     EN: "we obtained over 600,000 zł"
+     second reader: The passage states that over 600,000 zł was obtained.
+   ids: 050eb9ed-84ea-4228-81a8-b1916e7e310c
+
+#12 money/tender · second reader: ok · {"tender.title":"Dostawa sprzętu dla potrzeb projektu pn.: „Ochrona klimatu z użyciem nowych technologii”","tender.reference":"RIK.271.6.2026.IO"}
+   page: 298121-2026 - Procedura konkurencyjna · https://ted.europa.eu/pl/notice/298121-2026/pdf · published ? · [3d28404e-9aea-4f4c-bf29-1e5301e5c59c]
+   - tender.title = "Dostawa sprzętu dla potrzeb projektu pn.: „Ochrona klimatu z użyciem nowych technologii”" · words: "Tytuł: Dostawa sprzętu dla potrzeb projektu pn.: „Ochrona klimatu z użyciem nowych technologii”"
+     EN: "Title: Delivery of equipment for the project entitled “Climate protection using new technologies”"
+     second reader: The title states the proposed equipment supply and project name.
+   - tender.reference = "RIK.271.6.2026.IO" · words: "Wewnętrzny identyfikator: RIK.271.6.2026.IO"
+     EN: "Internal identifier: RIK.271.6.2026.IO"
+     second reader: The internal procedure identifier is stated exactly.
+   ids: 92c0f865-e355-4854-bc0e-9d2bcbd96e01,83d156af-94fb-4c47-b43d-7993e9e38864
+
+#13 money/grant · second reader: ok · {"grant.programme":"Ochrona klimatu z użyciem nowych technologii"}
+   page: 298121-2026 - Procedura konkurencyjna · https://ted.europa.eu/pl/notice/298121-2026/pdf · published ? · [3d28404e-9aea-4f4c-bf29-1e5301e5c59c]
+   - grant.programme = "Ochrona klimatu z użyciem nowych technologii" · words: "w ramach projektu pn.: „Ochrona klimatu z użyciem nowych technologii”, współfinansowanego przez Unię Europejską ze środków Europejskiego Funduszu Rozwoju Regionalnego w ramach Programu Interreg Polska – Słowacja 2021–2027."
+     EN: "under the project entitled “Climate protection using new technologies”, co-financed by the European Union from the European Regional Development Fund under the Interreg Poland – Slovakia 2021–2027 Programme."
+     second reader: The project name appears in the funding passage.
+   ids: b14fdbf0-d358-4e7e-840d-296bdc30f50f
+
+#14 money/grant · second reader: ok · {"grant.programme":"Interreg Polska – Słowacja 2021–2027"}
+   page: Strażacy z Gminy Lipowa szkolą się w obsłudze nowoczesnych dronów dla bezpieczeństwa - wiadomości Żywiec  · https://dzikieradio.pl/artykul/strazacy-z-gminy-lipowa-n2506629 · published ? · [6fcd244e-6202-44a0-88e8-744510707d27]
+   - grant.programme = "Interreg Polska – Słowacja 2021–2027" · words: "w programie Interreg Polska – Słowacja 2021–2027"
+     EN: "under the Interreg Poland – Slovakia 2021–2027 programme"
+     second reader: The passage names the programme as Interreg Polska – Słowacja 2021–2027.
+   ids: 068b3be1-d348-4a38-8e64-45f7b961e584
+
+========== ACCOUNT c9556d5a-89ad-4281-a43f-7e21afb9e1b8 · Fire and Rescue Corps | Hasičský a záchranný zbor · 31 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"MAVIC 2 Zoom"}
+   page: Hasičský a záchranný zbor má ďalšie štátne bezpilotné lietadlo – dron, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy-3&sprava=hasicsky-a-zachranny-zbor-ma-dalsie-statne-bezpilotne-lietadlo-dron · published ? · [621aaa19-90d7-425a-815d-bd9f0fb4f345]
+   - vendor = "DJI" · words: "Hasičský a záchranný zbor dostal ďalšie štátne bezpilotné lietadlo – dron DJI MAVIC 2 Zoom"
+     EN: "Fire and Rescue Corps received another state unmanned aircraft – DJI MAVIC 2 Zoom drone"
+     second reader: The passage identifies the drone as DJI.
+   - model = "MAVIC 2 Zoom" · words: "Hasičský a záchranný zbor dostal ďalšie štátne bezpilotné lietadlo – dron DJI MAVIC 2 Zoom"
+     EN: "Fire and Rescue Corps received another state unmanned aircraft – DJI MAVIC 2 Zoom drone"
+     second reader: The passage names the model MAVIC 2 Zoom.
+   ids: c5602185-afbd-49b7-b11d-1a9c6b915a29,f5ee2f69-94d2-45bd-9e50-7c6b7498664f
+
+#2 dock · second reader: missed · {"site":"Krajskom riaditeľstve HaZZ v Košiciach"}
+   page: Hasičský a záchranný zbor má ďalšie štátne bezpilotné lietadlo – dron, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy-3&sprava=hasicsky-a-zachranny-zbor-ma-dalsie-statne-bezpilotne-lietadlo-dron · published ? · [621aaa19-90d7-425a-815d-bd9f0fb4f345]
+   - site = "Krajskom riaditeľstve HaZZ v Košiciach" · words: "dron DJI MAVIC 2 Zoom, ktorý je dislokovaný na Krajskom riaditeľstve HaZZ v Košiciach."
+     second reader: Found by the second reader.
+   ids: 336fefca-4b6e-4245-af87-2b2b2e55ad6f
+
+#3 dock · second reader: ok · {"model":"DJI FlyCart 30"}
+   page: Hasičský a záchranný zbor SR on Instagram: "🚁 HASIČI POSILŇUJÚ SVOJE MOŽNOSTI O CARGO DRONY 🚒 V dňoch 28. – 29. mája 2026 sa vo Výcvikovom centre HaZZ Lešť uskutočnilo školenie pilotov na diaľku pre obsluhu bezpilotného systému DJI FlyCart 30. Flotilu štátnych bezpilotných lietadiel rozšírili tri nové cargo drony, ktoré dokážu prepraviť náklad s hmotnosťou až 40 kilogramov. V podmienkach Hasičského a záchranného zboru budú slúžiť najmä na prepravu materiálu do náročného a ťažko dostupného teré · https://www.instagram.com/reel/DZJ_uA6Ig7e/ · published ? · [30cab2ea-6fbb-4d89-a295-4097bc46ffcb]
+   - model = "DJI FlyCart 30" · words: "olenie pilotov na diaľku pre obsluhu bezpilotného systému DJI FlyCart 30. F"
+     EN: "remote pilot training for operating the DJI FlyCart 30 unmanned system."
+     second reader: The text names DJI FlyCart 30 as the unmanned system used in the training.
+   ids: 8f72b15b-d2c8-4009-a42c-dae2d4097380
+
+#4 dock · second reader: ok · {"vendor":"DJI","model":"DJI FlyCart 30"}
+   page: VIDEO: Nová zbraň pre zásahy v horách. Hasiči zo Žilinského kraja budú využívať drony s nosnosťou 40 kilogramov · https://www.zilinak.sk/clanky/41049/video-nova-zbran-pre-zasahy-v-horach-hasici-zo-zilinskeho-kraja-budu-vyuzivat-drony-s-nosnostou-40-kilogramov · published ? · [851ba098-49bf-45f3-abe6-803624f90d3b]
+   - vendor = "DJI" · words: "Flotilu štátnych dronov doplnili tri cargo drony DJI FlyCart 30, ktoré dokážu prepraviť náklad s hmotnosťou až 40 kilogramov."
+     EN: "The fleet of state drones was supplemented by three DJI FlyCart 30 cargo drones, which can transport cargo weighing up to 40 kilograms."
+     second reader: The passage names DJI as part of the model name, DJI FlyCart 30.
+   - model = "DJI FlyCart 30" · words: "Flotilu štátnych dronov doplnili tri cargo drony DJI FlyCart 30, ktoré dokážu prepraviť náklad s hmotnosťou až 40 kilogramov."
+     EN: "The fleet of state drones was supplemented by three DJI FlyCart 30 cargo drones, which can transport cargo weighing up to 40 kilograms."
+     second reader: Passage explicitly names the cargo drones as DJI FlyCart 30.
+   ids: 37c3031c-e39a-4ab8-b2bf-58764c68bd03,f8bd8983-a9a8-42bb-8a58-5c9d75892912
+
+#5 dock · second reader: missed · {"site":"Výcvikovom centre HaZZ Lešť"}
+   page: VIDEO: Nová zbraň pre zásahy v horách. Hasiči zo Žilinského kraja budú využívať drony s nosnosťou 40 kilogramov · https://www.zilinak.sk/clanky/41049/video-nova-zbran-pre-zasahy-v-horach-hasici-zo-zilinskeho-kraja-budu-vyuzivat-drony-s-nosnostou-40-kilogramov · published ? · [851ba098-49bf-45f3-abe6-803624f90d3b]
+   - site = "Výcvikovom centre HaZZ Lešť" · words: "Koncom mája sa vo Výcvikovom centre HaZZ Lešť uskutočnilo školenie pilotov na diaľku pre obsluhu nových cargo dronov DJI FlyCart 30."
+     second reader: Found by the second reader.
+   ids: 6ed4735e-ccae-4118-848e-1171e685a429
+
+#6 dock · second reader: wrong · {"count":21,"vendor":"Volkswagen","model":"Touareg 3,0 V6 TDI 170 kW"}
+   page: Hasiči a horskí záchranári dostali novú automobilovú techniku, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=hasici-a-horski-zachranari-dostali-novu-automobilovu-techniku · published ? · [68ce8fc1-d700-4cfc-80d4-a28915639e25]
+   - count = 21 · words: "bolo odovzdaných Hasičskému a záchrannému zboru 21 osobných áut"
+     EN: "21 passenger cars were handed over to the Fire and Rescue Corps"
+     second reader: 21 is the number of personal cars handed over, not a dock count.
+   - vendor = "Volkswagen" · words: "14 výkonných automobilov SUV Volkswagen Touareg 3,0 V6 TDI 170 kW"
+     EN: "14 powerful Volkswagen Touareg 3.0 V6 TDI 170 kW SUV cars"
+     second reader: Volkswagen is named as the maker of cars, not drone docks.
+   - model = "Touareg 3,0 V6 TDI 170 kW" · words: "14 výkonných automobilov SUV Volkswagen Touareg 3,0 V6 TDI 170 kW"
+     EN: "14 powerful Volkswagen Touareg 3.0 V6 TDI 170 kW SUV cars"
+     second reader: Touareg is a car model, not a drone-dock model.
+   - vendor = "TOYOTA" · words: "5 pick-up automobilov TOYOTA Hilux 2,8D-4D (204k) 6AT 4x4"
+     EN: "5 TOYOTA Hilux 2.8D-4D (204k) 6AT 4x4 pickup cars"
+     second reader: TOYOTA is named as the maker of cars, not drone docks.
+   - model = "Hilux 2,8D-4D (204k) 6AT 4x4" · words: "5 pick-up automobilov TOYOTA Hilux 2,8D-4D (204k) 6AT 4x4"
+     EN: "5 TOYOTA Hilux 2.8D-4D (204k) 6AT 4x4 pickup cars"
+     second reader: Hilux is a car model, not a drone-dock model.
+   ids: e85096d9-c3d4-40d4-a596-8618c0e29cf3,74a4868b-50ec-4ee1-9de5-2659119c38cd,f0f5dca7-8d8f-4481-9e1b-18afb675a30e,d65b6ca9-0003-4bce-a874-ccaa27c2c8d4,c7d44fa5-885e-4d44-b170-2a80e855304e
+
+#7 dock · second reader: wrong · {"model":"HILUX 2,8 D-4D 6 A/T 4x4 Double Cab ACTIVE"}
+   page: Hasiči a horskí záchranári dostali novú automobilovú techniku, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=hasici-a-horski-zachranari-dostali-novu-automobilovu-techniku · published ? · [68ce8fc1-d700-4cfc-80d4-a28915639e25]
+   - model = "HILUX 2,8 D-4D 6 A/T 4x4 Double Cab ACTIVE" · words: "2 pick-up automobily TOYOTA HILUX 2,8 D-4D 6 A/T 4x4 Double Cab ACTIVE"
+     EN: "2 TOYOTA HILUX 2.8 D-4D 6 A/T 4x4 Double Cab ACTIVE pickup cars"
+     second reader: This is the model of a pick-up car, not a drone dock.
+   ids: bc848598-ad70-422d-921e-903bebc48f5a
+
+#8 dock · second reader: wrong · {"model":"cargo drony"}
+   page: Hasiči budú pri preprave materiálu využívať aj nové cargo drony · https://www.teraz.sk/spravy/hasici-budu-pri-preprave-materialu-vy/968180-clanok.html · published ? · [fda631f7-64d9-44b3-b61c-f13bb85692ff]
+   - model = "cargo drony" · words: "tri nové cargo drony"
+     EN: "three new cargo drones"
+     second reader: “Cargo drones” describes a type of drone, not a specific model.
+   ids: 1e01d054-5656-42d3-b5e2-e7e59c23f08e
+
+#9 dock · second reader: wrong · {"site":"Výcvikového centra HaZZ Lešť"}
+   page: Hasiči budú pri preprave materiálu využívať aj nové cargo drony · https://www.teraz.sk/spravy/hasici-budu-pri-preprave-materialu-vy/968180-clanok.html · published ? · [fda631f7-64d9-44b3-b61c-f13bb85692ff]
+   - site = "Výcvikového centra HaZZ Lešť" · words: "Školenie pilotov na diaľku pre obsluhu nových cargo dronov sa uskutočnilo koncom mája v priestoroch Výcvikového centra HaZZ Lešť."
+     EN: "Remote pilot training for operating the new cargo drones took place at the end of May at the premises of the HaZZ Lešť Training Centre."
+     second reader: This names the training venue, not a site where a drone dock is located.
+   ids: 2c8ae7c1-8a37-4745-a585-9be184b179de
+
+#10 stage · second reader: ok · {"stage":"pilot"}
+   page: TELINK společně se slovenskými hasiči testoval, jak využít drony v horském prostředí · https://www.djitelink.cz/telink-spolecne-se-slovenskymi-hasici-testoval-jak-vyuzit-drony-v-horskem-prostredi-p26356/ · published ? · [7a696491-24ec-4000-b3e3-f048e750b5c9]
+   - stage = "pilot" · words: "Hlavním zadáním testů bylo ověřování parametrů bezpilotního letadla FlyCart 30 v těžko přístupném horském terénu. Testy se prováděly společně s příslušníky Hasičského záchranného sboru SR a Horské záchranné služby SR."
+     EN: "The main task of the tests was to verify the parameters of the FlyCart 30 unmanned aircraft in hard-to-access mountain terrain. The tests were carried out jointly with members of the Fire and Rescue Service of the Slovak Republic and the Mountain Rescue Service of the Slovak Republic."
+     second reader: The text describes tests verifying FlyCart 30 parameters, which supports a pilot.
+   ids: 91a5e58d-e478-435a-9d8c-7c2a627aea89
+
+#11 stage · second reader: ok · {"stage":"deployed"}
+   page: Hasičský dron v akcii, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy-3&sprava=hasicsky-dron-v-akcii · published ? · [c3cd56de-dc29-4987-9160-9435925b294a]
+   - stage = "deployed" · words: "Išlo o jeho prvé nasadenie do ostrého zásahu."
+     EN: "It was its first deployment in an actual emergency response."
+     second reader: The page says this was the drone’s first deployment in an operational intervention.
+   ids: fbd4b71f-87f5-4eac-ac86-430dac314c6e
+
+#12 stage · second reader: ok · {"stage":"procurement"}
+   page: Hasičský a záchranný zbor má prvý dron, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy-3&sprava=hasicsky-a-zachranny-zbor-ma-prvy-dron · published ? · [b1bab6d9-01ca-4f68-ba97-f03b8e78bf4d]
+   - stage = "procurement" · words: "Dnes si hasiči od Ministerstva vnútra SR prevzali prvý z troch dronov"
+     EN: "Today, firefighters received the first of three drones from the Ministry of the Interior of the Slovak Republic."
+     second reader: The firefighters received the first of three drones, supporting procurement.
+   ids: 801d755b-df5e-4fbb-968a-8801e2c68829
+
+#13 stage · second reader: ok · {"stage":"intent"}
+   page: Hasičský a záchranný zbor má prvý dron, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy-3&sprava=hasicsky-a-zachranny-zbor-ma-prvy-dron · published ? · [b1bab6d9-01ca-4f68-ba97-f03b8e78bf4d]
+   - stage = "intent" · words: "Po prvýkrát bude hasičský dron otestovaný na podujatí FIRECO 2019"
+     EN: "For the first time, the firefighting drone will be tested at the FIRECO 2019 event."
+     second reader: The future test at FIRECO supports intent.
+   ids: a9877d76-caf7-4b7f-9339-08b5f057e0c2
+
+#14 stage · second reader: ok · {"stage":"procurement"}
+   page: Trenčianski hasiči majú dron, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?hasicitrencin&sprava=trencianski-hasici-maju-dron · published ? · [bfb2a39b-e17c-4e12-a961-82e0b9330037]
+   - stage = "procurement" · words: "príslušníci Hasičského a záchranného zboru z Trenčína prevzali dron"
+     EN: "members of the Fire and Rescue Corps from Trenčín took delivery of a drone"
+     second reader: The page says the Trenčín firefighters received a drone, supporting procurement.
+   ids: 070f1837-690b-4d79-b186-9ea6e4b9e14c
+
+#15 stage · second reader: ok · {"stage":"deployed"}
+   page: Trenčianski hasiči majú dron, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?hasicitrencin&sprava=trencianski-hasici-maju-dron · published ? · [bfb2a39b-e17c-4e12-a961-82e0b9330037]
+   - stage = "deployed" · words: "Hasiči drony využívajú pri požiaroch v prírodnom prostredí"
+     EN: "Firefighters use drones at fires in natural environments"
+     second reader: The page says firefighters use drones at fires, supporting a deployed stage.
+   ids: 023df95f-5be1-41a4-aeed-195bc75dd3fe
+
+#16 stage · second reader: ok · {"stage":"expanded"}
+   page: Hasičský a záchranný zbor SR on Instagram: "🚁 HASIČI POSILŇUJÚ SVOJE MOŽNOSTI O CARGO DRONY 🚒 V dňoch 28. – 29. mája 2026 sa vo Výcvikovom centre HaZZ Lešť uskutočnilo školenie pilotov na diaľku pre obsluhu bezpilotného systému DJI FlyCart 30. Flotilu štátnych bezpilotných lietadiel rozšírili tri nové cargo drony, ktoré dokážu prepraviť náklad s hmotnosťou až 40 kilogramov. V podmienkach Hasičského a záchranného zboru budú slúžiť najmä na prepravu materiálu do náročného a ťažko dostupného teré · https://www.instagram.com/reel/DZJ_uA6Ig7e/ · published ? · [30cab2ea-6fbb-4d89-a295-4097bc46ffcb]
+   - stage = "expanded" · words: "otilu štátnych bezpilotných lietadiel rozšírili tri nové cargo drony,"
+     EN: "The fleet of state unmanned aircraft was expanded by three new cargo drones"
+     second reader: It says the fleet was expanded by three new cargo drones.
+   ids: 578ef020-f154-4d13-a9bc-57a9ce172a63
+
+#17 stage · second reader: wrong · {"stage":"procurement"}
+   page: VIDEO: Nová zbraň pre zásahy v horách. Hasiči zo Žilinského kraja budú využívať drony s nosnosťou 40 kilogramov · https://www.zilinak.sk/clanky/41049/video-nova-zbran-pre-zasahy-v-horach-hasici-zo-zilinskeho-kraja-budu-vyuzivat-drony-s-nosnostou-40-kilogramov · published ? · [851ba098-49bf-45f3-abe6-803624f90d3b]
+   - stage = "procurement" · words: "Hasiči získali tri cargo drony, ktoré dokážu dopraviť desiatky kilogramov materiálu do miest, kam sa záchranári často dostávajú len pešo."
+     EN: "Firefighters acquired three cargo drones that can deliver tens of kilograms of material to places rescuers often reach only on foot."
+     second reader: The passage says firefighters acquired the drones; acquisition supports procurement, not merely an unspecified stage.
+   ids: d20976b9-cde6-4c72-ab21-9cad31b57208
+
+#18 stage · second reader: ok · {"stage":"intent"}
+   page: VIDEO: Nová zbraň pre zásahy v horách. Hasiči zo Žilinského kraja budú využívať drony s nosnosťou 40 kilogramov · https://www.zilinak.sk/clanky/41049/video-nova-zbran-pre-zasahy-v-horach-hasici-zo-zilinskeho-kraja-budu-vyuzivat-drony-s-nosnostou-40-kilogramov · published ? · [851ba098-49bf-45f3-abe6-803624f90d3b]
+   - stage = "intent" · words: "Hasiči ich plánujú využívať najmä pri zásahoch v náročnom a ťažko dostupnom teréne"
+     EN: "Firefighters plan to use them mainly in operations in difficult and hard-to-reach terrain."
+     second reader: “Plánujú využívať” means they plan to use them, which supports intent.
+   ids: baedfba5-9125-4955-8713-973bb9ceb14f
+
+#19 stage · second reader: wrong · {"stage":"deployed"}
+   page: Hasiči a horskí záchranári dostali novú automobilovú techniku, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=hasici-a-horski-zachranari-dostali-novu-automobilovu-techniku · published ? · [68ce8fc1-d700-4cfc-80d4-a28915639e25]
+   - stage = "deployed" · words: "bolo odovzdaných Hasičskému a záchrannému zboru 21 osobných áut"
+     EN: "21 passenger cars were handed over to the Fire and Rescue Corps"
+     second reader: The passage describes handing over cars, not deploying a drone programme.
+   ids: 8101fe99-cf62-433f-94c9-60c5cefff9fa
+
+#20 stage · second reader: ok · {"stage":"intent"}
+   page: Hasiči a horskí záchranári dostali novú automobilovú techniku, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=hasici-a-horski-zachranari-dostali-novu-automobilovu-techniku · published ? · [68ce8fc1-d700-4cfc-80d4-a28915639e25]
+   - stage = "intent" · words: "Dve vozidlá typu pick-up budú pridelené záchrannému modulu „ETC-Dočasný núdzový tábor“"
+     EN: "Two pickup vehicles will be assigned to the rescue module “ETC-Temporary Emergency Camp”"
+     second reader: The passage says the two pick-up vehicles will be assigned to the rescue module, supporting intent.
+   ids: 1c7a5645-91d7-4e20-b82a-fe233fa8bc55
+
+#21 stage · second reader: wrong · {"stage":"procurement"}
+   page: Hasiči dostali novú techniku, pomáhať im budú aj nové drony - SME · https://www.sme.sk/domov/c/hasici-dostali-novu-techniku-pomahat-im-budu-aj-nove-drony · published ? · [0184671a-23dd-42a6-87fa-aea195f82c8c]
+   - stage = "procurement" · words: "Krajské riaditeľstvá Hasičského a záchranného zboru (HaZZ) dostanú nové technické vybavenie za viac ako sedem miliónov eur."
+     EN: "Regional directorates of the Fire and Rescue Corps will receive new technical equipment worth more than seven million euros."
+     second reader: „Dostanú“ describes future receipt; this passage supports intent, not procurement.
+   ids: eb27a6e3-4e51-4bb2-9ded-1c815d1868d2
+
+#22 stage · second reader: ok · {"stage":"intent"}
+   page: Hasiči dostali novú techniku, pomáhať im budú aj nové drony - SME · https://www.sme.sk/domov/c/hasici-dostali-novu-techniku-pomahat-im-budu-aj-nove-drony · published ? · [0184671a-23dd-42a6-87fa-aea195f82c8c]
+   - stage = "intent" · words: "Vznikne tak osem zodolnených komunikačných pracovísk v rámci jednotlivých Krajských riaditeľstiev Hasičského a záchranného zboru, upresnil Mikulášek."
+     EN: "This will create eight resilient communications workstations within the respective Regional Directorates of the Fire and Rescue Corps, Mikulášek specified."
+     second reader: „Vznikne“ states that the workplaces will be created, supporting intent.
+   ids: 435624de-a643-4289-aa0d-73a982bcc1dd
+
+#23 stage · second reader: wrong · {"stage":"deployed"}
+   page: Hasiči budú pri preprave materiálu využívať aj nové cargo drony · https://www.teraz.sk/spravy/hasici-budu-pri-preprave-materialu-vy/968180-clanok.html · published ? · [fda631f7-64d9-44b3-b61c-f13bb85692ff]
+   - stage = "deployed" · words: "Flotilu štátnych bezpilotných lietadiel rozšírili tri nové cargo drony"
+     EN: "The fleet of state unmanned aircraft was expanded by three new cargo drones"
+     second reader: The wording says the fleet was expanded with three drones, supporting “expanded,” not “deployed.”
+   ids: e5efbf11-294f-4813-b955-0471ae2c3b1e
+
+#24 stage · second reader: missed · {"stage":"expanded"}
+   page: Hasiči budú pri preprave materiálu využívať aj nové cargo drony · https://www.teraz.sk/spravy/hasici-budu-pri-preprave-materialu-vy/968180-clanok.html · published ? · [fda631f7-64d9-44b3-b61c-f13bb85692ff]
+   - stage = "expanded" · words: "Flotilu štátnych bezpilotných lietadiel rozšírili tri nové cargo drony"
+     second reader: Found by the second reader.
+   ids: 8e63e5ec-38cf-491e-b3a8-17c8e424fa9c
+
+#25 stage · second reader: ok · {"stage":"procurement"}
+   page: Hasiči dostali techniku za viac ako 12 miliónov eur, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=hasici-dostali-techniku-za-viac-ako-12-milionov-eur · published ? · [7faa0d4c-badb-4b73-a928-545009326347]
+   - stage = "procurement" · words: "obstaralo pre potreby Hasičského a záchranného zboru techniku a materiálno-technické vybavenie za viac ako 12 miliónov eur."
+     EN: "procured equipment and technical-material supplies for the needs of the Fire and Rescue Corps for more than 12 million euros."
+     second reader: “Obstaralo” says the equipment was procured, supporting procurement.
+   ids: 78547afb-73ef-43b9-bd7a-e9bfa1d39d08
+
+#26 stage · second reader: ok · {"stage":"deployed"}
+   page: Hasiči dostali techniku za viac ako 12 miliónov eur, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=hasici-dostali-techniku-za-viac-ako-12-milionov-eur · published ? · [7faa0d4c-badb-4b73-a928-545009326347]
+   - stage = "deployed" · words: "Príslušníci Hasičského a záchranného zboru dostali nové technické vybavenie"
+     EN: "Members of the Fire and Rescue Corps received new technical equipment"
+     second reader: The page says the firefighters received new technical equipment, supporting deployed.
+   ids: 4c8cf5e3-01a0-42cc-b407-3d134e2e72bc
+
+#27 stage · second reader: ok · {"stage":"intent"}
+   page: Hasiči dostali techniku za viac ako 12 miliónov eur, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=hasici-dostali-techniku-za-viac-ako-12-milionov-eur · published ? · [7faa0d4c-badb-4b73-a928-545009326347]
+   - stage = "intent" · words: "Vozový park Hasičského a záchranného zboru sa v roku 2024 rozšíri o 4 cisternové automobilové striekačky CAS 40 10x10"
+     EN: "The Fire and Rescue Corps fleet will expand in 2024 by 4 CAS 40 10x10 tanker fire engines"
+     second reader: The future-tense statement that the fleet will expand supports intent.
+   - date = "2024" · words: "Vozový park Hasičského a záchranného zboru sa v roku 2024 rozšíri o 4 cisternové automobilové striekačky CAS 40 10x10"
+     EN: "In 2024, the Fire and Rescue Corps fleet will expand by 4 CAS 40 10x10 tanker fire engines"
+     second reader: The quoted text explicitly states the year 2024.
+   ids: fb63e3be-9cba-46ae-a378-20f62a388a13,365d4f7b-fe9d-4520-a1c1-958195860291  (date row: 365d4f7b-fe9d-4520-a1c1-958195860291)
+
+#28 money/grant · second reader: wrong · {"grant.amount":"viac ako 12 miliónov eur"}
+   page: Hasiči dostali techniku za viac ako 12 miliónov eur, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=hasici-dostali-techniku-za-viac-ako-12-milionov-eur · published ? · [7faa0d4c-badb-4b73-a928-545009326347]
+   - grant.amount = "viac ako 12 miliónov eur" · words: "obstaralo pre potreby Hasičského a záchranného zboru techniku a materiálno-technické vybavenie za viac ako 12 miliónov eur."
+     EN: "procured equipment and technical-material supplies for the needs of the Fire and Rescue Corps for more than 12 million euros."
+     second reader: The amount is for procured equipment and supplies, not a stated grant amount.
+   ids: f1b672fc-8d02-4fb3-8e95-a964084e7409
+
+#29 people · second reader: ok · {"role":"npor. Bc.","championRole":"running"}
+   page: Hasičský dron v akcii, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy-3&sprava=hasicsky-dron-v-akcii · published ? · [c3cd56de-dc29-4987-9160-9435925b294a]
+   - role = "npor. Bc." · words: "Pilotoval ho npor. Bc. Martin Kravec z Okresného riaditeľstva HaZZ vo Zvolene."
+     EN: "It was piloted by Lt. Bc. Martin Kravec from the District Directorate of the Fire and Rescue Corps in Zvolen."
+   - championRole = "running" · words: "Pilotoval ho npor. Bc. Martin Kravec z Okresného riaditeľstva HaZZ vo Zvolene."
+     EN: "It was piloted by Lt. Bc. Martin Kravec from the District Directorate of the Fire and Rescue Corps in Zvolen."
+     second reader: The page says Martin Kravec piloted the drone, supporting the running role.
+   ids: 8c89c2dc-e1cb-4c5c-aa10-1994fad02086,3cfc45fa-f606-401d-8173-9c849ad5db77
+
+#30 people · second reader: ok · {"role":"pilot dronu HaZZ","proofType":"quoted"}
+   page: Oheň pod lupou: Hasičské drony menia taktiku zásahov. Vidia cez dym aj lokalizujú požiare | Noviny.sk · https://www.noviny.sk/krimi/1177032-ohen-pod-lupou-hasicske-drony-menia-taktiku-zasahov-vidia-cez-dym-aj-lokalizuju-poziare · published ? · [eeb4edf7-df8a-49af-b2d3-1cafdc521f25]
+   - role = "pilot dronu HaZZ" · words: "pilot dronu HaZZ Peter Kočárik"
+     EN: "HaZZ drone pilot Peter Kočárik"
+     second reader: The passage names Peter Kočárik as a HaZZ drone pilot.
+   - proofType = "quoted" · words: "uviedol pilot dronu HaZZ Peter Kočárik"
+     EN: "said HaZZ drone pilot Peter Kočárik"
+     second reader: The passage contains a direct quote attributed to Peter Kočárik with “uviedol.”
+   ids: 352890a4-6590-4081-8712-a88c0e95a10d,b28fce80-4fb8-4462-b5bb-d5fa23dcf2ba
+
+#31 people · second reader: ok · {"role":"prezident Hasičského a záchranného zboru"}
+   page: Hasiči dostali novú techniku, pomáhať im budú aj nové drony - SME · https://www.sme.sk/domov/c/hasici-dostali-novu-techniku-pomahat-im-budu-aj-nove-drony · published ? · [0184671a-23dd-42a6-87fa-aea195f82c8c]
+   - role = "prezident Hasičského a záchranného zboru" · words: "Na utorkovom brífingu o tom informoval prezident Hasičského a záchranného zboru Pavol Mikulášek."
+     EN: "At Tuesday's briefing, this was reported by the president of the Fire and Rescue Corps, Pavol Mikulášek."
+     second reader: The passage identifies Pavol Mikulášek as president of the Fire and Rescue Corps.
+   ids: 7aad3ad7-a9a5-4779-9d60-6bc97527adad
+
+========== ACCOUNT 1609577c-1d33-4a10-865d-0aff2ebee565 · Sant Antoni de Portmany Town Council | Ajuntament de Sant Antoni de Portmany · 15 facts waiting
+
+#1 dock · second reader: wrong · {"count":2}
+   page: La Policía Local de Sant Antoni finaliza el curso de formación de piloto profesional de drones · https://www.noudiari.es/noticias-ibiza-formentera-sidebar/la-policia-local-de-sant-antoni-finaliza-el-curso-de-formacion-de-piloto-profesional-de-drones/ · published ? · [d8e7e068-2793-4eca-8e0a-fa5f00efe107]
+   - count = 2 · words: "Actualmente, la Policía Local cuenta con dos drones, uno de ellos adquirido en el último año dotado con sensores infrarrojos y de temperatura para la búsqueda y rescate de personas."
+     EN: "Currently, the Local Police has two drones, one of them acquired in the last year equipped with infrared and temperature sensors for the search and rescue of people."
+     second reader: The passage says there are two drones, not two docks.
+   ids: 49c4cbed-5e30-489f-b5a1-9f693a47a6ee
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Sant Antoni refuerza la seguridad y conciencia cívica en zonas turísticas · https://illessostenibles.travel/proyecto-its/es/ibiza/sant-antoni-refuerza-la-seguridad-y-conciencia-civica-en-zonas-turisticas · published ? · [bc7a1b91-fdf3-429e-ad36-afc333e52cd2]
+   - stage = "intent" · words: "El municipio de Sant Antoni, en Eivissa, ha diseñado una batería de medidas para dar respuesta al impacto que genera el turismo de alta intensidad, especialmente en los meses de verano."
+     EN: "Sant Antoni Municipality, in Eivissa, has designed a set of measures to respond to the impact generated by high-intensity tourism, especially during the summer months."
+     second reader: The municipality has designed measures to address the issue, supporting an intent stage.
+   - date = "2027" · words: "La inversión total asciende a 8,8 millones de euros, distribuidos hasta 2027."
+     EN: "The total investment amounts to 8.8 million euros, distributed through 2027."
+     second reader: The words state that the investment is distributed until 2027.
+   ids: 37b1e254-414d-4a0b-a090-504c00d878b5,9ea584db-d319-4a73-92bd-bf7d19d4589a  (date row: 9ea584db-d319-4a73-92bd-bf7d19d4589a)
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: Sant Antoni realiza una formación de reciclaje de piloto de drones · https://www.noudiari.es/noticias-ibiza-formentera-sidebar/sant-antoni-realiza-una-formacion-de-reciclaje-de-piloto-de-drones/ · published ? · [4750b583-70a8-4e3a-841f-2969399b2569]
+   - stage = "deployed" · words: "La Policía Local de Sant Antoni ha recibido esta semana una formación de reciclaje de piloto de drones específica para unidades policiales."
+     EN: "Sant Antoni Local Police received refresher drone pilot training this week, specifically for police units."
+     second reader: The passage describes pilot refresher training, not drones currently in use.
+   - date = "2025" · words: "Esta acción formativa se enmarca dentro del plan de formación anual de la Policía Local de Sant Antoni para el año 2025"
+     EN: "This training action is part of Sant Antoni Local Police’s annual training plan for 2025"
+     second reader: The passage explicitly identifies the training plan as being for the year 2025.
+   ids: 832b9161-a49b-4fdd-be02-1a71bff49ad8,c19d6a31-6715-4761-aa7a-fc36126170b1  (date row: c19d6a31-6715-4761-aa7a-fc36126170b1)
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: La Policía Local de Sant Antoni recibe formación para pilotar drones · https://cadenaser.com/baleares/2024/05/14/la-policia-local-de-sant-antoni-recibe-formacion-para-pilotar-drones-radio-ibiza/ · published ? · [3ef44e27-7c3f-4173-98b2-17ad71ac8982]
+   - stage = "deployed" · words: "La Policía Local de Sant Antoni ha realizado una formación de piloto de drones específica para unidades policiales."
+     EN: "Sant Antoni Local Police has completed specific drone-pilot training for police units."
+     second reader: The passage describes training to pilot drones; it does not say drones are currently in use.
+   - date = "2024" · words: "Esta formación se enmarca dentro del plan de formación anual de la Policía Local de Sant Antoni para el año 2024"
+     EN: "This training is part of the annual training plan of the Sant Antoni Local Police for 2024."
+     second reader: The passage states that the training is part of the 2024 annual training plan.
+   ids: b536b4a0-d8ec-4373-acc2-a10565ba29bd,817876dd-8a08-4441-b2a6-694bf8f75121  (date row: 817876dd-8a08-4441-b2a6-694bf8f75121)
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: Sant Antoni enforteix el Pla de Seguretat per a la temporada d’estiu 2025 - Notícies - santantoni.net · https://www.santantoni.net/actualitat/noticies/-/asset_publisher/Nh0NuarPB00q/content/sant-antoni-enforteix-el-pla-de-seguretat-per-a-la-temporada-d-estiu-2025/24432 · published ? · [17bba38f-1f8e-45ee-a4c9-3e52fab7a365]
+   - stage = "deployed" · words: "La funció d’aquestes unitats es complementa amb una activitat més intensa de les unitats que actuen tot l’any, com la Unitat de Drons"
+     EN: "The function of these units is complemented by more intense activity from units that operate all year, such as the Drone Unit"
+     second reader: The page says the Drone Unit acts year-round, supporting that it is currently in use.
+   ids: b1d7e383-f68d-4b4e-9ab9-83762b8c9948
+
+#6 stage · second reader: ok · {"stage":"deployed"}
+   page: La Policía Local de Sant Antoni finaliza el curso de formación de piloto profesional de drones · https://www.noudiari.es/noticias-ibiza-formentera-sidebar/la-policia-local-de-sant-antoni-finaliza-el-curso-de-formacion-de-piloto-profesional-de-drones/ · published ? · [d8e7e068-2793-4eca-8e0a-fa5f00efe107]
+   - stage = "deployed" · words: "Actualmente, la Policía Local cuenta con dos drones, uno de ellos adquirido en el último año dotado con sensores infrarrojos y de temperatura para la búsqueda y rescate de personas."
+     EN: "Currently, the Local Police has two drones, one of them acquired in the last year equipped with infrared and temperature sensors for the search and rescue of people."
+     second reader: The passage says the police currently have two drones, supporting a deployed stage.
+   ids: 4145492b-efb9-4890-98e0-7e27f781ef62
+
+#7 stage · second reader: ok · {"stage":"intent"}
+   page: La Policia Local de Sant Antoni activa el seu Pla Operatiu de Seguretat per a l'estiu 2026 amb reforç policial i tecnològic - Notícies - santantoni.net · https://www.santantoni.net/-/la-policia-local-de-sant-antoni-activa-el-seu-pla-operatiu-de-seguretat-per-a-l-estiu-2026-amb-reforc-policial-i-tecnologic · published ? · [6dcdac9e-121e-4af1-88e2-4c4604202e9c]
+   - stage = "intent" · words: "Amb aquest pla, la Policia Local de Sant Antoni vol incrementar la seguretat, millorar la convivència i oferir una resposta més eficaç als reptes que planteja la temporada turística, combinant reforç d’efectius, especialització policial i noves eines tecnològiques."
+     EN: "With this plan, the Sant Antoni Local Police aims to increase safety, improve coexistence and offer a more effective response to the challenges posed by the tourist season, combining reinforcement of personnel, police specialisation and new technological tools."
+     second reader: “vol incrementar” expresses an aim, supporting intent.
+   ids: e7738b1a-b0fb-4d3f-bcec-4632c467b668
+
+#8 stage · second reader: missed · {"stage":"procurement"}
+   page: 811046-2025 - Licitación - TED · https://ted.europa.eu/es/notice/-/detail/811046-2025 · published ? · [e97f8ff2-3adc-4f50-9c4c-edb27f54821c]
+   - stage = "procurement" · words: "Tipo de anuncio: Anuncio de contrato o de concesión. Régimen normal"
+     second reader: Found by the second reader.
+   ids: d0dd9817-5188-4465-a2d1-72ee53dfaf05
+
+#9 stage · second reader: ok · {"stage":"deployed"}
+   page: La Policia Local de Sant Antoni controla 73 vehicles i tramita 19 denúncies en la campanya de control d’assentaments i pernoctació de caravanes - Notícies - santantoni.net · https://www.santantoni.net/-/la-policia-local-de-sant-antoni-controla-73-vehicles-i-tramita-19-denuncies-en-la-campanya-de-control-d-assentaments-i-pernoctacio-de-caravanes · published ? · [8b8aef99-e80e-4037-b4df-9e5a49ed16c4]
+   - stage = "deployed" · words: "els agents compten amb el suport del dron de la Policia Local de Sant Antoni per reforçar la vigilància de zones boscoses i difícil accés."
+     EN: "the officers have the support of the Sant Antoni Local Police drone to reinforce surveillance of wooded and difficult-to-access areas."
+     second reader: The page says officers have support from the local police drone, indicating it is in use.
+   ids: 39b19387-fcb8-4353-9ebe-f6d263687b31
+
+#10 money/grant · second reader: wrong · {"grant.amount":"8,8 millones de euros"}
+   page: Sant Antoni refuerza la seguridad y conciencia cívica en zonas turísticas · https://illessostenibles.travel/proyecto-its/es/ibiza/sant-antoni-refuerza-la-seguridad-y-conciencia-civica-en-zonas-turisticas · published ? · [bc7a1b91-fdf3-429e-ad36-afc333e52cd2]
+   - grant.amount = "8,8 millones de euros" · words: "La inversión total asciende a 8,8 millones de euros, distribuidos hasta 2027."
+     EN: "The total investment amounts to 8.8 million euros, distributed through 2027."
+     second reader: The amount is stated as the total investment, not as a grant.
+   ids: e74929b5-9209-4f65-ac6b-6be2ff8711c3
+
+#11 money/grant · second reader: missed · {"grant.amount":"3.381.383,84 €"}
+   page: Sant Antoni enforteix el Pla de Seguretat per a la temporada d’estiu 2025 - Notícies - santantoni.net · https://www.santantoni.net/actualitat/noticies/-/asset_publisher/Nh0NuarPB00q/content/sant-antoni-enforteix-el-pla-de-seguretat-per-a-la-temporada-d-estiu-2025/24432 · published ? · [17bba38f-1f8e-45ee-a4c9-3e52fab7a365]
+   - grant.amount = "3.381.383,84 €" · words: "L’Ajuntament disposa enguany de fons provinents de l’Impost de Turisme Sostenible (ITS), a través del Decret de turisme responsable (3.381.383,84 €)"
+     second reader: Found by the second reader.
+   - grant.amount = "660.443,07 €" · words: "L’Ajuntament disposa enguany de fons provinents de l’Impost de Turisme Sostenible (ITS), a través del Decret de turisme responsable (3.381.383,84 €) i del protocol d’intrusisme del Consell (660.443,07 €)"
+     second reader: Found by the second reader.
+   ids: 42e6a633-0375-4273-a970-be27e80d3d0e,b1b3d645-cbd1-4f89-8f16-ecfb80212b18
+
+#12 money/tender · second reader: missed · {"tender.title":"vigilància discontínua realitzada per seguretat privada als espais municipals"}
+   page: Sant Antoni enforteix el Pla de Seguretat per a la temporada d’estiu 2025 - Notícies - santantoni.net · https://www.santantoni.net/actualitat/noticies/-/asset_publisher/Nh0NuarPB00q/content/sant-antoni-enforteix-el-pla-de-seguretat-per-a-la-temporada-d-estiu-2025/24432 · published ? · [17bba38f-1f8e-45ee-a4c9-3e52fab7a365]
+   - tender.title = "vigilància discontínua realitzada per seguretat privada als espais municipals" · words: "Com a novetat, s’obrirà pròximament un concurs per a la vigilància discontínua realitzada per seguretat privada als espais municipals"
+     second reader: Found by the second reader.
+   ids: dfaf015e-bf1c-4ae9-9254-e87dd565b200
+
+#13 money/tender · second reader: ok · {"tender.title":"Suministro, instalación y mantenimiento de un sistema de gestión de flujos, control de aforos, distanciamiento social y seguridad ciudadana.","tender.deadline":"2025-12-22","tender.portal":"https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle\\_licitacion&idEvl=RurNXgx3XBri0Kd8%2Brcp6w%3D%3D","tender.estimatedValue":"542 148,76EUR"}
+   page: 811046-2025 - Licitación - TED · https://ted.europa.eu/es/notice/-/detail/811046-2025 · published ? · [e97f8ff2-3adc-4f50-9c4c-edb27f54821c]
+   - tender.title = "Suministro, instalación y mantenimiento de un sistema de gestión de flujos, control de aforos, distanciamiento social y seguridad ciudadana." · words: "Título: Suministro, instalación y mantenimiento de un sistema de gestión de flujos, control de aforos, distanciamiento social y seguridad ciudadana."
+     EN: "Supply, installation and maintenance of a flow management, capacity control, social distancing and public safety system."
+     second reader: The title matches the wording in the cited passage.
+   - tender.deadline = "2025-12-22" · words: "Plazo de recepción de ofertas: 22/12/2025 - 14:30:00 (UTC+01:00) Hora de Europa Central, hora de verano de Europa Occidental"
+     EN: "Deadline for receipt of tenders: 22/12/2025 - 14:30:00 (UTC+01:00) Central European Time, Western European summer time"
+     second reader: The page states the offer deadline as 22/12/2025 at 14:30.
+   - tender.portal = "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle\\_licitacion&idEvl=RurNXgx3XBri0Kd8%2Brcp6w%3D%3D" · words: "Dirección de los pliegos de contratación: https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle\_licitacion&idEvl=RurNXgx3XBri0Kd8%2Brcp6w%3D%3D"
+     EN: "Address of the procurement documents: https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle\_licitacion&idEvl=RurNXgx3XBri0Kd8%2Brcp6w%3D%3D"
+     second reader: The cited passage gives this exact tender-documents address.
+   - tender.estimatedValue = "542 148,76EUR" · words: "Valor estimado, IVA excluido: 542 148,76EUR"
+     EN: "Estimated value, excluding VAT: 542 148,76EUR"
+     second reader: The cited passage states this estimated value, excluding VAT.
+   ids: 28120aad-12fc-4790-878c-2744db2bae29,b80bdd16-b165-49a2-b874-cdb47ae9c4a9,b5742857-6eeb-44df-a168-36c9f90a81b7,93c9575a-58c0-4455-aa39-5a4476204a6f
+
+#14 money/tender · second reader: missed · {"tender.reference":"14817/2025"}
+   page: 811046-2025 - Licitación - TED · https://ted.europa.eu/es/notice/-/detail/811046-2025 · published ? · [e97f8ff2-3adc-4f50-9c4c-edb27f54821c]
+   - tender.reference = "14817/2025" · words: "Identificador interno: 14817/2025"
+     second reader: Found by the second reader.
+   ids: 4223190a-c10d-4621-82d0-660ab323d904
+
+#15 people · second reader: not_supported · {"role":"La concejala de Gobernación","proofType":"quoted","championRole":"running"}
+   page: La Policía Local de Sant Antoni finaliza el curso de formación de piloto profesional de drones · https://www.noudiari.es/noticias-ibiza-formentera-sidebar/la-policia-local-de-sant-antoni-finaliza-el-curso-de-formacion-de-piloto-profesional-de-drones/ · published ? · [d8e7e068-2793-4eca-8e0a-fa5f00efe107]
+   - role = "La concejala de Gobernación" · words: "La concejala de Gobernación, Neus Mateu, ha destacado que se ha hecho una apuesta importante para que los agentes del municipio estén formados en el pilotaje de drones"
+     EN: "The Councillor for Governance, Neus Mateu, highlighted that an important commitment had been made to train municipal officers in drone piloting"
+     second reader: Neus Mateu is identified as the councillor for Governance in the quoted passage.
+   - proofType = "quoted" · words: "La concejala de Gobernación, Neus Mateu, ha destacado que se ha hecho una apuesta importante para que los agentes del municipio estén formados en el pilotaje de drones, ya que “se han convertido en una herramienta fundamental para mejorar la seguridad y vigilancia del municipio”."
+     EN: "The Councillor for Governance, Neus Mateu, highlighted that an important commitment had been made to train municipal officers in drone piloting, since “they have become a fundamental tool for improving the municipality’s security and surveillance”."
+     second reader: The passage quotes Neus Mateu directly.
+   - championRole = "running" · words: "La concejala de Gobernación, Neus Mateu, ha destacado que se ha hecho una apuesta importante para que los agentes del municipio estén formados en el pilotaje de drones"
+     EN: "The Councillor for Governance, Neus Mateu, highlighted that an important commitment had been made to train municipal officers in drone piloting"
+     second reader: The passage describes an investment in training, not a person running the programme.
+   - role = "el instructor" · words: "con el instructor Fernando Linares, uno de los expertos internacionales en tecnología de drones y certificador en AESA"
+     EN: "with instructor Fernando Linares, one of the international experts in drone technology and a certifier at AESA"
+     second reader: The passage identifies Fernando Linares as the instructor.
+   ids: b21cc7da-6409-4b66-9283-31d1339257bc,2f340cd8-d28c-4fe2-82fa-f46dda13d892,91273163-9063-44ee-8989-9fea4fd2b9c4,08aed074-6111-4a6d-92c7-ec01bb649631
+
+========== ACCOUNT 15be9ee5-cde8-4ca5-bf27-ee0ddef45be1 · Civil Protection Directorate | Ravnateljstvo civilne zaštite · 3 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Potvrđeno: kapacitet bespilotnih sustava uspješno je certificiran u okviru Mehanizma Unije za civilnu zaštitu - HGSS - Hrvatska gorska služba spašavanja · https://hgss.hr/certifikacijska-vjezba-kapaciteta-bespilotnih-sustava-eu-modex-denmark-2026-2/ · published ? · [40a4eca9-40af-41f2-bf62-618fd9f4fb3a]
+   - stage = "deployed" · words: "Ukupno 17 pripadnika Hrvatske gorske službe spašavanja i 9 djelatnika Ravnateljstva civilne zaštite, kao hrvatski tim kapaciteta, sudjelovalo je na zahtjevnoj certifikacijskoj vježbi Civilne zaštite Europske unije EU MODEX Denmark 2026"
+     EN: "A total of 17 members of the Croatian Mountain Rescue Service and 9 staff of the Directorate of Civil Protection, as the Croatian capacity team, participated in the challenging EU Civil Protection certification exercise EU MODEX Denmark 2026"
+     second reader: Participation in a certification exercise does not establish that the capacity is deployed.
+   ids: d3ea9371-a419-4e5e-9b77-bbb78f035544
+
+#2 stage · second reader: wrong · {"stage":"pilot"}
+   page: Početak certifikacije za module kroz mehanizam civilne zaštite Europske unije - HGSS - Hrvatska gorska služba spašavanja · https://hgss.hr/pocetak-certifikacije-za-mehanizam-civilne-zastite-europske-unije/ · published ? · [527ca156-16f0-423f-aab4-a73b268c2aba]
+   - stage = "pilot" · words: "Aktivnosti vezane uz certifikaciju provode se pod koordinacijom Ravnateljstva civilne zaštite, koje je dio Ministarstva unutarnjih poslova."
+     EN: "Certification activities are carried out under the coordination of the Civil Protection Directorate, which is part of the Ministry of the Interior."
+     second reader: The passage describes coordination of certification activities, not a running trial or pilot.
+   ids: 3216ef82-3fdd-405f-b9b7-92890737e655
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: AMC Portal kao vrijedan alat u potresima – Crocontrol · https://www.crocontrol.hr/mediji/novosti/amc-portal-kao-vrijedan-alat-u-potresima/ · published ? · [0ac6528a-c1ce-46b6-9e4d-cead92b5920a]
+   - stage = "deployed" · words: "Ravnateljstvo civilne zaštite i Hrvatska gorska služba spašavanja (HGSS) zatražili zaštićeno područje u zračnom prostoru iznad područja zahvaćenog potresom."
+     EN: "The Directorate of Civil Protection and the Croatian Mountain Rescue Service (HGSS) requested protected airspace above the area affected by the earthquake."
+     second reader: The passage says the agencies requested protected airspace; that does not establish Civil Protection Directorate drone deployment.
+   ids: 85aba082-6485-41ea-8bf7-3c1f59533260
+
+========== ACCOUNT 464464c5-5fc3-4177-97c9-c4551cf201e2 · Police Force | Policajný zbor · 4 facts waiting
+
+#1 stage · second reader: not_supported · {"stage":"pilot"}
+   page: TELINK společně se slovenskými hasiči testoval, jak využít drony v horském prostředí · https://www.djitelink.cz/telink-spolecne-se-slovenskymi-hasici-testoval-jak-vyuzit-drony-v-horskem-prostredi-p26356/ · published ? · [7a696491-24ec-4000-b3e3-f048e750b5c9]
+   - stage = "pilot" · words: "Usporiadateľ : Odbor akvizícií a inovácií Prezídia Policajného zboru MV SR v spolupráci s TELINK, spol. s. r. o."
+     EN: "Organizer: Acquisitions and Innovation Department of the Presidium of the Police Corps of the Ministry of Interior of the Slovak Republic, in cooperation with TELINK, Ltd."
+     second reader: The organizer information does not establish a pilot stage; the page describes an event and tests.
+   ids: 00a060fe-419e-4997-b5e3-3ba692262f4a
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Drony v službách štátu: Ako sú na tom slovenskí hasiči a polícia? · https://zive.aktuality.sk/clanok/144697/drony-v-sluzbach-statu-ako-su-na-tom-slovenski-hasici-a-policia/ · published ? · [fad60518-e50e-496a-b69d-48c42413c5b4]
+   - stage = "deployed" · words: "Dron bol v súčinnosti s HaZZ použitý aj pri nedávnom nešťastí v Prešove . Nešlo však o stroj záchranárov, ale policajného zboru."
+     EN: "A drone was also used in cooperation with HaZZ at the recent disaster in Prešov. However, it was not a rescuers' machine, but one belonging to the police force."
+     second reader: The passage says a police drone was used, supporting deployed for the police.
+   ids: 233106a0-43b2-4650-b077-70555767a289
+
+#3 people · second reader: not_supported · {"role":"riaditeľ Okresného riaditeľstva PZ v Liptovskom Mikuláši","championRole":"running"}
+   page: FOTO: Polícia čoraz častejšie využíva drony, školenie je nevyhnutné · https://www.teraz.sk/slovensko/policia-vyuziva-drony-pri-dokumentova/963978-clanok.html · published ? · [63d0bd68-dc60-42c1-9a5b-e0d025ce25a6]
+   - role = "riaditeľ Okresného riaditeľstva PZ v Liptovskom Mikuláši" · words: "riaditeľ Okresného riaditeľstva PZ v Liptovskom Mikuláši Jozef Bargel"
+     EN: "director of the District Police Directorate in Liptovský Mikuláš Jozef Bargel"
+     second reader: The passage states this exact role immediately before naming Jozef Bargel.
+   - championRole = "running" · words: "Bargel podotkol, že drony používajú aj pri pátraní po hľadaných a nezvestných osobách"
+     EN: "Bargel noted that drones are also used in searches for wanted and missing persons"
+     second reader: The passage says Bargel noted that drones are used in searches; it does not establish a programme-running role.
+   ids: 4e1a7e07-e892-4749-9f09-baee9d941139,e0b11180-6097-4f40-ae16-190692545e12
+
+#4 people · second reader: not_supported · {"role":"hovorca prezídia PZ","proofType":"quoted","championRole":"running"}
+   page: Drony v službách štátu: Ako sú na tom slovenskí hasiči a polícia? · https://zive.aktuality.sk/clanok/144697/drony-v-sluzbach-statu-ako-su-na-tom-slovenski-hasici-a-policia/ · published ? · [fad60518-e50e-496a-b69d-48c42413c5b4]
+   - role = "hovorca prezídia PZ" · words: "„Ich presný počet však nie je možné uvádzať vzhľadom na niektoré špecifické oblasti využitia,“ uviedol pre Živé.sk hovorca prezídia PZ Michal Slivka."
+     EN: "“Their exact number cannot be stated due to some specific areas of use,” Police Presidium spokesperson Michal Slivka told Živé.sk."
+     second reader: The passage gives Michal Slivka's role as spokesperson of the Police Presidium.
+   - proofType = "quoted" · words: "„Ich presný počet však nie je možné uvádzať vzhľadom na niektoré špecifické oblasti využitia,“ uviedol pre Živé.sk hovorca prezídia PZ Michal Slivka."
+     EN: "“Their exact number cannot be stated due to some specific areas of use,” Police Presidium spokesperson Michal Slivka told Živé.sk."
+     second reader: The passage directly quotes the spokesperson.
+   - championRole = "running" · words: "„Prvé drony sme začali testovať a používať už pred vyše 20 rokmi. Ich počet sa v posledných rokoch vzhľadom na široké možnosti využitia policajnými zložkami navyšuje,“ doplnil Slivka."
+     EN: "“We began testing and using the first drones more than 20 years ago. Their number has increased in recent years due to the wide range of uses by police units,” Slivka added."
+     second reader: The words describe testing and using drones, but do not establish that Slivka has a 'running' champion role.
+   ids: 70fc9fca-8c65-4128-810b-942396f3fe0c,95d3dba9-13e3-46f3-b4e0-1c55caac755b,f24bb3bb-fffe-4acf-87c7-179838807ffa
+
+========== ACCOUNT 5bc15f46-4453-49cc-9ba1-96d50abbff86 · Ministry of Interior of the Slovak Republic | Ministerstvo vnútra Slovenskej republiky · 28 facts waiting
+
+#1 dock · second reader: missed · {"vendor":"EXIMA, spol. s r.o."}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/266580-2025 · published ? · [f3dee30d-e71c-428a-a0ea-a50e75c6a589]
+   - vendor = "EXIMA, spol. s r.o." · words: "Awarded to: EXIMA, spol. s r.o."
+     second reader: Found by the second reader.
+   ids: 4f3d3281-0336-4847-b0f2-33f6f25ed527
+
+#2 dock · second reader: missed · {"vendor":"BMSEC s. r. o."}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/150523-2025 · published ? · [b95c6a0d-6180-4907-ba2b-2b76444d1ac9]
+   - vendor = "BMSEC s. r. o." · words: "Awarded to: BMSEC s. r. o."
+     second reader: Found by the second reader.
+   ids: a9766956-580d-490a-8efd-682a6b6d37c1
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: SVO_ZM_SVO-RVO3-2026-000003-008_2026 | Centrálny register zmlúv · https://crz.gov.sk/zmluva/12229185/ · published ? · [384ba7ea-4473-4fa2-84e3-d20ab3e3412c]
+   - stage = "procurement" · words: "KÚPNA ZMLUVA Bezpilotný letecký systém na prenos materiálu určeného na hasenie a záchranu Č. SVO-RVO3-2026-000003-008"
+     EN: "PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008"
+     second reader: The title identifies this as a purchase contract, which supports procurement.
+   - date = "2026-04-14" · words: "Dátum uzavretia: 14.04.2026"
+     EN: "Date of conclusion: 14.04.2026"
+     second reader: The page gives the contract closing date as 14.04.2026.
+   ids: abb4dc22-198e-4da9-9b36-07f19aa5a85a,80f4bda9-e7d0-4bbf-aba8-2d407005fdbc  (date row: 80f4bda9-e7d0-4bbf-aba8-2d407005fdbc)
+
+#4 stage · second reader: missed · {"stage":"procurement"}
+   page: Bezpilotný letecký systém na prenos materiálu určeného na hasenie a záchranu v počte 3 ks | Verejné obstarávanie - Tender · https://transpera.sk/tender/cd975155-1567-43f8-906e-c10a0ae1a3e2 · published ? · [378cf1f2-638f-4e99-942a-a786292de534]
+   - stage = "procurement" · words: "Prebiehajúci"
+     second reader: Found by the second reader.
+   ids: 8470007b-eb86-4e2b-b50d-659fb51c3d2e
+
+#5 stage · second reader: ok · {"stage":"procurement"}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/51015-2025 · published ? · [ee49968c-9ea0-4793-a21e-f3c73e878f66]
+   - stage = "procurement" · words: "Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16"
+     EN: "Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16"
+     second reader: The award and concluded contract support procurement.
+   - date = "2024-12-16" · words: "Contract concluded: 2024-12-16"
+     EN: "Contract concluded: 2024-12-16"
+     second reader: The page states the contract was concluded on 2024-12-16.
+   ids: 09115abf-f7f6-4759-8c0b-655849e484ce,f2ae6b97-338a-47a5-aba4-54bd314e30b0  (date row: f2ae6b97-338a-47a5-aba4-54bd314e30b0)
+
+#6 stage · second reader: ok · {"stage":"procurement"}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/266580-2025 · published ? · [f3dee30d-e71c-428a-a0ea-a50e75c6a589]
+   - stage = "procurement" · words: "Contract concluded: 2025-04-17"
+     EN: "Contract concluded: 2025-04-17"
+     second reader: A concluded contract supports the procurement stage.
+   - date = "2025-04-17" · words: "Contract concluded: 2025-04-17"
+     EN: "Contract concluded: 2025-04-17"
+     second reader: The page states the contract was concluded on 2025-04-17.
+   ids: 1619055e-ab57-4d01-9ae7-c350d7673521,761c3968-0d35-48ec-8001-ed10078dafcb  (date row: 761c3968-0d35-48ec-8001-ed10078dafcb)
+
+#7 stage · second reader: missed · {"stage":"procurement"}
+   page: MV SR na JOSEPHINE, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?mv-sr-na-josephine · published ? · [ceb8f334-8767-4004-beb6-c3286a70f346]
+   - stage = "procurement" · words: "PPZ-OAI1-2023/068385 Bezpilotné lietadlo s príslušenstvom v počte 4 ks pre NCODK PPZ. (POO Investícia 2 – technické vybavenie nových útvarov)."
+     second reader: Found by the second reader.
+   - stage = "ended" · words: "Ukončené 1. SE-VO2-2021/003640 Čistenie hraničného pruhu na štátnych hraniciach SR 2. SVO-RVO3-2024/000615 Originálny spotrebný materiál pre tlačiace zariadenia DNS 3. SE-VO2-2022/002670 Mobilné kontajnery - III. 4. SVO-RVO3-2024/000616 Alternatívny spotrebný materiál pre tlačiace zariadenia DNS"
+     second reader: Found by the second reader.
+   ids: b22cea0e-2b7d-43ff-8247-8b7c87e65a40,cc8389ce-22bd-453c-96e1-deedeaa2139e
+
+#8 stage · second reader: ok · {"stage":"procurement"}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/747564-2024 · published ? · [73439af4-0786-49b5-9347-cbc925c84fe9]
+   - stage = "procurement" · words: "Predmetom zákazky je dodávka je dodávka bezpilotných lietadiel, príslušenstva, náhradných dielov, akumulátorov a pozáručného servisu"
+     EN: "The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service"
+     second reader: The passage describes the contract’s supply of unmanned aircraft and related items, supporting procurement.
+   - date = "2024-11-28" · words: "Contract concluded: 2024-11-28"
+     second reader: The page states “Contract concluded: 2024-11-28.”
+   ids: 7ca19921-e805-4752-a228-48279ed7f557,1ba1d4a7-628e-40c7-bb45-57d52d80e1a5  (date row: 1ba1d4a7-628e-40c7-bb45-57d52d80e1a5)
+
+#9 stage · second reader: ok · {"stage":"procurement"}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/150523-2025 · published ? · [b95c6a0d-6180-4907-ba2b-2b76444d1ac9]
+   - stage = "procurement" · words: "Awarded to: BMSEC s. r. o."
+     EN: "Awarded to: BMSEC s. r. o."
+     second reader: The notice names the awardee; the award supports procurement stage.
+   - date = "2025-03-03" · words: "Contract concluded: 2025-03-03"
+     EN: "Contract concluded: 2025-03-03"
+     second reader: The page states the contract was concluded on 2025-03-03.
+   ids: bec34739-53b0-4576-9a48-d7d9bd065e6a,6265bc77-6980-4c17-ab8f-ba48cb784265  (date row: 6265bc77-6980-4c17-ab8f-ba48cb784265)
+
+#10 stage · second reader: ok · {"stage":"procurement"}
+   page: Bezpilotné lietadlá a letecké systémy · https://ted.europa.eu/en/notice/-/detail/440976-2024 · published ? · [0974fa86-df3b-4a02-8ab7-fac0caa6f1d8]
+   - stage = "procurement" · words: "Contract concluded: 2024-07-08"
+     second reader: A concluded contract supports procurement stage.
+   - date = "2024-07-08" · words: "Contract concluded: 2024-07-08"
+     second reader: The page states “Contract concluded: 2024-07-08”.
+   ids: 3b43dc94-d537-4c93-a630-7f9d0561b210,00b37f88-5239-4492-9677-85c562b66459  (date row: 00b37f88-5239-4492-9677-85c562b66459)
+
+#11 stage · second reader: ok · {"stage":"deployed"}
+   page: Ministerstvo vnútra SR na Jarná ITAPA 2026: Hasičské roboty, drony aj miniponorka · https://www.itapa.sk/ministerstvo-vnutra-sr-na-jarna-itapa-2026-hasicske-roboty-drony-aj-miniponorka/ · published ? · [cfd31fe4-97be-438c-8d02-b8509a4ad68e]
+   - stage = "deployed" · words: "najmodernejšie technológie využívané Hasičským a záchranným zborom pri zásahoch doma aj v zahraničí"
+     EN: "the most modern technologies used by the Fire and Rescue Service in operations at home and abroad"
+     second reader: The page says the technologies are used by the fire and rescue corps during operations, supporting deployed.
+   ids: e097b390-c1df-4bc5-9305-78cb0d453988
+
+#12 stage · second reader: ok · {"stage":"procurement"}
+   page: Vyhľadávanie zákaziek - ÚVO · https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek?cpv=34711200 · published ? · [7b37a53d-1861-4e76-9388-7de98e288393]
+   - stage = "procurement" · words: "Nákup 3 ks skladacích minikvadrokoptér s vybavením pre výkon policajných služieb"
+     EN: "Purchase of 3 folding mini quadcopters with equipment for the performance of police services"
+     second reader: The title says “Purchase of 3…”; purchase supports procurement stage.
+   ids: 1ec79dac-fb76-4d33-b980-a25721e73940
+
+#13 money/tender · second reader: ok · {"tender.estimatedValue":"110 000,00 €"}
+   page: Bezpilotný letecký systém na prenos materiálu určeného na hasenie a záchranu v počte 3 ks | Verejné obstarávanie - Tender · https://transpera.sk/tender/cd975155-1567-43f8-906e-c10a0ae1a3e2 · published ? · [378cf1f2-638f-4e99-942a-a786292de534]
+   - tender.estimatedValue = "110 000,00 €" · words: "110 000,00 €"
+     second reader: The page lists 110 000,00 € as the estimated budget, noting it was estimated by AI based on similar tenders.
+   ids: 92c71bfa-d118-4139-be27-d0f83aefabe5
+
+#14 money/tender · second reader: missed · {"tender.title":"Bezpilotný letecký systém na prenos materiálu určeného na hasenie a záchranu v počte 3 ks","tender.portal":"JOSEPHINE"}
+   page: Bezpilotný letecký systém na prenos materiálu určeného na hasenie a záchranu v počte 3 ks | Verejné obstarávanie - Tender · https://transpera.sk/tender/cd975155-1567-43f8-906e-c10a0ae1a3e2 · published ? · [378cf1f2-638f-4e99-942a-a786292de534]
+   - tender.title = "Bezpilotný letecký systém na prenos materiálu určeného na hasenie a záchranu v počte 3 ks" · words: "Bezpilotný letecký systém na prenos materiálu určeného na hasenie a záchranu v počte 3 ks"
+     second reader: Found by the second reader.
+   - tender.portal = "JOSEPHINE" · words: "### Web - JOSEPHINE"
+     second reader: Found by the second reader.
+   ids: 72fcffc6-7ef0-4ef2-871a-cdd1719d6cb9,9b6040d5-6252-422e-b8ad-0629c21a5ab9
+
+#15 money/tender · second reader: ok · {"tender.title":"DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis","tender.reference":"51015-2025"}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/51015-2025 · published ? · [ee49968c-9ea0-4793-a21e-f3c73e878f66]
+   - tender.title = "DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis" · words: "Title: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis"
+     EN: "Dynamic purchasing system for unmanned aircraft, accessories, spare parts and post-warranty service"
+     second reader: The title matches the page text exactly.
+   - tender.reference = "51015-2025" · words: "TED notice 51015-2025 (can-standard)"
+     EN: "TED notice 51015-2025 (can-standard)"
+     second reader: The TED notice reference is stated exactly as 51015-2025.
+   ids: 491d3b28-3622-441b-abea-25800da88469,0a030e3c-3ed1-42e4-a927-ac95c1f0c770
+
+#16 money/tender · second reader: ok · {"tender.title":"DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis"}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/266580-2025 · published ? · [f3dee30d-e71c-428a-a0ea-a50e75c6a589]
+   - tender.title = "DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis" · words: "Title: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis"
+     EN: "Dynamic purchasing system for unmanned aircraft, accessories, spare parts and post-warranty service"
+     second reader: The title matches the text after “Title:” exactly.
+   ids: 437aac78-a510-4043-8bbc-b6a3c158e425
+
+#17 money/tender · second reader: ok · {"tender.title":"Bezpilotné lietadlo s príslušenstvom v počte 4 ks pre NCODK PPZ. (POO Investícia 2 – technické vybavenie nových útvarov).","tender.reference":"PPZ-OAI1-2023/068385"}
+   page: MV SR na JOSEPHINE, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?mv-sr-na-josephine · published ? · [ceb8f334-8767-4004-beb6-c3286a70f346]
+   - tender.title = "Bezpilotné lietadlo s príslušenstvom v počte 4 ks pre NCODK PPZ. (POO Investícia 2 – technické vybavenie nových útvarov)." · words: "PPZ-OAI1-2023/068385 Bezpilotné lietadlo s príslušenstvom v počte 4 ks pre NCODK PPZ. (POO Investícia 2 – technické vybavenie nových útvarov)."
+     EN: "PPZ-OAI1-2023/068385 Unmanned aircraft with accessories, 4 units for NCODK PPZ. (POO Investment 2 – technical equipment for new units)."
+     second reader: The full tender title appears exactly in the listed tender.
+   - tender.reference = "PPZ-OAI1-2023/068385" · words: "PPZ-OAI1-2023/068385 Bezpilotné lietadlo s príslušenstvom v počte 4 ks pre NCODK PPZ. (POO Investícia 2 – technické vybavenie nových útvarov)."
+     EN: "PPZ-OAI1-2023/068385 Unmanned aircraft with accessories, 4 units for NCODK PPZ. (POO Investment 2 – technical equipment for new units)."
+     second reader: The reference appears exactly as stated in the listed tender.
+   ids: 2fbdae97-b88c-4c3f-89e4-f99f91b3b141,bb29ae74-0399-46b6-8132-9b0e2c98eefb
+
+#18 money/tender · second reader: ok · {"tender.title":"Systém s bezpilotnými lietadlami","tender.reference":"SE-VO2-2022/002114"}
+   page: MV SR na JOSEPHINE, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?mv-sr-na-josephine · published ? · [ceb8f334-8767-4004-beb6-c3286a70f346]
+   - tender.title = "Systém s bezpilotnými lietadlami" · words: "SE-VO2-2022/002114 Systém s bezpilotnými lietadlami"
+     EN: "SE-VO2-2022/002114 System with unmanned aircraft"
+     second reader: The reference and title appear together in the completed-tenders section.
+   - tender.reference = "SE-VO2-2022/002114" · words: "SE-VO2-2022/002114 Systém s bezpilotnými lietadlami"
+     EN: "SE-VO2-2022/002114 System with unmanned aircraft"
+     second reader: The reference appears exactly as stated in the completed-tenders section.
+   ids: 4b7bac7d-38cf-4428-b3c7-1d1e4561b4e8,6e340f48-8285-4b18-ad3d-e60da9670e3f
+
+#19 money/tender · second reader: missed · {"tender.title":"DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis"}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/747564-2024 · published ? · [73439af4-0786-49b5-9347-cbc925c84fe9]
+   - tender.title = "DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis" · words: "Title: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis"
+     second reader: Found by the second reader.
+   ids: 348144d2-9dcb-40c9-bdb9-027185cb5d2e
+
+#20 money/tender · second reader: missed · {"tender.title":"DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis","tender.reference":"150523-2025"}
+   page: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis · https://ted.europa.eu/en/notice/-/detail/150523-2025 · published ? · [b95c6a0d-6180-4907-ba2b-2b76444d1ac9]
+   - tender.title = "DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis" · words: "Title: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis"
+     second reader: Found by the second reader.
+   - tender.reference = "150523-2025" · words: "TED notice 150523-2025 (can-standard)"
+     second reader: Found by the second reader.
+   ids: 9a9ebb1f-e42e-48a5-9cc8-10d6bc4075d0,65186416-a0e3-4e7b-9935-b1527cfacfcb
+
+#21 money/tender · second reader: ok · {"tender.estimatedValue":548882.44}
+   page: Bezpilotné lietadlá a letecké systémy · https://ted.europa.eu/en/notice/-/detail/440976-2024 · published ? · [0974fa86-df3b-4a02-8ab7-fac0caa6f1d8]
+   - tender.estimatedValue = 548882.44 · words: "Estimated value: 548882.44 EUR"
+     second reader: The page states “Estimated value: 548882.44 EUR”.
+   ids: 4756c436-a772-4bc2-bb42-34e63e27b5bd
+
+#22 money/tender · second reader: missed · {"tender.title":"Bezpilotné lietadlá a letecké systémy","tender.reference":"440976-2024"}
+   page: Bezpilotné lietadlá a letecké systémy · https://ted.europa.eu/en/notice/-/detail/440976-2024 · published ? · [0974fa86-df3b-4a02-8ab7-fac0caa6f1d8]
+   - tender.title = "Bezpilotné lietadlá a letecké systémy" · words: "Title: Bezpilotné lietadlá a letecké systémy"
+     second reader: Found by the second reader.
+   - tender.reference = "440976-2024" · words: "TED notice 440976-2024 (can-standard)"
+     second reader: Found by the second reader.
+   ids: c5b4efb3-381d-4702-a386-76bd9a545cc3,5a837b55-a6e4-4087-b00b-d464197ccc5e
+
+#23 money/tender · second reader: ok · {"tender.title":"Nákup 3 ks skladacích minikvadrokoptér s vybavením pre výkon policajných služieb"}
+   page: Vyhľadávanie zákaziek - ÚVO · https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek?cpv=34711200 · published ? · [7b37a53d-1861-4e76-9388-7de98e288393]
+   - tender.title = "Nákup 3 ks skladacích minikvadrokoptér s vybavením pre výkon policajných služieb" · words: "Nákup 3 ks skladacích minikvadrokoptér s vybavením pre výkon policajných služieb"
+     EN: "Purchase of 3 folding mini quadcopters with equipment for the performance of police services"
+     second reader: The tender title matches the page text exactly.
+   ids: 81ff5503-1d51-4e1c-9b72-9c1ac1f8ee7f
+
+#24 money/tender · second reader: ok · {"tender.title":"Mikrokvadrakoptéra so zoomovacou kamerou"}
+   page: Vyhľadávanie zákaziek - ÚVO · https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek?cpv=34711200 · published ? · [7b37a53d-1861-4e76-9388-7de98e288393]
+   - tender.title = "Mikrokvadrakoptéra so zoomovacou kamerou" · words: "Mikrokvadrakoptéra so zoomovacou kamerou"
+     EN: "Micro quadcopter with zoom camera"
+     second reader: The tender title matches the page text exactly.
+   ids: 636ed90a-6f42-424b-884a-2e7f299ed94a
+
+#25 money/tender · second reader: ok · {"tender.title":"DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis"}
+   page: Vyhľadávanie zákaziek - ÚVO · https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek?cpv=34711200 · published ? · [7b37a53d-1861-4e76-9388-7de98e288393]
+   - tender.title = "DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis" · words: "DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis"
+     EN: "Dynamic purchasing system for unmanned aircraft, accessories, spare parts and post-warranty service"
+     second reader: The tender title matches the page text exactly.
+   ids: b876b9db-96ce-4cbf-9d84-c82e25ea1698
+
+#26 money/tender · second reader: - · {"tender.title":"Bezpilotné letecké systémy pre modul MUSAR"}
+   page: Vyhľadávanie zákaziek - ÚVO · https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek?cpv=34711200 · published ? · [7b37a53d-1861-4e76-9388-7de98e288393]
+   - tender.title = "Bezpilotné letecké systémy pre modul MUSAR" · words: "Bezpilotné letecké systémy pre modul MUSAR"
+     EN: "Unmanned aerial systems for the MUSAR module"
+   ids: efe3e8f2-326b-4e58-8e29-f58437b76bc9
+
+#27 money/tender · second reader: ok · {"tender.title":"Bezpilotné lietadlá a letecké systémy"}
+   page: Vyhľadávanie zákaziek - ÚVO · https://www.uvo.gov.sk/vyhladavanie/vyhladavanie-zakaziek?cpv=34711200 · published ? · [7b37a53d-1861-4e76-9388-7de98e288393]
+   - tender.title = "Bezpilotné lietadlá a letecké systémy" · words: "Bezpilotné lietadlá a letecké systémy"
+     EN: "Unmanned aircraft and aerial systems"
+     second reader: The tender title matches the page text exactly.
+   ids: 4582c271-8b2b-41b7-8e0f-51c275955a44
+
+#28 people · second reader: wrong · {"role":"minister vnútra SR","proofType":"signing"}
+   page: Hasiči a horskí záchranári dostali novú automobilovú techniku, Ministerstvo vnútra Slovenskej republiky · https://www.minv.sk/?tlacove-spravy&sprava=hasici-a-horski-zachranari-dostali-novu-automobilovu-techniku · published ? · [68ce8fc1-d700-4cfc-80d4-a28915639e25]
+   - role = "minister vnútra SR" · words: "minister vnútra SR Matúš Šutaj Eštok"
+     EN: "Minister of the Interior of the Slovak Republic, Matúš Šutaj Eštok"
+     second reader: The passage names Matúš Šutaj Eštok as the Minister of the Interior of the Slovak Republic.
+   - proofType = "signing" · words: "Kľúče od nových osobných áut v piatok 12. januára 2024 hasičom a horským záchranárom do užívania odovzdali minister vnútra SR Matúš Šutaj Eštok"
+     EN: "The keys to the new passenger cars were handed over for use to firefighters and mountain rescuers on Friday, January 12, 2024, by the Minister of the Interior of the Slovak Republic, Matúš Šutaj Eštok"
+     second reader: The passage says keys were handed over for use; it does not say a signing took place.
+   - role = "prvá štátna tajomníčka MV SR" · words: "prvá štátna tajomníčka MV SR Lucia Kurilovská"
+     EN: "first state secretary of the Ministry of the Interior of the Slovak Republic Lucia Kurilovská"
+     second reader: The passage names Lucia Kurilovská as the first state secretary of the Ministry of Interior.
+   ids: efbc73bf-ff0e-4e9d-b170-3370845022aa,141c6082-6dd5-4822-8976-934de87760cd,75ca1db7-fed9-4a22-a651-dad2de9a4a77
