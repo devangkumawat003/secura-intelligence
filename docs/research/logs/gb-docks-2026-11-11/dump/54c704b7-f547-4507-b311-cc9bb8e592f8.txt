@@ -1,0 +1,25 @@
+West Yorkshire Combined Authority | West Yorkshire Combined Authority · 4 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: The Provision of Uncrewed Aircraft Systems (UAS) Managed Service - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/44cda0f4-6164-4c5b-abe8-79da0555bc57 · published 2026-11-05 · [8f757141-6127-4a3d-a837-5f78cd9ef592]
+   - stage = "intent" · words: "The Contracting Authority for any contract as a result of this procurement procedure is intended to be West Yorkshire Combined Authority."
+     second reader: The text says the Contracting Authority is intended to be West Yorkshire Combined Authority, supporting intent.
+   ids: 97583efc-42dd-4810-8fd8-81f29e7041eb
+
+#2 stage · second reader: wrong · {"stage":"pilot"}
+   page: The Provision of Uncrewed Aircraft Systems (UAS) Managed Service - AWARD - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/7e6c7151-7bf0-4589-a0f3-6a622eb98ccc · published 2026-11-05 · [2ee0b5cc-2984-4b20-8a35-957273fe1bcb]
+   - stage = "pilot" · words: "BlueLight Commercial is undertaking a procurement procedure on behalf of West Yorkshire Combined Authority (WYCA) to award a contract for the provision of an Uncrewed Aircraft Systems (UAS) Managed Service Provision as a trial to assess the feasibility of delivering police air support via UAS as"
+     second reader: The page describes the proposed contract as a trial, but this is a contract award notice, so its current stage is procurement, not pilot.
+   ids: 88d531c4-6274-4458-be4b-248b66442eb1
+
+#3 money/tender · second reader: ok · {"tender.reference":"IT-547-15-BLC0159 - AWARD"}
+   page: The Provision of Uncrewed Aircraft Systems (UAS) Managed Service - AWARD - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/7e6c7151-7bf0-4589-a0f3-6a622eb98ccc · published 2026-11-05 · [2ee0b5cc-2984-4b20-8a35-957273fe1bcb]
+   - tender.reference = "IT-547-15-BLC0159 - AWARD" · words: "IT-547-15-BLC0159 - AWARD"
+     second reader: The procurement reference is stated exactly as provided.
+   ids: 17da04bc-801a-4183-a37a-2beb26eecaef
+
+#4 money/tender · second reader: ok · {"tender.estimatedValue":"£1,058,442"}
+   page: The Provision of Uncrewed Aircraft Systems (UAS) Managed Service - AWARD - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/7e6c7151-7bf0-4589-a0f3-6a622eb98ccc · published 2026-11-05 · [2ee0b5cc-2984-4b20-8a35-957273fe1bcb]
+   - tender.estimatedValue = "£1,058,442" · words: "£1,058,442"
+     second reader: The award information lists £1,058,442 as the total value of contract.
+   ids: b423d2d4-5300-449a-be49-ad0710752161

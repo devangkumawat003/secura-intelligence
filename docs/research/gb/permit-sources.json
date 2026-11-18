@@ -1,0 +1,64 @@
+{
+  "country": "GB",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "UK Civil Aviation Authority (CAA)", "url": "https://www.caa.co.uk/drones/specific-category/" },
+  "stateOperations": {
+    "summary": "Police drone operations fall outside UK Regulation (EU) 2019/947 (state aircraft); the CAA gives oversight through the NPCC Drones Programme's 'third way' and the Air Navigation Order still applies (country map F1). Police BVLOS / Drone as First Responder flights run inside Temporary Danger Areas created through the CAA airspace change process and published as AIP Supplements.",
+    "published": "No list of police state-operator approvals. What is public and names the force: NATS AIP Supplements for each Temporary Danger Area (e.g. EGD180, Metropolitan Police Service Drone as First Responder), and the CAA Airspace Change Portal proposals by sponsor (e.g. NPAS BVLOS trial).",
+    "evidence": [
+      { "url": "https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/aip-supplements/EG_Sup_2026_119_en.pdf", "words": "Uncoordinated Beyond Visual Line of Sight (BVLOS) Uncrewed Aircraft Systems (UAS) are operated by the Metropolitan Police Service in London as part of the National Police Chiefs' Council (NPCC) Drone as First Responder (DFR) project." },
+      { "url": "https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/aip-supplements/EG_Sup_2026_119_en.pdf", "words": "A Temporary Danger Area (TDA) has been established over multiple DFR sites in London." }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AIP Supplements (and Aeronautical Information Circulars)",
+      "publisher": "NATS, UK Aeronautical Information Services (content: CAA Airspace Regulation)",
+      "url": "https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/aip-supplements/",
+      "kind": "flight_area",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 159,
+      "columns": ["number", "title", "AIP part", "publication date", "From", "To"],
+      "publicSafetyRows": "yes, \"119/2026 TEMPORARY DANGER AREA EGD180 (LONDON), METROPOLITAN POLICE SERVICE DRONE AS FIRST RESPONDER, BVLOS UAS OPERATIONS, 15 OCTOBER 2026 - 15 APRIL 2027\"; 21 UAS-related rows in all (BVLOS TDAs, NHS 'London Health Bridge' delivery, UAS-only flying restrictions)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "newest UAS row 135/2026 (12/11/2026) and BFS 139/2026 (06/11/2026)",
+      "connector": "list_page (html_table) config possible for the list (titles carry the operator for police); the full text is a PDF per row (EG_Sup_<year>_<nnn>_en.pdf) with a text layer",
+      "evidence": [
+        { "url": "https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/aip-supplements/", "words": "119/2026 TEMPORARY DANGER AREA EGD180 (LONDON), METROPOLITAN POLICE SERVICE DRONE AS FIRST RESPONDER, BVLOS UAS OPERATIONS, 15 OCTOBER 2026 - 15 APRIL 2027" },
+        { "url": "https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/aip-supplements/EG_Sup_2026_119_en.pdf", "words": "EGD180A encompasses multiple DFR sites. EGD180B applies to Stratford only." }
+      ],
+      "notes": "The strongest public-safety dock trace found in this whole sweep: a police DFR TDA over named DFR sites (Stratford). Other TDAs (Felthorpe, Chorley, Guildford, Cobham, Snaizeholme) do not name the operator in the title; their PDFs may. 'RESTRICTION OF FLYING REGULATIONS (APPLICABLE TO UAS ONLY)' rows are event restrictions, often at police request."
+    },
+    {
+      "name": "Airspace change portal",
+      "publisher": "UK Civil Aviation Authority (CAA)",
+      "url": "https://airspacechange.caa.co.uk/",
+      "kind": "flight_area",
+      "format": "search_form",
+      "access": "firecrawl_only",
+      "rowsSeen": 0,
+      "columns": [],
+      "publicSafetyRows": "yes by search snippet, e.g. \"NPAS BVLOS Trial Part 2: Airspace Change Proposal\" (National Police Air Service)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "not shown",
+      "connector": "needs a new connector: a JavaScript search portal; documents download by id (airspacechange.caa.co.uk/documents/download/<id>)",
+      "evidence": [
+        { "url": "https://airspacechange.caa.co.uk/documents/download/7758", "words": "NPAS BVLOS Trial Part 2: Airspace Change Proposal ... This document forms part o’ the evidence set to satisfy the requirements of the CAA’s airspace change process CAP16161 for an airspace trial." }
+      ],
+      "notes": "Opened only through search results, not browsed: record as a lead. Each police DFR TDA starts here as a temporary airspace change with a named sponsor, months before the AIP Supplement."
+    }
+  ],
+  "notFound": [
+    { "what": "A CAA list of Operational Authorisation (PDRA01, UK SORA) holders", "searched": ["Firecrawl: \"CAA list of operators holding operational authorisation specific category UAS published data freedom of information\"", "CAA Specific Category pages (search snippets)", "country map F2 and F9"] },
+    { "what": "A public register of police drones or NPCC accreditation", "searched": ["country map F2", "Firecrawl: \"CAA Official Record Series 4 ORS4 exemption unmanned aircraft BVLOS police 2026\" (ORS4 list is public but the drone exemption seen is the COVID-era ORS4 No.1361)"] }
+  ],
+  "ownerQuestions": [
+    "Add NATS AIP Supplements as a register source (html_table list, filter on UAS/BVLOS/POLICE)? It names the Met's DFR sites today.",
+    "The CAA ORS4 series (exemptions and permissions) is public and searchable; worth a check per police force, or skip?"
+  ]
+}

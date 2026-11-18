@@ -1,27 +1,8 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { type ReactNode, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Collapsible,
-  CollapsibleBody,
-  CollapsibleLink,
-  Divider,
-  Dropdown,
-  DropdownOverlay,
-  Heading,
-  SelectInput,
-  Switch,
-  Text,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { KeyFigure } from "@/shared/ui/key-figure";
+import { Button, Disclosure, Field, H3, KeyFields, Select, Stack, kitStyles as k } from "@/shared/kit";
 import { SetByLine } from "@/shared/ui/set-by-line";
 import { SETTINGS_WORDS as S } from "@/shared/ui/words";
 import { SUPPRESS_POLICIES, SUPPRESS_POLICY_WORDS, suppressPolicySchema } from "../rules/suppression-policy";
@@ -45,175 +26,153 @@ function useSettingsAction() {
   return { run, isPending, message };
 }
 
+function Message({ m }: { m: CrmActionResult | null }) {
+  if (!m) return null;
+  return (
+    <p role={m.ok ? "status" : "alert"} className={m.ok ? k.small : k.errorText}>
+      {m.message}
+    </p>
+  );
+}
+
+/** An on/off switch: a native checkbox with role="switch" and its own label. */
+function Switch({ label, checked, disabled, onChange, children }: { label: string; checked: boolean; disabled: boolean; onChange: (on: boolean) => void; children?: ReactNode }) {
+  return (
+    <label className={k.row} style={{ minHeight: "var(--control)", gap: "var(--s2)", alignItems: "flex-start" }}>
+      <input
+        type="checkbox"
+        role="switch"
+        aria-label={label}
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.checked)}
+        style={{ width: 18, height: 18, marginTop: 2, accentColor: "var(--ink)", flexShrink: 0 }}
+      />
+      {children}
+    </label>
+  );
+}
+
+const num = (n: number) => <span className={k.num}>{n.toLocaleString("en-GB")}</span>;
+
 function SystemBlock({ status }: { status: CrmSyncStatus }) {
   const { run, isPending, message } = useSettingsAction();
   const c = status.counts;
   const policyWords = SUPPRESS_POLICY_WORDS[status.policy];
   const configured = status.mode !== "off";
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      gap="spacing.5"
-      padding="spacing.5"
-      borderRadius="medium"
-      borderWidth="thin"
-      borderColor="surface.border.gray.muted"
-      backgroundColor="surface.background.gray.intense"
-    >
-      <Box display="flex" alignItems="flex-start" justifyContent="space-between" gap="spacing.4" flexWrap="wrap">
-        <Box display="flex" flexDirection="column" gap="spacing.2">
-          <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-            <Heading as="h3" size="small">
-              {status.label}
-            </Heading>
-            {configured ? (
-              <Badge size="small" color="neutral">
-                {S.readOnly}
-              </Badge>
-            ) : (
-              <Badge size="small" color="notice">
-                {S.syncOff}
-              </Badge>
-            )}
-          </Box>
-          <Text size="small" color="surface.text.gray.muted">
-            {`${S.lastSynced}: ${status.lastRun ? `${status.lastRun.finishedAt ?? status.lastRun.startedAt} · ${RUN_WORDS[status.lastRun.status]}` : S.never}`}
-          </Text>
-          {status.lastRun?.error && (
-            <Text size="small" color="feedback.text.negative.intense">
-              {status.lastRun.error}
-            </Text>
-          )}
-        </Box>
-        {configured && (
-          <Box display="flex" alignItems="center" gap="spacing.4" flexWrap="wrap">
-            <Box display="flex" alignItems="center" gap="spacing.2">
+    <section className={k.sectionBlock}>
+      <Stack gap={4}>
+        <div className={k.row} style={{ justifyContent: "space-between", alignItems: "flex-start", gap: "var(--s4)", flexWrap: "wrap" }}>
+          <Stack gap={1}>
+            <div className={k.row} style={{ gap: "var(--s3)", flexWrap: "wrap" }}>
+              <H3>{status.label}</H3>
+              <span className={k.small}>{configured ? S.readOnly : S.syncOff}</span>
+            </div>
+            <span className={k.small}>
+              {`${S.lastSynced}: ${status.lastRun ? `${status.lastRun.finishedAt ?? status.lastRun.startedAt} · ${RUN_WORDS[status.lastRun.status]}` : S.never}`}
+            </span>
+            {status.lastRun?.error ? <span className={k.errorText}>{status.lastRun.error}</span> : null}
+          </Stack>
+          {configured ? (
+            <div className={k.row} style={{ gap: "var(--s4)", flexWrap: "wrap" }}>
               <Switch
-                accessibilityLabel={`${status.label}: ${S.syncEnabled}`}
-                isChecked={status.enabled}
-                isDisabled={isPending || !status.canManage}
-                onChange={({ isChecked }) => run(() => setCrmSyncSwitchAction({ system: status.system, enabled: isChecked }))}
-              />
-              <Text size="small">{S.syncEnabled}</Text>
-            </Box>
-            {status.canManage && (
-              <Button icon={ACTION_ICONS.refresh} size="small" variant="secondary" isLoading={isPending} isDisabled={!status.enabled} onClick={() => run(() => syncNowAction({ system: status.system }))}>
-                {S.syncNow}
-              </Button>
-            )}
-          </Box>
-        )}
-      </Box>
-      {status.switchChangedBy && (
-        <Text size="xsmall" color="surface.text.gray.muted">
-          {S.changedBy(status.switchChangedBy, status.switchChangedOn)}
-        </Text>
-      )}
+                label={`${status.label}: ${S.syncEnabled}`}
+                checked={status.enabled}
+                disabled={isPending || !status.canManage}
+                onChange={(enabled) => run(() => setCrmSyncSwitchAction({ system: status.system, enabled }))}
+              >
+                <span>{S.syncEnabled}</span>
+              </Switch>
+              {status.canManage ? (
+                <Button disabled={isPending || !status.enabled} onClick={() => run(() => syncNowAction({ system: status.system }))}>
+                  {S.syncNow}
+                </Button>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+        {status.switchChangedBy ? <span className={k.small}>{S.changedBy(status.switchChangedBy, status.switchChangedOn)}</span> : null}
 
-      <Box display="flex" flexDirection="column" gap="spacing.3">
-        <Text size="small" weight="semibold">
-          {S.syncedRecords}
-        </Text>
-        <Box display="flex" gap="spacing.3" flexWrap="wrap">
-          <KeyFigure label={S.customers} value={c.customers} />
-          <KeyFigure label={S.partners} value={c.partners} />
-          <KeyFigure label={S.prospects} value={c.prospects} />
-          <KeyFigure label={S.contacts} value={c.contacts} />
-        </Box>
-        <Text size="small" weight="semibold">
-          {S.matching}
-        </Text>
-        <Box display="flex" gap="spacing.3" flexWrap="wrap">
-          <KeyFigure label={S.matched} value={c.matched} />
-          <KeyFigure label={S.needsReview} value={c.candidates} />
-          <KeyFigure label={S.unmatched} value={c.unmatched} />
-        </Box>
-      </Box>
-
-      <Divider />
-      <Box display="flex" flexDirection="column" gap="spacing.3">
-        <Text size="small" weight="semibold">
-          {S.excludeFromLeads}
-        </Text>
-        {status.canManage ? (
-          <Box width={{ base: "100%", s: "380px" }}>
-            <Dropdown selectionType="single">
-              <SelectInput
-                label={S.excludeLabel}
-                value={status.policy}
-                isDisabled={isPending}
-                helpText={policyWords.hint}
-                onChange={({ values }) => {
-                  const p = suppressPolicySchema.safeParse(values[0]);
-                  if (p.success && p.data !== status.policy) {
-                    run(() => setCrmPolicyAction({ system: status.system, policy: p.data, hideByDefault: status.hideByDefault }));
-                  }
-                }}
-              />
-              <DropdownOverlay>
-                <ActionList>
-                  {SUPPRESS_POLICIES.map((p) => (
-                    <ActionListItem key={p} title={SUPPRESS_POLICY_WORDS[p].label} value={p} description={SUPPRESS_POLICY_WORDS[p].hint} />
-                  ))}
-                </ActionList>
-              </DropdownOverlay>
-            </Dropdown>
-          </Box>
-        ) : (
-          <Box display="flex" flexDirection="column" gap="spacing.1">
-            <Text size="small">{policyWords.label}</Text>
-            <Text size="xsmall" color="surface.text.gray.muted">
-              {policyWords.hint}
-            </Text>
-          </Box>
-        )}
-        <Box display="flex" alignItems="flex-start" gap="spacing.3">
-          <Switch
-            accessibilityLabel={`${status.label}: ${S.hideFromLists}`}
-            isChecked={status.hideByDefault}
-            isDisabled={isPending || !status.canManage}
-            onChange={({ isChecked }) => run(() => setCrmPolicyAction({ system: status.system, policy: status.policy, hideByDefault: isChecked }))}
+        <Stack gap={2}>
+          <b>{S.syncedRecords}</b>
+          <KeyFields
+            fields={[
+              { label: S.customers, value: num(c.customers) },
+              { label: S.partners, value: num(c.partners) },
+              { label: S.prospects, value: num(c.prospects) },
+              { label: S.contacts, value: num(c.contacts) },
+            ]}
           />
-          <Box display="flex" flexDirection="column" gap="spacing.1">
-            <Text size="small">{S.hideFromLists}</Text>
-            <Text size="xsmall" color="surface.text.gray.muted">
-              {S.hideFromListsHint(status.label)}
-            </Text>
-          </Box>
-        </Box>
-        <SetByLine who={status.policyChangedBy} when={status.policyChangedOn} size="xsmall" />
-      </Box>
-      {message && <Alert color={message.ok ? "positive" : "negative"} emphasis="subtle" isFullWidth isDismissible={false} description={message.message} />}
-    </Box>
+          <b>{S.matching}</b>
+          <KeyFields
+            fields={[
+              { label: S.matched, value: num(c.matched) },
+              { label: S.needsReview, value: num(c.candidates) },
+              { label: S.unmatched, value: num(c.unmatched) },
+            ]}
+          />
+        </Stack>
+
+        <Stack gap={2}>
+          <b>{S.excludeFromLeads}</b>
+          {status.canManage ? (
+            <div style={{ maxWidth: 380 }}>
+              <Field label={S.excludeLabel} hint={policyWords.hint}>
+                <Select
+                  value={status.policy}
+                  disabled={isPending}
+                  options={SUPPRESS_POLICIES.map((p) => ({ value: p, label: SUPPRESS_POLICY_WORDS[p].label }))}
+                  onChange={(e) => {
+                    const p = suppressPolicySchema.safeParse(e.target.value);
+                    if (p.success && p.data !== status.policy) {
+                      run(() => setCrmPolicyAction({ system: status.system, policy: p.data, hideByDefault: status.hideByDefault }));
+                    }
+                  }}
+                />
+              </Field>
+            </div>
+          ) : (
+            <Stack gap={1}>
+              <span>{policyWords.label}</span>
+              <span className={k.small}>{policyWords.hint}</span>
+            </Stack>
+          )}
+          <Switch
+            label={`${status.label}: ${S.hideFromLists}`}
+            checked={status.hideByDefault}
+            disabled={isPending || !status.canManage}
+            onChange={(hideByDefault) => run(() => setCrmPolicyAction({ system: status.system, policy: status.policy, hideByDefault }))}
+          >
+            <span className={k.stack} style={{ gap: "var(--s1)" }}>
+              <span>{S.hideFromLists}</span>
+              <span className={k.small}>{S.hideFromListsHint(status.label)}</span>
+            </span>
+          </Switch>
+          <SetByLine who={status.policyChangedBy} when={status.policyChangedOn} />
+        </Stack>
+        <Message m={message} />
+      </Stack>
+    </section>
   );
 }
 
-/** Settings › Integrations › CRM: one card per CRM, then Recalculate warm introductions. */
+/** Settings › Integrations › CRM: one section per CRM, then Recalculate warm introductions. */
 export function CrmSyncSettingsView({ statuses }: { statuses: CrmSyncStatus[] }) {
   const { run, isPending, message } = useSettingsAction();
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.5">
-      <Collapsible>
-        <CollapsibleLink>{S.howItWorks}</CollapsibleLink>
-        <CollapsibleBody>
-          <Text size="small" color="surface.text.gray.muted">
-            {S.howItWorksBody}
-          </Text>
-        </CollapsibleBody>
-      </Collapsible>
+    <Stack gap={4}>
+      <Disclosure summary={S.howItWorks}>{S.howItWorksBody}</Disclosure>
       {statuses.map((s) => (
         <SystemBlock key={s.system} status={s} />
       ))}
-      <Box display="flex" gap="spacing.3" flexWrap="wrap" alignItems="center">
-        <Button icon={ACTION_ICONS.refresh} size="small" variant="tertiary" isLoading={isPending} onClick={() => run(recheckWarmPathsAction)}>
+      <div className={k.row} style={{ gap: "var(--s3)", flexWrap: "wrap" }}>
+        <Button variant="text" disabled={isPending} onClick={() => run(recheckWarmPathsAction)}>
           {S.recalcWarmIntros}
         </Button>
-        <Text size="xsmall" color="surface.text.gray.muted">
-          {S.recalcWarmIntrosHint}
-        </Text>
-      </Box>
-      {message && <Alert color={message.ok ? "positive" : "negative"} emphasis="subtle" isFullWidth isDismissible={false} description={message.message} />}
-    </Box>
+        <span className={k.small}>{S.recalcWarmIntrosHint}</span>
+      </div>
+      <Message m={message} />
+    </Stack>
   );
 }

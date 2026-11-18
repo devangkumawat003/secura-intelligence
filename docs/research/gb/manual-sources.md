@@ -38,3 +38,11 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 18 | NPSA guidance on drones from countries with "coercive data sharing practices" | Not found on an official page; quoted by the press only [`6efa5959`] | The guidance text |
 | 19 | The white paper's later chapters | Both saved copies cut short [`87ca498f`, `8e2683bc`] | National Police Service buying plans |
 | 20 | Job ads (force career pages, police.uk jobs) | Not searched | Drone pilot and drone coordinator posts |
+| 21 | Security & Policing 2025 and 2026 speaker programme (securityandpolicing.co.uk/speaker-programme) | Live page and Wayback copies show only stage descriptions; speaker names load by script or sit in the event app (events research, 18 Nov 2026) | UK police, NPCC and Home Office speakers at Farnborough, 10 to 12 March 2026 |
+| 22 | Emergency Services Show 2025 seminar programme (emergencyuk.com) | The site now shows the 2026 agenda; no Wayback copy of the 2025 agenda | Speakers at ESS 2025 (17 to 18 Sept 2025), incl. Fleet of the Future stage |
+| 23 | Emergency Services Show and Emergency Tech Show exhibitor lists | Paginated by script; forces and drone dealers not in the HTML | Which forces, fire services and drone dealers (heliguy, COPTRZ, DJI) had stands |
+| 24 | UKERRO Emergency Robotics Summit 2025 and 2026 (GMFRS Training and Safety Centre, Bury) | No speaker list on any public page (Eventbrite, heliguy, sUAS News name no speakers) | Speakers and fire, police and SAR teams present; contact info@ukerro.org |
+| 25 | DroneX 2025 showguide (issuu.com/prysmgroupltd/docs/drx25_showguide_final) | issuu renders by script | DroneX 2025 speakers from UK police and fire |
+| 26 | Westminster eForum drone conference pages (westminsterforumprojects.co.uk) | HTTP 502 to our fetch; agendas saved via Firecrawl [`49f08ee8`, `fe21bf53`] | Nothing more needed for 2025 and 2026 |
+| 27 | Defence iQ Countering Drones and Coast Guard Capability 2025 speaker pages (defenceiq.com) | HTTP 403 | UK police counter-drone and HM Coastguard speakers |
+| 28 | BAPCO Annual Event 2025 and 2026 programme (bapco.org.uk) | No speaker names on the public event pages | Control room and police comms speakers |

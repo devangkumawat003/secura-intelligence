@@ -1,0 +1,15 @@
+{
+  "country": "FR",
+  "not_included": [
+    {
+      "native_name": "Établissements pénitentiaires (centres pénitentiaires 67, maisons d'arrêt 73, others)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Under the 10 directions interrégionales (added). Their drone link is counter-drone (country-map B), not DFR."
+    },
+    {
+      "native_name": "Services pénitentiaires d'insertion et de probation (SPIP)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Probation services, outside this segment."
+    }
+  ]
+}

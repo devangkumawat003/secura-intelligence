@@ -1,0 +1,1094 @@
+{
+ "events": [
+  {
+   "key": "nld26",
+   "item": "a0c83ca9-154f-4901-b3a2-2b5bf3bd71a0",
+   "name": "NL Drone Dag",
+   "year": 2026,
+   "city": "Amsterdam",
+   "country": "NL",
+   "start": "2026-03-13",
+   "end": "2026-03-13"
+  },
+  {
+   "key": "vvn26",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "V&VN Congres Ambulancezorg",
+   "year": 2026,
+   "city": "Hilversum",
+   "country": "NL",
+   "start": "2026-04-13",
+   "end": "2026-04-13"
+  },
+  {
+   "key": "eric26",
+   "item": "156914b1-64e9-4a4f-8eba-6140d22f8be3",
+   "name": "eRIC",
+   "year": 2026,
+   "city": "Enschede",
+   "country": "NL"
+  },
+  {
+   "key": "ccb26",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Congres Crisisbeheersing",
+   "year": 2026,
+   "city": "Bussum",
+   "country": "NL",
+   "start": "2026-05-20",
+   "end": "2026-05-20"
+  },
+  {
+   "key": "bwe25",
+   "item": "c7ed38cf-ce4f-4ae9-8188-e5d3cf80edce",
+   "name": "Brandweerevent",
+   "year": 2025,
+   "city": "Maastricht",
+   "country": "NL",
+   "start": "2025-10-29",
+   "end": "2025-10-30"
+  },
+  {
+   "key": "bwe26",
+   "item": "b054d7e7-b67e-4244-bc2d-e27a54c1ce38",
+   "name": "Brandweerevent",
+   "year": 2026,
+   "city": "'s-Hertogenbosch",
+   "country": "NL",
+   "start": "2026-10-28",
+   "end": "2026-10-29"
+  },
+  {
+   "key": "wfc26",
+   "item": "39390e78-4bf7-4c45-b7d2-13d395ce5422",
+   "name": "World Fire Congress",
+   "year": 2026,
+   "city": "London",
+   "country": "GB",
+   "start": "2026-09-07",
+   "end": "2026-09-09"
+  },
+  {
+   "key": "sd24",
+   "item": "d930ba62-32da-468f-8317-8cf23280f1de",
+   "name": "sensordag van Drone2Go",
+   "year": 2024,
+   "country": "NL",
+   "join": true
+  },
+  {
+   "key": "zs24",
+   "item": "0f9878dc-c338-4be4-8dab-4a6de28eca79",
+   "name": "Zomerschool Drones in de infrasector",
+   "year": 2024,
+   "city": "Hoogerheide",
+   "country": "NL"
+  },
+  {
+   "key": "dd25",
+   "item": "f9ebf9e7-2c0f-4387-9fea-09d05afecc8d",
+   "name": "Datadialoog: Datadeling Drones",
+   "year": 2025,
+   "country": "NL",
+   "start": "2025-11-06",
+   "end": "2025-11-06"
+  },
+  {
+   "key": "neds25",
+   "item": "4a768d93-0be5-4ea7-845d-1ebc0ac11e4f",
+   "name": "NIDV Exhibition Defence & Security",
+   "year": 2025,
+   "city": "Rotterdam",
+   "country": "NL",
+   "start": "2025-11-20",
+   "end": "2025-11-20"
+  },
+  {
+   "key": "mu26",
+   "item": "7011592c-7c71-4696-afca-ee576b1a3526",
+   "name": "Najaarsbijeenkomst van Metaalunie Regio Gelre",
+   "year": 2026,
+   "city": "Teuge",
+   "country": "NL"
+  }
+ ],
+ "people": [
+  {
+   "key": "kalshoven",
+   "item": "a0c83ca9-154f-4901-b3a2-2b5bf3bd71a0",
+   "name": "Niels Kalshoven",
+   "fullName": "Niels Kalshoven",
+   "country": "NL",
+   "account": "Port of Rotterdam Authority",
+   "titleWords": "Head of Drone Innovation Program",
+   "title": "Head of Drone Innovation Program",
+   "verified": false
+  },
+  {
+   "key": "serrao",
+   "item": "a0c83ca9-154f-4901-b3a2-2b5bf3bd71a0",
+   "name": "Joshua Serrão",
+   "fullName": "Joshua Serrão",
+   "country": "NL",
+   "account": "Municipality of Amsterdam",
+   "verified": false
+  },
+  {
+   "key": "vanderpoel",
+   "item": "a0c83ca9-154f-4901-b3a2-2b5bf3bd71a0",
+   "name": "Jan van der Poel",
+   "fullName": "Jan van der Poel",
+   "country": "NL",
+   "account": "Safety Region Amsterdam-Amstelland",
+   "verified": false
+  },
+  {
+   "key": "olthof",
+   "item": "cb13ac08-f4fb-4e1c-8b7e-266864eeb61b",
+   "name": "Jeroen Olthof",
+   "fullName": "Jeroen Olthof",
+   "country": "NL",
+   "account": "Province of Noord-Holland",
+   "titleWords": "Gedeputeerde van de provincie Noord-Holland",
+   "title": "Gedeputeerde",
+   "verified": false
+  },
+  {
+   "key": "beekvelt",
+   "item": "cb13ac08-f4fb-4e1c-8b7e-266864eeb61b",
+   "name": "Bregje van Beekvelt",
+   "fullName": "Bregje van Beekvelt",
+   "country": "NL",
+   "account": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+   "titleWords": "Directeur Netwerkontwikkeling West-Nederland Noord",
+   "title": "Directeur Netwerkontwikkeling West-Nederland Noord",
+   "verified": false
+  },
+  {
+   "key": "kling",
+   "item": "cb13ac08-f4fb-4e1c-8b7e-266864eeb61b",
+   "name": "Huib Kling",
+   "fullName": "Huib Kling",
+   "country": "NL",
+   "account": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+   "titleWords": "RPAS System Manager",
+   "title": "RPAS System Manager",
+   "verified": false
+  },
+  {
+   "key": "hermans",
+   "item": "cb13ac08-f4fb-4e1c-8b7e-266864eeb61b",
+   "name": "Richard Hermans",
+   "fullName": "Richard Hermans",
+   "country": "NL",
+   "account": "Province of Noord-Holland",
+   "titleWords": "Strategic Policy Advisor Aviation",
+   "title": "Strategic Policy Advisor Aviation",
+   "verified": false
+  },
+  {
+   "key": "veggel",
+   "item": "cb13ac08-f4fb-4e1c-8b7e-266864eeb61b",
+   "name": "Pierre van Veggel",
+   "fullName": "Pierre van Veggel",
+   "country": "NL",
+   "account": "Province of Noord-Holland",
+   "titleWords": "Adviseur Smart Mobility",
+   "title": "Adviseur Smart Mobility",
+   "verified": false
+  },
+  {
+   "key": "grondelle",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "Joffy van Grondelle",
+   "fullName": "Joffy van Grondelle",
+   "country": "NL",
+   "account": "Ambulance Amsterdam",
+   "verified": false
+  },
+  {
+   "key": "visser",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "Anna Visser",
+   "fullName": "Anna Visser",
+   "country": "NL",
+   "account": "Ambulance Amsterdam",
+   "verified": false
+  },
+  {
+   "key": "tolsma",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "Rudolf Tolsma",
+   "fullName": "Rudolf Tolsma",
+   "country": "NL",
+   "account": "Regional Ambulance Service IJsselland",
+   "verified": false
+  },
+  {
+   "key": "deddens",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "Geert-Jan Deddens",
+   "fullName": "Geert-Jan Deddens",
+   "country": "NL",
+   "account": "Regional Ambulance Service Brabant Midden-West-Noord",
+   "verified": false
+  },
+  {
+   "key": "hatzi",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "Linda Hatzihristodulu",
+   "fullName": "Linda Hatzihristodulu",
+   "country": "NL",
+   "account": "Regional Ambulance Service Hollands-Midden",
+   "verified": false
+  },
+  {
+   "key": "dendas",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "Lars den Das",
+   "fullName": "Lars den Das",
+   "country": "NL",
+   "account": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+   "verified": false
+  },
+  {
+   "key": "verdam",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "Ingmar Verdam",
+   "fullName": "Ingmar Verdam",
+   "country": "NL",
+   "account": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+   "verified": false
+  },
+  {
+   "key": "moerkerken",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "Gerard Moerkerken",
+   "fullName": "Gerard Moerkerken",
+   "country": "NL",
+   "account": "Safety Region Rotterdam-Rijnmond",
+   "verified": false
+  },
+  {
+   "key": "ponstein",
+   "item": "ddda449b-2334-4a36-99f0-4618780b0725",
+   "name": "Jaap-Frank Ponstein",
+   "fullName": "Jaap-Frank Ponstein",
+   "country": "NL",
+   "account": "Safety Region Rotterdam-Rijnmond",
+   "verified": false
+  },
+  {
+   "key": "donker",
+   "item": "e7034db3-61d7-4008-93c9-5f3e4359889d",
+   "name": "Jaap Donker",
+   "fullName": "Jaap Donker",
+   "country": "NL",
+   "account": "Safety Region Utrecht",
+   "titleWords": "Algemeen Directeur",
+   "title": "Algemeen Directeur",
+   "verified": false
+  },
+  {
+   "key": "matthijse",
+   "item": "156914b1-64e9-4a4f-8eba-6140d22f8be3",
+   "name": "Marcel Matthijse",
+   "fullName": "Marcel Matthijse",
+   "country": "NL",
+   "account": "Safety Region Zeeland",
+   "titleWords": "strategisch beleidsadviseur bij Veiligheidsregio Zeeland",
+   "title": "Strategisch Beleidsadviseur",
+   "verified": false
+  },
+  {
+   "key": "schuurmans",
+   "item": "5fdaa4c9-f46e-4dca-8719-80e00f1bf75b",
+   "name": "Marianne Schuurmans",
+   "fullName": "Marianne Schuurmans",
+   "country": "NL",
+   "account": "Municipality of Haarlemmermeer",
+   "titleWords": "burgemeester van gemeente Haarlemmermeer",
+   "title": "burgemeester",
+   "verified": false
+  },
+  {
+   "key": "dekker",
+   "item": "7e5969e0-47b9-46f7-b370-cf674d430dc5",
+   "name": "Willy Dekker",
+   "fullName": "Willy Dekker",
+   "country": "NL",
+   "account": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+   "titleWords": "Hoofdingenieur-directeur Verkeer- en Watermanagement bij Rijkswaterstaat",
+   "title": "Hoofdingenieur-directeur Verkeer- en Watermanagement",
+   "verified": false
+  },
+  {
+   "key": "poels",
+   "item": "948c4b42-3114-47ce-8711-533acbd1bf27",
+   "name": "Frank Poels",
+   "fullName": "Frank Poels",
+   "country": "NL",
+   "account": "Safety Region Brabant-Zuidoost",
+   "titleWords": "Projectmedewerker en HOVD bij Brandweer Brabant - Zuidoost",
+   "title": "Projectmedewerker en HOVD",
+   "verified": false
+  },
+  {
+   "key": "booltink",
+   "item": "8062dd78-edf8-4fdb-9a7f-399eba0b8e89",
+   "name": "Marian Booltink",
+   "fullName": "Marian Booltink",
+   "country": "NL",
+   "account": "Water board De Stichtse Rijnlanden",
+   "titleWords": "crisiscoördinator bij Hoogheemraadschap de Stichtse Rijnlanden",
+   "title": "crisiscoördinator",
+   "verified": false
+  },
+  {
+   "key": "gelton",
+   "item": "5953ef54-5b2e-4a9e-8988-76cb247c25ec",
+   "name": "Paul Gelton",
+   "fullName": "Paul Gelton",
+   "country": "NL",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "verified": false
+  },
+  {
+   "key": "gorcum",
+   "item": "a873be5f-61f4-414b-a832-63ea3b76f232",
+   "name": "Govert van Gorcum",
+   "fullName": "Govert van Gorcum",
+   "country": "NL",
+   "account": "Ministry of Defence",
+   "titleWords": "stafofficier (nationale) inzet",
+   "title": "Stafofficier",
+   "verified": false
+  },
+  {
+   "key": "kersbergen",
+   "item": "d768178b-2a17-4dbd-ae77-b16aadd5251e",
+   "name": "Menno Kersbergen",
+   "fullName": "Menno Kersbergen",
+   "country": "NL",
+   "account": "Ministry of Defence",
+   "titleWords": "plaatsvervangend Commandant DOSCO",
+   "title": "Plaatsvervangend Commandant DOSCO",
+   "verified": false
+  },
+  {
+   "key": "slofstra_eric",
+   "item": "015323c1-948b-42b5-91b0-b660906e9372",
+   "name": "Anton Slofstra",
+   "fullName": "Anton Slofstra",
+   "country": "NL",
+   "verified": false
+  },
+  {
+   "key": "schouten",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Anja Schouten",
+   "fullName": "Anja Schouten",
+   "country": "NL",
+   "account": "Municipality of Alkmaar",
+   "titleWords": "Burgemeester",
+   "title": "Burgemeester",
+   "verified": true
+  },
+  {
+   "key": "dewit",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Izanne de Wit",
+   "fullName": "Izanne de Wit",
+   "country": "NL",
+   "account": "Netherlands Police",
+   "titleWords": "Landelijk coördinator persoonsvermissingen",
+   "title": "Landelijk coördinator persoonsvermissingen",
+   "verified": true
+  },
+  {
+   "key": "hoogendoorn",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Anjo Hoogendoorn",
+   "fullName": "Anjo Hoogendoorn",
+   "country": "NL",
+   "account": "Municipality of Den Haag",
+   "titleWords": "Senior beleidsmedewerker Haagse Pandbrigade",
+   "title": "Senior beleidsmedewerker Haagse Pandbrigade",
+   "verified": true
+  },
+  {
+   "key": "chung",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Meilan Chung",
+   "fullName": "Meilan Chung",
+   "country": "NL",
+   "account": "Municipality of Den Haag",
+   "titleWords": "Senior interimmanager",
+   "title": "Senior interimmanager",
+   "verified": true
+  },
+  {
+   "key": "delange",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Lucas de Lange",
+   "fullName": "Lucas de Lange",
+   "country": "NL",
+   "account": "Municipality of Den Haag",
+   "titleWords": "Teammanager",
+   "title": "Teammanager",
+   "verified": true
+  },
+  {
+   "key": "vanduin",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Menno van Duin",
+   "fullName": "Menno van Duin",
+   "country": "NL",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "verified": true
+  },
+  {
+   "key": "cools",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Christel Cools",
+   "fullName": "Christel Cools",
+   "country": "NL",
+   "account": "Safety Region Amsterdam-Amstelland",
+   "titleWords": "Beleidsadviseur Crisisbeheersing",
+   "title": "Beleidsadviseur Crisisbeheersing",
+   "verified": true
+  },
+  {
+   "key": "pel",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Samirah Pel",
+   "fullName": "Samirah Pel",
+   "country": "NL",
+   "account": "Safety Region Groningen",
+   "titleWords": "Beleidsadviseur Crisisbeheersing",
+   "title": "Beleidsadviseur Crisisbeheersing",
+   "verified": true
+  },
+  {
+   "key": "vanruijven",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Charlotte van Ruijven",
+   "fullName": "Charlotte van Ruijven",
+   "country": "NL",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "verified": true
+  },
+  {
+   "key": "schaap",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Iwan Schaap",
+   "fullName": "Iwan Schaap",
+   "country": "NL",
+   "account": "Safety Region Zaanstreek-Waterland",
+   "titleWords": "Manager risico- en crisisbeheersing",
+   "title": "Manager risico- en crisisbeheersing",
+   "verified": true
+  },
+  {
+   "key": "onderdenwijngaard",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "José Onderdenwijngaard",
+   "fullName": "José Onderdenwijngaard",
+   "country": "NL",
+   "account": "Safety Region Zaanstreek-Waterland",
+   "titleWords": "Beleidsmedewerker crisisbeheersing",
+   "title": "Beleidsmedewerker crisisbeheersing",
+   "verified": true
+  },
+  {
+   "key": "landsman",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Janne Landsman",
+   "fullName": "Janne Landsman",
+   "country": "NL",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "verified": true
+  },
+  {
+   "key": "hartsuijker",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Ermo Hartsuijker",
+   "fullName": "Ermo Hartsuijker",
+   "country": "NL",
+   "account": "Safety Region Utrecht",
+   "titleWords": "Hoofd crisisbeheersing",
+   "title": "Hoofd crisisbeheersing",
+   "verified": true
+  },
+  {
+   "key": "boersma",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Nick Boersma",
+   "fullName": "Nick Boersma",
+   "country": "NL",
+   "account": "Safety Region Limburg-Noord",
+   "titleWords": "Programmamanager Risk Factory",
+   "title": "Programmamanager Risk Factory",
+   "verified": true
+  },
+  {
+   "key": "kelder",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Ellen Kelder",
+   "fullName": "Ellen Kelder",
+   "country": "NL",
+   "account": "Municipality of Dordrecht",
+   "titleWords": "Opgavemanager",
+   "title": "Opgavemanager",
+   "verified": true
+  },
+  {
+   "key": "riemersma",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Nienke Riemersma",
+   "fullName": "Nienke Riemersma",
+   "country": "NL",
+   "account": "Municipality of Rotterdam",
+   "titleWords": "Directeur programma Weerbare stad, weerbare organisatie",
+   "title": "Directeur programma Weerbare stad, weerbare organisatie",
+   "verified": true
+  },
+  {
+   "key": "hartogs",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Jacqueline Hartogs",
+   "fullName": "Jacqueline Hartogs",
+   "country": "NL",
+   "account": "Municipality of Rotterdam",
+   "titleWords": "Strategisch adviseur crisis- en risicocommunicatie",
+   "title": "Strategisch adviseur crisis- en risicocommunicatie",
+   "verified": true
+  },
+  {
+   "key": "dehaan",
+   "item": "8ecb5500-2c86-4854-ac19-6d9946f3386b",
+   "name": "Adriëlle de Haan",
+   "fullName": "Adriëlle de Haan",
+   "country": "NL",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "titleWords": "Onderzoeker crisisbeheersing",
+   "title": "Onderzoeker crisisbeheersing",
+   "verified": true
+  },
+  {
+   "key": "terheegde",
+   "item": "bdb4cd2a-abb4-4a30-93de-47ead466da7d",
+   "name": "Han ter Heegde",
+   "fullName": "Han ter Heegde",
+   "country": "NL",
+   "account": "Municipality of Gooise Meren",
+   "titleWords": "burgemeester van Gooise Meren",
+   "title": "Burgemeester",
+   "verified": true
+  },
+  {
+   "key": "bouwman",
+   "item": "c7ed38cf-ce4f-4ae9-8188-e5d3cf80edce",
+   "name": "Ron Bouwman",
+   "fullName": "Ron Bouwman",
+   "country": "NL",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "titleWords": "hoofd van het LEC IV",
+   "title": "hoofd LEC Industriële Veiligheid",
+   "verified": true
+  },
+  {
+   "key": "mikkers",
+   "item": "5106465a-ec30-4a4b-b0b6-8619e78d30c2",
+   "name": "Jack Mikkers",
+   "fullName": "Jack Mikkers",
+   "country": "NL",
+   "account": "Municipality of 's-Hertogenbosch",
+   "titleWords": "burgemeester",
+   "title": "burgemeester",
+   "verified": true
+  },
+  {
+   "key": "slofstra_bwe",
+   "item": "5106465a-ec30-4a4b-b0b6-8619e78d30c2",
+   "name": "Anton Slofstra",
+   "fullName": "Anton Slofstra",
+   "country": "NL",
+   "verified": true
+  },
+  {
+   "key": "wevers",
+   "item": "6f482fa9-e80d-4ee7-a329-a2a2fceaaaa9",
+   "name": "Stephan Wevers",
+   "fullName": "Stephan Wevers",
+   "country": "NL",
+   "account": "Safety Region Twente",
+   "titleWords": "CFO bij Brandweer Twente",
+   "title": "CFO",
+   "verified": true
+  },
+  {
+   "key": "vermeulen_sd24",
+   "item": "d930ba62-32da-468f-8317-8cf23280f1de",
+   "name": "Ariea Vermeulen",
+   "fullName": "Ariea Vermeulen",
+   "country": "NL",
+   "verified": false
+  },
+  {
+   "key": "vermeulen_zs24",
+   "item": "0f9878dc-c338-4be4-8dab-4a6de28eca79",
+   "name": "Ariea Vermeulen",
+   "fullName": "Ariea Vermeulen",
+   "country": "NL",
+   "verified": false
+  },
+  {
+   "key": "vermeulen_dd25",
+   "item": "f9ebf9e7-2c0f-4387-9fea-09d05afecc8d",
+   "name": "Ariea Vermeulen",
+   "fullName": "Ariea Vermeulen",
+   "country": "NL",
+   "verified": true
+  },
+  {
+   "key": "boor",
+   "item": "f9ebf9e7-2c0f-4387-9fea-09d05afecc8d",
+   "name": "Wim Boor",
+   "fullName": "Wim Boor",
+   "country": "NL",
+   "account": "Netherlands Coastguard",
+   "verified": true
+  },
+  {
+   "key": "veldhuizen",
+   "item": "f9ebf9e7-2c0f-4387-9fea-09d05afecc8d",
+   "name": "Elske Veldhuizen",
+   "fullName": "Elske Veldhuizen",
+   "country": "NL",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "verified": true
+  },
+  {
+   "key": "yesilgoz",
+   "item": "d80ac5a9-6b05-43a0-8f67-4dbd4f66d562",
+   "name": "Dilan Yeşilgöz-Zegerius",
+   "fullName": "Dilan Yeşilgöz-Zegerius",
+   "country": "NL",
+   "account": "Ministry of Defence",
+   "titleWords": "Minister of Defence",
+   "title": "Minister of Defence",
+   "verified": false
+  },
+  {
+   "key": "lichtenberg",
+   "item": "7011592c-7c71-4696-afca-ee576b1a3526",
+   "name": "Gert Lichtenberg",
+   "fullName": "Gert Lichtenberg",
+   "country": "NL",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "kalshoven",
+   "event": "nld26",
+   "role": "speaker",
+   "topic": "Breakout ronde 1: Drones in de praktijk"
+  },
+  {
+   "person": "serrao",
+   "event": "nld26",
+   "role": "speaker",
+   "topic": "Breakout ronde 1: Drones in de praktijk; SAIL 2025 documentary"
+  },
+  {
+   "person": "vanderpoel",
+   "event": "nld26",
+   "role": "speaker",
+   "topic": "Breakout ronde 1: Drones in de praktijk"
+  },
+  {
+   "person": "olthof",
+   "event": "nld26",
+   "role": "speaker",
+   "topic": "Breakout ronde 2: Drone2Go"
+  },
+  {
+   "person": "beekvelt",
+   "event": "nld26",
+   "role": "speaker",
+   "topic": "Breakout ronde 2: Drone2Go"
+  },
+  {
+   "person": "kling",
+   "event": "nld26",
+   "role": "speaker",
+   "topic": "Breakout ronde 2: Drone2Go"
+  },
+  {
+   "person": "hermans",
+   "event": "nld26",
+   "role": "speaker",
+   "topic": "Breakout ronde 2: Drone2Go"
+  },
+  {
+   "person": "veggel",
+   "event": "nld26",
+   "role": "panellist",
+   "topic": "moderator: Breakout ronde 2, Drone2Go"
+  },
+  {
+   "person": "grondelle",
+   "event": "vvn26",
+   "role": "speaker",
+   "topic": "Keynote & Workshop Speakers"
+  },
+  {
+   "person": "visser",
+   "event": "vvn26",
+   "role": "speaker",
+   "topic": "Keynote & Workshop Speakers"
+  },
+  {
+   "person": "tolsma",
+   "event": "vvn26",
+   "role": "speaker",
+   "topic": "Keynote & Workshop Speakers"
+  },
+  {
+   "person": "deddens",
+   "event": "vvn26",
+   "role": "speaker",
+   "topic": "Keynote & Workshop Speakers"
+  },
+  {
+   "person": "hatzi",
+   "event": "vvn26",
+   "role": "speaker",
+   "topic": "Keynote & Workshop Speakers"
+  },
+  {
+   "person": "dendas",
+   "event": "vvn26",
+   "role": "speaker",
+   "topic": "Keynote & Workshop Speakers"
+  },
+  {
+   "person": "verdam",
+   "event": "vvn26",
+   "role": "speaker",
+   "topic": "Keynote & Workshop Speakers"
+  },
+  {
+   "person": "moerkerken",
+   "event": "vvn26",
+   "role": "speaker",
+   "topic": "Keynote & Workshop Speakers"
+  },
+  {
+   "person": "ponstein",
+   "event": "vvn26",
+   "role": "speaker",
+   "topic": "Keynote & Workshop Speakers"
+  },
+  {
+   "person": "donker",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "Samenredzaam: de kracht van een weerbare samenleving"
+  },
+  {
+   "person": "matthijse",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "Nieuwe evacuatietool"
+  },
+  {
+   "person": "schuurmans",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "lezing"
+  },
+  {
+   "person": "dekker",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "lezing"
+  },
+  {
+   "person": "poels",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "Military and armoured rescue (masterclass)"
+  },
+  {
+   "person": "booltink",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "Weerbaar waterbeheer"
+  },
+  {
+   "person": "gelton",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "lezing"
+  },
+  {
+   "person": "gorcum",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "Jouw rol in de verdediging van Nederland"
+  },
+  {
+   "person": "kersbergen",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "Crisisbestendige voedselvoorziening voor de krijgsmacht"
+  },
+  {
+   "person": "slofstra_eric",
+   "event": "eric26",
+   "role": "speaker",
+   "topic": "Grenzen bereikt bij Natuurbrandbeheersing"
+  },
+  {
+   "person": "schouten",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "keynote: weerbaarheid in Alkmaar"
+  },
+  {
+   "person": "dewit",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "burgerparticipatie bij vermissingen"
+  },
+  {
+   "person": "hoogendoorn",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Achter de schermen van de Tarwekamp"
+  },
+  {
+   "person": "chung",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Achter de schermen van de Tarwekamp"
+  },
+  {
+   "person": "delange",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Achter de schermen van de Tarwekamp"
+  },
+  {
+   "person": "vanduin",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "mobiele telefoon bij rampen en crises"
+  },
+  {
+   "person": "cools",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Dierenhulp bij grote incidenten"
+  },
+  {
+   "person": "pel",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Dierenhulp bij grote incidenten"
+  },
+  {
+   "person": "vanruijven",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Pilots noodsteunpunten en coördinatiepunten"
+  },
+  {
+   "person": "schaap",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Er is iets gebeurd, hoe was dat voor u?"
+  },
+  {
+   "person": "onderdenwijngaard",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Er is iets gebeurd, hoe was dat voor u?"
+  },
+  {
+   "person": "landsman",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Caring government"
+  },
+  {
+   "person": "hartsuijker",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Weerbaarheid in de praktijk: lessen uit Oekraïne"
+  },
+  {
+   "person": "boersma",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Weerbare schooljeugd"
+  },
+  {
+   "person": "kelder",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Weerbare schooljeugd"
+  },
+  {
+   "person": "riemersma",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Crisisbeheersing met de stad: Rotterdam"
+  },
+  {
+   "person": "hartogs",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Crisisbeheersing met de stad: Rotterdam"
+  },
+  {
+   "person": "dehaan",
+   "event": "ccb26",
+   "role": "speaker",
+   "topic": "Het betrekken van mensen in een kwetsbare positie"
+  },
+  {
+   "person": "terheegde",
+   "event": "ccb26",
+   "role": "attendee",
+   "topic": "presented the royal award to Menno van Duin"
+  },
+  {
+   "person": "bouwman",
+   "event": "bwe25",
+   "role": "attendee",
+   "topic": "LEC Industriële Veiligheid stand on the Inspiratieplein"
+  },
+  {
+   "person": "mikkers",
+   "event": "bwe26",
+   "role": "speaker",
+   "topic": "welcome at the plenary opening"
+  },
+  {
+   "person": "slofstra_bwe",
+   "event": "bwe26",
+   "role": "speaker",
+   "topic": "plenary: wildfires, national and administrative decision-making"
+  },
+  {
+   "person": "wevers",
+   "event": "wfc26",
+   "role": "attendee",
+   "topic": "took part on behalf of the Netherlands (FEU president)"
+  },
+  {
+   "person": "vermeulen_sd24",
+   "event": "sd24",
+   "role": "speaker",
+   "topic": "opened the day"
+  },
+  {
+   "person": "vermeulen_zs24",
+   "event": "zs24",
+   "role": "speaker",
+   "topic": "how Rijkswaterstaat uses drones"
+  },
+  {
+   "person": "vermeulen_dd25",
+   "event": "dd25",
+   "role": "attendee",
+   "topic": "participant, Drone2Go case"
+  },
+  {
+   "person": "boor",
+   "event": "dd25",
+   "role": "attendee",
+   "topic": "participant, Drone2Go case"
+  },
+  {
+   "person": "veldhuizen",
+   "event": "dd25",
+   "role": "attendee",
+   "topic": "participant, Drone2Go case"
+  },
+  {
+   "person": "yesilgoz",
+   "event": "neds25",
+   "role": "speaker",
+   "topic": "plenary speech"
+  },
+  {
+   "person": "lichtenberg",
+   "event": "mu26",
+   "role": "speaker",
+   "topic": "drones as extra eyes for the control room"
+  }
+ ],
+ "presences": [
+  {
+   "event": "bwe25",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "role": "exhibitor",
+   "item": "c7ed38cf-ce4f-4ae9-8188-e5d3cf80edce",
+   "words": "Naast een informatiestand op het Inspiratieplein"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Zuid-Limburg",
+   "role": "presenter",
+   "item": "c7ed38cf-ce4f-4ae9-8188-e5d3cf80edce",
+   "words": "Sitech-Chemelot en Veiligheidsregio Zuid-Limburg verzorgden een gezamenlijke deelsessie"
+  },
+  {
+   "event": "eric26",
+   "account": "Royal Netherlands Marechaussee",
+   "role": "exhibitor",
+   "item": "04625e5c-58dc-4397-803d-4d266fce4448",
+   "words": "Standnummer #B64"
+  },
+  {
+   "event": "eric26",
+   "account": "Ministry of Defence",
+   "role": "exhibitor",
+   "item": "56c0b85c-450e-4d73-9f0c-91cda5d36781",
+   "words": "Standnummer #B64"
+  },
+  {
+   "event": "eric26",
+   "account": "Netherlands Police",
+   "role": "exhibitor",
+   "item": "d6e82df7-daf5-4f95-a80d-b11b837488f4",
+   "words": "Standnummer #D13"
+  },
+  {
+   "event": "eric26",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "role": "exhibitor",
+   "item": "5326b599-86dc-4ce7-aae4-ad64025417da",
+   "words": "Nederlands Instituut Publieke Veiligheid (NIPV) & landelijke brandweerspecialismen"
+  },
+  {
+   "event": "eric26",
+   "account": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+   "role": "exhibitor",
+   "item": "8b81b990-4145-476b-acb7-9e300781839b",
+   "words": "Op eRIC laten we graag zien"
+  },
+  {
+   "event": "zs24",
+   "account": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+   "role": "presenter",
+   "item": "0f9878dc-c338-4be4-8dab-4a6de28eca79",
+   "words": "Rijkswaterstaat en Antea Group vertelden hoe en waarom zij drones inzetten"
+  }
+ ]
+}

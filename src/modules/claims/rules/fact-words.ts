@@ -59,7 +59,10 @@ export function factSentence(f: FactSentenceInput): string {
         const at = text(v.site) ? ` at ${text(v.site)}` : "";
         return `${who} has ${qty}${at}${since} (vendor unknown).`;
       }
-      const what = [text(v.vendor), text(v.model)].filter(Boolean).join(" ") || "drone";
+      const vendor = text(v.vendor);
+      const model = text(v.model);
+      // "DJI" + "DJI Dock 3" reads "DJI Dock 3", not "DJI DJI Dock 3".
+      const what = (vendor && model && model.toLowerCase().startsWith(vendor.toLowerCase()) ? model : [vendor, model].filter(Boolean).join(" ")) || "drone";
       const site = text(v.site);
       const qty = count ? `${count} ${what} dock${count === 1 ? "" : "s"}` : `${what} docks`;
       return `${who} has ${qty}${site ? ` at ${site}` : ""}${since}.`;
@@ -106,17 +109,17 @@ export function proofExplanation(p: ProofCounts): string {
   const tail = p.disputed ? " A weaker source disagrees; both quotes are shown below." : "";
 
   switch (p.label) {
-    case "confirmed":
+    case "verified":
       return primary > 0
         ? `Proven by the agency's own source.${tail}`
         : `Proven by ${strong} independent trusted sources.${tail}`;
     case "likely":
       return `${strong} trusted source so far. The agency's own page, or ${need === 1 ? "one more independent trusted source" : `${need} more independent trusted sources`}, makes it proven.${tail}`;
-    case "unverified":
+    case "single_weak_source":
       return weak > 0
         ? `Only weak sources so far (${weak}). Find the agency's own page or trusted press.`
         : "No proof yet. Add a quote from a page.";
-    case "contradicted":
+    case "sources_disagree":
       return "A source as strong as the best support says the opposite. Decide which is right on this page.";
   }
 }

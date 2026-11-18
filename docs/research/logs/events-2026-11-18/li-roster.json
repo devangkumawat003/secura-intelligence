@@ -1,0 +1,428 @@
+{
+ "country": "LI",
+ "made": "2026-11-17T21:49:38.224Z",
+ "accounts": [
+  {
+   "id": "20be19d0-5712-43a1-87df-154c4d6c7d00",
+   "name": "AP3 Air Rescue Liechtenstein",
+   "native": "AP3 - Luftrettung Liechtenstein AG",
+   "region": null,
+   "kind": "agency",
+   "type": "ems",
+   "aliases": [
+    "AP3 - Luftrettung Liechtenstein AG",
+    "AP3 Luftrettung"
+   ]
+  },
+  {
+   "id": "543c548d-b491-4c26-9bf5-5fa88f35389d",
+   "name": "Balzers Municipality",
+   "native": "Gemeinde Balzers",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Balzers"
+   ]
+  },
+  {
+   "id": "c3a1aa82-4d32-409c-85ab-fc8c14da3d5f",
+   "name": "Balzers Volunteer Fire Brigade",
+   "native": "Feuerwehr Balzers",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Balzers"
+   ]
+  },
+  {
+   "id": "55f7cb6f-8d0c-4bd9-8785-9c05ddfe430a",
+   "name": "Eschen Volunteer Fire Brigade",
+   "native": "Feuerwehr Eschen",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Eschen"
+   ]
+  },
+  {
+   "id": "aeed7383-713f-4f72-977d-b397659fcc6e",
+   "name": "Eschen-Nendeln Municipality",
+   "native": "Gemeinde Eschen-Nendeln",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Eschen-Nendeln"
+   ]
+  },
+  {
+   "id": "533990e6-6a05-418f-afe0-e873f4293cbb",
+   "name": "Gamprin Municipality",
+   "native": "Gemeinde Gamprin",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Gamprin"
+   ]
+  },
+  {
+   "id": "6cb246a6-3c76-4c58-bee5-73070a8f803a",
+   "name": "Gamprin Volunteer Fire Brigade",
+   "native": "Feuerwehr Gamprin",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Gamprin"
+   ]
+  },
+  {
+   "id": "4a0afcd3-f92c-4feb-816b-640706144cc1",
+   "name": "Liechtenstein Mountain Rescue",
+   "native": "Bergrettung Liechtenstein",
+   "region": null,
+   "kind": "agency",
+   "type": "search_and_rescue",
+   "aliases": [
+    "Bergrettung Liechtenstein",
+    "Liechtensteiner Bergrettung"
+   ]
+  },
+  {
+   "id": "f81d3807-a78c-4566-85bd-8c39f495233e",
+   "name": "Liechtenstein Red Cross",
+   "native": "Liechtensteinisches Rotes Kreuz",
+   "region": null,
+   "kind": "agency",
+   "type": "ems",
+   "aliases": [
+    "Liechtensteinisches Rotes Kreuz"
+   ]
+  },
+  {
+   "id": "d6c1dfeb-3744-47ab-86a7-14aaa28b1c98",
+   "name": "Liechtenstein Rescue Dogs",
+   "native": "Rettungshunde Liechtenstein",
+   "region": null,
+   "kind": "agency",
+   "type": "search_and_rescue",
+   "aliases": [
+    "Rettungshunde Liechtenstein"
+   ]
+  },
+  {
+   "id": "defdbdcb-98ea-464f-bde9-e0a7d40eb9c8",
+   "name": "Liechtenstein Samaritans Association",
+   "native": "Verband Liechtensteiner Samariter",
+   "region": null,
+   "kind": "agency",
+   "type": "ems",
+   "aliases": [
+    "Verband Liechtensteiner Samariter"
+   ]
+  },
+  {
+   "id": "e34b3ee4-b2b5-47ad-aea3-86bbe7f264f6",
+   "name": "Liechtenstein Water Rescue",
+   "native": "Wasserrettung Liechtenstein",
+   "region": null,
+   "kind": "agency",
+   "type": "search_and_rescue",
+   "aliases": [
+    "Wasserrettung Liechtenstein"
+   ]
+  },
+  {
+   "id": "994c86ef-7664-4ed1-bdc7-02876c41caab",
+   "name": "Mauren Municipality",
+   "native": "Gemeinde Mauren",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Mauren"
+   ]
+  },
+  {
+   "id": "4fa53e44-db79-4df2-bb35-3321c73cec91",
+   "name": "Mauren Volunteer Fire Brigade",
+   "native": "Feuerwehr Mauren",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Mauren"
+   ]
+  },
+  {
+   "id": "b6c3bd1d-15b2-4eaf-8c87-16bed85916cb",
+   "name": "Ministry of Home Affairs, Economy and Sport",
+   "native": "Ministerium für Inneres, Wirtschaft und Sport",
+   "region": null,
+   "kind": "agency",
+   "type": "ministry_of_interior",
+   "aliases": [
+    "Ministerium für Inneres, Wirtschaft und Sport"
+   ]
+  },
+  {
+   "id": "842a76bc-2ce5-4947-90d5-0ca46f85e918",
+   "name": "National Crisis Management Staff",
+   "native": "Landesführungsstab",
+   "region": null,
+   "kind": "agency",
+   "type": "emergency_management",
+   "aliases": [
+    "Landesführungsstab"
+   ]
+  },
+  {
+   "id": "8b9fcdf7-da74-444a-845b-a12a95a785d6",
+   "name": "National Police of Liechtenstein",
+   "native": "Landespolizei des Fürstentums Liechtenstein",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Landespolizei",
+    "Landespolizei des Fürstentums Liechtenstein",
+    "Landespolizei Fürstentum Liechtenstein",
+    "Landespolizei Liechtenstein"
+   ]
+  },
+  {
+   "id": "2afe3c3b-e0e7-471d-934f-2a7bd7934f1d",
+   "name": "Office of Civil Protection",
+   "native": "Amt für Bevölkerungsschutz",
+   "region": null,
+   "kind": "agency",
+   "type": "emergency_management",
+   "aliases": [
+    "Amt für Bevölkerungsschutz"
+   ]
+  },
+  {
+   "id": "d896a331-77d1-49b6-966d-1f8066854fc7",
+   "name": "Office of Environmental Protection",
+   "native": "Amt für Umweltschutz",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Amt für Umweltschutz"
+   ]
+  },
+  {
+   "id": "08f8cfd2-e261-4edc-99d6-745ffab93440",
+   "name": "Office of Forests, Nature and Agriculture",
+   "native": "Amt für Wald, Natur und Landwirtschaft",
+   "region": null,
+   "kind": "agency",
+   "type": "forestry",
+   "aliases": [
+    "Amt für Wald, Natur und Landwirtschaft"
+   ]
+  },
+  {
+   "id": "966c2731-2739-4e18-9c87-bc59bdeb26e1",
+   "name": "Planken Municipality",
+   "native": "Gemeinde Planken",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Planken"
+   ]
+  },
+  {
+   "id": "66696311-68d4-4483-a125-1d6d5dd9d14e",
+   "name": "Planken Volunteer Fire Brigade",
+   "native": "Feuerwehr Planken",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Planken"
+   ]
+  },
+  {
+   "id": "213a3910-f77e-4936-8f3d-1a9dce753dc0",
+   "name": "Ruggell Municipality",
+   "native": "Gemeinde Ruggell",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Ruggell"
+   ]
+  },
+  {
+   "id": "edfa9609-74d9-42d5-b3c7-fe37005bdfd5",
+   "name": "Ruggell Volunteer Fire Brigade",
+   "native": "Feuerwehr Ruggell",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Ruggell"
+   ]
+  },
+  {
+   "id": "bc6834ba-a68f-466b-a214-0c9c776f0122",
+   "name": "Schaan Municipality",
+   "native": "Gemeinde Schaan",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Schaan"
+   ]
+  },
+  {
+   "id": "ee743692-6ff3-454e-b934-14e3666269b2",
+   "name": "Schaan Volunteer Fire Brigade",
+   "native": "Feuerwehr Schaan",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Schaan"
+   ]
+  },
+  {
+   "id": "73ad88c8-8e5a-44dd-bf06-a42ce8601ed1",
+   "name": "Schellenberg Municipality",
+   "native": "Gemeinde Schellenberg",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Schellenberg"
+   ]
+  },
+  {
+   "id": "4a99d2a8-539d-4488-8a48-11316cae638e",
+   "name": "Schellenberg Volunteer Fire Brigade",
+   "native": "Feuerwehr Schellenberg",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Schellenberg"
+   ]
+  },
+  {
+   "id": "4aa29d4d-7b20-4ed2-b63d-39cdb19b0fc7",
+   "name": "Triesen Municipality",
+   "native": "Gemeinde Triesen",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Triesen"
+   ]
+  },
+  {
+   "id": "c2eacc4e-5257-4c85-bee9-6fc999561ea4",
+   "name": "Triesen Volunteer Fire Brigade",
+   "native": "Feuerwehr Triesen",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Triesen"
+   ]
+  },
+  {
+   "id": "41403975-0dd9-4f16-95c5-d56af2c7d505",
+   "name": "Triesenberg Municipality",
+   "native": "Gemeinde Triesenberg",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Triesenberg"
+   ]
+  },
+  {
+   "id": "ae141bff-1563-41cd-94f4-1cf72e3100f1",
+   "name": "Triesenberg Volunteer Fire Brigade",
+   "native": "Feuerwehr Triesenberg",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Triesenberg"
+   ]
+  },
+  {
+   "id": "a592cd50-a94e-431c-a709-2e08820d92b6",
+   "name": "Vaduz Municipality",
+   "native": "Gemeinde Vaduz",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Gemeinde Vaduz"
+   ]
+  },
+  {
+   "id": "ec985d4d-ce81-4ce2-9d78-d3f461ee3f10",
+   "name": "Vaduz State Prison",
+   "native": "Landesgefängnis Vaduz",
+   "region": null,
+   "kind": "agency",
+   "type": "corrections",
+   "aliases": [
+    "Landesgefängnis Vaduz"
+   ]
+  },
+  {
+   "id": "5438a787-b434-4d17-84d7-5fa48fee2f3e",
+   "name": "Vaduz Volunteer Fire Brigade",
+   "native": "Feuerwehr Vaduz",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Feuerwehr Vaduz"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "person": "Stefan Ott",
+   "title": "Stv. Leiter Kommissariat Sicherheit, Landespolizei Fürstentum Liechtenstein",
+   "account": "National Police of Liechtenstein",
+   "accountId": "8b9fcdf7-da74-444a-845b-a12a95a785d6"
+  },
+  {
+   "person": "Josef Schwar",
+   "title": "Leiter Stabsstelle Strategie und Organisation",
+   "account": "National Police of Liechtenstein",
+   "accountId": "8b9fcdf7-da74-444a-845b-a12a95a785d6"
+  },
+  {
+   "person": "Janine Schoening",
+   "title": "Leiterin Stabsstelle Finanzen und Controlling",
+   "account": "National Police of Liechtenstein",
+   "accountId": "8b9fcdf7-da74-444a-845b-a12a95a785d6"
+  },
+  {
+   "person": "Alexander Buechel",
+   "title": "Gruppenleiter Kommissariat Verkehrstechnik und Prävention",
+   "account": "National Police of Liechtenstein",
+   "accountId": "8b9fcdf7-da74-444a-845b-a12a95a785d6"
+  },
+  {
+   "person": "Andreas Bosshard",
+   "title": "Leiter Rettungsdienst",
+   "account": "Liechtenstein Red Cross",
+   "accountId": "f81d3807-a78c-4566-85bd-8c39f495233e"
+  }
+ ]
+}

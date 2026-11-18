@@ -1,0 +1,39 @@
+Cheshire Constabulary | Cheshire Constabulary · 6 facts waiting
+
+#1 stage · second reader: not_supported · {"stage":"pilot"}
+   page: Drone as First Responder expands across UK Police Forces · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-police-update/ · published 2026-02-17 · [8c1e372f-4592-4899-8f9c-0705ab9328c2]
+   - stage = "pilot" · words: "Other DFR trials and early adopter sites being overseen by the NPCC include Norfolk Constabulary, Thames Valley Police/Hampshire & Isle of Wight Constabulary, North Yorkshire Police, Cheshire Police and the Metropolitan Police."
+     second reader: The proposal supplies no agency, so its pilot-stage claim cannot be assigned to an agency.
+   ids: 1d0b5b91-1914-49ac-b314-94bb6b6b16fd
+
+#2 stage · second reader: wrong · {"stage":"pilot"}
+   page: Drone as First Responder (DFR) (1) · https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/drone-first-responder-dfr-1 · published 2026-11-11 · [80a16b9c-6778-48a8-b7fc-48dcbe233fc2]
+   - stage = "pilot" · words: "The NPCC already have trials ongoing in other police force areas across the country, including Norfolk Constabulary and Cheshire Police."
+     second reader: The page names Cheshire Police, not Cheshire Constabulary.
+   ids: b8e5cadc-a96d-4b90-89c9-2d2bf704d1b5
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: https://www.westmidlands-pcc.gov.uk/wp-content/uploads/2026/02/Final-Decision-005-2026-Donation-from-Cheshire-Police-and-Crime-Commissioner-for-the-Purchase-of-Drones.pdf · https://www.westmidlands-pcc.gov.uk/wp-content/uploads/2026/02/Final-Decision-005-2026-Donation-from-Cheshire-Police-and-Crime-Commissioner-for-the-Purchase-of-Drones.pdf · published 2026-11-11 · [1a102b3e-8493-4acc-b885-6ff08508d1b4]
+   - stage = "intent" · words: "Cheshire Constabulary proposes to gift £1,452,813.00 to West Midlands Police"
+     second reader: “Proposes to gift” states an intended action, supporting the intent stage.
+   ids: 785df995-d161-4fd4-aabf-9c33a002ed09
+
+#4 money/tender · second reader: ok · {"tender.reference":"ocds-h6vhtk-077785"}
+   page: Tethered Drone System - Find a Tender · https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-077785 · published 2026-11-06 · [16ea4655-2d00-4557-ac36-b17d9209a0d9]
+   - tender.reference = "ocds-h6vhtk-077785" · words: "Procurement identifier (OCID): ocds-h6vhtk-077785"
+     second reader: The OCID is stated exactly as ocds-h6vhtk-077785.
+   ids: e44126db-b531-40a8-8f9a-fd2a629e35c6
+
+#5 money/tender · second reader: wrong · {"tender.reference":"C21158","tender.estimatedValue":"£44,451 excluding VAT"}
+   page: Tethered Drone System - Find a Tender · https://www.find-tender.service.gov.uk/Notice/089639-2026 · published 2026-11-06 · [c6b777c9-1744-4375-bc8e-dbea7651b551]
+   - tender.reference = "C21158" · words: "### Reference C21158"
+     second reader: The reference is stated exactly as C21158.
+   - tender.estimatedValue = "£44,451 excluding VAT" · words: "£44,451 excluding VAT"
+     second reader: £44,451 is stated as the contract value, not an estimated tender value.
+   ids: 4cee0193-68fc-4d5d-9d03-ad51df7db1c2,6fc853f7-e7ec-4e3e-b1d2-3d58e531ae31
+
+#6 money/grant · second reader: ok · {"grant.amount":"£1,452,813.00"}
+   page: https://www.westmidlands-pcc.gov.uk/wp-content/uploads/2026/02/Final-Decision-005-2026-Donation-from-Cheshire-Police-and-Crime-Commissioner-for-the-Purchase-of-Drones.pdf · https://www.westmidlands-pcc.gov.uk/wp-content/uploads/2026/02/Final-Decision-005-2026-Donation-from-Cheshire-Police-and-Crime-Commissioner-for-the-Purchase-of-Drones.pdf · published 2026-11-11 · [1a102b3e-8493-4acc-b885-6ff08508d1b4]
+   - grant.amount = "£1,452,813.00" · words: "Cheshire Constabulary proposes to gift £1,452,813.00 to West Midlands Police, for the purchase of drones to assist with policing of football in the West Midlands"
+     second reader: The proposed gift amount is stated explicitly as £1,452,813.00.
+   ids: 64fcd33a-0233-422b-afb8-5003f22979ab

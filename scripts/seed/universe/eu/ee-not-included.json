@@ -1,0 +1,55 @@
+{
+  "country": "EE",
+  "not_included": [
+    {
+      "native_name": "Kaitsevägi; Riigi Kaitseinvesteeringute Keskus; Kaitseministeerium",
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "reason": "Military (map §B 'Out of scope (military)'); in the register extract page 1ef33e62."
+    },
+    {
+      "native_name": "PPA prefektuurid (Põhja, Ida, Lõuna, Lääne) and border units",
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "reason": "Inside PPA, no register entry of their own (map §B); PPA is an account."
+    },
+    {
+      "native_name": "Päästeameti päästekomandod (71) and vabatahtlikud päästekomandod (119)",
+      "proof_url": "https://www.rescue.ee/",
+      "reason": "State stations are inside Päästeamet (account); voluntary units are associations (map §B, page a4ee7a02). Päästeliit (registrikood 80302703) not split out."
+    },
+    {
+      "native_name": "Vabatahtlikud merepääste seltsid (about 30 MTÜ in the register, e.g. Eesti Merepäästeühing 80221488)",
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "reason": "Small volunteer associations working under a PPA contract (PPVS § 108^1); not split in this pass."
+    },
+    {
+      "native_name": "Hospitals that run ambulance crews (SA Põhja-Eesti Regionaalhaigla, AS Ida-Tallinna Keskhaigla, SA Pärnu Haigla, Kuressaare Haigla SA and others on TED)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Hospitals, not ambulance-only bodies; providers and funding not on a saved page (map §B ⚠). Listed in the TED extract page 1c473957. AS Karell Kiirabi (private) left out."
+    },
+    {
+      "native_name": "Riigilaevastik; Transpordiamet; Terviseamet",
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "reason": "State fleet, transport and health boards: not public-safety buyers for drones in the map."
+    },
+    {
+      "native_name": "Maakonnad (15)",
+      "proof_url": "https://www.riigiteataja.ee/",
+      "reason": "No county government since 2018; counties are not legal persons."
+    },
+    {
+      "native_name": "Linnaosa valitsused of Tallinn (8) and Tallinn's other linnaametid",
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "reason": "Parts of Tallinn (account)."
+    },
+    {
+      "native_name": "Toila vald",
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "reason": "No longer a local government unit: Toila addresses in the register now read 'Jõhvi vald'."
+    },
+    {
+      "native_name": "Pärnu Sadam OÜ; SA Narva Sadam; SA Narva-Jõesuu sadam",
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "reason": "Small municipal harbours; Tallinna Sadam is in."
+    }
+  ]
+}

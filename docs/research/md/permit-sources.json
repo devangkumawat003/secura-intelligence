@@ -1,0 +1,33 @@
+{
+  "country": "MD",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Autoritatea Aeronautică Civilă (AAC)",
+    "url": "https://www.caa.md/ro/guide"
+  },
+  "stateOperations": {
+    "summary": "An 'aeronavă de stat fără pilot (UA de stat)' is one used for military, customs or police services (HG 949/2022); state aircraft fly on a permission issued by the Ministry of Defence (HG 870/2020). Whether IGSU drones count as state UA is not stated. Civil operators need opinions from the Ministry of Defence and SIS before the AAC authorisation (dealer guides).",
+    "published": "nothing found.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page de125f4d (address in the database)",
+        "words": "folosită pentru servicii militare, vamale sau de poliție",
+        "english": "used for military, customs or police services (state UA, HG 949/2022)"
+      }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    {
+      "what": "An AAC list of registered UAS operators or specific-category authorisations",
+      "searched": [
+        "site:caa.md UAS lista operatori registru autorizatii drone",
+        "AAC Moldova registrul operatorilor UAS autorizații de operare categoria specifică lista",
+        "https://www.caa.md/ro/formulare-0 (HTTP 508 on 18 Nov 2026; 'Operatori certificaţi' link seen in search, probably manned)"
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

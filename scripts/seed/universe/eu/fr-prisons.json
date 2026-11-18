@@ -1,0 +1,137 @@
+{
+  "country": "FR",
+  "source_list": "DILA annuaire de l'administration (DGAP, directions interrégionales des services pénitentiaires) — checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Directorate General of the Prison Administration (DGAP)",
+      "native_name": "Direction générale de l'administration pénitentiaire",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction générale de l'administration pénitentiaire' (https://lannuaire.service-public.gouv.fr/gouvernement/6d2d38aa-7890-4a74-b9c3-905cc011c910). No address in the list, region blank. Counter-drone award 2026 (country-map B, page a12b7a7c)."
+    },
+    {
+      "name": "Interregional Prison Services Directorate Auvergne-Rhône-Alpes - Lyon",
+      "native_name": "Direction interrégionale des services pénitentiaires Auvergne-Rhône-Alpes - Lyon",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Auvergne-Rhône-Alpes",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Auvergne-Rhône-Alpes - Lyon' (https://lannuaire.service-public.gouv.fr/auvergne-rhone-alpes/rhone/50b31673-fb89-42ee-b246-98ecd2548a02). Region from the directory address (commune 69383).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    },
+    {
+      "name": "Interregional Prison Services Directorate Grand-Centre - Dijon",
+      "native_name": "Direction interrégionale des services pénitentiaires Grand-Centre - Dijon",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Bourgogne-Franche-Comté",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Grand-Centre - Dijon' (https://lannuaire.service-public.gouv.fr/bourgogne-franche-comte/cote-d-or/ae2c2bb7-09dc-4ce2-932b-aea4fb4c5ab5). Region from the directory address (commune 21231).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    },
+    {
+      "name": "Interregional Prison Services Directorate Grand-Est - Strasbourg",
+      "native_name": "Direction interrégionale des services pénitentiaires Grand-Est - Strasbourg",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Grand Est",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Grand-Est - Strasbourg' (https://lannuaire.service-public.gouv.fr/grand-est/bas-rhin/e700a045-71a8-42ed-b1af-4b05f6c3632d). Region from the directory address (commune 67482).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    },
+    {
+      "name": "Interregional Prison Services Directorate Grand-Nord - Lille",
+      "native_name": "Direction interrégionale des services pénitentiaires Grand-Nord - Lille",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Hauts-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Grand-Nord - Lille' (https://lannuaire.service-public.gouv.fr/hauts-de-france/nord/e05975bf-da41-4ee5-9e9f-a3d59763bbad). Region from the directory address (commune 59350).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    },
+    {
+      "name": "Interregional Prison Services Directorate Grand-Ouest - Rennes",
+      "native_name": "Direction interrégionale des services pénitentiaires Grand-Ouest - Rennes",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Bretagne",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Grand-Ouest - Rennes' (https://lannuaire.service-public.gouv.fr/bretagne/ille-et-vilaine/abec373a-cc79-4abd-94a2-9b4d75cbf895). Region from the directory address (commune 35238).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    },
+    {
+      "name": "Interregional Prison Services Directorate Île-de-France - Paris",
+      "native_name": "Direction interrégionale des services pénitentiaires Île-de-France - Paris",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Île-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Île-de-France - Paris' (https://lannuaire.service-public.gouv.fr/ile-de-france/val-de-marne/73f24d01-fb65-4fbf-a3b1-f3b31156caee). Region from the directory address (commune 94034).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    },
+    {
+      "name": "Interregional Prison Services Directorate Outre-mer - Ivry-sur-Seine",
+      "native_name": "Direction interrégionale des services pénitentiaires Outre-mer - Ivry-sur-Seine",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Île-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Outre-mer - Ivry-sur-Seine' (https://lannuaire.service-public.gouv.fr/ile-de-france/val-de-marne/54a8aa89-4e2b-4d8b-8727-953d0682e03b). Region from the directory address (commune 94041).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    },
+    {
+      "name": "Interregional Prison Services Directorate Sud - Toulouse",
+      "native_name": "Direction interrégionale des services pénitentiaires Sud - Toulouse",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Occitanie",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Sud - Toulouse' (https://lannuaire.service-public.gouv.fr/occitanie/haute-garonne/fa5eb07e-bdf0-48e7-ab90-be6450430338). Region from the directory address (commune 31555).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    },
+    {
+      "name": "Interregional Prison Services Directorate Sud-Est - Marseille",
+      "native_name": "Direction interrégionale des services pénitentiaires Sud-Est - Marseille",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Sud-Est - Marseille' (https://lannuaire.service-public.gouv.fr/provence-alpes-cote-d-azur/bouches-du-rhone/36159358-77c0-4a2e-8a81-fb1024aadfca). Region from the directory address (commune 13209).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    },
+    {
+      "name": "Interregional Prison Services Directorate Sud-Ouest - Bordeaux",
+      "native_name": "Direction interrégionale des services pénitentiaires Sud-Ouest - Bordeaux",
+      "country": "FR",
+      "agency_type": "corrections",
+      "region": "Nouvelle-Aquitaine",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22drsp%5C%22%25%22%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20de%20l%27administration%20p%C3%A9nitentiaire%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [160586b4]) lists 'Direction interrégionale des services pénitentiaires Sud-Ouest - Bordeaux' (https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/gironde/8ea47085-9dee-46b7-9ee8-47bd83de62d6). Region from the directory address (commune 33063).",
+      "parent": "Direction générale de l'administration pénitentiaire"
+    }
+  ]
+}

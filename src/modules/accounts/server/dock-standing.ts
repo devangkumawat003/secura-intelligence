@@ -16,10 +16,10 @@ export function dockStanding(
 ): DockStanding {
   const live = claims.filter(
     (c): c is { vendor: string; confidence: Confidence } =>
-      c.vendor !== null && c.vendor.trim() !== "" && c.confidence !== "contradicted",
+      c.vendor !== null && c.vendor.trim() !== "" && c.confidence !== "sources_disagree",
   );
   const dji = live.filter((c) => isDockVendor(c.vendor, dockVendors));
-  if (dji.some((c) => c.confidence === "confirmed")) {
+  if (dji.some((c) => c.confidence === "verified")) {
     return { kind: "dji_confirmed", label: "DJI Dock ✓ Confirmed" };
   }
   if (dji.length > 0) {
@@ -49,7 +49,7 @@ function unique<T>(items: T[]): T[] {
 
 export type DockVendorSummary = { vendor: string; confidence: Confidence };
 
-const CONFIDENCE_RANK: Record<Confidence, number> = { confirmed: 3, likely: 2, unverified: 1, contradicted: 0 };
+const CONFIDENCE_RANK: Record<Confidence, number> = { verified: 3, likely: 2, single_weak_source: 1, sources_disagree: 0 };
 
 /**
  * "Dock vendor" at a glance (owner, 3 Nov 2026): each vendor of the account's
@@ -62,7 +62,7 @@ export function dockVendors(
 ): DockVendorSummary[] {
   const best = new Map<string, DockVendorSummary>();
   for (const c of claims) {
-    if (!c.vendor || !c.vendor.trim() || c.confidence === "contradicted") continue;
+    if (!c.vendor || !c.vendor.trim() || c.confidence === "sources_disagree") continue;
     const vendor = isUnknownDockVendor(c.vendor) ? "Unknown" : c.vendor.trim();
     const key = vendor.toLowerCase();
     const seen = best.get(key);

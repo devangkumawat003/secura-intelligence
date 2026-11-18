@@ -1,0 +1,202 @@
+/*
+ * Kundli document layout (owner decision 3; secura-intelligence-ui skill):
+ * a contents rail on the left, the document on the right. Prose keeps a
+ * readable line length (about 72 characters); tables may use the full column.
+ * Sections are separated by space and one hairline, never boxes.
+ */
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--s8);
+  margin-top: var(--s6);
+  align-items: start;
+}
+
+/* ---- contents rail ---- */
+.contents {
+  position: sticky;
+  top: calc(var(--topbar) + var(--s5));
+  max-height: calc(100vh - var(--topbar) - var(--s7));
+  overflow-y: auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.contentsTitle {
+  margin: 0;
+  padding-left: var(--s3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 600;
+  color: var(--muted);
+}
+.contentsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--hairline);
+  counter-reset: kundli;
+}
+.contentsItem {
+  counter-increment: kundli;
+}
+.contentsLink,
+.contentsPending {
+  display: flex;
+  gap: var(--s2);
+  min-height: 36px;
+  align-items: flex-start;
+  padding: var(--s2) var(--s3);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  text-decoration: none;
+  color: var(--ink);
+  border-radius: 0 6px 6px 0;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+}
+.contentsLink::before,
+.contentsPending::before {
+  content: counter(kundli);
+  min-width: 1.25em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.contentsLink:hover {
+  background: var(--fill);
+  border-left-color: var(--ink);
+}
+.contentsLink:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.contentsPending {
+  color: var(--muted);
+}
+
+/* ---- document ---- */
+.document {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s6) 0 var(--s5);
+  border-top: 1px solid var(--hairline);
+}
+.section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.sectionTitle {
+  margin: 0;
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: 600;
+  max-width: 72ch;
+  scroll-margin-top: calc(var(--topbar) + var(--s5));
+}
+.otherSections {
+  padding-top: var(--s6);
+  border-top: 1px solid var(--hairline);
+}
+
+/* ---- rendered markdown ---- */
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  overflow-wrap: anywhere;
+}
+.prose > p,
+.prose > ul,
+.prose > ol,
+.prose > .subhead,
+.prose > .minorHead {
+  max-width: 72ch;
+  margin: 0;
+}
+.prose > ul,
+.prose > ol {
+  padding-left: 1.25em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.prose li {
+  padding-left: var(--s1);
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.subhead {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  margin-top: var(--s5) !important;
+}
+.prose > .subhead:first-child,
+.prose > .minorHead:first-child {
+  margin-top: 0 !important;
+}
+.minorHead {
+  margin-top: var(--s2) !important;
+}
+.tableBlock th {
+  white-space: normal;
+  vertical-align: bottom;
+  min-width: 96px;
+}
+.tableBlock td {
+  min-width: 96px;
+  padding-top: var(--s4);
+  padding-bottom: var(--s4);
+}
+.tableBlock th:last-child,
+.tableBlock td:last-child {
+  padding-right: 0;
+}
+.tableBlock tr > :first-child {
+  font-weight: 500;
+}
+.tableBlock thead tr > :first-child {
+  font-weight: 500;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: var(--s6);
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s6);
+  }
+  .contents {
+    position: static;
+    max-height: none;
+    padding-bottom: var(--s5);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .contentsLink,
+  .contentsPending {
+    min-height: var(--control);
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+  .tableBlock td,
+  .tableBlock th {
+    min-width: 120px;
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "events": [
+  {"key":"bnt26","item":"bb8872ad-55dc-4d0a-83ee-e5901fe01c86","name":"Bezpieczeństwo Nowych Technologii","year":2026,"city":"Józefów","country":"PL","start":"2026-03-31","end":"2026-04-01"},
+  {"key":"onduty26","item":"36322f7c-37db-4571-919c-528cd0bc7fc9","name":"On Duty","year":2026,"city":"Gdynia","country":"PL"}
+ ],
+ "people": [
+  {"key":"kielin","item":"bb8872ad-55dc-4d0a-83ee-e5901fe01c86","name":"Arkadiusz Kielin","fullName":"Arkadiusz Kielin","country":"PL","account":"Komenda Miejska Państwowej Straży Pożarnej w Krakowie","titleWords":"Komendant Miejski PSP w Krakowie","title":"Komendant Miejski PSP w Krakowie","verified":true},
+  {"key":"olkowska","item":"36322f7c-37db-4571-919c-528cd0bc7fc9","name":"Anna Olkowska-Jacyno","fullName":"Anna Olkowska-Jacyno","country":"PL","account":"Pomeranian Voivodeship Office","titleWords":"II wicewojewoda pomorska","title":"II wicewojewoda pomorska","verified":true}
+ ],
+ "appearances": [
+  {"person":"kielin","event":"bnt26","role":"organiser","topic":"komitet naukowy"},
+  {"person":"olkowska","event":"onduty26","role":"attendee","topic":"otwarcie"}
+ ],
+ "presences": [
+  {"event":"bnt26","account":"Komenda Miejska Państwowej Straży Pożarnej w Krakowie","role":"organiser","item":"bb8872ad-55dc-4d0a-83ee-e5901fe01c86","words":"KM PSP w Krakowie współorganizatorem"}
+ ]
+}

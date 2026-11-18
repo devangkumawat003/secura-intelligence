@@ -3,17 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
-import { vendorMentions } from "@/modules/claims";
-import { addProofToFact, createFactFromProof } from "@/modules/claims/server";
 import { addMention, createPersonAction, searchPeopleAction, type PersonOption } from "@/modules/evidence/server";
 import { checkQuote } from "@/modules/extraction";
-import { readSnapshot } from "@/modules/extraction/server";
 import { requireUser } from "@/shared/auth/session";
 import { createClient } from "@/shared/supabase/server";
 import {
   agreedGroups,
   conflictingGroupKeys,
-  draftFromGroup,
   groupAnswers,
   rejectReasonSchema,
   type AnswerGroup,
@@ -22,8 +18,8 @@ import {
 import { RESEARCH_STATUSES } from "./types";
 import { getAccountClaims, getAccountCore, toDisagreementFact } from "./queries";
 import { loadOpenAnswers } from "./review";
-import { refreshScuba } from "./scuba";
-import { inWords } from "../rules/value-check";
+import { refreshScore } from "./scoring";
+import { acceptDbMessage, acceptGroupWith, pageTextWith } from "./accept-core";
 
 // Server actions for the agency review screen (owner decision 10, S-local-13b).
 // Accepting creates the fact through the SAME write path as a person
@@ -33,23 +29,8 @@ import { inWords } from "../rules/value-check";
 
 export type ReviewActionResult = { ok: true; message: string; count?: number } | { ok: false; message: string };
 
-type DbError = { code?: string | null; message?: string | null };
-
-function plainError(error: DbError): string {
-  if (error.message?.includes("already decided")) return "Someone already decided this answer. Reload the page.";
-  switch (error.code) {
-    case "42501":
-      return "You don't have permission to review answers.";
-    case "P0002":
-    case "23503":
-      return "That answer no longer exists. Reload the page.";
-    case "23514":
-    case "22023":
-      return "One of the values is not allowed. Check and try again.";
-    default:
-      return "Could not save the decision. Try again.";
-  }
-}
+// Plain words for a failed RPC: shared with the Auto-accept job (accept-core.ts).
+const plainError = acceptDbMessage;
 
 const failed = (err: unknown, what: string): ReviewActionResult => {
   unstable_rethrow(err);
@@ -80,54 +61,10 @@ async function loadGroup(accountId: string, answerIds: string[]): Promise<Answer
 
 type Decided = { ok: true; claimId: string; warning: string | null } | { ok: false; message: string };
 
-/** Creates the fact of one group (with edits) and marks its answers decided. */
-/** Vendors the saved page names (dock vendor picker; only read when a dock vendor was given). */
-async function pageVendorsFor(group: AnswerGroup, edits: Record<string, FieldValue>) {
-  if (group.question !== "dock" || typeof edits.vendor !== "string") return [];
-  const text = await pageText(group.sourceItemId);
-  return text ? vendorMentions(text) : [];
-}
-
+/** Creates the fact of one group (with edits) and marks its answers decided: the shared accept path (accept-core.ts). */
 async function acceptOne(accountId: string, group: AnswerGroup, edits: Record<string, FieldValue>): Promise<Decided> {
-  const built = draftFromGroup(group, edits, inWords, await pageVendorsFor(group, edits));
-  if (!built.ok) {
-    if (built.problem === "not_in_words") return { ok: false, message: `“${built.message}” is not in the words on the page. Fix it or reject the answer.` };
-    return { ok: false, message: built.message };
-  }
-  const d = built.draft;
-  const created = await createFactFromProof({
-    claimType: d.claimType,
-    subjectAccountId: accountId,
-    subjectPersonId: d.personId,
-    stage: d.stage,
-    value: d.value,
-    proof: { itemId: d.proof.itemId, quote: d.proof.quote, translation: d.proof.translation, ...(await proofContext(d.proof.itemId, d.proof.quote)) },
-    date: d.date,
-    origin: d.origin,
-  });
-  if (!created.ok) return { ok: false, message: created.message };
-
-  // The vendor was named outside the quote: its sentence on the same page is a second proof.
-  if (d.vendorProof) {
-    const added = await addProofToFact({
-      claimId: created.claimId,
-      proof: { itemId: d.vendorProof.itemId, quote: d.vendorProof.quote, ...(await proofContext(d.vendorProof.itemId, d.vendorProof.quote)) },
-      origin: "manual",
-    });
-    if (!added.ok) return { ok: false, message: `The fact was saved, but the words naming the vendor were not: ${added.message}` };
-  }
-
-  const supabase = await createClient();
-  const edited = new Set(d.editedIds);
-  for (const id of d.decidedIds) {
-    const { error } = await supabase.rpc("decide_answer", {
-      p_answer_id: id,
-      p_status: edited.has(id) ? "edited" : "accepted",
-      p_claim_id: created.claimId,
-    });
-    if (error) return { ok: false, message: plainError(error) };
-  }
-  return { ok: true, claimId: created.claimId, warning: created.warning ?? null };
+  const r = await acceptGroupWith(await createClient(), accountId, group, edits);
+  return r.ok ? { ok: true, claimId: r.claimId, warning: r.warning } : r;
 }
 
 // --- Accept (with optional edits) -----------------------------------------------
@@ -150,7 +87,7 @@ export async function acceptAnswerGroupAction(input: z.input<typeof acceptSchema
     if (typeof group === "string") return { ok: false, message: group };
     const r = await acceptOne(accountId, group, edits);
     if (!r.ok) return r;
-    await refreshScuba(accountId);
+    await refreshScore(accountId);
     refresh(accountId);
     return { ok: true, message: r.warning ? `Accepted. ${r.warning}` : "Accepted." };
   } catch (err) {
@@ -174,9 +111,7 @@ const acceptWithPersonSchema = z.object({
 });
 
 async function pageText(itemId: string): Promise<string | null> {
-  const supabase = await createClient();
-  const { data } = await supabase.from("source_item").select("snapshot_path").eq("id", itemId).maybeSingle();
-  return readSnapshot(supabase, data?.snapshot_path ?? null);
+  return pageTextWith(await createClient(), itemId);
 }
 
 /** The person's id: an existing person, or one created from a mention of the name on the page. */
@@ -242,7 +177,7 @@ export async function acceptWithPersonAction(input: z.input<typeof acceptWithPer
     if (!who.ok) return who;
     const r = await acceptOne(accountId, { ...group, personId: who.personId }, edits);
     if (!r.ok) return { ok: false, message: who.created ? `The person was added, but the fact was not: ${r.message}` : r.message };
-    await refreshScuba(accountId);
+    await refreshScore(accountId);
     refresh(accountId);
     revalidatePath("/people/[id]", "page");
     return { ok: true, message: r.warning ? `Accepted. ${r.warning}` : "Accepted." };
@@ -296,7 +231,7 @@ export async function acceptAllAgreedAction(input: z.input<typeof acceptAllSchem
       if (r.ok) accepted += 1;
       else firstError ??= r.message;
     }
-    if (accepted > 0) await refreshScuba(accountId);
+    if (accepted > 0) await refreshScore(accountId);
     refresh(accountId);
     if (accepted === 0) return { ok: false, message: firstError ?? STALE };
     const skipped = groupKeys.length - accepted;
@@ -365,20 +300,5 @@ export async function setResearchStatusAction(input: z.input<typeof statusSchema
     return { ok: true, message: "Saved." };
   } catch (err) {
     return failed(err, "save the research status");
-  }
-}
-
-/** The 30 characters around the quote in the saved text, so the proof is found again even when the words repeat (R1). */
-async function proofContext(itemId: string, quote: string): Promise<{ prefix: string; suffix: string }> {
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase.from("source_item").select("snapshot_path").eq("id", itemId).maybeSingle();
-    const text = await readSnapshot(supabase, data?.snapshot_path ?? null);
-    if (!text) return { prefix: "", suffix: "" };
-    const hit = checkQuote({ pageText: text, quote });
-    if (!hit.found) return { prefix: "", suffix: "" };
-    return { prefix: text.slice(Math.max(0, hit.start - 30), hit.start), suffix: text.slice(hit.end, hit.end + 30) };
-  } catch {
-    return { prefix: "", suffix: "" };
   }
 }

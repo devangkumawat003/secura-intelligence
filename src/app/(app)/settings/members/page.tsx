@@ -1,18 +1,30 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { SettingsPageTitle, TeamPanel } from "@/modules/admin/server";
-import { LoadingBlock } from "@/shared/ui/loading";
-import { SETTINGS_WORDS as S } from "@/shared/ui/words";
+import { SettingsMembersView } from "@/modules/admin/server";
+import { Small } from "@/shared/kit";
+import { SectionErrorBoundary } from "@/shared/ui/section-error";
 
-export const metadata: Metadata = { title: `${S.members.title} · ${S.title}` };
+export const metadata: Metadata = { title: "Members · Settings" };
+type SP = Promise<Record<string, string | string[] | undefined>>;
 
-export default function MembersSettingsPage() {
+async function Body({ searchParams }: { searchParams: SP }) {
+  await searchParams;
+  return <SettingsMembersView />;
+}
+
+/** V7-7 Settings › Members (board V7_SetMembers). */
+export default function Page({ searchParams }: { searchParams: SP }) {
   return (
-    <>
-      <SettingsPageTitle title={S.members.title} description={S.members.description} />
-      <Suspense fallback={<LoadingBlock />}>
-        <TeamPanel />
+    <SectionErrorBoundary label="Members">
+      <Suspense
+        fallback={
+          <div aria-busy="true" style={{ padding: "var(--s5) 0" }}>
+            <Small>Loading…</Small>
+          </div>
+        }
+      >
+        <Body searchParams={searchParams} />
       </Suspense>
-    </>
+    </SectionErrorBoundary>
   );
 }

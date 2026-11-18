@@ -20,12 +20,14 @@ The V7 prototype (59 boards plus V7_ReviewAccount, canvas artifact 9Cf9mCJMfSvg4
 
 ## Owner decisions this plan needs (asked in phase V7-0, before any code)
 
+**Answered 10 Nov 2026:** 1 yes, update all; 2 Champion **or** Decision maker qualifies an MQL; 3 one Contact status field replaces champion status and buying roles (S-local-33, supersedes S-local-25); 4 accepted as written; 5 accepted; 6 all four signal types count (new Verified DJI dock, dock tender open/closing ≤ 30 days, stage up to Pilot/Procurement/Deployed, Champion/Decision maker move or waiver issued/expiring ≤ 90 days); 7 renamed on screen **and in data** (S-local-41). Recorded in CLAUDE.md decision 18 and `docs/rules.md` 9.2, 9.5, 9.6, 9.12, 9.14, 9.15.
+
 1. **CLAUDE.md conflicts.** CLAUDE.md is updated to match the 10 Nov decisions:
    - outreach screens are in, sending stays off;
    - V7 sidebar and words;
    - kit instead of Blade, light theme;
    - Tenders and Waivers pages hidden, their content in Signals, Procurement and Country.
-2. **Rule 9.12 wording.** V7 says the approachable contact is a **Champion or Decision maker**; rule 9.12 says champion status Candidate+. Is a Decision maker enough for an MQL?
+2. **Rule 9.12 wording.** (answered above) V7 says the approachable contact is a **Champion or Decision maker**; rule 9.12 says champion status Candidate+. Is a Decision maker enough for an MQL?
 3. **Contact status ladder.** V7 has Champion / Decision maker / Drone advocate / Not relevant; today there are champion statuses and buying roles, and the S-local-25 draft is pending. Proposal: a new contact status on the person-at-account, mapped as below; the champion table is kept.
 4. **Country Priority rule.** V7 rule: High = 2 or more Verified DJI docks and no binding rule; Medium = 1 or more DJI docks and no ban for police or fire; Low = everything else. A manual override is labelled "Set by hand". Hand-set Verified docks count (memory `hand-set-verified-counts`).
 5. **Freshness bands.** V7: Fresh under 6 months, Ageing 6–12, Stale over 12. Rule 9.5 has only Stale at 12.

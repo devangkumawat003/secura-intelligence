@@ -10,13 +10,18 @@ export {
 } from "./rules/confidence";
 export {
   currentStage,
+  dockStage,
+  LIVE_STAGES,
   futureIntentPhrases,
   stageWordingViolation,
+  stageForWords,
   DEFAULT_FUTURE_INTENT_PHRASES,
   STAGE_GUIDE,
   type CurrentStage,
   type StageClaimInput,
+  type StageScope,
 } from "./rules/stage";
+export { stageScopeFromWords, dockWordsIn, STAGE_SCOPE_WORDS } from "./rules/stage-scope";
 export { claimKey, isStaleStage, staleAfter, DEFAULT_FRESHNESS_PARAMS } from "./rules/claim-key";
 export {
   CLAIM_TYPE_SPECS,

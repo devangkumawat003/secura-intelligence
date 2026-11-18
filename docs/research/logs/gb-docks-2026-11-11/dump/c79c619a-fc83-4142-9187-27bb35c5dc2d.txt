@@ -1,0 +1,15 @@
+Dorset Police | Dorset Police · 2 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published 2025-11-01 · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - stage = "deployed" · words: "asn’t until 2015 that the first dedicated drone unit was set up by the Devon and Cornwall Police in association with the Dorset Police. The"
+     second reader: Setting up a unit does not by itself establish that its drones were in use.
+   - date = "2015" · words: "asn’t until 2015 that the first dedicated drone unit was set up by the Devon and Cornwall Police in association with the Dorset Police. The"
+     second reader: The page states the unit was set up in 2015.
+   ids: 27dfe3a1-bfa6-473a-b43e-c4f3f0305cf1,9ea68da8-8155-4955-a252-ea380f248b25
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Force drones | Dorset Police · https://www.dorset.police.uk/foi-ai/dorset-police/disclosure-logs/2025-disclosures/force-drones/ · published 2026-11-11 · [1a6724fe-ba55-41d8-a639-d7111433ed53]
+   - stage = "intent" · words: "Dorset Police is increasing Cadre Pilots within other Alliance Operations departments to provide better 24hr capability."
+     second reader: The response describes an ongoing increase in pilots, supporting intent in answer to what changes are planned.
+   ids: 036a195d-33d2-49b9-bb3f-25d4edfbb894

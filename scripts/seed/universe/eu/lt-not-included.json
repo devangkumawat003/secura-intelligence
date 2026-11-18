@@ -1,0 +1,45 @@
+{
+  "country": "LT",
+  "not_included": [
+    {
+      "native_name": "Vilniaus miesto savivaldybė",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Already an account (leads-first); its administracija (188710061) is not split."
+    },
+    {
+      "native_name": "Apskričių priešgaisrinės gelbėjimo valdybos (10) and savivaldybių priešgaisrinės tarnybos (e.g. Trakų rajono priešgaisrinė gelbėjimo įstaiga)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "PAGD buys centrally on TED; the municipal fire services have almost no notices (one in the TED extract page 7234ce0f). Gap if the owner wants them."
+    },
+    {
+      "native_name": "VSAT rinktinės (incl. Pakrančių apsaugos rinktinė)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Units of the Valstybės sienos apsaugos tarnyba (account), which buys centrally (397 notices); no notices in their own names."
+    },
+    {
+      "native_name": "Teritorinės muitinės (Vilniaus, Kauno, Klaipėdos), Muitinės laboratorija, Muitinės mokymo centras",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Customs units under the Muitinės departamentas (account); single notices only."
+    },
+    {
+      "native_name": "Bendrasis pagalbos centras",
+      "proof_url": "https://www.112.lt/",
+      "reason": "Not found on TED and no page saved (map §B ⚠). Gap."
+    },
+    {
+      "native_name": "Lietuvos šaulių sąjunga; Krašto apsaugos savanorių pajėgos rinktinės",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Defence (map §B 'Out of scope (defence)')."
+    },
+    {
+      "native_name": "Saugomų teritorijų direkcijos (Aukštaitijos, Dzūkijos-Suvalkijos, Žemaitijos and others); Aplinkos apsaugos agentūra",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Small park directorates under the Valstybinė saugomų teritorijų tarnyba (account); the agency monitors, does not enforce."
+    },
+    {
+      "native_name": "Apskritys (10)",
+      "proof_url": "https://osp.stat.gov.lt/lietuvos-regionai-2022/lietuvos-suskirstymas",
+      "reason": "Territorial units without a government since 2010 (page 7111f876)."
+    }
+  ]
+}

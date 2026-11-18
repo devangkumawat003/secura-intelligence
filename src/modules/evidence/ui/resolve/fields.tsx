@@ -1,25 +1,14 @@
 "use client";
 
-import { useState, useTransition, type ReactNode } from "react";
-import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  Box,
-  Button,
-  Dropdown,
-  DropdownOverlay,
-  SearchIcon,
-  SelectInput,
-  Text,
-  TextInput,
-} from "@razorpay/blade/components";
+import { useId, useState, useTransition, type ReactNode } from "react";
+import { Banner, Button } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import type { ResolveActionResult } from "../../server/resolve/types";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import e from "../evidence.module.css";
 
 const NONE = "__none__";
 
-/** Controlled single SelectInput. `allowNone` adds a "Not set" option mapped to null. */
+/** Controlled single select. `allowNone` adds a "Not set" option mapped to null. */
 export function SimpleSelect<V extends string>({
   label,
   value,
@@ -39,42 +28,49 @@ export function SimpleSelect<V extends string>({
   helpText?: string;
   isRequired?: boolean;
 }) {
+  const id = useId();
   const all = allowNone ? [{ value: NONE, title: noneLabel }, ...options] : options;
   return (
-    <Dropdown selectionType="single">
-      <SelectInput
-        label={label}
+    <label className={k.field} htmlFor={id}>
+      <span className={k.small}>{isRequired ? `${label} (required)` : label}</span>
+      <select
+        id={id}
+        className={k.control}
         value={value ?? (allowNone ? NONE : "")}
-        helpText={helpText}
-        necessityIndicator={isRequired ? "required" : "none"}
-        onChange={({ values }) => {
-          const v = values[0];
+        required={isRequired}
+        onChange={(ev) => {
+          const v = ev.target.value;
           onChange(!v || v === NONE ? null : (v as V));
         }}
-      />
-      <DropdownOverlay>
-        <ActionList>
-          {all.map((o) => (
-            <ActionListItem key={o.value} title={o.title} value={o.value} />
-          ))}
-        </ActionList>
-      </DropdownOverlay>
-    </Dropdown>
+      >
+        {!allowNone && value === null ? <option value="">Choose…</option> : null}
+        {all.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.title}
+          </option>
+        ))}
+      </select>
+      {helpText ? <span className={k.small}>{helpText}</span> : null}
+    </label>
   );
 }
 
-/** Inline action result (no Toast, docs/design.md §6.5). */
+/** Inline action result (no toast, docs/design.md §6.5). */
 export function ResultAlert({ result, onDismiss }: { result: ResolveActionResult | null; onDismiss?: () => void }) {
   if (!result) return null;
   return (
-    <Alert
-      color={result.ok ? "positive" : "negative"}
-      emphasis="subtle"
-      isFullWidth
-      isDismissible={Boolean(onDismiss)}
-      onDismiss={onDismiss}
-      description={result.message}
-    />
+    <div role={result.ok ? "status" : "alert"}>
+      <Banner>
+        <div className={e.actions} style={{ justifyContent: "space-between" }}>
+          <span className={result.ok ? undefined : k.errorText}>{result.message}</span>
+          {onDismiss ? (
+            <Button variant="text" onClick={onDismiss}>
+              Dismiss
+            </Button>
+          ) : null}
+        </div>
+      </Banner>
+    </div>
   );
 }
 
@@ -99,6 +95,7 @@ export function RecordSearch<T extends { id: string; name: string; detail: strin
   renderExtra?: (option: T) => ReactNode;
   initialQuery?: string;
 }) {
+  const id = useId();
   const [q, setQ] = useState(initialQuery);
   const [results, setResults] = useState<T[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -123,67 +120,47 @@ export function RecordSearch<T extends { id: string; name: string; detail: strin
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
-      <Box display="flex" gap="spacing.3" alignItems="flex-end">
-          <Box flex="1">
-            <TextInput
-              label={label}
-              placeholder={placeholder}
-              icon={SearchIcon}
-              value={q}
-              onChange={({ value }) => setQ(value ?? "")}
-              onKeyDown={({ key, event }) => {
-                if (key === "Enter") {
-                  event.preventDefault();
-                  run();
-                }
-              }}
-              validationState={error ? "error" : "none"}
-              errorText={error ?? undefined}
-            />
-          </Box>
-          <Button icon={ACTION_ICONS.search} variant="secondary" isLoading={isPending} onClick={run}>
-            Search
-          </Button>
-      </Box>
-      {results && results.length === 0 && (
-        <Text size="small" color="surface.text.gray.muted">
-          Nothing matches “{q.trim()}”.
-        </Text>
-      )}
-      {results && results.length > 0 && (
-        <Box display="flex" flexDirection="column" gap="spacing.2">
+    <div className={k.stack} style={{ gap: "var(--s3)" }}>
+      <div className={e.actions} style={{ alignItems: "flex-end" }}>
+        <label className={k.field} htmlFor={id} style={{ flex: "1 1 200px" }}>
+          <span className={k.small}>{label}</span>
+          <input
+            id={id}
+            className={k.control}
+            type="search"
+            placeholder={placeholder}
+            value={q}
+            onChange={(ev) => setQ(ev.target.value)}
+            onKeyDown={(ev) => {
+              if (ev.key === "Enter") {
+                ev.preventDefault();
+                run();
+              }
+            }}
+            aria-invalid={Boolean(error)}
+          />
+          {error ? <span className={k.errorText}>{error}</span> : null}
+        </label>
+        <Button onClick={run} disabled={isPending} aria-busy={isPending}>
+          Search
+        </Button>
+      </div>
+      {results && results.length === 0 ? <span className={k.muted}>Nothing matches “{q.trim()}”.</span> : null}
+      {results && results.length > 0 ? (
+        <div className={k.stack} style={{ gap: "var(--s2)" }}>
           {results.map((r) => (
-            <Box
-              key={r.id}
-              display="flex"
-              alignItems="center"
-              justifyContent="space-between"
-              gap="spacing.3"
-              padding="spacing.3"
-              borderWidth="thin"
-              borderColor="surface.border.gray.muted"
-              borderRadius="medium"
-            >
-              <Box display="flex" flexDirection="column" gap="spacing.1" flex="1">
-                <Text weight="semibold">{r.name}</Text>
-                {r.detail && (
-                  <Text size="small" color="surface.text.gray.muted">
-                    {r.detail}
-                  </Text>
-                )}
+            <div key={r.id} className={e.resultRow}>
+              <div className={k.stack} style={{ gap: 2, flex: 1, minWidth: 0 }}>
+                <b style={{ overflowWrap: "anywhere" }}>{r.name}</b>
+                {r.detail ? <span className={k.small}>{r.detail}</span> : null}
                 {renderExtra?.(r)}
-              </Box>
-              {!renderExtra && (
-                <Button icon={ACTION_ICONS.accept} size="small" variant="secondary" onClick={() => onPick(r)}>
-                  {actionText}
-                </Button>
-              )}
-            </Box>
+              </div>
+              {!renderExtra ? <Button onClick={() => onPick(r)}>{actionText}</Button> : null}
+            </div>
           ))}
-        </Box>
-      )}
-    </Box>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -191,19 +168,59 @@ export function RecordSearch<T extends { id: string; name: string; detail: strin
 export function MoreDetails({ children, label = "More details" }: { children: ReactNode; label?: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
-      <Box>
-        <Button
-          size="small"
-          variant="tertiary"
-          icon={open ? ACTION_ICONS.collapse : ACTION_ICONS.expand}
-          iconPosition="right"
-          onClick={() => setOpen((v) => !v)}
-        >
+    <div className={k.stack} style={{ gap: "var(--s3)" }}>
+      <div>
+        <Button variant="text" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {label}
         </Button>
-      </Box>
+      </div>
       {open && children}
-    </Box>
+    </div>
+  );
+}
+
+/** Controlled labelled text input (kit Field look). `error` shows under it. */
+export function TextField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  helpText,
+  isRequired,
+  error,
+  maxLength,
+  type = "text",
+  name,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  helpText?: string;
+  isRequired?: boolean;
+  error?: string | null;
+  maxLength?: number;
+  type?: "text" | "email" | "url" | "date" | "number";
+  name?: string;
+}) {
+  const id = useId();
+  return (
+    <label className={k.field} htmlFor={id}>
+      <span className={k.small}>{isRequired ? `${label} (required)` : label}</span>
+      <input
+        id={id}
+        name={name}
+        className={k.control}
+        type={type}
+        value={value}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        required={isRequired}
+        aria-invalid={Boolean(error)}
+        onChange={(ev) => onChange(ev.target.value)}
+      />
+      {helpText ? <span className={k.small}>{helpText}</span> : null}
+      {error ? <span className={k.errorText}>{error}</span> : null}
+    </label>
   );
 }

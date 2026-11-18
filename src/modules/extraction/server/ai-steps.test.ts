@@ -22,3 +22,15 @@ describe("AI_RUN_STEPS matches the database", () => {
     expect([...AI_RUN_STEPS].sort()).toEqual(latestCheck(c).sort());
   });
 });
+
+// STEP_WORDS (server/queries.ts) reads AI_FEATURE_WORDS[step].label at module load: a step without words takes the
+// whole app down (18 Nov 2026, `vision`). Every step needs its label and hint.
+import { AI_FEATURE_WORDS } from "@/shared/ui/words";
+
+describe("every AI step has its screen words", () => {
+  it.each(AI_RUN_STEPS.map((s) => [s]))("%s has a label and a hint", (step) => {
+    const words = (AI_FEATURE_WORDS as Record<string, { label?: string; hint?: string } | undefined>)[step];
+    expect(words?.label, `add ${step} to AI_FEATURE_WORDS in src/shared/ui/words.ts`).toBeTruthy();
+    expect(words?.hint).toBeTruthy();
+  });
+});

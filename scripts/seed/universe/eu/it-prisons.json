@@ -1,0 +1,161 @@
+{
+  "country": "IT",
+  "source_list": "IndicePA (AgID) AOO register of the Ministero della Giustizia (GDAP, DAPPRxx), saved register query 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Department of Penitentiary Administration (DAP)",
+      "native_name": "Dipartimento dell'Amministrazione Penitenziaria",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Lazio",
+      "domain": "giustizia.it",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Dipartimento dell'Amministrazione Penitenziaria', codice AOO GDAP (codice univoco A8D9EE8) of 'Ministero della Giustizia' (codice IPA m_dg), office Largo Luigi Daga 2, comune ISTAT 058091, so region Lazio. Runs the prisons and the Corpo di polizia penitenziaria (L. 395/1990, page a4a7c5c7); buys counter-drone systems (pages 7e9c652c, e77eabd8). Parent ministry (Ministero della Giustizia) is not imported: no agency type fits a justice ministry."
+    },
+    {
+      "name": "Prison Administration Regional Directorate Calabria",
+      "native_name": "Provveditorato Regionale Calabria",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Calabria",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Calabria', codice AOO DAPPR14 (codice univoco A943E90) of 'Ministero della Giustizia' (codice IPA m_dg), office Via San Brunone di Colonia, 2/A, comune ISTAT 079023, so region Calabria. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Campania",
+      "native_name": "Provveditorato Regionale Campania",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Campania",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Campania', codice AOO DAPPR11 (codice univoco A94B4F5) of 'Ministero della Giustizia' (codice IPA m_dg), office Via Nuova Poggioreale 168, comune ISTAT 063049, so region Campania. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Emilia - Romagna",
+      "native_name": "Provveditorato Regionale Emilia - Romagna",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Emilia-Romagna",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Emilia - Romagna', codice AOO DAPPR24 (codice univoco AQYMURL) of 'Ministero della Giustizia' (codice IPA m_dg), office Viale Vicini, 20, comune ISTAT 037006, so region Emilia-Romagna. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Lazio-Abruzzo-Molise",
+      "native_name": "Provveditorato Regionale Lazio-Abruzzo-Molise",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Lazio",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Lazio-Abruzzo-Molise', codice AOO DAPPR20 (codice univoco AEA1915) of 'Ministero della Giustizia' (codice IPA m_dg), office Via San Francesco Di Sales 35, comune ISTAT 058091, so region Lazio. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Lombardia",
+      "native_name": "Provveditorato Regionale Lombardia",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Lombardia",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Lombardia', codice AOO DAPPR03 (codice univoco AFE8C8B) of 'Ministero della Giustizia' (codice IPA m_dg), office Via Pietro Azario 6, comune ISTAT 015146, so region Lombardia. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Piemonte-Valle D'Aosta-Liguria",
+      "native_name": "Provveditorato Regionale Piemonte-Valle d'Aosta-Liguria",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Piemonte",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Piemonte-Valle D'Aosta-Liguria', codice AOO DAPPR18 (codice univoco A036B6E) of 'Ministero della Giustizia' (codice IPA m_dg), office Corso Belgio, 14, comune ISTAT 001272, so region Piemonte. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Puglia-Basilicata",
+      "native_name": "Provveditorato Regionale Puglia-Basilicata",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Puglia",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Puglia-Basilicata', codice AOO DAPPR22 (codice univoco A32E6EE) of 'Ministero della Giustizia' (codice IPA m_dg), office Corso Alcide De Gasperi 309, comune ISTAT 072006, so region Puglia. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Sardegna",
+      "native_name": "Provveditorato Regionale Sardegna",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Sardegna",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Sardegna', codice AOO DAPPR17 (codice univoco A0EB400) of 'Ministero della Giustizia' (codice IPA m_dg), office Viale Buoncammino, 19, comune ISTAT 118006, so region Sardegna. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Sicilia",
+      "native_name": "Provveditorato Regionale Sicilia",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Sicilia",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Sicilia', codice AOO DAPPR16 (codice univoco AECB146) of 'Ministero della Giustizia' (codice IPA m_dg), office Viale regione siciliana sudest 1555, comune ISTAT 082053, so region Sicilia. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Toscana",
+      "native_name": "Provveditorato Regionale Toscana",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Toscana",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Toscana', codice AOO DAPPR23 (codice univoco AL137T5) of 'Ministero della Giustizia' (codice IPA m_dg), office Via Bolognese, 84, comune ISTAT 048017, so region Toscana. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Umbria e Marche",
+      "native_name": "Provveditorato Regionale Umbria e Marche",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Umbria",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Umbria e Marche', codice AOO DAPPR25 (codice univoco APPVXA3) of 'Ministero della Giustizia' (codice IPA m_dg), office Via Pievaiola, 252, comune ISTAT 054039, so region Umbria. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    },
+    {
+      "name": "Prison Administration Regional Directorate Veneto-Friuli Venezia Giulia-Trentino Alto Adige",
+      "native_name": "Provveditorato Regionale Veneto-Friuli Venezia Giulia-Trentino Alto Adige",
+      "country": "IT",
+      "agency_type": "corrections",
+      "region": "Veneto",
+      "domain": null,
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (AOO, page e63b11dd): 'Provveditorato Regionale Veneto-Friuli Venezia Giulia-Trentino Alto Adige', codice AOO DAPPR05 (codice univoco A894C70) of 'Ministero della Giustizia' (codice IPA m_dg), office Piazza del Castello 12, comune ISTAT 028060, so region Veneto. Provveditorato regionale dell'amministrazione penitenziaria (AOO of the Ministero della Giustizia register, prefix DAPPR); ran a counter-drone tender (Toscana, page 7e9c652c). Shared host, so domain blank.",
+      "parent": "Dipartimento dell'Amministrazione Penitenziaria"
+    }
+  ]
+}

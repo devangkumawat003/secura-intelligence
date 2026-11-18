@@ -5,10 +5,10 @@
 export const REGISTER_KINDS = ["tender", "waiver"] as const;
 export type RegisterKind = (typeof REGISTER_KINDS)[number];
 
-/** Adapters a register feed can use. `list_page` and `faa_part107` arrive with the Waivers phase. */
-export const REGISTER_ADAPTERS = ["ted", "ocds", "rss_atom", "list_page", "faa_part107"] as const;
+/** Adapters a register feed can use (DB CHECK `feed.adapter`). `list_page` reads published permit lists (ENAC, ILT, CASA) and `boamp` France BOAMP, both since S-local-52 (18 Nov 2026). */
+export const REGISTER_ADAPTERS = ["ted", "ocds", "rss_atom", "list_page", "faa_part107", "boamp"] as const;
 export type RegisterAdapter = (typeof REGISTER_ADAPTERS)[number];
-export const BUILT_ADAPTERS: readonly RegisterAdapter[] = ["ted", "ocds", "rss_atom", "faa_part107"];
+export const BUILT_ADAPTERS: readonly RegisterAdapter[] = ["ted", "ocds", "rss_atom", "faa_part107", "list_page", "boamp"];
 
 /** Where a tender is in its life, as the register states it. */
 export const TENDER_LIFECYCLES = ["early", "open", "closed", "awarded", "cancelled"] as const;

@@ -1,0 +1,45 @@
+{
+  "country": "LV",
+  "not_included": [
+    {
+      "native_name": "Valsts policija regional units (Rīgas, Vidzemes, Latgales, Zemgales, Kurzemes reģiona pārvalde)",
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "reason": "Units inside Valsts policija (account), no register entry of their own."
+    },
+    {
+      "native_name": "VUGD regional units and 92 struktūrvienības",
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "reason": "Inside VUGD (account)."
+    },
+    {
+      "native_name": "Zemessardze; Jūras spēki (incl. Krasta apsardzes dienests and MRCC Rīga); NBS units",
+      "proof_url": "https://likumi.lv/",
+      "reason": "Military (map §B 'Out of scope (military)'); Jūras spēki is in the register extract only for reference."
+    },
+    {
+      "native_name": "Small port authorities: Engures, Jūrmalas, Mērsraga, Pāvilostas, Rojas, Salacgrīvas, Skultes ostas pārvalde",
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "reason": "Small harbours; the three large port authorities are in."
+    },
+    {
+      "native_name": "Plānošanas reģioni (Kurzemes, Latgales, Rīgas, Vidzemes, Zemgales)",
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "reason": "Development planning bodies, not public-safety buyers; Latvia has no regional government."
+    },
+    {
+      "native_name": "Pagastu pārvaldes and apvienību pārvaldes",
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "reason": "Units of the 42 municipalities."
+    },
+    {
+      "native_name": "VAS \"Latvijas gaisa satiksme\"; Valsts aģentūra \"Civilās aviācijas aģentūra\"; VSIA \"Latvijas Jūras administrācija\"",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Air navigation, aviation and maritime regulators, not buyers of public-safety drones."
+    },
+    {
+      "native_name": "Civilās aizsardzības nodaļa (Valmieras novads)",
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "reason": "Municipal department, part of Valmieras novada pašvaldība (account)."
+    }
+  ]
+}

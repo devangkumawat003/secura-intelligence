@@ -9,7 +9,7 @@ import { KUNDLI_JSON_SCHEMA, kundliOutputSchema, kundliSystemPrompt, kundliUserM
 import { scoreKundliTrial, summariseKundli, type KundliEvalScore, type KundliTrialScore } from "../rules/kundli-score";
 import { READER_JSON_SCHEMA, readerAgencyToAnswerSet, readerOutputSchema, readerUserMessage } from "../rules/reader-output";
 import type { Db } from "./db";
-import { chatJson, type AiProviderConfig } from "./provider";
+import { chatJson, type AiProviderConfig, type AiStep } from "./provider";
 
 /**
  * The test set and its scoring runs (FR-AIC-7/8, PRD 10.7, 15.2), shared by
@@ -57,13 +57,19 @@ export async function evalReader(config: AiProviderConfig, model: string, body: 
     // gold agency, which production never did, so scores read better than real use.
     const user = readerUserMessage({ url: c.url, title: null, text });
     let proposed: ScoredRow[] = [];
+    const statuses: string[] = [];
     try {
       const out = await chatJson(config, { model, system: body, user, schemaName: "reader_output", schema: READER_JSON_SCHEMA, maxTokens: 6000 }, (raw) => readerOutputSchema.parse(raw));
       for (const agency of out.json.agencies) {
         const set = readerAgencyToAnswerSet(agency, c.url, c.agency.country);
         const check = checkAnswerSet(answerSetSchema.parse(set), (url) => (answerSetUrls(set).includes(url) ? text : null));
         // Only rows that pass the grounding checks would ever be proposed; score those.
-        proposed.push(...check.ok.map((r) => ({ question: r.question, field: r.field, value: r.value, words: r.words, person: r.person ?? null })));
+        // Contact status (reader v4) is a judgement about a person, not a fact the gold set labels: it is
+        // counted apart (statuses) and kept out of precision / recall, so facts are compared like for like.
+        for (const r of check.ok) {
+          if (r.field === "contact_status") statuses.push(`${r.person ?? "?"}=${String(r.value)}`);
+          else proposed.push({ question: r.question, field: r.field, value: r.value, words: r.words, person: r.person ?? null });
+        }
       }
     } catch (err) {
       log(`  ! ${c.id}: ${err instanceof Error ? err.message : String(err)}`);
@@ -74,6 +80,7 @@ export async function evalReader(config: AiProviderConfig, model: string, body: 
     log(`  ${c.id}: expected ${s.expected}, proposed ${s.proposed}, matched ${s.matched}, quotes ${s.quotesFound}/${s.proposed}, overstated ${s.overstated}, invented dates ${s.inventedDates}`);
     for (const m of s.missed) log(`     missed  ${m.question}.${m.field}=${String(m.value)}`);
     for (const e of s.extra) log(`     extra   ${e.question}.${e.field}=${String(e.value)}`);
+    for (const st of statuses) log(`     status  ${st}`);
   }
   return summarise(scores);
 }
@@ -116,7 +123,7 @@ export function readerGate(candidate: EvalScore, stored: unknown): { ok: boolean
   return passesGate(candidate, live.success ? { ...live.data, byCase: [] } : null);
 }
 
-export async function loadPromptVersion(db: Db, step: "reader" | "kundli", id: string | null) {
+export async function loadPromptVersion(db: Db, step: AiStep, id: string | null) {
   const q = db.from("prompt_version").select("id, label, body, model, eval_score, status").eq("step", step);
   const { data, error } = id ? await q.eq("id", id) : await q.eq("status", "live");
   if (error) throw new Error(error.message);

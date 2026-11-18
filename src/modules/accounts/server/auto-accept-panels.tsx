@@ -1,0 +1,167 @@
+import "server-only";
+import Link from "next/link";
+import { AiMark, Card, CountBadge, DataTable, EmptyState, LinkButton, PageHeader, Small, Stack, Tag, formatDay, type Column, type Tone } from "@/shared/kit";
+import { Icon } from "@/shared/shell/icons";
+import { countryName, getScopeCountry } from "@/shared/shell/scope";
+import { AUTO_ACCEPT_WORDS as W } from "@/shared/ui/words";
+import { KeepAllButton, KeepItemButton, UndoAllButton, UndoItemButton } from "../ui/auto-accept";
+import { getPendingAutoAccept, listPendingReview, type AutoAcceptItem, type AutoAcceptItemKind, type PendingReviewRow } from "./auto-accept-queries";
+
+/**
+ * Owner decision 23 screens (S-local-51): the account record's "Added automatically" card (board V8_AccOverview)
+ * and the Pending review page (board V8_PendingReview). Server Components; render inside <Suspense>.
+ */
+
+/** Kind tag colours as on the boards: Fact accounts, Contact status and MQL leads, Email contacts. */
+const KIND_TONE: Record<AutoAcceptItemKind, Tone> = {
+  fact: "accounts",
+  contact_status: "leads",
+  email: "contacts",
+  employment: "contacts",
+  name: "accounts",
+  lead: "leads",
+};
+
+const KindTag = ({ kind }: { kind: AutoAcceptItemKind }) => <Tag tone={KIND_TONE[kind]}>{W.kinds[kind]}</Tag>;
+
+function SourceLine({ item }: { item: AutoAcceptItem }) {
+  const day = formatDay(item.source?.date ?? item.acceptedAt);
+  return (
+    <Small>
+      <AiMark />{" "}
+      {item.source ? (
+        <>
+          <Link href={`/pages/${item.source.itemId}`}>{item.source.host ?? item.source.url}</Link>
+          {day ? `, ${day}` : ""}
+        </>
+      ) : (
+        [W.jobName, day].filter(Boolean).join(", ")
+      )}
+    </Small>
+  );
+}
+
+const rowStyle = {
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  gap: "var(--s3)",
+  flexWrap: "wrap",
+  padding: "var(--s3) 0",
+  borderTop: "1px solid var(--hairline)",
+} as const;
+
+/** "Added automatically" on the account record, between the key fields and the tabs. Hidden when nothing is pending. */
+export async function AddedAutomaticallyCard({ accountId, accountName }: { accountId: string; accountName: string }) {
+  const batches = await getPendingAutoAccept(accountId);
+  const items = batches.flatMap((b) => b.items.filter((i) => i.reviewState === "pending"));
+  if (items.length === 0) return null;
+  const days = [...new Set(batches.filter((b) => b.items.some((i) => i.reviewState === "pending")).map((b) => b.createdAt))]
+    .sort()
+    .map((d) => formatDay(d))
+    .filter((d, i, all) => all.indexOf(d) === i);
+  return (
+    <div>
+      <Card
+        title={W.title}
+        icon={<Icon name="ask" size={16} />}
+        label={W.title}
+        action={
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s3)", flexWrap: "wrap" }}>
+            <UndoAllButton accountId={accountId} />
+            <KeepAllButton accountId={accountId} accountName={accountName} />
+          </span>
+        }
+      >
+        <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s2)" }}>
+          <CountBadge value={items.length} />
+          <Small>
+            {W.pendingReview}, {W.fromRuns(days)}
+          </Small>
+        </span>
+        <div>
+          {items.map((i) => {
+            const ref = { accountId, batchId: i.batchId, kind: i.kind, refId: i.refId };
+            const label = `${W.kinds[i.kind]}: ${i.description}`;
+            return (
+              <div key={`${i.batchId}:${i.kind}:${i.refId}`} style={rowStyle}>
+                <Stack gap={1}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s2)", flexWrap: "wrap", minWidth: 0 }}>
+                    <KindTag kind={i.kind} />
+                    <span style={{ fontWeight: 500, overflowWrap: "anywhere" }}>{i.description}</span>
+                  </span>
+                  <SourceLine item={i} />
+                </Stack>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s3)" }}>
+                  <KeepItemButton item={ref} label={label} />
+                  <UndoItemButton item={ref} label={label} />
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+const columns: Column<PendingReviewRow>[] = [
+  {
+    key: "account",
+    header: W.page.columns.account,
+    cell: (r) => (
+      <Link href={`/accounts/${r.accountId}`} style={{ fontWeight: 600 }}>
+        {r.accountName}
+      </Link>
+    ),
+  },
+  { key: "country", header: W.page.columns.country, cell: (r) => (r.countryCode ? countryName(r.countryCode) : "—") },
+  { key: "items", header: W.page.columns.items, align: "right", cell: (r) => r.items.toLocaleString("en-GB") },
+  { key: "added", header: W.page.columns.added, cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{formatDay(r.newestAt)}</span> },
+  {
+    key: "includes",
+    header: W.page.columns.includes,
+    cell: (r) => (
+      <span style={{ display: "inline-flex", gap: "var(--s1)", flexWrap: "wrap" }}>
+        {r.kinds.map((k) => (
+          <KindTag key={k} kind={k} />
+        ))}
+      </span>
+    ),
+  },
+  {
+    key: "actions",
+    header: "",
+    align: "right",
+    cell: (r) => (
+      <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s3)", justifyContent: "flex-end", flexWrap: "wrap" }}>
+        <LinkButton href={`/accounts/${r.accountId}`}>{W.page.openAccount}</LinkButton>
+        <KeepAllButton accountId={r.accountId} accountName={r.accountName} variant="text" />
+      </span>
+    ),
+  },
+];
+
+/** `/pending-review` (board V8_PendingReview): one accounts table in a card. */
+export async function PendingReviewPanel() {
+  const scope = await getScopeCountry();
+  const rows = await listPendingReview(scope);
+  const items = rows.reduce((a, r) => a + r.items, 0);
+  return (
+    <Stack gap={4}>
+      <PageHeader title={W.page.title} description={W.page.description} />
+      <DataTable
+        title={W.page.tableTitle}
+        icon={<Icon name="accounts" size={16} />}
+        action={rows.length ? <Small>{W.page.sub(rows.length, items)}</Small> : undefined}
+        caption={W.page.title}
+        rows={rows}
+        rowKey={(r) => r.accountId}
+        columns={columns}
+        empty={<EmptyState title={W.page.empty} />}
+        foot={rows.length ? W.page.foot(rows.length) : undefined}
+        howToRead={W.page.howTo}
+      />
+    </Stack>
+  );
+}

@@ -1,0 +1,62 @@
+{
+  "country": "LT",
+  "source_list": "TED buyer names (TED notice search API v3) and policija.lrv.lt, feed lt-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Customs Department",
+      "native_name": "Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos",
+      "country": "LT",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/736304-2026",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer 'Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos' (code 188656838) on 302 Lithuanian notices, latest 2026-10-23 (notice 736304-2026; TED extract page 7234ce0f). Customs (map §B ⚠)."
+    },
+    {
+      "name": "Customs Criminal Service",
+      "native_name": "Muitinės kriminalinė tarnyba",
+      "country": "LT",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/375652-2025",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer 'Muitinės kriminalinė tarnyba' (code 188778087) on 6 Lithuanian notices, latest 2025-06-11 (notice 375652-2025; TED extract page 7234ce0f). Customs enforcement service.",
+      "parent": "Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos"
+    },
+    {
+      "name": "Lithuanian Prison Service",
+      "native_name": "Lietuvos kalėjimų tarnyba",
+      "country": "LT",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/755618-2026",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer 'Lietuvos kalėjimų tarnyba' (code 288697120) on 168 Lithuanian notices, latest 2026-10-30 (notice 755618-2026; TED extract page 7234ce0f). Prisons (map §B ⚠)."
+    },
+    {
+      "name": "Emergency Medical Service",
+      "native_name": "Greitosios medicinos pagalbos tarnyba",
+      "country": "LT",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/756438-2026",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer 'Greitosios medicinos pagalbos tarnyba (PV)' (code 235042580) on 111 Lithuanian notices, latest 2026-11-02 (notice 756438-2026; TED extract page 7234ce0f). National ambulance service; TED also writes it without '(PV)'."
+    },
+    {
+      "name": "Military Police of the Lithuanian Armed Forces",
+      "native_name": "Lietuvos kariuomenės Karo policija",
+      "country": "LT",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/356758-2026",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer 'Lietuvos kariuomenės Karo policija' (code 188769451) on 8 Lithuanian notices, latest 2026-05-26 (notice 356758-2026; TED extract page 7234ce0f). Military police (segment in scope, decision 17)."
+    }
+  ]
+}

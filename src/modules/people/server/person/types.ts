@@ -59,8 +59,8 @@ export type EmailView = {
 export type PersonFactView = {
   id: string;
   sentence: string;
-  confidence: "confirmed" | "likely" | "unverified" | "contradicted";
-  computed: "confirmed" | "likely" | "unverified" | "contradicted";
+  confidence: "verified" | "likely" | "single_weak_source" | "sources_disagree";
+  computed: "verified" | "likely" | "single_weak_source" | "sources_disagree";
   isManual: boolean;
   disputed: boolean;
   when: string | null;

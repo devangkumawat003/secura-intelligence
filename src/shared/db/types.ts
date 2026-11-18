@@ -157,7 +157,42 @@ export type Database = {
             foreignKeyName: "account_merged_into_id_fkey"
             columns: ["merged_into_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_merged_into_id_fkey"
+            columns: ["merged_into_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_merged_into_id_fkey"
+            columns: ["merged_into_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_merged_into_id_fkey"
+            columns: ["merged_into_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_merged_into_id_fkey"
+            columns: ["merged_into_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_merged_into_id_fkey"
+            columns: ["merged_into_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -213,7 +248,42 @@ export type Database = {
             foreignKeyName: "account_parent_account_id_fkey"
             columns: ["parent_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -299,7 +369,42 @@ export type Database = {
             foreignKeyName: "account_alias_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_alias_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_alias_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_alias_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_alias_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_alias_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -353,6 +458,376 @@ export type Database = {
           },
         ]
       }
+      account_brief: {
+        Row: {
+          account_id: string
+          ai_run_id: string | null
+          built_at: string
+          cited_claim_ids: string[]
+          fields: Json
+          input_hash: string
+          prompt_version_id: string | null
+        }
+        Insert: {
+          account_id: string
+          ai_run_id?: string | null
+          built_at?: string
+          cited_claim_ids?: string[]
+          fields?: Json
+          input_hash: string
+          prompt_version_id?: string | null
+        }
+        Update: {
+          account_id?: string
+          ai_run_id?: string | null
+          built_at?: string
+          cited_claim_ids?: string[]
+          fields?: Json
+          input_hash?: string
+          prompt_version_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_brief_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "prompt_version"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      account_change: {
+        Row: {
+          account_id: string
+          actor_user_id: string | null
+          at: string
+          field: string
+          from_value: string | null
+          id: string
+          job_run_id: string | null
+          source: string
+          to_value: string | null
+        }
+        Insert: {
+          account_id: string
+          actor_user_id?: string | null
+          at?: string
+          field: string
+          from_value?: string | null
+          id?: string
+          job_run_id?: string | null
+          source?: string
+          to_value?: string | null
+        }
+        Update: {
+          account_id?: string
+          actor_user_id?: string | null
+          at?: string
+          field?: string
+          from_value?: string | null
+          id?: string
+          job_run_id?: string | null
+          source?: string
+          to_value?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_actor_user_id_fkey"
+            columns: ["actor_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_change_job_run_id_fkey"
+            columns: ["job_run_id"]
+            isOneToOne: false
+            referencedRelation: "job_run"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      account_derived_snapshot: {
+        Row: {
+          account_id: string
+          field: string
+          updated_at: string
+          value: string | null
+        }
+        Insert: {
+          account_id: string
+          field: string
+          updated_at?: string
+          value?: string | null
+        }
+        Update: {
+          account_id?: string
+          field?: string
+          updated_at?: string
+          value?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+        ]
+      }
       account_dfr_profile: {
         Row: {
           account_id: string
@@ -360,6 +835,8 @@ export type Database = {
           created_at: string
           created_by: string | null
           fit_override: number | null
+          fit_score: number | null
+          intent_score: number | null
           next_step: string | null
           path_in: string | null
           reference_ok: boolean
@@ -380,6 +857,8 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           fit_override?: number | null
+          fit_score?: number | null
+          intent_score?: number | null
           next_step?: string | null
           path_in?: string | null
           reference_ok?: boolean
@@ -400,6 +879,8 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           fit_override?: number | null
+          fit_score?: number | null
+          intent_score?: number | null
           next_step?: string | null
           path_in?: string | null
           reference_ok?: boolean
@@ -447,7 +928,42 @@ export type Database = {
             foreignKeyName: "account_dfr_profile_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: true
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_dfr_profile_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_dfr_profile_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_dfr_profile_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_dfr_profile_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_dfr_profile_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -477,6 +993,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "rule_version"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_dfr_profile_score_rule_version_fkey"
+            columns: ["score_rule_version"]
+            isOneToOne: false
+            referencedRelation: "v_country_market"
+            referencedColumns: ["rule_version_id"]
           },
         ]
       }
@@ -536,8 +1059,36 @@ export type Database = {
             foreignKeyName: "account_relationship_evidence_claim_fk"
             columns: ["evidence_claim_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
-            referencedColumns: ["anchor_claim_id"]
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_evidence_claim_fk"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_evidence_claim_fk"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_evidence_claim_fk"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_evidence_claim_fk"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
           },
           {
             foreignKeyName: "account_relationship_evidence_claim_fk"
@@ -578,7 +1129,42 @@ export type Database = {
             foreignKeyName: "account_relationship_from_account_id_fkey"
             columns: ["from_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_from_account_id_fkey"
+            columns: ["from_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_from_account_id_fkey"
+            columns: ["from_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_from_account_id_fkey"
+            columns: ["from_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_from_account_id_fkey"
+            columns: ["from_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_from_account_id_fkey"
+            columns: ["from_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -627,7 +1213,42 @@ export type Database = {
             foreignKeyName: "account_relationship_to_account_id_fkey"
             columns: ["to_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_to_account_id_fkey"
+            columns: ["to_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_to_account_id_fkey"
+            columns: ["to_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_to_account_id_fkey"
+            columns: ["to_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_to_account_id_fkey"
+            columns: ["to_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_to_account_id_fkey"
+            columns: ["to_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -643,6 +1264,169 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_waiver_list"
             referencedColumns: ["account_id"]
+          },
+        ]
+      }
+      account_watch: {
+        Row: {
+          account_id: string
+          created_at: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          account_id: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agent_skill: {
+        Row: {
+          body_md: string
+          created_at: string
+          created_by: string | null
+          description: string
+          id: string
+          name: string
+          origin: string
+          source_url: string | null
+          status: string
+          updated_at: string
+          version: number
+        }
+        Insert: {
+          body_md: string
+          created_at?: string
+          created_by?: string | null
+          description: string
+          id?: string
+          name: string
+          origin: string
+          source_url?: string | null
+          status?: string
+          updated_at?: string
+          version: number
+        }
+        Update: {
+          body_md?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          name?: string
+          origin?: string
+          source_url?: string | null
+          status?: string
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_skill_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -797,7 +1581,42 @@ export type Database = {
             foreignKeyName: "ai_run_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "ai_run_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "ai_run_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "ai_run_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "ai_run_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "ai_run_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -979,8 +1798,67 @@ export type Database = {
         }
         Relationships: []
       }
+      app_user_invite: {
+        Row: {
+          accepted_at: string | null
+          accepted_user_id: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          created_at: string
+          email: string
+          id: string
+          invited_by: string
+          role: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          accepted_user_id?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          invited_by: string
+          role: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_user_id?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          invited_by?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_user_invite_accepted_user_id_fkey"
+            columns: ["accepted_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_user_invite_cancelled_by_fkey"
+            columns: ["cancelled_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_user_invite_invited_by_fkey"
+            columns: ["invited_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_log: {
         Row: {
+          accept_batch_id: string | null
           actor_source: string
           actor_user_id: string | null
           at: string
@@ -994,6 +1872,7 @@ export type Database = {
           source_item_id: string | null
         }
         Insert: {
+          accept_batch_id?: string | null
           actor_source: string
           actor_user_id?: string | null
           at?: string
@@ -1007,6 +1886,7 @@ export type Database = {
           source_item_id?: string | null
         }
         Update: {
+          accept_batch_id?: string | null
           actor_source?: string
           actor_user_id?: string | null
           at?: string
@@ -1020,6 +1900,13 @@ export type Database = {
           source_item_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "audit_log_accept_batch_id_fkey"
+            columns: ["accept_batch_id"]
+            isOneToOne: false
+            referencedRelation: "auto_accept_batch"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "audit_log_actor_user_id_fkey"
             columns: ["actor_user_id"]
@@ -1061,6 +1948,199 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_unread_pages"
             referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
+      auto_accept_batch: {
+        Row: {
+          account_id: string
+          created_at: string
+          created_by: string
+          id: string
+          items: number
+          review_state: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          run_ref: string | null
+          undo_reason: string | null
+        }
+        Insert: {
+          account_id: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          items?: number
+          review_state?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          run_ref?: string | null
+          undo_reason?: string | null
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          items?: number
+          review_state?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          run_ref?: string | null
+          undo_reason?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_run_ref_fkey"
+            columns: ["run_ref"]
+            isOneToOne: false
+            referencedRelation: "job_run"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      auto_accept_item_review: {
+        Row: {
+          batch_id: string
+          id: string
+          kind: string
+          reason: string | null
+          ref_id: string
+          review_state: string
+          reviewed_at: string
+          reviewed_by: string | null
+        }
+        Insert: {
+          batch_id: string
+          id?: string
+          kind: string
+          reason?: string | null
+          ref_id: string
+          review_state: string
+          reviewed_at?: string
+          reviewed_by?: string | null
+        }
+        Update: {
+          batch_id?: string
+          id?: string
+          kind?: string
+          reason?: string | null
+          ref_id?: string
+          review_state?: string
+          reviewed_at?: string
+          reviewed_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "auto_accept_item_review_batch_id_fkey"
+            columns: ["batch_id"]
+            isOneToOne: false
+            referencedRelation: "auto_accept_batch"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "auto_accept_item_review_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1435,7 +2515,42 @@ export type Database = {
             foreignKeyName: "block_list_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "block_list_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "block_list_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "block_list_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "block_list_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "block_list_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -1465,6 +2580,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "person"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "block_list_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
           },
           {
             foreignKeyName: "block_list_undone_by_fkey"
@@ -1557,11 +2679,25 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "brief_champion_id_fkey"
+            columns: ["champion_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["champion_id"]
+          },
+          {
             foreignKeyName: "brief_lead_id_fkey"
             columns: ["lead_id"]
             isOneToOne: false
             referencedRelation: "lead"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "brief_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["lead_id"]
           },
           {
             foreignKeyName: "brief_owner_user_id_fkey"
@@ -1595,8 +2731,36 @@ export type Database = {
             foreignKeyName: "brief_trigger_claim_id_fkey"
             columns: ["trigger_claim_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
-            referencedColumns: ["anchor_claim_id"]
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "brief_trigger_claim_id_fkey"
+            columns: ["trigger_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "brief_trigger_claim_id_fkey"
+            columns: ["trigger_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "brief_trigger_claim_id_fkey"
+            columns: ["trigger_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "brief_trigger_claim_id_fkey"
+            columns: ["trigger_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
           },
           {
             foreignKeyName: "brief_trigger_claim_id_fkey"
@@ -1607,15 +2771,369 @@ export type Database = {
           },
         ]
       }
+      campaign: {
+        Row: {
+          audience_account_id: string | null
+          audience_saved_view_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          pinned_version: number | null
+          playbook_id: string | null
+          playbook_version_mode: string
+          schedule: Json
+          sender: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          audience_account_id?: string | null
+          audience_saved_view_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          pinned_version?: number | null
+          playbook_id?: string | null
+          playbook_version_mode?: string
+          schedule?: Json
+          sender?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          audience_account_id?: string | null
+          audience_saved_view_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          pinned_version?: number | null
+          playbook_id?: string | null
+          playbook_version_mode?: string
+          schedule?: Json
+          sender?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_saved_view_id_fkey"
+            columns: ["audience_saved_view_id"]
+            isOneToOne: false
+            referencedRelation: "saved_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_playbook_id_fkey"
+            columns: ["playbook_id"]
+            isOneToOne: false
+            referencedRelation: "outreach_playbook"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaign_contact: {
+        Row: {
+          account_id: string
+          added_at: string
+          added_by: string | null
+          campaign_id: string
+          id: string
+          opening_line: string | null
+          person_id: string
+          personal_ai_run_id: string | null
+          personal_cited_claim_ids: string[]
+          personal_input_hash: string | null
+          personal_origin: string | null
+          personal_set_at: string | null
+          personal_set_by: string | null
+          personal_status: string | null
+          removed_at: string | null
+          removed_by: string | null
+          why_now: string | null
+        }
+        Insert: {
+          account_id: string
+          added_at?: string
+          added_by?: string | null
+          campaign_id: string
+          id?: string
+          opening_line?: string | null
+          person_id: string
+          personal_ai_run_id?: string | null
+          personal_cited_claim_ids?: string[]
+          personal_input_hash?: string | null
+          personal_origin?: string | null
+          personal_set_at?: string | null
+          personal_set_by?: string | null
+          personal_status?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          why_now?: string | null
+        }
+        Update: {
+          account_id?: string
+          added_at?: string
+          added_by?: string | null
+          campaign_id?: string
+          id?: string
+          opening_line?: string | null
+          person_id?: string
+          personal_ai_run_id?: string | null
+          personal_cited_claim_ids?: string[]
+          personal_input_hash?: string | null
+          personal_origin?: string | null
+          personal_set_at?: string | null
+          personal_set_by?: string | null
+          personal_status?: string | null
+          removed_at?: string | null
+          removed_by?: string | null
+          why_now?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_added_by_fkey"
+            columns: ["added_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "person"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_personal_ai_run_id_fkey"
+            columns: ["personal_ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_personal_set_by_fkey"
+            columns: ["personal_set_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_removed_by_fkey"
+            columns: ["removed_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       champion: {
         Row: {
           agency_account_id: string
           buying_role: string | null
           champion_role: string | null
+          contact_status: string | null
+          contact_status_accept_batch_id: string | null
+          contact_status_origin: string | null
+          contact_status_research_answer_id: string | null
+          contact_status_set_at: string | null
+          contact_status_set_by: string | null
           created_at: string
           created_by: string | null
           employment_id: string | null
-          evidence_claim_id: string
+          evidence_claim_id: string | null
           id: string
           lost_reason: string | null
           owner_user_id: string | null
@@ -1628,10 +3146,16 @@ export type Database = {
           agency_account_id: string
           buying_role?: string | null
           champion_role?: string | null
+          contact_status?: string | null
+          contact_status_accept_batch_id?: string | null
+          contact_status_origin?: string | null
+          contact_status_research_answer_id?: string | null
+          contact_status_set_at?: string | null
+          contact_status_set_by?: string | null
           created_at?: string
           created_by?: string | null
           employment_id?: string | null
-          evidence_claim_id: string
+          evidence_claim_id?: string | null
           id?: string
           lost_reason?: string | null
           owner_user_id?: string | null
@@ -1644,10 +3168,16 @@ export type Database = {
           agency_account_id?: string
           buying_role?: string | null
           champion_role?: string | null
+          contact_status?: string | null
+          contact_status_accept_batch_id?: string | null
+          contact_status_origin?: string | null
+          contact_status_research_answer_id?: string | null
+          contact_status_set_at?: string | null
+          contact_status_set_by?: string | null
           created_at?: string
           created_by?: string | null
           employment_id?: string | null
-          evidence_claim_id?: string
+          evidence_claim_id?: string | null
           id?: string
           lost_reason?: string | null
           owner_user_id?: string | null
@@ -1689,7 +3219,42 @@ export type Database = {
             foreignKeyName: "champion_agency_account_id_fkey"
             columns: ["agency_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "champion_agency_account_id_fkey"
+            columns: ["agency_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "champion_agency_account_id_fkey"
+            columns: ["agency_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "champion_agency_account_id_fkey"
+            columns: ["agency_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "champion_agency_account_id_fkey"
+            columns: ["agency_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "champion_agency_account_id_fkey"
+            columns: ["agency_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -1707,11 +3272,46 @@ export type Database = {
             referencedColumns: ["account_id"]
           },
           {
+            foreignKeyName: "champion_contact_status_accept_batch_id_fkey"
+            columns: ["contact_status_accept_batch_id"]
+            isOneToOne: false
+            referencedRelation: "auto_accept_batch"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "champion_contact_status_research_answer_id_fkey"
+            columns: ["contact_status_research_answer_id"]
+            isOneToOne: false
+            referencedRelation: "research_answer"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "champion_contact_status_research_answer_id_fkey"
+            columns: ["contact_status_research_answer_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["ai_answer_id"]
+          },
+          {
+            foreignKeyName: "champion_contact_status_set_by_fkey"
+            columns: ["contact_status_set_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "champion_employment_id_fkey"
             columns: ["employment_id"]
             isOneToOne: false
             referencedRelation: "employment"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "champion_employment_id_fkey"
+            columns: ["employment_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["employment_id"]
           },
           {
             foreignKeyName: "champion_evidence_claim_id_fkey"
@@ -1731,8 +3331,36 @@ export type Database = {
             foreignKeyName: "champion_evidence_claim_id_fkey"
             columns: ["evidence_claim_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
-            referencedColumns: ["anchor_claim_id"]
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "champion_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "champion_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "champion_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "champion_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
           },
           {
             foreignKeyName: "champion_evidence_claim_id_fkey"
@@ -1754,6 +3382,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "person"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "champion_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
           },
         ]
       }
@@ -1800,6 +3435,7 @@ export type Database = {
       }
       chat_thread: {
         Row: {
+          auto_approve_radar: boolean
           context: Json
           cost_usd: number
           created_at: string
@@ -1812,6 +3448,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          auto_approve_radar?: boolean
           context?: Json
           cost_usd?: number
           created_at?: string
@@ -1824,6 +3461,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          auto_approve_radar?: boolean
           context?: Json
           cost_usd?: number
           created_at?: string
@@ -1847,6 +3485,7 @@ export type Database = {
       }
       claim: {
         Row: {
+          accept_batch_id: string | null
           claim_key: string | null
           claim_type: string
           confidence: string
@@ -1873,6 +3512,7 @@ export type Database = {
           value: Json
         }
         Insert: {
+          accept_batch_id?: string | null
           claim_key?: string | null
           claim_type: string
           confidence?: string
@@ -1899,6 +3539,7 @@ export type Database = {
           value?: Json
         }
         Update: {
+          accept_batch_id?: string | null
           claim_key?: string | null
           claim_type?: string
           confidence?: string
@@ -1926,11 +3567,25 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "claim_accept_batch_id_fkey"
+            columns: ["accept_batch_id"]
+            isOneToOne: false
+            referencedRelation: "auto_accept_batch"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "claim_confidence_rule_version_fkey"
             columns: ["confidence_rule_version"]
             isOneToOne: false
             referencedRelation: "rule_version"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "claim_confidence_rule_version_fkey"
+            columns: ["confidence_rule_version"]
+            isOneToOne: false
+            referencedRelation: "v_country_market"
+            referencedColumns: ["rule_version_id"]
           },
           {
             foreignKeyName: "claim_date_source_item_id_fkey"
@@ -2006,7 +3661,42 @@ export type Database = {
             foreignKeyName: "claim_subject_account_id_fkey"
             columns: ["subject_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -2030,10 +3720,18 @@ export type Database = {
             referencedRelation: "person"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "claim_subject_person_id_fkey"
+            columns: ["subject_person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
         ]
       }
       claim_evidence: {
         Row: {
+          accept_batch_id: string | null
           captured_by: string | null
           captured_via: string
           claim_id: string
@@ -2049,6 +3747,7 @@ export type Database = {
           stance: string
         }
         Insert: {
+          accept_batch_id?: string | null
           captured_by?: string | null
           captured_via?: string
           claim_id: string
@@ -2064,6 +3763,7 @@ export type Database = {
           stance: string
         }
         Update: {
+          accept_batch_id?: string | null
           captured_by?: string | null
           captured_via?: string
           claim_id?: string
@@ -2079,6 +3779,13 @@ export type Database = {
           stance?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "claim_evidence_accept_batch_id_fkey"
+            columns: ["accept_batch_id"]
+            isOneToOne: false
+            referencedRelation: "auto_accept_batch"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "claim_evidence_claim_id_fkey"
             columns: ["claim_id"]
@@ -2097,8 +3804,36 @@ export type Database = {
             foreignKeyName: "claim_evidence_claim_id_fkey"
             columns: ["claim_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
-            referencedColumns: ["anchor_claim_id"]
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
           },
           {
             foreignKeyName: "claim_evidence_claim_id_fkey"
@@ -2247,8 +3982,36 @@ export type Database = {
             foreignKeyName: "community_membership_evidence_claim_id_fkey"
             columns: ["evidence_claim_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
-            referencedColumns: ["anchor_claim_id"]
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "community_membership_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "community_membership_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "community_membership_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "community_membership_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
           },
           {
             foreignKeyName: "community_membership_evidence_claim_id_fkey"
@@ -2262,6 +4025,354 @@ export type Database = {
             columns: ["person_id"]
             isOneToOne: false
             referencedRelation: "person"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_membership_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
+        ]
+      }
+      compliance_signoff: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          document: string
+          id: string
+          region: string
+          signed_by: string
+          signed_on: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          document: string
+          id?: string
+          region: string
+          signed_by: string
+          signed_on: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          document?: string
+          id?: string
+          region?: string
+          signed_by?: string
+          signed_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "compliance_signoff_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contact_summary: {
+        Row: {
+          ai_run_id: string | null
+          built_at: string
+          cited_claim_ids: string[]
+          input_hash: string
+          person_id: string
+          prompt_version_id: string | null
+          text: string | null
+        }
+        Insert: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_claim_ids?: string[]
+          input_hash: string
+          person_id: string
+          prompt_version_id?: string | null
+          text?: string | null
+        }
+        Update: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_claim_ids?: string[]
+          input_hash?: string
+          person_id?: string
+          prompt_version_id?: string | null
+          text?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_summary_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_summary_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: true
+            referencedRelation: "person"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contact_summary_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: true
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
+          {
+            foreignKeyName: "contact_summary_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "prompt_version"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      country: {
+        Row: {
+          created_at: string
+          eea: boolean
+          eu: boolean
+          id: string
+          iso2: string
+          languages: string[]
+          name: string
+          priority_override: string | null
+          priority_override_at: string | null
+          priority_override_by: string | null
+          priority_override_reason: string | null
+          region: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          eea?: boolean
+          eu?: boolean
+          id?: string
+          iso2: string
+          languages?: string[]
+          name: string
+          priority_override?: string | null
+          priority_override_at?: string | null
+          priority_override_by?: string | null
+          priority_override_reason?: string | null
+          region?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          eea?: boolean
+          eu?: boolean
+          id?: string
+          iso2?: string
+          languages?: string[]
+          name?: string
+          priority_override?: string | null
+          priority_override_at?: string | null
+          priority_override_by?: string | null
+          priority_override_reason?: string | null
+          region?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "country_priority_override_by_fkey"
+            columns: ["priority_override_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      country_fact: {
+        Row: {
+          ai_run_id: string | null
+          captured_via: string
+          country: string
+          covers_police_fire: boolean | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decided_note: string | null
+          fact: string
+          id: string
+          label: string
+          means_for_us: string | null
+          quote: string
+          reject_reason: string | null
+          rule_level: string | null
+          section: string
+          source_item_id: string
+          status: string
+          updated_at: string
+          who_decides: string | null
+        }
+        Insert: {
+          ai_run_id?: string | null
+          captured_via?: string
+          country: string
+          covers_police_fire?: boolean | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decided_note?: string | null
+          fact: string
+          id?: string
+          label: string
+          means_for_us?: string | null
+          quote: string
+          reject_reason?: string | null
+          rule_level?: string | null
+          section: string
+          source_item_id: string
+          status?: string
+          updated_at?: string
+          who_decides?: string | null
+        }
+        Update: {
+          ai_run_id?: string | null
+          captured_via?: string
+          country?: string
+          covers_police_fire?: boolean | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decided_note?: string | null
+          fact?: string
+          id?: string
+          label?: string
+          means_for_us?: string | null
+          quote?: string
+          reject_reason?: string | null
+          rule_level?: string | null
+          section?: string
+          source_item_id?: string
+          status?: string
+          updated_at?: string
+          who_decides?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "country_fact_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "country_fact_country_fkey"
+            columns: ["country"]
+            isOneToOne: false
+            referencedRelation: "country"
+            referencedColumns: ["iso2"]
+          },
+          {
+            foreignKeyName: "country_fact_country_fkey"
+            columns: ["country"]
+            isOneToOne: false
+            referencedRelation: "v_country_market"
+            referencedColumns: ["country_code"]
+          },
+          {
+            foreignKeyName: "country_fact_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "country_fact_decided_by_fkey"
+            columns: ["decided_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "country_fact_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "country_fact_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "country_fact_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "country_fact_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "country_fact_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
+      country_summary: {
+        Row: {
+          ai_run_id: string | null
+          built_at: string
+          cited_country_fact_ids: string[]
+          country: string
+          fields: Json
+          input_hash: string
+          prompt_version_id: string | null
+        }
+        Insert: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_country_fact_ids?: string[]
+          country: string
+          fields?: Json
+          input_hash: string
+          prompt_version_id?: string | null
+        }
+        Update: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_country_fact_ids?: string[]
+          country?: string
+          fields?: Json
+          input_hash?: string
+          prompt_version_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "country_summary_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "country_summary_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "prompt_version"
             referencedColumns: ["id"]
           },
         ]
@@ -2375,7 +4486,42 @@ export type Database = {
             foreignKeyName: "crm_link_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -2424,7 +4570,42 @@ export type Database = {
             foreignKeyName: "crm_link_candidate_account_id_fkey"
             columns: ["candidate_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_candidate_account_id_fkey"
+            columns: ["candidate_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_candidate_account_id_fkey"
+            columns: ["candidate_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_candidate_account_id_fkey"
+            columns: ["candidate_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_candidate_account_id_fkey"
+            columns: ["candidate_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_candidate_account_id_fkey"
+            columns: ["candidate_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -2476,6 +4657,13 @@ export type Database = {
             referencedRelation: "person"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "crm_link_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
         ]
       }
       crm_system: {
@@ -2518,6 +4706,7 @@ export type Database = {
       }
       employment: {
         Row: {
+          accept_batch_id: string | null
           account_id: string
           created_at: string
           created_by: string | null
@@ -2537,6 +4726,7 @@ export type Database = {
           verified_by_claim_id: string | null
         }
         Insert: {
+          accept_batch_id?: string | null
           account_id: string
           created_at?: string
           created_by?: string | null
@@ -2556,6 +4746,7 @@ export type Database = {
           verified_by_claim_id?: string | null
         }
         Update: {
+          accept_batch_id?: string | null
           account_id?: string
           created_at?: string
           created_by?: string | null
@@ -2575,6 +4766,13 @@ export type Database = {
           verified_by_claim_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "employment_accept_batch_id_fkey"
+            columns: ["accept_batch_id"]
+            isOneToOne: false
+            referencedRelation: "auto_accept_batch"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "employment_account_id_fkey"
             columns: ["account_id"]
@@ -2607,7 +4805,42 @@ export type Database = {
             foreignKeyName: "employment_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -2639,6 +4872,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "employment_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
+          {
             foreignKeyName: "employment_verified_by_claim_fk"
             columns: ["verified_by_claim_id"]
             isOneToOne: false
@@ -2656,8 +4896,36 @@ export type Database = {
             foreignKeyName: "employment_verified_by_claim_fk"
             columns: ["verified_by_claim_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
-            referencedColumns: ["anchor_claim_id"]
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "employment_verified_by_claim_fk"
+            columns: ["verified_by_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "employment_verified_by_claim_fk"
+            columns: ["verified_by_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "employment_verified_by_claim_fk"
+            columns: ["verified_by_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "employment_verified_by_claim_fk"
+            columns: ["verified_by_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
           },
           {
             foreignKeyName: "employment_verified_by_claim_fk"
@@ -2714,6 +4982,20 @@ export type Database = {
             foreignKeyName: "event_appearance_edition_id_fkey"
             columns: ["edition_id"]
             isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
             referencedRelation: "v_event_reach"
             referencedColumns: ["latest_edition_id"]
           },
@@ -2742,8 +5024,36 @@ export type Database = {
             foreignKeyName: "event_appearance_evidence_claim_id_fkey"
             columns: ["evidence_claim_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
-            referencedColumns: ["anchor_claim_id"]
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_evidence_claim_id_fkey"
+            columns: ["evidence_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
           },
           {
             foreignKeyName: "event_appearance_evidence_claim_id_fkey"
@@ -2759,10 +5069,19 @@ export type Database = {
             referencedRelation: "person"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "event_appearance_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
         ]
       }
       event_edition: {
         Row: {
+          cfs_deadline: string | null
+          cfs_url: string | null
           city: string | null
           country_code: string | null
           created_at: string
@@ -2771,14 +5090,18 @@ export type Database = {
           edition_label: string
           end_date: string | null
           id: string
+          organiser_email: string | null
           series_id: string
           start_date: string | null
           status: string
           updated_at: string
           url: string | null
+          venue: string | null
           year: number | null
         }
         Insert: {
+          cfs_deadline?: string | null
+          cfs_url?: string | null
           city?: string | null
           country_code?: string | null
           created_at?: string
@@ -2787,14 +5110,18 @@ export type Database = {
           edition_label: string
           end_date?: string | null
           id?: string
+          organiser_email?: string | null
           series_id: string
           start_date?: string | null
           status?: string
           updated_at?: string
           url?: string | null
+          venue?: string | null
           year?: number | null
         }
         Update: {
+          cfs_deadline?: string | null
+          cfs_url?: string | null
           city?: string | null
           country_code?: string | null
           created_at?: string
@@ -2803,11 +5130,13 @@ export type Database = {
           edition_label?: string
           end_date?: string | null
           id?: string
+          organiser_email?: string | null
           series_id?: string
           start_date?: string | null
           status?: string
           updated_at?: string
           url?: string | null
+          venue?: string | null
           year?: number | null
         }
         Relationships: [
@@ -2822,8 +5151,300 @@ export type Database = {
             foreignKeyName: "event_edition_series_id_fkey"
             columns: ["series_id"]
             isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_series_id"]
+          },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
             referencedRelation: "v_event_reach"
             referencedColumns: ["series_id"]
+          },
+        ]
+      }
+      event_meeting: {
+        Row: {
+          account_id: string
+          created_at: string
+          created_by: string | null
+          edition_id: string
+          goal: string | null
+          id: string
+          meet_at: string | null
+          owner_user_id: string | null
+          person_id: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          account_id: string
+          created_at?: string
+          created_by?: string | null
+          edition_id: string
+          goal?: string | null
+          id?: string
+          meet_at?: string | null
+          owner_user_id?: string | null
+          person_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          created_by?: string | null
+          edition_id?: string
+          goal?: string | null
+          id?: string
+          meet_at?: string | null
+          owner_user_id?: string | null
+          person_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_meeting_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_meeting_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_owner_user_id_fkey"
+            columns: ["owner_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_meeting_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "person"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_meeting_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
+        ]
+      }
+      event_participation: {
+        Row: {
+          budget: number | null
+          created_at: string
+          currency: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision: string
+          edition_id: string
+          id: string
+          kind: string | null
+          note: string | null
+          owner_user_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          budget?: number | null
+          created_at?: string
+          currency?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: string
+          edition_id: string
+          id?: string
+          kind?: string | null
+          note?: string | null
+          owner_user_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          budget?: number | null
+          created_at?: string
+          currency?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: string
+          edition_id?: string
+          id?: string
+          kind?: string | null
+          note?: string | null
+          owner_user_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_participation_decided_by_fkey"
+            columns: ["decided_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_participation_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_participation_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_participation_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_participation_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_participation_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_participation_owner_user_id_fkey"
+            columns: ["owner_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -2891,7 +5512,42 @@ export type Database = {
             foreignKeyName: "event_presence_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_presence_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_presence_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_presence_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_presence_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_presence_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -2914,6 +5570,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "event_edition"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_presence_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_presence_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
           },
           {
             foreignKeyName: "event_presence_edition_id_fkey"
@@ -2977,6 +5647,7 @@ export type Database = {
           name: string
           organiser_account_id: string | null
           relevance_tier: number | null
+          segments: string[]
           updated_at: string
           usual_city: string | null
           usual_country_code: string | null
@@ -2993,6 +5664,7 @@ export type Database = {
           name: string
           organiser_account_id?: string | null
           relevance_tier?: number | null
+          segments?: string[]
           updated_at?: string
           usual_city?: string | null
           usual_country_code?: string | null
@@ -3009,6 +5681,7 @@ export type Database = {
           name?: string
           organiser_account_id?: string | null
           relevance_tier?: number | null
+          segments?: string[]
           updated_at?: string
           usual_city?: string | null
           usual_country_code?: string | null
@@ -3048,7 +5721,42 @@ export type Database = {
             foreignKeyName: "event_series_organiser_account_id_fkey"
             columns: ["organiser_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_series_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_series_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_series_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_series_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_series_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -3067,10 +5775,91 @@ export type Database = {
           },
         ]
       }
+      event_why_go: {
+        Row: {
+          ai_run_id: string | null
+          built_at: string
+          cited_fact_ids: string[]
+          edition_id: string
+          input_hash: string
+          prompt_version_id: string | null
+          text: string | null
+        }
+        Insert: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_fact_ids?: string[]
+          edition_id: string
+          input_hash: string
+          prompt_version_id?: string | null
+          text?: string | null
+        }
+        Update: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_fact_ids?: string[]
+          edition_id?: string
+          input_hash?: string
+          prompt_version_id?: string | null
+          text?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_why_go_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_why_go_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_why_go_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_why_go_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_why_go_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_why_go_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_why_go_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "prompt_version"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       feed: {
         Row: {
           account_id: string | null
           adapter: string | null
+          applies_to: Json
           authority: string | null
           budget_month: number
           budget_run: number
@@ -3089,20 +5878,25 @@ export type Database = {
           last_alert_at: string | null
           last_reasons: string[]
           last_run_at: string | null
+          level: string
           name: string
           note: string | null
+          notify: string
           register_kind: string | null
+          schedule: string
           source_id: string | null
           source_url: string | null
           strikes: number
           terms_checked_at: string | null
           terms_checked_by: string | null
           terms_note: string | null
+          trust: string
           updated_at: string
         }
         Insert: {
           account_id?: string | null
           adapter?: string | null
+          applies_to?: Json
           authority?: string | null
           budget_month?: number
           budget_run?: number
@@ -3121,20 +5915,25 @@ export type Database = {
           last_alert_at?: string | null
           last_reasons?: string[]
           last_run_at?: string | null
+          level: string
           name: string
           note?: string | null
+          notify?: string
           register_kind?: string | null
+          schedule?: string
           source_id?: string | null
           source_url?: string | null
           strikes?: number
           terms_checked_at?: string | null
           terms_checked_by?: string | null
           terms_note?: string | null
+          trust?: string
           updated_at?: string
         }
         Update: {
           account_id?: string | null
           adapter?: string | null
+          applies_to?: Json
           authority?: string | null
           budget_month?: number
           budget_run?: number
@@ -3153,15 +5952,19 @@ export type Database = {
           last_alert_at?: string | null
           last_reasons?: string[]
           last_run_at?: string | null
+          level?: string
           name?: string
           note?: string | null
+          notify?: string
           register_kind?: string | null
+          schedule?: string
           source_id?: string | null
           source_url?: string | null
           strikes?: number
           terms_checked_at?: string | null
           terms_checked_by?: string | null
           terms_note?: string | null
+          trust?: string
           updated_at?: string
         }
         Relationships: [
@@ -3197,7 +6000,42 @@ export type Database = {
             foreignKeyName: "feed_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -3288,7 +6126,42 @@ export type Database = {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
             columns: ["account_hint_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -3414,6 +6287,214 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_feed_health"
             referencedColumns: ["feed_id"]
+          },
+        ]
+      }
+      framework: {
+        Row: {
+          captured_via: string
+          country: string
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          framework_holder_account_id: string | null
+          holders: string | null
+          id: string
+          name: string
+          quote: string
+          reject_reason: string | null
+          source_item_id: string
+          status: string
+          term: string | null
+          value: string | null
+          who_can_buy: string | null
+        }
+        Insert: {
+          captured_via?: string
+          country: string
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          framework_holder_account_id?: string | null
+          holders?: string | null
+          id?: string
+          name: string
+          quote: string
+          reject_reason?: string | null
+          source_item_id: string
+          status?: string
+          term?: string | null
+          value?: string | null
+          who_can_buy?: string | null
+        }
+        Update: {
+          captured_via?: string
+          country?: string
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          framework_holder_account_id?: string | null
+          holders?: string | null
+          id?: string
+          name?: string
+          quote?: string
+          reject_reason?: string | null
+          source_item_id?: string
+          status?: string
+          term?: string | null
+          value?: string | null
+          who_can_buy?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "framework_country_fkey"
+            columns: ["country"]
+            isOneToOne: false
+            referencedRelation: "country"
+            referencedColumns: ["iso2"]
+          },
+          {
+            foreignKeyName: "framework_country_fkey"
+            columns: ["country"]
+            isOneToOne: false
+            referencedRelation: "v_country_market"
+            referencedColumns: ["country_code"]
+          },
+          {
+            foreignKeyName: "framework_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "framework_decided_by_fkey"
+            columns: ["decided_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "framework_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "framework_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "framework_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "framework_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
           },
         ]
       }
@@ -3571,7 +6652,42 @@ export type Database = {
             foreignKeyName: "import_row_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -3655,7 +6771,42 @@ export type Database = {
             foreignKeyName: "import_row_match_account_id_fkey"
             columns: ["match_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -3848,7 +6999,42 @@ export type Database = {
             foreignKeyName: "kundli_doc_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "kundli_doc_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "kundli_doc_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "kundli_doc_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "kundli_doc_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "kundli_doc_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -3883,6 +7069,7 @@ export type Database = {
       }
       lead: {
         Row: {
+          accept_batch_id: string | null
           account_id: string
           brief_id: string | null
           champion_id: string
@@ -3902,6 +7089,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          accept_batch_id?: string | null
           account_id: string
           brief_id?: string | null
           champion_id: string
@@ -3921,6 +7109,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          accept_batch_id?: string | null
           account_id?: string
           brief_id?: string | null
           champion_id?: string
@@ -3940,6 +7129,13 @@ export type Database = {
           updated_at?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "lead_accept_batch_id_fkey"
+            columns: ["accept_batch_id"]
+            isOneToOne: false
+            referencedRelation: "auto_accept_batch"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "lead_account_id_fkey"
             columns: ["account_id"]
@@ -3972,7 +7168,42 @@ export type Database = {
             foreignKeyName: "lead_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "lead_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "lead_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "lead_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "lead_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "lead_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -4011,6 +7242,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "lead_champion_id_fkey"
+            columns: ["champion_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["champion_id"]
+          },
+          {
             foreignKeyName: "lead_disqualified_by_fkey"
             columns: ["disqualified_by"]
             isOneToOne: false
@@ -4035,8 +7273,36 @@ export type Database = {
             foreignKeyName: "lead_first_signal_claim_id_fkey"
             columns: ["first_signal_claim_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
-            referencedColumns: ["anchor_claim_id"]
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "lead_first_signal_claim_id_fkey"
+            columns: ["first_signal_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "lead_first_signal_claim_id_fkey"
+            columns: ["first_signal_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "lead_first_signal_claim_id_fkey"
+            columns: ["first_signal_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "lead_first_signal_claim_id_fkey"
+            columns: ["first_signal_claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
           },
           {
             foreignKeyName: "lead_first_signal_claim_id_fkey"
@@ -4048,6 +7314,53 @@ export type Database = {
           {
             foreignKeyName: "lead_qualified_by_user_id_fkey"
             columns: ["qualified_by_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      market_report: {
+        Row: {
+          built_at: string | null
+          changes_md: string | null
+          covers: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          status: string
+          storage_path: string | null
+          version: number
+        }
+        Insert: {
+          built_at?: string | null
+          changes_md?: string | null
+          covers: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          status?: string
+          storage_path?: string | null
+          version: number
+        }
+        Update: {
+          built_at?: string | null
+          changes_md?: string | null
+          covers?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          status?: string
+          storage_path?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "market_report_created_by_fkey"
+            columns: ["created_by"]
             isOneToOne: false
             referencedRelation: "app_user"
             referencedColumns: ["id"]
@@ -4182,7 +7495,42 @@ export type Database = {
             foreignKeyName: "mention_resolved_account_id_fkey"
             columns: ["resolved_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "mention_resolved_account_id_fkey"
+            columns: ["resolved_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "mention_resolved_account_id_fkey"
+            columns: ["resolved_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "mention_resolved_account_id_fkey"
+            columns: ["resolved_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "mention_resolved_account_id_fkey"
+            columns: ["resolved_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "mention_resolved_account_id_fkey"
+            columns: ["resolved_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -4217,6 +7565,20 @@ export type Database = {
             foreignKeyName: "mention_resolved_edition_id_fkey"
             columns: ["resolved_edition_id"]
             isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "mention_resolved_edition_id_fkey"
+            columns: ["resolved_edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "mention_resolved_edition_id_fkey"
+            columns: ["resolved_edition_id"]
+            isOneToOne: false
             referencedRelation: "v_event_reach"
             referencedColumns: ["latest_edition_id"]
           },
@@ -4233,6 +7595,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "person"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mention_resolved_person_id_fkey"
+            columns: ["resolved_person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
           },
           {
             foreignKeyName: "mention_source_item_id_fkey"
@@ -4264,6 +7633,353 @@ export type Database = {
           },
           {
             foreignKeyName: "mention_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
+      messaging_cell: {
+        Row: {
+          confirmed_at: string | null
+          confirmed_by: string | null
+          country: string
+          created_at: string
+          id: string
+          note: string | null
+          playbook_id: string | null
+          segment: string
+          suggested_by: string | null
+          suggested_playbook_id: string | null
+          suggestion_reason: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          country: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          playbook_id?: string | null
+          segment: string
+          suggested_by?: string | null
+          suggested_playbook_id?: string | null
+          suggestion_reason?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          country?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          playbook_id?: string | null
+          segment?: string
+          suggested_by?: string | null
+          suggested_playbook_id?: string | null
+          suggestion_reason?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messaging_cell_confirmed_by_fkey"
+            columns: ["confirmed_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messaging_cell_country_fkey"
+            columns: ["country"]
+            isOneToOne: false
+            referencedRelation: "country"
+            referencedColumns: ["iso2"]
+          },
+          {
+            foreignKeyName: "messaging_cell_country_fkey"
+            columns: ["country"]
+            isOneToOne: false
+            referencedRelation: "v_country_market"
+            referencedColumns: ["country_code"]
+          },
+          {
+            foreignKeyName: "messaging_cell_playbook_id_fkey"
+            columns: ["playbook_id"]
+            isOneToOne: false
+            referencedRelation: "outreach_playbook"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messaging_cell_suggested_playbook_id_fkey"
+            columns: ["suggested_playbook_id"]
+            isOneToOne: false
+            referencedRelation: "outreach_playbook"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messaging_cell_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notification: {
+        Row: {
+          created_at: string
+          dedupe_key: string
+          id: string
+          kind: string
+          read_at: string | null
+          ref: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          dedupe_key: string
+          id?: string
+          kind: string
+          read_at?: string | null
+          ref: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          dedupe_key?: string
+          id?: string
+          kind?: string
+          read_at?: string | null
+          ref?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      outreach_playbook: {
+        Row: {
+          archived_at: string | null
+          created_at: string
+          created_by: string | null
+          fits: string | null
+          fits_view_id: string | null
+          id: string
+          name: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          archived_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          fits?: string | null
+          fits_view_id?: string | null
+          id?: string
+          name: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          archived_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          fits?: string | null
+          fits_view_id?: string | null
+          id?: string
+          name?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outreach_playbook_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "outreach_playbook_fits_view_id_fkey"
+            columns: ["fits_view_id"]
+            isOneToOne: false
+            referencedRelation: "saved_view"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      outreach_playbook_version: {
+        Row: {
+          id: string
+          playbook_id: string
+          saved_at: string
+          saved_by: string | null
+          steps: Json
+          talking_points: string | null
+          variables: string[]
+          version: number
+        }
+        Insert: {
+          id?: string
+          playbook_id: string
+          saved_at?: string
+          saved_by?: string | null
+          steps?: Json
+          talking_points?: string | null
+          variables?: string[]
+          version: number
+        }
+        Update: {
+          id?: string
+          playbook_id?: string
+          saved_at?: string
+          saved_by?: string | null
+          steps?: Json
+          talking_points?: string | null
+          variables?: string[]
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outreach_playbook_version_playbook_id_fkey"
+            columns: ["playbook_id"]
+            isOneToOne: false
+            referencedRelation: "outreach_playbook"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "outreach_playbook_version_saved_by_fkey"
+            columns: ["saved_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      page_media: {
+        Row: {
+          caption: string | null
+          created_at: string
+          found_as: string
+          id: string
+          kind: string
+          media_item_id: string | null
+          position: number
+          reason: string | null
+          source_item_id: string
+          status: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          caption?: string | null
+          created_at?: string
+          found_as: string
+          id?: string
+          kind: string
+          media_item_id?: string | null
+          position?: number
+          reason?: string | null
+          source_item_id: string
+          status?: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          caption?: string | null
+          created_at?: string
+          found_as?: string
+          id?: string
+          kind?: string
+          media_item_id?: string | null
+          position?: number
+          reason?: string | null
+          source_item_id?: string
+          status?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "page_media_media_item_id_fkey"
+            columns: ["media_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "page_media_media_item_id_fkey"
+            columns: ["media_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "page_media_media_item_id_fkey"
+            columns: ["media_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "page_media_media_item_id_fkey"
+            columns: ["media_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "page_media_media_item_id_fkey"
+            columns: ["media_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "page_media_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "page_media_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "page_media_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "page_media_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "page_media_source_item_id_fkey"
             columns: ["source_item_id"]
             isOneToOne: false
             referencedRelation: "v_unread_pages"
@@ -4359,6 +8075,179 @@ export type Database = {
           },
         ]
       }
+      partner: {
+        Row: {
+          account_id: string
+          created_at: string
+          created_by: string | null
+          crm_link_id: string | null
+          id: string
+          notes: string | null
+          partner_type: string
+          region: string | null
+          updated_at: string
+          website_item_id: string | null
+        }
+        Insert: {
+          account_id: string
+          created_at?: string
+          created_by?: string | null
+          crm_link_id?: string | null
+          id?: string
+          notes?: string | null
+          partner_type: string
+          region?: string | null
+          updated_at?: string
+          website_item_id?: string | null
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          created_by?: string | null
+          crm_link_id?: string | null
+          id?: string
+          notes?: string | null
+          partner_type?: string
+          region?: string | null
+          updated_at?: string
+          website_item_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_crm_link_id_fkey"
+            columns: ["crm_link_id"]
+            isOneToOne: true
+            referencedRelation: "crm_link"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_website_item_id_fkey"
+            columns: ["website_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_website_item_id_fkey"
+            columns: ["website_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "partner_website_item_id_fkey"
+            columns: ["website_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "partner_website_item_id_fkey"
+            columns: ["website_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "partner_website_item_id_fkey"
+            columns: ["website_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
       person: {
         Row: {
           country_code: string | null
@@ -4401,10 +8290,18 @@ export type Database = {
             referencedRelation: "person"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "person_merged_into_id_fkey"
+            columns: ["merged_into_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
         ]
       }
       person_email: {
         Row: {
+          accept_batch_id: string | null
           created_at: string
           created_by: string | null
           email: string
@@ -4416,6 +8313,7 @@ export type Database = {
           verified_by: string | null
         }
         Insert: {
+          accept_batch_id?: string | null
           created_at?: string
           created_by?: string | null
           email: string
@@ -4427,6 +8325,7 @@ export type Database = {
           verified_by?: string | null
         }
         Update: {
+          accept_batch_id?: string | null
           created_at?: string
           created_by?: string | null
           email?: string
@@ -4439,11 +8338,25 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "person_email_accept_batch_id_fkey"
+            columns: ["accept_batch_id"]
+            isOneToOne: false
+            referencedRelation: "auto_accept_batch"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "person_email_person_id_fkey"
             columns: ["person_id"]
             isOneToOne: false
             referencedRelation: "person"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "person_email_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
           },
           {
             foreignKeyName: "person_email_verified_by_fkey"
@@ -4762,6 +8675,7 @@ export type Database = {
       }
       research_answer: {
         Row: {
+          accept_batch_id: string | null
           account_id: string | null
           ai_run_id: string | null
           claim_id: string | null
@@ -4785,11 +8699,14 @@ export type Database = {
           updated_at: string
           value: Json
           verifier_note: string | null
+          verifier_reason: string | null
+          verifier_run_id: string | null
           verifier_verdict: string | null
           words: string
           words_en: string | null
         }
         Insert: {
+          accept_batch_id?: string | null
           account_id?: string | null
           ai_run_id?: string | null
           claim_id?: string | null
@@ -4813,11 +8730,14 @@ export type Database = {
           updated_at?: string
           value?: Json
           verifier_note?: string | null
+          verifier_reason?: string | null
+          verifier_run_id?: string | null
           verifier_verdict?: string | null
           words: string
           words_en?: string | null
         }
         Update: {
+          accept_batch_id?: string | null
           account_id?: string | null
           ai_run_id?: string | null
           claim_id?: string | null
@@ -4841,11 +8761,20 @@ export type Database = {
           updated_at?: string
           value?: Json
           verifier_note?: string | null
+          verifier_reason?: string | null
+          verifier_run_id?: string | null
           verifier_verdict?: string | null
           words?: string
           words_en?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "research_answer_accept_batch_id_fkey"
+            columns: ["accept_batch_id"]
+            isOneToOne: false
+            referencedRelation: "auto_accept_batch"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "research_answer_account_id_fkey"
             columns: ["account_id"]
@@ -4878,7 +8807,42 @@ export type Database = {
             foreignKeyName: "research_answer_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -4920,8 +8884,36 @@ export type Database = {
             foreignKeyName: "research_answer_claim_id_fkey"
             columns: ["claim_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
-            referencedColumns: ["anchor_claim_id"]
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "research_answer_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "research_answer_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "research_answer_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "research_answer_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
           },
           {
             foreignKeyName: "research_answer_claim_id_fkey"
@@ -4973,6 +8965,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "research_answer_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
+          {
             foreignKeyName: "research_answer_source_item_id_fkey"
             columns: ["source_item_id"]
             isOneToOne: false
@@ -5006,6 +9005,108 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_unread_pages"
             referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "research_answer_verifier_run_id_fkey"
+            columns: ["verifier_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      resource: {
+        Row: {
+          archived_at: string | null
+          campaigns_get: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: string
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          archived_at?: string | null
+          campaigns_get?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          archived_at?: string | null
+          campaigns_get?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resource_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      resource_version: {
+        Row: {
+          file_name: string
+          file_path: string
+          file_type: string
+          id: string
+          is_latest: boolean
+          resource_id: string
+          size_bytes: number
+          uploaded_at: string
+          uploaded_by: string | null
+          version: number
+        }
+        Insert: {
+          file_name: string
+          file_path: string
+          file_type: string
+          id?: string
+          is_latest?: boolean
+          resource_id: string
+          size_bytes: number
+          uploaded_at?: string
+          uploaded_by?: string | null
+          version: number
+        }
+        Update: {
+          file_name?: string
+          file_path?: string
+          file_type?: string
+          id?: string
+          is_latest?: boolean
+          resource_id?: string
+          size_bytes?: number
+          uploaded_at?: string
+          uploaded_by?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "resource_version_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "resource"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "resource_version_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -5073,6 +9174,306 @@ export type Database = {
             columns: ["changed_by"]
             isOneToOne: false
             referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_view: {
+        Row: {
+          archived_at: string | null
+          archived_by: string | null
+          created_at: string
+          filters: Json
+          id: string
+          name: string
+          owner_id: string
+          page: string
+          shared: boolean
+          updated_at: string
+        }
+        Insert: {
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          filters?: Json
+          id?: string
+          name: string
+          owner_id?: string
+          page: string
+          shared?: boolean
+          updated_at?: string
+        }
+        Update: {
+          archived_at?: string | null
+          archived_by?: string | null
+          created_at?: string
+          filters?: Json
+          id?: string
+          name?: string
+          owner_id?: string
+          page?: string
+          shared?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_view_archived_by_fkey"
+            columns: ["archived_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "saved_view_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      search_chunk: {
+        Row: {
+          account_id: string | null
+          chunk_no: number
+          content_hash: string
+          country: string | null
+          embed_model: string | null
+          embedding: string | null
+          entity_id: string
+          entity_kind: string
+          id: string
+          indexed_at: string
+          language: string | null
+          published_on: string | null
+          source_item_id: string | null
+          status: string | null
+          text: string
+          title: string | null
+          tsv: unknown
+        }
+        Insert: {
+          account_id?: string | null
+          chunk_no?: number
+          content_hash: string
+          country?: string | null
+          embed_model?: string | null
+          embedding?: string | null
+          entity_id: string
+          entity_kind: string
+          id?: string
+          indexed_at?: string
+          language?: string | null
+          published_on?: string | null
+          source_item_id?: string | null
+          status?: string | null
+          text: string
+          title?: string | null
+          tsv?: unknown
+        }
+        Update: {
+          account_id?: string | null
+          chunk_no?: number
+          content_hash?: string
+          country?: string | null
+          embed_model?: string | null
+          embedding?: string | null
+          entity_id?: string
+          entity_kind?: string
+          id?: string
+          indexed_at?: string
+          language?: string | null
+          published_on?: string | null
+          source_item_id?: string | null
+          status?: string | null
+          text?: string
+          title?: string | null
+          tsv?: unknown
+        }
+        Relationships: [
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "search_chunk_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
+      search_index_state: {
+        Row: {
+          cursor_at: string | null
+          entity_kind: string
+          rows_indexed: number
+          updated_at: string
+        }
+        Insert: {
+          cursor_at?: string | null
+          entity_kind: string
+          rows_indexed?: number
+          updated_at?: string
+        }
+        Update: {
+          cursor_at?: string | null
+          entity_kind?: string
+          rows_indexed?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      signal_summary: {
+        Row: {
+          ai_run_id: string | null
+          built_at: string
+          cited_claim_ids: string[]
+          input_hash: string | null
+          prompt_version_id: string | null
+          signal_key: string
+          text: string | null
+        }
+        Insert: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_claim_ids?: string[]
+          input_hash?: string | null
+          prompt_version_id?: string | null
+          signal_key: string
+          text?: string | null
+        }
+        Update: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_claim_ids?: string[]
+          input_hash?: string | null
+          prompt_version_id?: string | null
+          signal_key?: string
+          text?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signal_summary_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "signal_summary_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "prompt_version"
             referencedColumns: ["id"]
           },
         ]
@@ -5149,6 +9550,7 @@ export type Database = {
           language: string | null
           normalized_url: string
           origin_item_id: string | null
+          parent_item_id: string | null
           publish_date: string | null
           publisher: string | null
           snapshot_path: string | null
@@ -5175,6 +9577,7 @@ export type Database = {
           language?: string | null
           normalized_url: string
           origin_item_id?: string | null
+          parent_item_id?: string | null
           publish_date?: string | null
           publisher?: string | null
           snapshot_path?: string | null
@@ -5201,6 +9604,7 @@ export type Database = {
           language?: string | null
           normalized_url?: string
           origin_item_id?: string | null
+          parent_item_id?: string | null
           publish_date?: string | null
           publisher?: string | null
           snapshot_path?: string | null
@@ -5244,6 +9648,41 @@ export type Database = {
           {
             foreignKeyName: "source_item_origin_item_id_fkey"
             columns: ["origin_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "source_item_parent_item_id_fkey"
+            columns: ["parent_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "source_item_parent_item_id_fkey"
+            columns: ["parent_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "source_item_parent_item_id_fkey"
+            columns: ["parent_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "source_item_parent_item_id_fkey"
+            columns: ["parent_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "source_item_parent_item_id_fkey"
+            columns: ["parent_item_id"]
             isOneToOne: false
             referencedRelation: "v_unread_pages"
             referencedColumns: ["source_item_id"]
@@ -5455,7 +9894,42 @@ export type Database = {
             foreignKeyName: "suppression_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -5568,7 +10042,42 @@ export type Database = {
             foreignKeyName: "warm_path_connector_account_id_fkey"
             columns: ["connector_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_connector_account_id_fkey"
+            columns: ["connector_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_connector_account_id_fkey"
+            columns: ["connector_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_connector_account_id_fkey"
+            columns: ["connector_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_connector_account_id_fkey"
+            columns: ["connector_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_connector_account_id_fkey"
+            columns: ["connector_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -5593,6 +10102,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "warm_path_connector_person_id_fkey"
+            columns: ["connector_person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
+          {
             foreignKeyName: "warm_path_decided_by_fkey"
             columns: ["decided_by"]
             isOneToOne: false
@@ -5605,6 +10121,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "rule_version"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "warm_path_rule_version_id_fkey"
+            columns: ["rule_version_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_market"
+            referencedColumns: ["rule_version_id"]
           },
           {
             foreignKeyName: "warm_path_target_account_id_fkey"
@@ -5638,7 +10161,42 @@ export type Database = {
             foreignKeyName: "warm_path_target_account_id_fkey"
             columns: ["target_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_target_account_id_fkey"
+            columns: ["target_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_target_account_id_fkey"
+            columns: ["target_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_target_account_id_fkey"
+            columns: ["target_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_target_account_id_fkey"
+            columns: ["target_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_target_account_id_fkey"
+            columns: ["target_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -5661,6 +10219,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "person"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "warm_path_target_person_id_fkey"
+            columns: ["target_person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
           },
         ]
       }
@@ -5717,7 +10282,42 @@ export type Database = {
             foreignKeyName: "crm_link_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -5771,11 +10371,26 @@ export type Database = {
         }
         Relationships: []
       }
+      v_account_timeline_live: {
+        Row: {
+          account_id: string | null
+          detail: Json | null
+          kind: string | null
+          occurred_at: string | null
+          origin: string | null
+          ref_id: string | null
+          source_item_id: string | null
+          status: string | null
+          title: string | null
+        }
+        Relationships: []
+      }
       v_ai_acceptance: {
         Row: {
           accepted: number | null
           decided: number | null
           edited: number | null
+          kept: number | null
           prompt_label: string | null
           prompt_version_id: string | null
           question: string | null
@@ -5789,6 +10404,7 @@ export type Database = {
           source_id: string | null
           source_name: string | null
           step: string | null
+          undone: number | null
           week: string | null
         }
         Relationships: [
@@ -5842,6 +10458,113 @@ export type Database = {
             columns: ["source_id"]
             isOneToOne: false
             referencedRelation: "source"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_auto_accept_item: {
+        Row: {
+          accepted_at: string | null
+          account_id: string | null
+          answer_ids: string[] | null
+          batch_id: string | null
+          kind: string | null
+          reason: string | null
+          ref_id: string | null
+          review_state: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_item_review_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
             referencedColumns: ["id"]
           },
         ]
@@ -6048,6 +10771,133 @@ export type Database = {
           },
         ]
       }
+      v_campaign_contact: {
+        Row: {
+          account_id: string | null
+          account_name: string | null
+          added_at: string | null
+          campaign_id: string | null
+          country_code: string | null
+          email: string | null
+          full_name: string | null
+          id: string | null
+          opening_line: string | null
+          person_id: string | null
+          personal_cited_claim_ids: string[] | null
+          personal_origin: string | null
+          personal_set_at: string | null
+          personal_status: string | null
+          sending_state: string | null
+          why_now: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "person"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
+        ]
+      }
       v_champion_profile: {
         Row: {
           account_id: string | null
@@ -6130,6 +10980,102 @@ export type Database = {
         }
         Relationships: []
       }
+      v_contact_list: {
+        Row: {
+          account_id: string | null
+          account_name: string | null
+          agency_type: string | null
+          ai_answer_id: string | null
+          ai_proposed_status: string | null
+          champion_id: string | null
+          contact_status: string | null
+          contact_status_origin: string | null
+          contact_status_set_at: string | null
+          contact_status_set_by: string | null
+          country_code: string | null
+          email_state: string | null
+          employment_end_date: string | null
+          employment_id: string | null
+          full_name: string | null
+          is_former: boolean | null
+          native_name: string | null
+          next_edition_id: string | null
+          next_event_date: string | null
+          next_event_name: string | null
+          next_series_id: string | null
+          owner_user_id: string | null
+          person_id: string | null
+          role_last_confirmed: string | null
+          tier: number | null
+          title: string | null
+          title_native: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_owner_user_id_fkey"
+            columns: ["owner_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "champion_contact_status_set_by_fkey"
+            columns: ["contact_status_set_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_country_market: {
+        Row: {
+          accepted_facts: number | null
+          accounts: number | null
+          accounts_with_dock: number | null
+          binding_rule: boolean | null
+          chinese_rule_label: string | null
+          chinese_rule_level: string | null
+          competitor: number | null
+          computed_priority: string | null
+          country_code: string | null
+          dji_not_verified: number | null
+          dji_verified: number | null
+          dji_verified_by_hand: number | null
+          eea: boolean | null
+          eu: boolean | null
+          languages: string[] | null
+          maker_not_named: number | null
+          name: string | null
+          open_dock_tenders: number | null
+          police_fire_ban: boolean | null
+          priority_override: string | null
+          priority_override_at: string | null
+          priority_override_by: string | null
+          priority_override_reason: string | null
+          proposed_facts: number | null
+          region: string | null
+          rule_version_id: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "country_priority_override_by_fkey"
+            columns: ["priority_override_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_country_resellers: {
+        Row: {
+          account_id: string | null
+          country_code: string | null
+          domain: string | null
+          name: string | null
+          resells_for: string | null
+        }
+        Relationships: []
+      }
       v_dfr_account_profile: {
         Row: {
           account_id: string | null
@@ -6149,7 +11095,73 @@ export type Database = {
           created_at: string | null
           crm_systems: string[] | null
           dji_dock_proven: boolean | null
+          dock_expansion_claim_id: string | null
+          dock_expansion_stage: string | null
+          dock_stage: string | null
+          dock_stage_anchor_claim_id: string | null
+          dock_stage_event_date: string | null
           domain: string | null
+          expansion_claim_id: string | null
+          expansion_stage: string | null
+          fit_override: number | null
+          fit_score: number | null
+          intent_score: number | null
+          kind: string | null
+          last_claim_at: string | null
+          native_name: string | null
+          next_step: string | null
+          open_answers: number | null
+          owner_user_id: string | null
+          parent_account_id: string | null
+          parent_dji_dock_proven: boolean | null
+          path_in: string | null
+          region: string | null
+          research_status: string | null
+          researched_at: string | null
+          score: number | null
+          score_breakdown: Json | null
+          scored_at: string | null
+          scuba_manual: Json | null
+          size_band: string | null
+          stage: string | null
+          stage_date_stated: boolean | null
+          stage_event_date: string | null
+          stage_held_ended: number | null
+          stage_seen_date: string | null
+          stage_stale: boolean | null
+          tier: number | null
+          warm_path_strength: string | null
+          way_in: string | null
+        }
+        Relationships: []
+      }
+      v_dfr_account_profile_base: {
+        Row: {
+          account_id: string | null
+          agency_type: string | null
+          alias_count: number | null
+          anchor_claim_id: string | null
+          block_strength: string | null
+          candidate_count: number | null
+          canonical_name: string | null
+          child_count: number | null
+          children_best_tier: number | null
+          children_dji: number | null
+          children_pending: number | null
+          claim_count: number | null
+          computed_tier: number | null
+          country_code: string | null
+          created_at: string | null
+          crm_systems: string[] | null
+          dji_dock_proven: boolean | null
+          dock_expansion_claim_id: string | null
+          dock_expansion_stage: string | null
+          dock_stage: string | null
+          dock_stage_anchor_claim_id: string | null
+          dock_stage_event_date: string | null
+          domain: string | null
+          expansion_claim_id: string | null
+          expansion_stage: string | null
           fit_override: number | null
           kind: string | null
           last_claim_at: string | null
@@ -6171,6 +11183,7 @@ export type Database = {
           stage: string | null
           stage_date_stated: boolean | null
           stage_event_date: string | null
+          stage_held_ended: number | null
           stage_seen_date: string | null
           stage_stale: boolean | null
           tier: number | null
@@ -6217,7 +11230,193 @@ export type Database = {
             foreignKeyName: "account_parent_account_id_fkey"
             columns: ["parent_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+        ]
+      }
+      v_dfr_account_profile_live: {
+        Row: {
+          account_id: string | null
+          agency_type: string | null
+          alias_count: number | null
+          anchor_claim_id: string | null
+          block_strength: string | null
+          candidate_count: number | null
+          canonical_name: string | null
+          child_count: number | null
+          children_best_tier: number | null
+          children_dji: number | null
+          children_pending: number | null
+          claim_count: number | null
+          computed_tier: number | null
+          country_code: string | null
+          created_at: string | null
+          crm_systems: string[] | null
+          dji_dock_proven: boolean | null
+          dock_expansion_claim_id: string | null
+          dock_expansion_stage: string | null
+          dock_stage: string | null
+          dock_stage_anchor_claim_id: string | null
+          dock_stage_event_date: string | null
+          domain: string | null
+          expansion_claim_id: string | null
+          expansion_stage: string | null
+          fit_override: number | null
+          fit_score: number | null
+          intent_score: number | null
+          kind: string | null
+          last_claim_at: string | null
+          native_name: string | null
+          next_step: string | null
+          open_answers: number | null
+          owner_user_id: string | null
+          parent_account_id: string | null
+          parent_dji_dock_proven: boolean | null
+          path_in: string | null
+          region: string | null
+          research_status: string | null
+          researched_at: string | null
+          score: number | null
+          score_breakdown: Json | null
+          scored_at: string | null
+          scuba_manual: Json | null
+          size_band: string | null
+          stage: string | null
+          stage_date_stated: boolean | null
+          stage_event_date: string | null
+          stage_held_ended: number | null
+          stage_seen_date: string | null
+          stage_stale: boolean | null
+          tier: number | null
+          warm_path_strength: string | null
+          way_in: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_owner_user_id_fkey"
+            columns: ["owner_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -6270,6 +11469,99 @@ export type Database = {
             foreignKeyName: "event_edition_series_id_fkey"
             columns: ["series_id"]
             isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_series_id"]
+          },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["series_id"]
+          },
+        ]
+      }
+      v_event_outcome: {
+        Row: {
+          accounts_met: number | null
+          activity_since: number | null
+          attending: boolean | null
+          cost: number | null
+          currency: string | null
+          decision: string | null
+          edition_id: string | null
+          ended_on: string | null
+          event_over: boolean | null
+          inbound_requests: number | null
+          kind: string | null
+          meetings_held: number | null
+          series_id: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "event_series"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_series_id"]
+          },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["series_id"]
+          },
+        ]
+      }
+      v_event_partners: {
+        Row: {
+          account_id: string | null
+          city: string | null
+          edition_id: string | null
+          edition_label: string | null
+          edition_status: string | null
+          end_date: string | null
+          partner_id: string | null
+          partner_name: string | null
+          partner_type: string | null
+          person_id: string | null
+          person_name: string | null
+          role: string | null
+          series_id: string | null
+          series_name: string | null
+          source_item_id: string | null
+          start_date: string | null
+          via: string | null
+          words: string | null
+          year: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "event_series"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_series_id"]
+          },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
             referencedRelation: "v_event_reach"
             referencedColumns: ["series_id"]
           },
@@ -6293,6 +11585,7 @@ export type Database = {
           next_start: string | null
           next_status: string | null
           next_year: number | null
+          partners: number | null
           people: number | null
           series_id: string | null
           target_accounts: number | null
@@ -6372,7 +11665,42 @@ export type Database = {
             foreignKeyName: "feed_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -6446,7 +11774,42 @@ export type Database = {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
             columns: ["account_hint_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -6577,7 +11940,42 @@ export type Database = {
             foreignKeyName: "import_row_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -6661,7 +12059,42 @@ export type Database = {
             foreignKeyName: "import_row_match_account_id_fkey"
             columns: ["match_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -6677,6 +12110,152 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_waiver_list"
             referencedColumns: ["account_id"]
+          },
+        ]
+      }
+      v_lead_board: {
+        Row: {
+          account_id: string | null
+          account_name: string | null
+          agency_type: string | null
+          approachable_contacts: number | null
+          board_column: string | null
+          country_code: string | null
+          deal_crm_name: string | null
+          deal_crm_status: string | null
+          deal_crm_system: string | null
+          disqualified_at: string | null
+          disqualify_reason: string | null
+          dock_claim_id: string | null
+          in_campaign: boolean | null
+          lead_id: string | null
+          lead_state: string | null
+          lead_status: string | null
+          missing: string[] | null
+          owner_user_id: string | null
+          qualified_at: string | null
+          score: number | null
+          tier: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_owner_user_id_fkey"
+            columns: ["owner_user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_outreach_contact: {
+        Row: {
+          account_id: string | null
+          account_name: string | null
+          country_code: string | null
+          email: string | null
+          full_name: string | null
+          person_id: string | null
+          sending_state: string | null
+          title: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "person"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employment_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
           },
         ]
       }
@@ -6814,7 +12393,42 @@ export type Database = {
             foreignKeyName: "research_answer_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -6917,6 +12531,58 @@ export type Database = {
           },
         ]
       }
+      v_signal: {
+        Row: {
+          account_id: string | null
+          account_name: string | null
+          agency_type: string | null
+          bid_id: string | null
+          bid_stage: string | null
+          claim_id: string | null
+          country_code: string | null
+          detail: Json | null
+          occurred_at: string | null
+          party_name: string | null
+          priority: boolean | null
+          priority_rule: string | null
+          quote: string | null
+          register_record_id: string | null
+          review_state: string | null
+          reviewed: boolean | null
+          signal_key: string | null
+          signal_type: string | null
+          source_item_id: string | null
+          source_kind: string | null
+          title: string | null
+        }
+        Relationships: []
+      }
+      v_signal_live: {
+        Row: {
+          account_id: string | null
+          account_name: string | null
+          agency_type: string | null
+          bid_id: string | null
+          bid_stage: string | null
+          claim_id: string | null
+          country_code: string | null
+          detail: Json | null
+          occurred_at: string | null
+          party_name: string | null
+          priority: boolean | null
+          priority_rule: string | null
+          quote: string | null
+          register_record_id: string | null
+          review_state: string | null
+          reviewed: boolean | null
+          signal_key: string | null
+          signal_type: string | null
+          source_item_id: string | null
+          source_kind: string | null
+          title: string | null
+        }
+        Relationships: []
+      }
       v_signal_queue: {
         Row: {
           account_name: string | null
@@ -6984,7 +12650,42 @@ export type Database = {
             foreignKeyName: "claim_subject_account_id_fkey"
             columns: ["subject_account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -7008,7 +12709,39 @@ export type Database = {
             referencedRelation: "person"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "claim_subject_person_id_fkey"
+            columns: ["subject_person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
         ]
+      }
+      v_source_tree: {
+        Row: {
+          account_id: string | null
+          applies_to: Json | null
+          cadence_days: number | null
+          country: string | null
+          enabled: boolean | null
+          feed_id: string | null
+          kind: string | null
+          lane: string | null
+          last_run_at: string | null
+          level: string | null
+          name: string | null
+          notify: string | null
+          pages_read: number | null
+          pages_with_facts: number | null
+          row_kind: string | null
+          schedule: string | null
+          source_url: string | null
+          sources: number | null
+          status: string | null
+          trust: string | null
+        }
+        Relationships: []
       }
       v_stale_records: {
         Row: {
@@ -7079,7 +12812,42 @@ export type Database = {
             foreignKeyName: "suppression_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -7251,7 +13019,42 @@ export type Database = {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
             columns: ["account_hint_id"]
             isOneToOne: false
-            referencedRelation: "v_dfr_account_profile"
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
             referencedColumns: ["account_id"]
           },
           {
@@ -7365,6 +13168,18 @@ export type Database = {
       }
     }
     Functions: {
+      aa_settle_batch: { Args: { p_batch_id: string }; Returns: undefined }
+      aa_undo_item: {
+        Args: {
+          p_batch_id: string
+          p_kind: string
+          p_reason: string
+          p_ref_id: string
+          p_strict: boolean
+        }
+        Returns: string
+      }
+      account_countries: { Args: never; Returns: string[] }
       account_overview: {
         Args: { p_show_blocked?: boolean; p_show_crm?: boolean }
         Returns: Json
@@ -7389,7 +13204,14 @@ export type Database = {
           created_at: string | null
           crm_systems: string[] | null
           dji_dock_proven: boolean | null
+          dock_expansion_claim_id: string | null
+          dock_expansion_stage: string | null
+          dock_stage: string | null
+          dock_stage_anchor_claim_id: string | null
+          dock_stage_event_date: string | null
           domain: string | null
+          expansion_claim_id: string | null
+          expansion_stage: string | null
           fit_override: number | null
           kind: string | null
           last_claim_at: string | null
@@ -7411,6 +13233,7 @@ export type Database = {
           stage: string | null
           stage_date_stated: boolean | null
           stage_event_date: string | null
+          stage_held_ended: number | null
           stage_seen_date: string | null
           stage_stale: boolean | null
           tier: number | null
@@ -7419,7 +13242,7 @@ export type Database = {
         }[]
         SetofOptions: {
           from: "*"
-          to: "v_dfr_account_profile"
+          to: "v_dfr_account_profile_base"
           isOneToOne: false
           isSetofReturn: true
         }
@@ -7434,6 +13257,20 @@ export type Database = {
         }
         Returns: string
       }
+      add_campaign_contacts: {
+        Args: { p_campaign_id: string; p_contacts: Json }
+        Returns: number
+      }
+      add_contact: {
+        Args: {
+          p_account_id: string
+          p_person_id: string
+          p_reason?: string
+          p_research_answer_id?: string
+          p_status: string
+        }
+        Returns: string
+      }
       add_employment: {
         Args: {
           p_account_id: string
@@ -7444,6 +13281,17 @@ export type Database = {
           p_title_native?: string
           p_unit?: string
           p_verified_by_claim_id?: string
+        }
+        Returns: string
+      }
+      add_event_meeting: {
+        Args: {
+          p_account_id?: string
+          p_edition_id: string
+          p_goal?: string
+          p_meet_at?: string
+          p_owner_user_id?: string
+          p_person_id: string
         }
         Returns: string
       }
@@ -7467,6 +13315,21 @@ export type Database = {
           p_quote_translation?: string
           p_source_item_id: string
           p_stance?: string
+        }
+        Returns: string
+      }
+      add_framework: {
+        Args: {
+          p_captured_via?: string
+          p_country: string
+          p_holder_account_id: string
+          p_holders: string
+          p_name: string
+          p_quote: string
+          p_source_item_id: string
+          p_term: string
+          p_value: string
+          p_who_can_buy: string
         }
         Returns: string
       }
@@ -7501,9 +13364,39 @@ export type Database = {
           resolved_id: string
         }[]
       }
+      add_partner: {
+        Args: {
+          p_account_id: string
+          p_crm_link_id?: string
+          p_notes?: string
+          p_partner_type: string
+          p_region?: string
+          p_website_item_id?: string
+        }
+        Returns: string
+      }
       add_person_email: {
         Args: { p_email: string; p_person_id: string; p_status?: string }
         Returns: string
+      }
+      add_program_member: {
+        Args: {
+          p_claim_id: string
+          p_member: string
+          p_program_account: string
+          p_reason?: string
+        }
+        Returns: string
+      }
+      add_resource_version: {
+        Args: {
+          p_file_name: string
+          p_file_path: string
+          p_file_type: string
+          p_resource_id: string
+          p_size_bytes: number
+        }
+        Returns: number
       }
       add_source_item: {
         Args: {
@@ -7515,6 +13408,7 @@ export type Database = {
           p_is_primary_publisher?: boolean
           p_language?: string
           p_normalized_url: string
+          p_parent_item_id?: string
           p_publish_date?: string
           p_publisher?: string
           p_snapshot_path?: string
@@ -7552,6 +13446,13 @@ export type Database = {
           p_stage: string
         }
         Returns: undefined
+      }
+      agency_type_counts: {
+        Args: { p_country: string }
+        Returns: {
+          accounts: number
+          agency_type: string
+        }[]
       }
       ai_enabled: {
         Args: { p_source_id?: string; p_step: string }
@@ -7608,6 +13509,14 @@ export type Database = {
           to_review: number
         }[]
       }
+      approve_personal_fields: {
+        Args: {
+          p_campaign_contact_id: string
+          p_opening_line: string
+          p_why_now: string
+        }
+        Returns: undefined
+      }
       approve_rank_ladder: { Args: { p_ladder_id: string }; Returns: undefined }
       attach_bid_document: {
         Args: {
@@ -7620,6 +13529,11 @@ export type Database = {
         Returns: string
       }
       authorize: { Args: { requested_permission: string }; Returns: boolean }
+      auto_accept_email: { Args: never; Returns: string }
+      begin_accept_batch: {
+        Args: { p_account_id: string; p_run_ref?: string }
+        Returns: string
+      }
       bid_can_move: { Args: { p_from: string; p_to: string }; Returns: boolean }
       block_hit_count: { Args: { p_block_id: string }; Returns: undefined }
       block_thing: {
@@ -7636,6 +13550,7 @@ export type Database = {
         }
         Returns: string
       }
+      cancel_invite: { Args: { p_invite_id: string }; Returns: undefined }
       chat_save: {
         Args: {
           p_context: Json
@@ -7655,9 +13570,22 @@ export type Database = {
         Args: { p_account_id: string; p_link_id: string }
         Returns: undefined
       }
+      confirm_messaging_cell: {
+        Args: {
+          p_country: string
+          p_playbook_id: string
+          p_reason: string
+          p_segment: string
+        }
+        Returns: string
+      }
       confirm_register_terms: {
         Args: { p_feed_id: string; p_note: string }
         Returns: undefined
+      }
+      contact_has_proof: {
+        Args: { p_account_id: string; p_person_id: string }
+        Returns: string
       }
       count_refused_website: { Args: { p_url: string }; Returns: undefined }
       create_account: {
@@ -7697,6 +13625,14 @@ export type Database = {
           p_owner_user_id?: string
           p_path_type?: string
           p_trigger_claim_id?: string
+        }
+        Returns: string
+      }
+      create_campaign: {
+        Args: {
+          p_audience_account_id: string
+          p_audience_view_id: string
+          p_name: string
         }
         Returns: string
       }
@@ -7766,6 +13702,7 @@ export type Database = {
       create_feed: {
         Args: {
           p_account_id?: string
+          p_applies_to?: Json
           p_budget_month?: number
           p_budget_run?: number
           p_cadence_days?: number
@@ -7774,9 +13711,13 @@ export type Database = {
           p_kind: string
           p_lane: string
           p_language?: string
+          p_level?: string
           p_name: string
           p_note?: string
+          p_notify?: string
+          p_schedule?: string
           p_source_url?: string
+          p_trust?: string
         }
         Returns: string
       }
@@ -7809,6 +13750,11 @@ export type Database = {
         }
         Returns: string
       }
+      create_resource: {
+        Args: { p_campaigns_get?: string; p_kind: string; p_name: string }
+        Returns: string
+      }
+      current_accept_batch: { Args: never; Returns: string }
       custom_access_token_hook: { Args: { event: Json }; Returns: Json }
       decide_answer: {
         Args: {
@@ -7824,6 +13770,20 @@ export type Database = {
         Args: { p_decision: string; p_hit_id: string }
         Returns: undefined
       }
+      decide_country_fact: {
+        Args: {
+          p_covers_police_fire?: boolean
+          p_decision: string
+          p_id: string
+          p_note?: string
+          p_reason?: string
+        }
+        Returns: undefined
+      }
+      decide_framework: {
+        Args: { p_decision: string; p_id: string; p_reason?: string }
+        Returns: undefined
+      }
       decide_import_row: {
         Args: {
           p_account_id?: string
@@ -7832,6 +13792,11 @@ export type Database = {
           p_row_id: string
         }
         Returns: string
+      }
+      delete_view: { Args: { p_id: string }; Returns: undefined }
+      detect_account_changes: {
+        Args: { p_priority?: Json; p_run_id: string }
+        Returns: number
       }
       discard_import_batch: {
         Args: { p_batch_id: string; p_reason?: string }
@@ -7851,6 +13816,10 @@ export type Database = {
       }
       end_employment: {
         Args: { p_employment_id: string; p_end_date: string; p_reason?: string }
+        Returns: undefined
+      }
+      end_program_member: {
+        Args: { p_id: string; p_reason: string; p_until: string }
         Returns: undefined
       }
       end_suppression: {
@@ -7873,6 +13842,7 @@ export type Database = {
           p_cost_usd?: number
           p_error?: string
           p_failing_since?: string
+          p_keep_due?: boolean
           p_last_alert_at?: string
           p_last_reasons?: string[]
           p_rows_in?: number
@@ -7883,6 +13853,10 @@ export type Database = {
           p_strikes?: number
         }
         Returns: undefined
+      }
+      feed_schedule_cadence: {
+        Args: { p_current: number; p_schedule: string }
+        Returns: number
       }
       find_mention_block: {
         Args: {
@@ -7903,12 +13877,19 @@ export type Database = {
           strength: string
         }[]
       }
+      finish_accept_batch: { Args: { p_batch_id: string }; Returns: number }
       import_find_parent: {
         Args: { p_country: string; p_name: string }
         Returns: string
       }
       import_finish_batch: { Args: { p_batch_id: string }; Returns: undefined }
       import_match_row: { Args: { p_row_id: string }; Returns: string }
+      invite_member: {
+        Args: { p_email: string; p_role: string }
+        Returns: string
+      }
+      is_auto_accept_user: { Args: never; Returns: boolean }
+      is_eu_eea: { Args: { p_country: string }; Returns: boolean }
       is_service_role: { Args: never; Returns: boolean }
       job_begin: {
         Args: { p_job: string; p_stale_minutes?: number }
@@ -7927,6 +13908,12 @@ export type Database = {
         }
         Returns: undefined
       }
+      keep_accept_batch: { Args: { p_batch_id: string }; Returns: number }
+      keep_accept_item: {
+        Args: { p_batch_id: string; p_kind: string; p_ref_id: string }
+        Returns: undefined
+      }
+      keep_all_for_account: { Args: { p_account_id: string }; Returns: number }
       lead_gate: {
         Args: {
           p_account_id: string
@@ -7952,6 +13939,7 @@ export type Database = {
         Args: { p_crm_system: string; p_started: string }
         Returns: number
       }
+      mark_notifications_read: { Args: { p_ids?: string[] }; Returns: number }
       mark_prompt_reviewed: {
         Args: { p_id: string; p_note?: string }
         Returns: undefined
@@ -7995,6 +13983,16 @@ export type Database = {
         Returns: string
       }
       nav_counts: { Args: never; Returns: Json }
+      nav_counts_live: { Args: never; Returns: Json }
+      outreach_campaign_editable: {
+        Args: { p_campaign_id: string }
+        Returns: undefined
+      }
+      outreach_sending_state: {
+        Args: { p_account_id: string; p_person_id: string }
+        Returns: string
+      }
+      outreach_steps_ok: { Args: { p_steps: Json }; Returns: boolean }
       promote_champion: {
         Args: { p_champion_id: string; p_reason: string }
         Returns: undefined
@@ -8020,6 +14018,22 @@ export type Database = {
         }
         Returns: string
       }
+      propose_country_fact: {
+        Args: {
+          p_captured_via?: string
+          p_country: string
+          p_covers_police_fire?: boolean
+          p_fact: string
+          p_label: string
+          p_means_for_us: string
+          p_quote: string
+          p_rule_level?: string
+          p_section: string
+          p_source_item_id: string
+          p_who_decides?: string
+        }
+        Returns: string
+      }
       qualify_lead: {
         Args: {
           p_account_id: string
@@ -8040,6 +14054,15 @@ export type Database = {
         Returns: string
       }
       recompute_confidence: { Args: { p_claim_id: string }; Returns: undefined }
+      record_compliance_signoff: {
+        Args: {
+          p_document: string
+          p_region: string
+          p_signed_by: string
+          p_signed_on: string
+        }
+        Returns: string
+      }
       record_feed_hit: {
         Args: {
           p_account_hint_id?: string
@@ -8061,6 +14084,20 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_market_report: {
+        Args: {
+          p_changes_md?: string
+          p_covers: string
+          p_name: string
+          p_status: string
+          p_storage_path?: string
+        }
+        Returns: string
+      }
+      record_page_media: {
+        Args: { p_media: Json; p_source_item_id: string }
+        Returns: number
+      }
       record_prompt_eval: {
         Args: { p_id: string; p_score: Json }
         Returns: undefined
@@ -8076,6 +14113,8 @@ export type Database = {
         }
         Returns: string
       }
+      refresh_account_profile: { Args: never; Returns: string }
+      refresh_read_model: { Args: { p_force?: boolean }; Returns: string }
       refresh_warm_paths: {
         Args: {
           p_paths: Json
@@ -8086,6 +14125,14 @@ export type Database = {
       }
       reject_crm_link: {
         Args: { p_account_id: string; p_link_id: string }
+        Returns: undefined
+      }
+      reject_personal_fields: {
+        Args: { p_campaign_contact_id: string }
+        Returns: undefined
+      }
+      remove_campaign_contact: {
+        Args: { p_campaign_id: string; p_person_id: string }
         Returns: undefined
       }
       remove_evidence: {
@@ -8123,6 +14170,40 @@ export type Database = {
         Args: { p_default: number; p_key: string; p_rule: string }
         Returns: number
       }
+      save_account_score: {
+        Args: {
+          p_account_id: string
+          p_breakdown: Json
+          p_fit: number
+          p_intent: number
+          p_rule_version_id: string
+        }
+        Returns: Json
+      }
+      save_agent_skill: {
+        Args: {
+          p_body_md: string
+          p_description: string
+          p_live?: boolean
+          p_name: string
+          p_origin: string
+          p_reason?: string
+          p_source_url?: string
+        }
+        Returns: string
+      }
+      save_ai_text: {
+        Args: {
+          p_ai_run_id: string
+          p_cited: string[]
+          p_fields: Json
+          p_input_hash: string
+          p_key: string
+          p_kind: string
+          p_prompt_version_id?: string
+        }
+        Returns: undefined
+      }
       save_kundli_doc: {
         Args: {
           p_account_id: string
@@ -8145,6 +14226,30 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_personal_fields: {
+        Args: {
+          p_ai_run_id: string
+          p_campaign_contact_id: string
+          p_cited: string[]
+          p_input_hash: string
+          p_opening_line: string
+          p_why_now: string
+        }
+        Returns: boolean
+      }
+      save_playbook_version: {
+        Args: {
+          p_fits: string
+          p_fits_view_id: string
+          p_name: string
+          p_playbook_id: string
+          p_status: string
+          p_steps: Json
+          p_talking_points: string
+          p_variables: string[]
+        }
+        Returns: Json
+      }
       save_rank_ladder: {
         Args: {
           p_agency_type: string
@@ -8157,21 +14262,72 @@ export type Database = {
         }
         Returns: string
       }
-      save_scuba_suggestion: {
+      save_view: {
         Args: {
-          p_account_id: string
-          p_breakdown: Json
-          p_rule_version_id: string
+          p_filters: Json
+          p_name: string
+          p_page: string
+          p_shared?: boolean
         }
-        Returns: Json
+        Returns: string
       }
-      scuba_recalc: { Args: { p_account_id: string }; Returns: undefined }
+      search_chunk_replace: {
+        Args: { p_chunks: Json; p_entity_id: string; p_entity_kind: string }
+        Returns: number
+      }
+      search_chunk_replace_many: { Args: { p_items: Json }; Returns: number }
+      search_chunk_set_embeddings: {
+        Args: { p_embed_model: string; p_rows: Json }
+        Returns: number
+      }
+      search_chunks: {
+        Args: {
+          p_embedding?: string
+          p_filters?: Json
+          p_full_text_weight?: number
+          p_k?: number
+          p_query: string
+          p_rrf_k?: number
+          p_semantic_weight?: number
+        }
+        Returns: {
+          account_id: string
+          chunk_no: number
+          country: string
+          entity_id: string
+          entity_kind: string
+          id: string
+          language: string
+          published_on: string
+          score: number
+          source_item_id: string
+          status: string
+          text: string
+          title: string
+        }[]
+      }
+      search_index_set_cursor: {
+        Args: { p_cursor_at: string; p_entity_kind: string; p_rows: number }
+        Returns: undefined
+      }
       seed_prompt_version: {
         Args: { p_body: string; p_model?: string; p_step: string }
         Returns: string
       }
+      set_account_owner: {
+        Args: {
+          p_account_ids: string[]
+          p_owner_user_id: string
+          p_reason?: string
+        }
+        Returns: number
+      }
       set_account_parent: {
         Args: { p_account_id: string; p_parent_id: string; p_reason?: string }
+        Returns: undefined
+      }
+      set_agent_skill_status: {
+        Args: { p_id: string; p_reason?: string; p_status: string }
         Returns: undefined
       }
       set_ai_switch: {
@@ -8184,7 +14340,13 @@ export type Database = {
         Returns: undefined
       }
       set_answer_verdict: {
-        Args: { p_answer_id: string; p_note?: string; p_verdict: string }
+        Args: {
+          p_answer_id: string
+          p_note?: string
+          p_reason?: string
+          p_run_id?: string
+          p_verdict: string
+        }
         Returns: undefined
       }
       set_bid_details: {
@@ -8213,6 +14375,36 @@ export type Database = {
         Args: { p_brief_id: string; p_reason?: string; p_status: string }
         Returns: undefined
       }
+      set_campaign_audience: {
+        Args: {
+          p_audience_account_id: string
+          p_audience_view_id: string
+          p_campaign_id: string
+          p_name: string
+        }
+        Returns: undefined
+      }
+      set_campaign_contacts: {
+        Args: { p_campaign_id: string; p_contacts: Json }
+        Returns: number
+      }
+      set_campaign_playbook: {
+        Args: {
+          p_campaign_id: string
+          p_mode?: string
+          p_pinned_version?: number
+          p_playbook_id: string
+        }
+        Returns: undefined
+      }
+      set_campaign_schedule: {
+        Args: { p_campaign_id: string; p_schedule: Json; p_sender: string }
+        Returns: undefined
+      }
+      set_campaign_status: {
+        Args: { p_campaign_id: string; p_status: string }
+        Returns: undefined
+      }
       set_champion_roles: {
         Args: {
           p_buying_role: string
@@ -8235,6 +14427,19 @@ export type Database = {
       }
       set_confidence_override: {
         Args: { p_claim_id: string; p_override: string; p_reason?: string }
+        Returns: undefined
+      }
+      set_contact_status: {
+        Args: {
+          p_champion_id: string
+          p_reason?: string
+          p_research_answer_id?: string
+          p_status: string
+        }
+        Returns: undefined
+      }
+      set_country_priority: {
+        Args: { p_country: string; p_priority: string; p_reason: string }
         Returns: undefined
       }
       set_crm_link_mention: {
@@ -8268,6 +14473,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_edition_details: {
+        Args: {
+          p_cfs_deadline?: string
+          p_cfs_url?: string
+          p_edition_id: string
+          p_organiser_email?: string
+          p_venue?: string
+        }
+        Returns: undefined
+      }
       set_email_status: {
         Args: { p_email_id: string; p_status: string }
         Returns: undefined
@@ -8281,6 +14496,26 @@ export type Database = {
         }
         Returns: boolean
       }
+      set_event_attending: {
+        Args: { p_decision: string; p_edition_id: string }
+        Returns: string
+      }
+      set_event_meeting_status: {
+        Args: { p_meeting_id: string; p_status: string }
+        Returns: undefined
+      }
+      set_event_participation: {
+        Args: {
+          p_budget?: number
+          p_currency?: string
+          p_decision: string
+          p_edition_id: string
+          p_kind?: string
+          p_note?: string
+          p_owner_user_id?: string
+        }
+        Returns: string
+      }
       set_feed_enabled: {
         Args: { p_enabled: boolean; p_feed_id: string; p_reason?: string }
         Returns: undefined
@@ -8291,11 +14526,15 @@ export type Database = {
       }
       set_feed_settings: {
         Args: {
-          p_budget_month: number
-          p_budget_run: number
-          p_cadence_days: number
+          p_applies_to?: Json
+          p_budget_month?: number
+          p_budget_run?: number
+          p_cadence_days?: number
           p_feed_id: string
+          p_notify?: string
           p_reason?: string
+          p_schedule?: string
+          p_trust?: string
         }
         Returns: undefined
       }
@@ -8309,6 +14548,24 @@ export type Database = {
       }
       set_job_switch: {
         Args: { p_enabled: boolean; p_job: string; p_reason?: string }
+        Returns: undefined
+      }
+      set_messaging_cell: {
+        Args: {
+          p_country: string
+          p_note: string
+          p_playbook_id: string
+          p_segment: string
+        }
+        Returns: string
+      }
+      set_page_media_status: {
+        Args: {
+          p_id: string
+          p_media_item_id?: string
+          p_reason?: string
+          p_status: string
+        }
         Returns: undefined
       }
       set_page_triage: {
@@ -8342,14 +14599,22 @@ export type Database = {
         Args: { p_account_id: string; p_status: string }
         Returns: undefined
       }
-      set_scuba_part: {
+      set_series_segments: {
+        Args: { p_segments: string[]; p_series_id: string }
+        Returns: undefined
+      }
+      set_stage_scope: {
         Args: {
-          p_account_id: string
-          p_part: string
-          p_reason?: string
-          p_value: number
+          p_by_hand: boolean
+          p_claim_id: string
+          p_reason: string
+          p_scope: string
         }
-        Returns: Json
+        Returns: boolean
+      }
+      set_thread_auto_approve: {
+        Args: { p_on: boolean; p_thread_id: string }
+        Returns: undefined
       }
       set_user_role: {
         Args: { p_reason?: string; p_role: string; p_user_id: string }
@@ -8359,6 +14624,7 @@ export type Database = {
         Args: { p_account_id: string; p_next_step: string; p_path_in: string }
         Returns: undefined
       }
+      stage_rank: { Args: { p_stage: string }; Returns: number }
       sync_crm_suppression: {
         Args: { p_expiry_days?: number; p_rows: Json; p_source: string }
         Returns: Json
@@ -8396,10 +14662,24 @@ export type Database = {
         Args: { p_block_id: string; p_note?: string }
         Returns: undefined
       }
+      undo_accept_batch: {
+        Args: { p_batch_id: string; p_reason: string }
+        Returns: number
+      }
+      undo_accept_item: {
+        Args: {
+          p_batch_id: string
+          p_kind: string
+          p_reason: string
+          p_ref_id: string
+        }
+        Returns: undefined
+      }
       undo_page_triage: {
         Args: { p_reason?: string; p_source_item_id: string }
         Returns: undefined
       }
+      unwatch_account: { Args: { p_account_id: string }; Returns: undefined }
       update_account_fields: {
         Args: {
           p_account_id: string
@@ -8444,6 +14724,27 @@ export type Database = {
         }
         Returns: undefined
       }
+      update_partner: {
+        Args: {
+          p_notes?: string
+          p_partner_id: string
+          p_partner_type?: string
+          p_reason?: string
+          p_region?: string
+        }
+        Returns: undefined
+      }
+      upsert_country: {
+        Args: {
+          p_eea: boolean
+          p_eu: boolean
+          p_iso2: string
+          p_languages: string[]
+          p_name: string
+          p_region: string
+        }
+        Returns: undefined
+      }
       upsert_crm_links: { Args: { p_rows: Json }; Returns: number }
       use_warm_path: {
         Args: { p_path_id: string; p_path_in?: string }
@@ -8453,6 +14754,7 @@ export type Database = {
         Args: { p_claim_id?: string; p_employment_id: string }
         Returns: undefined
       }
+      watch_account: { Args: { p_account_id: string }; Returns: string }
       write_audit: {
         Args: {
           p_actor_source?: string
@@ -8466,6 +14768,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      write_notifications: { Args: { p_since: string }; Returns: number }
     }
     Enums: {
       [_ in never]: never

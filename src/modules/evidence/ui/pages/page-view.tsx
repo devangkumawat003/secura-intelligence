@@ -1,12 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition, type CSSProperties, type ReactNode } from "react";
-import { Alert, ArrowLeftIcon, Badge, Box, Button, Divider, EmptyState, FileTextIcon, Heading, LayersIcon, Link, Text, TextInput, useTheme } from "@razorpay/blade/components";
-import { useRouter } from "next/navigation";
+import { Banner, Button, EmptyState, HelpTip, LinkButton } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { BlockButton } from "@/modules/blocking";
 import { ReadWithAiButton, TranslateButton } from "@/modules/extraction";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
 import { AppLink } from "@/shared/ui/app-link";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { requestNavCountsRefresh } from "@/shared/ui/nav-refresh";
@@ -23,14 +21,13 @@ import type { MentionKind, MentionView, SavedPage } from "../../server/pages/typ
 import {
   DERIVATION_LABELS,
   KIND_LABELS,
-  RESOLUTION_COLOR,
   RESOLUTION_LABELS,
-  TIER_COLOR,
   TIER_HELP,
   TIER_LABELS,
   formatDay,
   shortUrl,
 } from "./labels";
+import e from "../evidence.module.css";
 import { buildParagraphs, sliceSelection, type SelectionSlice } from "./segments";
 
 /** Where the To do inbox lists names waiting for a match. */
@@ -53,118 +50,94 @@ export function PageMasthead({
   /** Not in English and not translated yet: show "Translate to English". */
   offerTranslation?: boolean;
 }) {
-  const router = useRouter();
   const newerId = page.supersededBy?.id ?? "";
   const meta = [
     page.publisher ?? shortUrl(page.url),
-    page.publishDate ? `published ${formatDay(page.publishDate)}` : null,
-    `added ${formatDay(page.fetchedAt) ?? "recently"}`,
+    page.publishDate ? `published ${formatDay(page.publishDate)}` : "no publish date on the page",
+    `saved ${formatDay(page.fetchedAt) ?? "recently"}`,
   ].filter(Boolean);
+  // QA 11 Nov 2026: To do is a hidden page in V7; go back to the account the page is about, else the Review queue.
+  const back = about.length === 1 && about[0] ? { href: `/accounts/${about[0].id}/sources`, label: about[0].name } : { href: "/review", label: "Review queue" };
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.4" marginBottom="spacing.6">
-      <Box>
-        <AppLink href="/todo" size="small" icon={ArrowLeftIcon}>
-          To do
-        </AppLink>
-      </Box>
-      <Box>
-        <Text size="xsmall" weight="semibold" color="surface.text.gray.muted" textTransform="uppercase">
+    <div className={k.stack} style={{ gap: "var(--s4)", marginBottom: "var(--s6)", minWidth: 0 }}>
+      <div>
+        <AppLink href={back.href}>{back.label}</AppLink>
+      </div>
+      <div className={k.stack} style={{ gap: "var(--s2)", minWidth: 0 }}>
+        <span className={k.small}>
           Saved page
-        </Text>
-        <Box marginTop="spacing.2">
-          <Heading as="h1" size="large">
-            {page.title}
-          </Heading>
-        </Box>
-        <Box marginTop="spacing.2">
-          <Text size="small" color="surface.text.gray.muted">
-            {meta.join(" · ")}
-          </Text>
-        </Box>
-        {about.length > 0 && (
-          <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap" marginTop="spacing.2">
-            <Text size="small" color="surface.text.gray.muted">
-              About
-            </Text>
+          <HelpTip text="Our saved copy of a web page, file, pasted text or team note, kept exactly as it was read. Facts on accounts quote it as proof; the original can change or disappear." />
+        </span>
+        <h1 className={k.headline} style={{ overflowWrap: "anywhere" }}>
+          {page.title}
+        </h1>
+        <span className={k.small}>{meta.join(", ")}</span>
+        {about.length > 0 ? (
+          <div className={e.meta}>
+            <span className={k.small}>About</span>
             {about.map((a) => (
-              <AppLink key={a.id} href={`/accounts/${a.id}`} size="small">
+              <AppLink key={a.id} href={`/accounts/${a.id}`}>
                 {a.name}
               </AppLink>
             ))}
-          </Box>
-        )}
-        {aiLine && (
-          <Box marginTop="spacing.1">
-            <Text size="small" color="surface.text.gray.muted">
-              {aiLine}
-            </Text>
-          </Box>
-        )}
-      </Box>
-      <Box display="flex" flexWrap="wrap" alignItems="center" gap="spacing.3">
-        <Badge color={TIER_COLOR[page.tier]} size="small">
+          </div>
+        ) : null}
+        {aiLine ? <span className={k.small}>{aiLine}</span> : null}
+      </div>
+      <div className={e.actions}>
+        <span style={{ fontWeight: 500 }}>
           {TIER_LABELS[page.tier]}
-        </Badge>
-        {page.origin && page.derivation && (
-          <Box display="flex" gap="spacing.2" alignItems="center" minWidth="0px" maxWidth="100%">
-            <Badge color="notice" size="small">
-              {DERIVATION_LABELS[page.derivation]}
-            </Badge>
-            <Box minWidth="0px">
+          <HelpTip text={TIER_HELP[page.tier]} />
+        </span>
+        {page.origin && page.derivation ? (
+          <span className={e.meta} style={{ minWidth: 0, maxWidth: "100%" }}>
+            <span>{DERIVATION_LABELS[page.derivation]}</span>
+            <span style={{ minWidth: 0 }}>
               <PageTitleLink title={page.origin.title} url={page.origin.url} href={`/pages/${page.origin.id}`} />
-            </Box>
-          </Box>
-        )}
+            </span>
+          </span>
+        ) : null}
         {internalSourceLabel(page.url) ? (
-          <Text size="small" color="surface.text.gray.muted">
-            {[
-              internalSourceLabel(page.url),
-              page.capture?.from ? `from ${page.capture.from}` : null,
-              page.capture?.writtenBy ? `written by ${page.capture.writtenBy}` : null,
-            ]
+          <span className={k.small}>
+            {[internalSourceLabel(page.url), page.capture?.from ? `from ${page.capture.from}` : null, page.capture?.writtenBy ? `written by ${page.capture.writtenBy}` : null]
               .filter(Boolean)
-              .join(" · ")}
-          </Text>
+              .join(", ")}
+          </span>
         ) : (
           <>
-            <Link icon={ACTION_ICONS.external} iconPosition="right" href={page.url} target="_blank" rel="noreferrer noopener" size="small">
+            <a href={page.url} target="_blank" rel="noreferrer noopener">
               Open the original
-            </Link>
+            </a>
             {/* Block / Never this website (owner decision 6); looks up its own state. */}
             <ReadWithAiButton itemId={page.id} />
-            {offerTranslation && <TranslateButton itemId={page.id} hasTranslation={false} />}
+            {offerTranslation ? <TranslateButton itemId={page.id} hasTranslation={false} /> : null}
             <BlockButton target={{ kind: "website", url: page.url }} size="small" />
           </>
         )}
-      </Box>
-      <Text size="xsmall" color="surface.text.gray.muted">
-        {TIER_HELP[page.tier]}
-      </Text>
-      {page.supersededBy && (
-        <Alert
-          color="notice"
-          emphasis="subtle"
-          isFullWidth
-          isDismissible={false}
-          title="This page has changed since"
-          description="A newer version of this page was saved. Highlight names and facts on the newest one."
-          actions={{ primary: { text: "Open the newer version", onClick: () => router.push(`/pages/${newerId}`) } }}
-        />
-      )}
-      {page.supersedes && (
-        <Box display="flex" gap="spacing.2" alignItems="baseline">
-          <Box flexShrink={0}>
-            <Text size="small" color="surface.text.gray.muted">
-              Older version:
-            </Text>
-          </Box>
-          <Box minWidth="0px">
+      </div>
+      <span className={k.small}>{TIER_HELP[page.tier]}</span>
+      {page.supersededBy ? (
+        <Banner title="This page has changed since">
+          <div className={k.stack} style={{ gap: "var(--s3)" }}>
+            <span>A newer version of this page was saved. Highlight names and facts on the newest one.</span>
+            <div>
+              <LinkButton href={`/pages/${newerId}`}>Open the newer version</LinkButton>
+            </div>
+          </div>
+        </Banner>
+      ) : null}
+      {page.supersedes ? (
+        <div className={e.meta}>
+          <span className={k.small} style={{ flexShrink: 0 }}>
+            Older version:
+          </span>
+          <span style={{ minWidth: 0 }}>
             <PageTitleLink title={page.supersedes.title} url={page.supersedes.url} href={`/pages/${page.supersedes.id}`} />
-          </Box>
-        </Box>
-      )}
-    </Box>
+          </span>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -175,14 +148,10 @@ export function PageMasthead({
 /** Two-column body: the text on the left, side cards on the right. */
 export function PageBody({ left, right }: { left: ReactNode; right: ReactNode }) {
   return (
-    <Box display="grid" gridTemplateColumns={{ base: "1fr", l: "minmax(0, 3fr) minmax(320px, 2fr)" }} gap="spacing.6" alignItems="start">
-      <Box display="flex" flexDirection="column" gap="spacing.6" minWidth="0px">
-        {left}
-      </Box>
-      <Box display="flex" flexDirection="column" gap="spacing.6" minWidth="0px">
-        {right}
-      </Box>
-    </Box>
+    <div className={e.pageBody}>
+      <div className={e.pageCol}>{left}</div>
+      <div className={e.pageCol}>{right}</div>
+    </div>
   );
 }
 
@@ -252,27 +221,30 @@ const FOCUS_ID = "focus:1";
 
 const QUOTE_ID_PREFIX = "quote:";
 
+/** Tints from the V7 tokens (no raw colours). */
+const SUGGESTION_TINT = "color-mix(in srgb, var(--ai) 14%, transparent)";
+const FOCUS_OUTLINE = "2px solid var(--ink)";
+
 /** Underline style for evidence quotes: contradicts (red, wavy) wins over supports (lime, solid). */
 function useQuoteUnderline() {
-  const { theme } = useTheme();
   return useCallback(
     (qs: readonly QuoteHighlight[]): CSSProperties | undefined => {
       if (qs.length === 0) return undefined;
       const contradicts = qs.some((q) => q.stance === "contradicts");
       const proof = qs.filter((q) => q.stance !== "suggestion");
       // AI suggestions still pending: a tint, no underline (an accepted one is also proof and gets the underline).
-      if (proof.length === 0) return { backgroundColor: theme.colors.feedback.background.information.subtle, borderRadius: 2 };
+      if (proof.length === 0) return { backgroundColor: SUGGESTION_TINT, borderRadius: 2 };
       return {
-        backgroundColor: qs.length > proof.length ? theme.colors.feedback.background.information.subtle : undefined,
+        backgroundColor: qs.length > proof.length ? SUGGESTION_TINT : undefined,
         textDecorationLine: "underline",
         textDecorationStyle: contradicts ? "wavy" : "solid",
-        textDecorationColor: contradicts ? theme.colors.feedback.border.negative.intense : theme.colors.surface.border.primary.normal,
+        textDecorationColor: contradicts ? "var(--danger)" : "var(--ok)",
         textDecorationThickness: 2,
         textUnderlineOffset: 5,
         textDecorationSkipInk: "none",
       };
     },
-    [theme],
+    [],
   );
 }
 
@@ -295,7 +267,6 @@ export function PageWorkspace({
   // Extra answers from providers above (claims: "A fact").
   const selectionActions = useSelectionActions();
   const quoteUnderline = useQuoteUnderline();
-  const { theme } = useTheme();
   const readerRef = useRef<HTMLDivElement>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const [kind, setKind] = useState<MentionKind | null>(null);
@@ -361,12 +332,12 @@ export function PageWorkspace({
     });
   }
 
-  const kindStyle = (k: MentionKind) =>
-    k === "account"
-      ? { bg: theme.colors.feedback.background.information.subtle, line: theme.colors.feedback.border.information.intense }
-      : k === "person"
-        ? { bg: theme.colors.surface.background.primary.subtle, line: theme.colors.surface.border.primary.normal }
-        : { bg: theme.colors.surface.background.cloud.subtle, line: theme.colors.feedback.border.neutral.intense };
+  const kindStyle = (kd: MentionKind) =>
+    kd === "account"
+      ? { bg: "color-mix(in srgb, var(--ai) 12%, transparent)", line: "var(--ai)" }
+      : kd === "person"
+        ? { bg: "color-mix(in srgb, var(--ink) 9%, transparent)", line: "var(--ink)" }
+        : { bg: "var(--fill)", line: "var(--muted)" };
 
   function selectMention(id: string) {
     setSelectedId(id);
@@ -386,10 +357,10 @@ export function PageWorkspace({
     <PageBody
       left={
         <SectionCard title="The page" about="Select the agency, a person, an event or a sentence with a fact, then say what it is.">
-          <Box display="flex" flexDirection="column" gap="spacing.4">
+          <div className={k.stack} style={{ gap: "var(--s4)" }}>
             {next && <NextStep next={next} onDismiss={() => setNext(null)} />}
             {text.trim() === "" ? (
-              <EmptyState asset={<EmptyStateIcon icon={FileTextIcon} />} title="No text" description="This page has no text to read." />
+              <EmptyState title="No text">This page has no text to read.</EmptyState>
             ) : (
               <div
                 ref={readerRef}
@@ -397,23 +368,14 @@ export function PageWorkspace({
                 role="document"
                 aria-label="Saved page text"
                 onMouseUp={captureSelection}
-                onKeyUp={(e) => {
+                onKeyUp={(ev) => {
                   // Keyboard selection (Shift + arrows): ask "What is this?" when Shift is released.
-                  if (e.key === "Shift") captureSelection();
+                  if (ev.key === "Shift") captureSelection();
                 }}
-                style={{
-                  fontFamily: theme.typography.fonts.family.text,
-                  fontSize: `${theme.typography.fonts.size[200]}px`,
-                  lineHeight: 1.65,
-                  color: theme.colors.surface.text.gray.normal,
-                  maxHeight: "75vh",
-                  overflowY: "auto",
-                  outline: "none",
-                  paddingRight: theme.spacing[4],
-                }}
+                className={e.reader}
               >
                 {paragraphs.map((p) => (
-                  <p key={p.start} style={{ whiteSpace: "pre-wrap", margin: `0 0 ${theme.spacing[5]}px 0` }}>
+                  <p key={p.start} style={{ whiteSpace: "pre-wrap", margin: "0 0 var(--s5) 0" }}>
                     {p.segments.map((s) => {
                       const chunk = text.slice(s.start, s.end);
                       const segQuotes = s.ids.map((id) => quoteById.get(id)).filter((q): q is QuoteHighlight => !!q);
@@ -421,7 +383,7 @@ export function PageWorkspace({
                       const focused = s.ids.includes(FOCUS_ID);
                       const quoteStyle = {
                         ...quoteUnderline(segQuotes),
-                        ...(focused ? { outline: `2px solid ${theme.colors.surface.border.primary.normal}`, outlineOffset: 1, borderRadius: 2 } : {}),
+                        ...(focused ? { outline: FOCUS_OUTLINE, outlineOffset: 1, borderRadius: 2 } : {}),
                       };
                       const quoteTitle = [...segQuotes.map((q) => q.title), ...(focused && focusRange ? [focusRange.label] : [])].join("\n");
                       const firstId = mentionIds[0];
@@ -441,7 +403,7 @@ export function PageWorkspace({
                         ...mentionIds
                           .map((id) => byId.get(id))
                           .filter((m): m is MentionView => !!m)
-                          .map((m) => `${KIND_LABELS[m.kind]} · ${RESOLUTION_LABELS[m.resolution]}${m.resolved ? `: ${m.resolved.label}` : ""}`),
+                          .map((m) => `${KIND_LABELS[m.kind]}, ${RESOLUTION_LABELS[m.resolution]}${m.resolved ? `: ${m.resolved.label}` : ""}`),
                         ...(quoteTitle ? [quoteTitle] : []),
                       ].join("\n");
                       return (
@@ -459,7 +421,7 @@ export function PageWorkspace({
                             borderBottom: `2px ${settled ? "solid" : "dashed"} ${line}`,
                             textDecorationLine: [quoteStyle ? "underline" : null, dismissed ? "line-through" : null].filter(Boolean).join(" ") || undefined,
                             opacity: dismissed ? 0.6 : 1,
-                            outline: isSelected ? `2px solid ${theme.colors.surface.border.primary.normal}` : mentionIds.length > 1 ? `1px dotted ${line}` : undefined,
+                            outline: isSelected ? FOCUS_OUTLINE : mentionIds.length > 1 ? `1px dotted ${line}` : undefined,
                             borderRadius: 2,
                             cursor: "pointer",
                           }}
@@ -474,22 +436,20 @@ export function PageWorkspace({
             )}
             {pending && (
               <TextSelectionToolbar anchor={pending.anchor} label="What is this?" onDismiss={dismiss}>
-                <Text size="small" color="surface.text.gray.muted">{`“${shortText}”`}</Text>
+                <span className={k.small}>{`“${shortText}”`}</span>
                 {!kind ? (
                   <>
-                    <Text weight="semibold">What is this?</Text>
-                    <Box display="grid" gridTemplateColumns="1fr 1fr" gap="spacing.2">
-                      {KIND_ORDER.map((k) => (
-                        <Button key={k} variant="secondary" isFullWidth onClick={() => setKind(k)}>
-                          {KIND_ANSWER[k]}
+                    <b>What is this?</b>
+                    <div className={e.twoCol}>
+                      {KIND_ORDER.map((kd) => (
+                        <Button key={kd} onClick={() => setKind(kd)}>
+                          {KIND_ANSWER[kd]}
                         </Button>
                       ))}
                       {selectionActions.map((a) => (
                         <Button
                           key={a.id}
-                          variant="secondary"
-                          isFullWidth
-                          accessibilityLabel={a.help ? `${a.label}: ${a.help}` : undefined}
+                          aria-label={a.help ? `${a.label}: ${a.help}` : undefined}
                           onClick={() => {
                             const { start, end, rawText, prefix, suffix } = pending.slice;
                             dismiss();
@@ -499,47 +459,47 @@ export function PageWorkspace({
                           {a.label}
                         </Button>
                       ))}
-                    </Box>
+                    </div>
                   </>
                 ) : (
                   <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
+                    onSubmit={(ev) => {
+                      ev.preventDefault();
                       save();
                     }}
                   >
-                    <Box display="flex" flexDirection="column" gap="spacing.3">
-                      <Text weight="semibold">{KIND_ANSWER[kind]}</Text>
-                      {contextField && (
-                        <TextInput
-                          label={contextField.label}
-                          name="context"
-                          size="small"
-                          value={contextValue}
-                          onChange={({ value }) => setContextValue(value ?? "")}
-                          placeholder={contextField.placeholder}
-                          helpText={contextField.help}
-                          type={kind === "person" ? "email" : kind === "event" ? "number" : "text"}
-                          autoFocus
-                        />
-                      )}
-                      <Box display="flex" gap="spacing.2" justifyContent="flex-end">
-                        <Button icon={ACTION_ICONS.back} size="small" variant="tertiary" onClick={() => setKind(null)} isDisabled={isSaving}>
+                    <div className={k.stack} style={{ gap: "var(--s3)" }}>
+                      <b>{KIND_ANSWER[kind]}</b>
+                      {contextField ? (
+                        <label className={k.field}>
+                          <span className={k.small}>{contextField.label}</span>
+                          <input
+                            className={k.control}
+                            name="context"
+                            value={contextValue}
+                            onChange={(ev) => setContextValue(ev.target.value)}
+                            placeholder={contextField.placeholder}
+                            type={kind === "person" ? "email" : kind === "event" ? "number" : "text"}
+                            autoFocus
+                          />
+                          <span className={k.small}>{contextField.help}</span>
+                        </label>
+                      ) : null}
+                      <div className={e.actions} style={{ justifyContent: "flex-end" }}>
+                        <Button variant="text" onClick={() => setKind(null)} disabled={isSaving}>
                           Back
                         </Button>
-                        <Button icon={ACTION_ICONS.save} size="small" variant="primary" type="submit" isLoading={isSaving}>
+                        <Button variant="primary" type="submit" disabled={isSaving} aria-busy={isSaving}>
                           Save
                         </Button>
-                      </Box>
-                    </Box>
+                      </div>
+                    </div>
                   </form>
                 )}
-                <Text size="xsmall" color="surface.text.gray.muted">
-                  Esc to cancel
-                </Text>
+                <span className={k.small}>Esc to cancel</span>
               </TextSelectionToolbar>
             )}
-          </Box>
+          </div>
         </SectionCard>
       }
       right={
@@ -554,37 +514,39 @@ export function PageWorkspace({
 
 /** The inline "Next" line after marking a name. */
 function NextStep({ next, onDismiss }: { next: NextLine; onDismiss: () => void }) {
-  const router = useRouter();
+  const dismiss = (
+    <Button variant="text" onClick={onDismiss}>
+      Dismiss
+    </Button>
+  );
+  let title: string;
+  let body: ReactNode;
   if (!next.ok) {
-    return <Alert color="negative" emphasis="subtle" isFullWidth title="Not saved" description={next.message} onDismiss={onDismiss} />;
-  }
-  if ("blocked" in next) {
-    return (
-      <Alert color="notice" emphasis="subtle" isFullWidth title={`“${next.rawText}” not added`} description={next.blocked} onDismiss={onDismiss} />
-    );
-  }
-  if (next.matchedName) {
-    return (
-      <Alert
-        color="positive"
-        emphasis="subtle"
-        isFullWidth
-        title={`“${next.rawText}” saved`}
-        description={`Matched to ${next.matchedName}. Next: highlight a fact about them, or another name.`}
-        onDismiss={onDismiss}
-      />
+    title = "Not saved";
+    body = next.message;
+  } else if ("blocked" in next) {
+    title = `“${next.rawText}” not added`;
+    body = next.blocked;
+  } else if (next.matchedName) {
+    title = `“${next.rawText}” saved`;
+    body = `Matched to ${next.matchedName}. Next: highlight a fact about them, or another name.`;
+  } else {
+    title = `“${next.rawText}” saved`;
+    body = (
+      <>
+        Waiting for a match. You can match it now or after reading the page. <AppLink href={MATCH_HREF}>Match now</AppLink>
+      </>
     );
   }
   return (
-    <Alert
-      color="information"
-      emphasis="subtle"
-      isFullWidth
-      title={`“${next.rawText}” saved`}
-      description="Waiting for a match. You can match it now or after reading the page."
-      actions={{ primary: { text: "Match now", onClick: () => router.push(MATCH_HREF) } }}
-      onDismiss={onDismiss}
-    />
+    <div role={next.ok ? "status" : "alert"}>
+      <Banner title={title}>
+        <div className={e.actions} style={{ justifyContent: "space-between" }}>
+          <span>{body}</span>
+          {dismiss}
+        </div>
+      </Banner>
+    </div>
   );
 }
 
@@ -603,82 +565,47 @@ function NamesPanel({
     <SectionCard
       title={`Names on this page (${mentions.length})`}
       about="The agency, people and events you highlighted."
-      actions={
-        waiting > 0 ? (
-          <AppLink href={MATCH_HREF} size="small">
-            {`Match ${waiting} now`}
-          </AppLink>
-        ) : undefined
-      }
+      actions={waiting > 0 ? <AppLink href={MATCH_HREF}>{`Match ${waiting} now`}</AppLink> : undefined}
     >
       {mentions.length === 0 ? (
-        <EmptyState
-          asset={<EmptyStateIcon icon={LayersIcon} />}
-          title="No names yet"
-          description="Select the agency, a person or an event in the text and say what it is. The page counts as read once something is highlighted."
-        />
+        <EmptyState title="No names yet">
+          Select the agency, a person or an event in the text and say what it is. The page counts as read once something is highlighted.
+        </EmptyState>
       ) : (
-        <Box display="flex" flexDirection="column">
-          {mentions.map((m, i) => {
+        <div>
+          {mentions.map((m) => {
             const ctx = contextLine(m.context);
             const isWaiting = m.resolution === "review" || m.resolution === "proposed";
             return (
-              <Box key={m.id}>
-                {i > 0 && <Divider />}
-                <Box
-                  paddingY="spacing.3"
-                  paddingX="spacing.2"
-                  display="flex"
-                  flexDirection="column"
-                  gap="spacing.2"
-                  borderRadius="medium"
-                  backgroundColor={selectedId === m.id ? "surface.background.gray.moderate" : undefined}
-                >
-                  <Box display="flex" gap="spacing.2" alignItems="center" flexWrap="wrap">
-                    <Badge size="xsmall" color="neutral">
-                      {KIND_LABELS[m.kind]}
-                    </Badge>
-                    <Badge size="xsmall" color={RESOLUTION_COLOR[m.resolution]}>
-                      {RESOLUTION_LABELS[m.resolution]}
-                    </Badge>
-                  </Box>
-                  <Text size="small" weight="semibold">
-                    {m.rawText}
-                  </Text>
-                  {ctx && (
-                    <Text size="xsmall" color="surface.text.gray.muted">
-                      {ctx}
-                    </Text>
-                  )}
-                  <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
-                    {m.resolved ? (
-                      m.resolved.href ? (
-                        <AppLink href={m.resolved.href} size="small">
-                          {`→ ${m.resolved.label}`}
-                        </AppLink>
-                      ) : (
-                        <Text size="small">{`→ ${m.resolved.label}`}</Text>
-                      )
-                    ) : isWaiting ? (
-                      <AppLink href={MATCH_HREF} size="small">
-                        Match now
-                      </AppLink>
-                    ) : null}
-                    {m.range ? (
-                      <Button size="xsmall" variant="tertiary" onClick={() => onSelect(m.id)} accessibilityLabel={`Show “${m.rawText}” in the text`}>
-                        Show in text
-                      </Button>
+              <div key={m.id} className={e.nameRow} data-selected={selectedId === m.id ? "true" : undefined}>
+                <span className={e.meta}>
+                  <span className={k.small}>{KIND_LABELS[m.kind]}</span>
+                  <span className={k.small}>{RESOLUTION_LABELS[m.resolution]}</span>
+                </span>
+                <b style={{ overflowWrap: "anywhere" }}>{m.rawText}</b>
+                {ctx ? <span className={k.small}>{ctx}</span> : null}
+                <div className={e.actions}>
+                  {m.resolved ? (
+                    m.resolved.href ? (
+                      <AppLink href={m.resolved.href}>{`→ ${m.resolved.label}`}</AppLink>
                     ) : (
-                      <Text size="xsmall" color="feedback.text.notice.intense">
-                        Not found in the text
-                      </Text>
-                    )}
-                  </Box>
-                </Box>
-              </Box>
+                      <span>{`→ ${m.resolved.label}`}</span>
+                    )
+                  ) : isWaiting ? (
+                    <AppLink href={MATCH_HREF}>Match now</AppLink>
+                  ) : null}
+                  {m.range ? (
+                    <Button variant="text" onClick={() => onSelect(m.id)} aria-label={`Show “${m.rawText}” in the text`}>
+                      Show in text
+                    </Button>
+                  ) : (
+                    <span className={k.small}>Not found in the text</span>
+                  )}
+                </div>
+              </div>
             );
           })}
-        </Box>
+        </div>
       )}
     </SectionCard>
   );
@@ -690,7 +617,9 @@ export function SnapshotMissing({ message, aside }: { message: string; aside: Re
     <PageBody
       left={
         <SectionCard title="The page">
-          <Alert color="negative" emphasis="subtle" isFullWidth isDismissible={false} title="The text can't be shown" description={message} />
+          <div role="alert">
+            <Banner title="The text can't be shown">{message}</Banner>
+          </div>
         </SectionCard>
       }
       right={aside}

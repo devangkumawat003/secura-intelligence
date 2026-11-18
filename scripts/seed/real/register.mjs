@@ -13,6 +13,7 @@ const MAP = {
 
 registerHooks({
   resolve(specifier, context, next) {
+    if (specifier.endsWith(".css")) return next(shim("css-module.ts"), context);
     const target = MAP[specifier];
     return target ? next(target, context) : next(specifier, context);
   },

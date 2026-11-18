@@ -1,6 +1,7 @@
 import { unstable_rethrow } from "next/navigation";
 import { selectAll } from "@/shared/paging";
 import "server-only";
+import { PARTNER_ACCOUNT_KINDS } from "@/modules/partners";
 import { cache } from "react";
 import { z } from "zod";
 import {
@@ -25,10 +26,9 @@ import { createClient } from "@/shared/supabase/server";
 import { CONFIDENCE_WORDS, STAGE_WORDS } from "@/shared/ui/words";
 import { AGENCY_TYPES } from "../rules/agency-type";
 import { findDisagreements, type Disagreement, type DisagreementFact } from "../rules/disagreements";
-import { effectiveScuba, scubaBreakdownSchema, scubaManualSchema } from "../rules/scuba";
 import { groupMatches, matchedUnits } from "../rules/hierarchy";
 import { dockStanding, dockVendors } from "./dock-standing";
-import { loadSeenDates } from "./scuba";
+import { loadSeenDates } from "./scoring";
 import { countryName, formatAgo, formatDate } from "./format";
 import {
   ACCOUNT_KINDS,
@@ -50,7 +50,8 @@ import {
   type LikelyStage,
   type PeopleGroup,
   type PersonView,
-  type ScubaView,
+  type ProgramMemberRow,
+  type RelationshipView,
 } from "./types";
 
 // Read-only queries for the accounts UI (P3). Every function checks the
@@ -86,14 +87,30 @@ const listParamsSchema = z.object({
   view: optionalEnum(ACCOUNT_VIEWS),
   has: optionalEnum(FUNNEL_STEPS),
   group: optionalEnum(["parent"] as const),
+  owner: z.preprocess(first, z.union([z.uuid(), z.literal("none")]).nullable().catch(null)).default(null),
+  ids: z.preprocess(
+    (v) => (typeof first(v) === "string" ? String(first(v)).split(",").map((s) => s.trim()).filter(Boolean) : null),
+    z.array(z.uuid()).min(1).max(200).nullable().catch(null),
+  ).default(null),
   page: z.preprocess(first, z.coerce.number().int().min(1).max(10_000).catch(1)).default(1),
   pageSize: z.preprocess(first, z.coerce.number().int().min(1).max(MAX_PAGE_SIZE).catch(MAX_PAGE_SIZE)).default(MAX_PAGE_SIZE),
   showBlocked: z.preprocess((v) => first(v) === "1", z.boolean()).default(false),
 });
 
+/**
+ * Params the pre-V7 list used that the V7 list has no control for. A URL (or
+ * saved view) carrying one of them and no `view` opens on every agency, as
+ * it did before; a bare URL or V7 filters alone open on "With a dock".
+ */
+const LEGACY_FILTER_KEYS = ["kind", "tier", "wayIn", "crm", "showCrm", "has", "group", "ids", "showBlocked"] as const;
+
 /** Parse `/accounts` search params; bad values fall back to defaults. */
 export function parseAccountListParams(raw: Record<string, string | string[] | undefined>): AccountListParams {
-  return listParamsSchema.parse(raw);
+  const parsed = listParamsSchema.parse(raw);
+  const hasView = typeof first(raw.view) === "string" && first(raw.view) !== "";
+  if (!hasView && !LEGACY_FILTER_KEYS.some((k) => raw[k] !== undefined && raw[k] !== "")) parsed.view = "dock";
+  if (parsed.view === "all") parsed.view = null;
+  return parsed;
 }
 
 // ---------------------------------------------------------------------------
@@ -160,6 +177,14 @@ const profileRowSchema = z.object({
   children_pending: z.number().int().nullable(),
   children_dji: z.number().int().nullable(),
   children_best_tier: z.number().int().nullable(),
+  // S-local-45
+  dock_stage: z.enum(DFR_STAGES).nullable(),
+  dock_stage_anchor_claim_id: z.uuid().nullable(),
+  expansion_stage: z.enum(DFR_STAGES).nullable(),
+  expansion_claim_id: z.uuid().nullable(),
+  dock_expansion_stage: z.enum(DFR_STAGES).nullable(),
+  dock_expansion_claim_id: z.uuid().nullable(),
+  stage_held_ended: z.number().int().nullable(),
   research_status: z.enum(RESEARCH_STATUSES).nullable(),
   researched_at: z.string().nullable(),
   warm_path_strength: z.enum(PATH_STRENGTHS).nullable(),
@@ -169,7 +194,7 @@ const profileRowSchema = z.object({
 type ProfileRow = z.infer<typeof profileRowSchema>;
 
 const PROFILE_COLUMNS =
-  "account_id, canonical_name, native_name, kind, country_code, region, domain, parent_account_id, owner_user_id, agency_type, size_band, tier, computed_tier, fit_override, score, stage, anchor_claim_id, stage_event_date, stage_stale, claim_count, last_claim_at, candidate_count, score_breakdown, scuba_manual, path_in, next_step, scored_at, block_strength, stage_date_stated, stage_seen_date, research_status, researched_at, warm_path_strength, way_in, crm_systems, created_at, dji_dock_proven, parent_dji_dock_proven, open_answers, child_count, children_pending, children_dji, children_best_tier";
+  "account_id, canonical_name, native_name, kind, country_code, region, domain, parent_account_id, owner_user_id, agency_type, size_band, tier, computed_tier, fit_override, score, stage, anchor_claim_id, stage_event_date, stage_stale, claim_count, last_claim_at, candidate_count, score_breakdown, scuba_manual, path_in, next_step, scored_at, block_strength, stage_date_stated, stage_seen_date, research_status, researched_at, warm_path_strength, way_in, crm_systems, created_at, dji_dock_proven, parent_dji_dock_proven, open_answers, child_count, children_pending, children_dji, children_best_tier, dock_stage, dock_stage_anchor_claim_id, expansion_stage, expansion_claim_id, dock_expansion_stage, dock_expansion_claim_id, stage_held_ended";
 
 /** Characters that break PostgREST `or=(…)` / `ilike` syntax. */
 const sanitizeSearch = (q: string) => q.replace(/[%_,()*\\:"'.]/g, " ").replace(/\s+/g, " ").trim();
@@ -208,7 +233,7 @@ function orderBy<Q extends { order: (column: string, opts?: { ascending?: boolea
 
 /** FR-UNIV-3: the DFR universe, filtered, paged (≤ 100 per page). */
 /** Everything the list filters need that takes a query to know (aliases, hidden CRMs, ready / qualified ids). */
-type FilterContext = { q: string; aliasIds: string[]; hidden: CrmSystem[]; readyIds: string[]; qualifiedIds: string[]; vendorUnknownIds: string[] };
+type FilterContext = { q: string; aliasIds: string[]; hidden: CrmSystem[]; readyIds: string[]; qualifiedIds: string[]; vendorUnknownIds: string[]; dockIds: string[] };
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 const NO_ID = "00000000-0000-0000-0000-000000000000";
 
@@ -222,14 +247,37 @@ async function filterContext(supabase: Supabase, params: AccountListParams): Pro
     aliasIds = [...new Set(z.array(z.object({ account_id: z.uuid() })).parse(data).map((r) => r.account_id))];
   }
   // S-local-15: agencies in a CRM hidden by default stay out unless asked (Show, or a CRM filter).
-  const hidden = params.showCrm || params.crm ? [] : await hiddenCrmSystems();
+  const hidden = params.showCrm || params.crm || params.view === "flytforce" ? [] : await hiddenCrmSystems();
   // S-local-18: "Ready to qualify" is the Leads page's own list (rule 9.12 exactly); "Qualified" the open qualified leads.
   const readyIds = params.view === "ready" ? (await getLeadsPage()).candidates.map((c) => c.accountId) : [];
   const qualifiedIds =
     params.has === "qualified" ? ((await supabase.from("lead").select("account_id").eq("status", "qualified").limit(1000)).data ?? []).map((l) => l.account_id) : [];
   // Owner, 3 Nov 2026: accounts with a dock whose vendor is Unknown (to verify the vendor).
   const vendorUnknownIds = params.view === "vendor_unknown" ? await vendorUnknownAccountIds(supabase) : [];
-  return { q, aliasIds, hidden, readyIds, qualifiedIds, vendorUnknownIds };
+  // V7 "With a dock": the account's own live dock facts (S-local-30: a parent's dock never counts).
+  const dockIds = params.view === "dock" ? await dockAccountIds(supabase) : [];
+  return { q, aliasIds, hidden, readyIds, qualifiedIds, vendorUnknownIds, dockIds };
+}
+
+/**
+ * Accounts with a live dock fact of any maker (not archived, sources not in
+ * disagreement): V7 Accounts › With a dock. Own facts only (S-local-30).
+ */
+export async function dockAccountIds(supabase: Supabase): Promise<string[]> {
+  const rows = await selectAll(
+    (from, to) =>
+      supabase
+        .from("claim")
+        .select("id, subject_account_id")
+        .eq("claim_type", "dock_deployment")
+        .neq("status", "archived")
+        .neq("confidence", "sources_disagree")
+        .not("subject_account_id", "is", null)
+        .order("id")
+        .range(from, to),
+    { what: "dock facts" },
+  );
+  return [...new Set(rows.flatMap((r) => (r.subject_account_id ? [r.subject_account_id] : [])))];
 }
 
 /** Accounts with a live dock fact whose vendor is Unknown (≤ 1000). */
@@ -239,7 +287,7 @@ export async function vendorUnknownAccountIds(supabase: Supabase): Promise<strin
     .select("subject_account_id")
     .eq("claim_type", "dock_deployment")
     .neq("status", "archived")
-    .neq("confidence", "contradicted")
+    .neq("confidence", "sources_disagree")
     .ilike("value->>vendor", DOCK_VENDOR_UNKNOWN)
     .not("subject_account_id", "is", null)
     .limit(1000);
@@ -248,7 +296,7 @@ export async function vendorUnknownAccountIds(supabase: Supabase): Promise<strin
 }
 
 const isFilteredBy = (params: AccountListParams, ctx: FilterContext) =>
-  Boolean(ctx.q || params.country || params.kind || params.agencyType || params.stage || params.tier || params.wayIn || params.crm || params.view || params.has);
+  Boolean(ctx.q || params.country || params.kind || params.agencyType || params.stage || params.tier || params.wayIn || params.crm || params.view || params.has || params.owner || params.ids);
 
 /** The list's filters on any query over v_dfr_account_profile (the flat list, the grouped list's matches, a parent's units). */
 type Filterable<T> = {
@@ -269,10 +317,16 @@ function applyListFilters<T extends Filterable<T>>(query: T, params: AccountList
     qy = qy.or(ors.join(","));
   }
   if (params.country) qy = qy.eq("country_code", params.country);
+  if (params.owner === "none") qy = qy.is("owner_user_id", null);
+  else if (params.owner) qy = qy.eq("owner_user_id", params.owner);
+  if (params.ids) qy = qy.in("account_id", params.ids);
   if (params.kind) qy = qy.eq("kind", params.kind);
+  // Partners are never agencies (S-local-58): their kinds stay out of the list unless asked for by kind.
+  else qy = qy.or(`kind.not.in.(${PARTNER_ACCOUNT_KINDS.join(",")})`);
   if (params.agencyType) qy = qy.eq("agency_type", params.agencyType);
-  if (params.stage === "none") qy = qy.is("stage", null);
-  else if (params.stage) qy = qy.eq("stage", params.stage);
+  // V7 "Dock stage" filter (S-local-45): the stage of the dock / DFR programme, not of any drone use.
+  if (params.stage === "none") qy = qy.is("dock_stage", null);
+  else if (params.stage) qy = qy.eq("dock_stage", params.stage);
   // Agencies set to Never are hidden unless asked for (owner decision 6).
   if (!params.showBlocked) qy = qy.or("block_strength.is.null,block_strength.neq.never");
   if (params.tier === "none") qy = qy.is("tier", null);
@@ -291,6 +345,10 @@ function applyListFilters<T extends Filterable<T>>(query: T, params: AccountList
   else if (params.view === "not_researched") qy = qy.eq("claim_count", 0);
   else if (params.view === "ready") qy = qy.in("account_id", ctx.readyIds.length ? ctx.readyIds : [NO_ID]);
   else if (params.view === "vendor_unknown") qy = qy.in("account_id", ctx.vendorUnknownIds.length ? ctx.vendorUnknownIds : [NO_ID]);
+  else if (params.view === "dock") qy = qy.in("account_id", ctx.dockIds.length ? ctx.dockIds : [NO_ID]);
+  else if (params.view === "flytforce") qy = qy.contains("crm_systems", ["flytforce"]);
+  else if (params.view === "tier1") qy = qy.eq("tier", 1);
+  else if (params.view === "tier2") qy = qy.eq("tier", 2);
   const step = params.has ? FUNNEL_STEPS.indexOf(params.has) : -1;
   if (params.has === "qualified") qy = qy.in("account_id", ctx.qualifiedIds.length ? ctx.qualifiedIds : [NO_ID]);
   else {
@@ -318,11 +376,12 @@ function toListRow(
     countryCode: r.country_code,
     countryName: countryName(r.country_code),
     stage: r.stage,
+    dockStage: r.dock_stage,
     stageStale: r.stage_stale ?? false,
     tier: r.tier,
     score: r.score,
     tierIsManual: r.fit_override !== null,
-    tierHasHandParts: Object.values(scubaManualSchema.parse(r.scuba_manual ?? {})).some(Boolean),
+    tierHasHandParts: false,
     hasFacts: (r.claim_count ?? 0) > 0,
     researchStatus: r.research_status ?? "not_researched",
     blockStrength: r.block_strength,
@@ -330,6 +389,8 @@ function toListRow(
     lastClaimDate: formatDate(r.last_claim_at),
     lastClaimAgo: formatAgo(r.last_claim_at, now),
     ownerName: ownerLabel(owners, r.owner_user_id),
+    ownerId: r.owner_user_id,
+    anchorClaimId: r.anchor_claim_id,
     wayIn: r.way_in,
     crmSystems: r.crm_systems ?? [],
     addedOn: formatDate(r.created_at),
@@ -544,13 +605,18 @@ export const getAccountCore = cache(async (id: string): Promise<AccountLookup> =
       stage: profile?.stage ?? null,
       stageWhen,
       stageStale: profile?.stage_stale ?? false,
+      dockStage: profile?.dock_stage ?? null,
+      dockStageClaimId: profile?.dock_stage_anchor_claim_id ?? null,
+      expansion: profile?.expansion_stage && profile.expansion_claim_id ? { stage: profile.expansion_stage, claimId: profile.expansion_claim_id } : null,
+      dockExpansion:
+        profile?.dock_expansion_stage && profile.dock_expansion_claim_id ? { stage: profile.dock_expansion_stage, claimId: profile.dock_expansion_claim_id } : null,
+      heldEnded: profile?.stage_held_ended ?? 0,
       anchorClaimId: profile?.anchor_claim_id ?? null,
       claimCount: profile?.claim_count ?? 0,
       lastClaimDate: formatDate(lastClaimAt),
       lastClaimAgo: formatAgo(lastClaimAt, now),
       championCount: profile?.candidate_count ?? 0,
       hasProfile: profile?.agency_type != null,
-      scuba: profile?.agency_type != null ? await scubaView(profile, owners) : null,
       hasFacts: (profile?.claim_count ?? 0) > 0,
       researchStatus: profile?.research_status ?? "not_researched",
       researchedOn: formatDate(profile?.researched_at ?? null),
@@ -590,29 +656,6 @@ async function anchorWhen(supabase: Awaited<ReturnType<typeof createClient>>, pr
   });
 }
 
-/** The SCUBA card: each part (hand value wins), with who set it and when. */
-async function scubaView(profile: ProfileRow, owners: Map<string, string>): Promise<ScubaView> {
-  const suggestion = scubaBreakdownSchema.parse(profile.score_breakdown ?? {});
-  const manual = scubaManualSchema.parse(profile.scuba_manual ?? {});
-  const parts = effectiveScuba(suggestion, manual).map((p) => ({
-    part: p.part,
-    value: p.value,
-    reason: p.reason,
-    suggestedValue: p.suggested?.value ?? null,
-    suggestedReason: p.suggested?.reason ?? null,
-    setByHand: p.manual
-      ? { by: p.manual.by ? (owners.get(p.manual.by) ?? "a teammate") : "a teammate", on: formatDate(p.manual.at), reason: p.manual.reason }
-      : null,
-  }));
-  return {
-    parts,
-    total: profile.score,
-    tier: profile.computed_tier,
-    pathIn: profile.path_in,
-    nextStep: profile.next_step,
-    checkedOn: formatDate(profile.scored_at),
-  };
-}
 
 /** The account's active block (id + strength), for the Block button. */
 async function accountBlock(
@@ -677,6 +720,7 @@ const claimValueSchema = z
     site: z.string().nullish(),
     title: z.string().optional(),
     summary: z.string().optional(),
+    scope: z.enum(["dock", "drones"]).optional(),
     name: z.string().optional(),
     amount: z.union([z.number(), z.string()]).optional(),
     currency: z.string().optional(),
@@ -698,7 +742,9 @@ function toEvidence(e: z.infer<typeof evidenceRowSchema>): EvidenceView {
     sourceTitle: e.source_item.title,
     sourceUrl: e.source_item.url,
     sourceTier: e.source_item.tier,
-    publishDate: formatDate(e.source_item.publish_date ?? e.source_item.fetched_at),
+    // QA 11 Nov 2026: the page's own publish date only; the save date is kept apart and shown as such.
+    publishDate: formatDate(e.source_item.publish_date),
+    savedDate: formatDate(e.source_item.fetched_at),
   };
 }
 
@@ -722,7 +768,11 @@ function summarise(type: string, value: z.infer<typeof claimValueSchema>): strin
 /** All live claims about the account, newest event first, with evidence summary. */
 export const getAccountClaims = cache(async (accountId: string): Promise<ClaimView[]> => {
   await requireUser();
-  const supabase = await createClient();
+  return loadAccountClaimsWith(await createClient(), accountId);
+});
+
+/** getAccountClaims with the caller's client (S-local-51: the Auto-accept job); the caller has checked the session. */
+export async function loadAccountClaimsWith(supabase: Awaited<ReturnType<typeof createClient>>, accountId: string): Promise<ClaimView[]> {
   const accountRes = await supabase.from("account").select("canonical_name").eq("id", accountId).maybeSingle();
   if (accountRes.error) throw new Error(`Could not load the account: ${accountRes.error.message}`);
   const accountName = z.object({ canonical_name: z.string() }).nullable().parse(accountRes.data)?.canonical_name ?? null;
@@ -783,6 +833,7 @@ export const getAccountClaims = cache(async (accountId: string): Promise<ClaimVi
             })
           : `${accountName ?? "This agency"}: ${summarise(c.claim_type, value) ?? "a fact"}.`,
         summary: summarise(c.claim_type, value),
+        aboutDock: c.claim_type === "stage" && value.scope === "dock",
         evidenceCount: c.claim_evidence.length,
         contradictingCount: contradicting.length,
         bestQuote: bestSupport ? toEvidence(bestSupport) : null,
@@ -797,7 +848,7 @@ export const getAccountClaims = cache(async (accountId: string): Promise<ClaimVi
         proof: c.claim_evidence.map(toEvidence),
       };
     });
-});
+}
 
 /**
  * Rule 9.3: the newest Likely stage claim whose event month is later than the
@@ -845,7 +896,7 @@ export function toDisagreementFact(c: ClaimView): DisagreementFact {
       tier: p.sourceTier,
       pageTitle: p.sourceTitle,
       publisher: p.sourcePublisher,
-      date: p.publishDate,
+      date: p.publishDate ? `published ${p.publishDate}` : p.savedDate ? `saved ${p.savedDate}, no publish date` : null,
     })),
   };
 }
@@ -872,7 +923,7 @@ async function dockVendorsByAccount(supabase: Supabase, accountIds: string[]): P
       if (!r.subject_account_id) continue;
       const v = r.value && typeof r.value === "object" && !Array.isArray(r.value) ? (r.value as { vendor?: unknown }).vendor : null;
       const parsed = z.enum(CONFIDENCE_LABELS).safeParse(r.confidence_override ?? r.confidence);
-      claims.set(r.subject_account_id, [...(claims.get(r.subject_account_id) ?? []), { vendor: typeof v === "string" ? v : null, confidence: parsed.success ? parsed.data : "unverified" }]);
+      claims.set(r.subject_account_id, [...(claims.get(r.subject_account_id) ?? []), { vendor: typeof v === "string" ? v : null, confidence: parsed.success ? parsed.data : "single_weak_source" }]);
     }
   }
   return new Map(accountIds.map((id) => [id, dockVendors(claims.get(id) ?? [])]));
@@ -969,9 +1020,24 @@ const relRowSchema = z.object({
   from_account_id: z.uuid(),
   to_account_id: z.uuid(),
   rel_type: z.string(),
+  evidence_claim_id: z.uuid().nullable(),
   since: z.string().nullable(),
   until: z.string().nullable(),
 });
+
+/** S-local-44: the proof facts of links (title + evidence label), keyed by claim id. */
+async function linkProofs(supabase: Supabase, claimIds: string[]): Promise<Map<string, NonNullable<RelationshipView["proof"]>>> {
+  const out = new Map<string, NonNullable<RelationshipView["proof"]>>();
+  if (claimIds.length === 0) return out;
+  const { data, error } = await supabase.from("claim").select("id, value, confidence, confidence_override").in("id", claimIds);
+  if (error) throw new Error(`Could not load the link proofs: ${error.message}`);
+  for (const r of data ?? []) {
+    const title = r.value && typeof r.value === "object" && !Array.isArray(r.value) ? (r.value as { title?: unknown }).title : null;
+    const label = z.enum(CONFIDENCE_LABELS).safeParse(r.confidence_override ?? r.confidence);
+    out.set(r.id, { claimId: r.id, title: typeof title === "string" ? title : null, label: label.success ? label.data : "single_weak_source" });
+  }
+  return out;
+}
 
 /** Parent, live children and dated links (SI, DSP, vendor, case study). */
 export const getAccountRelations = cache(async (accountId: string): Promise<AccountRelations> => {
@@ -988,7 +1054,7 @@ export const getAccountRelations = cache(async (accountId: string): Promise<Acco
       .limit(200),
     supabase
       .from("account_relationship")
-      .select("id, from_account_id, to_account_id, rel_type, since, until")
+      .select("id, from_account_id, to_account_id, rel_type, evidence_claim_id, since, until")
       .or(`from_account_id.eq.${accountId},to_account_id.eq.${accountId}`)
       .order("since", { ascending: false, nullsFirst: false })
       .limit(200),
@@ -1022,6 +1088,7 @@ export const getAccountRelations = cache(async (accountId: string): Promise<Acco
 
   const lastSet = z.array(z.object({ actor_user_id: z.uuid().nullable(), at: z.string() })).parse(parentAuditRes.data)[0];
   const owners = lastSet ? await ownerNames() : null;
+  const proofs = await linkProofs(supabase, [...new Set(rels.flatMap((r) => (r.evidence_claim_id ? [r.evidence_claim_id] : [])))]);
 
   return {
     accountId,
@@ -1035,10 +1102,66 @@ export const getAccountRelations = cache(async (accountId: string): Promise<Acco
       const out = r.from_account_id === accountId;
       const other = refs.get(out ? r.to_account_id : r.from_account_id);
       return other
-        ? [{ id: r.id, relType: r.rel_type, direction: out ? ("out" as const) : ("in" as const), other, since: formatDate(r.since), until: formatDate(r.until) }]
+        ? [
+            {
+              id: r.id,
+              relType: r.rel_type,
+              direction: out ? ("out" as const) : ("in" as const),
+              other,
+              since: formatDate(r.since),
+              until: formatDate(r.until),
+              proof: r.evidence_claim_id ? (proofs.get(r.evidence_claim_id) ?? null) : null,
+            },
+          ]
         : [];
     }),
   };
+});
+
+// --- Program members (S-local-44) ---------------------------------------------
+
+/**
+ * The forces and services in a program this account runs (open program_member
+ * links pointing here), each with its OWN stage and dock facts: nothing passes
+ * along the link (S-local-30). Sorted by name.
+ */
+export const getProgramMembers = cache(async (accountId: string): Promise<ProgramMemberRow[]> => {
+  await requireUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("account_relationship")
+    .select("id, from_account_id, to_account_id, rel_type, evidence_claim_id, since, until")
+    .eq("to_account_id", accountId)
+    .eq("rel_type", "program_member")
+    .is("until", null)
+    .limit(500);
+  if (error) throw new Error(`Could not load the program members: ${error.message}`);
+  const rels = z.array(relRowSchema).parse(data);
+  if (rels.length === 0) return [];
+  const ids = [...new Set(rels.map((r) => r.from_account_id))];
+  const [profiles, docks, proofs] = await Promise.all([
+    supabase.from("v_dfr_account_profile").select("account_id, canonical_name, kind, stage").in("account_id", ids),
+    dockVendorsByAccount(supabase, ids),
+    linkProofs(supabase, [...new Set(rels.flatMap((r) => (r.evidence_claim_id ? [r.evidence_claim_id] : [])))]),
+  ]);
+  if (profiles.error) throw new Error(`Could not load the program members: ${profiles.error.message}`);
+  const byId = new Map((profiles.data ?? []).map((p) => [p.account_id, p]));
+  return rels
+    .flatMap((r) => {
+      const p = byId.get(r.from_account_id);
+      if (!p?.account_id || !p.canonical_name) return [];
+      return [
+        {
+          relationshipId: r.id,
+          member: toRef(refRowSchema.parse({ id: p.account_id, canonical_name: p.canonical_name, kind: p.kind })),
+          stage: p.stage ?? null,
+          docks: docks.get(r.from_account_id) ?? [],
+          proof: r.evidence_claim_id ? (proofs.get(r.evidence_claim_id) ?? null) : null,
+          since: formatDate(r.since),
+        },
+      ];
+    })
+    .sort((a, b) => a.member.name.localeCompare(b.member.name));
 });
 
 // --- Everything at once -----------------------------------------------------
@@ -1089,3 +1212,67 @@ export async function getAccountOverview(opts: { showBlocked: boolean; showCrm: 
     readyToQualify: leads.candidates.length,
   };
 }
+
+/**
+ * V7 Accounts quick-view counts (board V7_Accounts: With a dock · In FlytForce ·
+ * Tier 1 · Tier 2 · All), for the scope country only, so a count never
+ * depends on the other filters. One `head` count query per view.
+ */
+export async function accountViewCounts(country: string | null): Promise<Record<"dock" | "flytforce" | "tier1" | "tier2" | "all", number | null>> {
+  await requireUser();
+  const supabase = await createClient();
+  const views = ["dock", "flytforce", "tier1", "tier2", "all"] as const;
+  const counts = await Promise.all(
+    views.map(async (view) => {
+      const params = parseAccountListParams({ view, ...(country ? { country } : {}) });
+      const ctx = await filterContext(supabase, params);
+      const { count, error } = await applyListFilters(supabase.from("v_dfr_account_profile").select("account_id", { count: "exact", head: true }), params, ctx);
+      // A count is decoration: on a slow database the chip shows without its number.
+      if (error) {
+        console.error(`accounts: could not count the ${view} view`, error.message);
+        return null;
+      }
+      return count ?? 0;
+    }),
+  );
+  return Object.fromEntries(views.map((v, i) => [v, counts[i] ?? null])) as Record<(typeof views)[number], number | null>;
+}
+
+// --- Program link form (S-local-44) -------------------------------------------
+
+/** What the Add program form offers: this account's live Initiative facts and the names it may link to. */
+export const getProgramFormOptions = cache(
+  async (accountId: string): Promise<{ facts: { id: string; title: string; label: string }[]; names: string[] }> => {
+    await requireUser();
+    const supabase = await createClient();
+    const { data: self, error: selfError } = await supabase.from("account").select("country_code").eq("id", accountId).maybeSingle();
+    if (selfError) throw new Error(`Could not load the account: ${selfError.message}`);
+    const [facts, names] = await Promise.all([
+      supabase
+        .from("claim")
+        .select("id, value, confidence, confidence_override")
+        .eq("subject_account_id", accountId)
+        .eq("claim_type", "initiative")
+        .neq("status", "archived")
+        .limit(50),
+      selectAll<{ canonical_name: string }>((from, to) => {
+        let q = supabase.from("account").select("canonical_name").is("merged_into_id", null).neq("id", accountId);
+        q = self?.country_code ? q.or(`country_code.eq.${self.country_code},kind.eq.parent_body`) : q.eq("kind", "parent_body");
+        return q.order("canonical_name").range(from, to);
+      }),
+    ]);
+    if (facts.error) throw new Error(`Could not load the initiative facts: ${facts.error.message}`);
+    return {
+      facts: (facts.data ?? []).map((r) => {
+        const title = r.value && typeof r.value === "object" && !Array.isArray(r.value) ? (r.value as { title?: unknown }).title : null;
+        const label = z.enum(CONFIDENCE_LABELS).safeParse(r.confidence_override ?? r.confidence);
+        return {
+          id: r.id,
+          title: typeof title === "string" ? title : "Initiative",
+          label: CONFIDENCE_WORDS[label.success ? label.data : "single_weak_source"].label,
+        };
+      }),
+      names: [...new Set(names.map((n) => n.canonical_name))],
+    };
+  },
+);

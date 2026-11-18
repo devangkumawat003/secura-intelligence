@@ -30,6 +30,10 @@ export type ReviewPageView = {
   tier: "primary" | "strong" | "weak";
   /** "seen in an article from …" / "seen on a page saved …". */
   seen: string | null;
+  /** The saved page's id (translation runs are logged against it). */
+  sourceItemId: string;
+  /** True when the page is known to be in English (no Translate offered). */
+  english: boolean;
 };
 
 export type ReviewGroupView = {
@@ -73,7 +77,7 @@ export type ReviewQuestionView = {
   groups: ReviewGroupView[];
 };
 
-export type ScoreSnapshot = { tier: 1 | 2 | 3 | null; total: number | null };
+export type ScoreSnapshot = { tier: 1 | 2 | 3 | null; fit: number | null; intent: number | null };
 
 export type AgencyReviewView = {
   account: { id: string; name: string; countryName: string | null; researchStatus: ResearchStatus; researchedOn: string | null };

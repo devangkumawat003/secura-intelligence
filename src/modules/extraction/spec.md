@@ -54,3 +54,29 @@
 | Rule | How |
 | --- | --- |
 | AI-extracted quotes exist in the page | `add_evidence()` RPC checks that prefix + quote + suffix occur in the snapshot when `captured_via = ai_extract` |
+
+## V7-10 AI text fields (docs/v7-build-plan.md › AI features in scope; S-local-43)
+
+| Step | Output | Rules |
+| --- | --- | --- |
+| `account_brief` | `account_brief.fields`: summary, why_now, what_to_say (+ playbook), open_questions | Summary ≤ 30 words; Why now cites a fact < 12 months; Open questions ≤ 3, each from a code-detected gap |
+| `signal_summary` | `signal_summary.text` (Why it matters) | ≤ 2 sentences, a cited fact < 12 months; reviewed, matched signals only |
+| `contact_summary` | `contact_summary.text` | ≤ 2 sentences, the person's professional facts only |
+| `country_summary` | `country_summary.fields`: summary, procurement | cites accepted `country_fact` ids only |
+| `event_why_go` | `event_why_go.text` | cites `event_presence` / `event_appearance` ids |
+| `personal_fields` | `campaign_contact.opening_line`, `why_now` | proposed by AI, **approved by a person** before the contact is Ready |
+| reader v4 | `research_answer` field `contact_status` | gated on the reader gold set; confirmed on the Contact record |
+
+Every sentence cites ≥ 1 input given to the call or is dropped; the text is a cache, never a fact, marked AI, rebuilt when its input hash changes (job `ai_text`); with AI off at any level every screen shows "Not written yet".
+
+## S-local-51: Auto-accept with Undo (owner decision 23, 18 Nov 2026)
+
+| Step | Switch | Writes (same RPCs as a person) | Undo restores |
+| --- | --- | --- | --- |
+| Names | `auto_accept_names` | `link_mention` (no alias) when exactly one account ≥ 0.6 in the same country, not blocked, never decided by a person | earlier resolution; moved suggestions back under the name |
+| Facts | `auto_accept_facts` | `create_claim` / `add_evidence` / `set_claim_date` / `decide_answer` via accounts `acceptGroupWith` | batch's evidence removed; a fact left with no proof archived; answers `undone` |
+| Role verified | `auto_accept_facts` | `verify_employment` from a person fact on a page published ≤ 12 months ago | previous `last_verified_at` / proof fact |
+| Contact status | `auto_accept_contacts` (off) | `set_contact_status` / `add_contact` with the answer | previous status, origin, set by / at (unless a person changed it since) |
+| MQL | `auto_qualify` | `qualify_lead` with "Qualified automatically" | lead closed, reason `undone` |
+
+An undone suggestion is never proposed again; a person's Keep or Undo is final. Master switch `auto_accept`; pause when more than 30% of reviewed batches are undone over 14 days.

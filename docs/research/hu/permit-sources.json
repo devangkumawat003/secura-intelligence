@@ -1,0 +1,103 @@
+{
+  "country": "HU",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Közlekedési Hatóság, Légügyi Felügyeleti Hatósági Főosztály (civil); HM Állami Légügyi Főosztály (state drones)",
+    "url": "https://kozlekedesihatosag.kormany.hu/hu/web/legugyi-felugyeleti-hatosagi-foosztaly"
+  },
+  "stateOperations": {
+    "summary": "Police, national security, customs, disaster management and prison drones are state aircraft ('pilóta nélküli állami légijármű', Lt. 71. § 42.) flown under Korm. rendelet 307/2025. Operators of state drones up to 25 kg (A1, A2, B1, B2) must be registered by the military aviation authority. Every police drone flight is published on the police data-protection portal (ORFK utasítás 15/2022).",
+    "published": "Yes: the police publish each drone flight (unit, area, time window, category, purpose) on adatvedelem.police.hu/dron. The military authority's register of state drone operators is not published; details are sent only on request.",
+    "evidence": [
+      {
+        "url": "https://www.ket.hm.gov.hu/hmalf/Megosztott%20dokumentumok/Pil%C3%B3ta%20n%C3%A9lk%C3%BCli%20%C3%A1llami%20l%C3%A9gij%C3%A1rm%C5%B1%20%C3%BCzemben%20tart%C3%B3k%20nyilv%C3%A1ntart%C3%A1sa/",
+        "words": "akkor vehet részt, illetve akkor tartható üzemben, ha a katonai légügyi hatóság (a továbbiakban: Hatóság) a pilóta nélkül állami légijármű és pilóta nélküli állami légijármű rendszer üzembentartóját nyilvántartásba vette",
+        "english": "may take part in air traffic or be operated only if the military aviation authority has registered the operator of the state drone and drone system"
+      },
+      {
+        "url": "https://www.ket.hm.gov.hu/hmalf/Megosztott%20dokumentumok/Pil%C3%B3ta%20n%C3%A9lk%C3%BCli%20%C3%A1llami%20l%C3%A9gij%C3%A1rm%C5%B1%20%C3%BCzemben%20tart%C3%B3k%20nyilv%C3%A1ntart%C3%A1sa/",
+        "words": "A Hatóság a nyilvántartásba vételre vonatkozó részletes tájékoztatót az üzembentartó külön kérésére küldi meg.",
+        "english": "The authority sends the detailed information on registration only at the operator's separate request."
+      },
+      {
+        "url": "https://adatvedelem.police.hu/dron",
+        "words": "Pilóta nélküli állami légijármű kategóriája: B2",
+        "english": "Category of the state unmanned aircraft: B2 (field on each published police flight)"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Egyedi közzétételi lista pilóta nélküli légi jármű alkalmazására",
+      "nameEnglish": "Individual publication list on the use of unmanned aircraft",
+      "publisher": "Országos Rendőr-főkapitányság (Adatvédelmi Portál)",
+      "url": "https://adatvedelem.police.hu/dron",
+      "kind": "state_operation",
+      "format": "html_table",
+      "access": "firecrawl_only",
+      "rowsSeen": 51,
+      "columns": [
+        "adatkezelő szerv (group heading)",
+        "Felvételkészítés időtartama",
+        "Terület adatai",
+        "Pilóta nélküli állami légijármű kategóriája",
+        "Jogalap",
+        "Adatkezelés célja",
+        "Közzététel",
+        "Frissítve",
+        "Adatvédelmi tisztviselő neve",
+        "Adatvédelmi tisztviselő elérhetősége"
+      ],
+      "publicSafetyRows": "yes: every row is a police unit, e.g. Készenléti Rendőrség (training at Miskolci Rendészeti Technikum), border units ('határőrizeti feladatok ellátása' at Röszke–Mórahalom), county and city police HQs",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "newest row 'Közzététel: 2026.11.17 15:43'",
+      "connector": "needs a new connector: a JSF/PrimeFaces portlet that needs a session (plain fetch says 'A munkamenet lejárt'); Firecrawl renders it as label blocks split by '* * *', so a label_blocks config with fetch: firecrawl may work. Rows are flight notices, not permits; the unit is a group heading above its rows",
+      "evidence": [
+        {
+          "url": "https://adatvedelem.police.hu/dron",
+          "words": "Felvételkészítés időtartama: 2026.11.11. 09:00 - 2029.11.11. 13:00",
+          "english": "Recording period: 11 Nov 2026 09:00 – 11 Nov 2029 13:00 (Készenléti Rendőrség, Miskolci Rendészeti Technikum)"
+        },
+        {
+          "url": "https://adatvedelem.police.hu/dron",
+          "words": "Adatkezelés célja: határőrizeti feladatok ellátása",
+          "english": "Purpose of processing: border surveillance tasks"
+        },
+        {
+          "url": "https://adatvedelem.police.hu/dron",
+          "words": "Pilóta nélküli állami légijármű kategóriája: B2",
+          "english": "Category of the state unmanned aircraft: B2"
+        }
+      ],
+      "notes": "Categories seen: B2 ×41, A1 ×9, B1 ×1. A row with a multi-year window at one fixed site (the 3-year Miskolc row) is the closest public trace of a standing drone site; no row names an aircraft model or a dock. A filter by unit (all ORFK units, 'megszűnt szerv' kept) sits above the list. A companion page https://adatvedelem.police.hu/dron-gyujto exists (not read)."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A Közlekedési Hatóság list of civil specific-category authorisations or LUC holders",
+      "searched": [
+        "site:kozlekedesihatosag.kormany.hu pilóta nélküli légijármű engedély lista üzemben tartó",
+        "Közlekedési Hatóság drone unit pages (search results)"
+      ]
+    },
+    {
+      "what": "The military authority's register of state drone operators (pilóta nélküli állami légijármű üzemben tartók nyilvántartása)",
+      "searched": [
+        "https://www.ket.hm.gov.hu/hmalf/ SharePoint folder 'Pilóta nélküli állami légijármű üzemben tartók nyilvántartása' (holds one info sheet, 2025.10.17.)"
+      ]
+    },
+    {
+      "what": "Similar public flight lists by disaster management (katasztrófavédelem), NAV customs or the prison service",
+      "searched": [
+        "pilóta nélküli állami légijármű közzététel katasztrófavédelem OR NAV OR büntetés-végrehajtás felvételkészítés terület adatai"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "The police flight list is the only public list in our countries that names public-safety drone users with places and times. Build a connector for it (Firecrawl, label blocks), and store each row as a register record, or treat it as a radar news source?",
+    "Should a long recording window at one site (e.g. three years at Miskolc) count as a signal that a unit runs a fixed site? It is not proof of a dock."
+  ]
+}

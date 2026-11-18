@@ -12,6 +12,8 @@
  * - `isRelativeDateWords(words)` says whether the words use relative time.
  */
 
+import { foldChar } from "@/shared/name-fold";
+
 export type StatedDatePrecision = "day" | "month" | "year";
 
 export type NoStatedDateReason =
@@ -42,13 +44,13 @@ export type StatedDateResult = StatedDate | { none: NoStatedDateReason };
 // Folding with an index map back to the original words
 // ---------------------------------------------------------------------------
 
-const MARKS = /\p{M}/gu;
-const SPECIAL_FOLD: Record<string, string> = { ø: "o", æ: "ae", œ: "oe", ß: "ss", ł: "l", đ: "d", ð: "d", þ: "th" };
-
 /** One folded char per output position, with the original span it came from. */
 type Folded = { s: string; starts: number[]; ends: number[] };
 
-/** Lower case, accents folded, every whitespace run → one space. Keeps punctuation. */
+/**
+ * Lower case, accents folded, every whitespace run → one space. Keeps punctuation. Accents are dropped from Latin
+ * and Greek letters only; Cyrillic and other scripts keep their letters (`foldChar`, shared with `foldName`).
+ */
 function fold(text: string): Folded {
   let s = "";
   const starts: number[] = [];
@@ -60,8 +62,7 @@ function fold(text: string): Folded {
     let f: string;
     if (/\s/u.test(ch)) f = " ";
     else {
-      const lower = ch.toLowerCase();
-      f = SPECIAL_FOLD[lower] ?? lower.normalize("NFKD").replace(MARKS, "");
+      f = foldChar(ch.toLowerCase());
     }
     for (const c of f) {
       if (c === " " && s.endsWith(" ")) continue;
@@ -73,11 +74,17 @@ function fold(text: string): Folded {
   return { s, starts, ends };
 }
 
-/** Plain folded text: lower case, accents folded, punctuation dropped, single spaces. */
+/**
+ * Plain folded text: lower case, accents folded, punctuation dropped, single spaces. Letters and digits of every
+ * script are kept (18 Nov 2026: it kept only a–z and 0–9, so a Greek or Cyrillic name folded to "" and any two
+ * such names compared equal). A non-blank text never folds to "".
+ */
 export function foldForMatch(text: string): string {
-  return fold(text.normalize("NFKC"))
-    .s.replace(/[^a-z0-9]+/g, " ")
+  const raw = text.normalize("NFKC");
+  const folded = fold(raw)
+    .s.replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")
     .trim();
+  return folded || (raw.trim() ? raw.toLowerCase().replace(/\s+/g, " ").trim() : "");
 }
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -369,6 +376,24 @@ const ENGLISH_CLASH = new Set(["to", "fire", "ni", "ti", "once", "elf"]);
 const ENGLISH_HINTS = new Set(["the", "and", "with", "has", "have", "are", "is", "was", "were", "their", "our", "its", "this", "that", "for"]);
 
 export type GroundedKind = "number" | "text" | "name";
+
+const NUMBER_OF_WORD = new Map<string, number>(Object.entries(NUMBER_WORDS).flatMap(([n, ws]) => ws.map((w) => [w, Number(n)] as const)));
+
+/** Every number word 1–20 we read (EN, NO/DA, DE, NL, ES, PT, FR), folded, longest first (for building patterns). */
+export const NUMBER_WORD_FORMS: readonly string[] = [...NUMBER_OF_WORD.keys()].sort((a, b) => b.length - a.length);
+
+/**
+ * A folded number word → its value (1–20), else null. Words that are also common English words ("to", "fire",
+ * "ni", "ti", "once", "elf") count only when `english` is false, as in `valueInWords`.
+ */
+export function numberWordValue(word: string, english: boolean): number | null {
+  const w = foldForMatch(word);
+  if (english && ENGLISH_CLASH.has(w)) return null;
+  return NUMBER_OF_WORD.get(w) ?? null;
+}
+
+/** Do these words read as English (one of a few common English words)? */
+export const readsAsEnglish = (words: string): boolean => foldForMatch(words).split(" ").some((t) => ENGLISH_HINTS.has(t));
 
 function numberInWords(value: number, words: string): boolean {
   if (!Number.isFinite(value)) return false;

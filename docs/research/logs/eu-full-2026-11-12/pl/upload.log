@@ -1,0 +1,1036 @@
+universe-pl-police.csv: Saved and checked 18 rows. batch 6ea84bbc-ad93-4eeb-acfd-b696ea177a0b
+   2 new      Białystok Regional Police HQ
+   3 new      Bydgoszcz Regional Police HQ
+   4 review   Gdańsk Regional Police HQ ~ Gdańsk Regional State Fire Service HQ (?, 0.5)
+   5 new      Gorzów Wielkopolski Regional Police HQ
+   6 new      Katowice Regional Police HQ
+   7 new      Kielce Regional Police HQ
+   8 new      Kraków Regional Police HQ
+   9 new      Lublin Regional Police HQ
+  10 new      Łódź Regional Police HQ
+  11 new      Olsztyn Regional Police HQ
+  12 new      Opole Regional Police HQ
+  13 new      Poznań Regional Police HQ
+  14 new      Radom Regional Police HQ
+  15 new      Rzeszów Regional Police HQ
+  16 new      Szczecin Regional Police HQ
+  17 new      Wrocław Regional Police HQ
+  18 new      Central Bureau of Investigation of the Police
+  19 new      Central Cybercrime Bureau
+universe-pl-fire.csv: Saved and checked 349 rows. batch c21aed48-e6a2-4227-872c-fc44fdd6fae3
+   2 matched  Wrocław Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.667)
+   3 matched  Toruń Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.698)
+   4 matched  Lublin Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.682)
+   5 review   Gorzów Wielkopolski Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (?, 0.554)
+   6 matched  Łódź Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.714)
+   7 matched  Kraków Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.682)
+   8 matched  Warsaw Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.682)
+   9 matched  Opole Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.698)
+  10 matched  Rzeszów Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.682)
+  11 matched  Białystok Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.638)
+  12 matched  Katowice Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.682)
+  13 matched  Kielce Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.698)
+  14 matched  Olsztyn Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.667)
+  15 matched  Poznań Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.682)
+  16 matched  Szczecin Regional State Fire Service HQ ~ Gdańsk Regional State Fire Service HQ (similar, 0.667)
+  17 matched  Komenda Miejska Państwowej Straży Pożarnej w Jeleniej Górze ~ Warsaw City State Fire Service HQ (similar, 0.636)
+  18 matched  Komenda Miejska Państwowej Straży Pożarnej w Legnicy ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  19 matched  Komenda Miejska Państwowej Straży Pożarnej w Wałbrzychu ~ Warsaw City State Fire Service HQ (similar, 0.694)
+  20 matched  Komenda Miejska Państwowej Straży Pożarnej we Wrocławiu ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  21 review   Komenda Powiatowa Państwowej Straży Pożarnej w Bolesławcu ~ State Fire Service Headquarters (?, 0.541)
+  22 review   Komenda Powiatowa Państwowej Straży Pożarnej w Dzierżoniowie ~ State Fire Service Headquarters (?, 0.524)
+  23 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Głogowie ~ State Fire Service Headquarters (similar, 0.655)
+  24 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Górze ~ State Fire Service Headquarters (similar, 0.618)
+  25 review   Komenda Powiatowa Państwowej Straży Pożarnej w Jaworze ~ State Fire Service Headquarters (?, 0.569)
+  26 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kamiennej Górze ~ State Fire Service Headquarters (?, 0.548)
+  27 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kłodzku ~ Gdańsk Regional State Fire Service HQ (?, 0.594)
+  28 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lubaniu ~ State Fire Service Headquarters (?, 0.569)
+  29 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lubinie ~ State Fire Service Headquarters (?, 0.569)
+  30 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lwówku Śląskim ~ State Fire Service Headquarters (?, 0.524)
+  31 review   Komenda Powiatowa Państwowej Straży Pożarnej w Miliczu ~ State Fire Service Headquarters (?, 0.569)
+  32 review   Komenda Powiatowa Państwowej Straży Pożarnej w Oławie ~ State Fire Service Headquarters (?, 0.579)
+  33 review   Komenda Powiatowa Państwowej Straży Pożarnej w Oleśnicy ~ State Fire Service Headquarters (?, 0.559)
+  34 review   Komenda Powiatowa Państwowej Straży Pożarnej w Polkowicach ~ State Fire Service Headquarters (?, 0.559)
+  35 review   Komenda Powiatowa Państwowej Straży Pożarnej w Środzie Śląskiej ~ State Fire Service Headquarters (?, 0.516)
+  36 review   Komenda Powiatowa Państwowej Straży Pożarnej w Strzelinie ~ State Fire Service Headquarters (?, 0.569)
+  37 review   Komenda Powiatowa Państwowej Straży Pożarnej w Świdnicy ~ State Fire Service Headquarters (?, 0.569)
+  38 review   Komenda Powiatowa Państwowej Straży Pożarnej w Trzebnicy ~ State Fire Service Headquarters (?, 0.55)
+  39 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Wołowie ~ State Fire Service Headquarters (similar, 0.618)
+  40 review   Komenda Powiatowa Państwowej Straży Pożarnej w Ząbkowicach Śląskich ~ State Fire Service Headquarters (?, 0.485)
+  41 review   Komenda Powiatowa Państwowej Straży Pożarnej w Zgorzelcu ~ State Fire Service Headquarters (?, 0.55)
+  42 review   Komenda Powiatowa Państwowej Straży Pożarnej w Złotoryi ~ State Fire Service Headquarters (?, 0.559)
+  43 matched  Komenda Miejska Państwowej Straży Pożarnej w Krakowie ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  44 matched  Komenda Miejska Państwowej Straży Pożarnej w Nowym Sączu ~ Warsaw City State Fire Service HQ (similar, 0.656)
+  45 matched  Komenda Miejska Państwowej Straży Pożarnej w Tarnowie ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  46 review   Komenda Powiatowa Państwowej Straży Pożarnej w Bochni ~ State Fire Service Headquarters (?, 0.579)
+  47 review   Komenda Powiatowa Państwowej Straży Pożarnej w Brzesku ~ State Fire Service Headquarters (?, 0.569)
+  48 review   Komenda Powiatowa Państwowej Straży Pożarnej w Chrzanowie ~ State Fire Service Headquarters (?, 0.55)
+  49 review   Komenda Powiatowa Państwowej Straży Pożarnej w Dąbrowie Tarnowskiej ~ State Fire Service Headquarters (?, 0.485)
+  50 review   Komenda Powiatowa Państwowej Straży Pożarnej w Gorlicach ~ State Fire Service Headquarters (?, 0.576)
+  51 review   Komenda Powiatowa Państwowej Straży Pożarnej w Limanowej ~ State Fire Service Headquarters (?, 0.579)
+  52 review   Komenda Powiatowa Państwowej Straży Pożarnej w Miechowie ~ State Fire Service Headquarters (?, 0.559)
+  53 review   Komenda Powiatowa Państwowej Straży Pożarnej w Myślenicach ~ State Fire Service Headquarters (?, 0.532)
+  54 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nowym Targu ~ State Fire Service Headquarters (?, 0.532)
+  55 review   Komenda Powiatowa Państwowej Straży Pożarnej w Olkuszu ~ State Fire Service Headquarters (?, 0.569)
+  56 review   Komenda Powiatowa Państwowej Straży Pożarnej w Oświęcimiu ~ State Fire Service Headquarters (?, 0.541)
+  57 review   Komenda Powiatowa Państwowej Straży Pożarnej w Proszowicach ~ State Fire Service Headquarters (?, 0.541)
+  58 review   Komenda Powiatowa Państwowej Straży Pożarnej w Suchej Beskidzkiej ~ State Fire Service Headquarters (?, 0.5)
+  59 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wadowicach ~ State Fire Service Headquarters (?, 0.559)
+  60 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wieliczce ~ State Fire Service Headquarters (?, 0.559)
+  61 review   Komenda Powiatowa Państwowej Straży Pożarnej w Zakopanem ~ State Fire Service Headquarters (?, 0.559)
+  62 matched  Komenda Miejska Państwowej Straży Pożarnej w Opolu ~ Warsaw City State Fire Service HQ (similar, 0.712)
+  63 review   Komenda Powiatowa Państwowej Straży Pożarnej w Brzegu ~ State Fire Service Headquarters (?, 0.579)
+  64 review   Komenda Powiatowa Państwowej Straży Pożarnej w Głubczycach ~ State Fire Service Headquarters (?, 0.583)
+  65 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kędzierzynie-Koźlu ~ State Fire Service Headquarters (?, 0.5)
+  66 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kluczborku ~ State Fire Service Headquarters (?, 0.55)
+  67 review   Komenda Powiatowa Państwowej Straży Pożarnej w Krapkowicach ~ State Fire Service Headquarters (?, 0.541)
+  68 review   Komenda Powiatowa Państwowej Straży Pożarnej w Namysłowie ~ State Fire Service Headquarters (?, 0.576)
+  69 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nysie ~ State Fire Service Headquarters (?, 0.589)
+  70 review   Komenda Powiatowa Państwowej Straży Pożarnej w Oleśnie ~ State Fire Service Headquarters (?, 0.569)
+  71 review   Komenda Powiatowa Państwowej Straży Pożarnej w Prudniku ~ State Fire Service Headquarters (?, 0.569)
+  72 review   Komenda Powiatowa Państwowej Straży Pożarnej w Strzelcach Opolskich ~ State Fire Service Headquarters (?, 0.493)
+  73 matched  Komenda Miejska Państwowej Straży Pożarnej w Krośnie ~ Warsaw City State Fire Service HQ (similar, 0.7)
+  74 matched  Komenda Miejska Państwowej Straży Pożarnej w Przemyślu ~ Warsaw City State Fire Service HQ (similar, 0.677)
+  75 matched  Komenda Miejska Państwowej Straży Pożarnej w Rzeszowie ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  76 matched  Komenda Miejska Państwowej Straży Pożarnej w Tarnobrzegu ~ Warsaw City State Fire Service HQ (similar, 0.656)
+  77 review   Komenda Powiatowa Państwowej Straży Pożarnej w Brzozowie ~ State Fire Service Headquarters (?, 0.559)
+  78 review   Komenda Powiatowa Państwowej Straży Pożarnej w Dębicy ~ State Fire Service Headquarters (?, 0.579)
+  79 review   Komenda Powiatowa Państwowej Straży Pożarnej w Jarosławiu ~ State Fire Service Headquarters (?, 0.541)
+  80 review   Komenda Powiatowa Państwowej Straży Pożarnej w Jaśle ~ State Fire Service Headquarters (?, 0.589)
+  81 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kolbuszowej ~ State Fire Service Headquarters (?, 0.579)
+  82 review   Komenda Powiatowa Państwowej Straży Pożarnej w Łańcucie ~ State Fire Service Headquarters (?, 0.559)
+  83 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lesku ~ State Fire Service Headquarters (?, 0.589)
+  84 review   Komenda Powiatowa Państwowej Straży Pożarnej w Leżajsku ~ State Fire Service Headquarters (?, 0.559)
+  85 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lubaczowie ~ State Fire Service Headquarters (?, 0.55)
+  86 review   Komenda Powiatowa Państwowej Straży Pożarnej w Mielcu ~ State Fire Service Headquarters (?, 0.579)
+  87 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nisku ~ State Fire Service Headquarters (?, 0.589)
+  88 review   Komenda Powiatowa Państwowej Straży Pożarnej w Przeworsku ~ Gdańsk Regional State Fire Service HQ (?, 0.567)
+  89 review   Komenda Powiatowa Państwowej Straży Pożarnej w Ropczycach ~ State Fire Service Headquarters (?, 0.541)
+  90 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sanoku ~ State Fire Service Headquarters (?, 0.589)
+  91 review   Komenda Powiatowa Państwowej Straży Pożarnej w Stalowej Woli ~ State Fire Service Headquarters (?, 0.596)
+  92 review   Komenda Powiatowa Państwowej Straży Pożarnej w Strzyżowie ~ State Fire Service Headquarters (?, 0.579)
+  93 review   Komenda Powiatowa Państwowej Straży Pożarnej w Ustrzykach Dolnych ~ State Fire Service Headquarters (?, 0.493)
+  94 matched  Komenda Miejska Państwowej Straży Pożarnej w Białymstoku ~ Warsaw City State Fire Service HQ (similar, 0.646)
+  95 matched  Komenda Miejska Państwowej Straży Pożarnej w Łomży ~ Warsaw City State Fire Service HQ (similar, 0.724)
+  96 matched  Komenda Miejska Państwowej Straży Pożarnej w Suwałkach ~ Warsaw City State Fire Service HQ (similar, 0.677)
+  97 review   Komenda Powiatowa Państwowej Straży Pożarnej w Augustowie ~ State Fire Service Headquarters (?, 0.559)
+  98 review   Komenda Powiatowa Państwowej Straży Pożarnej w Bielsku Podlaskim ~ State Fire Service Headquarters (?, 0.5)
+  99 review   Komenda Powiatowa Państwowej Straży Pożarnej w Grajewie ~ State Fire Service Headquarters (?, 0.586)
+  100 review   Komenda Powiatowa Państwowej Straży Pożarnej w Hajnówce ~ State Fire Service Headquarters (?, 0.559)
+  101 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Kolnie ~ State Fire Service Headquarters (similar, 0.6)
+  102 review   Komenda Powiatowa Państwowej Straży Pożarnej w Mońkach ~ State Fire Service Headquarters (?, 0.569)
+  103 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sejnach ~ State Fire Service Headquarters (?, 0.579)
+  104 review   Komenda Powiatowa Państwowej Straży Pożarnej w Siemiatyczach ~ State Fire Service Headquarters (?, 0.532)
+  105 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sokółce ~ State Fire Service Headquarters (?, 0.579)
+  106 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wysokiem Mazowieckiem ~ State Fire Service Headquarters (?, 0.493)
+  107 review   Komenda Powiatowa Państwowej Straży Pożarnej w Zambrowie ~ State Fire Service Headquarters (?, 0.559)
+  108 matched  Komenda Miejska Państwowej Straży Pożarnej w Gdańsku ~ Gdańsk Regional State Fire Service HQ (similar, 0.729)
+  109 matched  Komenda Miejska Państwowej Straży Pożarnej w Gdyni ~ Warsaw City State Fire Service HQ (similar, 0.712)
+  110 matched  Komenda Miejska Państwowej Straży Pożarnej w Słupsku ~ Warsaw City State Fire Service HQ (similar, 0.7)
+  111 matched  Komenda Miejska Państwowej Straży Pożarnej w Sopocie ~ Warsaw City State Fire Service HQ (similar, 0.7)
+  112 review   Komenda Powiatowa Państwowej Straży Pożarnej w Bytowie ~ State Fire Service Headquarters (?, 0.589)
+  113 review   Komenda Powiatowa Państwowej Straży Pożarnej w Chojnicach ~ State Fire Service Headquarters (?, 0.541)
+  114 review   Komenda Powiatowa Państwowej Straży Pożarnej w Człuchowie ~ State Fire Service Headquarters (?, 0.55)
+  115 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kartuzach ~ State Fire Service Headquarters (?, 0.559)
+  116 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kościerzynie ~ State Fire Service Headquarters (?, 0.541)
+  117 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kwidzynie ~ State Fire Service Headquarters (?, 0.559)
+  118 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lęborku ~ State Fire Service Headquarters (?, 0.569)
+  119 review   Komenda Powiatowa Państwowej Straży Pożarnej w Malborku ~ State Fire Service Headquarters (?, 0.559)
+  120 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nowym Dworze Gdańskim ~ Gdańsk Regional State Fire Service HQ (?, 0.526)
+  121 review   Komenda Powiatowa Państwowej Straży Pożarnej w Pruszczu Gdańskim ~ Gdańsk Regional State Fire Service HQ (?, 0.563)
+  122 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Pucku ~ State Fire Service Headquarters (similar, 0.6)
+  123 review   Komenda Powiatowa Państwowej Straży Pożarnej w Starogardzie Gdańskim ~ Gdańsk Regional State Fire Service HQ (?, 0.541)
+  124 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sztumie ~ State Fire Service Headquarters (?, 0.579)
+  125 review   Komenda Powiatowa Państwowej Straży Pożarnej w Tczewie ~ State Fire Service Headquarters (?, 0.569)
+  126 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wejherowie ~ State Fire Service Headquarters (?, 0.569)
+  127 matched  Komenda Miejska Państwowej Straży Pożarnej w Elblągu ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  128 matched  Komenda Miejska Państwowej Straży Pożarnej w Olsztynie ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  129 review   Komenda Powiatowa Państwowej Straży Pożarnej w Bartoszycach ~ State Fire Service Headquarters (?, 0.524)
+  130 review   Komenda Powiatowa Państwowej Straży Pożarnej w Braniewie ~ State Fire Service Headquarters (?, 0.55)
+  131 review   Komenda Powiatowa Państwowej Straży Pożarnej w Działdowie ~ State Fire Service Headquarters (?, 0.55)
+  132 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Ełku ~ State Fire Service Headquarters (similar, 0.6)
+  133 review   Komenda Powiatowa Państwowej Straży Pożarnej w Giżycku ~ State Fire Service Headquarters (?, 0.596)
+  134 review   Komenda Powiatowa Państwowej Straży Pożarnej w Gołdapi ~ State Fire Service Headquarters (?, 0.596)
+  135 review   Komenda Powiatowa Państwowej Straży Pożarnej w Iławie ~ State Fire Service Headquarters (?, 0.579)
+  136 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kętrzynie ~ State Fire Service Headquarters (?, 0.559)
+  137 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lidzbarku Warmińskim ~ Gdańsk Regional State Fire Service HQ (?, 0.474)
+  138 review   Komenda Powiatowa Państwowej Straży Pożarnej w Mrągowie ~ State Fire Service Headquarters (?, 0.569)
+  139 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nidzicy ~ State Fire Service Headquarters (?, 0.569)
+  140 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nowym Mieście Lubawskim ~ Warsaw City State Fire Service HQ (?, 0.451)
+  141 review   Komenda Powiatowa Państwowej Straży Pożarnej w Olecku ~ State Fire Service Headquarters (?, 0.579)
+  142 review   Komenda Powiatowa Państwowej Straży Pożarnej w Ostródzie ~ State Fire Service Headquarters (?, 0.559)
+  143 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Piszu ~ State Fire Service Headquarters (similar, 0.6)
+  144 review   Komenda Powiatowa Państwowej Straży Pożarnej w Szczytnie ~ State Fire Service Headquarters (?, 0.559)
+  145 review   Komenda Powiatowa Państwowej Straży Pożarnej w Węgorzewie ~ State Fire Service Headquarters (?, 0.55)
+  146 matched  Komenda Miejska Państwowej Straży Pożarnej w Kaliszu ~ Warsaw City State Fire Service HQ (similar, 0.7)
+  147 matched  Komenda Miejska Państwowej Straży Pożarnej w Koninie ~ Warsaw City State Fire Service HQ (similar, 0.712)
+  148 matched  Komenda Miejska Państwowej Straży Pożarnej w Lesznie ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  149 matched  Komenda Miejska Państwowej Straży Pożarnej w Poznaniu ~ Warsaw City State Fire Service HQ (similar, 0.712)
+  150 review   Komenda Powiatowa Państwowej Straży Pożarnej w Chodzieży ~ State Fire Service Headquarters (?, 0.559)
+  151 review   Komenda Powiatowa Państwowej Straży Pożarnej w Czarnkowie ~ State Fire Service Headquarters (?, 0.569)
+  152 review   Komenda Powiatowa Państwowej Straży Pożarnej w Gnieźnie ~ State Fire Service Headquarters (?, 0.596)
+  153 review   Komenda Powiatowa Państwowej Straży Pożarnej w Gostyniu ~ State Fire Service Headquarters (?, 0.586)
+  154 review   Komenda Powiatowa Państwowej Straży Pożarnej w Grodzisku Wielkopolskim ~ Gdańsk Regional State Fire Service HQ (?, 0.494)
+  155 review   Komenda Powiatowa Państwowej Straży Pożarnej w Jarocinie ~ State Fire Service Headquarters (?, 0.55)
+  156 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kępnie ~ State Fire Service Headquarters (?, 0.589)
+  157 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Kole ~ State Fire Service Headquarters (similar, 0.623)
+  158 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kościanie ~ State Fire Service Headquarters (?, 0.569)
+  159 review   Komenda Powiatowa Państwowej Straży Pożarnej w Krotoszynie ~ State Fire Service Headquarters (?, 0.541)
+  160 review   Komenda Powiatowa Państwowej Straży Pożarnej w Międzychodzie ~ State Fire Service Headquarters (?, 0.516)
+  161 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nowym Tomyślu ~ State Fire Service Headquarters (?, 0.516)
+  162 review   Komenda Powiatowa Państwowej Straży Pożarnej w Obornikach ~ State Fire Service Headquarters (?, 0.541)
+  163 review   Komenda Powiatowa Państwowej Straży Pożarnej w Ostrowie Wielkopolskim ~ State Fire Service Headquarters (?, 0.478)
+  164 review   Komenda Powiatowa Państwowej Straży Pożarnej w Ostrzeszowie ~ State Fire Service Headquarters (?, 0.541)
+  165 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Pile ~ State Fire Service Headquarters (similar, 0.611)
+  166 review   Komenda Powiatowa Państwowej Straży Pożarnej w Pleszewie ~ State Fire Service Headquarters (?, 0.559)
+  167 review   Komenda Powiatowa Państwowej Straży Pożarnej w Rawiczu ~ State Fire Service Headquarters (?, 0.569)
+  168 review   Komenda Powiatowa Państwowej Straży Pożarnej w Słupcy ~ State Fire Service Headquarters (?, 0.589)
+  169 review   Komenda Powiatowa Państwowej Straży Pożarnej w Śremie ~ State Fire Service Headquarters (?, 0.589)
+  170 review   Komenda Powiatowa Państwowej Straży Pożarnej w Środzie Wielkopolskiej ~ State Fire Service Headquarters (?, 0.471)
+  171 review   Komenda Powiatowa Państwowej Straży Pożarnej w Szamotułach ~ State Fire Service Headquarters (?, 0.541)
+  172 review   Komenda Powiatowa Państwowej Straży Pożarnej w Turku ~ State Fire Service Headquarters (?, 0.589)
+  173 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wągrowcu ~ State Fire Service Headquarters (?, 0.569)
+  174 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wolsztynie ~ State Fire Service Headquarters (?, 0.55)
+  175 review   Komenda Powiatowa Państwowej Straży Pożarnej we Wrześni ~ State Fire Service Headquarters (?, 0.569)
+  176 review   Komenda Powiatowa Państwowej Straży Pożarnej w Złotowie ~ State Fire Service Headquarters (?, 0.579)
+  177 matched  Komenda Miejska Państwowej Straży Pożarnej w Łodzi ~ Warsaw City State Fire Service HQ (similar, 0.712)
+  178 review   Komenda Miejska Państwowej Straży Pożarnej w Piotrkowie Trybunalskim ~ Warsaw City State Fire Service HQ (?, 0.553)
+  179 matched  Komenda Miejska Państwowej Straży Pożarnej w Skierniewicach ~ Warsaw City State Fire Service HQ (similar, 0.627)
+  180 review   Komenda Powiatowa Państwowej Straży Pożarnej w Bełchatowie ~ State Fire Service Headquarters (?, 0.559)
+  181 review   Komenda Powiatowa Państwowej Straży Pożarnej w Brzezinach ~ State Fire Service Headquarters (?, 0.541)
+  182 review   Komenda Powiatowa Państwowej Straży Pożarnej powiatu łódzkiego wschodniego zs. w Koluszkach ~ Gdańsk Regional State Fire Service HQ (?, 0.427)
+  183 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kutnie ~ State Fire Service Headquarters (?, 0.589)
+  184 review   Komenda Powiatowa Państwowej Straży Pożarnej w Łasku ~ State Fire Service Headquarters (?, 0.589)
+  185 review   Komenda Powiatowa Państwowej Straży Pożarnej w Łęczycy ~ State Fire Service Headquarters (?, 0.569)
+  186 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Łowiczu ~ State Fire Service Headquarters (similar, 0.607)
+  187 review   Komenda Powiatowa Państwowej Straży Pożarnej w Opocznie ~ State Fire Service Headquarters (?, 0.559)
+  188 review   Komenda Powiatowa Państwowej Straży Pożarnej w Pabianicach ~ State Fire Service Headquarters (?, 0.55)
+  189 review   Komenda Powiatowa Państwowej Straży Pożarnej w Pajęcznie ~ State Fire Service Headquarters (?, 0.569)
+  190 review   Komenda Powiatowa Państwowej Straży Pożarnej w Poddębicach ~ State Fire Service Headquarters (?, 0.55)
+  191 review   Komenda Powiatowa Państwowej Straży Pożarnej w Radomsku ~ State Fire Service Headquarters (?, 0.559)
+  192 review   Komenda Powiatowa Państwowej Straży Pożarnej w Rawie Mazowieckiej ~ State Fire Service Headquarters (?, 0.5)
+  193 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sieradzu ~ State Fire Service Headquarters (?, 0.569)
+  194 review   Komenda Powiatowa Państwowej Straży Pożarnej w Tomaszowie Mazowieckim ~ State Fire Service Headquarters (?, 0.478)
+  195 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wieluniu ~ State Fire Service Headquarters (?, 0.569)
+  196 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wieruszowie ~ State Fire Service Headquarters (?, 0.559)
+  197 review   Komenda Powiatowa Państwowej Straży Pożarnej w Zduńskiej Woli ~ State Fire Service Headquarters (?, 0.524)
+  198 review   Komenda Powiatowa Państwowej Straży Pożarnej w Zgierzu ~ State Fire Service Headquarters (?, 0.569)
+  199 matched  Komenda Miejska Państwowej Straży Pożarnej w Bielsku-Białej ~ Warsaw City State Fire Service HQ (similar, 0.646)
+  200 matched  Komenda Miejska Państwowej Straży Pożarnej w Bytomiu ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  201 matched  Komenda Miejska Państwowej Straży Pożarnej w Chorzowie ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  202 matched  Komenda Miejska Państwowej Straży Pożarnej w Częstochowie ~ Warsaw City State Fire Service HQ (similar, 0.636)
+  203 review   Komenda Miejska Państwowej Straży Pożarnej w Dąbrowie Górniczej ~ Warsaw City State Fire Service HQ (?, 0.592)
+  204 matched  Komenda Miejska Państwowej Straży Pożarnej w Gliwicach ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  205 matched  Komenda Miejska Państwowej Straży Pożarnej w Jastrzębiu-Zdroju ~ Warsaw City State Fire Service HQ (similar, 0.6)
+  206 matched  Komenda Miejska Państwowej Straży Pożarnej w Jaworznie ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  207 matched  Komenda Miejska Państwowej Straży Pożarnej w Katowicach ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  208 matched  Komenda Miejska Państwowej Straży Pożarnej w Mysłowicach ~ Warsaw City State Fire Service HQ (similar, 0.656)
+  209 matched  Komenda Miejska Państwowej Straży Pożarnej w Piekarach Śląskich ~ Warsaw City State Fire Service HQ (similar, 0.609)
+  210 matched  Komenda Miejska Państwowej Straży Pożarnej w Rudzie Śląskiej ~ Warsaw City State Fire Service HQ (similar, 0.636)
+  211 matched  Komenda Miejska Państwowej Straży Pożarnej w Rybniku ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  212 review   Komenda Miejska Państwowej Straży Pożarnej w Siemianowicach Śląskich ~ Warsaw City State Fire Service HQ (?, 0.568)
+  213 matched  Komenda Miejska Państwowej Straży Pożarnej w Sosnowcu ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  214 matched  Komenda Miejska Państwowej Straży Pożarnej w Świętochłowicach ~ Warsaw City State Fire Service HQ (similar, 0.609)
+  215 matched  Komenda Miejska Państwowej Straży Pożarnej w Tychach ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  216 matched  Komenda Miejska Państwowej Straży Pożarnej w Zabrzu ~ Warsaw City State Fire Service HQ (similar, 0.7)
+  217 matched  Komenda Miejska Państwowej Straży Pożarnej w Żorach ~ Warsaw City State Fire Service HQ (similar, 0.7)
+  218 review   Komenda Powiatowa Państwowej Straży Pożarnej w Będzinie ~ State Fire Service Headquarters (?, 0.559)
+  219 review   Komenda Powiatowa Państwowej Straży Pożarnej w Cieszynie ~ State Fire Service Headquarters (?, 0.55)
+  220 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kłobucku ~ State Fire Service Headquarters (?, 0.569)
+  221 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lublińcu ~ State Fire Service Headquarters (?, 0.559)
+  222 review   Komenda Powiatowa Państwowej Straży Pożarnej w Mikołowie ~ State Fire Service Headquarters (?, 0.586)
+  223 review   Komenda Powiatowa Państwowej Straży Pożarnej w Myszkowie ~ State Fire Service Headquarters (?, 0.559)
+  224 review   Komenda Powiatowa Państwowej Straży Pożarnej w Pszczynie ~ State Fire Service Headquarters (?, 0.559)
+  225 review   Komenda Powiatowa Państwowej Straży Pożarnej w Raciborzu ~ State Fire Service Headquarters (?, 0.55)
+  226 review   Komenda Powiatowa Państwowej Straży Pożarnej w Tarnowskich Górach ~ State Fire Service Headquarters (?, 0.515)
+  227 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wodzisławiu Śląskim ~ Gdańsk Regional State Fire Service HQ (?, 0.514)
+  228 review   Komenda Powiatowa Państwowej Straży Pożarnej w Zawierciu ~ State Fire Service Headquarters (?, 0.55)
+  229 review   Komenda Powiatowa Państwowej Straży Pożarnej w Żywcu ~ State Fire Service Headquarters (?, 0.589)
+  230 matched  Komenda Miejska Państwowej Straży Pożarnej w Kielcach ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  231 review   Komenda Powiatowa Państwowej Straży Pożarnej w Busku-Zdroju ~ State Fire Service Headquarters (?, 0.524)
+  232 review   Komenda Powiatowa Państwowej Straży Pożarnej w Jędrzejowie ~ State Fire Service Headquarters (?, 0.541)
+  233 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kazimierzy Wielkiej ~ State Fire Service Headquarters (?, 0.5)
+  234 review   Komenda Powiatowa Państwowej Straży Pożarnej w Końskich ~ State Fire Service Headquarters (?, 0.579)
+  235 review   Komenda Powiatowa Państwowej Straży Pożarnej w Opatowie ~ State Fire Service Headquarters (?, 0.589)
+  236 review   Komenda Powiatowa Państwowej Straży Pożarnej w Ostrowcu Świętokrzyskim ~ State Fire Service Headquarters (?, 0.458)
+  237 review   Komenda Powiatowa Państwowej Straży Pożarnej w Pińczowie ~ State Fire Service Headquarters (?, 0.569)
+  238 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sandomierzu ~ State Fire Service Headquarters (?, 0.541)
+  239 review   Komenda Powiatowa Państwowej Straży Pożarnej w Skarżysku-Kamiennej ~ State Fire Service Headquarters (?, 0.5)
+  240 review   Komenda Powiatowa Państwowej Straży Pożarnej w Starachowicach ~ State Fire Service Headquarters (?, 0.541)
+  241 review   Komenda Powiatowa Państwowej Straży Pożarnej w Staszowie ~ State Fire Service Headquarters (?, 0.579)
+  242 review   Komenda Powiatowa Państwowej Straży Pożarnej we Włoszczowie ~ State Fire Service Headquarters (?, 0.541)
+  243 review   Komenda Powiatowa Państwowej Straży Pożarnej w Aleksandrowie Kujawskim ~ State Fire Service Headquarters (?, 0.458)
+  244 review   Komenda Powiatowa Państwowej Straży Pożarnej w Brodnicy ~ State Fire Service Headquarters (?, 0.559)
+  245 matched  Komenda Miejska Państwowej Straży Pożarnej w Bydgoszczy ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  246 review   Komenda Powiatowa Państwowej Straży Pożarnej w Chełmnie ~ State Fire Service Headquarters (?, 0.559)
+  247 review   Komenda Powiatowa Państwowej Straży Pożarnej w Golubiu-Dobrzyniu ~ State Fire Service Headquarters (?, 0.515)
+  248 matched  Komenda Miejska Państwowej Straży Pożarnej w Grudziądzu ~ Warsaw City State Fire Service HQ (similar, 0.656)
+  249 review   Komenda Powiatowa Państwowej Straży Pożarnej w Inowrocławiu ~ State Fire Service Headquarters (?, 0.524)
+  250 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lipnie ~ State Fire Service Headquarters (?, 0.579)
+  251 review   Komenda Powiatowa Państwowej Straży Pożarnej w Radziejowie ~ State Fire Service Headquarters (?, 0.541)
+  252 review   Komenda Powiatowa Państwowej Straży Pożarnej w Rypinie ~ State Fire Service Headquarters (?, 0.569)
+  253 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sępólnie Krajeńskim ~ State Fire Service Headquarters (?, 0.485)
+  254 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nakle nad Notecią ~ State Fire Service Headquarters (?, 0.508)
+  255 review   Komenda Powiatowa Państwowej Straży Pożarnej w Mogilnie ~ State Fire Service Headquarters (?, 0.559)
+  256 review   Komenda Powiatowa Państwowej Straży Pożarnej w Świeciu ~ State Fire Service Headquarters (?, 0.579)
+  257 matched  Komenda Miejska Państwowej Straży Pożarnej w Toruniu ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  258 review   Komenda Powiatowa Państwowej Straży Pożarnej w Tucholi ~ State Fire Service Headquarters (?, 0.569)
+  259 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wąbrzeźnie ~ State Fire Service Headquarters (?, 0.55)
+  260 matched  Komenda Miejska Państwowej Straży Pożarnej we Włocławku ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  261 review   Komenda Powiatowa Państwowej Straży Pożarnej w Żninie ~ State Fire Service Headquarters (?, 0.579)
+  262 review   Komenda Miejska Państwowej Straży Pożarnej w Gorzowie Wielkopolskim ~ Warsaw City State Fire Service HQ (?, 0.568)
+  263 matched  Komenda Miejska Państwowej Straży Pożarnej w Zielonej Górze ~ Warsaw City State Fire Service HQ (similar, 0.636)
+  264 review   Komenda Powiatowa Państwowej Straży Pożarnej w Krośnie Odrzańskim ~ State Fire Service Headquarters (?, 0.493)
+  265 review   Komenda Powiatowa Państwowej Straży Pożarnej w Międzyrzeczu ~ State Fire Service Headquarters (?, 0.524)
+  266 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nowej Soli ~ State Fire Service Headquarters (?, 0.579)
+  267 review   Komenda Powiatowa Państwowej Straży Pożarnej w Słubicach ~ State Fire Service Headquarters (?, 0.559)
+  268 review   Komenda Powiatowa Państwowej Straży Pożarnej w Strzelcach Krajeńskich ~ State Fire Service Headquarters (?, 0.485)
+  269 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sulęcinie ~ State Fire Service Headquarters (?, 0.559)
+  270 review   Komenda Powiatowa Państwowej Straży Pożarnej w Świebodzinie ~ State Fire Service Headquarters (?, 0.532)
+  271 review   Komenda Powiatowa Państwowej Straży Pożarnej we Wschowie ~ State Fire Service Headquarters (?, 0.569)
+  272 review   Komenda Powiatowa Państwowej Straży Pożarnej w Żaganiu ~ State Fire Service Headquarters (?, 0.569)
+  273 review   Komenda Powiatowa Państwowej Straży Pożarnej w Żarach ~ State Fire Service Headquarters (?, 0.589)
+  274 review   Komenda Powiatowa Państwowej Straży Pożarnej w Białobrzegach ~ State Fire Service Headquarters (?, 0.516)
+  275 review   Komenda Powiatowa Państwowej Straży Pożarnej w Ciechanowie ~ State Fire Service Headquarters (?, 0.541)
+  276 review   Komenda Powiatowa Państwowej Straży Pożarnej w Garwolinie ~ State Fire Service Headquarters (?, 0.567)
+  277 review   Komenda Powiatowa Państwowej Straży Pożarnej w Gostyninie ~ State Fire Service Headquarters (?, 0.567)
+  278 review   Komenda Powiatowa Państwowej Straży Pożarnej w Grodzisku Mazowieckim ~ Gdańsk Regional State Fire Service HQ (?, 0.506)
+  279 matched  Komenda Powiatowa Państwowej Straży Pożarnej w Grójcu ~ State Fire Service Headquarters (similar, 0.607)
+  280 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kozienicach ~ State Fire Service Headquarters (?, 0.55)
+  281 review   Komenda Powiatowa Państwowej Straży Pożarnej w Legionowie ~ State Fire Service Headquarters (?, 0.55)
+  282 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lipsku ~ State Fire Service Headquarters (?, 0.579)
+  283 review   Komenda Powiatowa Państwowej Straży Pożarnej w Łosicach ~ State Fire Service Headquarters (?, 0.559)
+  284 review   Komenda Powiatowa Państwowej Straży Pożarnej w Makowie Mazowieckim ~ State Fire Service Headquarters (?, 0.508)
+  285 review   Komenda Powiatowa Państwowej Straży Pożarnej w Mińsku Mazowieckim ~ Gdańsk Regional State Fire Service HQ (?, 0.514)
+  286 review   Komenda Powiatowa Państwowej Straży Pożarnej w Mławie ~ State Fire Service Headquarters (?, 0.579)
+  287 review   Komenda Powiatowa Państwowej Straży Pożarnej w Nowym Dworze Mazowieckim ~ State Fire Service Headquarters (?, 0.446)
+  288 matched  Komenda Miejska Państwowej Straży Pożarnej w Ostrołęce ~ Warsaw City State Fire Service HQ (similar, 0.677)
+  289 review   Komenda Powiatowa Państwowej Straży Pożarnej w Ostrowi Mazowieckiej ~ State Fire Service Headquarters (?, 0.493)
+  290 review   Komenda Powiatowa Państwowej Straży Pożarnej w Otwocku ~ State Fire Service Headquarters (?, 0.579)
+  291 review   Komenda Powiatowa Państwowej Straży Pożarnej w Piasecznie ~ State Fire Service Headquarters (?, 0.55)
+  292 matched  Komenda Miejska Państwowej Straży Pożarnej w Płocku ~ Warsaw City State Fire Service HQ (similar, 0.712)
+  293 review   Komenda Powiatowa Państwowej Straży Pożarnej w Płońsku ~ Gdańsk Regional State Fire Service HQ (?, 0.594)
+  294 review   Komenda Powiatowa Państwowej Straży Pożarnej w Pruszkowie ~ State Fire Service Headquarters (?, 0.559)
+  295 review   Komenda Powiatowa Państwowej Straży Pożarnej w Przasnyszu ~ State Fire Service Headquarters (?, 0.55)
+  296 review   Komenda Powiatowa Państwowej Straży Pożarnej w Przysusze ~ State Fire Service Headquarters (?, 0.559)
+  297 review   Komenda Powiatowa Państwowej Straży Pożarnej w Pułtusku ~ State Fire Service Headquarters (?, 0.569)
+  298 matched  Komenda Miejska Państwowej Straży Pożarnej w Radomiu ~ Warsaw City State Fire Service HQ (similar, 0.689)
+  299 matched  Komenda Miejska Państwowej Straży Pożarnej w Siedlcach ~ Warsaw City State Fire Service HQ (similar, 0.677)
+  300 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sierpcu ~ State Fire Service Headquarters (?, 0.579)
+  301 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sochaczewie ~ State Fire Service Headquarters (?, 0.541)
+  302 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sokołowie Podlaskim ~ State Fire Service Headquarters (?, 0.523)
+  303 review   Komenda Powiatowa Państwowej Straży Pożarnej w Szydłowcu ~ State Fire Service Headquarters (?, 0.586)
+  304 review   Komenda Powiatowa Państwowej Straży Pożarnej w Powiecie Warszawskim Zachodnim ~ Warsaw City State Fire Service HQ (?, 0.5)
+  305 review   Komenda Powiatowa Państwowej Straży Pożarnej w Węgrowie ~ State Fire Service Headquarters (?, 0.579)
+  306 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wołominie ~ State Fire Service Headquarters (?, 0.559)
+  307 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wyszkowie ~ State Fire Service Headquarters (?, 0.569)
+  308 review   Komenda Powiatowa Państwowej Straży Pożarnej w Zwoleniu ~ State Fire Service Headquarters (?, 0.559)
+  309 review   Komenda Powiatowa Państwowej Straży Pożarnej w Żurominie ~ State Fire Service Headquarters (?, 0.55)
+  310 review   Komenda Powiatowa Państwowej Straży Pożarnej w Żyrardowie ~ State Fire Service Headquarters (?, 0.55)
+  311 matched  Komenda Miejska Państwowej Straży Pożarnej w Szczecinie ~ Warsaw City State Fire Service HQ (similar, 0.667)
+  312 matched  Komenda Miejska Państwowej Straży Pożarnej w Koszalinie ~ Warsaw City State Fire Service HQ (similar, 0.705)
+  313 matched  Komenda Miejska Państwowej Straży Pożarnej w Świnoujściu ~ Warsaw City State Fire Service HQ (similar, 0.656)
+  314 review   Komenda Powiatowa Państwowej Straży Pożarnej w Białogardzie ~ State Fire Service Headquarters (?, 0.524)
+  315 review   Komenda Powiatowa Państwowej Straży Pożarnej w Choszcznie ~ State Fire Service Headquarters (?, 0.541)
+  316 review   Komenda Powiatowa Państwowej Straży Pożarnej w Drawsku Pomorskim ~ State Fire Service Headquarters (?, 0.5)
+  317 review   Komenda Powiatowa Państwowej Straży Pożarnej w Goleniowie ~ State Fire Service Headquarters (?, 0.576)
+  318 review   Komenda Powiatowa Państwowej Straży Pożarnej w Gryficach ~ State Fire Service Headquarters (?, 0.576)
+  319 review   Komenda Powiatowa Państwowej Straży Pożarnej w Gryfinie ~ State Fire Service Headquarters (?, 0.586)
+  320 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kamieniu Pomorskim ~ State Fire Service Headquarters (?, 0.5)
+  321 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kołobrzegu ~ State Fire Service Headquarters (?, 0.559)
+  322 review   Komenda Powiatowa Państwowej Straży Pożarnej w Łobzie ~ State Fire Service Headquarters (?, 0.579)
+  323 review   Komenda Powiatowa Państwowej Straży Pożarnej w Myśliborzu ~ State Fire Service Headquarters (?, 0.541)
+  324 review   Komenda Powiatowa Państwowej Straży Pożarnej w Policach ~ State Fire Service Headquarters (?, 0.579)
+  325 review   Komenda Powiatowa Państwowej Straży Pożarnej w Pyrzycach ~ State Fire Service Headquarters (?, 0.559)
+  326 review   Komenda Powiatowa Państwowej Straży Pożarnej w Sławnie ~ State Fire Service Headquarters (?, 0.579)
+  327 review   Komenda Powiatowa Państwowej Straży Pożarnej w Stargardzie ~ State Fire Service Headquarters (?, 0.55)
+  328 review   Komenda Powiatowa Państwowej Straży Pożarnej w Szczecinku ~ State Fire Service Headquarters (?, 0.55)
+  329 review   Komenda Powiatowa Państwowej Straży Pożarnej w Świdwinie ~ State Fire Service Headquarters (?, 0.559)
+  330 review   Komenda Powiatowa Państwowej Straży Pożarnej w Wałczu ~ State Fire Service Headquarters (?, 0.589)
+  331 matched  Komenda Miejska Państwowej Straży Pożarnej w Białej Podlaskiej ~ Warsaw City State Fire Service HQ (similar, 0.636)
+  332 matched  Komenda Miejska Państwowej Straży Pożarnej w Chełmie ~ Warsaw City State Fire Service HQ (similar, 0.7)
+  333 matched  Komenda Miejska Państwowej Straży Pożarnej w Lublinie ~ Warsaw City State Fire Service HQ (similar, 0.677)
+  334 matched  Komenda Miejska Państwowej Straży Pożarnej w Zamościu ~ Warsaw City State Fire Service HQ (similar, 0.677)
+  335 review   Komenda Powiatowa Państwowej Straży Pożarnej w Biłgoraju ~ State Fire Service Headquarters (?, 0.55)
+  336 review   Komenda Powiatowa Państwowej Straży Pożarnej w Hrubieszowie ~ State Fire Service Headquarters (?, 0.532)
+  337 review   Komenda Powiatowa Państwowej Straży Pożarnej w Krasnymstawie ~ State Fire Service Headquarters (?, 0.524)
+  338 review   Komenda Powiatowa Państwowej Straży Pożarnej w Janowie Lubelskim ~ State Fire Service Headquarters (?, 0.493)
+  339 review   Komenda Powiatowa Państwowej Straży Pożarnej w Kraśniku ~ State Fire Service Headquarters (?, 0.569)
+  340 review   Komenda Powiatowa Państwowej Straży Pożarnej w Lubartowie ~ State Fire Service Headquarters (?, 0.559)
+  341 review   Komenda Powiatowa Państwowej Straży Pożarnej w Łęcznej ~ State Fire Service Headquarters (?, 0.589)
+  342 review   Komenda Powiatowa Państwowej Straży Pożarnej w Łukowie ~ State Fire Service Headquarters (?, 0.579)
+  343 review   Komenda Powiatowa Państwowej Straży Pożarnej w Opolu Lubelskim ~ State Fire Service Headquarters (?, 0.5)
+  344 review   Komenda Powiatowa Państwowej Straży Pożarnej w Parczewie ~ State Fire Service Headquarters (?, 0.569)
+  345 review   Komenda Powiatowa Państwowej Straży Pożarnej w Puławach ~ State Fire Service Headquarters (?, 0.569)
+  346 review   Komenda Powiatowa Państwowej Straży Pożarnej w Radzyniu Podlaskim ~ State Fire Service Headquarters (?, 0.493)
+  347 review   Komenda Powiatowa Państwowej Straży Pożarnej w Rykach ~ State Fire Service Headquarters (?, 0.579)
+  348 review   Komenda Powiatowa Państwowej Straży Pożarnej w Świdniku ~ State Fire Service Headquarters (?, 0.569)
+  349 review   Komenda Powiatowa Państwowej Straży Pożarnej w Tomaszowie Lubelskim ~ State Fire Service Headquarters (?, 0.471)
+  350 review   Komenda Powiatowa Państwowej Straży Pożarnej we Włodawie ~ State Fire Service Headquarters (?, 0.559)
+universe-pl-civil-protection.csv: Saved and checked 17 rows. batch 725016ae-d398-44ac-b60d-6300a2d0cb6e
+   2 new      Government Centre for Security
+   3 new      Lower Silesian Voivodeship Office
+   4 new      Kuyavian-Pomeranian Voivodeship Office
+   5 new      Lublin Voivodeship Office
+   6 new      Lubusz Voivodeship Office
+   7 new      Łódź Voivodeship Office
+   8 new      Lesser Poland Voivodeship Office
+   9 new      Masovian Voivodeship Office
+  10 new      Opole Voivodeship Office
+  11 new      Subcarpathian Voivodeship Office
+  12 new      Podlaskie Voivodeship Office
+  13 new      Pomeranian Voivodeship Office
+  14 new      Silesian Voivodeship Office
+  15 new      Świętokrzyskie Voivodeship Office
+  16 new      Warmian-Masurian Voivodeship Office
+  17 new      Greater Poland Voivodeship Office
+  18 new      West Pomeranian Voivodeship Office
+universe-pl-search-rescue.csv: Saved and checked 10 rows. batch 8624b33e-eefe-41ae-b9a6-b550497bac8f
+   2 review   Volunteer Mountain Rescue Service (GOPR) ~ Tatra Volunteer Mountain Rescue (?, 0.568)
+   3 new      GOPR Beskidzka Group
+   4 new      GOPR Bieszczadzka Group
+   5 new      GOPR Jurajska Group
+   6 new      GOPR Karkonoska Group
+   7 new      GOPR Krynicka Group
+   8 new      GOPR Podhalańska Group
+   9 new      GOPR Sudecka Group
+  10 new      Volunteer Water Rescue Service (WOPR)
+  11 new      Maritime Search and Rescue Service (SAR)
+universe-pl-ems.csv: Saved and checked 1 rows. batch faa0d61f-4f10-4217-96cf-0a4c2c313198
+   2 new      Polish Medical Air Rescue (LPR)
+universe-pl-coast-border.csv: Saved and checked 9 rows. batch 7deaed8e-2d78-4633-a51a-6e527f994fed
+   2 new      Warmian-Masurian Border Guard Division
+   3 new      Podlaskie Border Guard Division
+   4 new      Bug River Border Guard Division
+   5 new      Bieszczady Border Guard Division
+   6 new      Carpathian Border Guard Division
+   7 new      Silesian Border Guard Division
+   8 new      Oder River Border Guard Division
+   9 new      Maritime Border Guard Division
+  10 new      Vistula River Border Guard Division
+universe-pl-customs.csv: Saved and checked 32 rows. batch 7afa4550-683c-4ae5-9b04-279435418459
+   2 new      Wrocław Revenue Administration Regional Office
+   3 new      Bydgoszcz Revenue Administration Regional Office
+   4 new      Lublin Revenue Administration Regional Office
+   5 new      Zielona Góra Revenue Administration Regional Office
+   6 new      Łódź Revenue Administration Regional Office
+   7 new      Kraków Revenue Administration Regional Office
+   8 new      Warsaw Revenue Administration Regional Office
+   9 new      Opole Revenue Administration Regional Office
+  10 new      Rzeszów Revenue Administration Regional Office
+  11 new      Białystok Revenue Administration Regional Office
+  12 new      Gdańsk Revenue Administration Regional Office
+  13 new      Katowice Revenue Administration Regional Office
+  14 new      Kielce Revenue Administration Regional Office
+  15 new      Olsztyn Revenue Administration Regional Office
+  16 new      Poznań Revenue Administration Regional Office
+  17 new      Szczecin Revenue Administration Regional Office
+  18 new      Lower Silesian Customs and Tax Office
+  19 new      Kuyavian-Pomeranian Customs and Tax Office
+  20 new      Lublin Customs and Tax Office
+  21 new      Lubusz Customs and Tax Office
+  22 new      Łódź Customs and Tax Office
+  23 new      Lesser Poland Customs and Tax Office
+  24 new      Masovian Customs and Tax Office
+  25 new      Opole Customs and Tax Office
+  26 new      Subcarpathian Customs and Tax Office
+  27 new      Podlaskie Customs and Tax Office
+  28 new      Pomeranian Customs and Tax Office
+  29 new      Silesian Customs and Tax Office
+  30 new      Świętokrzyskie Customs and Tax Office
+  31 new      Warmian-Masurian Customs and Tax Office
+  32 new      Greater Poland Customs and Tax Office
+  33 new      West Pomeranian Customs and Tax Office
+universe-pl-prisons.csv: Saved and checked 126 rows. batch fa081c24-b4ad-4d08-bb3f-6484e5ccb47f
+   2 new      Central Board of the Prison Service
+   3 new      Okręgowy Inspektorat Służby Więziennej w Bydgoszczy
+   4 new      Okręgowy Inspektorat Służby Więziennej w Katowicach
+   5 new      Okręgowy Inspektorat Służby Więziennej w Koszalinie
+   6 new      Okręgowy Inspektorat Służby Więziennej w Krakowie
+   7 new      Okręgowy Inspektorat Służby Więziennej w Lublinie
+   8 new      Okręgowy Inspektorat Służby Więziennej w Olsztynie
+   9 new      Okręgowy Inspektorat Służby Więziennej w Opolu
+  10 new      Okręgowy Inspektorat Służby Więziennej w Poznaniu
+  11 new      Okręgowy Inspektorat Służby Więziennej w Rzeszowie
+  12 new      Okręgowy Inspektorat Służby Więziennej w Warszawie
+  13 new      Okręgowy Inspektorat Służby Więziennej w Łodzi
+  14 new      Areszt Śledczy w Szczecinie
+  15 new      Areszt Śledczy w Koszalinie
+  16 new      Areszt Śledczy Częstochowa
+  17 new      Areszt Śledczy Gliwice
+  18 new      Areszt Śledczy Katowice
+  19 new      Areszt Śledczy Mysłowice
+  20 new      Areszt Śledczy Tarnowskie Góry
+  21 new      Areszt Śledczy w Bytomiu
+  22 new      Areszt Śledczy Krasnystaw
+  23 new      Areszt Śledczy w Świdnicy
+  24 new      Areszt Śledczy w Dzierżoniowie
+  25 new      Areszt Śledczy w Jeleniej Górze
+  26 new      Areszt Śledczy w Białymstoku
+  27 new      Areszt Śledczy w Elblągu
+  28 new      Areszt Śledczy w Hajnówce
+  29 new      Areszt Śledczy w Bydgoszczy
+  30 new      Areszt Śledczy w Gdańsku
+  31 new      Areszt Śledczy w Grójcu
+  32 new      Areszt Śledczy w Kielcach
+  33 new      Areszt Śledczy w Krakowie
+  34 new      Areszt Śledczy w Lublinie
+  35 new      Areszt Śledczy w Międzyrzeczu
+  36 new      Areszt Śledczy w Słupsku
+  37 new      Areszt Śledczy w Olsztynie
+  38 new      Areszt Śledczy w Suwałkach
+  39 new      Areszt Śledczy w Opolu
+  40 new      Areszt Śledczy we Wrocławiu
+  41 new      Areszt Śledczy w Ostrowie Wielkopolskim
+  42 new      Areszt Śledczy w Poznaniu
+  43 new      Areszt Śledczy w Zielonej Górze
+  44 new      Areszt Śledczy w Piotrkowie Trybunalskim
+  45 new      Areszt Śledczy w Łodzi
+  46 new      Areszt Śledczy w Radomiu
+  47 new      Areszt Śledczy w Warszawie – Białołęce
+  48 new      Areszt Śledczy w Warszawie-Grochowie
+  49 new      Areszt Śledczy w Warszawie-Służewcu
+  50 new      Areszt Śledczy w Sosnowcu
+  51 new      Areszt Śledczy w Starogardzie Gdańskim
+  52 new      Areszt Śledczy w Wejherowie
+  53 new      Zakład Karny Cieszyn
+  54 new      Zakład Karny Herby
+  55 new      Zakład Karny Nr 1 w Strzelcach Opolskich
+  56 new      Zakład Karny Czarne
+  57 new      Zakład Karny Czerwony Bór
+  58 new      Zakład Karny Nr 1 w Grudziądzu
+  59 new      Zakład Karny Nr 1 w Łodzi
+  60 new      Zakład Karny Nr 1 we Wrocławiu
+  61 new      Zakład Karny Nr 2 we Wrocławiu
+  62 new      Zakład Karny w Strzelinie
+  63 new      Zakład Karny w Brzegu
+  64 new      Zakład Karny w Głogowie
+  65 new      Zakład Karny Nr 2 w Strzelcach Opolskich
+  66 new      Zakład Karny Racibórz
+  67 new      Zakład Karny Stare Borne
+  68 new      Zakład Karny w Goleniowie
+  69 new      Zakład Karny w Gorzowie Wielkopolskim
+  70 new      Zakład Karny w Barczewie
+  71 new      Zakład Karny w Dublinach
+  72 new      Zakład Karny w Białej Podlaskiej
+  73 new      Zakład Karny w Chełmie
+  74 new      Zakład Karny w Bydgoszczy-Fordonie
+  75 new      Zakład Karny w Gdańsku-Przeróbce
+  76 new      Zakład Karny w Chmielowie
+  77 new      Zakład Karny w Dębicy
+  78 new      Zakład Karny w Garbalinie
+  79 new      Zakład Karny w Gębarzewie
+  80 new      Zakład Karny w Głubczycach
+  81 new      Zakład Karny w Kłodzku
+  82 new      Zakład Karny w Nysie
+  83 new      Zakład Karny w Hrubieszowie
+  84 new      Zakład Karny w Opolu Lubelskim
+  85 new      Zakład Karny w Inowrocławiu
+  86 new      Zakład Karny w Koronowie
+  87 new      Zakład Karny w Kwidzynie
+  88 new      Zakład Karny w Iławie
+  89 new      Zakład Karny w Kamińsku
+  90 new      Zakład Karny w Jaśle
+  91 new      Zakład Karny w Jastrzębiu-Zdroju
+  92 new      Zakład Karny w Kluczborku
+  93 new      Zakład Karny w Koszalinie
+  94 new      Zakład Karny w Nowogardzie
+  95 new      Zakład Karny w Koziegłowach
+  96 new      Zakład Karny w Krzywańcu
+  97 new      Zakład Karny w Nowym Sączu
+  98 new      Zakład Karny w Nowym Wiśniczu
+  99 new      Zakład Karny w Pińczowie
+  100 new      Zakład Karny w Potulicach
+  101 new      Zakład Karny w Sztumie
+  102 new      Zakład Karny w Przemyślu
+  103 new      Zakład Karny w Rzeszowie
+  104 new      Zakład Karny w Uhercach Mineralnych
+  105 new      Zakład Karny w Przytułach Starych
+  106 new      Zakład Karny w Płocku
+  107 new      Zakład Karny w Siedlcach
+  108 new      Zakład Karny w Żytkowicach
+  109 new      Zakład Karny w Rawiczu
+  110 new      Zakład Karny w Sieradzu
+  111 new      Zakład Karny w Sierakowie Śląskim
+  112 new      Zakład Karny w Stargardzie
+  113 new      Zakład Karny w Tarnowie
+  114 new      Zakład Karny w Tarnowie-Mościcach
+  115 new      Zakład Karny w Trzebini
+  116 new      Zakład Karny w Wadowicach
+  117 new      Zakład Karny w Wołowie
+  118 new      Zakład Karny w Zarębie
+  119 new      Zakład Karny w Zamościu
+  120 new      Zakład Karny w Łowiczu
+  121 new      Zakład Karny w Łupkowie
+  122 new      Zakład Karny we Wronkach
+  123 new      Zakład Karny we Włocławku
+  124 new      Zakład Karny we Włodawie
+  125 new      Zakład Karny Wierzchowo
+  126 new      Zakład Karny Wojkowice
+  127 new      Zakład Karny Zabrze
+universe-pl-military.csv: Saved and checked 12 rows. batch 1e5e1f11-011b-4825-96b1-71d5d1fcb5bd
+   2 new      Military Gendarmerie Headquarters
+   3 new      Mazowiecki Oddział Żandarmerii Wojskowej
+   4 new      Oddział Żandarmerii Wojskowej w Bydgoszczy
+   5 new      Oddział Żandarmerii Wojskowej w Elblągu
+   6 new      Oddział Żandarmerii Wojskowej w Krakowie
+   7 new      Oddział Żandarmerii Wojskowej w Szczecinie
+   8 new      Oddział Żandarmerii Wojskowej w Żaganiu
+   9 new      Oddział Specjalny Żandarmerii Wojskowej w Warszawie
+  10 new      Oddział Specjalny Żandarmerii Wojskowej w Mińsku Mazowieckim
+  11 new      Oddział Zabezpieczenia Żandarmerii Wojskowej
+  12 new      Oddział Żandarmerii Wojskowej w Lublinie
+  13 new      Oddział Żandarmerii Wojskowej w Łodzi
+universe-pl-ports-airports.csv: Saved and checked 17 rows. batch 328ba34c-65c0-46ab-b67c-f9afd7c65313
+   2 new      Port of Gdańsk Authority
+   3 new      Port of Gdynia Authority
+   4 new      Szczecin and Świnoujście Seaports Authority
+   5 new      Polish Airports State Enterprise (PPL)
+   6 new      Łódź Airport
+   7 new      Poznań-Ławica Airport
+   8 new      Gdańsk Airport
+   9 new      Rzeszów-Jasionka Airport
+  10 new      Katowice Airport (GTL)
+  11 new      Bydgoszcz Airport
+  12 new      Wrocław Airport
+  13 new      Olsztyn-Mazury Airport
+  14 new      Warsaw-Modlin Airport
+  15 new      Lublin Airport
+  16 new      Kraków Airport
+  17 new      Szczecin-Goleniów Airport
+  18 new      Zielona Góra-Babimost Airport
+universe-pl-environment.csv: Saved and checked 36 rows. batch cd8d12c3-4473-4cd2-8682-7ad8356388d7
+   2 new      General Directorate of State Forests
+   3 new      Regionalna Dyrekcja Lasów Państwowych w Białymstoku
+   4 new      Regionalna Dyrekcja Lasów Państwowych w Gdańsku
+   5 new      Regionalna Dyrekcja Lasów Państwowych w Katowicach
+   6 new      Regionalna Dyrekcja Lasów Państwowych w Krakowie
+   7 new      Regionalna Dyrekcja Lasów Państwowych w Krośnie
+   8 new      Regionalna Dyrekcja Lasów Państwowych w Łodzi
+   9 new      Regionalna Dyrekcja Lasów Państwowych w Lublinie
+  10 new      Regionalna Dyrekcja Lasów Państwowych w Olsztynie
+  11 new      Regionalna Dyrekcja Lasów Państwowych w Pile
+  12 new      Regionalna Dyrekcja Lasów Państwowych w Poznaniu
+  13 new      Regionalna Dyrekcja Lasów Państwowych w Radomiu
+  14 new      Regionalna Dyrekcja Lasów Państwowych w Szczecinie
+  15 new      Regionalna Dyrekcja Lasów Państwowych w Szczecinku
+  16 new      Regionalna Dyrekcja Lasów Państwowych w Toruniu
+  17 new      Regionalna Dyrekcja Lasów Państwowych w Warszawie
+  18 new      Regionalna Dyrekcja Lasów Państwowych w Zielonej Górze
+  19 new      Regionalna Dyrekcja Lasów Państwowych we Wrocławiu
+  20 new      General Directorate for Environmental Protection
+  21 new      Regionalna Dyrekcja Ochrony Środowiska w Białymstoku
+  22 new      Regionalna Dyrekcja Ochrony Środowiska w Bydgoszczy
+  23 new      Regionalna Dyrekcja Ochrony Środowiska w Gdańsku
+  24 new      Regionalna Dyrekcja Ochrony Środowiska w Gorzowie Wielkopolskim
+  25 new      Regionalna Dyrekcja Ochrony Środowiska w Katowicach
+  26 new      Regionalna Dyrekcja Ochrony Środowiska w Kielcach
+  27 new      Regionalna Dyrekcja Ochrony Środowiska w Krakowie
+  28 new      Regionalna Dyrekcja Ochrony Środowiska w Lublinie
+  29 new      Regionalna Dyrekcja Ochrony Środowiska w Łodzi
+  30 new      Regionalna Dyrekcja Ochrony Środowiska w Olsztynie
+  31 new      Regionalna Dyrekcja Ochrony Środowiska w Opolu
+  32 new      Regionalna Dyrekcja Ochrony Środowiska w Poznaniu
+  33 new      Regionalna Dyrekcja Ochrony Środowiska w Rzeszowie
+  34 new      Regionalna Dyrekcja Ochrony Środowiska w Szczecinie
+  35 new      Regionalna Dyrekcja Ochrony Środowiska w Warszawie
+  36 new      Regionalna Dyrekcja Ochrony Środowiska we Wrocławiu
+  37 new      State Water Holding Polish Waters
+universe-pl-regional.csv: Saved and checked 16 rows. batch 455a2701-3aae-4728-846d-0f279de45da6
+   2 new      Lower Silesian Voivodeship
+   3 new      Kuyavian-Pomeranian Voivodeship
+   4 new      Lublin Voivodeship
+   5 new      Lubusz Voivodeship
+   6 new      Masovian Voivodeship
+   7 new      Lesser Poland Voivodeship
+   8 new      Opole Voivodeship
+   9 new      Subcarpathian Voivodeship
+  10 new      Podlaskie Voivodeship
+  11 new      Pomeranian Voivodeship
+  12 new      Warmian-Masurian Voivodeship
+  13 new      Greater Poland Voivodeship
+  14 new      West Pomeranian Voivodeship
+  15 new      Łódź Voivodeship
+  16 new      Silesian Voivodeship
+  17 new      Świętokrzyskie Voivodeship
+universe-pl-municipalities.csv: Saved and checked 380 rows. batch 89a5631b-0354-4f0c-b660-3f43a7e42412
+   2 new      Bolesławiecki County
+   3 new      Dzierżoniowski County
+   4 new      Głogowski County
+   5 new      Górowski County
+   6 new      Jaworski County
+   7 new      Karkonoski County
+   8 new      Kamiennogórski County
+   9 new      Kłodzki County
+  10 new      Legnicki County
+  11 new      Lubański County
+  12 new      Lubiński County
+  13 new      Lwówecki County
+  14 new      Milicki County
+  15 new      Oleśnicki County
+  16 new      Oławski County
+  17 new      Polkowicki County
+  18 new      Strzeliński County
+  19 new      Średzki County (Dolnośląskie)
+  20 new      Świdnicki County (Dolnośląskie)
+  21 new      Trzebnicki County
+  22 new      Wałbrzyski County
+  23 new      Wołowski County
+  24 new      Wrocławski County
+  25 new      Ząbkowicki County
+  26 new      Zgorzelecki County
+  27 new      Złotoryjski County
+  28 new      City of Jelenia Góra
+  29 new      City of Legnica
+  30 new      City of Wrocław
+  31 new      City of Wałbrzych
+  32 new      Aleksandrowski County
+  33 new      Brodnicki County
+  34 new      Bydgoski County
+  35 new      Chełmiński County
+  36 new      Golubsko-dobrzyński County
+  37 new      Grudziądzki County
+  38 new      Inowrocławski County
+  39 new      Lipnowski County
+  40 new      Mogileński County
+  41 new      Nakielski County
+  42 new      Radziejowski County
+  43 new      Rypiński County
+  44 new      Sępoleński County
+  45 new      Świecki County
+  46 new      Toruński County
+  47 new      Tucholski County
+  48 new      Wąbrzeski County
+  49 new      Włocławski County
+  50 new      Żniński County
+  51 new      City of Bydgoszcz
+  52 new      City of Grudziądz
+  53 new      City of Toruń
+  54 new      City of Włocławek
+  55 new      Bialski County
+  56 new      Biłgorajski County
+  57 new      Chełmski County
+  58 new      Hrubieszowski County
+  59 new      Janowski County
+  60 new      Krasnostawski County
+  61 new      Kraśnicki County
+  62 new      Lubartowski County
+  63 new      Lubelski County
+  64 new      Łęczyński County
+  65 new      Łukowski County
+  66 new      Opolski County (Lubelskie)
+  67 new      Parczewski County
+  68 new      Puławski County
+  69 new      Radzyński County
+  70 new      Rycki County
+  71 new      Świdnicki County (Lubelskie)
+  72 new      Tomaszowski County (Lubelskie)
+  73 new      Włodawski County
+  74 new      Zamojski County
+  75 new      City of Biała Podlaska
+  76 new      City of Chełm
+  77 new      City of Lublin
+  78 new      City of Zamość
+  79 new      Gorzowski County
+  80 new      Krośnieński County (Lubuskie)
+  81 new      Międzyrzecki County
+  82 new      Nowosolski County
+  83 new      Słubicki County
+  84 new      Strzelecko-drezdenecki County
+  85 new      Sulęciński County
+  86 new      Świebodziński County
+  87 new      Zielonogórski County
+  88 new      Żagański County
+  89 new      Żarski County
+  90 new      Wschowski County
+  91 new      City of Gorzów Wielkopolski
+  92 new      City of Zielona Góra
+  93 new      Bełchatowski County
+  94 new      Kutnowski County
+  95 new      Łaski County
+  96 new      Łęczycki County
+  97 new      Łowicki County
+  98 new      Łódzki wschodni County
+  99 new      Opoczyński County
+  100 new      Pabianicki County
+  101 new      Pajęczański County
+  102 new      Piotrkowski County
+  103 new      Poddębicki County
+  104 new      Radomszczański County
+  105 new      Rawski County
+  106 new      Sieradzki County
+  107 new      Skierniewicki County
+  108 new      Tomaszowski County (Łódzkie)
+  109 new      Wieluński County
+  110 new      Wieruszowski County
+  111 new      Zduńskowolski County
+  112 new      Zgierski County
+  113 new      Brzeziński County
+  114 new      City of Łódź
+  115 new      City of Piotrków Trybunalski
+  116 new      City of Skierniewice
+  117 new      Bocheński County
+  118 new      Brzeski County (Małopolskie)
+  119 new      Chrzanowski County
+  120 new      Dąbrowski County
+  121 new      Gorlicki County
+  122 new      Krakowski County
+  123 new      Limanowski County
+  124 new      Miechowski County
+  125 new      Myślenicki County
+  126 new      Nowosądecki County
+  127 new      Nowotarski County
+  128 new      Olkuski County
+  129 new      Oświęcimski County
+  130 new      Proszowicki County
+  131 new      Suski County
+  132 new      Tarnowski County
+  133 new      Tatrzański County
+  134 new      Wadowicki County
+  135 new      Wielicki County
+  136 new      City of Kraków
+  137 new      City of Nowy Sącz
+  138 new      City of Tarnów
+  139 new      Białobrzeski County
+  140 new      Ciechanowski County
+  141 new      Garwoliński County
+  142 new      Gostyniński County
+  143 new      Grodziski County (Mazowieckie)
+  144 new      Grójecki County
+  145 new      Kozienicki County
+  146 new      Legionowski County
+  147 new      Lipski County
+  148 new      Łosicki County
+  149 new      Makowski County
+  150 new      Miński County
+  151 new      Mławski County
+  152 new      Nowodworski County (Mazowieckie)
+  153 new      Ostrołęcki County
+  154 new      Ostrowski County (Mazowieckie)
+  155 new      Otwocki County
+  156 new      Piaseczyński County
+  157 new      Płocki County
+  158 new      Płoński County
+  159 new      Pruszkowski County
+  160 new      Przasnyski County
+  161 new      Przysuski County
+  162 new      Pułtuski County
+  163 new      Radomski County
+  164 new      Siedlecki County
+  165 new      Sierpecki County
+  166 new      Sochaczewski County
+  167 new      Sokołowski County
+  168 new      Szydłowiecki County
+  169 new      Warszawski zachodni County
+  170 new      Węgrowski County
+  171 new      Wołomiński County
+  172 new      Wyszkowski County
+  173 new      Zwoleński County
+  174 new      Żuromiński County
+  175 new      Żyrardowski County
+  176 new      City of Ostrołęka
+  177 new      City of Płock
+  178 new      City of Radom
+  179 new      City of Siedlce
+  180 new      City of Warsaw
+  181 new      Brzeski County (Opolskie)
+  182 new      Głubczycki County
+  183 new      Kędzierzyńsko-kozielski County
+  184 new      Kluczborski County
+  185 new      Krapkowicki County
+  186 new      Namysłowski County
+  187 new      Nyski County
+  188 new      Oleski County
+  189 new      Opolski County (Opolskie)
+  190 new      Prudnicki County
+  191 new      Strzelecki County
+  192 new      City of Opole
+  193 new      Bieszczadzki County
+  194 new      Brzozowski County
+  195 new      Dębicki County
+  196 new      Jarosławski County
+  197 new      Jasielski County
+  198 new      Kolbuszowski County
+  199 new      Krośnieński County (Podkarpackie)
+  200 new      Leżajski County
+  201 new      Lubaczowski County
+  202 new      Łańcucki County
+  203 new      Mielecki County
+  204 new      Niżański County
+  205 new      Przemyski County
+  206 new      Przeworski County
+  207 new      Ropczycko-sędziszowski County
+  208 new      Rzeszowski County
+  209 new      Sanocki County
+  210 new      Stalowowolski County
+  211 new      Strzyżowski County
+  212 new      Tarnobrzeski County
+  213 new      Leski County
+  214 new      City of Krosno
+  215 new      City of Przemyśl
+  216 new      City of Rzeszów
+  217 new      City of Tarnobrzeg
+  218 new      Augustowski County
+  219 new      Białostocki County
+  220 new      Bielski County (Podlaskie)
+  221 new      Grajewski County
+  222 new      Hajnowski County
+  223 new      Kolneński County
+  224 new      Łomżyński County
+  225 new      Moniecki County
+  226 new      Sejneński County
+  227 new      Siemiatycki County
+  228 new      Sokólski County
+  229 new      Suwalski County
+  230 new      Wysokomazowiecki County
+  231 new      Zambrowski County
+  232 new      City of Białystok
+  233 new      City of Łomża
+  234 new      City of Suwałki
+  235 new      Bytowski County
+  236 new      Chojnicki County
+  237 new      Człuchowski County
+  238 new      Gdański County
+  239 new      Kartuski County
+  240 new      Kościerski County
+  241 new      Kwidzyński County
+  242 new      Lęborski County
+  243 new      Malborski County
+  244 new      Nowodworski County (Pomorskie)
+  245 new      Pucki County
+  246 new      Słupski County
+  247 new      Starogardzki County
+  248 new      Tczewski County
+  249 new      Wejherowski County
+  250 new      Sztumski County
+  251 new      City of Gdańsk
+  252 new      City of Gdynia
+  253 new      City of Słupsk
+  254 new      City of Sopot
+  255 new      Będziński County
+  256 new      Bielski County (Śląskie)
+  257 new      Cieszyński County
+  258 new      Częstochowski County
+  259 new      Gliwicki County
+  260 new      Kłobucki County
+  261 new      Lubliniecki County
+  262 new      Mikołowski County
+  263 new      Myszkowski County
+  264 new      Pszczyński County
+  265 new      Raciborski County
+  266 new      Rybnicki County
+  267 new      Tarnogórski County
+  268 new      Bieruńsko-lędziński County
+  269 new      Wodzisławski County
+  270 new      Zawierciański County
+  271 new      Żywiecki County
+  272 new      City of Bielsko-Biała
+  273 new      City of Bytom
+  274 new      City of Chorzów
+  275 new      City of Częstochowa
+  276 new      City of Dąbrowa Górnicza
+  277 new      City of Gliwice
+  278 new      City of Jastrzębie-Zdrój
+  279 new      City of Jaworzno
+  280 new      City of Katowice
+  281 new      City of Mysłowice
+  282 new      City of Piekary Śląskie
+  283 new      City of Ruda Śląska
+  284 new      City of Rybnik
+  285 new      City of Siemianowice Śląskie
+  286 new      City of Sosnowiec
+  287 new      City of Świętochłowice
+  288 new      City of Tychy
+  289 new      City of Zabrze
+  290 new      City of Żory
+  291 new      Buski County
+  292 new      Jędrzejowski County
+  293 new      Kazimierski County
+  294 new      Kielecki County
+  295 new      Konecki County
+  296 new      Opatowski County
+  297 new      Ostrowiecki County
+  298 new      Pińczowski County
+  299 new      Sandomierski County
+  300 new      Skarżyski County
+  301 new      Starachowicki County
+  302 new      Staszowski County
+  303 new      Włoszczowski County
+  304 new      City of Kielce
+  305 new      Bartoszycki County
+  306 new      Braniewski County
+  307 new      Działdowski County
+  308 new      Elbląski County
+  309 new      Ełcki County
+  310 new      Giżycki County
+  311 new      Iławski County
+  312 new      Kętrzyński County
+  313 new      Lidzbarski County
+  314 new      Mrągowski County
+  315 new      Nidzicki County
+  316 new      Nowomiejski County
+  317 new      Olecki County
+  318 new      Olsztyński County
+  319 new      Ostródzki County
+  320 new      Piski County
+  321 new      Szczycieński County
+  322 new      Gołdapski County
+  323 new      Węgorzewski County
+  324 new      City of Elbląg
+  325 new      City of Olsztyn
+  326 new      Chodzieski County
+  327 new      Czarnkowsko-trzcianecki County
+  328 new      Gnieźnieński County
+  329 new      Gostyński County
+  330 new      Grodziski County (Wielkopolskie)
+  331 new      Jarociński County
+  332 new      Kaliski County
+  333 new      Kępiński County
+  334 new      Kolski County
+  335 new      Koniński County
+  336 new      Kościański County
+  337 new      Krotoszyński County
+  338 new      Leszczyński County
+  339 new      Międzychodzki County
+  340 new      Nowotomyski County
+  341 new      Obornicki County
+  342 new      Ostrowski County (Wielkopolskie)
+  343 new      Ostrzeszowski County
+  344 new      Pilski County
+  345 new      Pleszewski County
+  346 new      Poznański County
+  347 new      Rawicki County
+  348 new      Słupecki County
+  349 new      Szamotulski County
+  350 new      Średzki County (Wielkopolskie)
+  351 new      Śremski County
+  352 new      Turecki County
+  353 new      Wągrowiecki County
+  354 new      Wolsztyński County
+  355 new      Wrzesiński County
+  356 new      Złotowski County
+  357 new      City of Kalisz
+  358 new      City of Konin
+  359 new      City of Leszno
+  360 new      City of Poznań
+  361 new      Białogardzki County
+  362 new      Choszczeński County
+  363 new      Drawski County
+  364 new      Goleniowski County
+  365 new      Gryficki County
+  366 new      Gryfiński County
+  367 new      Kamieński County
+  368 new      Kołobrzeski County
+  369 new      Koszaliński County
+  370 new      Myśliborski County
+  371 new      Policki County
+  372 new      Pyrzycki County
+  373 new      Sławieński County
+  374 new      Stargardzki County
+  375 new      Szczecinecki County
+  376 new      Świdwiński County
+  377 new      Wałecki County
+  378 new      Łobeski County
+  379 new      City of Koszalin
+  380 new      City of Szczecin
+  381 new      City of Świnoujście

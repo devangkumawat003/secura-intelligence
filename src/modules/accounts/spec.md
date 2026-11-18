@@ -61,3 +61,15 @@ Five dimensions, each scored 0–3 with a cited claim, total out of 15. Weights 
 No brief is Ready for an agency that is an existing Secura or FlytBase customer, has an open deal, has an open Secura lead in the same program, or carries do-not-contact, or for an email that has opted out. **DB** (checked against `v_suppression_effective` in the RPC that sets Ready) [v0.2.2]
 
 With no Voyager link (Option B), customer and open-deal rows are entered by hand. Each needs a source and a verified date, and expires after 90 days [PROPOSED] so it must be re-checked. Opt-outs keep a one-way hash of the email, so they survive a GDPR erasure. **[OPEN: legal sign-off and privacy-notice wording]**
+
+### V7-2 Accounts list and Account record (owner decision 18, 10 Nov 2026)
+
+Boards V7_Accounts, V7_AccOverview, V7_AccContacts, V7_AccActivity, V7_AccProcurement, V7_AccSources, V7_AccHistory, V7_KundliView. Words: `V7_ACCOUNT_WORDS` in `src/shared/ui/words.ts`.
+
+- **`/accounts`**: quick views With a dock / In FlytForce / Tier 1 / Tier 2 / All (`?view=dock|flytforce|tier1|tier2|all`, counts for the scope country); a bare URL opens on With a dock. Filters Country (hidden when the scope cookie is set), Agency type, Dock stage, Owner (`?owner=<uuid>|none`), Search; columns Account (type, country), Dock stage, Evidence (?), SCUBA tier + score, Freshness (?), Top contact + email state, Kundli (Open / Generate), Next step (the fixed `nextBestAction` mapping, CODE, not marked AI); sorted by tier then score, 50 a page. Bulk bar: Assign owner (`set_account_owner`), Add to campaign (one account → `/outreach/campaigns/new/1?account=`; several → a private saved view `{ids}` → `?view=`), Export CSV (`/accounts/export`). Add account: a team note + an account mention → Match review (never inserts into `account`). Saved views (S-local-37).
+- **Freshness (rule 9.5):** `rules/freshness.ts` `freshnessBand(newestKnownDate, now, params)`; cut-offs in `rule_version 'freshness'` (6 / 12 months).
+- **`/accounts/[id]`** + `/contacts`, `/activity` (`?type=dock|money|stage`), `/procurement`, `/sources` (`?page=`), `/history`, and `/accounts/[id]/kundli` (the newest `kundli_doc` as its sections with a contents list; with none, an example from accepted facts). `/accounts/[id]/review` stays the legacy screen.
+
+## Added automatically (S-local-51, owner decision 23)
+
+Each account lists what the Auto-accept job added and a person has not kept or undone yet: facts, contact status, emails, role checks, account matches and the MQL, each with its page and date. **Keep** and **Undo** (with a reason) per item, per batch, and **Keep all** for the account. Undo restores what was there before; a person's later change always stands; an undone suggestion is never proposed again; Keep and Undo are final. The sidebar and Dashboard count accounts with pending batches (`nav_counts().accounts_pending_auto`).

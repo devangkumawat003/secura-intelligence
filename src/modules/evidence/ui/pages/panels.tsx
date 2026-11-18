@@ -1,5 +1,5 @@
 // Server Components for the pages routes: fetch with the queries, hand plain props to client views.
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { PageEvidenceCard, QuoteWorkbench, evidenceHighlights, getPageQuoteContext } from "@/modules/claims/server";
 import { LoadingBlock } from "@/shared/ui/loading";
@@ -67,8 +67,12 @@ async function WorkspaceSection({ page, sp }: { page: SavedPage; sp: SearchParam
   );
 }
 
-/** `/pages/[id]`: masthead, the text with highlights, side cards. `?answer=` / `?evidence=` / `?s=&e=` open it at the words. Render inside <Suspense>. */
-export async function SavedPagePanel({ params, searchParams }: { params: Promise<{ id: string }>; searchParams?: Promise<SearchParams> }) {
+/**
+ * `/pages/[id]`: masthead, the text with highlights, side cards. `?answer=` / `?evidence=` / `?s=&e=` open it at the words.
+ * `top` sits under the masthead (the route puts the accounts module's "AI suggestions" card there, plan Part G).
+ * Render inside <Suspense>.
+ */
+export async function SavedPagePanel({ params, searchParams, top }: { params: Promise<{ id: string }>; searchParams?: Promise<SearchParams>; top?: ReactNode }) {
   const [{ id }, sp] = await Promise.all([params, searchParams ?? Promise.resolve({} as SearchParams)]);
   const lookup = await getSavedPage(id);
   if (lookup.status === "not_found") notFound();
@@ -78,6 +82,7 @@ export async function SavedPagePanel({ params, searchParams }: { params: Promise
   return (
     <>
       <PageMasthead page={lookup.page} about={[...about.values()]} aiLine={ai.line} offerTranslation={!translation && !isEnglish(lookup.page.language)} />
+      {top}
       <SectionErrorBoundary label="the page text, names and facts">
         <Suspense fallback={<LoadingBlock rows={12} />}>
           <WorkspaceSection page={lookup.page} sp={sp} />

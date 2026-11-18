@@ -35,3 +35,16 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 16 | IVöB 2019 accession list | Not found (the InöB list names directors only) | Which cantons apply IVöB 2019 or 2001 |
 | 17 | Rega, prisons, ports, airports, forestry bodies | Not reached | Accounts for those segments |
 | 18 | Job ads (cantonal job portals, police pages) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+Could not be read or saved for the events run (`docs/research/ch/events.md`). The owner can add any of these by hand as pasted text, a file or a team note.
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 1 | LinkedIn posts (BABS on the Bevölkerungsschutzkonferenz 2025, Claudio Federer, Tom Gossweiler, Andrea Marrazzo, Patrick Ghion) | LinkedIn is not collected | Talks and visits by our drone leads |
+| 2 | Facebook posts of swissfire (Einsatztagung 2025, 14 Nov) and World Police Summit (Patrick Ghion) | Social media, not collected | Einsatztagung 2025 speakers |
+| 3 | event-safety-security.ch, programme of the 4. Fachtagung Veranstaltungssicherheit (26 Feb 2026) | Site answered HTTP 502 | Stadtpolizei Zürich speakers on crowd and drone safety |
+| 4 | SIRMED Symposium Retten und Lernen 2025, speaker PDF | Not saved (no names on the event page) | Schutz & Rettung Zürich speakers |
+| 5 | Suisse Public 2026 exhibitor list (suissepublic.ch) | Exhibitor search is a JavaScript app | Whether any of our agencies had a stand |
+| 6 | Swiss Cyber Security Days speaker pages (scsd.ch) | Speaker list returned 404 | Kapo Zürich and fedpol speakers |
+| 7 | SPIK session pages (swisspoliceict.ch/referat/…) | Pages name the speaker but not the year | Exact year of each SPIK talk (the agendas were saved as pasted text instead) |

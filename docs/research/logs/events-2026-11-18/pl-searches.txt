@@ -1,0 +1,81 @@
+Poland events run, 18 Nov 2026. Searches run, in order.
+
+Firecrawl web search (scripts/research/web-search.mts, country pl), run before the coordinator's correction; results in pl-search-1..5.txt:
+1  DroneTech World Meeting Toruń straż pożarna BSP 2025 | Carpathian Drone Summit 2025 prelegenci | Drone Security EXPO 2026 prelegenci | Europoltech 2026 konferencja policja drony | konferencja bezzałogowe statki powietrzne Państwowa Straż Pożarna 2025
+2  policja.gov.pl konferencja drony policjanci uczestniczyli 2025 | straż pożarna konferencja drony udział wzięli strażacy BSP 2026 | Bezzałogowe Platformy w Służbach Mundurowych 2025 program prelegenci | Defence24 Days 2026 panel policja straż graniczna drony | MSPO 2025 Straż Graniczna drony konferencja | Straż Graniczna konferencja bezzałogowe statki powietrzne 2025
+3  Europoltech 2025 targi policja Warszawa komendant | POLSECURE 2026 Kielce policja straż pożarna udział | Warsaw Security Defence Expo 2026 straż pożarna policja drony konferencja | Drone World Expo 2026 PSP koordynator BSP prelegent | CNBOP-PIB konferencja drony 2025 | Akademia Pożarnicza konferencja bezzałogowe statki powietrzne 2025
+4  gov.pl kwpsp DroneTech World Meeting koordynator BSP udział | gov.pl kwpsp konferencja drony wojewódzki koordynator BSP wziął udział 2026 | Drone Security EXPO 2026 relacja policja straż pożarna stoisko | GOPR konferencja drony ratownictwo górskie 2025 prelegent | TOPR drony konferencja 2026 Józefowicz | WOPR konferencja ratownictwo wodne drony 2025
+5  TOPR ICAR drony Zakopane maj 2025 warsztaty międzynarodowe | ICAR drone workshop Zakopane 2025 TOPR | Polski Kongres Ratownictwa 2025 drony prelegenci | Kongres 590 2026 bezpieczeństwo panel komendant | Europejski Kongres Samorządów 2026 obrona cywilna panel straż pożarna | PAŻP konferencja drony U-space 2025 policja straż
+6  (stopped part way when the coordinator withdrew Firecrawl search; partial output in pl-search-6.txt, not used)
+
+WebSearch (after the correction):
+7  Carpathian Drone Summit 2026 straż pożarna komendant PSP Jasionka drony porozumienie
+8  gov.pl kwpsp-rzeszow Carpathian Drone Summit 2026
+9  "Drone Security EXPO" 2026 Kraków konferencja program prelegenci Straż Graniczna Policja PSP
+10 policja.gov.pl POLSECURE 2026 konferencja 95-lecie Lotnictwa Policji drony prelegenci
+11 Interschutz 2026 Państwowa Straż Pożarna delegacja Hanower komendant
+12 gov.pl kwpsp "DroneTech" Toruń koordynator bezzałogowych statków powietrznych udział
+13 policja.gov.pl konferencja "bezzałogowych statków powietrznych" Policji 2026 Szkoła Policji Akademia Policji uczestniczyli
+14 "Kongres Bezpieczeństwo Polski" 2026 Rzeszów Jasionka odbył się
+
+WebFetch page reads: kujawsko-pomorski-wopr.pl AquaFortis, wopr.org.pl Aqua Fortis (403), bezpieczenstwopolskie.pl/prelegenci.
+
+Second pass, 18 Nov 2026 (owner approved Firecrawl search): 56 Firecrawl searches in 7 batches, results in pl-search-7..13.txt. Polish 54, English 2 (no country filter). 3 hit the 429 per-minute limit in batch 12 and were rerun in batch 13. No WebSearch or WebFetch.
+  pl-search-7.txt: Europoltech 2025 targi
+  pl-search-7.txt: MSPO 2025 Kielce Straż Graniczna policja stoisko drony
+  pl-search-7.txt: MSPO 2024 Państwowa Straż Pożarna stoisko
+  pl-search-7.txt: SAWO 2024 Poznań targi straż pożarna konferencja
+  pl-search-7.txt: SAWO 2026 targi ochrony pracy pożarnictwa konferencja
+  pl-search-7.txt: Kongres Bezpieczeństwo Polski 2025 Jasionka prelegenci komendant
+  pl-search-7.txt: Defence24 Days 2025 panel Straż Graniczna komendant
+  pl-search-7.txt: Impact'25 Kraków panel bezpieczeństwo drony komendant
+  pl-search-8.txt: konferencja bezzałogowe statki powietrzne Policja Szkoła Policji 2025 uczestniczyli
+  pl-search-8.txt: Straż Graniczna konferencja drony antydronowe 2026 udział wzięli
+  pl-search-8.txt: GOPR konferencja ratownictwo górskie 2025 drony prelegent
+  pl-search-8.txt: Krajowa Rada Ratownictwa Medycznego konferencja 2025
+  pl-search-8.txt: Forum Bezpieczeństwa Gmin 2025
+  pl-search-8.txt: Kongres Obronności 2025 panel komendant
+  pl-search-8.txt: Drone Summit Poland 2025 prelegenci
+  pl-search-8.txt: Służba Więzienna konferencja drony 2025 zagrożenia bezzałogowe
+  pl-search-9.txt: Kongres Obrony Cywilnej 2025 Warszawa panel komendant PSP
+  pl-search-9.txt: Interschutz 2026 Hanower Państwowa Straż Pożarna komendant udział
+  pl-search-9.txt: Lasy Państwowe drony konferencja 2025 nadleśnictwo pożary
+  pl-search-9.txt: Krajowa Administracja Skarbowa konferencja drony Służba Celno-Skarbowa 2025
+  pl-search-9.txt: Żandarmeria Wojskowa konferencja bezzałogowe 2025 udział
+  pl-search-9.txt: Europejski Forum Gospodarcze Karpacz 2025 panel komendant straży pożarnej policji
+  pl-search-9.txt: Kongres 590 2025 panel bezpieczeństwo komendant główny
+  pl-search-9.txt: Milipol 2025 Paryż delegacja Policji Straży Granicznej
+  pl-search-10.txt: "Marcin Klecz" PSP drony konferencja
+  pl-search-10.txt: "Adrian Słowikowski" Policja BSP konferencja
+  pl-search-10.txt: "Michał Białęcki" konferencja panel
+  pl-search-10.txt: "Marek Wnęk" ochrona ludności konferencja panel
+  pl-search-10.txt: "Rafał Szczypta" PSP konferencja
+  pl-search-10.txt: "Piotr Stępka" policja drony
+  pl-search-10.txt: "Emil Kozłowski" BSP straż pożarna
+  pl-search-10.txt: "Maciej Dziubich" drony SAR
+  pl-search-10.txt: "Paweł Błasiak" WOPR konferencja 2026
+  pl-search-10.txt: "Mariusz Lenartowicz" ochrona ludności panel
+  pl-search-11.txt: Nurt Bezpieczeństwa 2026 konferencja ratownictwa wodnego WOPR
+  pl-search-11.txt: [WOPR sygnatariuszem listu intencyjnego „Systemy Ratujące Życie](https://wopr.org.pl/wopr-sygnatariuszem-listu-intencyjnego-systemy-ratujace-zycie/)
+  pl-search-11.txt: [Ratownicy WOPR szkolili się na wodach szybko p
+  pl-search-11.txt: DroneTech World Meeting 2026 Toruń prelegenci straż pożarna policja
+  pl-search-11.txt: Lotnicze Pogotowie Ratunkowe konferencja drony 2025 prelegent LPR
+  pl-search-11.txt: CNBOP-PIB konferencja 2026 bezzałogowe statki powietrzne ochrona przeciwpożarowa
+  pl-search-11.txt: Smart City Forum 2026 agenda prezydent miasta bezpieczeństwo panel
+  pl-search-11.txt: lotnisko konferencja antydronowa 2025 port lotniczy prelegent drony
+  pl-search-11.txt: Lasy Państwowe konferencja drony 2026 RDLP bezzałogowe pożary lasów
+  pl-search-11.txt: Państwowa Straż Pożarna grupa dronowa konferencja 2026 komendant wojewódzki prelegent
+  pl-search-12.txt: Bezpieczna Polska konferencja 2026 panel straż policja
+  pl-search-12.txt: Impact'26 Kraków bezpieczeństwo panel komendant drony
+  pl-search-12.txt: Straż Graniczna konferencja bezzałogowe statki powietrzne Koszalin Kętrzyn 2025 2026
+  pl-search-12.txt: Szkoła Policji konferencja drony 2026 Słupsk Katowice Legionowo BSP
+  pl-search-12.txt: Służba Więzienna konferencja antydronowa 2026 zakład karny drony
+  pl-search-12.txt: GOPR sympozjum ratownictwa górskiego 2025 2026 drony prelegenci
+  pl-search-12.txt: Polish police drone unit speaker conference 2026
+  pl-search-12.txt: Polish State Fire Service drone speaker conference Europe 2025 2026
+  pl-search-13.txt: Bezpieczna Polska konferencja 2026 panel straż policja
+  pl-search-13.txt: Szkoła Policji konferencja drony 2026 BSP policjanci prelegenci
+  pl-search-13.txt: Służba Więzienna konferencja antydronowa 2026 zakład karny drony
+  pl-search-13.txt: "Rafał Zimochocki" konferencja panel
+  pl-search-13.txt: "Sebastian Zwoliński" Straż Graniczna konferencja
+  pl-search-13.txt: "Krzysztof Gołąb" TOPR drony konferencja

@@ -1,0 +1,51 @@
+Kent County Council | Kent County Council · 6 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Supply of Emergency Response, Rescue Equipment and Associated Services - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/29d6f006-8f1e-494a-a776-002471324f65 · published 2026-11-05 · [38acaafe-ac97-4477-b982-d89617bf153a]
+   - stage = "procurement" · words: "Awarded contract - This means that the contract has been awarded to a supplier."
+     second reader: The notice says it is an awarded contract, which supports procurement.
+   ids: fd786f3f-d621-4bf4-9a2f-a80d288edef8
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: Supply of Emergency Response, Rescue Equipment and Associated Services - Find a Tender · https://www.find-tender.service.gov.uk/Notice/000902-2024 · published 2026-11-05 · [dd69a2e3-1f64-4bb5-a208-3b4f24534fe1]
+   - stage = "procurement" · words: "A contract/lot is awarded: Yes"
+     second reader: The notice says a contract/lot is awarded, supporting procurement.
+   - date = "2023-11-20" · words: "20 November 2023"
+     second reader: The contract conclusion date is 20 November 2023.
+   ids: 9be727e2-5906-48d4-b9ae-ebd6eb07535d,df147165-2337-46fd-b334-39aee1583d50
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/29d6f006-8f1e-494a-a776-002471324f65.json (text of the organiser's page) · secura://pasted_text/ef20aaf54a333900d032318f80ea5a17ff5a89869b18a0fc387684c4a3d2e86f · published 2026-11-05 · [47d42175-16ff-4121-932e-eccf1ad94aee]
+   - stage = "procurement" · words: ""tag": [ "award" ]"
+     second reader: The release is tagged “award,” supporting procurement.
+   - date = "2024-01-11" · words: ""contractPeriod": { "startDate": "2024-01-11T00:00:00Z""
+     second reader: The contract period start date is 2024-01-11.
+   ids: 2a99f8fb-772e-4435-8080-fd58c95c2099,8b697f09-6953-451d-bb9f-c3bffbba07a8
+
+#4 money/tender · second reader: ok · {"tender.title":"Drones and Thermal Imaging Equipment","tender.reference":"Y23046"}
+   page: Supply of Emergency Response, Rescue Equipment and Associated Services - Find a Tender · https://www.find-tender.service.gov.uk/Notice/000902-2024 · published 2026-11-05 · [dd69a2e3-1f64-4bb5-a208-3b4f24534fe1]
+   - tender.title = "Drones and Thermal Imaging Equipment" · words: "Drones and Thermal Imaging Equipment"
+     second reader: The lot title is Drones and Thermal Imaging Equipment.
+   - tender.reference = "Y23046" · words: "Reference number Y23046"
+     second reader: The reference number is Y23046.
+   ids: c0ee278b-dd77-483e-a30c-dcd20135cfdf,601aa610-4f4e-4f91-8a42-edf99de860df
+
+#5 money/tender · second reader: missed · {"tender.estimatedValue":"£5,000,000"}
+   page: Supply of Emergency Response, Rescue Equipment and Associated Services - Find a Tender · https://www.find-tender.service.gov.uk/Notice/000902-2024 · published 2026-11-05 · [dd69a2e3-1f64-4bb5-a208-3b4f24534fe1]
+   - tender.estimatedValue = "£5,000,000" · words: "Lowest offer: £1 / Highest offer: £5,000,000 taken into consideration"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "£1" · words: "Lowest offer: £1 / Highest offer: £5,000,000 taken into consideration"
+     second reader: Found by the second reader.
+   ids: 93cc88f2-3a17-4bb5-8430-48eb56431f8e,26a355b9-e3a0-45e1-8cc7-09ea7e5e5721
+
+#6 money/tender · second reader: ok · {"tender.title":"Supply of Emergency Response, Rescue Equipment and Associated Services","tender.reference":"BIP824951659","tender.deadline":"2023-11-20","tender.estimatedValue":20000000}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/29d6f006-8f1e-494a-a776-002471324f65.json (text of the organiser's page) · secura://pasted_text/ef20aaf54a333900d032318f80ea5a17ff5a89869b18a0fc387684c4a3d2e86f · published 2026-11-05 · [47d42175-16ff-4121-932e-eccf1ad94aee]
+   - tender.title = "Supply of Emergency Response, Rescue Equipment and Associated Services" · words: ""title": "Supply of Emergency Response, Rescue Equipment and Associated Services""
+     second reader: The tender title matches the quoted page text exactly.
+   - tender.reference = "BIP824951659" · words: ""id": "BIP824951659""
+     second reader: The tender ID is BIP824951659.
+   - tender.deadline = "2023-11-20" · words: ""endDate": "2023-11-20T00:00:00Z""
+     second reader: The tender end date is 2023-11-20.
+   - tender.estimatedValue = 20000000 · words: ""amount": 20000000, "currency": "GBP""
+     second reader: The tender value amount is 20000000 GBP.
+   ids: 3cf3977c-743b-430a-92e8-494f9972bebd,e90779e4-c64a-470e-a087-b068cfab868b,92124f96-5b9b-4844-a5a3-89aff93cb942,d30b355c-bb18-4e10-b56a-3587b9574602

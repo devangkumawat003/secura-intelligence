@@ -1,0 +1,25 @@
+WRITE
+partner Securiton → account [730533f9-e71a-4511-9057-734a069755e2]
+ADDED event pp27: Perimeter Protection 2027 [6e2685d1-36a7-47f0-9ff1-174946ea2c13] · dates 2027-01-19→2027-01-21 · from "Perimeter Protection"
+  ADDED presence Securiton as exhibitor (booth Hall 2, Stand 302) · page cb352d1e: "At our stand 302 in Hall 2, our specialists will inform you"
+FOUND event sec26: Security Essen 2026 [76ff4a65-2165-4eb8-8a08-55870d2479a9] · dates 2026-09-22→2026-09-25 · from "Security Essen"
+  ADDED presence Securiton as exhibitor (booth Hall 7, Stand F12) · page d5db478d: "we will of course be there again this year as exhibitors. At our stand F12 in Ha"
+ADDED event eudex26: EUDEX 2026 [76ec6dc0-0d78-44c4-bef4-57aa85b4c98d] · dates 2026-09-22→2026-09-25 · from "EUDEX"
+  ADDED presence Securiton as exhibitor (booth 4B21) · page d5db478d: "Come and visit us at Stand 4B21"
+ADDED event sexpo26: SicherheitsExpo 2026 [c0c90151-ee88-4768-960a-5fb533db7eb0] · dates 2026-07-01→2026-07-02 · from "SicherheitsExpo"
+  ADDED presence Securiton as exhibitor (booth Hall 2, Stand J03) · page b46db2ce: "Visit us at our stand J03 in Hall 2"
+  CREATE person Christoph Süß → [68f957ba-3fff-4653-bcac-9a6659b727de] @ Securiton as "expert in drone detection and defence" · page b46db2ce
+    ADDED appearance Christoph Süß as speaker
+ADDED event ila26: ILA Berlin 2026 [d102e168-8518-43fc-b7a6-530c8277f260] · dates 2026-06-10→2026-06-14 · from "ILA Berlin"
+  ADDED presence Securiton as exhibitor (booth Hall D, Stand 470) · page 94077c86: "You will find us in Hall D at Stand 470"
+FOUND event gpec26: GPEC 2026 [6ad2f2c9-ece9-4f63-be66-6e39029985cb] · dates 2026-05-20→2026-05-22 · from "GPEC"
+  ADDED presence Securiton as exhibitor · page 2a1a7c11: "We at Securiton Germany are, of course, once again taking part in GPEC and will "
+ADDED event wbsc26: World Border Security Congress 2026 [5b0da47a-8062-4617-819b-f777b27e658d] · dates 2026-04-14→2026-04-16 · from "World Border Security Congress"
+  LINK person Christoph Süß → [68f957ba-3fff-4653-bcac-9a6659b727de] (already at Securiton)
+    ADDED appearance Christoph Süß as speaker
+ADDED event xpe26: XPONENTIAL Europe 2026 [42a18d22-7c71-4eb4-b32d-91bf7f4ce743] · dates 2026-03-24→2026-03-26 · from "XPONENTIAL Europe"
+  ADDED presence Securiton as exhibitor (booth Hall 1, Stand A39) · page 9d104567: "Meet us at our stand A39 in Hall 1"
+ADDED event etac26: Enforce Tac 2026 [e4ab9bd8-592d-4c04-bc2c-8eb55fe0aadd] · dates 2026-02-23→2026-02-25 · from "Enforce Tac"
+  ADDED presence Securiton as exhibitor (booth Hall 9, Stand 9-563) · page 33efab9e: "Come and visit us in Hall 9 Stand 9-563 in Nuremberg"
+
+WRITE SUMMARY: 9 editions in the file · loaded 9 (new series 7, joined an existing series 2: Security Essen; GPEC) · presences exhibitor 8 · people 1 new, 1 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0

@@ -1,0 +1,35 @@
+Lancashire Fire and Rescue Service | Lancashire Fire and Rescue Service · 5 facts waiting
+
+#1 dock · second reader: wrong · {"count":4}
+   page: Supply of Heavy Lift Uncrewed Aircraft Systems (UAS) Drones - Find a Tender · https://www.find-tender.service.gov.uk/procurement/ocds-h6vhtk-078c48 · published 2026-11-06 · [b5a4c86d-01a0-4c55-98ce-d14cc466e1b9]
+   - count = 4 · words: "Supply of Heavy Lift Uncrewed Aircraft Systems (UAS) Drones up to 4 drones"
+     second reader: The page says up to 4 drones, not 4 docks.
+   - date = "2026-10-20" · words: "Published 20 October 2026, 5:14pm"
+     second reader: The published date is 20 October 2026.
+   ids: f4f6e0f9-bf96-4c9e-9311-6b96fe6128f3,88076cf5-c1f7-4f93-bf7c-9edd34e3b742
+
+#2 dock · second reader: wrong · {"count":4}
+   page: Supply of Heavy Lift Uncrewed Aircraft Systems (UAS) Drones - Find a Tender · https://www.find-tender.service.gov.uk/Notice/099204-2026 · published 2026-11-06 · [ba34b09d-6a92-45d4-9ec9-a99c9063fcde]
+   - count = 4 · words: "Purchase for 4 drones to assist Fire Fighters on the ground."
+     second reader: The passage says there are 4 drones, not 4 docks.
+   ids: 18c6bf24-c897-40ff-ac67-9c9c30c2faac
+
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: LFRS welcomes international recognition for pioneering wildfire drone project · https://www.lancsfirerescue.org.uk/news-and-events/lfrs-welcomes-international-recognition-for-pioneering-wildfire-drone-project · published 2026-11-11 · [5153098f-e91b-4a0f-a5d8-77303db47526]
+   - stage = "pilot" · words: "In 2024, Lancashire Fire and Rescue Service worked alongside Windracers, the British developer of self-flying cargo aircraft, and leading robotics and artificial intelligence researchers to test drone swarms designed to autonomously detect and suppress fires before they develop into large-scale wild"
+     second reader: The passage describes trials and says they worked together “to test drone swarms,” supporting pilot.
+   - date = "2024" · words: "In 2024, Lancashire Fire and Rescue Service worked alongside Windracers, the British developer of self-flying cargo aircraft, and leading robotics and artificial intelligence researchers to test drone swarms designed to autonomously detect and suppress fires before they develop into large-scale wild"
+     second reader: The passage says “In 2024.”
+   ids: 17181e28-c946-4889-bbd0-5484760b278d,ae15b11a-5e57-4fd9-bb49-2b86d73cadce
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Annual Service Plan 2026 - 2027 · https://www.lancsfirerescue.org.uk/about/publications/annual-service-plan-2026-2027 · published 2026-11-11 · [20e6f7a9-2474-4657-9316-b62b595b3241]
+   - stage = "intent" · words: "Participate in research and trials, host drone activity at our Leadership and Development Centre, and facilitate show and tell events to share learning and innovation."
+     second reader: The page lists these activities under “We will,” supporting intent rather than a current trial or deployment.
+   ids: 92df5d95-7101-40a5-879f-c41d8b63887b
+
+#5 money/grant · second reader: missed · {"grant.amount":"$500,000"}
+   page: LFRS welcomes international recognition for pioneering wildfire drone project · https://www.lancsfirerescue.org.uk/news-and-events/lfrs-welcomes-international-recognition-for-pioneering-wildfire-drone-project · published 2026-11-11 · [5153098f-e91b-4a0f-a5d8-77303db47526]
+   - grant.amount = "$500,000" · words: "The team received a $500,000 award in the Autonomous Wildfire Response track"
+     second reader: Found by the second reader.
+   ids: 29df444e-06c2-4573-8f40-d86edded8653

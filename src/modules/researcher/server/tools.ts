@@ -3,7 +3,7 @@ import { tool, type ToolSet } from "ai";
 import { z } from "zod";
 import { getAccount, getAgencyReview, listAccounts, listReviewQueue, parseAccountListParams } from "@/modules/accounts/server";
 import { planCountries, regionCountries } from "@/modules/collectors";
-import { listResearchRuns, researcherWebTools, type ResearcherWebTools } from "@/modules/collectors/server";
+import { listResearchRuns, researcherWebTools, runFeed, type ResearcherWebTools } from "@/modules/collectors/server";
 import { getPageAi, getPageTranslation, getSavedPage, getSnapshotText } from "@/modules/evidence/server";
 import { aiProviderConfig, readPage, translatePage, verifyPage, type Db } from "@/modules/extraction/server";
 import { getLeadsPage } from "@/modules/leads/server";
@@ -12,14 +12,22 @@ import { summarizeWaivers } from "@/modules/waivers/server";
 import { getAccountTimeline, getPriorityAccounts } from "@/modules/recommendations/server";
 import { summarizeTenders } from "@/modules/tenders/server";
 import { listPendingNames, listProcessingErrors } from "@/modules/todo/server";
+import { getChunk, searchDatabase } from "@/modules/search/server";
+import { SEARCH_KINDS } from "@/modules/search";
 import { compact } from "../rules/compact";
+import { accountHistory, contactsInput, contactsList, countAccounts, countAccountsInput, jobsSummary, marketsTable, outreachSummary, signalsInput, signalsList, type AppRead } from "./app-reads";
+import { parseSkillFile, rawSkillUrl, skillInputSchema } from "../rules/skill-file";
 import { WRITE_TOOL_DESCRIPTIONS, WRITE_TOOL_INPUTS, WRITE_TOOLS } from "../rules/write-tools";
 
 /**
- * The Researcher's tools (P10d). Reads and the web run at once with the
- * person's own client (RLS) or the feeds' service client (collector rows only);
- * AI jobs run as the person. Write tools have no `execute`: the model can only
- * propose them, and the chat asks the person (see ../rules/write-tools.ts).
+ * The Researcher's tools (P10d; owner decision 22, 12 Nov 2026).
+ * - Database: search the index (RAG, `search_database`), read accounts, pages, reviews, leads, tenders… with the
+ *   person's own client (RLS). They run at once.
+ * - Radar: the radars' own sources (Google News, Firecrawl, TED, our saved sources) and nothing else. Each call waits
+ *   for Approve unless the person auto-approves radar searches for this conversation (../rules/approval-policy.ts).
+ * - Skills: list and load run at once; saving one always waits for Approve, with the full text on the card.
+ * - Record changes have no `execute`: the model only proposes them and the person approves on a card
+ *   (../rules/write-tools.ts). CRM data never reaches the model.
  */
 export type ToolOutput = { ok: boolean; summary: string; data?: unknown; links?: { label: string; href: string }[]; costUsd?: number };
 
@@ -36,6 +44,12 @@ export type ResearcherToolsOptions = {
 
 const ok = (summary: string, extra: Omit<ToolOutput, "ok" | "summary"> = {}): ToolOutput => ({ ok: true, summary, ...extra });
 const fail = (summary: string): ToolOutput => ({ ok: false, summary });
+/** CRM data never reaches the model (owner decisions 8 and 12): drop CRM fields wherever they sit. */
+function withoutCrm<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(withoutCrm) as T;
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(Object.entries(value as Record<string, unknown>).filter(([k]) => !/^crm|Crm[A-Z]|^crm_/.test(k)).map(([k, v]) => [k, withoutCrm(v)])) as T;
+}
 const errText = (err: unknown) => (err instanceof Error ? err.message : String(err)).slice(0, 300);
 
 export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
@@ -79,8 +93,9 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
       description: "Find accounts we hold by name (any spelling or alias), optionally in one country. Returns ids, names, country, type, tier, stage.",
       inputSchema: z.object({ query: z.string().trim().max(100).default(""), country: country.optional() }),
       execute: run("search_accounts", false, async ({ query, country: cc }) => {
-        const res = await listAccounts(parseAccountListParams({ q: query, ...(cc ? { country: cc } : {}), pageSize: "20", showCrm: "1" }));
-        return ok(`${res.total} account${res.total === 1 ? "" : "s"} match.`, { data: { count: res.total, rows: res.rows } });
+        // view "all": without it the list opens on "With a dock" and a name search missed every account without one.
+        const res = await listAccounts(parseAccountListParams({ q: query, view: "all", ...(cc ? { country: cc } : {}), pageSize: "20" }));
+        return ok(`${res.total} account${res.total === 1 ? "" : "s"} match.`, { data: { count: res.total, rows: res.rows.map(withoutCrm) } });
       }),
     }),
     get_account: tool({
@@ -89,7 +104,7 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
       execute: run("get_account", false, async ({ accountId }) => {
         const a = await getAccount(accountId);
         if (a.status !== "found") return fail("No such account (or it was merged).");
-        return ok("The account.", { data: a, links: [{ label: "Open the account", href: `/accounts/${accountId}` }] });
+        return ok("The account.", { data: withoutCrm(a), links: [{ label: "Open the account", href: `/accounts/${accountId}` }] });
       }),
     }),
     get_review: tool({
@@ -136,7 +151,7 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
     }),
     get_priority_accounts: tool({
       description:
-        "Priority accounts (owner decision 14): accounts ranked High / Medium by SCUBA tier, how many lead criteria they miss, and how recent their buying signals are; each with its latest buying signals (only 'Fact' counts as proof) and one next best action. Use it to answer 'what should I work on' or 'which accounts matter now'. You recommend; a person acts.",
+        "Priority accounts (owner decision 14): accounts ranked High / Medium by tier (Fit + Intent), how many lead criteria they miss, and how recent their buying signals are; each with its latest buying signals (only 'Fact' counts as proof) and one next best action. Use it to answer 'what should I work on' or 'which accounts matter now'. You recommend; a person acts.",
       inputSchema: z.object({ account: z.string().optional().describe("an account id: its full buying-signal timeline instead of the list") }),
       execute: run("get_priority_accounts", false, async ({ account }) => {
         if (account && z.uuid().safeParse(account).success) {
@@ -202,54 +217,33 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
     }),
   };
 
-  const collectors: ToolSet = {
-    web_search: tool({
-      description: "Search the web (Firecrawl) in one country. Write the query in that country's language. recent = the past year only. To stay on an agency's own site use site_search. Returns titles, addresses and snippets.",
-      inputSchema: z.object({ query: z.string().trim().min(2).max(200), country: country.optional(), accountId: uuid.optional(), recent: z.boolean().optional() }),
-      execute: run("web_search", true, async ({ query, country: cc, accountId, recent }) => {
-        const t = await webFor(accountId, cc);
-        const r = await t.webSearch(query, { recent });
-        return ok(r.summary, { data: { count: r.count }, costUsd: r.costUsd ?? 0 });
+  const database: ToolSet = {
+    search_database: tool({
+      description:
+        "Search everything we hold (saved pages in every language, facts with their quotes, accounts, contacts, events, tenders and waivers, country facts, Kundlis, open AI suggestions) by meaning and by words. Use it first for any question. Filter by country (two letters), account id, kinds and statuses. Each hit has the entity id, a snippet, its status (verified / likely / single_weak / disputed / pending_review…) and the screen link to cite. Pending review is never proof.",
+      inputSchema: z.object({
+        query: z.string().trim().min(2).max(300).describe("what to find, in any language; names, places, makers, words like dock or drone"),
+        country: country.optional(),
+        accountId: uuid.optional(),
+        kinds: z.array(z.enum(SEARCH_KINDS)).max(9).optional(),
+        k: z.number().int().min(1).max(25).default(10),
+      }),
+      execute: run("search_database", false, async ({ query, country: cc, accountId, kinds, k }) => {
+        const r = await searchDatabase(opts.db, query, { country: cc ?? null, accountId: accountId ?? null, kinds }, k);
+        const note = r.note ? ` ${r.note}` : "";
+        if (r.hits.length === 0) return ok(`Nothing in the database matches.${note} Offer a radar search if the person wants new pages.`, { data: { count: 0 } });
+        return ok(`${r.hits.length} matches (${r.mode === "hybrid" ? "meaning + words" : "words only"}).${note}`, {
+          data: { count: r.hits.length, hits: r.hits.map((h) => ({ kind: h.kind, id: h.id, chunk: h.chunk, title: h.title, status: h.status, country: h.country, accountId: h.accountId, publishedOn: h.publishedOn, href: h.path, snippet: h.snippet })) },
+        });
       }),
     }),
-    site_search: tool({
-      description: "Search inside one website (an agency's own site), e.g. domain politiet.no, query 'drone'.",
-      inputSchema: z.object({ domain: z.string().trim().min(3).max(120), query: z.string().trim().min(2).max(160), accountId: uuid.optional() }),
-      execute: run("site_search", true, async ({ domain, query, accountId }) => {
-        const t = await webFor(accountId, null);
-        const r = await t.siteSearch(`site:${domain.replace(/^https?:\/\//, "").replace(/\/.*$/, "")} ${query}`);
-        return ok(r.summary, { data: { count: r.count }, costUsd: r.costUsd ?? 0 });
-      }),
-    }),
-    news_search: tool({
-      description: "Search news (Google News) in one country and language. Only works when the news lane is switched on.",
-      inputSchema: z.object({ query: z.string().trim().min(2).max(200), country: country.optional() }),
-      execute: run("news_search", false, async ({ query, country: cc }) => {
-        const t = await webFor(null, cc);
-        if (!t.newsOn) return fail("The news lane is switched off (Research › Feeds). Use web_search.");
-        const r = await t.newsSearch(query);
-        return ok(r.summary, { data: { count: r.count } });
-      }),
-    }),
-    tender_search: tool({
-      description: "The EU tender register (TED) for one country, last 12 months, drones and related words. Returns notice titles, buyers, dates and addresses you can open_and_save.",
-      inputSchema: z.object({ country, words: z.string().trim().max(80).default("") }),
-      execute: run("tender_search", false, async ({ country: cc, words }) => {
-        const t = await webFor(null, cc);
-        const r = await t.tenderSearch(words);
-        return ok(r.summary, { data: { count: r.count } });
-      }),
-    }),
-    open_and_save: tool({
-      description: "Open a URL a search returned and save it as a source page (the page reader then proposes facts from it; unknown agency names wait in Match review). With accountId the page is filed under that account. Returns the saved page id and the start of its text.",
-      inputSchema: z.object({ url: z.url().max(2048), accountId: uuid.optional(), country: country.optional() }),
-      execute: run("open_and_save", true, async ({ url, accountId, country: cc }) => {
-        const t = await webFor(accountId, cc);
-        const r = await t.openAndSave(url);
-        const id = r.savedItemIds?.[0];
-        return r.count > 0 && id
-          ? ok(r.summary, { data: { count: 1, savedItemIds: r.savedItemIds }, links: [{ label: "The saved page", href: `/pages/${id}` }], costUsd: r.costUsd ?? 0 })
-          : fail(r.summary);
+    read_search_result: tool({
+      description: "The full text of one search hit (kind, id and chunk from search_database). A saved page has several chunks; read the next one with chunk + 1.",
+      inputSchema: z.object({ kind: z.enum(SEARCH_KINDS), id: uuid, chunk: z.number().int().min(0).default(0) }),
+      execute: run("read_search_result", false, async ({ kind, id, chunk }) => {
+        const c = await getChunk(opts.db, kind, id, chunk);
+        if (!c) return fail("That hit is not in the index.");
+        return ok(`${c.title ?? kind} · part ${chunk + 1} of ${c.chunks}\n${c.text}`);
       }),
     }),
     read_saved: tool({
@@ -262,6 +256,158 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
         if (snap.status === "missing") return fail(snap.message);
         const text = snap.text.slice(from, from + chars);
         return ok(`${page.page.title} · characters ${from}–${from + text.length} of ${snap.text.length}\n${text}`, { links: [{ label: page.page.title, href: `/pages/${itemId}` }] });
+      }),
+    }),
+    list_radar_sources: tool({
+      description: "The radar's saved sources (feeds) for an account or a country: id, name, kind, when it last ran, whether it is on. Use an id with run_radar_feed.",
+      inputSchema: z.object({ accountId: uuid.optional(), country: country.optional() }),
+      execute: run("list_radar_sources", false, async ({ accountId, country: cc }) => {
+        if (!accountId && !cc) return fail("Give an account id or a country.");
+        let q = opts.db.from("feed").select("id, name, kind, country, enabled, schedule, last_run_at").neq("schedule", "manual").order("last_run_at", { ascending: false, nullsFirst: false }).limit(25);
+        q = accountId ? q.eq("account_id", accountId) : q.eq("country", cc ?? "");
+        const { data, error } = await q;
+        if (error) return fail(error.message);
+        return ok(`${data?.length ?? 0} sources.`, { data: { count: data?.length ?? 0, sources: data ?? [] } });
+      }),
+    }),
+  };
+
+  /** The app's own screens, read with the person's client (owner, 18 Nov 2026): counts and lists the screens show. */
+  const fromRead = (r: AppRead) => ok(r.summary, { data: r.data, links: r.links });
+  const screens: ToolSet = {
+    count_accounts: tool({
+      description:
+        "Count accounts exactly as the screens count them (Markets, Accounts, Leads, Contacts) and list up to 20 examples with links. Use it for every 'how many accounts…' or 'which accounts have…' question instead of search_database. Filters combine (AND): country, agencyType, hasDock (any / dji = known DJI Docks / verified_dji = Verified DJI dock / competitor), dockStage, tier, isLead (MQL), hasChampion, pendingAutoAccept (Added automatically, waiting for Keep or Undo). Returns the count and the definition used, in plain words: state that definition in your answer.",
+      inputSchema: countAccountsInput,
+      execute: run("count_accounts", false, async (input) => fromRead(await countAccounts(input))),
+    }),
+    get_markets: tool({
+      description:
+        "The Markets table: per country its Priority (and why), accounts, accounts with a dock, Accounts with known DJI Docks, Verified DJI docks (and how many set by hand), competitor docks, dock maker not named, open dock tenders and the rules on Chinese drones. Without country: every country with a dock plus totals. Use it to compare countries ('which country has most DJI docks').",
+      inputSchema: z.object({ country: country.optional() }),
+      execute: run("get_markets", false, async ({ country: cc }) => fromRead(await marketsTable(cc))),
+    }),
+    get_signals: tool({
+      description:
+        "The Signals list (buying signals of the last 15 months, newest first) with its quick views (all, priority, money, bids, new_dock, competitor, waiver, check_needed) and filters (type, country, accountId, review = reviewed / pending_review, sinceDays: 7 = this week). Returns the count, each quick view's count and up to 20 signals with links. Pending review signals are not proof.",
+      inputSchema: signalsInput,
+      execute: run("get_signals", false, async (input) => fromRead(await signalsList(input))),
+    }),
+    get_contacts: tool({
+      description:
+        "The Contacts list across accounts: filters country, status (champion / decision_maker / drone_advocate / not_relevant / none = Not checked yet), accountId, hasEmail. Returns the count, the definition and up to 20 contacts (name, title, status, account, email state, role last confirmed) with links. Use it for 'list the champions in…' or 'how many decision makers…'. Public work information only.",
+      inputSchema: contactsInput,
+      execute: run("get_contacts", false, async (input) => fromRead(await contactsList(input))),
+    }),
+    get_outreach: tool({
+      description: "Outreach: campaigns (status, audience accounts, contacts), playbooks (status, steps, campaigns using them) and resources. Read-only; nothing is ever sent from the app.",
+      inputSchema: z.object({ what: z.enum(["all", "campaigns", "playbooks", "resources"]).default("all") }),
+      execute: run("get_outreach", false, async ({ what }) => fromRead(await outreachSummary(what))),
+    }),
+    get_jobs: tool({
+      description:
+        "Settings › Jobs: each background job of the radar and the AI (news, web search, country sources, registers, the AI reader, indexing, auto-accept…) with its status (running / idle / failed / off), last run, last error, 7-day runs and switches; today's pages saved and read; and how many items Added automatically wait for Keep or Undo. Use it for 'is the radar running?' or 'did the jobs fail?'.",
+      inputSchema: z.object({}),
+      execute: run("get_jobs", false, async () => fromRead(await jobsSummary())),
+    }),
+    get_history: tool({
+      description: "One account's History tab: recorded changes to the account, its facts and its contacts (who, when, from, to, reason; approvers and admins only) and computed changes (tier, stage, dock evidence, priority).",
+      inputSchema: z.object({ accountId: uuid }),
+      execute: run("get_history", false, async ({ accountId }) => fromRead(await accountHistory(accountId))),
+    }),
+  };
+
+  const radar: ToolSet = {
+    radar_news_search: tool({
+      description: "Radar: search the news (Google News) in one country and its language. Returns titles and addresses only; save one with radar_open_and_save. Needs approval unless the person auto-approves radar searches.",
+      inputSchema: z.object({ query: z.string().trim().min(2).max(200), country: country.optional() }),
+      execute: run("radar_news_search", false, async ({ query, country: cc }) => {
+        const t = await webFor(null, cc);
+        if (!t.newsOn) return fail("The news lane is switched off (Settings › Research sources).");
+        const r = await t.newsSearch(query);
+        return ok(r.summary, { data: { count: r.count } });
+      }),
+    }),
+    radar_web_search: tool({
+      description: "Radar: search the web (Firecrawl) in one country; write the query in that country's language. For an agency's own site add site:domain to the query. recent = the past year only. Costs search credits; needs approval unless auto-approved.",
+      inputSchema: z.object({ query: z.string().trim().min(2).max(200), country: country.optional(), accountId: uuid.optional(), recent: z.boolean().optional() }),
+      execute: run("radar_web_search", true, async ({ query, country: cc, accountId, recent }) => {
+        const t = await webFor(accountId, cc);
+        if (!t.firecrawlOn) return fail("Web search (Firecrawl) is switched off or has no key. Use radar_news_search.");
+        const r = await t.webSearch(query, { recent });
+        return ok(r.summary, { data: { count: r.count }, costUsd: r.costUsd ?? 0 });
+      }),
+    }),
+    radar_tender_search: tool({
+      description: "Radar: the EU tender register (TED) for one country, last 12 months, with optional words. Returns notices you can save with radar_open_and_save.",
+      inputSchema: z.object({ country, words: z.string().trim().max(80).default("") }),
+      execute: run("radar_tender_search", false, async ({ country: cc, words }) => {
+        const t = await webFor(null, cc);
+        const r = await t.tenderSearch(words);
+        return ok(r.summary, { data: { count: r.count } });
+      }),
+    }),
+    radar_open_and_save: tool({
+      description: "Radar: open an address a radar search returned and save it as a source page (the page reader then proposes facts; unknown names wait in Match review; the page joins the index). With accountId it is filed under that account.",
+      inputSchema: z.object({ url: z.url().max(2048), accountId: uuid.optional(), country: country.optional() }),
+      execute: run("radar_open_and_save", true, async ({ url, accountId, country: cc }) => {
+        const t = await webFor(accountId, cc);
+        const r = await t.openAndSave(url);
+        const id = r.savedItemIds?.[0];
+        return r.count > 0 && id
+          ? ok(r.summary, { data: { count: 1, savedItemIds: r.savedItemIds }, links: [{ label: "The saved page", href: `/pages/${id}` }], costUsd: r.costUsd ?? 0 })
+          : fail(r.summary);
+      }),
+    }),
+    run_radar_feed: tool({
+      description: "Radar: run one saved source now (an id from list_radar_sources), with its own searches, switches and budget. New pages are saved and read.",
+      inputSchema: z.object({ feedId: uuid }),
+      execute: run("run_radar_feed", true, async ({ feedId }) => {
+        const r = await runFeed(feedId, "ui", undefined, { autoRead: true });
+        return r.status === "failed" ? fail(r.message) : ok(r.message, { data: { count: r.saved }, costUsd: r.costUsd });
+      }),
+    }),
+  };
+
+  const skills: ToolSet = {
+    list_skills: tool({
+      description: "The skills you can load (name, description, live or draft).",
+      inputSchema: z.object({}),
+      execute: run("list_skills", false, async () => {
+        const { data, error } = await opts.db.from("agent_skill").select("name, description, status, version, origin").neq("status", "retired").order("name");
+        if (error) return fail(error.message);
+        return ok(`${data?.length ?? 0} skills.`, { data: { count: data?.length ?? 0, skills: data ?? [] } });
+      }),
+    }),
+    load_skill: tool({
+      description: "Load a skill's instructions by name (the live version). Do this when a skill in the index matches the task, then follow it.",
+      inputSchema: z.object({ name: z.string().trim().max(64) }),
+      execute: run("load_skill", false, async ({ name }) => {
+        const { data } = await opts.db.from("agent_skill").select("name, version, body_md").eq("name", name).eq("status", "live").maybeSingle();
+        return data ? ok(`Skill ${data.name} (version ${data.version}):\n\n${data.body_md}`) : fail(`No live skill named ${name}.`);
+      }),
+    }),
+    preview_skill_file: tool({
+      description: "Fetch a SKILL.md from an https address (GitHub links work) and check it. Returns its name, description and full text so you can propose save_skill with origin installed. Nothing is saved.",
+      inputSchema: z.object({ url: z.url().max(2048) }),
+      execute: run("preview_skill_file", false, async ({ url }) => {
+        const raw = rawSkillUrl(url);
+        if (!raw.ok) return fail(raw.reason);
+        const res = await fetch(raw.url, { headers: { accept: "text/plain, text/markdown, */*" }, signal: AbortSignal.timeout(15_000), redirect: "follow" });
+        if (!res.ok) return fail(`The address answered HTTP ${res.status}.`);
+        const text = (await res.text()).slice(0, 60_000);
+        const parsed = parseSkillFile(text);
+        if (!parsed.ok) return fail(parsed.reason);
+        return ok(`A valid skill: ${parsed.skill.name}.`, { data: { ...parsed.skill, sourceUrl: raw.url } });
+      }),
+    }),
+    save_skill: tool({
+      description:
+        "Save a skill: a new one you wrote with the person (origin created) or one fetched with preview_skill_file (origin installed, with its sourceUrl). The card shows the full text and the person approves. A skill is instructions only; it cannot add tools or skip approvals.",
+      inputSchema: skillInputSchema,
+      execute: run("save_skill", false, async (input) => {
+        const { error } = await opts.db.rpc("save_agent_skill", { p_name: input.name, p_description: input.description, p_body_md: input.body, p_origin: input.origin, p_source_url: input.sourceUrl, p_live: input.live, p_reason: "Saved from the Researcher after approval" });
+        return error ? fail(error.message) : ok(`Saved ${input.name}${input.live ? " (live)" : " (draft)"}.`, { links: [{ label: "Skills", href: "/settings/ai/skills" }] });
       }),
     }),
   };
@@ -303,5 +449,5 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
         inputSchema: WRITE_TOOL_INPUTS[name] as unknown as z.ZodType<Record<string, unknown>>,
       })]));
 
-  return { ...reads, ...collectors, ...aiJobs, ...writes };
+  return { ...database, ...screens, ...reads, ...radar, ...skills, ...aiJobs, ...writes };
 }

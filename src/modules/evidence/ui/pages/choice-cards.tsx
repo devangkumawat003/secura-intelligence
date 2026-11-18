@@ -1,6 +1,8 @@
 "use client";
 
-import { Box, Text, useTheme } from "@razorpay/blade/components";
+import type { CSSProperties } from "react";
+import k from "@/shared/kit/kit.module.css";
+import e from "../evidence.module.css";
 
 export type Choice<V extends string> = { value: V; label: string; hint?: string };
 
@@ -26,58 +28,25 @@ export function ChoiceCards<V extends string>({
   errorText?: string;
   columns?: number;
 }) {
-  const { theme } = useTheme();
   return (
-    <fieldset style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
-      <legend style={{ padding: 0, marginBottom: theme.spacing[3] }}>
-        <Text weight="semibold">{legend}</Text>
-      </legend>
-      <Box display="grid" gridTemplateColumns={{ base: "1fr", m: `repeat(${columns}, minmax(0, 1fr))` }} gap="spacing.3">
-        {options.map((o) => {
-          const checked = value === o.value;
-          return (
-            <label
-              key={o.value}
-              style={{
-                display: "flex",
-                gap: theme.spacing[3],
-                alignItems: "flex-start",
-                cursor: "pointer",
-                padding: theme.spacing[4],
-                borderRadius: theme.border.radius.medium,
-                borderStyle: "solid",
-                borderWidth: checked ? theme.border.width.thick : theme.border.width.thin,
-                borderColor: checked ? theme.colors.surface.border.primary.normal : theme.colors.surface.border.gray.muted,
-                backgroundColor: checked ? theme.colors.surface.background.primary.subtle : "transparent",
-              }}
-            >
-              <input
-                type="radio"
-                name={name}
-                value={o.value}
-                checked={checked}
-                onChange={() => onChange(o.value)}
-                style={{ marginTop: 3, accentColor: theme.colors.surface.border.primary.normal }}
-              />
-              <Box display="flex" flexDirection="column" gap="spacing.1">
-                <Text weight="semibold">{o.label}</Text>
-                {o.hint && (
-                  <Text size="small" color="surface.text.gray.muted">
-                    {o.hint}
-                  </Text>
-                )}
-              </Box>
-            </label>
-          );
-        })}
-      </Box>
-      {errorText && (
-        <Box marginTop="spacing.2">
-          <Text size="small" color="feedback.text.negative.intense">
-            {errorText}
-          </Text>
-        </Box>
-      )}
+    <fieldset className={e.fieldset}>
+      <legend className={e.legend}>{legend}</legend>
+      <div className={e.choiceGrid} style={{ "--cols": columns } as CSSProperties}>
+        {options.map((o) => (
+          <label key={o.value} className={e.choice}>
+            <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
+            <span className={k.stack} style={{ gap: 2 }}>
+              <span style={{ fontWeight: 600 }}>{o.label}</span>
+              {o.hint ? <span className={k.small}>{o.hint}</span> : null}
+            </span>
+          </label>
+        ))}
+      </div>
+      {errorText ? (
+        <p className={k.errorText} style={{ marginTop: "var(--s2)" }}>
+          {errorText}
+        </p>
+      ) : null}
     </fieldset>
   );
 }

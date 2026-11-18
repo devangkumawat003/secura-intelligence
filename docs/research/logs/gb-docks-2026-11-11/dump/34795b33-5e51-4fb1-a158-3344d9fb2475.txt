@@ -1,0 +1,21 @@
+Kent Police | Kent Police · 3 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drone helps locate a vulnerable woman in Gravesend · https://www.suasnews.com/2022/05/drone-helps-locate-a-vulnerable-woman-in-gravesend/ · published 2022-05-15 · [a1197db2-ece3-425d-8614-8139ee19f9d4]
+   - stage = "deployed" · words: "Using a thermal camera, the drone was quickly able to locate the woman and guided officers toward her."
+     second reader: The drone was used to locate the woman during an actual police search.
+   - date = "2022-04-30" · words: "Close to midnight on 30 April, 2022, the force’s control room received a call which stated a lone female had been seen walking through a Gravesend industrial site before tracing through uneven mounds of sand."
+     second reader: The passage gives 30 April, 2022.
+   ids: db964eda-5a2c-4a84-9a6c-1d6cca5b6417,5d9f657e-14c8-46f9-b8f7-2f2219921bc3
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Data from the Sky: The oversight of police drones in England and Wales - ScienceDirect · https://www.sciencedirect.com/science/article/pii/S2212473X26000428 · published 2026-11-11 · [22ff8e95-ff9f-49bd-8036-e42749ae5d56]
+   - stage = "deployed" · words: "For example, Kent Police have shown careful consideration for preventing collateral intrusion in their drone deployments, as mentioned in their manual:"
+     second reader: The text explicitly refers to Kent Police's drone deployments.
+   ids: 349e4139-f76b-4452-aaab-0ccb04ed1be3
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: Self Assessment Tool - guidance (first 15 of 20 pages) · https://www.kent.police.uk/SysSiteAssets/foi-media/kent/lists-and-registers/surveillance-camera-compliance/drones-self-assessment-tool-2026.pdf · published 2026-11-11 · [a8ee91fe-08e3-45c2-9565-b9430e686584]
+   - stage = "deployed" · words: "Kent Police use drones in pursuit of meeting our Policing Purposes"
+     second reader: The text says Kent Police use drones, which supports use now, but the stage value is not among the allowed stage labels.
+   ids: 7cb3fdb5-114f-40f8-b51d-7d0f606cae84

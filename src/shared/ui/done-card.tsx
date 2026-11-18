@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Box, Button, CheckCircleIcon, CloseIcon, Text } from "@razorpay/blade/components";
+import k from "@/shared/kit/kit.module.css";
+import s from "./ui.module.css";
 
 /**
  * "Done in place": when you finish a card (To do inbox), the card itself turns
@@ -125,24 +126,17 @@ export function DoneCard({ message, onGone }: { message: string; onGone: () => v
       onBlurCapture={() => setPaused(false)}
     >
       <div style={{ overflow: "hidden", minHeight: 0 }}>
-        <Box
-          display="flex"
-          alignItems="center"
-          gap="spacing.4"
-          padding="spacing.5"
-          borderRadius="medium"
-          borderWidth="thin"
-          borderColor="surface.border.gray.muted"
-          backgroundColor="feedback.background.positive.subtle"
-        >
-          <CheckCircleIcon size="large" color="feedback.icon.positive.intense" />
-          <div role="status" aria-live="polite" aria-atomic="true" style={{ flex: 1, minWidth: 0 }}>
-            <Text weight="semibold" color="feedback.text.positive.intense">
-              {message}
-            </Text>
+        <div className={s.done}>
+          <svg className={s.doneMark} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+          <div role="status" aria-live="polite" aria-atomic="true" style={{ flex: 1, minWidth: 0, fontWeight: 500 }}>
+            {message}
           </div>
-          <Button variant="tertiary" size="small" icon={CloseIcon} accessibilityLabel="Close this message" onClick={leave} />
-        </Box>
+          <button type="button" className={k.textBtn} aria-label="Close this message" onClick={leave}>
+            Close
+          </button>
+        </div>
       </div>
     </div>
   );

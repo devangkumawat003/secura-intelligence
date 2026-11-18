@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import "@razorpay/blade/fonts.css";
+import { Public_Sans } from "next/font/google";
 import "./globals.css";
-import { BladeRoot } from "@/shared/ui/blade-root";
+
+/** V7 type: Public Sans 400/500/600 (owner decision 18). */
+const publicSans = Public_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font-public-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Secura Intelligence", template: "%s · Secura Intelligence" },
@@ -10,10 +12,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body>
-        <BladeRoot>{children}</BladeRoot>
-      </body>
+    <html lang="en" className={publicSans.variable}>
+      <body>{children}</body>
     </html>
   );
 }

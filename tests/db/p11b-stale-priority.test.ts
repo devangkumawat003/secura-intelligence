@@ -1,7 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { SCUBA_PARTS } from "@/modules/accounts";
 import { checkApproachable } from "@/modules/leads";
-import { addEvidence, addItem, anonClient, cleanupRun, created, expectData, loose, newAccount, newClaim, newPerson, readClaim, runDbTests, serviceClient, signInAs, token, type Db } from "./helpers";
+import { addEvidence, addItem, anonClient, cleanupRun, created, expectData, loose, newAccount, newClaim, newPerson, readClaim, runDbTests, serviceClient, signInAs, token, type Db, setScore } from "./helpers";
 
 /**
  * P11b (S-local-23b): lead_gate refuses a champion whose job was not verified
@@ -14,10 +13,11 @@ const mine = { leads: new Set<string>(), champions: new Set<string>() };
 
 describe.skipIf(!runDbTests)("P11b stale records and buying signals", { timeout: 90_000 }, () => {
   let member: Db;
+  let approver: Db;
   const svc = serviceClient();
 
   beforeAll(async () => {
-    member = await signInAs("member");
+    [member, approver] = await Promise.all([signInAs("member"), signInAs("approver")]);
   }, 30_000);
 
   afterAll(async () => {
@@ -36,11 +36,11 @@ describe.skipIf(!runDbTests)("P11b stale records and buying signals", { timeout:
   async function setup() {
     const agency = await newAccount(member);
     expect((await member.rpc("set_dfr_profile", { p_account_id: agency, p_agency_type: "police_local" })).error).toBeNull();
-    for (const part of SCUBA_PARTS) expect((await member.rpc("set_scuba_part", { p_account_id: agency, p_part: part, p_value: 3, p_reason: "test: top marks" })).error).toBeNull();
+    await setScore(member, agency);
     const dock = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: agency, p_value: { vendor: "DJI", model: "Dock 3", count: 1 } });
     const page = await addItem(member, `p11b/dock/${token()}`, "primary");
     await addEvidence(member, dock, page.item_id, "supports", "The agency operates one DJI Dock 3.");
-    expect((await readClaim(member, dock)).confidence).toBe("confirmed");
+    expect((await readClaim(member, dock)).confidence).toBe("verified");
     const personId = await newPerson(member);
     // add_employment leaves last_verified_at null: never verified.
     const employmentId = expectData(await member.rpc("add_employment", { p_person_id: personId, p_account_id: agency, p_title: "Captain" }), "add_employment");
@@ -50,6 +50,8 @@ describe.skipIf(!runDbTests)("P11b stale records and buying signals", { timeout:
     await addEvidence(member, role, rolePage.item_id, "supports", "Captain X leads our drone program.");
     const championId = expectData(await member.rpc("create_champion", { p_person_id: personId, p_agency_account_id: agency, p_evidence_claim_id: role }), "create_champion");
     mine.champions.add(championId);
+    // S-local-33: only a Champion or Decision maker can back a lead.
+    expect((await member.rpc("set_contact_status", { p_champion_id: championId, p_status: "champion" })).error).toBeNull();
     return { agency, dock, championId, employmentId };
   }
 
@@ -63,17 +65,17 @@ describe.skipIf(!runDbTests)("P11b stale records and buying signals", { timeout:
   it("an unverified or 13-month-old job refuses the lead and shows as stale; verifying it lets the lead through (parity with checkApproachable)", async () => {
     const { agency, dock, championId, employmentId } = await setup();
     const now = new Date();
-    const qualify = () => member.rpc("qualify_lead", { p_account_id: agency, p_champion_id: championId, p_dock_claim_id: dock });
+    const qualify = () => approver.rpc("qualify_lead", { p_account_id: agency, p_champion_id: championId, p_dock_claim_id: dock });
 
     expect((await qualify()).error?.hint).toBe("not_verified_recently");
-    expect(checkApproachable({ championStatus: "candidate", emails: [{ email: "x@y.z", status: "valid", suppressed: false }], employment: { endDate: null, lastVerifiedAt: null }, accountSuppressed: false, now }).reasons).toContain("not_verified_recently");
+    expect(checkApproachable({ contactStatus: "champion", emails: [{ email: "x@y.z", status: "valid", suppressed: false }], employment: { endDate: null, lastVerifiedAt: null }, accountSuppressed: false, now }).reasons).toContain("not_verified_recently");
     const stale = expectData(await member.from("v_stale_records").select("kind, ref_id").eq("account_id", agency), "stale");
     expect(stale).toContainEqual({ kind: "contact_role", ref_id: championId });
 
     const old = new Date(now.getTime() - 396 * 86_400_000);
     expect((await svc.from("employment").update({ last_verified_at: old.toISOString() }).eq("id", employmentId)).error).toBeNull();
     expect((await qualify()).error?.hint).toBe("not_verified_recently");
-    expect(checkApproachable({ championStatus: "candidate", emails: [{ email: "x@y.z", status: "valid", suppressed: false }], employment: { endDate: null, lastVerifiedAt: old }, accountSuppressed: false, now }).reasons).toContain("not_verified_recently");
+    expect(checkApproachable({ contactStatus: "champion", emails: [{ email: "x@y.z", status: "valid", suppressed: false }], employment: { endDate: null, lastVerifiedAt: old }, accountSuppressed: false, now }).reasons).toContain("not_verified_recently");
 
     expect((await member.rpc("verify_employment", { p_employment_id: employmentId })).error).toBeNull();
     expect(expectData(await member.from("v_stale_records").select("kind").eq("account_id", agency), "stale after").filter((s) => s.kind === "contact_role")).toEqual([]);
@@ -83,8 +85,8 @@ describe.skipIf(!runDbTests)("P11b stale records and buying signals", { timeout:
 
   it("the timeline lists an accepted fact as origin 'fact' with its confidence", async () => {
     const { agency, dock } = await setup();
-    const rows = expectData(await member.from("v_account_timeline").select("kind, origin, ref_id, status").eq("account_id", agency), "timeline");
-    expect(rows).toContainEqual({ kind: "dock_deployment", origin: "fact", ref_id: dock, status: "confirmed" });
+    const rows = expectData(await member.from("v_account_timeline_live").select("kind, origin, ref_id, status").eq("account_id", agency), "timeline");
+    expect(rows).toContainEqual({ kind: "dock_deployment", origin: "fact", ref_id: dock, status: "verified" });
     expect(rows.some((r) => r.kind === "stale_contact_role" && r.origin === "stale")).toBe(true);
   });
 });

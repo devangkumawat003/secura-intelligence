@@ -1,0 +1,900 @@
+import "server-only";
+import { notFound } from "next/navigation";
+import { AGENCY_TYPE_LABELS, type AgencyType } from "@/modules/accounts";
+import {
+  AiText,
+  Banner,
+  Breadcrumb,
+  Card,
+  DataTable,
+  Disclosure,
+  EvidenceLine,
+  H3,
+  HelpTip,
+  KeyFields,
+  LinkButton,
+  Num,
+  PageHeader,
+  Pager,
+  PlainList,
+  QuickViews,
+  Row,
+  Section,
+  Small,
+  StackedBar,
+  StatusLine,
+  Stack,
+  Tabs,
+  TextLink,
+  TileMap,
+  EUROPE_TILES,
+  INK_TINTS,
+  formatDay,
+  listParams,
+  type Column,
+  type Tile,
+} from "@/shared/kit";
+import { getScopeCountry } from "@/shared/shell/scope";
+import { Icon } from "@/shared/shell/icons";
+import { COUNTRY_PRIORITY_WORDS as PW } from "@/shared/ui/words";
+import { getCountrySummaryText, WriteNowButton } from "@/modules/extraction/server";
+import { createClient } from "@/shared/supabase/server";
+import { DOCK_CLASS_WORDS, MARKET_SEGMENTS, NO_RULE_FOUND, PRIORITY_WORDS, RULE_LEVEL_WORDS, SECTION_WORDS, SEGMENT_WORDS, type CountryFactSection } from "../rules/vocab";
+import { NotFoundYet, FactRows, SourceLine, checkedLine, researchHref } from "../ui/fact-rows";
+import { AddFactButton, AddFrameworkButton, BuildReportButton, ConfirmCellButton, DecideButtons, EditCellButton, SetPriorityButton } from "../ui/forms";
+import { cellKey, getMessagingMatrix, type MessagingCellView } from "./messaging";
+import m from "../ui/markets.module.css";
+import {
+  getAgencyTypeCounts,
+  getCountryFactPages,
+  getCountryFacts,
+  getCountryMarket,
+  getCountryResellers,
+  getCountryRow,
+  getCountrySources,
+  getDockAccounts,
+  getFrameworks,
+  getMarketReports,
+  getMarketsViewer,
+  getOpenDockTenders,
+  type CountryFactRow,
+  type CountryMarketRow,
+  type DockAccountRow,
+  type FrameworkRow,
+} from "./queries";
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+const MARKET_TABS = [
+  { label: "Countries", href: "/markets" },
+  { label: "Messaging matrix", href: "/markets/messaging" },
+  { label: "Reports", href: "/markets/reports" },
+];
+
+/** Markets lists the European countries on the tile map (the country table may hold others, e.g. US). */
+const inEurope = (rows: CountryMarketRow[]) => rows.filter((r) => r.code in EUROPE_TILES);
+
+const priorityWord = (p: CountryMarketRow["priority"]) => PRIORITY_WORDS[p];
+const tone = (r: CountryMarketRow): Tile["tone"] => (r.bucket === "no_dock" ? "none" : r.priority);
+
+/** The board's bar colours: one ink hue, lightness steps (kit INK_TINTS). */
+const DOCK_PARTS = (r: CountryMarketRow) => [
+  { label: DOCK_CLASS_WORDS.dji_verified, value: r.djiVerified, color: INK_TINTS[0] },
+  { label: DOCK_CLASS_WORDS.dji_not_verified, value: r.djiNotVerified, color: INK_TINTS[1] },
+  { label: DOCK_CLASS_WORDS.maker_not_named, value: r.makerNotNamed, color: INK_TINTS[2] },
+  { label: DOCK_CLASS_WORDS.competitor, value: r.competitor, color: INK_TINTS[3] },
+];
+
+const chineseRuleWord = (r: CountryMarketRow) => (r.chineseRuleLevel ? (r.chineseRuleLabel ?? RULE_LEVEL_WORDS[r.chineseRuleLevel].label) : NO_RULE_FOUND);
+
+const setByHandNote = (r: CountryMarketRow) =>
+  r.override ? `Set by hand${r.override.by ? ` by ${r.override.by}` : ""} on ${formatDay(r.override.at)}; ${PW.calculatedNote(priorityWord(r.computed))}` : null;
+
+/* =====================================================================
+ * /markets › Countries
+ * ===================================================================== */
+
+const VIEWS = ["high", "medium", "low", "no_dock"] as const;
+type View = (typeof VIEWS)[number] | "all" | "";
+
+export async function MarketsCountriesPanel({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const sp = await searchParams;
+  const lp = listParams("/markets", sp);
+  const [market, scope, viewer] = await Promise.all([getCountryMarket(), getScopeCountry(), getMarketsViewer()]);
+  const all = inEurope(market);
+  const scoped = scope ? all.filter((r) => r.code === scope) : all;
+  const view = lp.get("view") as View;
+  const count = (b: (typeof VIEWS)[number]) => scoped.filter((r) => r.bucket === b).length;
+  const withDock = scoped.filter((r) => r.bucket !== "no_dock");
+  const rows = view === "all" ? scoped : (VIEWS as readonly string[]).includes(view) ? scoped.filter((r) => r.bucket === view) : withDock;
+  const shown = rows.slice(lp.offset, lp.offset + lp.pageSize);
+  const exportHref = `/markets/export${view ? `?view=${view}` : ""}`;
+
+  const columns: Column<CountryMarketRow>[] = [
+    { key: "country", header: "Country", cell: (r) => <TextLink href={`/countries/${r.code}`}>{r.name}</TextLink> },
+    {
+      key: "priority",
+      header: "Priority",
+      help: PW.calculatedHelp,
+      cell: (r) => (
+        <Stack gap={1}>
+          <span>{priorityWord(r.priority)}</span>
+          {r.override ? <Small>{setByHandNote(r)}</Small> : null}
+          {viewer.canDecide ? <SetPriorityButton country={r.code} countryName={r.name} current={r.override?.value ?? null} computed={priorityWord(r.computed)} /> : null}
+        </Stack>
+      ),
+    },
+    {
+      key: "dock",
+      header: "Accounts with a dock",
+      help: "One bar per country; each agency counted once, by its strongest proof.",
+      cell: (r) => (
+        <div className={m.barCell}>
+          <Num>{r.accountsWithDock}</Num>
+          {r.accountsWithDock > 0 ? <StackedBar compact label={`${r.name}, accounts with a dock`} parts={DOCK_PARTS(r)} /> : <span />}
+        </div>
+      ),
+    },
+    { key: "dji", header: "Accounts with known DJI Docks", align: "right", cell: (r) => <Num>{r.djiVerified + r.djiNotVerified}</Num> },
+    { key: "comp", header: "Competitor docks", align: "right", cell: (r) => <Num>{r.competitor}</Num> },
+    { key: "tenders", header: "Open dock tenders", align: "right", cell: (r) => <Num>{r.openDockTenders}</Num> },
+    { key: "china", header: "Rules on Chinese drones", cell: (r) => chineseRuleWord(r) },
+    { key: "why", header: "Why", cell: (r) => r.why },
+  ];
+
+  const tiles: Tile[] = all.map((r) => ({
+    code: r.code,
+    name: r.name,
+    href: `/countries/${r.code}`,
+    tone: tone(r),
+    note: r.accountsWithDock > 0 ? `${r.accountsWithDock} with a dock` : undefined,
+    label: `${r.name}: ${r.bucket === "no_dock" ? "No dock found" : `${priorityWord(r.priority)} priority, ${r.accountsWithDock} ${r.accountsWithDock === 1 ? "agency" : "agencies"} with a dock, ${r.djiVerified + r.djiNotVerified} DJI`}`,
+  }));
+  const allCount = (b: (typeof VIEWS)[number]) => all.filter((r) => r.bucket === b).length;
+
+  return (
+    <>
+      <PageHeader
+        title="Markets"
+        description="Which countries to work first, from accepted facts. Priority follows a proposed rule; a person can set any country by hand."
+        actions={<LinkButton href={exportHref} prefetch={false}>Export</LinkButton>}
+      />
+      <Tabs items={MARKET_TABS} active="/markets" label="Markets" />
+      <QuickViews
+        items={[
+          { label: "All", href: lp.href({ view: "all" }), count: scoped.length, active: view === "all" },
+          { label: "High", href: lp.href({ view: "high" }), count: count("high"), active: view === "high" },
+          { label: "Medium", href: lp.href({ view: "medium" }), count: count("medium"), active: view === "medium" },
+          { label: "Low", href: lp.href({ view: "low" }), count: count("low"), active: view === "low" },
+          { label: "No dock found", href: lp.href({ view: "no_dock" }), count: count("no_dock"), active: view === "no_dock" },
+        ]}
+      />
+      <Section title="Map" icon={<Icon name="markets" size={16} />} id="markets-map" description="Each square is a country, placed roughly where it sits in Europe">
+        <div className={m.legendRow}>
+          {(["high", "medium", "low", "no_dock"] as const).map((b) => (
+            <span key={b}>
+              <span className={m.swatch} data-tone={b === "no_dock" ? "none" : b} aria-hidden="true" />
+              {PRIORITY_WORDS[b]} <Num>{allCount(b)}</Num>
+            </span>
+          ))}
+        </div>
+        <TileMap tiles={tiles} label="Countries by priority" />
+        <Small>Open a country for its record. The table below has every number.</Small>
+      </Section>
+      <Section>
+        <div className={m.legendRow} aria-hidden="true">
+          {DOCK_PARTS(withDock[0] ?? all[0] ?? ({} as CountryMarketRow)).map((p) => (
+            <span key={p.label}>
+              <span className={m.swatch} style={{ background: p.color, borderColor: p.color }} />
+              {p.label}
+            </span>
+          ))}
+        </div>
+        <DataTable
+          caption="Countries"
+          columns={columns}
+          rows={shown}
+          rowKey={(r) => r.code}
+          foot={
+            <>
+              <span>
+                {view === "" ? `${withDock.length} countries with a dock agency; the ${count("no_dock")} without one are grey on the map · sorted by Priority` : `sorted by Priority`}
+              </span>
+              <Pager page={lp.page} pageSize={lp.pageSize} total={rows.length} hrefFor={(p) => lp.href({ page: p })} />
+            </>
+          }
+          howToRead={
+            <Stack gap={2}>
+              <span>
+                <b>Priority</b> High: 2 or more verified DJI docks and no legally binding rule against Chinese drones. Medium: at least 1 DJI dock named and no ban for police or fire. Low: everything else. When an approver uses Override priority, the row shows “Set by hand” with the calculated priority next to it.
+              </span>
+              <span>
+                <b>Accounts with a dock</b> One bar per country; each agency counted once, by its strongest proof: DJI dock, verified; DJI dock, not Verified yet; Dock, maker not named; Competitor dock.
+              </span>
+              <span>
+                <b>Accounts with known DJI Docks</b> Accounts whose dock maker is DJI on a page, Verified or not yet. A DJI dock-only aircraft (Matrice 3D/3TD, 4D/4TD, 5D/5TD) counts as a DJI dock. A dock whose maker no page names is counted under Accounts with a dock, maker not named.
+              </span>
+              <span>
+                <b>Competitor docks</b> Agencies using a rival dock provider, e.g. Citymesh in Belgium.
+              </span>
+              <span>
+                <b>Open dock tenders</b> Public tenders for docks that have no winner yet.
+              </span>
+              <span>
+                <b>Rules on Chinese drones</b> Advice: guidance only, not binding. Review: the government is reviewing it. Restriction: a legally binding rule limits use in some cases. Ban: police or fire may not use them.
+              </span>
+              <span>
+                <b>Why</b> The one fact that set the priority.
+              </span>
+            </Stack>
+          }
+        />
+      </Section>
+    </>
+  );
+}
+
+/** Export CSV (route handler): the Countries table with every number. */
+export async function marketsCsv(view: string): Promise<string> {
+  const [market, scope] = await Promise.all([getCountryMarket(), getScopeCountry()]);
+  const all = inEurope(market);
+  const scoped = scope ? all.filter((r) => r.code === scope) : all;
+  const rows = view === "all" ? scoped : (VIEWS as readonly string[]).includes(view) ? scoped.filter((r) => r.bucket === view) : scoped.filter((r) => r.bucket !== "no_dock");
+  const esc = (v: string | number | boolean | null) => {
+    const s = v === null ? "" : String(v);
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const head = ["Country", "Code", "Priority", "Calculated priority", "Set by hand", "Reason", "Accounts", "Accounts with a dock", "DJI dock, verified", "DJI dock, not Verified yet", "Dock, maker not named", "Competitor dock", "Open dock tenders", "Rules on Chinese drones", "Why"];
+  const lines = rows.map((r) =>
+    [r.name, r.code, priorityWord(r.priority), priorityWord(r.computed), r.override ? setByHandNote(r) : "", r.override?.reason ?? "", r.accounts, r.accountsWithDock, r.djiVerified, r.djiNotVerified, r.makerNotNamed, r.competitor, r.openDockTenders, chineseRuleWord(r), r.why]
+      .map(esc)
+      .join(","),
+  );
+  return [head.join(","), ...lines].join("\n") + "\n";
+}
+
+/* =====================================================================
+ * /markets/messaging (V7-5c, S-local-39 messaging_cell; board V7_Messaging)
+ * ===================================================================== */
+
+const cellBy = (cell: MessagingCellView | undefined) => {
+  const c = cell?.confirmed;
+  if (!c) return null;
+  const who = c.byName ? ` by ${c.byName}` : "";
+  return c.byHand ? `Set by hand${who} on ${formatDay(c.at)}` : `Confirmed${who} on ${formatDay(c.at)}`;
+};
+
+function MessagingCell({ cell, editing, countryName }: { cell: MessagingCellView | undefined; editing: { playbooks: Array<{ value: string; label: string }> } | null; countryName: string }) {
+  if (!cell) return <Small>Not set yet</Small>;
+  const edit = editing ? (
+    <EditCellButton
+      country={cell.country}
+      segment={cell.segment}
+      title={`${countryName}: ${SEGMENT_WORDS[cell.segment]}`}
+      playbooks={editing.playbooks}
+      current={cell.confirmed?.playbook.id ?? null}
+      note={cell.confirmed?.note ?? null}
+    />
+  ) : null;
+  if (cell.confirmed) {
+    return (
+      <Stack gap={1}>
+        <TextLink href={`/outreach/playbooks/${cell.confirmed.playbook.id}`}>{cell.confirmed.playbook.name}</TextLink>
+        <Small>{cellBy(cell)}</Small>
+        {cell.confirmed.note ? <Small>{cell.confirmed.note}</Small> : null}
+        {edit}
+      </Stack>
+    );
+  }
+  if (cell.suggestion) {
+    return (
+      <Stack gap={1}>
+        <TextLink href={`/outreach/playbooks/${cell.suggestion.playbookId}`}>{cell.suggestion.playbookName}</TextLink>
+        {editing ? (
+          <Small>{cell.suggestion.reason}</Small>
+        ) : (
+          <Row gap={1}>
+            <Small>Suggested</Small>
+            <HelpTip text={cell.suggestion.reason} />
+          </Row>
+        )}
+        {editing ? (
+          <Row gap={2}>
+            <ConfirmCellButton country={cell.country} segment={cell.segment} playbook={cell.suggestion.playbookId} />
+            {edit}
+          </Row>
+        ) : null}
+      </Stack>
+    );
+  }
+  return (
+    <Stack gap={1}>
+      <Small>{cell.dockAccounts === 0 ? "No evidence yet" : "Not set yet"}</Small>
+      {edit}
+    </Stack>
+  );
+}
+
+export async function MarketsMessagingPanel({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const sp = await searchParams;
+  const editOn = (Array.isArray(sp.edit) ? sp.edit[0] : sp.edit) === "1";
+  const [market, scope] = await Promise.all([getCountryMarket(), getScopeCountry()]);
+  const all = inEurope(market);
+  const rows = (scope ? all.filter((r) => r.code === scope) : all).filter((r) => r.bucket !== "no_dock");
+  const matrix = await getMessagingMatrix(rows.map((r) => ({ code: r.code, name: r.name })));
+  const editing = editOn ? { playbooks: matrix.playbooks.map((p) => ({ value: p.id, label: p.status === "ready" ? p.name : `${p.name} (Draft)` })) } : null;
+  const columns: Column<CountryMarketRow>[] = [
+    { key: "country", header: "Country", cell: (r) => <TextLink href={`/countries/${r.code}`}><b>{r.name}</b></TextLink> },
+    ...MARKET_SEGMENTS.map((seg) => ({
+      key: seg,
+      header: SEGMENT_WORDS[seg],
+      cell: (r: CountryMarketRow) => <MessagingCell cell={matrix.cells.get(cellKey(r.code, seg))} editing={editing} countryName={r.name} />,
+    })),
+  ];
+  return (
+    <>
+      <PageHeader
+        title="Markets"
+        description="Which message to lead with, per country and agency type. Open a cell to see the fact behind it."
+        actions={editOn ? <LinkButton href="/markets/messaging">Done</LinkButton> : <LinkButton href="/markets/messaging?edit=1">Edit cells</LinkButton>}
+      />
+      <Tabs items={MARKET_TABS} active="/markets/messaging" label="Markets" />
+      {matrix.playbooks.length === 0 ? (
+        <Banner title="No playbooks yet.">
+          Marketing writes the playbook first; then pick it here. <TextLink href="/outreach/playbooks/new">New playbook</TextLink>
+        </Banner>
+      ) : null}
+      <DataTable
+        caption="Messaging matrix"
+        columns={columns}
+        rows={rows}
+        rowKey={(r) => r.code}
+        howToRead="Code suggests each cell from accepted facts that match a playbook trigger; marketing confirms it. “No evidence yet” means no fact supports a message there."
+      />
+    </>
+  );
+}
+
+/* =====================================================================
+ * /markets/reports
+ * ===================================================================== */
+
+export async function MarketsReportsPanel() {
+  const reports = await getMarketReports();
+  type R = (typeof reports)[number];
+  const columns: Column<R>[] = [
+    { key: "name", header: "Report", cell: (r) => r.name },
+    { key: "covers", header: "Covers", cell: (r) => r.covers },
+    {
+      key: "built",
+      header: "Built",
+      cell: (r) =>
+        r.builtAt ? `${formatDay(r.builtAt)}, ${r.versions} ${r.versions === 1 ? "version" : "versions"}` : `Requested ${formatDay(r.createdAt)}`,
+    },
+    { key: "status", header: "Status", cell: (r) => (r.status === "ready" ? "Ready" : "Proposed") },
+    { key: "file", header: "File", cell: (r) => (r.storagePath ? <TextLink href={`/markets/reports/${r.id}`}>Open</TextLink> : <Small>Not built yet</Small>) },
+  ];
+  const latestReady = reports.filter((r) => r.status === "ready").sort((a, b) => (b.builtAt ?? "").localeCompare(a.builtAt ?? ""))[0];
+  return (
+    <>
+      <PageHeader title="Markets" description="Reports built from accepted facts, dated and kept." actions={<BuildReportButton />} />
+      <Tabs items={MARKET_TABS} active="/markets/reports" label="Markets" />
+      <Banner>
+        Build report records a request. The report generator (<code>scripts/research/report-eu/run.sh</code>) builds the file from the database and uploads it here as a new Ready version.
+      </Banner>
+      <Section title="Reports" icon={<Icon name="markets" size={16} />} id="reports">
+        <DataTable
+          caption="Reports"
+          columns={columns}
+          rows={reports}
+          rowKey={(r) => r.id}
+          empty={<Small>No reports yet. Build report records the first one.</Small>}
+          howToRead="Reports use accepted facts only. Each build is dated and kept, so two versions can be compared line by line."
+        />
+      </Section>
+      <Section title="What changed since the last version" id="changes">
+        {latestReady?.changesMd ? <p style={{ whiteSpace: "pre-wrap", margin: 0 }}>{latestReady.changesMd}</p> : <Small>Not written yet</Small>}
+      </Section>
+    </>
+  );
+}
+
+/* =====================================================================
+ * /countries/[cc] (+ /procurement, /flight-rules, /market, /sources)
+ * ===================================================================== */
+
+export type CountryTab = "overview" | "procurement" | "flight" | "market" | "sources";
+
+const countryTabs = (cc: string) => [
+  { label: "Overview", href: `/countries/${cc}` },
+  { label: "Procurement rules", href: `/countries/${cc}/procurement` },
+  { label: "Flight rules", href: `/countries/${cc}/flight-rules` },
+  { label: "Market", href: `/countries/${cc}/market` },
+  { label: "Sources", href: `/countries/${cc}/sources` },
+];
+const TAB_HREF: Record<CountryTab, (cc: string) => string> = {
+  overview: (cc) => `/countries/${cc}`,
+  procurement: (cc) => `/countries/${cc}/procurement`,
+  flight: (cc) => `/countries/${cc}/flight-rules`,
+  market: (cc) => `/countries/${cc}/market`,
+  sources: (cc) => `/countries/${cc}/sources`,
+};
+
+const bySection = (facts: CountryFactRow[], s: CountryFactSection) => facts.filter((f) => f.section === s);
+
+export async function CountryPanel({ params, tab, searchParams }: { params: Promise<{ cc: string }>; tab: CountryTab; searchParams?: Promise<SearchParams> }) {
+  const cc = (await params).cc.toUpperCase();
+  if (!/^[A-Z]{2}$/.test(cc)) notFound();
+  const [row, facts, viewer] = await Promise.all([getCountryRow(cc), getCountryFacts(cc), getMarketsViewer()]);
+  if (!row) notFound();
+  const lastFact = facts.map((f) => f.createdAt).sort().pop();
+  const djiTotal = row.djiVerified + row.djiNotVerified;
+  const keyFields = [
+    { label: "Accounts", value: <Num>{row.accounts.toLocaleString("en-GB")}</Num>, note: `${row.accountsWithDock} with a dock` },
+    {
+      label: "Accounts with known DJI Docks",
+      value: <Num>{djiTotal}</Num>,
+      note: `${row.djiVerified} Verified${row.djiVerifiedByHand ? `, ${row.djiVerifiedByHand} set by hand` : ""}`,
+    },
+    ...(row.competitor > 0 ? [{ label: "Competitor docks", value: <Num>{row.competitor}</Num> }] : []),
+    { label: "Open dock tenders", value: <Num>{row.openDockTenders}</Num> },
+    {
+      label: "Rules on Chinese drones",
+      value: row.chineseRuleLevel ? RULE_LEVEL_WORDS[row.chineseRuleLevel].label : NO_RULE_FOUND,
+      note: row.chineseRuleLevel ? PW.bindingLabel(row.bindingRule) : undefined,
+      help: PW.bindingHelp,
+    },
+    ...(row.override ? [{ label: PW.calculated, value: priorityWord(row.computed), help: PW.calculatedHelp }] : []),
+  ];
+  return (
+    <>
+      <Breadcrumb items={[{ label: "Markets", href: "/markets" }, { label: row.name }]} />
+      <PageHeader
+        title={row.name}
+        description={`${row.accounts.toLocaleString("en-GB")} accounts${lastFact ? ` · research files from ${formatDay(lastFact)}` : ""}`}
+        actions={
+          <>
+            {viewer.canDecide ? <SetPriorityButton country={row.code} countryName={row.name} current={row.override?.value ?? null} computed={priorityWord(row.computed)} /> : null}
+            <LinkButton href={researchHref(row.name)}>Research this country</LinkButton>
+          </>
+        }
+      />
+      <StatusLine items={[`${priorityWord(row.priority)} priority: ${row.why}`, row.override ? setByHandNote(row) : null]} />
+      <KeyFields fields={keyFields} />
+      <Tabs items={countryTabs(cc)} active={TAB_HREF[tab](cc)} label={`${row.name} sections`} />
+      {tab === "overview" ? <OverviewTab row={row} facts={facts} canDecide={viewer.canDecide} /> : null}
+      {tab === "procurement" ? (
+        <>
+          <CountryAiSummary row={row} facts={facts} canDecide={viewer.canDecide} field="procurement" />
+          <ProcurementBody row={row} facts={facts} canDecide={viewer.canDecide} canPropose={viewer.canPropose} />
+        </>
+      ) : null}
+      {tab === "flight" ? <FlightTab row={row} facts={facts} canDecide={viewer.canDecide} canPropose={viewer.canPropose} /> : null}
+      {tab === "market" ? <MarketTab row={row} /> : null}
+      {tab === "sources" ? <SourcesTab row={row} searchParams={searchParams} /> : null}
+    </>
+  );
+}
+
+function FactSection({
+  row,
+  facts,
+  section,
+  canDecide,
+  canPropose,
+  description,
+  title,
+  topic,
+}: {
+  row: CountryMarketRow;
+  facts: CountryFactRow[];
+  section: CountryFactSection;
+  canDecide: boolean;
+  canPropose: boolean;
+  description?: string;
+  title?: string;
+  topic?: string;
+}) {
+  const rows = bySection(facts, section);
+  const checked = checkedLine(rows);
+  return (
+    <Section title={title ?? SECTION_WORDS[section]} id={`sec-${section}`} description={description} action={canPropose ? <AddFactButton country={row.code} section={section} /> : undefined}>
+      {rows.length === 0 ? (
+        <NotFoundYet countryName={row.name} topic={topic ?? SECTION_WORDS[section].toLowerCase()} />
+      ) : (
+        <>
+          <FactRows facts={rows} canDecide={canDecide} country={row.code} />
+          {checked ? <Small>{checked}</Small> : null}
+        </>
+      )}
+    </Section>
+  );
+}
+
+async function MessagingLine({ row }: { row: CountryMarketRow }) {
+  const m = await getMessagingMatrix([{ code: row.code, name: row.name }]);
+  const part = (seg: "police" | "fire") => {
+    const c = m.cells.get(cellKey(row.code, seg));
+    const pb = c?.confirmed?.playbook ?? (c?.suggestion ? { id: c.suggestion.playbookId, name: c.suggestion.playbookName } : null);
+    return (
+      <span key={seg}>
+        {SEGMENT_WORDS[seg]}: {pb ? <TextLink href={`/outreach/playbooks/${pb.id}`}>{pb.name}</TextLink> : c && c.dockAccounts === 0 ? "No evidence yet" : "Not set yet"}
+        {pb && !c?.confirmed ? " (Suggested)" : ""}
+      </span>
+    );
+  };
+  return (
+    <Section title="Messaging" id="messaging" action={<TextLink href="/markets/messaging">Messaging matrix</TextLink>}>
+      <Small>
+        {part("police")} · {part("fire")}
+      </Small>
+    </Section>
+  );
+}
+
+/** V7-10: the AI country Summary / Procurement summary, written from accepted country facts only (null → "Not written yet"). */
+async function CountryAiSummary({ row, facts, canDecide, field }: { row: CountryMarketRow; facts: CountryFactRow[]; canDecide: boolean; field: "summary" | "procurement" }) {
+  const text = await getCountrySummaryText(row.code);
+  const accepted = facts.some((f) => f.status === "accepted");
+  return (
+    <Section title="Summary" id={field === "summary" ? "summary" : "procurement-summary"} action={canDecide && accepted ? <WriteNowButton step="country_summary" itemKey={row.code} /> : undefined}>
+      <AiText text={text[field]} />
+    </Section>
+  );
+}
+
+async function OverviewTab({ row, facts, canDecide }: { row: CountryMarketRow; facts: CountryFactRow[]; canDecide: boolean }) {
+  const types = await getAgencyTypeCounts(row.code);
+  const membership = row.eu ? "EU member" : row.eea ? "EEA member, not in the EU" : "Not in the EU or the EEA";
+  const china = bySection(facts, "chinese_drones");
+  return (
+    <>
+      <CountryAiSummary row={row} facts={facts} canDecide={canDecide} field="summary" />
+      <Section title="Country basics" id="sec-basics" description="The background facts that rarely change. Read them before working this country." action={<AddFactButton country={row.code} section="basics" />}>
+        <FactRows
+          facts={bySection(facts, "basics")}
+          canDecide={canDecide}
+          country={row.code}
+          extra={
+            <div className={m.factRow}>
+              <span className={m.factLabel}>EU and EEA</span>
+              <div className={m.factBody}>
+                <span>{membership}</span>
+              </div>
+            </div>
+          }
+        />
+        {bySection(facts, "basics").length === 0 ? <NotFoundYet countryName={row.name} topic="country basics (languages, levels of government, police and fire structure)" /> : <Small>{checkedLine(bySection(facts, "basics")) ?? ""}</Small>}
+      </Section>
+      <Section title="Agency types" icon={<Icon name="accounts" size={16} />} id="agency-types">
+        <DataTable
+          caption="Agency types"
+          columns={[
+            { key: "type", header: "Agency type", cell: (t: { type: string; count: number }) => AGENCY_TYPE_LABELS[t.type as AgencyType] ?? "Not set" },
+            { key: "count", header: "Accounts", align: "right", cell: (t) => <Num>{t.count.toLocaleString("en-GB")}</Num> },
+          ]}
+          rows={types}
+          rowKey={(t) => t.type}
+          empty={<Small>No accounts in this country yet.</Small>}
+        />
+      </Section>
+      <Section title="Rules on Chinese drones" id="sec-chinese_drones" action={<AddFactButton country={row.code} section="chinese_drones" />}>
+        {china.length === 0 ? <NotFoundYet countryName={row.name} topic="rules on Chinese drones for police and fire" /> : <FactRows facts={china} canDecide={canDecide} country={row.code} />}
+      </Section>
+      <MessagingLine row={row} />
+    </>
+  );
+}
+
+async function ProcurementBody({ row, facts, canDecide, canPropose }: { row: CountryMarketRow; facts: CountryFactRow[]; canDecide: boolean; canPropose: boolean }) {
+  const [frameworks, tenders] = await Promise.all([getFrameworks(row.code), getOpenDockTenders(row.code)]);
+  const bands = bySection(facts, "money_band");
+  const bandCols: Column<CountryFactRow>[] = [
+    { key: "amount", header: "Amount, excluding VAT", cell: (f) => f.label },
+    { key: "procedure", header: "Procedure", cell: (f) => f.fact },
+    {
+      key: "who",
+      header: "Who decides",
+      cell: (f) => (
+        <Stack gap={1}>
+          <span>{f.whoDecides ?? ""}</span>
+          <SourceLine quote={f.quote} page={f.page} />
+          {f.status === "proposed" ? <Small>Pending review</Small> : null}
+        </Stack>
+      ),
+    },
+  ];
+  const fwCols: Column<FrameworkRow>[] = [
+    {
+      key: "name",
+      header: "Framework",
+      cell: (f) => (
+        <Stack gap={1}>
+          <span>{f.name}</span>
+          <SourceLine quote={f.quote} page={f.page} />
+          {f.status === "proposed" ? <Small>Pending review</Small> : null}
+          {f.status === "proposed" && canDecide ? <FrameworkDecide id={f.id} country={row.code} /> : null}
+        </Stack>
+      ),
+    },
+    { key: "who", header: "Who can buy", cell: (f) => f.whoCanBuy ?? "Not found yet" },
+    { key: "value", header: "Value and term", cell: (f) => [f.value, f.term].filter(Boolean).join(" · ") || "Not found yet" },
+    { key: "holders", header: "Holders", cell: (f) => (f.holderAccount ? <TextLink href={`/accounts/${f.holderAccount.id}`}>{f.holderAccount.name}</TextLink> : (f.holders ?? "Not found yet")) },
+  ];
+  const pendingBands = bands.filter((b) => b.status === "proposed");
+  return (
+    <>
+      <Section title="Money bands" icon={bands.length ? <Icon name="markets" size={16} /> : undefined} id="sec-money_band" action={canPropose ? <AddFactButton country={row.code} section="money_band" /> : undefined}>
+        {bands.length === 0 ? (
+          <NotFoundYet countryName={row.name} topic="procurement money bands and who decides at each band" />
+        ) : (
+          <>
+            <DataTable caption="Money bands" columns={bandCols} rows={bands} rowKey={(f) => f.id} foot={<span>{checkedLine(bands) ?? ""}</span>} />
+            {pendingBands.length && canDecide ? (
+              <Disclosure summary={`Pending review (${pendingBands.length})`}>
+                <FactRows facts={pendingBands} canDecide={canDecide} country={row.code} />
+              </Disclosure>
+            ) : null}
+          </>
+        )}
+      </Section>
+      <FactSection row={row} facts={facts} section="approvers" canDecide={canDecide} canPropose={canPropose} topic="who decides a drone purchase" />
+      <Section title="Frameworks" icon={frameworks.length ? <Icon name="markets" size={16} /> : undefined} id="frameworks" action={canPropose ? <AddFrameworkButton country={row.code} /> : undefined}>
+        {frameworks.length === 0 ? (
+          <NotFoundYet countryName={row.name} topic="drone framework agreements and who can call off" />
+        ) : (
+          <DataTable caption="Frameworks" columns={fwCols} rows={frameworks} rowKey={(f) => f.id} howToRead="A framework call-off usually has no award notice, so call-offs show up in annual reports and news rather than on TED." />
+        )}
+      </Section>
+      <FactSection row={row} facts={facts} section="thresholds" canDecide={canDecide} canPropose={canPropose} topic="EU or national tender thresholds" />
+      <FactSection row={row} facts={facts} section="procurement" title="Procurement" canDecide={canDecide} canPropose={canPropose} topic="how public bodies buy drones" />
+      <FactSection row={row} facts={facts} section="buying_window" canDecide={canDecide} canPropose={canPropose} topic="when agencies buy (budget cycle)" />
+      <Section title="Open dock tenders" id="open-dock-tenders" action={<LinkButton href="/signals">Open in Signals</LinkButton>}>
+        <Row gap={3}>
+          <Num>{tenders.length}</Num>
+        </Row>
+        {tenders.length ? (
+          <PlainList>
+            {tenders.map((t) => (
+              <li key={t.id}>
+                <Stack gap={1}>
+                  <span>{t.buyer}</span>
+                  <Small>
+                    {t.title ?? ""}
+                    {t.deadline ? ` · deadline ${formatDay(t.deadline)}` : ""} · <TextLink href={`/pages/${t.sourceItemId}`}>Notice</TextLink>
+                  </Small>
+                </Stack>
+              </li>
+            ))}
+          </PlainList>
+        ) : (
+          <Small>No open dock tenders.</Small>
+        )}
+      </Section>
+    </>
+  );
+}
+
+function FrameworkDecide({ id, country }: { id: string; country: string }) {
+  return <DecideButtons id={id} country={country} kind="framework" />;
+}
+
+/** For the account Procurement tab (another V7 phase): the country's procurement rules. */
+export async function CountryProcurementPanel({ countryCode, asCard }: { countryCode: string; asCard?: boolean }) {
+  const cc = countryCode.toUpperCase();
+  const [row, facts] = await Promise.all([getCountryRow(cc), getCountryFacts(cc)]);
+  if (!row) return <Small>No country profile for {cc}.</Small>;
+  // V9 account record (board V9_AccProcurement): the same rules as one card.
+  if (asCard)
+    return (
+      <Card title={`Country rules: ${row.name}`} icon={<Icon name="markets" size={16} />} action={<TextLink href={`/countries/${cc}/procurement`}>Open the country</TextLink>}>
+        <ProcurementBody row={row} facts={facts.filter((f) => f.status === "accepted")} canDecide={false} canPropose={false} />
+      </Card>
+    );
+  return (
+    <Stack gap={2}>
+      <Row justify="between">
+        <H3>Country rules: {row.name}</H3>
+        <TextLink href={`/countries/${cc}/procurement`}>Open the country</TextLink>
+      </Row>
+      <ProcurementBody row={row} facts={facts.filter((f) => f.status === "accepted")} canDecide={false} canPropose={false} />
+    </Stack>
+  );
+}
+
+function FlightTab({ row, facts, canDecide, canPropose }: { row: CountryMarketRow; facts: CountryFactRow[]; canDecide: boolean; canPropose: boolean }) {
+  return (
+    <FactSection
+      row={row}
+      facts={facts}
+      section="flight"
+      canDecide={canDecide}
+      canPropose={canPropose}
+      description="What a police or fire service needs before it can fly a drone, and what more a dock needs. Each row says what it means for us."
+      topic="flight rules for police and fire drones and docks"
+    />
+  );
+}
+
+async function MarketTab({ row }: { row: CountryMarketRow }) {
+  const [docks, resellers] = await Promise.all([getDockAccounts(row.code), getCountryResellers(row.code)]);
+  const cols: Column<DockAccountRow>[] = [
+    { key: "account", header: "Account", cell: (d) => <TextLink href={`/accounts/${d.accountId}`}>{d.name}</TextLink> },
+    {
+      key: "dock",
+      header: "Dock",
+      cell: (d) => (
+        <Stack gap={1}>
+          <span>{d.dock}</span>
+          {d.parentDji ? <Small>DJI dock at parent: {d.parentDji}</Small> : null}
+        </Stack>
+      ),
+    },
+    { key: "evidence", header: "Evidence", cell: (d) => <EvidenceLine value={d.evidence} setByHand={d.setByHand} /> },
+    { key: "stage", header: "Dock stage", cell: (d) => (d.stage ? d.stage[0]?.toUpperCase() + d.stage.slice(1) : "Not known yet") },
+    { key: "means", header: "What it means for us", cell: (d) => d.nextAction ?? "" },
+  ];
+  const dji = docks.filter((d) => d.dockClass === "dji_verified" || d.dockClass === "dji_not_verified");
+  const unnamed = docks.filter((d) => d.dockClass === "maker_not_named");
+  const comp = docks.filter((d) => d.dockClass === "competitor");
+  const byVendor = new Map<string, number>();
+  for (const d of comp) for (const v of d.vendors) byVendor.set(v, (byVendor.get(v) ?? 0) + 1);
+  const vendorNames = [...byVendor.keys()];
+  const summary = [`${dji.length} DJI`, `${unnamed.length} maker not named`, ...[...byVendor.entries()].map(([v, n]) => `${n} ${v}`)].join(", ");
+  return (
+    <>
+      <Section title="Accounts with a dock" id="accounts-with-dock" description="Every account in this country with a dock fact, grouped by dock maker. Only a DJI dock can make a Marketing Qualified Lead (MQL); the rest are watched.">
+        {docks.length === 0 ? (
+          <NotFoundYet countryName={row.name} topic="which police and fire agencies have a drone dock, and its maker" />
+        ) : (
+          <Stack gap={4}>
+            <Stack gap={2}>
+              <DataTable
+                title={
+                  <>
+                    DJI docks <Small>Can become an MQL with a Verified DJI dock, an approachable champion and Tier 1 or 2.</Small>
+                  </>
+                }
+                icon={<Icon name="leads" size={16} />}
+                caption="DJI docks" columns={cols} rows={dji} rowKey={(d) => d.accountId} empty={<Small>None yet.</Small>} />
+            </Stack>
+            {unnamed.length ? (
+              <Stack gap={2}>
+                <DataTable
+                  title={
+                    <>
+                      Maker not named <Small>A dock is on record but no page names the maker yet.</Small>
+                    </>
+                  }
+                  icon={<Icon name="accounts" size={16} />}
+                  caption="Maker not named" columns={cols} rows={unnamed} rowKey={(d) => d.accountId} />
+              </Stack>
+            ) : null}
+            {comp.length ? (
+              <Stack gap={2}>
+                <DataTable
+                  title={
+                    <>
+                      Competitor docks{vendorNames.length ? `: ${vendorNames.join(", ")}` : ""} <Small>Not leads, because we only qualify DJI docks. Watch them for a contract ending.</Small>
+                    </>
+                  }
+                  icon={<Icon name="accounts" size={16} />}
+                  caption="Competitor docks" columns={cols} rows={comp} rowKey={(d) => d.accountId} />
+              </Stack>
+            ) : null}
+            <Small>
+              {docks.length} accounts: {summary}. Each account is counted once.
+            </Small>
+          </Stack>
+        )}
+      </Section>
+      <Section title="Competitors" icon={<Icon name="markets" size={16} />} id="competitors">
+        <DataTable
+          caption="Competitors"
+          columns={[
+            { key: "name", header: "Competitor", cell: (c: { name: string; n: number }) => c.name },
+            { key: "n", header: "Accounts", align: "right", cell: (c) => <Num>{c.n}</Num> },
+          ]}
+          rows={[...byVendor.entries()].map(([name, n]) => ({ name, n }))}
+          rowKey={(c) => c.name}
+          empty={<Small>No competitor dock found.</Small>}
+        />
+      </Section>
+      <Section title="Resellers" icon={<Icon name="markets" size={16} />} id="resellers">
+        <DataTable
+          caption="Resellers"
+          columns={[
+            { key: "name", header: "Reseller", cell: (r: (typeof resellers)[number]) => <TextLink href={`/accounts/${r.accountId}`}>{r.name}</TextLink> },
+            { key: "says", header: "What the sources say", cell: (r) => (r.resellsFor ? `Resells ${r.resellsFor}` : "") },
+          ]}
+          rows={resellers}
+          rowKey={(r) => r.accountId}
+          empty={<Small>No reseller recorded yet.</Small>}
+        />
+      </Section>
+      <MessagingLine row={row} />
+    </>
+  );
+}
+
+const LANE_WORDS: Record<string, string> = { news: "News", register: "Register", agency_site: "Agency site" };
+const schedule = (days: number) => (days <= 1 ? "Daily" : days === 7 ? "Weekly" : days >= 28 && days <= 31 ? "Monthly" : `Every ${days} days`);
+
+async function SourcesTab({ row, searchParams }: { row: CountryMarketRow; searchParams?: Promise<SearchParams> }) {
+  const sp = searchParams ? await searchParams : {};
+  const lp = listParams(`/countries/${row.code}/sources`, sp, 10);
+  const [{ rows, total }, pages] = await Promise.all([getCountrySources(row.code, lp.offset, lp.pageSize), getCountryFactPages(row.code)]);
+  type S = (typeof rows)[number];
+  const cols: Column<S>[] = [
+    { key: "name", header: "Source", cell: (r) => r.name },
+    { key: "lane", header: "Lane", cell: (r) => LANE_WORDS[r.lane] ?? r.lane },
+    { key: "schedule", header: "Schedule", cell: (r) => schedule(r.cadenceDays) },
+    { key: "pages", header: "Pages read", align: "right", cell: (r) => <Num>{r.pagesTotal.toLocaleString("en-GB")}</Num> },
+    { key: "facts", header: "With facts", align: "right", cell: (r) => <Num>{r.pagesWithFacts.toLocaleString("en-GB")}</Num> },
+    { key: "status", header: "Status", cell: (r) => (r.enabled ? "On" : "Off") },
+  ];
+  return (
+    <>
+      <Section title={`Research sources for ${row.name}`} icon={<Icon name="settings" size={16} />} id="sources" action={<LinkButton href="/settings/data-sources">Add source</LinkButton>}>
+        <DataTable
+          caption="Research sources"
+          columns={cols}
+          rows={rows}
+          rowKey={(r) => r.id}
+          empty={<Small>No sources for this country yet.</Small>}
+          foot={
+            <>
+              <span>
+                {total} {total === 1 ? "source" : "sources"} · sorted by pages read
+              </span>
+              <Pager page={lp.page} pageSize={lp.pageSize} total={total} hrefFor={(p) => lp.href({ page: p })} />
+            </>
+          }
+        />
+      </Section>
+      <Section title="Pages" id="fact-pages" description="Saved pages behind this country's facts and frameworks.">
+        {pages.length === 0 ? (
+          <Small>No facts yet, so no pages.</Small>
+        ) : (
+          <PlainList>
+            {pages.map((p) => (
+              <li key={p.id}>
+                <Stack gap={1}>
+                  <TextLink href={`/pages/${p.id}`}>{p.title ?? p.url}</TextLink>
+                  <Small>
+                    {p.publisher ?? new URL(p.url).hostname} · {p.facts} {p.facts === 1 ? "fact" : "facts"}
+                  </Small>
+                </Stack>
+              </li>
+            ))}
+          </PlainList>
+        )}
+      </Section>
+      <Section title="Also used" id="also-used">
+        <PlainList>
+          <li>
+            <TextLink href="/settings/data-sources">Every Europe source</TextLink>
+          </li>
+          <li>
+            <TextLink href="/research">Research sources</TextLink>
+          </li>
+          <li>
+            <Stack gap={1}>
+              <span>Cannot be fetched</span>
+              <Small>LinkedIn, event apps and paywalled news: added by hand as pasted text or files.</Small>
+            </Stack>
+          </li>
+        </PlainList>
+      </Section>
+    </>
+  );
+}
+
+/** Signed link to a ready report file in the private bucket (route /markets/reports/[id]). */
+export async function marketReportFileUrl(id: string): Promise<string | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("market_report").select("storage_path").eq("id", id).maybeSingle();
+  if (!data?.storage_path) return null;
+  const { data: signed } = await supabase.storage.from("market-reports").createSignedUrl(data.storage_path, 300);
+  return signed?.signedUrl ?? null;
+}

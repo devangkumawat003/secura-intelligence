@@ -2,17 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  CheckCircleIcon,
-  EmptyState,
-  Text,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
+import { Button, EmptyState } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
+import { Card } from "@/shared/ui/card";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { DoneCard, useDoneItems } from "@/shared/ui/done-card";
 import { requestNavCountsRefresh } from "@/shared/ui/nav-refresh";
@@ -20,6 +12,7 @@ import { BLOCK_STRENGTH_WORDS, BLOCK_TARGET_WORDS } from "@/shared/ui/words";
 import { blockedByLine } from "../rules/vocab";
 import { decideCameBackAction, unblockAction } from "../server/actions";
 import type { BlockDoneResult, CameBackCard } from "../server/types";
+import b from "./blocking.module.css";
 
 const cardId = (c: CameBackCard) => c.hitId;
 
@@ -45,9 +38,9 @@ export function CameBackCards({ cards }: { cards: readonly CameBackCard[] }) {
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
+    <div className={b.stack} style={{ gap: "var(--s3)" }}>
       {rows.length === 0 ? (
-        <EmptyState asset={<EmptyStateIcon icon={CheckCircleIcon} />} title="Nothing came back" description="Blocked things that turn up again wait here for you." />
+        <EmptyState title="Nothing came back">Blocked things that turn up again wait here for you.</EmptyState>
       ) : (
         rows.map((r) =>
           r.done ? (
@@ -57,7 +50,7 @@ export function CameBackCards({ cards }: { cards: readonly CameBackCard[] }) {
           ),
         )
       )}
-    </Box>
+    </div>
   );
 }
 
@@ -78,59 +71,58 @@ function CameBackItem({ card, onDone }: { card: CameBackCard; onDone: (message: 
   };
 
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      gap="spacing.4"
-      padding="spacing.5"
-      borderWidth="thin"
-      borderColor="surface.border.gray.muted"
-      borderRadius="medium"
-    >
-      <Box display="flex" flexDirection="column" gap="spacing.2">
-        <Box display="flex" gap="spacing.2" alignItems="center" flexWrap="wrap">
-          <Badge size="small" color="neutral">
-            {BLOCK_TARGET_WORDS[card.targetKind]}
-          </Badge>
-          <Badge size="small" color={card.strength === "never" ? "negative" : "notice"}>
+    <Card>
+      <div className={b.stack}>
+        <div className={b.wrap}>
+          <span className={k.tag}>{BLOCK_TARGET_WORDS[card.targetKind]}</span>
+          <span className={card.strength === "never" ? b.danger : undefined} style={{ fontWeight: 500 }}>
             {BLOCK_STRENGTH_WORDS[card.strength].label}
-          </Badge>
-        </Box>
-        <Text size="large">
-          <Text as="span" size="large" weight="semibold">{`“${isWebsite ? card.label : card.rawText}”`}</Text>
+          </span>
+        </div>
+        <p className={b.lead}>
+          <b>{`“${isWebsite ? card.label : card.rawText}”`}</b>
           {isWebsite ? " came back: a page from it was saved." : " came back on this page:"}
-        </Text>
+        </p>
         {card.itemId ? (
           <PageTitleLink title={pageTitle} url={card.itemUrl ?? ""} href={`/pages/${card.itemId}`} size="medium" />
         ) : (
-          <Text>{pageTitle}</Text>
+          <span>{pageTitle}</span>
         )}
-        <Text size="small" color="surface.text.gray.muted">
-          {`(${why.charAt(0).toUpperCase()}${why.slice(1)}${card.note ? ` · “${card.note}”` : ""})`}
-        </Text>
-      </Box>
-      <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
-        <Button variant="primary" icon={ACTION_ICONS.block} isLoading={isPending} onClick={() => run(() => decideCameBackAction({ hitId: card.hitId, decision: "kept_blocked" }))}>
+        <span className={k.small}>{`(${why.charAt(0).toUpperCase()}${why.slice(1)}${card.note ? `, “${card.note}”` : ""})`}</span>
+      </div>
+      <div className={b.wrap}>
+        <Button
+          variant="primary"
+          disabled={isPending}
+          aria-busy={isPending}
+          onClick={() => run(() => decideCameBackAction({ hitId: card.hitId, decision: "kept_blocked" }))}
+        >
           Keep blocked
         </Button>
         <Button
           variant="secondary"
-          icon={ACTION_ICONS.accept}
-          isDisabled={isPending}
+          disabled={isPending}
           onClick={() => run(() => decideCameBackAction({ hitId: card.hitId, decision: "let_through", isWebsite }))}
         >
           Let it through
         </Button>
-        <Button variant="tertiary" icon={ACTION_ICONS.unblock} isDisabled={isPending} onClick={() => run(() => unblockAction({ blockId: card.blockId }))}>
+        <Button variant="text" disabled={isPending} onClick={() => run(() => unblockAction({ blockId: card.blockId }))}>
           Unblock
         </Button>
-      </Box>
-      <Text size="xsmall" color="surface.text.gray.muted">
+      </div>
+      <span className={k.small}>
         {isWebsite
           ? "Let it through keeps this page. Unblock lets every page from this website in again."
           : "Let it through sends this name to Match names, this once. Unblock stops blocking it everywhere."}
-      </Text>
-      {error && <Alert color="negative" emphasis="subtle" isFullWidth description={error} onDismiss={() => setError(null)} />}
-    </Box>
+      </span>
+      {error && (
+        <p className={k.errorText} role="alert">
+          {error}{" "}
+          <button type="button" className={k.textBtn} onClick={() => setError(null)}>
+            Dismiss
+          </button>
+        </p>
+      )}
+    </Card>
   );
 }

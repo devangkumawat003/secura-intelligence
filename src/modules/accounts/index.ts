@@ -1,32 +1,15 @@
 // Client-safe public entry of the accounts module: rules, vocab, types.
 // Server-only queries and page panels live in ./server.ts (`@/modules/accounts/server`).
 export {
-  suggestScuba,
-  scubaTotal,
-  tierFor,
-  effectiveScuba,
-  knownDate,
-  withinMonths,
-  SCUBA_PARTS,
-  DEFAULT_SCUBA_PARAMS,
-  DEFAULT_TIER_CUTOFFS,
-  scubaBreakdownSchema,
-  scubaManualSchema,
-  scubaParamsSchema,
-  tierCutoffsSchema,
-  type EffectiveScubaPart,
-  type FactDates,
-  type ScubaBreakdown,
-  type ScubaInput,
-  type ScubaManual,
-  type ScubaManualPart,
-  type ScubaParams,
-  type ScubaPart,
-  type ScubaPartResult,
-  type ScubaTier,
-  type ScubaValue,
-  type TierCutoffs,
-} from "./rules/scuba";
+  DEFAULT_SCORING_PARAMS,
+  LEVEL_OF_TYPE,
+  scoreFitIntent,
+  type FitIntentInput,
+  type FitIntentScore,
+  type ScoreFact,
+  type ScoreItem,
+  type ScoringParams,
+} from "./rules/fit-intent";
 export {
   AGENCY_TYPES,
   suggestAgencyType,
@@ -64,8 +47,10 @@ export {
   REJECT_REASONS,
   REVIEW_QUESTIONS,
   VERIFIER_VERDICTS,
+  agreedGroups,
   answerScalar,
   canonicalField,
+  conflictingGroupKeys,
   draftFromGroup,
   groupAnswers,
   readAnswerDate,
@@ -78,4 +63,4 @@ export {
   type VerifierVerdict,
 } from "./rules/answers";
 export { RESEARCH_STATUSES } from "./server/types";
-export { ResearchStatusChip } from "./ui/research-status-chip";
+export { CLUSTER_STATUSES, clusterFacts, clusterSummary, type ClusterStatus, type FactCluster, type KnownFact } from "./rules/fact-clusters";

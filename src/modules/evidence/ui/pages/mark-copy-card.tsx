@@ -1,25 +1,9 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  Box,
-  Button,
-  Card,
-  CardBody,
-  Divider,
-  Dropdown,
-  DropdownOverlay,
-  Radio,
-  RadioGroup,
-  SearchInput,
-  SelectInput,
-  Spinner,
-  Text,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Banner, Button } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
+import { Card } from "@/shared/ui/card";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { validateOriginLink } from "../../rules/origin";
 import { searchSavedPages, setPageOrigin } from "../../server/pages/actions";
@@ -29,6 +13,7 @@ import {
   type PageSearchHit,
   type SavedPage,
 } from "../../server/pages/types";
+import e from "../evidence.module.css";
 import { DERIVATION_NOUN, formatDay, shortUrl } from "./labels";
 
 type Feedback = { ok: boolean; message: string } | null;
@@ -114,207 +99,131 @@ export function MarkCopyCard({ page }: { page: SavedPage }) {
   }
 
   return (
-    <Card padding="spacing.5" elevation="none" width="100%">
-      <CardBody>
-        <Box display="flex" flexDirection="column" gap="spacing.4">
-          <Box
-            display="flex"
-            justifyContent="space-between"
-            alignItems="center"
-            gap="spacing.3"
-          >
-            <Text weight="semibold">
-              Is this page a copy or translation of another? (optional)
-            </Text>
-            <Button
-              size="small"
-              variant="tertiary"
-              icon={open ? ACTION_ICONS.collapse : ACTION_ICONS.expand}
-              iconPosition="right"
-              onClick={() => setOpen((v) => !v)}
-              accessibilityLabel={open ? "Hide" : "Show"}
-            >
-              {open ? "Hide" : "Show"}
-            </Button>
-          </Box>
-          {open && (
-            <>
-              <Text size="small" color="surface.text.gray.muted">
-                Copies of one original count as one source.
-              </Text>
-              {feedback && (
-                <Alert
-                  color={feedback.ok ? "positive" : "negative"}
-                  emphasis="subtle"
-                  isFullWidth
-                  title={feedback.ok ? "Saved" : "Not saved"}
-                  description={feedback.message}
-                  onDismiss={() => setFeedback(null)}
-                />
-              )}
+    <Card>
+      <div className={e.cardRow}>
+        <b>Is this page a copy or translation of another? (optional)</b>
+        <Button variant="text" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-label={open ? "Hide" : "Show"}>
+          {open ? "Hide" : "Show"}
+        </Button>
+      </div>
+      {open ? (
+        <>
+          <span className={k.muted}>Copies of one original count as one source.</span>
+          {feedback ? (
+            <div role={feedback.ok ? "status" : "alert"}>
+              <Banner title={feedback.ok ? "Saved" : "Not saved"}>
+                <div className={e.actions} style={{ justifyContent: "space-between" }}>
+                  <span>{feedback.message}</span>
+                  <Button variant="text" onClick={() => setFeedback(null)}>
+                    Dismiss
+                  </Button>
+                </div>
+              </Banner>
+            </div>
+          ) : null}
 
-              {/* Current origin */}
-              {page.origin && page.derivation ? (
-                <Box display="flex" flexDirection="column" gap="spacing.2">
-                  <Text size="small">{`This page is ${DERIVATION_NOUN[page.derivation]} of:`}</Text>
-                  <PageTitleLink title={page.origin.title} url={page.origin.url} href={`/pages/${page.origin.id}`} />
-                  <Box>
-                    <Button
-                      icon={ACTION_ICONS.accept}
-                      size="small"
-                      variant="secondary"
-                      onClick={clear}
-                      isLoading={isSaving}
-                    >
-                      It is not a copy
-                    </Button>
-                  </Box>
-                </Box>
-              ) : (
-                <Text size="small" color="surface.text.gray.muted">
-                  This page is an original.
-                </Text>
-              )}
-
-              {/* Pages that copy this one */}
-              {isRootWithCopies && (
-                <Box display="flex" flexDirection="column" gap="spacing.2">
-                  <Text
-                    size="small"
-                    weight="semibold"
-                  >{`Copies of this page (${page.copies.length})`}</Text>
-                  {page.copies.map((c) => (
-                    <Box
-                      key={c.id}
-                      display="flex"
-                      gap="spacing.2"
-                      alignItems="center"
-                      flexWrap="wrap"
-                    >
-                      <Text size="xsmall" color="surface.text.gray.muted">
-                        {c.derivation
-                          ? DERIVATION_ANSWER[c.derivation]
-                          : "A copy"}
-                      </Text>
-                      <Box flex="1 1 200px" minWidth="0px">
-                        <PageTitleLink title={c.title} url={c.url} href={`/pages/${c.id}`} />
-                      </Box>
-                    </Box>
-                  ))}
-                  <Alert
-                    color="information"
-                    emphasis="subtle"
-                    isFullWidth
-                    isDismissible={false}
-                    description="Other pages are copies of this one, so it can't be a copy itself. If it is, open those pages and point them to the real original."
-                  />
-                </Box>
-              )}
-
-              {!isRootWithCopies && (
-                <>
-                  <Divider />
-                  <Text size="small" weight="semibold">
-                    {page.origin ? "Change the original" : "This page is…"}
-                  </Text>
-                  <Box width="200px">
-                    <Dropdown selectionType="single">
-                      <SelectInput
-                        label="This page is"
-                        name="derivation"
-                        size="small"
-                        value={derivation}
-                        onChange={({ values }) => {
-                          const v = values[0];
-                          if (
-                            v &&
-                            (PAGE_DERIVATIONS as readonly string[]).includes(v)
-                          )
-                            setDerivation(v as PageDerivation);
-                        }}
-                      />
-                      <DropdownOverlay>
-                        <ActionList>
-                          {PAGE_DERIVATIONS.map((d) => (
-                            <ActionListItem
-                              key={d}
-                              title={DERIVATION_ANSWER[d]}
-                              value={d}
-                            />
-                          ))}
-                        </ActionList>
-                      </DropdownOverlay>
-                    </Dropdown>
-                  </Box>
-                  <SearchInput
-                    label="…of which saved page?"
-                    placeholder="Search by title or address"
-                    size="small"
-                    value={q}
-                    onChange={({ value }) => setQ(value ?? "")}
-                    onClearButtonClick={() => setQ("")}
-                    isLoading={isSearching}
-                  />
-                  {searchError && (
-                    <Text size="small" color="feedback.text.negative.intense">
-                      {searchError}
-                    </Text>
-                  )}
-                  {hits === null ? (
-                    <Spinner
-                      accessibilityLabel="Loading saved pages"
-                      size="medium"
-                    />
-                  ) : hits.length === 0 ? (
-                    <Text size="small" color="surface.text.gray.muted">
-                      {q
-                        ? "No saved pages match."
-                        : "No other saved pages yet."}
-                    </Text>
-                  ) : (
-                    <RadioGroup
-                      label={`Saved pages (${hits.length}${hits.length === 20 ? ", first 20" : ""})`}
-                      name="origin"
-                      size="medium"
-                      value={pickedId ?? ""}
-                      onChange={({ value }) => setPickedId(value || null)}
-                    >
-                      {hits.map((h) => (
-                        <Radio
-                          key={h.id}
-                          value={h.id}
-                          helpText={`${h.publisher ?? shortUrl(h.url)} · added ${formatDay(h.fetchedAt) ?? "?"}${h.originItemId ? " · itself a copy" : ""}`}
-                        >
-                          {h.title}
-                        </Radio>
-                      ))}
-                    </RadioGroup>
-                  )}
-                  {check && !check.ok && (
-                    <Text size="small" color="feedback.text.negative.intense">
-                      {check.code === "target_not_root"
-                        ? "That page is itself a copy. Pick the original it points to instead (open it to find the link)."
-                        : check.message}
-                    </Text>
-                  )}
-                  <Box>
-                    <Button
-                      icon={ACTION_ICONS.save}
-                      size="small"
-                      variant="secondary"
-                      onClick={save}
-                      isDisabled={!picked || !check?.ok}
-                      isLoading={isSaving}
-                    >
-                      Save
-                    </Button>
-                  </Box>
-                </>
-              )}
-            </>
+          {/* Current origin */}
+          {page.origin && page.derivation ? (
+            <div className={k.stack} style={{ gap: "var(--s2)" }}>
+              <span>{`This page is ${DERIVATION_NOUN[page.derivation]} of:`}</span>
+              <PageTitleLink title={page.origin.title} url={page.origin.url} href={`/pages/${page.origin.id}`} />
+              <div>
+                <Button onClick={clear} disabled={isSaving} aria-busy={isSaving}>
+                  It is not a copy
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <span className={k.muted}>This page is an original.</span>
           )}
-        </Box>
-      </CardBody>
+
+          {/* Pages that copy this one */}
+          {isRootWithCopies ? (
+            <div className={k.stack} style={{ gap: "var(--s2)" }}>
+              <b>{`Copies of this page (${page.copies.length})`}</b>
+              {page.copies.map((c) => (
+                <div key={c.id} className={e.meta}>
+                  <span className={k.small}>{c.derivation ? DERIVATION_ANSWER[c.derivation] : "A copy"}</span>
+                  <div style={{ flex: "1 1 200px", minWidth: 0 }}>
+                    <PageTitleLink title={c.title} url={c.url} href={`/pages/${c.id}`} />
+                  </div>
+                </div>
+              ))}
+              <Banner>
+                Other pages are copies of this one, so it can&apos;t be a copy itself. If it is, open those pages and point them to the real original.
+              </Banner>
+            </div>
+          ) : null}
+
+          {!isRootWithCopies ? (
+            <div className={k.stack} style={{ gap: "var(--s3)", borderTop: "1px solid var(--hairline)", paddingTop: "var(--s3)" }}>
+              <b>{page.origin ? "Change the original" : "This page is…"}</b>
+              <label className={k.field} style={{ width: 200, maxWidth: "100%" }}>
+                <span className={k.small}>This page is</span>
+                <select
+                  className={k.control}
+                  name="derivation"
+                  value={derivation}
+                  onChange={(ev) => {
+                    const v = ev.target.value;
+                    if ((PAGE_DERIVATIONS as readonly string[]).includes(v)) setDerivation(v as PageDerivation);
+                  }}
+                >
+                  {PAGE_DERIVATIONS.map((d) => (
+                    <option key={d} value={d}>
+                      {DERIVATION_ANSWER[d]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className={k.field}>
+                <span className={k.small}>…of which saved page?</span>
+                <input
+                  className={k.control}
+                  type="search"
+                  placeholder="Search by title or address"
+                  value={q}
+                  onChange={(ev) => setQ(ev.target.value)}
+                  aria-busy={isSearching}
+                />
+              </label>
+              {searchError ? <span className={k.errorText}>{searchError}</span> : null}
+              {hits === null ? (
+                <span className={k.muted} aria-busy="true">
+                  Loading saved pages…
+                </span>
+              ) : hits.length === 0 ? (
+                <span className={k.muted}>{q ? "No saved pages match." : "No other saved pages yet."}</span>
+              ) : (
+                <fieldset className={e.fieldset}>
+                  <legend className={k.small} style={{ marginBottom: "var(--s2)" }}>{`Saved pages (${hits.length}${hits.length === 20 ? ", first 20" : ""})`}</legend>
+                  <div className={k.stack} style={{ gap: "var(--s2)" }}>
+                    {hits.map((h) => (
+                      <label key={h.id} className={k.choice}>
+                        <input type="radio" name="origin" value={h.id} checked={pickedId === h.id} onChange={() => setPickedId(h.id)} />
+                        <span className={k.stack} style={{ gap: 2, minWidth: 0 }}>
+                          <span style={{ overflowWrap: "anywhere" }}>{h.title}</span>
+                          <span className={k.small}>{`${h.publisher ?? shortUrl(h.url)}, added ${formatDay(h.fetchedAt) ?? "?"}${h.originItemId ? ", itself a copy" : ""}`}</span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+              {check && !check.ok ? (
+                <span className={k.errorText}>
+                  {check.code === "target_not_root" ? "That page is itself a copy. Pick the original it points to instead (open it to find the link)." : check.message}
+                </span>
+              ) : null}
+              <div>
+                <Button onClick={save} disabled={!picked || !check?.ok || isSaving} aria-busy={isSaving}>
+                  Save
+                </Button>
+              </div>
+            </div>
+          ) : null}
+        </>
+      ) : null}
     </Card>
   );
 }

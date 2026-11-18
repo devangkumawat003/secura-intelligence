@@ -1,0 +1,10 @@
+{
+  "country": "FR",
+  "not_included": [
+    {
+      "native_name": "Hospitals running the SAMU (CHU, CH)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22samu%5C%22%25%22&order_by=nom",
+      "reason": "The hospital is the buyer; the SAMU rows name the hospital's site in the DILA directory. Hospitals are not added as accounts."
+    }
+  ]
+}

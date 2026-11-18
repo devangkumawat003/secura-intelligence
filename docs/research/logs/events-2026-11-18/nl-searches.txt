@@ -1,0 +1,52 @@
+27 WebSearch queries, 18 Nov 2026 (nl events run). Dutch 17, English 10. Budget exhausted at query 28 (eRIC vakbeurs). Page opens about 40 via WebFetch.
+
+Second run, 18 Nov 2026: 48 Firecrawl searches (scripts/research/web-search.mts) in 9 batches, outputs nl-search-1.txt to nl-search-9.txt. Dutch 38, English or mixed 10; 15 of them reverse searches on roster people (Booij, Machiela, Vermeulen, Jongschaap, Van den Burg, Noordenbos, Lichtenberg, Godding, Frerichs/Ewalts, Bouwer, Wevers, Slofstra) and the rest event searches. About 45 page opens with curl (no Firecrawl credits), plus the exporic.nl sitemap read to list the eRIC 2026 speaker and exhibitor pages (48 speaker pages and 25 exhibitor pages fetched by a read-only script).
+  nl-search-1.txt: Brandweercongres 2025 sprekers
+  nl-search-1.txt: Brandweer Nederland congres 2026 programma sprekers drone
+  nl-search-1.txt: NIPV studiedag drones 2025
+  nl-search-1.txt: Congres Openbare Orde en Veiligheid 2025 sprekers
+  nl-search-1.txt: Nationaal Veiligheidscongres 2025 sprekers
+  nl-search-1.txt: VNG congres 2025 veiligheid sessie drones
+  nl-search-1.txt: Politie drone dag 2025
+  nl-search-1.txt: Politieacademie congres 2025 sprekers innovatie
+  nl-search-2.txt: NIDV NIPV droneconferentie Twente
+  nl-search-2.txt: Brandweerevent 2025 MECC programma drones sessie
+  nl-search-2.txt: EMRIC drone-dag 2025 veiligheidsregio Zuid-Limburg
+  nl-search-2.txt: Dutch Drone Delta event 2025 politie brandweer
+  nl-search-2.txt: Space53 drone event 2025 politie
+  nl-search-3.txt: Ambulancezorg Nederland congres 2025 sprekers drone
+  nl-search-3.txt: Kustwacht drone symposium 2025
+  nl-search-3.txt: Koninklijke Marechaussee drones congres spreker 2025
+  nl-search-3.txt: waterschap drones kennisdag 2025 sprekers
+  nl-search-3.txt: Team Digitale Verkenning presentatie congres 2025
+  nl-search-4.txt: "Gerben Booij" drone
+  nl-search-4.txt: "Taco Machiela" drone
+  nl-search-4.txt: "Ariea Vermeulen" drones
+  nl-search-4.txt: "Duncan Jongschaap" drones
+  nl-search-4.txt: "Aad van den Burg" drones Rijkswaterstaat
+  nl-search-5.txt: Safety & Security Amsterdam 2025 sprekers politie
+  nl-search-5.txt: NEDS 2025 NIDV Exhibition Defence Security sprekers
+  nl-search-5.txt: NIDV entryway into the Dutch defence and security industry
+  nl-search-5.txt: Port of Rotterdam drone event 2025 speakers havenbedrijf
+  nl-search-5.txt: DronePort Connects 2025 speakers
+  nl-search-5.txt: Drone Experience Days 2025 politie brandweer
+  nl-search-6.txt: "Robert Noordenbos" politie drone
+  nl-search-6.txt: "Gert Lichtenberg" drone politie
+  nl-search-6.txt: "Hans Godding" drone
+  nl-search-6.txt: "Theo Frerichs" OR "Jeroen Ewalts" drone Limburg-Noord
+  nl-search-6.txt: "Bryan Bouwer" drone
+  nl-search-7.txt: "Stephan Wevers" FEU Brandweer Twente
+  nl-search-7.txt: "Anton Slofstra" natuurbranden Gelderland-Midden 2026
+  nl-search-7.txt: politie drone spreker congres 2026
+  nl-search-7.txt: veiligheidsregio drone presentatie symposium 2026
+  nl-search-7.txt: Week van de Veiligheid 2025 drone politie brandweer demonstratie
+  nl-search-8.txt: NIPV congres crisisbeheersing 2026 sprekers sessies
+  nl-search-8.txt: Drone2Go sensordag 2026
+  nl-search-8.txt: meldkamercongres 2025 sprekers drone
+  nl-search-8.txt: KNRM drone presentatie congres 2025
+  nl-search-8.txt: Commercial UAV Expo Europe 2025 Amsterdam speakers police fire Netherlands
+  nl-search-9.txt: Amsterdam Drone Week 2025 sprekers politie gemeente
+  nl-search-9.txt: Dutch Drone Week 2025 programma
+  nl-search-9.txt: dronecouncil kalender 2026 sprekers
+  nl-search-9.txt: Amsterdam Security 2025 RAI sprekers politie gemeente
+  nl-search-9.txt: Beveiligingsbeurs 2026 sprekers drones

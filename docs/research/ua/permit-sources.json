@@ -1,0 +1,37 @@
+{
+  "country": "UA",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Державна авіаційна служба України (Державіаслужба)",
+    "url": "https://avia.gov.ua"
+  },
+  "stateOperations": {
+    "summary": "State aviation covers aircraft of the armed forces, the National Police, civil protection, the border guard and customs (Air Code); state aircraft are registered by the Ministry of Defence. Civil drone registration is only proposed (bills 13600, 15531). In wartime civil drone flights need written permission.",
+    "published": "nothing found.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page 81a0940e (address in the database)",
+        "words": "у військовій, прикордонній службі, службі цивільного захисту, в органах Національної поліції та митних органах",
+        "english": "in the military, the border service, civil protection, the National Police and customs (state aircraft, Air Code)"
+      },
+      {
+        "url": "saved Phase 0 page e391eada (address in the database)",
+        "words": "без письмового дозволу від уповноважених органів цивільний політ дрона на території України заборонений",
+        "english": "without written permission from the authorised bodies a civil drone flight in Ukraine is forbidden (guide, Jun 2026)"
+      }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    {
+      "what": "A State Aviation Service list or open dataset of drone operators or permits",
+      "searched": [
+        "https://data.gov.ua/organization/derzhavna-aviatsiina-sluzhba-ukrayiny (15 dataset titles read via Firecrawl; none on drones)",
+        "Державіаслужба перелік експлуатантів БпАС дозволи реєстр безпілотних"
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

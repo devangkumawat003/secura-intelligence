@@ -1,0 +1,120 @@
+{
+  "country": "ES",
+  "not_included": [
+    {
+      "native_name": "Ayuntamiento de Ceuta / Ayuntamiento de Melilla",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "DIR3 L01510013 and L01520018. Same bodies as the Ciudad Autónoma rows in es-regional.json (autonomous cities); not added twice."
+    },
+    {
+      "native_name": "Cabildo Insular de Gran Canaria",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "DIR3 L03350004. Already an account as \"Cabildo de Gran Canaria\" (leads-first import, 7 Nov 2026); left for the owner (alias or rename)."
+    },
+    {
+      "native_name": "Autoridad Portuaria de Barcelona",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "reason": "DIR3 EA0001302. Already an account as \"Autoritat Portuària de Barcelona\" (leads-first import). Parent Puertos del Estado set afterwards with set-parents."
+    },
+    {
+      "native_name": "Ayuntamiento de Madrid, Getafe, Alcoi/Alcoy, Santa Eulària des Riu, Sant Josep de sa Talaia, Sant Antoni de Portmany",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "All over 20,000 inhabitants, but already accounts from the leads-first import (native names in Catalan for the Balearic and Valencian towns)."
+    },
+    {
+      "native_name": "7700 municipalities under 20,000 inhabitants",
+      "proof_url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29005?nult=1&tip=AM",
+      "reason": "Cut at the LBRL art. 26.1.c line (20,000): below it the Diputación, consorcio or community runs fire service (country map §B). INE Cifras oficiales 1 Jan 2025: 8,138 series, 432 at or above 20,000. Smaller towns with a drone or dock signal can be added one by one, as the leads-first pass did."
+    },
+    {
+      "native_name": "Diputación-run fire services without their own legal entity: Sepei (Cáceres, LA0002782), Ceis Guadalajara (LA0003352), Prevención y Extinción de Incendios, Protección Civil y Emergencias (Cuenca, LA0009406), Prevención, Extinción de Incendios y Salvamento (Huesca, LA0011950), Servicio de Prevención y Extinción de Incendios (León, LA0009484), Bomberos (SEPEIS) (Segovia, LA0024335), Servicio de Extinción de Incendios (Teruel, LA0005438), Servicio Provincial de Extinción de Incendios (Zaragoza, LA0033797), Emergencias (Alicante, LA0003249), Servicio de Prevención, Extinción de Incendios y Salvamento (Bizkaia, LA0017417)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "Internal units carrying the Diputación's own NIF; the buyer is the Diputación account in es-regional.json. Add as child accounts later if the sweep finds a named chief or a drone unit."
+    },
+    {
+      "native_name": "Island fire services: Servicio de Bomberos de Mallorca (LA0015219), Servicio de Prevención y Extinción de Incendios y Salvamento (Menorca, LA0009645), Servicio Extinción Incendios y Salvamento (Ibiza, LA0027480)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "Internal units of the Consell Insular; the buyer is the Consell account."
+    },
+    {
+      "native_name": "Consorcio Bomberos de Granada (LA0008505)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "Carries the Diputación's NIF; the Agencia Provincial de Extinción de Incendios (own NIF) is added instead."
+    },
+    {
+      "native_name": "Consorcio C.P. S.P.E.I.S. Sierra Segura (Jaén, LA0009789); Consorcio Comarcal Speis S.M. Oriental (Jaén, LA0033574)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "Comarcal fire consorcios with abbreviated register names; coverage of a few towns. Check by hand."
+    },
+    {
+      "native_name": "Mancomunidad \"Servicio de Emergencias Mancomunado de Daganzo y Paracuellos\" (L05280052); Pompiers Emergencias Slu (Val d'Aran, LA0012626)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "Small local emergency services. Add if a drone signal shows up."
+    },
+    {
+      "native_name": "Consorcio Provincial de Bomberos de Alicante; SEPEI Albacete; Fuerteventura island emergency consortium; Sevilla and Jaén provincial fire services",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "Not found as units in the DIR3 lists; own pages not reached (Firecrawl 429 on 12 Nov 2026). Their Diputación or Cabildo accounts are in es-regional.json. To do: save each consorcio's own page and add."
+    },
+    {
+      "native_name": "Municipal fire services (Bomberos / SPEIS / SEIS) and Policía Local forces",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "Departments of the Ayuntamiento (e.g. D.G. de Bomberos LA0027340, Ayuntamiento de Madrid); the buyer is the City Council account (DA 2ª LCSP, page 01ec05bd)."
+    },
+    {
+      "native_name": "EMS bodies for Andalucía (EPES 061), Asturias (SAMU), Cantabria (061), País Vasco (Osakidetza Emergencias), Navarra, La Rioja, Comunitat Valenciana and Extremadura",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20CCAA.xlsx",
+      "reason": "No dedicated EMS unit found in the DIR3 CCAA list by name (searched 061, Urgencias, Emergencias Sanitarias, SAMU, Emergentziak). Canarias is covered by GSC in es-civil-protection.json. To do: find each body by its own page."
+    },
+    {
+      "native_name": "Centros penitenciarios (14 under the Generalitat in DIR3, about 70 under the SGIP)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20CCAA.xlsx",
+      "reason": "Single prisons; the buyers are the Secretaría General de Instituciones Penitenciarias (es-national.json) and the Catalan secretariat (es-prisons.json)."
+    },
+    {
+      "native_name": "País Vasco prison service",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20CCAA.xlsx",
+      "reason": "Prisons moved to the Basque Government in 2021 ⚠ (not on a saved page); no prison unit found in the DIR3 CCAA list. To do."
+    },
+    {
+      "native_name": "Aena airports (single sites)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "reason": "Not separate legal entities; Aena, S.M.E., S.A. buys for them (es-national.json)."
+    },
+    {
+      "native_name": "Enaire",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "reason": "Air navigation service provider (EA0002581); not a public-safety buyer."
+    },
+    {
+      "native_name": "Dirección General de la Policía (E04931201); D.G. de la Guardia Civil (E04931401)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "reason": "Same bodies as the existing Policía Nacional and Guardia Civil accounts."
+    },
+    {
+      "native_name": "Agencia Estatal de Administración Tributaria (EA0028512)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "reason": "Tax agency; its customs arm (Servicio de Vigilancia Aduanera) is added instead."
+    },
+    {
+      "native_name": "Policía Militar / military police",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "reason": "No own buyer in DIR3; the Guardia Civil (gendarmerie-type force, existing account) covers the military-police segment. The UME is added in es-national.json."
+    },
+    {
+      "native_name": "Comarcas (82), mancomunidades (968) and entidades locales menores (3,679) at DIR3 level 1",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "Not the buying level for police, fire or emergencies except the fire consorcios listed in es-fire.json."
+    },
+    {
+      "native_name": "Cruz Roja Española, volunteer civil-protection groups, mountain-rescue groups",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20EELL.xlsx",
+      "reason": "Not public bodies in DIR3; not reached in Phase 0 (country map §B). To do by hand if wanted."
+    },
+    {
+      "native_name": "Mossos d'Esquadra unit \"Direcció General de la Policia\" (A09006079); Cuerpo de la Policia Foral de Navarra (A15005213)",
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20CCAA.xlsx",
+      "reason": "Same bodies as existing accounts (Mossos d'Esquadra, Policía Foral de Navarra)."
+    }
+  ]
+}

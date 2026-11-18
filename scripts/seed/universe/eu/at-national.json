@@ -1,0 +1,40 @@
+{
+  "country": "AT",
+  "source_list": "Official pages and Statistik Austria Gemeindeverzeichnis 2026, feed at-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Federal Ministry of Defence",
+      "native_name": "Bundesministerium für Landesverteidigung",
+      "country": "AT",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": "bundesheer.at",
+      "proof_url": "https://www.bundesheer.at/impressum",
+      "checked_on": "2026-11-12",
+      "notes": "Bundesheer site imprint saved as page a8841a76: 'MEDIENINHABER UND HERAUSGEBER Bundesministerium für Landesverteidigung'. Buys for the Bundesheer and the Militärpolizei."
+    },
+    {
+      "name": "Military Police",
+      "native_name": "Militärpolizei",
+      "country": "AT",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.bundesheer.at/unser-heer/organisation/verbaende/militaerpolizei",
+      "checked_on": "2026-11-12",
+      "notes": "Bundesheer page saved as 7e3532c9 (Phase 0): 'Die Militärpolizei ist ein Spezialverband des Bundesheeres. Sie ist für ganz Österreich ... zuständig.' Bought through the defence ministry (map §B).",
+      "parent": "Bundesministerium für Landesverteidigung"
+    },
+    {
+      "name": "Federal Ministry of Justice (prison service)",
+      "native_name": "Bundesministerium für Justiz",
+      "country": "AT",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": "justiz.gv.at",
+      "proof_url": "https://www.justiz.gv.at/impressum.html",
+      "checked_on": "2026-11-12",
+      "notes": "Justice site imprint saved as page d5dac924: 'Medieninhaber: Bundesministerium für Justiz, Museumstr 7, 1070 Wien'. Runs the prison service: '29 Justizanstalten samt deren 12 Außenstellen' (page 1df8a84c). The prison directorate inside the ministry was not found on a saved page, so the ministry is the account."
+    }
+  ]
+}

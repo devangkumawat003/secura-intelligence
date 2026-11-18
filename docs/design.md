@@ -1,5 +1,55 @@
 # Secura Intelligence — design system
 
+## 0. V7 kit (owner decision 18, 10 Nov 2026) — current
+
+**This section is the design system.** Blade was removed in V7-11 (11 Nov 2026); sections 1–7 below are kept as history only (their words and page patterns still inform screens, their Blade mechanics no longer apply).
+
+**Sources of truth, in order:** the `secura-intelligence-ui` skill (`.claude/skills/secura-intelligence-ui/`, incl. `references/field-contract.md`), the V7 design canvas (artifact 9Cf9mCJMfSvg4np9oebbKz, 59 boards + V7_ReviewAccount), then [v7-build-plan.md](./v7-build-plan.md).
+
+**Where it lives:** `src/shared/kit/` — React 19 server-friendly components, CSS Modules, one token file. `"use client"` only for small interactive leaves (filters, modal, drawer, toast). Gallery at `/settings/kit` (dev only).
+
+| Token | Value |
+| --- | --- |
+| Font | Public Sans (`next/font/google`), weights 400 / 500 / 600; tabular numbers in tables and counts |
+| Text sizes | headline 40/44, section 20/28, body 15/22, small 13/18 (max three sizes besides the headline per screen) |
+| Spacing | 8-pt scale |
+| Canvas / ground / surface | `#ECECEA` (frame and sidebar) / `#FBFBFA` (content panel) / `#FFFFFF` (cards) |
+| Ink / muted | `#1A1D21` / `#5E646E` |
+| Hairline / fill | `#E6E6E3` / `#F1F1EE` |
+| Act (amber) | `#B45309` — only Priority ("act this week") and the one primary button per screen |
+| AI | `#3B5BA9` — the AI mark and AI-written text |
+| Brand | `--brand #1E3A5F` (Secura navy) — brand mark, active tab |
+| Object colours (17 Nov 2026) | `--c-<object>` ink + `--c-<object>-soft` tint for dashboard, signals, ask, leads, accounts, contacts, events, markets, outreach, review, settings. Used on the object's sidebar icon, card icon tile, KPI number and wash, charts and `Tag tone` |
+| Evidence / freshness dots | `DotWord`: Verified and Fresh green, Likely blue, Ageing ochre, Stale and Sources disagree red, Single weak source grey |
+| Ordered series | `--seq-1` … `--seq-5` navy-to-light-blue ramp (`INK_TINTS` in the kit), the tile map |
+| Radius | controls 10px, cards 14px, content panel 20px |
+| Shadow | `--shadow-card` on cards, `--shadow-active` on the active nav item and segmented control, `--shadow-panel` on the content panel |
+| Soft tints | `--ok-soft`, `--warn-soft`, `--danger-soft` — count badges and change chips only |
+
+**Rules (from the skill):**
+- Controls at least 44px; visible focus; contrast AA.
+- **Card UI (12 Nov 2026, signed off with colour 17 Nov 2026):** the frame is a grey canvas with the sidebar on it; the page sits in one rounded content panel. Dashboard tiles, charts and widgets are white `Card`s (14px radius, hairline + soft shadow) in a `CardGrid`. One level only: never a card inside a card. List and record pages keep hairline rows and sections inside the panel; a table may sit in a `Card flush`.
+- Sidebar: a 20px line icon per top-level item (`src/shared/shell/icons.tsx`, no icon library), the active item is a white rounded item with `--shadow-active`, sub-menus hang off a guide line (`children` in `nav-v7.ts`), counts are `CountBadge`s (warn tone = waiting on a person). Icons only in the sidebar and card titles.
+- KPIs are `StatCard`s (label, 32px number, note). A `ChangeChip` (↑/↓ %) shows only when the earlier value is known; never an invented delta.
+- Charts: `BarChart` (vertical, SVG) and `BarList` (horizontal) take their card's object colour (`--tone`, from the icon in the card title; navy when none), the newest bar in full colour, earlier bars at 45%; each carries a hidden data table.
+- **A card takes the colour of the icon in its title.** Give every Dashboard and widget card an object icon. Never pick a colour by hand in a page; pass `tone` or an icon and let the kit colour it. No raw hex outside `tokens.css`.
+- Quick views are a segmented control (grey track, white selected item).
+- **Tabs are the same segmented control (owner, 17 Nov 2026):** record tabs (Account, Contact, Edition, Country), page tabs (Markets, Outreach, Settings, Reports) and toggles (Leads List / Board) are separate tabs on a grey track with the selected tab white, as on Add page. No underlined tab bars anywhere.
+- **Every table sits in a card (owner, 17 Nov 2026):** a `DataTable` draws its own card (`title`, `icon`, `action` give it a title row); a `Section` that holds a table becomes that table's card, its heading the card's title row; a hand-built `<table>` goes inside `TableCard`. Inside a `Card` the table runs flush. No bare tables on the content panel.
+- **On/off is a switch (owner, 17 Nov 2026):** every on/off control (AI agents, AI switches, jobs) is the kit `Switch` (track, knob, and the word On or Off), never a "Switch on / Switch off" text button.
+- Pills only for the AI mark, Priority and the role tag; badges, change chips and `Tag tone` (object colour: signal type, contact status, item kind) are the only other tinted marks.
+- Empty data says so plainly: "Not found yet", "No rows match these filters."
+- **List pages:** Quick views (chips with counts) → labelled filters (Country, Agency type, Dock stage, Owner) + Search + Clear. Filters live in the URL. 50 rows a page; "How to read this table" collapsible; `?` header tooltips.
+- **Record pages:** header → status line → 4 key fields → tabs (Overview first, History last) → right rail.
+- **Evidence words:** Verified / Likely / Single weak source / Sources disagree, plus "Set by hand by X on date".
+- **AI text:** always marked AI, cites accepted facts, shows "Not written yet" when absent; numbers and rows never come from AI.
+
+**Components (V7-1 first set):** Button, Pill, Tabs, PageHeader, StatusLine, KeyFields, Section, RightRail, Breadcrumb, QuickViews, FilterBar, DataTable, Drawer, Modal, ChoiceModal, Toast, EvidenceLine, Timeline, QuoteBlock, AiText. Added when first needed: Stepper (V7-8), KanbanBoard (V7-4), TileMap + StackedBar (V7-5, per the dataviz skill), TreeTable (V7-7). Card UI (12 Nov 2026): Card, CardGrid, StatCard, ChangeChip, CountBadge, BarChart, BarList.
+
+---
+
+# History: the Blade design system (removed in V7-11)
+
 **System:** [Razorpay Blade](https://github.com/razorpay/blade) (`@razorpay/blade`, docs: https://blade.razorpay.com). Decided 29 Oct 2026.
 **Theme:** dark only. **Brand colour:** `#A3E635` (Secura lime), via `createTheme({ brandColor })`.
 **Where it lives:** `src/shared/ui/blade-root.tsx` (provider, theme, SSR style registry). Shared primitives are in `src/shared/ui/*` and module views in `src/modules/<m>/ui/*`.

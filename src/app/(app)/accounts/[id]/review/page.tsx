@@ -5,11 +5,11 @@ import { SectionErrorBoundary } from "@/shared/ui/section-error";
 
 export const metadata: Metadata = { title: "Review agency" };
 
-export default function AgencyReviewPage({ params }: PageProps<"/accounts/[id]/review">) {
+export default function AgencyReviewPage({ params, searchParams }: PageProps<"/accounts/[id]/review">) {
   return (
     <SectionErrorBoundary label="this agency's answers">
       <Suspense fallback={<AgencyReviewSkeleton />}>
-        <AgencyReviewPanel params={params} />
+        <AgencyReviewPanel params={params} searchParams={searchParams} />
       </Suspense>
     </SectionErrorBoundary>
   );

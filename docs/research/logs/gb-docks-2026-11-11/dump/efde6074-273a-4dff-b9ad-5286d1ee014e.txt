@@ -1,0 +1,279 @@
+Home Office | Home Office · 41 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Police use of Drones - expert external resource - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/9b9a0294-5323-49aa-a400-4812d0fbfa38 · published 2026-11-05 · [9808ad85-9431-4cdb-ba87-4a9ca0c61150]
+   - stage = "procurement" · words: "Awarded contract - This means that the contract has been awarded to a supplier."
+     second reader: The notice says “Awarded contract,” which supports procurement.
+   ids: 7ccb34e2-8cb2-4ab2-95e6-456d2d1ee5b5
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/ff5534df-07d5-4e6c-9881-c7834bbefced.json (text of the organiser's page) · secura://pasted_text/ad81a5421c4444b168335995f6742ae0451602da5cef0e0071e843e217d81a38 · published 2026-11-05 · [5a10dec7-775b-4019-bfc7-36b78fa76b4b]
+   - stage = "procurement" · words: ""tag": [ "award""
+     second reader: The award tag supports procurement under the stage rules.
+   - date = "2023-02-07" · words: ""startDate": "2023-02-07T00:00:00Z""
+     second reader: The contract period startDate is stated as 2023-02-07.
+   ids: 9a15bae5-0300-4faa-9456-1bb311f237d1,cc0abe56-12fc-428a-a9a0-2c696cfee1ba
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928909 (text of the organiser's page) · secura://pasted_text/a931530dd03f120a23583ab8d62b5c0685fc062b071acb4d0cfcd4bc0a62b6b3 · published 2026-11-05 · [d00d0f15-3c58-4c22-801a-b549adc65624]
+   - stage = "deployed" · words: "six forces are now operating DFR"
+     second reader: The page says six forces are now operating DFR, supporting deployed.
+   - date = "2022" · words: "The Home Office has supported police forces to develop Drone as First Responders (DFR) through funding of the NPCC Drones Programme since 2022."
+     second reader: The page states the programme has been funded since 2022.
+   ids: 8eab361c-c681-4ab3-8e71-67e0018afbb7,0b43c0cc-fd46-464f-8a4b-7cf9097b35ce
+
+#4 stage · second reader: missed · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928909 (text of the organiser's page) · secura://pasted_text/a931530dd03f120a23583ab8d62b5c0685fc062b071acb4d0cfcd4bc0a62b6b3 · published 2026-11-05 · [d00d0f15-3c58-4c22-801a-b549adc65624]
+   - stage = "intent" · words: "This programme aims to trial and better understand the benefits of these innovative drone capabilities for future police aviation"
+     second reader: Found by the second reader.
+   ids: 0d2b6830-1e6d-476e-a98b-77887a3d1741
+
+#5 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895686 (text of the organiser's page) · secura://pasted_text/9b101504223b859e9c87159fc3d5790ef11fd9b155313c53e49059552c9af5da · published 2026-11-05 · [77cc4c1c-9532-4400-b6e8-5c2a66a9f01f]
+   - stage = "deployed" · words: "The Home Office is currently funding and supporting the work of the National Police Chiefs’ Council’s (NPCC) Drones Programme"
+     second reader: The passage says the Home Office funds and supports the programme; it does not say drones are deployed.
+   ids: 96b3dae8-f140-4449-b69e-1f3fdb677991
+
+#6 stage · second reader: ok · {"stage":"pilot"}
+   page: Police Trial Drones As First Responders · https://www.heliguy.com/blogs/posts/police-trial-drones-as-first-responders/ · published 2024-09-18 · [9433f618-b0ce-4ad4-a6e9-3ea6b116254f]
+   - stage = "pilot" · words: "The demonstration comes as part of a national trial set up by the Home Office and the National Police Chiefs' Council (NPCC). It is running in phases and will test the DFR concept."
+     second reader: The Home Office is named as a setter of the national trial, which is running in phases.
+   ids: 031ca760-0339-4fe0-bc55-e847b6f4dd34
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 (text of the organiser's page) · secura://pasted_text/e64839fbeb1f68461650c6ecbe3acb3ff7cfc35e557d0404be6a099d912f4a9d · published 2026-11-05 · [18749d9b-1687-4af6-9895-58c7b69a17b1]
+   - stage = "deployed" · words: "six forces are now operating DFR"
+     second reader: “Are now operating DFR” supports a deployed stage.
+   - stage = "expanded" · words: "all of which are extending into multi-city operations"
+     second reader: “Extending into multi-city operations” supports expansion.
+   - date = "2022" · words: "The Home Office has supported police forces to develop Drone as First Responders (DFR) through funding of the NPCC Drones Programme since 2022."
+     second reader: The passage states the programme has been funded since 2022.
+   ids: 911fd1cc-5071-4915-8363-2acb79a320da,6cc30b7a-50d3-49ad-a5ee-b9c5662cc350,67678bb0-8d58-4f0a-b7eb-1c732d32fe3e
+
+#8 stage · second reader: missed · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 (text of the organiser's page) · secura://pasted_text/e64839fbeb1f68461650c6ecbe3acb3ff7cfc35e557d0404be6a099d912f4a9d · published 2026-11-05 · [18749d9b-1687-4af6-9895-58c7b69a17b1]
+   - stage = "intent" · words: "This programme aims to trial and better understand the benefits of these innovative drone capabilities for future police aviation"
+     second reader: Found by the second reader.
+   ids: f8828cf4-45a8-4330-9206-255587d951d7
+
+#9 stage · second reader: ok · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928903 (text of the organiser's page) · secura://pasted_text/81e0c63b32555af5ae693d2b389ff88a37d546857142eccec120ef0670163ea5 · published 2026-11-05 · [298081a3-61af-4cb1-8886-782a7925197e]
+   - stage = "intent" · words: "This programme aims to trial and better understand the benefits of these innovative drone capabilities for future police aviation, as well as standardise and professionalise the use of drones across all 43 forces in England and Wales to develop a safe and effective national drone capability for pol"
+     second reader: “Aims to trial” supports intent under the stage rules.
+   ids: a0aac64e-b1b4-4e33-9e0d-215ff15c83f8
+
+#10 stage · second reader: missed · {"stage":"expanded"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928903 (text of the organiser's page) · secura://pasted_text/81e0c63b32555af5ae693d2b389ff88a37d546857142eccec120ef0670163ea5 · published 2026-11-05 · [298081a3-61af-4cb1-8886-782a7925197e]
+   - stage = "expanded" · words: "six forces are now operating DFR, all of which are extending into multi-city operations"
+     second reader: Found by the second reader.
+   ids: 81593068-48de-4ecf-96fe-a3d5f555ccec
+
+#11 stage · second reader: ok · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928900 (text of the organiser's page) · secura://pasted_text/f5907f0819dab78e9d650ed3d4ff24c5ac028817a704ef13d89e0f602679fe4b · published 2026-11-05 · [7539705d-3e77-4f7f-93d4-22cae9d1c213]
+   - stage = "intent" · words: "The Home Office has supported police forces to develop Drone as First Responders (DFR) through funding of the NPCC Drones Programme since 2022."
+     second reader: The passage describes support to develop the programme, consistent with intent.
+   - date = "2022" · words: "The Home Office has supported police forces to develop Drone as First Responders (DFR) through funding of the NPCC Drones Programme since 2022."
+     second reader: The passage says the programme has been funded since 2022.
+   ids: 096fa668-f190-4550-b5ca-553b4fc72de8,7a5a6dce-3d3f-4a89-9345-cd5281577f92
+
+#12 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1802865 (text of the organiser's page) · secura://pasted_text/b87b8b281e08b940fec202ddb38683464fcab717e572a07b18f85418590e89ca · published 2026-11-05 · [25013355-39da-42a5-bb5c-84329bca3116]
+   - stage = "deployed" · words: "The wider adoption of drones by police forces is developing at a rapid pace."
+     second reader: The passage says adoption is developing rapidly, not that drones are in use now.
+   ids: d971b84f-a60c-4d3c-b720-cff00de627c9
+
+#13 stage · second reader: ok · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1802865 (text of the organiser's page) · secura://pasted_text/b87b8b281e08b940fec202ddb38683464fcab717e572a07b18f85418590e89ca · published 2026-11-05 · [25013355-39da-42a5-bb5c-84329bca3116]
+   - stage = "intent" · words: "We are currently finalising the funding arrangements for these police-led drones programmes in FY25/26 to continue supporting the use of drones by police forces."
+     second reader: Finalising future FY25/26 funding arrangements indicates intent, not completed funding.
+   ids: 40d49de5-f982-4d0c-84ec-79567043e7b0
+
+#14 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 (text of the organiser's page) · secura://pasted_text/41fcd689e6e2bb8e75938018289844bd0b9aa1fb8a92c170c4d2d690a6543dfe · published 2026-11-05 · [39a4461a-c7f1-47ef-83f1-92f65d474621]
+   - stage = "deployed" · words: "six forces are now operating DFR"
+     second reader: The answer says six forces are now operating DFR, supporting the deployed stage.
+   ids: 89de2504-20aa-4a56-8f27-233e4104d73c
+
+#15 stage · second reader: ok · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 (text of the organiser's page) · secura://pasted_text/41fcd689e6e2bb8e75938018289844bd0b9aa1fb8a92c170c4d2d690a6543dfe · published 2026-11-05 · [39a4461a-c7f1-47ef-83f1-92f65d474621]
+   - stage = "intent" · words: "an additional eight forces will be coming online this year."
+     second reader: “Will be coming online this year” describes future intent, not a current deployment.
+   ids: 0f9f0fe6-045f-492e-8ac7-3719c979efe0
+
+#16 stage · second reader: missed · {"stage":"expanded"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 (text of the organiser's page) · secura://pasted_text/41fcd689e6e2bb8e75938018289844bd0b9aa1fb8a92c170c4d2d690a6543dfe · published 2026-11-05 · [39a4461a-c7f1-47ef-83f1-92f65d474621]
+   - stage = "expanded" · words: "six forces are now operating DFR, all of which are extending into multi-city operations"
+     second reader: Found by the second reader.
+   ids: c8ee7756-77d4-4853-8c22-e876d1663b01
+
+#17 stage · second reader: ok · {"stage":"pilot"}
+   page: Data from the Sky: The oversight of police drones in England and Wales - ScienceDirect · https://www.sciencedirect.com/science/article/pii/S2212473X26000428 · published 2026-11-11 · [22ff8e95-ff9f-49bd-8036-e42749ae5d56]
+   - stage = "pilot" · words: "The UK Home Office and the National Police Chiefs’ Council have also been trialling drones as a first-responder solution"
+     second reader: The text says the Home Office and NPCC have been trialling drones as a first-responder solution.
+   ids: 3fb1dc0e-240b-4f39-8b43-40927451ae94
+
+#18 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · published 2026-11-11 · [8949862f-bc12-4e93-81b7-588a50913d07]
+   - stage = "deployed" · words: "six forces are now operating DFR"
+     second reader: The page says six forces are now operating DFR.
+   - stage = "expanded" · words: "all of which are extending into multi-city operations"
+     second reader: The page says the operating forces are extending into multi-city operations.
+   ids: fa66c014-f716-4a1d-9739-896b28ca9936,64170bca-c01a-4963-b088-4b7a41d668b1
+
+#19 stage · second reader: missed · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · published 2026-11-11 · [8949862f-bc12-4e93-81b7-588a50913d07]
+   - stage = "intent" · words: "and an additional eight forces will be coming online this year"
+     second reader: Found by the second reader.
+   ids: ce37824d-bd82-4f51-a73d-ec4fe9a5ea5b
+
+#20 money/tender · second reader: ok · {"tender.reference":"CF-0222400D58000000L5A4EAK1","tender.estimatedValue":"£20,000 to £30,000"}
+   page: Drone Services 2022 - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/c5b30d8f-47e6-4e1c-87f2-1c5f9aee51a3 · published 2026-11-05 · [cc5664e2-e119-4352-a2f8-e6e57a78cb34]
+   - tender.reference = "CF-0222400D58000000L5A4EAK1" · words: "CF-0222400D58000000L5A4EAK1"
+     second reader: The exact procurement reference appears in the quoted words.
+   - tender.estimatedValue = "£20,000 to £30,000" · words: "£20,000 to £30,000"
+     second reader: The quoted contract value matches the page’s value range.
+   ids: 5e14d88a-90cf-4920-8869-bd37b523c5ae,0426723d-3d84-4853-8868-42ed312b28d6
+
+#21 money/tender · second reader: ok · {"tender.reference":"C22460"}
+   page: Tactical Remotely Piloted Aircraft System Managed Service - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/58cdd2c8-9d6a-4d3b-80eb-03f2b0c53099 · published 2026-11-05 · [f715d898-922d-465e-9d51-11945684fdcd]
+   - tender.reference = "C22460" · words: "#### **Procurement reference** C22460"
+     second reader: The page identifies C22460 as the procurement reference.
+   ids: 4e3068f6-717a-4380-864a-65dd401cf08d
+
+#22 money/tender · second reader: ok · {"tender.estimatedValue":"£106,829.59"}
+   page: Police use of Drones - expert external resource - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/9b9a0294-5323-49aa-a400-4812d0fbfa38 · published 2026-11-05 · [9808ad85-9431-4cdb-ba87-4a9ca0c61150]
+   - tender.estimatedValue = "£106,829.59" · words: "£106,829.59"
+     second reader: The contract summary states the value as £106,829.59.
+   ids: 51d7cb2b-037b-406c-8293-246ab511e8d2
+
+#23 money/tender · second reader: ok · {"tender.title":"NPCC Counter Drones National Array Upgrade / Replacement Programme Framework","tender.deadline":"2022-12-08","tender.estimatedValue":8000000}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/ff5534df-07d5-4e6c-9881-c7834bbefced.json (text of the organiser's page) · secura://pasted_text/ad81a5421c4444b168335995f6742ae0451602da5cef0e0071e843e217d81a38 · published 2026-11-05 · [5a10dec7-775b-4019-bfc7-36b78fa76b4b]
+   - tender.title = "NPCC Counter Drones National Array Upgrade / Replacement Programme Framework" · words: ""title": "NPCC Counter Drones National Array Upgrade / Replacement Programme Framework""
+     second reader: The title is stated exactly in the quoted words.
+   - tender.deadline = "2022-12-08" · words: ""endDate": "2022-12-08T12:00:00Z""
+     second reader: The tenderPeriod endDate is stated as 2022-12-08.
+   - tender.estimatedValue = 8000000 · words: ""amount": 8000000, "currency": "GBP""
+     second reader: The tender value states an amount of 8000000 GBP.
+   ids: 9ce179d9-3967-400f-8ccb-bf6bc0b0e430,6278e78c-5850-48ee-916b-7ce5734382a3,84d94889-829f-465c-a54a-a59efbfe2a55
+
+#24 money/tender · second reader: missed · {"tender.reference":"CF-0297600D58000000L5A4EAK","tender.portal":"Contracts Finder"}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/ff5534df-07d5-4e6c-9881-c7834bbefced.json (text of the organiser's page) · secura://pasted_text/ad81a5421c4444b168335995f6742ae0451602da5cef0e0071e843e217d81a38 · published 2026-11-05 · [5a10dec7-775b-4019-bfc7-36b78fa76b4b]
+   - tender.reference = "CF-0297600D58000000L5A4EAK" · words: ""id": "CF-0297600D58000000L5A4EAK""
+     second reader: Found by the second reader.
+   - tender.portal = "Contracts Finder" · words: ""url": "https://www.contractsfinder.service.gov.uk/Notice/ff5534df-07d5-4e6c-9881-c7834bbefced""
+     second reader: Found by the second reader.
+   ids: f46d3afb-4927-40d7-9f78-09331f01f7ca,d32c4213-4b7f-43fb-8f63-127d9d798ce7
+
+#25 money/grant · second reader: ok · {"grant.amount":"£2.3m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895686 (text of the organiser's page) · secura://pasted_text/9b101504223b859e9c87159fc3d5790ef11fd9b155313c53e49059552c9af5da · published 2026-11-05 · [77cc4c1c-9532-4400-b6e8-5c2a66a9f01f]
+   - grant.amount = "£2.3m" · words: "who were allocated £2.3m in FY2025/26"
+     second reader: The page states that the NPCC Drones Programme was allocated £2.3m in FY2025/26.
+   ids: d25dd6e0-d3a9-4595-b966-ec529e76e497
+
+#26 money/grant · second reader: missed · {"grant.amount":"£10.6m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895686 (text of the organiser's page) · secura://pasted_text/9b101504223b859e9c87159fc3d5790ef11fd9b155313c53e49059552c9af5da · published 2026-11-05 · [77cc4c1c-9532-4400-b6e8-5c2a66a9f01f]
+   - grant.amount = "£10.6m" · words: "The Home Office provided £10.6m to NPAS in FY2025/26."
+     second reader: Found by the second reader.
+   - grant.amount = "£34.5m" · words: "In addition, the Home Office has committed £34.5m to NPAS to support the replacement of 7 helicopters."
+     second reader: Found by the second reader.
+   ids: 2af3795f-1af1-4982-b8db-20d3a676c605,70bf076a-f87e-4136-bfc9-3c4088a16678
+
+#27 money/tender · second reader: ok · {"tender.estimatedValue":"£16,953.23"}
+   page: Drones from ARIS funding - Find a Tender · https://www.find-tender.service.gov.uk/Notice/076299-2025 · published 2026-11-05 · [1f8c75e9-f6a7-45cc-bb56-8e6d0c8f05c8]
+   - tender.estimatedValue = "£16,953.23" · words: "Total Contract Value (including VAT) £16,953.23"
+     second reader: The page gives £16,953.23 as the total contract value including VAT.
+   ids: dc05d725-b1a5-4703-8196-bcb6c2027c7a
+
+#28 money/grant · second reader: ok · {"grant.amount":"£10.6m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895692 (text of the organiser's page) · secura://pasted_text/61eefdc827f73585bf015f1611dab7b0c05bdbaebd02987e9bffa4b9d62548a8 · published 2026-11-05 · [00a154a4-c0ed-4f16-9300-1e2e01d8e3d8]
+   - grant.amount = "£10.6m" · words: "The Home Office provided £10.6m to NPAS in FY2025/26."
+     second reader: The passage states that the Home Office provided £10.6m to NPAS in FY2025/26.
+   - grant.amount = "£34.5m" · words: "the Home Office has committed £34.5m to NPAS to support the replacement of 7 helicopters."
+     second reader: The passage states that the Home Office has committed £34.5m to NPAS.
+   ids: eadf2870-4b68-49ae-b2a5-d1fbba695fc1,4a32b877-40b3-4a64-9ef4-c3e9c7ebdafb
+
+#29 money/grant · second reader: ok · {"grant.amount":"£2.3m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895692 (text of the organiser's page) · secura://pasted_text/61eefdc827f73585bf015f1611dab7b0c05bdbaebd02987e9bffa4b9d62548a8 · published 2026-11-05 · [00a154a4-c0ed-4f16-9300-1e2e01d8e3d8]
+   - grant.amount = "£2.3m" · words: "The Home Office is currently funding and supporting the work of the National Police Chiefs’ Council’s (NPCC) Drones Programme, who were allocated £2.3m in FY2025/26."
+     second reader: The passage links Home Office funding and support to the programme and states that £2.3m was allocated.
+   ids: cf6aecf1-0287-4cf5-9dd3-3b4b3ce69c7e
+
+#30 money/grant · second reader: ok · {"grant.amount":"over £11m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928903 (text of the organiser's page) · secura://pasted_text/81e0c63b32555af5ae693d2b389ff88a37d546857142eccec120ef0670163ea5 · published 2026-11-05 · [298081a3-61af-4cb1-8886-782a7925197e]
+   - grant.amount = "over £11m" · words: "To date, the Home Office has allocated over £11m to the NPCC Drones programme"
+     second reader: The passage states that the Home Office allocated over £11m to the NPCC Drones programme.
+   ids: a2e8aa07-6b4d-4d69-90fd-34bf5235e56a
+
+#31 money/grant · second reader: missed · {"grant.amount":"over £11m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928900 (text of the organiser's page) · secura://pasted_text/f5907f0819dab78e9d650ed3d4ff24c5ac028817a704ef13d89e0f602679fe4b · published 2026-11-05 · [7539705d-3e77-4f7f-93d4-22cae9d1c213]
+   - grant.amount = "over £11m" · words: "To date, the Home Office has allocated over £11m to the NPCC Drones programme,"
+     second reader: Found by the second reader.
+   ids: b3ebcc8c-0482-4494-be1e-ee38fa3aba39
+
+#32 money/grant · second reader: ok · {"grant.amount":"over £11m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928898 (text of the organiser's page) · secura://pasted_text/a59dc7a456dbc76e3305a9f6a5841fe56eb7353d1c4d2fe27376fa34f549867c · published 2026-11-05 · [ec410420-23ab-4190-a4af-ffad7b944b44]
+   - grant.amount = "over £11m" · words: "To date, the Home Office has allocated over £11m to the NPCC Drones programme"
+     second reader: The passage states that over £11m has been allocated.
+   - date = "2022" · words: "The Home Office has supported police forces to develop Drone as First Responders (DFR) through funding of the NPCC Drones Programme since 2022."
+     second reader: The passage states funding has been provided since 2022.
+   ids: bef1edd3-9cf8-4c68-8e98-3b2a0fbc74a1,dc0c1fd2-7984-4cfc-ab1d-5a2f84405065
+
+#33 money/grant · second reader: ok · {"grant.amount":"£10.6m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895683 (text of the organiser's page) · secura://pasted_text/273ee3d0f8ffda136bf3e6bc58c4dab7e842690134c7f5092d384f8845f0786b · published 2026-11-05 · [968371d0-44c8-4f5d-8876-1cbf67e9b61e]
+   - grant.amount = "£10.6m" · words: "The Home Office provided £10.6m to NPAS in FY2025/26."
+     second reader: The quoted passage states that the Home Office provided £10.6m to NPAS in FY2025/26.
+   ids: a6b06347-bc07-4c2a-8ad2-d6f0a3aa29e3
+
+#34 money/grant · second reader: ok · {"grant.amount":"£34.5m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895683 (text of the organiser's page) · secura://pasted_text/273ee3d0f8ffda136bf3e6bc58c4dab7e842690134c7f5092d384f8845f0786b · published 2026-11-05 · [968371d0-44c8-4f5d-8876-1cbf67e9b61e]
+   - grant.amount = "£34.5m" · words: "the Home Office has committed £34.5m to NPAS to support the replacement of 7 helicopters."
+     second reader: The page says the Home Office committed £34.5m to NPAS for replacement of 7 helicopters.
+   ids: dd924b3e-fd81-4510-9ee5-059808ecfcb1
+
+#35 money/grant · second reader: ok · {"grant.amount":"£2.3m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895683 (text of the organiser's page) · secura://pasted_text/273ee3d0f8ffda136bf3e6bc58c4dab7e842690134c7f5092d384f8845f0786b · published 2026-11-05 · [968371d0-44c8-4f5d-8876-1cbf67e9b61e]
+   - grant.amount = "£2.3m" · words: "The Home Office is currently funding and supporting the work of the National Police Chiefs’ Council’s (NPCC) Drones Programme, who were allocated £2.3m in FY2025/26."
+     second reader: The page says the NPCC Drones Programme was allocated £2.3m in FY2025/26.
+   ids: 2df789ec-77b7-4493-8c9f-d697f74a0844
+
+#36 money/grant · second reader: ok · {"grant.amount":"over £11m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 (text of the organiser's page) · secura://pasted_text/41fcd689e6e2bb8e75938018289844bd0b9aa1fb8a92c170c4d2d690a6543dfe · published 2026-11-05 · [39a4461a-c7f1-47ef-83f1-92f65d474621]
+   - grant.amount = "over £11m" · words: "To date, the Home Office has allocated over £11m to the NPCC Drones programme"
+     second reader: The answer explicitly says the Home Office allocated over £11m to the NPCC Drones programme.
+   ids: 354abf04-d78f-479b-825f-2ecca16b4928
+
+#37 money/grant · second reader: wrong · {"grant.amount":"£10.6m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895691 (text of the organiser's page) · secura://pasted_text/da8e70df59a49270daea1551d162971e9f8cf843460f84e970719091376fcaf4 · published 2026-11-05 · [b59eed23-251a-47d0-b7bd-536dfd751897]
+   - grant.amount = "£10.6m" · words: "The Home Office provided £10.6m to NPAS in FY2025/26."
+     second reader: The page states that the Home Office provided £10.6m to NPAS in FY2025/26.
+   - grant.amount = "£34.5m" · words: "the Home Office has committed £34.5m to NPAS to support the replacement of 7 helicopters."
+     second reader: The page states that the Home Office has committed £34.5m to NPAS.
+   - date = "2025" · words: "The Home Office provided £10.6m to NPAS in FY2025/26."
+     second reader: The passage gives the fiscal year FY2025/26, not the date 2025.
+   ids: f93ed8de-cad1-4247-9ba6-670c0857be7f,d6568cef-2917-40b7-8fd8-98da42256da6,c32d2a2c-735b-4550-add7-3fe432cdb288
+
+#38 money/grant · second reader: ok · {"grant.amount":"£2.3m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895691 (text of the organiser's page) · secura://pasted_text/da8e70df59a49270daea1551d162971e9f8cf843460f84e970719091376fcaf4 · published 2026-11-05 · [b59eed23-251a-47d0-b7bd-536dfd751897]
+   - grant.amount = "£2.3m" · words: "The Home Office is currently funding and supporting the work of the National Police Chiefs’ Council’s (NPCC) Drones Programme, who were allocated £2.3m in FY2025/26."
+     second reader: The page states that the NPCC Drones Programme was allocated £2.3m in FY2025/26.
+   ids: cfcbf3cc-4fda-4a03-a35d-297c68234d69
+
+#39 money/grant · second reader: wrong · {"grant.programme":"Beyond Visual Line of Sight Pathways Programme"}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - grant.programme = "Beyond Visual Line of Sight Pathways Programme" · words: "The project is led and funded by the National Police Chiefs’ Council(NPCC) as part of the national Beyond Visual Line of Sight Pathways Programme, working closely with the Civil Aviation Authority and funded by the Home Office."
+     second reader: The passage says Home Office funding, not that the named programme is a Home Office grant programme.
+   ids: 7b9bb29c-8dff-46c7-80e9-7dd4f794b71d
+
+#40 money/grant · second reader: missed · {"grant.programme":"fully funded by the Home Office via the NPCC"}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - grant.programme = "fully funded by the Home Office via the NPCC" · words: "“Working with the Civil Aviation Authority, the project is fully funded by the Home Office via the NPCC. This includes the costs of staffing, meaning we get extra resources to prevent and detect real crimes, affecting the communities we serve."
+     second reader: Found by the second reader.
+   ids: c0d89cd8-2198-4f31-9fcf-ba3080c61916
+
+#41 money/grant · second reader: ok · {"grant.amount":"over £11m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · published 2026-11-11 · [8949862f-bc12-4e93-81b7-588a50913d07]
+   - grant.amount = "over £11m" · words: "the Home Office has allocated over £11m to the NPCC Drones programme"
+     second reader: The page says the Home Office allocated over £11m to the NPCC Drones programme.
+   - date = "2022" · words: "The Home Office has supported police forces to develop Drone as First Responders (DFR) through funding of the NPCC Drones Programme since 2022"
+     second reader: The programme has received support through funding since 2022.
+   ids: a43cf0e3-a573-45c1-876e-14273cfe4dbc,8dad27eb-719c-4d9f-8d06-21751dd3dc30

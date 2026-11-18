@@ -1,0 +1,40 @@
+Lincolnshire Police | Lincolnshire Police · 6 facts waiting
+
+#1 stage · second reader: - · {"stage":"deployed"}
+   page: Drones and Public Safety in Europe · https://enterprise-insights.dji.com/blog/drones-and-public-safety-in-europe · published 2026-11-03 · [b66affc3-09be-45c3-b852-843d585413e8]
+   - stage = "deployed" · words: "Lincolnshire Police in the UK continues to be a great example for departments in the region looking to utilize drones and thermal technologies to help save lives and mitigate risks"
+   ids: 4f44187e-17c7-4370-b95c-6a7ea4673716
+
+#2 money/tender · second reader: ok · {"tender.reference":"PCC/PROC/1017","tender.estimatedValue":"£23,380"}
+   page: Procurement of Drones - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/fd3154c1-8106-427d-8783-07c18766eae2 · published 2026-11-05 · [68a6e5b1-6106-4d82-ba12-fe6a80b68100]
+   - tender.reference = "PCC/PROC/1017" · words: "#### **Procurement reference** PCC/PROC/1017"
+     second reader: The procurement reference is stated exactly as PCC/PROC/1017.
+   - tender.estimatedValue = "£23,380" · words: "#### **Value of contract** £23,380"
+     second reader: The contract summary lists the value as £23,380.
+   ids: ebfee988-8436-4aad-af95-b2cc584a2786,476619ad-0493-47f6-8008-9aa6f166cfc7
+
+#3 money/tender · second reader: ok · {"tender.estimatedValue":"£159,923 in year 1"}
+   page: https://lincolnshire-pcc.gov.uk/wp-content/uploads/2024/07/20-2024-Drones-FINAL-PUBLIC.pdf · https://lincolnshire-pcc.gov.uk/wp-content/uploads/2024/07/20-2024-Drones-FINAL-PUBLIC.pdf · published 2026-11-05 · [6ea2efc6-30e9-48dd-a25c-a1077a572ddc]
+   - tender.estimatedValue = "£159,923 in year 1" · words: "This will result in an estimated capital cost of £114,308 and £45,615 revenue, giving a total of £159,923 in year 1."
+     second reader: The passage states a total of £159,923 in year 1.
+   ids: 23ab24ed-1071-46b5-bea1-c0116e933f36
+
+#4 money/tender · second reader: ok · {"tender.estimatedValue":"£62,090"}
+   page: https://lincolnshire-pcc.gov.uk/wp-content/uploads/2024/07/20-2024-Drones-FINAL-PUBLIC.pdf · https://lincolnshire-pcc.gov.uk/wp-content/uploads/2024/07/20-2024-Drones-FINAL-PUBLIC.pdf · published 2026-11-05 · [6ea2efc6-30e9-48dd-a25c-a1077a572ddc]
+   - tender.estimatedValue = "£62,090" · words: "Annual revenue costs of £62,090 will be required thereafter to run and maintain the equipment and provide staffing."
+     second reader: The passage states annual revenue costs of £62,090 thereafter.
+   ids: 8f21e137-fa34-4322-bdca-bf57abfb5e42
+
+#5 money/tender · second reader: missed · {"tender.estimatedValue":"£114,308"}
+   page: https://lincolnshire-pcc.gov.uk/wp-content/uploads/2024/07/20-2024-Drones-FINAL-PUBLIC.pdf · https://lincolnshire-pcc.gov.uk/wp-content/uploads/2024/07/20-2024-Drones-FINAL-PUBLIC.pdf · published 2026-11-05 · [6ea2efc6-30e9-48dd-a25c-a1077a572ddc]
+   - tender.estimatedValue = "£114,308" · words: "Estimated capital costs of £114,308 for equipment to be funded from the already approved capital equipment replacement budget."
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "£45,615" · words: "It is proposed that the revenue costs for the uplift in resourcing of £45,615 are to be funded from the Performance and Productivity Reserve in year 1."
+     second reader: Found by the second reader.
+   ids: a6ae663f-e7c0-44c3-880f-6ca4fa008238,b1d1d70d-36f8-41f1-ae76-e069e396ed58
+
+#6 people · second reader: - · {"role":"Sgt.","proofType":"quoted"}
+   page: Drones and Public Safety in Europe · https://enterprise-insights.dji.com/blog/drones-and-public-safety-in-europe · published 2026-11-03 · [b66affc3-09be-45c3-b852-843d585413e8]
+   - role = "Sgt." · words: "“Drones provide a more flexible and cost-effective air asset compared with the National Police Air Service helicopter alternative,” Sgt. Ed Delderfield told Commercial Drone Professional."
+   - proofType = "quoted" · words: "“Drones provide a more flexible and cost-effective air asset compared with the National Police Air Service helicopter alternative,” Sgt. Ed Delderfield told Commercial Drone Professional."
+   ids: e82b5ac7-4384-4dba-820a-fc0497c02a17,a24594ee-32d0-404f-a0f3-b1af85f2270a

@@ -118,7 +118,7 @@ async function researchContext(db: Db, account: { id: string; canonical_name: st
     keywordOverride(db),
   ]);
   const facts = z.array(claimRow).parse(claims.data ?? []);
-  const proven = facts.filter((c) => (c.confidence_override ?? c.confidence) === "confirmed");
+  const proven = facts.filter((c) => (c.confidence_override ?? c.confidence) === "verified");
   const known = proven.map((c) => `${factSentence({ claimType: c.claim_type, accountName: account.canonical_name, personName: c.person?.full_name ?? null, value: c.value, stage: c.stage, eventDate: null, datePrecision: null })} (proven)`);
   const has = (t: string) => proven.some((c) => c.claim_type === t);
   const gaps = [

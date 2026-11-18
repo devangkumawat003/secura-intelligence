@@ -1,0 +1,238 @@
+{
+ "events": [
+  {
+   "key": "drk26",
+   "item": "50d0ef84-97b5-4c76-8797-e29555c721e9",
+   "name": "Drohnen im Bevölkerungsschutz 2026",
+   "year": 2026,
+   "city": "Ingolstadt",
+   "country": "DE",
+   "start": "2026-04-17",
+   "end": "2026-04-18"
+  },
+  {
+   "key": "brk25",
+   "item": "8b80a9c4-3588-49f8-979a-e350d2f7ca5e",
+   "name": "BRK Drone Day",
+   "year": 2025,
+   "city": "Ingolstadt",
+   "country": "DE",
+   "start": "2025-05-24",
+   "end": "2025-05-24"
+  },
+  {
+   "key": "bwik26",
+   "item": "fdfd8d58-209e-4300-ab4e-676eec44e875",
+   "name": "Innovationskonferenz Drohnen",
+   "year": 2026,
+   "city": "Stuttgart",
+   "country": "DE",
+   "start": "2026-02-27",
+   "end": "2026-02-27"
+  },
+  {
+   "key": "dfv26",
+   "item": "4a3ad860-4997-402f-bee7-4798bcc9e6c5",
+   "name": "14. DFV-Bundesfachkongress",
+   "year": 2026,
+   "city": "Berlin",
+   "country": "DE",
+   "start": "2026-10-16",
+   "end": "2026-10-16"
+  },
+  {
+   "key": "etm26",
+   "item": "673abc7f-f168-42e7-a777-49b5e59794af",
+   "name": "Forum Taktische Medizin im Polizeidienst",
+   "year": 2026,
+   "city": "Nürnberg",
+   "country": "DE",
+   "start": "2026-02-24",
+   "end": "2026-02-24"
+  },
+  {
+   "key": "kitz26",
+   "item": "a4a018cf-1782-49ec-8a35-2e5826d40976",
+   "name": "BJV-Kitzcon",
+   "year": 2026,
+   "country": "DE",
+   "start": "2026-03-21",
+   "end": "2026-03-21"
+  }
+ ],
+ "people": [
+  {
+   "key": "augustin",
+   "item": "50d0ef84-97b5-4c76-8797-e29555c721e9",
+   "name": "Robert Augustin",
+   "fullName": "Robert Augustin",
+   "country": "DE",
+   "account": "German Red Cross",
+   "titleWords": "BRK-Landesgeschäftsführer",
+   "title": "BRK-Landesgeschäftsführer",
+   "verified": true
+  },
+  {
+   "key": "fmeier",
+   "item": "8b80a9c4-3588-49f8-979a-e350d2f7ca5e",
+   "name": "Florian Meier",
+   "fullName": "Florian Meier",
+   "country": "DE",
+   "account": "German Red Cross",
+   "titleWords": "BRK regional physician",
+   "title": "BRK regional physician",
+   "verified": false
+  },
+  {
+   "key": "boehringer",
+   "item": "8b80a9c4-3588-49f8-979a-e350d2f7ca5e",
+   "name": "Felix Böhringer",
+   "fullName": "Felix Böhringer",
+   "country": "DE",
+   "account": "German Red Cross",
+   "verified": false
+  },
+  {
+   "key": "tuengler",
+   "item": "4a3ad860-4997-402f-bee7-4798bcc9e6c5",
+   "name": "Grit Tüngler",
+   "fullName": "Grit Tüngler",
+   "country": "DE",
+   "account": "Federal Office of Civil Protection and Disaster Assistance",
+   "titleWords": "Präsidentin Bundesamt für Bevölkerungsschutz und Katastrophenhilfe",
+   "title": "Präsidentin",
+   "verified": true
+  },
+  {
+   "key": "shermann",
+   "item": "4a3ad860-4997-402f-bee7-4798bcc9e6c5",
+   "name": "Stefan Hermann",
+   "fullName": "Stefan Hermann",
+   "country": "DE",
+   "account": "Reutlingen Fire Department (Berufsfeuerwehr)",
+   "titleWords": "Kommandant Feuerwehr Reutlingen",
+   "title": "Kommandant",
+   "verified": true
+  },
+  {
+   "key": "maclean",
+   "item": "673abc7f-f168-42e7-a777-49b5e59794af",
+   "name": "Michael MacLean",
+   "fullName": "Michael MacLean",
+   "country": "DE",
+   "account": "Baden-Württemberg Police",
+   "titleWords": "Institutsbereich Einsatztraining Polizei Baden-Württemberg",
+   "title": "PHK, Institutsbereich Einsatztraining",
+   "verified": true
+  },
+  {
+   "key": "storz",
+   "item": "673abc7f-f168-42e7-a777-49b5e59794af",
+   "name": "Michael Storz",
+   "fullName": "Michael Storz",
+   "country": "DE",
+   "account": "München Fire Department (Berufsfeuerwehr)",
+   "titleWords": "stellv. Fachbereichsleiter Rettungsmedizin Berufsfeuerwehr München",
+   "title": "stellv. Fachbereichsleiter Rettungsmedizin",
+   "verified": true
+  },
+  {
+   "key": "lange",
+   "item": "a4a018cf-1782-49ec-8a35-2e5826d40976",
+   "name": "Roland Lange",
+   "fullName": "Roland Lange",
+   "country": "DE",
+   "account": "Bavarian Mountain Rescue",
+   "titleWords": "LKLD-TECHNIKTEAM HAUSHAM",
+   "title": "LKLD-Technikteam Hausham",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "augustin",
+   "event": "drk26",
+   "role": "attendee",
+   "topic": "Fachtagung Drohnen im Bevölkerungsschutz 2026"
+  },
+  {
+   "person": "fmeier",
+   "event": "brk25",
+   "role": "speaker",
+   "topic": "opening of the BRK Drone Day"
+  },
+  {
+   "person": "boehringer",
+   "event": "brk25",
+   "role": "panellist",
+   "topic": "moderator: specialist programme"
+  },
+  {
+   "person": "tuengler",
+   "event": "dfv26",
+   "role": "speaker",
+   "topic": "Quo Vadis Bevölkerungsschutz: Eine Einordnung aus Sicht des Bundes"
+  },
+  {
+   "person": "shermann",
+   "event": "dfv26",
+   "role": "speaker",
+   "topic": "Drei Tage Stromausfall in Reutlingen"
+  },
+  {
+   "person": "maclean",
+   "event": "etm26",
+   "role": "speaker",
+   "topic": "Tourniquet-Training – Train safe, fight healthy!"
+  },
+  {
+   "person": "storz",
+   "event": "etm26",
+   "role": "speaker",
+   "topic": "Die Amokfahrt von München am 13.02.2025"
+  },
+  {
+   "person": "lange",
+   "event": "kitz26",
+   "role": "speaker",
+   "topic": "Drohnentechnik in der Bergwacht"
+  }
+ ],
+ "presences": [
+  {
+   "event": "drk26",
+   "account": "German Red Cross",
+   "role": "presenter",
+   "item": "50d0ef84-97b5-4c76-8797-e29555c721e9",
+   "words": "sowie aus der DRK-Drohnenforschung Einblicke"
+  },
+  {
+   "event": "drk26",
+   "account": "Bavarian Mountain Rescue",
+   "role": "presenter",
+   "item": "50d0ef84-97b5-4c76-8797-e29555c721e9",
+   "words": "Lastendrohne der Bergwacht Bayern"
+  },
+  {
+   "event": "bwik26",
+   "account": "Baden-Württemberg Police",
+   "role": "delegation",
+   "item": "fdfd8d58-209e-4300-ab4e-676eec44e875",
+   "words": "sowie der Polizei Baden-Württemberg an einem Tisch zusammen"
+  },
+  {
+   "event": "bwik26",
+   "account": "German Federal Police",
+   "role": "delegation",
+   "item": "fdfd8d58-209e-4300-ab4e-676eec44e875",
+   "words": "der Bundespolizei, der Bundeswehr"
+  },
+  {
+   "event": "etm26",
+   "account": "Berlin Police",
+   "role": "presenter",
+   "item": "673abc7f-f168-42e7-a777-49b5e59794af",
+   "words": "Polizei Berlin"
+  }
+ ]
+}

@@ -2,50 +2,32 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Dropdown,
-  DropdownButton,
-  DropdownOverlay,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-  SelectInput,
-  Text,
-  TextArea,
-  Tooltip,
-  TooltipInteractiveWrapper,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Button, ControlledModal } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { DoneCard } from "@/shared/ui/done-card";
 import { requestNavCountsRefresh } from "@/shared/ui/nav-refresh";
 import { BLOCK_REASON_WORDS, BLOCK_STRENGTH_WORDS, BLOCK_TARGET_WORDS } from "@/shared/ui/words";
 import { targetLabel, type ActiveBlock, type BlockTarget } from "../rules/target";
 import { BLOCK_REASONS, blockedByLine, type BlockReason, type BlockStrength } from "../rules/vocab";
 import { blockAction, getActiveBlockAction, unblockAction } from "../server/actions";
+import b from "./blocking.module.css";
 
 export type { ActiveBlock, BlockTarget } from "../rules/target";
 
 type Size = "small" | "medium";
 
-/** "Blocked" (notice) / "Never" (negative) chip, with who/when/why on hover. */
-export function BlockChip({ block, size = "small" }: { block: NonNullable<ActiveBlock>; size?: Size }) {
+/** "Blocked" / "Never" in plain words, with who/when/why on hover. */
+export function BlockChip({ block }: { block: NonNullable<ActiveBlock>; size?: Size }) {
   const word = BLOCK_STRENGTH_WORDS[block.strength];
   const line = blockedByLine({ blockedByName: block.blockedByName ?? null, blockedAt: block.blockedAt ?? null, reason: block.reason ?? null });
   return (
-    <Tooltip content={`${line.charAt(0).toUpperCase()}${line.slice(1)}. ${word.hint}`}>
-      <TooltipInteractiveWrapper>
-        <Badge size={size} color={block.strength === "never" ? "negative" : "notice"}>
-          {word.label}
-        </Badge>
-      </TooltipInteractiveWrapper>
-    </Tooltip>
+    <span
+      className={block.strength === "never" ? b.danger : undefined}
+      style={{ fontWeight: 500 }}
+      title={`${line.charAt(0).toUpperCase()}${line.slice(1)}. ${word.hint}`}
+    >
+      {word.label}
+    </span>
   );
 }
 
@@ -77,51 +59,20 @@ function BlockModal({
   const title = strength === "never" ? `Never show “${label}” again?` : `Block “${label}”?`;
 
   return (
-    <Modal isOpen={isOpen} onDismiss={onDismiss} size="small" accessibilityLabel={title}>
-      <ModalHeader title={title} subtitle={`${BLOCK_TARGET_WORDS[target.kind]} · ${word.hint}`} />
-      <ModalBody>
-        <Box display="flex" flexDirection="column" gap="spacing.4">
-          <Dropdown selectionType="single">
-            <SelectInput
-              label="Why?"
-              necessityIndicator="required"
-              isRequired
-              placeholder="Pick a reason"
-              value={reason ?? undefined}
-              validationState={touched && !reason ? "error" : "none"}
-              errorText="Pick a reason."
-              onChange={({ values }) => {
-                const v = BLOCK_REASONS.find((r) => r === values[0]);
-                setReason(v ?? null);
-              }}
-            />
-            <DropdownOverlay>
-              <ActionList>
-                {BLOCK_REASONS.map((r) => (
-                  <ActionListItem key={r} value={r} title={BLOCK_REASON_WORDS[r]} />
-                ))}
-              </ActionList>
-            </DropdownOverlay>
-          </Dropdown>
-          <TextArea
-            label="Note (optional)"
-            value={note}
-            onChange={({ value }) => setNote(value ?? "")}
-            numberOfLines={2}
-            maxCharacters={500}
-          />
-          {error && <Alert color="negative" emphasis="subtle" isFullWidth isDismissible={false} description={error} />}
-        </Box>
-      </ModalBody>
-      <ModalFooter>
-        <Box display="flex" justifyContent="flex-end" gap="spacing.3">
-          <Button variant="tertiary" onClick={onDismiss} isDisabled={isLoading}>
+    <ControlledModal
+      isOpen={isOpen}
+      onDismiss={onDismiss}
+      title={title}
+      description={`${BLOCK_TARGET_WORDS[target.kind]}: ${word.hint}`}
+      footer={
+        <>
+          <Button variant="text" onClick={onDismiss} disabled={isLoading}>
             Cancel
           </Button>
           <Button
             variant="primary"
-            icon={strength === "never" ? ACTION_ICONS.never : ACTION_ICONS.block}
-            isLoading={isLoading}
+            disabled={isLoading}
+            aria-busy={isLoading}
             onClick={() => {
               setTouched(true);
               if (reason) onConfirm(reason, note.trim());
@@ -129,9 +80,40 @@ function BlockModal({
           >
             {word.action}
           </Button>
-        </Box>
-      </ModalFooter>
-    </Modal>
+        </>
+      }
+    >
+      <label className={k.field}>
+        <span className={k.small}>Why? (required)</span>
+        <select
+          className={k.control}
+          required
+          value={reason ?? ""}
+          aria-invalid={touched && !reason ? true : undefined}
+          onChange={(e) => {
+            const v = BLOCK_REASONS.find((r) => r === e.target.value);
+            setReason(v ?? null);
+          }}
+        >
+          <option value="">Pick a reason</option>
+          {BLOCK_REASONS.map((r) => (
+            <option key={r} value={r}>
+              {BLOCK_REASON_WORDS[r]}
+            </option>
+          ))}
+        </select>
+        {touched && !reason ? <span className={k.errorText}>Pick a reason.</span> : null}
+      </label>
+      <label className={k.field}>
+        <span className={k.small}>Note (optional)</span>
+        <textarea className={k.control} value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} />
+      </label>
+      {error && (
+        <p className={k.errorText} role="alert">
+          {error}
+        </p>
+      )}
+    </ControlledModal>
   );
 }
 
@@ -149,6 +131,7 @@ export function BlockButton({ target, current, size = "small" }: { target: Block
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [menuOpen, setMenuOpen] = useState(false);
   const selfLoading = current === undefined;
   const targetKey = JSON.stringify(target);
 
@@ -194,61 +177,62 @@ export function BlockButton({ target, current, size = "small" }: { target: Block
 
   if (done) {
     return (
-      <Box maxWidth="480px">
+      <div style={{ maxWidth: 480 }}>
         <DoneCard message={done} onGone={() => setDone(null)} />
-      </Box>
+      </div>
     );
   }
   if (block === undefined) return null; // still looking it up
 
-  const reasonOf = (b: ActiveBlock) => BLOCK_REASONS.find((r) => r === b?.reason) ?? null;
+  const reasonOf = (bl: ActiveBlock) => BLOCK_REASONS.find((r) => r === bl?.reason) ?? null;
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.2">
+    <div className={b.stack}>
       {block ? (
-        <Box display="flex" alignItems="center" gap="spacing.2" flexWrap="wrap">
+        <div className={b.wrap}>
           <BlockChip block={block} size={size} />
-          <Button
-            variant="tertiary"
-            size="small"
-            icon={block.strength === "never" ? ACTION_ICONS.block : ACTION_ICONS.never}
-            isDisabled={isPending}
-            onClick={() => setModal(block.strength === "never" ? "block" : "never")}
-          >
+          <Button variant="text" disabled={isPending} onClick={() => setModal(block.strength === "never" ? "block" : "never")}>
             {block.strength === "never" ? "Change to Block" : "Change to Never"}
           </Button>
-          <Button variant="tertiary" size="small" icon={ACTION_ICONS.unblock} isLoading={isPending} onClick={() => unblock(block.blockId)}>
+          <Button variant="text" disabled={isPending} aria-busy={isPending} onClick={() => unblock(block.blockId)}>
             Unblock
           </Button>
-        </Box>
+        </div>
       ) : (
-        <Box>
-          <Dropdown>
-            <DropdownButton variant="tertiary" size={size} icon={ACTION_ICONS.block} isDisabled={isPending}>
-              Block
-            </DropdownButton>
-            <DropdownOverlay>
-              <ActionList>
-                {(["block", "never"] as const).map((s) => (
-                  <ActionListItem
-                    key={s}
-                    value={s}
-                    title={BLOCK_STRENGTH_WORDS[s].action}
-                    description={BLOCK_STRENGTH_WORDS[s].hint}
-                    intent={s === "never" ? "negative" : undefined}
-                    onClick={() => setModal(s)}
-                  />
-                ))}
-              </ActionList>
-            </DropdownOverlay>
-          </Dropdown>
-        </Box>
+        <div
+          className={b.menuWrap}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setMenuOpen(false);
+          }}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMenuOpen(false);
+          }}
+        >
+          <Button variant="secondary" aria-haspopup="menu" aria-expanded={menuOpen} disabled={isPending} onClick={() => setMenuOpen((v) => !v)}>
+            Block
+          </Button>
+          {menuOpen ? (
+            <div className={b.menu} role="menu">
+              {(["block", "never"] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  role="menuitem"
+                  className={`${b.menuItem} ${s === "never" ? b.danger : ""}`}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setModal(s);
+                  }}
+                >
+                  <span>{BLOCK_STRENGTH_WORDS[s].action}</span>
+                  <span className={k.small}>{BLOCK_STRENGTH_WORDS[s].hint}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
       )}
-      {error && !modal && (
-        <Text size="small" color="feedback.text.negative.intense">
-          {error}
-        </Text>
-      )}
+      {error && !modal && <span className={k.errorText}>{error}</span>}
       {modal && (
         <BlockModal
           key={modal}
@@ -265,6 +249,6 @@ export function BlockButton({ target, current, size = "small" }: { target: Block
           }}
         />
       )}
-    </Box>
+    </div>
   );
 }

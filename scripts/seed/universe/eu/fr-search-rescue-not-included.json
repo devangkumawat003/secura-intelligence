@@ -1,0 +1,15 @@
+{
+  "country": "FR",
+  "not_included": [
+    {
+      "native_name": "Fédération nationale de protection civile",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Not found in SIRENE by name ('UNION NATIONALE DE PROTECTION CIVILE' 490484540 is a different body). Check by hand."
+    },
+    {
+      "native_name": "CRS montagne / police mountain rescue",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Units of the Police nationale; not looked up."
+    }
+  ]
+}

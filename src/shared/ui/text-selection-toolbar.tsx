@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Box } from "@razorpay/blade/components";
+import s from "./ui.module.css";
 
 /** Where the selection is, in page coordinates (viewport rect + scroll). */
 export type SelectionAnchor = { top: number; bottom: number; left: number; right: number };
@@ -90,7 +90,8 @@ export function TextSelectionToolbar({
   }, [autoFocus]);
 
   if (typeof document === "undefined") return null;
-  const maxLeft = window.scrollX + document.documentElement.clientWidth - TOOLBAR_WIDTH - 8;
+  const width = Math.min(TOOLBAR_WIDTH, document.documentElement.clientWidth - 16);
+  const maxLeft = window.scrollX + document.documentElement.clientWidth - width - 8;
   const left = Math.max(window.scrollX + 8, Math.min(anchor.left, maxLeft));
 
   return createPortal(
@@ -98,21 +99,11 @@ export function TextSelectionToolbar({
       ref={ref}
       role="toolbar"
       aria-label={label}
-      style={{ position: "absolute", top: anchor.bottom + 8, left, width: TOOLBAR_WIDTH, zIndex: 1000 }}
+      style={{ position: "absolute", top: anchor.bottom + 8, left, width, zIndex: 1000 }}
     >
-      <Box
-        padding="spacing.4"
-        borderRadius="medium"
-        borderWidth="thin"
-        borderColor="surface.border.gray.muted"
-        backgroundColor="surface.background.gray.intense"
-        elevation="highRaised"
-        display="flex"
-        flexDirection="column"
-        gap="spacing.3"
-      >
+      <div className={s.toolbar}>
         {children}
-      </Box>
+      </div>
     </div>,
     document.body,
   );

@@ -1,0 +1,8 @@
+# UK docks, web part: for the owner to add by hand (11 Nov 2026)
+
+1. **North Yorkshire Police docks.** The only source is an event speaker bio ("five docks operating above the city of York and Harrogate", `24b6bcd8`). Open the North Yorkshire Full Council pack of 15 Jul 2026 (`https://edemocracy.northyorks.gov.uk/documents/g20673/Public%20reports%20pack%20Wednesday%2015-Jul-2026%2010.30%20Full%20Council.pdf?T=10`, timed out for us) and the force or PFCC pages for the dock maker. Add any page you find as pasted text with its address.
+2. **Facebook and YouTube videos we may not collect:** Cleveland Police "Drone as First Responder takes off in Cleveland" (facebook.com/clevelandpolice/videos/2310293899490757), Heliguy "DFR is proving its worth in London" (facebook.com/heliguydotcom/videos/1308364388174896), Kent Police drone video (facebook.com/kentpolice/videos/1741211623145373). If one names the dock maker, add it as a team note with the post address.
+3. **Police Aviation News, November 2026** (`policeaviationnews.info/index_html_files/367PANNovember2026.pdf`): the site's certificate failed and there is no Wayback copy. Add it as an uploaded file if you can download it.
+4. **NPCC Police Science magazine, issue 3** ("Transforming Policing from Above: The NPCC Drones portfolio…"): HTTP 404, no Wayback copy.
+5. **Hampshire/TVP "IDI Automated Deployment System (ADS)"** (`da9b22e9`): the maker "IDI" is not identified on any page we have. Confirm who makes it, and which dock is now in Southampton.
+6. **Kent and Cheshire:** NPCC names Gravesend (Kent) and the Mayor's answer names Cheshire as DFR trial areas, but no page with dock words was found for either force.

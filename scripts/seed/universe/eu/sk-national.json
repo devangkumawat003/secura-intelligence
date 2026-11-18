@@ -1,0 +1,50 @@
+{
+  "country": "SK",
+  "source_list": "RPO register (Štatistický úrad SR) and TED buyer names, feed sk-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of Defence of the Slovak Republic",
+      "native_name": "Ministerstvo obrany Slovenskej republiky",
+      "country": "SK",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api.statistics.sk/rpo/v1/entity/9667406",
+      "checked_on": "2026-11-12",
+      "notes": "RPO register record (Štatistický úrad SR) saved as page d2c0e019: 'Ministerstvo obrany Slovenskej republiky', IČO 30845572, seat Bratislava - mestská časť Nové Mesto, Námestie generála Viesta 11694/2, 83247, RPO id 9667406. Buys for the armed forces and the Vojenská polícia (map §B)."
+    },
+    {
+      "name": "Financial Directorate of the Slovak Republic (customs)",
+      "native_name": "Finančné riaditeľstvo Slovenskej republiky",
+      "country": "SK",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api.statistics.sk/rpo/v1/entity/9389323",
+      "checked_on": "2026-11-12",
+      "notes": "RPO register record (Štatistický úrad SR) saved as page ffec991e: 'Finančné riaditeľstvo Slovenskej republiky', IČO 42499500, seat Banská Bystrica, Lazovná 5952/63, 97401, RPO id 9389323. Runs the customs offices: 'Finančné riaditeľstvo, daňové úrady, colné úrady a Kriminálny úrad finančnej správy' (§ 2 zákona 35/2019, page c92253b7)."
+    },
+    {
+      "name": "Prison and Court Guard Corps (General Directorate)",
+      "native_name": "Generálne riaditeľstvo Zboru väzenskej a justičnej stráže",
+      "country": "SK",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/753018-2026",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer name on 85 Slovak notices, latest 2026-10-30 (notice 753018-2026); extract saved as page 6e744e6a. Not found in the RPO search. Zbor väzenskej a justičnej stráže, zákon 4/2001 (page d7d491cc)."
+    },
+    {
+      "name": "EMS Operations Centre of the Slovak Republic",
+      "native_name": "Operačné stredisko záchrannej zdravotnej služby Slovenskej republiky",
+      "country": "SK",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api.statistics.sk/rpo/v1/entity/9389143",
+      "checked_on": "2026-11-12",
+      "notes": "RPO register record (Štatistický úrad SR) saved as page 27af8a0b: 'Operačné stredisko záchrannej zdravotnej služby Slovenskej republiky', IČO 36076643, seat Bratislava - mestská časť Ružinov, Trnavská cesta 8/A, 82108, RPO id 9389143. 'Operačné stredisko záchrannej zdravotnej služby zriaďuje ministerstvo zdravotníctva' (§ 3 zákona 579/2004, page b0f3a110)."
+    }
+  ]
+}

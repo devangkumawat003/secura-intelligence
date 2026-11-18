@@ -96,13 +96,13 @@ async function afterSave(ctx: SaveContext, itemId: string, created: boolean, tex
  * closest public copy is saved at its own archive address with "(Wayback Machine copy of <day>)" in the title.
  * A malformed or private address is still refused.
  */
-export async function openAndSave(ctx: SaveContext, url: string): Promise<SaveOutcome> {
-  const live = await openAndSaveLive(ctx, url);
+export async function openAndSave(ctx: SaveContext, url: string, opts: { force?: boolean } = {}): Promise<SaveOutcome> {
+  const live = await openAndSaveLive(ctx, url, opts.force ?? false);
   const blocked = live.kind === "failed";
   if (!blocked) return live;
   const copy = await waybackCopy(url);
   if (!copy) return { ...live, reason: `${live.reason} (no usable Wayback Machine copy either)` };
-  const known = await knownItem(ctx.db, copy.viewUrl);
+  const known = opts.force ? null : await knownItem(ctx.db, copy.viewUrl);
   if (known) {
     await ctx.db.rpc("record_feed_hit", { p_feed_id: ctx.feedId, p_source_item_id: known, p_job_run_id: ctx.runId ?? undefined, p_account_hint_id: ctx.accountHintId ?? undefined, p_word_sort: "maybe" });
     return { kind: "known", itemId: known };
@@ -112,8 +112,9 @@ export async function openAndSave(ctx: SaveContext, url: string): Promise<SaveOu
   return afterSave(ctx, saved.itemId, saved.created, saved.text, saved.title);
 }
 
-async function openAndSaveLive(ctx: SaveContext, url: string): Promise<SaveOutcome> {
-  const known = await knownItem(ctx.db, url);
+/** `force` (Review queue › Processing errors › Retry): fetch again even though the address is saved already. */
+async function openAndSaveLive(ctx: SaveContext, url: string, force: boolean): Promise<SaveOutcome> {
+  const known = force ? null : await knownItem(ctx.db, url);
   if (known) {
     await ctx.db.rpc("record_feed_hit", { p_feed_id: ctx.feedId, p_source_item_id: known, p_job_run_id: ctx.runId ?? undefined, p_account_hint_id: ctx.accountHintId ?? undefined, p_word_sort: "maybe" });
     return { kind: "known", itemId: known };

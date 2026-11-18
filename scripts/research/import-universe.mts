@@ -69,7 +69,9 @@ if (cmd === "upload") {
   const wanted = only ? new Set(only.split(",")) : null;
   const { decideImportRowAction } = await import("@/modules/imports/server/actions");
   for (const row of await rows(batchId)) {
-    if (row.decided_at || row.status !== "review" || (wanted && !wanted.has(String(row.row_number)))) continue;
+    // ALSO_MATCHED=1 also takes look-alike rows the import marked "matched" (similar name, never exact), listed by row number.
+    const statuses = process.env.ALSO_MATCHED === "1" ? ["review", "matched"] : ["review"];
+    if (row.decided_at || !statuses.includes(row.status) || (wanted && !wanted.has(String(row.row_number)))) continue;
     const res = await decideImportRowAction({ rowId: row.id, decision: decision as "new" | "match" | "skip", reason: reason.replace("{match}", row.match_name ?? "") });
     console.log(`${row.row_number} ${row.name}: ${res.message}`);
   }

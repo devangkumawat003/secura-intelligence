@@ -1,0 +1,20 @@
+{
+  "country": "FR",
+  "not_included": [
+    {
+      "native_name": "Groupements de gendarmerie départementale (92 in metropolitan France)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Under the 13 régions de gendarmerie (added). Brief: take the gendarmerie regional bodies; buying is central (country-map C). The 5 overseas groupements are added because the directory lists no région there."
+    },
+    {
+      "native_name": "Brigades de gendarmerie (3,069 entries)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Local units; out of the buying level."
+    },
+    {
+      "native_name": "Commandement des écoles, Commandement du soutien opérationnel, réserves, CRCS",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Training, support and recruitment; not operational buyers on a saved page."
+    }
+  ]
+}

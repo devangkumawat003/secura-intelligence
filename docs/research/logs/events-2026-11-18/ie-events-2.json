@@ -1,0 +1,18 @@
+{
+ "events": [
+  {"key":"cbpc26","item":"05fc5fff-cebe-4209-b4a3-315dbbb3a3da","name":"Cross Border Police Conference","year":2026,"city":"Cavan","country":"IE","start":"2026-03-02","end":"2026-03-02"},
+  {"key":"omcb26","item":"09c5c42e-6257-421c-9677-d68f3e53a90e","name":"Strengthening Cross-Border Emergency Medical Services","year":2026,"city":"Dublin","country":"IE","start":"2026-10-02","end":"2026-10-02"}
+ ],
+ "people": [
+  {"key":"kelly_gc","item":"05fc5fff-cebe-4209-b4a3-315dbbb3a3da","name":"Justin Kelly","fullName":"Justin Kelly","country":"IE","account":"An Garda Síochána","titleWords":"Garda Commissioner","title":"Garda Commissioner","verified":true},
+  {"key":"coote","item":"09c5c42e-6257-421c-9677-d68f3e53a90e","name":"Brian Coote","fullName":"Brian Coote","country":"IE","account":"Order of Malta Ireland","titleWords":"National Director of the Order of Malta Ambulance Corp in Ireland","title":"National Director, Order of Malta Ambulance Corps","verified":true}
+ ],
+ "appearances": [
+  {"person":"kelly_gc","event":"cbpc26","role":"speaker","topic":"opening the conference"},
+  {"person":"coote","event":"omcb26","role":"panellist","topic":"moderator: led the discussions on No Roaming for EMS"}
+ ],
+ "presences": [
+  {"event":"cbpc26","account":"An Garda Síochána","role":"delegation","item":"05fc5fff-cebe-4209-b4a3-315dbbb3a3da","words":"Law Enforcement Agencies in Attendance include"},
+  {"event":"cbpc26","account":"Revenue Commissioners","role":"delegation","item":"05fc5fff-cebe-4209-b4a3-315dbbb3a3da","words":"Irish Revenue Customs"}
+ ]
+}

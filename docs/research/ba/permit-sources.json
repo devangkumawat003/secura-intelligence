@@ -1,0 +1,34 @@
+{
+  "country": "BA",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Direkcija za civilnu avijaciju Bosne i Hercegovine (BHDCA)",
+    "url": "https://www.bhdca.gov.ba/index.php/en/drone"
+  },
+  "stateOperations": {
+    "summary": "The BHDCA drone rule (Sl. glasnik BiH 51/20) does not apply to drones used by state bodies (army, police, SAR, customs, intelligence), 'osim u dijelu upisa u evidenciju': state drones must still be entered in the BHDCA record. Foreign forces need approval from the competent BiH institution; flights near the border need Border Police consent.",
+    "published": "nothing found: the BHDCA record (evidencija) is not public.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page 74859728 (address in the database)",
+        "words": "se ne primjenjuju na dronove koji se koriste za potrebe državnih organa (vojska, policija, služba traganja i spasavanja, carina, sigurnosno-obavještajne službe i slično), osim u dijelu upisa u evidenciju",
+        "english": "do not apply to drones used for state bodies (army, police, SAR, customs, intelligence and similar), except for entry in the record"
+      }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    {
+      "what": "The BHDCA drone record (evidencija dronova) or any list of approvals",
+      "searched": [
+        "https://www.bhdca.gov.ba/index.php/en/drone (rule summary, no documents)",
+        "site:bhdca.gov.ba dronovi evidencija lista operatora"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "State drones in BiH must be entered in the BHDCA record. An access-to-information request (Zakon o slobodi pristupa informacijama) could return a list of police and civil-protection drone holders. Should we send one?"
+  ]
+}

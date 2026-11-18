@@ -1,8 +1,13 @@
+import { isScrambledText } from "@/shared/scrambled-text";
+import { futureIntentPhrases, vendorMentions } from "@/modules/claims";
+import { normaliseDockCounts, type DockCountChange } from "./dock-counts";
+import { describesInstalledDrone, dockGroupKey, dockGroupsNamingADock, dockRowProblem } from "./dock-identity";
 import { foldForMatch, parseStatedDate, statedDateMatches, valueInWords, type StatedDatePrecision } from "./grounding";
 import { checkQuote } from "./quote-check";
 import { isUnknownVendorAnswer, mentionsDock } from "./dock-words";
 import {
   ANSWER_CHAMPION_ROLES,
+  ANSWER_CONTACT_STATUSES,
   ANSWER_FIELDS,
   ANSWER_PROOF_TYPES,
   ANSWER_STAGES,
@@ -21,6 +26,7 @@ export const ANSWER_REJECT_REASONS = [
   "page_missing",
   "unknown_field",
   "words_not_on_page",
+  "words_unreadable",
   "value_not_in_words",
   "bad_choice",
   "stage_overstated",
@@ -28,6 +34,7 @@ export const ANSWER_REJECT_REASONS = [
   "date_without_fact",
   "person_unknown",
   "person_not_named",
+  "not_a_dock",
 ] as const;
 export type AnswerRejectReason = (typeof ANSWER_REJECT_REASONS)[number];
 
@@ -35,6 +42,7 @@ export const ANSWER_REJECT_WORDS: Record<AnswerRejectReason, string> = {
   page_missing: "its page could not be saved or read",
   unknown_field: "not a field the review screen knows",
   words_not_on_page: "the words are not on the saved page",
+  words_unreadable: "the words are not readable text (scrambled page text)",
   value_not_in_words: "the value is not inside the words",
   bad_choice: "not one of the allowed choices",
   stage_overstated: "future-intent words cannot carry this stage",
@@ -42,6 +50,7 @@ export const ANSWER_REJECT_WORDS: Record<AnswerRejectReason, string> = {
   date_without_fact: "a date with no fact in its group",
   person_unknown: "names a person not listed under people",
   person_not_named: "the words do not name this person",
+  not_a_dock: "about a drone or other aircraft, not a dock",
 };
 
 export type CheckedAnswer = AnswerRow & { start: number; end: number; quote: string };
@@ -52,11 +61,17 @@ export type AnswerCheckResult = {
   rejected: RejectedAnswer[];
   /** Pages the set refers to that had no text. */
   missingPages: string[];
+  /** Dock counts the dock-count rule set before the checks (`normaliseDockCounts`). */
+  dockCounts: DockCountChange[];
+  /** Deployed / Expanded answers whose words say the future, kept as Intent (owner decision 25). */
+  retagged: { row: AnswerRow; from: string; phrases: string[] }[];
 };
 
-/** Future-intent phrases that never carry "deployed" (the same list as the stage rule's spirit, kept local to stay pure and client-safe). */
-export const FUTURE_WORDS =
-  /\b(will|plans? to|planning to|aims? to|intends? to|is launching|are launching|proposed|scheduled to|is set to|are set to|soll(en)?|wird|werden|skal|vil|zal|zullen|va a|vai|prévoit|plans?)\b/i;
+/**
+ * Future-intent words (one list for the app: `DEFAULT_FUTURE_INTENT_PHRASES` in claims/rules/stage.ts).
+ * Kept as an object with `test` for the Kundli scorer.
+ */
+export const FUTURE_WORDS = { test: (words: string): boolean => futureIntentPhrases(words).length > 0 };
 
 const datePrecision = (v: string): StatedDatePrecision | null => (/^\d{4}$/.test(v) ? "year" : /^\d{4}-\d{2}$/.test(v) ? "month" : /^\d{4}-\d{2}-\d{2}$/.test(v) ? "day" : null);
 const dateIso = (v: string) => (v.length === 4 ? `${v}-01-01` : v.length === 7 ? `${v}-01` : v);
@@ -68,14 +83,21 @@ const nameIn = (words: string, name: string) => {
   return !!last && (w.includes(foldForMatch(name)) || w.includes(last));
 };
 
-export function checkAnswerSet(set: AnswerSet, pageText: (url: string) => string | null): AnswerCheckResult {
+export function checkAnswerSet(input: AnswerSet, pageText: (url: string) => string | null): AnswerCheckResult {
+  // The dock-count rule first (an explicit dock count wins; dock-based drones = docks); every row it writes still
+  // goes through the checks below, so its value must be inside words that are on the page.
+  const { set, changes: dockCounts } = normaliseDockCounts(input);
   const ok: CheckedAnswer[] = [];
   const rejected: RejectedAnswer[] = [];
   const missing = new Set<string>();
   const people = new Set(set.people.map((p) => p.name));
   const groups = new Map<string, Set<AnswerQuestion>>();
+  const retagged: AnswerCheckResult["retagged"] = [];
+  // Owner, 18 Nov 2026: a dock fact must be about a dock. Decided per group (maker, model, count and site of one fact).
+  const dockGroups = dockGroupsNamingADock(set.answers);
 
-  set.answers.forEach((row, i) => {
+  set.answers.forEach((given, i) => {
+    let row = given;
     const reject = (reason: AnswerRejectReason, detail?: string) => rejected.push({ row, reason, detail });
     const fields: readonly string[] = ANSWER_FIELDS[row.question];
     if (!fields.includes(row.field)) return reject("unknown_field", row.field);
@@ -84,26 +106,49 @@ export function checkAnswerSet(set: AnswerSet, pageText: (url: string) => string
       missing.add(row.sourceUrl);
       return reject("page_missing", row.sourceUrl);
     }
-    const hit = checkQuote({ pageText: text, quote: row.words });
+    let hit = checkQuote({ pageText: text, quote: row.words });
     if (!hit.found) return reject("words_not_on_page");
+    // A quote that is not readable language (ROT47-scrambled paywall text saved before decoding) is never kept.
+    if (isScrambledText(row.words)) return reject("words_unreadable");
     const v = String(row.value);
 
     switch (row.question) {
-      case "dock":
+      case "dock": {
         // Owner, 3 Nov 2026: a dock proven by the words but with no maker named → vendor "Unknown",
         // allowed only when the words themselves name a dock (drone-in-a-box, docking station…).
         if (row.field === "vendor" && isUnknownVendorAnswer(row.value)) {
-          if (!mentionsDock(row.words)) return reject("bad_choice", "Unknown vendor needs words that name a dock");
+          if (!mentionsDock(row.words)) return reject("not_a_dock", "an Unknown maker needs words that name a dock");
           break;
         }
         if (row.field === "count") {
           if (typeof row.value !== "number" || !Number.isInteger(row.value) || row.value <= 0) return reject("bad_choice", "count must be a whole number");
           if (!valueInWords("number", row.value, row.words)) return reject("value_not_in_words");
-        } else if (!valueInWords("text", v, row.words)) return reject("value_not_in_words");
+        } else if (!valueInWords("text", v, row.words)) {
+          // Owner decision 25: a maker named elsewhere on the same page (DJI in the next sentence) is kept, with the
+          // sentence that names it as the row's words, so the quote is still exactly on the page.
+          const named = row.field === "vendor" ? vendorMentions(text).find((m) => m.vendor.toLowerCase() === v.trim().toLowerCase()) : undefined;
+          if (!named) return reject("value_not_in_words");
+          const moved = checkQuote({ pageText: text, quote: named.words });
+          if (!moved.found) return reject("value_not_in_words");
+          row = { ...row, words: named.words };
+          hit = moved;
+        }
+        // Owner, 18 Nov 2026: the fact must be about a dock (`rules/dock-identity.ts`). Last, so a maker moved to the
+        // sentence that names it (above) is judged on that sentence too.
+        const problem = dockRowProblem(row, (dockGroups.get(dockGroupKey(given, i)) ?? false) || mentionsDock(row.words) || describesInstalledDrone(row.words));
+        if (problem) return reject("not_a_dock", problem.detail);
         break;
+      }
       case "stage":
         if (!(ANSWER_STAGES as readonly string[]).includes(v)) return reject("bad_choice", `stage must be one of ${ANSWER_STAGES.join(", ")}`);
-        if ((v === "deployed" || v === "expanded") && FUTURE_WORDS.test(row.words)) return reject("stage_overstated");
+        if (v === "deployed" || v === "expanded") {
+          // Owner decision 25: "will deploy" is a plan, so the fact is kept as Intent instead of being thrown away.
+          const phrases = futureIntentPhrases(row.words);
+          if (phrases.length > 0) {
+            retagged.push({ row: given, from: v, phrases });
+            row = { ...row, value: "intent" };
+          }
+        }
         break;
       case "money":
         if (row.field === "tender.deadline") {
@@ -118,6 +163,7 @@ export function checkAnswerSet(set: AnswerSet, pageText: (url: string) => string
         if (row.field === "role" && !valueInWords("text", v, row.words)) return reject("value_not_in_words");
         if (row.field === "proofType" && !(ANSWER_PROOF_TYPES as readonly string[]).includes(v)) return reject("bad_choice", `proofType must be one of ${ANSWER_PROOF_TYPES.join(", ")}`);
         if (row.field === "championRole" && !(ANSWER_CHAMPION_ROLES as readonly string[]).includes(v)) return reject("bad_choice", `championRole must be one of ${ANSWER_CHAMPION_ROLES.join(", ")}`);
+        if (row.field === "contact_status" && !(ANSWER_CONTACT_STATUSES as readonly string[]).includes(v)) return reject("bad_choice", `contact_status must be one of ${ANSWER_CONTACT_STATUSES.join(", ")}`);
         break;
       case "date": {
         const p = datePrecision(v);
@@ -146,7 +192,7 @@ export function checkAnswerSet(set: AnswerSet, pageText: (url: string) => string
       }
     }
   }
-  return { ok, rejected, missingPages: [...missing] };
+  return { ok, rejected, missingPages: [...missing], dockCounts, retagged };
 }
 
 /** Every page a set refers to (the name page, people pages, answer pages). */

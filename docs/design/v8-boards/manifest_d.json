@@ -1,0 +1,121 @@
+[
+ {
+  "file": "V8_Fact.dc.html",
+  "title": "Other pages · Fact",
+  "route": "/claims/[id]",
+  "h": 1270,
+  "plan": "Verified shows a green dot next to the fact. Agrees and Disagrees each become a table in a card with Quote and Source columns. Follow-up becomes a card; Mark checked stays the one amber button."
+ },
+ {
+  "file": "V8_SavedPages.dc.html",
+  "title": "Other pages · Saved pages",
+  "route": "/pages",
+  "h": 1930,
+  "plan": "The list of saved pages becomes one table in a card with Page, Trust level and Status columns. The count and \"newest first\" move into the card footer. Search stays above the card."
+ },
+ {
+  "file": "V8_SavedPage.dc.html",
+  "title": "Other pages · Saved page",
+  "route": "/pages/[id]",
+  "h": 1770,
+  "plan": "The page text sits in a card titled The page. Names, AI suggestions, In English and Facts from this page become cards on the right, each in its own colour. The \"changed since\" notice becomes a card."
+ },
+ {
+  "file": "V8_AddPage.dc.html",
+  "title": "Other pages · Add page",
+  "route": "/add-page",
+  "h": 860,
+  "plan": "The form sits in a card, What happens next in a second card. Other ways to add and Something to check regularly? become cards on the right. Save page stays the one amber button."
+ },
+ {
+  "file": "V8_Inbox.dc.html",
+  "title": "Other pages · Inbox",
+  "route": "/inbox",
+  "h": 2410,
+  "plan": "Priority accounts becomes one table in a card: Account, Priority, Tier, Pending review and Next best action. The explanation moves into \"How to read this table\". Verified facts show a green dot; High priority keeps its amber mark."
+ },
+ {
+  "file": "V8_Todo.dc.html",
+  "title": "Other pages · To do",
+  "route": "/todo",
+  "h": 2720,
+  "plan": "Agencies with changes, New agencies and Unassigned pages each become a table in a card, with Show all as the card link. Add a page becomes a card. Save page is the only amber button; Add to the universe becomes a plain button."
+ },
+ {
+  "file": "V8_Champions.dc.html",
+  "title": "Other pages · Champions",
+  "route": "/champions",
+  "h": 2460,
+  "plan": "The champions list becomes one table in a card with select-all and a footer with the count. Possible champion takes the Champion green. Filters stay above the card."
+ },
+ {
+  "file": "V8_Briefs.dc.html",
+  "title": "Other pages · Champion Briefs",
+  "route": "/briefs",
+  "h": 860,
+  "plan": "No brief exists yet, so the empty state stays with its words, now inside a card in the Leads colour."
+ },
+ {
+  "file": "V8_Tenders.dc.html",
+  "title": "Other pages · Tenders",
+  "route": "/tenders",
+  "h": 2440,
+  "plan": "The notice board sits in one card in the Signals colour; each stage column stays grey with white notice cards. Awarded suppliers (last 12 months) becomes a table in a card, with its note under \"How to read this table\"."
+ },
+ {
+  "file": "V8_Waivers.dc.html",
+  "title": "Other pages · Waivers",
+  "route": "/waivers",
+  "h": 2490,
+  "plan": "The six counts become KPI tiles in the Signals colour (Unmatched operators in Accounts blue). The waiver list becomes one table in a card with Operator, Waiver number, Issued, Expiration date and Regulations waived columns."
+ },
+ {
+  "file": "V8_Research.dc.html",
+  "title": "Other pages · Research",
+  "route": "/research",
+  "h": 2410,
+  "plan": "Today this page fails to load (statement timeout), so the board is drawn from the page code with real feeds. Switches and each lane (Official registers, News, Agency websites) become a table in a card. On shows a green dot."
+ },
+ {
+  "file": "V8_ResearchFeed.dc.html",
+  "title": "Other pages · Research feed",
+  "route": "/research/feeds/[id]",
+  "h": 1410,
+  "plan": "Status and Queries become tables in cards; Cadence and budget becomes a card. Runs and Pages found have no rows yet for this watch, so their empty states stay, now inside cards."
+ },
+ {
+  "file": "V8_Blocked.dc.html",
+  "title": "Other pages · Blocked",
+  "route": "/blocked",
+  "h": 1840,
+  "plan": "The blocked list becomes one table in a card in the Settings colour, with the count in the title row and \"newest first\" in the footer. Never keeps its red word; Unblock stays a text button on each row."
+ },
+ {
+  "file": "V8_Reports.dc.html",
+  "title": "Other pages · Reports",
+  "route": "/reports",
+  "h": 900,
+  "plan": "Weekly output becomes a table in a card with right-aligned numbers; the outreach note moves under \"How to read this table\"."
+ },
+ {
+  "file": "V8_ImportsResearch.dc.html",
+  "title": "Other pages · Import research",
+  "route": "/imports/research",
+  "h": 1200,
+  "plan": "Upload answers and The answer format stay as two cards, now with icon tiles in the Settings colour. Upload and check is the one amber button."
+ },
+ {
+  "file": "V8_Universe.dc.html",
+  "title": "Other pages · Import agencies",
+  "route": "/imports/universe",
+  "h": 1830,
+  "plan": "Upload a list becomes a card in the Accounts colour. The list of uploaded files becomes a table in a card with right-aligned counts. Finished shows a green dot."
+ },
+ {
+  "file": "V8_UniverseBatch.dc.html",
+  "title": "Other pages · Import batch",
+  "route": "/imports/universe/[id]",
+  "h": 1590,
+  "plan": "The five counts become KPI tiles. Today nothing is left to decide, so the board shows Show: Done with the real first rows of universe-no.csv in a table card. Added shows a green dot."
+ }
+]

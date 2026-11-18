@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useTransition, type FormEvent } from "react";
-import { Badge, Box, Button, Divider, SegmentedControl, SegmentedControlItem, Text, TextInput } from "@razorpay/blade/components";
+import { Button } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
+import e from "../evidence.module.css";
 import { createEventAction, searchEventsAction } from "../../server/resolve/actions";
 import type { EventCadence, EventType, QueueMention, ResolveActionResult } from "../../server/resolve/types";
-import { MoreDetails, RecordSearch, ResultAlert, SimpleSelect } from "./fields";
+import { MoreDetails, RecordSearch, ResultAlert, SimpleSelect, TextField } from "./fields";
 import { CADENCE_LABELS, EVENT_TYPE_LABELS, MONTH_LABELS, keysOf } from "./labels";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
 
 const COUNTRY = /^[A-Z]{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -97,28 +98,35 @@ export function CreateEventForm({
     });
   }
 
+  const err = (field: Parameters<typeof show>[0], text: string | null | undefined) => (show(field) === "error" ? (text ?? null) : null);
+
   return (
     <form onSubmit={onSubmit} noValidate aria-label={`Add “${mention.rawText}” as an event`}>
-      <Box display="flex" flexDirection="column" gap="spacing.4">
-        <SegmentedControl
-          label="Do we know this event already?"
-          value={mode}
-          onChange={({ value }) => setMode(value === "existing" ? "existing" : "new")}
-        >
-          <SegmentedControlItem value="existing">Yes, find it</SegmentedControlItem>
-          <SegmentedControlItem value="new">No, add it</SegmentedControlItem>
-        </SegmentedControl>
+      <div className={k.stack} style={{ gap: "var(--s4)" }}>
+        <fieldset className={e.fieldset}>
+          <legend className={k.small} style={{ marginBottom: "var(--s2)" }}>
+            Do we know this event already?
+          </legend>
+          <div className={e.actions}>
+            <Button className={e.pressed} aria-pressed={mode === "existing"} onClick={() => setMode("existing")}>
+              Yes, find it
+            </Button>
+            <Button className={e.pressed} aria-pressed={mode === "new"} onClick={() => setMode("new")}>
+              No, add it
+            </Button>
+          </div>
+        </fieldset>
 
         {mode === "existing" ? (
           series ? (
-            <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-              <Badge color="neutral">{series.name}</Badge>
-              <Button icon={ACTION_ICONS.edit} size="small" variant="tertiary" onClick={() => setSeries(null)}>
+            <div className={e.actions}>
+              <span>{series.name}</span>
+              <Button variant="text" onClick={() => setSeries(null)}>
                 Change
               </Button>
-            </Box>
+            </div>
           ) : (
-            <Box display="flex" flexDirection="column" gap="spacing.2">
+            <div className={k.stack} style={{ gap: "var(--s2)" }}>
               <RecordSearch
                 label="Find the event"
                 placeholder="Event name"
@@ -127,35 +135,22 @@ export function CreateEventForm({
                 actionText="Choose"
                 onPick={(o) => setSeries({ id: o.id, name: o.name })}
               />
-              {submitted && errors.series && (
-                <Text size="small" color="feedback.text.negative.intense">
-                  {errors.series}
-                </Text>
-              )}
-            </Box>
+              {submitted && errors.series ? <span className={k.errorText}>{errors.series}</span> : null}
+            </div>
           )
         ) : (
-          <Box display="flex" flexDirection="column" gap="spacing.4">
-            <Box display="grid" gridTemplateColumns={{ base: "1fr", m: "1fr 1fr" }} gap="spacing.4">
-              <TextInput
-                label="Event name"
-                necessityIndicator="required"
-                isRequired
-                helpText="Without the year."
-                value={name}
-                onChange={({ value }) => setName(value ?? "")}
-                validationState={show("name")}
-                errorText={errors.name ?? undefined}
-              />
+          <div className={k.stack} style={{ gap: "var(--s4)" }}>
+            <div className={e.formGrid}>
+              <TextField label="Event name" isRequired helpText="Without the year." value={name} onChange={setName} error={err("name", errors.name)} />
               <SimpleSelect
                 label="How often does it happen?"
                 value={cadence}
                 options={keysOf(CADENCE_LABELS).map((c) => ({ value: c, title: CADENCE_LABELS[c] }))}
                 onChange={(v) => v && setCadence(v)}
               />
-            </Box>
+            </div>
             <MoreDetails label="More about the event">
-              <Box display="grid" gridTemplateColumns={{ base: "1fr", m: "1fr 1fr" }} gap="spacing.4">
+              <div className={e.formGrid}>
                 <SimpleSelect
                   label="Type"
                   value={eventType}
@@ -170,83 +165,65 @@ export function CreateEventForm({
                   options={MONTH_LABELS.map((m, i) => ({ value: String(i + 1), title: m }))}
                   onChange={setUsualMonth}
                 />
-                <TextInput label="Usual city" value={usualCity} onChange={({ value }) => setUsualCity(value ?? "")} />
-                <TextInput
+                <TextField label="Usual city" value={usualCity} onChange={setUsualCity} />
+                <TextField
                   label="Usual country"
                   placeholder="PT"
-                  maxCharacters={2}
+                  maxLength={2}
                   value={usualCountry}
-                  onChange={({ value }) => setUsualCountry((value ?? "").toUpperCase())}
-                  validationState={show("usualCountry")}
-                  errorText={errors.usualCountry ?? undefined}
+                  onChange={(v) => setUsualCountry(v.toUpperCase())}
+                  error={err("usualCountry", errors.usualCountry)}
                 />
-              </Box>
+              </div>
             </MoreDetails>
-          </Box>
+          </div>
         )}
 
-        <Divider />
-        <Box display="grid" gridTemplateColumns={{ base: "1fr", m: "1fr 1fr" }} gap="spacing.4">
-          <TextInput
+        <div className={e.formGrid} style={{ borderTop: "1px solid var(--hairline)", paddingTop: "var(--s4)" }}>
+          <TextField
             label="Which year's event?"
             placeholder="2026"
             value={year}
-            onChange={({ value }) => setYear(value ?? "")}
-            validationState={show("year") === "error" || show("label") === "error" ? "error" : "none"}
-            errorText={errors.year ?? errors.label ?? undefined}
+            onChange={setYear}
+            error={show("year") === "error" || show("label") === "error" ? (errors.year ?? errors.label ?? null) : null}
           />
-        </Box>
+        </div>
         <MoreDetails label="Dates and place">
-          <Box display="grid" gridTemplateColumns={{ base: "1fr", m: "1fr 1fr" }} gap="spacing.4">
-            <TextInput
-              label="Name of this year's event"
-              placeholder="2026"
-              helpText="Usually just the year."
-              value={label}
-              onChange={({ value }) => setLabel(value ?? "")}
-            />
-            <TextInput
+          <div className={e.formGrid}>
+            <TextField label="Name of this year's event" placeholder="2026" helpText="Usually just the year." value={label} onChange={setLabel} />
+            <TextField
               label="Starts"
               placeholder="2026-05-14"
               helpText="Leave empty if not announced yet."
               value={startDate}
-              onChange={({ value }) => setStartDate(value ?? "")}
-              validationState={show("startDate")}
-              errorText={errors.startDate ?? undefined}
+              onChange={setStartDate}
+              error={err("startDate", errors.startDate)}
             />
-            <TextInput
-              label="Ends"
-              placeholder="2026-05-16"
-              value={endDate}
-              onChange={({ value }) => setEndDate(value ?? "")}
-              validationState={show("endDate")}
-              errorText={errors.endDate ?? undefined}
-            />
-            <TextInput label="City" helpText="Empty: the usual city." value={city} onChange={({ value }) => setCity(value ?? "")} />
-            <TextInput
+            <TextField label="Ends" placeholder="2026-05-16" value={endDate} onChange={setEndDate} error={err("endDate", errors.endDate)} />
+            <TextField label="City" helpText="Empty: the usual city." value={city} onChange={setCity} />
+            <TextField
               label="Country"
               placeholder="PT"
               helpText="Empty: the usual country."
-              maxCharacters={2}
+              maxLength={2}
               value={country}
-              onChange={({ value }) => setCountry((value ?? "").toUpperCase())}
-              validationState={show("country")}
-              errorText={errors.country ?? undefined}
+              onChange={(v) => setCountry(v.toUpperCase())}
+              error={err("country", errors.country)}
             />
-          </Box>
+          </div>
         </MoreDetails>
 
         <ResultAlert result={error} onDismiss={() => setError(null)} />
 
-        <Box display="flex" gap="spacing.3">
-          <Button icon={ACTION_ICONS.add} type="submit" variant="primary" isLoading={isPending}>
+        <div className={e.actions}>
+          <Button type="submit" variant="primary" disabled={isPending} aria-busy={isPending}>
             Add event
           </Button>
-          <Button variant="tertiary" onClick={onCancel} isDisabled={isPending}>
+          <Button variant="text" onClick={onCancel} disabled={isPending}>
             Cancel
           </Button>
-        </Box>
-      </Box>
+        </div>
+      </div>
     </form>
   );
 }

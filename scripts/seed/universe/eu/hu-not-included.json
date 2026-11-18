@@ -1,0 +1,55 @@
+{
+  "country": "HU",
+  "not_included": [
+    {
+      "native_name": "Békés, Fejér, Heves, Komárom-Esztergom, Nógrád, Vas, Veszprém vármegyei önkormányzat",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "No TED notice under their name; no other register reached. Gap."
+    },
+    {
+      "native_name": "Budapest districts (23 kerületi önkormányzat)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Names vary on TED (e.g. 'Budapest Főváros VIII. kerület Józsefvárosi Önkormányzat'); only a few seen. Map §B lists districts with közterület-felügyelet as accounts to qualify. Gap."
+    },
+    {
+      "native_name": "Towns (város) other than the 25 megyei jogú városok (322) and villages (2,807)",
+      "proof_url": "https://www.ksh.hu/",
+      "reason": "Cut at county-rank towns (megyei jogú város), the level the map names (§B 'Accounts to qualify')."
+    },
+    {
+      "native_name": "Önkormányzati tűzoltó-parancsnokságok (60) and önkéntes tűzoltó egyesületek (763)",
+      "proof_url": "https://www.katasztrofavedelem.hu/",
+      "reason": "Counted on the BM OKF map (page 6c9134fd); the county name lists were not saved. Gap: add the 60 municipal fire brigades from the county directorate pages."
+    },
+    {
+      "native_name": "County prison institutes (30 bv. intézet)",
+      "proof_url": "https://bv.gov.hu/",
+      "reason": "Units under the BVOP (included); several tender on TED in their own name. Not split."
+    },
+    {
+      "native_name": "Megyei Rendőr-főkapitányság forms on police.hu",
+      "proof_url": "https://www.police.hu/hu/ugyintezes",
+      "reason": "The police.hu units page still writes 'Megyei'; the 'Vármegyei' form from TED is used (same bodies)."
+    },
+    {
+      "native_name": "Komárom-Esztergom Vármegyei Rendőr-főkapitányság, Budapesti Rendőr-főkapitányság, Készenléti Rendőrség, ORFK, BM OKF, Fővárosi and Heves Vármegyei Katasztrófavédelmi Igazgatóság, NAV",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Already accounts (leads-first)."
+    },
+    {
+      "native_name": "Military police (Katonai Rendészeti Központ)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Not on a saved page and not a TED buyer (map §B ⚠). Gap."
+    },
+    {
+      "native_name": "Aggteleki and Balaton-felvidéki Nemzeti Park Igazgatóság",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "No TED notice under their name. Gap."
+    },
+    {
+      "native_name": "State forestry companies",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Not looked up (map §B ⚠). Gap."
+    }
+  ]
+}

@@ -34,21 +34,21 @@ const sup = (item: string, quote?: string) => ({ item, stance: "supports" as con
 const con = (item: string, quote?: string) => ({ item, stance: "contradicts" as const, quote });
 
 const SCENARIOS: Scenario[] = [
-  { name: "no evidence → unverified", items: {}, evidence: [], expected: { label: "unverified", disputed: false } },
-  { name: "Primary alone → confirmed", items: { a: { tier: "primary" } }, evidence: [sup("a")], expected: { label: "confirmed", disputed: false } },
+  { name: "no evidence → unverified", items: {}, evidence: [], expected: { label: "single_weak_source", disputed: false } },
+  { name: "Primary alone → confirmed", items: { a: { tier: "primary" } }, evidence: [sup("a")], expected: { label: "verified", disputed: false } },
   { name: "Strong alone → likely", items: { a: { tier: "strong" } }, evidence: [sup("a")], expected: { label: "likely", disputed: false } },
-  { name: "Weak alone → unverified", items: { a: { tier: "weak" } }, evidence: [sup("a")], expected: { label: "unverified", disputed: false } },
+  { name: "Weak alone → unverified", items: { a: { tier: "weak" } }, evidence: [sup("a")], expected: { label: "single_weak_source", disputed: false } },
   {
     name: "three Weak origins → unverified",
     items: { a: { tier: "weak" }, b: { tier: "weak" }, c: { tier: "weak" } },
     evidence: [sup("a"), sup("b"), sup("c")],
-    expected: { label: "unverified", disputed: false },
+    expected: { label: "single_weak_source", disputed: false },
   },
   {
     name: "two Strong, different origins → confirmed",
     items: { a: { tier: "strong" }, b: { tier: "strong" } },
     evidence: [sup("a"), sup("b")],
-    expected: { label: "confirmed", disputed: false },
+    expected: { label: "verified", disputed: false },
   },
   {
     name: "two Strong, same origin (translation) → likely",
@@ -66,13 +66,13 @@ const SCENARIOS: Scenario[] = [
     name: "origin counts at its best item's tier (Weak root + Strong copy + other Strong) → confirmed",
     items: { root: { tier: "weak" }, copy: { tier: "strong", copyOf: "root" }, other: { tier: "strong" } },
     evidence: [sup("root"), sup("copy"), sup("other")],
-    expected: { label: "confirmed", disputed: false },
+    expected: { label: "verified", disputed: false },
   },
   {
     name: "worked trace 10.5: Strong + its translation + agency Primary → confirmed",
     items: { i101: { tier: "strong" }, i103: { tier: "strong", copyOf: "i101" }, i104: { tier: "primary" } },
     evidence: [sup("i101"), sup("i103"), sup("i104")],
-    expected: { label: "confirmed", disputed: false },
+    expected: { label: "verified", disputed: false },
   },
   {
     name: "copy marked after evidence drops two Strong to one origin → likely",
@@ -83,13 +83,13 @@ const SCENARIOS: Scenario[] = [
   },
   ...(
     [
-      ["primary", "primary", "contradicted", false],
-      ["strong", "primary", "contradicted", false],
-      ["strong", "strong", "contradicted", false],
-      ["primary", "weak", "confirmed", true],
-      ["primary", "strong", "confirmed", true],
+      ["primary", "primary", "sources_disagree", false],
+      ["strong", "primary", "sources_disagree", false],
+      ["strong", "strong", "sources_disagree", false],
+      ["primary", "weak", "verified", true],
+      ["primary", "strong", "verified", true],
       ["strong", "weak", "likely", true],
-      ["weak", "weak", "contradicted", false],
+      ["weak", "weak", "sources_disagree", false],
     ] as const
   ).map(
     ([s, c, label, disputed]): Scenario => ({
@@ -103,26 +103,26 @@ const SCENARIOS: Scenario[] = [
     name: "contradiction with no support → contradicted",
     items: { c: { tier: "weak" } },
     evidence: [con("c")],
-    expected: { label: "contradicted", disputed: false },
+    expected: { label: "sources_disagree", disputed: false },
   },
   {
     name: "Strong contradiction beats two Strong origins → contradicted",
     items: { a: { tier: "strong" }, b: { tier: "strong" }, c: { tier: "strong" } },
     evidence: [sup("a"), sup("b"), con("c")],
-    expected: { label: "contradicted", disputed: false },
+    expected: { label: "sources_disagree", disputed: false },
   },
   {
     name: "one Primary page both supports and contradicts → contradicted",
     items: { p: { tier: "primary" } },
     evidence: [sup("p"), con("p", "The pilot ended.")],
-    expected: { label: "contradicted", disputed: false },
+    expected: { label: "sources_disagree", disputed: false },
   },
   {
     // Tiers are taken per stance: the contradicting side has only the Weak copy.
     name: "a Weak copy of a supporting Primary root contradicts at Weak tier → confirmed, disputed",
     items: { root: { tier: "primary" }, copy: { tier: "weak", copyOf: "root" }, s: { tier: "primary" } },
     evidence: [sup("s"), sup("root"), con("copy", "No drones were deployed.")],
-    expected: { label: "confirmed", disputed: true },
+    expected: { label: "verified", disputed: true },
   },
 ];
 

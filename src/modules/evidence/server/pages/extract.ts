@@ -1,6 +1,8 @@
 import { Readability } from "@mozilla/readability";
 import { parseHTML } from "linkedom";
+import { decodeScrambledLines } from "@/shared/scrambled-text";
 import { cleanText } from "../../rules/content-hash";
+import { findHtmlMediaInDocument, type MediaCandidate, type MediaDoc } from "../../rules/media";
 
 /**
  * HTML → main text + metadata for a pasted page (P4, FR-SRC-13). Pure (no
@@ -18,7 +20,11 @@ export type PageMetadata = {
   language: string | null;
 };
 
-export type ExtractedPage = PageMetadata & { text: string };
+/**
+ * `media`: the page's candidate images and videos (S-local-53), found before Readability changes the document.
+ * Not part of the text or its hash.
+ */
+export type ExtractedPage = PageMetadata & { text: string; media?: MediaCandidate[] };
 
 const BLOCK_TAGS = new Set([
   "ADDRESS", "ARTICLE", "ASIDE", "BLOCKQUOTE", "DD", "DIV", "DL", "DT", "FIELDSET", "FIGCAPTION", "FIGURE",
@@ -68,6 +74,7 @@ export function blockText(root: WalkNode): string {
 
 type MetaDoc = {
   querySelector: (selector: string) => { getAttribute: (name: string) => string | null; textContent: string | null } | null;
+  querySelectorAll?: (selector: string) => ArrayLike<{ textContent: string | null }>;
   documentElement: { getAttribute: (name: string) => string | null } | null;
 };
 
@@ -120,6 +127,41 @@ const oneLine = (s: string | null | undefined) => {
   return t ? t.slice(0, 500) : null;
 };
 
+/**
+ * `datePublished` from JSON-LD blocks (schema.org NewsArticle etc.), which many news
+ * sites carry instead of meta tags (QA 11 Nov 2026). Walks arrays and `@graph`;
+ * a broken block is skipped.
+ */
+export function jsonLdPublishDate(doc: MetaDoc): string | null {
+  const blocks = doc.querySelectorAll ? Array.from(doc.querySelectorAll('script[type="application/ld+json"]')) : [];
+  const find = (v: unknown, depth: number): string | null => {
+    if (depth > 6 || v === null || typeof v !== "object") return null;
+    if (Array.isArray(v)) {
+      for (const x of v) {
+        const d = find(x, depth + 1);
+        if (d) return d;
+      }
+      return null;
+    }
+    const o = v as Record<string, unknown>;
+    if (typeof o.datePublished === "string") return o.datePublished;
+    for (const k of ["@graph", "mainEntity", "mainEntityOfPage"]) {
+      const d = find(o[k], depth + 1);
+      if (d) return d;
+    }
+    return null;
+  };
+  for (const b of blocks) {
+    try {
+      const d = find(JSON.parse(b.textContent ?? ""), 0);
+      if (d) return d;
+    } catch {
+      // Not valid JSON: skip this block.
+    }
+  }
+  return null;
+}
+
 /** Metadata read from <head> before Readability mutates the document. */
 export function extractMetadata(doc: MetaDoc, url: string): PageMetadata {
   const title =
@@ -137,6 +179,7 @@ export function extractMetadata(doc: MetaDoc, url: string): PageMetadata {
     attr(doc, 'meta[property="article:published_time"]'),
     attr(doc, 'meta[name="article:published_time"]'),
     attr(doc, 'meta[itemprop="datePublished"]'),
+    jsonLdPublishDate(doc),
     attr(doc, 'meta[name="date"]'),
     attr(doc, 'meta[name="pubdate"]'),
     attr(doc, 'meta[name="publishdate"]'),
@@ -167,6 +210,12 @@ export function extractMetadata(doc: MetaDoc, url: string): PageMetadata {
 export function extractHtmlPage(html: string, url: string): ExtractedPage {
   const { document } = parseHTML(html);
   const meta = extractMetadata(document as unknown as MetaDoc, url);
+  let media: MediaCandidate[] = [];
+  try {
+    media = findHtmlMediaInDocument(document as unknown as MediaDoc, url);
+  } catch {
+    media = []; // finding media never stops a page from saving
+  }
 
   let text = "";
   try {
@@ -188,12 +237,14 @@ export function extractHtmlPage(html: string, url: string): ExtractedPage {
     const body = fresh.body as unknown as WalkNode | null;
     text = body ? cleanText(blockText(body)) : "";
   }
-  return { ...meta, text };
+  // BLOX / Lee Enterprises paywall paragraphs arrive ROT47-scrambled: decode those lines (only those) before the
+  // text is hashed and saved (18 Nov 2026, Dock Radar 2.0 port).
+  return { ...meta, text: decodeScrambledLines(text), media };
 }
 
 /** A text/plain page: the text as served, cleaned; title = first non-empty line. */
 export function extractPlainText(body: string, url: string): ExtractedPage {
-  const text = cleanText(body);
+  const text = decodeScrambledLines(cleanText(body));
   const firstLine = text.split("\n").find((l) => l.trim() !== "") ?? null;
   return {
     title: firstLine ? firstLine.slice(0, 200) : null,

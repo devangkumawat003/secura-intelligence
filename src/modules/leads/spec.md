@@ -57,3 +57,10 @@ Each count links to the list behind it. Definitions are versioned (NFR-13).
 - Disqualify without a reason, with an unknown reason, or with `other` and no note is refused; Pipeline entry and Disqualified can't be disqualified again.
 - Activity moves a lead forward only; it never moves back and never moves a Disqualified lead.
 - `npx vitest run src/modules/leads` passes.
+
+## V7-4 (S-local-34): Leads list and board
+
+- `/leads` (List) and `/leads?view=board` (Board): one page, a URL toggle. Quick views MQL / One step away / Candidates / Disqualified with counts; columns Account, SCUBA tier, Evidence, Missing, Next step, Owner; filters Country, Owner, SCUBA tier, Search; Scope country cookie; 50 a page.
+- Board columns: Researching, Ready to contact, In outreach, Replied, Meeting booked, Handed to sales; Not now counted under the board. Read-only: every move comes from an audited RPC (qualify, disqualify, campaign) or the CRM sync.
+- Data: view `v_lead_board`; rule `rules/board-column.ts`. Qualify / Disqualify: approver or admin only.
+- Verify: `npx vitest run src/modules/leads`; `RUN_DB_TESTS=1 npx vitest run tests/db/s-local-34-lead-board.test.ts tests/db/p7-leads-briefs.test.ts`.

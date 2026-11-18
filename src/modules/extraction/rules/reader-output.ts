@@ -8,6 +8,7 @@ import {
   answerSetSchema,
   type AnswerSet,
 } from "./answer-schema";
+import { VERIFIER_REASONS } from "./verifier-input";
 
 /**
  * What the page reader and the second reviewer return (P10a), as Zod schemas
@@ -27,6 +28,11 @@ export const readerAnswerSchema = z.object({
   wordsEnglish: z.string().max(600).nullable(),
   group: z.string().max(60).nullable(),
   person: z.string().max(200).nullable(),
+  /**
+   * Reader v5+ with images (S-local-53): the address of the image the words come from, as listed under IMAGES ON THIS
+   * PAGE; null (or absent, older versions) = the page itself.
+   */
+  source: z.string().max(2048).nullable().optional(),
 });
 
 export const readerAgencySchema = z.object({
@@ -46,8 +52,15 @@ export const readerOutputSchema = z.object({ agencies: z.array(readerAgencySchem
 export type ReaderOutput = z.infer<typeof readerOutputSchema>;
 export type ReaderAgency = z.infer<typeof readerAgencySchema>;
 
-/** The reader's agency → an AnswerSet on the page it read (every row on that page). */
-export function readerAgencyToAnswerSet(agency: ReaderAgency, pageUrl: string, fallbackCountry: string): AnswerSet {
+/** An answer that cites a source that is neither the page nor a listed image: its row is refused as page_missing. */
+export const UNKNOWN_SOURCE_URL = "https://unknown-source.invalid/";
+
+/**
+ * The reader's agency → an AnswerSet on the page it read. Every row is on the page, except (reader v5+) a row whose
+ * `source` is one of the page's image items: it is checked against that image's saved text.
+ */
+export function readerAgencyToAnswerSet(agency: ReaderAgency, pageUrl: string, fallbackCountry: string, imageUrls: readonly string[] = []): AnswerSet {
+  const sourceOf = (src: string | null | undefined) => (!src || src === pageUrl ? pageUrl : imageUrls.includes(src) ? src : UNKNOWN_SOURCE_URL);
   const people = agency.people.filter((p) => p.name.trim()).map((p) => ({ name: p.name.trim(), sourceUrl: pageUrl, title: p.title?.trim() || undefined }));
   return answerSetSchema.parse({
     account: {
@@ -66,7 +79,7 @@ export function readerAgencyToAnswerSet(agency: ReaderAgency, pageUrl: string, f
       value: a.value,
       words: a.words,
       wordsEnglish: a.wordsEnglish ?? undefined,
-      sourceUrl: pageUrl,
+      sourceUrl: sourceOf(a.source),
       group: a.group ?? undefined,
       person: a.person ?? undefined,
     })),
@@ -139,6 +152,36 @@ export const READER_JSON_SCHEMA: Record<string, unknown> = S.obj({
   ),
 });
 
+/** Reader v5+ (S-local-53): the same schema with `source` on every answer (null = the page, else an image address). */
+export const READER_JSON_SCHEMA_WITH_IMAGES: Record<string, unknown> = S.obj({
+  agencies: S.arr(
+    S.obj({
+      name: S.str(200),
+      nameWords: S.str(200),
+      nameEnglish: S.nullable(S.str(200)),
+      website: S.nullable(S.str(200)),
+      country: S.nullable({ type: "string", pattern: "^[A-Z]{2}$" }),
+      people: S.arr(S.obj({ name: S.str(200), title: S.nullable(S.str(200)) })),
+      answers: S.arr(
+        S.obj({
+          question: S.enum(ANSWER_QUESTIONS),
+          field: S.enum(allFields),
+          value: valueSchema,
+          words: S.str(300),
+          wordsEnglish: S.nullable(S.str(600)),
+          group: S.nullable(S.str(60)),
+          person: S.nullable(S.str(200)),
+          source: S.nullable(S.str(2048)),
+        }),
+      ),
+      notStated: S.arr(S.obj({ question: S.enum(ANSWER_QUESTIONS), field: S.str(40), reason: S.str(300) })),
+    }),
+  ),
+});
+
+/** The first reader prompt version that reads the IMAGES ON THIS PAGE section and answers with `source`. */
+export const READER_IMAGES_FROM_VERSION = 5;
+
 export const VERIFIER_JSON_SCHEMA: Record<string, unknown> = S.obj({
   verdicts: S.arr(S.obj({ id: S.str(80), verdict: S.enum(["ok", "wrong", "not_supported"]), note: S.str(200) })),
   missed: S.arr(
@@ -154,6 +197,22 @@ export const VERIFIER_JSON_SCHEMA: Record<string, unknown> = S.obj({
   ),
 });
 
+/**
+ * The second reader from prompt v2 (`rules/verifier-input.ts`): each verdict also carries a reason, one of the FR-SIG-8
+ * codes it can judge from one page, null for ok. The `missed` list is v1's, unchanged.
+ */
+export const VERIFIER_JSON_SCHEMA_V2: Record<string, unknown> = S.obj({
+  verdicts: S.arr(
+    S.obj({
+      id: S.str(80),
+      verdict: S.enum(["ok", "wrong", "not_supported"]),
+      reason: S.nullable(S.enum(VERIFIER_REASONS)),
+      note: S.str(200),
+    }),
+  ),
+  missed: (VERIFIER_JSON_SCHEMA.properties as Record<string, unknown>).missed,
+});
+
 /** Documented for the prompt: the closed lists the model may use. */
 export const READER_VOCAB_NOTE = `Stages: ${ANSWER_STAGES.join(", ")}. Proof types: ${ANSWER_PROOF_TYPES.join(", ")}. Champion roles: ${ANSWER_CHAMPION_ROLES.join(", ")}.`;
 
@@ -165,7 +224,14 @@ export const READER_MAX_PAGE_CHARS = 60_000;
  * afterwards by code (`add_mention`), then the match step for names that did not link (S-local-29). Shared by the
  * reader and the eval, so the test scores exactly what production sends.
  */
-export function readerUserMessage(page: { url: string; title: string | null; text: string }): string {
+export function readerUserMessage(page: { url: string; title: string | null; text: string }, images: readonly { url: string; text: string }[] = []): string {
   const text = page.text.length > READER_MAX_PAGE_CHARS ? `${page.text.slice(0, READER_MAX_PAGE_CHARS)}\n\n[page cut after ${READER_MAX_PAGE_CHARS} characters]` : page.text;
-  return [`PAGE URL: ${page.url}`, `PAGE TITLE: ${page.title ?? ""}`, READER_VOCAB_NOTE, "", "PAGE TEXT:", text].join("\n");
+  const lines = [`PAGE URL: ${page.url}`, `PAGE TITLE: ${page.title ?? ""}`, READER_VOCAB_NOTE, "", "PAGE TEXT:", text];
+  // Reader v5+ (S-local-53): each kept image's saved description, with its own address. Absent when there are none,
+  // so a page without images gets exactly the message it got before.
+  if (images.length) {
+    lines.push("", "IMAGES ON THIS PAGE (each is its own saved source: for words copied from one, set `source` to its ADDRESS):");
+    images.forEach((img, i) => lines.push("", `IMAGE ${i + 1} ADDRESS: ${img.url}`, img.text));
+  }
+  return lines.join("\n");
 }

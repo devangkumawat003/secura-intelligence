@@ -1,5 +1,7 @@
 # Belgium: event appearances of people in our accounts (3 Nov 2026)
 
+Updated by the events run of 18 Nov 2026: see [events.md](events.md).
+
 Question (owner): do the people in our Belgian accounts attend drone, DFR or security events?
 
 ## What was checked

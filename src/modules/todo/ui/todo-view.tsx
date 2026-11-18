@@ -2,69 +2,31 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Badge,
-  Box,
-  Button,
-  CheckCircleIcon,
-  Counter,
-  EmptyState,
-  Heading,
-  Text,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
+import { EmptyState, LinkButton } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { HiddenCrmLine, type CrmSystem } from "@/modules/crm";
 import { AppLink } from "@/shared/ui/app-link";
+import { Card } from "@/shared/ui/card";
 import { ALL_ITEMS, TODO_INTRO, TODO_PREVIEW_LIMIT, TODO_STEPS, type ReviewQueueRow, type TodoStep, type TodoStepMode } from "./steps";
+import t from "./todo.module.css";
 
-/** Dock Radar page header: small eyebrow, H1 with a muted total, one-line intro. */
+/** Page header: small eyebrow, H1 with a muted total, one-line intro. */
 export function TodoHeader({ total }: { total: ReactNode }) {
   return (
-    <Box marginBottom="spacing.6">
-      <Text size="xsmall" weight="semibold" color="surface.text.gray.muted" textTransform="uppercase">
-        Today
-      </Text>
-      <Box marginTop="spacing.2" display="flex" alignItems="baseline" gap="spacing.3" flexWrap="wrap">
-        <Heading as="h1" size="large">
-          To do
-        </Heading>
+    <header className={t.header}>
+      <span className={k.small}>Today</span>
+      <div className={t.titleRow}>
+        <h1 className={k.headline}>To do</h1>
         {total}
-      </Box>
-      <Box marginTop="spacing.2" maxWidth="720px">
-        <Text color="surface.text.gray.muted">{TODO_INTRO}</Text>
-      </Box>
-    </Box>
+      </div>
+      <p className={`${k.muted} ${t.intro}`}>{TODO_INTRO}</p>
+    </header>
   );
 }
 
 /** The muted "n waiting" next to the H1. */
 export function TodoTotal({ total }: { total: number }) {
-  return (
-    <Text size="large" color="surface.text.gray.muted">
-      {total === 0 ? "nothing waiting" : `${total} waiting`}
-    </Text>
-  );
-}
-
-function StepNumber({ value }: { value: number }) {
-  return (
-    <Box
-      width="28px"
-      height="28px"
-      flexShrink={0}
-      borderRadius="round"
-      backgroundColor="surface.background.gray.intense"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      aria-hidden
-    >
-      <Text size="small" weight="semibold">
-        {String(value)}
-      </Text>
-    </Box>
-  );
+  return <span className={t.count}>{total === 0 ? "nothing waiting" : `${total} waiting`}</span>;
 }
 
 /** Steps inside All items go back to All items; top sections back to the page. */
@@ -96,47 +58,45 @@ export function TodoStepFrame({
   let link: ReactNode = null;
   if (count !== null && count > 0) {
     if (mode === "all") {
-      link = <AppLink href={links.fewer} size="small">Show fewer</AppLink>;
+      link = <AppLink href={links.fewer}>Show fewer</AppLink>;
     } else if (mode === "collapsed") {
-      link = <AppLink href={links.all} size="small">Show</AppLink>;
+      link = <AppLink href={links.all}>Show</AppLink>;
     } else if (count > TODO_PREVIEW_LIMIT) {
-      link = <AppLink href={links.all} size="small">{`Show all (${count})`}</AppLink>;
+      link = <AppLink href={links.all}>{`Show all (${count})`}</AppLink>;
     }
   }
+  const numbered = step.number !== undefined;
+  const Heading = numbered ? "h3" : "h2";
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.4" minWidth="0px">
-      <Box display="flex" alignItems="flex-start" justifyContent="space-between" gap="spacing.4" flexWrap="wrap">
-        <Box display="flex" alignItems="flex-start" gap="spacing.3" minWidth="0px" flex="1">
-          {step.number !== undefined && <StepNumber value={step.number} />}
-          <Box minWidth="0px">
-            <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-              <Heading as={step.number !== undefined ? "h3" : "h2"} size="medium">
-                {step.title}
-              </Heading>
+    <div className={t.frame}>
+      <div className={t.stepHead}>
+        <div className={t.stepTitle}>
+          {numbered ? (
+            <span className={t.stepNum} aria-hidden="true">
+              {String(step.number)}
+            </span>
+          ) : null}
+          <div style={{ minWidth: 0 }}>
+            <div className={t.titleRow}>
+              <Heading className={k.section}>{step.title}</Heading>
               {count === null ? null : count > 0 ? (
-                <Counter value={count} max={999} size="medium" color="neutral" />
+                <span className={t.count}>{count > 999 ? "999+" : count}</span>
               ) : (
-                <Badge size="small" color="positive">
-                  All done
-                </Badge>
+                <span className={k.small}>All done</span>
               )}
-            </Box>
-            <Box marginTop="spacing.1">
-              <Text size="small" color="surface.text.gray.muted">
-                {step.about}
-              </Text>
-            </Box>
-          </Box>
-        </Box>
+            </div>
+            <p className={k.small}>{step.about}</p>
+          </div>
+        </div>
         {link}
-      </Box>
+      </div>
       {mode === "collapsed" || children === undefined ? null : (
-        <Box paddingLeft={{ base: "spacing.0", m: step.number !== undefined ? "spacing.9" : "spacing.0" }} minWidth="0px">
+        <div className={t.indent} data-numbered={numbered ? "true" : undefined}>
           {children}
-        </Box>
+        </div>
       )}
-    </Box>
+    </div>
   );
 }
 
@@ -156,31 +116,19 @@ export function AllItemsFrame({ open, total, children }: { open: boolean; total:
   }, [open, router]);
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.4" minWidth="0px">
-      <Box display="flex" alignItems="flex-start" justifyContent="space-between" gap="spacing.4" flexWrap="wrap">
-        <Box minWidth="0px" flex="1">
-          <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-            <Heading as="h2" size="medium">
-              {ALL_ITEMS.title}
-            </Heading>
-            {total !== null && total > 0 && <Counter value={total} max={999} size="medium" color="neutral" />}
-          </Box>
-          <Box marginTop="spacing.1">
-            <Text size="small" color="surface.text.gray.muted">
-              {ALL_ITEMS.about}
-            </Text>
-          </Box>
-        </Box>
-        <AppLink href={open ? "/todo#all" : "/todo?show=all#all"} size="small">
-          {open ? "Hide" : "Show"}
-        </AppLink>
-      </Box>
-      {open && children !== undefined ? (
-        <Box display="flex" flexDirection="column" gap="spacing.8" minWidth="0px">
-          {children}
-        </Box>
-      ) : null}
-    </Box>
+    <div className={t.frame}>
+      <div className={t.stepHead}>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div className={t.titleRow}>
+            <h2 className={k.section}>{ALL_ITEMS.title}</h2>
+            {total !== null && total > 0 ? <span className={t.count}>{total > 999 ? "999+" : total}</span> : null}
+          </div>
+          <p className={k.small}>{ALL_ITEMS.about}</p>
+        </div>
+        <AppLink href={open ? "/todo#all" : "/todo?show=all#all"}>{open ? "Hide" : "Show"}</AppLink>
+      </div>
+      {open && children !== undefined ? <div className={t.allItems}>{children}</div> : null}
+    </div>
   );
 }
 
@@ -207,7 +155,6 @@ export function AgenciesWithChanges({
   hiddenSystems?: readonly CrmSystem[];
   showCrm?: boolean;
 }) {
-  const router = useRouter();
   const hiddenLine = (
     <HiddenCrmLine
       count={hiddenCount}
@@ -219,66 +166,37 @@ export function AgenciesWithChanges({
   );
   if (rows.length === 0) {
     return (
-      <Box display="flex" flexDirection="column" gap="spacing.3">
-        <EmptyState
-          asset={<EmptyStateIcon icon={CheckCircleIcon} />}
-          title="No agency has changes waiting"
-          description="When new answers about an agency come in, the agency shows up here."
-        />
+      <div className={k.stack}>
+        <EmptyState title="No agency has changes waiting">When new answers about an agency come in, the agency shows up here.</EmptyState>
         {hiddenLine}
-      </Box>
+      </div>
     );
   }
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
+    <div className={k.stack} style={{ gap: "var(--s3)" }}>
       {hiddenLine}
       {rows.map((r) => {
         const href = `/accounts/${r.accountId}/review`;
         const country = countryName(r.country);
         return (
-          <Box
-            key={r.accountId}
-            padding="spacing.5"
-            borderRadius="medium"
-            borderWidth="thin"
-            borderColor="surface.border.gray.muted"
-            display="flex"
-            gap="spacing.4"
-            alignItems="center"
-            justifyContent="space-between"
-            flexWrap="wrap"
-          >
-            <Box display="flex" flexDirection="column" gap="spacing.2" flex="1" minWidth="min(240px, 100%)">
-              <AppLink href={href} size="medium">
-                {r.name}
-              </AppLink>
-              <Box display="flex" gap="spacing.2" alignItems="center" flexWrap="wrap">
-                {country && (
-                  <Text size="small" color="surface.text.gray.muted">
-                    {country}
-                  </Text>
-                )}
-                <Badge size="small" color="information">
-                  {`${r.openAnswers} new`}
-                </Badge>
-                {r.leadAnswers > 0 && (
-                  <Badge size="small" color="notice">
-                    Could change the lead
-                  </Badge>
-                )}
-                {r.flaggedAnswers > 0 && (
-                  <Badge size="small" color="negative">
-                    {`${r.flaggedAnswers} doubted on a second look`}
-                  </Badge>
-                )}
-              </Box>
-            </Box>
-            <Button variant="secondary" icon={ACTION_ICONS.refresh} onClick={() => router.push(href)} accessibilityLabel={`Check the changes for ${r.name}`}>
-              Check changes
-            </Button>
-          </Box>
+          <Card key={r.accountId}>
+            <div className={k.row} style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "var(--s4)" }}>
+              <div className={t.grow}>
+                <AppLink href={href}>{r.name}</AppLink>
+                <span className={t.meta}>
+                  {country ? <span className={k.small}>{country}</span> : null}
+                  <span className={k.small}>{`${r.openAnswers} new`}</span>
+                  {r.leadAnswers > 0 ? <span className={k.small}>Could change the lead</span> : null}
+                  {r.flaggedAnswers > 0 ? <span className={k.small}>{`${r.flaggedAnswers} doubted on a second look`}</span> : null}
+                </span>
+              </div>
+              <LinkButton href={href} aria-label={`Check the changes for ${r.name}`}>
+                Check changes
+              </LinkButton>
+            </div>
+          </Card>
         );
       })}
-    </Box>
+    </div>
   );
 }

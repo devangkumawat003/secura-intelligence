@@ -44,7 +44,9 @@ describe("checkAnswerSet: what passes", () => {
       pages,
     );
     expect(r.rejected).toEqual([]);
-    expect(r.ok).toHaveLength(7);
+    // 7 rows + the dock count the dock-count rule adds from "Two DJI Dock 3 units".
+    expect(r.ok).toHaveLength(8);
+    expect(r.ok[7]).toMatchObject({ question: "dock", field: "count", value: 2, group: "d1" });
     expect(r.ok[0]).toMatchObject({ start: expect.any(Number), quote: expect.stringContaining("Launched on June 18, 2026") });
     expect(r.missingPages).toEqual([]);
   });
@@ -54,19 +56,18 @@ describe("checkAnswerSet: a dock whose vendor the page does not name", () => {
   it("Unknown passes on words that name a dock", () => {
     const r = checkAnswerSet(withRows([{ question: "dock", field: "vendor", value: "Unknown", words: "Two DJI Dock 3 units sit on the Red Deer detachment rooftop", sourceUrl: PAGE }]), pages);
     expect(r.rejected).toEqual([]);
-    expect(r.ok).toHaveLength(1);
+    expect(r.ok.map((o) => o.field)).toEqual(["vendor", "count"]);
   });
 });
 
 describe("checkAnswerSet: what is refused (doctored files)", () => {
   const cases: [string, AnswerSet["answers"][number], string][] = [
     ["a date the words do not state", { question: "date", field: "date", value: "2026-07-01", words: "Launched on June 18, 2026", sourceUrl: PAGE, group: "s1" }, "date_not_stated"],
-    ["Unknown vendor on words that name no dock", { question: "dock", field: "vendor", value: "Unknown", words: "deploys drones to calls for service with responding personnel", sourceUrl: PAGE }, "bad_choice"],
+    ["Unknown vendor on words that name no dock", { question: "dock", field: "vendor", value: "Unknown", words: "deploys drones to calls for service with responding personnel", sourceUrl: PAGE }, "not_a_dock"],
     ["a city not in the words", { question: "dock", field: "site", value: "Calgary", words: "Two DJI Dock 3 units sit on the Red Deer detachment rooftop", sourceUrl: PAGE }, "value_not_in_words"],
     ["a count the words do not give", { question: "dock", field: "count", value: 4, words: "Two DJI Dock 3 units sit on the Red Deer detachment rooftop", sourceUrl: PAGE }, "value_not_in_words"],
     ["a count as text", { question: "dock", field: "count", value: "two", words: "Two DJI Dock 3 units", sourceUrl: PAGE }, "bad_choice"],
     ["paraphrased words", { question: "stage", field: "stage", value: "deployed", words: "The program was launched in June 2026 and deploys drones", sourceUrl: PAGE }, "words_not_on_page"],
-    ["deployed on future words", { question: "stage", field: "stage", value: "deployed", words: "We will add more sites", sourceUrl: PAGE }, "stage_overstated"],
     ["an unknown stage", { question: "stage", field: "stage", value: "live", words: "the DFR program deploys drones", sourceUrl: PAGE }, "bad_choice"],
     ["an unknown field", { question: "dock", field: "colour", value: "grey", words: "Two DJI Dock 3 units", sourceUrl: PAGE }, "unknown_field"],
     ["a page we do not have", { question: "stage", field: "stage", value: "pilot", words: "anything", sourceUrl: "https://example.org/other" }, "page_missing"],
@@ -77,8 +78,39 @@ describe("checkAnswerSet: what is refused (doctored files)", () => {
   ];
   it.each(cases)("%s → %s", (_, row, reason) => {
     const r = checkAnswerSet(withRows([row]), pages);
-    expect(r.ok).toEqual([]);
+    // The refused row never passes (a dock count stated in the same words may still be added by the dock-count rule).
+    expect(r.ok.some((o) => o.field === row.field && o.value === row.value)).toBe(false);
     expect(r.rejected[0]?.reason).toBe(reason);
+  });
+
+  it("owner decision 25: a vendor named in another sentence on the page is kept with that sentence as its words", () => {
+    const r = checkAnswerSet(withRows([{ question: "dock", field: "vendor", value: "DJI", words: "the DFR program deploys drones to calls for service", sourceUrl: PAGE }]), pages);
+    expect(r.rejected).toEqual([]);
+    expect(r.ok[0]?.words).toContain("DJI Dock 3");
+    expect(TEXT.slice(r.ok[0]?.start, r.ok[0]?.end)).toContain("DJI");
+  });
+
+  it("a vendor the page never names is still refused", () => {
+    const r = checkAnswerSet(withRows([{ question: "dock", field: "vendor", value: "Skydio", words: "the DFR program deploys drones to calls for service", sourceUrl: PAGE }]), pages);
+    expect(r.rejected[0]?.reason).toBe("value_not_in_words");
+  });
+
+  it("owner decision 25: deployed on future words is kept as Intent, not refused", () => {
+    const r = checkAnswerSet(withRows([{ question: "stage", field: "stage", value: "deployed", words: "We will add more sites", sourceUrl: PAGE }]), pages);
+    expect(r.rejected).toEqual([]);
+    expect(r.ok.map((o) => o.value)).toEqual(["intent"]);
+    expect(r.retagged[0]).toMatchObject({ from: "deployed", phrases: ["will"] });
+  });
+
+  it.each([
+    ["German werden counts as the future (kept as Intent)", "Drohnen werden eingesetzt", "intent"],
+    ["Norwegian skal is the future", "Politiet skal ta i bruk droner", "intent"],
+    ["English will is the future", "The force will use drones", "intent"],
+    ["plain past stays deployed", "the DFR program deploys drones", "deployed"],
+  ])("%s", (_c, words, stage) => {
+    const text = `${TEXT} ${words}.`;
+    const r = checkAnswerSet(withRows([{ question: "stage", field: "stage", value: "deployed", words, sourceUrl: PAGE }]), (u) => (u === PAGE ? text : null));
+    expect(r.ok.map((o) => o.value)).toEqual([stage]);
   });
 
   it("a date may be less exact than its words (month from a day), never more", () => {
@@ -97,5 +129,35 @@ describe("checkAnswerSet: what is refused (doctored files)", () => {
 
   it("lists the pages the set refers to, once each", () => {
     expect(answerSetUrls(withRows([{ question: "stage", field: "stage", value: "pilot", words: "x", sourceUrl: "https://a.example/1" }]))).toEqual([PAGE, "https://a.example/1"]);
+  });
+});
+
+describe("checkAnswerSet: the dock-count rule (18 Nov 2026)", () => {
+  const ORL = "https://example.org/orlando";
+  const ORL_TEXT = "Nine rooftop docks hold drones in pre-positioned standby across the city. Eleven aircraft, nine docks, autonomous flight, sub-three-minute response target.";
+  const orlPages = (url: string) => (url === ORL ? ORL_TEXT : null);
+
+  it("an explicit dock count wins over a drone count read as the dock count", () => {
+    const r = checkAnswerSet(withRows([{ question: "dock", field: "count", value: 11, words: "Eleven aircraft, nine docks, autonomous flight", sourceUrl: ORL, group: "d1" }]), orlPages);
+    expect(r.rejected).toEqual([]);
+    expect(r.ok[0]).toMatchObject({ value: 9, quote: "Eleven aircraft, nine docks, autonomous flight" });
+    expect(r.dockCounts).toEqual([{ group: "d1", from: 11, to: 9, basis: "stated_dock_count", words: "Eleven aircraft, nine docks, autonomous flight" }]);
+  });
+
+  it("a dock-based programme with only a drone count: docks = drones", () => {
+    const url = "https://example.org/jpso";
+    const text = "The Louisiana agency began its DFR program in November 2025 and has expanded to 26 dock-based drones.";
+    const r = checkAnswerSet(withRows([{ question: "dock", field: "vendor", value: "Unknown", words: text, sourceUrl: url, group: "d1" }]), (u) => (u === url ? text : null));
+    expect(r.ok.find((o) => o.field === "count")).toMatchObject({ value: 26, quote: text });
+  });
+});
+
+describe("checkAnswerSet: unreadable words (ROT47 paywall text)", () => {
+  it("refuses a scrambled quote even when it is on the saved page", () => {
+    const url = "https://pantagraph.com/news/a.html";
+    const scrambled = "%96 56A2CE>6?E 2=C625J 92D AFC492D65 5C@?6 5@4<:?8 DE2E:@?D 7C@> $<J5:@";
+    const r = checkAnswerSet(withRows([{ question: "dock", field: "vendor", value: "Unknown", words: scrambled, sourceUrl: url }]), (u) => (u === url ? `Intro.\n${scrambled}` : null));
+    expect(r.ok).toEqual([]);
+    expect(r.rejected[0]?.reason).toBe("words_unreadable");
   });
 });

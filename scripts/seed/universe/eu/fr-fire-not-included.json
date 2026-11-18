@@ -1,0 +1,35 @@
+{
+  "country": "FR",
+  "not_included": [
+    {
+      "native_name": "Établissement public d'incendie et de secours de Corse",
+      "proof_url": "https://recherche-entreprises.api.gouv.fr/search?nature_juridique=7372&per_page=25&page=2",
+      "reason": "SIRENE 989828405, created 18 Jul 2025, no staff band ('NN'); the DILA directory still lists the two Corsican SIS. Looks like a merger being set up. Check by hand before adding; SIS 2A is added, SIS 2B already exists."
+    },
+    {
+      "native_name": "Service territorial d'incendie et de secours de Saint-Martin",
+      "proof_url": "https://recherche-entreprises.api.gouv.fr/search?nature_juridique=7372&per_page=25&page=5",
+      "reason": "Saint-Martin is a collectivité d'outre-mer with its own ISO code (MF), outside FR."
+    },
+    {
+      "native_name": "Service d'incendie et de secours de Wallis et Futuna",
+      "proof_url": "https://recherche-entreprises.api.gouv.fr/search?nature_juridique=7372&per_page=25&page=5",
+      "reason": "Wallis-et-Futuna has its own ISO code (WF), outside FR."
+    },
+    {
+      "native_name": "Établissement public d'incendie et de secours de Polynésie française",
+      "proof_url": "https://recherche-entreprises.api.gouv.fr/search?nature_juridique=7372&per_page=25&page=5",
+      "reason": "French Polynesia has its own ISO code (PF), outside FR."
+    },
+    {
+      "native_name": "SDIS of Hauts-de-Seine, Seine-Saint-Denis, Val-de-Marne",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Ceased SIREN units (289200685, 289300642, 289400822); the BSPP covers 75, 92, 93 and 94 (DILA: 'Brigade des sapeurs-pompiers de Paris (BSPP) - pour les départements 75, 92, 93, 94'). BSPP is already an account."
+    },
+    {
+      "native_name": "SDIS of Gard, Haute-Corse, Maine-et-Loire, Nièvre, Rhône (SDMIS)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Already accounts from fr-leads.json (7 Nov 2026)."
+    }
+  ]
+}

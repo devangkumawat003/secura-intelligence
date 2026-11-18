@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Badge, Box, ProgressBar, Text } from "@razorpay/blade/components";
-import { AppLink } from "@/shared/ui/app-link";
+import Link from "next/link";
+import { kitStyles as k } from "@/shared/kit";
+import s from "./researcher.module.css";
 import type { BackgroundRun } from "../rules/write-tools";
 import { runProgressAction, type RunProgress } from "../server/ui-actions";
 
@@ -12,11 +13,11 @@ import { runProgressAction, type RunProgress } from "../server/ui-actions";
  * and where to look next.
  */
 const STATUS = {
-  waiting: { label: "Starting", color: "neutral" },
-  running: { label: "Running", color: "information" },
-  succeeded: { label: "Finished", color: "positive" },
-  failed: { label: "Failed", color: "negative" },
-  skipped: { label: "Skipped", color: "neutral" },
+  waiting: { label: "Starting" },
+  running: { label: "Running" },
+  succeeded: { label: "Finished" },
+  failed: { label: "Failed" },
+  skipped: { label: "Skipped" },
 } as const;
 
 export function RunCard({ run }: { run: BackgroundRun }) {
@@ -41,37 +42,25 @@ export function RunCard({ run }: { run: BackgroundRun }) {
     };
   }, [run]);
 
-  const s = STATUS[p?.status ?? "waiting"];
+  const st = STATUS[p?.status ?? "waiting"];
   const live = !p || p.status === "waiting" || p.status === "running";
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.2" paddingY="spacing.3" paddingX="spacing.4" borderRadius="medium" borderWidth="thin" borderColor="surface.border.gray.muted" minWidth="0px">
-      <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-        <Text size="small" weight="semibold">
-          {run.label}
-        </Text>
-        <Badge size="small" color={s.color}>
-          {s.label}
-        </Badge>
-      </Box>
-      {live && <ProgressBar isIndeterminate accessibilityLabel={`${run.label}: ${s.label}`} size="small" />}
-      <Text size="small" color="surface.text.gray.subtle">
+    <div className={s.card}>
+      <div className={k.row} style={{ gap: "var(--s3)", flexWrap: "wrap" }}>
+        <b>{run.label}</b>
+        <span className={p?.status === "failed" ? k.errorText : k.small}>{st.label}</span>
+      </div>
+      {live ? <div className={s.progress} role="progressbar" aria-label={`${run.label}: ${st.label}`} /> : null}
+      <span className={k.small}>
         {p && p.status !== "waiting"
           ? `${p.steps} step${p.steps === 1 ? "" : "s"} · ${p.pagesSaved} page${p.pagesSaved === 1 ? "" : "s"} saved · ${p.proposals} AI suggestion${p.proposals === 1 ? "" : "s"}${p.startedOn ? ` · started ${p.startedOn}` : ""}`
           : "Waiting for the run to start…"}
-      </Text>
-      {p?.error && (
-        <Text size="small" color="feedback.text.negative.intense">
-          {p.error.slice(0, 240)}
-        </Text>
-      )}
-      <Box display="flex" gap="spacing.4" flexWrap="wrap">
-        <AppLink href="/research?show=runs" size="small">
-          Research runs
-        </AppLink>
-        <AppLink href={run.accountId ? `/accounts/${run.accountId}/review` : "/inbox"} size="small">
-          {run.accountId ? "The account's review" : "Inbox"}
-        </AppLink>
-      </Box>
-    </Box>
+      </span>
+      {p?.error ? <span className={k.errorText}>{p.error.slice(0, 240)}</span> : null}
+      <div className={k.row} style={{ gap: "var(--s4)", flexWrap: "wrap" }}>
+        <Link href="/research?show=runs">Research runs</Link>
+        <Link href={run.accountId ? `/accounts/${run.accountId}/review` : "/inbox"}>{run.accountId ? "The account's review" : "Inbox"}</Link>
+      </div>
+    </div>
   );
 }

@@ -1,0 +1,61 @@
+{
+  "country": "FI",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Liikenne- ja viestintävirasto Traficom", "url": "https://www.traficom.fi/fi/miehittamaton-ilmailu/erityinen-kategoria" },
+  "stateOperations": {
+    "summary": "Police, border guard, customs and rescue services (pelastustoimi) fly as state aviation under Traficom regulation OPS M1-35 \"Valtion miehittämätön ilmailu\" (in force 1.1.2022): the operator notifies Traficom before starting and sends its toimintakäsikirja; BVLOS needs an obstacle-close flight, a reserved area, or a Traficom poikkeuslupa (country map F1-F4). Ambulance (ensihoito) is not named, so its drones are civil.",
+    "published": "No list of OPS M1-35 notifications, manuals or BVLOS exemptions. Public traces: UAS zones requested by rescue services for their fire stations (OPS M1-29, published on Finlex with a memo naming who asked), and AIP Supplements for temporary danger areas naming the UAS operator.",
+    "evidence": [
+      { "url": "https://www.lausuntopalvelu.fi/FI/Proposal/DownloadProposalAttachment?proposalId=22de2afe-bfa8-454a-9307-fdec06f94d56&attachmentId=26936", "words": "Keski-Pohjanmaan pelastuslaitos on ehdottanut rajoittavan UAS-ilmatilavyöhykkeen perustamista kaikkiaan 12 paloasemalle." }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AIP SUPPLEMENT (Ilmailutiedotus / Aeronautical Information Services)",
+      "publisher": "Fintraffic Lennonvarmistus, Aeronautical Information Services",
+      "url": "https://www.ais.fi/aipsup/AipSup_en.htm",
+      "kind": "flight_area",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 62,
+      "columns": ["NR/Year", "Subject", "Period Of Validity"],
+      "publicSafetyRows": "none seen; 3 UAS rows name civil operators: \"151/2026 HELSINKI FIR, TEMPORARY DANGER AREA EFD577 BORDERLAND EUROPE UAS\", \"143/2026 ... EFD555 WEST AVIA UAS\", \"135/2026 ... EFD565 XAMK BVLOS SUSIKOPPI\"",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "newest row 157/2026 (27 - 30 NOV 2026)",
+      "connector": "list_page (html_table) config possible: one table, the operator name is in the subject",
+      "evidence": [
+        { "url": "https://www.ais.fi/aipsup/AipSup_en.htm", "words": "135/2026 HELSINKI FIR, TEMPORARY DANGER AREA EFD565 XAMK BVLOS SUSIKOPPI 5 OCT 2026 - 14 APR 2027" }
+      ],
+      "notes": "Police dock trials (Kouvola, Tampere) run as state aviation near obstacles and did not show up here."
+    },
+    {
+      "name": "UAS-ilmatilavyöhykkeet (OPS M1-29), määräys 15.4.2026 and perustelumuistio",
+      "publisher": "Liikenne- ja viestintävirasto Traficom (Finlex määräyskokoelma; consultation on lausuntopalvelu.fi)",
+      "url": "https://www.finlex.fi/fi/viranomaiset/maarayskokoelmat/traficom-lentoliikenne/2026/5",
+      "kind": "flight_area",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 1,
+      "columns": ["zone annexes (Liite 1 kieltävät, Liite 2 rajoittavat, Liite 3 sallivat)", "requester named in the memo"],
+      "publicSafetyRows": "yes: rescue services asked for zones over their stations, e.g. Keski-Pohjanmaan pelastuslaitos (12 fire stations), Helsingin kaupungin pelastusasemat; country map F4 adds Keski-Uudenmaan Pelastuslaitos (Hyvinkää, Järvenpää, Kerava) and Vaala prison",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "memo dated 16.2.2026 (TRAFICOM/889098/03.04.00.00/2025); regulation 15.4.2026",
+      "connector": "not usable as a feed: one regulation per year (April AIRAC); read by hand each spring. Traficom's one-year zone decisions on application (370 euros) are not published as a list",
+      "evidence": [
+        { "url": "https://www.lausuntopalvelu.fi/FI/Proposal/DownloadProposalAttachment?proposalId=22de2afe-bfa8-454a-9307-fdec06f94d56&attachmentId=26936", "words": "Uusia rajoittavia ja kieltäviä vyöhykkeitä määräykseen on esitetty kaikkiaan lähes 500 kpl, joista osa on aiemmin perustettu tilapäisinä." }
+      ],
+      "notes": "A restricting zone over a fire station protects the station's own drone use; it is a weak hint of a station-based drone, not of a dock."
+    }
+  ],
+  "notFound": [
+    { "what": "A list of specific-category authorisations (toimintalupa) or LUC holders", "searched": ["Firecrawl: \"Traficom erityinen kategoria toimintalupa myönnetyt luettelo operaattorit julkinen\" (only guidance and forms)", "country map F9"] },
+    { "what": "OPS M1-35 state operator notifications or BVLOS poikkeuslupa decisions", "searched": ["country map F2 and F9", "Firecrawl: \"Traficom diaari julkinen asiakirjahaku drooni lupa\""] }
+  ],
+  "ownerQuestions": [
+    "Add Fintraffic's AIP SUP list as a list_page source (3 UAS rows today, no public-safety yet)?"
+  ]
+}

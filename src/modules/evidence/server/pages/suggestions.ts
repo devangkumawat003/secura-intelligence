@@ -20,7 +20,7 @@ export type PageSuggestion = {
   start: number | null;
   end: number | null;
   origin: "manual" | "import" | "ai";
-  status: "proposed" | "accepted" | "edited" | "rejected";
+  status: "proposed" | "accepted" | "edited" | "rejected" | "undone";
   verdict: "ok" | "wrong" | "not_supported" | "missed" | null;
   account: { id: string; name: string } | null;
   pendingName: string | null;
@@ -39,7 +39,7 @@ const row = z.object({
   quote_start: z.number().int().nullable(),
   quote_end: z.number().int().nullable(),
   origin: z.enum(["manual", "import", "ai"]),
-  status: z.enum(["proposed", "accepted", "edited", "rejected"]),
+  status: z.enum(["proposed", "accepted", "edited", "rejected", "undone"]),
   verifier_verdict: z.enum(["ok", "wrong", "not_supported", "missed"]).nullable(),
   claim_id: z.uuid().nullable(),
   account: z.object({ id: z.uuid(), canonical_name: z.string() }).nullable(),

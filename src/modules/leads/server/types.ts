@@ -1,11 +1,12 @@
-import type { DisqualifyReason, LeadMissingPart, LeadStatus, NotApproachableReason } from "@/modules/leads";
+import type { LeadCloseReason, LeadMissingPart, LeadStatus, NotApproachableReason } from "@/modules/leads";
 
 export type LeadChampionView = {
   championId: string;
   personId: string;
   name: string;
   title: string | null;
-  status: "candidate" | "engaged" | "champion" | "lost";
+  /** Contact status (9.6, S-local-33); null = Not checked yet. */
+  contactStatus: "champion" | "decision_maker" | "drone_advocate" | "not_relevant" | null;
   email: string | null;
   approachable: boolean;
   reasons: NotApproachableReason[];
@@ -33,7 +34,7 @@ export type LeadView = {
   status: LeadStatus;
   qualifiedBy: string | null;
   qualifiedOn: string;
-  disqualifyReason: DisqualifyReason | null;
+  disqualifyReason: LeadCloseReason | null;
   disqualifyNote: string | null;
   disqualifiedBy: string | null;
   disqualifiedOn: string | null;

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { refreshScuba } from "@/modules/accounts/server";
+import { refreshScore } from "@/modules/accounts/server";
 import { requireUser } from "@/shared/auth/session";
 import { rescoreAgencies } from "@/shared/rescore";
 import { createClient } from "@/shared/supabase/server";
@@ -43,7 +43,7 @@ export async function removeEvidenceAction(input: z.input<typeof removeSchema>):
     p_reason: parsed.data.reason,
   });
   if (error) return { ok: false, message: plainDbError(error) };
-  await rescoreAgencies(refreshScuba, { accountIds: [agencyOfEvidence] });
+  await rescoreAgencies(refreshScore, { accountIds: [agencyOfEvidence] });
   return done("Proof removed. The status was worked out again without it.");
 }
 
@@ -71,7 +71,7 @@ export async function setConfidenceOverrideAction(input: z.input<typeof override
     if (error.code === "42501") return { ok: false, message: "Only an approver or admin can set the status by hand." };
     return { ok: false, message: plainDbError(error) };
   }
-  await rescoreAgencies(refreshScuba, { claimIds: [parsed.data.claimId] });
+  await rescoreAgencies(refreshScore, { claimIds: [parsed.data.claimId] });
   return done(parsed.data.override ? "Saved. The status now shows as set by hand." : "Cleared. The status comes from the sources again.");
 }
 
@@ -99,7 +99,7 @@ export async function updateTriageAction(input: z.input<typeof triageSchema>): P
     p_status: d.status,
   });
   if (error) return { ok: false, message: plainDbError(error) };
-  if (d.status === "archived") await rescoreAgencies(refreshScuba, { claimIds: [d.claimId] });
+  if (d.status === "archived") await rescoreAgencies(refreshScore, { claimIds: [d.claimId] });
   return done(d.status === "archived" ? "Set aside as not relevant." : d.status === "reviewed" ? "Checked. Follow-up saved." : "Follow-up saved.");
 }
 
@@ -187,7 +187,7 @@ export async function archiveFactAction(input: z.input<typeof notRelevantSchema>
     p_reason: parsed.data.reason,
   });
   if (error) return { ok: false, message: plainDbError(error) };
-  await rescoreAgencies(refreshScuba, { claimIds: [parsed.data.claimId] });
+  await rescoreAgencies(refreshScore, { claimIds: [parsed.data.claimId] });
   return done("Set aside as not relevant.");
 }
 
@@ -207,6 +207,6 @@ export async function mergeClaimAction(input: z.input<typeof mergeSchema>): Prom
     p_reason: parsed.data.reason,
   });
   if (error) return { ok: false, message: plainDbError(error) };
-  await rescoreAgencies(refreshScuba, { claimIds: [parsed.data.winnerId] });
+  await rescoreAgencies(refreshScore, { claimIds: [parsed.data.winnerId] });
   return done("Combined. The proof moved to the fact you kept; the other one was set aside.", `/claims/${parsed.data.winnerId}`);
 }

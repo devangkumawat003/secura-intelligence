@@ -4,7 +4,7 @@ import { DISCOVERY_PICK_JSON_SCHEMA, discoveryCapsSchema, discoveryPickSchema, t
 import type { Db } from "../db";
 import { livePrompt } from "../prompts";
 import { aiProviderConfig, chatJson, modelFor } from "../provider";
-import { readPage } from "../reader";
+import { readAndVerify } from "../read-and-verify";
 import { beginRun, finishRun } from "../runs";
 import { loadAiBudget, loadAiUsage } from "../worker";
 
@@ -134,7 +134,7 @@ export async function runDiscovery(db: Db, input: { goal: string; countries: Dis
         } else stats.known += 1;
         await step("open_and_save", p.url, 1, p.why, [r.itemId], [], r.costUsd);
         if (r.created) {
-          const read = await readPage(db, r.itemId, { config: provider.config, trigger: input.trigger }).catch(() => null);
+          const read = await readAndVerify(db, r.itemId, { config: provider.config, trigger: input.trigger }).catch(() => null);
           if (read?.status === "succeeded") {
             stats.proposals += read.proposals;
             stats.costUsd += read.costUsd;
@@ -155,7 +155,7 @@ export async function runDiscovery(db: Db, input: { goal: string; countries: Dis
           savedIds.push(...s.savedItemIds);
           await step("tender_search", `drone notices, ${c.name}`, t.count, t.count ? `${s.savedItemIds.length} new notice${s.savedItemIds.length === 1 ? "" : "s"} saved` : "no notices", s.savedItemIds, [], s.costUsd);
           for (const id of s.savedItemIds) {
-            const read = await readPage(db, id, { config: provider.config, trigger: input.trigger }).catch(() => null);
+            const read = await readAndVerify(db, id, { config: provider.config, trigger: input.trigger }).catch(() => null);
             if (read?.status === "succeeded") {
               stats.proposals += read.proposals;
               stats.costUsd += read.costUsd;

@@ -73,6 +73,4 @@ export {
   statusFromDeals,
 } from "./rules/flytforce-map";
 export type * from "./server/types";
-export { WayInChip } from "./ui/way-in-chip";
-export { CrmChips } from "./ui/crm-chip";
 export { HiddenCrmLine } from "./ui/hidden-crm-line";

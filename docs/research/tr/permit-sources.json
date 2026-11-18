@@ -1,0 +1,46 @@
+{
+  "country": "TR",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Sivil Havacılık Genel Müdürlüğü (SHGM)",
+    "url": "https://iha.shgm.gov.tr/public/index"
+  },
+  "stateOperations": {
+    "summary": "'Devlet Hava Aracı' are aircraft used in military, security, customs and forest-fire services, and they are outside law 2920 unless a rule says otherwise. SHT-İHA excludes 'Devlet insansız hava aracı' used in military, security, customs and law-enforcement services, and drones flown by AFAD and the provincial disaster directorates for disaster response, SAR and damage assessment. Municipal fire drones are not excluded.",
+    "published": "nothing found: the drone register (over 70,000 drones per the minister in 2023) and flight permits are not public.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page 8a3633cf (address in the database)",
+        "words": "Devletin askerlik, güvenlik, gümrük ve orman yangınları ile mücadele hizmetlerinde kullandığı hava araçları",
+        "english": "aircraft the state uses in military, security, customs and forest-fire services (2920 madde 3 c)"
+      },
+      {
+        "url": "saved Phase 0 page 8f487b9f (address in the database)",
+        "words": "afet müdahalesi, arama-kurtarma ve hasar tespiti amacıyla",
+        "english": "for disaster response, search and rescue and damage assessment (AFAD exclusion, SHT-İHA)"
+      }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    {
+      "what": "An SHGM list of authorised UAS operators, special flight permits (özel uçuş izinleri) or certified software",
+      "searched": [
+        "https://iha.shgm.gov.tr/public/ozel-ucus-izinleri.aspx (unit duties only)",
+        "SHGM İHA yetkilendirilmiş kuruluşlar listesi İHA operatör izin listesi",
+        "SHGM İHA yazılım sertifikası verilen yazılımlar listesi"
+      ]
+    },
+    {
+      "what": "SHGM 'Yetkili Eğitim Kuruluşları' (authorised training organisations)",
+      "searched": [
+        "https://iha.shgm.gov.tr/public/yetkili-ucus-okullari.aspx (rendered empty through Firecrawl on 18 Nov 2026; list probably loads by script)"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "SHT-İHA requires SHGM software certification for control-station and multi-drone software. If SHGM ever publishes the certified list, it would show whether dock software (FlightHub 2, FlytBase) is approved. Ask SHGM?"
+  ]
+}

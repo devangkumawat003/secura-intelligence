@@ -23,7 +23,8 @@ const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use a date like 2026-05-
 
 /** Fixed `value` fields per claim type. Unknown keys are stripped. */
 export const CLAIM_VALUE_SCHEMAS = {
-  stage: z.object({ summary: optionalText(300) }),
+  // S-local-45: scope = what the stage fact is about (dock / DFR programme, or drones in general; missing = drones).
+  stage: z.object({ summary: optionalText(300), scope: z.enum(["dock", "drones"]).optional() }),
   tender: z.object({
     title: z.string().trim().min(1, "Give the tender title.").max(300),
     reference: optionalText(120),

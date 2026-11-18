@@ -1,0 +1,40 @@
+{
+  "country": "IE",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Irish Aviation Authority (IAA)", "url": "https://www.iaa.ie/general-aviation/drones/operational-authorisation" },
+  "stateOperations": {
+    "summary": "Drones of the Defence Forces, An Garda Síochána and the Revenue Commissioners are outside the civil drone order (S.I. 24/2023, art. 5). Fire, search and rescue and Coast Guard drones are civil and follow the EU rules unless an emergency makes that impossible (art. 4) (country map F).",
+    "published": "nothing found for the Garda. Civil public bodies (fire services, Coast Guard, councils) could appear in the IAA's consent-based list of authorisation holders, but none does today.",
+    "evidence": [
+      { "url": "https://www.iaa.ie/general-aviation/drones/operational-authorisation", "words": "The UAS Operators shown below have consented to sharing their information. It is not an all-inclusive list of all Operational Authorisation holders in the State" }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Operational Authorisation (list of UAS Operators who consented to sharing their information)",
+      "publisher": "Irish Aviation Authority (IAA)",
+      "url": "https://www.iaa.ie/general-aviation/drones/operational-authorisation",
+      "kind": "operational_authorisation",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 33,
+      "columns": ["Operator Name", "Registration Number", "County of Residence", "Website", "Email", "Phone number", "Type of OA Held"],
+      "publicSafetyRows": "none seen",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "not shown on the page",
+      "connector": "list_page (html_table) config possible; low value today (33 consenting civil operators, types LUC, STS-01 and others)",
+      "evidence": [
+        { "url": "https://www.iaa.ie/general-aviation/drones/operational-authorisation", "words": "Skyflow Airlines Ltd. IRLivoijplocg8dg Dublin www.flyskyflow.com info@flyskyflow.com LUC" }
+      ],
+      "notes": "Consent-based subset; no fire service, council, Coast Guard or HSE row. Worth a yearly look, not a feed."
+    }
+  ],
+  "notFound": [
+    { "what": "A complete IAA list of operational authorisations, STS declarations or LUC holders", "searched": ["Firecrawl: \"Irish Aviation Authority list of UAS operators operational authorisation specific category LUC holders published\"", "country map F (\"No public register of IAA operational authorisations was found\")"] },
+    { "what": "A register of Garda drones or approvals", "searched": ["country map F (state drones outside S.I. 24/2023)"] }
+  ],
+  "ownerQuestions": []
+}

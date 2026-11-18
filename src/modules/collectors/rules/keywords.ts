@@ -9,6 +9,8 @@
  * Extended only by a person (Settings › Keywords, later). `rule_version` `keywords` params `native` overrides a
  * language's lists when present.
  */
+import { DOCK_WORDS } from "@/shared/dock-words";
+
 export type LanguageKeywords = {
   /** Words that mean drone / UAV in that language. */
   drone: readonly string[];
@@ -22,39 +24,32 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
   // Additions from docs/research/gb/country-map.md and docs/research/ie/country-map.md block H (6 Nov 2026).
   en: {
     drone: ["drone", "drones", "UAV", "UAS", "unmanned aircraft", "unmanned aerial", "uncrewed aircraft", "uncrewed aerial", "RPAS"],
-    dock: [
-      "dock", "drone-in-a-box", "drone as first responder", "docked", "drone station", "first responder drone", "DFR", "DIAB", "nest",
-      "drone in a box", "drones in a box", "docking station", "dockstation", "automated drone station", "drone-as-a-first-responder", "drone-as-first-responder", "drones as a first responder", "drones as first responder",
-    ],
+    dock: DOCK_WORDS.en,
     agency: ["police", "fire department", "fire brigade", "sheriff", "emergency services", "Constabulary", "Fire and Rescue", "Garda", "Gardaí", "Civil Defence", "Coast Guard", "Coastguard", "fire service"],
   },
   // Additions from docs/research/no/country-map.md block H (6 Nov 2026).
   no: {
     drone: ["drone", "droner", "dronene", "dronar", "dronepilot"],
-    dock: ["dronestasjon", "dronestasjoner", "dokk", "første respons", "førsterespons", "dronehangar", "automatiserte hangarer", "droneboks", "dronebokser", "drone-i-boks", "drone i boks", "docking-stasjon"],
+    dock: DOCK_WORDS.no,
     agency: ["politiet", "politi", "brannvesen", "brannvesenet", "nødetatene", "brann og redning", "brann- og redningsvesen", "Sivilforsvaret", "Hovedredningssentralen", "Redningsselskapet", "luftambulanse", "Kystvakten", "Tolletaten"],
   },
   // From docs/research/dk/country-map.md block H (6 Nov 2026). Removed "dok": on Danish pages it is only "Dok." (document number).
   da: {
     drone: ["drone", "droner", "dronen", "dronerne", "droneberedskab", "fjernpilot", "ubemandede luftfartøjer", "statsluftfartøjer"],
-    dock: ["dronestation", "førsterespons", "first responder", "drone-dockingstation", "DJI Dock", "første responder"],
+    dock: DOCK_WORDS.da,
     agency: ["politiet", "politi", "brandvæsen", "beredskab", "Rigspolitiet", "Brand & Redning", "redningsberedskab"],
   },
   // From docs/research/se/country-map.md block H (6 Nov 2026). Removed "första insats": seen only as first response by all services in general.
   sv: {
     drone: ["drönare", "drönaren", "UAV", "drönarna", "polisdrönare", "obemannade luftfartyg"],
-    dock: ["drönarstation", "docka", "först på plats", "drönarstationer", "dockningsstation", "drönare som första respondent", "förstarespondent", "drönarbasen", "DJI Dock"],
+    dock: DOCK_WORDS.sv,
     agency: ["polisen", "polis", "räddningstjänsten", "räddningstjänst", "Polismyndigheten", "SOS Alarm", "Kustbevakningen", "Tullverket"],
   },
   // Additions from docs/research/de/country-map.md, docs/research/at/country-map.md, docs/research/ch/country-map.md and
   // docs/research/li/country-map.md block H (6 Nov 2026).
   de: {
     drone: ["Drohne", "Drohnen", "UAV", "unbemannte", "Multikopter", "Fernpilot"],
-    dock: [
-      "Drohnenstation", "Dock", "Ersthelfer", "First Responder", "Drohnenhangar",
-      "Drohnendock", "Drohnen-Dock", "Dockingstation", "Drohnenport", "Droneport", "Drone-port", "Drohnen-Hangar", "Drohnengarage", "Andockstation", "Drohnennetzwerk",
-      "automatisierte Flugeinsätze", "automatisierte Drohne", "Vorausdrohne", "Vorauserkundungsdrohne",
-    ],
+    dock: DOCK_WORDS.de,
     agency: ["Polizei", "Feuerwehr", "Rettungsdienst", "Innenministerium", "Katastrophenschutz", "Zivilschutz", "Bergrettung", "Blaulichtorganisationen"],
   },
   nl: {
@@ -63,8 +58,11 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
     // dronehaven (Ingelmunster), dronenetwerk (Zwevegem), autonome drone (Sint-Truiden), automatische drone (Drone4D).
     // From docs/research/nl/country-map.md and docs/research/be/country-map.md block H (6 Nov 2026): dronebox and the rest.
     // Removed "eerste hulp": on Dutch pages it means first aid only.
-    dock: ["drone-in-a-box", "dronestation", "dock", "dronehaven", "dronenetwerk", "autonome drone", "automatische drone", "first responder", "dronebox", "drone docks", "dockingstation", "drone-in-the-box", "DIBS"],
-    agency: ["politie", "brandweer", "veiligheidsregio", "meldkamer", "Kustwacht", "Marechaussee", "Civiele Bescherming"],
+    dock: DOCK_WORDS.nl,
+    // Belgian forms added 12 Nov 2026 (owner): "lokale politie" (22 accepted quotes, 50 saved page titles, e.g. "Drones |
+    // Lokale Politie Leuven"), "politiezone" and "hulpverleningszone" (docs/research/be/country-map.md rows on police and
+    // rescue zones). They also lead Belgium's searches through COUNTRY_AGENCY_WORDS.
+    agency: ["politie", "brandweer", "veiligheidsregio", "meldkamer", "Kustwacht", "Marechaussee", "Civiele Bescherming", "lokale politie", "politiezone", "hulpverleningszone"],
   },
   fr: {
     // From docs/research/fr/country-map.md, docs/research/lu/country-map.md and docs/research/mc/country-map.md block H (6 Nov 2026).
@@ -72,70 +70,70 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
     // Added from saved Belgian pages (owner, 3 Nov 2026): drone-in-a-box / réseau DIAB (Bruxelles-Ixelles tender),
     // station d'accueil (Drone Parts Center), drones automatisés (Hainaut-Centre), drone autonome (PIM Consult).
     // From docs/research/fr/country-map.md and docs/research/ch/country-map.md block H (6 Nov 2026): boîtier climatisé and the rest.
-    dock: ["drone-in-a-box", "station d'accueil", "dock", "station de drones", "drones automatisés", "drone autonome", "primo-intervenant", "premier intervenant", "drone en première intervention", "drone de surveillance automatisé", "boîtier climatisé", "réseau suisse de drones"],
+    dock: DOCK_WORDS.fr,
     // From docs/research/fr/country-map.md, docs/research/ch/country-map.md and docs/research/lu/country-map.md block H (6 Nov 2026).
     agency: ["police", "gendarmerie", "pompiers", "sapeurs-pompiers", "préfecture", "SDIS", "SDMIS", "police municipale", "police nationale", "police cantonale", "Police grand-ducale", "CGDIS"],
   },
   // Additions from docs/research/es/country-map.md block H (6 Nov 2026).
   es: {
     drone: ["dron", "drones", "UAV", "no tripulado", "no tripuladas", "RPAS"],
-    dock: ["estación de drones", "dock", "primer interviniente", "primera respuesta", "estaciones de drones", "estaciones automáticas", "bases autónomas", "dron autónomo", "drones autónomos", "patrullas aéreas", "dron-in-the-box"],
+    dock: DOCK_WORDS.es,
     agency: ["policía", "guardia civil", "bomberos", "emergencias", "ayuntamiento", "Policía Local", "Policía Nacional", "Policía Portuaria", "Protección Civil", "Ertzaintza", "salvamento marítimo"],
   },
   // Catalan. From docs/research/ad/country-map.md and docs/research/es/country-map.md block H (6 Nov 2026).
   ca: {
     drone: ["drons", "dron", "aeronaus no tripulades", "aeronaus pilotades per control remot", "equip de drons"],
-    dock: ["niu de drons", "drone-in-the-box"],
+    dock: DOCK_WORDS.ca,
     agency: ["Policia", "Bombers", "Protecció Civil", "Mossos d'Esquadra", "Policia Portuària", "Grup de Rescat de Muntanya"],
   },
   // From docs/research/pt/country-map.md block H (6 Nov 2026). Removed "guarda municipal": the Portuguese body is the "polícia municipal".
   pt: {
     drone: ["drone", "drones", "UAV", "não tripulado", "não tripulada", "aeronaves não pilotadas", "RPAS", "VANT"],
-    dock: ["estação de drones", "dock", "primeira resposta", "primeiro interveniente", "vigilância aérea autónoma"],
+    dock: DOCK_WORDS.pt,
     agency: ["polícia", "PSP", "GNR", "bombeiros", "proteção civil", "polícia municipal", "Guarda Nacional Republicana", "Autoridade Marítima"],
   },
   // Additions from docs/research/it/country-map.md, docs/research/ch/country-map.md, docs/research/sm/country-map.md and
   // docs/research/va/country-map.md block H (6 Nov 2026). Not added: "nido"/"nidi" (also "asilo nido", kindergarten), "base station", APR (also "apr", April).
   it: {
     drone: ["drone", "droni", "UAV", "a pilotaggio remoto", "SAPR", "aeromobile senza equipaggio"],
-    dock: ["stazione droni", "dock", "primo intervento", "primo soccorso", "docking station", "stazioni autonome per droni", "stazioni automatiche", "hub per droni", "droni in a box", "rete di droni"],
+    dock: DOCK_WORDS.it,
     agency: ["polizia", "carabinieri", "vigili del fuoco", "polizia locale", "protezione civile", "guardia di finanza", "guardia costiera", "Gendarmeria", "Polizia Civile"],
   },
   // Additions from docs/research/pl/country-map.md block H (6 Nov 2026).
   pl: {
     drone: ["dron", "drony", "bezzałogowy", "drona", "dronów", "bezzałogowe", "bezzałogowiec", "BSP", "dronowej", "dronowych"],
-    dock: ["stacja dronów", "dok", "pierwsza pomoc", "stacja dokująca", "stacją dokującą", "stacji dokującej", "stację dokującą", "stacje dokujące", "stacji dokujących", "bazą dokującą", "dron automatyczny", "pierwszy na miejscu"],
+    dock: DOCK_WORDS.pl,
     agency: ["policja", "straż pożarna", "straż miejska", "OSP", "straż gminna", "Straży Granicznej", "GOPR", "TOPR"],
   },
   // From docs/research/fi/country-map.md block H (6 Nov 2026). Removed "ensivaste" (EMS first response) and "telakka"
   // (mostly shipyard; the sort cannot ask for it next to drooni), kept only its dock compounds.
   fi: {
     drone: ["drooni", "droonit", "miehittämätön", "droonin", "drooneja", "miehittämättömien", "lennokki", "lennokkeja", "kuvauskopteri", "RPAS"],
-    dock: ["drooniasema", "telakointiasema", "telakointi-asema", "telakkaratkaisu", "droonilaatikot", "laskeutumis- ja latausasema", "ensipartio", "DIB"],
+    dock: DOCK_WORDS.fi,
     agency: ["poliisi", "pelastuslaitos", "pelastustoimi", "Rajavartiolaitos", "Tulli", "ensihoito", "Hätäkeskuslaitos", "VPK"],
   },
   // Czech. From docs/research/cz/country-map.md block H (6 Nov 2026).
   cs: {
     drone: ["dron", "drony", "dronů", "bezpilotní", "dronová", "dronové"],
-    dock: ["dokovací stanice", "dokovací stanici", "dron v boxu", "dronu v boxu", "hangár", "Docku 3"],
+    dock: DOCK_WORDS.cs,
     agency: ["policie", "městská policie", "hasiči", "HZS", "JSDH", "záchranná služba"],
   },
   // Slovak. From docs/research/sk/country-map.md block H (6 Nov 2026).
   sk: {
     drone: ["dron", "drony", "dronov", "dronu", "bezpilotné lietadlo", "bezpilotný", "bezpilotných", "bezpilotné prostriedky"],
-    dock: ["dron v boxe", "dronom v boxe"],
+    dock: DOCK_WORDS.sk,
     agency: ["polícia", "Policajný zbor", "Hasičský a záchranný zbor", "Horská záchranná služba", "mestská polícia"],
   },
   // Slovenian. From docs/research/si/country-map.md block H (6 Nov 2026). Not added: "dronska postaja", "dok" (not seen on a Slovenian page).
   sl: {
     drone: ["dron", "droni", "dronov", "brezpilotni letalnik", "brezpilotnih letalnikov", "brezpilotni zrakoplov", "brezpilotne zrakoplove", "brezpilotnih zrakoplovov", "pilot na daljavo"],
-    dock: ["DJI Dock", "avtomatskim vzletanjem", "fiksne platforme", "avtomatske postaje"],
+    dock: DOCK_WORDS.sl,
     agency: ["policija", "policijska uprava", "gasilske enote", "prostovoljno gasilsko društvo", "Civilna zaščita", "Uprava za zaščito in reševanje", "Gorska reševalna zveza"],
   },
   // Hungarian. From docs/research/hu/country-map.md block H (6 Nov 2026).
   hu: {
     drone: ["drón", "drónok", "drónt", "drónnal", "pilóta nélküli légijármű", "pilóta nélküli állami légijármű", "pilóta nélküli légi jármű", "drónpilóta", "drónflotta"],
-    dock: ["dokkoló", "dokkolóállomás", "dokkoló állomás", "drónfészek", "drón-a-dobozból", "DJI Dock", "első reagáló"],
+    dock: DOCK_WORDS.hu,
     agency: ["rendőrség", "rendőr-főkapitányság", "katasztrófavédelmi", "tűzoltó", "mentőállomás"],
   },
   // Croatian. From docs/research/hr/country-map.md block H (6 Nov 2026). Not added: "dok", "dron stanica" (not seen on a Croatian page).
@@ -146,7 +144,7 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
       "dron", "dronovi", "dronova", "bespilotna letjelica", "bespilotne letjelice", "bespilotni zrakoplov", "bespilotnog zrakoplova", "udaljeni pilot",
       "dronove", "bespilotnih letjelica", "bespilotnu letjelicu", "zrakoplov na daljinsko upravljanje", "bespilotni vazduhoplov", "bespilotnih vazduhoplova",
     ],
-    dock: ["DJI Dock", "DroneBox stanica"],
+    dock: DOCK_WORDS.hr,
     agency: [
       "policija", "vatrogasna postrojba", "civilna zaštita", "civilne zaštite", "HGSS", "vatrogasci", "Hrvatska gorska služba spašavanja",
       "Granična policija", "Uprava policije", "Federalna uprava policije", "Državna agencija za istrage i zaštitu", "vatrogasne jedinice",
@@ -156,7 +154,7 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
   // Icelandic. From docs/research/is/country-map.md block H (6 Nov 2026).
   is: {
     drone: ["dróni", "dróna", "drónar", "drónum", "lögregludróna", "lögregludrónar", "flugdróna", "flugdrónum", "drónaflug", "ómannað loftfar", "ómannaðra loftfara", "mannlaust loftfar", "fjarflugmaður"],
-    dock: ["dokkum", "dokkudróna", "dokkudrónar", "fyrsta viðbragð", "drónaviðbragð", "fyrstir á vettvang"],
+    dock: DOCK_WORDS.is,
     agency: ["lögreglan", "slökkvilið", "Almannavarnir", "Landhelgisgæslan", "björgunarsveitir", "Landsbjörg", "Neyðarlínan", "Ríkislögreglustjóri"],
   },
   // Estonian. From docs/research/ee/country-map.md block H (6 Nov 2026). Not added: "esmaseks reageerimiseks" (first
@@ -164,27 +162,27 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
   // name of a Defence League training centre (map warning); the sort still needs a drone word.
   et: {
     drone: ["droon", "droonid", "drooni", "droonide", "mehitamata õhusõiduk", "kaugpiloot"],
-    dock: ["pesadroon", "droonijaam", "droonipesa", "pesadroonid", "dokidroonid", "dokkimis- ja laadimisjaamades", "droon kui esmareageerija"],
+    dock: DOCK_WORDS.et,
     agency: ["politsei", "Päästeamet", "PPA", "Politsei- ja Piirivalveamet", "päästekomando", "Häirekeskus", "prefektuur", "Kaitseliit", "vanglateenistus", "Keskkonnaamet"],
   },
   // Latvian. From docs/research/lv/country-map.md block H (6 Nov 2026).
   lv: {
     drone: ["drons", "droni", "dronu", "dronus", "bezpilota gaisa kuģis", "bezpilota lidaparāts", "bezpilota lidaparātu", "tālvadības pilots"],
-    dock: ["dokstacija", "dronu stacija", "doks", "dokstacijas"],
+    dock: DOCK_WORDS.lv,
     agency: ["Valsts policija", "pašvaldības policija", "VUGD", "Valsts robežsardze", "ostas policija", "Valsts ugunsdzēsības un glābšanas dienests", "Ieslodzījuma vietu pārvalde"],
   },
   // Lithuanian. From docs/research/lt/country-map.md block H (6 Nov 2026). Not added: "bazinė stotis" (not seen on a page)
   // and "bazinių stočių" (seen for the Vilnius docks, but also the word for mobile-network base stations; owner to decide).
   lt: {
     drone: ["dronas", "dronai", "dronų", "dronais", "bepilotis orlaivis", "bepiločiai orlaiviai", "bepiločių orlaivių", "nepilotuojami orlaiviai"],
-    dock: ["dronų stotelė", "dronų dėžė", "reaguoti dronais", "į įvykio vietą atskrenda dronas"],
+    dock: DOCK_WORDS.lt,
     agency: ["Policijos departamentas", "Viešojo saugumo tarnyba", "Valstybės sienos apsaugos tarnyba", "Priešgaisrinės apsaugos ir gelbėjimo departamentas", "Lietuvos šaulių sąjunga", "savivaldybė"],
   },
   // Romanian (also Moldova once its map exists). From docs/research/ro/country-map.md block H (6 Nov 2026). Not added:
   // "stație de andocare", "antidronă" (search results only), ISU, pompieri, jandarmeria (not seen on a saved page).
   ro: {
     drone: ["dronă", "dronele", "dronei", "aeronave fără pilot la bord", "sistem de aeronavă fără pilot la bord", "vehicule aeriene fără echipaj uman la bord", "dispozitive de zbor fără pilot"],
-    dock: ["platformă de andocare", "stație autonomă", "prim respondent", "platformă fixă de andocare", "stație andocată", "drona ca prim respondent"],
+    dock: DOCK_WORDS.ro,
     agency: ["poliția", "jandarmi", "Situații de Urgență", "Poliția Locală", "Poliția de Frontieră", "Salvamont", "Gărzii de Coastă", "Inspectoratul General al Poliției Române", "Brigada Specială de Intervenție"],
   },
   // Bulgarian (Cyrillic). From docs/research/bg/country-map.md block H (6 Nov 2026). Not added: "док станция", "дрон в кутия"
@@ -194,7 +192,7 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
       "дрон", "дронове", "дрона", "безпилотен летателен апарат", "безпилотни летателни апарата", "безпилотна летателна система", "безпилотни летателни системи",
       "БЛС", "безпилотно въздухоплавателно средство", "безпилотни въздухоплавателни средства", "БВС", "дистанционно управляващ пилот",
     ],
-    dock: ["докинг станция", "дрон станции", "Dock станции"],
+    dock: DOCK_WORDS.bg,
     agency: ["Гранична полиция", "Пожарна безопасност", "РДПБЗН", "Национална полиция", "ОДМВР", "Митници", "Планинска спасителна служба", "спешна медицинска помощ", "доброволни формирования", "община"],
   },
   // Greek, for Greece and Cyprus. From docs/research/gr/country-map.md and docs/research/cy/country-map.md block H (6 Nov 2026),
@@ -205,7 +203,7 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
       "ΣμηΕΑ", "μη επανδρωμένα αεροσκάφη", "μη επανδρωμένων εναέριων οχημάτων", "ΜΗ ΣΤΕΛΕΧΩΜΕΝΩΝ ΜΕΣΩΝ", "πολυκόπτερο",
       "ΜΕΑ", "ΣΜΕΑ", "Σ.Μ.Ε.Α", "τετρακόπτερο",
     ],
-    dock: ["DJI Dock", "droneport", "σταθμού σύνδεσης", "Σταθμός που φιλοξενεί, φορτίζει και απογειώνει μόνος του το drone"],
+    dock: DOCK_WORDS.el,
     agency: [
       "Ελληνική Αστυνομία", "Πυροσβεστικό Σώμα", "Πολιτικής Προστασίας", "Λιμενικό Σώμα", "ΓΕ.Π.Α.Δ.", "ΠΕ.ΠΥ.Δ.", "Δασαρχείο",
       "Αστυνομία Κύπρου", "Πυροσβεστική Υπηρεσία Κύπρου", "Πολιτική Άμυνα", "Τμήμα Δασών", "Αρχή Λιμένων Κύπρου",
@@ -215,10 +213,7 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
   // response), "drone barınağı" (search results only); "Devlet insansız hava aracı", "ENDÜSTRİYEL DRONE" are already matched.
   tr: {
     drone: ["dron", "dronlar", "insansız hava aracı", "İHA", "insansız hava araçları", "Pilotsuz hava araçları"],
-    dock: [
-      "drone istasyonu", "dron istasyonu", "Otonom Drone İstasyonu", "otonom uçuş istasyonu", "Otonom İstasyon", "Robotik Drone İstasyonu", "dock kapağı",
-      "yuvasında saklanıp şarj olma", "otonom polis dronları", "olay anında ilk müdahale görüntüsü",
-    ],
+    dock: DOCK_WORDS.tr,
     agency: [
       "Emniyet Müdürlüğü", "Jandarma Genel Komutanlığı", "İtfaiye Dairesi Başkanlığı", "AFAD", "Emniyet Genel Müdürlüğü", "Sahil Güvenlik Komutanlığı",
       "il afet ve acil durum müdürlükleri", "Büyükşehir Belediyesi", "İl Özel İdaresi", "Göç İdaresi Başkanlığı",
@@ -228,7 +223,7 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
   // Not added: "stacion dronësh", "stacion karikimi" (not on an official page), SAP (also the software company), AKMC, AME.
   sq: {
     drone: ["dron", "dronë", "dronët", "dronëve", "droni", "drona", "avion pa pilot", "pa pilot", "avionëve pa pilot", "sistemit ajror pa pilot", "mjeteve ajrore pa pilot"],
-    dock: ["DJI Dock", "dron autonom", "karikime autonome"],
+    dock: DOCK_WORDS.sq,
     agency: [
       "policia", "zjarrfikës", "Mbrojtja Civile", "Policia e Shtetit", "Policia e Kosovës", "Drejtoria Vendore e Policisë", "Policisë Rrugore", "policinë bashkiake",
       "Policisë Kufitare", "MZSH", "Agjencia Kombëtare e Mbrojtjes Civile", "Agjencia për Menaxhimin e Emergjencave", "Njësitë Profesionale të Zjarrfikjes", "Agjencia Pyjore", "komuna", "bashki",
@@ -238,7 +233,7 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
   // (not on an official page), "полиција" (not seen on a saved page).
   mk: {
     drone: ["дрон", "дронови", "дронот", "беспилотни воздухоплови", "воздухоплов без екипаж", "воздухоплови без екипаж", "УАС", "беспилотен воздухопловен систем"],
-    dock: ["DJI Dock", "беспилотна станица"],
+    dock: DOCK_WORDS.mk,
     agency: ["МВР", "противпожарна единица", "ТППЕ", "Сектор за внатрешни работи", "Дирекција за заштита и спасување", "Центар за управување со кризи", "Одделот за воздухопловни единици", "општина"],
   },
   // Serbian, Latin and Cyrillic, for Serbia and the Serbian pages of Kosovo. From docs/research/rs/country-map.md and
@@ -246,7 +241,7 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
   // Latin "bespilotna letelica" (not yet seen on a saved page); never "dok" (Serbian "while").
   sr: {
     drone: ["dron", "dronovi", "dronova", "dronove", "bespilotne letelice", "bespilotnih letelica", "bespilotni vazduhoplov", "беспилотни ваздухоплов", "sistem bespilotnog vazduhoplova", "daljinski pilot", "kvadkopter", "dronovima"],
-    dock: ["DJI Dock", "dock stanica", "autonomna stanica za dronove", "Dron u kutiji"],
+    dock: DOCK_WORDS.sr,
     agency: [
       "policija", "policijska uprava", "Vatrogasno-spasilačka jedinica", "Ministarstvo unutrašnjih poslova", "Žandarmerija", "saobraćajna policija", "granična policija",
       "Uprava za vanredne situacije", "Сектор за ванредне ситуације", "ватрогасно-спасилачке јединице", "цивилна заштита", "Горска служба спасавања",
@@ -257,7 +252,7 @@ export const NATIVE_KEYWORDS: Record<string, LanguageKeywords> = {
   // laptop and radio charging docks, map warning), "дрон у коробці" (search results only), "поліція", "ДСНС" (not seen as written).
   uk: {
     drone: ["дрон", "дрони", "БпЛА", "БПЛА", "квадрокоптер", "безпілотні літальні апарати", "дрона", "дронів", "квадрокоптери", "безпілотне повітряне судно", "безпілотні системи"],
-    dock: ["Станція DJI Dock", "дрон-у-коробці", "докінг-станції"],
+    dock: DOCK_WORDS.uk,
     agency: [
       "поліції", "рятувальники", "Державної служби України з надзвичайних ситуацій", "Головне управління Національної поліції", "Департамент патрульної поліції",
       "державний пожежно-рятувальний загін", "прикордонної служби", "мобільний прикордонний загін", "Муніципальна варта", "митні органи", "Адміністрація морських портів України",
@@ -292,6 +287,26 @@ export const DOCK_ONLY_AIRCRAFT = [
 ] as const;
 
 /** Country → default language, for agencies with no language set. */
+/**
+ * Agency words used only in one country, searched before the language's own words there (12 Nov 2026: the Dutch list
+ * is shared by NL and BE, and only the first agency words are searched). Each word seen on saved pages of that country.
+ */
+export const COUNTRY_AGENCY_WORDS: Record<string, Partial<Record<string, readonly string[]>>> = {
+  BE: { nl: ["lokale politie", "politiezone", "hulpverleningszone"] },
+};
+
+/** A country's agency words in search order: its own words first, then the language's, without repeats. */
+/** The agency words used only in this country (searched every day, first). */
+export function countryOnlyAgencyWords(language: string, country: string | null | undefined): string[] {
+  return (country ? COUNTRY_AGENCY_WORDS[country.toUpperCase()]?.[language] : undefined)?.slice() ?? [];
+}
+
+export function agencyWordsFor(language: string, country: string | null | undefined, override?: Partial<Record<string, Partial<LanguageKeywords>>> | null): string[] {
+  const own = (country ? COUNTRY_AGENCY_WORDS[country.toUpperCase()]?.[language] : undefined) ?? [];
+  const seen = new Set<string>();
+  return [...own, ...keywordsFor(language, override).agency].filter((w) => !seen.has(w.toLowerCase()) && seen.add(w.toLowerCase()));
+}
+
 export const COUNTRY_LANGUAGE: Record<string, string> = {
   NO: "no", DK: "da", SE: "sv", FI: "fi", DE: "de", AT: "de", CH: "de", NL: "nl", BE: "nl", FR: "fr", ES: "es", PT: "pt", BR: "pt", IT: "it", PL: "pl",
   US: "en", GB: "en", IE: "en", CA: "en", AU: "en", NZ: "en",
@@ -334,4 +349,20 @@ export function keywordsFor(language: string, override?: Partial<Record<string, 
   const base = NATIVE_KEYWORDS[language] ?? NATIVE_KEYWORDS.en ?? { drone: [], dock: [], agency: [] };
   const o = override?.[language];
   return { drone: o?.drone ?? base.drone, dock: o?.dock ?? base.dock, agency: o?.agency ?? base.agency };
+}
+
+/**
+ * Title words for the drone trade press (DroneDJ, DroneXL, sUAS News, DroneLife, UAS Weekly; owner, 18 Nov 2026):
+ * every headline there says "drone", so a feed keeps only items whose title has a dock word. The English dock words
+ * and the dock-only aircraft, matched as lower-case parts of the title (the runner's `[title words: …]` filter).
+ * Left out because a part of a title would match other things: "nest" (honest), "DIAB" (diabetes), "in a box",
+ * "on a rooftop" and the other roof and box phrases, and the short "M3D" / "M4D" / "M5D". A word already contained in
+ * another is dropped ("dock" covers "docking station" and "DJI Dock 3").
+ */
+const TRADE_PRESS_LEFT_OUT = new Set(["nest", "diab", "in a box", "on a rooftop", "boxes on the roof", "weatherproof box", "weather-proof box", "remote box", "m3d", "m4d", "m5d"]);
+
+export function tradePressTitleWords(): string[] {
+  const all = [...DOCK_WORDS.en, ...DOCK_ONLY_AIRCRAFT].map((w) => w.toLowerCase().trim()).filter((w) => w.length >= 3 && !TRADE_PRESS_LEFT_OUT.has(w) && !w.includes(","));
+  const unique = [...new Set(all)];
+  return unique.filter((w) => !unique.some((o) => o !== w && w.includes(o)));
 }

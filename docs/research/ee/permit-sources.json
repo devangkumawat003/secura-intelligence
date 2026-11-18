@@ -1,0 +1,67 @@
+{
+  "country": "EE",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Transpordiamet",
+    "url": "https://www.transpordiamet.ee/lennundus-ja-lennuohutus/droonidmehitamata-ohusoidukid-mos/erikategooria"
+  },
+  "stateOperations": {
+    "summary": "A 'Riiklik õhusõiduk' covers aircraft used for military defence, customs, police, search and rescue, rescue events and border and coast guard (lennundusseadus § 5 (3), from 28 Jun 2024). PPA, the security police, Päästeamet, the defence forces and others may set temporary zones (§ 4^1).",
+    "published": "nothing found: operator registrations (LOIS) and PPA flight permits are not public.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page 8a5d49f3 (address in the database)",
+        "words": "sõjalise kaitse, tolli, politsei, otsingu- ja päästetööde, päästesündmuse lahendamise, piiri- ja rannikuvalve",
+        "english": "military defence, customs, police, search and rescue, rescue events, border and coast guard (§ 5 (3))"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "UAS geographical zones (uas.geojson)",
+      "nameEnglish": "UAS geographical zones",
+      "publisher": "Lennuliiklusteeninduse AS (EANS)",
+      "url": "https://utm.eans.ee/avm/utm/uas.geojson",
+      "kind": "flight_area",
+      "format": "json_api",
+      "access": "open",
+      "rowsSeen": 233,
+      "columns": [
+        "identifier",
+        "country",
+        "name",
+        "type",
+        "restriction",
+        "restrictionConditions",
+        "reason",
+        "message",
+        "extendedProperties"
+      ],
+      "publicSafetyRows": "none seen: zone names are codes (e.g. EEGZ24); reasons 'Sensitive' ×110, 'Air traffic' ×73, 'Nature' ×31, 'Other' ×18",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "not shown; expirationTime values to 2036",
+      "connector": "needs a new connector: ED-269-style GeoJSON; it names no operator, so low value for permits",
+      "evidence": [
+        {
+          "url": "https://utm.eans.ee/avm/utm/uas.geojson",
+          "words": "Operations higher than 50 metres (165 feet) above the ground may only take place under a specific category operational authorisation issued by the competent authority.",
+          "english": "(English in the source)"
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A Transpordiamet list of specific-category permits (käitamisload) or LUC holders",
+      "searched": [
+        "Transpordiamet droonid spetsiifiline kategooria käitamisluba LUC",
+        "site:transpordiamet.ee droonid luba nimekiri OR register OR \"väljastatud load\""
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

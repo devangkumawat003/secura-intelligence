@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/shared/supabase/server";
 import type { Role } from "@/shared/auth/roles";
@@ -14,8 +15,9 @@ export type SessionUser = {
 /**
  * Data Access Layer entry: the verified signed-in user, or a redirect to
  * /sign-in. Reads cookies, so call it only inside a <Suspense> boundary.
+ * React cache(): one claims check per request (a dashboard load called it ~20 times).
  */
-export async function requireUser(): Promise<SessionUser> {
+export const requireUser = cache(async (): Promise<SessionUser> => {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
   const claims = data?.claims;
@@ -30,4 +32,4 @@ export async function requireUser(): Promise<SessionUser> {
     email: typeof claims.email === "string" ? claims.email : null,
     tokenRole: isRole(tokenRole) ? tokenRole : null,
   };
-}
+});

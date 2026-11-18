@@ -23,7 +23,7 @@ export type ProposalOutcome<Code extends string> =
 export function canCreateCandidate(input: {
   proofClaimConfidence: Confidence | null;
 }): ProposalOutcome<"proof_not_confirmed"> {
-  if (input.proofClaimConfidence === "confirmed") return { ok: true };
+  if (input.proofClaimConfidence === "verified") return { ok: true };
   return {
     ok: false,
     code: "proof_not_confirmed",

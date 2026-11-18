@@ -46,3 +46,6 @@ Schema change S-local-3 (approved 30 Oct 2026). Migration `20261030100000_p6a_pe
 **Permissions:** saving needs `evidence.write`; approving and retiring need `ladder.approve` (approver, admin). The Approve / Retire buttons only show for approvers and admins; the RPC is the real check.
 
 **Verify:** `npx vitest run src/modules/people`.
+
+## V7-11a (10 Nov 2026)
+- The legacy Blade person page (`PersonPagePanel`, person/jobs/emails/facts views, `fields`, `LevelChip`, `PersonPageSkeleton`) was unused (`/people/[id]` uses the contacts record) and is deleted; `PersonNotFound` and Settings › Rank lists (`LaddersView`, `LadderEditor`) are in the kit.

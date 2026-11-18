@@ -29,7 +29,7 @@ import {
   type DfrStage,
   type SourceTier,
 } from "@/modules/claims";
-import type { ScubaInput } from "./scuba";
+import type { FitIntentInput, ScoreConfidence } from "./fit-intent";
 import { findDisagreements, type DisagreementFact } from "./disagreements";
 
 export const REVIEW_QUESTIONS = ["dock", "stage", "money", "people", "date"] as const;
@@ -53,6 +53,8 @@ export type AnswerPage = {
   /** Publish date, else the day it was saved (ISO day). */
   seenDate: string | null;
   seenFromPublishDate: boolean;
+  /** Page language tag (e.g. "nl-BE"), when known. */
+  language?: string | null;
 };
 
 export type ReviewAnswer = {
@@ -284,12 +286,19 @@ export function groupAnswers(answers: ReviewAnswer[]): AnswerGroup[] {
 
   const groups = [...factRows.entries()].map(([key, e]) => makeGroup(key, e.question, e.rows, dateFor.get(key) ?? null));
   for (const d of loneDates) groups.push(makeGroup(`date|${d.id}`, "date", [], d));
+  // QA 11 Nov 2026: within a question, newest page first by its publish date; pages that state no
+  // publish date come after, by the day they were saved; then the order the suggestions arrived.
   return groups.sort(
     (a, b) =>
       REVIEW_QUESTIONS.indexOf(a.question) - REVIEW_QUESTIONS.indexOf(b.question) ||
+      Number(hasPublishDate(b)) - Number(hasPublishDate(a)) ||
+      pageDate(b).localeCompare(pageDate(a)) ||
       firstCreated(a).localeCompare(firstCreated(b)),
   );
 }
+
+const hasPublishDate = (g: AnswerGroup) => g.page?.seenFromPublishDate === true;
+const pageDate = (g: AnswerGroup) => g.page?.seenDate ?? "";
 
 const firstCreated = (g: AnswerGroup) =>
   [...g.answers, ...(g.date ? [g.date] : [])].map((r) => r.createdAt).sort()[0] ?? "";
@@ -429,6 +438,15 @@ export function draftFromGroup(
   const proofRows = group.answers.filter((a) => a.sourceItemId === group.sourceItemId);
   const quote = proofWords(proofRows.length > 0 ? proofRows : group.answers);
 
+  // Owner decision 25: the reader may have taken the dock's maker from another sentence on the same page. When the
+  // proof quote does not name it, that sentence becomes the second proof (the same path as a picked vendor).
+  if (group.question === "dock" && !vendorProof && typeof fields.vendor === "string" && !isUnknownDockVendor(fields.vendor)) {
+    const vendorRow = group.answers.find((a) => canonicalField(a.question, a.field) === "vendor" && a.sourceItemId === group.sourceItemId);
+    if (vendorRow && vendorRow.words !== quote && !inWords("vendor", fields.vendor, quote)) {
+      vendorProof = { itemId: group.sourceItemId, quote: vendorRow.words };
+    }
+  }
+
   // The date: only from its own words, and only on the fact's proof page.
   let date: FactDraft["date"] = null;
   let dateLeftOpen = false;
@@ -465,9 +483,8 @@ export function draftFromGroup(
       claimType = "stage";
       stage = normalizeStage(text("stage"));
       if (!stage) return { ok: false, problem: "bad_value", message: "Pick the stage." };
-      if (stageWordingViolation(stage, quote).length > 0) {
-        return { ok: false, problem: "stage_words", message: "The words say it is planned, not in use. Pick an earlier stage." };
-      }
+      // Owner decision 25: words that say the future ("will deploy") make the fact Intent instead of refusing it.
+      if (stageWordingViolation(stage, quote).length > 0) stage = "intent";
       value = {};
       break;
     }
@@ -522,7 +539,7 @@ export function draftFromGroup(
 
 /** One new fact proved by one page: the agency's own page proves it, trusted press makes it probably true. */
 export function confidenceFromTier(tier: SourceTier | null): Confidence {
-  return tier === "primary" ? "confirmed" : tier === "strong" ? "likely" : "unverified";
+  return tier === "primary" ? "verified" : tier === "strong" ? "likely" : "single_weak_source";
 }
 
 export const pseudoFactId = (g: AnswerGroup) => `answer:${g.key}`;
@@ -609,34 +626,25 @@ export function agreedGroups(groups: AnswerGroup[], conflicts: Set<string>): Ans
   );
 }
 
-/** The SCUBA input as if every buildable group were accepted (impact preview). */
-export function withAnswersAccepted(input: ScubaInput, groups: AnswerGroup[]): ScubaInput {
-  const next: ScubaInput = { ...input, stageFacts: [...input.stageFacts], docks: [...input.docks], money: [...input.money] };
+/** The Fit + Intent input as if every buildable group were accepted (impact preview). */
+export function withAnswersAccepted(input: FitIntentInput, groups: AnswerGroup[]): FitIntentInput {
+  const facts = [...input.facts];
+  const s = (v: unknown) => (typeof v === "string" ? v : null);
   for (const g of groups) {
     const r = draftFromGroup(g);
     if (!r.ok) continue;
     const d = r.draft;
-    const dated = {
-      eventDate: d.date?.eventDate ?? null,
-      datePrecision: d.date?.datePrecision ?? null,
-      seenDate: g.page?.seenDate ?? null,
-      seenFromPublishDate: g.page?.seenFromPublishDate ?? false,
-      confidence: confidenceFromTier(g.page?.tier ?? null),
-    };
-    const s = (v: unknown) => (typeof v === "string" ? v : null);
-    if (d.claimType === "stage" && d.stage) next.stageFacts.push({ ...dated, stage: d.stage });
-    else if (d.claimType === "dock_deployment")
-      next.docks.push({
-        ...dated,
-        vendor: s(d.value.vendor),
-        model: s(d.value.model),
-        count: typeof d.value.count === "number" ? d.value.count : null,
-        site: s(d.value.site),
-      });
-    else if (d.claimType === "tender") next.money.push({ ...dated, kind: "tender", title: s(d.value.title) });
-    else if (d.claimType === "grant") next.money.push({ ...dated, kind: "grant", title: s(d.value.programme) });
+    facts.push({
+      id: `answer:${g.key}`,
+      claimType: d.claimType,
+      stage: d.stage,
+      vendor: s(d.value.vendor),
+      title: s(d.value.title),
+      confidence: confidenceFromTier(g.page?.tier ?? null) as ScoreConfidence,
+      knownDate: d.date?.eventDate ?? g.page?.seenDate ?? null,
+    });
   }
-  return next;
+  return { ...input, facts };
 }
 
 // ---------------------------------------------------------------------------

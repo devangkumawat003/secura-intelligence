@@ -13,5 +13,13 @@ export type {
 // Client views, rendered by the evidence module's saved-page panel (server) with plain props.
 export { QuoteWorkbench } from "./ui/quote/quote-workbench";
 export { PageEvidenceCard } from "./ui/quote/page-evidence-card";
-export { addProofToFact, createFactFromProof, type FactFromProofInput, type FactFromProofResult } from "./server/write/from-proof";
+export {
+  addProofToFact,
+  addProofToFactWith,
+  createFactFromProof,
+  createFactFromProofWith,
+  type FactFromProofInput,
+  type FactFromProofResult,
+  type FactWriteClient,
+} from "./server/write/from-proof";
 export { editFactAction, type EditFactInput } from "./server/write/edit";

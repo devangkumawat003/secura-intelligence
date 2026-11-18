@@ -1,0 +1,45 @@
+{
+  "country": "NO",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Luftfartstilsynet", "url": "https://www.luftfartstilsynet.no/droner/droneregler/droneregler/" },
+  "stateOperations": {
+    "summary": "Police, customs, search and rescue, fire, border control and Kystvakten fly under the state drone regulation (forskrift 15 Jan 2026 nr. 48, in force 15 Jul 2026): a declaration to Luftfartstilsynet for small VLOS flights, or an operating permit in the specific category for civil state aviation (country map F1-F4). Luftfartstilsynet has a form for it: \"Søknad om operasjonstillatelse i spesifikk kategori for sivil statsluftfart med ubemannet luftfartøy\".",
+    "published": "Not as a register, but every declaration and permit case is logged in Luftfartstilsynet's public postjournal on eInnsyn, with the body's name in the title (e.g. \"Vefsn Kommune - * - Deklarert kategori - Statsluftfart (Drone)\", fire services IKS, \"Fornying av operasjonstillatelse drone - Sunnfjord brann og redning\").",
+    "evidence": [
+      { "url": "https://www.luftfartstilsynet.no/skjema/droner/Soknad-om-operasjonstillatelse-i-spesifikk-kategori-for-sivil-statsluftfart-med-ubemannet-luftfartoy/", "words": "Skjema for statlige organer og frivillige organisasjoner som benytter droner til oppgaver som politi, grensekontroll, kystvakt, brann, søk og ..." },
+      { "url": "https://api.einnsyn.no/search?query=Deklarert%20kategori%20Statsluftfart&limit=100", "words": "Vefsn Kommune - * - Deklarert kategori - Statsluftfart (Drone)" }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Postjournal (eInnsyn) – Luftfartstilsynet",
+      "publisher": "Luftfartstilsynet, via eInnsyn (Digitaliseringsdirektoratet)",
+      "url": "https://einnsyn.no/",
+      "kind": "operational_authorisation",
+      "format": "json_api",
+      "access": "open",
+      "rowsSeen": 33,
+      "columns": ["offentligTittel", "journaldato", "journalposttype (inngaaende/utgaaende_dokument)", "journalpostnummer", "saksmappe", "korrespondansepart", "externalId (org. number 981105516 = Luftfartstilsynet)"],
+      "publicSafetyRows": "yes: 33 entries for \"Deklarert kategori Statsluftfart\" from e.g. GRENLAND BRANN OG REDNING IKS, HALLINGDAL BRANN- OG REDNINGSTENESTE IKS, Harstad Kommune v/Brann og Redning, KONGSBERG KOMMUNE BRANN- OG REDNINGSTJENESTEN, KRISTIANSANDSREGIONEN BRANN OG REDNING IKS, ROGALAND BRANN OG REDNING IKS, VESTFOLD INTERKOMMUNALE BRANNVESEN IKS; plus \"Sunnfjord kommune - Fornying av operasjonstillatelse drone - Sunnfjord brann og redning\" (2026-03-25 to 2026-07-17)",
+      "namesAircraft": true,
+      "namesDock": true,
+      "updated": "live; newest entries seen 2026-11-09",
+      "connector": "needs a new connector: the eInnsyn JSON search API (api.einnsyn.no/search?query=...), filtered on Luftfartstilsynet (981105516) and drone words; titles only, documents are usually behind an access request",
+      "evidence": [
+        { "url": "https://api.einnsyn.no/search?query=operasjonstillatelse%20brann&limit=50", "words": "Sunnfjord kommune - Fornying av operasjonstillatelse drone - Sunnfjord brann og redning" },
+        { "url": "https://api.einnsyn.no/search?query=drone%20dock&limit=50", "words": "* - HAIKO - Spørsmål vedr. SORA for Matrice 4D og 4TD på Dock 3" },
+        { "url": "https://api.einnsyn.no/search?query=operasjonstillatelse%20spesifikk%20kategori&limit=50", "words": "Romvesen AS - Vedtak - Godkjenning - Operasjoner - Ny operasjonstillatelse i spesifikk kategori" }
+      ],
+      "notes": "The only official Nordic source found that names public-safety drone operators and dock aircraft in near real time. Some titles hide the sender as \"*\" (private persons). Police permits from 2016-2019 sit in the Politidirektoratet journal (org. 982531950): \"Prosjektet Bruk av droner i Politiet - Operasjonstillatelse\". Statens vegvesen appears for Dock 3. Each entry links to a case (saksmappe) whose other entries can be listed."
+    }
+  ],
+  "notFound": [
+    { "what": "A published list of operating permits, declarations or registered operators (flydrone.no)", "searched": ["country map F2 and F8", "Firecrawl: \"einnsyn Luftfartstilsynet søknad operasjonstillatelse drone politiet\" (only forms)", "Luftfartstilsynet pages Skjema, Droneregler"] },
+    { "what": "Permanent airspace restrictions for a dock site (Avinor AIP SUP / NOTAM)", "searched": ["country map F5 (not researched in depth)"] }
+  ],
+  "ownerQuestions": [
+    "eInnsyn names fire services that declared state drone flights and a Dock 3 SORA question. Build an eInnsyn connector (titles only, Luftfartstilsynet and Politidirektoratet journals)? The same API covers every Norwegian municipality's journal, so it would also catch dock purchases and site decisions."
+  ]
+}

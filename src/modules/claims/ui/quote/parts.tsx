@@ -1,89 +1,35 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import {
-  ActionList,
-  ActionListItem,
-  Box,
-  Button,
-  Dropdown,
-  DropdownOverlay,
-  SearchIcon,
-  SelectInput,
-  Text,
-  TextInput,
-  useTheme,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { useId, useState, useTransition } from "react";
+import { Button } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import type { SelectedText } from "@/shared/ui/text-selection-toolbar";
 import { searchQuoteSubjects } from "../../server/write/actions";
 import type { SubjectOption } from "../../server/write/types";
+import c from "../claims.module.css";
 
 /** The selected quote, read-only, with its prefix/suffix anchors muted around it. */
 export function QuoteBlock({ quote }: { quote: SelectedText }) {
   return (
-    <Box
-      padding="spacing.4"
-      borderRadius="medium"
-      backgroundColor="surface.background.gray.moderate"
-      borderLeftWidth="thick"
-      borderLeftColor="surface.border.primary.normal"
-    >
-      <Text size="small">
-        {quote.prefix && (
-          <Text as="span" size="small" color="surface.text.gray.muted">
-            {`…${quote.prefix}`}
-          </Text>
-        )}
-        <Text as="span" size="small" weight="semibold">
-          {quote.rawText}
-        </Text>
-        {quote.suffix && (
-          <Text as="span" size="small" color="surface.text.gray.muted">
-            {`${quote.suffix}…`}
-          </Text>
-        )}
-      </Text>
-    </Box>
+    <div className={c.quoteBox}>
+      {quote.prefix && <span className={k.muted}>{`…${quote.prefix}`}</span>}
+      <b>{quote.rawText}</b>
+      {quote.suffix && <span className={k.muted}>{`${quote.suffix}…`}</span>}
+    </div>
   );
 }
 
 /** One big answer card (label + hint) for a one-question step. */
 export function BigChoice({ label, hint, onClick }: { label: string; hint?: string; onClick: () => void }) {
-  const { theme } = useTheme();
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        gap: theme.spacing[1],
-        textAlign: "left",
-        cursor: "pointer",
-        padding: theme.spacing[5],
-        borderRadius: theme.border.radius.medium,
-        borderStyle: "solid",
-        borderWidth: theme.border.width.thin,
-        borderColor: theme.colors.surface.border.gray.muted,
-        backgroundColor: theme.colors.surface.background.gray.moderate,
-        color: "inherit",
-        font: "inherit",
-        width: "100%",
-      }}
-    >
-      <Text weight="semibold">{label}</Text>
-      {hint && (
-        <Text size="small" color="surface.text.gray.muted">
-          {hint}
-        </Text>
-      )}
+    <button type="button" onClick={onClick} className={c.bigChoice}>
+      <b>{label}</b>
+      {hint && <span className={k.small}>{hint}</span>}
     </button>
   );
 }
 
-/** Controlled single SelectInput with field-level error. */
+/** Controlled single select with field-level error. */
 export function FieldSelect<V extends string>({
   label,
   value,
@@ -93,6 +39,7 @@ export function FieldSelect<V extends string>({
   errorText,
   isRequired,
   placeholder,
+  isDisabled,
 }: {
   label: string;
   value: V | null;
@@ -102,27 +49,34 @@ export function FieldSelect<V extends string>({
   errorText?: string;
   isRequired?: boolean;
   placeholder?: string;
+  isDisabled?: boolean;
 }) {
+  const id = useId();
+  const known = value !== null && options.some((o) => o.value === value);
   return (
-    <Dropdown selectionType="single">
-      <SelectInput
-        label={label}
-        value={value ?? ""}
-        placeholder={placeholder}
-        helpText={helpText}
-        necessityIndicator={isRequired ? "required" : "none"}
-        validationState={errorText ? "error" : "none"}
-        errorText={errorText}
-        onChange={({ values }) => onChange((values[0] as V | undefined) ?? null)}
-      />
-      <DropdownOverlay>
-        <ActionList>
-          {options.map((o) => (
-            <ActionListItem key={o.value} title={o.title} description={o.description} value={o.value} />
-          ))}
-        </ActionList>
-      </DropdownOverlay>
-    </Dropdown>
+    <label className={k.field} htmlFor={id}>
+      <span className={k.small}>
+        {label}
+        {isRequired ? " (required)" : ""}
+      </span>
+      <select
+        id={id}
+        className={k.control}
+        value={known ? (value ?? "") : ""}
+        disabled={isDisabled}
+        aria-invalid={errorText ? true : undefined}
+        onChange={(e) => onChange(e.target.value ? (e.target.value as V) : null)}
+      >
+        {known ? null : <option value="">{placeholder ?? "Choose…"}</option>}
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.description ? `${o.title} (${o.description})` : o.title}
+          </option>
+        ))}
+      </select>
+      {helpText ? <span className={k.small}>{helpText}</span> : null}
+      {errorText ? <span className={k.errorText}>{errorText}</span> : null}
+    </label>
   );
 }
 
@@ -181,7 +135,7 @@ export function SubjectPicker({
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
+    <div className={k.stack} style={{ gap: "var(--s3)" }}>
       {options.length > 0 ? (
         <FieldSelect
           label={label ?? (kind === "account" ? "Which organisation?" : "Who?")}
@@ -194,57 +148,90 @@ export function SubjectPicker({
           errorText={errorText}
         />
       ) : (
-        <Text size="small" color={errorText ? "feedback.text.negative.intense" : "surface.text.gray.muted"}>
+        <span className={errorText ? k.errorText : k.small}>
           {errorText ?? `No ${word} is matched on this page yet. Search for one below, or highlight the name first and match it.`}
-        </Text>
+        </span>
       )}
-      <Box display="flex" gap="spacing.3" alignItems="flex-end">
-        <Box flex="1">
-          <TextInput
-            label={options.length > 0 ? `Not listed? Find the ${word}` : `Find the ${word}`}
-            size="small"
-            icon={SearchIcon}
+      <div className={c.searchRow}>
+        <label className={k.field}>
+          <span className={k.small}>{options.length > 0 ? `Not listed? Find the ${word}` : `Find the ${word}`}</span>
+          <input
+            className={k.control}
+            type="search"
             placeholder="Name"
             value={q}
-            onChange={({ value: v }) => setQ(v ?? "")}
-            onKeyDown={({ key, event }) => {
-              if (key === "Enter") {
-                event.preventDefault();
+            aria-invalid={searchError ? true : undefined}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
                 run();
               }
             }}
-            validationState={searchError ? "error" : "none"}
-            errorText={searchError ?? undefined}
           />
-        </Box>
-        <Button icon={ACTION_ICONS.search} size="small" variant="secondary" isLoading={isSearching} onClick={run}>
+          {searchError ? <span className={k.errorText}>{searchError}</span> : null}
+        </label>
+        <Button variant="secondary" disabled={isSearching} aria-busy={isSearching} onClick={run}>
           Search
         </Button>
-      </Box>
-      {hits && hits.length === 0 && (
-        <Text size="small" color="surface.text.gray.muted">{`No ${word} matches “${q.trim()}”.`}</Text>
-      )}
+      </div>
+      {hits && hits.length === 0 && <span className={k.small}>{`No ${word} matches “${q.trim()}”.`}</span>}
       {hits && hits.length > 0 && (
-        <Box display="flex" flexDirection="column" gap="spacing.2">
+        <div className={k.stack} style={{ gap: "var(--s2)" }}>
           {hits.map((h) => (
-            <Box key={h.id} display="flex" gap="spacing.3" alignItems="center" justifyContent="space-between">
-              <Box minWidth="0px">
-                <Text size="small" weight="semibold">
-                  {h.name}
-                </Text>
-                {h.detail && (
-                  <Text size="xsmall" color="surface.text.gray.muted">
-                    {h.detail}
-                  </Text>
-                )}
-              </Box>
-              <Button icon={ACTION_ICONS.accept} size="xsmall" variant="tertiary" onClick={() => pick(h)} accessibilityLabel={`Choose ${h.name}`}>
+            <div key={h.id} className={c.hit}>
+              <div style={{ minWidth: 0 }}>
+                <b>{h.name}</b>
+                {h.detail && <div className={k.small}>{h.detail}</div>}
+              </div>
+              <Button variant="text" onClick={() => pick(h)} aria-label={`Choose ${h.name}`}>
                 Choose
               </Button>
-            </Box>
+            </div>
           ))}
-        </Box>
+        </div>
       )}
-    </Box>
+    </div>
+  );
+}
+
+/** A labelled radio group (V7 kit choice rows). */
+export function RadioList<V extends string>({
+  label,
+  value,
+  options,
+  onChange,
+  errorText,
+  isRequired,
+  isDisabled,
+  inline,
+}: {
+  label: string;
+  value: V | null;
+  options: readonly { value: V; label: string; help?: string }[];
+  onChange: (value: V) => void;
+  errorText?: string;
+  isRequired?: boolean;
+  isDisabled?: boolean;
+  inline?: boolean;
+}) {
+  const name = useId();
+  return (
+    <fieldset className={inline ? c.radioRow : c.radioStack} disabled={isDisabled} aria-invalid={errorText ? true : undefined}>
+      <legend>
+        {label}
+        {isRequired ? " (required)" : ""}
+      </legend>
+      {options.map((o) => (
+        <label key={o.value} className={k.choice}>
+          <input type="radio" name={name} value={o.value} checked={value === o.value} onChange={() => onChange(o.value)} />
+          <span className={k.stack} style={{ gap: 2 }}>
+            <span>{o.label}</span>
+            {o.help ? <span className={k.small}>{o.help}</span> : null}
+          </span>
+        </label>
+      ))}
+      {errorText ? <span className={k.errorText}>{errorText}</span> : null}
+    </fieldset>
   );
 }

@@ -41,7 +41,7 @@ const RPCS: Record<string, Record<string, unknown>> = {
   add_employment: { p_person_id: ZERO, p_account_id: ZERO },
   create_claim: { p_claim_type: "initiative", p_subject_account_id: ZERO },
   add_evidence: { p_claim_id: ZERO, p_source_item_id: ZERO, p_quote: "probe" },
-  set_confidence_override: { p_claim_id: ZERO, p_override: "confirmed", p_reason: "probe" },
+  set_confidence_override: { p_claim_id: ZERO, p_override: "verified", p_reason: "probe" },
   set_dfr_profile: { p_account_id: ZERO, p_agency_type: "fire" },
   merge_account: { p_loser: ZERO, p_winner: ZERO, p_reason: "probe" },
   merge_person: { p_loser: ZERO, p_winner: ZERO, p_reason: "probe" },

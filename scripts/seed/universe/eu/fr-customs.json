@@ -1,0 +1,161 @@
+{
+  "country": "FR",
+  "source_list": "DILA annuaire de l'administration (DGDDI, directions interrégionales); SIRENE — checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Directorate General of Customs and Excise (DGDDI)",
+      "native_name": "Direction générale des douanes et droits indirects",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Île-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction générale des douanes et droits indirects' (https://lannuaire.service-public.gouv.fr/gouvernement/7e776411-ee48-4510-b87c-0544793056ec).  SIRENE: SIREN 120023015 'DIRECTION GENERALE DES DOUANES ET DROITS INDIRECTS (DGDDI)', 11 rue des 2 Communes 93100 Montreuil (region from that address). Customs may fly camera drones under the 2022 law (country-map B)."
+    },
+    {
+      "name": "Interregional Customs Directorate Antilles-Guyane",
+      "native_name": "Direction interrégionale des douanes - Antilles-Guyane",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Martinique",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Antilles-Guyane' (https://lannuaire.service-public.gouv.fr/martinique/martinique/5ec17751-440f-4793-bf89-3f4f16740560). Region from the directory address (commune 97209).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Auvergne-Rhône-Alpes",
+      "native_name": "Direction interrégionale des douanes - Auvergne-Rhône-Alpes",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Auvergne-Rhône-Alpes",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Auvergne-Rhône-Alpes' (https://lannuaire.service-public.gouv.fr/auvergne-rhone-alpes/rhone/0e500d92-0a5c-446f-8694-9f524fa1fd79). Region from the directory address (commune 69123).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Bourgogne-Franche-Comté - Centre-Val de Loire",
+      "native_name": "Direction interrégionale des douanes - Bourgogne-Franche-Comté - Centre-Val de Loire",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Bourgogne-Franche-Comté",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Bourgogne-Franche-Comté - Centre-Val de Loire' (https://lannuaire.service-public.gouv.fr/bourgogne-franche-comte/cote-d-or/8e0a19cc-99f1-49b2-8b6f-cea859f57d26). Region from the directory address (commune 21231).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Bretagne - Pays de la Loire",
+      "native_name": "Direction interrégionale des douanes - Bretagne - Pays de la Loire",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Pays de la Loire",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Bretagne - Pays de la Loire' (https://lannuaire.service-public.gouv.fr/pays-de-la-loire/loire-atlantique/ef837cae-4326-445b-808b-633594010057). Region from the directory address (commune 44109).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Grand Est",
+      "native_name": "Direction interrégionale des douanes - Grand Est",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Grand Est",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Grand Est' (https://lannuaire.service-public.gouv.fr/grand-est/moselle/340f4770-531b-4a96-9e5c-4eae886c7f7f). Region from the directory address (commune 57463).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Hauts-de-France",
+      "native_name": "Direction interrégionale des douanes - Hauts-de-France",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Hauts-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Hauts-de-France' (https://lannuaire.service-public.gouv.fr/hauts-de-france/nord/1b5b97bf-66dd-402d-91d8-17b0741faf4b). Region from the directory address (commune 59350).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Ile-de-France",
+      "native_name": "Direction interrégionale des douanes - Ile-de-France",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Île-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Ile-de-France' (https://lannuaire.service-public.gouv.fr/ile-de-france/paris/43b5e77b-d54a-439c-b8a1-c391a77e0ec5). Region from the directory address (commune 75110).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Normandie",
+      "native_name": "Direction interrégionale des douanes - Normandie",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Normandie",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Normandie' (https://lannuaire.service-public.gouv.fr/normandie/seine-maritime/454bd265-6b1f-411d-bbac-ba874093c93b). Region from the directory address (commune 76540).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Nouvelle-Aquitaine",
+      "native_name": "Direction interrégionale des douanes - Nouvelle-Aquitaine",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Nouvelle-Aquitaine",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Nouvelle-Aquitaine' (https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/gironde/e48c34dd-1886-4f27-ab67-12a75aaa15b3). Region from the directory address (commune 33063).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Occitanie",
+      "native_name": "Direction interrégionale des douanes - Occitanie",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Occitanie",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Occitanie' (https://lannuaire.service-public.gouv.fr/occitanie/herault/a7918d72-5fb9-40a1-9006-b459082c0ddb). Region from the directory address (commune 34172).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Paris-Aéroports",
+      "native_name": "Direction interrégionale des douanes - Paris-Aéroports",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Île-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Paris-Aéroports' (https://lannuaire.service-public.gouv.fr/ile-de-france/val-d-oise/14f66da7-2c9a-41ba-974f-56a210ff77e0). Region from the directory address (commune 95527).",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Interregional Customs Directorate Provence-Alpes-Côte d'Azur - Corse",
+      "native_name": "Direction interrégionale des douanes - Provence-Alpes-Côte d'Azur - Corse",
+      "country": "FR",
+      "agency_type": "customs",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction interrégionale des douanes - Provence-Alpes-Côte d'Azur - Corse' (https://lannuaire.service-public.gouv.fr/provence-alpes-cote-d-azur/bouches-du-rhone/c49abfbc-c890-47f3-89f8-f900589e70f8). Region from the directory address (commune 13202).",
+      "parent": "Direction générale des douanes et droits indirects"
+    }
+  ]
+}

@@ -1,7 +1,5 @@
 "use client";
 
-import { Text } from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
 import { ConfirmWithReasonModal } from "@/shared/ui/confirm-with-reason-modal";
 import { alikePercent } from "@/shared/ui/words";
 import type { Candidate } from "../../server/resolve/types";
@@ -26,7 +24,6 @@ export function StrongMatchModal({
 }) {
   return (
     <ConfirmWithReasonModal
-      confirmIcon={ACTION_ICONS.add}
       isOpen={isOpen}
       title="Is it really a different one?"
       confirmText="Add as new"
@@ -36,15 +33,12 @@ export function StrongMatchModal({
       onConfirm={onConfirm}
     >
       {candidate ? (
-        <Text>
-          This looks like{" "}
-          <Text as="span" weight="semibold">
-            {candidate.label}
-          </Text>
+        <p>
+          This looks like <b>{candidate.label}</b>
           {` (${alikePercent(candidate.score)})${candidate.detail ? `, ${candidate.detail}` : ""}. Why is it a different one?`}
-        </Text>
+        </p>
       ) : (
-        <Text>We already have one that looks very alike. Why is this a different one?</Text>
+        <p>We already have one that looks very alike. Why is this a different one?</p>
       )}
     </ConfirmWithReasonModal>
   );

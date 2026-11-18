@@ -121,7 +121,7 @@ describe.skipIf(!runDbTests)("P6a people and champions", () => {
     if (proven) {
       const page = await addItem(member, `p6a/role/${token()}`, "primary");
       await addEvidence(member, claim, page.item_id, "supports", "Captain X leads our drone program.");
-      expect((await readClaim(member, claim)).confidence).toBe("confirmed");
+      expect((await readClaim(member, claim)).confidence).toBe("verified");
     }
     return claim;
   }

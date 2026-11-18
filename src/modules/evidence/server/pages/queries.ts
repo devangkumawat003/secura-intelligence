@@ -215,7 +215,8 @@ const itemSchema = z.object({
   origin_item_id: z.uuid().nullable(),
   derivation: z.enum(PAGE_DERIVATIONS).nullable(),
   supersedes_item_id: z.uuid().nullable(),
-  capture_kind: z.enum(["web", "pasted_text", "file", "team_note"]),
+  // image and video items (S-local-53) and crm carriers have public or internal addresses of their own: shown like web pages.
+  capture_kind: z.enum(["web", "pasted_text", "file", "team_note", "crm", "image", "video"]),
   captured_from: z.string().nullable(),
   written_by: z.uuid().nullable(),
 });
@@ -266,7 +267,8 @@ export const getSavedPage = cache(async (id: string): Promise<SavedPageLookup> =
     one("id", item.origin_item_id),
     one("id", item.supersedes_item_id),
     one("supersedes_item_id", item.id),
-    supabase.from("source_item").select(REF_COLUMNS).eq("origin_item_id", item.id).order("fetched_at", { ascending: false }).limit(50),
+    // Images and frames saved from this page share its origin (S-local-53); they are not copies of it.
+    supabase.from("source_item").select(REF_COLUMNS).eq("origin_item_id", item.id).neq("capture_kind", "image").order("fetched_at", { ascending: false }).limit(50),
   ]);
   if (copiesRes.error) throw new Error(`Could not load copies: ${copiesRes.error.message}`);
 
@@ -295,7 +297,10 @@ export const getSavedPage = cache(async (id: string): Promise<SavedPageLookup> =
       supersedes,
       supersededBy,
       copies: z.array(refSchema).parse(copiesRes.data ?? []).map(toRef),
-      capture: item.capture_kind === "web" ? null : { kind: item.capture_kind, from: item.captured_from, writtenBy },
+      capture:
+        item.capture_kind === "pasted_text" || item.capture_kind === "file" || item.capture_kind === "team_note"
+          ? { kind: item.capture_kind, from: item.captured_from, writtenBy }
+          : null,
     },
   };
 });

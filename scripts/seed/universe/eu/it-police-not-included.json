@@ -1,0 +1,30 @@
+{
+  "country": "IT",
+  "not_included": [
+    {
+      "native_name": "Commissariati di P.S. (local police stations)",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%22XZR4RNHR%22%2C%22cod_aoo%22%3A%5B%22QU_CR%22%2C%22QUEST_AP%22%2C%22QUEST_LE%22%2C%22QUESTURA_CAGLIARI%22%2C%22QU_FM%22%2C%22QU_AR%22%2C%22QU_TO%22%2C%22QU_PD%22%2C%22QU_BA%22%2C%22QU_PA%22%2C%22QU_IM%22%2C%22QU_TN%22%2C%22QU_GE%22%2C%22QU_PR%22%2C%22QU_FG%22%2C%22QU_TP%22%2C%22QU_LI%22%2C%22QU_CH%22%2C%22QU_BAT%22%2C%22QU_SR%22%2C%22QU_PZ%22%2C%22QU_VR%22%2C%22QU_BL%22%2C%22QU_BI%22%2C%22QU_PN%22%2C%22QU_TA%22%2C%22QU_RG%22%2C%22QU_LO%22%2C%22QU_AG%22%2C%22QU_VC%22%2C%22QU_CN%22%2C%22QU_AL%22%2C%22Q_VB%22%2C%22QU_PS%22%2C%22QU_KR%22%2C%22QUEST_MB%22%2C%22QU_PE%22%2C%22QU_SS%22%2C%22QU_GR%22%2C%22QUEST_FR%22%2C%22QU_VV%22%2C%22QU_VI%22%2C%22QUEST_SI%22%2C%22QUEST_BR%22%2C%22QU_TE%22%2C%22QU_SA%22%2C%22QU_EN%22%2C%22QU_MS%22%2C%22QU_RN%22%2C%22QU_CZ%22%2C%22QU_MO%22%2C%22QU_TS%22%2C%22QU_RO%22%2C%22QU_NU%22%2C%22QU_OR%22%2C%22QU_FE%22%2C%22QU_LC%22%2C%22QU_BO%22%2C%22QU_VT%22%2C%22QU_BG%22%2C%22QU_AT%22%2C%22QU_BS%22%2C%22QU_CB%22%2C%22QU_VE%22%2C%22QU_MI%22%2C%22QU_PO%22%2C%22QU_CS%22%2C%22QU_RM%22%2C%22QU_CE%22%2C%22QU_MN%22%2C%22QU_PI%22%2C%22QU_SP%22%2C%22QU_LT%22%2C%22QU_VA%22%2C%22QUEST_CL%22%2C%22QU_BZ%22%2C%22QU_AV%22%2C%22QU_RI%22%2C%22QU_ME%22%2C%22QU_CO%22%2C%22QU_NO%22%2C%22QU_SO%22%2C%22QU_PG%22%2C%22QU_SV%22%2C%22QU_TV%22%2C%22QU_LU%22%2C%22QU_AO%22%2C%22QU_FO%22%2C%22QU_RE%22%2C%22QU_NA%22%2C%22QU_IS%22%2C%22QU_GO%22%2C%22QU_AN%22%2C%22QU_PT%22%2C%22QUEST_FI_AMM%22%2C%22QU_UD%22%2C%22QU_TR%22%2C%22QU_PV%22%2C%22QU_BN%22%2C%22QU_AQ%22%2C%22QU_PC%22%2C%22QU_MT%22%2C%22QU_RA%22%2C%22QU_RC%22%2C%22QU_CT%22%2C%22QUEST_MC_AMM%22%5D%7D",
+      "reason": "Offices under each questura; drones sit with the questura (U.P.G.S.P., page 27f3589f). Left out."
+    },
+    {
+      "native_name": "Comandi provinciali e Legioni dei Carabinieri",
+      "proof_url": "https://www.carabinieri.it/",
+      "reason": "The Carabinieri buy centrally (Comando Generale, Direzione Approvvigionamenti; country-map §C). Left out; the Arma dei Carabinieri account stands for them."
+    },
+    {
+      "native_name": "Comandi provinciali della Guardia di Finanza",
+      "proof_url": "https://www.gdf.gov.it/",
+      "reason": "The Guardia di Finanza buys centrally; its air unit holds the drone permits (page ef257baf). Left out."
+    },
+    {
+      "native_name": "Polizia Locale (corps of each comune)",
+      "proof_url": "https://www.normattiva.it/",
+      "reason": "The Comune (or Unione di comuni) is the legal buyer (art. 1 L. 65/1986, page f6db137f). The capoluoghi are imported as Comuni in it-municipalities; a separate Polizia Locale row per comune (as for La Spezia) is an owner decision."
+    },
+    {
+      "native_name": "Direzione centrale dell'immigrazione e della polizia delle frontiere",
+      "proof_url": "https://www.poliziadistato.it/",
+      "reason": "Border police (Polizia di Stato speciality); no official page saved in this run. Covered by the Polizia di Stato account."
+    }
+  ]
+}

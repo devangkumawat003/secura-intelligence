@@ -1,0 +1,14 @@
+{
+  "country": "SI",
+  "not_included": [
+    {"native_name": "Gasilska zveza (about 120 regional fire associations) not seen on TED; prostovoljna gasilska društva (about 1,300)", "proof_url": "https://api.ted.europa.eu/v3/notices/search", "reason": "Cut at the 15 gasilske zveze that buy on TED (extract page 567f0625). The others and the volunteer societies are private-law associations below them."},
+    {"native_name": "Krajevne skupnosti and mestne četrti (podskupina 2.2., 98 in the register)", "proof_url": "https://storitve.ujp.gov.si/RPU/ListRpuTxt.aspx?datum=12.11.2026", "reason": "Parts of the občina (account)."},
+    {"native_name": "Generalna policijska uprava, Uprava za policijske specialnosti, Letalska policijska enota, policijske postaje", "proof_url": "https://www.policija.si/o-slovenski-policiji/organiziranost/policijske-uprave", "reason": "Units of the Policija (existing); MNZ buys for the whole police (map §B)."},
+    {"native_name": "Generalštab Slovenske vojske; Vojaška policija", "proof_url": "https://storitve.ujp.gov.si/RPU/ListRpuTxt.aspx?datum=12.11.2026", "reason": "Inside the Ministrstvo za obrambo (existing); the military police has no register entry of its own."},
+    {"native_name": "Zavodi za prestajanje kazni zapora (Dob, Ig, Koper, Ljubljana, Maribor, Celje) and Prevzgojni dom Radeče", "proof_url": "https://storitve.ujp.gov.si/RPU/ListRpuTxt.aspx?datum=12.11.2026", "reason": "Units of URSIKS (imported), not separate budget users."},
+    {"native_name": "Zdravstveni domovi with NMP units (about 60)", "proof_url": "https://storitve.ujp.gov.si/RPU/ListRpuTxt.aspx?datum=12.11.2026", "reason": "Health centres whose emergency units are departments; only the Zdravstveno reševalni center Koroške is an EMS body by name. Gap if the owner wants NMP buyers."},
+    {"native_name": "Aerodrom Maribor", "proof_url": "https://api.ted.europa.eu/v3/notices/search", "reason": "No TED notice found under its name. Gap."},
+    {"native_name": "Upravne enote (58); statistical regions", "proof_url": "https://storitve.ujp.gov.si/RPU/ListRpuTxt.aspx?datum=12.11.2026", "reason": "State administrative units, not public-safety buyers; Slovenia has no regional self-government."},
+    {"native_name": "Sklad kmetijskih zemljišč in gozdov Republike Slovenije", "proof_url": "https://storitve.ujp.gov.si/RPU/ListRpuTxt.aspx?datum=12.11.2026", "reason": "Land fund; forest management is with Slovenski državni gozdovi and the Zavod za gozdove (both in)."}
+  ]
+}

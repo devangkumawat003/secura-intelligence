@@ -16,22 +16,18 @@ export {
   MAX_PAGE_SIZE,
   type AccountLookup,
 } from "./server/queries";
-export { AccountPagePanel, AccountsListPanel } from "./ui/panels";
-export { AccountNotFound, AccountPageSkeleton, AccountsListSkeleton } from "./ui/skeletons";
+export { AccountNotFound } from "./ui/skeletons";
 export {
-  loadScubaRules,
-  refreshAllScuba,
-  refreshScuba,
-  type RefreshAllScubaResult,
-  type RefreshScubaResult,
-} from "./server/scuba";
-export {
-  recheckAllScoresAction,
-  recheckScoreAction,
-  setScubaPartAction,
-  setWayInAction,
-  type ScubaActionResult,
-} from "./server/scuba-actions";
+  loadScoringRules,
+  refreshAllScores,
+  refreshScore,
+  refreshScoreWith,
+  scoreAllAccountsJob,
+  scoreAccountsWith,
+  type RefreshScoreResult,
+  type ScoreRunResult,
+} from "./server/scoring";
+export { recheckAllScoresAction, recheckScoreAction, setWayInAction, type ScoreActionResult } from "./server/score-actions";
 export { ScoresSettingsPanel } from "./ui/panels";
 export {
   searchParentCandidatesAction,
@@ -40,6 +36,8 @@ export {
   type ParentCandidate,
 } from "./server/parent-actions";
 export { getAgencyReview, listReviewQueue, REVIEW_QUEUE_PAGE_SIZE } from "./server/review";
+export { getAccountFactGroups, type AccountFactGroups, type FactGroupView } from "./server/fact-groups";
+export { acceptFactGroupAction, addFactGroupAsProofAction, type FactGroupActionResult } from "./server/fact-group-actions";
 export type {
   AgencyReviewLookup,
   AgencyReviewView,
@@ -55,3 +53,46 @@ export {
 } from "./server/review-actions";
 export { AgencyReviewPanel } from "./ui/review/panel";
 export { AgencyReviewSkeleton } from "./ui/review/skeleton";
+export { PageFindingsCard, PageFindingsPanel } from "./ui/review/page-findings-card";
+export { getPageFindings, type PageFindings, type PageFactRow } from "./server/page-findings";
+// V7-2 (owner decision 18): Accounts list, Account record tabs, the Kundli document, CSV export.
+export { AccountsListV7Panel, AccountRecordPanel, KundliDocumentPanel, accountsCsv, type AccountTab } from "./server/v7-panels";
+export { accountViewCounts, dockAccountIds } from "./server/queries";
+export { getKundliStatus, type KundliStatus } from "./server/v7-queries";
+// The account History tab's audit rows, read by the Researcher (get_history).
+export { getAccountHistory, type HistoryRow } from "./server/v7-queries";
+// S-local-51 (owner decision 23): the shared accept path, the Auto-accept job's plan, Added automatically.
+export {
+  acceptGroupWith,
+  planAccountFacts,
+  pageTextWith,
+  type AcceptDb,
+  type AcceptResult,
+  type AccountPlan,
+  type PlannedGroup,
+} from "./server/accept-core";
+export {
+  getPendingAutoAccept,
+  getPendingAutoQualified,
+  listAccountsWithPendingBatches,
+  listPendingReview,
+  type PendingAutoQualified,
+  type PendingReviewRow,
+  AUTO_ACCEPT_ITEM_KINDS,
+  type AccountWithPendingBatches,
+  type AutoAcceptBatch,
+  type AutoAcceptItem,
+  type AutoAcceptItemKind,
+  type AutoAcceptReviewState,
+} from "./server/auto-accept-queries";
+export {
+  keepAllAutoAcceptAction,
+  keepAutoAcceptBatchAction,
+  keepAutoAcceptItemAction,
+  undoAutoAcceptBatchAction,
+  undoAllAutoAcceptAction,
+  undoAutoAcceptItemAction,
+  type AutoAcceptActionResult,
+} from "./server/auto-accept-actions";
+export { AddedAutomaticallyCard, PendingReviewPanel } from "./server/auto-accept-panels";
+export { AutoQualifiedLine } from "./ui/auto-accept";

@@ -1,0 +1,78 @@
+Devon & Cornwall Police | Devon & Cornwall Police · 11 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Inspire 01"}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published 2025-11-01 · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - vendor = "DJI" · words: "introduced a dedicated unit with three full time staff members whose sole position was the handling of a number of DJI Inspire 01 UAS. DJI"
+     second reader: The passage names DJI as the maker.
+   - model = "Inspire 01" · words: "introduced a dedicated unit with three full time staff members whose sole position was the handling of a number of DJI Inspire 01 UAS. DJI"
+     second reader: The passage names DJI Inspire 01 UAS.
+   ids: 77ed6aec-1c02-49e3-9f5a-f95b25c6fe09,b893a876-0695-49ad-a42b-508e9bb05cdd
+
+#2 dock · second reader: missed · {"vendor":"DJI","site":"roofs","model":"DJI Dock 3"}
+   page: Drone as First Responder · https://www.heliguy.com/drone-as-first-responder-for-public-safety/ · published 2026-11-11 · [b83d290a-78ef-47be-9c18-aebe13238f2b]
+   - vendor = "DJI" · words: "Remotely deploy pre-positioned, ready-to-fly DJI UAS from docking stations - strategically located on roofs or from the back of vehicles - to reach incidents ahead of human personnel to obtain the tactical advantage."
+     second reader: Found by the second reader.
+   - site = "roofs" · words: "Remotely deploy pre-positioned, ready-to-fly DJI UAS from docking stations - strategically located on roofs or from the back of vehicles - to reach incidents ahead of human personnel to obtain the tactical advantage."
+     second reader: Found by the second reader.
+   - site = "back of vehicles" · words: "Remotely deploy pre-positioned, ready-to-fly DJI UAS from docking stations - strategically located on roofs or from the back of vehicles - to reach incidents ahead of human personnel to obtain the tactical advantage."
+     second reader: Found by the second reader.
+   - model = "DJI Dock 3" · words: "DJI Dock 3 drones can reach a designated point 1km away in 100 seconds!"
+     second reader: Found by the second reader.
+   ids: 1a158106-4bde-472b-9daf-5d0b5669a7dd,c41bc938-ed03-4c29-a630-a52cb5a8cdee,385be8d7-51e1-4009-bc71-e294e95d4cea,256f7eb7-d213-435e-a4c8-0ac137267766
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Police donate drones to search and rescue teams in South West · https://www.bbc.co.uk/news/articles/c875pwxwn941o · published 2026-10-08 · [9a6c0b8d-7e90-4c3c-9c02-0124225b2d3c]
+   - stage = "deployed" · words: "This kit is still in use with some smaller teams dotted around the force"
+     second reader: “Still in use” supports the deployed stage.
+   ids: fc7e59fc-563e-41e0-9c17-0973ab535cd2
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published 2025-11-01 · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - stage = "deployed" · words: "asn’t until 2015 that the first dedicated drone unit was set up by the Devon and Cornwall Police in association with the Dorset Police. The"
+     second reader: Setting up a unit does not by itself establish that its drones were in use.
+   - date = "2015" · words: "asn’t until 2015 that the first dedicated drone unit was set up by the Devon and Cornwall Police in association with the Dorset Police. The"
+     second reader: The page states the unit was set up in 2015.
+   ids: 232859a6-da7f-497a-957a-b6a3a8dd4265,0412522d-ea13-4545-8a82-53ca0001445b
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: Drone as First Responder · https://www.heliguy.com/drone-as-first-responder-for-public-safety/ · published 2026-11-11 · [b83d290a-78ef-47be-9c18-aebe13238f2b]
+   - stage = "intent" · words: "Looking to the future, there is no doubt that a drone-in-a-box and Drone as First Responder will play a massive role in emergency services operations."
+     second reader: The future-tense “will play” statement supports intent, not a running or deployed programme.
+   ids: 2613f1cf-9513-4b24-8e77-ed23faf8361b
+
+#6 stage · second reader: wrong · {"stage":"deployed"}
+   page: Police trial using drones as first responders to emergencies · https://www.telegraph.co.uk/news/2024/08/01/police-trial-drones-first-responders-emergencies-norfolk/ · published 2026-11-11 · [f1eb86f7-1ab2-4ee6-8d8f-487164eaea55]
+   - stage = "deployed" · words: "Last year, Devon and Cornwall Police used its drones to track dangerous drivers"
+     second reader: The page says the force used drones last year; this supports past use, not that they are deployed now.
+   ids: aea5d447-5115-4848-a3b8-68bf0fa3b487
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: Drone flights (Wayback Machine copy of 2025-08-14) · https://web.archive.org/web/20250814081716/https://www.devon-cornwall.police.uk/foi-ai/devon--cornwall-police/disclosure-logs/2025-disclosures/drone-flights/ · published 2026-11-11 · [48ba131e-cd46-4c91-9a0f-4e65fcd305b2]
+   - stage = "deployed" · words: "Between 1 January 2025 and 31 March 2025 there were 868 individual drone flights across Devon and Cornwall."
+     second reader: It reports 868 drone flights taking place across Devon and Cornwall, supporting deployed status.
+   - date = "2025-01-01" · words: "Between 1 January 2025 and 31 March 2025 there were 868 individual drone flights across Devon and Cornwall."
+     second reader: The quoted passage gives the period beginning 1 January 2025.
+   ids: e846ddbd-50d7-4467-8b44-6c8b38032edf,62eb5d47-6fc5-4912-8248-939c415b98a4
+
+#8 people · second reader: ok · {"proofType":"quoted"}
+   page: Police donate drones to search and rescue teams in South West · https://www.bbc.co.uk/news/articles/c875pwxwn941o · published 2026-10-08 · [9a6c0b8d-7e90-4c3c-9c02-0124225b2d3c]
+   - proofType = "quoted" · words: "Chris Linzey from the Devon and Cornwall Police drone team, said: "The equipment we have been using for several years now, it is really good kit."
+     second reader: The passage attributes a direct quote to Chris Linzey.
+   ids: 447df147-c86f-4b38-b25e-532f79431cdd
+
+#9 people · second reader: ok · {"role":"Police Sergeant"}
+   page: Drone as First Responder · https://www.heliguy.com/drone-as-first-responder-for-public-safety/ · published 2026-11-11 · [b83d290a-78ef-47be-9c18-aebe13238f2b]
+   - role = "Police Sergeant" · words: "Police Sergeant Chris Linzey, Devon and Cornwall Police"
+     second reader: The page names Police Sergeant Chris Linzey and Devon and Cornwall Police.
+   ids: 0c38c488-b827-4c11-bc1c-00098d640840
+
+#10 date · second reader: - · {}
+   page: Top Public Safety Drone Programs in Europe · https://enterprise-insights.dji.com/blog/top-public-safety-drone-programs-in-europe · published 2026-11-03 · [39fbe53e-486e-4633-ba12-5a24238237c1]
+   - date = "2021" · words: "During the recent 2021 G7 summit in Cornwall, they were used to ensure the security of some of the most powerful people in the world, a job that requires the most reliable toolset available."
+   ids: 2244a1e4-3081-4473-9299-c89ee94403cb
+
+#11 date · second reader: ok · {}
+   page: Supply of Fixed Wing Drone - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/c0812b95-8feb-47d4-969f-ecf11bbbb545 · published 2026-11-05 · [f9a207fa-e756-4978-b940-508b9479476b]
+   - date = "2025-03-03" · words: "Closing: 3 March 2025, 12pm"
+     second reader: The closing date is 3 March 2025.
+   ids: 90e35872-5d85-4707-8f19-517f4c384e34

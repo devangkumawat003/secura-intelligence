@@ -13,7 +13,7 @@
  * Translates chat completions into the Codex Responses API: every turn keeps
  * its role, `tools` / `tool_choice` become function tools, assistant tool
  * calls and `role: tool` results become function_call / function_call_output
- * items, response_format json_schema becomes text.format. `stream: true`
+ * items, response_format json_schema becomes text.format, user `image_url` parts become `input_image`. `stream: true`
  * streams `chat.completion.chunk` deltas (text and tool calls) as they arrive;
  * otherwise one completion with usage. Refreshes the token when it expires.
  * Nothing is stored.
@@ -78,7 +78,7 @@ async function token(): Promise<Auth> {
   return auth;
 }
 
-type ContentPart = { type: string; text?: string };
+type ContentPart = { type: string; text?: string; image_url?: string | { url: string; detail?: string } };
 type ToolCall = { id: string; type?: string; function: { name: string; arguments: string } };
 type ChatMessage = { role: string; content?: string | ContentPart[] | null; tool_calls?: ToolCall[]; tool_call_id?: string };
 type ChatTool = { type: string; function: { name: string; description?: string; parameters?: Record<string, unknown>; strict?: boolean } };
@@ -112,9 +112,26 @@ function toInput(messages: ChatMessage[]): unknown[] {
       for (const tc of m.tool_calls ?? []) items.push({ type: "function_call", call_id: tc.id, name: tc.function.name, arguments: tc.function.arguments || "{}" });
       continue;
     }
-    items.push({ role: "user", content: [{ type: "input_text", text: textOf(m.content) }] });
+    items.push({ role: "user", content: userContent(m.content) });
   }
   return items;
+}
+
+/**
+ * A user turn's content parts: text → input_text, chat `image_url` parts (data or https URLs) → Responses
+ * `input_image` (the vision step, S-local-53). Before, every part was flattened to its text and images were lost.
+ */
+function userContent(c: ChatMessage["content"]): unknown[] {
+  if (!Array.isArray(c)) return [{ type: "input_text", text: textOf(c) }];
+  const parts: unknown[] = [];
+  for (const p of c) {
+    if (p.type === "image_url" && p.image_url) {
+      const url = typeof p.image_url === "string" ? p.image_url : p.image_url.url;
+      const detail = typeof p.image_url === "string" ? "auto" : (p.image_url.detail ?? "auto");
+      parts.push({ type: "input_image", image_url: url, detail });
+    } else if (p.text) parts.push({ type: "input_text", text: p.text });
+  }
+  return parts.length ? parts : [{ type: "input_text", text: "" }];
 }
 
 function toolChoice(c: ChatRequest["tool_choice"]): unknown {

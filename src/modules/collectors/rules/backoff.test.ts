@@ -27,6 +27,7 @@ describe("restriction markers", () => {
     ["authwall", true],
     ["Access Denied", true],
     ["403 Forbidden", true],
+    ["Google News answered HTTP 503 (its unusual-traffic block)", true],
     ["BROWSER_TIMEOUT", false],
     ["selector miss", false],
     ["500 internal server error", false],
@@ -145,6 +146,25 @@ describe("nextBackoffState", () => {
     expect(r.alert?.reason).toBe("unknown failure");
     expect(r.state.failingSince).toBe(T0.toISOString());
     expect(r.state.strikes).toBe(0);
+  });
+
+  it("a provider quota stop (Google / Firecrawl 429 for every caller) adds no strike, no cooldown and no alert", () => {
+    const state = { ...INITIAL_BACKOFF_STATE };
+    const r = nextBackoffState(state, { kind: "provider_limit", reasons: ["Firecrawl answered 429 too many requests (the plan's per-minute limit)"] }, new Date("2026-11-12T06:30:00Z"));
+    expect(r.state.strikes).toBe(0);
+    expect(r.state.cooldownUntil).toBeNull();
+    expect(r.state.failingSince).toBeNull();
+    expect(r.alert).toBeNull();
+    expect(r.skip).toBe(false);
+    expect(r.state.lastReasons).toEqual(["Firecrawl answered 429 too many requests (the plan's per-minute limit)"]);
+  });
+
+  it("a provider quota stop keeps an existing cooldown running", () => {
+    const state = { ...INITIAL_BACKOFF_STATE, strikes: 2, cooldownUntil: "2026-11-14T00:00:00Z", failingSince: "2026-11-10T00:00:00Z" };
+    const r = nextBackoffState(state, { kind: "provider_limit", reasons: [] }, new Date("2026-11-12T00:00:00Z"));
+    expect(r.state.strikes).toBe(2);
+    expect(r.state.cooldownUntil).toBe("2026-11-14T00:00:00Z");
+    expect(r.skip).toBe(true);
   });
 
   it("does not mutate the input state", () => {

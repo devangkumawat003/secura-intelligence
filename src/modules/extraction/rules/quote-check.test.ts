@@ -112,3 +112,16 @@ describe("FR-SIG-2 prefix and suffix pick between repeated quotes", () => {
     expect(result).toMatchObject({ found: true, start: page.lastIndexOf("“yes”"), contextMatched: true });
   });
 });
+
+describe("FR-SIG-6 offsets after characters outside the BMP", () => {
+  it("emoji before the quote do not shift the offsets", () => {
+    const page = "🚁 Drone day 🚒🚓 talks at AIRMED 2026 in Munich";
+    const result = checkQuote({ pageText: page, quote: "AIRMED 2026" });
+    expect(result.found && page.slice(result.start, result.end)).toBe("AIRMED 2026");
+  });
+  it("an emoji inside the quote still matches and maps back", () => {
+    const page = "Welcome to 🚁 Drone Day today";
+    const result = checkQuote({ pageText: page, quote: "🚁 Drone Day" });
+    expect(result.found && page.slice(result.start, result.end)).toBe("🚁 Drone Day");
+  });
+});

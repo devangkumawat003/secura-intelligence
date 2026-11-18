@@ -1,0 +1,102 @@
+{
+  "country": "HR",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Hrvatska agencija za civilno zrakoplovstvo (HACZ / CCAA)",
+    "url": "https://www.ccaa.hr/letenje-dronom-98073"
+  },
+  "stateOperations": {
+    "summary": "State aircraft are those used 'u vojne, carinske ili policijske svrhe' (Zakon o zračnom prometu); their operational air traffic rules are set by the defence minister. Fire drones: interventions are state activities flown by procedures agreed with Crocontrol, training follows the civil rules; HVZ keeps its own UAS register.",
+    "published": "HACZ publishes the list of specific-category operators (an xlsx); state (police, military) drone use: nothing found. The HVZ register appears only as a coordinator download (Phase 0).",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page aea7beef (address in the database)",
+        "words": "zrakoplovi koji se koriste u vojne, carinske ili policijske svrhe",
+        "english": "aircraft used for military, customs or police purposes (state aircraft)"
+      },
+      {
+        "url": "saved Phase 0 page 593567b3 (address in the database)",
+        "words": "Državne aktivnosti obuhvaćaju letove tijekom intervencija i provode se prema postupcima dogovorenima s Hrvatskom kontrolom zračne plovidbe",
+        "english": "State activities cover flights during interventions and follow procedures agreed with Croatia Control"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Lista operatora u posebnoj kategoriji",
+      "nameEnglish": "List of operators in the specific category",
+      "publisher": "Hrvatska agencija za civilno zrakoplovstvo",
+      "url": "https://www.ccaa.hr/operatori-dronova-u-posebnoj-kategoriji-73182",
+      "kind": "operational_authorisation",
+      "format": "xlsx",
+      "access": "open",
+      "rowsSeen": 75,
+      "columns": [
+        "Operator",
+        "Broj Odobrenja za rad",
+        "Adresa",
+        "Kućni broj",
+        "Mjesto",
+        "Vrsta operacija BVLOS/VLOS",
+        "Najviša dozvoljena visina leta",
+        "Dozvoljena područja operacija"
+      ],
+      "publicSafetyRows": "yes, one: Ministarstvo poljoprivrede, šumarstva i ribarstva (HRV-OAT-10426/001, VLOS); no police, fire or HGSS rows",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "file name 'Copy of Lista UAS operatora u posebnoj kategoriji 05102026 (002).xlsx' (5 Oct 2026)",
+      "connector": "needs a new connector: xlsx (list_page reads csv and html_table only); otherwise a plain config: the page links one file as 'Preuzimanje popisa', one header row, reference column 'Broj Odobrenja za rad'",
+      "evidence": [
+        {
+          "url": "https://www.ccaa.hr/operatori-dronova-u-posebnoj-kategoriji-73182",
+          "words": "Preuzimanje popisa",
+          "english": "Download the list (link text)"
+        },
+        {
+          "url": "https://www.ccaa.hr/file/283335b99ee999f910caef34e83c429b78ff",
+          "words": "AIR-RMLD | HRV-OAT-7114/001 | Jarunska | 19 | Zagreb | BVLOS | 300 m (984 ft) | Nenaseljeno područje / Unpopulated area",
+          "english": "row: AIR-RMLD, approval HRV-OAT-7114/001, Zagreb, BVLOS, 300 m, unpopulated area"
+        }
+      ],
+      "notes": "29 of 75 rows are BVLOS. AIR-RMLD builds its own 'DroneBox stanica' (Phase 0, b8003fc2), so its BVLOS approval matters for dock tracking. The file sits at a fixed /file/<hash> address that may change on update."
+    },
+    {
+      "name": "Provjera registracije operatora sustava bespilotnih zrakoplova",
+      "nameEnglish": "Check of UAS operator registration",
+      "publisher": "Hrvatska agencija za civilno zrakoplovstvo",
+      "url": "http://drone.ccaa.hr/user2/upit.php",
+      "kind": "operator_register",
+      "format": "search_form",
+      "access": "open",
+      "rowsSeen": 0,
+      "columns": [],
+      "publicSafetyRows": "not shown",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "not shown",
+      "connector": "not usable: a lookup by registration number, not a list",
+      "evidence": [],
+      "notes": "Linked from the registration page; not queried."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "HACZ annual report drone counts: the 2024 report says 2464 operators were registered and 18 approvals issued (search snippet only, report not opened)",
+      "searched": [
+        "https://www.ccaa.hr/file/2471b5e65b70d52e3fbc27a71acb16fb88dd"
+      ]
+    },
+    {
+      "what": "A list of police (MUP) or HGSS drone operations",
+      "searched": [
+        "HACZ pages",
+        "Phase 0 sources"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "Extend list_page with an xlsx format? Croatia's list would then be configuration (and Slovenia's needs a pdf format)."
+  ]
+}

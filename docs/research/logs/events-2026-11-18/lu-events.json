@@ -1,0 +1,327 @@
+{
+ "events": [
+  {
+   "key": "pearls25",
+   "item": "7723e2f3-4c14-458c-b9de-dd397de9956d",
+   "name": "Pearls in Policing conference",
+   "year": 2025,
+   "city": "Dubai",
+   "country": "AE",
+   "start": "2025-05-10",
+   "end": "2025-05-13"
+  },
+  {
+   "key": "ecpr25",
+   "item": "f10922e3-0de8-4f91-bd60-201d6f6d6088",
+   "name": "European Coalition on Civil Preparedness and Resilience",
+   "year": 2025,
+   "city": "Stockholm",
+   "country": "SE",
+   "start": "2025-11-25",
+   "end": "2025-11-26"
+  },
+  {
+   "key": "ecpr26",
+   "item": "a0769541-39ef-44cb-8af9-337e93af76d8",
+   "name": "European Coalition on Civil Preparedness and Resilience",
+   "year": 2026,
+   "city": "Helsinki",
+   "country": "FI",
+   "start": "2026-04-15",
+   "end": "2026-04-16"
+  },
+  {
+   "key": "sidex25",
+   "item": "1cc90dea-55c9-4bbf-a6a7-533eb98f88f0",
+   "name": "SIDEX",
+   "year": 2025,
+   "city": "Singapore",
+   "country": "SG",
+   "start": "2025-11-19",
+   "end": "2025-11-21"
+  },
+  {
+   "key": "jnr26",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "name": "Journées nationales de la résilience",
+   "year": 2026,
+   "country": "LU",
+   "start": "2026-10-05",
+   "end": "2026-10-10"
+  },
+  {
+   "key": "jnsc26",
+   "item": "1b28ae50-c417-41ae-850c-72b7651c5dd9",
+   "name": "Journée Nationale de la Sécurité Civile",
+   "year": 2026,
+   "city": "Diekirch",
+   "country": "LU"
+  },
+  {
+   "key": "govsat26",
+   "item": "6a7675eb-2ff4-406b-90f8-06dfaa781c52",
+   "name": "GOVSATCOM",
+   "year": 2026,
+   "city": "Luxembourg",
+   "country": "LU",
+   "start": "2026-02-26",
+   "end": "2026-02-26"
+  },
+  {
+   "key": "jwd25",
+   "item": "0a383113-b3ce-4e2a-a1ae-b45d622d18db",
+   "name": "international working day on civil defence",
+   "year": 2025,
+   "city": "Senningen",
+   "country": "LU",
+   "start": "2025-10-15",
+   "end": "2025-10-15"
+  },
+  {
+   "key": "airmed26",
+   "item": "a9bbfe4d-6177-42df-9dd1-cbe6442e2a98",
+   "name": "AIRMED",
+   "year": 2026,
+   "city": "Munich",
+   "country": "DE"
+  }
+ ],
+ "people": [
+  {
+   "key": "engelhardt",
+   "item": "7723e2f3-4c14-458c-b9de-dd397de9956d",
+   "name": "Alain Engelhardt",
+   "fullName": "Alain Engelhardt",
+   "country": "LU",
+   "account": "Grand Ducal Police",
+   "titleWords": "Deputy Director General",
+   "title": "Deputy Director General",
+   "verified": false
+  },
+  {
+   "key": "gloden",
+   "item": "1cc90dea-55c9-4bbf-a6a7-533eb98f88f0",
+   "name": "Léon Gloden",
+   "fullName": "Léon Gloden",
+   "country": "LU",
+   "account": "Ministry of Internal Affairs",
+   "titleWords": "ministre des Affaires intérieures",
+   "title": "Ministre des Affaires intérieures",
+   "verified": true
+  },
+  {
+   "key": "bley",
+   "item": "a0769541-39ef-44cb-8af9-337e93af76d8",
+   "name": "Guy Bley",
+   "fullName": "Guy Bley",
+   "country": "LU",
+   "account": "High Commission for National Protection (HCPN)",
+   "titleWords": "High Commissioner for National Protection",
+   "title": "High Commissioner for National Protection",
+   "verified": true
+  },
+  {
+   "key": "thull",
+   "item": "0a383113-b3ce-4e2a-a1ae-b45d622d18db",
+   "name": "Steve Thull",
+   "fullName": "Steve Thull",
+   "country": "LU",
+   "account": "Luxembourg Army",
+   "titleWords": "Chief of Staff of the Army",
+   "title": "Chief of Staff of the Army",
+   "verified": false
+  },
+  {
+   "key": "backes",
+   "item": "6a7675eb-2ff4-406b-90f8-06dfaa781c52",
+   "name": "Yuriko Backes",
+   "fullName": "Yuriko Backes",
+   "country": "LU",
+   "account": "Directorate of Defence",
+   "titleWords": "Minister of Defence Luxembourg",
+   "title": "Minister of Defence",
+   "verified": true
+  },
+  {
+   "key": "genten",
+   "item": "a9bbfe4d-6177-42df-9dd1-cbe6442e2a98",
+   "name": "Genten, Guido",
+   "fullName": "Guido Genten",
+   "country": "LU",
+   "account": "Luxembourg Air Rescue",
+   "titleWords": "Deputy Manager of the LAR Academy",
+   "title": "Deputy Manager of the LAR Academy",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "engelhardt",
+   "event": "pearls25",
+   "role": "attendee",
+   "topic": "listed in participants and contributors"
+  },
+  {
+   "person": "gloden",
+   "event": "sidex25",
+   "role": "attendee",
+   "topic": "ministerial visit; presented the national resilience strategy in meetings"
+  },
+  {
+   "person": "gloden",
+   "event": "ecpr25",
+   "role": "attendee",
+   "topic": "second ministerial meeting"
+  },
+  {
+   "person": "gloden",
+   "event": "ecpr26",
+   "role": "attendee",
+   "topic": "third meeting"
+  },
+  {
+   "person": "bley",
+   "event": "ecpr26",
+   "role": "attendee",
+   "topic": "accompanied the minister"
+  },
+  {
+   "person": "bley",
+   "event": "jwd25",
+   "role": "attendee",
+   "topic": "HCPN host; photo caption"
+  },
+  {
+   "person": "thull",
+   "event": "jwd25",
+   "role": "attendee",
+   "topic": "photo caption"
+  },
+  {
+   "person": "backes",
+   "event": "govsat26",
+   "role": "speaker",
+   "topic": "confirmed speaker"
+  },
+  {
+   "person": "genten",
+   "event": "airmed26",
+   "role": "speaker",
+   "topic": "speaker list"
+  }
+ ],
+ "presences": [
+  {
+   "event": "sidex25",
+   "account": "Grand Ducal Fire and Rescue Corps (CGDIS)",
+   "role": "delegation",
+   "item": "1cc90dea-55c9-4bbf-a6a7-533eb98f88f0",
+   "words": "la délégation luxembourgeoise du CGDIS qui a participé au challenge international de la SIDEX 2025"
+  },
+  {
+   "event": "jnsc26",
+   "account": "Grand Ducal Fire and Rescue Corps (CGDIS)",
+   "role": "presenter",
+   "item": "1b28ae50-c417-41ae-850c-72b7651c5dd9",
+   "words": "le CGDIS donne rendez-vous au public"
+  },
+  {
+   "event": "jnsc26",
+   "account": "Luxembourg Air Rescue",
+   "role": "presenter",
+   "item": "1b28ae50-c417-41ae-850c-72b7651c5dd9",
+   "words": "un hélitreuillage effectué par Luxembourg Air Rescue"
+  },
+  {
+   "event": "jnsc26",
+   "account": "CGDIS Rescue Zone North",
+   "role": "presenter",
+   "item": "1b28ae50-c417-41ae-850c-72b7651c5dd9",
+   "words": "dans la Zone de secours Nord, à Diekirch"
+  },
+  {
+   "event": "jwd25",
+   "account": "High Commission for National Protection (HCPN)",
+   "role": "presenter",
+   "item": "0a383113-b3ce-4e2a-a1ae-b45d622d18db",
+   "words": "the High Commission for National Protection hosted an international working day on civil defence"
+  },
+  {
+   "event": "jnr26",
+   "account": "Ministry of Internal Affairs",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "en partenariat avec le Ministère des Affaires intérieures"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Colmar-Berg",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Colmar-Berg (17 octobre 2026)"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Dudelange",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Dudelange (10 octobre 2026)"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Hesperange",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Hesperange (10 octobre 2026)"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Lenningen",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Lenningen (10 octobre 2026)"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Mersch",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Mersch (8 octobre 2026)"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Mertert",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Mertert (5-10 octobre 2026)"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Sanem",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Sanem (8 octobre 2026)"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Steinsel",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Steinsel: Activité non ouverte au public"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Troisvierges",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Troisvierges (6 octobre 2026)"
+  },
+  {
+   "event": "jnr26",
+   "account": "Municipality of Vianden",
+   "role": "presenter",
+   "item": "353d971d-d931-4a16-9db0-c266e1ccb4c9",
+   "words": "Vianden (8 octobre 2026)"
+  }
+ ]
+}

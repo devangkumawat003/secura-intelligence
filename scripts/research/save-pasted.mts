@@ -21,7 +21,18 @@ if (signErr) throw signErr;
 const { saveTextSource } = await import("@/modules/evidence/server/capture/sources");
 const db = jobDb();
 const { data: feed } = await db.from("feed").select("id").eq("source_url", `research:${cc}:${slug}`).single();
-const decode = (s: string) => s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+// Named HTML entities: the usual ones plus every accented Latin letter (&uuml; was left undecoded, 18 Nov 2026).
+const MARKS: Record<string, string> = { grave: "\u0300", acute: "\u0301", circ: "\u0302", tilde: "\u0303", uml: "\u0308", ring: "\u030A", cedil: "\u0327", caron: "\u030C" };
+const NAMED: Record<string, string> = { nbsp: " ", amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", szlig: "ß", oslash: "ø", Oslash: "Ø", aelig: "æ", AElig: "Æ", eth: "ð", ETH: "Ð", thorn: "þ", THORN: "Þ", ndash: "–", mdash: "—", lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", hellip: "…", lsaquo: "‹", rsaquo: "›", euro: "€", deg: "°", middot: "·", bull: "•", laquo: "«", raquo: "»", copy: "©", reg: "®", trade: "™" };
+const named = (e: string): string | undefined => {
+  if (NAMED[e] !== undefined) return NAMED[e];
+  const m = /^([A-Za-z])(grave|acute|circ|tilde|uml|ring|cedil|caron)$/.exec(e);
+  return m && m[1] && m[2] ? (m[1] + MARKS[m[2]]).normalize("NFC") : undefined;
+};
+const decode = (s: string) => s.replace(/&(#x[0-9a-f]+|#\d+|[A-Za-z]+);/gi, (all, e: string) => {
+  if (e[0] === "#") { const n = e[1]?.toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1)); return Number.isFinite(n) ? String.fromCodePoint(n) : all; }
+  return named(e) ?? all;
+});
 import fs from "node:fs";
 const feedText = process.env.FEED_TEXT ? (JSON.parse(fs.readFileSync(process.env.FEED_TEXT, "utf8")) as { url: string; title: string; text: string }[]) : null;
 for (const ft of feedText ?? []) {

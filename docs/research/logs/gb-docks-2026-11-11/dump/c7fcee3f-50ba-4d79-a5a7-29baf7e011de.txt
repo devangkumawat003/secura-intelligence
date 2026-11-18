@@ -1,0 +1,15 @@
+Gloucestershire Constabulary | Gloucestershire Constabulary · 2 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://www.gloucestershire.police.uk/SysSiteAssets/foi-media/gloucestershire/disclosure_2026/foi_26_0836_ai--drones.pdf · https://www.gloucestershire.police.uk/SysSiteAssets/foi-media/gloucestershire/disclosure_2026/foi_26_0836_ai--drones.pdf · published 2026-11-11 · [e7d1b393-7368-4f82-b3c5-b11f26813850]
+   - stage = "deployed" · words: "Between the start of 2024 and the end of July 2026, there have been in excess of 950 incidents where the drone unit have been deployed."
+     second reader: The text says the drone unit was deployed to incidents, but explicitly cautions that this does not necessarily mean a drone was deployed.
+   - date = "2024" · words: "Between the start of 2024 and the end of July 2026, there have been in excess of 950 incidents where the drone unit have been deployed."
+     second reader: The passage explicitly says “the start of 2024.”
+   ids: ee5b6a2d-0e1d-4965-8dbb-b04a8a3938fc,4b79828f-ccdc-41c9-9ea0-e19c6fffe07b
+
+#2 date · second reader: ok · {}
+   page: https://www.gloucestershire.police.uk/SysSiteAssets/foi-media/gloucestershire/disclosure_2026/foi_26_0836_ai--drones.pdf · https://www.gloucestershire.police.uk/SysSiteAssets/foi-media/gloucestershire/disclosure_2026/foi_26_0836_ai--drones.pdf · published 2026-11-11 · [e7d1b393-7368-4f82-b3c5-b11f26813850]
+   - date = "2026-07" · words: "up to the 31<sup>st</sup> of July 2026 the Drone Unit have been deployed to 976 Operational Incidents."
+     second reader: The passage gives the date as 31 July 2026, which supports 2026-07.
+   ids: 8f755564-1283-4ec8-accc-ef6816a40263

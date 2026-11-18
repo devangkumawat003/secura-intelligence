@@ -34,3 +34,25 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 14 | Europoltech, Defence24 Days, MSPO programmes | Not searched | Police and PSP drone speakers; dock exhibitors |
 | 15 | Facebook posts (AeroMind "DJI Dock 3 i Matrice 4TD dla straży pożarnej", a fire station "na dachu remizy") | Facebook; not collected | Which fire station has a dock on its roof |
 | 16 | Job ads (Policja, PSP, SG drone pilots) | Not searched | Drone coordinator and pilot posts |
+
+## Events (added 18 Nov 2026, events run)
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 17 | carpathiandrone.pl/agenda (Gridaly app) | Renders by script; saved page is empty | Carpathian Drone Summit 2026 speakers from police, PSP, LPR and the voivodeship; who signed the drone pilot letter of intent |
+| 18 | dronetechpoland.com/program PDF and speaker cards | Speaker names for most slots dropped by the cleaner; only Marcin Klecz (KG PSP) and the panels kept | DroneTech World Meeting 2025 speakers from PSP, police and SG; the 2024 and 2026 programmes |
+| 19 | defence24days.pl/agenda | Names dropped by the cleaner; panel texts only | Defence24 Days 2026 panel on Policja, PSP and Straż Graniczna (Sala 6) speakers |
+| 20 | dronesecurityexpo.pl conference programme and dse.exposupport.pl exhibitor list | Programme not on the saved pages | Drone Security EXPO 2026 speakers; police, SG, PSP stands |
+| 21 | droneworldexpo.pl/konferencje-2026 | Saved text is one vendor talk only | Drone World Expo 2026 panels with PSP (KW PSP Gdańsk posted about it on Facebook) |
+| 22 | Facebook posts: PSP "Odprawa koordynatorów ds. BSP" (Nov 2025), KW PSP Gdańsk at Drone World Expo 2026, Akademia Pożarnicza at DroneTech 2025, fly2rescue AquaFortis 15 March 2025, TOPR ICAR workshop 2025, SG Komendant Główny at InfoSecurity24 Day | Facebook; not collected | Named people and units at these events |
+| 23 | ptklubuskie.com "Drony w służbach mundurowych i sytuacjach kryzysowych" (Zielona Góra, 11 April 2025) [`927bd5c9`] | Programme names services only, no people | Who spoke for Policja, PSP, SG, KAS |
+| 24 | ksp.policja.gov.pl, I Warszawskie Targi Obronne 2026 [`e9af16fe`] | The event name is only in the genitive on the page, so the quote check cannot use it | A page with "Warszawskie Targi Obronne" to load KSP's drone stand and its two speakers |
+
+## Events, second pass (18 Nov 2026)
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 25 | Facebook: KG PSP post on the II Kongres Obrony Cywilnej (12 March 2026, Wojciech Kruczek attended); KG PSP post on MSPO 2024 (Mariusz Feltynowski); wopr.wz "Nurt Bezpieczeństwa 2026" | Facebook; not collected | Speakers and attendees from PSP and WOPR; the slaskiewopr.pl page for Nurt Bezpieczeństwa 2026 now returns 404 |
+| 26 | Instagram and LinkedIn: Krzysztof Gołąb (TOPR Cybertech) at HackYeah 2026 (Kraków, 28 to 30 Sept 2026); Marcin Klecz on CoSky; Kraków Airport at Airport Counter Drone Exchange (Dallas, Nov 2026) | Instagram, LinkedIn and Facebook; not collected | Confirm role and edition |
+| 27 | polska.dlawas.info, Konferencja Końcowa Inicjatywy CoSky (18 Feb 2025, Centrum Nauki Kopernik) [`6ee66cc7`] | The event name is only in the genitive on the page | Marcin Klecz (KG PSP) spoke on drone flight coordination; load it from a page with the name in the nominative |
+| 28 | swiatdronow.pl, ULC Briefing Dronowy #4 (10 July 2025, online) [`8ffa72d7`] | The name is only in the genitive on the page | Adrian Słowikowski (KGP) was the guest speaker |
+| 29 | azylexpo.pl speakers [`e3c88814`]: insp. Mariusz Siejka | His title is only in the photo file name, without Polish letters | Zastępca Komendanta Wojewódzkiego Policji w Łodzi at Azyl EXPO 2026 |
+| 30 | warsawsecurityforum.org WSF 2026 agenda ("Game of Drones"), ctif.org 2nd international Fire and Rescue conference (Ostrava) | Not saved: long agenda pages, no Polish agency seen in the results | Polish police, SG or PSP speakers |

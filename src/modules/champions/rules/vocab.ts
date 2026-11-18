@@ -30,3 +30,26 @@ export const BUYING_ROLE_DESCRIPTIONS: Record<BuyingRole, string> = {
  */
 export const PROOF_TYPES = ["quoted", "named_in_case_study", "speaking", "filmed", "posting", "signing"] as const;
 export type ProofType = (typeof PROOF_TYPES)[number];
+
+/**
+ * Contact status (rule 9.6, owner decision 3, S-local-33): one field per person
+ * at an account, replacing the status ladder and buying roles above (kept for
+ * history). Null means "Not checked yet". Matches the DB CHECK on
+ * `champion.contact_status`.
+ */
+export const CONTACT_STATUSES = ["champion", "decision_maker", "drone_advocate", "not_relevant"] as const;
+export type ContactStatus = (typeof CONTACT_STATUSES)[number];
+
+/** Rule 9.12 "We can approach": the statuses that can back a lead. */
+export const APPROACHABLE_CONTACT_STATUSES: readonly ContactStatus[] = ["champion", "decision_maker"];
+
+/** Where a contact status came from (`champion.contact_status_origin`). */
+export const CONTACT_STATUS_ORIGINS = ["manual", "ai"] as const;
+export type ContactStatusOrigin = (typeof CONTACT_STATUS_ORIGINS)[number];
+
+/** Email state shown on Contacts (`v_contact_list.email_state`). */
+export const CONTACT_EMAIL_STATES = ["verified", "unverified", "not_found"] as const;
+export type ContactEmailState = (typeof CONTACT_EMAIL_STATES)[number];
+
+export const isContactStatus = (v: unknown): v is ContactStatus =>
+  typeof v === "string" && (CONTACT_STATUSES as readonly string[]).includes(v);

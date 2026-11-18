@@ -1,0 +1,230 @@
+/* Evidence screens (saved pages, To do cards, name matching): V7-11a restyle on the kit. Tokens only. */
+.cardRow {
+  display: flex;
+  gap: var(--s3) var(--s4);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.grow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  flex: 1;
+  min-width: min(240px, 100%);
+}
+.titleLine {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+  min-width: 0;
+}
+.titleLine > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.meta {
+  display: flex;
+  gap: var(--s1) var(--s3);
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.actionsCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  align-items: flex-end;
+}
+.actions {
+  display: flex;
+  gap: var(--s2) var(--s3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s6);
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.choiceGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s3);
+}
+@media (min-width: 768px) {
+  .choiceGrid {
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  }
+}
+.choice {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+  cursor: pointer;
+  padding: var(--s4);
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}
+.choice:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--fill);
+}
+.choice input {
+  margin-top: 3px;
+  accent-color: var(--ink);
+}
+.fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.legend {
+  padding: 0;
+  margin-bottom: var(--s3);
+  font-weight: 600;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s2) 0;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s4);
+}
+@media (min-width: 768px) {
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pageBody {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s6);
+  align-items: start;
+}
+@media (min-width: 1100px) {
+  .pageBody {
+    grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+  }
+}
+.pageCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  min-width: 0;
+}
+.reader {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--ink);
+  max-height: 75vh;
+  overflow-y: auto;
+  outline: none;
+  padding-right: var(--s4);
+  overflow-wrap: anywhere;
+}
+.reader:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+.nameRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s3) var(--s2);
+  border-top: 1px solid var(--hairline);
+  border-radius: 4px;
+}
+.nameRow:first-child {
+  border-top: 0;
+}
+.nameRow[data-selected="true"] {
+  background: var(--fill);
+}
+.resultRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+.pressed[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--fill);
+  font-weight: 600;
+}
+.menuItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  width: 100%;
+  min-height: var(--control);
+  padding: var(--s2) var(--s3);
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.menuItem:hover,
+.menuItem:focus-visible {
+  background: var(--fill);
+}
+.bigLine {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  overflow-wrap: anywhere;
+}
+.reviewRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--hairline);
+}
+.reviewRow:first-child {
+  border-top: 0;
+}
+.checkLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--control);
+  font-weight: 500;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.checkLabel input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ink);
+  flex-shrink: 0;
+}

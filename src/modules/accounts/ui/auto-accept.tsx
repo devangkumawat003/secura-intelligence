@@ -1,0 +1,120 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { AiMark, Button, Field, Modal, Small, TextArea, kitStyles as s, useToast } from "@/shared/kit";
+import { AUTO_ACCEPT_WORDS as W } from "@/shared/ui/words";
+import {
+  keepAllAutoAcceptAction,
+  keepAutoAcceptItemAction,
+  undoAllAutoAcceptAction,
+  undoAutoAcceptItemAction,
+  type AutoAcceptActionResult,
+} from "../server/auto-accept-actions";
+import type { AutoAcceptItemKind } from "../server/auto-accept-queries";
+
+/**
+ * Keep / Undo leaves for "Added automatically" (owner decision 23, boards V8_AccOverview, V8_PendingReview,
+ * V8_Leads). Each calls one server action, toasts its message and refreshes so a decided item disappears.
+ * Undo asks for a reason in a modal; a person's Keep or Undo is final.
+ */
+
+type ItemRef = { accountId: string; batchId: string; kind: AutoAcceptItemKind; refId: string };
+
+function useRun() {
+  const router = useRouter();
+  const toast = useToast();
+  const [pending, start] = useTransition();
+  const run = (call: () => Promise<AutoAcceptActionResult>, onOk?: () => void) =>
+    start(async () => {
+      try {
+        const r = await call();
+        if (r.ok) {
+          toast(r.message);
+          onOk?.();
+          router.refresh();
+        } else toast(r.message, "error");
+      } catch (err) {
+        toast(err instanceof Error ? err.message : "Something went wrong.", "error");
+      }
+    });
+  return { pending, run };
+}
+
+/** Keep one item. */
+export function KeepItemButton({ item, label }: { item: ItemRef; label: string }) {
+  const { pending, run } = useRun();
+  return (
+    <Button onClick={() => run(() => keepAutoAcceptItemAction(item))} disabled={pending} aria-label={`${W.keep}: ${label}`}>
+      {W.keep}
+    </Button>
+  );
+}
+
+/** Keep all: every pending batch of the account. */
+export function KeepAllButton({ accountId, accountName, variant = "secondary" }: { accountId: string; accountName: string; variant?: "secondary" | "text" }) {
+  const { pending, run } = useRun();
+  return (
+    <Button variant={variant} onClick={() => run(() => keepAllAutoAcceptAction({ accountId }))} disabled={pending} aria-label={`${W.keepAll}: ${accountName}`}>
+      {W.keepAll}
+    </Button>
+  );
+}
+
+function ReasonForm({ submit, label, close }: { submit: (reason: string) => Promise<AutoAcceptActionResult>; label: string; close: () => void }) {
+  const { pending, run } = useRun();
+  const [reason, setReason] = useState("");
+  const valid = reason.trim().length >= 3 && reason.trim().length <= 500;
+  return (
+    <form
+      className={s.stack}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (valid) run(() => submit(reason.trim()), close);
+      }}
+      aria-busy={pending}
+    >
+      <Field label={W.undoModal.reason} hint={W.undoModal.reasonHint}>
+        <TextArea name="reason" value={reason} onChange={(e) => setReason(e.target.value)} rows={3} minLength={3} maxLength={500} required autoFocus />
+      </Field>
+      <div className={s.row}>
+        <button type="submit" className={s.btn} disabled={pending || !valid}>
+          {label}
+        </button>
+        <button type="button" className={s.textBtn} onClick={close} disabled={pending}>
+          {W.undoModal.cancel}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/** Undo one item, with a reason (text button opening a modal). */
+export function UndoItemButton({ item, label }: { item: ItemRef; label: string }) {
+  return (
+    <Modal trigger={W.undo} triggerVariant="text" title={W.undoModal.titleItem} description={<>{label}. {W.undoModal.descriptionItem}</>}>
+      {(close) => <ReasonForm label={W.undo} close={close} submit={(reason) => undoAutoAcceptItemAction({ ...item, reason })} />}
+    </Modal>
+  );
+}
+
+/** Undo all: every pending batch of the account, with one reason. */
+export function UndoAllButton({ accountId }: { accountId: string }) {
+  return (
+    <Modal trigger={W.undoAll} triggerVariant="text" title={W.undoModal.titleAll} description={W.undoModal.descriptionAll}>
+      {(close) => <ReasonForm label={W.undoAll} close={close} submit={(reason) => undoAllAutoAcceptAction({ accountId, reason })} />}
+    </Modal>
+  );
+}
+
+/** Leads list: "AI Qualified automatically, 17 Nov 2026" + Undo while the MQL is pending review. */
+export function AutoQualifiedLine({ day, undo }: { day: string; undo: { accountId: string; batchId: string; leadId: string; accountName: string } | null }) {
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s2)", flexWrap: "wrap" }}>
+      <Small>
+        <AiMark /> {W.leads.qualified(day)}
+      </Small>
+      {undo ? <UndoItemButton item={{ accountId: undo.accountId, batchId: undo.batchId, kind: "lead", refId: undo.leadId }} label={`${W.kinds.lead}: ${undo.accountName}`} /> : null}
+    </span>
+  );
+}

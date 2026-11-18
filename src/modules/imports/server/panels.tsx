@@ -14,10 +14,10 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 export async function UniverseImportPanel() {
   const batches = await listUniverseImports(20);
   return (
-    <>
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--s6)" }}>
       <UniverseUploadCard />
       <UniverseImportList batches={batches} />
-    </>
+    </div>
   );
 }
 

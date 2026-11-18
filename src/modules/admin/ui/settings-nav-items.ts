@@ -1,7 +1,7 @@
 import { SETTINGS_WORDS as S } from "@/shared/ui/words";
 
 /** Icon names per item (Blade icons, resolved in settings-nav.tsx so this file stays free of React). */
-export type SettingsIconName = "profile" | "members" | "imports" | "dataSources" | "scoring" | "rankLists" | "ai" | "logs" | "prompts" | "monitoring" | "integrations" | "audit" | "jobs" | "rules";
+export type SettingsIconName = "profile" | "members" | "sources" | "imports" | "dataSources" | "scoring" | "rankLists" | "ai" | "logs" | "prompts" | "skills" | "monitoring" | "integrations" | "audit" | "jobs" | "rules" | "otherPages" | "compliance";
 
 /** Settings sub-navigation (ux-audit § 3.12): groups in order, one page per item. */
 export const SETTINGS_NAV = [
@@ -10,6 +10,7 @@ export const SETTINGS_NAV = [
   {
     group: S.groups.data,
     items: [
+      { href: "/settings/sources", icon: "sources" as SettingsIconName, label: "Research sources" }, // V7-7 (board V7_SetSources)
       { href: "/settings/imports", icon: "imports" as SettingsIconName, label: S.imports.title },
       { href: "/settings/data-sources", icon: "dataSources" as SettingsIconName, label: S.dataSources.title },
       { href: "/settings/scoring", icon: "scoring" as SettingsIconName, label: S.scoring.title },
@@ -19,9 +20,11 @@ export const SETTINGS_NAV = [
   {
     group: S.groups.ai,
     items: [
-      { href: "/settings/ai", icon: "ai" as SettingsIconName, label: S.ai.title },
+      { href: "/settings/ai", icon: "ai" as SettingsIconName, label: "AI agent" }, // V7-7 (board V7_Settings)
+      { href: "/settings/ai/features", icon: "ai" as SettingsIconName, label: S.ai.title },
       { href: "/settings/ai/logs", icon: "logs" as SettingsIconName, label: S.logs.title },
       { href: "/settings/ai/prompts", icon: "prompts" as SettingsIconName, label: S.prompts.title },
+      { href: "/settings/ai/skills", icon: "skills" as SettingsIconName, label: S.skills.title },
       { href: "/settings/ai/monitoring", icon: "monitoring" as SettingsIconName, label: S.monitoring.title },
     ],
   },
@@ -32,6 +35,8 @@ export const SETTINGS_NAV = [
       { href: "/settings/audit", icon: "audit" as SettingsIconName, label: S.auditLog.title },
       { href: "/settings/jobs", icon: "jobs" as SettingsIconName, label: S.jobs.title },
       { href: "/settings/rules", icon: "rules" as SettingsIconName, label: S.ruleVersions.title },
+      { href: "/settings/compliance", icon: "compliance" as SettingsIconName, label: "GDPR sign-off" },
+      { href: "/settings/other-pages", icon: "otherPages" as SettingsIconName, label: "Other pages" },
     ],
   },
 ] as const;

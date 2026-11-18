@@ -1,0 +1,15 @@
+{
+  "country": "HR",
+  "not_included": [
+    {"native_name": "Općine (428)", "proof_url": "https://data.gov.hr/ckan/hr/dataset/registar-proracunskih-i-izvanproracunskih-korisnika", "reason": "Cut at the 128 gradovi (incl. Grad Zagreb), which found most public fire brigades; the 428 municipalities are smaller local units (register extract page 9ed09eb1 lists the towns only)."},
+    {"native_name": "Dobrovoljna vatrogasna društva (about 1,768) and vatrogasne zajednice of counties and towns", "proof_url": "https://www.hvz.hr/", "reason": "Volunteer associations, not budget users; DVD Trnje stays (leads pass). Count from news citing VATROnet (page 8b1c6d2d)."},
+    {"native_name": "Županijske lučke uprave (about 25 on TED)", "proof_url": "https://api.ted.europa.eu/v3/notices/search", "reason": "County port authorities for small local harbours; the 10 state lučke uprave are in. Listed in the TED extract page 129c5e4b."},
+    {"native_name": "Međunarodna zračna luka Zagreb d.d., Zračna luka Rijeka d.o.o., Zračna luka Brač, Zračna luka Mali Lošinj", "proof_url": "https://api.ted.europa.eu/v3/notices/search", "reason": "No TED notice under these names found in this pass. Gap."},
+    {"native_name": "Vojna policija; Obalna straža Republike Hrvatske", "proof_url": "https://www.morh.hr/", "reason": "Units inside the Ministarstvo obrane (imported), no register entry of their own; morh.hr answered 'Request Rejected' in Phase 0."},
+    {"native_name": "Zapovjedništvo specijalne policije, Uprava za granicu, policijske postaje", "proof_url": "https://policija.gov.hr/policijske-uprave/104", "reason": "Units of the Ravnateljstvo policije / MUP, which buys centrally (map §B, §C)."},
+    {"native_name": "Uprava za zatvorski sustav i probaciju; Ministarstvo pravosuđa, uprave i digitalne transformacije", "proof_url": "https://data.gov.hr/ckan/hr/dataset/registar-proracunskih-i-izvanproracunskih-korisnika", "reason": "The prisons are separate budget users and are in; the ministry itself is not a public-safety buyer."},
+    {"native_name": "Zatvorska bolnica u Zagrebu", "proof_url": "https://data.gov.hr/ckan/hr/dataset/registar-proracunskih-i-izvanproracunskih-korisnika", "reason": "Prison hospital, not a security buyer."},
+    {"native_name": "Državna vatrogasna škola", "proof_url": "https://data.gov.hr/ckan/hr/dataset/registar-proracunskih-i-izvanproracunskih-korisnika", "reason": "State fire school (RKP 51853); a training body that hosts HVZ drone workshops, not a buyer of operations. Possible event venue."},
+    {"native_name": "Javne ustanove za upravljanje zaštićenim prirodnim vrijednostima of the counties", "proof_url": "https://data.gov.hr/ckan/hr/dataset/registar-proracunskih-i-izvanproracunskih-korisnika", "reason": "County nature bodies; the 8 national parks and 11 nature parks (state) are in."}
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "country": "BA",
+  "source_list": "Official BiH lists (FZS šifarnik JLS 2025, RZS RS Gradovi i opštine 2025, Vlada FBiH links, Ministarstvo sigurnosti BiH), feed ba-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "State Investigation and Protection Agency",
+      "native_name": "Državna agencija za istrage i zaštitu",
+      "country": "BA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://msb.gov.ba/hr/o-ministarstvu",
+      "checked_on": "2026-11-12",
+      "notes": "Ministarstvo sigurnosti BiH 'O ministarstvu' (page b6d99bd3): 'U sastavu ovog ministarstva kao upravne organizacije su ... Državna agencija za istrage i zaštitu' (SIPA).",
+      "parent": "Ministarstvo sigurnosti Bosne i Hercegovine"
+    },
+    {
+      "name": "Directorate for Coordination of Police Bodies of Bosnia and Herzegovina",
+      "native_name": "Direkcija za koordinaciju policijskih tijela Bosne i Hercegovine",
+      "country": "BA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://msb.gov.ba/hr/o-ministarstvu",
+      "checked_on": "2026-11-12",
+      "notes": "Ministarstvo sigurnosti BiH 'O ministarstvu' (page b6d99bd3): administrative organisation of the ministry; runs the state police support units.",
+      "parent": "Ministarstvo sigurnosti Bosne i Hercegovine"
+    },
+    {
+      "name": "Federal Police Administration",
+      "native_name": "Uprava policije FMUP-a",
+      "country": "BA",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://fbihvlada.gov.ba/bs/korisni-linkovi",
+      "checked_on": "2026-11-12",
+      "notes": "Vlada FBiH 'Korisni linkovi' (page a4ae9db3) lists 'Uprava policije FMUP-a' among the federal administrations (Federalna uprava policije, FUP; map §B). Native name as written there.",
+      "parent": "Federalno ministarstvo unutrašnjih poslova"
+    },
+    {
+      "name": "Republic Civil Protection Administration of Republika Srpska",
+      "native_name": "Republička uprava civilne zaštite Republike Srpske",
+      "country": "BA",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://msb.gov.ba/hr/o-ministarstvu",
+      "checked_on": "2026-11-12",
+      "notes": "Ministarstvo sigurnosti BiH page (page 1f381890): 'entitetske uprave civilne zaštite (Federalna uprava civilne zaštite Federacije Bosne i Hercegovine i Republička uprava civilne zaštite Republike Srpske)'."
+    },
+    {
+      "name": "Public Safety Department of Brčko District",
+      "native_name": "Odjel za javnu sigurnost Brčko distrikta Bosne i Hercegovine",
+      "country": "BA",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://msb.gov.ba/hr/o-ministarstvu",
+      "checked_on": "2026-11-12",
+      "notes": "Ministarstvo sigurnosti BiH page (page 1f381890): 'Odjel za javnu sigurnost Brčko Distrikta Bosne i Hercegovine (Služba za civilnu zaštitu)'. Capital of 'distrikta' lowered.",
+      "parent": "Brčko distrikt Bosne i Hercegovine"
+    }
+  ]
+}

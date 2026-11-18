@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { judgeQuote, sameDockVendor } from "./steps";
+import { judgeQuote, sameDockVendor, datedTwinWindow, sameDockSite } from "./steps";
 
 const PAGE = "The “Tagus Regional Guard” has been opera-\ntional with three docked drones since 18 June 2026.";
 
@@ -33,4 +33,20 @@ describe("sameDockVendor: a dock is the same fact only with the same vendor", ()
     ["Citymesh is not DJI", { vendor: "Citymesh" }, { vendor: "DJI" }, false],
     ["no value on the row", null, { vendor: "DJI" }, false],
   ] as const)("%s", (_c, row, value, same) => expect(sameDockVendor(row, value)).toBe(same));
+});
+
+describe("owner decision 25: dated twins combine", () => {
+  it.each([
+    ["2026-06-18", "day", { from: "2026-06-01", to: "2026-06-30" }],
+    ["2026-02-01", "month", { from: "2026-02-01", to: "2026-02-28" }],
+    ["2024-02-01", "month", { from: "2024-02-01", to: "2024-02-29" }],
+    ["2026-01-01", "year", { from: "2026-01-01", to: "2026-12-31" }],
+  ] as const)("window for %s (%s)", (date, precision, want) => expect(datedTwinWindow(date, precision)).toEqual(want));
+
+  it.each([
+    ["both empty", {}, {}, true],
+    ["one empty", { site: "Santarém" }, {}, true],
+    ["same, accents and case folded", { site: "Santarém" }, { site: "santarem" }, true],
+    ["different", { site: "Santarém" }, { site: "Lisboa" }, false],
+  ])("sameDockSite: %s", (_c, a, b, want) => expect(sameDockSite(a, b)).toBe(want));
 });

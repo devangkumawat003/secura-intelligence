@@ -1,14 +1,15 @@
 "use client";
 
 import { useState, useTransition, type FormEvent } from "react";
-import { Badge, Box, Button, Text, TextInput } from "@razorpay/blade/components";
+import { Button } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
+import e from "../evidence.module.css";
 import type { AccountKind, AgencyType } from "@/modules/accounts";
 import { createOrganisationAction, searchAccountsAction } from "../../server/resolve/actions";
 import { STRONG_MATCH, type AccountOption, type QueueMention, type ResolveActionResult } from "../../server/resolve/types";
-import { MoreDetails, RecordSearch, ResultAlert, SimpleSelect } from "./fields";
+import { MoreDetails, RecordSearch, ResultAlert, SimpleSelect, TextField } from "./fields";
 import { ACCOUNT_KIND_LABELS, AGENCY_TYPE_LABELS, keysOf } from "./labels";
 import { StrongMatchModal } from "./strong-match-modal";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
 
 const COUNTRY = /^[A-Z]{2}$/;
 const DOMAIN = /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
@@ -84,29 +85,20 @@ export function CreateOrganisationForm({
 
   return (
     <form onSubmit={onSubmit} noValidate aria-label={`Add “${mention.rawText}” as a new organisation`}>
-      <Box display="flex" flexDirection="column" gap="spacing.4">
-        <Box display="grid" gridTemplateColumns={{ base: "1fr", m: "2fr 1fr" }} gap="spacing.4">
-          <TextInput
-            label="Name"
-            necessityIndicator="required"
-            isRequired
-            value={name}
-            onChange={({ value }) => setName(value ?? "")}
-            validationState={submitted && nameError ? "error" : "none"}
-            errorText={nameError ?? undefined}
-          />
-          <TextInput
+      <div className={k.stack} style={{ gap: "var(--s4)" }}>
+        <div className={e.formGrid}>
+          <TextField label="Name" isRequired value={name} onChange={setName} error={submitted ? nameError : null} />
+          <TextField
             label="Country"
             placeholder="PT"
             helpText="Two-letter code."
-            maxCharacters={2}
+            maxLength={2}
             value={country}
-            onChange={({ value }) => setCountry((value ?? "").toUpperCase())}
-            validationState={countryError ? "error" : "none"}
-            errorText={countryError ?? undefined}
+            onChange={(v) => setCountry(v.toUpperCase())}
+            error={countryError}
           />
-        </Box>
-        {hasProfile && (
+        </div>
+        {hasProfile ? (
           <SimpleSelect
             label="What kind of agency?"
             value={agencyType}
@@ -116,41 +108,28 @@ export function CreateOrganisationForm({
             options={keysOf(AGENCY_TYPE_LABELS).map((t) => ({ value: t, title: AGENCY_TYPE_LABELS[t] }))}
             onChange={setAgencyType}
           />
-        )}
+        ) : null}
 
         <MoreDetails>
-          <Box display="grid" gridTemplateColumns={{ base: "1fr", m: "1fr 1fr" }} gap="spacing.4">
+          <div className={e.formGrid}>
             <SimpleSelect
               label="What kind of organisation?"
               value={kind}
-              options={keysOf(ACCOUNT_KIND_LABELS).map((k) => ({ value: k, title: ACCOUNT_KIND_LABELS[k] }))}
+              options={keysOf(ACCOUNT_KIND_LABELS).map((kd) => ({ value: kd, title: ACCOUNT_KIND_LABELS[kd] }))}
               onChange={(v) => v && setKind(v)}
             />
-            <TextInput
-              label="Name in its own language"
-              value={nativeName}
-              onChange={({ value }) => setNativeName(value ?? "")}
-            />
-            <TextInput
-              label="Website"
-              placeholder="grt.pt"
-              value={domain}
-              onChange={({ value }) => setDomain(value ?? "")}
-              validationState={submitted && domainError ? "error" : "none"}
-              errorText={domainError ?? undefined}
-            />
-          </Box>
-          <Box display="flex" flexDirection="column" gap="spacing.2">
-            <Text size="small" weight="semibold">
-              Part of a bigger organisation?
-            </Text>
+            <TextField label="Name in its own language" value={nativeName} onChange={setNativeName} />
+            <TextField label="Website" placeholder="grt.pt" value={domain} onChange={setDomain} error={submitted ? domainError : null} />
+          </div>
+          <div className={k.stack} style={{ gap: "var(--s2)" }}>
+            <b>Part of a bigger organisation?</b>
             {parent ? (
-              <Box display="flex" alignItems="center" gap="spacing.3">
-                <Badge color="neutral">{parent.name}</Badge>
-                <Button icon={ACTION_ICONS.remove} size="small" variant="tertiary" onClick={() => setParent(null)}>
+              <div className={e.actions}>
+                <span>{parent.name}</span>
+                <Button variant="text" onClick={() => setParent(null)}>
                   Remove
                 </Button>
-              </Box>
+              </div>
             ) : pickParent ? (
               <RecordSearch
                 label="Find it"
@@ -163,26 +142,26 @@ export function CreateOrganisationForm({
                 }}
               />
             ) : (
-              <Box>
-                <Button icon={ACTION_ICONS.search} size="small" variant="tertiary" onClick={() => setPickParent(true)}>
+              <div>
+                <Button variant="text" onClick={() => setPickParent(true)}>
                   Find it
                 </Button>
-              </Box>
+              </div>
             )}
-          </Box>
+          </div>
         </MoreDetails>
 
         <ResultAlert result={error} onDismiss={() => setError(null)} />
 
-        <Box display="flex" gap="spacing.3">
-          <Button icon={ACTION_ICONS.add} type="submit" variant="primary" isLoading={isPending && !askReason}>
+        <div className={e.actions}>
+          <Button type="submit" variant="primary" disabled={isPending} aria-busy={isPending && !askReason}>
             Add organisation
           </Button>
-          <Button variant="tertiary" onClick={onCancel} isDisabled={isPending}>
+          <Button variant="text" onClick={onCancel} disabled={isPending}>
             Cancel
           </Button>
-        </Box>
-      </Box>
+        </div>
+      </div>
 
       <StrongMatchModal
         isOpen={askReason}

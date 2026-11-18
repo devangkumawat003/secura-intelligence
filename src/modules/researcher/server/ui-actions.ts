@@ -3,6 +3,7 @@
 import { z } from "zod";
 import type { UIMessage } from "ai";
 import { listResearchRuns } from "@/modules/collectors/server";
+import { createClient } from "@/shared/supabase/server";
 import type { BackgroundRun } from "../rules/write-tools";
 import { pageContext } from "../rules/page-context";
 import { contextName } from "./context";
@@ -47,4 +48,24 @@ export async function recentThreadsAction(): Promise<ThreadRow[]> {
 /** A conversation's messages, to continue it in the panel (own threads; approvers may read all, RLS). */
 export async function threadMessagesAction(threadId: string): Promise<UIMessage[]> {
   return loadThreadMessages(threadId);
+}
+
+/**
+ * "Auto-approve radar searches for this conversation" (owner decision 22, S-local-50): read and set the flag on the
+ * thread. Only the person who started the conversation can set it; every change is audited (set_thread_auto_approve).
+ * It never covers record changes, which always wait for a click.
+ */
+export async function autoApproveStateAction(threadId: string): Promise<boolean> {
+  const id = z.uuid().parse(threadId);
+  const supabase = await createClient();
+  const { data } = await supabase.from("chat_thread").select("auto_approve_radar").eq("id", id).maybeSingle();
+  return data?.auto_approve_radar === true;
+}
+
+export async function setAutoApproveAction(threadId: string, on: boolean): Promise<{ ok: boolean; message: string }> {
+  const id = z.uuid().parse(threadId);
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("set_thread_auto_approve", { p_thread_id: id, p_on: z.boolean().parse(on) });
+  if (error) return { ok: false, message: error.code === "P0002" ? "Send a first message, then switch this on." : error.message };
+  return { ok: true, message: on ? "Radar searches run without asking in this conversation." : "Radar searches ask first again." };
 }

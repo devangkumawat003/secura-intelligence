@@ -14,7 +14,7 @@ import {
   type ReviewQueueRow,
 } from "./steps";
 
-const zero = { review: 0, unread: 0, resolve: 0, signals: 0, cameBack: 0, inbox: 0, tenders: 0 };
+const zero = { review: 0, unread: 0, resolve: 0, signals: 0, cameBack: 0, inbox: 0, tenders: 0, accountsPendingAuto: 0 };
 
 describe("todo sections and steps", () => {
   it("parses ?show", () => {
@@ -58,7 +58,7 @@ describe("todo sections and steps", () => {
   });
 
   it("totals agency answers, the three queues and what came back", () => {
-    expect(todoTotal({ review: 5, unread: 2, resolve: 3, signals: 4, cameBack: 1, inbox: 0, tenders: 0 })).toBe(15);
+    expect(todoTotal({ review: 5, unread: 2, resolve: 3, signals: 4, cameBack: 1, inbox: 0, tenders: 0, accountsPendingAuto: 0 })).toBe(15);
     expect(todoTotal(zero)).toBe(0);
   });
 

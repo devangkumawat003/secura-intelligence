@@ -34,3 +34,10 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 16 | ANSPDCP (data protection authority) | Not tried | Opinions on police and local police drones |
 | 17 | Ambulance services (SAJ, SABIF), military police, CNAB airports, ports | Seen in search only | Account lists and drone or counter-drone use |
 | 18 | Job ads (MAI, local police) | Not searched | Drone pilot and drone coordinator posts |
+| 19 | academiadepolitie.ro conference pages: "Jandarmeria Română, tradiții și perspective" (13th edition, 2026, programme PDF) and "Provocări și strategii în ordinea și siguranța publică" (11th edition, 20 to 21 Nov 2025) | HTTP 502; both addresses saved as the home page [`eb594418`] (events research, 18 Nov 2026) | Speakers from the Gendarmerie, police and ISU inspectorates; paste the programmes |
+| 20 | politiadefrontiera.ro notes on FRONTLINERS 2025 and FRONTLINERS 2026 | Timeout; Firecrawl timeout; no Wayback copy | Which Border Police officers spoke or attended |
+| 21 | Facebook: Poliția de Frontieră and ISU București-Ilfov posts on BSDA 2026; Poliția Română on SIAS-BIAS 2026; IGAv on Drobeta Fly-In 2026; DSU post on the European Civil Protection Forum 2026; Salvamont post on hosting CISA-ICAR 2027 | Facebook (login wall) | Stands, delegations and names for those events |
+| 22 | dsu.mai.gov.ro/comunicate-oficiale/1174 | No text (JavaScript); Firecrawl 408 | The DSU note on the European Civil Protection Forum 2026 |
+| 23 | SIGSEC 2026 speakers (tntexpo.ro, 17 Nov 2026, Police Academy) | Not published when checked [`75742d16`] | MAI, IGSU, police and gendarmerie speakers; re-check after the event |
+| 24 | Scribd: "Conferinta Stiintifica Internationala 2025" (gendarmerie) | Scribd (login for full text) | Speakers from the gendarmerie inspectorates |
+| 25 | newstrategycenter.ro Unmanned Systems Forum 2024 and 2025 | Saved, but the forum name is only in the page title [`80102944`, `aa3ca2f7`, `ccb96e38`, `ada6fd8e`] | A page with "Unmanned Systems Forum" in its text, so Raed Arafat (2025) and Teodor Incicaș (2024) can be loaded |

@@ -1,0 +1,28 @@
+{
+  "country": "SI",
+  "source_list": "Register proračunskih uporabnikov (UJP), Policija list of police directorates and TED buyer names, feed si-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Financial Administration of the Republic of Slovenia",
+      "native_name": "Finančna uprava Republike Slovenije",
+      "country": "SI",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://storitve.ujp.gov.si/RPU/ListRpuTxt.aspx?datum=12.11.2026",
+      "checked_on": "2026-11-12",
+      "notes": "UJP register of budget users (extract page 9c48bbb0): 'MINISTRSTVO ZA FINANCE FINANČNA UPRAVA REPUBLIKE SLOVENIJE', šifra PU 16209, matična številka 2482711000, davčna številka 77695771, seat Šmartinska cesta 055, 1000 LJUBLJANA (občina LJUBLJANA). Customs and tax administration (FURS); register entry under the Ministrstvo za finance."
+    },
+    {
+      "name": "Prison Administration of the Republic of Slovenia",
+      "native_name": "Uprava Republike Slovenije za izvrševanje kazenskih sankcij",
+      "country": "SI",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://storitve.ujp.gov.si/RPU/ListRpuTxt.aspx?datum=12.11.2026",
+      "checked_on": "2026-11-12",
+      "notes": "UJP register of budget users (extract page 9c48bbb0): 'MINISTRSTVO ZA PRAVOSODJE UPRAVA RS ZA IZVRŠEVANJE KAZENSKIH SANKCIJ', šifra PU 20311, matična številka 5888093000, davčna številka 26731622, seat Beethovnova ulica 003, 1000 LJUBLJANA (občina LJUBLJANA). URSIKS, body within the Ministrstvo za pravosodje; the prisons are its units."
+    }
+  ]
+}

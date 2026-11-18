@@ -1,0 +1,63 @@
+{
+  "country": "PT",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Autoridade Nacional da Aviação Civil (ANAC)", "url": "https://www.anac.pt/vPT/Generico/drones/categoria_especifica/Paginas/CategoriaEspecifica.aspx" },
+  "stateOperations": {
+    "summary": "GNR, PSP and customs drones are \"Aeronaves de Estado\" and are excluded, with drones under ANEPC direction, from the civil registration decree (DL 58/2018) (country map F1). Their camera use needs the minister's authorisation (a despacho of the Secretário de Estado da Administração Interna) after a CNPD opinion, under Lei n.º 95/2021.",
+    "published": "Yes: each CNPD opinion (parecer) on a GNR or PSP drone camera request is published as a PDF, naming the force, the purpose, the area and often the drone models; the authorising despacho is published in the Diário da República, Série II.",
+    "evidence": [
+      { "url": "https://www.cnpd.pt/umbraco/surface/cnpdDecision/download/123300", "words": "Em 14 de abril de 2026, o Secretário de Estado da Administração Interna solicitou à Comissão ... Guarda Nacional Republicana (GNR), para a utilização, pela mesma, de sistemas de videovigilân-" },
+      { "url": "https://diariodarepublica.pt/dr/detalhe/despacho/6745-2026-1127202679", "words": "Autoriza a utilização de câmaras de videovigilância portáteis, acopladas em Unmanned Aircraft System." }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Pareceres (Decisões) – CNPD",
+      "publisher": "Comissão Nacional de Proteção de Dados (CNPD)",
+      "url": "https://www.cnpd.pt/decisoes/pareceres/",
+      "kind": "state_operation",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 71,
+      "columns": ["Parecer number/year", "requesting body", "subject", "PDF download"],
+      "publicSafetyRows": "yes, e.g. PARECER/2026/28 (GNR, portable cameras on drones for forest-fire surveillance), PARECER/2025/40 (GNR, \"câmaras portáteis em aeronaves não tripuladas\"), an earlier PSP opinion (download 121772)",
+      "namesAircraft": true,
+      "namesDock": false,
+      "updated": "PARECERES 2026: 71 registos encontrados; newest Parecer 71/2026",
+      "connector": "list_page (html_table) config possible on the yearly list, filtered on 'aeronaves não tripuladas' / 'UAS' / 'drone'; the detail is in each PDF (text layer)",
+      "evidence": [
+        { "url": "https://www.cnpd.pt/decisoes/pareceres/", "words": "PARECERES 2026 71 registos encontrados" },
+        { "url": "https://www.cnpd.pt/umbraco/surface/cnpdDecision/download/123236", "words": "apresentado pela Guarda Nacional Republicana (doravante GNR) para utilização de câmaras portáteis em aeronaves não tripuladas" }
+      ],
+      "notes": "Country map F6: the GNR's 2025 request lists DJI and Autel models. A standing (multi-month) authorisation over a fixed area is the Portuguese trace of a programme; no dock wording seen yet."
+    },
+    {
+      "name": "Diário da República, Série II – Despachos (Administração Interna) autorizando câmaras de videovigilância em UAS, e.g. Despacho n.º 6745/2026",
+      "publisher": "Imprensa Nacional-Casa da Moeda (Diário da República)",
+      "url": "https://diariodarepublica.pt/dr/detalhe/despacho/6745-2026-1127202679",
+      "kind": "state_operation",
+      "format": "html_table",
+      "access": "firecrawl_only",
+      "rowsSeen": 1,
+      "columns": ["despacho number", "date", "Diário da República number and series", "summary", "text"],
+      "publicSafetyRows": "yes: GNR, forest areas of priority municipalities and parishes",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "Diário da República n.º 102/2026, Série II de 2026-05-27",
+      "connector": "needs a new connector: diariodarepublica.pt answers 403 to a plain fetch (Firecrawl works); search by the summary words 'Unmanned Aircraft System' / 'aeronaves não tripuladas'",
+      "evidence": [
+        { "url": "https://diariodarepublica.pt/dr/detalhe/despacho/6745-2026-1127202679", "words": "A utilização das câmaras portáteis abrange as áreas florestais dos concelhos e freguesias identificadas como prioritárias" }
+      ],
+      "notes": "The CNPD list is easier to read and comes first; the despacho confirms the authorisation."
+    }
+  ],
+  "notFound": [
+    { "what": "An ANAC list of operational authorisations, STS declarations, LUC holders or registered operators", "searched": ["Firecrawl: \"ANAC Portugal lista operadores UAS autorização operacional categoria específica declarações STS LUC\" (only forms, guidance and FAQs)", "country map F2 and F9"] },
+    { "what": "Published AAN (Autoridade Aeronáutica Nacional) aerial-image authorisations", "searched": ["country map F5 and F9 (e-AAN application, decisions not public)"] }
+  ],
+  "ownerQuestions": [
+    "Read the CNPD 'Pareceres' list (filter on drone words) as the Portuguese state-operations source?"
+  ]
+}

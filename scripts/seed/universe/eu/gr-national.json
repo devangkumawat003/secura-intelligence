@@ -1,0 +1,50 @@
+{
+  "country": "GR",
+  "source_list": "Διαύγεια organisations register, Ελληνική Αστυνομία and Πυροσβεστικό Σώμα official pages, ν. 4662/2020 άρθρο 79, feed gr-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of National Defence",
+      "native_name": "Υπουργείο Εθνικής Άμυνας",
+      "country": "GR",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": "mod.mil.gr",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "checked_on": "2026-11-12",
+      "notes": "Διαύγεια register (extract page 3acfd0d0): uid 6, label 'ΥΠΟΥΡΓΕΙΟ ΕΘΝΙΚΗΣ ΑΜΥΝΑΣ', ΑΦΜ 090153025, website http://www.mod.mil.gr. Defence ministry; military police (Στρατονομία) is part of the armed forces."
+    },
+    {
+      "name": "Independent Authority for Public Revenue (customs)",
+      "native_name": "Ανεξάρτητη Αρχή Δημοσίων Εσόδων",
+      "country": "GR",
+      "agency_type": "customs",
+      "region": null,
+      "domain": "aade.gr",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "checked_on": "2026-11-12",
+      "notes": "Διαύγεια register (extract page 3acfd0d0): uid 100029495, label 'ΑΝΕΞΑΡΤΗΤΗ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΕΣΟΔΩΝ ΑΑΔΕ', ΑΦΜ 997073525, website http://www.aade.gr. ΑΑΔΕ runs the Greek customs (map §B ⚠ not reached in Phase 0). Register label 'ΑΝΕΞΑΡΤΗΤΗ ΑΡΧΗ ΔΗΜΟΣΙΩΝ ΕΣΟΔΩΝ ΑΑΔΕ'."
+    },
+    {
+      "name": "National Centre for Emergency Care (EKAB)",
+      "native_name": "Εθνικό Κέντρο Άμεσης Βοήθειας",
+      "country": "GR",
+      "agency_type": "ems",
+      "region": null,
+      "domain": "ekab.gr",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "checked_on": "2026-11-12",
+      "notes": "Διαύγεια register (extract page 3acfd0d0): uid 50184, label 'ΕΘΝΙΚΟ ΚΕΝΤΡΟ ΑΜΕΣΗΣ ΒΟΗΘΕΙΑΣ (ΕΚΑΒ)', ΑΦΜ 090073326, supervisor 'ΥΠΟΥΡΓΕΙΟ ΥΓΕΙΑΣ ΚΑΙ ΚΟΙΝΩΝΙΚΩΝ ΑΣΦΑΛΙΣΕΩΝ', website http://www.ekab.gr. ΕΚΑΒ, the national ambulance service (map §B ⚠). Register label 'ΕΘΝΙΚΟ ΚΕΝΤΡΟ ΑΜΕΣΗΣ ΒΟΗΘΕΙΑΣ (ΕΚΑΒ)'."
+    },
+    {
+      "name": "Natural Environment and Climate Change Agency",
+      "native_name": "Οργανισμός Φυσικού Περιβάλλοντος και Κλιματικής Αλλαγής",
+      "country": "GR",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "checked_on": "2026-11-12",
+      "notes": "Διαύγεια register (extract page 3acfd0d0): uid 100061036, label 'ΟΡΓΑΝΙΣΜΟΣ ΦΥΣΙΚΟΥ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΚΛΙΜΑΤΙΚΗΣ ΑΛΛΑΓΗΣ', ΑΦΜ 099965892, supervisor 'ΥΠΟΥΡΓΕΙΟ ΠΕΡΙΒΑΛΛΟΝΤΟΣ ΚΑΙ ΕΝΕΡΓΕΙΑΣ'. ΟΦΥΠΕΚΑ manages the Natura 2000 areas (map §B, page 4d4dbc20)."
+    }
+  ]
+}

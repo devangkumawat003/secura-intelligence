@@ -1,0 +1,794 @@
+Partner intake (S-local-58), 18 Nov 2026. Delegated approver (p3-test-approver), run on the owner's instruction.
+Scripts: scripts/research/partners-from-website.mts, scripts/research/partners-from-crm.mts. No AI call is made.
+Result: 155 partner rows (89 from the website page, 109 from the CRM, 43 in both).
+
+=== 1. partners-from-crm.mts, dry run BEFORE the website write ===
+DRY RUN: 137 live CRM rows marked partner
+CREATE ABOT (FlytForce, FR): no account scores 0.4 or more (best "Abbeville Municipal Police" 0.07) → new partner account (type other)
+CREATE ADESCO (FlytForce): no account scores 0.4 or more (best "ADAC Air Rescue" 0.16) → new partner account (type other)
+CREATE Advexure (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE Aerial Prospex (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE Aerial Solutions (FlytForce, BE): no account scores 0.4 or more (best "Directorate-General Penitentiary Institutions (DG EPI)" 0.10) → new partner account (type other)
+CREATE Aerodyne (FlytForce): no account scores 0.4 or more (best "Ærø Municipality" 0.29) → new partner account (type other)
+CREATE Aeroindustrial (FlytForce, MX): no account scores 0.4 or more → new partner account (type other)
+CREATE Aeronovus (FlytForce, pod secura, aeronovus.lv): no account scores 0.4 or more (best "Alavus" 0.21) → new partner account (type other)
+CREATE AI View Group (FlytForce, IT): no account scores 0.4 or more (best "Grosseto" 0.15) → new partner account (type other)
+CREATE AIGC (FlytForce, SA, aigcom.com): no account scores 0.4 or more → new partner account (type other)
+CREATE AISC (FlytForce): no account scores 0.4 or more (best "Air Corps" 0.15) → new partner account (type other)
+CREATE Ambos Security (FlytForce, DE, ambos-security.com): no account scores 0.4 or more (best "City of Amberg" 0.20) → new partner account (type other)
+CREATE American Security Force (FlytForce): no account scores 0.4 or more (best "State Secretariat for Security" 0.31) → new partner account (type other)
+CREATE Amkvo (FlytForce): no account scores 0.4 or more (best "Aš" 0.13) → new partner account (type other)
+CREATE Aurora Data (FlytForce, BR): no account scores 0.4 or more → new partner account (type other)
+CREATE Basserah (FlytForce, SA, basserah.com): no account scores 0.4 or more → new partner account (type other)
+CREATE BigDipper (FlytForce, bigdipper.com.ar): no account scores 0.4 or more (best "Billwerder Prison" 0.14) → new partner account (type other)
+SKIP Bridges of Innovative Technology (FlytForce, pod octane, bridgescons.com): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+SKIP Bronto USA (FlytForce, pod octane, US): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE C.P Galassi Ltda (FlytForce, BR, carlosgalassi.com): no account scores 0.4 or more → new partner account (type other)
+SKIP CAN-USA (FlytForce, pod octane, US): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Chopper4 (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE ComStar (FlytForce, AE): no account scores 0.4 or more → new partner account (type other)
+CREATE Connect and Protect (FlytForce): no account scores 0.4 or more (best "Biel/Bienne Fire and Civil Protection" 0.33) → new partner account (type other)
+CREATE Coptrz (FlytForce, GB): no account scores 0.4 or more (best "Fife Council" 0.11) → new partner account (type other)
+SKIP Cyberhawk (FlytForce, pod octane, GB): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Cybrid Thrust (FlytForce, BE): no account scores 0.4 or more (best "Police zone Westkust (5461)" 0.08) → new partner account (type other)
+CREATE D1 store (FlytForce): no account scores 0.4 or more (best "Municipality of Štore" 0.38) → new partner account (type other)
+CREATE Datacont (FlytForce): no account scores 0.4 or more (best "daa" 0.18) → new partner account (type other)
+CREATE DC Geomatics (FlytForce): no account scores 0.4 or more (best "Municipality of Delft" 0.12) → new partner account (type other)
+CREATE DJI Solutions (FlytForce): no account scores 0.4 or more (best "Custodial Institutions Agency (DJI)" 0.23) → new partner account (type other)
+CREATE Dlos.ai (FlytForce): no account scores 0.4 or more (best "German Life Saving Association (DLRG)" 0.18) → new partner account (type other)
+CREATE Dots & Hawks (FlytForce, CA, dotsandhawks.com): no account scores 0.4 or more → new partner account (type other)
+CREATE Dron.am (FlytForce): no account scores 0.4 or more (best "Municipality of Dronten" 0.20) → new partner account (type other)
+CREATE Drone flight (FlytForce, droneflight.ro): no account scores 0.4 or more (best "National Police Chiefs' Council" 0.17) → new partner account (type other)
+CREATE Drone Flight Academy (FlytForce, pod secura): no account scores 0.4 or more (best "Estonian Academy of Security Sciences" 0.16) → new partner account (type other)
+CREATE Drone Nerds (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE Drone2B (FlytForce): no account scores 0.4 or more (best "National Police Chiefs' Council" 0.20) → new partner account (type other)
+CREATE DroneBase (FlytForce, IT): no account scores 0.4 or more (best "Perugia airport operator (SASE S.p.A.)" 0.11) → new partner account (type other)
+HOLD Dronedivision (FlytForce): similar existing account "Garda Donegal Division" [1bd14f89-a5d9-4bfa-b356-4fb42f351169] score 0.43
+CREATE DroneHub (FlytForce): no account scores 0.4 or more (best "National Police Chiefs' Council" 0.19) → new partner account (type other)
+CREATE DroneLand (FlytForce, NL): no account scores 0.4 or more (best "Water board Zuiderzeeland" 0.20) → new partner account (type other)
+CREATE Drones Made Easy (FlytForce, US, dronesmadeeasy.com): no account scores 0.4 or more → new partner account (type other)
+CREATE DroneStars (FlytForce, NL): no account scores 0.4 or more (best "Municipality of Dronten" 0.17) → new partner account (type other)
+CREATE DroneStore Chile (FlytForce): no account scores 0.4 or more (best "National Police Chiefs' Council" 0.18) → new partner account (type other)
+SKIP DroneWorks Integration GmbH (Argus, DE, droneworks.example): example row of the Argus fixture
+CREATE Droniq (FlytForce, pod secura, DE): no account scores 0.4 or more (best "City of Dresden" 0.11) → new partner account (type other)
+CREATE DronPro (FlytForce): no account scores 0.4 or more (best "National Police Chiefs' Council" 0.20) → new partner account (type other)
+CREATE Dronshop Romania (FlytForce): no account scores 0.4 or more (best "General Inspectorate of Romanian Police" 0.23) → new partner account (type other)
+CREATE DronX (FlytForce): no account scores 0.4 or more (best "Municipality of Dronten" 0.22) → new partner account (type other)
+CREATE Droprise (FlytForce, pod secura, BE): no account scores 0.4 or more (best "Haren Prison" 0.10) → new partner account (type other)
+CREATE DSLR Pros (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE EMY (FlytForce, emy.lv): no account scores 0.4 or more (best "Érd" 0.14) → new partner account (type other)
+CREATE Enterprise UAV (FlytForce): no account scores 0.4 or more (best "State Forest Enterprise" 0.39) → new partner account (type other)
+CREATE ExoDrone (FlytForce, CA): no account scores 0.4 or more → new partner account (type other)
+SKIP Eye-Bot Solutions (FlytForce, pod octane, US): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Falcon Unmanned Systems (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+SKIP FEDS (FlytForce, pod spectrum): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE FlytBase (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE FS Systems (FlytForce): no account scores 0.4 or more (best "Sysmä" 0.21) → new partner account (type other)
+CREATE Fusion Integrated Solutions (FlytForce, pod secura): no account scores 0.4 or more (best "Agency for Integrated Rural Fire Management" 0.21) → new partner account (type other)
+CREATE GEAR Systems (FlytForce): no account scores 0.4 or more (best "Olbia airport operator (Geasar S.p.A.)" 0.24) → new partner account (type other)
+CREATE GeoAerospace (FlytForce, IE): no account scores 0.4 or more (best "Galway Civil Defence" 0.06) → new partner account (type other)
+SKIP Geodirect (FlytForce, pod spectrum, NL): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE GEOINN (FlytForce): no account scores 0.4 or more (best "Genoa" 0.18) → new partner account (type other)
+CREATE Glider-Aerial (FlytForce, SA, glider-aerial.com): no account scores 0.4 or more → new partner account (type other)
+CREATE GoUAV (FlytForce, ZA): no account scores 0.4 or more → new partner account (type other)
+CREATE Groupe Protec (FlytForce, pod secura, FR): no account scores 0.4 or more (best "Paris Airports (Groupe ADP)" 0.26) → new partner account (type other)
+SKIP Grupo Confluencia (FlytForce, pod octane): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Halo Robotics (FlytForce): no account scores 0.4 or more (best "Halsua" 0.17) → new partner account (type other)
+CREATE HDRT (FlytForce): no account scores 0.4 or more (best "Port of Hanko" 0.12) → new partner account (type other)
+CREATE Heliguy (FlytForce, GB): no account scores 0.4 or more (best "St Helens Council" 0.13) → new partner account (type other)
+SKIP HoverUAV (FlytForce, pod spectrum): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE HP Drones (FlytForce): no account scores 0.4 or more (best "National Police Chiefs' Council" 0.28) → new partner account (type other)
+CREATE IBN Firnas Drone Centre (FlytForce): no account scores 0.4 or more (best "Fire Alarm Centre Innlandet" 0.28) → new partner account (type other)
+CREATE ICQ Tech (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE Industrial Drone Services (FlytForce, industrialdroneservices.gr): no account scores 0.4 or more (best "Drangsnes Fire Service" 0.26) → new partner account (type other)
+CREATE Integrated Aerosystems (FlytForce, integratedaerosystems.com): no account scores 0.4 or more (best "Agency for Integrated Rural Fire Management" 0.23) → new partner account (type other)
+CREATE IoT squared (FlytForce, SA, iotsquared.com.sa): no account scores 0.4 or more → new partner account (type other)
+SKIP ITSQ (FlytForce, pod spectrum): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Kokba Solutions (FlytForce): no account scores 0.4 or more (best "Solund Municipality" 0.24) → new partner account (type other)
+CREATE LinkedAll (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE LUGN (FlytForce, NL): no account scores 0.4 or more (best "Prison Lelystad" 0.06) → new partner account (type other)
+HOLD Martin Fablet (FlytForce): similar existing account "Martin" [6752f0aa-2e9d-4b3f-aaae-ffd956915a6c] score 0.50
+CREATE Megadron Poland (FlytForce, PL): no account scores 0.4 or more (best "Lesser Poland Voivodeship" 0.20) → new partner account (type other)
+CREATE MFE Inspection (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE MSS Security (FlytForce): no account scores 0.4 or more (best "Public Security Police" 0.36) → new partner account (type other)
+CREATE Multicopter Warehouse (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE Munster Drones (FlytForce): no account scores 0.4 or more (best "City of Münster" 0.38) → new partner account (type other)
+CREATE MyActionCam (FlytForce): no account scores 0.4 or more (best "Myjava" 0.12) → new partner account (type other)
+CREATE Navigate (FlytForce, PL): no account scores 0.4 or more (best "Nakielski County" 0.08) → new partner account (type other)
+CREATE Nesma (FlytForce): no account scores 0.4 or more (best "Nesvady" 0.27) → new partner account (type other)
+CREATE Neurosight Robotics (FlytForce, AU, neurosightrobotics.com.au): no account scores 0.4 or more → new partner account (type other)
+CREATE NineTenths (FlytForce, SA): no account scores 0.4 or more → new partner account (type other)
+CREATE Ohio Drone Repair (FlytForce): no account scores 0.4 or more (best "DRF Air Rescue" 0.22) → new partner account (type other)
+SKIP Osprey Integrity (FlytForce, pod octane, ospreyintegrity.com): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Prodar (FlytForce, MX): no account scores 0.4 or more → new partner account (type other)
+CREATE Profunk (FlytForce, DE, profunk.eu): no account scores 0.4 or more (best "Prison Hof" 0.12) → new partner account (type other)
+CREATE Quetalcompra (FlytForce, quetalcompra.com): no account scores 0.4 or more (best "Como Police Headquarters (Questura)" 0.20) → new partner account (type other)
+CREATE Raw Tech (FlytForce): no account scores 0.4 or more (best "Rajecké Teplice" 0.19) → new partner account (type other)
+CREATE Reflex UAS (FlytForce): no account scores 0.4 or more (best "Umbria Region" 0.14) → new partner account (type other)
+CREATE Remote Robotic (FlytForce, CA): no account scores 0.4 or more → new partner account (type other)
+CREATE Ripper Corp (FlytForce, AU): no account scores 0.4 or more → new partner account (type other)
+CREATE Runco (FlytForce): no account scores 0.4 or more (best "Rusko" 0.20) → new partner account (type other)
+CREATE SARL ARSEL (FlytForce, pod secura, FR): no account scores 0.4 or more (best "Sarthe Fire and Rescue Service" 0.11) → new partner account (type other)
+CREATE Saudi Sicli (FlytForce, SA, saudisicli.com.sa): no account scores 0.4 or more → new partner account (type other)
+CREATE Securitas Spain (FlytForce, ES, securitas.es): no account scores 0.4 or more (best "State Secretariat for Security" 0.20) → new partner account (type other)
+CREATE Securiton (FlytForce, DE): no account scores 0.4 or more (best "Tonna Prison" 0.10) → new partner account (type other)
+CREATE Seiler (FlytForce, US, seilerinst.com): no account scores 0.4 or more → new partner account (type other)
+CREATE Sirisoft (FlytForce, sirisoft.co.th): no account scores 0.4 or more (best "Sisak Prison" 0.22) → new partner account (type other)
+CREATE Sirius Insights (FlytForce, siriusinsight.ai): no account scores 0.4 or more (best "ID Vilnius" 0.13) → new partner account (type other)
+SKIP Skeye (FlytForce, pod octane, NL, skeye.com): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Skyair KZ (FlytForce): no account scores 0.4 or more (best "Skara Municipality" 0.15) → new partner account (type other)
+CREATE Skydata Finland (FlytForce, pod secura, FI): no account scores 0.4 or more (best "Southwest Finland Police Department" 0.21) → new partner account (type other)
+CREATE SkyGrid (FlytForce): no account scores 0.4 or more (best "Skalica" 0.14) → new partner account (type other)
+CREATE SkylineDrones Romania (FlytForce): no account scores 0.4 or more (best "Romanian Coast Guard" 0.19) → new partner account (type other)
+CREATE Skyller (FlytForce): no account scores 0.4 or more (best "Säkylä" 0.15) → new partner account (type other)
+CREATE SkySense (FlytForce, US): no account scores 0.4 or more → new partner account (type other)
+CREATE Sorabot (FlytForce): no account scores 0.4 or more (best "City of Sopot" 0.27) → new partner account (type other)
+CREATE SSASS Holdings (FlytForce): no account scores 0.4 or more (best "State Water Holding Polish Waters" 0.23) → new partner account (type other)
+HOLD Starfarer Enterprise (FlytForce): similar existing account "State Forest Enterprise" [dcc6dc36-fed4-48f3-873a-0403432b5ffd] score 0.45
+CREATE StartCampus (FlytForce): no account scores 0.4 or more (best "Stará Turá" 0.22) → new partner account (type other)
+CREATE Systronics Co., Ltd. (FlytForce): no account scores 0.4 or more (best "Strakonice" 0.16) → new partner account (type other)
+CREATE Terabase Energy (FlytForce): no account scores 0.4 or more (best "Teramo" 0.21) → new partner account (type other)
+CREATE TerraDrone (FlytForce): no account scores 0.4 or more (best "Tervo" 0.21) → new partner account (type other)
+CREATE Titan Protection (FlytForce, pod secura, US): no account scores 0.4 or more → new partner account (type other)
+CREATE Traf Signal Panama (FlytForce, pod secura): no account scores 0.4 or more (best "Trapani" 0.17) → new partner account (type other)
+CREATE UAV Latam (FlytForce): no account scores 0.4 or more (best "Latina" 0.21) → new partner account (type other)
+CREATE UAVONIC (FlytForce, pod secura): no account scores 0.4 or more (best "Uničov" 0.15) → new partner account (type other)
+CREATE Unassigned (FlytForce): no account scores 0.4 or more (best "Una-Sana Canton" 0.13) → new partner account (type other)
+CREATE UVT (FlytForce, pod secura, US): no account scores 0.4 or more → new partner account (type other)
+CREATE Walross Tech (FlytForce, pod secura, MX): no account scores 0.4 or more → new partner account (type other)
+CREATE Wisemate (FlytForce): no account scores 0.4 or more (best "Matera" 0.14) → new partner account (type other)
+CREATE Wolf Avionic (FlytForce, ES): no account scores 0.4 or more (best "Ávila City Council" 0.11) → new partner account (type other)
+CREATE Yarra Drones (FlytForce): no account scores 0.4 or more (best "National Police Chiefs' Council" 0.25) → new partner account (type other)
+SKIP ZBR Drones (FlytForce, pod spectrum, AU): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Zephyr UAS (FlytForce, CZ): no account scores 0.4 or more (best "Železný Brod" 0.09) → new partner account (type other)
+
+DRY RUN SUMMARY: 137 CRM partner rows · left out: other pods 13, fixture 1 · linked 0 · would create 120 · held for the owner 3 · partner rows not written (dry run) · skipped/failed 0
+
+HELD FOR THE OWNER (never linked automatically):
+HOLD Dronedivision (FlytForce): similar existing account "Garda Donegal Division" [1bd14f89-a5d9-4bfa-b356-4fb42f351169] score 0.43
+HOLD Martin Fablet (FlytForce): similar existing account "Martin" [6752f0aa-2e9d-4b3f-aaae-ffd956915a6c] score 0.50
+HOLD Starfarer Enterprise (FlytForce): similar existing account "State Forest Enterprise" [dcc6dc36-fed4-48f3-873a-0403432b5ffd] score 0.45
+
+=== 2. partners-from-website.mts, dry run ===
+PAGE fetched (not saved, dry run) https://secura.flytbase.com/partners
+PARSED 89 partners (the page says 90 listings; a partner listed in two countries counts once)
+CREATE Scandinavian Drones (Reseller + Solution provider → reseller; Norway, Europe): no account scores 0.4 or more (best "Sandnes Municipality" 0.13) → new vendor account
+CREATE AMKVO (Reseller + Solution provider → reseller; Sweden, Europe): no account scores 0.4 or more (best "Åmål Municipality" 0.12) → new vendor account
+CREATE Skydata Finland (System integrator + Solution provider → integrator; Finland, Europe): no account scores 0.4 or more (best "Southwest Finland Police Department" 0.21) → new si account
+CREATE Agro Drones (Reseller + Solution provider → reseller; Latvia, Europe): no account scores 0.4 or more (best "State Environmental Service" 0.11) → new vendor account
+CREATE Dokstacija.lv (System integrator + Solution provider → integrator; Latvia, Europe): no account scores 0.4 or more (best "Dobele Municipal Police" 0.11) → new si account
+CREATE RawTech (Reseller + Solution provider → reseller; Latvia, Europe): no account scores 0.4 or more (best "State Border Guard" 0.04) → new vendor account
+CREATE GeoAerospace (Reseller + Solution provider → reseller; Ireland, Europe): no account scores 0.4 or more (best "Galway Civil Defence" 0.06) → new vendor account
+CREATE Munster Drone (System integrator + Solution provider → integrator; Ireland, Europe): no account scores 0.4 or more (best "Donegal Mountain Rescue Team" 0.13) → new si account
+CREATE Heliguy (Reseller + Solution provider → reseller; United Kingdom, Europe): no account scores 0.4 or more (best "St Helens Council" 0.13) → new vendor account
+CREATE RAWview (Partner → other; United Kingdom, Europe): no account scores 0.4 or more (best "RAF Police" 0.12) → new other account
+CREATE Drone Flight Academy (System integrator + Solution provider → integrator; Netherlands, Europe): no account scores 0.4 or more (best "Municipality of Dronten" 0.12) → new si account
+CREATE Droneland (Reseller + Solution provider → reseller; Netherlands, Europe; also listed in Belgium): no account scores 0.4 or more (best "Water board Zuiderzeeland" 0.20) → new vendor account
+CREATE DroneStars (Reseller + Solution provider → reseller; Netherlands, Europe): no account scores 0.4 or more (best "Municipality of Dronten" 0.17) → new vendor account
+CREATE Geodirect (Reseller + Solution provider → reseller; Netherlands, Europe): no account scores 0.4 or more (best "Netherlands Customs (Directorate-General)" 0.20) → new vendor account
+CREATE LUGN Security (System integrator + Solution provider → integrator; Netherlands, Europe): no account scores 0.4 or more (best "National Coordinator for Counterterrorism and Security (NCTV)" 0.15) → new si account
+CREATE Skeye (System integrator + Solution provider → integrator; Netherlands, Europe): no account scores 0.4 or more (best "Prison Sittard" 0.06) → new si account
+CREATE Citymesh (System integrator + Solution provider → integrator; Belgium, Europe): no account scores 0.4 or more (best "Civil Protection" 0.08) → new si account
+CREATE Cybrid Thrust (System integrator + Solution provider → integrator; Belgium, Europe): no account scores 0.4 or more (best "Police zone Westkust (5461)" 0.08) → new si account
+CREATE Drone Architect (BVLOS advisory → other; Belgium, Europe): no account scores 0.4 or more (best "Police zone des Arches (5305)" 0.19) → new other account
+CREATE Droprise (Reseller + Solution provider → reseller; Belgium, Europe): no account scores 0.4 or more (best "Haren Prison" 0.10) → new vendor account
+CREATE Abot (Reseller + Solution provider → reseller; France, Europe): no account scores 0.4 or more (best "Abbeville Municipal Police" 0.07) → new vendor account
+CREATE Addonxpert (System integrator + Solution provider → integrator; France, Europe): no account scores 0.4 or more (best "Lille Airport" 0.09) → new si account
+CREATE Groupe Protec (System integrator + Solution provider → integrator; France, Europe): no account scores 0.4 or more (best "Paris Airports (Groupe ADP)" 0.26) → new si account
+CREATE Droniq (Reseller + Solution provider → reseller; Germany, Europe): no account scores 0.4 or more → new vendor account
+CREATE Solectric (Reseller + Solution provider → reseller; Germany, Europe): no account scores 0.4 or more → new vendor account
+CREATE Inn Pro (Reseller + Solution provider → reseller; Poland, Europe): no account scores 0.4 or more (best "Proszowicki County" 0.14) → new vendor account
+CREATE Navigate (Reseller + Solution provider → reseller; Poland, Europe): no account scores 0.4 or more (best "Nakielski County" 0.08) → new vendor account
+CREATE TPI (Reseller + Solution provider → reseller; Poland, Europe): no account scores 0.4 or more (best "Tatra Volunteer Mountain Rescue" 0.13) → new vendor account
+CREATE UAVONIC (System integrator + Solution provider → integrator; Slovakia, Europe): no account scores 0.4 or more (best "Holíč" 0.08) → new si account
+CREATE Drone2B (Reseller + Solution provider → reseller; Hungary, Europe): no account scores 0.4 or more (best "Sopron" 0.07) → new vendor account
+CREATE SkyGrid (Reseller + Solution provider → reseller; Romania, Europe): no account scores 0.4 or more (best "Sălaj County" 0.05) → new vendor account
+CREATE Dlos.ai (System integrator + Solution provider → integrator; Spain, Europe): no account scores 0.4 or more (best "Los Barrios City Council" 0.13) → new si account
+CREATE Wolf Avoinic (System integrator + Solution provider → integrator; Spain, Europe): no account scores 0.4 or more (best "Ávila City Council" 0.07) → new si account
+CREATE Aerial Solutions (Reseller + Solution provider → reseller; Italy, Europe): no account scores 0.4 or more (best "Cagliari airport operator (SOGAER S.p.A.)" 0.16) → new vendor account
+CREATE AI View Group (System integrator + Solution provider → integrator; Italy, Europe): no account scores 0.4 or more (best "Grosseto" 0.15) → new si account
+CREATE DroneBase (System integrator + Solution provider → integrator; Italy, Europe): no account scores 0.4 or more (best "Perugia airport operator (SASE S.p.A.)" 0.11) → new si account
+CREATE EuroUSC Italia (BVLOS advisory → other; Italy, Europe): no account scores 0.4 or more (best "Italian Red Cross" 0.22) → new other account
+CREATE Topview (Reseller + Solution provider → reseller; Italy, Europe): no account scores 0.4 or more (best "Tuscany Region" 0.09) → new vendor account
+CREATE Technologic DOO (System integrator + Solution provider → integrator; Croatia, Europe): no account scores 0.4 or more (best "City of Trogir" 0.08) → new si account
+CREATE Adesco (System integrator + Solution provider → integrator; Greece, Europe): no account scores 0.4 or more (best "Decentralised Administration of Crete" 0.05) → new si account
+CREATE IDS (Reseller + Solution provider → reseller; Greece, Europe): no account scores 0.4 or more (best "Region of the Ionian Islands" 0.07) → new vendor account
+CREATE Dots & Hawks (BVLOS advisory → other; Canada, Americas): no account scores 0.4 or more → new other account
+CREATE ExoDrone (Reseller + Solution provider → reseller; Canada, Americas): no account scores 0.4 or more → new vendor account
+CREATE RMUS Canada (Partner → other; Canada, Americas): no account scores 0.4 or more → new other account
+CREATE Volatus Aerospace (Partner → other; Canada, Americas): no account scores 0.4 or more → new other account
+CREATE Akaki Kunchulia Consulting (BVLOS advisory → other; United States, Americas): no account scores 0.4 or more → new other account
+CREATE Drone Nerds (Reseller + Solution provider → reseller; United States, Americas): no account scores 0.4 or more → new vendor account
+CREATE Drones Plus (Partner → other; United States, Americas): no account scores 0.4 or more → new other account
+CREATE DSLR Pros (Reseller + Solution provider → reseller; United States, Americas): no account scores 0.4 or more → new vendor account
+CREATE Falcon Unmanned Systems (System integrator + Solution provider → integrator; United States, Americas): no account scores 0.4 or more → new si account
+CREATE LinkedAll Aerial Solutions (Reseller + Solution provider → reseller; United States, Americas): no account scores 0.4 or more → new vendor account
+CREATE Nine Ten Drones (Reseller + Solution provider → reseller; United States, Americas): no account scores 0.4 or more → new vendor account
+CREATE Owl Radius (Partner → other; United States, Americas): no account scores 0.4 or more → new other account
+CREATE Titan Protection (System integrator + Solution provider → integrator; United States, Americas): no account scores 0.4 or more → new si account
+CREATE UVT (Reseller + Solution provider → reseller; United States, Americas): no account scores 0.4 or more → new vendor account
+CREATE Tactical Drones (Partner → other; Mexico, Americas): no account scores 0.4 or more → new other account
+CREATE Walross Tech (System integrator + Solution provider → integrator; Mexico, Americas): no account scores 0.4 or more → new si account
+CREATE GEOINN (Reseller + Solution provider → reseller; Costa Rica, Americas): no account scores 0.4 or more → new vendor account
+CREATE Traf Signal (Solution provider → other; Panama, Americas): no account scores 0.4 or more → new other account
+CREATE Drone Nerds LATAM (Reseller + Solution provider → reseller; Colombia, Americas): no account scores 0.4 or more → new vendor account
+CREATE Dronestore Chile (System integrator + Solution provider → integrator; Chile, Americas): no account scores 0.4 or more → new si account
+CREATE Runco (Reseller + Solution provider → reseller; Argentina, Americas): no account scores 0.4 or more → new vendor account
+CREATE UAVLatam (System integrator + Solution provider → integrator; Argentina, Americas): no account scores 0.4 or more → new si account
+CREATE Martin Fablet (System integrator + Solution provider → integrator; Uruguay, Americas): no account scores 0.4 or more → new si account
+CREATE Sorabot (System integrator + Solution provider → integrator; Japan, Asia-Pacific): no account scores 0.4 or more → new si account
+CREATE Hexafactory (Partner → other; South Korea, Asia-Pacific): no account scores 0.4 or more → new other account
+CREATE ASY Electronics (Reseller + Solution provider → reseller; Philippines, Asia-Pacific): no account scores 0.4 or more → new vendor account
+CREATE SCG (Partner → other; Thailand, Asia-Pacific): no account scores 0.4 or more → new other account
+CREATE Systronics (Reseller + Solution provider → reseller; Thailand, Asia-Pacific): no account scores 0.4 or more → new vendor account
+CREATE Aerodyne (System integrator + Solution provider → integrator; Malaysia, Asia-Pacific): no account scores 0.4 or more → new si account
+CREATE Solectric Asia (Partner → other; Malaysia, Asia-Pacific): no account scores 0.4 or more → new other account
+CREATE Halo Robotics (Reseller + Solution provider → reseller; Indonesia, Asia-Pacific): no account scores 0.4 or more → new vendor account
+CREATE EE Group (Reseller + Solution provider → reseller; Australia, Asia-Pacific): no account scores 0.4 or more → new vendor account
+CREATE Hover UAV (BVLOS advisory → other; Australia, Asia-Pacific): no account scores 0.4 or more → new other account
+CREATE Ripper Corp (System integrator + Solution provider → integrator; Australia, Asia-Pacific): no account scores 0.4 or more → new si account
+CREATE Sensorem (System integrator + Solution provider → integrator; Australia, Asia-Pacific): no account scores 0.4 or more → new si account
+CREATE VHWare (System integrator + Solution provider → integrator; Israel, Middle East): no account scores 0.4 or more → new si account
+CREATE Atinum (System integrator + Solution provider → integrator; Saudi Arabia, Middle East): no account scores 0.4 or more → new si account
+CREATE Advanced Media AMT (System integrator + Solution provider → integrator; United Arab Emirates, Middle East): no account scores 0.4 or more → new si account
+CREATE Aeronex (Master distributor + Solution provider → distributor; United Arab Emirates, Middle East): no account scores 0.4 or more → new vendor account
+CREATE AISC (System integrator + Solution provider → integrator; United Arab Emirates, Middle East): no account scores 0.4 or more → new si account
+CREATE FEDS Drone-powered Solutions (System integrator + Solution provider → integrator; United Arab Emirates, Middle East): no account scores 0.4 or more → new si account
+CREATE DroneHub (Reseller + Solution provider → reseller; Ghana, Africa): no account scores 0.4 or more → new vendor account
+CREATE ByteHeavy (System integrator + Solution provider → integrator; South Africa, Africa): no account scores 0.4 or more → new si account
+CREATE FS Systems (System integrator + Solution provider → integrator; South Africa, Africa): no account scores 0.4 or more → new si account
+CREATE GoUAV (Reseller + Solution provider → reseller; South Africa, Africa): no account scores 0.4 or more → new vendor account
+CREATE Hennies DRT (Reseller + Solution provider → reseller; South Africa, Africa): no account scores 0.4 or more → new vendor account
+CREATE Dijital Drones (Partner → other; location not listed): no account scores 0.4 or more (best "National Police Chiefs' Council" 0.24) → new other account
+CREATE Ibn Firnas Drone Center (Partner → other; location not listed): no account scores 0.4 or more (best "Fire Alarm Centre Innlandet" 0.19) → new other account
+
+DRY RUN SUMMARY: 89 on the page · linked to an existing account 0 · would create 89 · held for the owner 0 · partner rows not written (dry run) · skipped/failed 0
+
+=== 3. partners-from-website.mts --write ===
+PAGE saved [d65eb322-4993-4d98-bbc7-ad3a357bcb62] https://secura.flytbase.com/partners
+PARSED 89 partners (the page says 90 listings; a partner listed in two countries counts once)
+CREATE Scandinavian Drones (Reseller + Solution provider → reseller; Norway, Europe) → [ae35d28e-7634-4ab5-aff1-06bc6a500bb8]
+CREATE AMKVO (Reseller + Solution provider → reseller; Sweden, Europe) → [866b0ff1-0fdf-4b9d-ae06-37c58c125b0a]
+CREATE Skydata Finland (System integrator + Solution provider → integrator; Finland, Europe) → [6773ef53-a74a-482e-850c-d858cc63df81]
+CREATE Agro Drones (Reseller + Solution provider → reseller; Latvia, Europe) → [3d997923-f306-400a-a2a4-ccaa1eeeda56]
+CREATE Dokstacija.lv (System integrator + Solution provider → integrator; Latvia, Europe) → [094a32fe-9c8a-4258-8c58-5a8594b166d7]
+CREATE RawTech (Reseller + Solution provider → reseller; Latvia, Europe) → [09ff33b0-420b-46b8-812e-0ace0dc1c3b8]
+CREATE GeoAerospace (Reseller + Solution provider → reseller; Ireland, Europe) → [e3e763ea-3d42-4d37-9288-08666007eef2]
+CREATE Munster Drone (System integrator + Solution provider → integrator; Ireland, Europe) → [25efbb09-c687-4b23-ba8f-34fed049ca65]
+CREATE Heliguy (Reseller + Solution provider → reseller; United Kingdom, Europe) → [457e2877-b090-43dd-b43a-1742388a93f8]
+CREATE RAWview (Partner → other; United Kingdom, Europe) → [11f8d6f1-8cbf-403b-9b9d-c5d5b14b2b2e]
+CREATE Drone Flight Academy (System integrator + Solution provider → integrator; Netherlands, Europe) → [590d6a30-a956-4c22-ae07-40a27ee6b436]
+CREATE Droneland (Reseller + Solution provider → reseller; Netherlands, Europe; also listed in Belgium) → [c2193b64-c8f4-4414-8061-abe8566a7bd6]
+CREATE DroneStars (Reseller + Solution provider → reseller; Netherlands, Europe) → [eee4e3c2-6d39-463d-863c-aa8e25b32f5d]
+CREATE Geodirect (Reseller + Solution provider → reseller; Netherlands, Europe) → [14183834-623d-4fbc-b4d1-16b589984a1b]
+CREATE LUGN Security (System integrator + Solution provider → integrator; Netherlands, Europe) → [0659904c-98b0-4752-9451-72f81f7e975c]
+CREATE Skeye (System integrator + Solution provider → integrator; Netherlands, Europe) → [91fdc155-c0c8-4331-857b-3b6524f47e10]
+CREATE Citymesh (System integrator + Solution provider → integrator; Belgium, Europe) → [ed7521eb-0be8-465e-94b9-e5be33ae7b84]
+CREATE Cybrid Thrust (System integrator + Solution provider → integrator; Belgium, Europe) → [5f137baf-020d-4bd6-bca1-6f620ba96384]
+CREATE Drone Architect (BVLOS advisory → other; Belgium, Europe) → [2f40e3c2-fd65-4699-a7d4-51b98d9aac3d]
+CREATE Droprise (Reseller + Solution provider → reseller; Belgium, Europe) → [68b8823f-9f9f-4da0-80e5-94fbc7d326b1]
+CREATE Abot (Reseller + Solution provider → reseller; France, Europe) → [f602a665-7476-41b4-9676-0c2566e23469]
+CREATE Addonxpert (System integrator + Solution provider → integrator; France, Europe) → [84eca018-e003-4dd4-9eb1-8744a367849f]
+CREATE Groupe Protec (System integrator + Solution provider → integrator; France, Europe) → [1d1803d2-e48a-49b3-b03a-fd9bccf2aa6f]
+CREATE Droniq (Reseller + Solution provider → reseller; Germany, Europe) → [7c545200-6038-4d4f-a61a-630c7ab6be88]
+CREATE Solectric (Reseller + Solution provider → reseller; Germany, Europe) → [46245853-5778-4fe9-a830-2b8cb347e393]
+CREATE Inn Pro (Reseller + Solution provider → reseller; Poland, Europe) → [ab17440a-84a9-4e18-9e48-013d81eb3782]
+CREATE Navigate (Reseller + Solution provider → reseller; Poland, Europe) → [a97f642a-2675-49d7-a270-1a238aa254f8]
+CREATE TPI (Reseller + Solution provider → reseller; Poland, Europe) → [5c8e508f-35f6-4043-8b3f-969333ace330]
+CREATE UAVONIC (System integrator + Solution provider → integrator; Slovakia, Europe) → [1121732f-c483-455f-9f6b-6c15c5130bc1]
+CREATE Drone2B (Reseller + Solution provider → reseller; Hungary, Europe) → [9089f79e-589e-47b0-92aa-b1e1c4195ab4]
+CREATE SkyGrid (Reseller + Solution provider → reseller; Romania, Europe) → [6f1fcc5b-b0cf-46b3-b542-4ca3e304ad13]
+CREATE Dlos.ai (System integrator + Solution provider → integrator; Spain, Europe) → [d0996c48-68f0-4fe8-8352-f68a2559605d]
+CREATE Wolf Avoinic (System integrator + Solution provider → integrator; Spain, Europe) → [cc4bad20-9875-4101-a7e0-4714092430e0]
+CREATE Aerial Solutions (Reseller + Solution provider → reseller; Italy, Europe) → [20cab5ba-d17d-4ffe-8d55-675c6ec8864b]
+CREATE AI View Group (System integrator + Solution provider → integrator; Italy, Europe) → [9aa18900-79e5-4ec6-b675-3ea79d54e157]
+CREATE DroneBase (System integrator + Solution provider → integrator; Italy, Europe) → [50982df1-35b7-401a-a1fd-57620a7f7b73]
+CREATE EuroUSC Italia (BVLOS advisory → other; Italy, Europe) → [d051417f-505b-4963-b23a-8cfdb6fcb8a5]
+CREATE Topview (Reseller + Solution provider → reseller; Italy, Europe) → [aabc8ecd-8c77-495a-9aed-7c347c946ee4]
+CREATE Technologic DOO (System integrator + Solution provider → integrator; Croatia, Europe) → [18fc8cfc-5203-42a1-a593-4e75b84718c5]
+CREATE Adesco (System integrator + Solution provider → integrator; Greece, Europe) → [2771d165-f33a-4af9-b05b-6d5fd62fa3df]
+CREATE IDS (Reseller + Solution provider → reseller; Greece, Europe) → [d228913a-286a-4a94-bac9-1b1600b504bd]
+CREATE Dots & Hawks (BVLOS advisory → other; Canada, Americas) → [a5855e09-c0d6-4cdd-bcaf-656d9fdcbe89]
+CREATE ExoDrone (Reseller + Solution provider → reseller; Canada, Americas) → [51e819a7-7f1a-48f6-9841-427634f9c374]
+CREATE RMUS Canada (Partner → other; Canada, Americas) → [e6f179e5-a595-41ea-8a4b-d44b34a4a8a2]
+CREATE Volatus Aerospace (Partner → other; Canada, Americas) → [412293a0-5dec-4413-acbb-70c3d7570796]
+CREATE Akaki Kunchulia Consulting (BVLOS advisory → other; United States, Americas) → [7d5cc514-bc23-4b76-b54d-162be0f5bf71]
+CREATE Drone Nerds (Reseller + Solution provider → reseller; United States, Americas) → [2c540071-690a-48a3-a313-f04d148eeb3e]
+CREATE Drones Plus (Partner → other; United States, Americas) → [1f0c6792-e935-45fe-8dbd-988ff45fe710]
+CREATE DSLR Pros (Reseller + Solution provider → reseller; United States, Americas) → [fe176cdf-5e08-44f5-b43d-603b726ef233]
+CREATE Falcon Unmanned Systems (System integrator + Solution provider → integrator; United States, Americas) → [822ab8f0-fae8-45d0-976f-d2b920e106b1]
+CREATE LinkedAll Aerial Solutions (Reseller + Solution provider → reseller; United States, Americas) → [a8031eca-2fbe-41b6-9180-4812672df274]
+CREATE Nine Ten Drones (Reseller + Solution provider → reseller; United States, Americas) → [58347e79-265d-467d-9456-cc3f90901038]
+CREATE Owl Radius (Partner → other; United States, Americas) → [452f64e3-ea33-448c-8450-4c34de02abf4]
+CREATE Titan Protection (System integrator + Solution provider → integrator; United States, Americas) → [3e1ac94e-b51e-40bb-8fc3-e6dcb1115730]
+CREATE UVT (Reseller + Solution provider → reseller; United States, Americas) → [5e692436-00b6-4530-8b24-65cb647c43d5]
+CREATE Tactical Drones (Partner → other; Mexico, Americas) → [0eee0e45-b16b-4cba-a054-c7264fd8a240]
+CREATE Walross Tech (System integrator + Solution provider → integrator; Mexico, Americas) → [10c47b36-5a8d-47e5-96bf-25da3b90ac06]
+CREATE GEOINN (Reseller + Solution provider → reseller; Costa Rica, Americas) → [96a6ef5e-ce81-40cc-97b8-e654c3d1f223]
+CREATE Traf Signal (Solution provider → other; Panama, Americas) → [89bdee62-0b5a-4257-a9ad-1c02a2ce7d0b]
+CREATE Drone Nerds LATAM (Reseller + Solution provider → reseller; Colombia, Americas) → [78702797-e08a-4c8c-b543-e43acbaa8782]
+CREATE Dronestore Chile (System integrator + Solution provider → integrator; Chile, Americas) → [a2f42901-05f1-47e1-b7c9-86e13df11e11]
+CREATE Runco (Reseller + Solution provider → reseller; Argentina, Americas) → [40475726-9c8b-4a97-9f0c-67294964c93a]
+CREATE UAVLatam (System integrator + Solution provider → integrator; Argentina, Americas) → [f9ca7830-62a5-49a2-b2f9-06592cc73764]
+CREATE Martin Fablet (System integrator + Solution provider → integrator; Uruguay, Americas) → [4dc7132e-06dd-4e5c-a572-40ad4d25a526]
+CREATE Sorabot (System integrator + Solution provider → integrator; Japan, Asia-Pacific) → [262ca517-40b9-4010-91f6-3790bb07d800]
+CREATE Hexafactory (Partner → other; South Korea, Asia-Pacific) → [13f061af-84cd-48d2-9f7d-19b3e79683b7]
+CREATE ASY Electronics (Reseller + Solution provider → reseller; Philippines, Asia-Pacific) → [e42eda7e-7257-4d2f-bc70-eb9b0e177cfc]
+CREATE SCG (Partner → other; Thailand, Asia-Pacific) → [a8aee8c8-2580-481a-89a2-561ea8c38070]
+CREATE Systronics (Reseller + Solution provider → reseller; Thailand, Asia-Pacific) → [45c37e4b-9a4f-4cca-88e8-c6aff6c0939a]
+CREATE Aerodyne (System integrator + Solution provider → integrator; Malaysia, Asia-Pacific) → [53f3e90c-dee4-4b6b-be09-740204ee49a3]
+CREATE Solectric Asia (Partner → other; Malaysia, Asia-Pacific) → [b5ad7425-17ab-46ec-884a-950a6d1ddf8d]
+CREATE Halo Robotics (Reseller + Solution provider → reseller; Indonesia, Asia-Pacific) → [1de85217-63b2-4a1c-b4a3-cc4a898d663d]
+CREATE EE Group (Reseller + Solution provider → reseller; Australia, Asia-Pacific) → [3b7113f2-735f-4ec0-b57d-a8c3d50f297e]
+CREATE Hover UAV (BVLOS advisory → other; Australia, Asia-Pacific) → [699eb351-df20-4e8f-a49e-48988d3af729]
+CREATE Ripper Corp (System integrator + Solution provider → integrator; Australia, Asia-Pacific) → [6a34b5ce-3f15-45c3-a5b6-3807036b53e2]
+CREATE Sensorem (System integrator + Solution provider → integrator; Australia, Asia-Pacific) → [8b28febf-3b5f-444c-b7e3-e9e5dda7a0ac]
+CREATE VHWare (System integrator + Solution provider → integrator; Israel, Middle East) → [4ab396b1-a397-43b0-97ca-39c8f1e730a3]
+CREATE Atinum (System integrator + Solution provider → integrator; Saudi Arabia, Middle East) → [638d4d51-8d1e-416f-8fb2-34b15273f71e]
+CREATE Advanced Media AMT (System integrator + Solution provider → integrator; United Arab Emirates, Middle East) → [ce5ee20b-087b-416d-a5aa-456761591942]
+CREATE Aeronex (Master distributor + Solution provider → distributor; United Arab Emirates, Middle East) → [fda4d7d4-7f85-41ca-afab-ef1d9dd09225]
+CREATE AISC (System integrator + Solution provider → integrator; United Arab Emirates, Middle East) → [fd75c6a7-bfd4-41b9-92c9-796fca0aaf83]
+CREATE FEDS Drone-powered Solutions (System integrator + Solution provider → integrator; United Arab Emirates, Middle East) → [50597c6a-cbaa-4d95-8dcc-d10fdea3c51f]
+CREATE DroneHub (Reseller + Solution provider → reseller; Ghana, Africa) → [d1ed82cb-e3fa-46ec-9f62-c3fc9d5b4155]
+CREATE ByteHeavy (System integrator + Solution provider → integrator; South Africa, Africa) → [da2e1a66-375a-4e97-bf43-687900eefd16]
+CREATE FS Systems (System integrator + Solution provider → integrator; South Africa, Africa) → [4dcdb2f2-10e9-44bb-b375-8e03f77999bb]
+CREATE GoUAV (Reseller + Solution provider → reseller; South Africa, Africa) → [61c6825b-613b-488a-b276-9a06ecc3f73d]
+CREATE Hennies DRT (Reseller + Solution provider → reseller; South Africa, Africa) → [f76f91c2-9487-4ac0-9f1f-768dbda7410e]
+CREATE Dijital Drones (Partner → other; location not listed) → [06d128a6-3e14-4af2-b501-d7a5ea76665f]
+CREATE Ibn Firnas Drone Center (Partner → other; location not listed) → [3ce0736e-6663-4827-91cf-4245e5c7bc22]
+
+WRITE SUMMARY: 89 on the page · linked to an existing account 0 · created 89 · held for the owner 0 · partner rows written 89 · skipped/failed 0
+
+=== 4. partners-from-crm.mts, dry run AFTER the website write ===
+DRY RUN: 137 live CRM rows marked partner
+LINK ABOT (FlytForce, FR) → [f602a665-7476-41b4-9676-0c2566e23469] (same name as a partner account)
+LINK ADESCO (FlytForce) → [2771d165-f33a-4af9-b05b-6d5fd62fa3df] (same name as a partner account)
+CREATE Advexure (FlytForce, US): no account scores 0.4 or more (best "Akaki Kunchulia Consulting" 0.03) → new partner account (type other)
+CREATE Aerial Prospex (FlytForce, US): no account scores 0.4 or more (best "LinkedAll Aerial Solutions" 0.20) → new partner account (type other)
+LINK Aerial Solutions (FlytForce, BE) → [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] (same name as a partner account)
+LINK Aerodyne (FlytForce) → [53f3e90c-dee4-4b6b-be09-740204ee49a3] (same name as a partner account)
+CREATE Aeroindustrial (FlytForce, MX): no account scores 0.4 or more (best "Dijital Drones" 0.04) → new partner account (type other)
+CREATE Aeronovus (FlytForce, pod secura, aeronovus.lv): no account scores 0.4 or more (best "Aeronex" 0.38) → new partner account (type other)
+LINK AI View Group (FlytForce, IT) → [9aa18900-79e5-4ec6-b675-3ea79d54e157] (same name as a partner account)
+CREATE AIGC (FlytForce, SA, aigcom.com): no account scores 0.4 or more (best "Atinum" 0.09) → new partner account (type other)
+LINK AISC (FlytForce) → [fd75c6a7-bfd4-41b9-92c9-796fca0aaf83] (same name as a partner account)
+CREATE Ambos Security (FlytForce, DE, ambos-security.com): no account scores 0.4 or more (best "City of Amberg" 0.20) → new partner account (type other)
+CREATE American Security Force (FlytForce): no account scores 0.4 or more (best "LUGN Security" 0.31) → new partner account (type other)
+LINK Amkvo (FlytForce) → [866b0ff1-0fdf-4b9d-ae06-37c58c125b0a] (same name as a partner account)
+CREATE Aurora Data (FlytForce, BR): no account scores 0.4 or more (best "Dijital Drones" 0.04) → new partner account (type other)
+CREATE Basserah (FlytForce, SA, basserah.com): no account scores 0.4 or more (best "Atinum" 0.00) → new partner account (type other)
+CREATE BigDipper (FlytForce, bigdipper.com.ar): no account scores 0.4 or more (best "Ripper Corp" 0.22) → new partner account (type other)
+SKIP Bridges of Innovative Technology (FlytForce, pod octane, bridgescons.com): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+SKIP Bronto USA (FlytForce, pod octane, US): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE C.P Galassi Ltda (FlytForce, BR, carlosgalassi.com): no account scores 0.4 or more (best "Ibn Firnas Drone Center" 0.03) → new partner account (type other)
+SKIP CAN-USA (FlytForce, pod octane, US): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Chopper4 (FlytForce, US): no account scores 0.4 or more (best "Ibn Firnas Drone Center" 0.03) → new partner account (type other)
+CREATE ComStar (FlytForce, AE): no account scores 0.4 or more (best "Ibn Firnas Drone Center" 0.03) → new partner account (type other)
+CREATE Connect and Protect (FlytForce): no account scores 0.4 or more (best "Biel/Bienne Fire and Civil Protection" 0.33) → new partner account (type other)
+CREATE Coptrz (FlytForce, GB): no account scores 0.4 or more (best "Fife Council" 0.11) → new partner account (type other)
+SKIP Cyberhawk (FlytForce, pod octane, GB): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+LINK Cybrid Thrust (FlytForce, BE) → [5f137baf-020d-4bd6-bca1-6f620ba96384] (same name as a partner account)
+CREATE D1 store (FlytForce): no account scores 0.4 or more (best "Municipality of Štore" 0.38) → new partner account (type other)
+CREATE Datacont (FlytForce): no account scores 0.4 or more (best "daa" 0.18) → new partner account (type other)
+CREATE DC Geomatics (FlytForce): no account scores 0.4 or more (best "GEOINN" 0.18) → new partner account (type other)
+HOLD DJI Solutions (FlytForce): similar existing account "Aerial Solutions" [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] score 0.48
+LINK Dlos.ai (FlytForce) → [d0996c48-68f0-4fe8-8352-f68a2559605d] (same name as a partner account)
+LINK Dots & Hawks (FlytForce, CA, dotsandhawks.com) → [a5855e09-c0d6-4cdd-bcaf-656d9fdcbe89] (same name as a partner account)
+CREATE Dron.am (FlytForce): no account scores 0.4 or more (best "Droniq" 0.36) → new partner account (type other)
+HOLD Drone flight (FlytForce, droneflight.ro): similar existing account "Drone Flight Academy" [590d6a30-a956-4c22-ae07-40a27ee6b436] score 0.62
+LINK Drone Flight Academy (FlytForce, pod secura) → [590d6a30-a956-4c22-ae07-40a27ee6b436] (same name as a partner account)
+LINK Drone Nerds (FlytForce, US) → [2c540071-690a-48a3-a313-f04d148eeb3e] (same name as a partner account)
+LINK Drone2B (FlytForce) → [9089f79e-589e-47b0-92aa-b1e1c4195ab4] (same name as a partner account)
+LINK DroneBase (FlytForce, IT) → [50982df1-35b7-401a-a1fd-57620a7f7b73] (same name as a partner account)
+HOLD Dronedivision (FlytForce): similar existing account "Garda Donegal Division" [1bd14f89-a5d9-4bfa-b356-4fb42f351169] score 0.43
+LINK DroneHub (FlytForce) → [d1ed82cb-e3fa-46ec-9f62-c3fc9d5b4155] (same name as a partner account)
+LINK DroneLand (FlytForce, NL) → [c2193b64-c8f4-4414-8061-abe8566a7bd6] (same name as a partner account)
+CREATE Drones Made Easy (FlytForce, US, dronesmadeeasy.com): no account scores 0.4 or more (best "Drones Plus" 0.32) → new partner account (type other)
+LINK DroneStars (FlytForce, NL) → [eee4e3c2-6d39-463d-863c-aa8e25b32f5d] (same name as a partner account)
+LINK DroneStore Chile (FlytForce) → [a2f42901-05f1-47e1-b7c9-86e13df11e11] (same name as a partner account)
+SKIP DroneWorks Integration GmbH (Argus, DE, droneworks.example): example row of the Argus fixture
+LINK Droniq (FlytForce, pod secura, DE) → [7c545200-6038-4d4f-a61a-630c7ab6be88] (same name as a partner account)
+CREATE DronPro (FlytForce): no account scores 0.4 or more (best "Droniq" 0.36) → new partner account (type other)
+CREATE Dronshop Romania (FlytForce): no account scores 0.4 or more (best "General Inspectorate of Romanian Police" 0.23) → new partner account (type other)
+HOLD DronX (FlytForce): similar existing account "Droniq" [7c545200-6038-4d4f-a61a-630c7ab6be88] score 0.44
+LINK Droprise (FlytForce, pod secura, BE) → [68b8823f-9f9f-4da0-80e5-94fbc7d326b1] (same name as a partner account)
+LINK DSLR Pros (FlytForce, US) → [fe176cdf-5e08-44f5-b43d-603b726ef233] (same name as a partner account)
+CREATE EMY (FlytForce, emy.lv): no account scores 0.4 or more (best "Érd" 0.14) → new partner account (type other)
+CREATE Enterprise UAV (FlytForce): no account scores 0.4 or more (best "State Forest Enterprise" 0.39) → new partner account (type other)
+LINK ExoDrone (FlytForce, CA) → [51e819a7-7f1a-48f6-9841-427634f9c374] (same name as a partner account)
+SKIP Eye-Bot Solutions (FlytForce, pod octane, US): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+LINK Falcon Unmanned Systems (FlytForce, US) → [822ab8f0-fae8-45d0-976f-d2b920e106b1] (same name as a partner account)
+SKIP FEDS (FlytForce, pod spectrum): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE FlytBase (FlytForce, US): no account scores 0.4 or more (best "Ibn Firnas Drone Center" 0.03) → new partner account (type other)
+LINK FS Systems (FlytForce) → [4dcdb2f2-10e9-44bb-b375-8e03f77999bb] (same name as a partner account)
+CREATE Fusion Integrated Solutions (FlytForce, pod secura): no account scores 0.4 or more (best "Aerial Solutions" 0.29) → new partner account (type other)
+HOLD GEAR Systems (FlytForce): similar existing account "FS Systems" [4dcdb2f2-10e9-44bb-b375-8e03f77999bb] score 0.50
+LINK GeoAerospace (FlytForce, IE) → [e3e763ea-3d42-4d37-9288-08666007eef2] (same name as a partner account)
+LINK Geodirect (FlytForce, pod spectrum, NL) → [14183834-623d-4fbc-b4d1-16b589984a1b] (same name as a partner account)
+LINK GEOINN (FlytForce) → [96a6ef5e-ce81-40cc-97b8-e654c3d1f223] (same name as a partner account)
+CREATE Glider-Aerial (FlytForce, SA, glider-aerial.com): no account scores 0.4 or more (best "Atinum" 0.05) → new partner account (type other)
+LINK GoUAV (FlytForce, ZA) → [61c6825b-613b-488a-b276-9a06ecc3f73d] (same name as a partner account)
+LINK Groupe Protec (FlytForce, pod secura, FR) → [1d1803d2-e48a-49b3-b03a-fd9bccf2aa6f] (same name as a partner account)
+SKIP Grupo Confluencia (FlytForce, pod octane): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+LINK Halo Robotics (FlytForce) → [1de85217-63b2-4a1c-b4a3-cc4a898d663d] (same name as a partner account)
+CREATE HDRT (FlytForce): no account scores 0.4 or more (best "Hennies DRT" 0.21) → new partner account (type other)
+LINK Heliguy (FlytForce, GB) → [457e2877-b090-43dd-b43a-1742388a93f8] (same name as a partner account)
+SKIP HoverUAV (FlytForce, pod spectrum): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+HOLD HP Drones (FlytForce): similar existing account "Agro Drones" [3d997923-f306-400a-a2a4-ccaa1eeeda56] score 0.47
+HOLD IBN Firnas Drone Centre (FlytForce): similar existing account "Ibn Firnas Drone Center" [3ce0736e-6663-4827-91cf-4245e5c7bc22] score 0.78
+CREATE ICQ Tech (FlytForce, US): no account scores 0.4 or more (best "Nine Ten Drones" 0.09) → new partner account (type other)
+CREATE Industrial Drone Services (FlytForce, industrialdroneservices.gr): no account scores 0.4 or more (best "Drangsnes Fire Service" 0.26) → new partner account (type other)
+CREATE Integrated Aerosystems (FlytForce, integratedaerosystems.com): no account scores 0.4 or more (best "Agency for Integrated Rural Fire Management" 0.23) → new partner account (type other)
+CREATE IoT squared (FlytForce, SA, iotsquared.com.sa): no account scores 0.4 or more (best "Ibn Firnas Drone Center" 0.03) → new partner account (type other)
+SKIP ITSQ (FlytForce, pod spectrum): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+HOLD Kokba Solutions (FlytForce): similar existing account "Aerial Solutions" [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] score 0.43
+CREATE LinkedAll (FlytForce, US): no account scores 0.4 or more (best "LinkedAll Aerial Solutions" 0.37) → new partner account (type other)
+CREATE LUGN (FlytForce, NL): no account scores 0.4 or more (best "LUGN Security" 0.36) → new partner account (type other)
+LINK Martin Fablet (FlytForce) → [4dc7132e-06dd-4e5c-a572-40ad4d25a526] (same name as a partner account)
+CREATE Megadron Poland (FlytForce, PL): no account scores 0.4 or more (best "Lesser Poland Voivodeship" 0.20) → new partner account (type other)
+CREATE MFE Inspection (FlytForce, US): no account scores 0.4 or more (best "Titan Protection" 0.19) → new partner account (type other)
+HOLD MSS Security (FlytForce): similar existing account "LUGN Security" [0659904c-98b0-4752-9451-72f81f7e975c] score 0.50
+CREATE Multicopter Warehouse (FlytForce, US): no account scores 0.4 or more (best "Ibn Firnas Drone Center" 0.05) → new partner account (type other)
+HOLD Munster Drones (FlytForce): similar existing account "Munster Drone" [25efbb09-c687-4b23-ba8f-34fed049ca65] score 0.81
+CREATE MyActionCam (FlytForce): no account scores 0.4 or more (best "Myjava" 0.12) → new partner account (type other)
+LINK Navigate (FlytForce, PL) → [a97f642a-2675-49d7-a270-1a238aa254f8] (same name as a partner account)
+CREATE Nesma (FlytForce): no account scores 0.4 or more (best "Nesvady" 0.27) → new partner account (type other)
+CREATE Neurosight Robotics (FlytForce, AU, neurosightrobotics.com.au): no account scores 0.4 or more (best "Ripper Corp" 0.03) → new partner account (type other)
+CREATE NineTenths (FlytForce, SA): no account scores 0.4 or more (best "Ibn Firnas Drone Center" 0.03) → new partner account (type other)
+CREATE Ohio Drone Repair (FlytForce): no account scores 0.4 or more (best "Drone Nerds" 0.25) → new partner account (type other)
+SKIP Osprey Integrity (FlytForce, pod octane, ospreyintegrity.com): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Prodar (FlytForce, MX): no account scores 0.4 or more (best "Tactical Drones" 0.00) → new partner account (type other)
+CREATE Profunk (FlytForce, DE, profunk.eu): no account scores 0.4 or more (best "Prison Hof" 0.12) → new partner account (type other)
+CREATE Quetalcompra (FlytForce, quetalcompra.com): no account scores 0.4 or more (best "Como Police Headquarters (Questura)" 0.20) → new partner account (type other)
+HOLD Raw Tech (FlytForce): similar existing account "RawTech" [09ff33b0-420b-46b8-812e-0ace0dc1c3b8] score 0.55
+CREATE Reflex UAS (FlytForce): no account scores 0.4 or more (best "Umbria Region" 0.14) → new partner account (type other)
+CREATE Remote Robotic (FlytForce, CA): no account scores 0.4 or more (best "RMUS Canada" 0.04) → new partner account (type other)
+LINK Ripper Corp (FlytForce, AU) → [6a34b5ce-3f15-45c3-a5b6-3807036b53e2] (same name as a partner account)
+LINK Runco (FlytForce) → [40475726-9c8b-4a97-9f0c-67294964c93a] (same name as a partner account)
+CREATE SARL ARSEL (FlytForce, pod secura, FR): no account scores 0.4 or more (best "Sarthe Fire and Rescue Service" 0.11) → new partner account (type other)
+CREATE Saudi Sicli (FlytForce, SA, saudisicli.com.sa): no account scores 0.4 or more (best "Atinum" 0.00) → new partner account (type other)
+CREATE Securitas Spain (FlytForce, ES, securitas.es): no account scores 0.4 or more (best "State Secretariat for Security" 0.20) → new partner account (type other)
+CREATE Securiton (FlytForce, DE): no account scores 0.4 or more (best "Tonna Prison" 0.10) → new partner account (type other)
+CREATE Seiler (FlytForce, US, seilerinst.com): no account scores 0.4 or more (best "Ibn Firnas Drone Center" 0.03) → new partner account (type other)
+CREATE Sirisoft (FlytForce, sirisoft.co.th): no account scores 0.4 or more (best "Sisak Prison" 0.22) → new partner account (type other)
+CREATE Sirius Insights (FlytForce, siriusinsight.ai): no account scores 0.4 or more (best "ID Vilnius" 0.13) → new partner account (type other)
+LINK Skeye (FlytForce, pod octane, NL, skeye.com) → [91fdc155-c0c8-4331-857b-3b6524f47e10] (same name as a partner account)
+CREATE Skyair KZ (FlytForce): no account scores 0.4 or more (best "SkyGrid" 0.20) → new partner account (type other)
+LINK Skydata Finland (FlytForce, pod secura, FI) → [6773ef53-a74a-482e-850c-d858cc63df81] (same name as a partner account)
+LINK SkyGrid (FlytForce) → [6f1fcc5b-b0cf-46b3-b542-4ca3e304ad13] (same name as a partner account)
+CREATE SkylineDrones Romania (FlytForce): no account scores 0.4 or more (best "Romanian Coast Guard" 0.19) → new partner account (type other)
+CREATE Skyller (FlytForce): no account scores 0.4 or more (best "SkyGrid" 0.23) → new partner account (type other)
+CREATE SkySense (FlytForce, US): no account scores 0.4 or more (best "Falcon Unmanned Systems" 0.03) → new partner account (type other)
+LINK Sorabot (FlytForce) → [262ca517-40b9-4010-91f6-3790bb07d800] (same name as a partner account)
+CREATE SSASS Holdings (FlytForce): no account scores 0.4 or more (best "State Water Holding Polish Waters" 0.23) → new partner account (type other)
+HOLD Starfarer Enterprise (FlytForce): similar existing account "State Forest Enterprise" [dcc6dc36-fed4-48f3-873a-0403432b5ffd] score 0.45
+CREATE StartCampus (FlytForce): no account scores 0.4 or more (best "Stará Turá" 0.22) → new partner account (type other)
+HOLD Systronics Co., Ltd. (FlytForce): similar existing account "Systronics" [45c37e4b-9a4f-4cca-88e8-c6aff6c0939a] score 0.61
+CREATE Terabase Energy (FlytForce): no account scores 0.4 or more (best "Teramo" 0.21) → new partner account (type other)
+CREATE TerraDrone (FlytForce): no account scores 0.4 or more (best "Nine Ten Drones" 0.29) → new partner account (type other)
+LINK Titan Protection (FlytForce, pod secura, US) → [3e1ac94e-b51e-40bb-8fc3-e6dcb1115730] (same name as a partner account)
+HOLD Traf Signal Panama (FlytForce, pod secura): similar existing account "Traf Signal" [89bdee62-0b5a-4257-a9ad-1c02a2ce7d0b] score 0.63
+HOLD UAV Latam (FlytForce): similar existing account "UAVLatam" [f9ca7830-62a5-49a2-b2f9-06592cc73764] score 0.58
+LINK UAVONIC (FlytForce, pod secura) → [1121732f-c483-455f-9f6b-6c15c5130bc1] (same name as a partner account)
+CREATE Unassigned (FlytForce): no account scores 0.4 or more (best "Una-Sana Canton" 0.13) → new partner account (type other)
+LINK UVT (FlytForce, pod secura, US) → [5e692436-00b6-4530-8b24-65cb647c43d5] (same name as a partner account)
+LINK Walross Tech (FlytForce, pod secura, MX) → [10c47b36-5a8d-47e5-96bf-25da3b90ac06] (same name as a partner account)
+CREATE Wisemate (FlytForce): no account scores 0.4 or more (best "Matera" 0.14) → new partner account (type other)
+HOLD Wolf Avionic (FlytForce, ES): similar existing account "Wolf Avoinic" [cc4bad20-9875-4101-a7e0-4714092430e0] score 0.53
+CREATE Yarra Drones (FlytForce): no account scores 0.4 or more (best "Drones Plus" 0.39) → new partner account (type other)
+SKIP ZBR Drones (FlytForce, pod spectrum, AU): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Zephyr UAS (FlytForce, CZ): no account scores 0.4 or more (best "Železný Brod" 0.09) → new partner account (type other)
+
+DRY RUN SUMMARY: 137 CRM partner rows · left out: other pods 11, fixture 1 · linked 43 · would create 66 · held for the owner 16 · partner rows not written (dry run) · skipped/failed 0
+
+HELD FOR THE OWNER (never linked automatically):
+HOLD DJI Solutions (FlytForce): similar existing account "Aerial Solutions" [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] score 0.48
+HOLD Drone flight (FlytForce, droneflight.ro): similar existing account "Drone Flight Academy" [590d6a30-a956-4c22-ae07-40a27ee6b436] score 0.62
+HOLD Dronedivision (FlytForce): similar existing account "Garda Donegal Division" [1bd14f89-a5d9-4bfa-b356-4fb42f351169] score 0.43
+HOLD DronX (FlytForce): similar existing account "Droniq" [7c545200-6038-4d4f-a61a-630c7ab6be88] score 0.44
+HOLD GEAR Systems (FlytForce): similar existing account "FS Systems" [4dcdb2f2-10e9-44bb-b375-8e03f77999bb] score 0.50
+HOLD HP Drones (FlytForce): similar existing account "Agro Drones" [3d997923-f306-400a-a2a4-ccaa1eeeda56] score 0.47
+HOLD IBN Firnas Drone Centre (FlytForce): similar existing account "Ibn Firnas Drone Center" [3ce0736e-6663-4827-91cf-4245e5c7bc22] score 0.78
+HOLD Kokba Solutions (FlytForce): similar existing account "Aerial Solutions" [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] score 0.43
+HOLD MSS Security (FlytForce): similar existing account "LUGN Security" [0659904c-98b0-4752-9451-72f81f7e975c] score 0.50
+HOLD Munster Drones (FlytForce): similar existing account "Munster Drone" [25efbb09-c687-4b23-ba8f-34fed049ca65] score 0.81
+HOLD Raw Tech (FlytForce): similar existing account "RawTech" [09ff33b0-420b-46b8-812e-0ace0dc1c3b8] score 0.55
+HOLD Starfarer Enterprise (FlytForce): similar existing account "State Forest Enterprise" [dcc6dc36-fed4-48f3-873a-0403432b5ffd] score 0.45
+HOLD Systronics Co., Ltd. (FlytForce): similar existing account "Systronics" [45c37e4b-9a4f-4cca-88e8-c6aff6c0939a] score 0.61
+HOLD Traf Signal Panama (FlytForce, pod secura): similar existing account "Traf Signal" [89bdee62-0b5a-4257-a9ad-1c02a2ce7d0b] score 0.63
+HOLD UAV Latam (FlytForce): similar existing account "UAVLatam" [f9ca7830-62a5-49a2-b2f9-06592cc73764] score 0.58
+HOLD Wolf Avionic (FlytForce, ES): similar existing account "Wolf Avoinic" [cc4bad20-9875-4101-a7e0-4714092430e0] score 0.53
+
+=== 5. partners-from-crm.mts --write ===
+WRITE: 137 live CRM rows marked partner
+LINK ABOT (FlytForce, FR) → [f602a665-7476-41b4-9676-0c2566e23469] (same name as a partner account)
+LINK ADESCO (FlytForce) → [2771d165-f33a-4af9-b05b-6d5fd62fa3df] (same name as a partner account)
+CREATE Advexure (FlytForce, US) → [dbb82b08-b19a-47d7-ab78-6f6d65829655]
+CREATE Aerial Prospex (FlytForce, US) → [5a111698-ce30-4d61-8cfd-d9abc8676e3d]
+LINK Aerial Solutions (FlytForce, BE) → [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] (same name as a partner account)
+LINK Aerodyne (FlytForce) → [53f3e90c-dee4-4b6b-be09-740204ee49a3] (same name as a partner account)
+CREATE Aeroindustrial (FlytForce, MX) → [77a82b0c-8e6d-40a6-a273-a91e6bb04dd8]
+CREATE Aeronovus (FlytForce, pod secura, aeronovus.lv) → [930e8eed-2558-42ad-937b-09d5f82f8dfb]
+LINK AI View Group (FlytForce, IT) → [9aa18900-79e5-4ec6-b675-3ea79d54e157] (same name as a partner account)
+CREATE AIGC (FlytForce, SA, aigcom.com) → [3b565eb8-1068-4b81-a3c8-df8bd3e76843]
+LINK AISC (FlytForce) → [fd75c6a7-bfd4-41b9-92c9-796fca0aaf83] (same name as a partner account)
+CREATE Ambos Security (FlytForce, DE, ambos-security.com) → [40fdd058-d35d-47db-b56c-58f603f8bce0]
+CREATE American Security Force (FlytForce) → [7114deed-8219-4261-ab5f-7e34ac8841f6]
+LINK Amkvo (FlytForce) → [866b0ff1-0fdf-4b9d-ae06-37c58c125b0a] (same name as a partner account)
+CREATE Aurora Data (FlytForce, BR) → [92d2870e-84a8-41d6-a17c-497604e132d6]
+CREATE Basserah (FlytForce, SA, basserah.com) → [be9f4b58-5811-4b93-ad87-a4772c428189]
+CREATE BigDipper (FlytForce, bigdipper.com.ar) → [fb34ac0c-4466-4e48-bd5b-e794163bf009]
+SKIP Bridges of Innovative Technology (FlytForce, pod octane, bridgescons.com): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+SKIP Bronto USA (FlytForce, pod octane, US): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE C.P Galassi Ltda (FlytForce, BR, carlosgalassi.com) → [aa797e0b-7231-4d5c-828b-4f9e1ba1943b]
+SKIP CAN-USA (FlytForce, pod octane, US): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Chopper4 (FlytForce, US) → [b9a7b387-4924-4b62-8a52-515324ac6fe4]
+CREATE ComStar (FlytForce, AE) → [d03e13d3-8e45-49d7-a864-4ac2b08e2d8d]
+CREATE Connect and Protect (FlytForce) → [ccec4209-5591-4e52-8c42-0bbecb679799]
+CREATE Coptrz (FlytForce, GB) → [ab0554e7-05a2-41af-9783-37afdeae4835]
+SKIP Cyberhawk (FlytForce, pod octane, GB): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+LINK Cybrid Thrust (FlytForce, BE) → [5f137baf-020d-4bd6-bca1-6f620ba96384] (same name as a partner account)
+CREATE D1 store (FlytForce) → [9aab9d91-ef75-4c11-b3c6-d0c197a347be]
+CREATE Datacont (FlytForce) → [d234dc75-6ed3-4175-baf9-2d49a871b94e]
+CREATE DC Geomatics (FlytForce) → [85ec3427-46ca-4ca7-a495-5fba6b01916f]
+HOLD DJI Solutions (FlytForce): similar existing account "Aerial Solutions" [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] score 0.48
+LINK Dlos.ai (FlytForce) → [d0996c48-68f0-4fe8-8352-f68a2559605d] (same name as a partner account)
+LINK Dots & Hawks (FlytForce, CA, dotsandhawks.com) → [a5855e09-c0d6-4cdd-bcaf-656d9fdcbe89] (same name as a partner account)
+CREATE Dron.am (FlytForce) → [290d2134-ac09-4273-8558-370211d6fa71]
+HOLD Drone flight (FlytForce, droneflight.ro): similar existing account "Drone Flight Academy" [590d6a30-a956-4c22-ae07-40a27ee6b436] score 0.62
+LINK Drone Flight Academy (FlytForce, pod secura) → [590d6a30-a956-4c22-ae07-40a27ee6b436] (same name as a partner account)
+LINK Drone Nerds (FlytForce, US) → [2c540071-690a-48a3-a313-f04d148eeb3e] (same name as a partner account)
+LINK Drone2B (FlytForce) → [9089f79e-589e-47b0-92aa-b1e1c4195ab4] (same name as a partner account)
+LINK DroneBase (FlytForce, IT) → [50982df1-35b7-401a-a1fd-57620a7f7b73] (same name as a partner account)
+HOLD Dronedivision (FlytForce): similar existing account "Garda Donegal Division" [1bd14f89-a5d9-4bfa-b356-4fb42f351169] score 0.43
+LINK DroneHub (FlytForce) → [d1ed82cb-e3fa-46ec-9f62-c3fc9d5b4155] (same name as a partner account)
+LINK DroneLand (FlytForce, NL) → [c2193b64-c8f4-4414-8061-abe8566a7bd6] (same name as a partner account)
+CREATE Drones Made Easy (FlytForce, US, dronesmadeeasy.com) → [3a088981-9274-4238-a245-04bad5f48524]
+LINK DroneStars (FlytForce, NL) → [eee4e3c2-6d39-463d-863c-aa8e25b32f5d] (same name as a partner account)
+LINK DroneStore Chile (FlytForce) → [a2f42901-05f1-47e1-b7c9-86e13df11e11] (same name as a partner account)
+SKIP DroneWorks Integration GmbH (Argus, DE, droneworks.example): example row of the Argus fixture
+LINK Droniq (FlytForce, pod secura, DE) → [7c545200-6038-4d4f-a61a-630c7ab6be88] (same name as a partner account)
+CREATE DronPro (FlytForce) → [d942b520-79f6-4431-a391-c1c8b8fb93ae]
+CREATE Dronshop Romania (FlytForce) → [c10b1ec5-92e9-4614-809a-d89c815b7967]
+HOLD DronX (FlytForce): similar existing account "Droniq" [7c545200-6038-4d4f-a61a-630c7ab6be88] score 0.44
+LINK Droprise (FlytForce, pod secura, BE) → [68b8823f-9f9f-4da0-80e5-94fbc7d326b1] (same name as a partner account)
+LINK DSLR Pros (FlytForce, US) → [fe176cdf-5e08-44f5-b43d-603b726ef233] (same name as a partner account)
+CREATE EMY (FlytForce, emy.lv) → [2af40148-b90d-42a7-8392-82b7f908a9ae]
+CREATE Enterprise UAV (FlytForce) → [13a664b7-2e51-4d76-aed0-9ace162070c3]
+LINK ExoDrone (FlytForce, CA) → [51e819a7-7f1a-48f6-9841-427634f9c374] (same name as a partner account)
+SKIP Eye-Bot Solutions (FlytForce, pod octane, US): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+LINK Falcon Unmanned Systems (FlytForce, US) → [822ab8f0-fae8-45d0-976f-d2b920e106b1] (same name as a partner account)
+SKIP FEDS (FlytForce, pod spectrum): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE FlytBase (FlytForce, US) → [1ea7c904-109c-4928-b3a6-cfe32e2b091a]
+LINK FS Systems (FlytForce) → [4dcdb2f2-10e9-44bb-b375-8e03f77999bb] (same name as a partner account)
+CREATE Fusion Integrated Solutions (FlytForce, pod secura) → [4c67815f-952b-4457-baa4-6d337977eda3]
+HOLD GEAR Systems (FlytForce): similar existing account "FS Systems" [4dcdb2f2-10e9-44bb-b375-8e03f77999bb] score 0.50
+LINK GeoAerospace (FlytForce, IE) → [e3e763ea-3d42-4d37-9288-08666007eef2] (same name as a partner account)
+LINK Geodirect (FlytForce, pod spectrum, NL) → [14183834-623d-4fbc-b4d1-16b589984a1b] (same name as a partner account)
+LINK GEOINN (FlytForce) → [96a6ef5e-ce81-40cc-97b8-e654c3d1f223] (same name as a partner account)
+CREATE Glider-Aerial (FlytForce, SA, glider-aerial.com) → [b2d8fbb6-07b4-4ea0-9106-77ad16017384]
+LINK GoUAV (FlytForce, ZA) → [61c6825b-613b-488a-b276-9a06ecc3f73d] (same name as a partner account)
+LINK Groupe Protec (FlytForce, pod secura, FR) → [1d1803d2-e48a-49b3-b03a-fd9bccf2aa6f] (same name as a partner account)
+SKIP Grupo Confluencia (FlytForce, pod octane): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+LINK Halo Robotics (FlytForce) → [1de85217-63b2-4a1c-b4a3-cc4a898d663d] (same name as a partner account)
+CREATE HDRT (FlytForce) → [6fcba28a-d6a8-4853-a191-d7f93b5dcf5d]
+LINK Heliguy (FlytForce, GB) → [457e2877-b090-43dd-b43a-1742388a93f8] (same name as a partner account)
+SKIP HoverUAV (FlytForce, pod spectrum): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+HOLD HP Drones (FlytForce): similar existing account "Agro Drones" [3d997923-f306-400a-a2a4-ccaa1eeeda56] score 0.47
+HOLD IBN Firnas Drone Centre (FlytForce): similar existing account "Ibn Firnas Drone Center" [3ce0736e-6663-4827-91cf-4245e5c7bc22] score 0.78
+CREATE ICQ Tech (FlytForce, US) → [ab6af032-ba3d-47d5-8912-2661ee2ca509]
+CREATE Industrial Drone Services (FlytForce, industrialdroneservices.gr) → [f6a7bb54-6edc-4d5f-8ba3-d32ffbb1bc9c]
+CREATE Integrated Aerosystems (FlytForce, integratedaerosystems.com) → [148b5605-bf79-4cda-b026-a960c896fe2d]
+CREATE IoT squared (FlytForce, SA, iotsquared.com.sa) → [5bb5407b-0f10-40b6-8061-78ea9ce59540]
+SKIP ITSQ (FlytForce, pod spectrum): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+HOLD Kokba Solutions (FlytForce): similar existing account "Aerial Solutions" [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] score 0.43
+CREATE LinkedAll (FlytForce, US) → [b2a496b6-5c8f-4f47-9dd5-ce784312d1d8]
+CREATE LUGN (FlytForce, NL) → [f2ea4632-fd30-4814-baf5-e4ff4be096e7]
+LINK Martin Fablet (FlytForce) → [4dc7132e-06dd-4e5c-a572-40ad4d25a526] (same name as a partner account)
+CREATE Megadron Poland (FlytForce, PL) → [bf1d89a2-49be-4654-b413-ee90c8e11ace]
+CREATE MFE Inspection (FlytForce, US) → [2f4a2bb4-3b87-4594-8a51-11ae24772c45]
+HOLD MSS Security (FlytForce): similar existing account "LUGN Security" [0659904c-98b0-4752-9451-72f81f7e975c] score 0.50
+CREATE Multicopter Warehouse (FlytForce, US) → [9b719614-0bca-4d05-8d25-afd85bccb01e]
+HOLD Munster Drones (FlytForce): similar existing account "Munster Drone" [25efbb09-c687-4b23-ba8f-34fed049ca65] score 0.81
+CREATE MyActionCam (FlytForce) → [f8671a81-10f9-45f3-a22d-39739d502447]
+LINK Navigate (FlytForce, PL) → [a97f642a-2675-49d7-a270-1a238aa254f8] (same name as a partner account)
+CREATE Nesma (FlytForce) → [e276fb71-dda5-45cf-8dcd-771a3de7f44d]
+CREATE Neurosight Robotics (FlytForce, AU, neurosightrobotics.com.au) → [0dad0ad5-1132-4b3a-b28e-1b639bb22d7d]
+CREATE NineTenths (FlytForce, SA) → [df56173c-4d69-4b2c-955b-ae1f921e14df]
+CREATE Ohio Drone Repair (FlytForce) → [726d8fe4-747a-4d1e-8a64-64419054816f]
+SKIP Osprey Integrity (FlytForce, pod octane, ospreyintegrity.com): partner of the octane pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Prodar (FlytForce, MX) → [a02cdb8a-167c-409d-b094-f26152535f78]
+CREATE Profunk (FlytForce, DE, profunk.eu) → [891ba11d-4e11-4475-8848-2f3dedcd21d7]
+CREATE Quetalcompra (FlytForce, quetalcompra.com) → [c0ed4cc4-6a60-440b-bf36-4add17170533]
+HOLD Raw Tech (FlytForce): similar existing account "RawTech" [09ff33b0-420b-46b8-812e-0ace0dc1c3b8] score 0.55
+CREATE Reflex UAS (FlytForce) → [34af9eb9-13ba-49b7-9905-10ded2225003]
+CREATE Remote Robotic (FlytForce, CA) → [23c2dcd7-1995-4c0c-b983-f8f14b9a62be]
+LINK Ripper Corp (FlytForce, AU) → [6a34b5ce-3f15-45c3-a5b6-3807036b53e2] (same name as a partner account)
+LINK Runco (FlytForce) → [40475726-9c8b-4a97-9f0c-67294964c93a] (same name as a partner account)
+CREATE SARL ARSEL (FlytForce, pod secura, FR) → [24543e0e-3605-49a1-92fe-96450222706f]
+CREATE Saudi Sicli (FlytForce, SA, saudisicli.com.sa) → [0dab0059-7253-4415-91d7-6d19be69be53]
+CREATE Securitas Spain (FlytForce, ES, securitas.es) → [a7a08a10-f762-4eaa-a0a7-2f62e5fd92c8]
+CREATE Securiton (FlytForce, DE) → [730533f9-e71a-4511-9057-734a069755e2]
+CREATE Seiler (FlytForce, US, seilerinst.com) → [ba4bb4d7-8b81-426d-b54b-6d22931b47a3]
+CREATE Sirisoft (FlytForce, sirisoft.co.th) → [37d7f15d-6945-4fda-95ff-64a6cfa79240]
+CREATE Sirius Insights (FlytForce, siriusinsight.ai) → [05f7fb6a-0417-4bd7-a7d8-464f52baf55e]
+LINK Skeye (FlytForce, pod octane, NL, skeye.com) → [91fdc155-c0c8-4331-857b-3b6524f47e10] (same name as a partner account)
+CREATE Skyair KZ (FlytForce) → [a27520fc-4c0e-4461-ae35-a1470b69404b]
+LINK Skydata Finland (FlytForce, pod secura, FI) → [6773ef53-a74a-482e-850c-d858cc63df81] (same name as a partner account)
+LINK SkyGrid (FlytForce) → [6f1fcc5b-b0cf-46b3-b542-4ca3e304ad13] (same name as a partner account)
+CREATE SkylineDrones Romania (FlytForce) → [07670456-8d39-4ed6-9cd0-650a15cfe16f]
+CREATE Skyller (FlytForce) → [79db97d9-d7fa-4d75-9a9b-9d4b2b7f2a1e]
+CREATE SkySense (FlytForce, US) → [eda2bb9e-482f-4688-8c1c-306bdf2501a2]
+LINK Sorabot (FlytForce) → [262ca517-40b9-4010-91f6-3790bb07d800] (same name as a partner account)
+CREATE SSASS Holdings (FlytForce) → [c439255f-dfff-4422-a828-6c5f2add7a18]
+HOLD Starfarer Enterprise (FlytForce): similar existing account "State Forest Enterprise" [dcc6dc36-fed4-48f3-873a-0403432b5ffd] score 0.45
+CREATE StartCampus (FlytForce) → [bbb3c031-b0cd-4cb5-b60f-63fb837b4218]
+HOLD Systronics Co., Ltd. (FlytForce): similar existing account "Systronics" [45c37e4b-9a4f-4cca-88e8-c6aff6c0939a] score 0.61
+CREATE Terabase Energy (FlytForce) → [b0ef08ff-a3a8-4831-b22a-b5457ec7993f]
+CREATE TerraDrone (FlytForce) → [779d0579-e531-40c0-9302-3de1e561f6db]
+LINK Titan Protection (FlytForce, pod secura, US) → [3e1ac94e-b51e-40bb-8fc3-e6dcb1115730] (same name as a partner account)
+HOLD Traf Signal Panama (FlytForce, pod secura): similar existing account "Traf Signal" [89bdee62-0b5a-4257-a9ad-1c02a2ce7d0b] score 0.63
+HOLD UAV Latam (FlytForce): similar existing account "UAVLatam" [f9ca7830-62a5-49a2-b2f9-06592cc73764] score 0.58
+LINK UAVONIC (FlytForce, pod secura) → [1121732f-c483-455f-9f6b-6c15c5130bc1] (same name as a partner account)
+CREATE Unassigned (FlytForce) → [e32d57a0-4550-4d4b-abfc-c7b200d3bfeb]
+LINK UVT (FlytForce, pod secura, US) → [5e692436-00b6-4530-8b24-65cb647c43d5] (same name as a partner account)
+LINK Walross Tech (FlytForce, pod secura, MX) → [10c47b36-5a8d-47e5-96bf-25da3b90ac06] (same name as a partner account)
+CREATE Wisemate (FlytForce) → [45517f49-561f-49ba-8e10-82db92109407]
+HOLD Wolf Avionic (FlytForce, ES): similar existing account "Wolf Avoinic" [cc4bad20-9875-4101-a7e0-4714092430e0] score 0.53
+CREATE Yarra Drones (FlytForce) → [c1d3de85-4553-45b5-957d-600f17330a26]
+SKIP ZBR Drones (FlytForce, pod spectrum, AU): partner of the spectrum pod with no partner account of the same name or website (run with --all-pods to include)
+CREATE Zephyr UAS (FlytForce, CZ) → [5f421926-1ef3-42d2-95c4-6c2999ba9137]
+
+WRITE SUMMARY: 137 CRM partner rows · left out: other pods 11, fixture 1 · linked 43 · created 66 · held for the owner 16 · partner rows written 109 · skipped/failed 0
+
+HELD FOR THE OWNER (never linked automatically):
+HOLD DJI Solutions (FlytForce): similar existing account "Aerial Solutions" [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] score 0.48
+HOLD Drone flight (FlytForce, droneflight.ro): similar existing account "Drone Flight Academy" [590d6a30-a956-4c22-ae07-40a27ee6b436] score 0.62
+HOLD Dronedivision (FlytForce): similar existing account "Garda Donegal Division" [1bd14f89-a5d9-4bfa-b356-4fb42f351169] score 0.43
+HOLD DronX (FlytForce): similar existing account "Droniq" [7c545200-6038-4d4f-a61a-630c7ab6be88] score 0.44
+HOLD GEAR Systems (FlytForce): similar existing account "FS Systems" [4dcdb2f2-10e9-44bb-b375-8e03f77999bb] score 0.50
+HOLD HP Drones (FlytForce): similar existing account "Agro Drones" [3d997923-f306-400a-a2a4-ccaa1eeeda56] score 0.47
+HOLD IBN Firnas Drone Centre (FlytForce): similar existing account "Ibn Firnas Drone Center" [3ce0736e-6663-4827-91cf-4245e5c7bc22] score 0.78
+HOLD Kokba Solutions (FlytForce): similar existing account "Aerial Solutions" [20cab5ba-d17d-4ffe-8d55-675c6ec8864b] score 0.43
+HOLD MSS Security (FlytForce): similar existing account "LUGN Security" [0659904c-98b0-4752-9451-72f81f7e975c] score 0.50
+HOLD Munster Drones (FlytForce): similar existing account "Munster Drone" [25efbb09-c687-4b23-ba8f-34fed049ca65] score 0.81
+HOLD Raw Tech (FlytForce): similar existing account "RawTech" [09ff33b0-420b-46b8-812e-0ace0dc1c3b8] score 0.55
+HOLD Starfarer Enterprise (FlytForce): similar existing account "State Forest Enterprise" [dcc6dc36-fed4-48f3-873a-0403432b5ffd] score 0.45
+HOLD Systronics Co., Ltd. (FlytForce): similar existing account "Systronics" [45c37e4b-9a4f-4cca-88e8-c6aff6c0939a] score 0.61
+HOLD Traf Signal Panama (FlytForce, pod secura): similar existing account "Traf Signal" [89bdee62-0b5a-4257-a9ad-1c02a2ce7d0b] score 0.63
+HOLD UAV Latam (FlytForce): similar existing account "UAVLatam" [f9ca7830-62a5-49a2-b2f9-06592cc73764] score 0.58
+HOLD Wolf Avionic (FlytForce, ES): similar existing account "Wolf Avoinic" [cc4bad20-9875-4101-a7e0-4714092430e0] score 0.53
+
+==== Technology partners from https://secura.flytbase.com/integrations (18 Nov 2026): STOPPED, nothing written ====
+Checked with the app's own cleaner (fetchAndCleanPage, the same step saveWebSource uses; page not saved).
+The cleaned text does NOT hold the "Name · Category" list. That list lives only in the logo strip's hover labels
+(<span class="nv-it-tip">, e.g. "Milestone · Live streaming", "Hanwha · CCTV cameras", "DJI · Drones", "Dedrone · Alarms",
+"ASTRID · Dispatch (CAD)"; about 45 names), and the cleaner drops it. Hanwha, DJI, Bosch, Axis, Hikvision and others are
+not in the cleaned text at all.
+What the cleaned text keeps is the 27-card grid ("Showing 27 of 27 integrations"): a name line, then a
+"<Category> · Partner built|Secura add-on" line. Its categories disagree with the hover labels (grid: "Milestone" then
+"Flight logs · Secura add-on"; "Genetec" then "Dispatch (CAD) · Partner built"; "ASTRID" then "Live streaming · Partner
+built"), and the lines are offset (a lone "Secura add-on" before "Aeroflo"; "AVSS" with no category; "Weather
+Intelligence" with none). So the grid cannot be trusted to pair a name with its category.
+No names were invented and no partner was created. The owner decides how to proceed (for example: save the hover list as
+pasted text with the page address, the way the Milestone event pages were saved, then parse that text).
+
+==== Technology partners from /integrations, option 1 (owner via coordinator, 18 Nov 2026): the page's hover labels saved as pasted text ====
+# The earlier STOPPED note above stands for the cleaned page; this run uses the labels taken from the page's HTML (nv-it-tip spans, entities decoded, page order).
+# npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/partners-from-integrations.mts
+
+PAGE fetched (not saved, dry run) https://secura.flytbase.com/integrations · 72 labels
+PARSED 45 technology partners from 72 labels (the strip repeats names; each counts once)
+HEADER line (not a label): "Integrations: Video, Alarms, Dispatch, Airspace | Secura"
+HEADER line (not a label): "https://secura.flytbase.com/integrations"
+CREATE SoundThinking (Gunshot detection; listed 1×): no account scores 0.4 or more (best "Múlaþing" 0.20) → new vendor account "SoundThinking"
+CREATE uAvionix (Detect and avoid; listed 1×): no account scores 0.4 or more (best "UAVONIC" 0.31) → new vendor account "uAvionix"
+CREATE Aloft (UTMs; listed 2×): no account scores 0.4 or more (best "Alavus" 0.18) → new vendor account "Aloft"
+CREATE ASTRID (Dispatch (CAD); listed 2×): no account scores 0.4 or more (best "Asti" 0.33) → new vendor account "ASTRID"
+CREATE Hochiki (Fire and smoke; listed 2×): no account scores 0.4 or more (best "Hochtaunuskreis District" 0.20) → new vendor account "Hochiki"
+CREATE Omnilert (Gunshot detection; listed 1×): no account scores 0.4 or more (best "Seiler" 0.14) → new vendor account "Omnilert"
+CREATE Southwest Microwave (Gate and fence; listed 1×): no account scores 0.4 or more (best "Southwest Jutland Fire Service" 0.25) → new vendor account "Southwest Microwave"
+CREATE Hanwha (CCTV cameras; listed 2×): no account scores 0.4 or more (best "Hanko" 0.30) → new vendor account "Hanwha"
+CREATE Honeywell (Motion sensors; listed 2×): no account scores 0.4 or more (best "Hewell Prison" 0.20) → new vendor account "Honeywell"
+CREATE SafeSky (Detect and avoid; listed 1×): no account scores 0.4 or more (best "Central Bohemian Region" 0.19) → new vendor account "SafeSky"
+CREATE Avigilon (Live streaming; listed 2×): no account scores 0.4 or more (best "Avinor" 0.23) → new vendor account "Avigilon"
+CREATE DJI (Drones; listed 2×): no account scores 0.4 or more (best "daa" 0.14) → new vendor account "DJI"
+CREATE Dedrone (Alarms; listed 2×): no account scores 0.4 or more (best "Drone2B" 0.33) → new vendor account "Dedrone"
+CREATE Bosch (CCTV cameras; listed 2×): no account scores 0.4 or more (best "Boskovice" 0.23) → new vendor account "Bosch"
+CREATE LiveView Tech (CCTV cameras; listed 1×): no account scores 0.4 or more (best "ICQ Tech" 0.28) → new vendor account "LiveView Tech"
+CREATE WCCTV (CCTV cameras; listed 1×): no account scores 0.4 or more (best "City of Wrocław" 0.08) → new vendor account "WCCTV"
+CREATE Involi (Detect and avoid; listed 2×): no account scores 0.4 or more (best "Ingå" 0.20) → new vendor account "Involi"
+CREATE Xtralis (Fire and smoke; listed 1×): no account scores 0.4 or more (best "Kilis Governorship" 0.16) → new vendor account "Xtralis"
+CREATE AVSS (Flight safety; listed 3×): no account scores 0.4 or more (best "Avinor" 0.20) → new vendor account "AVSS"
+CREATE Avigilon Alta (Dispatch (CAD); listed 2×): no account scores 0.4 or more (best "Alta Airport" 0.25) → new vendor account "Avigilon Alta"
+CREATE Milestone (account name "Milestone Systems") (Live streaming; listed 2×): no account scores 0.4 or more (best "FS Systems" 0.38) → new vendor account "Milestone Systems"
+CREATE Genetec (Alarms; listed 2×): no account scores 0.4 or more (best "Genoa" 0.27) → new vendor account "Genetec"
+HOLD FlytBase Flex (Secura add-ons; listed 2×): similar existing account "FlytBase" [1ea7c904-109c-4928-b3a6-cfe32e2b091a] score 0.75
+CREATE Hikvision (CCTV cameras; listed 2×): no account scores 0.4 or more (best "Garda Kerry Division" 0.25) → new vendor account "Hikvision"
+CREATE Senstar (Acoustic sensing; listed 2×): no account scores 0.4 or more (best "City of Eisenstadt" 0.31) → new vendor account "Senstar"
+CREATE Unitree (Robots; listed 2×): no account scores 0.4 or more (best "Uničov" 0.25) → new vendor account "Unitree"
+CREATE Ouster (Motion sensors; listed 2×): no account scores 0.4 or more (best "Luster Municipality" 0.22) → new vendor account "Ouster"
+CREATE Senhive (Detect and avoid; listed 1×): no account scores 0.4 or more (best "Senec" 0.27) → new vendor account "Senhive"
+CREATE Hexagon (Dispatch (CAD); listed 2×): no account scores 0.4 or more (best "Hexafactory" 0.25) → new vendor account "Hexagon"
+CREATE Hextronics (Docks; listed 2×): no account scores 0.4 or more (best "Systronics" 0.38) → new vendor account "Hextronics"
+CREATE Axis (CCTV cameras; listed 2×): no account scores 0.4 or more (best "Aš" 0.14) → new vendor account "Axis"
+CREATE Det-Tronics (Motion sensors; listed 2×): no account scores 0.4 or more (best "Systronics" 0.35) → new vendor account "Det-Tronics"
+CREATE Notifier (Fire and smoke; listed 1×): no account scores 0.4 or more (best "Fier County" 0.18) → new vendor account "Notifier"
+CREATE ZeroEyes (Gunshot detection; listed 1×): no account scores 0.4 or more (best "Air Zermatt" 0.17) → new vendor account "ZeroEyes"
+CREATE Dronavia (Flight safety; listed 2×): no account scores 0.4 or more (best "Droniq" 0.33) → new vendor account "Dronavia"
+CREATE Pelco (CCTV cameras; listed 2×): no account scores 0.4 or more (best "Pello" 0.33) → new vendor account "Pelco"
+HOLD System Sensor (Fire and smoke; listed 1×): similar existing account "Sensorem" [8b28febf-3b5f-444c-b7e3-e9e5dda7a0ac] score 0.47
+CREATE uAvionix Iris (Detect and avoid; listed 1×): no account scores 0.4 or more (best "UAVONIC" 0.22) → new vendor account "uAvionix Iris"
+CREATE Skeydrone (UTMs; listed 2×): no account scores 0.4 or more (best "Skeye" 0.33) → new vendor account "Skeydrone"
+CREATE Optex (Motion sensors; listed 1×): no account scores 0.4 or more (best "City of Opole" 0.20) → new vendor account "Optex"
+CREATE TAKEX (Gate and fence; listed 1×): no account scores 0.4 or more (best "Tábor" 0.20) → new vendor account "TAKEX"
+CREATE Airdata (Flight logs; listed 1×): no account scores 0.4 or more (best "Aurora Data" 0.25) → new vendor account "Airdata"
+CREATE Siemens (Fire and smoke; listed 1×): no account scores 0.4 or more (best "Siena" 0.27) → new vendor account "Siemens"
+CREATE DataFromSky (Data processing; listed 1×): no account scores 0.4 or more (best "Datacont" 0.24) → new vendor account "DataFromSky"
+CREATE Silixa (Acoustic sensing; listed 1×): no account scores 0.4 or more (best "Simo" 0.20) → new vendor account "Silixa"
+
+DRY RUN SUMMARY: 45 technology partners on the page · linked to an existing account 0 · would create 43 · held for the owner 2 · partner rows not written (dry run) · skipped/failed 0
+
+HELD FOR THE OWNER (0.4 or more, never linked automatically):
+HOLD FlytBase Flex (Secura add-ons; listed 2×): similar existing account "FlytBase" [1ea7c904-109c-4928-b3a6-cfe32e2b091a] score 0.75
+HOLD System Sensor (Fire and smoke; listed 1×): similar existing account "Sensorem" [8b28febf-3b5f-444c-b7e3-e9e5dda7a0ac] score 0.47
+
+# … --write
+
+PAGE saved as pasted text [80747be7-7cf4-48fe-a819-176f7200c677] from https://secura.flytbase.com/integrations · 72 labels · 1824 chars
+PARSED 45 technology partners from 72 labels (the strip repeats names; each counts once)
+HEADER line (not a label): "Integrations: Video, Alarms, Dispatch, Airspace | Secura"
+HEADER line (not a label): "https://secura.flytbase.com/integrations"
+CREATE SoundThinking (Gunshot detection; listed 1×) → "SoundThinking" [273a0dd1-cbb1-4da9-8759-96940de970aa]
+CREATE uAvionix (Detect and avoid; listed 1×) → "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2]
+CREATE Aloft (UTMs; listed 2×) → "Aloft" [621c4bfd-b803-4224-9ad7-8ec869bb1ba0]
+CREATE ASTRID (Dispatch (CAD); listed 2×) → "ASTRID" [d3394029-065c-45d2-bee3-b035c6e9b25b]
+CREATE Hochiki (Fire and smoke; listed 2×) → "Hochiki" [aa81b322-55a2-4807-af24-4c1206f6ed96]
+CREATE Omnilert (Gunshot detection; listed 1×) → "Omnilert" [e6bc8390-9bf5-444b-8e48-eb815f55d1aa]
+CREATE Southwest Microwave (Gate and fence; listed 1×) → "Southwest Microwave" [9d22e42c-11a2-46a1-b1be-faa96e074e0e]
+CREATE Hanwha (CCTV cameras; listed 2×) → "Hanwha" [e4e09354-206d-4b54-9534-f8d710d4a903]
+CREATE Honeywell (Motion sensors; listed 2×) → "Honeywell" [40ccaa64-592a-4422-b269-48ebf2b24f56]
+CREATE SafeSky (Detect and avoid; listed 1×) → "SafeSky" [add38fa1-d69c-4ef0-a432-ce4844615c62]
+CREATE Avigilon (Live streaming; listed 2×) → "Avigilon" [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4]
+CREATE DJI (Drones; listed 2×) → "DJI" [09ce7228-7697-48b5-b90c-e183cec47e09]
+CREATE Dedrone (Alarms; listed 2×) → "Dedrone" [18a82cf4-b3b0-4ece-a0c6-df63f1967622]
+CREATE Bosch (CCTV cameras; listed 2×) → "Bosch" [fe2a3828-dd0e-4fc9-861b-b0540aaa8624]
+CREATE LiveView Tech (CCTV cameras; listed 1×) → "LiveView Tech" [c3590b2e-7572-48af-ba0c-ba5957441562]
+CREATE WCCTV (CCTV cameras; listed 1×) → "WCCTV" [6c822a77-24d9-4b5f-9e37-25327ddbfeb0]
+CREATE Involi (Detect and avoid; listed 2×) → "Involi" [59e8676c-9243-47ac-9a36-37987a758abd]
+CREATE Xtralis (Fire and smoke; listed 1×) → "Xtralis" [c0fd569b-24f1-4e29-83bd-5c2c16e6c319]
+CREATE AVSS (Flight safety; listed 3×) → "AVSS" [f336d786-e144-4a29-8183-e6809a5f4c96]
+HOLD Avigilon Alta (Dispatch (CAD); listed 2×): similar existing account "Avigilon" [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4] score 0.69
+CREATE Milestone (account name "Milestone Systems") (Live streaming; listed 2×) → "Milestone Systems" [475e953a-89be-4257-8883-2706ef89c5c3]
+CREATE Genetec (Alarms; listed 2×) → "Genetec" [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+HOLD FlytBase Flex (Secura add-ons; listed 2×): similar existing account "FlytBase" [1ea7c904-109c-4928-b3a6-cfe32e2b091a] score 0.75
+CREATE Hikvision (CCTV cameras; listed 2×) → "Hikvision" [73001a06-22b6-4df7-bd02-03a99ee3ebef]
+CREATE Senstar (Acoustic sensing; listed 2×) → "Senstar" [e05665c5-f64b-4f45-8da6-3753e80b96a0]
+CREATE Unitree (Robots; listed 2×) → "Unitree" [9616e968-5a57-4fb0-9a3a-e2c5e53d4813]
+CREATE Ouster (Motion sensors; listed 2×) → "Ouster" [a6bd9593-ba78-4279-883d-3e246bb03211]
+CREATE Senhive (Detect and avoid; listed 1×) → "Senhive" [a9bb7245-c163-437d-88c8-8783bba2e5a0]
+CREATE Hexagon (Dispatch (CAD); listed 2×) → "Hexagon" [943bf911-a360-429b-8c52-c5b23ca6386d]
+CREATE Hextronics (Docks; listed 2×) → "Hextronics" [32eb60ce-2a4c-40b6-8f7e-ff0499df6f55]
+CREATE Axis (CCTV cameras; listed 2×) → "Axis" [0303f00a-7907-44bf-b3a7-add1d837df5b]
+CREATE Det-Tronics (Motion sensors; listed 2×) → "Det-Tronics" [4442ca56-9293-4df4-9f93-acc79746fce0]
+CREATE Notifier (Fire and smoke; listed 1×) → "Notifier" [7c80a5bb-87e3-40c6-9617-448b86a709b6]
+CREATE ZeroEyes (Gunshot detection; listed 1×) → "ZeroEyes" [1344791d-7062-406b-9b18-cf945acf3594]
+CREATE Dronavia (Flight safety; listed 2×) → "Dronavia" [afa7a3d8-9ac0-40e3-82a5-06c48f1d056f]
+CREATE Pelco (CCTV cameras; listed 2×) → "Pelco" [60798a7a-cc0e-4ea1-89b9-c4454b7d9186]
+HOLD System Sensor (Fire and smoke; listed 1×): similar existing account "Sensorem" [8b28febf-3b5f-444c-b7e3-e9e5dda7a0ac] score 0.47
+HOLD uAvionix Iris (Detect and avoid; listed 1×): similar existing account "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2] score 0.64
+CREATE Skeydrone (UTMs; listed 2×) → "Skeydrone" [74a29f40-70b6-4d31-a6a6-be37f6c1b8f0]
+CREATE Optex (Motion sensors; listed 1×) → "Optex" [786c62c3-e8a9-4f12-be72-7c0be2a19ff1]
+CREATE TAKEX (Gate and fence; listed 1×) → "TAKEX" [a2a50558-9ef4-4192-860e-d20b04914f8b]
+CREATE Airdata (Flight logs; listed 1×) → "Airdata" [fab9b11a-b1e9-4836-bc2a-cf12e11654ea]
+CREATE Siemens (Fire and smoke; listed 1×) → "Siemens" [af62a5e5-5e25-4bb1-8c92-e3b31483a0e1]
+CREATE DataFromSky (Data processing; listed 1×) → "DataFromSky" [3e0060be-84a4-49bc-9471-069d1898bcc8]
+CREATE Silixa (Acoustic sensing; listed 1×) → "Silixa" [aad7f2d7-b566-4ee5-97fb-f13cffc383be]
+
+WRITE SUMMARY: 45 technology partners on the page · linked to an existing account 0 · created 41 · held for the owner 4 · partner rows written 41 · skipped/failed 0
+
+HELD FOR THE OWNER (0.4 or more, never linked automatically):
+HOLD Avigilon Alta (Dispatch (CAD); listed 2×): similar existing account "Avigilon" [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4] score 0.69
+HOLD FlytBase Flex (Secura add-ons; listed 2×): similar existing account "FlytBase" [1ea7c904-109c-4928-b3a6-cfe32e2b091a] score 0.75
+HOLD System Sensor (Fire and smoke; listed 1×): similar existing account "Sensorem" [8b28febf-3b5f-444c-b7e3-e9e5dda7a0ac] score 0.47
+HOLD uAvionix Iris (Detect and avoid; listed 1×): similar existing account "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2] score 0.64

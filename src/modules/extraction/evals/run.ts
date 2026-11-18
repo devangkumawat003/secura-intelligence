@@ -11,6 +11,10 @@
  *       (every fact line cited, quotes found, nothing deployed from future
  *       intent). A person must also mark a trial reviewed in Settings › AI ›
  *       Prompts before the version can go live.
+ *   npm run eval -- --step account_brief [--prompt <id>] [--gate]
+ *       (also signal_summary, contact_summary, country_summary, event_why_go, personal_fields; V7-10)
+ *       the AI text steps on their gold sets (evals/<step>/cases.json, built from real accepted facts with
+ *       scripts/dev/eval-text-build.ts): 100% citations valid, 0 uncited sentences, limits kept, no invented refs.
  */
 import { evalKundli, evalReader, loadPromptVersion, loadGold, readerGate, storedReaderScore } from "../server/eval";
 import { loadEnv, serviceClient } from "../../../../scripts/seed/lib";
@@ -20,7 +24,10 @@ async function main() {
   const gate = args.includes("--gate");
   const arg = (name: string) => (args.includes(name) ? (args[args.indexOf(name) + 1] ?? null) : null);
   const promptId = arg("--prompt");
-  const step = arg("--step") === "kundli" ? "kundli" : "reader";
+  const stepArg = arg("--step");
+  const { AI_TEXT_STEPS } = await import("../rules/ai-text");
+  const textStep = (AI_TEXT_STEPS as readonly string[]).includes(stepArg ?? "") ? (stepArg as (typeof AI_TEXT_STEPS)[number]) : null;
+  const step = textStep ?? (stepArg === "kundli" ? "kundli" : "reader");
 
   const { aiProviderConfig, modelFor } = await import("../server/provider");
   const provider = aiProviderConfig();
@@ -36,8 +43,19 @@ async function main() {
   if (!candidate) {
     throw new Error(promptId ? "That prompt version was not found." : `No live ${step} prompt yet: use the feature once (or draft a version in Settings › AI › Prompts) and pass --prompt <id>.`);
   }
-  const model = modelFor(provider.config, step === "kundli" ? "research" : "reader", candidate.model);
+  const model = modelFor(provider.config, textStep ?? (step === "kundli" ? "research" : "reader"), candidate.model);
   if (!model) throw new Error("No model configured (AI_MODEL_READER / AI_MODEL_AGENT).");
+  if (textStep) {
+    const { evalText } = await import("../server/ai-text/eval");
+    console.log(`Eval: ${candidate.label} on the ${textStep} gold set with ${model}`);
+    const score = await evalText(provider.config, model, textStep, candidate.body, (l) => console.log(l));
+    console.log("\nScore:", score);
+    const rec = await db.rpc("record_prompt_eval", { p_id: candidate.id, p_score: score });
+    console.log(rec.error ? `could not record the score: ${rec.error.message}` : `Recorded on ${candidate.label}.`);
+    console.log(score.gatePassed ? "GATE: pass" : `GATE: fail — ${score.why.join("; ")}`);
+    if (gate && !score.gatePassed) process.exit(1);
+    return;
+  }
   const gold = loadGold();
   console.log(`Eval: ${candidate.label} on ${gold.cases.length} test-set pages with ${model}`);
 

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
-import { refreshScuba } from "@/modules/accounts/server";
+import { refreshScore } from "@/modules/accounts/server";
 import { requireUser } from "@/shared/auth/session";
 import type { Json } from "@/shared/db/types";
 import { rescoreAgencies } from "@/shared/rescore";
@@ -134,7 +134,7 @@ export async function editFactAction(input: EditFactInput): Promise<ActionResult
       if (!set.ok) return { ok: false, message: set.message };
     }
 
-    await rescoreAgencies(refreshScuba, { claimIds: [d.claimId] });
+    await rescoreAgencies(refreshScore, { claimIds: [d.claimId] });
     revalidatePath("/claims/[id]", "page");
     revalidatePath("/accounts/[id]", "page");
     revalidatePath("/todo");

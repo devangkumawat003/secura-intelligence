@@ -1,0 +1,52 @@
+{
+  "country": "CZ",
+  "source_list": "RPP orgány veřejné moci register and ARES, feed cz-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of Defence",
+      "native_name": "Ministerstvo obrany",
+      "country": "CZ",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "checked_on": "2026-11-12",
+      "notes": "RPP list of orgány veřejné moci (open data ovm.json; extract saved as page fe4e1f9f): 'Ministerstvo obrany', IČO 60162694, categories named body."
+    },
+    {
+      "name": "Military Police",
+      "native_name": "Vojenská policie",
+      "country": "CZ",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://mocr.mo.gov.cz/ministr-a-ministerstvo/struktura/vojenska-policie-105855/",
+      "checked_on": "2026-11-12",
+      "notes": "Ministry of Defence structure page saved as be1dbf31 ('Vojenská policie | Ministerstvo obrany'); own site vp.mo.gov.cz saved as bb00d16f. No IČO of its own (part of the ministry). Map §B: its drone buy went through the ministry.",
+      "parent": "Ministerstvo obrany"
+    },
+    {
+      "name": "General Directorate of Customs",
+      "native_name": "Generální ředitelství cel",
+      "country": "CZ",
+      "agency_type": "customs",
+      "region": "Hlavní město Praha",
+      "domain": null,
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "checked_on": "2026-11-12",
+      "notes": "RPP list of orgány veřejné moci (open data ovm.json; extract saved as page fe4e1f9f): 'Generální ředitelství cel', IČO 71214011, categories named body. Region: the kraj of the ARES seat address (Budějovická 1387/7, Michle, 14000 Praha 4; ARES extract saved as page 5f446761)."
+    },
+    {
+      "name": "Rescue Unit of the Fire Rescue Service",
+      "native_name": "Záchranný útvar Hasičského záchranného sboru České republiky",
+      "country": "CZ",
+      "agency_type": "fire",
+      "region": "Moravskoslezský kraj",
+      "domain": null,
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "checked_on": "2026-11-12",
+      "notes": "RPP list of orgány veřejné moci (open data ovm.json; extract saved as page fe4e1f9f): 'Záchranný útvar Hasičského záchranného sboru České republiky', IČO 75152304, categories named body. Region: the kraj of the ARES seat address (Opavská 771/29, 74801 Hlučín; ARES extract saved as page 5f446761). Bought three heavy drones itself (map §C, page d7fdf646).",
+      "parent": "Hasičský záchranný sbor České republiky"
+    }
+  ]
+}

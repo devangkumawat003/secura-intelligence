@@ -48,7 +48,7 @@ export async function getClaimQuality(): Promise<QualityView> {
   await requireUser();
   const supabase = await createClient();
   const [contra, stale, tiers] = await Promise.all([
-    supabase.from("claim").select("id", { count: "exact", head: true }).neq("status", "archived").or("confidence.eq.contradicted,confidence_override.eq.contradicted"),
+    supabase.from("claim").select("id", { count: "exact", head: true }).neq("status", "archived").or("confidence.eq.sources_disagree,confidence_override.eq.sources_disagree"),
     supabase.from("v_dfr_account_profile").select("account_id", { count: "exact", head: true }).eq("stage_stale", true),
     selectAll((f, t) => supabase.from("v_dfr_account_profile").select("tier").eq("kind", "agency").order("account_id").range(f, t), { what: "agencies", cap: 100_000 }),
   ]);
@@ -72,7 +72,7 @@ export async function getAiReport(): Promise<AiReportView> {
     selectAll((f, t) => supabase.from("research_answer").select("status").eq("origin", "ai").neq("status", "proposed").gte("decided_at", since).order("id").range(f, t), { what: "AI suggestions", cap: 100_000 }),
     selectAll((f, t) => supabase.from("ai_run").select("cost_usd").gte("started_at", since).order("id").range(f, t), { what: "AI runs", cap: 200_000 }),
     supabase.from("ai_switch").select("key", { count: "exact", head: true }).eq("enabled", false),
-    selectAll((f, t) => supabase.from("v_feed_health").select("feed_id, name, lane, pages_month, pages_with_facts, pages_total, cost_month_usd, enabled").eq("enabled", true).order("name").order("feed_id").range(f, t), { what: "feeds" }),
+    selectAll((f, t) => supabase.from("v_feed_health").select("feed_id, name, lane, pages_month, pages_with_facts, pages_total, cost_month_usd, enabled").eq("enabled", true).order("name").order("feed_id").range(f, t), { what: "feeds", cap: 200_000 }),
   ]);
   const approved = decided.filter((r) => r.status === "accepted" || r.status === "edited").length;
   const feedRows = z.array(feedRow).parse(feeds).map((r) => ({

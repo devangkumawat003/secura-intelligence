@@ -1,0 +1,23 @@
+{
+  "country": "AT",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Austro Control GmbH (Luftfahrtbehörde)", "url": "https://www.austrocontrol.at/drohnen" },
+  "stateOperations": {
+    "summary": "Police (and the Bundesheer) fly under national LFG rules, not EU 2019/947; § 145 LFG exempts call-out flights of the federal security administration, civil and disaster protection, SAR and finance administration from several rules, with flights reported to air traffic services. Fire brigades, Red Cross, customs and Bergrettung fly under the EU rules (Open/Specific) (country map F1). Police flights are announced to Austro Control through the UTM.",
+    "published": "No register of police drones or approvals. Fleet totals appear in the Interior ministry's own magazine and in parliamentary answers (parlament.gv.at 'Anfragen & Beantwortungen').",
+    "evidence": [
+      { "url": "https://www.bmi.gv.at/magazin/2025_11_12/04_unmanned_aircraft_systems.html", "words": "Das Innenministerium hat 265 Drohnen, bundesweit sind mehr als 600 Polizistinnen und Polizisten als UAS-Operatoren ausgebildet" }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    { "what": "An Austro Control list of Specific-category authorisations (Betriebsbewilligungen), STS declarations or LUC holders", "searched": ["Firecrawl: \"Austro Control Liste Betriebsgenehmigungen UAS spezielle Kategorie Betreiber LUC veröffentlicht\"", "austrocontrol.at/drohnen (read in full: Dronespace map, registration, no holder list; the 'Übersicht/Nachträge' link is the crewed aircraft register)", "oesterreich.gv.at page 'Bewilligung in der Kategorie specific'", "country map F9"] },
+    { "what": "A register of police or fire drones", "searched": ["country map F2 (register data only given to public bodies on request, § 24j (8) LFG)", "Firecrawl: \"parlament.gv.at Anfragebeantwortung Drohnen Polizei Anzahl Modelle Innenministerium UTM Austro Control\""] },
+    { "what": "Published airspace approvals for a fixed drone site (e.g. ÖBB 'Drohnengaragen')", "searched": ["country map F4 and F5 (Dronespace app not saved)"] }
+  ],
+  "ownerQuestions": [
+    "Austria publishes no permit list. Rely on parliamentary answers and the BMI magazine (layer 4) for police fleets?"
+  ]
+}

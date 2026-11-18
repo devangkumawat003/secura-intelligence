@@ -1,21 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  Box,
-  Button,
-  DatePicker,
-  Divider,
-  Dropdown,
-  DropdownOverlay,
-  SelectInput,
-  Text,
-  TextInput,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Button } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { ConfidenceBadge } from "@/shared/ui/confidence-badge";
 import { ConfirmWithReasonModal } from "@/shared/ui/confirm-with-reason-modal";
@@ -30,19 +17,24 @@ import {
 } from "../../server/read/actions";
 import type { ClaimPageData, ClaimSummary, TeamMember, Viewer } from "../../server/read/types";
 import { useClaimAction, type Feedback } from "./use-action";
+import c from "../claims.module.css";
 
 /** Status words ("Proven", "Probably true", …) keyed by the stored label. */
 export const CONFIDENCE_TEXT: Record<Confidence, string> = {
-  confirmed: CONFIDENCE_WORDS.confirmed.label,
+  verified: CONFIDENCE_WORDS.verified.label,
   likely: CONFIDENCE_WORDS.likely.label,
-  unverified: CONFIDENCE_WORDS.unverified.label,
-  contradicted: CONFIDENCE_WORDS.contradicted.label,
+  single_weak_source: CONFIDENCE_WORDS.single_weak_source.label,
+  sources_disagree: CONFIDENCE_WORDS.sources_disagree.label,
 };
 export const STATUS_TEXT = FACT_STATUS_WORDS;
 
 export function FeedbackAlert({ feedback }: { feedback: Feedback }) {
   if (!feedback) return null;
-  return <Alert color={feedback.tone} emphasis="subtle" isFullWidth isDismissible={false} description={feedback.text} />;
+  return (
+    <p className={feedback.tone === "positive" ? c.feedbackOk : c.feedbackBad} role={feedback.tone === "positive" ? "status" : "alert"}>
+      {feedback.text}
+    </p>
+  );
 }
 
 function Select({
@@ -61,25 +53,17 @@ function Select({
   helpText?: string;
 }) {
   return (
-    <Dropdown selectionType="single">
-      <SelectInput
-        label={label}
-        value={value}
-        isDisabled={isDisabled}
-        helpText={helpText}
-        onChange={({ values }) => {
-          const v = values[0];
-          if (v) onChange(v);
-        }}
-      />
-      <DropdownOverlay>
-        <ActionList>
-          {options.map((o) => (
-            <ActionListItem key={o.value} title={o.title} value={o.value} />
-          ))}
-        </ActionList>
-      </DropdownOverlay>
-    </Dropdown>
+    <label className={k.field}>
+      <span className={k.small}>{label}</span>
+      <select className={k.control} value={value} disabled={isDisabled} onChange={(e) => e.target.value && onChange(e.target.value)}>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.title}
+          </option>
+        ))}
+      </select>
+      {helpText ? <span className={k.small}>{helpText}</span> : null}
+    </label>
   );
 }
 
@@ -89,22 +73,11 @@ function Select({
 
 const NO_OWNER = "none";
 
-function isoToLocalDate(iso: string | null): Date | null {
-  if (!iso) return null;
-  const [y, m, d] = iso.split("-").map(Number);
-  if (!y || !m || !d) return null;
-  return new Date(y, m - 1, d);
-}
-function localDateToIso(date: Date | null): string | null {
-  if (!date) return null;
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
 
 export function FollowUpPanel({ claim, team, viewer }: { claim: ClaimPageData; team: TeamMember[]; viewer: Viewer }) {
   const [owner, setOwner] = useState(claim.ownerId ?? viewer.id);
   const [nextAction, setNextAction] = useState(claim.nextAction ?? "");
-  const [dueDate, setDueDate] = useState<Date | null>(isoToLocalDate(claim.dueDateIso));
+  const [dueDate, setDueDate] = useState<string>(claim.dueDateIso ?? "");
   const [isSettingAside, setIsSettingAside] = useState(false);
   const { run, isPending, feedback } = useClaimAction();
   const isArchived = claim.status === "archived";
@@ -124,38 +97,43 @@ export function FollowUpPanel({ claim, team, viewer }: { claim: ClaimPageData; t
         claimId: claim.id,
         ownerId: owner === NO_OWNER ? null : owner,
         nextAction: nextAction.trim() || null,
-        dueDate: localDateToIso(dueDate),
+        dueDate: dueDate || null,
         status: "reviewed",
       }),
     );
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.4">
-      <Text size="small" color="surface.text.gray.muted">
+    <div className={c.panel}>
+      <p className={k.muted}>
         {`Now: ${STATUS_TEXT[claim.status]}${claim.ownerName ? ` · ${claim.ownerId === viewer.id ? "yours" : `with ${claim.ownerName}`}` : ""}`}
-      </Text>
+      </p>
       <Select label="Who follows this up" value={owner} options={ownerOptions} onChange={setOwner} />
-      <TextInput
-        label="Next step"
-        placeholder="e.g. Find the agency's press release"
-        value={nextAction}
-        maxCharacters={500}
-        onChange={({ value }) => setNextAction(value ?? "")}
-      />
-      <DatePicker label="By when" selectionType="single" value={dueDate} onChange={(d) => setDueDate(d instanceof Date ? d : null)} />
-      <Button icon={isArchived ? ACTION_ICONS.undo : claim.status === "reviewed" ? ACTION_ICONS.save : ACTION_ICONS.accept} variant="primary" isFullWidth isLoading={isPending} onClick={save}>
+      <label className={k.field}>
+        <span className={k.small}>Next step</span>
+        <input
+          className={k.control}
+          placeholder="e.g. Find the agency's press release"
+          value={nextAction}
+          maxLength={500}
+          onChange={(e) => setNextAction(e.target.value)}
+        />
+      </label>
+      <label className={k.field}>
+        <span className={k.small}>By when</span>
+        <input className={k.control} type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+      </label>
+      <Button variant="primary" className={c.full} disabled={isPending} aria-busy={isPending} onClick={save}>
         {isArchived ? "Bring it back as checked" : claim.status === "reviewed" ? "Save" : "Mark checked"}
       </Button>
       {!isArchived && (
-        <Box>
-          <Button icon={ACTION_ICONS.setAside} variant="tertiary" size="small" isDisabled={isPending} onClick={() => setIsSettingAside(true)}>
+        <div>
+          <Button variant="text" disabled={isPending} onClick={() => setIsSettingAside(true)}>
             Set aside as not relevant
           </Button>
-        </Box>
+        </div>
       )}
       <FeedbackAlert feedback={feedback} />
       <ConfirmWithReasonModal
-        confirmIcon={ACTION_ICONS.setAside}
         isOpen={isSettingAside}
         title="Not relevant — why?"
         subtitle="It leaves every list. You can bring it back later."
@@ -166,7 +144,7 @@ export function FollowUpPanel({ claim, team, viewer }: { claim: ClaimPageData; t
         onDismiss={() => setIsSettingAside(false)}
         onConfirm={(reason) => run(() => archiveFactAction({ claimId: claim.id, reason }), () => setIsSettingAside(false))}
       />
-    </Box>
+    </div>
   );
 }
 
@@ -183,12 +161,12 @@ export function SetByHandPanel({ claim, viewer }: { claim: ClaimPageData; viewer
   const unchanged = choice === (claim.override ?? CLEAR);
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.4">
-      <Text size="small" color="surface.text.gray.muted">
+    <div className={c.panel}>
+      <p className={k.muted}>
         {claim.override
           ? `Set by hand to “${CONFIDENCE_TEXT[claim.override]}”. The sources say: ${CONFIDENCE_TEXT[claim.computedConfidence]}.`
           : `The status comes from the sources: ${CONFIDENCE_TEXT[claim.computedConfidence]}. Set it by hand only when you know better than the sources.`}
-      </Text>
+      </p>
       {claim.overrideSetBy && (
         <SetByLine who={claim.overrideSetBy.who} when={claim.overrideSetBy.when} reason={claim.overrideSetBy.reason} />
       )}
@@ -202,14 +180,13 @@ export function SetByHandPanel({ claim, viewer }: { claim: ClaimPageData; viewer
         ]}
         onChange={setChoice}
       />
-      <Box>
-        <Button icon={choice === CLEAR ? ACTION_ICONS.undo : ACTION_ICONS.edit} variant="secondary" isDisabled={!viewer.canOverride || unchanged} onClick={() => setIsOpen(true)}>
+      <div>
+        <Button variant="secondary" disabled={!viewer.canOverride || unchanged} onClick={() => setIsOpen(true)}>
           {choice === CLEAR ? "Go back to the sources…" : "Set by hand…"}
         </Button>
-      </Box>
+      </div>
       <FeedbackAlert feedback={feedback} />
       <ConfirmWithReasonModal
-        confirmIcon={choice === CLEAR ? ACTION_ICONS.undo : ACTION_ICONS.edit}
         isOpen={isOpen}
         title={choice === CLEAR ? "Let the sources decide again?" : `Set to “${CONFIDENCE_TEXT[choice as Confidence] ?? choice}” by hand?`}
         subtitle="Everyone sees that a person set this, with your name and reason."
@@ -228,7 +205,7 @@ export function SetByHandPanel({ claim, viewer }: { claim: ClaimPageData; viewer
           )
         }
       />
-    </Box>
+    </div>
   );
 }
 
@@ -244,48 +221,42 @@ export function CombinePanel({ claim }: { claim: ClaimPageData }) {
   const isArchived = claim.status === "archived";
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.4">
-      <Text size="small" color="surface.text.gray.muted">
+    <div className={c.panel}>
+      <p className={k.muted}>
         These look like the same fact entered twice: same agency, same kind of fact, same month. Combining moves all
         proof to the one you keep and sets the other aside. Different kinds of facts are never combined.
-      </Text>
+      </p>
       {claim.duplicates.map((d: ClaimSummary, i) => (
-        <Box key={d.id} display="flex" flexDirection="column" gap="spacing.3">
-          {i > 0 && <Divider />}
+        <div key={d.id} className={c.item} style={i === 0 ? { paddingTop: 0 } : undefined}>
           <AppLink href={`/claims/${d.id}`} size="small">
             {d.sentence}
           </AppLink>
-          <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
+          <div className={c.wrap}>
             <ConfidenceBadge confidence={d.confidence} computed={d.computedConfidence} isManual={d.isManual} disputed={d.disputed} size="xsmall" />
-            <Text size="xsmall" color="surface.text.gray.muted">
-              {`${d.evidenceCount} proof${d.evidenceCount === 1 ? "" : "s"} · ${STATUS_TEXT[d.status]}`}
-            </Text>
-          </Box>
-          <Box display="flex" gap="spacing.3" flexWrap="wrap">
+            <span className={k.small}>
+              {`${d.evidenceCount} proof${d.evidenceCount === 1 ? "" : "s"}, ${STATUS_TEXT[d.status]}`}
+            </span>
+          </div>
+          <div className={c.wrap}>
             <Button
-              icon={ACTION_ICONS.accept}
               variant="secondary"
-              size="small"
-              isDisabled={isArchived}
+              disabled={isArchived}
               onClick={() => setPending({ loserId: d.id, winnerId: claim.id, text: "Keep this fact and move that one's proof here?" })}
             >
               Keep this one
             </Button>
             <Button
-              icon={ACTION_ICONS.accept}
-              variant="tertiary"
-              size="small"
-              isDisabled={isArchived}
+              variant="text"
+              disabled={isArchived}
               onClick={() => setPending({ loserId: claim.id, winnerId: d.id, text: "Keep that fact and move this one's proof there?" })}
             >
               Keep that one
             </Button>
-          </Box>
-        </Box>
+          </div>
+        </div>
       ))}
       <FeedbackAlert feedback={feedback} />
       <ConfirmWithReasonModal
-        confirmIcon={ACTION_ICONS.accept}
         isOpen={pending !== null}
         title={pending?.text ?? "Combine these facts?"}
         subtitle="All proof moves to the fact you keep; the other is set aside with a pointer to it."
@@ -298,6 +269,6 @@ export function CombinePanel({ claim }: { claim: ClaimPageData }) {
           run(() => mergeClaimAction({ loserId: pending.loserId, winnerId: pending.winnerId, reason }), () => setPending(null));
         }}
       />
-    </Box>
+    </div>
   );
 }

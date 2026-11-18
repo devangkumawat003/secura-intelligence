@@ -2,34 +2,8 @@
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ActionList,
-  ActionListItem,
-  Badge,
-  Box,
-  Button,
-  Checkbox,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  Dropdown,
-  DropdownOverlay,
-  EmptyState,
-  Heading,
-  SearchIcon,
-  SelectInput,
-  Table,
-  TableBody,
-  TableCell,
-  TableHeader,
-  TableHeaderCell,
-  TableHeaderRow,
-  TableRow,
-  TableToolbar,
-  Tag,
-  Text,
-  UsersIcon,
-} from "@razorpay/blade/components";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
+import { Button, Checkbox, EmptyState, PageHeader, TableCard } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { HiddenCrmLine } from "@/modules/crm";
 import { AppLink } from "@/shared/ui/app-link";
 import { FieldHelp, LabelWithHelp, type FieldHelpContent } from "@/shared/ui/field-help";
@@ -38,6 +12,7 @@ import { groupChampionRows, type ChampionGroupBy } from "../rules/group";
 import { BUYING_ROLES, CHAMPION_STATUSES } from "../rules/vocab";
 import type { ChampionListParams, ChampionListResult, ChampionListRow } from "../server/types";
 import { buyingRoleText, ChampionStatusBadge, programRoleText } from "./bits";
+import c from "./champions.module.css";
 
 type FilterKey = "status" | "buyingRole" | "country" | "owner";
 const ALL = "all";
@@ -66,8 +41,7 @@ function hrefFor(params: ChampionListParams, overrides: Partial<Record<FilterKey
   return s ? `/champions?${s}` : "/champions";
 }
 
-const buyingFilterText = (v: string) =>
-  v === "none" ? "No buying role" : (BUYING_ROLE_WORDS[v as keyof typeof BUYING_ROLE_WORDS]?.label ?? v);
+const buyingFilterText = (v: string) => (v === "none" ? "No buying role" : (BUYING_ROLE_WORDS[v as keyof typeof BUYING_ROLE_WORDS]?.label ?? v));
 
 function FilterSelect({
   label,
@@ -85,34 +59,25 @@ function FilterSelect({
   help?: FieldHelpContent;
 }) {
   return (
-    <Box width={{ base: "100%", s: "190px" }} display="flex" flexDirection="column" gap="spacing.2">
-      {help && <LabelWithHelp label={label} help={help} />}
-      <Dropdown selectionType="single">
-        <SelectInput
-          {...(help ? { accessibilityLabel: label } : { label })}
-          value={value ?? ALL}
-          onChange={({ values }) => {
-            const v = values[0];
-            onChange(!v || v === ALL ? null : v);
-          }}
-        />
-        <DropdownOverlay>
-          <ActionList>
-            {[{ value: ALL, title: allLabel }, ...options].map((o) => (
-              <ActionListItem key={o.value} title={o.title} value={o.value} />
-            ))}
-          </ActionList>
-        </DropdownOverlay>
-      </Dropdown>
-    </Box>
+    <div className={k.field} style={{ width: "100%", maxWidth: 200 }}>
+      {help ? <LabelWithHelp label={label} help={help} /> : <span className={k.small}>{label}</span>}
+      <select
+        className={k.control}
+        aria-label={label}
+        value={value ?? ALL}
+        onChange={(e) => onChange(!e.target.value || e.target.value === ALL ? null : e.target.value)}
+      >
+        {[{ value: ALL, title: allLabel }, ...options].map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.title}
+          </option>
+        ))}
+      </select>
+    </div>
   );
 }
 
-const Muted = ({ children }: { children: string }) => (
-  <Text size="small" color="surface.text.gray.muted">
-    {children}
-  </Text>
-);
+const Muted = ({ children }: { children: string }) => <span className={k.muted}>{children}</span>;
 
 function groupTitle(by: ChampionGroupBy, key: string, rows: ChampionListRow[]): string {
   if (by === "status") return CHAMPION_STATUS_WORDS[key as keyof typeof CHAMPION_STATUS_WORDS]?.label ?? key;
@@ -121,124 +86,93 @@ function groupTitle(by: ChampionGroupBy, key: string, rows: ChampionListRow[]): 
   return "";
 }
 
-function ChampionsTable({
-  rows,
-  title,
-  isPending,
-  onOpen,
-}: {
-  rows: ChampionListRow[];
-  title: string;
-  isPending: boolean;
-  onOpen: (href: string) => void;
-}) {
+function ChampionsTable({ rows, title, isPending, onOpen }: { rows: ChampionListRow[]; title: string; isPending: boolean; onOpen: (href: string) => void }) {
   return (
-    <Table
-      data={{ nodes: rows }}
-      rowDensity="normal"
-      isRefreshing={isPending}
-      isHeaderSticky
-      toolbar={<TableToolbar title={title} />}
-    >
-      {(nodes) => (
-        <>
-          <TableHeader>
-            <TableHeaderRow>
-              <TableHeaderCell>Person</TableHeaderCell>
-              <TableHeaderCell>Agency</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell>Part in the program</TableHeaderCell>
-              <TableHeaderCell>
-                <Box display="flex" alignItems="center" gap="spacing.2">
-                  Buying role
-                  <FieldHelp field="Buying role" help={BUYING_ROLE_HELP} />
-                </Box>
-              </TableHeaderCell>
-              <TableHeaderCell>Level</TableHeaderCell>
-              <TableHeaderCell>Last checked in role</TableHeaderCell>
-              <TableHeaderCell>Owner</TableHeaderCell>
-              <TableHeaderCell>Added</TableHeaderCell>
-            </TableHeaderRow>
-          </TableHeader>
-          <TableBody>
-            {nodes.map((r) => (
-              <TableRow key={r.id} item={r} onClick={() => r.person.id && onOpen(`/people/${r.person.id}`)}>
-                <TableCell>
-                  <Box paddingY="spacing.2">
-                    {r.person.id ? (
-                      <AppLink href={`/people/${r.person.id}`} size="small">
-                        {r.person.name}
-                      </AppLink>
+    <div aria-busy={isPending}>
+      <p className={k.small} style={{ marginBottom: "var(--s2)" }}>
+        <span className={k.num}>{title}</span>
+      </p>
+      <TableCard>
+        <div className={k.tableWrap}>
+          <table className={k.table}>
+            <thead>
+              <tr>
+                <th scope="col">Person</th>
+                <th scope="col">Agency</th>
+                <th scope="col">Status</th>
+                <th scope="col">Part in the program</th>
+                <th scope="col">
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 4,
+                    }}
+                  >
+                    Buying role
+                    <FieldHelp field="Buying role" help={BUYING_ROLE_HELP} />
+                  </span>
+                </th>
+                <th scope="col">Level</th>
+                <th scope="col">Last checked in role</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Added</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id} onClick={() => r.person.id && onOpen(`/people/${r.person.id}`)} style={r.person.id ? { cursor: "pointer" } : undefined}>
+                  <td>
+                    <div className={c.stack} style={{ gap: 2 }}>
+                      {r.person.id ? (
+                        <AppLink href={`/people/${r.person.id}`} size="small">
+                          {r.person.name}
+                        </AppLink>
+                      ) : (
+                        <Muted>{r.person.name}</Muted>
+                      )}
+                      {r.jobTitle && <span className={k.small}>{r.jobTitle}</span>}
+                    </div>
+                  </td>
+                  <td>
+                    <div className={c.stack} style={{ gap: 2 }}>
+                      {r.agency.id ? (
+                        <AppLink href={`/accounts/${r.agency.id}`} size="small">
+                          {r.agency.name}
+                        </AppLink>
+                      ) : (
+                        <Muted>{r.agency.name}</Muted>
+                      )}
+                      {r.countryName && <span className={k.small}>{r.countryName}</span>}
+                    </div>
+                  </td>
+                  <td>
+                    <ChampionStatusBadge status={r.status} size="xsmall" />
+                  </td>
+                  <td>{r.championRole ? programRoleText(r.championRole) : <Muted>Not set</Muted>}</td>
+                  <td>{r.buyingRole ? buyingRoleText(r.buyingRole) : <Muted>Not set</Muted>}</td>
+                  <td>{r.level ? LEVEL_WORDS[r.level].label : <Muted>Not known</Muted>}</td>
+                  <td>
+                    {r.lastChecked ? (
+                      <div className={c.stack} style={{ gap: 2 }}>
+                        <span className={k.num}>{r.lastChecked}</span>
+                        <span className={k.small}>{r.lastCheckedAgo ?? ""}</span>
+                      </div>
                     ) : (
-                      <Muted>{r.person.name}</Muted>
+                      <Muted>Never</Muted>
                     )}
-                    {r.jobTitle && (
-                      <Text size="xsmall" color="surface.text.gray.muted">
-                        {r.jobTitle}
-                      </Text>
-                    )}
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <Box>
-                    {r.agency.id ? (
-                      <AppLink href={`/accounts/${r.agency.id}`} size="small">
-                        {r.agency.name}
-                      </AppLink>
-                    ) : (
-                      <Muted>{r.agency.name}</Muted>
-                    )}
-                    {r.countryName && (
-                      <Text size="xsmall" color="surface.text.gray.muted">
-                        {r.countryName}
-                      </Text>
-                    )}
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  <ChampionStatusBadge status={r.status} size="xsmall" />
-                </TableCell>
-                <TableCell>
-                  {r.championRole ? <Text size="small">{programRoleText(r.championRole)}</Text> : <Muted>Not set</Muted>}
-                </TableCell>
-                <TableCell>
-                  {r.buyingRole ? <Text size="small">{buyingRoleText(r.buyingRole)}</Text> : <Muted>Not set</Muted>}
-                </TableCell>
-                <TableCell>{r.level ? <Text size="small">{LEVEL_WORDS[r.level].label}</Text> : <Muted>Not known</Muted>}</TableCell>
-                <TableCell>
-                  {r.lastChecked ? (
-                    <Box>
-                      <Text size="small">
-                        <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.lastChecked}</span>
-                      </Text>
-                      <Text size="xsmall" color="surface.text.gray.muted">
-                        {r.lastCheckedAgo ?? ""}
-                      </Text>
-                    </Box>
-                  ) : (
-                    <Muted>Never</Muted>
-                  )}
-                </TableCell>
-                <TableCell>
-                  {r.ownerName ? (
-                    <Text size="small">{r.ownerName}</Text>
-                  ) : (
-                    <Badge size="xsmall" color="notice">
-                      No owner
-                    </Badge>
-                  )}
-                </TableCell>
-                <TableCell>
-                  <Text size="small">
-                    <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.createdDate ?? "—"}</span>
-                  </Text>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </>
-      )}
-    </Table>
+                  </td>
+                  <td>{r.ownerName ? r.ownerName : <Muted>No owner</Muted>}</td>
+                  <td>
+                    <span className={k.num}>{r.createdDate ?? "—"}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </TableCard>
+    </div>
   );
 }
 
@@ -257,57 +191,81 @@ export function ChampionsListView({ result, params }: { result: ChampionListResu
   const groups = groupChampionRows(rows, params.groupBy);
 
   const chips: { key: FilterKey; label: string }[] = [];
-  if (params.status) chips.push({ key: "status", label: `Status: ${CHAMPION_STATUS_WORDS[params.status].label}` });
-  if (params.buyingRole) chips.push({ key: "buyingRole", label: `Buying role: ${buyingFilterText(params.buyingRole)}` });
+  if (params.status)
+    chips.push({
+      key: "status",
+      label: `Status: ${CHAMPION_STATUS_WORDS[params.status].label}`,
+    });
+  if (params.buyingRole)
+    chips.push({
+      key: "buyingRole",
+      label: `Buying role: ${buyingFilterText(params.buyingRole)}`,
+    });
   if (params.country)
-    chips.push({ key: "country", label: `Country: ${result.countries.find((c) => c.value === params.country)?.title ?? params.country}` });
+    chips.push({
+      key: "country",
+      label: `Country: ${result.countries.find((c) => c.value === params.country)?.title ?? params.country}`,
+    });
   if (params.owner)
-    chips.push({ key: "owner", label: `Owner: ${result.owners.find((o) => o.value === params.owner)?.title ?? "Someone"}` });
+    chips.push({
+      key: "owner",
+      label: `Owner: ${result.owners.find((o) => o.value === params.owner)?.title ?? "Someone"}`,
+    });
+
+  const clearFilters = () =>
+    go(
+      hrefFor(params, {
+        status: null,
+        buyingRole: null,
+        country: null,
+        owner: null,
+      }),
+    );
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.6">
-      {/* Masthead */}
-      <Box>
-        <Text size="xsmall" weight="semibold" color="surface.text.gray.muted" textTransform="uppercase">
-          Records · DFR
-        </Text>
-        <Box display="flex" alignItems="baseline" gap="spacing.4" marginTop="spacing.2">
-          <Heading as="h1" size="large">
+    <div className={c.stack} style={{ gap: "var(--s4)" }}>
+      <PageHeader
+        eyebrow="Records, DFR"
+        title={
+          <>
             Champions
-          </Heading>
-          <Heading as="span" size="large" color="surface.text.gray.muted">
-            {total.toLocaleString("en-GB")}
-          </Heading>
-        </Box>
-        <Box marginTop="spacing.2" maxWidth="720px">
-          <Text color="surface.text.gray.muted">
-            People with a proven role in an agency&apos;s drone program, and where each one stands. Open a person to
-            change roles or confirm a champion.
-          </Text>
-        </Box>
-      </Box>
+            <span className={k.muted}>{` ${total.toLocaleString("en-GB")}`}</span>
+          </>
+        }
+        description="People with a proven role in an agency's drone program, and where each one stands. Open a person to change roles or confirm a champion."
+      />
 
-      {/* Applied filters */}
       {chips.length > 0 && (
-        <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-          {chips.map((c) => (
-            <Tag key={c.key} size="medium" onDismiss={() => set(c.key, null)}>
-              {c.label}
-            </Tag>
+        <div className={c.wrap}>
+          {chips.map((ch) => (
+            <span key={ch.key} className={k.tag} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+              {ch.label}
+              <button
+                type="button"
+                className={k.textBtn}
+                style={{ minHeight: 0, padding: 0 }}
+                aria-label={`Remove filter ${ch.label}`}
+                onClick={() => set(ch.key, null)}
+              >
+                ×
+              </button>
+            </span>
           ))}
-          <Button variant="tertiary" size="small" onClick={() => go(hrefFor(params, { status: null, buyingRole: null, country: null, owner: null }))}>
+          <Button variant="text" onClick={clearFilters}>
             Clear all
           </Button>
-        </Box>
+        </div>
       )}
 
-      {/* Filter bar */}
-      <Box display="flex" gap="spacing.4" flexWrap="wrap" alignItems="flex-end">
+      <div className={c.wrap} style={{ alignItems: "flex-end", gap: "var(--s4)" }}>
         <FilterSelect
           label="Status"
           allLabel={params.showClosed ? "All statuses" : "All open statuses"}
           value={params.status}
-          options={CHAMPION_STATUSES.map((s) => ({ value: s, title: CHAMPION_STATUS_WORDS[s].label }))}
+          options={CHAMPION_STATUSES.map((s) => ({
+            value: s,
+            title: CHAMPION_STATUS_WORDS[s].label,
+          }))}
           onChange={(v) => set("status", v)}
         />
         <FilterSelect
@@ -315,34 +273,31 @@ export function ChampionsListView({ result, params }: { result: ChampionListResu
           help={BUYING_ROLE_HELP}
           allLabel="All buying roles"
           value={params.buyingRole}
-          options={[...BUYING_ROLES, "none"].map((b) => ({ value: b, title: buyingFilterText(b) }))}
+          options={[...BUYING_ROLES, "none"].map((b) => ({
+            value: b,
+            title: buyingFilterText(b),
+          }))}
           onChange={(v) => set("buyingRole", v)}
         />
-        <FilterSelect
-          label="Agency country"
-          allLabel="All countries"
-          value={params.country}
-          options={result.countries}
-          onChange={(v) => set("country", v)}
-        />
+        <FilterSelect label="Agency country" allLabel="All countries" value={params.country} options={result.countries} onChange={(v) => set("country", v)} />
         <FilterSelect label="Owner" allLabel="Everyone" value={params.owner} options={result.owners} onChange={(v) => set("owner", v)} />
         <FilterSelect
           label="Group by"
           allLabel={GROUP_LABEL.none}
           value={params.groupBy === "none" ? null : params.groupBy}
-          options={(["status", "agency", "buying_role"] as const).map((g) => ({ value: g, title: GROUP_LABEL[g] }))}
+          options={(["status", "agency", "buying_role"] as const).map((g) => ({
+            value: g,
+            title: GROUP_LABEL[g],
+          }))}
           onChange={(v) => set("groupBy", v)}
         />
-        <Box paddingBottom="spacing.3">
-          <Checkbox
-            isChecked={params.showClosed || params.status === "lost"}
-            isDisabled={params.status !== null}
-            onChange={({ isChecked }) => set("showClosed", isChecked ? "1" : null)}
-          >
-            Show closed
-          </Checkbox>
-        </Box>
-      </Box>
+        <Checkbox
+          label="Show closed"
+          checked={params.showClosed || params.status === "lost"}
+          disabled={params.status !== null}
+          onChange={(e) => set("showClosed", e.target.checked ? "1" : null)}
+        />
+      </div>
 
       <HiddenCrmLine
         count={result.hiddenCount}
@@ -353,60 +308,55 @@ export function ChampionsListView({ result, params }: { result: ChampionListResu
         noun="champion records at agencies"
       />
 
-      {/* Results */}
       {total === 0 ? (
         result.isFiltered ? (
-          <EmptyState asset={<EmptyStateIcon icon={SearchIcon} />} title="No champion records match these filters" description="Clear the filters to see every record.">
-            <Button variant="secondary" onClick={() => go(hrefFor(params, { status: null, buyingRole: null, country: null, owner: null }))}>
-              Clear filters
-            </Button>
+          <EmptyState
+            title="No champion records match these filters"
+            action={
+              <Button variant="secondary" onClick={clearFilters}>
+                Clear filters
+              </Button>
+            }
+          >
+            Clear the filters to see every record.
           </EmptyState>
         ) : (
-          <EmptyState
-            asset={<EmptyStateIcon icon={UsersIcon} />}
-            title="No champion records yet"
-            description="Open a person whose role in a drone program is proven, and choose Make possible champion."
-          />
+          <EmptyState title="No champion records yet">Open a person whose role in a drone program is proven, and choose Make possible champion.</EmptyState>
         )
       ) : (
-        <Box display="flex" flexDirection="column" gap="spacing.6">
+        <div className={c.stack} style={{ gap: "var(--s5)" }}>
           {params.groupBy === "none"
-            ? groups.map((g) => (
-                <ChampionsTable key={g.key} rows={g.rows} title={`${range} · newest first`} isPending={isPending} onOpen={go} />
-              ))
+            ? groups.map((g) => <ChampionsTable key={g.key} rows={g.rows} title={`${range}, newest first`} isPending={isPending} onOpen={go} />)
             : groups.map((g) => (
                 <ChampionsTable
                   key={g.key}
                   rows={g.rows}
-                  title={`${groupTitle(params.groupBy, g.key, g.rows)} · ${g.rows.length} on this page`}
+                  title={`${groupTitle(params.groupBy, g.key, g.rows)}, ${g.rows.length} on this page`}
                   isPending={isPending}
                   onOpen={go}
                 />
               ))}
-          <Box display="flex" justifyContent="center" alignItems="center" gap="spacing.5">
+          <div className={k.tableFoot} style={{ justifyContent: "center", gap: "var(--s4)" }}>
             <Button
-              variant="tertiary"
-              size="small"
-              icon={ChevronLeftIcon}
-              isDisabled={page <= 1 || isPending}
-              onClick={() => go(hrefFor(params, { page: page - 1 > 1 ? String(page - 1) : null }))}
+              variant="text"
+              disabled={page <= 1 || isPending}
+              onClick={() =>
+                go(
+                  hrefFor(params, {
+                    page: page - 1 > 1 ? String(page - 1) : null,
+                  }),
+                )
+              }
             >
               Previous
             </Button>
-            <Text size="small" color="surface.text.gray.muted">{`Page ${page} of ${pageCount} · ${range}`}</Text>
-            <Button
-              variant="tertiary"
-              size="small"
-              icon={ChevronRightIcon}
-              iconPosition="right"
-              isDisabled={page >= pageCount || isPending}
-              onClick={() => go(hrefFor(params, { page: String(page + 1) }))}
-            >
+            <span className={k.small}>{`Page ${page} of ${pageCount}, ${range}`}</span>
+            <Button variant="text" disabled={page >= pageCount || isPending} onClick={() => go(hrefFor(params, { page: String(page + 1) }))}>
               Next
             </Button>
-          </Box>
-        </Box>
+          </div>
+        </div>
       )}
-    </Box>
+    </div>
   );
 }

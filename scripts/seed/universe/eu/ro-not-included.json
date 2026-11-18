@@ -1,0 +1,75 @@
+{
+  "country": "RO",
+  "not_included": [
+    {
+      "native_name": "Servicii publice județene și locale Salvamont (40)",
+      "proof_url": "https://www.salvamontromania.ro/servicii-publice.php?serviciu=judetean",
+      "reason": "Mountain rescue services of the county and town councils (map §B). The Salvamont România list gives short labels ('Salvamont Arges'), not the legal names, and most are departments of a county council (an account). Gap: add those that are separate legal bodies with their own fiscal code."
+    },
+    {
+      "native_name": "Poliția Locală of the 103 municipii (and the Bucharest Direcția Generală de Poliție Locală și Control and sector local police)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Local police are institutions of the municipiu, which is the account (Cluj-Napoca and Suceava local police already exist). Several are separate buyers on TED (DGPLC București, DGPL Sector 3 and 6, Pitești, Galați, Sector 2). Gap: split out on evidence."
+    },
+    {
+      "native_name": "Orașe (216) and comune (2,862)",
+      "proof_url": "https://legislatie.just.ro/Public/DetaliiDocument/194890",
+      "reason": "Cut at the 103 municipii, the level the map names for local police (§B)."
+    },
+    {
+      "native_name": "Sectors 1–6 of Municipiul București",
+      "proof_url": "https://legislatie.just.ro/Public/DetaliiDocument/194890",
+      "reason": "Parts of Municipiul București (account); not split."
+    },
+    {
+      "native_name": "Serviciul de Ambulanță Județean Harghita",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "No TED notice under its name found; no official list of the ambulance services could be read (ms.ro). Gap."
+    },
+    {
+      "native_name": "Penitenciare-spital (6), Centrul de Detenţie Brăila – Tichileşti, Centrul de Detenţie Craiova, Centrul Educativ Buziaş, Centrul Educativ Târgu Ocna, ULACPP, Școala Națională de Poliție Penitenciară",
+      "proof_url": "https://anp.gov.ro/organizare/unitati-subordonate/",
+      "reason": "Prison hospitals, juvenile centres, the ANP's central logistics buyer and the school; ANP (account) covers them. The 34 penitenciare are imported."
+    },
+    {
+      "native_name": "Grupările de jandarmi mobile; Centrul de Perfecționare a Pregătirii Cadrelor Jandarmi Gheorgheni",
+      "proof_url": "http://web.archive.org/web/20220313223735/http://www.jandarmeriaromana.ro/organizarea-jandarmeriei",
+      "reason": "Mobile gendarmerie groups and training centres under IGJR (account)."
+    },
+    {
+      "native_name": "Punctele de trecere a frontierei, Centrul de Supraveghere Aeroporturi București, border police schools, Baza de Reparații Nave Brăila",
+      "proof_url": "https://www.politiadefrontiera.ro/ro/main/pg-structuri-subordonate-19.html",
+      "reason": "Units under IGPF or its territorial inspectorates (accounts)."
+    },
+    {
+      "native_name": "IGSU schools, Centrul Național pentru Securitate la Incendiu și Protecție Civilă, Baza pentru Logistică, Baza de Reparații Dragalina, CNPPMSU",
+      "proof_url": "https://igsu.ro/unitati-subordonate?page=10",
+      "reason": "Support and training units under IGSU (account)."
+    },
+    {
+      "native_name": "Poliția Militară (MApN)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Not a separate buyer: MApN buys through its military units (Ministerul Apărării Naționale imported)."
+    },
+    {
+      "native_name": "Direcții silvice Romsilva (41) and national park administrations",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Branches of Romsilva (imported) under its fiscal code; two park administrations have their own (Piatra Craiului, Cheile Bicazului-Hășmaș). Gap: add park administrations on evidence."
+    },
+    {
+      "native_name": "Garda Națională de Mediu county commissariats",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Under the Comisariatul General (imported)."
+    },
+    {
+      "native_name": "Smaller airports (Caransebeș, Tuzla) and Unitatea Specială de Aviație",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "No TED buyer of their own found; not on the map."
+    },
+    {
+      "native_name": "Inspectoratul General al Poliției Române, IGSU, IGJR, IGPF, IGAv, MAI, DGPMB, ISU București-Ilfov, Municipiul Cluj-Napoca, Municipiul Suceava",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Already accounts (leads-first)."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "country": "ES",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Agencia Estatal de Seguridad Aérea (AESA)", "url": "https://www.seguridadaerea.gob.es/es/ambitos/drones/operaciones-uas-drones/operaciones-con-uas-drones---categoria-especifica" },
+  "stateOperations": {
+    "summary": "Police, customs, search and rescue, firefighting, border and coastguard flights are \"actividades o servicios no EASA\" under Real Decreto 517/2024 (country map F1). A public body flying its own drones authorises itself (art. 17.2); a contractor flying for it needs an AESA authorisation or a national STS-ES declaration. Police forces are exempt from AESA operator registration; their drones go in the Interior ministry's own register.",
+    "published": "No list of NO-EASA activities, self-authorisations or contractor declarations is published (the AESA NO EASA pages carry only guides). But municipal police and fire bodies that chose EU STS declarations do appear by name in AESA's public STS declaration list (below).",
+    "evidence": [
+      { "url": "https://www.seguridadaerea.gob.es/es/ambitos/drones/actividades-o-servicios-no-easa-con-uas/actividades-no-easa-indirectas", "words": "Realizadas por un operador de UAS en nombre de un organismo público" },
+      { "url": "https://www.seguridadaerea.gob.es/sites/default/files/Listado-Registro-EASA-DO-STS-EU.pdf", "words": "AYUNTAMIENTO DE SANTANDER (POLICIA LOCAL)" }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Listado de operadores que han presentado una declaración operacional para un escenario estándar europeo (actualización periódica)",
+      "publisher": "Agencia Estatal de Seguridad Aérea (AESA)",
+      "url": "https://www.seguridadaerea.gob.es/sites/default/files/Listado-Registro-EASA-DO-STS-EU.pdf",
+      "kind": "declaration",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 420,
+      "columns": ["Operador", "STS-01", "STS-02"],
+      "publicSafetyRows": "yes, 10 seen: AJUNTAMENT DE CALVIA (POLICIA LOCAL), AYUNTAMIENTO DE ÁGUILAS (POLICIA LOCAL), AYUNTAMIENTO DE BURGOS (POLICÍA LOCAL DE BURGOS), AYUNTAMIENTO DE GALDAR (POLICIA LOCAL UDRON), AYUNTAMIENTO DE MURCIA (SERVICIO DE PROTECCIÓN CIVIL), AYUNTAMIENTO DE SANTANDER (POLICIA LOCAL), AYUNTAMIENTO SANT FELIU DE LLOBREGAT (POLICIA LOCAL ...), POLICÍA LOCAL MÁLAGA (UNIDAD DRONES), CONSORCIO DE PREVENCION EXTINCION DE INCENDIOS Y SALVAMENTO ISLA DE TENERIFE, CABILDO INSULAR DE LANZAROTE",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "Informe realizado el: viernes, 06 de noviembre de 2026",
+      "connector": "needs a new connector: a PDF list (27 pages, text layer). The STS-01/STS-02 marks are graphics and do not come out as text, so only the operator name is readable",
+      "evidence": [
+        { "url": "https://www.seguridadaerea.gob.es/sites/default/files/Listado-Registro-EASA-DO-STS-EU.pdf", "words": "Operadores: 420 STS-01: 406 STS-02: 103" },
+        { "url": "https://www.seguridadaerea.gob.es/sites/default/files/Listado-Registro-EASA-DO-STS-EU.pdf", "words": "POLICÍA LOCAL MÁLAGA (UNIDAD DRONES)" }
+      ],
+      "notes": "New since the earlier AESA check (that one was the authorisation list, 0 public-safety rows). STS-02 is BVLOS with C6-class drones, and EASA lists DJI Dock 3 / Matrice 4D series with class mark C6 (STS 02), so an STS-02 declarant is worth checking for a dock, never proof of one."
+    },
+    {
+      "name": "Listado de operadores autorizados para actividades EASA",
+      "publisher": "Agencia Estatal de Seguridad Aérea (AESA)",
+      "url": "https://www.seguridadaerea.gob.es/sites/default/files/Registro%20autorizaciones_EASA.pdf",
+      "kind": "operational_authorisation",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 104,
+      "columns": ["CÓDIGO_AUTOR", "OPERADOR", "LOCALIZACIÓN", "TIPO", "SAIL", "OBSERVACIONES"],
+      "publicSafetyRows": "none seen",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "Informe realizado el: 06 11 2026",
+      "connector": "needs a new connector: PDF table (5 pages, text layer). Already checked by the earlier connector work: 0 public-safety rows",
+      "evidence": [
+        { "url": "https://www.seguridadaerea.gob.es/sites/default/files/Registro%20autorizaciones_EASA.pdf", "words": "AUTORIZACIONES OPERACIONALES CON UAS EN CATEGORÍA ESPECIFICA DE ACUERDO AL REGLAMENTO (UE) 219/947 ... Numero autorizaciones: 104" }
+      ],
+      "notes": "OBSERVACIONES gives BVLOS and segregated-airspace notes (\"Espacio Aéreo Temporalmente Segregado (TSA)\"); no dock word found."
+    },
+    {
+      "name": "Listado de operadores autorizados para actividades EASA para la PDRA.S01.F",
+      "publisher": "Agencia Estatal de Seguridad Aérea (AESA)",
+      "url": "https://www.seguridadaerea.gob.es/sites/default/files/Registro%20autorizaciones_EASA_PDRA-S01-F.pdf",
+      "kind": "operational_authorisation",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 503,
+      "columns": ["authorisation code", "operator", "expiry"],
+      "publicSafetyRows": "none seen (one regional government: JUNTA EXTREMADURA, crop-spraying scope)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "not readable (\"Informe realizado el: #####\")",
+      "connector": "not usable: crop-spraying (fitosanitarias) authorisations only",
+      "evidence": [
+        { "url": "https://www.seguridadaerea.gob.es/sites/default/files/Registro%20autorizaciones_EASA_PDRA-S01-F.pdf", "words": "FICHA OPERACIONES FITOSANITARIAS BAJO LA PDRA.S01.F" }
+      ],
+      "notes": ""
+    },
+    {
+      "name": "Listado de operadores con certificado de operador de UAS ligero (LUC)",
+      "publisher": "Agencia Estatal de Seguridad Aérea (AESA)",
+      "url": "https://www.seguridadaerea.gob.es/sites/default/files/Registro_LUC.pdf",
+      "kind": "luc",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 2,
+      "columns": ["Nº", "OPERADOR", "CÓDIGO AUTORIZACIÓN LUC", "PRIVILEGIOS CONCEDIDOS"],
+      "publicSafetyRows": "none seen (CATUAV SL, FUND ANDALUZA DESARROLLO AEROESPACIAL)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "Informe realizado el: 17 07 2026",
+      "connector": "not worth a connector: two rows",
+      "evidence": [
+        { "url": "https://www.seguridadaerea.gob.es/sites/default/files/Registro_LUC.pdf", "words": "LISTADO DE CERTIFICADOS DE OPERADOR DE UAS LIGERO (LUC)" }
+      ],
+      "notes": ""
+    }
+  ],
+  "notFound": [
+    { "what": "A list of NO-EASA (police, fire, SAR) self-authorisations or contractor declarations (STS-ES-01NE / STS-ES-02NE)", "searched": ["AESA pages Actividades NO EASA directas and indirectas (all links listed: only guides and an ENS certificate)", "AESA page Operaciones con UAS/Drones - Categoría Específica (all PDF links listed)"] },
+    { "what": "The Interior ministry's \"Registro de aeronaves no tripuladas\" (RD 517/2024 art. 53)", "searched": ["country map F2", "Firecrawl: \"AESA listado de operadores UAS categoría específica habilitados publicados\""] },
+    { "what": "A public list of ENAIRE / AESA permanent UAS zone approvals for a fixed site", "searched": ["country map F5 (drones.enaire.es is a JavaScript map, not saved)"] }
+  ],
+  "ownerQuestions": [
+    "The STS declaration list names 8 municipal police units, a civil protection service, a fire consortium and a cabildo. Build a PDF-list connector for it (operator name only; the STS-01/02 marks are images)?"
+  ]
+}

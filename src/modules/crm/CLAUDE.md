@@ -41,3 +41,6 @@
 Account page masthead chip + **Ways in** card (accounts `panels.tsx`); person page **Who can introduce them** (people `panels.tsx`); accounts list **Way in** column + filter (`v_dfr_account_profile.way_in`); Settings › **CRM sync**.
 
 **Verify:** `npx vitest run src/modules/crm`; DB: `RUN_DB_TESTS=1 npx vitest run tests/db/p6c-crm.test.ts`. Dogfood: Argus on `ARGUS_FIXTURE_FILE=scripts/seed/crm-fixture.example.json`, FlytForce live (`FLYTFORCE_MCP_URL` + key in `.env.local`), then Settings › CRM sync › Sync now. Migrations `20261030190000` (P6c), `20261031100000` (S-local-15), `20261031110000`–`20261031130000` (`match_crm_links`: no cap, incremental via `matched_at`, inlined similarity because `top_account_matches` checks `authorize()` and is empty for the service role).
+
+## V7-11a (10 Nov 2026)
+- Deleted unused Blade UI: `WaysInCard`/`WaysInPanel`, `IntroducersView`/`IntroducersPanel`, `WayInChip`, `CrmChips`. `HiddenCrmLine` and Settings › Integrations (`CrmSyncSettingsView`) are in the kit.

@@ -3,12 +3,13 @@ import { cache } from "react";
 import { z } from "zod";
 import { listAppUsers } from "@/modules/admin/server";
 import { CONFIDENCE_LABELS, DFR_STAGES, factSentence, factWhen } from "@/modules/claims";
+import { APPROACHABLE_CONTACT_STATUSES, CONTACT_STATUSES } from "@/modules/champions";
 import { requireUser } from "@/shared/auth/session";
 import { selectAll } from "@/shared/paging";
 import { createClient } from "@/shared/supabase/server";
 import { checkApproachable } from "../rules/approachable";
 import { DEFAULT_LEAD_PARAMS, leadCandidate, type DockClaimInput } from "../rules/qualification";
-import { DISQUALIFY_REASONS, LEAD_STATUSES } from "../rules/vocab";
+import { LEAD_CLOSE_REASONS, LEAD_STATUSES } from "../rules/vocab";
 import type { LeadCandidateView, LeadChampionView, LeadView, LeadsPageView } from "./types";
 
 // Reads for the Leads page (P7). Cross-module reads of account, claim,
@@ -45,7 +46,7 @@ const championRow = z.object({
   id: z.uuid(),
   agency_account_id: z.uuid(),
   person_id: z.uuid(),
-  status: z.enum(["candidate", "engaged", "champion", "lost"]),
+  contact_status: z.enum(CONTACT_STATUSES).nullable(),
   employment_id: z.uuid().nullable(),
   person: z.object({ full_name: z.string(), merged_into_id: z.uuid().nullable() }),
 });
@@ -58,7 +59,7 @@ const leadRow = z.object({
   champion_id: z.uuid(),
   first_signal_claim_id: z.uuid(),
   status: z.enum(LEAD_STATUSES),
-  disqualify_reason: z.enum(DISQUALIFY_REASONS).nullable(),
+  disqualify_reason: z.enum(LEAD_CLOSE_REASONS).nullable(),
   disqualify_note: z.string().nullable(),
   qualified_by_user_id: z.uuid(),
   qualified_at: z.string(),
@@ -72,20 +73,39 @@ const leadRow = z.object({
 const dockSentence = (d: z.infer<typeof dockRow>, accountName: string) =>
   factSentence({ claimType: "dock_deployment", accountName, personName: null, value: d.value, stage: d.stage, eventDate: null, datePrecision: null });
 
-/** Every Tier 1/2 agency with a Proven DJI dock fact, checked against rule 9.12. */
-async function loadStandings(supabase: Supabase): Promise<{ candidates: LeadCandidateView[]; almost: LeadCandidateView[] }> {
+/**
+ * Every Tier 1/2 agency with a Proven DJI dock fact, checked against rule 9.12.
+ * `onlyAccountId`: the same check for one agency (account page Lead card, Signals drawer) without loading them all.
+ */
+/**
+ * An `in` filter over many ids, 150 at a time: thousands of uuids in one request address are refused (owner
+ * decision 25 made ~2,900 accounts Tier 1–2).
+ */
+async function inChunks<T>(ids: string[], read: (part: string[]) => Promise<T[]>): Promise<T[]> {
+  const out: T[] = [];
+  for (let i = 0; i < ids.length; i += 150) out.push(...(await read(ids.slice(i, i + 150))));
+  return out;
+}
+
+async function loadStandings(supabase: Supabase, onlyAccountId?: string): Promise<{ candidates: LeadCandidateView[]; almost: LeadCandidateView[] }> {
   // NFR-12: every Tier 1/2 agency, page by page (PostgREST stops each request at 1000 rows).
-  const profiles = await selectAll((from, to) => supabase.from("v_dfr_account_profile").select("account_id, canonical_name, country_code, parent_account_id, tier").in("tier", [1, 2]).order("account_id").range(from, to), { what: "agencies" });
+  const profiles = await selectAll((from, to) => {
+    const q = supabase.from("v_dfr_account_profile").select("account_id, canonical_name, country_code, parent_account_id, tier").in("tier", [1, 2]);
+    return (onlyAccountId ? q.eq("account_id", onlyAccountId) : q).order("account_id").range(from, to);
+  }, { what: "agencies" });
   const accounts = z.array(profileRow).parse(profiles);
   if (accounts.length === 0) return { candidates: [], almost: [] };
   const ids = accounts.map((a) => a.account_id);
   const subjectIds = ids; // S-local-30: only the agency's own dock facts count
 
   const [docks, champions, suppression, openLeads] = await Promise.all([
-    selectAll((from, to) => supabase.from("claim").select("id, subject_account_id, confidence, confidence_override, value, event_date, date_precision, stage").eq("claim_type", "dock_deployment").neq("status", "archived").in("subject_account_id", subjectIds).order("id").range(from, to), { what: "dock facts" }),
-    selectAll((from, to) => supabase.from("champion").select("id, agency_account_id, person_id, status, employment_id, person(full_name, merged_into_id)").in("agency_account_id", ids).order("id").range(from, to), { what: "champions" }),
+    inChunks(subjectIds, (part) => selectAll((from, to) => supabase.from("claim").select("id, subject_account_id, confidence, confidence_override, value, event_date, date_precision, stage").eq("claim_type", "dock_deployment").neq("status", "archived").in("subject_account_id", part).order("id").range(from, to), { what: "dock facts" })),
+    inChunks(ids, (part) => selectAll((from, to) => supabase.from("champion").select("id, agency_account_id, person_id, contact_status, employment_id, person(full_name, merged_into_id)").in("agency_account_id", part).order("id").range(from, to), { what: "champions" })),
     selectAll((from, to) => supabase.from("v_suppression_effective").select("account_id, email").range(from, to), { what: "suppression rows" }),
-    selectAll((from, to) => supabase.from("lead").select("account_id").neq("status", "disqualified").order("account_id").range(from, to), { what: "leads" }),
+    selectAll((from, to) => {
+      const q = supabase.from("lead").select("account_id").neq("status", "disqualified");
+      return (onlyAccountId ? q.eq("account_id", onlyAccountId) : q).order("account_id").range(from, to);
+    }, { what: "leads" }),
   ]);
   const dockClaims = z.array(dockRow).parse(docks);
   const champs = z.array(championRow).parse(champions).filter((c) => c.person.merged_into_id === null);
@@ -117,13 +137,13 @@ async function loadStandings(supabase: Supabase): Promise<{ candidates: LeadCand
       const job = jobRows.find((j) => j.id === c.employment_id) ?? jobRows.find((j) => j.person_id === c.person_id && j.account_id === a.account_id) ?? null;
       const mails = (emailsByPerson.get(c.person_id) ?? []).map((e) => ({ email: e.email, status: e.status, suppressed: suppressedEmails.has(e.email.toLowerCase()) }));
       const r = checkApproachable({
-        championStatus: c.status,
+        contactStatus: c.contact_status,
         emails: mails,
         employment: job ? { endDate: job.end_date ? new Date(job.end_date) : null, lastVerifiedAt: job.last_verified_at ? new Date(job.last_verified_at) : null } : null,
         accountSuppressed: suppressedAccounts.has(a.account_id),
         now,
       });
-      return { championId: c.id, personId: c.person_id, name: c.person.full_name, title: job?.title ?? null, status: c.status, email: r.email, approachable: r.approachable, reasons: r.reasons };
+      return { championId: c.id, personId: c.person_id, name: c.person.full_name, title: job?.title ?? null, contactStatus: c.contact_status, email: r.email, approachable: r.approachable, reasons: r.reasons };
     });
     const result = leadCandidate({
       agencyAccountId: a.account_id,
@@ -133,7 +153,7 @@ async function loadStandings(supabase: Supabase): Promise<{ candidates: LeadCand
         const job = jobRows.find((j) => j.id === c.employment_id) ?? jobRows.find((j) => j.person_id === c.person_id && j.account_id === a.account_id) ?? null;
         return {
           id: c.id,
-          championStatus: c.status,
+          contactStatus: c.contact_status,
           emails: (emailsByPerson.get(c.person_id) ?? []).map((e) => ({ email: e.email, status: e.status, suppressed: suppressedEmails.has(e.email.toLowerCase()) })),
           employment: job ? { endDate: job.end_date ? new Date(job.end_date) : null, lastVerifiedAt: job.last_verified_at ? new Date(job.last_verified_at) : null } : null,
           accountSuppressed: suppressedAccounts.has(a.account_id) || (v ? false : false),
@@ -163,13 +183,12 @@ async function loadStandings(supabase: Supabase): Promise<{ candidates: LeadCand
   return { candidates: candidates.sort(byName), almost: almost.sort(byName) };
 }
 
-async function loadLeads(supabase: Supabase): Promise<LeadView[]> {
+async function loadLeads(supabase: Supabase, onlyAccountId?: string): Promise<LeadView[]> {
+  const leadQ = supabase
+    .from("lead")
+    .select("id, account_id, champion_id, first_signal_claim_id, status, disqualify_reason, disqualify_note, qualified_by_user_id, qualified_at, disqualified_by, disqualified_at, account:account!lead_account_id_fkey(canonical_name), champion:champion(person(full_name)), brief:brief!brief_lead_id_fkey(id, status)");
   const [{ data, error }, users, stale] = await Promise.all([
-    supabase
-      .from("lead")
-      .select("id, account_id, champion_id, first_signal_claim_id, status, disqualify_reason, disqualify_note, qualified_by_user_id, qualified_at, disqualified_by, disqualified_at, account:account!lead_account_id_fkey(canonical_name), champion:champion(person(full_name)), brief:brief!brief_lead_id_fkey(id, status)")
-      .order("qualified_at", { ascending: false })
-      .limit(500),
+    (onlyAccountId ? leadQ.eq("account_id", onlyAccountId) : leadQ).order("qualified_at", { ascending: false }).limit(500),
     listAppUsers(),
     supabase.from("v_brief_stale").select("brief_id, stale"),
   ]);
@@ -184,11 +203,12 @@ async function loadLeads(supabase: Supabase): Promise<LeadView[]> {
   const championIds = [...new Set(rows.filter((r) => r.status !== "disqualified").map((r) => r.champion_id))];
   const [champs, staleChamps] = championIds.length
     ? await Promise.all([
-        supabase.from("champion").select("id, status").in("id", championIds),
+        supabase.from("champion").select("id, contact_status").in("id", championIds),
         supabase.from("v_stale_records").select("ref_id").eq("kind", "contact_role").in("ref_id", championIds),
       ])
     : [{ data: [] }, { data: [] }];
-  const lostChampions = new Set((champs.data ?? []).filter((c) => c.status === "lost").map((c) => c.id));
+  // S-local-33: a lead's contact must stay Champion or Decision maker.
+  const lostChampions = new Set((champs.data ?? []).filter((c) => !(APPROACHABLE_CONTACT_STATUSES as readonly (string | null)[]).includes(c.contact_status)).map((c) => c.id));
   const staleChampions = new Set((staleChamps.data ?? []).map((c) => c.ref_id));
   return rows.map((r) => {
     const openBrief = r.brief.find((b) => b.status !== "archived") ?? r.brief[0] ?? null;
@@ -213,7 +233,7 @@ async function loadLeads(supabase: Supabase): Promise<LeadView[]> {
         r.status === "disqualified"
           ? []
           : [
-              ...(!c || c.status === "archived" || (c.confidence_override ?? c.confidence) !== "confirmed" ? (["dock_not_proven"] as const) : []),
+              ...(!c || c.status === "archived" || (c.confidence_override ?? c.confidence) !== "verified" ? (["dock_not_proven"] as const) : []),
               ...(lostChampions.has(r.champion_id) ? (["champion_lost"] as const) : []),
               ...(staleChampions.has(r.champion_id) ? (["champion_not_verified"] as const) : []),
             ],
@@ -226,14 +246,17 @@ export const getLeadsPage = cache(async (): Promise<LeadsPageView> => {
   const user = await requireUser();
   const supabase = await createClient();
   const [standings, leads] = await Promise.all([loadStandings(supabase), loadLeads(supabase)]);
-  return { ...standings, leads, canQualify: user.tokenRole !== null };
+  return { ...standings, leads, canQualify: user.tokenRole === "approver" || user.tokenRole === "admin" };
 });
 
 /** The account page's Lead card: this agency's standing and its open lead, if any. */
 export const getAccountLead = cache(async (accountId: string): Promise<{ lead: LeadView | null; standing: LeadCandidateView | null }> => {
-  const page = await getLeadsPage();
+  await requireUser();
+  const supabase = await createClient();
+  // One agency only (before: the whole Leads page per call).
+  const [standings, leads] = await Promise.all([loadStandings(supabase, accountId), loadLeads(supabase, accountId)]);
   return {
-    lead: page.leads.find((l) => l.accountId === accountId && l.status !== "disqualified") ?? page.leads.find((l) => l.accountId === accountId) ?? null,
-    standing: page.candidates.find((c) => c.accountId === accountId) ?? page.almost.find((c) => c.accountId === accountId) ?? null,
+    lead: leads.find((l) => l.status !== "disqualified") ?? leads[0] ?? null,
+    standing: standings.candidates[0] ?? standings.almost[0] ?? null,
   };
 });

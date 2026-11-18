@@ -1,38 +1,18 @@
 "use client";
 
-import {
-  ActionList,
-  ActionListItem,
-  Badge,
-  Box,
-  Dropdown,
-  DropdownOverlay,
-  SelectInput,
-  Tooltip,
-  TooltipInteractiveWrapper,
-} from "@razorpay/blade/components";
+import { useId } from "react";
+import k from "@/shared/kit/kit.module.css";
 import { LabelWithHelp, type FieldHelpContent } from "@/shared/ui/field-help";
 import { BUYING_ROLE_WORDS, CHAMPION_STATUS_WORDS, PROGRAM_ROLE_WORDS } from "@/shared/ui/words";
 import { BUYING_ROLES, CHAMPION_ROLES, type BuyingRole, type ChampionRole, type ChampionStatus } from "../rules/vocab";
 
-const STATUS_COLOR = {
-  candidate: "information",
-  engaged: "notice",
-  champion: "positive",
-  lost: "neutral",
-} as const satisfies Record<ChampionStatus, "information" | "notice" | "positive" | "neutral">;
-
 /** Champion status in plain words; the one-line meaning sits in a tooltip. */
-export function ChampionStatusBadge({ status, size = "small" }: { status: ChampionStatus; size?: "xsmall" | "small" | "medium" }) {
+export function ChampionStatusBadge({ status }: { status: ChampionStatus; size?: "xsmall" | "small" | "medium" }) {
   const words = CHAMPION_STATUS_WORDS[status];
   return (
-    <Tooltip content={words.hint}>
-      <TooltipInteractiveWrapper>
-        <Badge color={STATUS_COLOR[status]} size={size}>
-          {words.label}
-        </Badge>
-      </TooltipInteractiveWrapper>
-    </Tooltip>
+    <span title={words.hint} style={{ fontWeight: 500 }}>
+      {words.label}
+    </span>
   );
 }
 
@@ -58,27 +38,30 @@ export function Choice({
   /** Adds a "?" next to the label that explains each choice. */
   help?: FieldHelpContent;
 }) {
+  const id = useId();
   return (
-    <Box width="100%" display="flex" flexDirection="column" gap="spacing.2">
-      {help && <LabelWithHelp label={label} help={help} />}
-      <Dropdown selectionType="single">
-        <SelectInput
-          {...(help ? { accessibilityLabel: label } : { label })}
-          value={value ?? NONE}
-          onChange={({ values }) => {
-            const v = values[0];
-            onChange(!v || v === NONE ? null : v);
-          }}
-        />
-        <DropdownOverlay>
-          <ActionList>
-            {[{ value: NONE, title: noneLabel, description: undefined }, ...options].map((o) => (
-              <ActionListItem key={o.value} title={o.title} value={o.value} description={o.description} />
-            ))}
-          </ActionList>
-        </DropdownOverlay>
-      </Dropdown>
-    </Box>
+    <div className={k.field} style={{ width: "100%" }}>
+      {help ? (
+        <LabelWithHelp label={label} help={help} />
+      ) : (
+        <label htmlFor={id} className={k.small}>
+          {label}
+        </label>
+      )}
+      <select
+        id={id}
+        className={k.control}
+        aria-label={help ? label : undefined}
+        value={value ?? NONE}
+        onChange={(e) => onChange(!e.target.value || e.target.value === NONE ? null : e.target.value)}
+      >
+        {[{ value: NONE, title: noneLabel }, ...options].map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.title}
+          </option>
+        ))}
+      </select>
+    </div>
   );
 }
 

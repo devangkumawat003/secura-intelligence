@@ -326,8 +326,16 @@ export async function saveRegisterAction(input: z.input<typeof registerSchema>):
     const parsed = registerSchema.safeParse(input);
     if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Check the form." };
     const r = parsed.data;
-    const config = r.adapter === "ocds" ? ocdsConfigSchema.parse(r.config) : r.config;
     const supabase = await createClient();
+    // The form edits only some config keys; keep the others a register already has (AusTender's `country` and `cpv`).
+    let kept: Record<string, unknown> = {};
+    if (r.feedId) {
+      const { data: prev } = await supabase.from("feed").select("config, adapter").eq("id", r.feedId).maybeSingle();
+      if (prev?.adapter === r.adapter && prev.config && typeof prev.config === "object" && !Array.isArray(prev.config)) kept = { ...(prev.config as Record<string, unknown>) };
+      // The keys the form shows are the form's, so clearing one (e.g. the words) returns it to its default.
+      for (const key of ["apiUrl", "noticeUrl", "register", "words"]) delete kept[key];
+    }
+    const config = r.adapter === "ocds" ? ocdsConfigSchema.parse({ ...kept, ...r.config }) : { ...kept, ...r.config };
     const { error } = await supabase.rpc("set_register_feed", {
       // A new register: the RPC inserts when the id is null (generated types do not allow null).
       p_feed_id: r.feedId ?? (null as unknown as string),

@@ -6,9 +6,10 @@ import { requireUser } from "@/shared/auth/session";
 import type { Json } from "@/shared/db/types";
 import { createClient } from "@/shared/supabase/server";
 import { validateClaimDraft } from "../../rules/claim-types";
+import { stageScopeFromWords, withStageScope } from "../../rules/stage-scope";
 import { CLAIM_TYPES, DATE_PRECISIONS, DFR_STAGES } from "../../rules/vocab";
 import { claimDbMessage } from "./errors";
-import { archiveEmptyFact, findUndatedTwins, setStatedDate } from "./steps";
+import { archiveEmptyFact, findDatedTwin, findUndatedTwins, setStatedDate } from "./steps";
 
 /**
  * Create a fact from proof already on a saved page, through the SAME write path
@@ -17,8 +18,8 @@ import { archiveEmptyFact, findUndatedTwins, setStatedDate } from "./steps";
  *
  * With no stated date, an existing non-archived fact with the same agency + kind
  * (+ stage, + person) gets this proof instead of a twin (`createdNew: false`).
- * With a stated date, a new fact is created; the claim key (rule 9.4) then
- * suggests combining it with a same-month twin on the fact page.
+ * With a stated date, a fact of the same agency + kind (+ stage, + person; docks: vendor and site) dated in the
+ * same month gets this proof (owner decision 25, rule 9.4 v2); otherwise a new fact is created.
  */
 export type FactFromProofInput = {
   claimType: string;
@@ -65,8 +66,24 @@ const inputSchema = z.object({
 /** captured_via allows manual | ai_extract: an approved import row is a person's decision, so "manual". */
 const capturedVia = (origin: FactFromProofInput["origin"]) => (origin === "ai" ? "ai_extract" : "manual");
 
+/** A Supabase client acting as a signed-in user (the person's request client, or the Auto-accept job's). */
+export type FactWriteClient = Awaited<ReturnType<typeof createClient>>;
+
 export async function createFactFromProof(input: FactFromProofInput): Promise<FactFromProofResult> {
   await requireUser();
+  try {
+    return await createFactFromProofWith(await createClient(), input);
+  } catch (err) {
+    unstable_rethrow(err); // let Next's redirect / request-time signals through
+    return { ok: false, message: err instanceof Error ? err.message : "The fact could not be saved." };
+  }
+}
+
+/**
+ * The same steps with the caller's client (S-local-51: the Auto-accept job signs in as its own user and
+ * calls exactly these RPCs). The caller has checked the session.
+ */
+export async function createFactFromProofWith(supabase: FactWriteClient, input: FactFromProofInput): Promise<FactFromProofResult> {
   const parsed = inputSchema.safeParse(input);
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "The fact is missing something." };
   const d = parsed.data;
@@ -87,7 +104,6 @@ export async function createFactFromProof(input: FactFromProofInput): Promise<Fa
   }
 
   try {
-    const supabase = await createClient();
     const evidenceArgs = {
       p_source_item_id: d.proof.itemId,
       p_quote: d.proof.quote,
@@ -107,7 +123,35 @@ export async function createFactFromProof(input: FactFromProofInput): Promise<Fa
         const { error } = await supabase.rpc("add_evidence", { p_claim_id: twin.data.id, ...evidenceArgs });
         // Already proof for that fact: nothing to add, the fact stands.
         if (error && error.code !== "23505") return { ok: false, message: claimDbMessage(error, "The proof could not be added") };
+        // S-local-45: new proof about the dock marks the stage fact as about the dock (code; never over a person's choice).
+        if (d.claimType === "stage" && stageScopeFromWords(d.proof.quote) === "dock") {
+          await supabase.rpc("set_stage_scope", {
+            p_claim_id: twin.data.id,
+            p_scope: "dock",
+            p_by_hand: false,
+            p_reason: "S-local-45: the new proof names a dock, drone-in-a-box or DFR",
+          });
+        }
         return { ok: true, claimId: twin.data.id, createdNew: false };
+      }
+    }
+
+    // Owner decision 25: the same fact with a stated date in the same month gets this proof as well.
+    if (d.date) {
+      const twin = await findDatedTwin(supabase, draft, { eventDate: d.date.eventDate, precision: d.date.datePrecision });
+      if (twin.error) return { ok: false, message: twin.error };
+      if (twin.id) {
+        const { error } = await supabase.rpc("add_evidence", { p_claim_id: twin.id, ...evidenceArgs });
+        if (error && error.code !== "23505") return { ok: false, message: claimDbMessage(error, "The proof could not be added") };
+        if (d.claimType === "stage" && stageScopeFromWords(d.proof.quote) === "dock") {
+          await supabase.rpc("set_stage_scope", {
+            p_claim_id: twin.id,
+            p_scope: "dock",
+            p_by_hand: false,
+            p_reason: "S-local-45: the new proof names a dock, drone-in-a-box or DFR",
+          });
+        }
+        return { ok: true, claimId: twin.id, createdNew: false };
       }
     }
 
@@ -115,7 +159,8 @@ export async function createFactFromProof(input: FactFromProofInput): Promise<Fa
       p_claim_type: draft.claimType,
       p_subject_account_id: draft.subjectAccountId ?? undefined,
       p_subject_person_id: draft.subjectPersonId ?? undefined,
-      p_value: draft.value as Json, // plain JSON object validated by CLAIM_VALUE_SCHEMAS
+      // S-local-45: a stage fact is marked dock / drones from its proof quote unless a person chose.
+      p_value: withStageScope(draft.claimType, draft.value as Record<string, unknown>, d.proof.quote) as Json, // plain JSON object validated by CLAIM_VALUE_SCHEMAS
       p_stage: draft.stage ?? undefined,
       p_program: "dfr",
     });
@@ -163,13 +208,26 @@ export async function addProofToFact(input: {
   origin: FactFromProofInput["origin"];
 }): Promise<{ ok: true } | { ok: false; message: string }> {
   await requireUser();
+  try {
+    return await addProofToFactWith(await createClient(), input);
+  } catch (err) {
+    unstable_rethrow(err);
+    console.error("addProofToFact failed", err);
+    return { ok: false, message: "The proof could not be added. Try again." };
+  }
+}
+
+/** addProofToFact with the caller's client (S-local-51). */
+export async function addProofToFactWith(
+  supabase: FactWriteClient,
+  input: { claimId: string; proof: FactFromProofInput["proof"]; origin: FactFromProofInput["origin"] },
+): Promise<{ ok: true } | { ok: false; message: string }> {
   const parsed = z
     .object({ claimId: z.uuid(), proof: inputSchema.shape.proof, origin: inputSchema.shape.origin })
     .safeParse(input);
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "The proof is missing something." };
   const { claimId, proof, origin } = parsed.data;
   try {
-    const supabase = await createClient();
     const { error } = await supabase.rpc("add_evidence", {
       p_claim_id: claimId,
       p_source_item_id: proof.itemId,

@@ -43,3 +43,10 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 24 | Skydata reference list before the letter K | The saved page (`b3e6121c`, cited) starts at K | Other public-sector customers of the likely dock supplier |
 | 25 | Contract end dates for the police, Customs and border guard drone frameworks | Not on the saved TED notices | Switching windows |
 | 26 | Job ads (poliisi.fi jobs, Työmarkkinatori, county career pages) | Not searched | Drone pilot and drone coordinator posts |
+| 27 | Smart Urban eFly seminar (Haaga-Helia, 2025): Sami Hätönen, Poliisi, on drone-in-the-box | Only a LinkedIn post names the speakers (NFR-6); no Haaga-Helia programme page found | Date, programme, Polamk's role |
+| 28 | Maanpuolustuskorkeakoulu Drooniseminaari 28.10.2026 (Santahamina) programme | maanpuolustuskorkeakoulu.fi answered 403; the Wayback copy (`568c1578`) has no programme | Police, Border Guard and rescue speakers |
+| 29 | Pelastustoimen ajankohtaispäivät 2025 (Mikkeli) and 2026 (Pori) programme PDFs on pelastustoimi.fi and intermin.fi | 403 and Firecrawl timeout; the 2026 programme was saved from sata.cloudnc.fi instead (`1e5b0549`); no 2025 programme found | 2025 speakers |
+| 30 | Palopäällystöpäivät 2025 programme (8 to 10 Apr 2025, Tampere-talo) | Only a Facebook post and an issuu magazine (Palopäällystö-lehti 2/2025) carry it | 2025 speakers |
+| 31 | Turvallisuus 2025 fair stage programme (Messukeskus, 8 to 9 Oct 2025) | Not on the saved pages; LinkedIn post only | Rescue department speakers |
+| 32 | SecD-Day 2025 (29 to 30 Jan 2025, Helsinki): Defence Forces presence | valtioneuvosto.fi answered 403 and Firecrawl timed out | Exhibitor and speaker list |
+| 33 | Teemu Veneskari's role: valtioneuvosto.fi names him "erityisasiantuntija" at the Ministry of the Interior (working group on authorities' drone use) | Not saved (403); our roster has him at Kymenlaakso Rescue Department | Whether he moved jobs (a mover, still a drone champion) |

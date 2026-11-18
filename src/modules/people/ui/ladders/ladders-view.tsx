@@ -1,22 +1,8 @@
 "use client";
 
 import { useCallback, useState, useTransition } from "react";
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Card,
-  CardBody,
-  EmptyState,
-  Heading,
-  LayersIcon,
-  Link,
-  Text,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
 import { useRouter } from "next/navigation";
+import { Button, EmptyState, H2, Stack, kitStyles as k } from "@/shared/kit";
 import { ConfirmWithReasonModal } from "@/shared/ui/confirm-with-reason-modal";
 import { DoneCard, DoneOr, useDoneItems } from "@/shared/ui/done-card";
 import { LEVEL_WORDS } from "@/shared/ui/words";
@@ -25,11 +11,19 @@ import { approveLadder, recheckCountryLevels, retireLadder } from "../../server/
 import type { LadderView } from "../../server/ladders/types";
 import { LadderEditor, type EditorStart } from "./ladder-editor";
 
-const STATUS_WORDS: Record<LadderStatus, { label: string; color: "positive" | "neutral" | "notice" }> = {
-  approved: { label: "In use", color: "positive" },
-  draft: { label: "Draft", color: "notice" },
-  retired: { label: "Retired", color: "neutral" },
+const STATUS_WORDS: Record<LadderStatus, { label: string }> = {
+  approved: { label: "In use" },
+  draft: { label: "Draft" },
+  retired: { label: "Retired" },
 };
+
+function ErrorLine({ message }: { message: string }) {
+  return (
+    <p role="alert" className={k.errorText}>
+      {message}
+    </p>
+  );
+}
 
 const ladderId = (l: LadderView) => l.id;
 
@@ -68,21 +62,21 @@ export function LaddersView({
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.6">
-      <Box display="flex" justifyContent="space-between" alignItems="center" gap="spacing.4" flexWrap="wrap">
-        <Text size="small" color="surface.text.gray.muted">
+    <Stack gap={5}>
+      <div className={k.row} style={{ justifyContent: "space-between", gap: "var(--s4)", flexWrap: "wrap" }}>
+        <p className={k.muted} style={{ maxWidth: 720 }}>
           Rank lists are typed in by hand for now. Once a list is approved, every job title at agencies in that country gets
           its level from it; titles that match no rank fall back to a guess from the job title.
-        </Text>
-        {!editing && (
-          <Button variant="primary" icon={ACTION_ICONS.add} onClick={() => startEdit({ ladder: null })}>
+        </p>
+        {!editing ? (
+          <Button variant="primary" onClick={() => startEdit({ ladder: null })}>
             New rank list
           </Button>
-        )}
-      </Box>
+        ) : null}
+      </div>
 
-      {editorDone && <DoneCard message={editorDone} onGone={() => setEditorDone(null)} />}
-      {editing && (
+      {editorDone ? <DoneCard message={editorDone} onGone={() => setEditorDone(null)} /> : null}
+      {editing ? (
         <LadderEditor
           key={editing.ladder?.id ?? "new"}
           start={editing}
@@ -94,14 +88,10 @@ export function LaddersView({
             router.refresh();
           }}
         />
-      )}
+      ) : null}
 
       {countries.size === 0 && !editing ? (
-        <EmptyState asset={<EmptyStateIcon icon={LayersIcon} />}
-          size="small"
-          title="No rank lists yet"
-          description="Add the ranks for a country so job titles there get the right level."
-        />
+        <EmptyState title="No rank lists yet">Add the ranks for a country so job titles there get the right level.</EmptyState>
       ) : (
         [...countries.entries()].map(([code, c]) => (
           <CountryCard
@@ -120,7 +110,7 @@ export function LaddersView({
           />
         ))
       )}
-    </Box>
+    </Stack>
   );
 }
 
@@ -159,36 +149,27 @@ function CountryCard({
   }
 
   return (
-    <Card padding="spacing.5" elevation="none" width="100%">
-      <CardBody>
-        <Box display="flex" flexDirection="column" gap="spacing.4">
-          <Box display="flex" justifyContent="space-between" alignItems="center" gap="spacing.4" flexWrap="wrap">
-            <Heading as="h2" size="small">
-              {name}
-            </Heading>
-            <Button variant="secondary" size="small" icon={ACTION_ICONS.refresh} isLoading={isPending} onClick={runRecheck}>
-              Re-check all levels
-            </Button>
-          </Box>
-          {!hasApproved && (
-            <Text size="small" color="surface.text.gray.muted">
-              No rank list in use here yet, so levels are guessed from job titles.
-            </Text>
-          )}
-          {recheck &&
-            (recheck.ok ? (
-              <DoneCard message={recheck.message} onGone={() => setRecheck(null)} />
-            ) : (
-              <Alert color="negative" emphasis="subtle" isFullWidth description={recheck.message} />
-            ))}
+    <section className={k.sectionBlock}>
+      <Stack gap={3}>
+        <div className={k.row} style={{ justifyContent: "space-between", gap: "var(--s4)", flexWrap: "wrap" }}>
+          <H2>{name}</H2>
+          <Button disabled={isPending} aria-busy={isPending} onClick={runRecheck}>
+            Re-check all levels
+          </Button>
+        </div>
+        {!hasApproved ? <p className={k.muted}>No rank list in use here yet, so levels are guessed from job titles.</p> : null}
+        {recheck ? recheck.ok ? <DoneCard message={recheck.message} onGone={() => setRecheck(null)} /> : <ErrorLine message={recheck.message} /> : null}
+        <ul className={k.plainList}>
           {rows.map((row) => (
-            <DoneOr key={row.id} row={row} onGone={onGone}>
-              <LadderRow ladder={row.item} canApprove={canApprove} typeLabel={typeLabel} onEdit={onEdit} onDone={onDone} />
-            </DoneOr>
+            <li key={row.id}>
+              <DoneOr row={row} onGone={onGone}>
+                <LadderRow ladder={row.item} canApprove={canApprove} typeLabel={typeLabel} onEdit={onEdit} onDone={onDone} />
+              </DoneOr>
+            </li>
           ))}
-        </Box>
-      </CardBody>
-    </Card>
+        </ul>
+      </Stack>
+    </section>
   );
 }
 
@@ -227,93 +208,68 @@ function LadderRow({
   }
 
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      gap="spacing.3"
-      padding="spacing.4"
-      borderRadius="medium"
-      borderWidth="thin"
-      borderColor="surface.border.gray.muted"
-    >
-      <Box display="flex" justifyContent="space-between" alignItems="flex-start" gap="spacing.4" flexWrap="wrap">
-        <Box display="flex" flexDirection="column" gap="spacing.1">
-          <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
-            <Text weight="semibold">{ladder.name}</Text>
-            <Badge size="small" color={status.color}>
-              {status.label}
-            </Badge>
-          </Box>
-          <Text size="small" color="surface.text.gray.muted">
+    <Stack gap={2}>
+      <div className={k.row} style={{ justifyContent: "space-between", alignItems: "flex-start", gap: "var(--s4)", flexWrap: "wrap" }}>
+        <Stack gap={1}>
+          <div className={k.row} style={{ gap: "var(--s3)", flexWrap: "wrap" }}>
+            <b>{ladder.name}</b>
+            <span className={k.small}>{status.label}</span>
+          </div>
+          <span className={k.small}>
             {[
               typeLabel(ladder.agencyType),
               ladder.steps.length === 1 ? "1 rank" : `${ladder.steps.length} ranks`,
               ladder.approvedOn && ladder.status === "approved" ? `approved ${ladder.approvedOn}` : `updated ${ladder.updatedOn}`,
             ].join(" · ")}
-          </Text>
-        </Box>
-        <Box display="flex" gap="spacing.2" flexWrap="wrap">
-          <Button icon={showRanks ? ACTION_ICONS.collapse : ACTION_ICONS.expand} variant="tertiary" size="small" onClick={() => setShowRanks((v) => !v)}>
+          </span>
+        </Stack>
+        <div className={k.row} style={{ gap: "var(--s2)", flexWrap: "wrap" }}>
+          <Button variant="text" aria-expanded={showRanks} onClick={() => setShowRanks((v) => !v)}>
             {showRanks ? "Hide ranks" : "Show ranks"}
           </Button>
-          <Button icon={ACTION_ICONS.edit} variant="tertiary" size="small" isDisabled={isPending} onClick={() => onEdit(ladder)}>
+          <Button variant="text" disabled={isPending} onClick={() => onEdit(ladder)}>
             {ladder.status === "draft" ? "Edit" : "Edit as new draft"}
           </Button>
-          {canApprove && ladder.status === "draft" && (
-            <Button icon={ACTION_ICONS.accept}
-              variant="secondary"
-              size="small"
-              isLoading={isPending}
-              onClick={() => run(() => approveLadder(ladder.id), "The rank list could not be approved. Try again.")}
-            >
+          {canApprove && ladder.status === "draft" ? (
+            <Button disabled={isPending} onClick={() => run(() => approveLadder(ladder.id), "The rank list could not be approved. Try again.")}>
               Approve
             </Button>
-          )}
-          {canApprove && ladder.status !== "retired" && (
-            <Button icon={ACTION_ICONS.archive} variant="tertiary" size="small" isDisabled={isPending} onClick={() => setRetiring(true)}>
+          ) : null}
+          {canApprove && ladder.status !== "retired" ? (
+            <Button variant="text" disabled={isPending} onClick={() => setRetiring(true)}>
               Retire
             </Button>
-          )}
-        </Box>
-      </Box>
+          ) : null}
+        </div>
+      </div>
 
-      {showRanks && (
-        <Box display="flex" flexDirection="column" gap="spacing.2" paddingLeft="spacing.3">
-          {ladder.steps.map((s, i) => (
-            <Box key={s.id} display="flex" gap="spacing.3" flexWrap="wrap" alignItems="baseline">
-              <Text size="small" color="surface.text.gray.muted">{`${i + 1}.`}</Text>
-              <Text size="small" weight="semibold">
-                {s.rankTitle}
-              </Text>
-              {s.rankTitleEn && (
-                <Text size="small" color="surface.text.gray.muted">
-                  {s.rankTitleEn}
-                </Text>
-              )}
-              <Badge size="xsmall" color="neutral">
-                {LEVEL_WORDS[s.level].label}
-              </Badge>
-              {s.aliases.length > 0 && (
-                <Text size="xsmall" color="surface.text.gray.muted">{`also: ${s.aliases.join(", ")}`}</Text>
-              )}
-            </Box>
+      {showRanks ? (
+        <ol className={k.stack} style={{ gap: "var(--s1)", margin: 0, paddingLeft: "var(--s5)" }}>
+          {ladder.steps.map((s) => (
+            <li key={s.id}>
+              <b>{s.rankTitle}</b>
+              {s.rankTitleEn ? <span className={k.muted}>{` ${s.rankTitleEn}`}</span> : null}
+              <span className={k.small}>{` · ${LEVEL_WORDS[s.level].label}`}</span>
+              {s.aliases.length > 0 ? <span className={k.small}>{` · also: ${s.aliases.join(", ")}`}</span> : null}
+            </li>
           ))}
-          {ladder.sources.length > 0 && (
-            <Box display="flex" gap="spacing.3" flexWrap="wrap" marginTop="spacing.2">
-              <Text size="xsmall" color="surface.text.gray.muted">
-                Sources:
-              </Text>
-              {ladder.sources.map((u) => (
-                <Link icon={ACTION_ICONS.external} iconPosition="right" key={u} href={u} target="_blank" rel="noopener noreferrer" size="xsmall">
-                  {hostOf(u)}
-                </Link>
-              ))}
-            </Box>
-          )}
-        </Box>
-      )}
+        </ol>
+      ) : null}
+      {showRanks && ladder.sources.length > 0 ? (
+        <p className={k.small}>
+          {"Sources: "}
+          {ladder.sources.map((u, i) => (
+            <span key={u}>
+              {i > 0 ? ", " : ""}
+              <a href={u} target="_blank" rel="noopener noreferrer">
+                {hostOf(u)}
+              </a>
+            </span>
+          ))}
+        </p>
+      ) : null}
 
-      {error && <Alert color="negative" emphasis="subtle" isFullWidth description={error} />}
+      {error ? <ErrorLine message={error} /> : null}
 
       <ConfirmWithReasonModal
         isOpen={retiring}
@@ -325,7 +281,7 @@ function LadderRow({
         onConfirm={(reason) => run(() => retireLadder(ladder.id, reason), "The rank list could not be retired. Try again.")}
         onDismiss={() => setRetiring(false)}
       />
-    </Box>
+    </Stack>
   );
 }
 

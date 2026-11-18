@@ -145,6 +145,16 @@ export function expectData<R extends { data: unknown; error: { message: string }
 
 export type Tier = "primary" | "strong" | "weak";
 
+/** Owner decision 25 (S-local-56): saves a Fit + Intent score through the app's RPC (80 / 80 = Tier 1). */
+export async function setScore(db: Db, accountId: string, fit = 80, intent = 80): Promise<{ score: number; tier: number }> {
+  const rule = expectData(await serviceClient().from("rule_version").select("id").eq("rule", "scoring").is("valid_to", null).limit(1).single(), "scoring rule");
+  const data = expectData(
+    await db.rpc("save_account_score", { p_account_id: accountId, p_fit: fit, p_intent: intent, p_breakdown: { items: [] }, p_rule_version_id: rule.id }),
+    "save_account_score",
+  );
+  return data as unknown as { score: number; tier: number };
+}
+
 export async function addItem(
   db: Db,
   path: string,
@@ -330,6 +340,18 @@ export async function cleanupRun(runId: string = RUN_ID): Promise<void> {
   await deleteIn("crm_link", "account_id", accounts);
   await deleteIn("crm_link", "person_id", persons);
   await deleteIn("suppression", "account_id", accounts);
+  // S-local-35/36 rows that point at this run's accounts.
+  await deleteIn("account_change", "account_id", accounts);
+  await deleteIn("account_derived_snapshot", "account_id", accounts);
+  await deleteIn("account_watch", "account_id", accounts);
+
+  // S-local-44 program links (and any other links) that touch this run's accounts or claims.
+  const rels = uniq(
+    await selectIds("account_relationship", "from_account_id", accounts),
+    await selectIds("account_relationship", "to_account_id", accounts),
+    await selectIds("account_relationship", "evidence_claim_id", claims),
+  );
+  await deleteIn("account_relationship", "id", rels);
 
   await deleteIn("research_answer", "mention_id", mentions);
   await deleteIn("research_answer", "source_item_id", items);
@@ -352,6 +374,12 @@ export async function cleanupRun(runId: string = RUN_ID): Promise<void> {
   await deleteIn("employment", "id", employments);
   await deleteIn("person_email", "person_id", persons);
   await deleteIn("person", "id", persons);
+  // S-local-51 Auto-accept batches of this run's accounts (after every row that points at them).
+  const batches = await selectIds("auto_accept_batch", "account_id", accounts);
+  await deleteIn("audit_log", "accept_batch_id", batches);
+  await deleteIn("audit_log", "entity_id", batches);
+  await deleteIn("auto_accept_item_review", "batch_id", batches);
+  await deleteIn("auto_accept_batch", "id", batches);
   await deleteIn("account", "id", accounts);
   await deleteIn("source_item", "id", items);
 }

@@ -67,9 +67,12 @@ export {
   type CheckedAnswer,
   type RejectedAnswer,
 } from "./rules/answer-check";
+export { decideDockCount, normaliseDockCounts, readCount, type DockCountBasis, type DockCountChange, type DockCountDecision } from "./rules/dock-counts";
+export { notAgencyKind, type NotAgencyKind, type NotAgencyVerdict } from "./rules/not-agency";
 export {
   READER_JSON_SCHEMA,
   VERIFIER_JSON_SCHEMA,
+  VERIFIER_JSON_SCHEMA_V2,
   readerAgencyToAnswerSet,
   readerOutputSchema,
   verifierOutputSchema,
@@ -79,7 +82,39 @@ export {
 } from "./rules/reader-output";
 export { ReadWithAiButton } from "./ui/read-with-ai-button";
 export { TranslateButton } from "./ui/translate-button";
+export { QuoteTranslate } from "./ui/quote-translate";
 export type * from "./server/types";
 export { RESEARCH_TOOLS, PLAYBOOKS, PLAYBOOK_WORDS, researchStepSchema, agentCapsSchema, agentStopReason, availableTools, discoveryCapsSchema, askPlanSchema, type ResearchTool, type Playbook, type ResearchStep, type AgentCaps, type AgentUsage, type DiscoveryCaps, type AskPlan } from "./rules/research-step";
 export { checkKundliDoc, citedPageIds, KUNDLI_CITE, type KundliCheck } from "./rules/kundli-doc";
 export { countryFromUrl } from "./rules/country-from-url";
+// S-local-51 (owner decision 23): Auto-accept rules (pure).
+export {
+  factEligibility,
+  contactStatusEligibility,
+  jobCheckFromPage,
+  nameAutoLink,
+  looksLikeDock,
+  isGenericAgencyName,
+  undoRatePause,
+  NAME_LINK_MIN,
+  CONTACT_STATUSES_AUTO,
+  type AutoAcceptSkip,
+  type Eligibility,
+  type FactCandidate,
+  type NameCandidate,
+  type NameDecision,
+  type ReviewedBatch,
+  type UndoPauseDecision,
+  type UndoPauseParams,
+} from "./rules/auto-accept";
+export {
+  VERIFIER_REASONS,
+  VERIFIER_V2_FROM_VERSION,
+  identityLines,
+  verifierUserMessage,
+  verifierVerdictsV2Schema,
+  type AgencyIdentity,
+  type VerifierProposal,
+  type VerifierReason,
+  type VerifierVerdictV2,
+} from "./rules/verifier-input";

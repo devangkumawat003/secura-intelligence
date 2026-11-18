@@ -72,7 +72,20 @@ const summary: ValueField = { key: "summary", label: "In your words (optional)",
 
 /** Typed value fields per claim type (mirrors CLAIM_VALUE_SCHEMAS). */
 export const VALUE_FIELDS: Partial<Record<ClaimType, readonly ValueField[]>> = {
-  stage: [summary],
+  // S-local-45: Dock stage counts only facts about the dock; left empty, code reads it from the quote's words.
+  stage: [
+    summary,
+    {
+      key: "scope",
+      label: "What is it about? (optional)",
+      kind: "select",
+      options: [
+        { value: "dock", title: "The dock or DFR programme" },
+        { value: "drones", title: "Drones in general" },
+      ],
+      help: "Left empty, it is read from the quote: dock, drone-in-a-box or DFR words mean the dock.",
+    },
+  ],
   tender: [
     { key: "title", label: "Name of the tender", kind: "text", required: true },
     { key: "reference", label: "Reference number (optional)", kind: "text", placeholder: "RFP-2026-014" },

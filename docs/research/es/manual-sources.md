@@ -38,3 +38,19 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 19 | AENA, Cruz Roja, prisons buyer, Policía Foral law | Not reached | The remaining segments in block B |
 | 20 | DJI dealers selling to local police (Aeromedia, Aicor UAS, Grupo Acre local police cases) | Seen in search results only, not saved | Which dealer sells docks to which town |
 | 21 | Job ads (police drone pilots, drone coordinators) | Not searched | Champions and new drone units |
+
+## Events research (18 Nov 2026)
+
+Pages for the events research (`docs/research/es/events.md`) that the tools could not read, or that sit behind a login. Add them by hand as pasted text with the address, if wanted.
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 1 | Facebook post, Policía Local de La Oliva at Fuerteventura Drone Summit 2026 (facebook.com/PoliciaLocalLaOliva) | Social media is manual only | The unit's talk and the officers named |
+| 2 | Facebook and Instagram posts on SICUR 2026, CADOP 2025 opening, Bomberos de Madrid drone group (GED), Mossos "I Jornada de drons policials" video | Social media is manual only | Speaker names and units |
+| 3 | LinkedIn post by Infodron on Drone City Connect 2025 ("Policía Municipal de Madrid y Asemerpas profundizarán…") and Las Rozas Innova on LocalDrone | No LinkedIn collection (NFR-6) | Names of the Policía Municipal de Madrid speakers at Drone City Connect 2025 |
+| 4 | congresoseguridadclm.es programme page | "Could not find the site" on save (Firecrawl and Wayback too) | Congreso de Seguridad Integral CLM 2026 speakers (a Guardia Civil captain was seen) |
+| 5 | sedexpo.com/actividades/ (web page; the PDF was saved) | "Could not find the site" on save | Days of SEDEXPO 2025 after page 15 of the PDF |
+| 6 | arkauteakademia.euskadi.eus news list | "Could not find the site" on save | Arkaute (Ertzaintza academy) drone study days 2025 and 2026 |
+| 7 | canariasenpleno.com, Gobierno de Canarias drone study day (30 Sep) | `403`, then Firecrawl queue timeout | Speakers from the Canary Islands emergency services |
+| 8 | UNVEX 2024 programme (Barcelona, 4 to 5 June 2024) | Only press pages found; no speaker list saved | Mossos, Guardia Civil, Policía Nacional and UME speakers at UNVEX 2024 |
+| 9 | Interpol Drone Expert Summit 2025 (Ávila) speaker list | The saved Interior page names no speakers | Policía Nacional Unidad Aérea and ASPA speakers |

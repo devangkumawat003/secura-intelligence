@@ -1,36 +1,26 @@
 "use client";
 
-import type { MouseEvent, SyntheticEvent } from "react";
-import { useRouter } from "next/navigation";
-import { Link, type IconComponent } from "@razorpay/blade/components";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
 /**
- * Blade Link that navigates client-side (Blade's Link has no `as`). Keeps a
- * real href, so new-tab and modifier clicks still work.
+ * A client-side link (next/link). Keeps a real href, so new-tab and modifier
+ * clicks still work. `size`, `color` and `icon` are kept for old callers and
+ * ignored: V7 links are plain underlined ink.
  */
 export function AppLink({
   href,
   children,
-  size = "medium",
-  color,
-  icon,
 }: {
   href: string;
-  children: string;
+  children: ReactNode;
   size?: "xsmall" | "small" | "medium" | "large";
   color?: "primary" | "white" | "neutral";
-  icon?: IconComponent;
+  icon?: unknown;
 }) {
-  const router = useRouter();
-  function onClick(event: SyntheticEvent) {
-    const e = event as MouseEvent;
-    e.stopPropagation(); // a link inside a clickable row navigates once
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    router.push(href);
-  }
+  // A link inside a clickable row navigates once.
   return (
-    <Link href={href} onClick={onClick} size={size} color={color} icon={icon}>
+    <Link href={href} onClick={(e) => e.stopPropagation()}>
       {children}
     </Link>
   );

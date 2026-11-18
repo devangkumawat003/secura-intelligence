@@ -1,0 +1,394 @@
+import "server-only";
+import { createClient } from "@supabase/supabase-js";
+import { z } from "zod";
+import type { Database } from "@/shared/db/types";
+import { publicEnv } from "@/shared/env";
+import { serverEnv } from "@/shared/server-env";
+import { createAdminClient } from "@/shared/supabase/admin";
+import { contactStatusEligibility, jobCheckFromPage, nameAutoLink, type AutoAcceptSkip } from "../rules/auto-accept";
+
+/**
+ * The Auto-accept job (owner decision 23, S-local-51). It signs in as the Auto-accept user
+ * (auto-accept@flytbase.com, role approver) and calls the SAME RPCs a person uses, through the same code
+ * as the review screen (accounts › accept-core). Every write carries the run's batch for its account in
+ * the `x-accept-batch` header; each account then shows "Added automatically" with Keep and Undo.
+ *
+ * Order per run: names (auto_accept_names) → facts and job checks (auto_accept_facts) → contact status
+ * (auto_accept_contacts, off until a reader prompt with contact status passes the gate) → MQL
+ * (auto_qualify, qualify_lead with "Qualified automatically", which runs lead_gate). The master switch
+ * `auto_accept` is checked by job_begin; a missing switch row counts as off.
+ *
+ * Never: creates an account or a person, re-decides a name a person decided, overrides a contact status a
+ * person set, marks a brief Ready, or sends anything. `dry` reads only and lists what it would do.
+ */
+export const AUTO_ACCEPT_JOB = "auto_accept";
+export const AUTO_ACCEPT_EMAIL = "auto-accept@flytbase.com";
+export const AUTO_ACCEPT_SWITCHES = ["auto_accept_facts", "auto_accept_contacts", "auto_accept_names", "auto_qualify"] as const;
+type SubSwitch = (typeof AUTO_ACCEPT_SWITCHES)[number];
+
+type Db = ReturnType<typeof createAdminClient>;
+
+export type AutoAcceptJobOptions = {
+  trigger: "job" | "manual";
+  /** List what would be accepted; write nothing (no job_run, no batch). */
+  dry?: boolean;
+  /** With `dry` only: preview as if the master switch and the facts / names / qualify switches were on (contact statuses keep their stored switch). */
+  preview?: boolean;
+  /** Accounts with open AI suggestions handled per run (oldest suggestion first). */
+  maxAccounts?: number;
+  /** Pending names looked at per run. */
+  maxNames?: number;
+  country?: string | null;
+};
+
+export type AutoAcceptAccountReport = {
+  accountId: string;
+  accountName: string;
+  facts: { key: string; question: string; summary: string; ok: boolean; message?: string }[];
+  skipped: Partial<Record<AutoAcceptSkip, number>>;
+  jobChecks: number;
+  contacts: number;
+  mql: string | null;
+};
+
+export type AutoAcceptJobResult = {
+  outcome: "succeeded" | "failed" | "disabled" | "already_running" | "skipped";
+  message: string;
+  dry: boolean;
+  switches: Record<SubSwitch, boolean>;
+  names: { mentionId: string; rawText: string; accountId: string | null; decision: string }[];
+  accounts: AutoAcceptAccountReport[];
+  totals: { batches: number; facts: number; names: number; jobChecks: number; contacts: number; mqls: number; failed: number };
+};
+
+const noSession = { persistSession: false, autoRefreshToken: false };
+
+function emptyResult(dry: boolean, outcome: AutoAcceptJobResult["outcome"], message: string, switches?: Record<SubSwitch, boolean>): AutoAcceptJobResult {
+  return {
+    outcome,
+    message,
+    dry,
+    switches: switches ?? { auto_accept_facts: false, auto_accept_contacts: false, auto_accept_names: false, auto_qualify: false },
+    names: [],
+    accounts: [],
+    totals: { batches: 0, facts: 0, names: 0, jobChecks: 0, contacts: 0, mqls: 0, failed: 0 },
+  };
+}
+
+async function signInBot(): Promise<{ token: string; db: Db } | { error: string }> {
+  const password = serverEnv.AUTO_ACCEPT_PASSWORD;
+  if (!password) return { error: "AUTO_ACCEPT_PASSWORD is not set (run scripts/dev/create-auto-accept-user.ts)" };
+  const db = createClient<Database>(publicEnv.NEXT_PUBLIC_SUPABASE_URL, publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, { auth: noSession });
+  const { data, error } = await db.auth.signInWithPassword({ email: AUTO_ACCEPT_EMAIL, password });
+  if (error || !data.session) return { error: `sign-in as ${AUTO_ACCEPT_EMAIL} failed: ${error?.message ?? "no session"}` };
+  return { token: data.session.access_token, db };
+}
+
+/** The bot's client writing for one batch (header read by current_accept_batch() in SQL). */
+function batchClient(token: string, batchId: string): Db {
+  return createClient<Database>(publicEnv.NEXT_PUBLIC_SUPABASE_URL, publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, {
+    auth: noSession,
+    global: { headers: { Authorization: `Bearer ${token}`, "x-accept-batch": batchId } },
+  });
+}
+
+async function loadSwitches(admin: Db): Promise<Record<SubSwitch, boolean>> {
+  const { data, error } = await admin.from("job_switch").select("job, enabled").in("job", [...AUTO_ACCEPT_SWITCHES]);
+  if (error) throw new Error(`switches: ${error.message}`);
+  const on = new Map((data ?? []).map((r) => [r.job, r.enabled]));
+  return Object.fromEntries(AUTO_ACCEPT_SWITCHES.map((s) => [s, on.get(s) === true])) as Record<SubSwitch, boolean>;
+}
+
+const mentionRow = z.object({ id: z.uuid(), raw_text: z.string(), context: z.record(z.string(), z.unknown()).nullable(), blocked_by_id: z.uuid().nullable() });
+const matchRow = z.array(z.object({ account_id: z.uuid(), score: z.number() }));
+
+/** Pending account names that carry parked suggestions, oldest first. */
+async function pendingNames(admin: Db, limit: number, country: string | null) {
+  const { data, error } = await admin
+    .from("research_answer")
+    .select("mention_id")
+    .is("account_id", null)
+    .eq("status", "proposed")
+    .not("mention_id", "is", null)
+    .order("created_at")
+    .limit(Math.min(limit * 20, 5000));
+  if (error) throw new Error(`parked suggestions: ${error.message}`);
+  const ids = [...new Set((data ?? []).map((r) => r.mention_id).filter((v): v is string => !!v))].slice(0, limit * 3);
+  if (!ids.length) return [];
+  const res = await admin.from("mention").select("id, raw_text, context, blocked_by_id").in("id", ids).eq("entity_kind", "account").in("resolution", ["proposed", "review"]);
+  if (res.error) throw new Error(`names: ${res.error.message}`);
+  return z
+    .array(mentionRow)
+    .parse(res.data)
+    .filter((m) => !country || String(m.context?.country ?? "").toUpperCase() === country)
+    .slice(0, limit);
+}
+
+/** A person (or an Undo) already decided this name: never re-decided by automation (precedence ladder 3–4). */
+async function decidedByPerson(admin: Db, mentionId: string): Promise<boolean> {
+  const { data, error } = await admin
+    .from("audit_log")
+    .select("new_value, reason")
+    .eq("entity_table", "mention")
+    .eq("entity_id", mentionId)
+    .eq("field", "resolution");
+  if (error) throw new Error(`name history: ${error.message}`);
+  return (data ?? []).some((r) => ["linked", "created", "dismissed"].includes(String(r.new_value)) || (r.reason ?? "").startsWith("undone"));
+}
+
+/** Accounts with open AI suggestions, oldest first. */
+async function accountsWithOpenAi(admin: Db, limit: number, country: string | null, first: string[]): Promise<string[]> {
+  const { data, error } = await admin
+    .from("research_answer")
+    .select("account_id, account!inner(country_code, merged_into_id)")
+    .eq("status", "proposed")
+    .eq("origin", "ai")
+    .neq("field", "contact_status")
+    .not("account_id", "is", null)
+    .is("account.merged_into_id", null)
+    .order("created_at")
+    .limit(5000);
+  if (error) throw new Error(`accounts with suggestions: ${error.message}`);
+  const rows = z.array(z.object({ account_id: z.uuid(), account: z.object({ country_code: z.string().nullable() }) })).parse(data);
+  const ids = rows.filter((r) => !country || r.account.country_code === country).map((r) => r.account_id);
+  return [...new Set([...first, ...ids])].slice(0, limit);
+}
+
+export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<AutoAcceptJobResult> {
+  const dry = opts.dry === true;
+  const maxAccounts = Math.min(Math.max(opts.maxAccounts ?? 25, 1), 200);
+  const maxNames = Math.min(Math.max(opts.maxNames ?? 50, 0), 500);
+  const country = opts.country?.trim().toUpperCase() || null;
+  const admin = createAdminClient();
+
+  let runId: string | null = null;
+  if (!dry) {
+    const begin = await admin.rpc("job_begin", { p_job: AUTO_ACCEPT_JOB, p_stale_minutes: 60 });
+    const claim = begin.data?.[0];
+    if (begin.error || !claim) return emptyResult(dry, "failed", `Could not start ${AUTO_ACCEPT_JOB}: ${begin.error?.message ?? "no claim"}`);
+    if (claim.outcome === "already_running") return emptyResult(dry, "already_running", "Auto-accept is already running.");
+    if (claim.outcome === "disabled" || !claim.run_id) return emptyResult(dry, "disabled", "Auto-accept is switched off.");
+    runId = claim.run_id;
+  } else {
+    const master = await admin.from("job_switch").select("enabled").eq("job", AUTO_ACCEPT_JOB).maybeSingle();
+    if (master.data && !master.data.enabled && !opts.preview) return emptyResult(dry, "disabled", "Auto-accept is switched off.");
+  }
+  const finish = async (status: "succeeded" | "failed", rowsIn: number, rowsOut: number, note?: string) => {
+    if (runId) await admin.rpc("job_finish", { p_run_id: runId, p_status: status, p_rows_in: rowsIn, p_rows_out: rowsOut, p_error: note });
+  };
+
+  let result = emptyResult(dry, "succeeded", "");
+  try {
+    const stored = await loadSwitches(admin);
+    const switches = dry && opts.preview ? { ...stored, auto_accept_facts: true, auto_accept_names: true, auto_qualify: true } : stored;
+    result = emptyResult(dry, "succeeded", "", switches);
+    const bot = await signInBot();
+    if ("error" in bot) {
+      await finish("succeeded", 0, 0, `skipped: ${bot.error}`);
+      return { ...result, outcome: "skipped", message: `Auto-accept did not run: ${bot.error}.` };
+    }
+    // The shared accept path lives in the accounts module (it imports this module's entry: loaded here, not at the top).
+    const accounts = await import("@/modules/accounts/server");
+
+    const batches = new Map<string, string>();
+    const batchFor = async (accountId: string): Promise<Db> => {
+      let id = batches.get(accountId);
+      if (!id) {
+        const { data, error } = await bot.db.rpc("begin_accept_batch", { p_account_id: accountId, p_run_ref: runId ?? undefined });
+        if (error || !data) throw new Error(`begin_accept_batch: ${error?.message ?? "no batch"}`);
+        id = data;
+        batches.set(accountId, id);
+      }
+      return batchClient(bot.token, id);
+    };
+
+    // 1. Names -----------------------------------------------------------------------------------------
+    const linkedTo: string[] = [];
+    if (switches.auto_accept_names && maxNames > 0) {
+      for (const m of await pendingNames(admin, maxNames, country)) {
+        const mCountry = typeof m.context?.country === "string" ? m.context.country : null;
+        const blockRes = m.blocked_by_id
+          ? null
+          : await bot.db.rpc("find_mention_block", { p_entity_kind: "account", p_raw_text: m.raw_text, p_target: null as unknown as string /* any account: the name itself */, p_country: mCountry ?? undefined });
+        const blocked = m.blocked_by_id !== null || (blockRes?.data ?? []).length > 0 || !!blockRes?.error;
+        const matches = mCountry ? await bot.db.rpc("top_account_matches", { p_name: m.raw_text, p_country_code: mCountry.toUpperCase(), p_limit: 12 }) : { data: [], error: null };
+        if (matches.error) throw new Error(`top_account_matches: ${matches.error.message}`);
+        const cands = matchRow.parse(matches.data ?? []);
+        const strongIds = [...new Set(cands.filter((c) => c.score >= 0.6).map((c) => c.account_id))];
+        const countries = new Map<string, string | null>();
+        if (strongIds.length) {
+          const { data } = await admin.from("account").select("id, country_code").in("id", strongIds);
+          for (const a of data ?? []) countries.set(a.id, a.country_code);
+        }
+        const decision = nameAutoLink({
+          rawText: m.raw_text,
+          mentionCountry: mCountry,
+          blocked,
+          decidedByPerson: await decidedByPerson(admin, m.id),
+          candidates: cands.map((c) => ({ accountId: c.account_id, score: c.score, country: countries.get(c.account_id) ?? null })),
+        });
+        if (!decision.link) {
+          result.names.push({ mentionId: m.id, rawText: m.raw_text, accountId: null, decision: decision.why });
+          continue;
+        }
+        result.names.push({ mentionId: m.id, rawText: m.raw_text, accountId: decision.accountId, decision: dry ? "would link" : "linked" });
+        if (dry) {
+          linkedTo.push(decision.accountId);
+          continue;
+        }
+        const b = await batchFor(decision.accountId);
+        const { error } = await b.rpc("link_mention", { p_mention_id: m.id, p_target_id: decision.accountId, p_add_alias: false });
+        if (error) {
+          result.totals.failed += 1;
+          result.names[result.names.length - 1] = { mentionId: m.id, rawText: m.raw_text, accountId: decision.accountId, decision: `failed: ${error.message}` };
+          continue;
+        }
+        result.totals.names += 1;
+        linkedTo.push(decision.accountId);
+      }
+    }
+
+    // 2. Facts and job checks ------------------------------------------------------------------------------
+    const touched = new Set<string>(batches.keys());
+    if (switches.auto_accept_facts) {
+      const ids = await accountsWithOpenAi(admin, maxAccounts, country, dry ? [] : linkedTo);
+      const names = new Map<string, string>();
+      if (ids.length) {
+        const { data } = await admin.from("account").select("id, canonical_name").in("id", ids);
+        for (const a of data ?? []) names.set(a.id, a.canonical_name);
+      }
+      for (const accountId of ids) {
+        const plan = await accounts.planAccountFacts(bot.db, accountId);
+        const report: AutoAcceptAccountReport = { accountId, accountName: names.get(accountId) ?? accountId, facts: [], skipped: {}, jobChecks: 0, contacts: 0, mql: null };
+        for (const s of plan.skipped) report.skipped[s.why] = (report.skipped[s.why] ?? 0) + 1;
+        for (const { group, key } of plan.accept) {
+          const summary = Object.entries(group.fields).map(([f, v]) => `${f}=${v}`).join(", ");
+          if (dry) {
+            report.facts.push({ key, question: group.question, summary, ok: true });
+            continue;
+          }
+          const b = await batchFor(accountId);
+          touched.add(accountId);
+          const r = await accounts.acceptGroupWith(b, accountId, group, {});
+          if (!r.ok) {
+            result.totals.failed += 1;
+            report.facts.push({ key, question: group.question, summary, ok: false, message: r.message });
+            continue;
+          }
+          result.totals.facts += 1;
+          report.facts.push({ key, question: group.question, summary, ok: true, ...(r.warning ? { message: r.warning } : {}) });
+          // A person fact from a dated page within 12 months verifies the person's current job here.
+          const publishDate = group.page?.seenFromPublishDate ? group.page.seenDate : null;
+          if (group.question === "people" && group.personId && jobCheckFromPage(publishDate, new Date())) {
+            const { data: job } = await admin
+              .from("employment")
+              .select("id, last_verified_at")
+              .eq("person_id", group.personId)
+              .eq("account_id", accountId)
+              .is("end_date", null)
+              .limit(1)
+              .maybeSingle();
+            if (job && (!job.last_verified_at || job.last_verified_at.slice(0, 10) < (publishDate ?? ""))) {
+              const v = await b.rpc("verify_employment", { p_employment_id: job.id, p_claim_id: r.claimId });
+              if (v.error) result.totals.failed += 1;
+              else {
+                report.jobChecks += 1;
+                result.totals.jobChecks += 1;
+              }
+            }
+          }
+        }
+        result.accounts.push(report);
+      }
+    }
+
+    // 3. Contact status ------------------------------------------------------------------------------------
+    if (switches.auto_accept_contacts) {
+      const { data, error } = await admin
+        .from("research_answer")
+        .select("id, account_id, person_id, origin, verifier_verdict, value")
+        .eq("status", "proposed")
+        .eq("field", "contact_status")
+        .not("account_id", "is", null)
+        .not("person_id", "is", null)
+        .order("created_at")
+        .limit(maxAccounts * 4);
+      if (error) throw new Error(`contact status suggestions: ${error.message}`);
+      for (const a of data ?? []) {
+        const status = typeof a.value === "string" ? a.value : null;
+        const ok = contactStatusEligibility({ origin: a.origin as "ai", accountId: a.account_id, personId: a.person_id, verdict: a.verifier_verdict as null, status });
+        if (!ok.ok || !a.account_id || !a.person_id || !status) continue;
+        const { data: ch } = await admin.from("champion").select("id, contact_status_origin").eq("person_id", a.person_id).eq("agency_account_id", a.account_id).eq("program", "dfr").maybeSingle();
+        if (ch?.contact_status_origin === "manual") continue; // a person set it: their value stands
+        let report = result.accounts.find((r) => r.accountId === a.account_id);
+        if (!report) {
+          report = { accountId: a.account_id, accountName: a.account_id, facts: [], skipped: {}, jobChecks: 0, contacts: 0, mql: null };
+          result.accounts.push(report);
+        }
+        if (dry) {
+          report.contacts += 1;
+          continue;
+        }
+        const b = await batchFor(a.account_id);
+        touched.add(a.account_id);
+        const res = ch
+          ? await b.rpc("set_contact_status", { p_champion_id: ch.id, p_status: status, p_reason: "Accepted automatically", p_research_answer_id: a.id })
+          : await b.rpc("add_contact", { p_person_id: a.person_id, p_account_id: a.account_id, p_status: status, p_reason: "Accepted automatically", p_research_answer_id: a.id });
+        if (res.error) result.totals.failed += 1;
+        else {
+          report.contacts += 1;
+          result.totals.contacts += 1;
+        }
+      }
+    }
+
+    // 4. Scores, then the MQL ------------------------------------------------------------------------------
+    if (!dry) {
+      for (const accountId of touched) {
+        const b = await batchFor(accountId);
+        await accounts.refreshScoreWith(b, accountId);
+        if (!switches.auto_qualify) continue;
+        const report = result.accounts.find((r) => r.accountId === accountId);
+        const open = await admin.from("lead").select("id").eq("account_id", accountId).neq("status", "disqualified").limit(1);
+        if ((open.data ?? []).length) continue;
+        const docks = await admin
+          .from("claim")
+          .select("id, value, confidence, confidence_override")
+          .eq("subject_account_id", accountId)
+          .eq("claim_type", "dock_deployment")
+          .neq("status", "archived");
+        const dji = (docks.data ?? []).filter((c) => (c.confidence_override ?? c.confidence) === "verified" && String((c.value as { vendor?: unknown } | null)?.vendor ?? "").trim().toLowerCase().startsWith("dji"));
+        const contacts = await admin.from("champion").select("id").eq("agency_account_id", accountId).in("contact_status", ["champion", "decision_maker"]);
+        let why: string | null = null;
+        outer: for (const d of dji) {
+          for (const c of contacts.data ?? []) {
+            const q = await b.rpc("qualify_lead", { p_account_id: accountId, p_champion_id: c.id, p_dock_claim_id: d.id, p_note: "Qualified automatically" });
+            if (!q.error) {
+              why = "qualified";
+              result.totals.mqls += 1;
+              break outer;
+            }
+            why = q.error.hint ?? q.error.message;
+          }
+        }
+        if (report) report.mql = why ?? (dji.length ? "no approachable contact" : "no Verified DJI dock");
+      }
+      for (const id of batches.values()) await bot.db.rpc("finish_accept_batch", { p_batch_id: id });
+    }
+    result.totals.batches = batches.size;
+
+    const t = result.totals;
+    const wouldOrDid = dry ? "Would accept" : "Accepted";
+    const plannedFacts = result.accounts.reduce((n, a) => n + a.facts.filter((f) => f.ok).length, 0);
+    const plannedNames = result.names.filter((n) => n.accountId).length;
+    result.message = dry
+      ? `${wouldOrDid} ${plannedFacts} facts on ${result.accounts.filter((a) => a.facts.length).length} accounts, link ${plannedNames} of ${result.names.length} names, ${result.accounts.reduce((n, a) => n + a.contacts, 0)} contact statuses.`
+      : `${wouldOrDid} ${t.facts} facts, ${t.names} names, ${t.jobChecks} role checks, ${t.contacts} contact statuses, ${t.mqls} MQLs in ${t.batches} batches${t.failed ? `; ${t.failed} failed` : ""}.`;
+    await finish("succeeded", result.accounts.length + result.names.length, t.facts + t.names + t.jobChecks + t.contacts + t.mqls, result.message);
+    return result;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    await finish("failed", 0, 0, message);
+    return { ...result, outcome: "failed", message };
+  }
+}

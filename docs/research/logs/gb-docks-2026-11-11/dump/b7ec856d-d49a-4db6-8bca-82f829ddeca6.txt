@@ -1,0 +1,219 @@
+West Midlands Police | West Midlands Police · 31 facts waiting
+
+#1 dock · second reader: wrong · {"site":"Coventry","count":2}
+   page: Eyes in the sky helping police catch criminals in Coventry · https://coventryobserver.co.uk/news/eyes-in-the-sky-helping-police-catch-criminals-in-coventry/ · published 2026-02-14 · [e98921b2-16fa-4b80-b468-ac591ed0b937]
+   - site = "Coventry" · words: "We’ve got two operating in Coventry – because it’s a ‘drone ready city’ and they are amazing at getting quickly to the scenes of incidents that we need to understand what’s happening, gather evidence and keep the public safe."
+     second reader: Coventry is named as the drones’ operating area, not as the site of a dock.
+   - count = 2 · words: "We’ve got two operating in Coventry – because it’s a ‘drone ready city’ and they are amazing at getting quickly to the scenes of incidents that we need to understand what’s happening, gather evidence and keep the public safe."
+     second reader: The passage says two drones operate in Coventry, not that there are two docks.
+   ids: 83959c4f-7155-4734-a279-3e7201195481,dc086b6b-c398-480b-9181-147862e3fe1f
+
+#2 dock · second reader: ok · {"vendor":"DJI"}
+   page: Police forces still using Chinese drones despite MI5 warning of spying risks · https://inews.co.uk/news/police-forces-still-using-chinese-drones-despite-mi5-warning-of-spying-risks-3646519 · published 2025-04-17 · [6efa5959-fa28-4b41-b137-28ec4049acd0]
+   - vendor = "DJI" · words: "The Metropolitan Police, Greater Manchester Police, Police Scotland, and West Midlands Police use DJI drones as part of their “frontline fleet”."
+     second reader: West Midlands Police is explicitly included among the forces using DJI drones.
+   ids: 5fb660d1-4adf-4ba8-b3c0-b9770bb93cca
+
+#3 dock · second reader: wrong · {"count":2,"site":"Coventry"}
+   page: Drone as First Responder expands across UK Police Forces · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-police-update/ · published 2026-02-17 · [8c1e372f-4592-4899-8f9c-0705ab9328c2]
+   - count = 2 · words: "Coventry is the latest location to benefit from West Midlands Police’s DFR initiative, with two DFR drones currently on trial."
+     second reader: Two is the number of DFR drones on trial, not a count of docking stations.
+   - site = "Coventry" · words: "Coventry is the latest location to benefit from West Midlands Police’s DFR initiative, with two DFR drones currently on trial."
+     second reader: Coventry is a DFR trial location, not an explicitly named docking-station site.
+   ids: 5589c303-d494-4380-940e-c049fd0ff88f,b460fe6c-a260-42e9-b295-62d11a138b16
+
+#4 dock · second reader: wrong · {"site":"Junction 9 of the M6 motorway in Walsall"}
+   page: Drone as First Responder expands across UK Police Forces · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-police-update/ · published 2026-02-17 · [8c1e372f-4592-4899-8f9c-0705ab9328c2]
+   - site = "Junction 9 of the M6 motorway in Walsall" · words: "Junction 9 of the M6 motorway in Walsall."
+     second reader: The page names this as a place the technology operated from, not a docking-station site.
+   - site = "University Hospital Coventry & Warwickshire" · words: "University Hospital Coventry & Warwickshire."
+     second reader: The passage names this as a place the technology operated from, not a docking-station site.
+   ids: 4a0b269b-55cc-462f-b07b-64cabb8f6ae8,13925dfb-b99c-4295-aa0c-6e1b0768a437
+
+#5 dock · second reader: missed · {"model":"DJI Matrice 300 RTKs"}
+   page: Blue skies: drones in aerial policing · https://www.airmedandrescue.com/latest/long-read/blue-skies-drones-aerial-policing · published 2024-07-02 · [4f613580-9c20-419c-a015-7a46415c1719]
+   - model = "DJI Matrice 300 RTKs" · words: "The current fleet of 16 drones includes three large DJI Matrice 300 RTKs"
+     second reader: Found by the second reader.
+   - model = "DJI M30Ts" · words: "three DJI M30Ts, four DJI Mavic 2 Enterprise Advanceds, two DJI Avatas (for internal searches) and two Autel EVO Max 4Ts."
+     second reader: Found by the second reader.
+   - model = "DJI Mavic 2 Enterprise Advanceds" · words: "three DJI M30Ts, four DJI Mavic 2 Enterprise Advanceds, two DJI Avatas (for internal searches) and two Autel EVO Max 4Ts."
+     second reader: Found by the second reader.
+   - model = "DJI Avatas" · words: "three DJI M30Ts, four DJI Mavic 2 Enterprise Advanceds, two DJI Avatas (for internal searches) and two Autel EVO Max 4Ts."
+     second reader: Found by the second reader.
+   - model = "Autel EVO Max 4Ts" · words: "three DJI M30Ts, four DJI Mavic 2 Enterprise Advanceds, two DJI Avatas (for internal searches) and two Autel EVO Max 4Ts."
+     second reader: Found by the second reader.
+   - model = "DJI Mavic 3Ts" · words: "Two DJI Mavic 3Ts are being phased out."
+     second reader: Found by the second reader.
+   ids: 7ae7ef91-dc63-4aa0-b713-cf7781057bf1,3976836f-f439-4835-80be-aad241b30cb0,6e72e125-e966-4517-b7fd-fa83adccfe21,f409392b-4dff-4080-b3c2-26a8ff913d67,fcd91a39-7289-4955-865e-0ea4284f8dfe,32a1b9e9-7f74-47fb-83b0-7d7292e52623
+
+#6 dock · second reader: wrong · {"count":2}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - count = 2 · words: "Coventry is the latest city to host the technology, with two drones currently active."
+     second reader: The passage says two drones are active, not two docks or charging stations.
+   - date = "2026-01-28" · words: "Technology28 January 2026"
+     second reader: The page date is 28 January 2026.
+   ids: 2236a584-1b64-45e7-9b90-d52c63cdddad,95d4046d-b9b9-43f7-a5cf-35c4325af3ab
+
+#7 dock · second reader: wrong · {"count":15}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - count = 15 · words: "West Midlands Police currently operates 15 drones with 20 dedicated pilots."
+     second reader: 15 is the number of drones operated, not the number of docks.
+   ids: c012be7b-fe46-4bad-824c-0a0e93b852aa
+
+#8 dock · second reader: missed · {"site":"the roof of a city centre building"}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - site = "the roof of a city centre building" · words: "The drones are housed in secure, weatherproof, automated charging stations located on the roof of a city centre building."
+     second reader: Found by the second reader.
+   ids: fb03ab44-b5f4-463a-a423-754b45a7dcc7
+
+#9 stage · second reader: ok · {"stage":"deployed"}
+   page: Eyes in the sky helping police catch criminals in Coventry · https://coventryobserver.co.uk/news/eyes-in-the-sky-helping-police-catch-criminals-in-coventry/ · published 2026-02-14 · [e98921b2-16fa-4b80-b468-ac591ed0b937]
+   - stage = "deployed" · words: "EYES in the sky are flying over Coventry to catch criminals and keep residents safe."
+     second reader: The present-tense statement that drones are flying over Coventry supports deployed status.
+   ids: 7072f49f-0afb-453c-b94f-aedee408a0be
+
+#10 stage · second reader: missed · {"stage":"expanded"}
+   page: Eyes in the sky helping police catch criminals in Coventry · https://coventryobserver.co.uk/news/eyes-in-the-sky-helping-police-catch-criminals-in-coventry/ · published 2026-02-14 · [e98921b2-16fa-4b80-b468-ac591ed0b937]
+   - stage = "expanded" · words: "It’s the latest phase in a project known as Drone First Responder, which has already seen the technology operate from University Hospital Coventry and junction nine of the M6."
+     second reader: Found by the second reader.
+   ids: 2f5a81ce-445d-449d-95e1-8a0fb7cb4e36
+
+#11 stage · second reader: ok · {"stage":"expanded"}
+   page: Drone as First Responder expands across UK Police Forces · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-police-update/ · published 2026-02-17 · [8c1e372f-4592-4899-8f9c-0705ab9328c2]
+   - stage = "expanded" · words: "It is the latest phase in a five-year project which has already seen the technology operate from: Junction 9 of the M6 motorway in Walsall. University Hospital Coventry & Warwickshire."
+     second reader: The passage describes Coventry as the latest phase after prior locations where the technology operated.
+   ids: 8020e315-82a5-420c-910e-50c94d06b9bf
+
+#12 stage · second reader: wrong · {"stage":"deployed"}
+   page: New drones give West Midlands Police ‘eyes on scene’ within seconds · https://www.hellorayo.co.uk/hits-radio/birmingham/news/west-midlands-police-drone-first-responder-trial · published 2025-11-17 · [3e7fd7f8-ca29-4f9b-9acc-6ebb54b3febc]
+   - stage = "deployed" · words: "The technology has already been used during fast-moving incidents including shoplifting, assaults and proactive operations targeting stolen e-bikes and drug-related activity."
+     second reader: The passage says the technology has been used in incidents, but the programme remains at the pilot stage; it does not establish deployed status.
+   ids: b6e2cf71-1089-4fbc-ab9f-7d51c42206b4
+
+#13 stage · second reader: wrong · {"stage":"intent"}
+   page: Blue skies: drones in aerial policing · https://www.airmedandrescue.com/latest/long-read/blue-skies-drones-aerial-policing · published 2024-07-02 · [4f613580-9c20-419c-a015-7a46415c1719]
+   - stage = "intent" · words: "drone operations started in 2015 as a feasibility study into their potential application in police work."
+     second reader: A feasibility study into potential application is not merely intent; the passage says operations started as a study.
+   - date = "2015" · words: "drone operations started in 2015 as a feasibility study into their potential application in police work."
+     second reader: The quoted passage states that WMP drone operations started in 2015.
+   ids: 9b210e56-ee89-46bc-b78e-586ba961c454,a5b60d28-ecca-4a38-865c-5cb640d4d580
+
+#14 stage · second reader: ok · {"stage":"deployed"}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - stage = "deployed" · words: "Police drones operated remotely from Birmingham are now flying over Coventry as part of a national programme aimed at improving response times, situational awareness and officer safety."
+     second reader: Drones are described as now flying over Coventry, supporting a deployed stage.
+   ids: a4e39615-76db-4fa0-b766-249c350e40e4
+
+#15 stage · second reader: ok · {"stage":"intent"}
+   page: Police Professional | Drone as first responder trials underway in Norwich · https://policeprofessional.com/news/drone-as-first-responder-trials-underway-in-norwich/ · published 2026-11-11 · [fd3ab2b6-8271-4a7e-be17-9615d1da3e55]
+   - stage = "intent" · words: "An additional trial is also in planning with West Midlands Police later in 2024."
+     second reader: The page says the additional West Midlands trial is in planning, which supports intent.
+   - date = "2024" · words: "An additional trial is also in planning with West Midlands Police later in 2024."
+     second reader: The page states the West Midlands trial is planned later in 2024.
+   ids: 9a29df6c-c3bc-4c3a-af16-d5ad7e7b6249,7208a80e-0b95-4d9d-b7ab-dea961920978
+
+#16 stage · second reader: wrong · {"stage":"deployed"}
+   page: Coventry and West Midlands Drone First Responder’s programme update · https://greyarro.ws/t/coventry-and-west-midlands-drone-first-responder-s-programme-update/107660?page=2 · published 2026-02-23 · [be9e5505-13a3-41ae-97e8-d9d143604079]
+   - stage = "deployed" · words: "“Whilst the airspace restriction has been implemented by the CAA due to beyond visual line of sight drone activity, this restriction was not requested by West Midlands Police, therefore we do not manage it or operators who wish to fly within it."
+     second reader: The quote says the CAA implemented an airspace restriction; it does not establish that West Midlands Police’s drone programme is deployed.
+   ids: ed26e776-c19e-47e0-b6c4-87172f607cf3
+
+#17 stage · second reader: ok · {"stage":"intent"}
+   page: Remote first response · https://www.airmedandrescue.com/latest/long-read/remote-first-response · published 2026-07-01 · [d1ce1b99-bd3f-446a-b06d-89a462377651]
+   - stage = "intent" · words: "West Midlands Police announced earlier this year that it would be installing drones at Villa Park and Molineux football stadiums."
+     second reader: The announced future installation is phrased as something police would be doing, supporting intent.
+   ids: bc2b855f-4781-426c-bedd-a6c7b0f318f6
+
+#18 stage · second reader: wrong · {"stage":"procurement"}
+   page: https://www.westmidlands-pcc.gov.uk/wp-content/uploads/2026/02/Final-Decision-005-2026-Donation-from-Cheshire-Police-and-Crime-Commissioner-for-the-Purchase-of-Drones.pdf · https://www.westmidlands-pcc.gov.uk/wp-content/uploads/2026/02/Final-Decision-005-2026-Donation-from-Cheshire-Police-and-Crime-Commissioner-for-the-Purchase-of-Drones.pdf · published 2026-11-11 · [1a102b3e-8493-4acc-b885-6ff08508d1b4]
+   - stage = "procurement" · words: "for the purchase of drones to assist with policing of football in the West Midlands"
+     second reader: The text describes a proposed gift for a future purchase; it does not establish that a purchase has occurred or been approved.
+   ids: d6d0718b-26b9-489e-82be-3a8a487e6f11
+
+#19 stage · second reader: ok · {"stage":"pilot"}
+   page: Met launches new drone programme to keep Londoners safe · https://www.suasnews.com/2025/10/met-launches-new-drone-programme-to-keep-londoners-safe/ · published 2025-10-23 · [4bfb7229-3862-49b8-9b0b-0d9fed7b2a9d]
+   - stage = "pilot" · words: "Other police forces, such as Norfolk Constabulary, Cleveland Police, West Midlands Police, Hampshire & Isle of Wight Constabulary and Thames Valley Police Joint Operations Unit are also in the trial phase of this technology, which has been pioneered by the NPCC."
+     second reader: West Midlands Police is explicitly described as in the trial phase.
+   ids: 2b793cbb-ba1a-4790-84de-a76d2b773b49
+
+#20 stage · second reader: ok · {"stage":"deployed"}
+   page: Met Police to send drones to respond to 999 calls · https://www.independent.co.uk/news/uk/crime/met-police-drones-london-crime-scene-b2850684.html · published 2025-10-23 · [06b17532-9a9b-461f-a920-1828399c5590]
+   - stage = "deployed" · words: "Other police forces have already begun rolling out the scheme, including Norfolk Constabulary, West Midlands Police, Hampshire and Isle of Wight Constabulary and Thames Valley Police."
+     second reader: The page says West Midlands Police have begun rolling out the scheme.
+   ids: a9a26ebf-a5f8-48b9-83e7-5522057532ea
+
+#21 money/tender · second reader: ok · {"tender.estimatedValue":59306}
+   page: Drones for purposes of pilot for use of DFR in Premier League football matches in West Midlands - Find a Tender · https://www.find-tender.service.gov.uk/Notice/036644-2026 · published 2026-11-06 · [9aa17233-0f84-4ba2-a409-fb927a83340d]
+   - tender.estimatedValue = 59306 · words: "£59,306 excluding VAT"
+     second reader: The contract value is stated as £59,306 excluding VAT.
+   ids: 35c4e9ee-0dc2-4867-8554-0675814bc2c2
+
+#22 money/grant · second reader: missed · {"grant.programme":"national programme led and funded by the National Police Chiefs’ Council (NPCC)"}
+   page: Drone as First Responder expands across UK Police Forces · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-police-update/ · published 2026-02-17 · [8c1e372f-4592-4899-8f9c-0705ab9328c2]
+   - grant.programme = "national programme led and funded by the National Police Chiefs’ Council (NPCC)" · words: "Cleveland Police is the latest to implement DFR, as part of a national programme led and funded by the National Police Chiefs’ Council (NPCC)."
+     second reader: Found by the second reader.
+   ids: 33622a30-60d0-4800-8148-c476b82f96e8
+
+#23 money/grant · second reader: missed · {"grant.programme":"Proceeds of Crime Act"}
+   page: Blue skies: drones in aerial policing · https://www.airmedandrescue.com/latest/long-read/blue-skies-drones-aerial-policing · published 2024-07-02 · [4f613580-9c20-419c-a015-7a46415c1719]
+   - grant.programme = "Proceeds of Crime Act" · words: "To fund the project, WMP applied for funds from the Proceeds of Crime Act – cash raised from assets seized from criminals convicted in court."
+     second reader: Found by the second reader.
+   ids: c55f130a-794d-4f37-b630-f71e7acfd4e6
+
+#24 money/grant · second reader: ok · {"grant.amount":"£1,452,813.00"}
+   page: https://www.westmidlands-pcc.gov.uk/wp-content/uploads/2026/02/Final-Decision-005-2026-Donation-from-Cheshire-Police-and-Crime-Commissioner-for-the-Purchase-of-Drones.pdf · https://www.westmidlands-pcc.gov.uk/wp-content/uploads/2026/02/Final-Decision-005-2026-Donation-from-Cheshire-Police-and-Crime-Commissioner-for-the-Purchase-of-Drones.pdf · published 2026-11-11 · [1a102b3e-8493-4acc-b885-6ff08508d1b4]
+   - grant.amount = "£1,452,813.00" · words: "Cheshire Constabulary proposes to gift £1,452,813.00 to West Midlands Police, for the purchase of drones to assist with policing of football in the West Midlands"
+     second reader: The page states that Cheshire Constabulary proposes to gift West Midlands Police £1,452,813.00.
+   ids: 925ffafe-34e2-49b3-bcd3-2d90093bb21a
+
+#25 people · second reader: ok · {"role":"Assistant Chief Constable","proofType":"quoted","championRole":"running"}
+   page: Remote controlled police drones keeping Coventry safe · https://www.suasnews.com/2026/01/remote-controlled-police-drones-keeping-coventry-safe/ · published 2026-01-27 · [1c6840c0-7307-4181-aa2b-17c0574ba68c]
+   - role = "Assistant Chief Constable" · words: "Assistant Chief Constable Matt Welsted, from the Force Executive team, leads on change in the organisation."
+     second reader: The passage gives Matt Welsted's role as Assistant Chief Constable.
+   - proofType = "quoted" · words: "Assistant Chief Constable Matt Welsted, from the Force Executive team, leads on change in the organisation. He said: “Working with the Civil Aviation Authority, the project is fully funded by the Home Office via the NPCC."
+     second reader: The passage quotes Matt Welsted directly.
+   - championRole = "running" · words: "Assistant Chief Constable Matt Welsted, from the Force Executive team, leads on change in the organisation."
+     second reader: The passage says he leads on organisational change.
+   - role = "Superintendent" · words: "Drone as First Responder NPCC lead, Superintendent Taryn Evans, said: “National guidelines say that police forces must arrive at emergencies as a soon as possible, but within 15 minutes."
+     second reader: The passage names Taryn Evans as Superintendent.
+   - date = "2023-04" · words: "Our 24/7 Drones unit was formed in April 2023, although the force started using drones in 2017."
+     second reader: The unit was formed in April 2023.
+   ids: 729539a4-c4f5-4833-94d8-79d4d9a8276a,e207925a-3119-476e-9ec7-2441ab787b20,3c3d897b-e2a3-408f-8ca4-361b55653eca,a1e1f8be-93eb-4271-99e6-2ab9c401d4ef,80bb1d29-0847-40d4-ac7d-5eb1cb9bc827
+
+#26 people · second reader: ok · {"role":"Superintendent","championRole":"running"}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - role = "Superintendent" · words: "Superintendent Taryn Evans, NPCC lead for Drone as First Responder"
+     second reader: The passage gives her title as Superintendent.
+   - championRole = "running" · words: "Superintendent Taryn Evans, NPCC lead for Drone as First Responder"
+     second reader: The passage names Taryn Evans as NPCC lead for Drone as First Responder.
+   ids: 7e242424-6835-4d12-8c3d-f0adab897bc3,8d3900f5-a0a4-4723-9741-fad057e29349
+
+#27 date · second reader: ok · {}
+   page: Remote controlled police drones keeping Coventry safe · https://www.suasnews.com/2026/01/remote-controlled-police-drones-keeping-coventry-safe/ · published 2026-01-27 · [1c6840c0-7307-4181-aa2b-17c0574ba68c]
+   - date = "2021" · words: "During Coventry UK City of Culture in 2021, we tested the concept being used in this project as part of Air One, skyport - a future hub for police and delivery drones."
+     second reader: The passage states the concept was tested during 2021.
+   ids: 1df1c326-f262-471c-946e-e3efef397af9
+
+#28 date · second reader: ok · {}
+   page: Remote controlled police drones keeping Coventry safe · https://www.suasnews.com/2026/01/remote-controlled-police-drones-keeping-coventry-safe/ · published 2026-01-27 · [1c6840c0-7307-4181-aa2b-17c0574ba68c]
+   - date = "2025" · words: "In 2025, the Coventry was officially started its journey to become ‘drone ready’, with the council, government, universities and businesses working together to integrate drones into the city’s infrastructure for the benefit of local people."
+     second reader: The passage states this began in 2025.
+   ids: 5c57a653-3542-41d9-9a44-d0bea99db589
+
+#29 date · second reader: ok · {}
+   page: Drone as First Responder trials underway in Norwich · https://news.npcc.police.uk/releases/drone-as-first-responder-trials-underway-in-norwich · published 2026-11-05 · [0473df3e-ff8c-4d9e-aba5-2ea11fff41b8]
+   - date = "2024" · words: "An additional trial is also in planning with West Midlands Police later in 2024."
+     second reader: The passage explicitly says the planned West Midlands trial is later in 2024.
+   ids: 181cfd5b-666a-4407-b866-a7bbeb962d0d
+
+#30 date · second reader: ok · {}
+   page: Police Trial Drones As First Responders · https://www.heliguy.com/blogs/posts/police-trial-drones-as-first-responders/ · published 2024-09-18 · [9433f618-b0ce-4ad4-a6e9-3ea6b116254f]
+   - date = "2024" · words: "An additional trial is also in planning with West Midlands Police later in 2024."
+     second reader: The page states the West Midlands Police planning is for later in 2024.
+   ids: 12f6b154-735b-4690-8f79-c0a4d65b6d56
+
+#31 date · second reader: ok · {}
+   page: Blue skies: drones in aerial policing · https://www.airmedandrescue.com/latest/long-read/blue-skies-drones-aerial-policing · published 2024-07-02 · [4f613580-9c20-419c-a015-7a46415c1719]
+   - date = "2017" · words: "When it was decided to proceed in 2017, there were considerable efforts to engage with the general public"
+     second reader: The passage says the decision to proceed was made in 2017.
+   ids: 3c2bff72-60f4-46be-93a8-15076a4429f2

@@ -9,9 +9,10 @@ import { checkApproachable, type ApproachableInput } from "./approachable";
  *   agency itself, with vendor in `dockVendors`. Likely, Unverified and
  *   Contradicted claims don't count. A parent body's dock does not count
  *   (S-local-30, owner decision 10 Nov 2026): screens may show it as context.
- * - We can approach: at least one champion at the agency who is approachable
- *   (see approachable.ts).
- * - Scores well enough: the agency's SCUBA tier is 1 or 2 (owner decision 7,
+ * - We can approach: at least one contact at the agency with contact status
+ *   Champion or Decision maker who is approachable (see approachable.ts;
+ *   owner decision 2, 10 Nov 2026, S-local-33).
+ * - Scores well enough: the agency's tier (Fit + Intent) is 1 or 2 (owner decision 7,
  *   30 Oct 2026). Tier 3, or no score yet, is not a lead.
  * Vendor match: case-insensitive on the first word, so "DJI Enterprise"
  * matches DJI. `dock_deployment` value shape is S-7 (pending).
@@ -21,7 +22,7 @@ export type LeadParams = {
   /** Dock vendors that qualify (9.12: DJI only; [OPEN] see PRD 19). */
   dockVendors: string[];
   verifiedWithinMonths: number;
-  /** SCUBA tiers that may become a lead (owner decision 7: 1 and 2). */
+  /** tier (Fit + Intent)s that may become a lead (owner decision 7: 1 and 2). */
   qualifyingTiers: number[];
 };
 
@@ -41,7 +42,7 @@ export type LeadCandidateInput = {
   agencyAccountId: string;
   dockClaims: DockClaimInput[];
   champions: LeadChampionInput[];
-  /** The agency's effective SCUBA tier (manual parts win); null when not scored yet. */
+  /** The agency's effective tier (Fit + Intent) (manual parts win); null when not scored yet. */
   tier: number | null;
   now: Date;
   params?: LeadParams;
@@ -67,7 +68,7 @@ export function isDockVendor(vendor: string, vendors: readonly string[]): boolea
 
 function anchorDockClaim(input: LeadCandidateInput, params: LeadParams): string | null {
   const qualifying = input.dockClaims.filter(
-    (c) => c.confidence === "confirmed" && isDockVendor(c.value.vendor, params.dockVendors),
+    (c) => c.confidence === "verified" && isDockVendor(c.value.vendor, params.dockVendors),
   );
   return qualifying.find((c) => c.subjectAccountId === input.agencyAccountId)?.id ?? null;
 }

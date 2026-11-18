@@ -1,0 +1,65 @@
+{
+  "country": "AT",
+  "not_included": [
+    {
+      "native_name": "Gemeinden under 20,000 inhabitants that are not Statutarstädte (2,061 of 2,092)",
+      "proof_url": "https://www.statistik.at/fileadmin/pages/453/RegGemVz2026.ods",
+      "reason": "Cut at the B-VG Art. 116 (3) line: a Gemeinde with at least 20,000 inhabitants may get its own statute (Statutarstadt); all 15 Statutarstädte are kept whatever their size. Below the line, fire equipment is bought by the Gemeinde or the Freiwillige Feuerwehr with Land association grants (map §C), so the Land association is the account."
+    },
+    {
+      "native_name": "Freiwillige Feuerwehren (4,438), Betriebsfeuerwehren (308)",
+      "proof_url": "https://www.bundesfeuerwehrverband.at/",
+      "reason": "Counts from the ÖBFV (page e741e491). No national register. In Steiermark each FF is a legal person (page 96e15d4b). Left out: covered by the 9 Landesfeuerwehrverbände and the Gemeinden; FF Michelhausen stays (leads-first)."
+    },
+    {
+      "native_name": "Berufsfeuerwehren Graz, Linz, Salzburg, Innsbruck, Klagenfurt",
+      "proof_url": "https://www.bundesfeuerwehrverband.at/homepage-oebfv-2/oebfv/",
+      "reason": "Departments of their city (the ÖBFV counts 'Gemeinden mit Berufsfeuerwehren' as members); covered by the Stadt rows. Berufsfeuerwehr Wien already exists; parent set to Stadt Wien."
+    },
+    {
+      "native_name": "Landesfeuerwehrverband Oberösterreich, Landesfeuerwehrverband Steiermark",
+      "proof_url": "https://www.bundesfeuerwehrverband.at/homepage-oebfv-2/oebfv/",
+      "reason": "Already accounts ('Oberösterreichischer Landes-Feuerwehrverband', 'Landesfeuerwehrverband Steiermark') from the leads-first import."
+    },
+    {
+      "native_name": "Landespolizeidirektion Wien",
+      "proof_url": "https://www.zivildienst.gv.at/kontakte/landespolizeidirektion.html",
+      "reason": "Already an account."
+    },
+    {
+      "native_name": "Red Cross Landesverbände (8 besides Wien)",
+      "proof_url": "https://www.roteskreuz.at/rotes-kreuz-in-ihrer-naehe",
+      "reason": "The national 'Rotes Kreuz in Ihrer Nähe' page links to each Land by Land name only; no page with their legal names was saved. Gap: add each Landesverband from its own imprint (ZVR number)."
+    },
+    {
+      "native_name": "Arbeiter-Samariter-Bund Österreichs; Österreichische Wasserrettung; Bergrettung Landesorganisationen",
+      "proof_url": "https://www.wasserrettung.at/impressum",
+      "reason": "samariterbund.net answers 403 (map §B); the wasserrettung.at imprint names only its Innsbruck branch (page 545746fd), not the national body. Gap. Österreichischer Bergrettungsdienst already exists."
+    },
+    {
+      "native_name": "Flughafen Graz, Flughafen Linz",
+      "proof_url": "https://www.flughafen-graz.at/impressum",
+      "reason": "Imprints not reached (Graz: certificate error; Linz: 404). Gap."
+    },
+    {
+      "native_name": "Danube ports (Wiener Hafen, Ennshafen, Linz AG Hafen)",
+      "proof_url": "https://www.statistik.at/",
+      "reason": "Inland ports run by city or Land companies; not looked up. Gap."
+    },
+    {
+      "native_name": "Bezirkshauptmannschaften (79 politische Bezirke)",
+      "proof_url": "https://www.statistik.at/fileadmin/pages/453/RegGemVz2026.ods",
+      "reason": "Offices of the Land, not buyers of their own (map A2)."
+    },
+    {
+      "native_name": "Bundesheer units; Justizanstalten (29)",
+      "proof_url": "https://www.justiz.gv.at/strafvollzug/ziele-und-aufgaben.b3e.de.html",
+      "reason": "Units of the defence and justice ministries, which are the accounts."
+    },
+    {
+      "native_name": "Wien as a Land",
+      "proof_url": "https://www.statistik.at/fileadmin/pages/453/RegGemVz2026.ods",
+      "reason": "Not added twice: 'Stadt Wien' (municipality row) is both Land and Gemeinde."
+    }
+  ]
+}

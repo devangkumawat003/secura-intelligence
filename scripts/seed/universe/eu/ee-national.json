@@ -1,0 +1,40 @@
+{
+  "country": "EE",
+  "source_list": "Äriregistri avaandmed (RIK open data, ettevõtja rekvisiidid) and TED buyer names, feed ee-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Estonian Tax and Customs Board",
+      "native_name": "Maksu- ja Tolliamet",
+      "country": "EE",
+      "agency_type": "customs",
+      "region": "Harju maakond",
+      "domain": null,
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "checked_on": "2026-11-12",
+      "notes": "Äriregistri avaandmed extract (page 1ef33e62): 'Maksu- ja Tolliamet', registrikood 70000349, Täidesaatva riigivõimu asutus või riigi muu institutsioon / Amet, seat Lõõtsa tn 8a, Lasnamäe linnaosa, Tallinn, Harju maakond. Customs (map §B, page 758e82d9). Region: the maakond of the register seat."
+    },
+    {
+      "name": "Estonian Defence League",
+      "native_name": "Kaitseliit",
+      "country": "EE",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "checked_on": "2026-11-12",
+      "notes": "Äriregistri avaandmed extract (page 1ef33e62): 'Kaitseliit', registrikood 74000725, Avalik-õiguslik juriidiline isik, põhiseaduslik institutsioon või nende asutus / Avalik-õiguslik juriidiline isik, seat Toompea tn 8, Kesklinna linnaosa, Tallinn, Harju maakond. Volunteer defence organisation in the defence ministry's area, 'avalik-õiguslik juriidiline isik' (map §B, pages 16dbd792, 2491eb78); buys in its own name. On TED as 'Kaitseliit' (74 notices, latest 2026-09-23, notice 656054-2026; TED extract page 1c473957)."
+    },
+    {
+      "name": "Estonian Academy of Security Sciences",
+      "native_name": "Sisekaitseakadeemia",
+      "country": "EE",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "checked_on": "2026-11-12",
+      "notes": "Äriregistri avaandmed extract (page 1ef33e62): 'Sisekaitseakadeemia', registrikood 70004465, Täidesaatva riigivõimu asutus või riigi muu institutsioon / Ministeeriumi hallatav riigiasutus, seat Kase tn 61, Pirita linnaosa, Tallinn, Harju maakond. Interior-ministry academy for police, rescue, customs and prison officers; bought drones on TED in 2022 and 2023 (map §B, pages 6508c5c4, 6303b368).",
+      "parent": "Siseministeerium"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "events": [
+    {"key":"ac25","item":"78e6a630","name":"Aerial Cities","year":2025},
+    {"key":"ac26","item":"daa25a2a","name":"Aerial Cities 2026","year":2026,"city":"Fuerteventura","country":"ES","start":"2026-11-04","end":"2026-11-05"},
+    {"key":"mil25","item":"c39fe628","name":"Milipol 2025","year":2025,"city":"Villepinte","country":"FR","start":"2025-11-18","end":"2025-11-21"},
+    {"key":"ides25","item":"3060310b","name":"Interpol Drone Expert Summit 2025","year":2025,"city":"Ávila","country":"ES","start":"2025-11-07","end":"2025-11-09"},
+    {"key":"cuas26","item":"0e906c7a","name":"Counter UAS Homeland Security Europe","year":2026},
+    {"key":"ctif24","item":"b343aebe","name":"CTIF Seminar","year":2024,"city":"Oslo","country":"NO","start":"2024-06-19","end":"2024-06-19"},
+    {"key":"wps25","item":"aad99ecb","name":"World Police Summit 2025","year":2025,"city":"Dubai","country":"AE"}
+  ],
+  "people": [
+    {"key":"bachelor","item":"dcd577ce","name":"Simon Bachelor","fullName":"Simon Bachelor","country":"GB","account":"British Transport Police","titleWords":"Head of Drones Programme at British Transport Police","title":"Head of Drones Programme","verified":false},
+    {"key":"hudson","item":"dcd577ce","name":"Teresa Hudson","fullName":"Teresa Hudson","country":"IE","account":"Dublin Fire Brigade","titleWords":"Station Officer Organisational Intelligence Unit, Advanced Paramedic & PHECC Tutor at Dublin Fire Brigade","title":"Station Officer Organisational Intelligence Unit, Advanced Paramedic & PHECC Tutor","verified":false},
+    {"key":"mccarthy","item":"dcd577ce","name":"Sean McCarthy","fullName":"Sean McCarthy","country":"IE","account":"An Garda Síochána","titleWords":"Garda Inspector with Special Tactics and Operation Command","title":"Garda Inspector, Special Tactics and Operation Command","verified":false},
+    {"key":"curran","item":"dcd577ce","name":"Thomas Curran","fullName":"Thomas Curran","country":"IE","account":"Dublin City Council","titleWords":"Head of the Survey & Mapping Division at Dublin City Council","title":"Head of the Survey & Mapping Division","verified":false},
+    {"key":"bradley","item":"dcd577ce","name":"Malachy Bradley","fullName":"Malachy Bradley","country":"IE","account":"Dublin City Council","titleWords":"Deputy City Planner at Dublin City Council","title":"Deputy City Planner","verified":false},
+    {"key":"sesoko","item":"dcd577ce","name":"Veronica Mariti Sesoko","fullName":"Veronica Mariti Sesoko","country":"IE","account":"Dublin City Council","titleWords":"Executive Engineer - Drone Unit - Dublin City Council","title":"Executive Engineer - Drone Unit","verified":false},
+    {"key":"matthews","item":"dcd577ce","name":"Corinne Matthews","fullName":"Corinne Matthews","country":"GB","account":"Somerset Council","titleWords":"Energy & Aerospace Sectors Lead at Somerset Council","title":"Energy & Aerospace Sectors Lead","verified":false},
+    {"key":"rodriguez","item":"dcd577ce","name":"José Javier Rodríguez Hernández","fullName":"José Javier Rodríguez Hernández","country":"ES","account":"Madrid City Council","titleWords":"Deputy Director General of Traffic Regulation and Taxi Service","title":"Deputy Director General of Traffic Regulation and Taxi Service","verified":false},
+    {"key":"veiga","item":"cb9cdce5","name":"Pascual Veiga","fullName":"Pascual Veiga","country":"ES","account":"Civil Guard","titleWords":"Captain at the Spanish Guardia Civil","title":"Captain","verified":false},
+    {"key":"walters","item":"cb9cdce5","name":"David Walters","fullName":"David Walters","country":"GB","account":"National Police Air Service","titleWords":"Head of Futures and Innovation at the National Police Air Service (NPAS)","title":"Head of Futures and Innovation","verified":false},
+    {"key":"petillot","item":"fcc13520","name":"André Petillot","fullName":"André Petillot","country":"FR","account":"National Gendarmerie","titleWords":"Major général de la gendarmerie nationale (MGGN)","title":"Major général de la gendarmerie nationale","verified":true},
+    {"key":"aguilar","item":"2a0b6c43","name":"Sébastien AGUILAR","fullName":"Sébastien Aguilar","country":"FR","account":"Paris Police Prefecture","titleWords":"a forensic officer at the Paris Police Prefecture","title":"Forensic officer","verified":false},
+    {"key":"evans","item":"0e906c7a","name":"Taryn Evans","fullName":"Taryn Evans","country":"GB","account":"Metropolitan Police Service","titleWords":"Strategic Lead for UK Policing’s BVLOS Programmme, Metropolitan Police","title":"Superintendent, Strategic Lead for UK Policing’s BVLOS Programme","verified":true},
+    {"key":"snoeck","item":"e5d9ed40","name":"Eric Snoeck","fullName":"Eric Snoeck","country":"BE","account":"Belgian Federal Police","titleWords":"Commissioner General of the Belgian Federal Police","title":"Commissioner General","verified":false},
+    {"key":"stokkeland","item":"b343aebe","name":"Ove Stokkeland","fullName":"Ove Stokkeland","country":"NO","account":"Grenland brann og redning IKS","verified":false},
+    {"key":"lofqvist","item":"b343aebe","name":"Heidi Løfqvist","fullName":"Heidi Løfqvist","country":"NO","account":"Norwegian Directorate for Civil Protection (DSB)","verified":false},
+    {"key":"mordre","item":"b343aebe","name":"Christian Mørdre","fullName":"Christian Mørdre","country":"NO","account":"Mosseregionens interkommunale brann- og feiervesen","verified":false}
+  ],
+  "appearances": [
+    {"person":"bachelor","event":"ac25","role":"speaker","topic":"End User Perspectives: Shaping Public Perception and Adoption with Clear Business and Societal Benefits (Part 1)"},
+    {"person":"hudson","event":"ac25","role":"speaker"},
+    {"person":"mccarthy","event":"ac25","role":"speaker"},
+    {"person":"curran","event":"ac25","role":"speaker"},
+    {"person":"bradley","event":"ac25","role":"speaker"},
+    {"person":"sesoko","event":"ac25","role":"speaker"},
+    {"person":"matthews","event":"ac25","role":"speaker"},
+    {"person":"rodriguez","event":"ac25","role":"speaker"},
+    {"person":"sesoko","event":"ac26","role":"speaker"},
+    {"person":"matthews","event":"ac26","role":"speaker"},
+    {"person":"rodriguez","event":"ac26","role":"speaker"},
+    {"person":"veiga","event":"ac26","role":"speaker"},
+    {"person":"walters","event":"ac26","role":"speaker"},
+    {"person":"petillot","event":"mil25","role":"attendee","topic":"accompanied the Minister of the Interior at the opening, met delegations on the gendarmerie stands"},
+    {"person":"aguilar","event":"mil25","role":"organiser","topic":"designed the Milipol 2025 conference programme"},
+    {"person":"evans","event":"cuas26","role":"speaker","topic":"expert speaker (UK policing BVLOS programme)"},
+    {"person":"snoeck","event":"wps25","role":"panellist","topic":"panel: Rehabilitation for the New Era of Threats"},
+    {"person":"stokkeland","event":"ctif24","role":"speaker","topic":"Help with Decision Support by Air Resources from Drone & Helicopter"},
+    {"person":"lofqvist","event":"ctif24","role":"speaker","topic":"Norwegian program for helicopters in forest fire preparedness"},
+    {"person":"mordre","event":"ctif24","role":"speaker","topic":"the large forest fire in Vestby in Norway, 2023"}
+  ],
+  "presences": [
+    {"event":"mil25","account":"National Gendarmerie","role":"exhibitor","item":"fcc13520","words":"la Gendarmerie nationale y présente ses savoir-faire depuis le stand du ministère de l’Intérieur"},
+    {"event":"wps25","account":"Belgian Federal Police","role":"delegation","item":"e5d9ed40","words":"signed a Memorandum of Understanding between Dubai Police and the Belgian Federal Police"}
+  ]
+}

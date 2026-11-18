@@ -1,0 +1,20 @@
+# Module: outreach
+
+**Purpose:** V7-8 Outreach, screens and data only (S-local-39, owner decision 1 + 18): Playbooks (versioned email/wait sequences written by marketing), Resources (files in the private bucket `resources`, versioned), Campaigns (audience = a saved view on Accounts or one account, playbook, schedule, sender) and the GDPR sign-off record (NFR-5). **No sending, no lemlist calls, no `outreach` / `activity` tables.** Launch is always blocked (`LEMLIST_CONNECTED = false`).
+
+**Tables owned:** `outreach_playbook`, `outreach_playbook_version`, `resource`, `resource_version`, `campaign`, `campaign_contact`, `compliance_signoff`; views `v_outreach_contact` (current contacts with sending state), `v_campaign_contact`; functions `is_eu_eea()`, `outreach_sending_state()`, `outreach_steps_ok()`. Storage bucket `resources` (private). Migration `20261110183900_s_local_39_outreach.sql`. `messaging_cell` (also S-local-39) belongs to V7-5.
+
+**RPCs (all audited, `outreach.write` = every role):** `save_playbook_version` (every save = new version), `create_resource`, `add_resource_version` (moves the latest flag), `create_campaign`, `set_campaign_audience`, `add_campaign_contacts`, `remove_campaign_contact` (soft), `set_campaign_contacts` (replace with the audience's current contacts), `set_campaign_playbook`, `set_campaign_schedule`, `set_campaign_status` (only draft ↔ ready; anything else → hint `launch_blocked`). `record_compliance_signoff` needs `compliance.signoff` (admin only).
+
+**Rules (pure, tested):** `rules/before-launch.ts` (the five "Before launch" rows of V7_CampaignStep4), `rules/sending-state.ts` (opted out > needs email > EU blocked > ready; SQL twin `outreach_sending_state`), `rules/eu-eea.ts` (SQL twin `is_eu_eea`, parity in `tests/db/s-local-37-39-outreach.test.ts`), `rules/playbook.ts` (steps schema, Day N, "3 emails over 7 days", `{{key}}` tokens ↔ chips), `rules/schedule.ts`.
+
+**Routes:** `/outreach` → `/outreach/campaigns`; `/outreach/campaigns/new/[1-4]` (wizard; `?campaign=<id>` after step 1, `?account=<id>` or `?view=<id>` to preselect); `/outreach/campaigns/[id]` → wizard step 1; `/outreach/playbooks`, `/outreach/playbooks/new`, `/outreach/playbooks/[id]?version=n`; `/outreach/resources`; `/settings/compliance` (GDPR sign-off; admins record, others read).
+
+**Allowed imports:** `@/shared/*`, `@/modules/accounts/server` (`listAccounts`, `parseAccountListParams`, `getAccountCore` to resolve an audience), `@/modules/admin/server` (`getSavedView`, `listSavedViews`, `listAppUsers`, `getCurrentAppUser`), `@/modules/markets` (`fitFromViewFilters`, `segmentOfAgencyType`) and `@/modules/markets/server` (`getConfirmedMessagingPlaybookId`: wizard step 2 also marks the Messaging matrix cell confirmed for the audience's country + segment as "Recommended for this audience").
+
+**Notes:** audiences read at most 500 accounts (5 pages of the Accounts list). Variables show as blue chips with plain names, never braces. Opening line / Why now are not filled yet (preview shows the chip, "Not written yet").
+
+**Verify:** `npx vitest run src/modules/outreach`; `RUN_DB_TESTS=1 npx vitest run tests/db/s-local-37-39-outreach.test.ts`.
+
+**V7-10 (S-local-43): personal fields.** `campaign_contact` holds `opening_line`, `why_now`, `personal_status` (proposed = AI draft, approved = a person approved or wrote them), `personal_origin`. `v_campaign_contact.sending_state` is `needs_approval` ("Pending approval") until the pair is approved; TS twin `rules/sending-state.ts` (`personalApproved`). Wizard step 4 lists the saved contacts (`campaignContactLines`) with Opening line, Why now (AI drafts marked AI), Sending, Write now (AI, `personal_fields` switch), Approve (modal, editable; editing makes the words the person's own) and Reject (`approvePersonalFieldsAction`, `rejectPersonalFieldsAction` → `approve_personal_fields`, `reject_personal_fields`). The playbook live preview fills Opening line / Why now chips only with approved text. The AI writer lives in the extraction module (`writeAiText`, job `ai_text`); it never replaces an approved pair.
+

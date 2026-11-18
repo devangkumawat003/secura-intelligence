@@ -1,0 +1,106 @@
+/* Tenders board and cards (V7 kit restyle, V7-11a). Tokens only. */
+.frame {
+  display: flex;
+  gap: var(--s4);
+  align-items: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  padding-bottom: var(--s3);
+  max-width: 100%;
+}
+.frame > * {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--fill);
+  min-width: 0;
+}
+.column[data-target="true"] {
+  border-color: var(--ink);
+}
+.collapsed {
+  width: 56px;
+  align-items: center;
+  padding: var(--s3) 0;
+}
+.columnBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  max-height: calc(100dvh - 300px);
+  min-height: 120px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+.vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+.colHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.oneLine {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  min-width: 0;
+}
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-width: 0;
+}
+.menuItem {
+  display: flex;
+  width: 100%;
+  min-height: var(--control);
+  align-items: center;
+  padding: 0 var(--s3);
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  font: inherit;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-decoration: none;
+}
+.menuItem:hover {
+  background: var(--fill);
+}
+.menuDanger {
+  color: var(--danger);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s4);
+}

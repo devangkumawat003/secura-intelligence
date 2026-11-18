@@ -85,12 +85,15 @@ describe.skipIf(!runDbTests)("P9e events", { timeout: 90_000 }, () => {
     const role = await newClaim(member, { p_claim_type: "person_role", p_subject_account_id: agency, p_subject_person_id: person, p_value: { roleTitle: "Drone lead", proofType: "speaking" } });
     const rolePage = await addItem(member, `p9e/role/${token()}`, "primary");
     await addEvidence(member, role, rolePage.item_id, "supports", "Inspector X leads the drone unit.");
-    mine.champions.add(expectData(await member.rpc("create_champion", { p_person_id: person, p_agency_account_id: agency, p_evidence_claim_id: role }), "champion"));
+    const championId = expectData(await member.rpc("create_champion", { p_person_id: person, p_agency_account_id: agency, p_evidence_claim_id: role }), "champion");
+    mine.champions.add(championId);
+    // S-local-33: events count contacts with status Champion.
+    expect((await member.rpc("set_contact_status", { p_champion_id: championId, p_status: "champion" })).error).toBeNull();
     mine.appearances.add(expectData(await member.rpc("add_appearance", { p_person_id: person, p_edition_id: e, p_role: "speaker" }), "appearance"));
 
     const reach = expectData(await member.from("v_event_reach").select("champions, accounts, people, next_edition_id").eq("series_id", s).single(), "reach");
     expect(reach).toEqual({ champions: 1, accounts: 1, people: 1, next_edition_id: e });
-    const timeline = expectData(await member.from("v_account_timeline").select("kind, origin").eq("account_id", agency).eq("origin", "event"), "timeline");
+    const timeline = expectData(await member.from("v_account_timeline_live").select("kind, origin").eq("account_id", agency).eq("origin", "event"), "timeline");
     expect(timeline.map((t) => t.kind).sort()).toEqual(["event_person", "event_presence"]);
 
     // merge_account re-points event_presence to the winner.

@@ -35,3 +35,10 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 16 | CNPD decision 121749 (PSP drones) | The download had no text layer | CNPD view on PSP drone cameras |
 | 17 | RNBP fire brigade register (linked from prociv.gov.pt) | Not downloaded | The 434 brigades by name, for the account list |
 | 18 | Job ads, events, Escola Nacional de Bombeiros | Not searched | Drone pilot posts; champions who speak in public |
+| 19 | SEGUREX exhibitor list (LXFCE.ungerboeck.com app linked from segurex.fil.pt) | JavaScript app; only "Show Map" came back (events research, 18 Nov 2026) | Which agencies and drone makers had stands at SEGUREX 2025 and 2026 |
+| 20 | YouTube: ENB seminar "Utilização de Drones em Missões de Proteção e Socorro" (SEGUREX 2025, youtube.com/watch?v=FUZZ02I_iTE) | Video; speakers not on any saved page | Names of the RSBL, GNR, PSP and FEPC drone speakers |
+| 21 | Facebook and Instagram: ANEPC at SEGUREX 2025 and ALGARSAFE'25 (drone demonstrations by the FEPC); PSP at SEGUREX 2025; Proteção Civil de Lisboa at SEGUREX 2026 and the Smart Cities Summit; Bombeiros de Portimão "I Jornadas Técnicas de Busca e Salvamento com recurso a UAV"; GNR Unidade de Intervenção at "Protection of Public Spaces" (Vienna, 5 to 6 Nov 2026); Seminário do Dia da Polícia Marítima 2025 (Sines, 12 Sept) | Login wall | Names, roles and dates for those events |
+| 22 | portugalsmartcities.fil.pt speaker bios 2026 | The saved speakers page [`95b8b95a`] lacks the bios | Susana Gonçalves's title (Diretora Municipal da Proteção Civil, Matosinhos) on a saved page |
+| 23 | dronetechportugal.pt (DroneTech Portugal 2026, Viseu) | Site removed (404) [`0d2b8184`] | Speakers and institutions |
+| 24 | inem.pt congress page (Fafe, 17 Jan 2026, "Regresso ao Futuro da Emergência Pré-Hospitalar") | Menu text only [`2cd16e3f`] | INEM speakers |
+| 25 | XII Jornadas Novos Paradigmas da Proteção Civil (PROCIV26) programme (ulusofona.pt) | Programme is a separate download, not saved [`f484be41`] | ANEPC, GNR and Armed Forces speakers |

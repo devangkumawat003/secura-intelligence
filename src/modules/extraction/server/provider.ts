@@ -15,9 +15,13 @@ import { serverEnv } from "@/shared/server-env";
  * codex-proxy.ts, OpenAI "Sign in with ChatGPT") for prompt iteration only;
  * such base URLs are refused when NODE_ENV=production.
  */
-/** Every AI step. Must match the CHECK on ai_run.step / prompt_version.step (migration 20261101170000_s_local_17_researcher_chat.sql). */
-export const AI_RUN_STEPS = ["reader", "verifier", "relevance", "research", "discovery", "ask", "translate", "chat", "kundli", "account_brief"] as const;
+/** Every AI step. Must match the CHECK on ai_run.step / prompt_version.step (latest: migration 20261111170000_s_local_43_ai_text.sql). */
+export const AI_RUN_STEPS = ["reader", "verifier", "relevance", "research", "discovery", "ask", "translate", "chat", "kundli", "account_brief", "signal_summary", "contact_summary", "country_summary", "event_why_go", "personal_fields", "vision"] as const;
 export type AiStep = (typeof AI_RUN_STEPS)[number];
+
+/** Steps drafted in a schema change but not yet applied (none since S-local-53 added `vision`, 18 Nov 2026). */
+export const PENDING_AI_STEPS = [] as const;
+export type AnyAiStep = AiStep | (typeof PENDING_AI_STEPS)[number];
 
 export type AiProviderConfig = {
   baseUrl: string;
@@ -64,7 +68,8 @@ export function aiProviderConfig(): { config: AiProviderConfig } | { config: nul
     models.research = serverEnv.AI_MODEL_AGENT;
     models.kundli = serverEnv.AI_MODEL_AGENT;
     models.relevance = serverEnv.AI_MODEL_AGENT;
-    models.account_brief = serverEnv.AI_MODEL_AGENT;
+    // V7-10 text fields (S-local-43): one pinned model for every text step.
+    for (const step of ["account_brief", "signal_summary", "contact_summary", "country_summary", "event_why_go", "personal_fields"] as const) models[step] = serverEnv.AI_MODEL_AGENT;
     models.chat = serverEnv.AI_MODEL_AGENT;
   }
   return {
@@ -89,10 +94,15 @@ const completion = z.object({
   usage: z.object({ prompt_tokens: z.number().optional(), completion_tokens: z.number().optional() }).optional(),
 });
 
+/** An image sent with the user turn (a chat `image_url` part with a data URL). */
+export type ChatImage = { mediaType: "image/jpeg" | "image/png" | "image/webp" | "image/gif"; base64: string; detail?: "low" | "high" | "auto" };
+
 export type ChatJsonInput = {
   model: string;
   system: string;
   user: string;
+  /** Images for the user turn (vision step, S-local-53); the text goes first. */
+  images?: ChatImage[];
   /** A JSON Schema (draft 2020-12 subset OpenAI accepts) for strict output. */
   schemaName: string;
   schema: Record<string, unknown>;
@@ -113,7 +123,15 @@ export async function chatJson<T>(config: AiProviderConfig, input: ChatJsonInput
       model: input.model,
       messages: [
         { role: "system", content: input.system },
-        { role: "user", content: input.user },
+        {
+          role: "user",
+          content: input.images?.length
+            ? [
+                { type: "text", text: input.user },
+                ...input.images.map((img) => ({ type: "image_url", image_url: { url: `data:${img.mediaType};base64,${img.base64}`, detail: img.detail ?? "auto" } })),
+              ]
+            : input.user,
+        },
       ],
       response_format: { type: "json_schema", json_schema: { name: input.schemaName, strict: true, schema: input.schema } },
       max_tokens: input.maxTokens ?? 4000,

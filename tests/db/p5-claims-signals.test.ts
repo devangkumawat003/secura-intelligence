@@ -114,14 +114,14 @@ describe.skipIf(!runDbTests)("P5 claims and signals", () => {
     it("+ a Primary page quote → confirmed; the account's stage is Pilot, anchored on this claim", async () => {
       const p = await addItem(member, "trace/primary", "primary");
       await addEvidence(member, claim, p.item_id, "supports", "Our DFR pilot began in May 2026.");
-      expect(await readClaim(member, claim)).toMatchObject({ confidence: "confirmed", disputed: false });
+      expect(await readClaim(member, claim)).toMatchObject({ confidence: "verified", disputed: false });
       expect(await profile(agency)).toEqual({ stage: "pilot", anchor_claim_id: claim });
     });
 
     it("+ a Weak contradicting quote → still confirmed, disputed", async () => {
       const w = await addItem(member, "trace/weak-contra", "weak");
       contradiction = await addEvidence(member, claim, w.item_id, "contradicts", "The city never ran a drone pilot.");
-      expect(await readClaim(member, claim)).toMatchObject({ confidence: "confirmed", disputed: true });
+      expect(await readClaim(member, claim)).toMatchObject({ confidence: "verified", disputed: true });
       expect(await profile(agency)).toEqual({ stage: "pilot", anchor_claim_id: claim });
     });
 
@@ -137,7 +137,7 @@ describe.skipIf(!runDbTests)("P5 claims and signals", () => {
       const reason = "Quote was about a different city";
       const { error } = await member.rpc("remove_evidence", { p_evidence_id: contradiction, p_reason: reason });
       expect(error).toBeNull();
-      expect(await readClaim(member, claim)).toMatchObject({ confidence: "confirmed", disputed: false });
+      expect(await readClaim(member, claim)).toMatchObject({ confidence: "verified", disputed: false });
       expect((await evidenceOf(claim)).map((e) => e.id)).not.toContain(contradiction);
 
       const audit = expectData(
@@ -408,7 +408,7 @@ describe.skipIf(!runDbTests)("P5 claims and signals", () => {
       const moved = await evidenceOf(winner);
       expect(moved).toHaveLength(2);
       expect(moved.map((e) => e.source_item_id).sort()).toEqual([shared, primary].sort());
-      expect((await readClaim(member, winner)).confidence).toBe("confirmed");
+      expect((await readClaim(member, winner)).confidence).toBe("verified");
 
       expect(await queueRow(loser)).toBeNull();
       expect((await queueRow(winner))?.evidence_count).toBe(2);
@@ -443,27 +443,27 @@ describe.skipIf(!runDbTests)("P5 claims and signals", () => {
 
       const byMember = await member.rpc("set_confidence_override", {
         p_claim_id: claim,
-        p_override: "confirmed",
+        p_override: "verified",
         p_reason: "I called them",
       });
       expect(byMember.error?.code).toBe("42501");
 
-      const noReason = await approver.rpc("set_confidence_override", { p_claim_id: claim, p_override: "confirmed" });
+      const noReason = await approver.rpc("set_confidence_override", { p_claim_id: claim, p_override: "verified" });
       expect(noReason.error?.message).toMatch(/needs a reason/);
       const blankReason = await approver.rpc("set_confidence_override", {
         p_claim_id: claim,
-        p_override: "confirmed",
+        p_override: "verified",
         p_reason: "  ",
       });
       expect(blankReason.error?.message).toMatch(/needs a reason/);
 
       const ok = await approver.rpc("set_confidence_override", {
         p_claim_id: claim,
-        p_override: "confirmed",
+        p_override: "verified",
         p_reason: "Confirmed by phone with the procurement office",
       });
       expect(ok.error).toBeNull();
-      expect(await queueRow(claim)).toMatchObject({ confidence: "confirmed", is_manual: true });
+      expect(await queueRow(claim)).toMatchObject({ confidence: "verified", is_manual: true });
       expect(await profile(agency)).toEqual({ stage: "procurement", anchor_claim_id: claim });
     });
 
@@ -493,7 +493,7 @@ describe.skipIf(!runDbTests)("P5 claims and signals", () => {
     it("returns numeric resolve / signals / unread / came_back counts for a signed-in user", async () => {
       const account = await newAccount(member);
       await newClaim(member, { p_claim_type: "initiative", p_subject_account_id: account });
-      const counts = expectData(await member.rpc("nav_counts"), "nav_counts") as Record<string, unknown>;
+      const counts = expectData(await member.rpc("nav_counts_live"), "nav_counts") as Record<string, unknown>;
       expect(Object.keys(counts).sort()).toEqual(["came_back", "inbox", "resolve", "review", "signals", "tenders", "unread"]);
       for (const v of Object.values(counts)) {
         expect(Number.isInteger(v)).toBe(true);

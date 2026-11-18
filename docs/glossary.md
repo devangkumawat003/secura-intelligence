@@ -11,6 +11,17 @@
 > - **Screen words** (30 Oct 2026): claim = *fact*, evidence = *proof*, mention = *name*, resolve = *match*, triage = *follow-up*; Confirmed/Likely/Unverified/Contradicted = *Proven / Probably true / Not proven yet / Sources disagree*. Code and docs keep the technical terms (see docs/design.md §7).
 > - **Buying roles on screen** (30 Oct 2026, sales names): champion = *Internal advocate*, coach = *Coach*, influencer = *Influencer*, economic_buyer = *Economic buyer*, user = *End user*. "Internal advocate" avoids a clash with the Champion **status**. DB values stay as PRD 9.6.
 > - **Access roles** are member / **approver** / admin. The PRD's role "lead" is renamed approver, so "lead" always means the qualified agency.
+>
+> **V7 overrides (owner, 10 Nov 2026; plan `docs/v7-build-plan.md`). Where these clash with the lines above, these win:**
+> - **Evidence words** (screen and data, S-local-41): Verified / Likely / Single weak source / Sources disagree (data `verified` / `likely` / `single_weak_source` / `sources_disagree`). Replace Proven / Probably true / Not proven yet.
+> - **Contact status** (9.6, S-local-33): Champion / Decision maker / Drone advocate / Not relevant, one field per person at an account. Replaces the champion ladder (Candidate → Engaged → Champion → Lost) and buying roles. A person who left shows as **Former** from employment.
+> - **Contact** = a person at an account (screen word, CRM convention). **Contacts** page replaces People and Champions.
+> - **Marketing qualified lead (MQL)** = a qualified lead (9.12). Approachable = a Champion or Decision maker with a valid email, employment verified within 12 months, not suppressed.
+> - **Freshness:** Fresh (< 6 months), Ageing (6–12), Stale (> 12) (9.5).
+> - **Priority** (High / Medium / Low) for accounts, countries (9.14) and signals (9.15).
+> - **Signals** (not Alerts): Dock, Money, Stage, People, Waiver, Event changes in one list. **Waivers** (not Permissions). **Resellers** (not Dealers or Partners). **Competitors** = Skydio, Flock Safety, BRINC, Axon and other non-DJI dock vendors.
+> - **Outreach:** **Campaign** (sends one playbook to a list of contacts on a schedule), **Playbook** (a reusable email sequence; `outreach_playbook`, not the research playbooks), **Resource** (one-pager, case study, battlecard). Screens and data only; no sending (owner, 10 Nov 2026).
+> - **Kundli** is a generated document opened from the Kundli bar on an account, not a tab.
 
 ## 5. Glossary
 
@@ -37,21 +48,24 @@ These words mean exactly the following in code, UI and conversation.
 | **Evidence** | One quote from one source item supporting or contradicting a claim |
 | **Origin** [v0.2] | The earliest source of a piece of news. Copies share an origin and count once |
 | **Source tier** | Primary, Strong or Weak (9.1) |
-| **Confidence** | Confirmed, Likely, Unverified or Contradicted, computed from evidence (9.2) |
+| **Confidence** | Verified, Likely, Single weak source or Sources disagree, computed from evidence (9.2; renamed in V7 from Confirmed, Likely, Unverified, Contradicted) |
 | **DFR stage** | Intent, Pilot, Procurement, Deployed, Expanded, Ended (9.3) |
+| **Dock stage** [S-local-45] | The stage of the agency's dock or DFR programme, from stage facts about the dock only. Only goes up; only a newer Ended brings it down |
+| **Drone stage** [S-local-45] | The stage of any drone use, from all stage facts (the view column `stage`) |
+| **Expansion** [S-local-45] | A plan, tender or pilot for more after the stage went live ("Expansion: Intent"). Shown beside the stage, never lowers it (sales: land and expand) |
 | **Person** [v0.2] | A human, once, whatever organisation they work for today |
 | **Employment** [v0.2] | A person in a job at an organisation, with start date, end date and last-verified date |
 | **Champion** | A person in a DFR role at one agency (person × agency). Status Candidate → Engaged → Champion → Lost |
 | **Champion role** | Researching, Evaluating or Running: the person's relation to the DFR program |
-| **Buying role** | Champion, Coach, Influencer, Economic buyer or User (9.6) |
+| **Contact status** [V7] | Champion, Decision maker, Drone advocate or Not relevant (9.6). Replaces Buying role and the champion status ladder |
 | **Proof of involvement** | Evidence that a person worked on DFR: quoted, filmed, tagged, speaking, signing |
 | **Kundali** | A profile of one champion, built from claims. Not the same as Voyager's **Kundli**, which profiles a company |
 | **Champion brief** | A one-page answer to the five brief questions for one champion (9.10) |
 | **Watchlist** | Agencies or people not ready for outreach, re-checked on a schedule |
 | **Hand-off** | A record sent to another Secura channel [V2] |
 | **Suppression list** | Customers, open deals, do-not-contact and opted-out addresses. Never cold-emailed |
-| **Lead** [v0.3] | An agency with a Confirmed DJI Dock claim and at least one approachable champion (9.12). Created when the owner qualifies it |
-| **Approachable** [v0.3] | A champion with status Candidate or higher, a valid email, employment verified within 12 months, and neither the agency nor the email suppressed |
+| **Lead / MQL** [v0.3, V7] | An agency with a Verified DJI Dock fact and at least one approachable Champion or Decision maker (9.12). Created when the owner qualifies it; shown as Marketing qualified lead (MQL) |
+| **Approachable** [v0.3, V7] | A contact with status Champion or Decision maker, a valid email, employment verified within 12 months, and neither the agency nor the email suppressed |
 | **Pipeline entry** [v0.3] | A lead that showed interest and entered the left of the CRM pipeline. What the marketing plan calls a lead |
 | **Collector** [v0.3] | A scheduled job that fetches pages for one source: a Firecrawl crawl, a ScraperAPI search, or a public API |
 | **AI proposal** [v0.3] | A mention, claim, quote, copy link or kundali claim written by AI and waiting for review. It counts for nothing until accepted |

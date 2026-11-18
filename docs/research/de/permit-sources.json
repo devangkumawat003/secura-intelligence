@@ -1,0 +1,62 @@
+{
+  "country": "DE",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Luftfahrt-Bundesamt (LBA), Referat B5 Unbemannte Luftfahrtsysteme; Landesluftfahrtbehörden", "url": "https://www.lba.de/DE/Drohnen/Betriebsgenehmigungen/Betriebsgenehmigungen_node.html" },
+  "stateOperations": {
+    "summary": "BOS (police of Bund and Länder, THW, customs, fire, rescue, civil protection) need no operating authorisation under 2019/947 for sovereign missions; § 21k LuftVO exempts their flights under 25 kg from the permit and zone rules (country map F1). Contractors flying for a BOS are not exempt. Nothing is filed with the LBA that becomes public.",
+    "published": "No register of BOS drones. Fleet facts come only from parliamentary answers (Bundestag and Landtag Drucksachen) and procurement notices; flight-restriction areas are published as NfL by the BAF/DFS.",
+    "evidence": [
+      { "url": "https://www.landtag.nrw.de/portal/WWW/dokumentenarchiv/Dokument/MMD17-11870.pdf", "words": "Anschaffung von 106 Drohnen bei der Polizei NRW." }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Nachrichten für Luftfahrer (NfL), e.g. NfL 2026-1-3895 Allgemeinverfügung ... Flügen mit unbemannten Luftfahrtsystemen (Drohnen) durch das Flugbeschränkungsgebiet ED-R 146 (Berlin)",
+      "publisher": "Bundesaufsichtsamt für Flugsicherung (BAF) / DFS Deutsche Flugsicherung",
+      "url": "https://www.baf.bund.de/SharedDocs/Downloads/DE/Publikationen_BAF/NfL/NfL_2026-1-3895_EDRBerlin_UAS.html",
+      "kind": "flight_area",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 1,
+      "columns": ["NfL number", "date", "title", "PDF"],
+      "publicSafetyRows": "not shown in the one NfL opened (a general order for transit permits, no operator named)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "Datum 29.04.2026",
+      "connector": "needs a new connector: we did not find a BAF list page (two guessed list addresses return 404); NfL are also mirrored on DFS and aviation-club sites",
+      "evidence": [
+        { "url": "https://www.baf.bund.de/SharedDocs/Downloads/DE/Publikationen_BAF/NfL/NfL_2026-1-3895_EDRBerlin_UAS.html", "words": "Allgemeinverfügung zur Erteilung von Durchfluggenehmigungen zur Durchführung von Flügen mit unbemannten Luftfahrtsystemen (Drohnen) durch das Flugbeschränkungsgebiet ED-R 146 (Berlin)" }
+      ],
+      "notes": "Mentioned, not opened: ED-R areas created for UAS trials (e.g. NfL 2026-1-3734 'ED-R Lindenberg', per a forum post) could name a dock operator. BOS need no ED-R, so this route will mostly show civil and contractor operations."
+    },
+    {
+      "name": "Antwort der Landesregierung auf eine Kleine Anfrage (Landtag Drucksachen), e.g. Landtag NRW Drucksache 17/11870 'Drohnen bei der Polizei'",
+      "publisher": "Landtag Nordrhein-Westfalen (same kind of document in every Landtag and the Bundestag)",
+      "url": "https://www.landtag.nrw.de/portal/WWW/dokumentenarchiv/Dokument/MMD17-11870.pdf",
+      "kind": "statistics",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 1,
+      "columns": [],
+      "publicSafetyRows": "yes, police fleets, e.g. \"Anschaffung von 106 Drohnen bei der Polizei NRW\"; the question names \"DJI Mavic 2 Zoom\"",
+      "namesAircraft": true,
+      "namesDock": false,
+      "updated": "Datum des Originals: 18.11.2020/Ausgegeben: 24.11.2020",
+      "connector": "not usable as a list: one document per question; findable through each parliament's documentation system (and Google News / search), already part of layer 4",
+      "evidence": [
+        { "url": "https://www.landtag.nrw.de/portal/WWW/dokumentenarchiv/Dokument/MMD17-11870.pdf", "words": "den neuen Dienstdrohnen mutmaßlich um solche des Typ DJI Mavic 2 Zoom handelt" }
+      ],
+      "notes": "Search also found answers on police drones in Rheinland-Pfalz (Drucksache 18/13513), Baden-Württemberg (16/4128), Thüringen (KA 8/1030) and Schleswig-Holstein (20/1821), not opened."
+    }
+  ],
+  "notFound": [
+    { "what": "An LBA list of Betriebsgenehmigung or LUC holders", "searched": ["Firecrawl: \"Luftfahrt-Bundesamt Liste LUC Inhaber UAS Betreiber Betriebsgenehmigung veröffentlicht\"", "LBA page LUC (read in full: no list, Verzeichnis or Inhaber)", "LBA page Betriebsgenehmigungen (search snippet: application steps only)"] },
+    { "what": "A public list of operators registered on dipul or of state (BOS) drones", "searched": ["country map F2 and F9"] },
+    { "what": "Landesluftfahrtbehörde lists of zone exemptions (Ausnahmen von §§ 21h/21i LuftVO)", "searched": ["country map F5 and F9", "Firecrawl: \"NfL Flugbeschränkungsgebiet ED-R unbemannte Luftfahrzeugsysteme BVLOS Festlegung 2026\""] }
+  ],
+  "ownerQuestions": [
+    "Germany publishes no permit list and BOS need no permit. Treat Landtag/Bundestag answers on police and fire drones as the 'permit' layer here (via the parliament searches already in layer 4)?"
+  ]
+}

@@ -2,10 +2,10 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Alert, Box, Button, Card, CardBody, CheckCircleIcon, EmptyState, Text } from "@razorpay/blade/components";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Button, EmptyState } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
+import { Card } from "@/shared/ui/card";
 import { ConfidenceBadge } from "@/shared/ui/confidence-badge";
 import { ConfirmWithReasonModal } from "@/shared/ui/confirm-with-reason-modal";
 import { DoneCard, useDoneItems } from "@/shared/ui/done-card";
@@ -14,6 +14,7 @@ import { DONE_WORDS } from "@/shared/ui/words";
 import type { Confidence } from "../../rules/vocab";
 import { archiveFactAction, markFactCheckedAction } from "../../server/read/actions";
 import type { ActionResult } from "../../server/read/types";
+import c from "../claims.module.css";
 
 export type CheckFactCard = {
   id: string;
@@ -66,69 +67,51 @@ export function CheckFactsCards({ cards, total }: { cards: CheckFactCard[]; tota
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.4">
-      {feedback && <Alert color={feedback.tone} emphasis="subtle" isFullWidth isDismissible={false} description={feedback.text} />}
+    <div className={c.panel}>
+      {feedback && (
+        <p className={c.feedbackBad} role="alert">
+          {feedback.text}
+        </p>
+      )}
       {rows.length === 0 ? (
-        <EmptyState
-          asset={<EmptyStateIcon icon={CheckCircleIcon} />}
-          size="small"
-          title="Every fact is checked."
-          description={total > cards.length ? "Loading the next ones…" : "New facts appear here when you take them from a saved page."}
-        />
+        <EmptyState title="Every fact is checked.">
+          {total > cards.length ? "Loading the next ones…" : "New facts appear here when you take them from a saved page."}
+        </EmptyState>
       ) : (
-        rows.map(({ id, item: c, done }) =>
+        rows.map(({ id, item: card, done }) =>
           done ? (
             <DoneCard key={id} message={done} onGone={() => forget(id)} />
           ) : (
-          <Card key={c.id} padding="spacing.5" elevation="none" width="100%">
-            <CardBody>
-              <Box display="flex" flexDirection="column" gap="spacing.3">
-                <AppLink href={`/claims/${c.id}`} size="medium">
-                  {c.sentence}
-                </AppLink>
-                {c.when && (
-                  <Text size="small" color="surface.text.gray.muted">
-                    {c.when}
-                  </Text>
-                )}
-                <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
-                  <ConfidenceBadge confidence={c.confidence} isManual={c.isManual} disputed={c.disputed} size="small" />
-                  <Text size="small" color="surface.text.gray.muted">
-                    {c.proofLine}
-                  </Text>
-                </Box>
-                <Box display="flex" gap="spacing.3" flexWrap="wrap" marginTop="spacing.2">
-                  <Button
-                    icon={ACTION_ICONS.accept}
-                    variant="primary"
-                    size="medium"
-                    isLoading={busyId === c.id && setAside === null}
-                    isDisabled={busyId !== null && busyId !== c.id}
-                    onClick={() => act(c, () => markFactCheckedAction({ claimId: c.id }), DONE_WORDS.factChecked)}
-                  >
-                    Looks right
-                  </Button>
-                  <Button
-                    icon={ACTION_ICONS.search}
-                    variant="secondary"
-                    size="medium"
-                    isDisabled={busyId === c.id}
-                    onClick={() => router.push(`/claims/${c.id}`)}
-                  >
-                    Find proof
-                  </Button>
-                  <Button icon={ACTION_ICONS.reject} variant="tertiary" size="medium" isDisabled={busyId === c.id} onClick={() => setSetAside(c)}>
-                    Not relevant
-                  </Button>
-                </Box>
-              </Box>
-            </CardBody>
-          </Card>
+            <Card key={card.id}>
+              <AppLink href={`/claims/${card.id}`} size="medium">
+                {card.sentence}
+              </AppLink>
+              {card.when && <span className={k.small}>{card.when}</span>}
+              <div className={c.wrap}>
+                <ConfidenceBadge confidence={card.confidence} isManual={card.isManual} disputed={card.disputed} size="small" />
+                <span className={k.small}>{card.proofLine}</span>
+              </div>
+              <div className={c.wrap}>
+                <Button
+                  variant="primary"
+                  disabled={busyId !== null}
+                  aria-busy={busyId === card.id && setAside === null}
+                  onClick={() => act(card, () => markFactCheckedAction({ claimId: card.id }), DONE_WORDS.factChecked)}
+                >
+                  Looks right
+                </Button>
+                <Button variant="secondary" disabled={busyId === card.id} onClick={() => router.push(`/claims/${card.id}`)}>
+                  Find proof
+                </Button>
+                <Button variant="text" disabled={busyId === card.id} onClick={() => setSetAside(card)}>
+                  Not relevant
+                </Button>
+              </div>
+            </Card>
           ),
         )
       )}
       <ConfirmWithReasonModal
-        confirmIcon={ACTION_ICONS.setAside}
         isOpen={setAside !== null}
         title="Not relevant — why?"
         subtitle={setAside?.sentence}
@@ -143,6 +126,6 @@ export function CheckFactsCards({ cards, total }: { cards: CheckFactCard[]; tota
           act(card, () => archiveFactAction({ claimId: card.id, reason }), DONE_WORDS.factSetAside, () => setSetAside(null));
         }}
       />
-    </Box>
+    </div>
   );
 }

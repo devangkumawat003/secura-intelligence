@@ -1,0 +1,39 @@
+{
+  "country": "MT",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Transport Malta, Civil Aviation Directorate (TM-CAD)", "url": "https://www.transport.gov.mt/aviation/drones/specific-category-operations-7775" },
+  "stateOperations": {
+    "summary": "Whether Malta Police, Civil Protection Department or Armed Forces of Malta drones are exempt as state flights: not found (country map F5).",
+    "published": "nothing found",
+    "evidence": [
+      { "url": "https://www.transport.gov.mt/aviation/drones/specific-category-operations-7775", "words": "As per EASA regulations, operations in the Specific Category require an Operational Authorisation from the National Aviation Authority / Competent Authority" }
+    ]
+  },
+  "sources": [
+    {
+      "name": "LUC Holders (Approved Organisations & Operators)",
+      "publisher": "Transport Malta, Civil Aviation Directorate",
+      "url": "https://www.transport.gov.mt/aviation/approved-organisations-operators/luc-holders-5606",
+      "kind": "luc",
+      "format": "html_table",
+      "access": "firecrawl_only",
+      "rowsSeen": 2,
+      "columns": ["certificate number – holder", "link to the signed certificate PDF"],
+      "publicSafetyRows": "none seen (SwissDrones Malta Ltd., Dronamics Europe Airlines Ltd.)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "not shown",
+      "connector": "not worth a connector: two rows; a plain fetch returned a 5.6 KB shell, Firecrawl rendered the list",
+      "evidence": [
+        { "url": "https://www.transport.gov.mt/aviation/approved-organisations-operators/luc-holders-5606", "words": "MLT-LUC-001 – SwissDrones Malta Ltd." }
+      ],
+      "notes": ""
+    }
+  ],
+  "notFound": [
+    { "what": "A list of operational authorisations or STS declarations", "searched": ["Firecrawl: \"Transport Malta civil aviation drones list of UAS operators operational authorisation LUC holders\"", "Transport Malta pages Specific Category Operations, Light UAS Operator Certificate, News"] }
+  ],
+  "ownerQuestions": []
+}

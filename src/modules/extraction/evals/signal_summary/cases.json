@@ -1,0 +1,646 @@
+{
+ "step": "signal_summary",
+ "builtAt": "2026-11-10",
+ "cases": [
+  {
+   "id": "signal_summary-1",
+   "key": "claim:ef3adb56-64cf-4670-8e1d-a6fad7cae0ec",
+   "label": "claim:ef3adb56-64cf-4670-8e1d-a6fad7cae0ec (dock_deployment)",
+   "user": "Today: 2026-11-10\nSignal: new dock deployment fact\nWhat happened: Signal agency kpzgkvctvj has 1 Skydio Dock for X10 dock. No date. Evidence: Single weak source.\nWhen: not dated\nAccount: Signal agency kpzgkvctvj (QS)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] Signal agency kpzgkvctvj has 1 Skydio Dock for X10 dock. No date. Evidence: Single weak source.\n[F2] Signal agency kpzgkvctvj has 1 DJI Dock 3 dock. No date. Evidence: Single weak source.",
+   "inputs": [
+    {
+     "id": "ef3adb56-64cf-4670-8e1d-a6fad7cae0ec",
+     "text": "Signal agency kpzgkvctvj has 1 Skydio Dock for X10 dock. No date. Evidence: Single weak source.",
+     "knownDate": null,
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "2ccb7e92-0297-4ede-aed5-d9a9ff0a0091",
+     "text": "Signal agency kpzgkvctvj has 1 DJI Dock 3 dock. No date. Evidence: Single weak source.",
+     "knownDate": null,
+     "kind": "fact",
+     "ref": "F2"
+    }
+   ]
+  },
+  {
+   "id": "signal_summary-2",
+   "key": "claim:2ccb7e92-0297-4ede-aed5-d9a9ff0a0091",
+   "label": "claim:2ccb7e92-0297-4ede-aed5-d9a9ff0a0091 (dock_deployment)",
+   "user": "Today: 2026-11-10\nSignal: new dock deployment fact\nWhat happened: Signal agency kpzgkvctvj has 1 DJI Dock 3 dock. No date. Evidence: Single weak source.\nWhen: not dated\nAccount: Signal agency kpzgkvctvj (QS)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] Signal agency kpzgkvctvj has 1 DJI Dock 3 dock. No date. Evidence: Single weak source.\n[F2] Signal agency kpzgkvctvj has 1 Skydio Dock for X10 dock. No date. Evidence: Single weak source.",
+   "inputs": [
+    {
+     "id": "2ccb7e92-0297-4ede-aed5-d9a9ff0a0091",
+     "text": "Signal agency kpzgkvctvj has 1 DJI Dock 3 dock. No date. Evidence: Single weak source.",
+     "knownDate": null,
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "ef3adb56-64cf-4670-8e1d-a6fad7cae0ec",
+     "text": "Signal agency kpzgkvctvj has 1 Skydio Dock for X10 dock. No date. Evidence: Single weak source.",
+     "knownDate": null,
+     "kind": "fact",
+     "ref": "F2"
+    }
+   ]
+  },
+  {
+   "id": "signal_summary-3",
+   "key": "claim:52607685-ad4c-4650-884e-23b2eefc94b9",
+   "label": "claim:52607685-ad4c-4650-884e-23b2eefc94b9 (stage)",
+   "user": "Today: 2026-11-10\nSignal: new stage fact\nWhat happened: Ministry of Interior of the Slovak Republic is buying drones (tender or budget).\nWhen: 2024-07-08\nAccount: Ministry of Interior of the Slovak Republic (Slovakia)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] (2024-07-08) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"\n[F2] (2026-10-26) Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"\n[F3] (2026-10-26) Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"\n[F4] (2026-04-14) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"\n[F5] (2025-04-17) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"\n[F6] (2025-03-03) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"\n[F7] (2024-12-16) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"\n[F8] (2024-11-28) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"\n[F9] (2024-06-27) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"\n[F10] (2023-12-18) Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+   "inputs": [
+    {
+     "id": "52607685-ad4c-4650-884e-23b2eefc94b9",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"",
+     "knownDate": "2024-07-08",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "1f91308d-5292-4606-b686-cb3aa72c5d5b",
+     "text": "Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "4d51d547-7347-43dc-bbf3-1e9689ae93f5",
+     "text": "Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "5292dbc9-c7f0-49b5-93a8-54533042c696",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"",
+     "knownDate": "2026-04-14",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "cc9a8d7f-f2ba-416c-b791-f8a983ec254b",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"",
+     "knownDate": "2025-04-17",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "52cd050d-6a38-467f-811a-63225b02e14c",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"",
+     "knownDate": "2025-03-03",
+     "kind": "fact",
+     "ref": "F6"
+    },
+    {
+     "id": "669514f4-3ec0-4425-badd-9241bb4354b1",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"",
+     "knownDate": "2024-12-16",
+     "kind": "fact",
+     "ref": "F7"
+    },
+    {
+     "id": "d1ca9c05-321d-4c37-8ac0-dc59b3cd4497",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"",
+     "knownDate": "2024-11-28",
+     "kind": "fact",
+     "ref": "F8"
+    },
+    {
+     "id": "1763c38f-1fab-4406-8a5d-217eb250e094",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"",
+     "knownDate": "2024-06-27",
+     "kind": "fact",
+     "ref": "F9"
+    },
+    {
+     "id": "61ef6c1d-4cef-4ba7-a306-aad293446a6a",
+     "text": "Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+     "knownDate": "2023-12-18",
+     "kind": "fact",
+     "ref": "F10"
+    }
+   ]
+  },
+  {
+   "id": "signal_summary-4",
+   "key": "claim:52cd050d-6a38-467f-811a-63225b02e14c",
+   "label": "claim:52cd050d-6a38-467f-811a-63225b02e14c (stage)",
+   "user": "Today: 2026-11-10\nSignal: new stage fact\nWhat happened: Ministry of Interior of the Slovak Republic is buying drones (tender or budget).\nWhen: 2025-03-03\nAccount: Ministry of Interior of the Slovak Republic (Slovakia)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] (2025-03-03) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"\n[F2] (2026-10-26) Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"\n[F3] (2026-10-26) Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"\n[F4] (2026-04-14) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"\n[F5] (2025-04-17) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"\n[F6] (2024-12-16) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"\n[F7] (2024-11-28) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"\n[F8] (2024-07-08) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"\n[F9] (2024-06-27) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"\n[F10] (2023-12-18) Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+   "inputs": [
+    {
+     "id": "52cd050d-6a38-467f-811a-63225b02e14c",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"",
+     "knownDate": "2025-03-03",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "1f91308d-5292-4606-b686-cb3aa72c5d5b",
+     "text": "Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "4d51d547-7347-43dc-bbf3-1e9689ae93f5",
+     "text": "Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "5292dbc9-c7f0-49b5-93a8-54533042c696",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"",
+     "knownDate": "2026-04-14",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "cc9a8d7f-f2ba-416c-b791-f8a983ec254b",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"",
+     "knownDate": "2025-04-17",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "669514f4-3ec0-4425-badd-9241bb4354b1",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"",
+     "knownDate": "2024-12-16",
+     "kind": "fact",
+     "ref": "F6"
+    },
+    {
+     "id": "d1ca9c05-321d-4c37-8ac0-dc59b3cd4497",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"",
+     "knownDate": "2024-11-28",
+     "kind": "fact",
+     "ref": "F7"
+    },
+    {
+     "id": "52607685-ad4c-4650-884e-23b2eefc94b9",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"",
+     "knownDate": "2024-07-08",
+     "kind": "fact",
+     "ref": "F8"
+    },
+    {
+     "id": "1763c38f-1fab-4406-8a5d-217eb250e094",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"",
+     "knownDate": "2024-06-27",
+     "kind": "fact",
+     "ref": "F9"
+    },
+    {
+     "id": "61ef6c1d-4cef-4ba7-a306-aad293446a6a",
+     "text": "Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+     "knownDate": "2023-12-18",
+     "kind": "fact",
+     "ref": "F10"
+    }
+   ]
+  },
+  {
+   "id": "signal_summary-5",
+   "key": "claim:d1ca9c05-321d-4c37-8ac0-dc59b3cd4497",
+   "label": "claim:d1ca9c05-321d-4c37-8ac0-dc59b3cd4497 (stage)",
+   "user": "Today: 2026-11-10\nSignal: new stage fact\nWhat happened: Ministry of Interior of the Slovak Republic is buying drones (tender or budget).\nWhen: 2024-11-28\nAccount: Ministry of Interior of the Slovak Republic (Slovakia)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] (2024-11-28) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"\n[F2] (2026-10-26) Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"\n[F3] (2026-10-26) Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"\n[F4] (2026-04-14) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"\n[F5] (2025-04-17) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"\n[F6] (2025-03-03) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"\n[F7] (2024-12-16) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"\n[F8] (2024-07-08) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"\n[F9] (2024-06-27) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"\n[F10] (2023-12-18) Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+   "inputs": [
+    {
+     "id": "d1ca9c05-321d-4c37-8ac0-dc59b3cd4497",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"",
+     "knownDate": "2024-11-28",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "1f91308d-5292-4606-b686-cb3aa72c5d5b",
+     "text": "Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "4d51d547-7347-43dc-bbf3-1e9689ae93f5",
+     "text": "Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "5292dbc9-c7f0-49b5-93a8-54533042c696",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"",
+     "knownDate": "2026-04-14",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "cc9a8d7f-f2ba-416c-b791-f8a983ec254b",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"",
+     "knownDate": "2025-04-17",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "52cd050d-6a38-467f-811a-63225b02e14c",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"",
+     "knownDate": "2025-03-03",
+     "kind": "fact",
+     "ref": "F6"
+    },
+    {
+     "id": "669514f4-3ec0-4425-badd-9241bb4354b1",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"",
+     "knownDate": "2024-12-16",
+     "kind": "fact",
+     "ref": "F7"
+    },
+    {
+     "id": "52607685-ad4c-4650-884e-23b2eefc94b9",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"",
+     "knownDate": "2024-07-08",
+     "kind": "fact",
+     "ref": "F8"
+    },
+    {
+     "id": "1763c38f-1fab-4406-8a5d-217eb250e094",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"",
+     "knownDate": "2024-06-27",
+     "kind": "fact",
+     "ref": "F9"
+    },
+    {
+     "id": "61ef6c1d-4cef-4ba7-a306-aad293446a6a",
+     "text": "Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+     "knownDate": "2023-12-18",
+     "kind": "fact",
+     "ref": "F10"
+    }
+   ]
+  },
+  {
+   "id": "signal_summary-6",
+   "key": "claim:dd69f917-1407-4c86-be82-68c5ada1b0da",
+   "label": "claim:dd69f917-1407-4c86-be82-68c5ada1b0da (dock_deployment)",
+   "user": "Today: 2026-11-10\nSignal: new dock deployment fact\nWhat happened: Municipality of Breda has a dock at bedrijventerrein Hazeldonk (vendor unknown).\nWhen: 2026-11-09\nAccount: Municipality of Breda (Netherlands)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] (2026-11-09) Municipality of Breda has a dock at bedrijventerrein Hazeldonk (vendor unknown). Date: only seen on a page from 2026-11-09 (not when it happened). Evidence: Likely. Quote: \"On the roof of one of the businesses at the Hazeldonk business park there has recently been a ‘box’ containing a remotely controlled drone.\"\n[F2] (2026-11-09) Carla Kranenborg-van Eerd is wethouder. At Municipality of Breda. Date: only seen on a page from 2026-11-09 (not when it happened). Evidence: Verified. Quote: \"Alderman Carla Kranenborg-van Eerd\"\n[F3] (2024-12-01) Municipality of Breda has stopped its drone program. Date stated in the source: 2024-12-01. Evidence: Verified. Quote: \"The ongoing pilots were completed in December 2024.\"\n[F4] (2024-06-25) Municipality of Breda has 1 DJI Dock 2 dock at Hazeldonk. Date: only seen on a page from 2024-06-25 (not when it happened). Evidence: Single weak source. Quote: \"from the Hazeldonk business park on the Belgian border\"\n[F5] (2024-06-25) Municipality of Breda is testing drones (pilot). Date: only seen on a page from 2024-06-25 (not when it happened). Evidence: Verified. Quote: \"Bredata—part of the Municipality of Breda—can test the use of a drone at incidents.\"\n[F6] (2024-01-01) Municipality of Breda is testing drones (pilot). Date stated in the source: 2024-01-01. Evidence: Verified. Quote: \"On 17 September 2024, Bredata organized a session on ethics guidance, at the initiative of Hans Nouwens, about the pilot concerning the use of drones at Hazeldonk.\"",
+   "inputs": [
+    {
+     "id": "dd69f917-1407-4c86-be82-68c5ada1b0da",
+     "text": "Municipality of Breda has a dock at bedrijventerrein Hazeldonk (vendor unknown). Date: only seen on a page from 2026-11-09 (not when it happened). Evidence: Likely. Quote: \"On the roof of one of the businesses at the Hazeldonk business park there has recently been a ‘box’ containing a remotely controlled drone.\"",
+     "knownDate": "2026-11-09",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "2e31872a-9097-4f83-bfe0-f34ef9ca2ffe",
+     "text": "Carla Kranenborg-van Eerd is wethouder. At Municipality of Breda. Date: only seen on a page from 2026-11-09 (not when it happened). Evidence: Verified. Quote: \"Alderman Carla Kranenborg-van Eerd\"",
+     "knownDate": "2026-11-09",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "59b2e903-8c3f-4c6b-bb53-d6f248d95ece",
+     "text": "Municipality of Breda has stopped its drone program. Date stated in the source: 2024-12-01. Evidence: Verified. Quote: \"The ongoing pilots were completed in December 2024.\"",
+     "knownDate": "2024-12-01",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "0e265088-2061-404d-96dc-c6dc2ff3f09e",
+     "text": "Municipality of Breda has 1 DJI Dock 2 dock at Hazeldonk. Date: only seen on a page from 2024-06-25 (not when it happened). Evidence: Single weak source. Quote: \"from the Hazeldonk business park on the Belgian border\"",
+     "knownDate": "2024-06-25",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "bb70dc7e-1a1e-4e18-a4dd-6ca9f1ae6a0f",
+     "text": "Municipality of Breda is testing drones (pilot). Date: only seen on a page from 2024-06-25 (not when it happened). Evidence: Verified. Quote: \"Bredata—part of the Municipality of Breda—can test the use of a drone at incidents.\"",
+     "knownDate": "2024-06-25",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "a39a5151-9269-4529-9d50-be7fe2a10ff9",
+     "text": "Municipality of Breda is testing drones (pilot). Date stated in the source: 2024-01-01. Evidence: Verified. Quote: \"On 17 September 2024, Bredata organized a session on ethics guidance, at the initiative of Hans Nouwens, about the pilot concerning the use of drones at Hazeldonk.\"",
+     "knownDate": "2024-01-01",
+     "kind": "fact",
+     "ref": "F6"
+    }
+   ]
+  },
+  {
+   "id": "signal_summary-7",
+   "key": "claim:cc9a8d7f-f2ba-416c-b791-f8a983ec254b",
+   "label": "claim:cc9a8d7f-f2ba-416c-b791-f8a983ec254b (stage)",
+   "user": "Today: 2026-11-10\nSignal: new stage fact\nWhat happened: Ministry of Interior of the Slovak Republic is buying drones (tender or budget).\nWhen: 2025-04-17\nAccount: Ministry of Interior of the Slovak Republic (Slovakia)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] (2025-04-17) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"\n[F2] (2026-10-26) Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"\n[F3] (2026-10-26) Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"\n[F4] (2026-04-14) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"\n[F5] (2025-03-03) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"\n[F6] (2024-12-16) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"\n[F7] (2024-11-28) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"\n[F8] (2024-07-08) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"\n[F9] (2024-06-27) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"\n[F10] (2023-12-18) Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+   "inputs": [
+    {
+     "id": "cc9a8d7f-f2ba-416c-b791-f8a983ec254b",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"",
+     "knownDate": "2025-04-17",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "1f91308d-5292-4606-b686-cb3aa72c5d5b",
+     "text": "Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "4d51d547-7347-43dc-bbf3-1e9689ae93f5",
+     "text": "Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "5292dbc9-c7f0-49b5-93a8-54533042c696",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"",
+     "knownDate": "2026-04-14",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "52cd050d-6a38-467f-811a-63225b02e14c",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"",
+     "knownDate": "2025-03-03",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "669514f4-3ec0-4425-badd-9241bb4354b1",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"",
+     "knownDate": "2024-12-16",
+     "kind": "fact",
+     "ref": "F6"
+    },
+    {
+     "id": "d1ca9c05-321d-4c37-8ac0-dc59b3cd4497",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"",
+     "knownDate": "2024-11-28",
+     "kind": "fact",
+     "ref": "F7"
+    },
+    {
+     "id": "52607685-ad4c-4650-884e-23b2eefc94b9",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"",
+     "knownDate": "2024-07-08",
+     "kind": "fact",
+     "ref": "F8"
+    },
+    {
+     "id": "1763c38f-1fab-4406-8a5d-217eb250e094",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"",
+     "knownDate": "2024-06-27",
+     "kind": "fact",
+     "ref": "F9"
+    },
+    {
+     "id": "61ef6c1d-4cef-4ba7-a306-aad293446a6a",
+     "text": "Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+     "knownDate": "2023-12-18",
+     "kind": "fact",
+     "ref": "F10"
+    }
+   ]
+  },
+  {
+   "id": "signal_summary-8",
+   "key": "claim:78b5e4e2-a567-422c-8edd-f8bdf11bda76",
+   "label": "claim:78b5e4e2-a567-422c-8edd-f8bdf11bda76 (dock_deployment)",
+   "user": "Today: 2026-11-10\nSignal: new dock deployment fact\nWhat happened: Rijkswaterstaat (Directorate-General for Public Works and Water Management) has a dock at Kooysluis (vendor unknown).\nWhen: 2026-02-11\nAccount: Rijkswaterstaat (Directorate-General for Public Works and Water Management) (Netherlands)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] (2026-02-11) Rijkswaterstaat (Directorate-General for Public Works and Water Management) has a dock at Kooysluis (vendor unknown). Date: only seen on a page from 2026-02-11 (not when it happened). Evidence: Verified. Quote: \"Although the drone has a range of 15 km, it will not fly more than 2 km from its base station at Kooysluis during the trial.\"\n[F2] (2026-11-05) Rijkswaterstaat (Directorate-General for Public Works and Water Management) is buying drones (tender or budget). Date: only seen on a page from 2026-11-05 (not when it happened). Evidence: Likely. Quote: \"This procurement concerns the supply and maintenance of drones for the following participants: Dutch Customs, FIOD, Tax and Customs Administration Caribbean Netherlands, NVWA, ILT and RWS\"\n[F3] (2026-01-22) Rijkswaterstaat (Directorate-General for Public Works and Water Management) has DJI Dock 2 docks at de Kooy Sluis in Den Helder. Date: only seen on a page from 2026-01-22 (not when it happened). Evidence: Verified. Quote: \"For the trial, a complete drone-in-a-box solution was supplied, consisting of a DJI Dock 3 with a weather-resistant Matrice 4 TD drone.\"\n[F4] (2025-12-01) Rijkswaterstaat (Directorate-General for Public Works and Water Management) is testing drones (pilot). Date stated in the source: 2025-12-01. Evidence: Verified. Quote: \"Since December 2025, Rijkswaterstaat has been running a trial with this technology in Den Helder.\"\n[F5] (2025-07-01) Rijkswaterstaat (Directorate-General for Public Works and Water Management) is testing drones (pilot). Date stated in the source: 2025-07-01. Evidence: Likely. Quote: \"In recent months, the province of North Holland, together with Rijkswaterstaat and the National Road Traffic Data Portal, tested the drone.\"\n[F6] (2025-01-01) Rijkswaterstaat (Directorate-General for Public Works and Water Management) is testing drones (pilot). Date stated in the source: 2025-01-01. Evidence: Verified. Quote: \"In 2025 we started joint field tests at multiple locations in the Netherlands.\"\n[F7] (2025-01-01) Rijkswaterstaat (Directorate-General for Public Works and Water Management) is thinking about drones as first responders. Date stated in the source: 2025-01-01. Evidence: Verified. Quote: \"We want to station the remotely operated drones at various locations so that they can be deployed very quickly.\"\n[F8] (2025-01-01) Rijkswaterstaat (Directorate-General for Public Works and Water Management) is thinking about drones as first responders. Date stated in the source: 2025-01-01. Evidence: Likely. Quote: \"In 2025, field tests for this will start at several locations in the Netherlands.\"\n[F9] (2024-01-17) Rijkswaterstaat (Directorate-General for Public Works and Water Management) is thinking about drones as first responders. Date stated in the source: 2024-01-17. Evidence: Verified. Quote: \"Nu de meerwaarde in de pilotfase is aangetoond zal komend jaar een aanbesteding worden gestart voor de aanschaf van drones.\"\n[F10] (2021-09-30) Rijkswaterstaat (Directorate-General for Public Works and Water Management) is using drones as first responders. Date: only seen on a page from 2021-09-30 (not when it happened). Evidence: Verified. Quote: \"The use of drones within Rijkswaterstaat is no longer a thing of the future. Drones have become indispensable for mapping incidents.\"",
+   "inputs": [
+    {
+     "id": "78b5e4e2-a567-422c-8edd-f8bdf11bda76",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) has a dock at Kooysluis (vendor unknown). Date: only seen on a page from 2026-02-11 (not when it happened). Evidence: Verified. Quote: \"Although the drone has a range of 15 km, it will not fly more than 2 km from its base station at Kooysluis during the trial.\"",
+     "knownDate": "2026-02-11",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "68997ca0-ff45-46a1-8125-fef7c0823c76",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) is buying drones (tender or budget). Date: only seen on a page from 2026-11-05 (not when it happened). Evidence: Likely. Quote: \"This procurement concerns the supply and maintenance of drones for the following participants: Dutch Customs, FIOD, Tax and Customs Administration Caribbean Netherlands, NVWA, ILT and RWS\"",
+     "knownDate": "2026-11-05",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "915c14bd-ffff-431d-8459-c0ad847d1517",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) has DJI Dock 2 docks at de Kooy Sluis in Den Helder. Date: only seen on a page from 2026-01-22 (not when it happened). Evidence: Verified. Quote: \"For the trial, a complete drone-in-a-box solution was supplied, consisting of a DJI Dock 3 with a weather-resistant Matrice 4 TD drone.\"",
+     "knownDate": "2026-01-22",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "53e62669-87bc-4a1b-86bc-d905aa5393d3",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) is testing drones (pilot). Date stated in the source: 2025-12-01. Evidence: Verified. Quote: \"Since December 2025, Rijkswaterstaat has been running a trial with this technology in Den Helder.\"",
+     "knownDate": "2025-12-01",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "5c580251-0c05-4f7b-97f8-e07e3e693326",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) is testing drones (pilot). Date stated in the source: 2025-07-01. Evidence: Likely. Quote: \"In recent months, the province of North Holland, together with Rijkswaterstaat and the National Road Traffic Data Portal, tested the drone.\"",
+     "knownDate": "2025-07-01",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "63ff48d5-9a68-4be1-b719-36c2d4d9d2b7",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) is testing drones (pilot). Date stated in the source: 2025-01-01. Evidence: Verified. Quote: \"In 2025 we started joint field tests at multiple locations in the Netherlands.\"",
+     "knownDate": "2025-01-01",
+     "kind": "fact",
+     "ref": "F6"
+    },
+    {
+     "id": "ad2d39a8-3b51-4bdf-92f1-76a3974a4262",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) is thinking about drones as first responders. Date stated in the source: 2025-01-01. Evidence: Verified. Quote: \"We want to station the remotely operated drones at various locations so that they can be deployed very quickly.\"",
+     "knownDate": "2025-01-01",
+     "kind": "fact",
+     "ref": "F7"
+    },
+    {
+     "id": "ae415332-b901-4099-8243-6ad19507933f",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) is thinking about drones as first responders. Date stated in the source: 2025-01-01. Evidence: Likely. Quote: \"In 2025, field tests for this will start at several locations in the Netherlands.\"",
+     "knownDate": "2025-01-01",
+     "kind": "fact",
+     "ref": "F8"
+    },
+    {
+     "id": "faa9104d-ea33-405b-bb65-a898fb192052",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) is thinking about drones as first responders. Date stated in the source: 2024-01-17. Evidence: Verified. Quote: \"Nu de meerwaarde in de pilotfase is aangetoond zal komend jaar een aanbesteding worden gestart voor de aanschaf van drones.\"",
+     "knownDate": "2024-01-17",
+     "kind": "fact",
+     "ref": "F9"
+    },
+    {
+     "id": "3b78c367-063c-408f-8ca3-3e18b770af00",
+     "text": "Rijkswaterstaat (Directorate-General for Public Works and Water Management) is using drones as first responders. Date: only seen on a page from 2021-09-30 (not when it happened). Evidence: Verified. Quote: \"The use of drones within Rijkswaterstaat is no longer a thing of the future. Drones have become indispensable for mapping incidents.\"",
+     "knownDate": "2021-09-30",
+     "kind": "fact",
+     "ref": "F10"
+    }
+   ]
+  },
+  {
+   "id": "signal_summary-9",
+   "key": "claim:669514f4-3ec0-4425-badd-9241bb4354b1",
+   "label": "claim:669514f4-3ec0-4425-badd-9241bb4354b1 (stage)",
+   "user": "Today: 2026-11-10\nSignal: new stage fact\nWhat happened: Ministry of Interior of the Slovak Republic is buying drones (tender or budget).\nWhen: 2024-12-16\nAccount: Ministry of Interior of the Slovak Republic (Slovakia)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] (2024-12-16) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"\n[F2] (2026-10-26) Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"\n[F3] (2026-10-26) Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"\n[F4] (2026-04-14) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"\n[F5] (2025-04-17) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"\n[F6] (2025-03-03) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"\n[F7] (2024-11-28) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"\n[F8] (2024-07-08) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"\n[F9] (2024-06-27) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"\n[F10] (2023-12-18) Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+   "inputs": [
+    {
+     "id": "669514f4-3ec0-4425-badd-9241bb4354b1",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"",
+     "knownDate": "2024-12-16",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "1f91308d-5292-4606-b686-cb3aa72c5d5b",
+     "text": "Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "4d51d547-7347-43dc-bbf3-1e9689ae93f5",
+     "text": "Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "5292dbc9-c7f0-49b5-93a8-54533042c696",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"",
+     "knownDate": "2026-04-14",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "cc9a8d7f-f2ba-416c-b791-f8a983ec254b",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"",
+     "knownDate": "2025-04-17",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "52cd050d-6a38-467f-811a-63225b02e14c",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"",
+     "knownDate": "2025-03-03",
+     "kind": "fact",
+     "ref": "F6"
+    },
+    {
+     "id": "d1ca9c05-321d-4c37-8ac0-dc59b3cd4497",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"",
+     "knownDate": "2024-11-28",
+     "kind": "fact",
+     "ref": "F7"
+    },
+    {
+     "id": "52607685-ad4c-4650-884e-23b2eefc94b9",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"",
+     "knownDate": "2024-07-08",
+     "kind": "fact",
+     "ref": "F8"
+    },
+    {
+     "id": "1763c38f-1fab-4406-8a5d-217eb250e094",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"",
+     "knownDate": "2024-06-27",
+     "kind": "fact",
+     "ref": "F9"
+    },
+    {
+     "id": "61ef6c1d-4cef-4ba7-a306-aad293446a6a",
+     "text": "Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+     "knownDate": "2023-12-18",
+     "kind": "fact",
+     "ref": "F10"
+    }
+   ]
+  },
+  {
+   "id": "signal_summary-10",
+   "key": "claim:5292dbc9-c7f0-49b5-93a8-54533042c696",
+   "label": "claim:5292dbc9-c7f0-49b5-93a8-54533042c696 (stage)",
+   "user": "Today: 2026-11-10\nSignal: new stage fact\nWhat happened: Ministry of Interior of the Slovak Republic is buying drones (tender or budget).\nWhen: 2026-04-14\nAccount: Ministry of Interior of the Slovak Republic (Slovakia)\nThe signal's own fact is F1.\n\nInputs (cite these refs only):\n[F1] (2026-04-14) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"\n[F2] (2026-10-26) Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"\n[F3] (2026-10-26) Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"\n[F4] (2025-04-17) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"\n[F5] (2025-03-03) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"\n[F6] (2024-12-16) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"\n[F7] (2024-11-28) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"\n[F8] (2024-07-08) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"\n[F9] (2024-06-27) Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"\n[F10] (2023-12-18) Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+   "inputs": [
+    {
+     "id": "5292dbc9-c7f0-49b5-93a8-54533042c696",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2026-04-14. Evidence: Likely. Quote: \"PURCHASE CONTRACT Unmanned aircraft system for transporting material intended for firefighting and rescue No. SVO-RVO3-2026-000003-008\"",
+     "knownDate": "2026-04-14",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "1f91308d-5292-4606-b686-cb3aa72c5d5b",
+     "text": "Ministry of Interior of the Slovak Republic is thinking about drones as first responders. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"The Ministry of the Interior plans to expand the use of unmanned aerial vehicles (drones) in protecting the state\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "4d51d547-7347-43dc-bbf3-1e9689ae93f5",
+     "text": "Matúš Šutaj Eštok is minister vnútra. At Ministry of Interior of the Slovak Republic. Date: only seen on a page from 2026-10-26 (not when it happened). Evidence: Verified. Quote: \"“The use of drones is now a global and European trend. Modern technologies enable us to protect borders more effectively, monitor the situation and respond quickly to crises,” said Interior Minister Matúš Šutaj Eštok\"",
+     "knownDate": "2026-10-26",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "cc9a8d7f-f2ba-416c-b791-f8a983ec254b",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-04-17. Evidence: Verified. Quote: \"Contract concluded: 2025-04-17\"",
+     "knownDate": "2025-04-17",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "52cd050d-6a38-467f-811a-63225b02e14c",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2025-03-03. Evidence: Verified. Quote: \"Awarded to: BMSEC s. r. o.\"",
+     "knownDate": "2025-03-03",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "669514f4-3ec0-4425-badd-9241bb4354b1",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-12-16. Evidence: Verified. Quote: \"Awarded to: Teamsales s.r.o. Contract concluded: 2024-12-16\"",
+     "knownDate": "2024-12-16",
+     "kind": "fact",
+     "ref": "F6"
+    },
+    {
+     "id": "d1ca9c05-321d-4c37-8ac0-dc59b3cd4497",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-11-28. Evidence: Verified. Quote: \"The subject of the contract is the supply of unmanned aircraft, accessories, spare parts, batteries and post-warranty service\"",
+     "knownDate": "2024-11-28",
+     "kind": "fact",
+     "ref": "F7"
+    },
+    {
+     "id": "52607685-ad4c-4650-884e-23b2eefc94b9",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date stated in the source: 2024-07-08. Evidence: Verified. Quote: \"Contract concluded: 2024-07-08\"",
+     "knownDate": "2024-07-08",
+     "kind": "fact",
+     "ref": "F8"
+    },
+    {
+     "id": "1763c38f-1fab-4406-8a5d-217eb250e094",
+     "text": "Ministry of Interior of the Slovak Republic is buying drones (tender or budget). Date: only seen on a page from 2024-06-27 (not when it happened). Evidence: Verified. Quote: \"TED notice 382700-2024 (cn-standard) Title: DPS for unmanned aircraft, accessories, spare parts and post-warranty service Buyer: Ministry of the Interior of the Slovak Republic (SVK), Bratislava - Old Town district\"",
+     "knownDate": "2024-06-27",
+     "kind": "fact",
+     "ref": "F9"
+    },
+    {
+     "id": "61ef6c1d-4cef-4ba7-a306-aad293446a6a",
+     "text": "Ministry of Interior of the Slovak Republic published a tender: DNS pre bezpilotné lietadlá, príslušenstvo, náhradné diely a pozáručný servis. Date: only seen on a page from 2023-12-18 (not when it happened). Evidence: Verified. Quote: \"Title: Bezpilotné lietadlá a letecké systémy\"",
+     "knownDate": "2023-12-18",
+     "kind": "fact",
+     "ref": "F10"
+    }
+   ]
+  }
+ ]
+}

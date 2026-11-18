@@ -135,25 +135,40 @@ legend = "".join('<span><i style="background:' + col + '"></i>' + e(lab) + "</sp
 parts.append(section("docks", "Docks by country", f'<div class="chart"><p><b>Agencies with a dock, by type of dock</b></p><p class="muted small">n={C.DOCK_AGENCIES} agencies. Each counts once, by its strongest dock fact.</p>{chart}<div class="legend">{legend}</div></div>'))
 
 # ---------------------------------------------------------------- 3 top leads
+# Next steps and notes below come from the Kundlis of 10 Nov 2026 (docs/research/eu/kundli/<slug>.md, sections 1, 7 and 8).
 NEXT = {
-    "British Transport Police": "Contact Simon Bachelor about running the docks BTP is buying. The call-off runs to 2 Sep 2028.",
-    "Kristiansandsregionen brann og redning IKS": "The model comes from a video only. Confirm it on a KBR page, then approach Trond Busterud.",
-    "Police Commissioner for Northeast Iceland": "Approach Bergur Jónsson. Ask for the trial details first: the model rests on one news report.",
-    "Hamburg Police": "Get one police or city page that names the DJI Dock 3, then find the officer running the trailer test.",
-    "Sant Josep de sa Talaia Town Council": "Find the local police officer who runs the docks.",
-    "Municipality of Breda": "The source is from June 2024. Check the dronebox still flies, then find the project owner.",
-    "Province of Noord-Holland": "Ask the trial team which dock it uses. The trial was due to end in April 2026.",
-    "Rijkswaterstaat (Directorate-General for Public Works and Water Management)": "Same trial as Noord-Holland. Start with Rijkswaterstaat's drone programme.",
-    "Sant Antoni de Portmany Town Council": "The dock is part of a funded project. Confirm it was bought.",
+    "British Transport Police": "Contact Simon Bachelor, head of the drones programme. BTP owns and flies 10+ DJI Dock 3 boxes at seven sites and plans up to 14, with a new flight operations room in London. iRed is the DJI dealer on the call-off, which runs to 2 Sep 2028.",
+    "Kristiansandsregionen brann og redning IKS": "Approach Glenn Lunden, who leads the drone-in-a-box project, with a plan for KBR to run its own docks. UAS Norway holds the flight permit and trains Norway's fire services, so it is also a route to the next ones.",
+    "Police Commissioner for Northeast Iceland": "Approach Bergur Jónsson. Eight DJI Dock 3 units have been in service across the district since June 2026. Offer help with the numbers the trial's year-one report has to show.",
+    "Hamburg Police": "Get one police or city page that names the DJI Dock 3, then approach Sebastian Krause, who runs the trailer test. The police chief plans drones on station roofs to replace the helicopters, inside a 60 million euro package to 2030.",
+    "Sant Josep de sa Talaia Town Council": "Approach José Antonio Granados, chief of the local police, who runs the six bases. Wolf Avionic built the network: find out which software it runs first.",
+    "Municipality of Breda": "Not a lead. Mapture ran the Dock 2 test for the city and it ended in December 2024. Ask Hans Nouwens, Bredata project leader, about the city-centre plans and the ban on Chinese-made cameras at Hazeldonk.",
+    "Province of Noord-Holland": "Not a lead yet: the province gives the site and runs the evaluation, Rijkswaterstaat owns and flies the drone. After the evaluation at the end of 2026, ask about a box of its own in 2027. Buyer: Jeroen Olthof, Gedeputeerde Mobiliteit.",
+    "Rijkswaterstaat (Directorate-General for Public Works and Water Management)": "Approach Ariea Vermeulen about testing several drone boxes at once under Drone2Go in 2026. The Kooysluis trial runs to April or May 2027, with Dronebotics' own software.",
+    "Sant Antoni de Portmany Town Council": "Not a lead. The dock is one line in a tourist-tax project and no purchase is published. Watch for the order, and approach Tomás Monzó, chief of the local police, before he writes the specification.",
+    "Calabria Region": "Reach Marco Angilletti, technical owner of the hub project, and Raffaele Mangiardi before the 5 million euro hub tender (OIS) is written. Dron-e already supports the Control Room and lists FlytBase as a partner.",
+    "Bohemian Switzerland National Park Administration": "Approach Jaroslav Hocko, the fire prevention officer who runs the drones. The park got money on 1 Oct 2026 to buy new docking stations.",
+    "Tatra Volunteer Mountain Rescue": "Approach Marcin Józefowicz before the 2027 season. TOPR owns one Dock 3, liked a six-month test of lent docks, and names Kasprowy Wierch and huts in two valleys as its next sites.",
+    "Bodzanowice Volunteer Fire Brigade": "No unit member is named on a saved page. Go through Michał Junik of SNH Group, the dealer who delivered and trained, or Wojciech Wiecha, the gmina fire commander. Eight firefighters finish pilot training in late 2026.",
+    "Lipowa Municipality": "Go through SNH Group, the dealer, or Jan Binda, the gmina fire commander. The EU project that paid for the dock runs to 30 Sep 2027.",
+    "Croatian Mountain Rescue Service": "Not a lead yet. Send Filip Biočić, head of the drone department, Dock 4 material with TOPR's results as a peer reference.",
+    "Fire and Rescue Corps": "Not a lead. The dock was the DJI importer TELINK's one-day demo on 21 May 2024. HaZZ bought three FlyCart 30 in 2026: watch the ministry's orders page for a dock order.",
 }
 EXTRA = {
     "Province of Noord-Holland": [("The drone flies no further than 2 kilometres from its base station at the Kooysluis, because this is a trial.", "omdat het om een proef gaat vliegt die drone niet verder dan 2 kilometer vanuit zijn basisstation bij de Kooysluis", "https://www.noord-holland.nl/Actueel/Archief/2025/November_2025/Succesvolle_proef_met_drone_voor_incidenten_krijgt_vervolg", "2025-11-24")],
     "Rijkswaterstaat (Directorate-General for Public Works and Water Management)": [("Rijkswaterstaat is testing a drone box, which serves as a charging point and a take-off and landing platform for the drone", "", "https://www.rijkswaterstaat.nl/en/news/archive/2026/02/rijkswaterstaat-tests-remotely-operated-drones-for-faster-incident-response", "2026-02-11")],
 }
 NOTE = {
-    "Province of Noord-Holland": "The province's own page confirms the trial and its base station. It names no maker. DJI comes from one trade article.",
-    "Rijkswaterstaat (Directorate-General for Public Works and Water Management)": "Rijkswaterstaat's own page confirms the drone box. It names no maker. DJI comes from one trade article.",
-    "Hamburg Police": "One national newspaper names DJI. No police or city page confirms it yet.",
+    "Province of Noord-Holland": "The province's own page confirms the trial and its base station. It names no maker. Trade pages name a DJI Dock 2; the supplier says it delivered a DJI Dock 3 for the follow-up phase.",
+    "Rijkswaterstaat (Directorate-General for Public Works and Water Management)": "Rijkswaterstaat's own page confirms the drone box and names no maker. Two trade pages say DJI Dock 2; the supplier Dronebotics says DJI Dock 3 with a Matrice 4TD for the follow-up phase.",
+    "Hamburg Police": "Two newspapers (WELT, Bild) show the dock trailer and name DJI. No police or city page confirms it yet.",
+    "Kristiansandsregionen brann og redning IKS": "KBR's own 2024 annual report confirms a drone-in-a-box on the Kristiansand station roof. Only DJI's own material names the Dock 2. UAS Norway runs the flights, and we found no KBR purchase.",
+    "Calabria Region": "The ENAC authorisation for the DJI Matrice 3DT ran from 18 Jul 2025 to 31 Jul 2026. No page names a dock model or site, so a dock in use today is not proven.",
+    "Police Commissioner for Northeast Iceland": "The police commissioner's letter of 5 Sep 2025 names the DJI Dock 3 and FlightHub 2 on premises. The police own and fly the docks.",
+    "Bohemian Switzerland National Park Administration": "The park's own pages show two drone stations flown by its staff. The DJI model comes from a dealer post only.",
+    "Bodzanowice Volunteer Fire Brigade": "Gmina Olesno bought two drones with thermal cameras on a TED tender. The DJI Dock 3 appears only in the delivery reports.",
+    "Sant Josep de sa Talaia Town Council": "The town's own page shows six autonomous bases. Two local newspapers name the DJI Dock 3; the town does not.",
+    "Croatian Mountain Rescue Service": "HGSS tested a prototype DJI Dock 4 for DJI before launch. No page shows it kept a dock or plans to buy one.",
 }
 SHORT = {"Rijkswaterstaat (Directorate-General for Public Works and Water Management)": "Rijkswaterstaat", "Kristiansandsregionen brann og redning IKS": "Kristiansand fire service (KBR)"}
 def model_of(x):

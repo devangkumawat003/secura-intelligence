@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, Box, Button, Card, CardBody, Text } from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Button, kitStyles as k } from "@/shared/kit";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
 import { PLAYBOOK_WORDS } from "@/modules/extraction";
 import { BID_WORDS } from "@/shared/ui/words";
+import s from "./researcher.module.css";
 import { WRITE_TOOL_INPUTS, WRITE_TOOL_TITLES, type WriteToolName, type WriteToolOutput } from "../rules/write-tools";
 
 /**
@@ -98,58 +98,40 @@ export function ApprovalCard({
       setPending(null);
     }
   };
+  const state = output === null ? "Needs your approval" : !output.approved ? "Declined" : output.ok ? "Done" : "Did not go through";
   return (
-    <Card padding="spacing.4" elevation="none" width="100%">
-      <CardBody>
-        <Box display="flex" flexDirection="column" gap="spacing.3" minWidth="0px">
-          <Box display="flex" alignItems="center" gap="spacing.2" flexWrap="wrap">
-            <Text size="small" weight="semibold">
-              {WRITE_TOOL_TITLES[tool]}
-            </Text>
-            {output === null ? (
-              <Badge size="xsmall" color="notice">Needs your approval</Badge>
-            ) : !output.approved ? (
-              <Badge size="xsmall" color="neutral">Declined</Badge>
-            ) : output.ok ? (
-              <Badge size="xsmall" color="positive">Done</Badge>
-            ) : (
-              <Badge size="xsmall" color="negative">Did not go through</Badge>
-            )}
-          </Box>
-          <Box display="flex" flexDirection="column" gap="spacing.1" minWidth="0px">
-            {lines.slice(0, 30).map((l, i) => (
-              <Text key={i} size="medium">
-                {l}
-              </Text>
-            ))}
-            {lines.length > 30 && <Text size="xsmall" color="surface.text.gray.muted">{`+${lines.length - 30} more`}</Text>}
-          </Box>
-          {output === null ? (
-            <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
-              <Button size="medium" variant={isNewest ? "primary" : "secondary"} icon={ACTION_ICONS.accept} isLoading={pending === "approve"} isDisabled={!valid || waitReason !== null || pending !== null} onClick={() => void decide(true)}>
-                Approve
-              </Button>
-              <Button size="medium" variant="tertiary" icon={ACTION_ICONS.reject} isLoading={pending === "deny"} isDisabled={waitReason !== null || pending !== null} onClick={() => void decide(false)}>
-                Decline
-              </Button>
-              {waitReason && (
-                <Text size="small" color="surface.text.gray.muted">
-                  {waitReason}
-                </Text>
-              )}
-              {!valid && (
-                <Text size="small" color="feedback.text.negative.intense">
-                  This proposal is incomplete; Decline it and ask again.
-                </Text>
-              )}
-            </Box>
-          ) : (
-            <Text size="small" color="surface.text.gray.subtle">
-              <span style={{ whiteSpace: "pre-wrap" }}>{output.message}</span>
-            </Text>
-          )}
-        </Box>
-      </CardBody>
-    </Card>
+    <div className={s.card}>
+      <div className={k.row} style={{ gap: "var(--s2)", flexWrap: "wrap" }}>
+        <b>{WRITE_TOOL_TITLES[tool]}</b>
+        <span className={output !== null && output.approved && !output.ok ? k.errorText : k.small}>{state}</span>
+      </div>
+      <div className={k.stack} style={{ gap: "var(--s1)", minWidth: 0 }}>
+        {lines.slice(0, 30).map((l, i) => (
+          <span key={i}>{l}</span>
+        ))}
+        {lines.length > 30 ? <span className={k.small}>{`+${lines.length - 30} more`}</span> : null}
+      </div>
+      {output === null ? (
+        <div className={k.row} style={{ gap: "var(--s3)", flexWrap: "wrap" }}>
+          <Button
+            variant={isNewest ? "primary" : "secondary"}
+            aria-busy={pending === "approve"}
+            disabled={!valid || waitReason !== null || pending !== null}
+            onClick={() => void decide(true)}
+          >
+            {pending === "approve" ? "Approving…" : "Approve"}
+          </Button>
+          <Button variant="text" aria-busy={pending === "deny"} disabled={waitReason !== null || pending !== null} onClick={() => void decide(false)}>
+            Decline
+          </Button>
+          {waitReason ? <span className={k.small}>{waitReason}</span> : null}
+          {!valid ? <span className={k.errorText}>This proposal is incomplete; Decline it and ask again.</span> : null}
+        </div>
+      ) : (
+        <span className={k.small} style={{ whiteSpace: "pre-wrap" }}>
+          {output.message}
+        </span>
+      )}
+    </div>
   );
 }

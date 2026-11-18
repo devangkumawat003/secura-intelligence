@@ -2,46 +2,13 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  Badge,
-  Box,
-  Button,
-  CheckCircleIcon,
-  Dropdown,
-  DropdownOverlay,
-  EmptyState,
-  Heading,
-  SearchIcon,
-  SelectInput,
-  Table,
-  TableBody,
-  TableCell,
-  TableHeader,
-  TableHeaderCell,
-  TableHeaderRow,
-  TableRow,
-  TableToolbar,
-  Text,
-  TextInput,
-} from "@razorpay/blade/components";
+import Link from "next/link";
+import { Banner, Breadcrumb, Button, EmptyState, kitStyles as k, TableCard } from "@/shared/kit";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { AppLink } from "@/shared/ui/app-link";
 import { ConfirmWithReasonModal } from "@/shared/ui/confirm-with-reason-modal";
 import { DoneCard } from "@/shared/ui/done-card";
-import { KeyFigure } from "@/shared/ui/key-figure";
-import {
-  IMPORT_STATUS_WORDS,
-  PREVIEW_FILTER_WORDS,
-  PREVIEW_FILTERS,
-  PREVIEW_STATE_WORDS,
-  matchWords,
-  type PreviewFilter,
-} from "../rules/vocab";
+import { KeyFigure, KeyFigures } from "@/shared/ui/key-figure";
+import { IMPORT_STATUS_WORDS, PREVIEW_FILTER_WORDS, PREVIEW_FILTERS, PREVIEW_STATE_WORDS, matchWords, type PreviewFilter } from "../rules/vocab";
 import { approveImportRowsAction, checkImportRowsAction, decideImportRowAction, discardImportAction } from "../server/actions";
 import type { ImportActionResult, ImportBatchSummary, ImportRowList, ImportRowParams, ImportRowView } from "../server/types";
 import { formatDay } from "./format";
@@ -66,68 +33,55 @@ const n = (x: number) => x.toLocaleString("en-GB");
 /** Header + key figures of one import. */
 export function ImportBatchHeader({ batch }: { batch: ImportBatchSummary }) {
   return (
-    <Box marginBottom="spacing.6" display="flex" flexDirection="column" gap="spacing.4">
-      <Box>
-        <AppLink href="/imports/universe" size="small">
-          All imports
-        </AppLink>
-        <Box display="flex" alignItems="baseline" gap="spacing.4" marginTop="spacing.2" flexWrap="wrap">
-          <Heading as="h1" size="large">
-            {batch.fileName}
-          </Heading>
-          <Badge size="small" color={batch.status === "approved" ? "positive" : batch.status === "discarded" ? "neutral" : "notice"}>
-            {IMPORT_STATUS_WORDS[batch.status]}
-          </Badge>
-        </Box>
-        <Text size="small" color="surface.text.gray.muted">
-          {`Uploaded ${formatDay(batch.createdAt)} · ${n(batch.rowCount)} rows`}
-        </Text>
-      </Box>
-      <Box display="flex" gap="spacing.4" flexWrap="wrap">
+    <div className={k.stack} style={{ gap: "var(--s4)", marginBottom: "var(--s6)" }}>
+      <div className={k.stack} style={{ gap: "var(--s2)" }}>
+        <Breadcrumb items={[{ label: "All imports", href: "/imports/universe" }, { label: batch.fileName }]} />
+        <h1 className={k.headline} style={{ overflowWrap: "anywhere" }}>
+          {batch.fileName}
+        </h1>
+        <span className={k.small}>{`${IMPORT_STATUS_WORDS[batch.status]}, uploaded ${formatDay(batch.createdAt)}, ${n(batch.rowCount)} rows`}</span>
+      </div>
+      <KeyFigures>
         <KeyFigure label="New" value={n(batch.openNew)} hint="Will be added" />
         <KeyFigure label="Matches" value={n(batch.openMatched)} hint="Agencies we have" />
         <KeyFigure label="Needs a decision" value={n(batch.openReview)} hint="Match, new or skip" />
         <KeyFigure label="Invalid" value={n(batch.invalid)} hint="Fix in the file" />
-        <KeyFigure label="Done" value={n(batch.added + batch.linked + batch.skipped)} hint={`${n(batch.added)} added · ${n(batch.linked)} matched · ${n(batch.skipped)} skipped`} />
-      </Box>
-    </Box>
+        <KeyFigure
+          label="Done"
+          value={n(batch.added + batch.linked + batch.skipped)}
+          hint={`${n(batch.added)} added · ${n(batch.linked)} matched · ${n(batch.skipped)} skipped`}
+        />
+      </KeyFigures>
+    </div>
   );
 }
 
 function FilterSelect({ value, onChange }: { value: PreviewFilter; onChange: (v: PreviewFilter) => void }) {
   return (
-    <Box width={{ base: "100%", s: "240px" }}>
-      <Dropdown selectionType="single">
-        <SelectInput
-          label="Show"
-          value={value}
-          onChange={({ values }) => {
-            const v = PREVIEW_FILTERS.find((f) => f === values[0]);
-            if (v) onChange(v);
-          }}
-        />
-        <DropdownOverlay>
-          <ActionList>
-            {PREVIEW_FILTERS.map((f) => (
-              <ActionListItem key={f} title={PREVIEW_FILTER_WORDS[f]} value={f} />
-            ))}
-          </ActionList>
-        </DropdownOverlay>
-      </Dropdown>
-    </Box>
+    <label className={k.field} style={{ width: "100%", maxWidth: 240 }}>
+      <span className={k.small}>Show</span>
+      <select
+        className={k.control}
+        value={value}
+        onChange={(e) => {
+          const v = PREVIEW_FILTERS.find((f) => f === e.target.value);
+          if (v) onChange(v);
+        }}
+      >
+        {PREVIEW_FILTERS.map((f) => (
+          <option key={f} value={f}>
+            {PREVIEW_FILTER_WORDS[f]}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
-const Muted = ({ children }: { children: string }) => (
-  <Text size="small" color="surface.text.gray.muted">
-    {children}
-  </Text>
-);
+const Muted = ({ children }: { children: string }) => <span className={k.small}>{children}</span>;
 
 function details(r: ImportRowView): string {
-  const parts = [r.countryCode, r.agencyType ? AGENCY_TYPE_LABELS[r.agencyType] : null, r.region, r.domain].filter(
-    (p): p is string => !!p,
-  );
+  const parts = [r.countryCode, r.agencyType ? AGENCY_TYPE_LABELS[r.agencyType] : null, r.region, r.domain].filter((p): p is string => !!p);
   return parts.join(" · ");
 }
 
@@ -187,246 +141,256 @@ export function ImportBatchView({
       }
       setDone(res.message);
       setSelected(new Set());
-      setTableKey((k) => k + 1);
+      setTableKey((x) => x + 1);
       after?.();
       router.refresh();
     });
   }
 
+  const allTicked = approvableOnPage.length > 0 && approvableOnPage.every((r) => selected.has(r.id));
+  const toggle = (id: string) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.5">
+    <div className={k.stack} style={{ gap: "var(--s5)" }}>
       {done && <DoneCard message={done} onGone={() => setDone(null)} />}
-      {error && <Alert color="negative" emphasis="subtle" isFullWidth description={error} onDismiss={() => setError(null)} />}
-      {batch.status === "discarded" && (
-        <Alert color="neutral" emphasis="subtle" isFullWidth description="This import was thrown away. Agencies already added from it stay." />
+      {error && (
+        <div className={k.row} role="alert">
+          <span className={k.errorText}>{error}</span>
+          <button type="button" className={k.textBtn} onClick={() => setError(null)}>
+            Dismiss
+          </button>
+        </div>
       )}
+      {batch.status === "discarded" && <Banner>This import was thrown away. Agencies already added from it stay.</Banner>}
 
       {!closed && (
-        <Box display="flex" gap="spacing.3" flexWrap="wrap" alignItems="center">
+        <div className={k.row}>
           <Button
-            icon={ACTION_ICONS.accept}
             variant="primary"
-            isDisabled={openApprovable === 0 || busy !== null}
-            isLoading={busy === "all"}
+            disabled={openApprovable === 0 || busy !== null}
+            aria-busy={busy === "all"}
             onClick={() => run("all", () => approveImportRowsAction({ batchId: batch.id }))}
           >
             {`Approve all new and matches (${n(openApprovable)})`}
           </Button>
           <Button
-            icon={ACTION_ICONS.accept}
-            variant="secondary"
-            isDisabled={selected.size === 0 || busy !== null}
-            isLoading={busy === "selected"}
+            disabled={selected.size === 0 || busy !== null}
+            aria-busy={busy === "selected"}
             onClick={() =>
-              run("selected", () => approveImportRowsAction({ batchId: batch.id, rowIds: [...selected] }))
+              run("selected", () =>
+                approveImportRowsAction({
+                  batchId: batch.id,
+                  rowIds: [...selected],
+                }),
+              )
             }
           >
             {`Approve selected (${n(selected.size)})`}
           </Button>
           {batch.unchecked > 0 && (
-            <Button
-              icon={ACTION_ICONS.refresh}
-              variant="secondary"
-              isDisabled={busy !== null}
-              isLoading={busy === "check"}
-              onClick={() => run("check", () => checkImportRowsAction({ batchId: batch.id }))}
-            >
+            <Button disabled={busy !== null} aria-busy={busy === "check"} onClick={() => run("check", () => checkImportRowsAction({ batchId: batch.id }))}>
               {`Check ${n(batch.unchecked)} rows`}
             </Button>
           )}
           <Button
-            icon={ACTION_ICONS.remove}
-            variant="tertiary"
-            isDisabled={busy !== null}
-            isLoading={busy === "discard"}
+            variant="text"
+            disabled={busy !== null}
+            aria-busy={busy === "discard"}
             onClick={() => run("discard", () => discardImportAction({ batchId: batch.id }))}
           >
             Throw away this import
           </Button>
-        </Box>
+        </div>
       )}
       {!closed && (
-        <Text size="small" color="surface.text.gray.muted">
-          New rows become agencies, &ldquo;Not researched yet&rdquo;. Matches are linked to the agency we have and the
-          name is kept as another spelling. Rows that need a decision are never approved in bulk, even when ticked.
-        </Text>
+        <span className={k.small}>
+          New rows become agencies, &ldquo;Not researched yet&rdquo;. Matches are linked to the agency we have and the name is kept as another spelling. Rows
+          that need a decision are never approved in bulk, even when ticked.
+        </span>
       )}
 
-      <Box display="flex" gap="spacing.4" flexWrap="wrap" alignItems="flex-end">
+      <div className={k.row} style={{ alignItems: "flex-end", gap: "var(--s4)" }}>
         <form
+          className={k.row}
+          style={{ alignItems: "flex-end" }}
           onSubmit={(e) => {
             e.preventDefault();
             const v = new FormData(e.currentTarget).get("q");
             set("q", typeof v === "string" && v.trim() ? v.trim() : null);
           }}
         >
-          <Box display="flex" gap="spacing.3" alignItems="flex-end">
-            <Box width={{ base: "100%", s: "260px" }}>
-              <TextInput label="Find" name="q" defaultValue={params.q} placeholder="Agency name" />
-            </Box>
-            <Button icon={ACTION_ICONS.search} type="submit" variant="secondary">
-              Search
-            </Button>
-          </Box>
+          <label className={k.field} style={{ flex: "1 1 200px", maxWidth: 260 }}>
+            <span className={k.small}>Find</span>
+            <input className={k.control} name="q" defaultValue={params.q} placeholder="Agency name" />
+          </label>
+          <Button type="submit">Search</Button>
         </form>
         <FilterSelect value={params.filter} onChange={(v) => set("show", v === "open" ? null : v)} />
-      </Box>
+      </div>
 
       {total === 0 ? (
-        <EmptyState
-          asset={<EmptyStateIcon icon={params.filter === "open" && !params.q ? CheckCircleIcon : SearchIcon} />}
-          title={params.filter === "open" && !params.q ? "Nothing left to decide" : "No rows match"}
-          description={
-            params.filter === "open" && !params.q
-              ? "Every row of this import is decided or invalid. Pick Done or Invalid under Show to see them."
-              : "Change what to show or clear the search."
-          }
-        />
+        <EmptyState title={params.filter === "open" && !params.q ? "Nothing left to decide" : "No rows match"}>
+          {params.filter === "open" && !params.q
+            ? "Every row of this import is decided or invalid. Pick Done or Invalid under Show to see them."
+            : "Change what to show or clear the search."}
+        </EmptyState>
       ) : (
         <>
-          <Table
-            key={tableKey}
-            data={{ nodes: rows }}
-            rowDensity="normal"
-            selectionType={closed ? "none" : "multiple"}
-            onSelectionChange={({ selectedIds }) => {
-              const ids = new Set(selectedIds.map(String));
-              setSelected(new Set(approvableOnPage.filter((r) => ids.has(r.id)).map((r) => r.id)));
-            }}
-            isRefreshing={isPending}
-            isHeaderSticky
-            toolbar={<TableToolbar title={`${range} · in file order`} />}
-          >
-            {(nodes) => (
-              <>
-                <TableHeader>
-                  <TableHeaderRow>
-                    <TableHeaderCell>Line</TableHeaderCell>
-                    <TableHeaderCell>Agency</TableHeaderCell>
-                    <TableHeaderCell>State</TableHeaderCell>
-                    <TableHeaderCell>What we found</TableHeaderCell>
-                    <TableHeaderCell> </TableHeaderCell>
-                  </TableHeaderRow>
-                </TableHeader>
-                <TableBody>
-                  {nodes.map((r) => {
-                    const word = PREVIEW_STATE_WORDS[r.state];
-                    return (
-                      <TableRow key={r.id} item={r}>
-                        <TableCell>
-                          <Text size="small">{String(r.rowNumber)}</Text>
-                        </TableCell>
-                        <TableCell>
-                          <Box paddingY="spacing.2">
+          <div key={tableKey} aria-busy={isPending}>
+            <p className={k.small}>{`${range} · in file order`}</p>
+            <TableCard>
+              <div className={k.tableWrap}>
+                <table className={k.table}>
+                  <thead>
+                    <tr>
+                      {closed ? null : (
+                        <th scope="col" style={{ width: 44 }}>
+                          <label className={k.cb}>
+                            <input
+                              type="checkbox"
+                              aria-label="Select all"
+                              checked={allTicked}
+                              disabled={approvableOnPage.length === 0}
+                              onChange={() => setSelected(allTicked ? new Set() : new Set(approvableOnPage.map((r) => r.id)))}
+                            />
+                          </label>
+                        </th>
+                      )}
+                      <th scope="col">Line</th>
+                      <th scope="col">Agency</th>
+                      <th scope="col">State</th>
+                      <th scope="col">What we found</th>
+                      <th scope="col">
+                        <span className={k.visuallyHidden}>Actions</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => {
+                      const word = PREVIEW_STATE_WORDS[r.state];
+                      return (
+                        <tr key={r.id}>
+                          {closed ? null : (
+                            <td>
+                              {isApprovable(r) ? (
+                                <label className={k.cb}>
+                                  <input
+                                    type="checkbox"
+                                    aria-label={`Select ${r.name ?? `line ${r.rowNumber}`}`}
+                                    checked={selected.has(r.id)}
+                                    onChange={() => toggle(r.id)}
+                                  />
+                                </label>
+                              ) : null}
+                            </td>
+                          )}
+                          <td className={k.num}>{String(r.rowNumber)}</td>
+                          <td>
                             {r.state === "invalid" ? (
-                              <Text size="small">{rawLine(r) || "Empty row"}</Text>
+                              <span className={k.small} style={{ overflowWrap: "anywhere" }}>
+                                {rawLine(r) || "Empty row"}
+                              </span>
                             ) : (
-                              <>
-                                <Text size="small" weight="semibold">
-                                  {r.name ?? "—"}
-                                </Text>
-                                {r.nativeName && (
-                                  <Text size="xsmall" color="surface.text.gray.muted">
-                                    {r.nativeName}
-                                  </Text>
-                                )}
-                                <Text size="xsmall" color="surface.text.gray.muted">
-                                  {details(r)}
-                                </Text>
+                              <div className={k.stack} style={{ gap: 2 }}>
+                                <b>{r.name ?? "—"}</b>
+                                {r.nativeName && <span className={k.small}>{r.nativeName}</span>}
+                                <span className={k.small}>{details(r)}</span>
                                 <ParentLine row={r} />
-                              </>
+                              </div>
                             )}
-                          </Box>
-                        </TableCell>
-                        <TableCell>
-                          <Badge size="xsmall" color={word.color}>
-                            {word.label}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <FoundCell row={r} />
-                        </TableCell>
-                        <TableCell>
-                          {!closed && isOpen(r) && (
-                            <Box display="flex" gap="spacing.2" flexWrap="wrap">
-                              {r.state === "review" && r.matchAccountId && (
+                          </td>
+                          <td>{word.label}</td>
+                          <td>
+                            <FoundCell row={r} />
+                          </td>
+                          <td>
+                            {!closed && isOpen(r) && (
+                              <div className={k.row} style={{ gap: "var(--s2)", flexWrap: "nowrap" }}>
+                                {r.state === "review" && r.matchAccountId && (
+                                  <Button
+                                    aria-busy={busy === `${r.id}:match`}
+                                    disabled={busy !== null}
+                                    aria-label={`Match ${r.name ?? ""} to ${r.matchName ?? "the agency we have"}`}
+                                    onClick={() =>
+                                      run(`${r.id}:match`, () =>
+                                        decideImportRowAction({
+                                          rowId: r.id,
+                                          decision: "match",
+                                        }),
+                                      )
+                                    }
+                                  >
+                                    Match
+                                  </Button>
+                                )}
+                                {r.state !== "new" && (
+                                  <Button
+                                    variant="text"
+                                    disabled={busy !== null}
+                                    aria-label={`Add ${r.name ?? ""} as a new agency`}
+                                    onClick={() => setNewFor(r)}
+                                  >
+                                    New
+                                  </Button>
+                                )}
                                 <Button
-                                  icon={ACTION_ICONS.accept}
-                                  variant="secondary"
-                                  size="small"
-                                  isLoading={busy === `${r.id}:match`}
-                                  isDisabled={busy !== null}
-                                  accessibilityLabel={`Match ${r.name ?? ""} to ${r.matchName ?? "the agency we have"}`}
+                                  variant="text"
+                                  aria-busy={busy === `${r.id}:skip`}
+                                  disabled={busy !== null}
+                                  aria-label={`Skip ${r.name ?? ""}`}
                                   onClick={() =>
-                                    run(`${r.id}:match`, () => decideImportRowAction({ rowId: r.id, decision: "match" }))
+                                    run(`${r.id}:skip`, () =>
+                                      decideImportRowAction({
+                                        rowId: r.id,
+                                        decision: "skip",
+                                      }),
+                                    )
                                   }
                                 >
-                                  Match
+                                  Skip
                                 </Button>
-                              )}
-                              {r.state !== "new" && (
-                                <Button
-                                  icon={ACTION_ICONS.add}
-                                  variant="tertiary"
-                                  size="small"
-                                  isDisabled={busy !== null}
-                                  accessibilityLabel={`Add ${r.name ?? ""} as a new agency`}
-                                  onClick={() => setNewFor(r)}
-                                >
-                                  New
-                                </Button>
-                              )}
-                              <Button
-                                icon={ACTION_ICONS.reject}
-                                variant="tertiary"
-                                size="small"
-                                isLoading={busy === `${r.id}:skip`}
-                                isDisabled={busy !== null}
-                                accessibilityLabel={`Skip ${r.name ?? ""}`}
-                                onClick={() => run(`${r.id}:skip`, () => decideImportRowAction({ rowId: r.id, decision: "skip" }))}
-                              >
-                                Skip
-                              </Button>
-                            </Box>
-                          )}
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
-                </TableBody>
-              </>
-            )}
-          </Table>
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </TableCard>
+          </div>
           {pageCount > 1 && (
-            <Box display="flex" justifyContent="center" alignItems="center" gap="spacing.5">
+            <div className={k.row} style={{ justifyContent: "center", gap: "var(--s5)" }}>
               <Button
-                variant="tertiary"
-                size="small"
-                icon={ACTION_ICONS.previous}
-                isDisabled={page <= 1 || isPending}
-                onClick={() => go(hrefFor(batch.id, params, { page: page - 1 > 1 ? String(page - 1) : null }))}
+                variant="text"
+                disabled={page <= 1 || isPending}
+                onClick={() =>
+                  go(
+                    hrefFor(batch.id, params, {
+                      page: page - 1 > 1 ? String(page - 1) : null,
+                    }),
+                  )
+                }
               >
                 Previous
               </Button>
-              <Text size="small" color="surface.text.gray.muted">{`Page ${page} of ${pageCount} · ${range}`}</Text>
-              <Button
-                variant="tertiary"
-                size="small"
-                icon={ACTION_ICONS.next}
-                iconPosition="right"
-                isDisabled={page >= pageCount || isPending}
-                onClick={() => go(hrefFor(batch.id, params, { page: String(page + 1) }))}
-              >
+              <span className={`${k.small} ${k.num}`}>{`Page ${page} of ${pageCount} · ${range}`}</span>
+              <Button variant="text" disabled={page >= pageCount || isPending} onClick={() => go(hrefFor(batch.id, params, { page: String(page + 1) }))}>
                 Next
               </Button>
-            </Box>
+            </div>
           )}
         </>
       )}
 
       <ConfirmWithReasonModal
-
-        confirmIcon={ACTION_ICONS.add}
         isOpen={newFor !== null}
         title="Add as a new agency?"
         subtitle={newFor?.matchName ? `It looks like ${newFor.matchName}, which we already have.` : undefined}
@@ -438,72 +402,59 @@ export function ImportBatchView({
         onConfirm={(reason) => {
           const row = newFor;
           if (!row) return;
-          run(`${row.id}:new`, () => decideImportRowAction({ rowId: row.id, decision: "new", reason }), () => setNewFor(null));
+          run(
+            `${row.id}:new`,
+            () => decideImportRowAction({ rowId: row.id, decision: "new", reason }),
+            () => setNewFor(null),
+          );
         }}
       />
-    </Box>
+    </div>
   );
 }
 
 /** "Matches <agency> (92% alike)" with a link; for done rows, what it became. */
 function FoundCell({ row: r }: { row: ImportRowView }) {
   if (r.state === "invalid") {
-    return (
-      <Text size="small" color="feedback.text.negative.intense">
-        {r.error ?? "This row has a problem."}
-      </Text>
-    );
+    return <span className={k.errorText}>{r.error ?? "This row has a problem."}</span>;
   }
   if (r.state === "unchecked") return <Muted>Not checked yet</Muted>;
   if (r.state === "skipped") {
-    return <Muted>{r.blockStrength === "never" ? "Skipped: this name is blocked (Never)" : r.decisionReason ? `Skipped: ${r.decisionReason}` : "Skipped"}</Muted>;
+    return (
+      <Muted>{r.blockStrength === "never" ? "Skipped: this name is blocked (Never)" : r.decisionReason ? `Skipped: ${r.decisionReason}` : "Skipped"}</Muted>
+    );
   }
   if ((r.state === "added" || r.state === "linked") && r.accountId) {
     return (
-      <Box>
-        <Text size="xsmall" color="surface.text.gray.muted">
-          {r.state === "added" ? "Added as" : "Linked to"}
-        </Text>
-        <AppLink href={`/accounts/${r.accountId}`} size="small">
-          {r.accountName ?? "the agency"}
-        </AppLink>
-        {r.decisionReason && (
-          <Text size="xsmall" color="surface.text.gray.muted">
-            {`Reason: ${r.decisionReason}`}
-          </Text>
-        )}
-      </Box>
+      <div className={k.stack} style={{ gap: 2 }}>
+        <span className={k.small}>{r.state === "added" ? "Added as" : "Linked to"}</span>
+        <Link href={`/accounts/${r.accountId}`}>{r.accountName ?? "the agency"}</Link>
+        {r.decisionReason && <span className={k.small}>{`Reason: ${r.decisionReason}`}</span>}
+      </div>
     );
   }
-  const blocked = r.blockStrength === "block" ? (
-    <Text size="xsmall" color="feedback.text.notice.intense">
-      This name was blocked before. Decide if it should come in.
-    </Text>
-  ) : null;
+  const blocked =
+    r.blockStrength === "block" ? (
+      <span className={k.small} style={{ fontWeight: 600, color: "var(--ink)" }}>
+        This name was blocked before. Decide if it should come in.
+      </span>
+    ) : null;
   if (r.matchAccountId && r.matchName) {
     const words = matchWords(r.matchKind, r.matchScore);
     return (
-      <Box>
-        <Text size="xsmall" color="surface.text.gray.muted">
-          {r.state === "review" ? "Looks a bit like" : "Matches"}
-        </Text>
-        <AppLink href={`/accounts/${r.matchAccountId}`} size="small">
-          {r.matchName}
-        </AppLink>
-        {words && (
-          <Text size="xsmall" color="surface.text.gray.muted">
-            {`(${words})`}
-          </Text>
-        )}
+      <div className={k.stack} style={{ gap: 2 }}>
+        <span className={k.small}>{r.state === "review" ? "Looks a bit like" : "Matches"}</span>
+        <Link href={`/accounts/${r.matchAccountId}`}>{r.matchName}</Link>
+        {words && <span className={k.small}>{`(${words})`}</span>}
         {blocked}
-      </Box>
+      </div>
     );
   }
   return (
-    <Box>
+    <div className={k.stack} style={{ gap: 2 }}>
       <Muted>No agency like it yet</Muted>
       {blocked}
-    </Box>
+    </div>
   );
 }
 
@@ -512,22 +463,17 @@ function ParentLine({ row: r }: { row: ImportRowView }) {
   if (!r.parentName && !r.parentAccountId) return null;
   if (r.parentAccountId) {
     return (
-      <Box display="flex" gap="spacing.2" alignItems="baseline" flexWrap="wrap">
-        <Text size="xsmall" color="surface.text.gray.muted">
-          Parent account:
-        </Text>
-        <AppLink href={`/accounts/${r.parentAccountId}`} size="xsmall">
-          {r.parentAccountName ?? r.parentName ?? "the parent"}
-        </AppLink>
-      </Box>
+      <span className={k.small}>
+        Parent account: <Link href={`/accounts/${r.parentAccountId}`}>{r.parentAccountName ?? r.parentName ?? "the parent"}</Link>
+      </span>
     );
   }
   const done = r.state === "added" || r.state === "linked" || r.state === "skipped";
   return (
-    <Text size="xsmall" color={done ? "surface.text.gray.muted" : "feedback.text.notice.intense"}>
+    <span className={k.small} style={done ? undefined : { fontWeight: 600, color: "var(--ink)" }}>
       {done
         ? `Parent account "${r.parentName}" was not found; added without a parent.`
         : `Parent account "${r.parentName}" is not in Secura yet. Add it first, or this agency comes in without a parent.`}
-    </Text>
+    </span>
   );
 }

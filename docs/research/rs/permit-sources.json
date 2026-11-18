@@ -1,0 +1,47 @@
+{
+  "country": "RS",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Директорат цивилног ваздухопловства Републике Србије (ДЦВ / CAD)",
+    "url": "https://cad.gov.rs/strana/23311/"
+  },
+  "stateOperations": {
+    "summary": "The 2020 drone rule does not apply to drones 'који се користе за оперативне потребе органа надлежних за послове одбране, унутрашњих послова и царине'. The amended air law lets the interior ministry set the flight rules for its own drones and those of the BIA. BIRN reports that police BVLOS 'u Srbiji ovo polje nije pravno regulisano'.",
+    "published": "nothing found.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page 9ef3aebf (address in the database)",
+        "words": "који се користе за оперативне потребе органа надлежних за послове одбране, унутрашњих послова и царине",
+        "english": "used for the operational needs of the bodies in charge of defence, internal affairs and customs (excluded from the 2020 rule)"
+      },
+      {
+        "url": "saved Phase 0 page 72c1eba2 (address in the database)",
+        "words": "u Srbiji ovo polje nije pravno regulisano",
+        "english": "in Serbia this field is not legally regulated (BIRN, police BVLOS)"
+      }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    {
+      "what": "A DCV list of drone operators, approvals or the drone register (евиденција)",
+      "searched": [
+        "https://cad.gov.rs/strana/23311/ (drone section, all links)",
+        "https://cad.gov.rs/strana/23391/ Одобравање летова беспилотних ваздухоплова (forms only)",
+        "site:cad.gov.rs bespilotni vazduhoplovi spisak operatera odobrenje",
+        "Директорат цивилног ваздухопловства списак оператера беспилотних ваздухоплова регистар"
+      ]
+    },
+    {
+      "what": "'Листа овлашћених оператера' (List of authorised operators), linked in the site menu: mentioned, not found",
+      "searched": [
+        "https://cad.gov.rs/strana/22621/Листа-овлашћених-оператера (HTTP 404 by plain fetch and Firecrawl, 18 Nov 2026)"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "The DCV menu links a 'Листа овлашћених оператера' that returns 404. Check again later; it may cover manned operators only."
+  ]
+}

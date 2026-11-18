@@ -1,0 +1,19 @@
+West Yorkshire Police | West Yorkshire Police · 3 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: A decade on: How ‘indispensable’ drones reshaped British policing forever · https://www.heliguy.com/blogs/posts/how-drones-reshapes-british-policing-forever/ · published 2025-03-14 · [d54c3546-a783-4243-89e0-30265806de44]
+   - stage = "deployed" · words: "a service led by West Yorkshire Police which costs around £40m–a-year to run."
+     second reader: The text describes the helicopter service's cost, not a drone programme deployment stage.
+   ids: 109e06d4-1e87-4a72-be40-a232188d77ba
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: May 2025 FOI 2515517-25 NPAS Drones | West Yorkshire Police · https://www.westyorkshire.police.uk/freedom-of-information/may-2025-foi-2515517-25-npas-drones · published 2026-11-11 · [7a1b8338-560c-4d51-b0e3-e15dad69385b]
+   - stage = "intent" · words: "The Uncrewed Aircraft is a large Remotely Piloted Aircraft system specific for future trials."
+     second reader: “specific for future trials” supports intent, not a running trial or operational deployment.
+   ids: e126c4d9-fee7-4705-9ef2-1c0d2ada8c4d
+
+#3 money/tender · second reader: ok · {"tender.estimatedValue":"£183,145"}
+   page: December 2024 FOI 2339450-25 Force Drones | West Yorkshire Police · https://www.westyorkshire.police.uk/freedom-of-information/december-2024-foi-2339450-25-force-drones · published 2026-11-11 · [5f5b9a5f-9f4a-4bac-88dd-971a55bfd1ea]
+   - tender.estimatedValue = "£183,145" · words: "Regarding questions 4 and 6d, the total cost is is £183,145."
+     second reader: The response states the total cost is £183,145.
+   ids: 3e7adecf-31f8-4075-bd15-344e5e5d0c0f

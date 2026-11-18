@@ -1,14 +1,6 @@
-import { SettingsNav } from "@/modules/admin/server";
-import { SettingsLayoutFrame } from "@/shared/ui/settings-layout";
-import { PageHeader } from "@/shared/ui/page-header";
-import { SETTINGS_WORDS } from "@/shared/ui/words";
+import { SettingsFrameKit } from "@/modules/admin/server";
 
-/** Settings: the h1, the grouped sub-navigation on the left, one page per item on the right (ux-audit § 3.12). */
+/** Settings (V7-7): the kit sub-navigation listing every settings page; each page renders its own header. */
 export default function SettingsLayout({ children }: LayoutProps<"/settings">) {
-  return (
-    <>
-      <PageHeader title={SETTINGS_WORDS.title} />
-      <SettingsLayoutFrame nav={<SettingsNav />}>{children}</SettingsLayoutFrame>
-    </>
-  );
+  return <SettingsFrameKit>{children}</SettingsFrameKit>;
 }

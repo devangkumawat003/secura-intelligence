@@ -49,7 +49,7 @@ export function prefillBrief(input: PrefillInput): Prefill {
   };
 
   const who = [a.name, a.parentName ? `part of ${a.parentName}` : null, a.typeWord, a.sizeWord ? `${a.sizeWord} size` : null, a.countryName].filter(Boolean).join(", ");
-  const score = a.tier ? `Tier ${a.tier}${a.score !== null ? ` (${a.score}/15)` : ""}` : "not scored yet";
+  const score = a.tier ? `Tier ${a.tier}` : "not scored yet";
   const q1 = [`${who}. ${score}.`, cite(input.dock) ? `Dock: ${line(input.dock as PrefillFact)}` : "No proven dock fact yet."].join("\n");
 
   const q2Lines = [cite(input.stage) ? `Stage: ${line(input.stage as PrefillFact)}` : "No proven stage yet.", ...input.otherFacts.slice(0, 4).map((f) => `Also: ${line(cite(f) as PrefillFact)}`)];

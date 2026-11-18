@@ -142,7 +142,7 @@ describe.skipIf(!runDbTests)("P9c tenders and bids", { timeout: 90_000 }, () => 
 
     it("nav_counts counts an open tender closing soon with no bid decision", async () => {
       await record();
-      const counts = expectData(await member.rpc("nav_counts"), "nav_counts") as Record<string, number>;
+      const counts = expectData(await member.rpc("nav_counts_live"), "nav_counts") as Record<string, number>;
       expect(Number(counts.tenders)).toBeGreaterThanOrEqual(1);
     });
   });

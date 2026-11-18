@@ -1,0 +1,556 @@
+{
+ "events": [
+  {
+   "key": "amvr25",
+   "item": "c4c13dfe-6abe-42f2-88f5-441437494a2b",
+   "name": "Демонстрация за обезвреждане на дрон",
+   "year": 2025,
+   "city": "София",
+   "country": "BG"
+  },
+  {
+   "key": "fxb25",
+   "item": "19b1b25f-a06b-4864-9d55-3d91a161dfc1",
+   "name": "семинар за тактическо наблюдение на границата чрез използване на безпилотни летателни системи",
+   "year": 2025,
+   "city": "Бургас",
+   "country": "BG",
+   "start": "2025-06-04",
+   "end": "2025-06-05"
+  },
+  {
+   "key": "bg25x",
+   "item": "3be9c56b-d816-4861-be01-c70f7a1a5cbb",
+   "name": "BULGARIA 2025",
+   "year": 2025,
+   "city": "Монтана",
+   "country": "BG",
+   "start": "2025-09-07",
+   "end": "2025-09-12"
+  },
+  {
+   "key": "hem24",
+   "item": "f41d6682-a08a-4d3f-8840-c94d9f474232",
+   "name": "Хемус",
+   "year": 2024,
+   "city": "Пловдив",
+   "country": "BG",
+   "start": "2024-06-05",
+   "end": "2024-06-08"
+  },
+  {
+   "key": "hem26",
+   "item": "e6e57242-8346-44ac-b5ed-afa8f2d99bde",
+   "name": "Хемус",
+   "year": 2026,
+   "city": "Пловдив",
+   "country": "BG",
+   "start": "2026-06-03",
+   "end": "2026-06-06"
+  },
+  {
+   "key": "des26",
+   "item": "123bac05-5525-4cc4-9576-89b5f64e6ce8",
+   "name": "Drone Expo Summit",
+   "year": 2026,
+   "city": "София",
+   "country": "BG"
+  },
+  {
+   "key": "xc26",
+   "item": "e15254ef-14a2-43ce-a3e2-fe890bba464e",
+   "name": "XCity Balkans",
+   "year": 2026,
+   "city": "Боровец",
+   "country": "BG",
+   "start": "2026-05-28",
+   "end": "2026-05-29"
+  },
+  {
+   "key": "fcb26",
+   "item": "c8310e82-d145-429e-a5bc-4ed39710501f",
+   "name": "Future Cities Bulgaria",
+   "year": 2026,
+   "country": "BG"
+  },
+  {
+   "key": "va26",
+   "item": "f733fb42-3aee-496e-9ea7-8b121e644b62",
+   "name": "Безпилотните летателни и роботизирани системи и средствата за противодействие срещу тях",
+   "year": 2026,
+   "city": "София",
+   "country": "BG",
+   "start": "2026-04-28",
+   "end": "2026-04-29"
+  },
+  {
+   "key": "bsrt26",
+   "item": "561260cf-1d7e-4820-bbd2-66c51025b135",
+   "name": "Сигурност и безопасност на Черно море",
+   "year": 2026,
+   "city": "Варна",
+   "country": "BG",
+   "start": "2026-09-25",
+   "end": "2026-09-25"
+  },
+  {
+   "key": "cdpps24",
+   "item": "b366a611-d345-4338-bb1e-bba6cb3ac975",
+   "name": "Conference of Directors of Prison and Probation Services",
+   "year": 2024,
+   "city": "Sofia",
+   "country": "BG",
+   "start": "2024-06-24",
+   "end": "2024-06-25"
+  },
+  {
+   "key": "pdtc26",
+   "item": "8d0d3643-3a99-4a49-a161-27264acab474",
+   "name": "Дизайн и технологии в затворите",
+   "year": 2026,
+   "city": "Рабат",
+   "country": "MA",
+   "start": "2026-04-21",
+   "end": "2026-04-24"
+  }
+ ],
+ "people": [
+  {
+   "key": "mitov",
+   "item": "c4c13dfe-6abe-42f2-88f5-441437494a2b",
+   "name": "Даниел Митов",
+   "fullName": "Даниел Митов",
+   "country": "BG",
+   "account": "Ministry of Interior of Bulgaria",
+   "titleWords": "министър на вътрешните работи",
+   "title": "Министър на вътрешните работи",
+   "verified": false
+  },
+  {
+   "key": "vidolov",
+   "item": "faee928b-1d94-49da-9628-644142fda50a",
+   "name": "Иван Видолов",
+   "fullName": "Иван Видолов",
+   "country": "BG",
+   "account": "Ministry of Interior of Bulgaria",
+   "titleWords": "ректор на Академията на МВР",
+   "title": "Ректор на Академията на МВР",
+   "verified": false
+  },
+  {
+   "key": "yosifov",
+   "item": "19b1b25f-a06b-4864-9d55-3d91a161dfc1",
+   "name": "Любомир Йосифов",
+   "fullName": "Любомир Йосифов",
+   "country": "BG",
+   "account": "Ministry of Interior of Bulgaria",
+   "titleWords": "заместник-министърът на вътрешните работи",
+   "title": "Заместник-министър на вътрешните работи",
+   "verified": false
+  },
+  {
+   "key": "stamb",
+   "item": "19b1b25f-a06b-4864-9d55-3d91a161dfc1",
+   "name": "Пламен Стамболиев",
+   "fullName": "Пламен Стамболиев",
+   "country": "BG",
+   "account": "General Directorate Border Police",
+   "titleWords": "началник на отдел „Гранично наблюдение“ в ГДГП",
+   "title": "Началник на отдел „Гранично наблюдение“",
+   "verified": false
+  },
+  {
+   "key": "stoyanov",
+   "item": "e6e57242-8346-44ac-b5ed-afa8f2d99bde",
+   "name": "Димитър Стоянов",
+   "fullName": "Димитър Стоянов",
+   "country": "BG",
+   "account": "Ministry of Defence",
+   "titleWords": "министърът на отбраната",
+   "title": "Министър на отбраната",
+   "verified": true
+  },
+  {
+   "key": "zapr",
+   "item": "f41d6682-a08a-4d3f-8840-c94d9f474232",
+   "name": "Атанас Запрянов",
+   "fullName": "Атанас Запрянов",
+   "country": "BG",
+   "account": "Ministry of Defence",
+   "titleWords": "Министърът на отбраната",
+   "title": "Министър на отбраната",
+   "verified": false
+  },
+  {
+   "key": "nikolova",
+   "item": "4349a825-6404-411a-abd0-179a04e186c5",
+   "name": "Аделина Николова",
+   "fullName": "Аделина Николова",
+   "country": "BG",
+   "account": "Ministry of Defence",
+   "titleWords": "заместник-министърът на отбраната",
+   "title": "Заместник-министър на отбраната",
+   "verified": false
+  },
+  {
+   "key": "rashkov",
+   "item": "123bac05-5525-4cc4-9576-89b5f64e6ce8",
+   "name": "Николай Рашков",
+   "fullName": "Николай Рашков",
+   "country": "BG",
+   "account": "Gorna Oryahovitsa Municipality",
+   "titleWords": "Кметът на Горна Оряховица",
+   "title": "Кмет на Горна Оряховица",
+   "verified": true
+  },
+  {
+   "key": "baykush",
+   "item": "e15254ef-14a2-43ce-a3e2-fe890bba464e",
+   "name": "Методи Байкушев",
+   "fullName": "Методи Байкушев",
+   "country": "BG",
+   "account": "Blagoevgrad Municipality",
+   "titleWords": "Кмет на Община Благоевград",
+   "title": "Кмет на Община Благоевград",
+   "verified": true
+  },
+  {
+   "key": "kolev",
+   "item": "e15254ef-14a2-43ce-a3e2-fe890bba464e",
+   "name": "Светослав Колев",
+   "fullName": "Светослав Колев",
+   "country": "BG",
+   "account": "Stara Zagora Municipality",
+   "titleWords": "Зам. кмет Финанси, бюджет и икономика, Община Стара Загора",
+   "title": "Зам. кмет Финанси, бюджет и икономика",
+   "verified": true
+  },
+  {
+   "key": "mihayl",
+   "item": "e15254ef-14a2-43ce-a3e2-fe890bba464e",
+   "name": "Донка Михайлова",
+   "fullName": "Донка Михайлова",
+   "country": "BG",
+   "account": "Troyan Municipality",
+   "titleWords": "кмет на Троян",
+   "title": "Кмет на Троян",
+   "verified": true
+  },
+  {
+   "key": "raykov",
+   "item": "e15254ef-14a2-43ce-a3e2-fe890bba464e",
+   "name": "Николай Райковски",
+   "fullName": "Николай Райковски",
+   "country": "BG",
+   "account": "Troyan Municipality",
+   "titleWords": "Зам. кмет на община Троян",
+   "title": "Зам. кмет на община Троян",
+   "verified": true
+  },
+  {
+   "key": "dzhorg",
+   "item": "e15254ef-14a2-43ce-a3e2-fe890bba464e",
+   "name": "Ангел Джоргов",
+   "fullName": "Ангел Джоргов",
+   "country": "BG",
+   "account": "Samokov Municipality",
+   "titleWords": "Кмет на Община Самоков",
+   "title": "Кмет на Община Самоков",
+   "verified": true
+  },
+  {
+   "key": "kostov",
+   "item": "e15254ef-14a2-43ce-a3e2-fe890bba464e",
+   "name": "Петър Костов",
+   "fullName": "Петър Костов",
+   "country": "BG",
+   "account": "Samokov Municipality",
+   "titleWords": "Зам. кмет на Община Самоков",
+   "title": "Зам. кмет на Община Самоков",
+   "verified": true
+  },
+  {
+   "key": "galeva",
+   "item": "e15254ef-14a2-43ce-a3e2-fe890bba464e",
+   "name": "Венета Галева",
+   "fullName": "Венета Галева",
+   "country": "BG",
+   "account": "Samokov Municipality",
+   "titleWords": "Зам. кмет Община Самоков",
+   "title": "Зам. кмет Община Самоков",
+   "verified": true
+  },
+  {
+   "key": "pdimit",
+   "item": "c8310e82-d145-429e-a5bc-4ed39710501f",
+   "name": "Петя Димитрова",
+   "fullName": "Петя Димитрова",
+   "country": "BG",
+   "account": "Sofia Municipality",
+   "titleWords": "главен екперт",
+   "title": "Главен експерт, отдел Управление на градски данни",
+   "verified": true
+  },
+  {
+   "key": "snikol",
+   "item": "c8310e82-d145-429e-a5bc-4ed39710501f",
+   "name": "Стоян Николов",
+   "fullName": "Стоян Николов",
+   "country": "BG",
+   "account": "Burgas Municipality",
+   "verified": true,
+   "titleWords": "Община Бургас и MetaCities",
+   "title": "Община Бургас и MetaCities"
+  },
+  {
+   "key": "radk",
+   "item": "8d0d3643-3a99-4a49-a161-27264acab474",
+   "name": "Надя Радковска",
+   "fullName": "Надя Радковска",
+   "country": "BG",
+   "account": "General Directorate for the Execution of Sentences",
+   "titleWords": "началник на отдел „Международно сътрудничество и обучение на персонала“",
+   "title": "Началник на отдел „Международно сътрудничество и обучение на персонала“",
+   "verified": true
+  },
+  {
+   "key": "yordan",
+   "item": "b366a611-d345-4338-bb1e-bba6cb3ac975",
+   "name": "Ivaylo YORDANOV",
+   "fullName": "Ivaylo Yordanov",
+   "country": "BG",
+   "account": "General Directorate for the Execution of Sentences",
+   "titleWords": "General Director, Directorate General for the Execution of sanctions",
+   "title": "General Director",
+   "verified": false
+  }
+ ],
+ "appearances": [
+  {
+   "person": "mitov",
+   "event": "amvr25",
+   "role": "attendee",
+   "topic": "присъстваха на демонстрацията"
+  },
+  {
+   "person": "vidolov",
+   "event": "amvr25",
+   "role": "speaker",
+   "topic": "откриване на демонстрацията"
+  },
+  {
+   "person": "mitov",
+   "event": "bg25x",
+   "role": "speaker",
+   "topic": "откриване на учението"
+  },
+  {
+   "person": "yosifov",
+   "event": "fxb25",
+   "role": "speaker",
+   "topic": "откриване на конференцията"
+  },
+  {
+   "person": "stamb",
+   "event": "fxb25",
+   "role": "speaker",
+   "topic": "безпилотни системи за гранично наблюдение"
+  },
+  {
+   "person": "zapr",
+   "event": "hem24",
+   "role": "speaker",
+   "topic": "откриване на Хемус 2024"
+  },
+  {
+   "person": "nikolova",
+   "event": "hem24",
+   "role": "attendee",
+   "topic": "връчи сертификатите при закриването"
+  },
+  {
+   "person": "stoyanov",
+   "event": "hem26",
+   "role": "speaker",
+   "topic": "приветствие на официалната церемония по откриване"
+  },
+  {
+   "person": "rashkov",
+   "event": "des26",
+   "role": "panellist",
+   "topic": "панел „Ролята на регионалните летища“"
+  },
+  {
+   "person": "baykush",
+   "event": "xc26",
+   "role": "speaker",
+   "topic": "лектор"
+  },
+  {
+   "person": "kolev",
+   "event": "xc26",
+   "role": "panellist",
+   "topic": "Партньорства за устойчиво градско развитие"
+  },
+  {
+   "person": "mihayl",
+   "event": "xc26",
+   "role": "panellist",
+   "topic": "Партньорства за устойчиво градско развитие"
+  },
+  {
+   "person": "raykov",
+   "event": "xc26",
+   "role": "panellist",
+   "topic": "Партньорства за устойчиво градско развитие"
+  },
+  {
+   "person": "dzhorg",
+   "event": "xc26",
+   "role": "speaker",
+   "topic": "лектор; официално откриване"
+  },
+  {
+   "person": "kostov",
+   "event": "xc26",
+   "role": "speaker",
+   "topic": "лектор"
+  },
+  {
+   "person": "galeva",
+   "event": "xc26",
+   "role": "speaker",
+   "topic": "Градове на бъдещето за хората"
+  },
+  {
+   "person": "pdimit",
+   "event": "fcb26",
+   "role": "speaker",
+   "topic": "дигитални близнаци и интелигентни обществени услуги"
+  },
+  {
+   "person": "snikol",
+   "event": "fcb26",
+   "role": "speaker",
+   "topic": "Дигитална трансформация на общини, пилотен проект с Община Бургас"
+  },
+  {
+   "person": "radk",
+   "event": "pdtc26",
+   "role": "speaker",
+   "topic": "Проектът „Зелен затвор“"
+  },
+  {
+   "person": "radk",
+   "event": "cdpps24",
+   "role": "panellist",
+   "topic": "workshop panellist; moderator: workshop 4, managing returnees and their families"
+  },
+  {
+   "person": "yordan",
+   "event": "cdpps24",
+   "role": "speaker",
+   "topic": "keynote speech, opening plenary"
+  }
+ ],
+ "presences": [
+  {
+   "event": "amvr25",
+   "account": "Ministry of Interior of Bulgaria",
+   "role": "organiser",
+   "item": "c4c13dfe-6abe-42f2-88f5-441437494a2b",
+   "words": "В Академията на МВР се състоя демонстрация"
+  },
+  {
+   "event": "fxb25",
+   "account": "General Directorate Border Police",
+   "role": "organiser",
+   "item": "1574f7bd-ba3a-47d6-941f-f098f2b31ae0",
+   "words": "Фронтекс проведоха демонстрация"
+  },
+  {
+   "event": "fxb25",
+   "account": "Ministry of Defence",
+   "role": "delegation",
+   "item": "1574f7bd-ba3a-47d6-941f-f098f2b31ae0",
+   "words": "служители на ГДГП, Академия на МВР и Министерството на отбраната"
+  },
+  {
+   "event": "fxb25",
+   "account": "Border Police Regional Directorate Elhovo",
+   "role": "delegation",
+   "item": "19b1b25f-a06b-4864-9d55-3d91a161dfc1",
+   "words": "РДГП-Елхово"
+  },
+  {
+   "event": "bg25x",
+   "account": "General Directorate Fire Safety and Civil Protection",
+   "role": "organiser",
+   "item": "9bbc72cc-326e-43a6-82df-d8b542e1567d",
+   "words": "организирано съвместно от Главна дирекция „Пожарна безопасност и защита на населението“ към МВР"
+  },
+  {
+   "event": "bg25x",
+   "account": "Ministry of Interior of Bulgaria",
+   "role": "organiser",
+   "item": "3be9c56b-d816-4861-be01-c70f7a1a5cbb",
+   "words": "Министерството на вътрешните работи на Република България"
+  },
+  {
+   "event": "va26",
+   "account": "Ministry of Defence",
+   "role": "delegation",
+   "item": "f733fb42-3aee-496e-9ea7-8b121e644b62",
+   "words": "Участници във форума са: Министерство на отбраната"
+  },
+  {
+   "event": "bsrt26",
+   "account": "Military Police Service",
+   "role": "delegation",
+   "item": "561260cf-1d7e-4820-bbd2-66c51025b135",
+   "words": "Служба „Военна полиция“"
+  },
+  {
+   "event": "bsrt26",
+   "account": "Maritime Administration Executive Agency",
+   "role": "delegation",
+   "item": "561260cf-1d7e-4820-bbd2-66c51025b135",
+   "words": "Изпълнителна агенция „Морска администрация“ – Варна"
+  },
+  {
+   "event": "bsrt26",
+   "account": "Executive Agency for Fisheries and Aquaculture",
+   "role": "delegation",
+   "item": "561260cf-1d7e-4820-bbd2-66c51025b135",
+   "words": "Изпълнителната агенция по рибарство и аквакултури (ИАРА)"
+  },
+  {
+   "event": "bsrt26",
+   "account": "Port Infrastructure State Company",
+   "role": "delegation",
+   "item": "561260cf-1d7e-4820-bbd2-66c51025b135",
+   "words": "ДП „Пристанищна инфраструктура“ Варна"
+  },
+  {
+   "event": "bsrt26",
+   "account": "Burgas Municipality",
+   "role": "delegation",
+   "item": "561260cf-1d7e-4820-bbd2-66c51025b135",
+   "words": "Община Бургас"
+  },
+  {
+   "event": "xc26",
+   "account": "Samokov Municipality",
+   "role": "organiser",
+   "item": "ff5a020b-a014-47e4-ad92-5c740e53d444",
+   "words": "домакин е Община Самоков"
+  },
+  {
+   "event": "cdpps24",
+   "account": "General Directorate for the Execution of Sentences",
+   "role": "organiser",
+   "item": "b366a611-d345-4338-bb1e-bba6cb3ac975",
+   "words": "hosted and co-organised with the General Directorate for the Execution of Sanctions"
+  }
+ ]
+}

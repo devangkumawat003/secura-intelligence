@@ -2,11 +2,22 @@ import { countryFromUrl } from "../rules/country-from-url";
 import "server-only";
 import { z } from "zod";
 import type { Json } from "@/shared/db/types";
-import { ANSWER_REJECT_WORDS, answerSetUrls, checkAnswerSet, type CheckedAnswer } from "../rules/answer-check";
+import { ANSWER_REJECT_WORDS, checkAnswerSet, type CheckedAnswer } from "../rules/answer-check";
+import { IMAGE_DROP_WORDS, limitImageAnswers } from "../rules/image-answers";
 import { foldForMatch } from "../rules/grounding";
+import { NOT_AGENCY_WORDS, notAgencyKind } from "../rules/not-agency";
 import { checkQuote } from "../rules/quote-check";
-import { READER_JSON_SCHEMA, READER_VOCAB_NOTE, readerAgencyToAnswerSet, readerOutputSchema, readerUserMessage } from "../rules/reader-output";
+import {
+  READER_IMAGES_FROM_VERSION,
+  READER_JSON_SCHEMA,
+  READER_JSON_SCHEMA_WITH_IMAGES,
+  READER_VOCAB_NOTE,
+  readerAgencyToAnswerSet,
+  readerOutputSchema,
+  readerUserMessage,
+} from "../rules/reader-output";
 import { readSnapshot, type Db } from "./db";
+import { loadPageImages } from "./page-images";
 import { livePrompt } from "./prompts";
 import { AiOffError, chatJson, modelFor, type AiProviderConfig } from "./provider";
 import { beginRun, finishRun, type DroppedRow } from "./runs";
@@ -95,6 +106,15 @@ async function markName(db: Db, itemId: string, text: string, kind: "account" | 
   return { accountId: m?.resolved_account_id ?? null, personId: m?.resolved_person_id ?? null, marked: true, mentionId: row.mention_id, pending: m?.resolution === "proposed" || m?.resolution === "review" };
 }
 
+/** Does an account we hold already carry this exact name (any alias)? A person made it an account; respect that. */
+async function heldAccountNamed(db: Db, names: string[]): Promise<boolean> {
+  for (const name of names) {
+    const { data } = await db.from("account_alias").select("account_id").ilike("alias", name.replace(/[\\%_]/g, (c) => `\\${c}`)).limit(1);
+    if (data && data.length > 0) return true;
+  }
+  return false;
+}
+
 /** A person we already hold with this exact name, at this agency first, else anywhere (no similarity, no creation). */
 async function findPerson(db: Db, name: string, accountId: string): Promise<string | null> {
   const want = foldForMatch(name);
@@ -139,11 +159,17 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
   const dropped: DroppedRow[] = [];
   try {
     const pageOnly = prompt.version >= PAGE_ONLY_FROM_VERSION;
+    // Images (S-local-53): a reader prompt from v5 on also reads the page's kept images and video frames, each its
+    // own saved item; older prompts get the page exactly as before.
+    const imagesOn = prompt.version >= READER_IMAGES_FROM_VERSION;
+    const images = imagesOn ? await loadPageImages(db, item.id) : [];
+    const imageUrls = images.map((i) => i.url);
+    const itemOfUrl = new Map([[item.url, { id: item.id, text }], ...images.map((i) => [i.url, { id: i.id, text: i.text }] as const)]);
     const page = text.length > MAX_PAGE_CHARS ? `${text.slice(0, MAX_PAGE_CHARS)}\n\n[page cut after ${MAX_PAGE_CHARS} characters]` : text;
     const user = pageOnly
-      ? readerUserMessage({ url: item.url, title: item.title, text })
+      ? readerUserMessage({ url: item.url, title: item.title, text }, images)
       : [`PAGE URL: ${item.url}`, `PAGE TITLE: ${item.title ?? ""}`, `AGENCIES WE ALREADY TRACK: ${await universeHint(db)}`, READER_VOCAB_NOTE, "", "PAGE TEXT:", page].join("\n");
-    const out = await chatJson(opts.config, { model, system: prompt.body, user, schemaName: "reader_output", schema: READER_JSON_SCHEMA, maxTokens: 6000 }, (raw) =>
+    const out = await chatJson(opts.config, { model, system: prompt.body, user, schemaName: "reader_output", schema: imagesOn ? READER_JSON_SCHEMA_WITH_IMAGES : READER_JSON_SCHEMA, maxTokens: 6000 }, (raw) =>
       readerOutputSchema.parse(raw),
     );
 
@@ -155,13 +181,29 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
     for (const agency of out.json.agencies) {
       let set;
       try {
-        set = readerAgencyToAnswerSet(agency, item.url, /^[A-Z]{2}$/.test(fallbackCountry) ? fallbackCountry : "ZZ");
+        set = readerAgencyToAnswerSet(agency, item.url, /^[A-Z]{2}$/.test(fallbackCountry) ? fallbackCountry : "ZZ", imageUrls);
       } catch (err) {
         dropped.push({ question: "stage", field: "agency", value: agency.name, reason: "the agency entry did not fit the format", detail: err instanceof Error ? err.message.slice(0, 200) : null });
         continue;
       }
-      const check = checkAnswerSet(set, (url) => (answerSetUrls(set).includes(url) ? text : null));
-      for (const r of check.rejected) dropped.push({ question: r.row.question, field: r.row.field, value: String(r.row.value), reason: ANSWER_REJECT_WORDS[r.reason], detail: r.detail ?? null });
+      // Each row is checked against the text of the item it cites: the page, or one of its images (S-local-53).
+      const checked = checkAnswerSet(set, (url) => itemOfUrl.get(url)?.text ?? null);
+      for (const r of checked.rejected) dropped.push({ question: r.row.question, field: r.row.field, value: String(r.row.value), reason: ANSWER_REJECT_WORDS[r.reason], detail: r.detail ?? null });
+      // An image proves only a dock's maker and model; its rows form their own fact.
+      const limited = limitImageAnswers(checked.ok, imageUrls);
+      for (const d of limited.dropped) dropped.push({ question: d.row.question, field: d.row.field, value: String(d.row.value), reason: IMAGE_DROP_WORDS[d.reason], detail: d.row.sourceUrl });
+      const check = { ...checked, ok: limited.ok };
+      const sourceItemOf = (row: CheckedAnswer) => itemOfUrl.get(row.sourceUrl)?.id ?? item.id;
+
+      // A service provider, vendor or security company named as an agency is never suggested as a new agency (Dock
+      // Radar port, 18 Nov 2026): no mention, its rows are logged as refused. A name we already hold as an account
+      // (a person decided it) goes on as before.
+      const notAgency = notAgencyKind(set.account.name, text) ?? (set.account.nameEnglish ? notAgencyKind(set.account.nameEnglish, text) : null);
+      if (notAgency && !(await heldAccountNamed(db, [set.account.name, set.account.nameEnglish].filter((n): n is string => !!n)))) {
+        for (const r of check.ok) dropped.push({ question: r.question, field: r.field, value: String(r.value), reason: `the name is ${NOT_AGENCY_WORDS[notAgency.kind]}`, detail: notAgency.proof.slice(0, 200) });
+        agencies.push({ name: agency.name, accountId: null, proposals: 0, waiting: false });
+        continue;
+      }
 
       // Mark the NAME as the page spells it (so aliases match and the same agency groups), not the sentence around it;
       // the sentence is the fallback when the name itself is not on the page.
@@ -190,7 +232,7 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
               p_value: value,
               p_words: row.quote,
       p_words_en: row.wordsEnglish ?? undefined,
-              p_source_item_id: item.id,
+              p_source_item_id: sourceItemOf(row),
               p_quote_start: row.start,
               p_quote_end: row.end,
               p_origin: "ai",
@@ -233,12 +275,13 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
           p_value: value,
           p_words: row.quote,
       p_words_en: row.wordsEnglish ?? undefined,
-          p_source_item_id: item.id,
+          p_source_item_id: sourceItemOf(row),
           p_quote_start: row.start,
           p_quote_end: row.end,
           p_origin: "ai",
           p_person_id: personId,
-          p_group_key: `ai:${runId}:${row.group ?? "row"}`,
+          // A contact status is decided on the Contact record, apart from the person's role fact (S-local-43).
+          p_group_key: row.field === "contact_status" ? `ai:${runId}:status:${personId}` : `ai:${runId}:${row.group ?? "row"}`,
           p_ai_run_id: runId,
         });
         if (error) dropped.push({ question: row.question, field: row.field, value: String(row.value), reason: "could not be proposed", detail: error.message });

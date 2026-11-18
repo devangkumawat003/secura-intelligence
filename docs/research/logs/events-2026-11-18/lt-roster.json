@@ -1,0 +1,982 @@
+{
+ "country": "LT",
+ "made": "2026-11-17T21:49:30.565Z",
+ "accounts": [
+  {
+   "id": "a4f2f338-d32b-48f5-a74a-97c843fae911",
+   "name": "Akmenė District Municipality Administration",
+   "native": "Akmenės rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Akmenės rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "9108f33d-3ce6-4073-a82d-295f22604781",
+   "name": "Alytus City Municipality Administration",
+   "native": "Alytaus miesto savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Alytaus miesto savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "0701a91a-6635-46dd-9488-233050d889dd",
+   "name": "Alytus County Chief Police Commissariat",
+   "native": "Alytaus apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Alytaus apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "305cfca0-8f8f-44f1-8278-20efaa69e12e",
+   "name": "Alytus District Municipality Administration",
+   "native": "Alytaus rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Alytaus rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "ed1a35c1-19bc-446f-a0b5-f64a5ecdba0f",
+   "name": "Anykščiai District Municipality Administration",
+   "native": "Anykščių rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Anykščių rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "e01b307a-f852-4c45-b920-a163ea245d69",
+   "name": "Birštonas Municipality Administration",
+   "native": "Birštono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Birštono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "3348ff13-e1f8-46ce-bc4c-0f3ac020de93",
+   "name": "Biržai District Municipality Administration",
+   "native": "Biržų rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Biržų rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "3eca999e-d0f5-4af8-a0e3-1372f8204ab6",
+   "name": "Customs Criminal Service",
+   "native": "Muitinės kriminalinė tarnyba",
+   "region": null,
+   "kind": "agency",
+   "type": "customs",
+   "aliases": [
+    "Muitinės kriminalinė tarnyba"
+   ]
+  },
+  {
+   "id": "e8e77a54-91be-46d8-a0c7-60170c2c4891",
+   "name": "Customs Department",
+   "native": "Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos",
+   "region": null,
+   "kind": "agency",
+   "type": "customs",
+   "aliases": [
+    "Muitinės departamentas prie Lietuvos Respublikos finansų ministerijos"
+   ]
+  },
+  {
+   "id": "4d7632f9-1fc3-46db-a5ef-040e8ae6359d",
+   "name": "Druskininkai Municipality Administration",
+   "native": "Druskininkų savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Druskininkų savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "125e2287-9688-45ee-add3-77d81ebf68bc",
+   "name": "Elektrėnai Municipality Administration",
+   "native": "Elektrėnų savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Elektrėnų savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "df78b0e5-ab0a-4b48-8bcb-70533c261d0f",
+   "name": "Emergency Medical Service",
+   "native": "Greitosios medicinos pagalbos tarnyba",
+   "region": null,
+   "kind": "agency",
+   "type": "ems",
+   "aliases": [
+    "Greitosios medicinos pagalbos tarnyba"
+   ]
+  },
+  {
+   "id": "97ca4221-0654-407a-b00e-2a42365d4fa8",
+   "name": "Environmental Protection Department",
+   "native": "Aplinkos apsaugos departamentas prie Aplinkos ministerijos",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Aplinkos apsaugos departamentas prie Aplinkos ministerijos"
+   ]
+  },
+  {
+   "id": "b6c78b71-3392-48b6-b6f4-3a93577c37e2",
+   "name": "Fire and Rescue Department under the Ministry of the Interior",
+   "native": "Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Vidaus reikalų ministerijos",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Priešgaisrinės apsaugos ir gelbėjimo departamentas prie Vidaus reikalų ministerijos"
+   ]
+  },
+  {
+   "id": "a22cccca-b582-4609-ae07-902e563cac0d",
+   "name": "ID Vilnius",
+   "native": "UAB \"ID Vilnius\"",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "UAB \"ID Vilnius\""
+   ]
+  },
+  {
+   "id": "9518d64b-37e8-4507-8ef4-1b44c1abe084",
+   "name": "Ignalina District Municipality Administration",
+   "native": "Ignalinos rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Ignalinos rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "643e7e5c-c906-4287-be71-a9146166122f",
+   "name": "Jonava District Municipality Administration",
+   "native": "Jonavos rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Jonavos rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "e40a8d7c-79bc-4f91-b265-b97d44285a3a",
+   "name": "Joniškis District Municipality Administration",
+   "native": "Joniškio rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Joniškio rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "f582cd4e-188d-4553-bd7b-24674d587252",
+   "name": "Jurbarkas District Municipality Administration",
+   "native": "Jurbarko rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Jurbarko rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "4dedb7f7-47d9-45de-9722-0b76fb4e9486",
+   "name": "Kaišiadorys District Municipality Administration",
+   "native": "Kaišiadorių rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Kaišiadorių rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "bf14b1aa-04be-4346-9594-efcc778fd13a",
+   "name": "Kalvarija Municipality Administration",
+   "native": "Kalvarijos savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Kalvarijos savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "73655d1c-3fcd-4a15-b8f1-0c6c832f0cf2",
+   "name": "Kaunas City Municipality Administration",
+   "native": "Kauno miesto savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Kauno miesto savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "ee2834c3-9298-4cb2-a99e-892d48936bee",
+   "name": "Kaunas County Chief Police Commissariat",
+   "native": "Kauno apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Kauno apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "6e1d4e9d-df07-429b-8951-4ca40eb22174",
+   "name": "Kaunas District Municipality Administration",
+   "native": "Kauno rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Kauno rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "78cf6642-cce4-4cba-8144-2ff463a16f69",
+   "name": "Kazlų Rūda Municipality Administration",
+   "native": "Kazlų Rūdos savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Kazlų Rūdos savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "a7e41d91-1740-49ed-8047-b2be3e3280b1",
+   "name": "Kėdainiai District Municipality Administration",
+   "native": "Kėdainių rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Kėdainių rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "96a721af-b2bf-48fd-a7b2-0c94a465799e",
+   "name": "Kelmė District Municipality Administration",
+   "native": "Kelmės rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Kelmės rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "d9c02f68-fe35-4e78-9da4-ea8e80707abf",
+   "name": "Klaipėda City Municipality Administration",
+   "native": "Klaipėdos miesto savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Klaipėdos miesto savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "d0374ada-c648-4b14-a590-13ea24d00b48",
+   "name": "Klaipėda County Chief Police Commissariat",
+   "native": "Klaipėdos apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Klaipėdos apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "c4e86d5a-5c0b-43e4-b856-e4ca4c7ad1b5",
+   "name": "Klaipėda District Municipality Administration",
+   "native": "Klaipėdos rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Klaipėdos rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "32bcf45d-9ad6-4191-8cb0-ec3c777050e6",
+   "name": "Klaipėda State Seaport Authority",
+   "native": "Akcinė bendrovė Klaipėdos valstybinio jūrų uosto direkcija",
+   "region": null,
+   "kind": "agency",
+   "type": "port_authority",
+   "aliases": [
+    "Akcinė bendrovė Klaipėdos valstybinio jūrų uosto direkcija"
+   ]
+  },
+  {
+   "id": "2bee130e-6d0f-4d87-9093-8e831141e8f4",
+   "name": "Kretinga District Municipality Administration",
+   "native": "Kretingos rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Kretingos rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "cd15a625-1d0d-4c7c-817e-4d5537b9e60e",
+   "name": "Kupiškis District Municipality Administration",
+   "native": "Kupiškio rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Kupiškio rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "446a1683-231b-432f-a811-74933a060985",
+   "name": "Lazdijai District Municipality Administration",
+   "native": "Lazdijų rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Lazdijų rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "e394033d-c5e0-449b-8c0e-7323c7548813",
+   "name": "Lithuanian Airports",
+   "native": "Akcinė bendrovė Lietuvos oro uostai",
+   "region": null,
+   "kind": "agency",
+   "type": "airport_operator",
+   "aliases": [
+    "Akcinė bendrovė Lietuvos oro uostai"
+   ]
+  },
+  {
+   "id": "8b4df556-cc62-4b8b-8b22-7439bce5db82",
+   "name": "Lithuanian Criminal Police Bureau",
+   "native": "Lietuvos kriminalinės policijos biuras",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Lietuvos kriminalinės policijos biuras"
+   ]
+  },
+  {
+   "id": "028cee64-a99c-4d96-abb6-88874fc83184",
+   "name": "Lithuanian Police School",
+   "native": "Lietuvos policijos mokykla",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Lietuvos policijos mokykla"
+   ]
+  },
+  {
+   "id": "900f0ade-a3bb-4cd3-a935-2d5aece0cbcf",
+   "name": "Lithuanian Prison Service",
+   "native": "Lietuvos kalėjimų tarnyba",
+   "region": null,
+   "kind": "agency",
+   "type": "corrections",
+   "aliases": [
+    "Lietuvos kalėjimų tarnyba"
+   ]
+  },
+  {
+   "id": "d1287ecf-feda-4c9b-baff-40a3bfe23d6b",
+   "name": "Marijampolė County Chief Police Commissariat",
+   "native": "Marijampolės apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Marijampolės apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "54e792a5-b094-4ea0-a7fa-aaea12bf5bf4",
+   "name": "Marijampolė Municipality Administration",
+   "native": "Marijampolės savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Marijampolės savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "c676f988-38a9-4b8d-b3bb-fd8957cea6a6",
+   "name": "Mažeikiai District Municipality Administration",
+   "native": "Mažeikių rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mažeikių rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "1cd1013d-31b7-43a8-848d-36f90f5b49b2",
+   "name": "Military Police of the Lithuanian Armed Forces",
+   "native": "Lietuvos kariuomenės Karo policija",
+   "region": null,
+   "kind": "agency",
+   "type": "military_police",
+   "aliases": [
+    "Lietuvos kariuomenės Karo policija"
+   ]
+  },
+  {
+   "id": "9571196d-81db-4526-898d-318cccad83aa",
+   "name": "Molėtai District Municipality Administration",
+   "native": "Molėtų rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Molėtų rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "2e05cea7-8a8f-4488-b459-93e35480c601",
+   "name": "Neringa Municipality Administration",
+   "native": "Neringos savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Neringos savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "361fe580-1c6c-4603-a509-ff3afbb959c4",
+   "name": "Pagėgiai Municipality Administration",
+   "native": "Pagėgių savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Pagėgių savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "39bc473e-e860-4006-84e7-ce118d64c830",
+   "name": "Pakruojis District Municipality Administration",
+   "native": "Pakruojo rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Pakruojo rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "59738c29-e916-4764-8611-ce6e2c3d06fa",
+   "name": "Palanga City Municipality Administration",
+   "native": "Palangos miesto savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Palangos miesto savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "0ca00ca5-5e86-4319-9306-2c8da569915f",
+   "name": "Panevėžys City Municipality Administration",
+   "native": "Panevėžio miesto savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Panevėžio miesto savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "13c28c97-2972-4ac2-983f-fd6369beaaf9",
+   "name": "Panevėžys County Chief Police Commissariat",
+   "native": "Panevėžio apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Panevėžio apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "8a6bbccc-b446-437c-9186-053bdd4e739c",
+   "name": "Panevėžys District Municipality Administration",
+   "native": "Panevėžio rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Panevėžio rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "246cb370-fb33-4fab-ab7d-298757238af5",
+   "name": "Pasvalys District Municipality Administration",
+   "native": "Pasvalio rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Pasvalio rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "554b2938-b463-4c01-959b-d65f9002c529",
+   "name": "Plungė District Municipality Administration",
+   "native": "Plungės rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Plungės rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "55b21db7-cb7e-41b6-8476-f6c8b4a1d036",
+   "name": "Police Department under the Ministry of the Interior",
+   "native": "Policijos departamentas prie Lietuvos Respublikos vidaus reikalų ministerijos",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policijos departamentas prie Lietuvos Respublikos vidaus reikalų ministerijos"
+   ]
+  },
+  {
+   "id": "fd230937-a563-424b-8f2e-c1a78a33486e",
+   "name": "Prienai District Municipality Administration",
+   "native": "Prienų rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Prienų rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "ba728984-15b5-49f6-a08e-beaec7d431de",
+   "name": "Public Security Service",
+   "native": "Viešojo saugumo tarnyba prie Vidaus reikalų ministerijos",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Viešojo saugumo tarnyba prie Vidaus reikalų ministerijos"
+   ]
+  },
+  {
+   "id": "069abc40-f2e8-4ed1-8081-785703000f36",
+   "name": "Radviliškis District Municipality Administration",
+   "native": "Radviliškio rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Radviliškio rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "39e1a83a-98b6-40dc-8332-43ea5da76000",
+   "name": "Raseiniai District Municipality Administration",
+   "native": "Raseinių rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Raseinių rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "71324597-62f7-4d55-9a3c-250e0b721afa",
+   "name": "Rietavas Municipality Administration",
+   "native": "Rietavo savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Rietavo savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "2cd75d91-dfd8-4f8a-b11a-657c34e77879",
+   "name": "Rokiškis District Municipality Administration",
+   "native": "Rokiškio rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Rokiškio rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "e8e3fc2a-38b2-41ac-bd07-54b58be4f980",
+   "name": "Šakiai District Municipality Administration",
+   "native": "Šakių rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Šakių rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "9ca79917-c8c7-4190-9814-15068ed4ab2e",
+   "name": "Šalčininkai District Municipality Administration",
+   "native": "Šalčininkų rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Šalčininkų rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "4f067b56-5593-49d3-b1ea-c0277351b85a",
+   "name": "Šiauliai Airport",
+   "native": "Savivaldybės įmonė Šiaulių oro uostas",
+   "region": null,
+   "kind": "agency",
+   "type": "airport_operator",
+   "aliases": [
+    "Savivaldybės įmonė Šiaulių oro uostas"
+   ]
+  },
+  {
+   "id": "164bcf2f-2bc4-4d3f-a11b-6fdf05556368",
+   "name": "Šiauliai City Municipality Administration",
+   "native": "Šiaulių miesto savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Šiaulių miesto savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "2b190fab-78b3-417f-9b4b-f7888c9700b9",
+   "name": "Šiauliai County Chief Police Commissariat",
+   "native": "Šiaulių apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Šiaulių apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "c1ca8854-0d6d-4750-a1ca-b51171828af6",
+   "name": "Šiauliai District Municipality Administration",
+   "native": "Šiaulių rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Šiaulių rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "2723aa2b-94e1-4129-8188-827909e94afc",
+   "name": "Šilalė District Municipality Administration",
+   "native": "Šilalės rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Šilalės rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "bf154f63-86c5-4618-9e0e-eea5c8b70b17",
+   "name": "Šilutė District Municipality Administration",
+   "native": "Šilutės rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Šilutės rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "054b9e37-13e7-4632-9725-48a1ccde1797",
+   "name": "Širvintai District Municipality Administration",
+   "native": "Širvintų rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Širvintų rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "4190b5d9-136d-4d33-817d-57e2f53e89a0",
+   "name": "Skuodas District Municipality Administration",
+   "native": "Skuodo rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Skuodo rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "64595d5f-36bd-4d7f-8d71-b36c91145305",
+   "name": "State Border Guard Service",
+   "native": "Valstybės sienos apsaugos tarnyba prie Lietuvos Respublikos vidaus reikalų ministerijos",
+   "region": null,
+   "kind": "agency",
+   "type": "border_guard",
+   "aliases": [
+    "Valstybės sienos apsaugos tarnyba prie Lietuvos Respublikos vidaus reikalų ministerijos"
+   ]
+  },
+  {
+   "id": "dcc6dc36-fed4-48f3-873a-0403432b5ffd",
+   "name": "State Forest Enterprise",
+   "native": "Valstybės įmonė Valstybinių miškų urėdija",
+   "region": null,
+   "kind": "agency",
+   "type": "forestry",
+   "aliases": [
+    "Valstybės įmonė Valstybinių miškų urėdija"
+   ]
+  },
+  {
+   "id": "c63da5b9-f9fd-4a63-8211-0279f3bb13c3",
+   "name": "State Service for Protected Areas",
+   "native": "Valstybinė saugomų teritorijų tarnyba prie Aplinkos ministerijos",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Valstybinė saugomų teritorijų tarnyba prie Aplinkos ministerijos"
+   ]
+  },
+  {
+   "id": "6aba20be-2d68-47ff-b7d5-a2f8e94b3214",
+   "name": "Švenčionys District Municipality Administration",
+   "native": "Švenčionių rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Švenčionių rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "52ce0afe-4982-4ab4-a646-d7a35a878bb6",
+   "name": "Tauragė County Chief Police Commissariat",
+   "native": "Tauragės apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Tauragės apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "ea213ca6-395a-42c9-9f37-95ceb12a6fb8",
+   "name": "Tauragė District Municipality Administration",
+   "native": "Tauragės rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Tauragės rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "421d99e2-c168-44f3-bedc-504cfecb21c5",
+   "name": "Telšiai County Chief Police Commissariat",
+   "native": "Telšių apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Telšių apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "d961ccb7-3a12-4762-99cb-723e798f0b56",
+   "name": "Telšiai District Municipality Administration",
+   "native": "Telšių rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Telšių rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "760cb8e1-d6cc-4d60-8841-8c319cad4067",
+   "name": "Trakai District Municipality Administration",
+   "native": "Trakų rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Trakų rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "9d6deaba-793e-40a4-89da-6d25940f8c58",
+   "name": "Ukmergė District Municipality Administration",
+   "native": "Ukmergės rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Ukmergės rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "d0f0c30a-2ac8-4db3-8b88-ee510741f021",
+   "name": "Utena County Chief Police Commissariat",
+   "native": "Utenos apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Utenos apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "3bb0c2f5-0478-44ff-8344-9bd06c1c3190",
+   "name": "Utena District Municipality Administration",
+   "native": "Utenos rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Utenos rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "02636c8f-b3c9-465a-8df2-5b337bb26a70",
+   "name": "Varėna District Municipality Administration",
+   "native": "Varėnos rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Varėnos rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "724846a6-b51c-4eab-86d8-b84de39d34bd",
+   "name": "Vilkaviškis District Municipality Administration",
+   "native": "Vilkaviškio rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Vilkaviškio rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "93d2bdfb-c7cf-4376-b115-b24be98b7f0c",
+   "name": "Vilnius City Municipality",
+   "native": "Vilniaus miesto savivaldybė",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Vilniaus miesto savivaldybė"
+   ]
+  },
+  {
+   "id": "812e56a2-0d4d-42e2-a435-5193fdab6843",
+   "name": "Vilnius County Chief Police Commissariat",
+   "native": "Vilniaus apskrities vyriausiasis policijos komisariatas",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Vilniaus apskrities vyriausiasis policijos komisariatas"
+   ]
+  },
+  {
+   "id": "4fb713ad-124f-4234-b84b-85930a8ec5c0",
+   "name": "Vilnius District Municipality Administration",
+   "native": "Vilniaus rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Vilniaus rajono savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "f7c40529-97e8-46f0-8253-cd36ba717592",
+   "name": "Visaginas Municipality Administration",
+   "native": "Visagino savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Visagino savivaldybės administracija"
+   ]
+  },
+  {
+   "id": "c1ac8e52-4907-4905-b91c-570ae3cfc795",
+   "name": "Zarasai District Municipality Administration",
+   "native": "Zarasų rajono savivaldybės administracija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Zarasų rajono savivaldybės administracija"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "person": "Arūnas Paulauskas",
+   "title": "policijos generalinis komisaras",
+   "account": "Police Department under the Ministry of the Interior",
+   "accountId": "55b21db7-cb7e-41b6-8476-f6c8b4a1d036"
+  }
+ ]
+}

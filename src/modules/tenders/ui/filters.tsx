@@ -2,30 +2,13 @@
 
 import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ActionList,
-  ActionListItem,
-  Box,
-  Counter,
-  Dropdown,
-  DropdownOverlay,
-  FilterChipGroup,
-  FilterChipSelectInput,
-  ListView,
-  ListViewFilters,
-  QuickFilter,
-  QuickFilterGroup,
-  SearchInput,
-} from "@razorpay/blade/components";
-import { useMediaQuery } from "@/shared/ui/assistant-panel";
+import { QuickViews, kitStyles as k } from "@/shared/kit";
 import { TENDER_WORDS } from "@/shared/ui/words";
 import { TECH_FILTERS, TENDER_VIEWS, type TechFilter, type TenderFilters, type TendersPage, type TenderView } from "../server/types";
 
 /**
- * The Tenders filter bar, the same Blade pattern as Accounts (ListView +
- * ListViewFilters): quick views with counts, filter chips shown as applied and
- * removable, search in the bar on wide screens and under it on narrow ones.
- * Every filter lives in the URL.
+ * The Tenders filter bar (V7 kit): quick views with counts, labelled selects
+ * and a search box. Every filter lives in the URL.
  */
 const W = TENDER_WORDS;
 type Key = "view" | "country" | "accounts" | "tech" | "source" | "hidden" | "q" | "lane";
@@ -51,78 +34,81 @@ const techTitle = (t: TechFilter) => (t === "any" ? W.chips.anyDock : t === "non
 
 export function TendersFilters({ page, filters }: { page: TendersPage; filters: TenderFilters }) {
   const router = useRouter();
-  const [, start] = useTransition();
+  const [pending, start] = useTransition();
   const [q, setQ] = useState(filters.q);
-  const isWide = useMediaQuery("(min-width: 1024px)");
   const go = (href: string) => start(() => router.push(href));
   const set = (key: Key, value: string | null) => go(tendersHref(filters, { [key]: value }));
 
-  const chip = (label: string, key: Key, value: string | null, options: readonly { value: string; title: string }[]) => (
-    <Dropdown selectionType="single" key={key}>
-      <FilterChipSelectInput label={label} value={value ?? undefined} onChange={({ values }) => set(key, values[0] ?? null)} onClearButtonClick={() => set(key, null)} />
-      <DropdownOverlay>
-        <ActionList>
-          {options.map((o) => (
-            <ActionListItem key={o.value} title={o.title} value={o.value} />
-          ))}
-        </ActionList>
-      </DropdownOverlay>
-    </Dropdown>
+  const select = (label: string, key: Key, value: string | null, options: readonly { value: string; title: string }[]) => (
+    <label className={k.field} key={key}>
+      <span className={k.small}>{label}</span>
+      <select className={k.control} value={value ?? ""} onChange={(e) => set(key, e.target.value || null)}>
+        <option value="">All</option>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.title}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 
   const onSearch = (e: FormEvent) => {
     e.preventDefault();
     set("q", q.trim() || null);
   };
-  const search = (
-    <form onSubmit={onSearch} role="search" style={{ minWidth: 0 }}>
-      <Box width={{ base: "100%", l: "280px" }}>
-        <SearchInput
-          accessibilityLabel={W.filters.search}
-          placeholder={W.filters.searchPlaceholder}
-          size="medium"
-          value={q}
-          onChange={({ value }) => setQ(value ?? "")}
-          onClearButtonClick={() => {
-            setQ("");
-            if (filters.q) set("q", null);
-          }}
-        />
-      </Box>
-    </form>
-  );
+  const active = Boolean(filters.country || filters.accounts !== "all" || filters.tech !== "all" || filters.source !== "all" || filters.showHidden || filters.q);
 
   return (
-    <ListView>
-      <ListViewFilters
-        quickFilters={
-          <QuickFilterGroup selectionType="single" name="view" value={filters.view} onChange={({ values }) => set("view", !values[0] || values[0] === "all" ? null : values[0])}>
-            {TENDER_VIEWS.map((v: TenderView) => (
-              <QuickFilter key={v} value={v} title={W.views[v]} trailing={<Counter value={page.viewCounts[v]} size="small" color={v === filters.view ? "primary" : "neutral"} />} />
-            ))}
-          </QuickFilterGroup>
-        }
-        actions={isWide ? search : undefined}
-      >
-        <FilterChipGroup onClearButtonClick={() => go(tendersHref(filters, { country: null, accounts: null, tech: null, source: null, hidden: null, q: null }))}>
-          {chip(W.chips.country, "country", filters.country, page.countries.map((c) => ({ value: c.code, title: `${c.name} (${c.count})` })))}
-          {chip(W.chips.buyer, "accounts", filters.accounts === "all" ? null : filters.accounts, [
-            { value: "in", title: W.chips.matched },
-            { value: "out", title: W.chips.unmatched },
-          ])}
-          {chip(W.chips.technology, "tech", filters.tech === "all" ? null : filters.tech, TECH_FILTERS.filter((t) => t !== "all").map((t) => ({ value: t, title: techTitle(t) })))}
-          {chip(W.chips.source, "source", filters.source === "all" ? null : filters.source, [
-            { value: "integration", title: W.chips.integration },
-            { value: "ai", title: W.chips.ai },
-          ])}
-          {chip(`${W.chips.hidden} (${page.hiddenCount})`, "hidden", filters.showHidden ? "1" : null, [{ value: "1", title: W.chips.show }])}
-        </FilterChipGroup>
-      </ListViewFilters>
-      {!isWide && (
-        <Box paddingX="spacing.4" paddingY="spacing.3">
-          {search}
-        </Box>
-      )}
-    </ListView>
+    <div className={k.stack}>
+      <QuickViews
+        items={TENDER_VIEWS.map((v: TenderView) => ({
+          label: W.views[v],
+          href: tendersHref(filters, { view: v === "all" ? null : v }),
+          count: page.viewCounts[v],
+          active: v === filters.view,
+        }))}
+      />
+      <div className={k.filterBar} aria-busy={pending}>
+        {select(W.chips.country, "country", filters.country, page.countries.map((c) => ({ value: c.code, title: `${c.name} (${c.count})` })))}
+        {select(W.chips.buyer, "accounts", filters.accounts === "all" ? null : filters.accounts, [
+          { value: "in", title: W.chips.matched },
+          { value: "out", title: W.chips.unmatched },
+        ])}
+        {select(W.chips.technology, "tech", filters.tech === "all" ? null : filters.tech, TECH_FILTERS.filter((t) => t !== "all").map((t) => ({ value: t, title: techTitle(t) })))}
+        {select(W.chips.source, "source", filters.source === "all" ? null : filters.source, [
+          { value: "integration", title: W.chips.integration },
+          { value: "ai", title: W.chips.ai },
+        ])}
+        {select(`${W.chips.hidden} (${page.hiddenCount})`, "hidden", filters.showHidden ? "1" : null, [{ value: "1", title: W.chips.show }])}
+        <form onSubmit={onSearch} role="search" className={k.field} style={{ minWidth: 0 }}>
+          <label className={k.field}>
+            <span className={k.small}>{W.filters.search}</span>
+            <input
+              className={k.control}
+              type="search"
+              aria-label={W.filters.search}
+              placeholder={W.filters.searchPlaceholder}
+              value={q}
+              onChange={(e) => {
+                setQ(e.target.value);
+                if (!e.target.value && filters.q) set("q", null);
+              }}
+            />
+          </label>
+        </form>
+        <button
+          type="button"
+          className={k.textBtn}
+          disabled={!active}
+          onClick={() => {
+            setQ("");
+            go(tendersHref(filters, { country: null, accounts: null, tech: null, source: null, hidden: null, q: null }));
+          }}
+        >
+          Clear
+        </button>
+      </div>
+    </div>
   );
 }

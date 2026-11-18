@@ -4,9 +4,13 @@
  * (normalised URL + content hash) still dedupes: the same text twice is the
  * same item. Pure; the DB checks the same shape.
  */
-export const CAPTURE_KINDS = ["web", "pasted_text", "file", "team_note", "crm"] as const;
+export const CAPTURE_KINDS = ["web", "pasted_text", "file", "team_note", "crm", "image", "video"] as const;
 export type CaptureKind = (typeof CAPTURE_KINDS)[number];
-export type NonWebCaptureKind = Exclude<CaptureKind, "web">;
+/**
+ * Kinds saved under an internal address. `image` and `video` (S-local-53) keep their public address as `url`
+ * (an image item's key is `secura://image/<hash>`, written by the media save path only).
+ */
+export type NonWebCaptureKind = Exclude<CaptureKind, "web" | "image" | "video">;
 
 /** `secura://<kind>/<content_hash>`: url and normalized_url of a non-web item. */
 export function internalSourceAddress(kind: NonWebCaptureKind, contentHash: string): string {

@@ -57,7 +57,8 @@ The owner's country register (`Country sources.md`) gives the starting links per
 Search each source family with the dock aliases, in the country's own language:
 - **Norwegian:** dronehangar, dronestasjon, droneboks, drone-i-boks, «droner som første respons»
 - **Dutch / French:** drone-in-a-box, DIAB, dronehaven, station d'accueil
-- **Every language:** DJI Dock 2/3, Matrice 4TD/3TD, BVLOS, DFR
+- **English (UK pages, 11 Nov 2026):** drone-in-a-box, DIAB, DFR, rooftop boxes, "boxes on the roof", weatherproof box / drone hubs, "remote box", Automated Deployment System, "drone launch sites", "take-off and landing boxes", "on a rooftop", "in a box". Pages often describe the dock without the word "dock"; these count as dock evidence (the app's word sort flags them).
+- **Every language:** DJI Dock 2/3/4, Matrice 3D/3TD, 4D/4TD, 5D/5TD (dock-only aircraft = a DJI dock, owner 11 Nov 2026), BVLOS, DFR
 
 ## Money bands: how to find them
 - The EU/EEA thresholds are the same everywhere; each country's regulation states them in its own currency. **Below the threshold, each country has its own bands**, and those are what we need.

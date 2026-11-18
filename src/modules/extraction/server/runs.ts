@@ -1,14 +1,14 @@
 import "server-only";
 import type { Json } from "@/shared/db/types";
 import type { Db } from "./db";
-import type { AiStep } from "./provider";
+import type { AnyAiStep } from "./provider";
 
 /** Every proposal's provenance (FR-SIG-10): one ai_run row per call. */
 export type DroppedRow = { question: string; field: string; value: string; reason: string; detail?: string | null };
 
 export async function beginRun(
   db: Db,
-  input: { step: AiStep; promptVersionId: string | null; model: string; sourceItemId?: string | null; accountId?: string | null; trigger: "job" | "ui" | "eval"; goal?: string | null; params?: Json | null },
+  input: { step: AnyAiStep; promptVersionId: string | null; model: string; sourceItemId?: string | null; accountId?: string | null; trigger: "job" | "ui" | "eval"; goal?: string | null; params?: Json | null },
 ): Promise<string> {
   const { data, error } = await db.rpc("ai_run_begin", {
     p_step: input.step,

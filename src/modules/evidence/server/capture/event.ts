@@ -48,7 +48,8 @@ export async function addEventFromSource(input: EventFromSourceInput): Promise<E
   }
   const rawText = input.text.slice(hit.start, hit.end);
   const { prefix, suffix } = mentionContext(input.text, hit.start, hit.end);
-  const { name: seriesName, year } = splitEventYear(rawText, input.year ?? null);
+  // A name copied from a PDF can hold line breaks ("seminarium för UAS och\nU-space"): the series name is one line.
+  const { name: seriesName, year } = splitEventYear(rawText.replace(/\s+/g, " ").trim(), input.year ?? null);
   const supabase = await createClient();
 
   const { data: added, error: addError } = await supabase.rpc("add_mention", {

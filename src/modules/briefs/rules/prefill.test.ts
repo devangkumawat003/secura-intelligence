@@ -16,7 +16,7 @@ const input: PrefillInput = {
 describe("prefillBrief (9.10, Appendix A)", () => {
   it("fills the five answers from facts and cites every claim it used", () => {
     const p = prefillBrief(input);
-    expect(p.answers.q1_account_why).toContain("Politiet, National police, national size, Norway. Tier 1 (12/15).");
+    expect(p.answers.q1_account_why).toContain("Politiet, National police, national size, Norway. Tier 1.");
     expect(p.answers.q1_account_why).toContain("Dock: Politiet has 1 DJI Dock 3 dock (seen in an article from 9 Feb 2026) — Proven: “DJI Dock 3 som er den konkrete plattformen”");
     expect(p.answers.q2_trigger).toContain("Stage: Politiet is expanding — Probably true");
     expect(p.answers.q3_champion).toContain("Jørgen Lunde Rogne, leder for Politiets droneprogram — Possible champion, Internal advocate.");
@@ -52,10 +52,10 @@ describe("prefillBrief (9.10, Appendix A)", () => {
 
 describe("accountBrief (cited bullets only)", () => {
   const facts: BriefFact[] = [
-    { claimId: "1", claimType: "dock_deployment", sentence: "X has 2 DJI docks", when: null, confidence: "confirmed", confidenceWord: "Proven", personName: null },
+    { claimId: "1", claimType: "dock_deployment", sentence: "X has 2 DJI docks", when: null, confidence: "verified", confidenceWord: "Proven", personName: null },
     { claimId: "2", claimType: "stage", sentence: "X is testing (pilot)", when: "since May 2026", confidence: "likely", confidenceWord: "Probably true", personName: null },
-    { claimId: "3", claimType: "person_role", sentence: "Y leads", when: null, confidence: "confirmed", confidenceWord: "Proven", personName: "Y" },
-    { claimId: "4", claimType: "stage", sentence: "X stopped", when: null, confidence: "contradicted", confidenceWord: "Sources disagree", personName: null },
+    { claimId: "3", claimType: "person_role", sentence: "Y leads", when: null, confidence: "verified", confidenceWord: "Proven", personName: "Y" },
+    { claimId: "4", claimType: "stage", sentence: "X stopped", when: null, confidence: "sources_disagree", confidenceWord: "Sources disagree", personName: null },
   ];
   it("builds dock, stage, people and a disagreement warning, each cited", () => {
     const b = accountBrief(facts);

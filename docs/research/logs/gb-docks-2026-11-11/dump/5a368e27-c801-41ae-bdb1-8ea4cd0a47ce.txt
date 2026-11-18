@@ -1,0 +1,55 @@
+Police Scotland | Police Scotland · 8 facts waiting
+
+#1 dock · second reader: ok · {"count":10}
+   page: The Scottish Parliament · https://www.parliament.scot/chamber-and-committees/questions-and-answers/question?ref=S6W-39512 · published 2026-11-05 · [2cb37610-b2e4-45ae-8016-79a8a3be3a76]
+   - count = 10 · words: "Police Scotland has 10 drones currently in operation."
+     second reader: The page states that Police Scotland has 10 drones currently in operation.
+   ids: 21dd56e4-cacb-4981-ab8e-17b4fdcace93
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"M210"}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published 2025-11-01 · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - vendor = "DJI" · words: "his regard, Police Scotland utilises the DJI M210 quadcopter with nine based across Inverness, Aberdeen and Glasgow, wh"
+     second reader: The page identifies Police Scotland's drone as a DJI.
+   - model = "M210" · words: "his regard, Police Scotland utilises the DJI M210 quadcopter with nine based across Inverness, Aberdeen and Glasgow, wh"
+     second reader: The passage names the DJI M210 quadcopter.
+   ids: bf256ee7-b6ca-4692-95af-7fede649ec2e,115380c0-3b8d-4dae-bc86-3ff9962044be
+
+#3 dock · second reader: ok · {"vendor":"DJI"}
+   page: Police forces still using Chinese drones despite MI5 warning of spying risks · https://inews.co.uk/news/police-forces-still-using-chinese-drones-despite-mi5-warning-of-spying-risks-3646519 · published 2025-04-17 · [6efa5959-fa28-4b41-b137-28ec4049acd0]
+   - vendor = "DJI" · words: "The Metropolitan Police, Greater Manchester Police, Police Scotland, and West Midlands Police use DJI drones as part of their “frontline fleet”."
+     second reader: Police Scotland is explicitly included among the forces using DJI drones.
+   ids: 47096153-433e-4912-b1c3-11e53aacfb41
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: The Scottish Parliament · https://www.parliament.scot/chamber-and-committees/questions-and-answers/question?ref=S6W-39513 · published 2026-11-05 · [1001b6b6-7808-43d9-bd86-0351c968ccf7]
+   - stage = "deployed" · words: "There are currently 14 trained drone operators in Police Scotland, all of whom are police officers."
+     second reader: The passage states there are 14 trained operators, but does not establish that drones are currently in use.
+   ids: f249d432-a8c6-4814-b355-916daede6e4b
+
+#5 stage · second reader: wrong · {"stage":"pilot"}
+   page: The Scottish Parliament · https://www.parliament.scot/chamber-and-committees/questions-and-answers/question?ref=S6W-44470 · published 2026-11-05 · [36668ffe-90b8-4052-816b-ffac0b0aa7a1]
+   - stage = "pilot" · words: "Police Scotland have advised this capability is within the development and evaluation phase"
+     second reader: “Development and evaluation phase” does not establish a running trial or pilot.
+   - stage = "intent" · words: "future deployment will depend on their ongoing operational assessment and further technological development"
+     second reader: “Future deployment will depend” expresses a future condition, supporting intent.
+   ids: bbdef6d0-3ed3-4c31-abe1-683c8eef5539,a584cf73-cd24-4278-90a5-01edae0fcc96
+
+#6 stage · second reader: wrong · {"stage":"deployed"}
+   page: Police Scotland’s use of drones | Scottish Police Authority · https://www.spa.police.uk/publication-library/remotely-piloted-aircraft-systems-drones-public-briefing/police-scotland-s-use-of-drones/ · published 2026-11-05 · [e884725a-dcf7-471c-b621-997240b5ced7]
+   - stage = "deployed" · words: "Drones have been used operationally by Police Scotland’s Air Support Unit since 2019"
+     second reader: The page says drones have been used operationally since 2019, supporting a deployed stage.
+   - date = "2019" · words: "Drones have been used operationally by Police Scotland’s Air Support Unit since 2019"
+     second reader: The cited passage gives only the year 2019; this date field requires a full date with year.
+   ids: a25dbd99-d0c2-4346-95a2-5a9dd59d98b5,2c1ea897-7e9b-4fa1-a923-11e3adb8c67b
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: Plans for new Edinburgh police crack drone team in fight against crime · https://www.edinburghlive.co.uk/news/edinburgh-news/plans-new-edinburgh-police-crack-33442414 · published 2026-02-17 · [b859ab7a-d2d2-41af-a1ae-d99e7fe5c460]
+   - stage = "deployed" · words: "Police Scotland operates a small number of drones, all based in Inverness, Aberdeen and Glasgow."
+     second reader: The page says Police Scotland “operates” drones, supporting the deployed stage.
+   ids: 0485b40f-ab24-453d-91cc-0b3329f5a0a2
+
+#8 stage · second reader: ok · {"stage":"deployed"}
+   page: Police drone team could soon hit the skies above Edinburgh in a bid to prevent crime · https://www.heraldscotland.com/news/25863371.drones-taking-crime-across-edinburgh-glasgow/ · published 2026-02-17 · [e297838e-5c58-45dd-be5a-f797c65e95dd]
+   - stage = "deployed" · words: "Police Scotland operates a small number of drones, all based in Inverness, Aberdeen and Glasgow"
+     second reader: The page says Police Scotland operates drones, supporting deployed.
+   ids: e9efa8cd-7cd8-459c-9923-5c8cb8837af3

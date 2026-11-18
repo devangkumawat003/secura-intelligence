@@ -4,6 +4,7 @@ import { createAdminClient } from "@/shared/supabase/admin";
 import { postSlackAlert } from "@/shared/slack";
 import { AI_FEATURE_WORDS } from "@/shared/ui/words";
 import { decidePauses, type DecisionRow, type PauseScope } from "../rules/auto-pause";
+import { undoRatePause } from "../rules/auto-accept";
 import type { Db } from "./db";
 import { evalReader, loadPromptVersion, readerGate, storedReaderScore } from "./eval";
 import { aiProviderConfig, modelFor, AI_RUN_STEPS, type AiStep } from "./provider";
@@ -28,7 +29,8 @@ export const AI_DRIFT_JOB = "ai_drift";
 export type QualityJobResult = { outcome: "succeeded" | "failed" | "disabled" | "already_running" | "skipped"; message: string; paused: string[] };
 
 const decisionRow = z.object({
-  status: z.enum(["accepted", "edited", "rejected"]),
+  // S-local-51: an automatic accept a person undid counts as a rejection here.
+  status: z.enum(["accepted", "edited", "rejected", "undone"]).transform((v) => (v === "undone" ? ("rejected" as const) : v)),
   decided_at: z.string(),
   run: z.object({ step: z.string() }).nullable(),
   page: z.object({ source_id: z.uuid().nullable() }).nullable(),
@@ -63,6 +65,27 @@ async function begin(db: Db, job: string) {
   return claim;
 }
 
+/** Undo rate of reviewed Auto-accept batches over the window; above `pauseAboveUndoRate` → switch auto_accept off, alert, Slack. */
+async function checkUndoRate(db: Db, budget: { pauseAfterDays: number; pauseMinDecisions: number }, now: Date, runId: string): Promise<string | null> {
+  const { data: rule } = await db.from("rule_version").select("params").eq("rule", "ai_budget").eq("program", "dfr").is("valid_to", null).order("version", { ascending: false }).limit(1).maybeSingle();
+  const limit = z.object({ pauseAboveUndoRate: z.number().min(0).max(1) }).safeParse(rule?.params ?? {});
+  if (!limit.success) return null;
+  const since = new Date(now.getTime() - budget.pauseAfterDays * 86_400_000).toISOString();
+  const [batches, master] = await Promise.all([
+    db.from("auto_accept_batch").select("review_state, reviewed_at").neq("review_state", "pending").gte("reviewed_at", since).limit(10_000),
+    db.from("job_switch").select("enabled").eq("job", "auto_accept").maybeSingle(),
+  ]);
+  if (batches.error) throw new Error(`auto-accept batches: ${batches.error.message}`);
+  const rows = (batches.data ?? []).flatMap((b) => (b.reviewed_at && (b.review_state === "kept" || b.review_state === "undone") ? [{ reviewedAt: b.reviewed_at, state: b.review_state as "kept" | "undone" }] : []));
+  const d = undoRatePause(rows, { ...budget, pauseAboveUndoRate: limit.data.pauseAboveUndoRate }, now, master.data?.enabled === false);
+  if (!d.pause) return null;
+  const sw = await db.rpc("set_job_switch", { p_job: "auto_accept", p_enabled: false, p_reason: `Paused automatically: ${d.why} (owner decision 23)` });
+  if (sw.error) throw new Error(`set_job_switch auto_accept: ${sw.error.message}`);
+  await db.rpc("raise_ai_alert", { p_kind: "auto_pause", p_scope: "step", p_key: "auto_accept", p_detail: { label: "Auto-accept", why: d.why, rate: d.rate, decided: d.reviewed, approved: d.reviewed - d.undone }, p_job_run_id: runId });
+  await postSlackAlert(`Secura Intelligence paused Auto-accept: ${d.why}. An approver can switch it back on in Settings.`);
+  return `Auto-accept: ${d.why}`;
+}
+
 export async function runAiQualityJob(now = new Date()): Promise<QualityJobResult> {
   const db = createAdminClient();
   const claim = await begin(db, AI_QUALITY_JOB);
@@ -93,6 +116,9 @@ export async function runAiQualityJob(now = new Date()): Promise<QualityJobResul
       paused.push(`${label(p.scope, p.key)}: ${p.why}`);
       await postSlackAlert(`Secura Intelligence paused ${label(p.scope, p.key)}: ${p.why}. An approver can resume it in Settings › AI features.`);
     }
+    // Owner decision 23 (S-local-51): Auto-accept pauses itself when people undo too much.
+    const undo = await checkUndoRate(db, budget, now, runId);
+    if (undo) paused.push(undo);
     await db.rpc("job_finish", { p_run_id: runId, p_status: "succeeded", p_rows_in: decisions.length, p_rows_out: paused.length, p_error: paused.length ? paused.join(" | ") : undefined });
     return { outcome: "succeeded", message: paused.length ? `Paused ${paused.length}: ${paused.join("; ")}` : `Checked ${decisions.length} decisions: nothing to pause.`, paused };
   } catch (err) {

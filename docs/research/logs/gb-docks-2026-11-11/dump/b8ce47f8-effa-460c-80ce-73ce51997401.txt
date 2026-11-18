@@ -1,0 +1,27 @@
+North Yorkshire Police | North Yorkshire Police · 4 facts waiting
+
+#1 dock · second reader: wrong · {"count":5,"site":"York and Harrogate"}
+   page: Tom Joyce, Chief Drone Pilot | The Emergency Tech Show 2026 | 16-Sep-26-17-Sep-26 · https://www.emergencytechshow.com/speakers/tom-joyce · published 2026-11-11 · [24b6bcd8-d78a-4683-b554-200be8a07f2a]
+   - count = 5 · words: "North Yorkshire Police have five docks operating above the city of York and Harrogate and are seeing positive results on a daily basis, from chasing robbery suspects to protecting vulnerable people."
+     second reader: The page states the count as “five,” not “5.”
+   - site = "York and Harrogate" · words: "North Yorkshire Police have five docks operating above the city of York and Harrogate and are seeing positive results on a daily basis, from chasing robbery suspects to protecting vulnerable people."
+     second reader: The page names York and Harrogate as the locations above which the docks operate.
+   ids: adbcb7b7-8f26-4440-a867-0f3675c9e53e,c3482c73-a0fd-4791-b456-b08db394d385
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Tom Joyce, Chief Drone Pilot | The Emergency Tech Show 2026 | 16-Sep-26-17-Sep-26 · https://www.emergencytechshow.com/speakers/tom-joyce · published 2026-11-11 · [24b6bcd8-d78a-4683-b554-200be8a07f2a]
+   - stage = "deployed" · words: "North Yorkshire Police have five docks operating above the city of York and Harrogate and are seeing positive results on a daily basis, from chasing robbery suspects to protecting vulnerable people."
+     second reader: The page says five docks are operating and describes daily results.
+   ids: 21aa2bec-b674-4fde-85e3-40e1c257be8c
+
+#3 stage · second reader: ok · {"stage":"intent"}
+   page: Tom Joyce, Chief Drone Pilot | The Emergency Tech Show 2026 | 16-Sep-26-17-Sep-26 · https://www.emergencytechshow.com/speakers/tom-joyce · published 2026-11-11 · [24b6bcd8-d78a-4683-b554-200be8a07f2a]
+   - stage = "intent" · words: "North Yorkshire Police have a dedicated team of two police officer DFR pilots, the first of their kind, with plans around the corner to expand the project across the county, no small feat in North Yorkshire, the largest county in the country."
+     second reader: “Plans around the corner to expand” supports intent.
+   ids: 613d1607-b954-47c4-88e7-c7f798261a3c
+
+#4 stage · second reader: wrong · {"stage":"intent"}
+   page: 2 July 2025 | North Yorkshire Police · https://www.northyorkshire.police.uk/police-forces/north-yorkshire-police/areas/about-us/about-us/chief-officer-team-minutes/2025/july-2025/2-july-2025/ · published 2026-11-11 · [241813cf-4966-4d16-9daa-019081a28485]
+   - stage = "intent" · words: "The COT considered the paper, and the two locations identified for deployment."
+     second reader: The words say the COT considered two deployment locations, but the decision supports a proposed bid and plans to deploy; that is intent, not a confirmed stage.
+   ids: 7709baee-51c7-4191-bcf2-b5120b2681cf

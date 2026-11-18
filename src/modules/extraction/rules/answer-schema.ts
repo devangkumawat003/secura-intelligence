@@ -10,8 +10,8 @@ import { z } from "zod";
  * Field names are the review screen's canonical ones (no aliases here):
  * dock: vendor · model · count · site; stage: stage; money: tender.title ·
  * tender.reference · tender.deadline · tender.portal · tender.estimatedValue ·
- * grant.programme · grant.amount; people: role · proofType · championRole
- * (+ person); date: date ("YYYY-MM-DD" | "YYYY-MM" | "YYYY"), in the group of
+ * grant.programme · grant.amount; people: role · proofType · championRole ·
+ * contact_status (+ person); date: date ("YYYY-MM-DD" | "YYYY-MM" | "YYYY"), in the group of
  * the fact it dates.
  */
 export const ANSWER_QUESTIONS = ["dock", "stage", "money", "people", "date"] as const;
@@ -21,15 +21,20 @@ export const ANSWER_FIELDS = {
   dock: ["vendor", "model", "count", "site"],
   stage: ["stage"],
   money: ["tender.title", "tender.reference", "tender.deadline", "tender.portal", "tender.estimatedValue", "grant.programme", "grant.amount"],
-  people: ["role", "proofType", "championRole"],
+  people: ["role", "proofType", "championRole", "contact_status"],
   date: ["date"],
 } as const satisfies Record<AnswerQuestion, readonly string[]>;
 
 export const ANSWER_STAGES = ["intent", "pilot", "procurement", "deployed", "expanded", "ended"] as const;
 export const ANSWER_PROOF_TYPES = ["quoted", "named_in_case_study", "speaking", "filmed", "posting", "signing"] as const;
 export const ANSWER_CHAMPION_ROLES = ["researching", "evaluating", "running"] as const;
+/**
+ * Contact status the reader may propose (reader v4, S-local-33/43; rule 9.6). "not_relevant" is a
+ * person's call only. Decided on the Contact record (Confirm status), never on the account review.
+ */
+export const ANSWER_CONTACT_STATUSES = ["champion", "decision_maker", "drone_advocate"] as const;
 /** Fields a person chooses rather than reads; the words must still justify them. */
-export const CHOSEN_FIELDS = new Set<string>(["stage", "proofType", "championRole"]);
+export const CHOSEN_FIELDS = new Set<string>(["stage", "proofType", "championRole", "contact_status"]);
 
 export const PAGE_PUBLISHERS = ["agency", "press", "weak"] as const;
 export type PagePublisher = (typeof PAGE_PUBLISHERS)[number];

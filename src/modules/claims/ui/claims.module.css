@@ -1,0 +1,219 @@
+/* V7-11a: claims module layout helpers (tokens only). */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s6);
+}
+@media (min-width: 1200px) {
+  .columns {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  min-width: 0;
+}
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  margin-bottom: var(--s6);
+}
+.title {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  margin: 0;
+  max-width: 900px;
+}
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  min-width: 0;
+}
+.mark {
+  background: var(--fill);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+.snapshot {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  max-height: 560px;
+  overflow: auto;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  background: var(--surface);
+}
+.quote {
+  border-left: 3px solid var(--hairline);
+  padding-left: var(--s3);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--hairline);
+  min-width: 0;
+}
+.item:last-child {
+  border-bottom: 0;
+}
+.dl {
+  display: grid;
+  grid-template-columns: minmax(120px, max-content) minmax(0, 1fr);
+  gap: var(--s1) var(--s4);
+  margin: 0;
+}
+.dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.feedbackOk {
+  color: var(--ok);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  margin: 0;
+}
+.feedbackBad {
+  color: var(--danger);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  margin: 0;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  min-width: 0;
+}
+.full {
+  width: 100%;
+}
+.quoteBox {
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius);
+  background: var(--fill);
+  border-left: 3px solid var(--ink);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  overflow-wrap: anywhere;
+}
+.bigChoice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s1);
+  text-align: left;
+  cursor: pointer;
+  padding: var(--s4);
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  min-height: var(--control);
+}
+.bigChoice:hover {
+  border-color: var(--ink);
+}
+.radioRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.radioRow legend {
+  padding: 0;
+  margin-bottom: var(--s1);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.radioStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.radioStack legend {
+  padding: 0;
+  margin-bottom: var(--s1);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.indent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding-left: var(--s5);
+}
+.searchRow {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-end;
+}
+.searchRow > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.hit {
+  display: flex;
+  gap: var(--s3);
+  align-items: center;
+  justify-content: space-between;
+}
+.twoCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s5);
+}
+@media (min-width: 1024px) {
+  .twoCols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.between {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  align-items: center;
+  justify-content: space-between;
+}
+.choiceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+@media (min-width: 768px) {
+  .choiceGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.noticeBad {
+  border-left-color: var(--danger);
+}

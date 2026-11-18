@@ -1,8 +1,10 @@
 /*
- * Styling comes from Razorpay Blade (dark theme), see docs/design.md.
- * This file only holds what Blade does not: a document reset and the page
- * background before hydration (Blade dark surface.background.gray.moderate).
+ * V7 (owner decision 18, 10 Nov 2026): light theme, Public Sans, the kit in
+ * src/shared/kit. Tokens live in src/shared/kit/tokens.css. Legacy Blade pages
+ * still render inside the same frame (Blade light scheme) until V7-11.
  */
+@import "../shared/kit/tokens.css";
+
 *,
 *::before,
 *::after {
@@ -10,18 +12,43 @@
 }
 
 html {
-  color-scheme: dark;
-  background: hsla(210, 5%, 8%, 1);
+  color-scheme: light;
+  background: var(--ground);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
   /*
    * Text never leaves its box (P6d): long words, URLs and page titles break
-   * anywhere when they must. Unlike break-word, "anywhere" also lowers the
-   * min-content width, so flex children holding text can shrink.
-   * Guarded by the overflow pass in scripts/smoke/render.ts.
+   * anywhere when they must. Guarded by the overflow pass in scripts/smoke/render.ts.
    */
   overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--faint);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }

@@ -9,7 +9,7 @@ The app is an intelligence layer over verified research. Users are a technical o
 
 Three non-negotiables sit under everything:
 
-1. **Humans verify.** A fact appears only after a person accepted it.
+1. **Humans can always see and undo.** A fact appears once it is accepted, by a person or by the Auto-accept job (owner decision 23, 17 Nov 2026). Everything accepted automatically shows in the account's **Added automatically** list, with Keep and Undo, until a person decides.
 2. **Code decides.** Layout, numbers, dates, stages, tiers, freshness, ordering, and whether a field shows at all.
 3. **AI writes.** Only the words inside fixed fields, only from verified facts, always marked as AI-written.
 
@@ -48,10 +48,11 @@ If a design choice breaks one of these, it is wrong no matter how it looks.
 
 The failure mode of this product is clutter: every section in a box, chips on everything, uppercase labels, badges, dots between words. Avoid it deliberately.
 
-**Containers**
-- Separate sections with space and at most one hairline, not boxes. A box is allowed only for something the user acts on as a unit (a signal row is a row, not a card).
-- Never nest a bordered box inside a bordered box.
-- No drop shadows except on floating layers (side panel, menu, dialog).
+**Containers (card UI, 12 Nov 2026, signed off 17 Nov 2026)**
+- Frame: grey canvas (`--canvas`) holding the sidebar; the page sits in one rounded content panel (`--ground`, 20px radius).
+- Dashboard tiles, charts and widgets are white cards (`Card`, `StatCard`, 14px radius, hairline + `--shadow-card`) laid out with `CardGrid`. List and record pages keep hairline rows; **every table sits in a card** (owner, 17 Nov 2026): `DataTable` draws its own card, a `Section` holding a table becomes its card with the heading as the title row, a hand-built table goes in `TableCard`. On/off controls are the kit `Switch`.
+- Never nest a card inside a card.
+- Shadows: `--shadow-card` on cards, `--shadow-active` on the active nav item and the selected quick view, stronger shadows only on floating layers (side panel, menu, dialog).
 
 **Type**
 - One family: Public Sans (fallback: system-ui). Weights 400, 500, 600 only.
@@ -59,14 +60,23 @@ The failure mode of this product is clutter: every section in a box, chips on ev
 - Sentence case everywhere. No ALL-CAPS labels, no tracked-out eyebrows.
 - No label above content when the content explains itself ("Bart Ramaekers, drone lead" needs no "WHO" label).
 
-**Colour** (tokens)
-- `ground #FBFBFA`, `surface #FFFFFF`, `ink #1A1D21`, `muted #5E646E` (4.5:1+ on white), `hairline #E6E6E3`, `fill #F1F1EE`.
-- One accent, `act #B45309` (hazard amber), used ONLY for "act this week" and the single primary button on a screen. If it appears more than twice on a screen, something is wrong.
-- `ai #3B5BA9` used ONLY for the small "AI" mark beside AI-written text.
-- Stage rail and charts use ink tints, not hues.
+**Colour** (tokens; owner, 17 Nov 2026: "keep our layout, add colour", not Dock Radar's colours)
+- Neutrals: `ground #FBFBFA`, `surface #FFFFFF`, `ink #1A1D21`, `muted #5E646E` (4.5:1+ on white), `hairline #E6E6E3`, `fill #F1F1EE`.
+- **One colour per object** (`--c-<object>` ink + `-soft` tint): Dashboard navy, Signals rose, Ask blue (the AI blue), Leads green, Accounts blue, Contacts teal, Events violet, Markets olive, Outreach plum, Review queue orange-brown, Settings slate. The object's colour goes on its sidebar icon, its card's icon tile, its KPI number and soft wash, its charts and its tags. A card takes the colour of the icon in its title.
+- `brand #1E3A5F` (Secura navy): brand mark and active tab.
+- `act #B45309` (hazard amber) stays ONLY for Priority and the single primary button on a screen.
+- `ai #3B5BA9` stays the small "AI" mark.
+- Evidence and freshness words carry a coloured dot (`DotWord`): Verified and Fresh green, Likely blue, Ageing ochre, Stale and Sources disagree red, Single weak source grey.
+- Ordered series (stage bars, the map) use the navy-to-blue ramp `--seq-1..5`, not greys.
+- Colour never carries meaning alone: every dot, tag and bar has its word.
+
+**Tabs** (owner, 17 Nov 2026)
+- Every set of tabs is the segmented control: separate tabs on a grey track, the selected tab white with a soft shadow (the Add page pattern). No underlined tab bars.
 
 **Badges and marks**
-- Allowed: the "AI" mark, "Act this week", a person's role tag (Champion / Decision-maker). Nothing else is a pill.
+- Allowed: the "AI" mark, "Act this week", a person's role tag (Champion / Decision maker, in its object colour). Nothing else is a pill.
+- Tinted marks besides those: `CountBadge` (sidebar and bell counts; warn tone = waiting on a person) and `ChangeChip` (↑/↓ against a known earlier value, never invented).
+- Icons: 20px line icons in the sidebar and in card titles only (`src/shared/shell/icons.tsx`).
 - CODE / AI / HUMAN ownership tags are a design-review overlay, OFF by default.
 - Meta goes on its own muted line or comma-separated; do not chain "A · B · C · D".
 - No arrows appended to link text. No emoji. No numbered markers unless content is a real sequence.
@@ -145,7 +155,7 @@ Page structure is also standard: page header (title, one-line context, actions o
 
 **The AI layer must be visible on every working page.** Signals and Dashboard rows carry an AI "why it matters" line; task rows say when a draft is ready; account lists show an AI-worded next step; upcoming events say why to go; record Overviews open with an AI summary and reason to reach out; Ask sits in the top bar and the sidebar and answers with a short AI paragraph plus database rows. AI text is always marked "AI", and numbers and rows never come from the AI.
 
-**Simplicity checks.** No bordered cards for tiles, tables or widgets; tables are hairlines only. Prefer a one-sentence summary to stat tiles. One "Filter" control, not a row of chips. No bulk-action bar until rows are selected. Record headers: name, context line, status line, then key fields.
+**Simplicity checks.** Cards hold Dashboard tiles, charts and widgets (one level, no card in a card); tables are hairline rows inside one card. Prefer a one-sentence summary to stat tiles. One "Filter" control, not a row of chips. No bulk-action bar until rows are selected. Record headers: name, context line, status line, then key fields.
 
 **SCUBA tier on Accounts.** A SCUBA tier column (Tier 1–3 with the score underneath, or "Not scored"), a SCUBA tier filter, Tier quick views, and default sort by tier then score. Tier and score are computed by code from verified records, never by the AI. A tier change is a signal.
 

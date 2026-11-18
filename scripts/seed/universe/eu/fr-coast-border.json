@@ -1,0 +1,109 @@
+{
+  "country": "FR",
+  "source_list": "DILA annuaire de l'administration (DGAMPA, préfectures maritimes, customs coast guard, COFGC) — checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Customs Coast Guard National Directorate (DNGCD)",
+      "native_name": "Direction nationale garde-côtes des douanes",
+      "country": "FR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Direction nationale garde-côtes des douanes (DNGCD)' (https://lannuaire.service-public.gouv.fr/gouvernement/a88c1350-db11-45fe-bf9e-ceb27d4d486e). No address in the list, region blank.",
+      "parent": "Direction générale des douanes et droits indirects"
+    },
+    {
+      "name": "Coast Guard Function Operations Centre (COFGC)",
+      "native_name": "Centre opérationnel de la fonction garde-côtes",
+      "country": "FR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Centre opérationnel de la fonction garde-côtes' (https://lannuaire.service-public.gouv.fr/gouvernement/83f4c04e-91e0-4c4c-8530-943817106e72). No address in the list, region blank."
+    },
+    {
+      "name": "Customs Coast Guard Service Antilles-Guyane",
+      "native_name": "Service garde-côtes des douanes - Antilles-Guyane",
+      "country": "FR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Service garde-côtes des douanes  - Antilles-Guyane' (https://lannuaire.service-public.gouv.fr/gouvernement/413a7dcf-387a-4785-8c59-d0a98ad2433b). No address in the list, region blank.",
+      "parent": "Direction nationale garde-côtes des douanes"
+    },
+    {
+      "name": "Customs Coast Guard Service Manche-Mer du Nord Atlantique",
+      "native_name": "Service garde-côtes des douanes - Manche-Mer du Nord Atlantique",
+      "country": "FR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Service garde-côtes des douanes - Manche-Mer du Nord Atlantique' (https://lannuaire.service-public.gouv.fr/gouvernement/85903e33-aff0-40a8-a05a-b738c989f175). No address in the list, region blank.",
+      "parent": "Direction nationale garde-côtes des douanes"
+    },
+    {
+      "name": "Customs Coast Guard Service Méditerranée",
+      "native_name": "Service garde-côtes des douanes - Méditerranée",
+      "country": "FR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [4125226b]) lists 'Service garde-côtes des douanes - Méditerranée' (https://lannuaire.service-public.gouv.fr/gouvernement/93352135-d67b-4694-9b64-7514dc9d77bf). No address in the list, region blank.",
+      "parent": "Direction nationale garde-côtes des douanes"
+    },
+    {
+      "name": "Directorate General for Maritime Affairs, Fisheries and Aquaculture (DGAMPA)",
+      "native_name": "Direction générale des affaires maritimes, de la pêche et de l'aquaculture",
+      "country": "FR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=%28search%28nom%2C%22CROSS%22%29%20and%20search%28nom%2C%22sauvetage%22%29%29%20or%20search%28nom%2C%22Pr%C3%A9fecture%20maritime%22%29%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20affaires%20maritimes%2C%20de%20la%20p%C3%AAche%20et%20de%20l%27aquaculture%20%28DGAMPA%29%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [043abac0]) lists 'Direction générale des affaires maritimes, de la pêche et de l'aquaculture (DGAMPA)' (https://lannuaire.service-public.gouv.fr/gouvernement/b7b3f127-bc9d-47de-8094-cb38525dcfb8). Central directorate; runs the CROSS rescue centres. No address in the list, region blank."
+    },
+    {
+      "name": "Atlantic Maritime Prefecture",
+      "native_name": "Préfecture maritime de l'Atlantique",
+      "country": "FR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=%28search%28nom%2C%22CROSS%22%29%20and%20search%28nom%2C%22sauvetage%22%29%29%20or%20search%28nom%2C%22Pr%C3%A9fecture%20maritime%22%29%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20affaires%20maritimes%2C%20de%20la%20p%C3%AAche%20et%20de%20l%27aquaculture%20%28DGAMPA%29%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [043abac0]) lists 'Préfecture maritime de l'Atlantique' (https://lannuaire.service-public.gouv.fr/gouvernement/047f90a2-a308-41d8-9625-c6433d86548b). No address in the list, region blank. Coordinates State action at sea."
+    },
+    {
+      "name": "Channel and North Sea Maritime Prefecture",
+      "native_name": "Préfecture maritime de la Manche et de la Mer du Nord",
+      "country": "FR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=%28search%28nom%2C%22CROSS%22%29%20and%20search%28nom%2C%22sauvetage%22%29%29%20or%20search%28nom%2C%22Pr%C3%A9fecture%20maritime%22%29%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20affaires%20maritimes%2C%20de%20la%20p%C3%AAche%20et%20de%20l%27aquaculture%20%28DGAMPA%29%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [043abac0]) lists 'Préfecture maritime de la Manche et de la Mer du Nord (PREMAR)' (https://lannuaire.service-public.gouv.fr/gouvernement/b0a40b2b-cbd4-4ce5-9e02-91885429af09). No address in the list, region blank. Coordinates State action at sea."
+    },
+    {
+      "name": "Mediterranean Maritime Prefecture",
+      "native_name": "Préfecture maritime de la Méditerranée",
+      "country": "FR",
+      "agency_type": "coast_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=%28search%28nom%2C%22CROSS%22%29%20and%20search%28nom%2C%22sauvetage%22%29%29%20or%20search%28nom%2C%22Pr%C3%A9fecture%20maritime%22%29%20or%20nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20affaires%20maritimes%2C%20de%20la%20p%C3%AAche%20et%20de%20l%27aquaculture%20%28DGAMPA%29%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [043abac0]) lists 'Préfecture maritime de la Méditerranée (PREMAR)' (https://lannuaire.service-public.gouv.fr/gouvernement/d56ca380-25d3-48a8-a03e-6613a7b0b313). No address in the list, region blank. Coordinates State action at sea."
+    }
+  ]
+}

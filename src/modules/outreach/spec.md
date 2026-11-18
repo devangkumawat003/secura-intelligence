@@ -1,0 +1,7 @@
+# outreach — spec (V7-8, S-local-39)
+
+- Campaigns list (V7_Campaigns): tabs Campaigns / Playbooks / Resources; banner "lemlist not connected. Sending to EU contacts stays blocked until GDPR legal sign-off is recorded." with a disabled "Connect lemlist" and "Record GDPR sign-off" (→ Settings › GDPR sign-off); columns Campaign, Audience (· N accounts), Playbook, Status, action (Draft → Finish setup, Ready → Review and launch); foot "N campaigns · N people in campaigns".
+- Wizard (V7_CampaignStep1, V7_CampaignNew, V7_CampaignStep3, V7_CampaignStep4): 1 Audience (saved views on Accounts, or the account from "Add to outreach"; contacts with Sending state), 2 Playbook (Recommended for this audience when the playbook's Fits view is the audience, or when it is the Messaging matrix cell confirmed for the audience's country + segment; Preview), 3 Schedule (days, hours in the contact's time zone, sender, start), 4 Review and launch (Before launch checks; Save as draft; Launch disabled).
+- Playbooks list (V7_Playbooks) and editor (V7_Playbook): steps with waits, subject/body with Insert variable chips, attachments from Resources, talking points (collapsed), Save version (new version each time), Version history, live preview for a real contact.
+- Resources (V7_Resources): Upload resource / Upload new version (private bucket), Kind, Version, Used by (playbooks whose latest version attaches it), Campaigns get; Case studies section with its empty state.
+- Never sends. Running / Paused / Stopped cannot be set.

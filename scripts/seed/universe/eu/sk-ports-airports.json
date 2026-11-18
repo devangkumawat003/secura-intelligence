@@ -1,0 +1,61 @@
+{
+  "country": "SK",
+  "source_list": "RPO register (Štatistický úrad SR) and TED buyer names, feed sk-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Bratislava Airport",
+      "native_name": "Letisko M.R.Štefánika - Airport Bratislava, a.s. (BTS)",
+      "country": "SK",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/758213-2026",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer name on 37 Slovak notices, latest 2026-11-02 (notice 758213-2026); extract saved as page 6e744e6a. Not found in the RPO search."
+    },
+    {
+      "name": "Košice Airport",
+      "native_name": "Letisko Košice - Airport Košice, a.s.",
+      "country": "SK",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/434595-2026",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer name on 15 Slovak notices, latest 2026-06-25 (notice 434595-2026); extract saved as page 6e744e6a. Not found in the RPO search."
+    },
+    {
+      "name": "Poprad-Tatry Airport",
+      "native_name": "Letisko Poprad - Tatry, a.s.",
+      "country": "SK",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api.statistics.sk/rpo/v1/entity/777998",
+      "checked_on": "2026-11-12",
+      "notes": "RPO register record (Štatistický úrad SR) saved as page 36bb696f: 'Letisko Poprad - Tatry, a.s.', IČO 35912651, RPO id 777998."
+    },
+    {
+      "name": "Žilina Airport",
+      "native_name": "LETISKO Žilina, a.s.",
+      "country": "SK",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api.statistics.sk/rpo/v1/entity/703970",
+      "checked_on": "2026-11-12",
+      "notes": "RPO register record (Štatistický úrad SR) saved as page eb2312cc: 'LETISKO Žilina, a.s.', IČO 31643191, RPO id 703970. Kept in the register's capitals."
+    },
+    {
+      "name": "Public Ports (Danube ports)",
+      "native_name": "Verejné prístavy, a. s.",
+      "country": "SK",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api.statistics.sk/rpo/v1/entity/1010759",
+      "checked_on": "2026-11-12",
+      "notes": "RPO register record (Štatistický úrad SR) saved as page 52e88089: 'Verejné prístavy, a. s.', IČO 36856541, RPO id 1010759. State company running the public ports on the Danube (our reading of the name; not checked on its own page)."
+    }
+  ]
+}

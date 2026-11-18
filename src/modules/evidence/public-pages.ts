@@ -40,3 +40,4 @@ export {
   type UnassignedPageRow,
 } from "./ui/todo/sections";
 export { getPageAi, getPageTranslation, type PageAi, type PageSuggestion, type PageTranslation } from "./server/pages/suggestions";
+export { AddPageKit } from "./ui/pages/add-page-kit"; // V7-7 /add-page

@@ -1,0 +1,20 @@
+{
+  "country": "IS",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Samgöngustofa (Icelandic Transport Authority)", "url": "https://island.is/dronareglur" },
+  "stateOperations": {
+    "summary": "Police, the Coast Guard, Civil Protection and responders acting for them may depart from the permit and risk-assessment requirements when circumstances demand (reglugerð 1360/2024, 1. gr.). The police docks fly under this exemption; no ministerial regulation for public bodies' drones was found (country map F1).",
+    "published": "nothing found: operator registration (flydrone.is) is not public and no state drone register exists. Traces: temporary flight bans requested by the police (Grindavík, eruption zones on almannavarnir.is).",
+    "evidence": [
+      { "url": "https://island.is/dronareglur", "words": "Reglur um drónaflug" }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    { "what": "A Samgöngustofa list of specific-category or BVLOS authorisations", "searched": ["Firecrawl: \"Samgöngustofa listi rekstrarleyfi dróna sérstakur flokkur leyfishafar\" (only transport-licence lists for goods and passengers)", "island.is page Reglur um drónaflug", "country map F9"] },
+    { "what": "A public operator register (flydrone.is)", "searched": ["country map F2"] }
+  ],
+  "ownerQuestions": []
+}

@@ -1,20 +1,29 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { ReviewQueueView } from "@/modules/todo/server";
+import { Small } from "@/shared/kit";
+import { SectionErrorBoundary } from "@/shared/ui/section-error";
 
-type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+export const metadata: Metadata = { title: "Review queue" };
+type SP = Promise<Record<string, string | string[] | undefined>>;
 
-// Reading new pages is step ① of the To do inbox; the old "All pages" tab is
-// now Saved pages. Reads the query, so it redirects inside <Suspense>.
-async function ReviewRedirect({ searchParams }: { searchParams: SearchParams }): Promise<null> {
-  const { tab } = await searchParams;
-  redirect(tab === "all" ? "/pages" : "/todo#read");
-  return null;
+async function Body({ searchParams }: { searchParams: SP }) {
+  return <ReviewQueueView searchParams={await searchParams} />;
 }
 
-export default function ReviewPage({ searchParams }: { searchParams: SearchParams }) {
+/** V7 Review queue (V7-7; boards V7_Review, V7_ReviewMatch, V7_ReviewErrors, V7_ReviewCameBack). */
+export default function ReviewPage({ searchParams }: { searchParams: SP }) {
   return (
-    <Suspense fallback={null}>
-      <ReviewRedirect searchParams={searchParams} />
-    </Suspense>
+    <SectionErrorBoundary label="the review queue">
+      <Suspense
+        fallback={
+          <div aria-busy="true" style={{ padding: "var(--s5) 0" }}>
+            <Small>Loading…</Small>
+          </div>
+        }
+      >
+        <Body searchParams={searchParams} />
+      </Suspense>
+    </SectionErrorBoundary>
   );
 }

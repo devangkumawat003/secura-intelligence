@@ -1,0 +1,86 @@
+{
+  "country": "IT",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Ente Nazionale per l'Aviazione Civile (ENAC)", "url": "https://www.enac.gov.it/sicurezza-aerea/droni/categoria-specifica-specific-category/" },
+  "stateOperations": {
+    "summary": "Drones of the State police forces, Dogana, Vigili del Fuoco and Protezione Civile are state aircraft (Codice della navigazione art. 744) flown under their own rules (art. 748; DM 13 giugno 2022 for the police forces). A Polizia Locale is a civil operator unless the Ministry of Infrastructure and Transport (MIT) grants an \"equiparazione ad aeromobile di Stato\" under art. 746, aircraft by aircraft (country map F1).",
+    "published": "Yes, in part. Each MIT equiparazione decree is published on mit.gov.it (normativa list of the air transport section), naming the body (often a Polizia Locale) and, in the decree PDF, each drone's maker, model, serial and D-Flight plate. State police registers are not public. Some state bodies also hold ENAC authorisations that appear in ENAC's unified list (Guardia di Finanza, PAT Nucleo SAPR VVF).",
+    "evidence": [
+      { "url": "https://www.mit.gov.it/nfsmitgov/files/media/normativa/2024-07/m_inf.A880B64.REGISTRO_DECRETI__R_.0000036.17-07-2024.pdf", "words": "È riconosciuta, dal 20 maggio 2024, l'equiparazione ad aeromobile di Stato ai sensi dell'articolo. 746 del Codice della navigazione degli aeromobili di cui alla ..." },
+      { "url": "https://mit.gov.it/normativa/decreto-direttoriale-numero-19-del-17-aprile-2025", "words": "Equiparazione ad aeromobile di Stato (ai sensi dell'art.746 CdN) di UAS del Corpo di Polizia Locale del Comune di Olbia" }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Report Dichiarazioni/Autorizzazioni Operatori APR (APR_Lista_Unificata)",
+      "publisher": "Ente Nazionale per l'Aviazione Civile (ENAC)",
+      "url": "https://moduliweb.enac.gov.it/applicazioni/SAPR/APR_Lista_Unificata.asp",
+      "kind": "operational_authorisation",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 453,
+      "columns": ["RifENAC", "Data", "Numero Autorizzazione", "Operatore", "Costruttore", "Modello", "MTOM", "Numero Serie", "BVLOS", "Data Scadenza"],
+      "publicSafetyRows": "yes, e.g. \"Guardia di Finanza - Centro di Aviazione\" (2026/IT-1139/AO/002/Rev.3), \"PAT Nucleo SAPR VVF\" (DJI Mavic 2 Enterprise Advanced), \"Regione Calabria - Dip. Politiche della Montagna, Foreste ...\" (DJI Matrice 3DT, BVLOS); 10 rows of public bodies incl. cancelled ones",
+      "namesAircraft": true,
+      "namesDock": true,
+      "updated": "newest row RifENAC 53108, 03/11/2026",
+      "connector": "list_page (html_table) config exists (enac_it)",
+      "evidence": [
+        { "url": "https://moduliweb.enac.gov.it/applicazioni/SAPR/APR_Lista_Unificata.asp", "words": "ITA-OAT-00300/000 Sertecav S.r.l. ... DJI DJI Dock 3 - Matrice 4TD Kg. 2,09 ... Si 02/11/2027" },
+        { "url": "https://moduliweb.enac.gov.it/applicazioni/SAPR/APR_Lista_Unificata.asp", "words": "ITA-OAT-00065/002 PAT Nucleo SAPR VVF ... DJI Mavic 2 Enterprise Advanced Kg. 1,1 PATVVF012 Si 26/09/2026" }
+      ],
+      "notes": "Re-checked: 19 rows name a dock or a dock-only aircraft (DJI Dock 2/3, M3TD, M4TD), all private operators except Regione Calabria (Matrice 3DT). Cancelled rows carry title='Cancellato'."
+    },
+    {
+      "name": "Elenco Operatori",
+      "publisher": "D-Flight S.p.A. (Gruppo ENAV)",
+      "url": "https://www.d-flight.it/new_portal/elenco-operatori/",
+      "kind": "operator_register",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 5338,
+      "columns": ["Id Operatore", "Denominazione", "Email", "Paese", "Provincia", "Città", "Ha dichiarazioni standard?"],
+      "publicSafetyRows": "yes, e.g. \"Polizia Locale Ciampino\", \"Soccorso Alpino dell’AVS ODV\", \"DGPC Sardegna\" (Protezione Civile), \"Protezione Civile RAVA\", \"Regione Molise\" (sala operativa protezione civile); 45 rows with police, fire, civil protection or rescue words, 112 with any public-body word (comuni, regioni)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "Ultimo aggiornamento 18/10/2026 (updated every Monday)",
+      "connector": "list_page (html_table) config possible: one table, 1.7 MB page. Keep only organisation rows (the list also has private individuals with their e-mail)",
+      "evidence": [
+        { "url": "https://www.d-flight.it/new_portal/elenco-operatori/", "words": "Di seguito l’elenco Operatori SAPR che hanno Abbonamento PRO in corso di validità e che hanno rilasciato esplicito consenso a comparirvi, non è l’elenco di tutti gli Operatori SAPR." },
+        { "url": "https://www.d-flight.it/new_portal/elenco-operatori/", "words": "ITA6mmuok9kp3p33 | Polizia Locale Ciampino | polizialocaleciampino@pec.it | IT | Roma | Ciampino | NO" }
+      ],
+      "notes": "Opt-in subset of the national operator register (only PRO subscribers who consented). \"Ha dichiarazioni standard?\" = SI marks an STS declarant. Privacy (NFR-4): individuals appear with personal e-mails; store organisations only."
+    },
+    {
+      "name": "Normativa – Trasporto aereo (decreti direttoriali, incl. Equiparazione ad aeromobile di Stato ai sensi dell'art. 746 CdN)",
+      "publisher": "Ministero delle Infrastrutture e dei Trasporti (MIT)",
+      "url": "https://www.mit.gov.it/temi/trasporti/trasporto-aereo/normativa",
+      "kind": "state_operation",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 450,
+      "columns": ["decree title (Decreto direttoriale numero N del <date>)", "subject text", "link to decree PDF"],
+      "publicSafetyRows": "yes, 91 equiparazione decrees in the 45 list pages (UAS of Polizia Locale and helicopters of air-ambulance contractors), e.g. \"Equiparazione ad aeromobile di Stato (ai sensi dell'art.746 CdN) di UAS del Corpo di Polizia Locale del Comune di Olbia\"",
+      "namesAircraft": true,
+      "namesDock": false,
+      "updated": "newest decree: Decreto direttoriale numero 55 del 17 novembre 2026",
+      "connector": "needs a new connector: a paged list (?page=0..44, 10 per page) of teaser text filtered on \"Equiparazione\"; the drone list (maker, model, serial, D-Flight plate) is only in each decree PDF",
+      "evidence": [
+        { "url": "https://www.mit.gov.it/temi/trasporti/trasporto-aereo/normativa?page=0", "words": "Decreto direttoriale numero 45 del 30 settembre 2026 Equiparazione ad aeromobile di Stato (ai sensi dell’art.746 CdN) di elicotteri della AIRGREEN S.r.l. utilizzati, in forza di contratto stipulato con la Regione Sardegna, per svolgere il servizio di soccorso sanitario con elicottero" },
+        { "url": "https://mit.gov.it/normativa/decreto-direttoriale-numero-19-del-17-aprile-2025", "words": "Equiparazione ad aeromobile di Stato (ai sensi dell'art.746 CdN) di UAS del Corpo di Polizia Locale del Comune di Olbia" }
+      ],
+      "notes": "The best Italian list of municipal police drone programmes: each decree names the Comune and its aircraft. A move to a dock would need a new decree for the new aircraft (country map F10), so a decree naming a Matrice 3TD/4TD would be dock evidence."
+    }
+  ],
+  "notFound": [
+    { "what": "A separate ENAC list of LUC holders", "searched": ["Firecrawl: \"ENAC elenco operatori LUC certificato UAS operatore leggero\"", "ENAC page LUC - Light Uas Certificate (search snippet only: describes the certificate, no list)"] },
+    { "what": "The police forces' own drone registers and the ENAC protocols (DM 13/6/2022 art. 4-5)", "searched": ["country map F1-F2 (searched 6 Nov 2026)"] },
+    { "what": "Vigili del Fuoco state drone list", "searched": ["country map F1 (only the VVF circular EM17/2017, from a union site)"] }
+  ],
+  "ownerQuestions": [
+    "D-Flight's Elenco Operatori lists private individuals with personal e-mail addresses next to agencies. OK to read it if the connector keeps only organisation rows?",
+    "MIT equiparazione decrees: build a connector for the normativa list (filter on 'Equiparazione') plus the decree PDFs?"
+  ]
+}

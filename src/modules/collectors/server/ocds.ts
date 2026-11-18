@@ -1,5 +1,5 @@
 import "server-only";
-import { ocdsPackageSchema, ocdsRelevant, ocdsReleaseSchema, ocdsReleaseToPage, type OcdsConfig, type OcdsPage } from "../rules/ocds";
+import { ocdsFirstPageUrl, ocdsPackageSchema, ocdsRelevant, ocdsReleaseSchema, ocdsReleaseToPage, type OcdsConfig, type OcdsPage } from "../rules/ocds";
 import { fetchText, sleep } from "./db";
 import { IndexError } from "./google-news";
 
@@ -11,10 +11,7 @@ const REQUEST_GAP_MS = 500;
  * into a page with its register fields. Stops at `maxRequests` and says so.
  */
 export async function tenderSearchOcds(cfg: OcdsConfig, publisher: string, since: Date): Promise<{ scanned: number; unreadable: number; pages: OcdsPage[]; capped: boolean }> {
-  const url = new URL(cfg.apiUrl);
-  url.searchParams.set("updatedFrom", since.toISOString().slice(0, 19));
-  url.searchParams.set("limit", "100");
-  let next: string | null = url.toString();
+  let next: string | null = ocdsFirstPageUrl(cfg.apiUrl, since, new Date());
   let requests = 0;
   let scanned = 0;
   let unreadable = 0;

@@ -56,7 +56,7 @@ const factDetail = z
   .catch({ stage: null, value: {} });
 const claimType = z.enum(CLAIM_TYPES);
 const countDetail = z.object({ count: z.number().catch(0) }).catch({ count: 0 });
-const CONFIDENCE_WORDS: Record<string, string> = { confirmed: "Proven", likely: "Probably true", unverified: "Not proven yet", contradicted: "Sources disagree" };
+const CONFIDENCE_WORDS: Record<string, string> = { verified: "Verified", likely: "Likely", single_weak_source: "Single weak source", sources_disagree: "Sources disagree" };
 
 /** One plain line per buying signal, with its link (the proof is one click away). */
 export function signalLine(r: TimelineRow, accountName: string): SignalLine {
@@ -66,7 +66,7 @@ export function signalLine(r: TimelineRow, accountName: string): SignalLine {
     const d = factDetail.parse(r.detail);
     const type = claimType.safeParse(r.kind);
     const text = type.success ? factSentence({ claimType: type.data, accountName, personName: null, value: d.value, stage: d.stage, eventDate: null, datePrecision: null }) : label;
-    return { kind: r.kind, origin: r.origin, label, text: `${text} (${CONFIDENCE_WORDS[r.status ?? ""] ?? r.status})`, when, href: r.ref_id ? `/claims/${r.ref_id}` : null, proof: r.status === "confirmed" };
+    return { kind: r.kind, origin: r.origin, label, text: `${text} (${CONFIDENCE_WORDS[r.status ?? ""] ?? r.status})`, when, href: r.ref_id ? `/claims/${r.ref_id}` : null, proof: r.status === "verified" };
   }
   if (r.origin === "ai_suggestion") {
     const n = countDetail.parse(r.detail).count;
@@ -136,7 +136,7 @@ export const getPriorityAccounts = cache(async (limit = 25): Promise<PriorityAcc
     .select("subject_account_id")
     .eq("claim_type", "dock_deployment")
     .neq("status", "archived")
-    .neq("confidence", "contradicted")
+    .neq("confidence", "sources_disagree")
     .ilike("value->>vendor", DOCK_VENDOR_UNKNOWN)
     .not("subject_account_id", "is", null)
     .limit(1000);

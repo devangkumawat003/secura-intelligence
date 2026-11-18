@@ -1,0 +1,21 @@
+{
+  "country": "CH",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Bundesamt für Zivilluftfahrt (BAZL)", "url": "https://www.bazl.admin.ch/de/spezielle-kategorie" },
+  "stateOperations": {
+    "summary": "Urgent missions of Blaulichtorganisationen (police, customs, fire, rescue) are civil state aviation; until the state aviation ordinance (StLFV, draft) is issued, the BAZL exempts these flights from civil aviation rules. Operator registration still applies; the draft adds a declaration to the BAZL (country map F1-F3).",
+    "published": "nothing found: no register of police drones or declarations. Traces: cantonal ordinances and no-fly zones, and the Swiss Drone Portal (Skyguide) where cantonal units appear as authorities (Geneva).",
+    "evidence": [
+      { "url": "https://www.bazl.admin.ch/de/spezielle-kategorie", "words": "Können bei einem Drohneneinsatz die Flugregeln der offenen Kategorie nicht eingehalten werden, muss dieser in der speziellen Kategorie erfolgen. In diesem Fall braucht es eine Bewilligung des BAZL." }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    { "what": "A BAZL list of specific-category authorisations or LUC holders", "searched": ["Firecrawl: \"BAZL Liste Betreiber Bewilligung spezielle Kategorie Drohnen LUC veröffentlicht\"", "BAZL page Light UAS Operator Certificate (LUC) (read in full: privileges and requirements, no holder list)", "BAZL page Spezielle Kategorie", "country map F9 (\"BAZL authorisations are not published\")"] },
+    { "what": "A public register of operators (dLIS) or state drones", "searched": ["BAZL page Registrierung als Drohnenbetreiberin und Drohnenbetreiber (registration platform dLIS, no public search)", "country map F2"] },
+    { "what": "Published approvals for fixed docking-station sites (Swisscom Oberbipp, Härkingen, Zuchwil)", "searched": ["country map F4, F7 and F9 (only a municipal FAQ)"] }
+  ],
+  "ownerQuestions": []
+}

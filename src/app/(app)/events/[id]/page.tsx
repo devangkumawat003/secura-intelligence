@@ -1,17 +1,15 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { EventPagePanel } from "@/modules/events/server";
-import { LoadingBlock } from "@/shared/ui/loading";
-import { SectionErrorBoundary } from "@/shared/ui/section-error";
+import { EventsLoading } from "@/modules/events";
+import { EditionRecordPanel } from "@/modules/events/server";
 
 export const metadata: Metadata = { title: "Event" };
 
-export default function EventDetailPage({ params }: PageProps<"/events/[id]">) {
+/** Edition record › Overview. An old /events/<series id> link redirects to the series record. */
+export default function EditionPage({ params }: PageProps<"/events/[id]">) {
   return (
-    <SectionErrorBoundary label="this event">
-      <Suspense fallback={<LoadingBlock rows={8} />}>
-        <EventPagePanel params={params} />
-      </Suspense>
-    </SectionErrorBoundary>
+    <Suspense fallback={<EventsLoading />}>
+      <EditionRecordPanel params={params} tab="overview" />
+    </Suspense>
   );
 }

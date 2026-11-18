@@ -165,7 +165,7 @@ export async function getPersonChampions(personId: string): Promise<PersonChampi
         agency: { id: agencyId, name: c.account?.canonical_name ?? "Unknown agency" },
         confidence,
         isManual: c.confidence_override !== null,
-        isProven: confidence === "confirmed",
+        isProven: confidence === "verified",
         hasRecord: agenciesWithRecord.has(agencyId),
       };
     });

@@ -1,0 +1,39 @@
+{
+  "country": "SI",
+  "source_list": "Register proračunskih uporabnikov (UJP), Policija list of police directorates and TED buyer names, feed si-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Slovenian Maritime Administration",
+      "native_name": "Uprava Republike Slovenije za pomorstvo",
+      "country": "SI",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://storitve.ujp.gov.si/RPU/ListRpuTxt.aspx?datum=12.11.2026",
+      "checked_on": "2026-11-12",
+      "notes": "UJP register of budget users (extract page 9c48bbb0): 'MINISTRSTVO ZA INFRASTRUKTURO IN ENERGETIKO, UPRAVA REPUBLIKE SLOVENIJE ZA POMORSTVO', šifra PU 24422, matična številka 2632977000, davčna številka 74572784, seat Kopališko nabrežje 009, 6000 KOPER-CAPODISTRIA (občina KOPER). Maritime administration (Koper), body within the infrastructure ministry. On TED under the ministry's name (extract page 567f0625)."
+    },
+    {
+      "name": "Fraport Slovenia (Ljubljana Airport)",
+      "native_name": "Fraport Slovenija, upravljanje letališč, d.o.o.",
+      "country": "SI",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/783984-2026",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer 'Fraport Slovenija, upravljanje letališč, d.o.o.' on 48 notice(s), latest 2026-11-11 (notice 783984-2026; extract page 567f0625), matična številka 5142768000. Operator of Ljubljana Jože Pučnik Airport."
+    },
+    {
+      "name": "Portorož Airport",
+      "native_name": "Aerodrom Portorož, d.o.o.",
+      "country": "SI",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/790259-2025",
+      "checked_on": "2026-11-12",
+      "notes": "TED buyer 'AERODROM PORTOROŽ, d.o.o.' on 3 notice(s), latest 2025-11-28 (notice 790259-2025; extract page 567f0625), matična številka 5500494000. Native name: TED's, capitals fixed."
+    }
+  ]
+}

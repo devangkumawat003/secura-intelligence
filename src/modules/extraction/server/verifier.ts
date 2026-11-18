@@ -4,11 +4,13 @@ import type { Json } from "@/shared/db/types";
 import { ANSWER_REJECT_WORDS, checkAnswerSet, type CheckedAnswer } from "../rules/answer-check";
 import { answerSetSchema } from "../rules/answer-schema";
 import { foldForMatch } from "../rules/grounding";
-import { VERIFIER_JSON_SCHEMA, verifierOutputSchema } from "../rules/reader-output";
+import { VERIFIER_JSON_SCHEMA, VERIFIER_JSON_SCHEMA_V2, verifierOutputSchema } from "../rules/reader-output";
+import { VERIFIER_V2_FROM_VERSION, verifierUserMessage, verifierVerdictsV2Schema, type AgencyIdentity, type VerifierReason } from "../rules/verifier-input";
 import { readSnapshot, type Db } from "./db";
 import { livePrompt } from "./prompts";
 import { AiOffError, chatJson, modelFor, type AiProviderConfig } from "./provider";
 import { beginRun, finishRun, type DroppedRow } from "./runs";
+import { agencyIdentities } from "./verifier-identity";
 
 /**
  * The second reviewer (P10a): a plain call with a different prompt (and
@@ -22,6 +24,8 @@ export type VerifyPageResult = {
   status: "succeeded" | "failed" | "skipped";
   message: string;
   verdicts: { ok: number; wrong: number; notSupported: number };
+  /** From prompt v2: the reason given with each Wrong / Not supported (empty for v1). */
+  reasons: Partial<Record<VerifierReason | "none", number>>;
   missedProposed: number;
   dropped: DroppedRow[];
   costUsd: number;
@@ -37,6 +41,8 @@ const proposalRow = z.object({
   words: z.string(),
   person: z.object({ full_name: z.string() }).nullable(),
   account: z.object({ canonical_name: z.string(), country_code: z.string().nullable() }).nullable(),
+  // A parked suggestion's agency is the name the page used (S-local-16); without it the second reader sees no agency.
+  mention: z.object({ raw_text: z.string() }).nullable(),
 });
 
 const scalar = (v: unknown): string => (typeof v === "string" || typeof v === "number" ? String(v) : JSON.stringify(v));
@@ -47,6 +53,7 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
     status,
     message,
     verdicts: { ok: 0, wrong: 0, notSupported: 0 },
+    reasons: {},
     missedProposed: 0,
     dropped: [],
     costUsd: 0,
@@ -58,7 +65,7 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
 
   const { data: rows, error } = await db
     .from("research_answer")
-    .select("id, account_id, question, field, value, words, person:person(full_name), account:account(canonical_name, country_code)")
+    .select("id, account_id, question, field, value, words, person:person(full_name), account:account(canonical_name, country_code), mention:mention!research_answer_mention_id_fkey(raw_text)")
     .eq("source_item_id", itemId)
     .eq("origin", "ai")
     .eq("status", "proposed")
@@ -74,30 +81,51 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
   if (!model) throw new AiOffError("No verifier model is set (AI_MODEL_VERIFIER).");
   const runId = await beginRun(db, { step: "verifier", promptVersionId: prompt.id, model, sourceItemId: itemId, trigger: opts.trigger });
   const dropped: DroppedRow[] = [];
+  // From v2 the second reader is told who each agency is (identity only, never its facts; owner, 18 Nov 2026).
+  const v2 = prompt.version >= VERIFIER_V2_FROM_VERSION;
   try {
     const list = proposals.map((p) => ({
       id: p.id,
-      agency: p.account?.canonical_name ?? "",
+      // v1 gets exactly what it got before (no name for a parked suggestion); from v2 the name the page used.
+      agency: p.account?.canonical_name ?? (v2 ? (p.mention?.raw_text ?? "") : ""),
       question: p.question,
       field: p.field,
       value: scalar(p.value),
       words: p.words,
       person: p.person?.full_name ?? null,
     }));
-    const user = [`PAGE URL: ${item.url}`, "", "PROPOSALS:", JSON.stringify(list, null, 1), "", "PAGE TEXT:", text.slice(0, 60_000)].join("\n");
-    const out = await chatJson(opts.config, { model, system: prompt.body, user, schemaName: "verifier_output", schema: VERIFIER_JSON_SCHEMA, maxTokens: 6000 }, (raw) =>
-      verifierOutputSchema.parse(raw),
+    let agencies: AgencyIdentity[] = [];
+    if (v2) {
+      const byId = await agencyIdentities(db, proposals.map((p) => p.account_id).filter((id): id is string => !!id));
+      agencies = [...byId.values()];
+    }
+    const user = verifierUserMessage({ url: item.url, text }, list, { version: prompt.version, agencies });
+    const out = await chatJson(
+      opts.config,
+      { model, system: prompt.body, user, schemaName: "verifier_output", schema: v2 ? VERIFIER_JSON_SCHEMA_V2 : VERIFIER_JSON_SCHEMA, maxTokens: 6000 },
+      (raw) => {
+        const missed = verifierOutputSchema.shape.missed.parse((raw as { missed?: unknown } | null)?.missed);
+        if (!v2) return { ...verifierOutputSchema.parse(raw), missed };
+        const verdicts = verifierVerdictsV2Schema.parse((raw as { verdicts?: unknown } | null)?.verdicts);
+        return { verdicts, missed };
+      },
     );
 
     const counts = { ok: 0, wrong: 0, notSupported: 0 };
+    const reasons: VerifyPageResult["reasons"] = {};
     const ids = new Set(proposals.map((p) => p.id));
     for (const v of out.json.verdicts) {
       if (!ids.has(v.id)) continue;
-      const { error: e } = await db.rpc("set_answer_verdict", { p_answer_id: v.id, p_verdict: v.verdict, p_note: v.note });
+      // v2 reason in its own column, with this run (S-local-59, approved 18 Nov 2026); v1 verdicts carry the run only.
+      const reason = "reason" in v ? (v.reason as VerifierReason | null) : null;
+      const { error: e } = await db.rpc("set_answer_verdict", { p_answer_id: v.id, p_verdict: v.verdict, p_note: v.note, p_reason: reason ?? undefined, p_run_id: runId });
       if (e) continue;
       if (v.verdict === "ok") counts.ok++;
-      else if (v.verdict === "wrong") counts.wrong++;
-      else counts.notSupported++;
+      else {
+        if (v.verdict === "wrong") counts.wrong++;
+        else counts.notSupported++;
+        if (v2) reasons[reason ?? "none"] = (reasons[reason ?? "none"] ?? 0) + 1;
+      }
     }
 
     // Missed items: only for agencies the page's proposals already name (no new records, FR-SIG-9).
@@ -169,6 +197,7 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
       status: "succeeded",
       message: `Second reader: ${counts.ok} ok, ${counts.wrong} wrong, ${counts.notSupported} not supported, ${missedProposed} missed item${missedProposed === 1 ? "" : "s"} proposed.`,
       verdicts: counts,
+      reasons,
       missedProposed,
       dropped,
       costUsd: out.costUsd,

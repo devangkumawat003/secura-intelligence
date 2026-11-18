@@ -19,9 +19,9 @@ Rules:
 
 ## Owner decisions that override the PRD (29 Oct 2026)
 
-These are binding. Where the PRD says otherwise, these win.
+These are binding. Where the PRD says otherwise, these win. **Decision 25 (17 Nov 2026) is the newest; where it clashes with an older decision, the newer one wins.**
 
-1. **Outbound is marketing intelligence that aims to create inbound, not a sales motion.** Our job is to find and qualify the right agencies and champions, then get them to reach out to Secura. Sales takes it from there. Secura Intelligence does **not** book meetings or run deals.
+1. **(Partly replaced by decision 18: Outreach screens and data are in; sending stays off.)** **Outbound is marketing intelligence that aims to create inbound, not a sales motion.** Our job is to find and qualify the right agencies and champions, then get them to reach out to Secura. Sales takes it from there. Secura Intelligence does **not** book meetings or run deals.
    - **In scope now:** everything up to and including a **Qualified lead** (rule 9.12 + the owner qualifies or disqualifies).
    - **ON HOLD, do not build until the owner reopens it:**
      - Lemlist push and the `outreach` table
@@ -32,7 +32,7 @@ These are binding. Where the PRD says otherwise, these win.
      - lead progress after Qualified (Contacted → Interested → Meeting → Pipeline entry)
      - the outreach funnel stages in `v_funnel`
    - The rule code for these may already exist (e.g. `leads/rules/progress.ts`, `briefs/rules/outcome.ts`). Keep it, but don't wire it into the schema, UI or jobs.
-   - Phase P8 (Outreach and outcomes) is on hold. See `docs/build-phases.md`.
+   - Phase P8 (Outreach and outcomes) is on hold. See `docs/build-phases.md`. (V7-8 builds the outreach screens and data without sending; decision 18.)
 2. **DJI Docks only.** A lead needs a Confirmed **DJI** `dock_deployment` claim. Skydio, Flock Safety, BRINC and Axon are **competitors**. Secura supports some other docks, but those agencies are never leads.
    - Agencies with non-DJI docks are still stored, with their dock claims as evidence, and stay visible as prospects.
    - The vendor list is a parameter (`DEFAULT_LEAD_PARAMS.dockVendors = ["DJI"]`) and changes only by owner decision.
@@ -47,7 +47,7 @@ These are binding. Where the PRD says otherwise, these win.
 
 4. **Roles are `member` / `approver` / `admin`.** The PRD's role "lead" is renamed **approver** so it never clashes with a *lead* (the qualified agency). Wherever PRD text says "a lead or admin", read "an approver or admin". Permissions are unchanged (PRD 4.1). Migration `20261029150000_rename_role_lead_to_approver.sql`.
 
-5. **One "To do" inbox, plain words (30 Oct 2026).** Review, Resolve and Signals are replaced in the menu by **To do** (`/todo`): ① Read new pages → ② Match names → ③ Check facts, one card per item with 1–3 buttons. Every screen word comes from `src/shared/ui/words.ts` (fact, proof, name, match, follow-up, Proven / Probably true / Not proven yet / Sources disagree…). **Never show rule numbers, FR ids, phase names, hashes or raw scores on screen.** Technical words only inside a collapsed "Technical details". Design: `docs/design.md` › "Words on screen" and the plan in `docs/build-phases.md` › P5b.
+5. **(Replaced in V7 by the Review queue and the V7 words, decision 18; the routes stay as hidden pages.)** **One "To do" inbox, plain words (30 Oct 2026).** Review, Resolve and Signals are replaced in the menu by **To do** (`/todo`): ① Read new pages → ② Match names → ③ Check facts, one card per item with 1–3 buttons. Every screen word comes from `src/shared/ui/words.ts` (fact, proof, name, match, follow-up, Proven / Probably true / Not proven yet / Sources disagree…). **Never show rule numbers, FR ids, phase names, hashes or raw scores on screen.** Technical words only inside a collapsed "Technical details". Design: `docs/design.md` › "Words on screen" and the plan in `docs/build-phases.md` › P5b.
 
 6. **Blocking (30 Oct 2026).** Two strengths: **Block** (soft) and **Never** (hard). Blockable: people, organisations, name spellings, websites. A soft-blocked thing that comes back (new page, import, AI) waits in **To do › Came back** for a decision; a hard-blocked thing is silently dropped and only counted. A **Blocked** page in the sidebar lists everything, anyone can unblock, every change is logged (S-local-8).
 7. **SCUBA scoring (30 Oct 2026).** Agencies are scored with SCUBA (Scale, Clarity, Urgency, Budget, Authority), each High/Med-High/Med/Low = 3/2/1/0, total 0–15, Tier 1 = 11–15, Tier 2 = 7–10, Tier 3 = 0–6, replacing the PRD 9.7 parts. Each part is suggested from facts with its reason; a person can set any part (manual wins, "Set by hand"). Only **Tier 1 or 2** agencies can be qualified as leads (P7) (S-local-9).
@@ -65,7 +65,7 @@ These are binding. Where the PRD says otherwise, these win.
 
 12. **The Researcher is a chat agent (1 Nov 2026).** Built on the Vercel AI SDK over the same provider (module `researcher`, P10d, S-local-17): a panel on every page (⌘J) and `/researcher` with conversations. It searches the web, opens, saves and reads pages and answers from the data **on its own**; every change (add accounts, match or dismiss a name, approve or reject suggestions, start discovery, run a playbook or Kundli, qualify or disqualify, write a brief, research status) is **proposed** as an approval card and runs only when a person clicks Approve, through the same server action as the screen. CRM data never reaches it. Names are country-scoped: an AI-read name with no country never auto-links, and name blocks carry the country (S-local-16b).
 
-13. **Tenders and Waivers pages, with bid tracking (1 Nov 2026).** Plan: `~/.claude/plans/just-like-dockradar-i-reactive-metcalfe.md`; phases **P9c Tenders** then **P9d Waivers**.
+13. **(Pages hidden in V7, decision 18: tender and waiver content moves to Signals, account Procurement and Country; bid tracking stays.)** **Tenders and Waivers pages, with bid tracking (1 Nov 2026).** Plan: `~/.claude/plans/just-like-dockradar-i-reactive-metcalfe.md`; phases **P9c Tenders** then **P9d Waivers**.
    - **Tenders** (`/tenders`) and **Waivers** (`/waivers`) list every notice or flight approval, in our CRM or not, read as buying signals: Planning notices, Open (Bid/No-Bid), Awarded (awarded supplier, and technologies mentioned with the notice's words: DJI → lead candidate, competitor → renewal window), waiver issued / expiring. Screen words follow ux-audit § 2b (procurement, Shipley, Salesforce, connector conventions; owner, 2 Nov 2026: "don't make up any names").
    - Each record is a Primary `source_item` plus a code-parsed `register_record`. Facts (stage, dock, person, winner) are still only proposals until a person accepts them.
    - Sources are **added in Settings › Data sources** (connector, publisher, country, sync frequency, one switch; stored as register feeds). Generic adapters (TED, OCDS, RSS/Atom, list page + PDFs, manual upload) mean a new country (e.g. Canada) is configuration, not code. Every source still passes the capacity rule (FR-SRC-7); robots.txt is recorded, not obeyed (owner, 5 Nov 2026, see Hard constraints).
@@ -87,6 +87,45 @@ These are binding. Where the PRD says otherwise, these win.
    - Any source we cannot fetch (LinkedIn, closed groups, paywalls, event apps) is **flagged to the owner** in `docs/research/<cc>/manual-sources.md`; the owner adds it by hand as pasted text, a file or a team note.
 
 17. **Every public-safety segment is an account, in every country (3 Nov 2026).** Besides police and fire: civil protection and emergency management, search and rescue (incl. mountain and water rescue), ambulance and EMS, coast guard and border guard, customs, prisons, military police and gendarmerie, ports and airports, municipalities and cities, forestry and environment. Each is researched per country with its own buying process and money bands (`docs/research/<cc>/buying-process.md`). Agency types: S-local-27. A lead still needs a Confirmed DJI dock (decision 2). Norway is the first country done this way (plan `~/.claude/plans/shimmying-launching-clover.md`); the per-country steps go in `docs/research/method/country-playbook.md`.
+
+18. **V7 design (10 Nov 2026).** Plan: [docs/v7-build-plan.md](docs/v7-build-plan.md), phases V7-0 … V7-11 in `docs/build-phases.md`. Look and feel: the `secura-intelligence-ui` skill and the V7 design canvas (artifact 9Cf9mCJMfSvg4np9oebbKz).
+   - **UI:** our own kit in `src/shared/kit/` (light theme, Public Sans, amber `#B45309` only for Priority and the one primary button). Blade is removed (V7-11).
+   - **Sidebar:** Dashboard, Signals; Leads, Accounts, Contacts, Events; Markets; Outreach; Review queue, Settings. Inbox, To do, Champions, Briefs, Tenders, Waivers, Saved pages, Imports, Reports, Blocked and Researcher stay at their addresses as hidden pages, linked from Settings › Other pages.
+   - **Outreach is in, as screens and data only:** Campaigns, Playbooks, Resources. **No lemlist calls**: no push, no webhook, no sending, no reply sync. No EU/EEA sending before a recorded GDPR sign-off.
+   - **MQL:** a qualified lead is shown as Marketing qualified lead (MQL). Approachable contact = **Champion or Decision maker** (rule 9.12).
+   - **Contact status** (Champion / Decision maker / Drone advocate / Not relevant) replaces the champion ladder and buying roles (rule 9.6, S-local-33).
+   - **Evidence words in screen and data:** Verified / Likely / Single weak source / Sources disagree (rule 9.2, S-local-41).
+   - **Freshness** Fresh < 6 months, Ageing 6–12, Stale > 12 (rule 9.5). **Country priority** (9.14) and **Signal priority** (9.15) are new rules.
+   - Out of scope for V7: Researcher / Ask changes, Kundli generation and its PDF, RAG and indexing work.
+19. **No backlog pause for the AI reader (11 Nov 2026, QA review).** The page reader keeps reading however many AI suggestions wait for review; the `maxOpenProposals` queue limit is removed (`ai_budget` v4). Per-run and monthly budgets, the off switches and the auto-pause under 70% acceptance stay. Replaces FR-AIC-10's queue limit and the "AI cannot outrun review" rule below.
+20. **The radar: every account searched on a set schedule (12 Nov 2026).** A worker (`npm run radar`, `scripts/radar/worker.mts`; on the dev laptop for now, Railway later from the same code) keeps every source running: a news watch (Google News) and a web-search watch (Firecrawl, S-local-47) per account, country sources from the maps, and the registers (TED and national), with the AI reader in its own lane. Cadence follows priority (`rule_version 'radar'`, `collectors/rules/radar.ts`): Tier 1–2, leads and Verified DJI docks daily, Tier 3 weekly, the rest every 14 days; country sources and registers daily. Every account watch runs (replaces FR-SRC-7's "a person switches watches on in batches"); the off switches (all feeds, each lane, `firecrawl`, each feed) stay. One-off research feeds (`research:*`, discovery, chat) run by hand only. Pages still go through the one save path and wait for a person; nothing the radar finds is a fact.
+
+21. **Card UI (12 Nov 2026; signed off with colour by the owner, 17 Nov 2026).** Grey canvas + rounded content panel, sidebar with icons, white active item and sub-menus (Outreach › Campaigns, Playbooks, Resources), count badges, white cards with a soft shadow for Dashboard tiles, charts and widgets, KPI cards, SVG bar charts, segmented quick views. Amber, the AI mark and the words rules are unchanged. **Colour (owner, 17 Nov 2026: "keep our layout, add colour", not Dock Radar's):** one colour per object (`--c-<object>` + `-soft` in `tokens.css`) on its sidebar icon, card icon tile, KPI number, charts and tags; evidence and freshness words carry a coloured dot; ordered series and the map use the navy-to-blue ramp (`--seq-1..5`); Secura navy `--brand` for the brand mark and active tab. Same layout, same words. Rules in `docs/design.md` §0 and the `secura-intelligence-ui` skill Part 2.
+22. **The Researcher answers from the database (12 Nov 2026).** Reopens the Researcher and RAG, which decision 18 had put out of V7. Plan: `~/.claude/plans/okay-now-i-need-valiant-stallman.md`; schema S-local-50 (applied).
+   - **RAG index:** module `search` owns `search_chunk` (pages, facts with quotes, accounts, contacts, events, tenders and waivers, country facts, Kundlis, open AI suggestions; **CRM pages never**), hybrid search `search_chunks()` (full text + vectors, reciprocal rank fusion, params in `rule_version 'search'`). Embeddings are **local**: Ollama `bge-m3` (1024 dims) via `EMBED_BASE_URL` / `EMBED_MODEL`; without it the index is full-text only. Derived data only, never a fact. Kept current by `npm run index` and the radar worker's `indexing` lane. **Saved pages are indexed only on request** (`--kind page`; owner, 18 Nov 2026: page chunks were 84% of the database); runs without `--kind` cover the app's data only (`DEFAULT_INDEX_KINDS`).
+   - **Database first, radar on approval:** the Researcher's only outside reach is the radar's own sources as tools (`radar_news_search`, `radar_web_search`, `radar_tender_search`, `radar_open_and_save`, `run_radar_feed`). Each waits for Approve (AI SDK tool approval) unless the person ticks **Auto-approve radar searches** for that conversation (`chat_thread.auto_approve_radar`, owner-only, audited). Auto-approve **never** covers record changes, which keep their approval cards (FR-AIC-4).
+   - **Skills:** `agent_skill` (versioned, one live per name; Settings › AI › Skills). The Researcher sees live names and descriptions and loads a skill with `load_skill`; it can write one or install one from a SKILL.md address (`preview_skill_file` then `save_skill`), always after Approve with the full text on the card. Skills are instructions only: they never add tools or skip approvals. Seeds: `src/modules/researcher/skills/*.md` (`npm run skills:seed`).
+   - **Prompt `chat-v2`** (database first, radar only on approval, skills, V7 evidence words); gate: `npm run eval:chat` (first tool per case, no unasked radar search, no record change before reading).
+23. **Auto-accept, undo later (17 Nov 2026).** Replaces "No auto-accept, ever" (PRD 16.1, FR-AIC-4), "AI never changes champion, brief or lead status" and decision 1's "the owner qualifies". Plan: `~/.claude/plans/fluttering-cooking-codd.md`; schema S-local-51 (approved 18 Nov 2026); phases V8-1 … V8-3.
+   - **What is accepted automatically:** AI suggestions that passed the quote check and belong to an account (facts, contact status, emails with a source, job checks from a dated page ≤ 12 months), and then **MQL qualification** when `lead_gate` passes. Each switch is separate (`auto_accept`, `auto_accept_facts`, `auto_accept_contacts`, `auto_accept_names`, `auto_qualify`), audited.
+   - **Names:** auto-linked only with exactly one candidate ≥ 0.6 in the same country, not blocked and never dismissed by a person. Weaker matches, "Who is this?" and brand-new agencies stay in Match review. **No account or person is created automatically.**
+   - **One write path:** the job signs in as the `Auto-accept` user (role approver) and calls the same RPCs a person uses; `authorize()`, RLS and `write_audit` are unchanged. Every accepted row carries an `accept_batch_id`.
+   - **Undo:** each account shows **Added automatically** (pending batches) with Keep, Undo (with a reason) and Keep all; the sidebar and Dashboard count accounts with pending batches. Undo reverses everything the batch did, including the MQL. **A person's Keep or Undo is final**; an undone suggestion is never proposed again.
+   - **Quality loop:** the 70% acceptance auto-pause becomes an undo-rate auto-pause (undo > 30% of reviewed batches for two weeks → pause + Slack alert). New prompts still pass the gate before going live.
+   - The Review queue remains for what auto-accept skips. With every AI switch off, the manual journeys still work.
+24. **Radar upgrades from Dock Radar 2.0; images and video are proof (18 Nov 2026).** The owner approved copying Dock Radar's intake and reading fixes (comparison artifact SZHWjPBmMU6eC4CzC1atQj). Schema S-local-52 (pre-read check, new register connectors) and S-local-53 (images and video).
+   - **Always on:** `scripts/radar/install-launchd.sh` runs the AI proxy and the radar under launchd on the dev laptop until Railway, plus `npm run radar:summary` daily (Slack when the webhook is set).
+   - **Pre-read check:** no AI read for word-sort noise, a headline already read within 14 days, or drone-delivery-only stories (`rule_version 'pre_read'`). The page stays in Unread; Read with AI still reads it.
+   - **More sources:** drone trade press feeds, more tender portals, drone operator permit lists beyond the FAA, DJI Case Planet, Google News plural and 100-result fixes.
+   - **Reading rules:** dock counts (an explicit dock count wins; dock-based with only a drone count → docks = drones), ROT47-scrambled paywall text decoded, service providers / vendors / security companies are never suggested as agencies, non-Latin names keep their letters, trial follow-up (Dock stage Pilot searched daily for 30 days from 3 months after the newest Pilot fact).
+   - **Images and video (owner: "full proof, can auto-accept"; "transcript + key frames"):** a vision call reads a saved page's photos and a video's key frames; each kept image is its own `source_item` (capture_kind `image`, same origin and tier as its page) whose text is the description, and it may prove the **dock vendor and model** (and software on a screen), never a stage, count or date. A video's transcript is its page text. Image-based facts go through the same checks and may be accepted by the Auto-accept job, with Undo. Video files and frames are deleted after reading.
+25. **Audit fixes: search every account, read new pages first, keep "will" as Intent, combine same-month facts, lead without email, Fit + Intent replaces SCUBA (17 Nov 2026).** After the audit (12,522 accounts → 7 Tier 1, 77 Tier 2, 0 leads). Plan: `~/.claude/plans/magical-painting-toast.md`; schema S-local-47, S-local-54, S-local-55 applied 17 Nov 2026; S-local-56 (scoring) applied 17 Nov 2026 with tier rule A (owner, after the dry run); the radar's daily `scoring` lane re-scores every account.
+   - **Search:** every account's news watch runs (`radar` v3 `newsWatchBands` all bands: priority daily, Tier 3 weekly, the rest every 14 days) and each account has a web watch (S-local-47). Country searches rotate every agency word and dock maker daily, open up to 25 articles per search, and exist for every country and language with an account (`radar` v4).
+   - **Reading:** the reader takes half its pages newest first; a page that failed 3 times leaves the queue (Read with AI still reads it); the radar alerts on Slack when nothing is saved or read for 6 hours, the reader keeps failing, or Firecrawl is out of credits.
+   - **Stage words:** "will", "plans to" and their equivalents turn Deployed / Expanded into **Intent** instead of refusing the fact (one list: `claims/rules/stage.ts`). A dock maker named elsewhere on the page is kept, with its sentence as a second proof.
+   - **Combine:** a dated dock or stage fact joins the same fact stated in the same month (docks: same maker and site), so two press sources make it Verified (rule 9.4 v2; replaces "a match only suggests a merge").
+   - **Lead (MQL):** no email needed (rule 9.12 v2); an opted-out email still blocks. Sending still needs an email.
+   - **Score:** Fit (segment, level, country priority, proven drone programme) + Intent (buying signals × evidence × recency), 0–100 each; Tier 1 = both ≥ cut-off, Tier 2 = either (rule 9.7 v2, `accounts/rules/fit-intent.ts`). Size is not needed. Auto-accept (decision 23) and name linking are unchanged for now.
 
 ## Read first
 
@@ -110,8 +149,8 @@ These are binding. Where the PRD says otherwise, these win.
 
 ## Hard constraints (PRD 16.1, never break)
 
-- No outreach without a Confirmed signal and a Ready brief. (Outreach itself is on hold; see Owner decisions.)
-- No AI proposal counts as true, creates a record or changes a status until a person accepts it.
+- No outreach without a Verified signal and a Ready brief. (V7: outreach screens and data exist, but nothing is sent; see decision 18.)
+- No AI proposal counts as true, creates a record or changes a status until it is accepted, by a person or by the Auto-accept job under decision 23, and everything accepted automatically stays visible on its account with Undo until a person keeps or undoes it. AI never creates an account or a person.
 - Emails are hand-crafted. There is no automated sending.
 - Only public, professional information about people: role, organisation, public statements, public appearances. No home addresses, private social accounts, personal life details or personal (non-work) emails (NFR-4).
 - No EU outreach before GDPR legal sign-off (NFR-5). Opt-outs go to `suppression` immediately.
@@ -132,13 +171,13 @@ These are binding. Where the PRD says otherwise, these win.
 
 ## AI rules (FR-SIG-6/8–12, 9.13, FR-AIC-1–11)
 
-- **AI never:** sets or overrides confidence; marks a copy link final; creates an account, person or edition; changes champion, brief or lead status; sends anything. It writes **proposals only** (FR-SIG-9).
+- **AI never:** sets or overrides confidence; marks a copy link final; creates an account, person or edition; marks a brief Ready; sends anything. It writes **proposals only** (FR-SIG-9). The separate Auto-accept job may accept those proposals, set contact status and qualify an MQL (decision 23), always with Undo.
 - **Manual parity:** every AI step has a manual twin on the same screen that produces the same rows (FR-AIC-1). With every AI switch off, journeys 6.2 and 6.6 complete; new pages wait in Unread (FR-AIC-2, NFR-17).
 - **One write path:** AI and people call the same RPCs. Rows differ only in `captured_via` (`manual` | `ai_extract`) and the AI run reference. There is no AI-only write function (FR-AIC-3).
-- **No auto-accept, ever.** Bulk accept only as an explicit action on proposals shown on screen. Every accepted row records who accepted it (FR-AIC-4).
+- **Auto-accept with Undo (decision 23, replaces FR-AIC-4's "no auto-accept").** Only the Auto-accept job accepts without a click, through the same RPCs, with its switches on. Every accepted row records who accepted it (a person or the Auto-accept user) and its `accept_batch_id`; nothing accepted automatically is hidden from the account's Added automatically list until a person keeps or undoes it.
 - **Off switches** at three levels (all AI, each step, each source). Switching off stops new proposals; existing ones stay reviewable. Every switch change is audited (FR-AIC-5).
 - **Visible origin:** every claim, evidence row, mention and kundali claim shows person vs AI and who accepted it, and every list can filter by origin (FR-AIC-6).
-- **Quote or nothing:** keep AI evidence only if its quote appears in the saved snapshot after normalising both sides (Unicode NFKC, collapsed whitespace, straight quotes, joined hyphenation). Log misses with the run (FR-SIG-6).
+- **Quote or nothing:** keep AI evidence only if its quote appears in the saved snapshot after normalising both sides (Unicode NFKC, collapsed whitespace, straight quotes, joined hyphenation). Log misses with the run (FR-SIG-6). For an image, the saved snapshot is the image item's description (decision 24).
 - **Closed vocabularies + fixed fields:** claim types, stages, roles and stances come only from the PRD lists. Each claim type has a Zod schema for `value`, and non-conforming output is rejected before review (FR-SIG-12).
 - **One page per call.** Propose only what that page states; never combine pages.
 - **One prompt, one job**, versioned (`names-v1`, `claims-v1`, `copies-v1`, `kundali-v1`). No prompt both judges relevance and extracts facts (FR-AIC-9).
@@ -146,7 +185,7 @@ These are binding. Where the PRD says otherwise, these win.
 - **Provenance:** every proposal records run, model and prompt version (FR-SIG-10, NFR-15). Rejections take a reason code: wrong entity, not in text, overstated, outdated, irrelevant, duplicate (FR-SIG-8).
 - **Pinned model**, never "latest". A new prompt or model goes live only if it scores ≥ the live version on the test set (precision, recall, 100% quotes found, 0 overstated stages). The gate runs in CI (FR-AIC-7, FR-AIC-8, NFR-18). Test set: `src/modules/extraction/evals/`.
 - **Graceful failure:** model down, slow or over budget → pages still land in Unread. No AI failure blocks a manual action (FR-AIC-11).
-- **AI cannot outrun review:** the worker pauses above the queue limit (PROPOSED 200). Per-run and monthly budgets. Auto-pause a source or prompt under 70% acceptance for two weeks, with a Slack alert (FR-AIC-10, NFR-14/16).
+- **AI budgets:** per-run and monthly budgets. (The pause above a queue limit was removed by owner decision 19.) Auto-pause a source or prompt under 70% acceptance for two weeks, with a Slack alert (FR-AIC-10, NFR-14/16).
 - Provider: an OpenAI-compatible client (OpenAI, Gemini's OpenAI endpoint, others) behind one interface in `extraction/`. Base URL, key and model id come from env. **Owner decision 30 Oct 2026:** production (Railway) uses a real API key. A developer may point `AI_BASE_URL` at a local Codex/ChatGPT proxy on their own laptop for prompt iteration only (OpenAI's Sign in with ChatGPT terms allow plan usage only for personal, locally hosted use). The provider refuses `localhost`, `127.0.0.1`, `::1` or `*.chatgpt.com` base URLs when `NODE_ENV=production`.
 
 ## Data rules (PRD 10.1, 14.3, Appendix G)
@@ -173,7 +212,7 @@ When automation and a person disagree, the person's decision stands until a pers
 1. **Confidence:** `confidence_override` (approver/admin, reason) beats the computed label.
 2. **Fields:** a manual edit locks the field (`locked_fields`); write RPCs skip locked fields unless the actor is a person.
 3. **Matching:** a person's link/create/dismiss on a name is final for automation; sweeps and AI never re-decide it.
-4. **Rejections stay rejected:** a dismissed name or a person removed from an agency is not re-proposed (block list, S-local-8, P6/P10).
+4. **Rejections stay rejected:** a dismissed name or a person removed from an agency is not re-proposed (block list, S-local-8, P6/P10). An undone auto-accept batch counts as a rejection; a kept one counts as a person's acceptance (decision 23).
 5. **Owner:** an owner set by a person is never re-derived by a job.
 6. Every hand-set value shows "Set by hand by *X* on *date*" (from `audit_log`).
 
@@ -182,18 +221,21 @@ When automation and a person disagree, the person's decision stands until a pers
 | Rule | Summary | Module |
 | --- | --- | --- |
 | 9.1 | Confirmed = 1 Primary origin, or Strong from 2 different origins. Origin = `coalesce(origin_item_id, id)`, counted at its best tier. Weak never confirms | claims |
-| 9.2 | Labels Confirmed / Likely / Unverified / Contradicted. Contradicted only from an origin of equal or higher tier than the best support; lower tier → disputed flag. AI evidence counts only after acceptance | claims |
-| 9.3 | Stage ladder Ended > Expanded > Deployed > Procurement > Pilot > Intent (word rules). Current stage = **most recent Confirmed** stage claim by event date; ladder breaks same-month ties only | claims |
-| 9.4 | Claim key = account + program + claim type + event month. A match **suggests** a merge, never automatic | claims |
-| 9.5 | Event date separate from publish date. Deployed with no evidence newer than 12 months → stale | claims |
-| 9.6 | Buying roles: Champion, Coach, Influencer, Economic buyer, User | champions |
-| 9.7 | **SCUBA** (owner decision 7): Scale, Clarity, Urgency, Budget, Authority, 0–3 each, total 0–15. Tier 1 = 11–15, 2 = 7–10, 3 = 0–6. Suggested from facts, manual wins | accounts |
-| 9.8 | Candidate (needs a Confirmed proof claim, DB) → Engaged (genuine reply/meeting, automatic) → Champion (approver/admin) → Lost | champions |
+| 9.2 | Labels Verified / Likely / Single weak source / Sources disagree (was Confirmed / Likely / Unverified / Contradicted; V7). Contradicted only from an origin of equal or higher tier than the best support; lower tier → disputed flag. AI evidence counts only after acceptance | claims |
+| 9.3 | Stage ladder Ended > Expanded > Deployed > Procurement > Pilot > Intent (word rules). **Stage v2 (S-local-45):** the stage only goes up = highest Verified stage since the newest Ended; order by stated date, else publish date (never the saved day; an undated Ended is held). Lower facts after live = **Expansion**. **Dock stage** (facts about the dock/DFR) vs **Drone stage** (all) | claims |
+| 9.4 | Claim key = account + program + claim type + event month. **v2 (decision 25):** a dated dock or stage proof joins the same fact in the same month automatically; other types are suggested | claims |
+| 9.5 | Event date separate from publish date. Deployed with no evidence newer than 12 months → stale. Freshness Fresh < 6 months, Ageing 6–12, Stale > 12 | claims |
+| 9.6 | Contact status: Champion, Decision maker, Drone advocate, Not relevant (V7; replaces buying roles) | champions |
+| 9.7 | **Fit + Intent** (owner decision 25, replaces SCUBA): Fit and Intent 0–100 each; Tier 1 = both ≥ 60, Tier 2 = either, Tier 3 = neither; re-scored daily and on every fact or contact change | accounts |
+| 9.8 | Superseded by 9.6 in V7. Champion status still needs a Verified proof fact (DB) | champions |
 | 9.9 | No Ready brief if agency or email is in `v_suppression_effective` (DB). Manual customer/open-deal rows need source + verified date and expire after 90 days | accounts, briefs |
 | 9.10 | Five questions (account/why, trigger, champion, angle, path in). Any blank → Draft (DB CHECK) | briefs |
 | 9.11 | Every agency has one owner, stored as a user id | accounts |
-| 9.12 | Lead = Confirmed DJI `dock_deployment` claim + approachable champion (Candidate+, valid email, verified ≤ 12 months, not suppressed) **+ SCUBA Tier 1 or 2**. The owner qualifies or disqualifies with a reason. Progress only forward, from activity | leads |
+| 9.12 | Lead (MQL) = Verified DJI `dock_deployment` claim + approachable contact (Champion or Decision maker, job verified ≤ 12 months, not suppressed; **no email needed since decision 25**, an opted-out email blocks) **+ Tier 1 or 2**. The owner qualifies or disqualifies with a reason. Progress only forward, from activity | leads |
 | 9.13 | AI proposals rules (see AI rules above) | extraction |
+| 9.14 | Country priority: High ≥ 2 Verified DJI docks and no binding rule; Medium ≥ 1 DJI dock and no police/fire ban; Low otherwise. Set by hand wins | markets |
+| 9.15 | Signal priority: reviewed new DJI dock, dock tender open/closing ≤ 30 days, Dock stage up to Pilot/Procurement/Deployed, Expansion at a Verified DJI dock account, Champion/Decision maker move, waiver issued/expiring ≤ 90 days. Max 10 per person | recommendations |
+| 9.16 | Radar schedule (decision 20): Tier 1–2 / lead / Verified DJI dock daily (all searches); only these search Google News per account, the rest are covered by country news searches per country and language; country sources and registers daily; only news since the last run; Google blocked → Firecrawl news; no proxies | collectors |
 | FR-CHAMP-6 / NFR-3 | Brief Ready only if champion employment `last_verified_at` ≤ 12 months (DB) | briefs |
 | FR-BRIEF-6 | `brief.status` (draft/ready/archived) set by people; `outcome_stage` set only from activity, forward only. Webhooks never change `status` | briefs, outreach |
 
@@ -222,7 +264,11 @@ src/
     todo/         the To do inbox: composes ① read pages, ② match names, ③ check facts (+ Came back) from other modules' sections
     blocking/     block_list, block_hit, v_came_back: Block / Never, the Blocked page, To do › Came back (owner decision 6)
     crm/          crm_link, warm_path: read-only Argus CRM sync, warm paths ("Ways in"), Settings › CRM sync (owner decision 8, P6c)
-    researcher/   chat_thread, chat_message: the Researcher chat (AI SDK route, tools over the app, approval cards, panel + /researcher) (owner decision 12, P10d)
+    researcher/   chat_thread, chat_message, agent_skill: the Researcher chat (AI SDK route, tools over the app, approval cards, skills, panel + /researcher) (owner decisions 12, 22)
+    search/       search_chunk, search_index_state: the Researcher's RAG index (indexer, local embeddings, hybrid search) (owner decision 22, S-local-50)
+    markets/      country, country_fact, framework, v_country_market, messaging matrix, market reports (V7, S-local-31/32)
+    partners/     partner, v_event_partners: Partners list and partner event presence (/partners, S-local-58)
+    outreach/     V7 screens and data only: outreach_playbook, resource, campaign, campaign_contact, compliance_signoff (S-local-39). No lemlist
     <module>/  CLAUDE.md · spec.md · index.ts (client-safe entry) · server.ts (server entry) · rules/ · server/ · ui/
   shared/         Supabase clients, env, auth, permissions, audit helpers, identity helpers, UI kit
 supabase/migrations/   SQL: tables, CHECKs, RLS, RPCs, triggers, cron jobs
@@ -236,13 +282,13 @@ supabase/migrations/   SQL: tables, CHECKs, RLS, RPCs, triggers, cron jobs
 
 ## Stack and Next.js 16 conventions
 
-- Next.js 16 (App Router), React 19, TypeScript strict, Node ≥ 22, **Razorpay Blade** (styled-components v5), Zod, Vitest, Playwright, `@supabase/ssr` + supabase-js, hosted Supabase (pg_cron, pg_trgm, unaccent, btree_gist, pgmq), Firecrawl, ScraperAPI, Lemlist, Slack. Hosting: Railway.
-- **UI = Blade, dark only, brand `#A3E635` (Secura lime). Read [docs/design.md](docs/design.md) before writing any UI.**
-  - Blade components only inside `"use client"` files (Blade has no client markers). Pages/layouts stay Server Components that fetch data and pass plain props to client views.
-  - No Tailwind, no other component library, no raw hex. Layout with Blade `Box`; colours via Blade tokens; semantic colours per `docs/design.md` §2.
-  - Links inside Blade components that take `as` use the `NextNavLink` adapter (Blade passes `to`, not `href`).
-  - One `primary` (lime) button per area. Black text on lime, never white.
-  - Secura-specific components (ConfidenceBadge, StageChip, OriginMarker, QuoteHighlighter, …) are composed from Blade primitives (`docs/design.md` §4).
+- Next.js 16 (App Router), React 19, TypeScript strict, Node ≥ 22, the V7 kit (`src/shared/kit`, CSS Modules), Zod, Vitest, Playwright, `@supabase/ssr` + supabase-js, hosted Supabase (pg_cron, pg_trgm, unaccent, btree_gist, pgmq), Firecrawl, ScraperAPI, Lemlist, Slack. Hosting: Railway.
+- **UI = the V7 kit (`src/shared/kit/`), light theme, built from the `secura-intelligence-ui` skill. Read the skill and [docs/design.md](docs/design.md) before writing any UI** (decision 18).
+  - Kit components are server-friendly React with CSS Modules and one token file; `"use client"` only in small interactive leaves (filters, modals, drawer, toast). Pages stay Server Components.
+  - No Tailwind, no other component library, no raw hex outside the token file. Public Sans; four text sizes; 8-pt spacing; controls at least 44px; tabular numbers.
+  - Amber `act #B45309` only for Priority and the one primary button per screen. Pills only for the AI mark, Priority and role tag.
+  - All list filters live in the URL (`searchParams`).
+  - Blade was removed in V7-11 (11 Nov 2026): every page, hidden ones included, uses the kit.
 - **This Next.js has breaking changes compared with your training data.** Before using any Next API, read the guide in `node_modules/next/dist/docs/` and heed deprecations.
   - Request interception is `src/proxy.ts` (not `middleware.ts`).
   - `cacheComponents: true` is on: dynamic and per-user data (cookies, auth, Supabase reads) goes inside `<Suspense>`. Use `'use cache'` only for data that is the same for every user. See `02-guides/authentication-with-cache-components.md` and `migrating-to-cache-components.md`.
@@ -281,6 +327,9 @@ npm run ai:proxy       # local dev only: OpenAI-compatible endpoint from your Ch
 npx tsx --env-file=.env.local scripts/dev/try-researcher.ts "…"   # dev: one Researcher turn on the running dev server as the DB-test approver
 RESEED_CONFIRM=yes npx tsx --env-file=.env.local scripts/dev/reseed-prompts.ts  # dev: copy changed prompt files into the live prompt rows
 npm run eval           # score the reader prompt on the gold set (src/modules/extraction/evals); -- --gate fails a worse candidate
+npm run index          # index the app's data for the Researcher (incremental; saved pages only with --kind page; --kind, --country, --full, --batches N, --embed-pending, --stats); needs `ollama serve` + `ollama pull bge-m3`
+npm run eval:chat      # score the Researcher's chat prompt (first tool per case); -- --file v2 drafts prompts/chat/v2.md (dev), -- --gate
+npm run skills:seed    # load src/modules/researcher/skills/*.md as live skills (unchanged ones are skipped)
 npm run seed:real      # load 18 real agencies as review-screen proposals (true to their pages; P6d 1.6) through the app's own server actions
 npm run seed:real:remove  # remove exactly what seed:real created
 RESET_CONFIRM=yes npx tsx --env-file=.env.local scripts/dev/reset-data.ts [--dry]  # dev only: wipe every content row, keep config, CRM links and KEEP_EMAIL (default devang.kumawat@flytbase.com)

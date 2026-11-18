@@ -1,0 +1,471 @@
+National Police Chiefs' Council | National Police Chiefs' Council · 66 facts waiting
+
+#1 dock · second reader: missed · {"count":500}
+   page: Police Professional | Drones providing vital ‘eyes in the sky’ for Cleveland Police · https://policeprofessional.com/news/drones-providing-vital-eyes-in-the-sky-for-cleveland-police/ · published 2026-11-11 · [88e212d1-50f9-4818-af17-eacb1ecb0cca]
+   - count = 500 · words: "The work to date has focused on improvements to the way the 500 drones already flown by UK police officers are operated within visual line of sight (VLOS)."
+     second reader: Found by the second reader.
+   ids: 632d9d67-82b3-4f77-88a9-a8014e1a763c
+
+#2 dock · second reader: missed · {"model":"DJI Dock 2","site":"University of East Anglia, in Norwich"}
+   page: Police Trial Drones as First Responders · https://dronesafestore.com/blog/police-trial-drones-as-first-responders · published 2026-11-11 · [ba8154f5-0345-44d9-bccf-bc3b45e6d35e]
+   - model = "DJI Dock 2" · words: "The DJI Dock 2 drone in a box was deployed from a rooftop at the University of East Anglia, in Norwich."
+     second reader: Found by the second reader.
+   - site = "University of East Anglia, in Norwich" · words: "The DJI Dock 2 drone in a box was deployed from a rooftop at the University of East Anglia, in Norwich."
+     second reader: Found by the second reader.
+   ids: 37e63ef1-e836-4408-9c0e-8fdb11c10a3e,df817878-9f63-418b-9e86-4166c419e0f5
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: A decade on: How ‘indispensable’ drones reshaped British policing forever · https://www.heliguy.com/blogs/posts/how-drones-reshapes-british-policing-forever/ · published 2025-03-14 · [d54c3546-a783-4243-89e0-30265806de44]
+   - stage = "deployed" · words: "The NPCC has already initiated a BVLOS Pathway Programme to integrate drones more effectively into policing strategies in order to cut crime and boost public safety,"
+     second reader: Initiating a programme is not evidence that drones are currently deployed.
+   ids: cbc38a0e-8c5c-4d12-9756-b028bde7fa20
+
+#4 stage · second reader: ok · {"stage":"deployed"}
+   page: Drone technology improving officer and community safety · https://news.npcc.police.uk/editorial/we-want-to-see-this-technology-embedded-to-improve-officer-and-community-safety · published 2026-11-05 · [a930879c-5bc9-4c27-9fd5-306b0bb90532]
+   - stage = "deployed" · words: "our dedicated pilots up and down the country have deployed 26,584 times over 8,953 minutes (1 Oct 2024 – 31 Mar 2025) responding to calls to support in a wide range of policing incidents"
+     second reader: The passage says the pilots have deployed in response to policing calls.
+   - date = "2024-10-01" · words: "our dedicated pilots up and down the country have deployed 26,584 times over 8,953 minutes (1 Oct 2024 – 31 Mar 2025) responding to calls to support in a wide range of policing incidents"
+     second reader: The passage states the period begins on 1 Oct 2024.
+   ids: 62255947-6529-45b2-bb8b-c266ca90833f,6e2f8a27-c85f-42a4-bf3c-e0b6e31b2ab4
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: Eyes in the sky helping police catch criminals in Coventry · https://coventryobserver.co.uk/news/eyes-in-the-sky-helping-police-catch-criminals-in-coventry/ · published 2026-02-14 · [e98921b2-16fa-4b80-b468-ac591ed0b937]
+   - stage = "deployed" · words: "Drones operated by West Midlands Police are launched from automated charging stations on the roof of a city centre building when an incident is reported nearby."
+     second reader: The passage says police drones are launched from charging stations when incidents are reported, supporting deployed status.
+   ids: e293db38-24be-4c08-8f6b-98cf2c9e9982
+
+#6 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Police forces still using Chinese drones despite MI5 warning of spying risks · https://inews.co.uk/news/police-forces-still-using-chinese-drones-despite-mi5-warning-of-spying-risks-3646519 · published 2025-04-17 · [6efa5959-fa28-4b41-b137-28ec4049acd0]
+   - stage = "deployed" · words: "Drones improve the safety of police officers and communities, providing a fast response and invaluable ‘eyes in the sky’ for a range of incidents"
+     second reader: The spokesperson describes benefits and ongoing development of the model, not that the NPCC itself has drones deployed.
+   ids: e04e4299-5d47-4986-92df-5063c372839e
+
+#7 stage · second reader: missed · {"stage":"intent"}
+   page: Police forces still using Chinese drones despite MI5 warning of spying risks · https://inews.co.uk/news/police-forces-still-using-chinese-drones-despite-mi5-warning-of-spying-risks-3646519 · published 2025-04-17 · [6efa5959-fa28-4b41-b137-28ec4049acd0]
+   - stage = "intent" · words: "We continue to work with British and European partners to develop hardware and software to fit the needs of UK policing as we innovate and progress our drone capabilities."
+     second reader: Found by the second reader.
+   ids: 042edab7-d69a-4b9b-9e58-168bc854e545
+
+#8 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928909 (text of the organiser's page) · secura://pasted_text/a931530dd03f120a23583ab8d62b5c0685fc062b071acb4d0cfcd4bc0a62b6b3 · published 2026-11-05 · [d00d0f15-3c58-4c22-801a-b549adc65624]
+   - stage = "deployed" · words: "six forces are now operating DFR"
+     second reader: The page says six forces are now operating DFR, supporting deployed.
+   - stage = "expanded" · words: "six forces are now operating DFR, all of which are extending into multi-city operations"
+     second reader: Extending into multi-city operations supports expanded.
+   - stage = "intent" · words: "an additional eight forces will be coming online this year"
+     second reader: “Will be coming online” describes a future plan, supporting intent.
+   - date = "2022" · words: "The Home Office has supported police forces to develop Drone as First Responders (DFR) through funding of the NPCC Drones Programme since 2022."
+     second reader: The page states the programme has been funded since 2022.
+   ids: b1f6d97c-6b15-4200-9c1f-937568026831,722921a6-5bdc-4362-8f82-24b145e7e761,b0055183-f609-4be9-9f90-a17a3750e16f,919d8dfd-a0df-49d4-86ed-83d2bc5fa3b8
+
+#9 stage · second reader: missed · {"stage":"deployed"}
+   page: Transforming Policing from Above: The NPCC Drones Portfolio and the BVLOS Pathway Programme · https://magazine.science.police.uk/issue-3/transforming-policing-from-above-the-npcc-drones-portfolio-and-the-bvlos-pathway-programme/ · published 2026-11-05 · [7502c98f-2a5d-49a1-bb18-0f0fc02da659]
+   - stage = "deployed" · words: "In the past year alone, drones have been deployed nearly 54,000 times, with approximately 70,000 flights"
+     second reader: Found by the second reader.
+   ids: eddcd7b8-4b2d-47ce-a199-513667d67ab0
+
+#10 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drone as First Responder expands across UK Police Forces · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-police-update/ · published 2026-02-17 · [8c1e372f-4592-4899-8f9c-0705ab9328c2]
+   - stage = "deployed" · words: "Cleveland Police is the latest to implement DFR, as part of a national programme led and funded by the National Police Chiefs’ Council (NPCC)."
+     second reader: The cited sentence says the NPCC leads and funds the programme; it does not say the NPCC has deployed DFR.
+   ids: d3945d9e-a5f7-46fa-88b6-7dac906255bb
+
+#11 stage · second reader: ok · {"stage":"deployed"}
+   page: Drone technology improving officer and community safety · https://prgloo-prod-newsroom-npcc-01.azurewebsites.net/editorial/we-want-to-see-this-technology-embedded-to-improve-officer-and-community-safety · published 2026-11-05 · [903fa2dc-7a9f-49d7-8240-c45ac38d0157]
+   - stage = "deployed" · words: "our dedicated pilots up and down the country have deployed 26,584 times over 8,953 minutes"
+     second reader: The page says the pilots have deployed in response to policing incidents, indicating use now.
+   - date = "2024-10-01" · words: "26,584 times over 8,953 minutes (1 Oct 2024 – 31 Mar 2025)"
+     second reader: The passage states the period begins 1 Oct 2024; the proposed value matches that date.
+   ids: e29b087d-fbdb-4135-8bf6-7eb5e194096b,a5d3a011-f728-4e7b-aa65-671911daa665
+
+#12 stage · second reader: wrong · {"stage":"deployed"}
+   page: DFR in action: Advancing frontline policing with drone in a box technology · https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-policing/ · published 2025-10-23 · [86ca9826-fda7-4a77-adae-d74a78f306b4]
+   - stage = "deployed" · words: "Supt Evans points to the fact that the NPCC’s DFR programme has been running for a year and a half, involving forces such as Hampshire & Isle of Wight Constabulary and Thames Valley Police Joint Operations Unit, Norfolk Constabulary, West Midlands Police, and Cleveland Police."
+     second reader: This passage describes a programme running through trials; it does not itself establish deployment.
+   ids: d7cf862a-0457-4c38-bbea-1947cb156317
+
+#13 stage · second reader: wrong · {"stage":"pilot"}
+   page: A Brief History of the UK’s Drone in a Box, NPCC Drone as a First Responder Trials. · https://www.suasnews.com/2025/10/a-brief-history-of-the-uks-drone-in-a-box-npcc-drone-as-a-first-responder-trials/ · published 2025-10-05 · [8735b27e-355b-4413-a901-6ba0e536d5ad]
+   - stage = "pilot" · words: "Each trial enables us to test how DFR could work in different environments and support different operational purposes, enhancing both public and officer safety"
+     second reader: The quoted sentence discusses what trials enable, but does not establish a running trial or pilot.
+   - date = "2025-06" · words: "In a June 2025 update, Supt Evans highlighted the advancements made, particularly how the DFR trials are becoming integrated into routine policing:"
+     second reader: The passage explicitly dates the update to June 2025.
+   ids: 31bf589d-e6e3-4749-b85a-f189dd1bfc50,75160fe0-9f2a-4d74-bc34-e811d91f3aa6
+
+#14 stage · second reader: wrong · {"stage":"deployed"}
+   page: A disturbance in the Force (police) · https://www.suasnews.com/2025/10/a-disturbance-in-the-force-police/ · published 2025-10-03 · [63913b42-9a47-45a2-a9dd-40db5f587cdd]
+   - stage = "deployed" · words: "The NPCC has successfully launched a bespoke ‘third way’ in the regulatory sphere, flying as “state aircraft for state needs”."
+     second reader: This describes a regulatory approach, not drones in use; it does not justify deployed.
+   ids: 25d54277-e881-4c51-9e52-4cc34efe910e
+
+#15 stage · second reader: ok · {"stage":"intent"}
+   page: A disturbance in the Force (police) · https://www.suasnews.com/2025/10/a-disturbance-in-the-force-police/ · published 2025-10-03 · [63913b42-9a47-45a2-a9dd-40db5f587cdd]
+   - stage = "intent" · words: "The NPCC has launched a major programme to bring order to the rapidly evolving world of police drones after a 2023 review found forces developing capabilities “in silo,” leading to “extensive duplication of work”."
+     second reader: The programme is described as launched, but its stated goal is to bring order; no pilot or deployment is stated.
+   ids: 7e531774-7d10-481a-b54a-2c786088c773
+
+#16 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 (text of the organiser's page) · secura://pasted_text/e64839fbeb1f68461650c6ecbe3acb3ff7cfc35e557d0404be6a099d912f4a9d · published 2026-11-05 · [18749d9b-1687-4af6-9895-58c7b69a17b1]
+   - stage = "deployed" · words: "six forces are now operating DFR"
+     second reader: “Are now operating DFR” supports a deployed stage.
+   - stage = "expanded" · words: "all of which are extending into multi-city operations"
+     second reader: “Extending into multi-city operations” supports expansion.
+   - stage = "intent" · words: "an additional eight forces will be coming online this year"
+     second reader: “Will be coming online” describes future intent, not a current deployment.
+   - date = "2022" · words: "The Home Office has supported police forces to develop Drone as First Responders (DFR) through funding of the NPCC Drones Programme since 2022."
+     second reader: The passage states the programme has been funded since 2022.
+   ids: 1df2d6b9-171a-4eb3-9b29-96edcabf60b8,595e66c9-70db-4ec3-8032-047919d06e1c,3699afbc-bdc4-41e8-aba6-09cd74073af6,5be09dc1-27f8-4564-bd38-436474f43643
+
+#17 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895687 (text of the organiser's page) · secura://pasted_text/314cd7163a5048554e0376e887a01ed3b56ccbfca57747fb50c62597fce1f3b8 · published 2026-11-05 · [87a1c6e0-f8d3-425a-a219-3465bfe5de9c]
+   - stage = "deployed" · words: "The programme is responsible for standardising and professionalising the use of drones across UK police forces."
+     second reader: The text says the programme standardises drone use, not that drones are deployed; it describes work and funding, not operational deployment.
+   ids: b0f95bdb-ea93-4bac-bea7-32d527c02178
+
+#18 stage · second reader: wrong · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895690 (text of the organiser's page) · secura://pasted_text/ab7409f4f5576109010d9f758ca12c3c83139cecd9023d75fcf3520cc62797d0 · published 2026-11-05 · [79e5ee95-0aa9-463e-b4b2-4827d48add60]
+   - stage = "intent" · words: "The Home Office is currently funding and supporting the work of the National Police Chiefs’ Council’s (NPCC) Drones Programme, who were allocated £2.3m in FY2025/26."
+     second reader: The passage says funding was allocated and the Home Office is currently supporting the programme; it does not describe an intent-stage programme.
+   ids: 1c17c3a7-2dea-40e4-b959-2c0640d31120
+
+#19 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895692 (text of the organiser's page) · secura://pasted_text/61eefdc827f73585bf015f1611dab7b0c05bdbaebd02987e9bffa4b9d62548a8 · published 2026-11-05 · [00a154a4-c0ed-4f16-9300-1e2e01d8e3d8]
+   - stage = "deployed" · words: "The programme is responsible for standardising and professionalising the use of drones across UK police forces. This includes developing a bespoke training and accreditation pathway for police drone operators"
+     second reader: The words describe standardising drone use and developing training; they do not establish that the programme is deployed.
+   ids: 44be9ef6-a9b1-4448-a847-3c4af0ba7a03
+
+#20 stage · second reader: wrong · {"stage":"pilot"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928900 (text of the organiser's page) · secura://pasted_text/f5907f0819dab78e9d650ed3d4ff24c5ac028817a704ef13d89e0f602679fe4b · published 2026-11-05 · [7539705d-3e77-4f7f-93d4-22cae9d1c213]
+   - stage = "pilot" · words: "This programme aims to trial and better understand the benefits of these innovative drone capabilities for future police aviation"
+     second reader: The passage says the programme aims to trial; this expresses intent, not a running pilot.
+   ids: 3edf21bd-27ec-4c23-a01f-74b3eaddccbc
+
+#21 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928900 (text of the organiser's page) · secura://pasted_text/f5907f0819dab78e9d650ed3d4ff24c5ac028817a704ef13d89e0f602679fe4b · published 2026-11-05 · [7539705d-3e77-4f7f-93d4-22cae9d1c213]
+   - stage = "deployed" · words: "through this, six forces are now operating DFR"
+     second reader: The passage explicitly says six forces are now operating DFR.
+   - stage = "expanded" · words: "six forces are now operating DFR, all of which are extending into multi-city operations"
+     second reader: Six forces are operating DFR and extending into multi-city operations, supporting the expanded stage.
+   ids: b2d693cc-dabb-4399-bd29-646b1ff356c7,f73e40fe-d394-4aff-b7ed-c1dee217955d
+
+#22 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928898 (text of the organiser's page) · secura://pasted_text/a59dc7a456dbc76e3305a9f6a5841fe56eb7353d1c4d2fe27376fa34f549867c · published 2026-11-05 · [ec410420-23ab-4190-a4af-ffad7b944b44]
+   - stage = "deployed" · words: "six forces are now operating DFR"
+     second reader: “Now operating DFR” supports the deployed stage.
+   - stage = "expanded" · words: "six forces are now operating DFR, all of which are extending into multi-city operations"
+     second reader: The passage says operating forces are extending into multi-city operations.
+   ids: 983dd25b-b912-4679-8665-6e8ef2a6ede7,f57d8e16-e4e4-487a-aa44-961ba59e428d
+
+#23 stage · second reader: wrong · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895683 (text of the organiser's page) · secura://pasted_text/273ee3d0f8ffda136bf3e6bc58c4dab7e842690134c7f5092d384f8845f0786b · published 2026-11-05 · [968371d0-44c8-4f5d-8876-1cbf67e9b61e]
+   - stage = "intent" · words: "The Home Office is currently working with NPAS and the NPCC Drones Programme to assess, compare and evaluate the benefits and cost-effectiveness of crewed and uncrewed technologies for operational policing"
+     second reader: The passage describes current assessment work, not a stated plan or intent under the stage rules.
+   ids: db1908aa-141e-4bee-baec-67ceefc5facb
+
+#24 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895691 (text of the organiser's page) · secura://pasted_text/da8e70df59a49270daea1551d162971e9f8cf843460f84e970719091376fcaf4 · published 2026-11-05 · [b59eed23-251a-47d0-b7bd-536dfd751897]
+   - stage = "deployed" · words: "The programme is responsible for standardising and professionalising the use of drones across UK police forces."
+     second reader: The passage describes the programme’s remit, but does not establish that drones are currently deployed.
+   ids: 1296333f-46de-4f4a-820f-62d80557c54b
+
+#25 stage · second reader: ok · {"stage":"pilot"}
+   page: Use of drones in policing · https://www.npcc.police.uk/our-work/work-of-npcc-committees/operations-coordination-committee/police-use-of-drones/ · published 2026-11-10 · [f5fb91c4-be3f-4f47-abc5-fab80affbcad]
+   - stage = "pilot" · words: "The NPCC has been running DFR trials in Norwich, Southampton, the West Midlands, Gravesend and most recently, central London."
+     second reader: The page says the NPCC has been running DFR trials at the listed sites, which supports the pilot stage.
+   ids: 5f4c177e-6f41-4d62-ae1a-9135d407f1e4
+
+#26 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - stage = "deployed" · words: "The project is led and funded by the National Police Chiefs’ Council(NPCC) as part of the national Beyond Visual Line of Sight Pathways Programme, working closely with the Civil Aviation Authority and funded by the Home Office."
+     second reader: The passage describes who leads and funds the project, not a deployment by the NPCC.
+   ids: 62213817-8cfd-4148-822f-15da4ad945ff
+
+#27 stage · second reader: ok · {"stage":"pilot"}
+   page: Met Police launches drone-as-first-responder programme · https://www.government-transformation.com/innovation/met-police-launches-drone-as-first-responder-programme · published 2025-10-30 · [328dd9bc-c826-4a01-8d0b-b4f18efc2d22]
+   - stage = "pilot" · words: "The project is part of the National Police Chiefs’ Council (NPCC) drones programme, which is testing similar technology in several forces including Norfolk, West Midlands and Thames Valley."
+     second reader: The passage says the NPCC programme is testing similar technology in several forces, supporting pilot.
+   ids: 8c7aca3d-5e02-44a8-b0fa-70c5ec39e768
+
+#28 stage · second reader: ok · {"stage":"intent"}
+   page: Police Professional | Drones providing vital ‘eyes in the sky’ for Cleveland Police · https://policeprofessional.com/news/drones-providing-vital-eyes-in-the-sky-for-cleveland-police/ · published 2026-11-11 · [88e212d1-50f9-4818-af17-eacb1ecb0cca]
+   - stage = "intent" · words: "Cleveland Police offered to adopt the National Police Chiefs’ Council (NPCC) drones programme due to the force’s advanced work in using drone technology to support community and officer safety."
+     second reader: Cleveland Police offered to adopt the programme, supporting intent rather than a completed adoption.
+   ids: afd70ffd-7dd9-4ad2-bb5d-d0693f71c3a5
+
+#29 stage · second reader: ok · {"stage":"intent"}
+   page: https://www.london.gov.uk/media/102887/download · https://www.london.gov.uk/media/102887/download · published 2026-11-11 · [067f28a8-3fcd-4dc7-b2d2-bae43d593601]
+   - stage = "intent" · words: "The NPCC is seeking to develop a BVLOS capability for police drone operations."
+     second reader: The NPCC is seeking to develop the capability, supporting intent.
+   ids: 5c0073d9-ab92-46ff-98d8-4550193c33a7
+
+#30 stage · second reader: ok · {"stage":"pilot"}
+   page: Police Trial Drones as First Responders · https://dronesafestore.com/blog/police-trial-drones-as-first-responders · published 2026-11-11 · [ba8154f5-0345-44d9-bccf-bc3b45e6d35e]
+   - stage = "pilot" · words: "The demonstration comes as part of a national trial set up by the Home Office and the National Police Chiefs' Council (NPCC). It is running in phases and will test the DFR concept."
+     second reader: The passage explicitly calls it a national trial and says it is running in phases.
+   ids: b84a375b-1ff8-411f-ae7b-e046e536800b
+
+#31 stage · second reader: ok · {"stage":"pilot"}
+   page: UK police drones in 2026 | Vu Agency Blog · https://vu.co.uk/blog/police-drones-britain · published 2026-03-08 · [e3d9c613-3242-4173-88a1-9054a76eaecf]
+   - stage = "pilot" · words: "The National Police Chiefs' Council reports around 60,000 police drone flights a year and describes first-responder trials in places including Southampton and central London."
+     second reader: The passage explicitly describes first-responder trials in Southampton and central London.
+   ids: 23941a76-d2e8-4bf9-a378-e9da503da576
+
+#32 stage · second reader: ok · {"stage":"deployed"}
+   page: UK police drones in 2026 | Vu Agency Blog · https://vu.co.uk/blog/police-drones-britain · published 2026-03-08 · [e3d9c613-3242-4173-88a1-9054a76eaecf]
+   - stage = "deployed" · words: "NPCC has also run trials in Norwich, Southampton, Gravesend and central London. Some of this is still trial phase, some is early deployment, but the direction is clear."
+     second reader: The passage explicitly says some of the work is in early deployment.
+   ids: b09c065b-e48f-48b2-9bd6-ffbbe262305f
+
+#33 stage · second reader: ok · {"stage":"intent"}
+   page: Police Professional | Latest drones as first responder trial provides vital support at music festival · https://policeprofessional.com/news/latest-drones-as-first-responder-trial-provides-vital-support-at-music-festival/ · published 2026-11-11 · [48aab9f4-35e4-4b30-a73d-38d54cc31140]
+   - stage = "intent" · words: "The National Police Chiefs’ Council (NPCC) said it was “one step closer to realising the shared vision of using DFR in support of policing operations”."
+     second reader: “One step closer” to a shared vision supports intent, not deployment.
+   - stage = "pilot" · words: "The Victorious Festival trial was one of four DFR trials taking place this year as part of the NPCC’s Drone Programme."
+     second reader: The passage explicitly calls it a trial, supporting pilot.
+   ids: 4a3fac65-fa5b-4b2d-a7e4-095b81587e43,f7f0ae68-12be-4f47-be2c-ee2f183ce2e1
+
+#34 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://www.london.gov.uk/media/112607/download · https://www.london.gov.uk/media/112607/download · published 2026-11-11 · [eade2da6-2386-4eae-9d46-c2615b7a8649]
+   - stage = "deployed" · words: "In 2022/23, the NPCC implemented the development of a Beyond Visual Line of Sight (BVLOS) capability for police drone operations."
+     second reader: The passage says development was implemented; it does not say the capability is currently in use.
+   ids: 92219b3c-9e0c-431b-9ea7-dedcb1a572a2
+
+#35 stage · second reader: wrong · {"stage":"deployed"}
+   page: PCD 2032 Home Office Grant Variation NPCC Drones Programme grant Beyond Visual Lines of Sight (BVLOS) 2025/26 | London City Hall · https://www.london.gov.uk/programmes-strategies/mayors-office-policing-and-crime-mopac/mopac-governance-and-decision-making/mopac-decisions/pcd-2032-home-office-grant-variation-npcc-drones-programme-grant-beyond-visual-lines-sight-bvlos · published 2026-11-11 · [9d4d7f9b-dc8c-4e09-ae71-069220b9dd3a]
+   - stage = "deployed" · words: "The National Police Chiefs’ Council (NPCC), hosted by the Metropolitan Police Service (MPS), continues to deliver its National Drones Programme, including development of Beyond Visual Line of Sight (BVLOS) capabilities."
+     second reader: The passage describes continued delivery of the programme and development of BVLOS capabilities, not a capability already in use.
+   ids: 5dd54ea5-29a9-4082-aad1-0e7664805029
+
+#36 stage · second reader: ok · {"stage":"pilot"}
+   page: UK Met Launches New Emergency Response Drone Programme - HSToday · https://www.hstoday.us/subject-matter-areas/unmanned-vehicles/uk-met-launches-new-emergency-response-drone-programme/ · published 2026-11-11 · [28fea7e3-9866-46b5-af71-8b27545739b8]
+   - stage = "pilot" · words: "This new pilot, known as Drone as First Responder (DFR), is being introduced in London under the National Police Chiefs’ Council (NPCC)’s drones programme."
+     second reader: The page explicitly identifies this as a pilot.
+   ids: a54e5e24-c367-4e18-b055-cea03ce2c899
+
+#37 stage · second reader: ok · {"stage":"pilot"}
+   page: Drone as First Responder (DFR) (1) · https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/drone-first-responder-dfr-1 · published 2026-11-11 · [80a16b9c-6778-48a8-b7fc-48dcbe233fc2]
+   - stage = "pilot" · words: "The NPCC already have trials ongoing in other police force areas across the country, including Norfolk Constabulary and Cheshire Police."
+     second reader: The page states that the NPCC has trials ongoing in other police force areas.
+   ids: edd2663a-c479-4c88-94c8-e9ce143c69a0
+
+#38 stage · second reader: wrong · {"stage":"pilot"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · published 2026-11-11 · [d189135a-bbc3-45d5-9491-aca128a7bfe2]
+   - stage = "pilot" · words: "This programme aims to trial and better understand the benefits of these innovative drone capabilities for future police aviation"
+     second reader: The sentence says the programme aims to trial; under the stage rules, an aim is intent, not a pilot.
+   - date = "2022" · words: "funding of the NPCC Drones Programme since 2022"
+     second reader: The page states that funding of the NPCC Drones Programme has been provided since 2022.
+   ids: 563351a1-fd57-4efa-a77b-20501b3cf6f7,8b12c1ae-5086-44d3-9514-90d6074648fc
+
+#39 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · published 2026-11-11 · [d189135a-bbc3-45d5-9491-aca128a7bfe2]
+   - stage = "deployed" · words: "six forces are now operating DFR"
+     second reader: The page states that six forces are now operating DFR, supporting deployed.
+   ids: bf658a4f-c455-4c96-a16f-bc2606ff0a6d
+
+#40 stage · second reader: ok · {"stage":"expanded"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · published 2026-11-11 · [d189135a-bbc3-45d5-9491-aca128a7bfe2]
+   - stage = "expanded" · words: "all of which are extending into multi-city operations"
+     second reader: The page says the six forces operating DFR are extending into multi-city operations, supporting expanded.
+   ids: b5a6b62e-a011-43f0-afb5-c8dcc23ea019
+
+#41 stage · second reader: ok · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · published 2026-11-11 · [d189135a-bbc3-45d5-9491-aca128a7bfe2]
+   - stage = "intent" · words: "an additional eight forces will be coming online this year"
+     second reader: The page says an additional eight forces “will be coming online this year,” which supports intent.
+   ids: df5043a7-ce27-48d8-a69c-b697439dd972
+
+#42 stage · second reader: wrong · {"stage":"pilot"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · published 2026-11-11 · [8949862f-bc12-4e93-81b7-588a50913d07]
+   - stage = "pilot" · words: "This programme aims to trial and better understand the benefits of these innovative drone capabilities for future police aviation"
+     second reader: “Aims to trial” describes intent, not a running pilot.
+   ids: 540598b9-d99c-46ff-a0c2-49878810a54e
+
+#43 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928908 · published 2026-11-11 · [8949862f-bc12-4e93-81b7-588a50913d07]
+   - stage = "deployed" · words: "six forces are now operating DFR"
+     second reader: The page says six forces are now operating DFR.
+   - stage = "expanded" · words: "all of which are extending into multi-city operations"
+     second reader: The page says the operating forces are extending into multi-city operations.
+   ids: d86468e9-086a-4424-95cb-bf842e34f859,3147755b-cfd5-4eee-a6c6-46c1a1a8268c
+
+#44 money/grant · second reader: ok · {"grant.amount":"over £11m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928909 (text of the organiser's page) · secura://pasted_text/a931530dd03f120a23583ab8d62b5c0685fc062b071acb4d0cfcd4bc0a62b6b3 · published 2026-11-05 · [d00d0f15-3c58-4c22-801a-b549adc65624]
+   - grant.amount = "over £11m" · words: "To date, the Home Office has allocated over £11m to the NPCC Drones programme"
+     second reader: The page states that over £11m has been allocated.
+   ids: b62bd921-be27-4361-97b6-579ce251143b
+
+#45 money/grant · second reader: wrong · {"grant.amount":"£2.3m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895687 (text of the organiser's page) · secura://pasted_text/314cd7163a5048554e0376e887a01ed3b56ccbfca57747fb50c62597fce1f3b8 · published 2026-11-05 · [87a1c6e0-f8d3-425a-a219-3465bfe5de9c]
+   - grant.amount = "£2.3m" · words: "the National Police Chiefs’ Council’s (NPCC) Drones Programme, who were allocated £2.3m in FY2025/26"
+     second reader: The passage states the NPCC Drones Programme was allocated £2.3m in FY2025/26.
+   - date = "2025" · words: "who were allocated £2.3m in FY2025/26"
+     second reader: The passage gives FY2025/26, not the standalone date 2025.
+   ids: 44e94a1d-78fb-4187-8052-ea755f29d8e6,9a6e5a0e-83d9-47c5-9e90-476323b808bf
+
+#46 money/grant · second reader: ok · {"grant.amount":"£2.3m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895692 (text of the organiser's page) · secura://pasted_text/61eefdc827f73585bf015f1611dab7b0c05bdbaebd02987e9bffa4b9d62548a8 · published 2026-11-05 · [00a154a4-c0ed-4f16-9300-1e2e01d8e3d8]
+   - grant.amount = "£2.3m" · words: "The Home Office is currently funding and supporting the work of the National Police Chiefs’ Council’s (NPCC) Drones Programme, who were allocated £2.3m in FY2025/26."
+     second reader: The passage states that the NPCC Drones Programme was allocated £2.3m in FY2025/26.
+   ids: 45aee368-490f-4897-a7a7-2730b14487e0
+
+#47 money/grant · second reader: ok · {"grant.programme":"Beyond Visual Line of Sight Pathways Programme"}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - grant.programme = "Beyond Visual Line of Sight Pathways Programme" · words: "The project is led and funded by the National Police Chiefs’ Council(NPCC) as part of the national Beyond Visual Line of Sight Pathways Programme, working closely with the Civil Aviation Authority and funded by the Home Office."
+     second reader: The named programme appears in the passage; it is described as national and funded by NPCC.
+   ids: 77e73c86-3be1-4dfc-a358-b20f37012830
+
+#48 money/grant · second reader: ok · {"grant.amount":656450}
+   page: https://www.london.gov.uk/media/102887/download · https://www.london.gov.uk/media/102887/download · published 2026-11-11 · [067f28a8-3fcd-4dc7-b2d2-bae43d593601]
+   - grant.amount = 656450 · words: "Approve the acceptance of £656,450 grant funding from the Home Office for the NPCC BVLOS Drone programme for the period 01/04/2022 to 31/03/2023."
+     second reader: The recommendation states £656,450 for the NPCC BVLOS Drone programme.
+   ids: 110e5459-f594-4add-8b66-0a3bcb7ed49c
+
+#49 money/grant · second reader: ok · {"grant.amount":5000000}
+   page: https://www.london.gov.uk/media/102887/download · https://www.london.gov.uk/media/102887/download · published 2026-11-11 · [067f28a8-3fcd-4dc7-b2d2-bae43d593601]
+   - grant.amount = 5000000 · words: "Approve to bid for and accept Home Office grant funding up to a ceiling value of £5,000,000 per annum to support the programme in 2023/24 and future years."
+     second reader: The recommendation states a ceiling of £5,000,000 per annum.
+   ids: f76508ab-9079-4726-8093-b16c46177cb1
+
+#50 money/grant · second reader: missed · {"grant.amount":"105000"}
+   page: https://www.london.gov.uk/media/102887/download · https://www.london.gov.uk/media/102887/download · published 2026-11-11 · [067f28a8-3fcd-4dc7-b2d2-bae43d593601]
+   - grant.amount = "105000" · words: "The grant is split between a £105,000 capital grant to support purchase of equipment and technology for enhancing drone operations towards BVLOS capability."
+     second reader: Found by the second reader.
+   - grant.amount = "486563" · words: "The remainder of the grant, £486,563 is revenue and will support consultancy and revenue costs for the programme."
+     second reader: Found by the second reader.
+   - grant.amount = "1.9m" · words: "In 2023/24 fiscal year this is expected to be £1.9m but may be significantly higher depending on Home Office funding available later in the year."
+     second reader: Found by the second reader.
+   ids: a22ad95f-c486-4524-b402-b7e99ee5ddcb,9c6b493b-2d93-4cd8-88da-0ea0ea8527a9,0ab855ec-f3da-4114-b4ac-ceb435a552f9
+
+#51 money/grant · second reader: wrong · {"grant.programme":"Home Office Grant Variation National Police Chief’s Council (NPCC) Drones Programme grant Beyond Visual Lines of Sight 2025/26.","grant.amount":"£5.10m"}
+   page: https://www.london.gov.uk/media/112607/download · https://www.london.gov.uk/media/112607/download · published 2026-11-11 · [eade2da6-2386-4eae-9d46-c2615b7a8649]
+   - grant.programme = "Home Office Grant Variation National Police Chief’s Council (NPCC) Drones Programme grant Beyond Visual Lines of Sight 2025/26." · words: "Title:** Home Office Grant Variation National Police Chief’s Council (NPCC) Drones Programme grant Beyond Visual Lines of Sight 2025/26."
+     second reader: The quoted title appears, but the value adds punctuation and wording not stated exactly in that passage.
+   - grant.amount = "£5.10m" · words: "This paper seeks approval to accept up to £5.10m of Home Office funding to continue the NPCC Drones Programme during 2025/26."
+     second reader: The passage states approval to accept up to £5.10m of Home Office funding.
+   - date = "2025" · words: "This paper seeks approval to accept up to £5.10m of Home Office funding to continue the NPCC Drones Programme during 2025/26."
+     second reader: The passage gives the financial year 2025/26, not the standalone date 2025.
+   ids: db119aec-23ef-4985-983b-e5edfdb3deae,a33e7e29-226e-491f-b7f1-4130eb6e013e,02de1d99-4b54-40b5-aa86-bc9b58161232
+
+#52 money/grant · second reader: missed · {"grant.amount":"£2.33m"}
+   page: https://www.london.gov.uk/media/112607/download · https://www.london.gov.uk/media/112607/download · published 2026-11-11 · [eade2da6-2386-4eae-9d46-c2615b7a8649]
+   - grant.amount = "£2.33m" · words: "A grant agreement for £2.33m in 2025/26 exists, and the Home Office has now approved an in‐year grant award of a further £2.77m, taking the total 2025/26 grant to £5.10m,"
+     second reader: Found by the second reader.
+   - grant.amount = "£2.77m" · words: "A grant agreement for £2.33m in 2025/26 exists, and the Home Office has now approved an in‐year grant award of a further £2.77m, taking the total 2025/26 grant to £5.10m,"
+     second reader: Found by the second reader.
+   - grant.amount = "£5.00m" · words: "The Mayor’s Office for Policing and Crime (MOPAC) approved the request by the Metropolitan Police Service (MPS) to accept Home Office grant funding for this purpose, with an annual limit of up to £5.00m (PCD 1382 refers)."
+     second reader: Found by the second reader.
+   ids: 630a3351-ce15-4824-8db9-093950b506cd,44f21db4-ae2b-4db5-9bcd-c414b3b1a335,601c7f6a-f343-42a5-a9d1-fb38c7ecdf72
+
+#53 money/grant · second reader: ok · {"grant.amount":"£5.10m"}
+   page: PCD 2032 Home Office Grant Variation NPCC Drones Programme grant Beyond Visual Lines of Sight (BVLOS) 2025/26 | London City Hall · https://www.london.gov.uk/programmes-strategies/mayors-office-policing-and-crime-mopac/mopac-governance-and-decision-making/mopac-decisions/pcd-2032-home-office-grant-variation-npcc-drones-programme-grant-beyond-visual-lines-sight-bvlos · published 2026-11-11 · [9d4d7f9b-dc8c-4e09-ae71-069220b9dd3a]
+   - grant.amount = "£5.10m" · words: "The NPCC Drone Programme is fully funded by up to £5.10m of Home Office grant funding, including the FY2025/26 £2.77m uplift"
+     second reader: The quoted financial comments state up to £5.10m of Home Office grant funding.
+   ids: 106fb3a1-d702-4b41-ac03-deed56c37152
+
+#54 money/grant · second reader: missed · {"grant.amount":"£2.33m"}
+   page: PCD 2032 Home Office Grant Variation NPCC Drones Programme grant Beyond Visual Lines of Sight (BVLOS) 2025/26 | London City Hall · https://www.london.gov.uk/programmes-strategies/mayors-office-policing-and-crime-mopac/mopac-governance-and-decision-making/mopac-decisions/pcd-2032-home-office-grant-variation-npcc-drones-programme-grant-beyond-visual-lines-sight-bvlos · published 2026-11-11 · [9d4d7f9b-dc8c-4e09-ae71-069220b9dd3a]
+   - grant.amount = "£2.33m" · words: "A grant agreement for £2.33m in 2025/26 exists, and the Home Office has now approved an in‐year grant award of a further £2.77m, taking the total 2025/26 grant to £5.10m, broken down as follows:"
+     second reader: Found by the second reader.
+   - grant.amount = "£2.77m" · words: "A grant agreement for £2.33m in 2025/26 exists, and the Home Office has now approved an in‐year grant award of a further £2.77m, taking the total 2025/26 grant to £5.10m, broken down as follows:"
+     second reader: Found by the second reader.
+   - grant.amount = "£5.00m" · words: "The MPS sought approval to bid for and accept Home Office funding for the programme in 2022/23 and up to £5.00m per annum in subsequent years."
+     second reader: Found by the second reader.
+   ids: df3c6ea6-8ec2-4e49-a7b6-45813ddc3b77,f3b1a9b9-edff-4a0a-83ff-9041ea2ae90e,a9deb9d1-4832-4286-a65b-e4ad693f5808
+
+#55 money/grant · second reader: ok · {"grant.amount":"over £11m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1928949 · published 2026-11-11 · [d189135a-bbc3-45d5-9491-aca128a7bfe2]
+   - grant.amount = "over £11m" · words: "the Home Office has allocated over £11m to the NPCC Drones programme"
+     second reader: The page explicitly states that over £11m was allocated to the NPCC Drones programme.
+   ids: fceadbe6-c81a-43ee-ad8f-5f2bed708938
+
+#56 people · second reader: ok · {"role":"Superintendent","proofType":"quoted"}
+   page: Drone technology improving officer and community safety · https://prgloo-prod-newsroom-npcc-01.azurewebsites.net/editorial/we-want-to-see-this-technology-embedded-to-improve-officer-and-community-safety · published 2026-11-05 · [903fa2dc-7a9f-49d7-8240-c45ac38d0157]
+   - role = "Superintendent" · words: "Superintendent Taryn Evans gives her personal reflections on progress in the NPCC drones programme:"
+     second reader: The page explicitly gives Taryn Evans the title “Superintendent.”
+   - proofType = "quoted" · words: "Superintendent Taryn Evans gives her personal reflections on progress in the NPCC drones programme:"
+     second reader: The page attributes personal reflections on the programme to Taryn Evans, supporting the quoted proof type.
+   ids: 0d515f2b-c376-43e3-a777-62a3f4658899,bd27f4b0-69be-4663-8118-8a24ae767853
+
+#57 people · second reader: wrong · {"role":"Superintendent","championRole":"running"}
+   page: A Brief History of the UK’s Drone in a Box, NPCC Drone as a First Responder Trials. · https://www.suasnews.com/2025/10/a-brief-history-of-the-uks-drone-in-a-box-npcc-drone-as-a-first-responder-trials/ · published 2025-10-05 · [8735b27e-355b-4413-a901-6ba0e536d5ad]
+   - role = "Superintendent" · words: "Superintendent Taryn Evans serves as the Strategic Lead for the NPCC Drones team and the Strategic Lead for UK Policing’s BVLOS Pathway Programme."
+     second reader: The passage gives Taryn Evans's title as Superintendent.
+   - championRole = "running" · words: "Superintendent Taryn Evans serves as the Strategic Lead for the NPCC Drones team"
+     second reader: The passage names Evans as Strategic Lead; it does not state that she is 'running' the programme.
+   ids: e53d7c4b-3a28-45f2-907f-1eb0fd196580,419ad79e-3388-4e59-88c9-fa48ab88d051
+
+#58 people · second reader: not_supported · {"role":"Superintendent","proofType":"quoted","championRole":"running"}
+   page: Police Trial Drones As First Responders · https://www.heliguy.com/blogs/posts/police-trial-drones-as-first-responders/ · published 2024-09-18 · [9433f618-b0ce-4ad4-a6e9-3ea6b116254f]
+   - role = "Superintendent" · words: "Superintendent Taryn Evans, strategic lead for the NPCC's Drones team"
+     second reader: The page names Superintendent Taryn Evans and gives her role as strategic lead for the NPCC's Drones team.
+   - proofType = "quoted" · words: "Superintendent Taryn Evans, strategic lead for the NPCC's Drones team, said: "The Norfolk trial is an important showcase of just how effective DFR can be at supporting our response to 999 calls, arriving on scene quickly and giving invaluable eyes in the sky."
+     second reader: The words include Evans saying the quoted statement.
+   - championRole = "running" · words: "Superintendent Taryn Evans, strategic lead for the NPCC's Drones team"
+     second reader: The passage says she is strategic lead; it does not say she is running the programme.
+   ids: 72b4a721-c4ac-4442-9d1d-6510216160bc,d0a101b2-b2bf-4356-a0ca-87338be7e5db,d53f86c0-9b78-46e4-bf74-6514b9a41508
+
+#59 people · second reader: ok · {"role":"Superintendent","championRole":"running"}
+   page: Coventry deploys BVLOS drones funded by NPCC - Emergency Services Times · https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/ · published 2026-01-28 · [2f1afbc2-fe88-4fd7-8b1c-5a68ea42e110]
+   - role = "Superintendent" · words: "Superintendent Taryn Evans, NPCC lead for Drone as First Responder"
+     second reader: The passage gives Taryn Evans's title as Superintendent.
+   - championRole = "running" · words: "Superintendent Taryn Evans, NPCC lead for Drone as First Responder"
+     second reader: The passage names Taryn Evans as NPCC lead for Drone as First Responder.
+   ids: 4664bddc-9d77-45ee-bde4-07c8920cdeb0,bf7c2f89-2328-42c2-a668-f3d5581a93e8
+
+#60 people · second reader: wrong · {"role":"Superintendent","proofType":"quoted","championRole":"running"}
+   page: Police Professional | Drone as first responder trials underway in Norwich · https://policeprofessional.com/news/drone-as-first-responder-trials-underway-in-norwich/ · published 2026-11-11 · [fd3ab2b6-8271-4a7e-be17-9615d1da3e55]
+   - role = "Superintendent" · words: "Superintendent Taryn Evans, strategic lead for the NPCC’s drones team, said: “The Norfolk trial is an important showcase"
+     second reader: The page explicitly gives Taryn Evans the title Superintendent.
+   - proofType = "quoted" · words: "Superintendent Taryn Evans, strategic lead for the NPCC’s drones team, said: “The Norfolk trial is an important showcase"
+     second reader: The passage explicitly says Taryn Evans said the quoted statement.
+   - championRole = "running" · words: "Superintendent Taryn Evans, strategic lead for the NPCC’s drones team"
+     second reader: The page calls Evans the NPCC drones team’s strategic lead; it does not describe her as “running” the team.
+   ids: 65805d5c-26b1-4936-a36f-7271c08f6314,78344b64-b044-4ae0-a9e7-77c53f683050,cf00b588-b36f-4754-9482-b0fc10f88aee
+
+#61 people · second reader: ok · {"role":"Superintendent","proofType":"quoted","championRole":"running"}
+   page: Police Professional | Drones providing vital ‘eyes in the sky’ for Cleveland Police · https://policeprofessional.com/news/drones-providing-vital-eyes-in-the-sky-for-cleveland-police/ · published 2026-11-11 · [88e212d1-50f9-4818-af17-eacb1ecb0cca]
+   - role = "Superintendent" · words: "Superintendent Taryn Evans, strategic lead for the NPCC drones team"
+     second reader: The page gives Taryn Evans’s title as Superintendent.
+   - proofType = "quoted" · words: "Superintendent Taryn Evans, strategic lead for the NPCC drones team, said: “Cleveland Police is the latest force in our early adopters to take on the DFR concept"
+     second reader: The passage says Taryn Evans said the quoted statement.
+   - championRole = "running" · words: "Superintendent Taryn Evans, strategic lead for the NPCC drones team"
+     second reader: The page identifies Taryn Evans as strategic lead for the NPCC drones team.
+   ids: 207a0176-f769-4f9b-bf52-310ac9352b60,f121f1a1-4f19-4f7e-ab7d-9b3533929195,cbd1796c-f5ea-4faa-ad1d-e5f77bc6b78f
+
+#62 people · second reader: missed · {"role":"leads the NPCC Drones Programme and the pilot for the Met"}
+   page: UK Met Launches New Emergency Response Drone Programme - HSToday · https://www.hstoday.us/subject-matter-areas/unmanned-vehicles/uk-met-launches-new-emergency-response-drone-programme/ · published 2026-11-11 · [28fea7e3-9866-46b5-af71-8b27545739b8]
+   - role = "leads the NPCC Drones Programme and the pilot for the Met" · words: "Superintendent Taryn Evans, who leads the NPCC Drones Programme and the pilot for the Met, said:"
+     second reader: Found by the second reader.
+   ids: 04cc7373-b21f-4b9e-ad1c-613250721b59
+
+#63 people · second reader: ok · {"role":"Superintendent","championRole":"running","proofType":"quoted"}
+   page: Met launches new drone programme to keep Londoners safe · https://www.suasnews.com/2025/10/met-launches-new-drone-programme-to-keep-londoners-safe/ · published 2025-10-23 · [4bfb7229-3862-49b8-9b0b-0d9fed7b2a9d]
+   - role = "Superintendent" · words: "Superintendent Taryn Evans, who leads the NPCC Drones Programme and the pilot for the Met, said:"
+     second reader: The cited passage gives Evans's title as Superintendent.
+   - championRole = "running" · words: "Superintendent Taryn Evans, who leads the NPCC Drones Programme and the pilot for the Met, said:"
+     second reader: The passage says she leads the NPCC Drones Programme.
+   - proofType = "quoted" · words: "Superintendent Taryn Evans, who leads the NPCC Drones Programme and the pilot for the Met, said:"
+     second reader: The attribution says she said this, followed by her quoted remarks.
+   ids: 2a801544-b8c9-4cfb-8a2a-ff4bfcc95ce3,e9fe00b4-d53e-4c5a-97ff-d4023219b4bc,3607c502-7395-40ed-bea6-5d09d91c4403
+
+#64 people · second reader: ok · {"role":"Pilot and NPCC project lead"}
+   page: Police Professional | First responder drone technology trialled at Isle of Wight Festival · https://policeprofessional.com/news/first-responder-drone-technology-trialled-at-isle-of-wight-festival/ · published 2026-11-11 · [da9b22e9-c01c-452e-bf15-845e59491216]
+   - role = "Pilot and NPCC project lead" · words: "Pilot and NPCC project lead Chris Stagg led the experienced team running the trial"
+     second reader: The page gives Chris Stagg the exact role “Pilot and NPCC project lead.”
+   ids: aa9e2549-7d79-4c87-b968-0a23b2dea0be
+
+#65 people · second reader: ok · {"role":"Supt","proofType":"quoted","championRole":"running"}
+   page: Police drones will be first responder to incidents in Norfolk · https://www.bbc.com/news/articles/c68xkykrlj2qo · published 2026-09-19 · [5ff57548-ce30-427b-898e-a86b1b777683]
+   - role = "Supt" · words: "Supt Taryn Evans, who is running the project for the National Police Chiefs' Council (NPCC)"
+     second reader: The passage gives Taryn Evans's title as “Supt”.
+   - proofType = "quoted" · words: "Supt Taryn Evans, who is running the project for the National Police Chiefs' Council (NPCC), said the airborne camera equipment would be used "where eyes in the sky will add value"."
+     second reader: The page attributes the quoted statement to Taryn Evans.
+   - championRole = "running" · words: "Supt Taryn Evans, who is running the project for the National Police Chiefs' Council (NPCC)"
+     second reader: The passage identifies Evans as running the project for the NPCC.
+   ids: 3dfa1e93-f1c6-4cf4-8ccc-228255616b77,ace528f0-d892-48a9-bdc7-a35791d1d499,f298de50-ceb1-4675-812a-94b9a1d93f03
+
+#66 people · second reader: missed · {"role":"lead for drones"}
+   page: Police drones will be first responder to incidents in Norfolk · https://www.bbc.com/news/articles/c68xkykrlj2qo · published 2026-09-19 · [5ff57548-ce30-427b-898e-a86b1b777683]
+   - role = "lead for drones" · words: "Supt Taryn Evans, the NPCC's lead for drones, said she wanted to see the technology rolled out in suitable towns and cities within three years."
+     second reader: Found by the second reader.
+   ids: bb9d1ed9-4d88-4d15-964b-371e68e80d1c

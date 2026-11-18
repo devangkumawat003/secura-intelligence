@@ -45,7 +45,7 @@ export type AiRunView = {
 export type AiSettingsView = {
   provider: { on: boolean; reason: string | null; baseUrl: string | null; models: Partial<Record<AiStep, string>> };
   switches: AiSwitchView[];
-  budget: { perRunUsd: number; monthlyUsd: number; maxOpenProposals: number; pagesPerJob: number };
+  budget: { perRunUsd: number; monthlyUsd: number; pagesPerJob: number };
   usage: { monthUsd: number; openProposals: number; runsToday: number; acceptance30d: number | null };
   queue: number;
   prompts: PromptVersionView[];

@@ -46,3 +46,8 @@ How to add one: open the page, copy the text (or download the file), then in the
 | 40 | safe.brussels/nl/technologische-ondersteuning | Timed out | Dutch text of the drone support page (French saved) |
 | 41 | Ownership pages: Elia (Publi-T), Fluxys (Publigas), ORES, Aquafin, Brussels Airport Company, Port of Limburg, LEM/LOM airports | Pages missing or not answering a plain fetch | Shareholders, to decide whether these count as public bodies |
 | 42 | HLN 4 Feb 2022 "Drone gaat bruggen inspecteren" (Vlaamse Waterweg) | Not tried (paywall site) | Contractor and date |
+| 43 | Events run 18 Nov 2026: Federal Police annual report 2025 (police.be PDF) and PZ Westkust annual report 2025 (politie.be/5461 PDF) | plain download returns an HTML block page | Events attended, drone programme |
+| 44 | Milipol "French Security Days 2025" (Franco-Belgian mission, names a Federal Police first advisor) | HTTP 403; our fetcher landed on the Milipol Qatar daily | Belgian delegation names |
+| 45 | Milestone "Police Summit 2025" agenda tab (Pascale Philips, Police Zone Antwerp, speaker) | JavaScript tab, not in the saved text | Speaker row for PZ Antwerpen |
+| 46 | Global Shield Network conference (PZ Antwerpen host), Europol Cybercrime Conference 2026, CFLW Live 2026 | only LinkedIn posts found | Speakers from PZ Antwerpen and Federal Police |
+| 47 | Brandweercongres 2026 (WOBRA Zedelgem) programme | ticketing page only, no names | Speakers and workshop leads from fire zones |

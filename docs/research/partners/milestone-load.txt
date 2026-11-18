@@ -1,0 +1,644 @@
+# Milestone Systems events: load (18 Nov 2026)
+# Command: npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/load-partner-events.mts docs/research/partners/milestone-events.json
+# Status: DRY RUN only. --write NOT run: there is no "Milestone Systems" partner row (and no Milestone account) in the app; the loader refuses to write without it. The partner was to come from the /integrations intake, which stopped (see intake-load.txt).
+
+DRY RUN
+NOTE partner "Milestone Systems" is not in the app yet: dry run only; every person counts as new unless a same-name person exists
+event iscw25: "ISC West 2025" 2025 Las Vegas, US 2025-03-31→2025-04-04 · page 9df96f25 · own new series "ISC West"
+  presence Milestone Systems as exhibitor (booth 18053) · page 9df96f25: "is exhibiting and speaking at ISC West 2025"
+  presence Milestone Systems as presenter (booth 18053) · page 9df96f25: "is exhibiting and speaking at ISC West 2025"
+  person Morten Illum: NEW contact @ Milestone Systems as "Chief Revenue Officer" · contact only (page role "spokesperson" is not an appearance) · page 9df96f25
+  person Tim Palmquist: NEW contact @ Milestone Systems as "Vice President of Milestone Systems Americas" · contact only (page role "spokesperson" is not an appearance) · page 9df96f25
+  person Rahul Yadav: NEW contact @ Milestone Systems as "Chief Technology Officer" · contact only (page role "spokesperson" is not an appearance) · page 9df96f25
+event iscw26: "ISC West 2026" 2026 Las Vegas, US 2026-03-23→2026-03-27 · page 622b5d20 · joins series "ISC West" (named in the file)
+  presence Milestone Systems as exhibitor (booth 18053) · page 622b5d20: "the Milestone booth (#18053)"
+  person Andrew Burnett: NEW contact @ Milestone Systems as "Chief Technology Officer" · contact only (page role "spokesperson" is not an appearance) · page ffcbb54c
+event gsx24: "GSX 2024" 2024 US (no dates) · page d01f6e45 · own new series "GSX"
+  presence Milestone Systems as exhibitor (booth 1675) · page d01f6e45: "See it at GSX 2024 Booth #1675"
+event gsx25: "Global Security Exchange (GSX) 2025" 2025 New Orleans, US 2025-09-29→2025-10-01 · page 1fc05db5 · joins series "GSX" (named in the file)
+  presence Milestone Systems as exhibitor (booth 719) · page 1fc05db5: "Global Security Exchange (GSX) 2025, Sept. 29-Oct. 1 in New Orleans (Booth 719)"
+  person Tim Palmquist: EXISTS at Milestone Systems (created earlier this run, iscw25) → link · contact only (page role "spokesperson" is not an appearance) · page 1fc05db5
+event gsx26: "GSX 2026" 2026 US (no dates) · page d01f6e45 · joins series "GSX" (named in the file)
+  presence Milestone Systems as exhibitor (booth 2312) · page d01f6e45: "GSX 2026 booth 2312"
+event iacp25: "International Association of Chiefs of Police (IACP) Conference" 2025 Denver, US 2025-10-18→2025-10-21 · page 1fc05db5 · own new series "International Association of Chiefs of Police (IACP) Conference"
+  presence Milestone Systems as exhibitor (booth 4011) · page 1fc05db5: "International Association of Chiefs of Police (IACP) Conference, Oct. 18-21 in D"
+  person Tim Palmquist: EXISTS at Milestone Systems (created earlier this run, iscw25) → link · contact only (page role "spokesperson" is not an appearance) · page 1fc05db5
+event intersec24: "Intersec 2024" 2024 AE (no dates) · page d05b9bf8 · own new series "Intersec"
+  presence Milestone Systems as exhibitor · page d05b9bf8: "Among the top exhibitors, Milestone Systems"
+LEFT OUT event intersec25 "Intersec 2025" 2025: role "participant (the page does not say exhibitor or booth)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Louise Bou Rached (spokesperson) · page 61cb096f
+event intersec26: "Intersec Dubai 2026" 2026 Dubai, AE (no dates) · page 56db8ddb · joins series "Intersec" (named in the file)
+  presence Milestone Systems as exhibitor (booth H1S24) · page 56db8ddb: "Milestone Systems will be present at booth H1S24 at Intersec Dubai."
+  person Louise Bou Rached: NEW contact @ Milestone Systems as "Director – Middle East, Turkey and Africa" · contact only (page role "spokesperson" is not an appearance) · page 56db8ddb
+  person Martin Stockfleth Larsen: NEW contact @ Milestone Systems as "Chief Marketing Officer" · contact only (page role "interviewed at the show" is not an appearance) · page 9da3475b
+event intersecksa25: "Intersec Saudi Arabia 2025" 2025 SA (no dates) · page 5d009a7a · own new series "Intersec Saudi Arabia"
+  presence Milestone Systems as exhibitor · page 5d009a7a: "Milestone Systems will showcase its latest innovations at Intersec Saudi Arabia "
+  person Louise Bou Rached: EXISTS at Milestone Systems (created earlier this run, intersec26) → link · contact only (page role "spokesperson" is not an appearance) · page 5d009a7a
+  person Firas Al-Beiruti: NEW contact @ Milestone Systems as "KSA Country Manager" · contact only (page role "spokesperson" is not an appearance) · page 5d009a7a
+event essen26: "Security Essen 2026" 2026 Essen, DE 2026-09-22→2026-09-25 · page f19ae7dc · own new series "Security Essen"
+  presence Milestone Systems as exhibitor (booth Halle 5, Stand 5A17) · page f19ae7dc: "Weitere Informationen erhalten Besucher auf der Security Essen in Halle 5, Stand"
+  person Line Bang Riecke Hjardemaal: NEW contact @ Milestone Systems as "Vice President Western Europe" · contact only (page role "spokesperson" is not an appearance) · page f19ae7dc
+event asial25: "Security Exhibition & Conference" 2025 AU (no dates) · page 9edf9f98 · own new series "Security Exhibition & Conference" (closest "EENA Conference & Exhibition" 0.63, a different event)
+  presence Milestone Systems as exhibitor (booth W41) · page 9edf9f98: "Make sure you visit them at stand W41 at the Security Exhibition & Conference"
+  person Maddie Nguyen: NEW contact @ Milestone Systems as "Marketing Specialist" · contact only (page role "interviewed before the show" is not an appearance) · page 9edf9f98
+event asial26: "ASIAL Security Exhibition 2026" 2026 Sydney, AU (no dates) · page 753946ae · joins series "Security Exhibition & Conference" (named in the file)
+  presence Milestone Systems as exhibitor · page 753946ae: "thank everyone who visited the Milestone stand"
+event esm25: "Expo Seguridad México 2025" 2025 Ciudad de México, MX 2025-06-24→2025-06-26 · page c712efeb · own new series "Expo Seguridad México"
+  presence Milestone Systems as exhibitor (booth 3035) · page c712efeb: "Milestone esta-rá ubicado en el estand 3035 de la feria"
+  person José Brito: NEW contact @ Milestone Systems as "Solutions Engineering Manager LATAM" · contact only (page role "spokesperson" is not an appearance) · page c712efeb
+LEFT OUT event ess25 "ESS+ 2025 International Security Fair" 2025: role "participant (the page says it will participate; no booth given)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks · page c3ac9dc0
+LEFT OUT event adria25 "Adria Security Summit 2025" 2025: role "award winner (a&s Adria Awards, Video Surveillance)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Michal Hillel (spokesperson) · page cf26fd47
+event bss26: "Bulgarian Security Summit" 2026 Sofia, BG 2026-10-28→2026-10-29 · page be3c1871 · own new series "Bulgarian Security Summit"
+  person Andrew Burnett: EXISTS at Milestone Systems (created earlier this run, iscw26) → link · appears as speaker: Making the Right Choices in the AI Era · page be3c1871
+event trygg26: "Trygg & Säker" 2026 Helsingborg, SE (no dates) · page 1776ab60 · joins series "Trygg & Säker" (named in the file)
+  person Mats Ståhl: NEW contact @ Milestone Systems as "Western Europe Key Account Manager" · appears as speaker: Framtidens videoövervakning – data, teknik och nya regelverk · page 1776ab60
+event infopol26: "INFOPOL | XPO112" 2026 Kortrijk, BE (no dates) · page 7fd13d1a · joins series "Infopol Xpo" (named in the file)
+  presence Milestone Systems as exhibitor (booth 3120) · page 7fd13d1a: "MILESTONE SYSTEMS / BREDA / NL / 3120"
+event police25: "Police Summit 2025: A 360° View on the Future of Policing" 2025 Brussels, BE 2025-09-17→2025-09-17 · page 7dbbaaa7 · own new series "Police Summit : A 360° View on the Future of Policing"
+  presence Milestone Systems as organiser · page 7dbbaaa7: "Official Opening & Guest Registration / 802 Networks & Milestone"
+  person Paul Dortmans: NEW contact @ Milestone Systems · appears as speaker: Opening Remarks & Strategic Context · page 7dbbaaa7
+  person Frederik Claus: NEW contact @ Milestone Systems · appears as speaker: Milestone Xprotect: Benefits for Policing · page 7dbbaaa7
+  SKIP person Dave Müller: name or title words not on the event's pages
+  person Florian Leibovici: NEW contact @ Milestone Systems · appears as speaker: Instant insights, immediate impact with video analytics · page 7dbbaaa7
+  person Roy Band: NEW contact @ Milestone Systems · appears as speaker: Next Gen AI in Security - Glimpse into the Future · page 7dbbaaa7
+event mxdasia24: "Milestone XPerience Days 2024 Asia and SPAC" 2024 Jakarta, ID 2024-05-13→2024-05-15 · page 6b94dbfb · own new series "Milestone XPerience Days Asia and SPAC"
+  presence Milestone Systems as organiser · page 6b94dbfb: "Milestone XPerience Days 2024 Asia and SPAC will be held on"
+event mxdnordics24: "MILESTONE XPERIENCE DAYS Nordics 2024" 2024 Gothenburg, SE 2024-05-21→2024-05-21 · page 219c8e5b · own new series "MILESTONE XPERIENCE DAYS Nordics"
+  presence Milestone Systems as organiser · page 219c8e5b: "we will again be hosting a MILESTONE XPERIENCE DAYS Nordics 2024"
+event mxdbenelux24: "MILESTONE XPERIENCE DAYS Benelux 2024" 2024 Eindhoven, NL 2024-06-07→2024-06-07 · page c8d35363 · own new series "MILESTONE XPERIENCE DAYS Benelux"
+  presence Milestone Systems as organiser · page c8d35363: "MILESTONE XPERIENCE DAYS Benelux 2024 - June 7"
+event mxdegypt24: "MILESTONE XPERIENCE DAYS Egypt 2024" 2024 Cairo Heliopolis, EG 2024-07-24→2024-07-24 · page e3492284 · own new series "MILESTONE XPERIENCE DAYS Egypt"
+  presence Milestone Systems as organiser · page e3492284: "we will again be hosting a MILESTONE XPERIENCE DAYS Egypt 2024"
+event mxddubai24: "MILESTONE XPERIENCE DAYS Middle East in Dubai 2024" 2024 Dubai, AE 2024-09-09→2024-09-10 · page d1d24e9e · own new series "MILESTONE XPERIENCE DAYS Middle East in Dubai"
+  presence Milestone Systems as organiser · page d1d24e9e: "we will again be hosting a MILESTONE XPERIENCE DAYS Middle East in Dubai 2024"
+event mxdfrance24: "MILESTONE XPERIENCE DAYS France 2024" 2024 Paris, FR 2024-09-12→2024-09-12 · page d21430e0 · own new series "MILESTONE XPERIENCE DAYS France"
+  presence Milestone Systems as organiser · page d21430e0: "we will again be hosting a MILESTONE XPERIENCE DAYS France 2024"
+event mxduk24: "MILESTONE XPERIENCE DAYS United Kingdom 2024" 2024 Sutton Coldfield, GB 2024-09-18→2024-09-18 · page 1c38856d · own new series "MILESTONE XPERIENCE DAYS United Kingdom"
+  presence Milestone Systems as organiser · page 1c38856d: "we will again be hosting a MILESTONE XPERIENCE DAYS United Kingdom 2024"
+event mxditalia24: "MILESTONE XPERIENCE DAYS Italia 2024" 2024 Milano, IT 2024-09-23→2024-09-23 · page 972363df · own new series "MILESTONE XPERIENCE DAYS Italia"
+  presence Milestone Systems as organiser · page 972363df: "MILESTONE XPERIENCE DAYS Italia 2024 - September 23"
+event mxdsaudi24: "MILESTONE XPERIENCE DAYS Saudi Arabia 2024" 2024 Riyadh, SA 2024-11-12→2024-11-12 · page c406bfb3 · own new series "MILESTONE XPERIENCE DAYS Saudi Arabia"
+  presence Milestone Systems as organiser · page c406bfb3: "MILESTONE XPERIENCE DAYS Saudi Arabia 2024 - November 12"
+event mxddach24: "MILESTONE XPERIENCE DAYS DACH 2024" 2024 München, DE 2024-11-14→2024-11-14 · page 7aa8a8fe · own new series "MILESTONE XPERIENCE DAYS DACH"
+  presence Milestone Systems as organiser · page 7aa8a8fe: "MILESTONE XPERIENCE DAYS DACH 2024 - November 14"
+event mtdromania25: "MILESTONE TECHNOLOGY DAY 2025 ROMANIA" 2025 Bucharest, RO 2025-04-16→2025-04-16 · page f5a091c7 · own new series "MILESTONE TECHNOLOGY DAY ROMANIA"
+  presence Milestone Systems as organiser · page f5a091c7: "We are excited to invite you to / Milestone Technology Day Romania"
+  person Borislava Kenarova: NEW contact @ Milestone Systems as "Regional Sales Manager" · appears as speaker: Milestone in the Region · page f5a091c7
+  person Michal Hillel: NEW contact @ Milestone Systems as "Sales Director" · appears as speaker: Your security, your way · page f5a091c7
+  person Harel Benbenisti: NEW contact @ Milestone Systems as "Analytics Business Manager" · appears as speaker: The ROI of AI-Driven Video Analytics · page f5a091c7
+  person Martyn Beech: NEW contact @ Milestone Systems as "VSaaS Solution Engineer" · appears as speaker: The Rise of Cloud and hybrid VMS · page f5a091c7
+  person Barry Norton: NEW contact @ Milestone Systems as "Fellow, Emerging Products" · appears as speaker: The Promise of Generative AI in the Physical Security Industry · page f5a091c7
+  person Kliment Todorov: NEW contact @ Milestone Systems as "Director of Engineering" · appears as panellist: Panel Discussion: How to Build a Future-Proof VMS Architecture · page f5a091c7
+event mtdbenelux25: "MILESTONE TECHNOLOGY DAY 2025 BENELUX" 2025 Eindhoven-Best, NL 2025-05-08→2025-05-08 · page 67b62c05 · own new series "MILESTONE TECHNOLOGY DAY BENELUX"
+  presence Milestone Systems as organiser · page 67b62c05: "MILESTONE TECHNOLOGY DAY 2025 BENELUX - May 8"
+  person Sam Asahad: NEW contact @ Milestone Systems · appears as speaker: Your security, your way · page 67b62c05
+  person Thomas Bille: NEW contact @ Milestone Systems · appears as speaker: Milestone Product portfolio · page 67b62c05
+  person David Short: NEW contact @ Milestone Systems · appears as speaker: Why cloud matters in Physical Security · page 67b62c05
+  person Taylor Seidel: NEW contact @ Milestone Systems · appears as speaker: Milestone Roadmap – A small glimpse into the future · page 67b62c05
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Emerging Technology for Milestone: Project Hafnia · page 67b62c05
+  person Paul Dortmans: EXISTS at Milestone Systems (created earlier this run, police25) → link · appears as speaker: Tombola and Thank you Speech · page 67b62c05
+event mtdqatar25: "MILESTONE TECHNOLOGY DAY 2025 QATAR" 2025 Doha, QA 2025-05-27→2025-05-27 · page 94eb8a4c · own new series "MILESTONE TECHNOLOGY DAY QATAR"
+  presence Milestone Systems as organiser · page 94eb8a4c: "MILESTONE TECHNOLOGY DAY 2025 &bull; QATAR - May 27, 2025"
+event mxduk25: "MILESTONE XPERIENCE DAYS 2025 & VIP Gala Dinner: UK" 2025 Sutton Coldfield, GB 2025-06-03→2025-06-04 · page a9cee707 · joins series "MILESTONE XPERIENCE DAYS United Kingdom" (named in the file)
+  presence Milestone Systems as organiser · page a9cee707: "once again Milestone systems will host our"
+event mtdegypt25: "MILESTONE TECHNOLOGY DAY EGYPT 2025" 2025 Cairo, EG 2025-07-23→2025-07-23 · page 0502d09c · own new series "MILESTONE TECHNOLOGY DAY EGYPT"
+  presence Milestone Systems as organiser · page 0502d09c: "Milestone Technology Day Egypt 2025 - July 23, 2025"
+  person Mohamed Elnashar: NEW contact @ Milestone Systems as "Channel Business Manager - Levant & North Africa" · contact only (page role "contact for the event" is not an appearance) · page 438ce49c
+event mxdnordics25: "MILESTONE XPERIENCE DAYS NORDICS 2025" 2025 Stockholm, SE 2025-09-09→2025-09-09 · page 184befd4 · joins series "MILESTONE XPERIENCE DAYS Nordics" (named in the file)
+  presence Milestone Systems as organiser · page 184befd4: "once again Milestone Systems will host our"
+event mxddubai25: "MILESTONE XPERIENCE DAYS DUBAI 2025" 2025 Dubai, AE 2025-09-16→2025-09-17 · page 9583947d · joins series "MILESTONE XPERIENCE DAYS Middle East in Dubai" (named in the file)
+  presence Milestone Systems as organiser · page 9583947d: "Milestone XPerience Days Dubai"
+event mxddach25: "MILESTONE XPERIENCE DAYS DACH 2025" 2025 Frankfurt, DE 2025-09-25→2025-09-25 · page b67ae26f · joins series "MILESTONE XPERIENCE DAYS DACH" (named in the file)
+  presence Milestone Systems as organiser · page b67ae26f: "Milestone Systems is once again organising the"
+  person Markus Poth: NEW contact @ Milestone Systems as "Channel Business Manager CH" · appears as speaker: Willkommen zum Milestone XPerience Day · page b67ae26f
+  person Klaus Stürmann: NEW contact @ Milestone Systems as "Sales Manager DACH" · appears as speaker: DACH Update & Your Security, Your Way · page b67ae26f
+  person Taylor Seidel: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: The Milestone Product Portfolio; Milestone Product Roadmap · page b67ae26f
+  person David Short: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: Why Cloud Matters in Physical Security · page b67ae26f
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Project Hafnia: The Training and Application of Generative AI in Security · page b67ae26f
+event mtdpoland25: "MILESTONE TECHNOLOGY DAY POLAND 2025" 2025 Warsaw, PL 2025-10-30→2025-10-30 · page e6b87794 · own new series "MILESTONE TECHNOLOGY DAY POLAND"
+  presence Milestone Systems as organiser · page e6b87794: "We are excited to invite you to / Milestone Technology Day Poland"
+  person Michal Hillel: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Your security, your way · page e6b87794
+  person Borislava Kenarova: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Your security, your way · page e6b87794
+  person Sebastian Döllner: NEW contact @ Milestone Systems as "VP, Technology Partnerships & Open Platform" · appears as speaker: Empowering Innovation: Milestone's Open Platform · page e6b87794
+  person Tanya Tzigularova: NEW contact @ Milestone Systems as "Distribution Channel Manager" · appears as speaker: Beyond Security: Real-World Video Applications · page e6b87794
+  person Wojciech Graboń: NEW contact @ Milestone Systems as "Channel Business Manager" · appears as speaker: Beyond Security: Real-World Video Applications · page e6b87794
+  person Thomas Bille: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: Unlock the power of video with Milestone's portfolio · page e6b87794
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Project Hafnia · page e6b87794
+  person David Short: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: Why Cloud Matters in Physical Security · page e6b87794
+  person Florian Leibovici: EXISTS at Milestone Systems (created earlier this run, police25) → link · appears as speaker: Video Analytics: Instant Insights, Immediate Impact · page e6b87794
+event devsum25: "Milestone Developer Summit 2025" 2025 Copenhagen, DK (no dates) · page 02859ce0 · own new series "Milestone Developer Summit"
+  presence Milestone Systems as organiser · page 02859ce0: "The Milestone Developer Summit 2025, dedicated to innovators, developers, and te"
+  person Sebastian Döllner: EXISTS at Milestone Systems (created earlier this run, mtdpoland25) → link · contact only (page role "spokesperson" is not an appearance) · page 02859ce0
+  person Roland Harwood: NEW contact @ Milestone Systems as "Community Lead - Hafnia" · contact only (page role "named in the photo caption with the hackathon winner" is not an appearance) · page 02859ce0
+event mxdsaudi25: "MILESTONE XPERIENCE DAYS | SAUDI ARABIA 2025" 2025 Riyadh, SA 2025-11-11→2025-11-11 · page bd597c56 · joins series "MILESTONE XPERIENCE DAYS Saudi Arabia" (named in the file)
+  presence Milestone Systems as organiser · page bd597c56: "Milestone XPerience Days | Saudi Arabia 2025"
+event mxdsp26: "MILESTONE XPERIENCE DAYS SOUTH PACIFIC 2026" 2026 Port Douglas, Queensland, AU 2026-03-18→2026-03-19 · page 66263d69 · own new series "MILESTONE XPERIENCE DAYS SOUTH PACIFIC"
+  presence Milestone Systems as organiser · page 66263d69: "Milestone XPerience Days South Pacific"
+  person Jordan Cullis: NEW contact @ Milestone Systems as "Regional Director for Milestone Systems South Pacific" · contact only (page role "spokesperson" is not an appearance) · page c874c042
+event mtdbenelux26: "Milestone Technology Day Benelux 2026" 2026 Eindhoven – Best, NL 2026-05-07→2026-05-07 · page 462cd13b · joins series "MILESTONE TECHNOLOGY DAY BENELUX" (named in the file)
+  presence Milestone Systems as organiser · page 462cd13b: "Join us for Milestone Technology Day 2026 Benelux"
+  person Paul Dortmans: EXISTS at Milestone Systems (created earlier this run, police25) → link · appears as speaker: Welcome to What's Next: The Benelux Vision for Tomorrow · page 462cd13b
+  person Thomas Bille: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: The Milestone Roadmap: Turning Innovation into Impact · page 462cd13b
+  person David Short: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: Cloud without Compromise: The Hybrid Milestone Approach · page 462cd13b
+  person Gerard Otterspeer: NEW contact @ Milestone Systems as "Senior Sales Manager, Benelux" · appears as speaker: QSIGHT: Intelligentie die werkt in de echte wereld · page 462cd13b
+  person Gijs van den Heuvel: NEW contact @ Milestone Systems as "Senior Global Technology Partner Manager" · appears as speaker: QSIGHT: Intelligentie die werkt in de echte wereld · page 462cd13b
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Video AI: Let's be Accurate · page 462cd13b
+event mtdpoland26: "Milestone Technology Day Poland 2026" 2026 Warsaw, PL 2026-10-14→2026-10-14 · page 22e6c6a6 · joins series "MILESTONE TECHNOLOGY DAY POLAND" (named in the file)
+  presence Milestone Systems as organiser · page 22e6c6a6: "Milestone Systems and leading technology partners showcase"
+  person Michal Hillel: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Making the Right Choices in the AI Era · page 22e6c6a6
+  person Thomas Bille: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: The Milestone Roadmap: Turning Innovation into Impact · page 22e6c6a6
+event devsum26: "Milestone Developer Summit 2026" 2026 Copenhagen, DK 2026-11-10→2026-11-11 · page 98b02729 · joins series "Milestone Developer Summit" (named in the file)
+  presence Milestone Systems as organiser · page 98b02729: "Milestone Developer Summit 2026 / November 10-11, 2026 / Copenhagen, Denmark"
+  person Jeppe Frandsen: NEW contact @ Milestone Systems as "CEO" · appears as speaker: Welcome from Milestone Systems CEO · page 98b02729
+  person Andrew Burnett: EXISTS at Milestone Systems (created earlier this run, iscw26) → link · appears as speaker: Technology Vision: Shaping What’s Next · page 98b02729
+  person Sebastian Dollner: EXISTS at Milestone Systems (created earlier this run, mtdpoland25) → link · appears as speaker: The Future of the Milestone Technology Ecosystem · page 98b02729
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Cascading Analytics · page 98b02729
+  person Ed Mauser: NEW contact @ Milestone Systems as "VP Data & AI Services" · appears as speaker: Introduction Milestone Data & AI Services · page 98b02729
+  person Dylan Hecklau: NEW contact @ Milestone Systems as "Director Product Management" · appears as speaker: Beyond Integration: Turning Innovation into Customer Value · page 98b02729
+  person Yuvarani Ganesan: NEW contact @ Milestone Systems as "Lead Product Manager for Developer Experience" · appears as speaker: Beyond Integration: Turning Innovation into Customer Value · page 98b02729
+  person Riccardo Conti: NEW contact @ Milestone Systems as "Software Engineer, Experience Development Surveil" · appears as speaker: AI Workflows for Fast and Secure MFE Development · page 98b02729
+event mxdus26: "Milestone XPerience Days USA 2026" 2026 Las Vegas, US 2026-06-03→2026-06-04 · page 0d98dfc7 · own new series "Milestone XPerience Days USA"
+  presence Milestone Systems as organiser · page 0d98dfc7: "Milestone XPerience Days USA 2026"
+  person Andrew Burnett: EXISTS at Milestone Systems (created earlier this run, iscw26) → link · appears as speaker: fireside chat on day two of MXD · page 9a6c049b
+  person Tim Palmquist: EXISTS at Milestone Systems (created earlier this run, iscw25) → link · contact only (page role "spokesperson" is not an appearance) · page 9a6c049b
+
+DRY RUN SUMMARY: 46 editions in the file · would load 43 (new series 41, joined an existing series 2: Trygg & Säker; Infopol Xpo) · presences exhibitor 14, presenter 1, organiser 27 · people 40 new, 27 linked · appearances speaker 48, panellist 1 · contact only 18 · held 0 · skipped/failed 1 · left out 3
+
+LEFT OUT (listed, not loaded):
+LEFT OUT event intersec25 "Intersec 2025" 2025: role "participant (the page does not say exhibitor or booth)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Louise Bou Rached (spokesperson) · page 61cb096f
+LEFT OUT event ess25 "ESS+ 2025 International Security Fair" 2025: role "participant (the page says it will participate; no booth given)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks · page c3ac9dc0
+LEFT OUT event adria25 "Adria Security Summit 2025" 2025: role "award winner (a&s Adria Awards, Video Surveillance)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Michal Hillel (spokesperson) · page cf26fd47
+
+==== Re-run after the partner was added (18 Nov 2026) ====
+# The partner "Milestone Systems" now exists: account 475e953a-89be-4257-8883-2706ef89c5c3 (vendor, alias "Milestone" as written on the
+# integrations labels), partner fb9e82c7-a975-431b-b1a7-7ad83305d9eb (technology), from partners-from-integrations.mts --write.
+
+# Dry run
+DRY RUN
+partner Milestone Systems → account [475e953a-89be-4257-8883-2706ef89c5c3]
+event iscw25: "ISC West 2025" 2025 Las Vegas, US 2025-03-31→2025-04-04 · page 9df96f25 · own new series "ISC West"
+  presence Milestone Systems as exhibitor (booth 18053) · page 9df96f25: "is exhibiting and speaking at ISC West 2025"
+  presence Milestone Systems as presenter (booth 18053) · page 9df96f25: "is exhibiting and speaking at ISC West 2025"
+  person Morten Illum: NEW contact @ Milestone Systems as "Chief Revenue Officer" · contact only (page role "spokesperson" is not an appearance) · page 9df96f25
+  person Tim Palmquist: NEW contact @ Milestone Systems as "Vice President of Milestone Systems Americas" · contact only (page role "spokesperson" is not an appearance) · page 9df96f25
+  person Rahul Yadav: NEW contact @ Milestone Systems as "Chief Technology Officer" · contact only (page role "spokesperson" is not an appearance) · page 9df96f25
+event iscw26: "ISC West 2026" 2026 Las Vegas, US 2026-03-23→2026-03-27 · page 622b5d20 · joins series "ISC West" (named in the file)
+  presence Milestone Systems as exhibitor (booth 18053) · page 622b5d20: "the Milestone booth (#18053)"
+  person Andrew Burnett: NEW contact @ Milestone Systems as "Chief Technology Officer" · contact only (page role "spokesperson" is not an appearance) · page ffcbb54c
+event gsx24: "GSX 2024" 2024 US (no dates) · page d01f6e45 · own new series "GSX"
+  presence Milestone Systems as exhibitor (booth 1675) · page d01f6e45: "See it at GSX 2024 Booth #1675"
+event gsx25: "Global Security Exchange (GSX) 2025" 2025 New Orleans, US 2025-09-29→2025-10-01 · page 1fc05db5 · joins series "GSX" (named in the file)
+  presence Milestone Systems as exhibitor (booth 719) · page 1fc05db5: "Global Security Exchange (GSX) 2025, Sept. 29-Oct. 1 in New Orleans (Booth 719)"
+  person Tim Palmquist: EXISTS at Milestone Systems (created earlier this run, iscw25) → link · contact only (page role "spokesperson" is not an appearance) · page 1fc05db5
+event gsx26: "GSX 2026" 2026 US (no dates) · page d01f6e45 · joins series "GSX" (named in the file)
+  presence Milestone Systems as exhibitor (booth 2312) · page d01f6e45: "GSX 2026 booth 2312"
+event iacp25: "International Association of Chiefs of Police (IACP) Conference" 2025 Denver, US 2025-10-18→2025-10-21 · page 1fc05db5 · own new series "International Association of Chiefs of Police (IACP) Conference"
+  presence Milestone Systems as exhibitor (booth 4011) · page 1fc05db5: "International Association of Chiefs of Police (IACP) Conference, Oct. 18-21 in D"
+  person Tim Palmquist: EXISTS at Milestone Systems (created earlier this run, iscw25) → link · contact only (page role "spokesperson" is not an appearance) · page 1fc05db5
+event intersec24: "Intersec 2024" 2024 AE (no dates) · page d05b9bf8 · own new series "Intersec"
+  presence Milestone Systems as exhibitor · page d05b9bf8: "Among the top exhibitors, Milestone Systems"
+LEFT OUT event intersec25 "Intersec 2025" 2025: role "participant (the page does not say exhibitor or booth)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Louise Bou Rached (spokesperson) · page 61cb096f
+event intersec26: "Intersec Dubai 2026" 2026 Dubai, AE (no dates) · page 56db8ddb · joins series "Intersec" (named in the file)
+  presence Milestone Systems as exhibitor (booth H1S24) · page 56db8ddb: "Milestone Systems will be present at booth H1S24 at Intersec Dubai."
+  person Louise Bou Rached: NEW contact @ Milestone Systems as "Director – Middle East, Turkey and Africa" · contact only (page role "spokesperson" is not an appearance) · page 56db8ddb
+  person Martin Stockfleth Larsen: NEW contact @ Milestone Systems as "Chief Marketing Officer" · contact only (page role "interviewed at the show" is not an appearance) · page 9da3475b
+event intersecksa25: "Intersec Saudi Arabia 2025" 2025 SA (no dates) · page 5d009a7a · own new series "Intersec Saudi Arabia"
+  presence Milestone Systems as exhibitor · page 5d009a7a: "Milestone Systems will showcase its latest innovations at Intersec Saudi Arabia "
+  person Louise Bou Rached: EXISTS at Milestone Systems (created earlier this run, intersec26) → link · contact only (page role "spokesperson" is not an appearance) · page 5d009a7a
+  person Firas Al-Beiruti: NEW contact @ Milestone Systems as "KSA Country Manager" · contact only (page role "spokesperson" is not an appearance) · page 5d009a7a
+event essen26: "Security Essen 2026" 2026 Essen, DE 2026-09-22→2026-09-25 · page f19ae7dc · own new series "Security Essen"
+  presence Milestone Systems as exhibitor (booth Halle 5, Stand 5A17) · page f19ae7dc: "Weitere Informationen erhalten Besucher auf der Security Essen in Halle 5, Stand"
+  person Line Bang Riecke Hjardemaal: NEW contact @ Milestone Systems as "Vice President Western Europe" · contact only (page role "spokesperson" is not an appearance) · page f19ae7dc
+event asial25: "Security Exhibition & Conference" 2025 AU (no dates) · page 9edf9f98 · own new series "Security Exhibition & Conference" (closest "EENA Conference & Exhibition" 0.63, a different event)
+  presence Milestone Systems as exhibitor (booth W41) · page 9edf9f98: "Make sure you visit them at stand W41 at the Security Exhibition & Conference"
+  person Maddie Nguyen: NEW contact @ Milestone Systems as "Marketing Specialist" · contact only (page role "interviewed before the show" is not an appearance) · page 9edf9f98
+event asial26: "ASIAL Security Exhibition 2026" 2026 Sydney, AU (no dates) · page 753946ae · joins series "Security Exhibition & Conference" (named in the file)
+  presence Milestone Systems as exhibitor · page 753946ae: "thank everyone who visited the Milestone stand"
+event esm25: "Expo Seguridad México 2025" 2025 Ciudad de México, MX 2025-06-24→2025-06-26 · page c712efeb · own new series "Expo Seguridad México"
+  presence Milestone Systems as exhibitor (booth 3035) · page c712efeb: "Milestone esta-rá ubicado en el estand 3035 de la feria"
+  person José Brito: NEW contact @ Milestone Systems as "Solutions Engineering Manager LATAM" · contact only (page role "spokesperson" is not an appearance) · page c712efeb
+LEFT OUT event ess25 "ESS+ 2025 International Security Fair" 2025: role "participant (the page says it will participate; no booth given)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks · page c3ac9dc0
+LEFT OUT event adria25 "Adria Security Summit 2025" 2025: role "award winner (a&s Adria Awards, Video Surveillance)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Michal Hillel (spokesperson) · page cf26fd47
+event bss26: "Bulgarian Security Summit" 2026 Sofia, BG 2026-10-28→2026-10-29 · page be3c1871 · own new series "Bulgarian Security Summit"
+  person Andrew Burnett: EXISTS at Milestone Systems (created earlier this run, iscw26) → link · appears as speaker: Making the Right Choices in the AI Era · page be3c1871
+event trygg26: "Trygg & Säker" 2026 Helsingborg, SE (no dates) · page 1776ab60 · joins series "Trygg & Säker" (named in the file)
+  person Mats Ståhl: NEW contact @ Milestone Systems as "Western Europe Key Account Manager" · appears as speaker: Framtidens videoövervakning – data, teknik och nya regelverk · page 1776ab60
+event infopol26: "INFOPOL | XPO112" 2026 Kortrijk, BE (no dates) · page 7fd13d1a · joins series "Infopol Xpo" (named in the file)
+  presence Milestone Systems as exhibitor (booth 3120) · page 7fd13d1a: "MILESTONE SYSTEMS / BREDA / NL / 3120"
+event police25: "Police Summit 2025: A 360° View on the Future of Policing" 2025 Brussels, BE 2025-09-17→2025-09-17 · page 7dbbaaa7 · own new series "Police Summit : A 360° View on the Future of Policing"
+  presence Milestone Systems as organiser · page 7dbbaaa7: "Official Opening & Guest Registration / 802 Networks & Milestone"
+  person Paul Dortmans: NEW contact @ Milestone Systems · appears as speaker: Opening Remarks & Strategic Context · page 7dbbaaa7
+  person Frederik Claus: NEW contact @ Milestone Systems · appears as speaker: Milestone Xprotect: Benefits for Policing · page 7dbbaaa7
+  SKIP person Dave Müller: name or title words not on the event's pages
+  person Florian Leibovici: NEW contact @ Milestone Systems · appears as speaker: Instant insights, immediate impact with video analytics · page 7dbbaaa7
+  person Roy Band: NEW contact @ Milestone Systems · appears as speaker: Next Gen AI in Security - Glimpse into the Future · page 7dbbaaa7
+event mxdasia24: "Milestone XPerience Days 2024 Asia and SPAC" 2024 Jakarta, ID 2024-05-13→2024-05-15 · page 6b94dbfb · own new series "Milestone XPerience Days Asia and SPAC"
+  presence Milestone Systems as organiser · page 6b94dbfb: "Milestone XPerience Days 2024 Asia and SPAC will be held on"
+event mxdnordics24: "MILESTONE XPERIENCE DAYS Nordics 2024" 2024 Gothenburg, SE 2024-05-21→2024-05-21 · page 219c8e5b · own new series "MILESTONE XPERIENCE DAYS Nordics"
+  presence Milestone Systems as organiser · page 219c8e5b: "we will again be hosting a MILESTONE XPERIENCE DAYS Nordics 2024"
+event mxdbenelux24: "MILESTONE XPERIENCE DAYS Benelux 2024" 2024 Eindhoven, NL 2024-06-07→2024-06-07 · page c8d35363 · own new series "MILESTONE XPERIENCE DAYS Benelux"
+  presence Milestone Systems as organiser · page c8d35363: "MILESTONE XPERIENCE DAYS Benelux 2024 - June 7"
+event mxdegypt24: "MILESTONE XPERIENCE DAYS Egypt 2024" 2024 Cairo Heliopolis, EG 2024-07-24→2024-07-24 · page e3492284 · own new series "MILESTONE XPERIENCE DAYS Egypt"
+  presence Milestone Systems as organiser · page e3492284: "we will again be hosting a MILESTONE XPERIENCE DAYS Egypt 2024"
+event mxddubai24: "MILESTONE XPERIENCE DAYS Middle East in Dubai 2024" 2024 Dubai, AE 2024-09-09→2024-09-10 · page d1d24e9e · own new series "MILESTONE XPERIENCE DAYS Middle East in Dubai"
+  presence Milestone Systems as organiser · page d1d24e9e: "we will again be hosting a MILESTONE XPERIENCE DAYS Middle East in Dubai 2024"
+event mxdfrance24: "MILESTONE XPERIENCE DAYS France 2024" 2024 Paris, FR 2024-09-12→2024-09-12 · page d21430e0 · own new series "MILESTONE XPERIENCE DAYS France"
+  presence Milestone Systems as organiser · page d21430e0: "we will again be hosting a MILESTONE XPERIENCE DAYS France 2024"
+event mxduk24: "MILESTONE XPERIENCE DAYS United Kingdom 2024" 2024 Sutton Coldfield, GB 2024-09-18→2024-09-18 · page 1c38856d · own new series "MILESTONE XPERIENCE DAYS United Kingdom"
+  presence Milestone Systems as organiser · page 1c38856d: "we will again be hosting a MILESTONE XPERIENCE DAYS United Kingdom 2024"
+event mxditalia24: "MILESTONE XPERIENCE DAYS Italia 2024" 2024 Milano, IT 2024-09-23→2024-09-23 · page 972363df · own new series "MILESTONE XPERIENCE DAYS Italia"
+  presence Milestone Systems as organiser · page 972363df: "MILESTONE XPERIENCE DAYS Italia 2024 - September 23"
+event mxdsaudi24: "MILESTONE XPERIENCE DAYS Saudi Arabia 2024" 2024 Riyadh, SA 2024-11-12→2024-11-12 · page c406bfb3 · own new series "MILESTONE XPERIENCE DAYS Saudi Arabia"
+  presence Milestone Systems as organiser · page c406bfb3: "MILESTONE XPERIENCE DAYS Saudi Arabia 2024 - November 12"
+event mxddach24: "MILESTONE XPERIENCE DAYS DACH 2024" 2024 München, DE 2024-11-14→2024-11-14 · page 7aa8a8fe · own new series "MILESTONE XPERIENCE DAYS DACH"
+  presence Milestone Systems as organiser · page 7aa8a8fe: "MILESTONE XPERIENCE DAYS DACH 2024 - November 14"
+event mtdromania25: "MILESTONE TECHNOLOGY DAY 2025 ROMANIA" 2025 Bucharest, RO 2025-04-16→2025-04-16 · page f5a091c7 · own new series "MILESTONE TECHNOLOGY DAY ROMANIA"
+  presence Milestone Systems as organiser · page f5a091c7: "We are excited to invite you to / Milestone Technology Day Romania"
+  person Borislava Kenarova: NEW contact @ Milestone Systems as "Regional Sales Manager" · appears as speaker: Milestone in the Region · page f5a091c7
+  person Michal Hillel: NEW contact @ Milestone Systems as "Sales Director" · appears as speaker: Your security, your way · page f5a091c7
+  person Harel Benbenisti: NEW contact @ Milestone Systems as "Analytics Business Manager" · appears as speaker: The ROI of AI-Driven Video Analytics · page f5a091c7
+  person Martyn Beech: NEW contact @ Milestone Systems as "VSaaS Solution Engineer" · appears as speaker: The Rise of Cloud and hybrid VMS · page f5a091c7
+  person Barry Norton: NEW contact @ Milestone Systems as "Fellow, Emerging Products" · appears as speaker: The Promise of Generative AI in the Physical Security Industry · page f5a091c7
+  person Kliment Todorov: NEW contact @ Milestone Systems as "Director of Engineering" · appears as panellist: Panel Discussion: How to Build a Future-Proof VMS Architecture · page f5a091c7
+event mtdbenelux25: "MILESTONE TECHNOLOGY DAY 2025 BENELUX" 2025 Eindhoven-Best, NL 2025-05-08→2025-05-08 · page 67b62c05 · own new series "MILESTONE TECHNOLOGY DAY BENELUX"
+  presence Milestone Systems as organiser · page 67b62c05: "MILESTONE TECHNOLOGY DAY 2025 BENELUX - May 8"
+  person Sam Asahad: NEW contact @ Milestone Systems · appears as speaker: Your security, your way · page 67b62c05
+  person Thomas Bille: NEW contact @ Milestone Systems · appears as speaker: Milestone Product portfolio · page 67b62c05
+  person David Short: NEW contact @ Milestone Systems · appears as speaker: Why cloud matters in Physical Security · page 67b62c05
+  person Taylor Seidel: NEW contact @ Milestone Systems · appears as speaker: Milestone Roadmap – A small glimpse into the future · page 67b62c05
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Emerging Technology for Milestone: Project Hafnia · page 67b62c05
+  person Paul Dortmans: EXISTS at Milestone Systems (created earlier this run, police25) → link · appears as speaker: Tombola and Thank you Speech · page 67b62c05
+event mtdqatar25: "MILESTONE TECHNOLOGY DAY 2025 QATAR" 2025 Doha, QA 2025-05-27→2025-05-27 · page 94eb8a4c · own new series "MILESTONE TECHNOLOGY DAY QATAR"
+  presence Milestone Systems as organiser · page 94eb8a4c: "MILESTONE TECHNOLOGY DAY 2025 &bull; QATAR - May 27, 2025"
+event mxduk25: "MILESTONE XPERIENCE DAYS 2025 & VIP Gala Dinner: UK" 2025 Sutton Coldfield, GB 2025-06-03→2025-06-04 · page a9cee707 · joins series "MILESTONE XPERIENCE DAYS United Kingdom" (named in the file)
+  presence Milestone Systems as organiser · page a9cee707: "once again Milestone systems will host our"
+event mtdegypt25: "MILESTONE TECHNOLOGY DAY EGYPT 2025" 2025 Cairo, EG 2025-07-23→2025-07-23 · page 0502d09c · own new series "MILESTONE TECHNOLOGY DAY EGYPT"
+  presence Milestone Systems as organiser · page 0502d09c: "Milestone Technology Day Egypt 2025 - July 23, 2025"
+  person Mohamed Elnashar: NEW contact @ Milestone Systems as "Channel Business Manager - Levant & North Africa" · contact only (page role "contact for the event" is not an appearance) · page 438ce49c
+event mxdnordics25: "MILESTONE XPERIENCE DAYS NORDICS 2025" 2025 Stockholm, SE 2025-09-09→2025-09-09 · page 184befd4 · joins series "MILESTONE XPERIENCE DAYS Nordics" (named in the file)
+  presence Milestone Systems as organiser · page 184befd4: "once again Milestone Systems will host our"
+event mxddubai25: "MILESTONE XPERIENCE DAYS DUBAI 2025" 2025 Dubai, AE 2025-09-16→2025-09-17 · page 9583947d · joins series "MILESTONE XPERIENCE DAYS Middle East in Dubai" (named in the file)
+  presence Milestone Systems as organiser · page 9583947d: "Milestone XPerience Days Dubai"
+event mxddach25: "MILESTONE XPERIENCE DAYS DACH 2025" 2025 Frankfurt, DE 2025-09-25→2025-09-25 · page b67ae26f · joins series "MILESTONE XPERIENCE DAYS DACH" (named in the file)
+  presence Milestone Systems as organiser · page b67ae26f: "Milestone Systems is once again organising the"
+  person Markus Poth: NEW contact @ Milestone Systems as "Channel Business Manager CH" · appears as speaker: Willkommen zum Milestone XPerience Day · page b67ae26f
+  person Klaus Stürmann: NEW contact @ Milestone Systems as "Sales Manager DACH" · appears as speaker: DACH Update & Your Security, Your Way · page b67ae26f
+  person Taylor Seidel: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: The Milestone Product Portfolio; Milestone Product Roadmap · page b67ae26f
+  person David Short: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: Why Cloud Matters in Physical Security · page b67ae26f
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Project Hafnia: The Training and Application of Generative AI in Security · page b67ae26f
+event mtdpoland25: "MILESTONE TECHNOLOGY DAY POLAND 2025" 2025 Warsaw, PL 2025-10-30→2025-10-30 · page e6b87794 · own new series "MILESTONE TECHNOLOGY DAY POLAND"
+  presence Milestone Systems as organiser · page e6b87794: "We are excited to invite you to / Milestone Technology Day Poland"
+  person Michal Hillel: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Your security, your way · page e6b87794
+  person Borislava Kenarova: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Your security, your way · page e6b87794
+  person Sebastian Döllner: NEW contact @ Milestone Systems as "VP, Technology Partnerships & Open Platform" · appears as speaker: Empowering Innovation: Milestone's Open Platform · page e6b87794
+  person Tanya Tzigularova: NEW contact @ Milestone Systems as "Distribution Channel Manager" · appears as speaker: Beyond Security: Real-World Video Applications · page e6b87794
+  person Wojciech Graboń: NEW contact @ Milestone Systems as "Channel Business Manager" · appears as speaker: Beyond Security: Real-World Video Applications · page e6b87794
+  person Thomas Bille: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: Unlock the power of video with Milestone's portfolio · page e6b87794
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Project Hafnia · page e6b87794
+  person David Short: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: Why Cloud Matters in Physical Security · page e6b87794
+  person Florian Leibovici: EXISTS at Milestone Systems (created earlier this run, police25) → link · appears as speaker: Video Analytics: Instant Insights, Immediate Impact · page e6b87794
+event devsum25: "Milestone Developer Summit 2025" 2025 Copenhagen, DK (no dates) · page 02859ce0 · own new series "Milestone Developer Summit"
+  presence Milestone Systems as organiser · page 02859ce0: "The Milestone Developer Summit 2025, dedicated to innovators, developers, and te"
+  person Sebastian Döllner: EXISTS at Milestone Systems (created earlier this run, mtdpoland25) → link · contact only (page role "spokesperson" is not an appearance) · page 02859ce0
+  person Roland Harwood: NEW contact @ Milestone Systems as "Community Lead - Hafnia" · contact only (page role "named in the photo caption with the hackathon winner" is not an appearance) · page 02859ce0
+event mxdsaudi25: "MILESTONE XPERIENCE DAYS | SAUDI ARABIA 2025" 2025 Riyadh, SA 2025-11-11→2025-11-11 · page bd597c56 · joins series "MILESTONE XPERIENCE DAYS Saudi Arabia" (named in the file)
+  presence Milestone Systems as organiser · page bd597c56: "Milestone XPerience Days | Saudi Arabia 2025"
+event mxdsp26: "MILESTONE XPERIENCE DAYS SOUTH PACIFIC 2026" 2026 Port Douglas, Queensland, AU 2026-03-18→2026-03-19 · page 66263d69 · own new series "MILESTONE XPERIENCE DAYS SOUTH PACIFIC"
+  presence Milestone Systems as organiser · page 66263d69: "Milestone XPerience Days South Pacific"
+  person Jordan Cullis: NEW contact @ Milestone Systems as "Regional Director for Milestone Systems South Pacific" · contact only (page role "spokesperson" is not an appearance) · page c874c042
+event mtdbenelux26: "Milestone Technology Day Benelux 2026" 2026 Eindhoven – Best, NL 2026-05-07→2026-05-07 · page 462cd13b · joins series "MILESTONE TECHNOLOGY DAY BENELUX" (named in the file)
+  presence Milestone Systems as organiser · page 462cd13b: "Join us for Milestone Technology Day 2026 Benelux"
+  person Paul Dortmans: EXISTS at Milestone Systems (created earlier this run, police25) → link · appears as speaker: Welcome to What's Next: The Benelux Vision for Tomorrow · page 462cd13b
+  person Thomas Bille: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: The Milestone Roadmap: Turning Innovation into Impact · page 462cd13b
+  person David Short: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: Cloud without Compromise: The Hybrid Milestone Approach · page 462cd13b
+  person Gerard Otterspeer: NEW contact @ Milestone Systems as "Senior Sales Manager, Benelux" · appears as speaker: QSIGHT: Intelligentie die werkt in de echte wereld · page 462cd13b
+  person Gijs van den Heuvel: NEW contact @ Milestone Systems as "Senior Global Technology Partner Manager" · appears as speaker: QSIGHT: Intelligentie die werkt in de echte wereld · page 462cd13b
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Video AI: Let's be Accurate · page 462cd13b
+event mtdpoland26: "Milestone Technology Day Poland 2026" 2026 Warsaw, PL 2026-10-14→2026-10-14 · page 22e6c6a6 · joins series "MILESTONE TECHNOLOGY DAY POLAND" (named in the file)
+  presence Milestone Systems as organiser · page 22e6c6a6: "Milestone Systems and leading technology partners showcase"
+  person Michal Hillel: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Making the Right Choices in the AI Era · page 22e6c6a6
+  person Thomas Bille: EXISTS at Milestone Systems (created earlier this run, mtdbenelux25) → link · appears as speaker: The Milestone Roadmap: Turning Innovation into Impact · page 22e6c6a6
+event devsum26: "Milestone Developer Summit 2026" 2026 Copenhagen, DK 2026-11-10→2026-11-11 · page 98b02729 · joins series "Milestone Developer Summit" (named in the file)
+  presence Milestone Systems as organiser · page 98b02729: "Milestone Developer Summit 2026 / November 10-11, 2026 / Copenhagen, Denmark"
+  person Jeppe Frandsen: NEW contact @ Milestone Systems as "CEO" · appears as speaker: Welcome from Milestone Systems CEO · page 98b02729
+  person Andrew Burnett: EXISTS at Milestone Systems (created earlier this run, iscw26) → link · appears as speaker: Technology Vision: Shaping What’s Next · page 98b02729
+  person Sebastian Dollner: EXISTS at Milestone Systems (created earlier this run, mtdpoland25) → link · appears as speaker: The Future of the Milestone Technology Ecosystem · page 98b02729
+  person Barry Norton: EXISTS at Milestone Systems (created earlier this run, mtdromania25) → link · appears as speaker: Cascading Analytics · page 98b02729
+  person Ed Mauser: NEW contact @ Milestone Systems as "VP Data & AI Services" · appears as speaker: Introduction Milestone Data & AI Services · page 98b02729
+  person Dylan Hecklau: NEW contact @ Milestone Systems as "Director Product Management" · appears as speaker: Beyond Integration: Turning Innovation into Customer Value · page 98b02729
+  person Yuvarani Ganesan: NEW contact @ Milestone Systems as "Lead Product Manager for Developer Experience" · appears as speaker: Beyond Integration: Turning Innovation into Customer Value · page 98b02729
+  person Riccardo Conti: NEW contact @ Milestone Systems as "Software Engineer, Experience Development Surveil" · appears as speaker: AI Workflows for Fast and Secure MFE Development · page 98b02729
+event mxdus26: "Milestone XPerience Days USA 2026" 2026 Las Vegas, US 2026-06-03→2026-06-04 · page 0d98dfc7 · own new series "Milestone XPerience Days USA"
+  presence Milestone Systems as organiser · page 0d98dfc7: "Milestone XPerience Days USA 2026"
+  person Andrew Burnett: EXISTS at Milestone Systems (created earlier this run, iscw26) → link · appears as speaker: fireside chat on day two of MXD · page 9a6c049b
+  person Tim Palmquist: EXISTS at Milestone Systems (created earlier this run, iscw25) → link · contact only (page role "spokesperson" is not an appearance) · page 9a6c049b
+
+DRY RUN SUMMARY: 46 editions in the file · would load 43 (new series 41, joined an existing series 2: Trygg & Säker; Infopol Xpo) · presences exhibitor 14, presenter 1, organiser 27 · people 40 new, 27 linked · appearances speaker 48, panellist 1 · contact only 18 · held 0 · skipped/failed 1 · left out 3
+
+LEFT OUT (listed, not loaded):
+LEFT OUT event intersec25 "Intersec 2025" 2025: role "participant (the page does not say exhibitor or booth)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Louise Bou Rached (spokesperson) · page 61cb096f
+LEFT OUT event ess25 "ESS+ 2025 International Security Fair" 2025: role "participant (the page says it will participate; no booth given)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks · page c3ac9dc0
+LEFT OUT event adria25 "Adria Security Summit 2025" 2025: role "award winner (a&s Adria Awards, Video Surveillance)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Michal Hillel (spokesperson) · page cf26fd47
+
+# --write
+WRITE
+partner Milestone Systems → account [475e953a-89be-4257-8883-2706ef89c5c3]
+ADDED event iscw25: ISC West 2025 [3a127484-15d1-4407-a78c-43d436b8fd9c] · dates 2025-03-31→2025-04-04 · from "ISC West 2025"
+  ADDED presence Milestone Systems as exhibitor (booth 18053) · page 9df96f25: "is exhibiting and speaking at ISC West 2025"
+  ADDED presence Milestone Systems as presenter (booth 18053) · page 9df96f25: "is exhibiting and speaking at ISC West 2025"
+  CREATE person Morten Illum → [7048df06-a218-45e8-adac-f316b19e43d5] @ Milestone Systems as "Chief Revenue Officer" · page 9df96f25
+    contact only (page role "spokesperson" is not an appearance)
+  CREATE person Tim Palmquist → [edb46745-8b07-4766-820f-9131259b7ed6] @ Milestone Systems as "Vice President of Milestone Systems Americas" · page 9df96f25
+    contact only (page role "spokesperson" is not an appearance)
+  CREATE person Rahul Yadav → [49f01c57-e3a0-4e51-9202-c5b5d0f8f6c4] @ Milestone Systems as "Chief Technology Officer" · page 9df96f25
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event iscw26: ISC West 2026 [8a354c9c-f6a4-4c59-af33-73892f13b14e] · dates 2026-03-23→2026-03-27 · from "ISC West 2026"
+  ADDED presence Milestone Systems as exhibitor (booth 18053) · page 622b5d20: "the Milestone booth (#18053)"
+  CREATE person Andrew Burnett → [7e50748d-24ef-472b-a6de-7b7e665d15ea] @ Milestone Systems as "Chief Technology Officer" · page ffcbb54c
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event gsx24: GSX 2024 [9e553c93-0ae1-456c-bda9-1d81c14e3e74] · from "GSX 2024"
+  ADDED presence Milestone Systems as exhibitor (booth 1675) · page d01f6e45: "See it at GSX 2024 Booth #1675"
+ADDED event gsx25: GSX 2025 [d13d78bc-ce39-4ecb-95ec-db2aa81f739e] · dates 2025-09-29→2025-10-01 · from "Global Security Exchange (GSX) 2025"
+  ADDED presence Milestone Systems as exhibitor (booth 719) · page 1fc05db5: "Global Security Exchange (GSX) 2025, Sept. 29-Oct. 1 in New Orleans (Booth 719)"
+  LINK person Tim Palmquist → [edb46745-8b07-4766-820f-9131259b7ed6] (already at Milestone Systems)
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event gsx26: GSX 2026 [8da1a068-7ca4-4558-baaa-0024e817164b] · from "GSX 2026"
+  ADDED presence Milestone Systems as exhibitor (booth 2312) · page d01f6e45: "GSX 2026 booth 2312"
+ADDED event iacp25: International Association of Chiefs of Police (IACP) Conference 2025 [890970a4-3d46-44e1-9c2a-4a3d5cc0287d] · dates 2025-10-18→2025-10-21 · from "International Association of Chiefs of Police (IACP) Conference"
+  ADDED presence Milestone Systems as exhibitor (booth 4011) · page 1fc05db5: "International Association of Chiefs of Police (IACP) Conference, Oct. 18-21 in D"
+  LINK person Tim Palmquist → [edb46745-8b07-4766-820f-9131259b7ed6] (already at Milestone Systems)
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event intersec24: Intersec 2024 [66ad3bbf-73e3-4a1e-84d4-ac218086be19] · from "Intersec 2024"
+  ADDED presence Milestone Systems as exhibitor · page d05b9bf8: "Among the top exhibitors, Milestone Systems"
+LEFT OUT event intersec25 "Intersec 2025" 2025: role "participant (the page does not say exhibitor or booth)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Louise Bou Rached (spokesperson) · page 61cb096f
+ADDED event intersec26: Intersec 2026 [217e0832-4d18-4aa9-a223-6c8f76036289] · from "Intersec Dubai 2026"
+  ADDED presence Milestone Systems as exhibitor (booth H1S24) · page 56db8ddb: "Milestone Systems will be present at booth H1S24 at Intersec Dubai."
+  CREATE person Louise Bou Rached → [b739e294-4456-4637-8509-57dcc04743d5] @ Milestone Systems as "Director – Middle East, Turkey and Africa" · page 56db8ddb
+    contact only (page role "spokesperson" is not an appearance)
+  CREATE person Martin Stockfleth Larsen → [343ca6d7-953d-476d-a095-7f8b642bdb76] @ Milestone Systems as "Chief Marketing Officer" · page 9da3475b
+    contact only (page role "interviewed at the show" is not an appearance)
+ADDED event intersecksa25: Intersec Saudi Arabia 2025 [40e8bdac-582b-473c-9aca-25ec555a437b] · from "Intersec Saudi Arabia 2025"
+  ADDED presence Milestone Systems as exhibitor · page 5d009a7a: "Milestone Systems will showcase its latest innovations at Intersec Saudi Arabia "
+  LINK person Louise Bou Rached → [b739e294-4456-4637-8509-57dcc04743d5] (already at Milestone Systems)
+    contact only (page role "spokesperson" is not an appearance)
+  CREATE person Firas Al-Beiruti → [ae320d0f-cd44-4f49-953d-d5ef7c4446a8] @ Milestone Systems as "KSA Country Manager" · page 5d009a7a
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event essen26: Security Essen 2026 [76ff4a65-2165-4eb8-8a08-55870d2479a9] · dates 2026-09-22→2026-09-25 · from "Security Essen 2026"
+  ADDED presence Milestone Systems as exhibitor (booth Halle 5, Stand 5A17) · page f19ae7dc: "Weitere Informationen erhalten Besucher auf der Security Essen in Halle 5, Stand"
+  CREATE person Line Bang Riecke Hjardemaal → [f1d3bf52-5124-4095-89a6-eaa3ff8416c9] @ Milestone Systems as "Vice President Western Europe" · page f19ae7dc
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event asial25: Security Exhibition & Conference 2025 [911ccbb7-e94d-442b-84f6-e05bd1888025] · from "Security Exhibition & Conference"
+  ADDED presence Milestone Systems as exhibitor (booth W41) · page 9edf9f98: "Make sure you visit them at stand W41 at the Security Exhibition & Conference"
+  CREATE person Maddie Nguyen → [b58c530c-4938-4262-a636-b24ed64d6d13] @ Milestone Systems as "Marketing Specialist" · page 9edf9f98
+    contact only (page role "interviewed before the show" is not an appearance)
+ADDED event asial26: Security Exhibition & Conference 2026 [20e8903a-5d5e-408b-acb8-6b48fe871872] · from "ASIAL Security Exhibition 2026"
+  ADDED presence Milestone Systems as exhibitor · page 753946ae: "thank everyone who visited the Milestone stand"
+ADDED event esm25: Expo Seguridad México 2025 [b1d220fb-04a4-4605-89a7-72b5f3e7c96a] · dates 2025-06-24→2025-06-26 · from "Expo Seguridad México 2025"
+  ADDED presence Milestone Systems as exhibitor (booth 3035) · page c712efeb: "Milestone esta-rá ubicado en el estand 3035 de la feria"
+  CREATE person José Brito → [80275ac1-a5fb-4a4e-bcbd-888c51e90e4f] @ Milestone Systems as "Solutions Engineering Manager LATAM" · page c712efeb
+    contact only (page role "spokesperson" is not an appearance)
+LEFT OUT event ess25 "ESS+ 2025 International Security Fair" 2025: role "participant (the page says it will participate; no booth given)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks · page c3ac9dc0
+LEFT OUT event adria25 "Adria Security Summit 2025" 2025: role "award winner (a&s Adria Awards, Video Surveillance)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Michal Hillel (spokesperson) · page cf26fd47
+ADDED event bss26: Bulgarian Security Summit 2026 [84d893c4-8e77-43c7-9d1e-03769ba29d93] · dates 2026-10-28→2026-10-29 · from "Bulgarian Security Summit"
+  LINK person Andrew Burnett → [7e50748d-24ef-472b-a6de-7b7e665d15ea] (already at Milestone Systems)
+    ADDED appearance Andrew Burnett as speaker
+FOUND event trygg26: Trygg & Säker 2026 [70cfafbb-b57f-414b-acda-69f00e891eb9] · from "Trygg & Säker"
+  CREATE person Mats Ståhl → [1199a817-7557-44f2-93b3-5e148d2df773] @ Milestone Systems as "Western Europe Key Account Manager" · page 1776ab60
+    ADDED appearance Mats Ståhl as speaker
+FOUND event infopol26: Infopol Xpo 2026 [fd07c43f-2a70-46e7-82e9-1d71246b02ba] · from "INFOPOL | XPO112"
+  ADDED presence Milestone Systems as exhibitor (booth 3120) · page 7fd13d1a: "MILESTONE SYSTEMS / BREDA / NL / 3120"
+ADDED event police25: Police Summit : A 360° View on the Future of Policing 2025 [2cbde3dc-2f3e-4104-922b-0548b3455130] · dates 2025-09-17→2025-09-17 · from "Police Summit 2025: A 360° View on the Future of Policing"
+  ADDED presence Milestone Systems as organiser · page 7dbbaaa7: "Official Opening & Guest Registration / 802 Networks & Milestone"
+  CREATE person Paul Dortmans → [4bedc690-6f09-4adb-b1f8-f78573286d24] @ Milestone Systems · page 7dbbaaa7
+    ADDED appearance Paul Dortmans as speaker
+  CREATE person Frederik Claus → [8eb71ba3-f613-4e86-9edc-75a7ad47e9b5] @ Milestone Systems · page 7dbbaaa7
+    ADDED appearance Frederik Claus as speaker
+  SKIP person Dave Müller: name or title words not on the event's pages
+  CREATE person Florian Leibovici → [51b7a239-59e2-4a41-8559-6a33109ab433] @ Milestone Systems · page 7dbbaaa7
+    ADDED appearance Florian Leibovici as speaker
+  CREATE person Roy Band → [9dc77e3f-c397-4df3-bb1c-8612e6a6d583] @ Milestone Systems · page 7dbbaaa7
+    ADDED appearance Roy Band as speaker
+ADDED event mxdasia24: Milestone XPerience Days Asia and SPAC 2024 [c04b0952-a370-4a82-825c-ec04170f94d9] · dates 2024-05-13→2024-05-15 · from "Milestone XPerience Days 2024 Asia and SPAC"
+  ADDED presence Milestone Systems as organiser · page 6b94dbfb: "Milestone XPerience Days 2024 Asia and SPAC will be held on"
+ADDED event mxdnordics24: MILESTONE XPERIENCE DAYS Nordics 2024 [984bf0f4-2ed3-4928-a3c5-57b9dc032157] · dates 2024-05-21→2024-05-21 · from "MILESTONE XPERIENCE DAYS Nordics 2024"
+  ADDED presence Milestone Systems as organiser · page 219c8e5b: "we will again be hosting a MILESTONE XPERIENCE DAYS Nordics 2024"
+ADDED event mxdbenelux24: MILESTONE XPERIENCE DAYS Benelux 2024 [87dfad4c-db03-48b9-badf-8d90ac0aba13] · dates 2024-06-07→2024-06-07 · from "MILESTONE XPERIENCE DAYS Benelux 2024"
+  ADDED presence Milestone Systems as organiser · page c8d35363: "MILESTONE XPERIENCE DAYS Benelux 2024 - June 7"
+ADDED event mxdegypt24: MILESTONE XPERIENCE DAYS Egypt 2024 [ff47a937-4144-46cd-8419-753be4123d78] · dates 2024-07-24→2024-07-24 · from "MILESTONE XPERIENCE DAYS Egypt 2024"
+  ADDED presence Milestone Systems as organiser · page e3492284: "we will again be hosting a MILESTONE XPERIENCE DAYS Egypt 2024"
+ADDED event mxddubai24: MILESTONE XPERIENCE DAYS Middle East in Dubai 2024 [4d0e0917-622d-4f7e-b0e3-7977921a07d7] · dates 2024-09-09→2024-09-10 · from "MILESTONE XPERIENCE DAYS Middle East in Dubai 2024"
+  ADDED presence Milestone Systems as organiser · page d1d24e9e: "we will again be hosting a MILESTONE XPERIENCE DAYS Middle East in Dubai 2024"
+ADDED event mxdfrance24: MILESTONE XPERIENCE DAYS France 2024 [72b7a6ca-1e5c-4587-b5e9-23adc64e7e69] · dates 2024-09-12→2024-09-12 · from "MILESTONE XPERIENCE DAYS France 2024"
+  ADDED presence Milestone Systems as organiser · page d21430e0: "we will again be hosting a MILESTONE XPERIENCE DAYS France 2024"
+ADDED event mxduk24: MILESTONE XPERIENCE DAYS United Kingdom 2024 [2c507312-ace7-4b00-b714-82ff2dda2070] · dates 2024-09-18→2024-09-18 · from "MILESTONE XPERIENCE DAYS United Kingdom 2024"
+  ADDED presence Milestone Systems as organiser · page 1c38856d: "we will again be hosting a MILESTONE XPERIENCE DAYS United Kingdom 2024"
+ADDED event mxditalia24: MILESTONE XPERIENCE DAYS Italia 2024 [8b7b1a2b-d7fc-49ca-a98a-02deda143cb6] · dates 2024-09-23→2024-09-23 · from "MILESTONE XPERIENCE DAYS Italia 2024"
+  ADDED presence Milestone Systems as organiser · page 972363df: "MILESTONE XPERIENCE DAYS Italia 2024 - September 23"
+ADDED event mxdsaudi24: MILESTONE XPERIENCE DAYS Saudi Arabia 2024 [d5b4cdaa-5566-40ac-af2b-949db59233dd] · dates 2024-11-12→2024-11-12 · from "MILESTONE XPERIENCE DAYS Saudi Arabia 2024"
+  ADDED presence Milestone Systems as organiser · page c406bfb3: "MILESTONE XPERIENCE DAYS Saudi Arabia 2024 - November 12"
+ADDED event mxddach24: MILESTONE XPERIENCE DAYS DACH 2024 [bf928e2d-0c0d-4291-b8d2-cf69137f6453] · dates 2024-11-14→2024-11-14 · from "MILESTONE XPERIENCE DAYS DACH 2024"
+  ADDED presence Milestone Systems as organiser · page 7aa8a8fe: "MILESTONE XPERIENCE DAYS DACH 2024 - November 14"
+ADDED event mtdromania25: MILESTONE TECHNOLOGY DAY ROMANIA 2025 [c2bf77ab-3db6-4da9-a5dc-1af2fa198c92] · dates 2025-04-16→2025-04-16 · from "MILESTONE TECHNOLOGY DAY 2025 ROMANIA"
+  ADDED presence Milestone Systems as organiser · page f5a091c7: "We are excited to invite you to / Milestone Technology Day Romania"
+  CREATE person Borislava Kenarova → [29257b4b-3b41-4e39-89fc-4177d2c1c138] @ Milestone Systems as "Regional Sales Manager" · page f5a091c7
+    ADDED appearance Borislava Kenarova as speaker
+  CREATE person Michal Hillel → [ac4de791-436d-4f44-a6d8-0e77dafefbbb] @ Milestone Systems as "Sales Director" · page f5a091c7
+    ADDED appearance Michal Hillel as speaker
+  CREATE person Harel Benbenisti → [fb787fd8-5a29-45ea-8083-2aa6f73e8c5b] @ Milestone Systems as "Analytics Business Manager" · page f5a091c7
+    ADDED appearance Harel Benbenisti as speaker
+  CREATE person Martyn Beech → [0ad93f19-48b0-4102-9231-5121abe77d8a] @ Milestone Systems as "VSaaS Solution Engineer" · page f5a091c7
+    ADDED appearance Martyn Beech as speaker
+  CREATE person Barry Norton → [82e804af-b152-4a07-82d7-391845634545] @ Milestone Systems as "Fellow, Emerging Products" · page f5a091c7
+    ADDED appearance Barry Norton as speaker
+  CREATE person Kliment Todorov → [03311c41-7e6c-4d08-abaf-387a86e21668] @ Milestone Systems as "Director of Engineering" · page f5a091c7
+    ADDED appearance Kliment Todorov as panellist
+ADDED event mtdbenelux25: MILESTONE TECHNOLOGY DAY BENELUX 2025 [d572e2a5-7b99-4f60-a22c-c2aa90481f04] · dates 2025-05-08→2025-05-08 · from "MILESTONE TECHNOLOGY DAY 2025 BENELUX"
+  ADDED presence Milestone Systems as organiser · page 67b62c05: "MILESTONE TECHNOLOGY DAY 2025 BENELUX - May 8"
+  CREATE person Sam Asahad → [1c2469ab-1931-4455-bdc2-d3efee7b3ce6] @ Milestone Systems · page 67b62c05
+    ADDED appearance Sam Asahad as speaker
+  CREATE person Thomas Bille → [fb4179eb-0394-4f60-9f46-ef51cfa6f182] @ Milestone Systems · page 67b62c05
+    ADDED appearance Thomas Bille as speaker
+  CREATE person David Short → [8bd12a96-7b06-4685-9542-32c37c83102f] @ Milestone Systems · page 67b62c05
+    ADDED appearance David Short as speaker
+  CREATE person Taylor Seidel → [391f0760-81a2-4456-a778-33c2e02bdf82] @ Milestone Systems · page 67b62c05
+    ADDED appearance Taylor Seidel as speaker
+  LINK person Barry Norton → [82e804af-b152-4a07-82d7-391845634545] (already at Milestone Systems)
+    ADDED appearance Barry Norton as speaker
+  LINK person Paul Dortmans → [4bedc690-6f09-4adb-b1f8-f78573286d24] (already at Milestone Systems)
+    ADDED appearance Paul Dortmans as speaker
+ADDED event mtdqatar25: MILESTONE TECHNOLOGY DAY QATAR 2025 [5f747653-c3b3-478b-b0ae-ceea53759365] · dates 2025-05-27→2025-05-27 · from "MILESTONE TECHNOLOGY DAY 2025 QATAR"
+  ADDED presence Milestone Systems as organiser · page 94eb8a4c: "MILESTONE TECHNOLOGY DAY 2025 &bull; QATAR - May 27, 2025"
+ADDED event mxduk25: MILESTONE XPERIENCE DAYS United Kingdom 2025 [6fc62fe0-0e08-4131-92aa-7336e7bd3825] · dates 2025-06-03→2025-06-04 · from "MILESTONE XPERIENCE DAYS 2025 & VIP Gala Dinner: UK"
+  ADDED presence Milestone Systems as organiser · page a9cee707: "once again Milestone systems will host our"
+ADDED event mtdegypt25: MILESTONE TECHNOLOGY DAY EGYPT 2025 [3a906587-83c5-43ea-8875-ea5333f87ab6] · dates 2025-07-23→2025-07-23 · from "MILESTONE TECHNOLOGY DAY EGYPT 2025"
+  ADDED presence Milestone Systems as organiser · page 0502d09c: "Milestone Technology Day Egypt 2025 - July 23, 2025"
+  CREATE person Mohamed Elnashar → [2b350b24-381c-4c19-bc3f-dd87ecd8c9ae] @ Milestone Systems as "Channel Business Manager - Levant & North Africa" · page 438ce49c
+    contact only (page role "contact for the event" is not an appearance)
+ADDED event mxdnordics25: MILESTONE XPERIENCE DAYS Nordics 2025 [38c9b046-6aef-4ccd-a6b6-bd0d9d94eb39] · dates 2025-09-09→2025-09-09 · from "MILESTONE XPERIENCE DAYS NORDICS 2025"
+  ADDED presence Milestone Systems as organiser · page 184befd4: "once again Milestone Systems will host our"
+ADDED event mxddubai25: MILESTONE XPERIENCE DAYS Middle East in Dubai 2025 [6b19df32-a3fa-4b50-a5dc-4d15c10950f6] · dates 2025-09-16→2025-09-17 · from "MILESTONE XPERIENCE DAYS DUBAI 2025"
+  ADDED presence Milestone Systems as organiser · page 9583947d: "Milestone XPerience Days Dubai"
+ADDED event mxddach25: MILESTONE XPERIENCE DAYS DACH 2025 [db2ab367-ef92-4802-a608-910b864d58bb] · dates 2025-09-25→2025-09-25 · from "MILESTONE XPERIENCE DAYS DACH 2025"
+  ADDED presence Milestone Systems as organiser · page b67ae26f: "Milestone Systems is once again organising the"
+  CREATE person Markus Poth → [ef65f50e-5abe-448f-83bc-31f790b8c823] @ Milestone Systems as "Channel Business Manager CH" · page b67ae26f
+    ADDED appearance Markus Poth as speaker
+  CREATE person Klaus Stürmann → [ecbb4634-afcd-43e8-83e3-b84e986d8997] @ Milestone Systems as "Sales Manager DACH" · page b67ae26f
+    ADDED appearance Klaus Stürmann as speaker
+  LINK person Taylor Seidel → [391f0760-81a2-4456-a778-33c2e02bdf82] (already at Milestone Systems)
+    ADDED appearance Taylor Seidel as speaker
+  LINK person David Short → [8bd12a96-7b06-4685-9542-32c37c83102f] (already at Milestone Systems)
+    ADDED appearance David Short as speaker
+  LINK person Barry Norton → [82e804af-b152-4a07-82d7-391845634545] (already at Milestone Systems)
+    ADDED appearance Barry Norton as speaker
+ADDED event mtdpoland25: MILESTONE TECHNOLOGY DAY POLAND 2025 [edb562ec-3306-484a-9881-8263aaaa8141] · dates 2025-10-30→2025-10-30 · from "MILESTONE TECHNOLOGY DAY POLAND 2025"
+  ADDED presence Milestone Systems as organiser · page e6b87794: "We are excited to invite you to / Milestone Technology Day Poland"
+  LINK person Michal Hillel → [ac4de791-436d-4f44-a6d8-0e77dafefbbb] (already at Milestone Systems)
+    ADDED appearance Michal Hillel as speaker
+  LINK person Borislava Kenarova → [29257b4b-3b41-4e39-89fc-4177d2c1c138] (already at Milestone Systems)
+    ADDED appearance Borislava Kenarova as speaker
+  CREATE person Sebastian Döllner → [2f965b5e-4b8f-4503-81fb-10fb86e17aca] @ Milestone Systems as "VP, Technology Partnerships & Open Platform" · page e6b87794
+    ADDED appearance Sebastian Döllner as speaker
+  CREATE person Tanya Tzigularova → [2c7eef2f-b0fb-4321-a6c4-dcc74ecb7d15] @ Milestone Systems as "Distribution Channel Manager" · page e6b87794
+    ADDED appearance Tanya Tzigularova as speaker
+  CREATE person Wojciech Graboń → [de8dc6ee-da9f-4f52-af82-6a8b7b9a6917] @ Milestone Systems as "Channel Business Manager" · page e6b87794
+    ADDED appearance Wojciech Graboń as speaker
+  LINK person Thomas Bille → [fb4179eb-0394-4f60-9f46-ef51cfa6f182] (already at Milestone Systems)
+    ADDED appearance Thomas Bille as speaker
+  LINK person Barry Norton → [82e804af-b152-4a07-82d7-391845634545] (already at Milestone Systems)
+    ADDED appearance Barry Norton as speaker
+  LINK person David Short → [8bd12a96-7b06-4685-9542-32c37c83102f] (already at Milestone Systems)
+    ADDED appearance David Short as speaker
+  LINK person Florian Leibovici → [51b7a239-59e2-4a41-8559-6a33109ab433] (already at Milestone Systems)
+    ADDED appearance Florian Leibovici as speaker
+ADDED event devsum25: Milestone Developer Summit 2025 [e3b2f0e9-ba38-4c09-b047-3765e8bce047] · from "Milestone Developer Summit 2025"
+  ADDED presence Milestone Systems as organiser · page 02859ce0: "The Milestone Developer Summit 2025, dedicated to innovators, developers, and te"
+  LINK person Sebastian Döllner → [2f965b5e-4b8f-4503-81fb-10fb86e17aca] (already at Milestone Systems)
+    contact only (page role "spokesperson" is not an appearance)
+  CREATE person Roland Harwood → [bdf9a04d-8105-4943-8f41-6d55f87804f0] @ Milestone Systems as "Community Lead - Hafnia" · page 02859ce0
+    contact only (page role "named in the photo caption with the hackathon winner" is not an appearance)
+ADDED event mxdsaudi25: MILESTONE XPERIENCE DAYS Saudi Arabia 2025 [6fc8c515-8387-40d9-99ed-ceb8c6397feb] · dates 2025-11-11→2025-11-11 · from "MILESTONE XPERIENCE DAYS | SAUDI ARABIA 2025"
+  ADDED presence Milestone Systems as organiser · page bd597c56: "Milestone XPerience Days | Saudi Arabia 2025"
+ADDED event mxdsp26: MILESTONE XPERIENCE DAYS SOUTH PACIFIC 2026 [57f6c9f8-0c11-44a2-a660-1e3b18f8cc75] · dates 2026-03-18→2026-03-19 · from "MILESTONE XPERIENCE DAYS SOUTH PACIFIC 2026"
+  ADDED presence Milestone Systems as organiser · page 66263d69: "Milestone XPerience Days South Pacific"
+  CREATE person Jordan Cullis → [0d14ea16-62d4-4774-82bb-e30085c3d8c2] @ Milestone Systems as "Regional Director for Milestone Systems South Pacific" · page c874c042
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event mtdbenelux26: MILESTONE TECHNOLOGY DAY BENELUX 2026 [1a1cc74e-9609-44da-a3c9-4731a241028d] · dates 2026-05-07→2026-05-07 · from "Milestone Technology Day Benelux 2026"
+  ADDED presence Milestone Systems as organiser · page 462cd13b: "Join us for Milestone Technology Day 2026 Benelux"
+  LINK person Paul Dortmans → [4bedc690-6f09-4adb-b1f8-f78573286d24] (already at Milestone Systems)
+    ADDED appearance Paul Dortmans as speaker
+  LINK person Thomas Bille → [fb4179eb-0394-4f60-9f46-ef51cfa6f182] (already at Milestone Systems)
+    ADDED appearance Thomas Bille as speaker
+  LINK person David Short → [8bd12a96-7b06-4685-9542-32c37c83102f] (already at Milestone Systems)
+    ADDED appearance David Short as speaker
+  CREATE person Gerard Otterspeer → [426114db-05b2-417c-9796-03c60be644ca] @ Milestone Systems as "Senior Sales Manager, Benelux" · page 462cd13b
+    ADDED appearance Gerard Otterspeer as speaker
+  CREATE person Gijs van den Heuvel → [008d6f98-1f36-426c-bd37-f5363ac217e6] @ Milestone Systems as "Senior Global Technology Partner Manager" · page 462cd13b
+    ADDED appearance Gijs van den Heuvel as speaker
+  LINK person Barry Norton → [82e804af-b152-4a07-82d7-391845634545] (already at Milestone Systems)
+    ADDED appearance Barry Norton as speaker
+ADDED event mtdpoland26: MILESTONE TECHNOLOGY DAY POLAND 2026 [5a0f5187-4e32-4526-ba9b-71f67a882e34] · dates 2026-10-14→2026-10-14 · from "Milestone Technology Day Poland 2026"
+  ADDED presence Milestone Systems as organiser · page 22e6c6a6: "Milestone Systems and leading technology partners showcase"
+  LINK person Michal Hillel → [ac4de791-436d-4f44-a6d8-0e77dafefbbb] (already at Milestone Systems)
+    ADDED appearance Michal Hillel as speaker
+  LINK person Thomas Bille → [fb4179eb-0394-4f60-9f46-ef51cfa6f182] (already at Milestone Systems)
+    ADDED appearance Thomas Bille as speaker
+ADDED event devsum26: Milestone Developer Summit 2026 [21a1f833-8d43-4a76-ae2a-0fc9a817f9ce] · dates 2026-11-10→2026-11-11 · from "Milestone Developer Summit 2026"
+  ADDED presence Milestone Systems as organiser · page 98b02729: "Milestone Developer Summit 2026 / November 10-11, 2026 / Copenhagen, Denmark"
+  CREATE person Jeppe Frandsen → [e5d44835-20ff-4519-a21f-2cfcc754413e] @ Milestone Systems as "CEO" · page 98b02729
+    ADDED appearance Jeppe Frandsen as speaker
+  LINK person Andrew Burnett → [7e50748d-24ef-472b-a6de-7b7e665d15ea] (already at Milestone Systems)
+    ADDED appearance Andrew Burnett as speaker
+  LINK person Sebastian Dollner → [2f965b5e-4b8f-4503-81fb-10fb86e17aca] (already at Milestone Systems)
+    ADDED appearance Sebastian Dollner as speaker
+  LINK person Barry Norton → [82e804af-b152-4a07-82d7-391845634545] (already at Milestone Systems)
+    ADDED appearance Barry Norton as speaker
+  CREATE person Ed Mauser → [8489b762-b51f-4544-b696-324201fc3fac] @ Milestone Systems as "VP Data & AI Services" · page 98b02729
+    ADDED appearance Ed Mauser as speaker
+  CREATE person Dylan Hecklau → [9f8c2da8-4ba2-451f-9ab7-567a04f77ece] @ Milestone Systems as "Director Product Management" · page 98b02729
+    ADDED appearance Dylan Hecklau as speaker
+  CREATE person Yuvarani Ganesan → [ce01775d-e4f0-4c2e-8622-f60df2a7ae49] @ Milestone Systems as "Lead Product Manager for Developer Experience" · page 98b02729
+    ADDED appearance Yuvarani Ganesan as speaker
+  CREATE person Riccardo Conti → [690490e2-45e5-40bb-95f6-fd15a9588ea7] @ Milestone Systems as "Software Engineer, Experience Development Surveil" · page 98b02729
+    ADDED appearance Riccardo Conti as speaker
+ADDED event mxdus26: Milestone XPerience Days USA 2026 [56340b79-e218-4100-b9f8-c24ea14f79e0] · dates 2026-06-03→2026-06-04 · from "Milestone XPerience Days USA 2026"
+  ADDED presence Milestone Systems as organiser · page 0d98dfc7: "Milestone XPerience Days USA 2026"
+  LINK person Andrew Burnett → [7e50748d-24ef-472b-a6de-7b7e665d15ea] (already at Milestone Systems)
+    ADDED appearance Andrew Burnett as speaker
+  LINK person Tim Palmquist → [edb46745-8b07-4766-820f-9131259b7ed6] (already at Milestone Systems)
+    contact only (page role "spokesperson" is not an appearance)
+
+WRITE SUMMARY: 46 editions in the file · loaded 43 (new series 41, joined an existing series 2: Trygg & Säker; Infopol Xpo) · presences exhibitor 14, presenter 1, organiser 27 · people 40 new, 27 linked · appearances speaker 48, panellist 1 · contact only 18 · held 0 · skipped/failed 1 · left out 3
+
+LEFT OUT (listed, not loaded):
+LEFT OUT event intersec25 "Intersec 2025" 2025: role "participant (the page does not say exhibitor or booth)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Louise Bou Rached (spokesperson) · page 61cb096f
+LEFT OUT event ess25 "ESS+ 2025 International Security Fair" 2025: role "participant (the page says it will participate; no booth given)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks · page c3ac9dc0
+LEFT OUT event adria25 "Adria Security Summit 2025" 2025: role "award winner (a&s Adria Awards, Video Surveillance)" is not a presence the page states (exhibitor, organiser, sponsor, delegation) and no partner person speaks; named: Michal Hillel (spokesperson) · page cf26fd47
+
+# Series-name check after the write (saved series name = event name without its year, or the joinSeries named in the file; year matches)
+OK   iscw25: series "ISC West" 2025 2025-03-31→2025-04-04 Las Vegas · event name "ISC West 2025"
+OK   iscw26: series "ISC West" 2026 2026-03-23→2026-03-27 Las Vegas · event name "ISC West 2026" (joined)
+OK   gsx24: series "GSX" 2024   · event name "GSX 2024"
+OK   gsx25: series "GSX" 2025 2025-09-29→2025-10-01 New Orleans · event name "Global Security Exchange (GSX) 2025" (joined)
+OK   gsx26: series "GSX" 2026   · event name "GSX 2026" (joined)
+OK   iacp25: series "International Association of Chiefs of Police (IACP) Conference" 2025 2025-10-18→2025-10-21 Denver · event name "International Association of Chiefs of Police (IACP) Conference"
+OK   intersec24: series "Intersec" 2024   · event name "Intersec 2024"
+-    intersec25: not loaded
+OK   intersec26: series "Intersec" 2026  Dubai · event name "Intersec Dubai 2026" (joined)
+OK   intersecksa25: series "Intersec Saudi Arabia" 2025   · event name "Intersec Saudi Arabia 2025"
+OK   essen26: series "Security Essen" 2026 2026-09-22→2026-09-25 Essen · event name "Security Essen 2026"
+OK   asial25: series "Security Exhibition & Conference" 2025   · event name "Security Exhibition & Conference"
+OK   asial26: series "Security Exhibition & Conference" 2026  Sydney · event name "ASIAL Security Exhibition 2026" (joined)
+OK   esm25: series "Expo Seguridad México" 2025 2025-06-24→2025-06-26 Ciudad de México · event name "Expo Seguridad México 2025"
+-    ess25: not loaded
+-    adria25: not loaded
+OK   bss26: series "Bulgarian Security Summit" 2026 2026-10-28→2026-10-29 Sofia · event name "Bulgarian Security Summit"
+OK   trygg26: series "Trygg & Säker" 2026 2026-11-25→2026-11-26 Helsingborg · event name "Trygg & Säker" (joined)
+OK   infopol26: series "Infopol Xpo" 2026 2026-04-28→2026-04-30 Kortrijk · event name "INFOPOL | XPO112" (joined)
+OK   police25: series "Police Summit : A 360° View on the Future of Policing" 2025 2025-09-17 Brussels · event name "Police Summit 2025: A 360° View on the Future of Policing"
+OK   mxdasia24: series "Milestone XPerience Days Asia and SPAC" 2024 2024-05-13→2024-05-15 Jakarta · event name "Milestone XPerience Days 2024 Asia and SPAC"
+OK   mxdnordics24: series "MILESTONE XPERIENCE DAYS Nordics" 2024 2024-05-21 Gothenburg · event name "MILESTONE XPERIENCE DAYS Nordics 2024"
+OK   mxdbenelux24: series "MILESTONE XPERIENCE DAYS Benelux" 2024 2024-06-07 Eindhoven · event name "MILESTONE XPERIENCE DAYS Benelux 2024"
+OK   mxdegypt24: series "MILESTONE XPERIENCE DAYS Egypt" 2024 2024-07-24 Cairo Heliopolis · event name "MILESTONE XPERIENCE DAYS Egypt 2024"
+OK   mxddubai24: series "MILESTONE XPERIENCE DAYS Middle East in Dubai" 2024 2024-09-09→2024-09-10 Dubai · event name "MILESTONE XPERIENCE DAYS Middle East in Dubai 2024"
+OK   mxdfrance24: series "MILESTONE XPERIENCE DAYS France" 2024 2024-09-12 Paris · event name "MILESTONE XPERIENCE DAYS France 2024"
+OK   mxduk24: series "MILESTONE XPERIENCE DAYS United Kingdom" 2024 2024-09-18 Sutton Coldfield · event name "MILESTONE XPERIENCE DAYS United Kingdom 2024"
+OK   mxditalia24: series "MILESTONE XPERIENCE DAYS Italia" 2024 2024-09-23 Milano · event name "MILESTONE XPERIENCE DAYS Italia 2024"
+OK   mxdsaudi24: series "MILESTONE XPERIENCE DAYS Saudi Arabia" 2024 2024-11-12 Riyadh · event name "MILESTONE XPERIENCE DAYS Saudi Arabia 2024"
+OK   mxddach24: series "MILESTONE XPERIENCE DAYS DACH" 2024 2024-11-14 München · event name "MILESTONE XPERIENCE DAYS DACH 2024"
+OK   mtdromania25: series "MILESTONE TECHNOLOGY DAY ROMANIA" 2025 2025-04-16 Bucharest · event name "MILESTONE TECHNOLOGY DAY 2025 ROMANIA"
+OK   mtdbenelux25: series "MILESTONE TECHNOLOGY DAY BENELUX" 2025 2025-05-08 Eindhoven-Best · event name "MILESTONE TECHNOLOGY DAY 2025 BENELUX"
+OK   mtdqatar25: series "MILESTONE TECHNOLOGY DAY QATAR" 2025 2025-05-27 Doha · event name "MILESTONE TECHNOLOGY DAY 2025 QATAR"
+OK   mxduk25: series "MILESTONE XPERIENCE DAYS United Kingdom" 2025 2025-06-03→2025-06-04 Sutton Coldfield · event name "MILESTONE XPERIENCE DAYS 2025 & VIP Gala Dinner: UK" (joined)
+OK   mtdegypt25: series "MILESTONE TECHNOLOGY DAY EGYPT" 2025 2025-07-23 Cairo · event name "MILESTONE TECHNOLOGY DAY EGYPT 2025"
+OK   mxdnordics25: series "MILESTONE XPERIENCE DAYS Nordics" 2025 2025-09-09 Stockholm · event name "MILESTONE XPERIENCE DAYS NORDICS 2025" (joined)
+OK   mxddubai25: series "MILESTONE XPERIENCE DAYS Middle East in Dubai" 2025 2025-09-16→2025-09-17 Dubai · event name "MILESTONE XPERIENCE DAYS DUBAI 2025" (joined)
+OK   mxddach25: series "MILESTONE XPERIENCE DAYS DACH" 2025 2025-09-25 Frankfurt · event name "MILESTONE XPERIENCE DAYS DACH 2025" (joined)
+OK   mtdpoland25: series "MILESTONE TECHNOLOGY DAY POLAND" 2025 2025-10-30 Warsaw · event name "MILESTONE TECHNOLOGY DAY POLAND 2025"
+OK   devsum25: series "Milestone Developer Summit" 2025  Copenhagen · event name "Milestone Developer Summit 2025"
+OK   mxdsaudi25: series "MILESTONE XPERIENCE DAYS Saudi Arabia" 2025 2025-11-11 Riyadh · event name "MILESTONE XPERIENCE DAYS | SAUDI ARABIA 2025" (joined)
+OK   mxdsp26: series "MILESTONE XPERIENCE DAYS SOUTH PACIFIC" 2026 2026-03-18→2026-03-19 Port Douglas, Queensland · event name "MILESTONE XPERIENCE DAYS SOUTH PACIFIC 2026"
+OK   mtdbenelux26: series "MILESTONE TECHNOLOGY DAY BENELUX" 2026 2026-05-07 Eindhoven – Best · event name "Milestone Technology Day Benelux 2026" (joined)
+OK   mtdpoland26: series "MILESTONE TECHNOLOGY DAY POLAND" 2026 2026-10-14 Warsaw · event name "Milestone Technology Day Poland 2026" (joined)
+OK   devsum26: series "Milestone Developer Summit" 2026 2026-11-10→2026-11-11 Copenhagen · event name "Milestone Developer Summit 2026" (joined)
+OK   mxdus26: series "Milestone XPerience Days USA" 2026 2026-06-03→2026-06-04 Las Vegas · event name "Milestone XPerience Days USA 2026"
+
+SERIES CHECK: 43 match, 0 differ
+# INFOPOL | XPO112 → the existing Infopol Xpo 2026 edition fd07c43f (Kortrijk, 28-30 Apr 2026): joined, FOUND.
+# Trygg & Säker → the existing Trygg & Säker 2026 edition 70cfafbb (Helsingborg, 25-26 Nov 2026): joined, FOUND. The saved programme
+#   (1776ab60) puts Mats Ståhl in the 25-26 November programme; milestone-events.md's "Göteborg, 3 to 4 December" is another line on that page.
+# Note: the Police Summit series reads "Police Summit : A 360° View on the Future of Policing" (taking out "2025" leaves " :"). It equals
+#   the rule's output; tidy it by hand if wanted.
+# The junk Luxembourg series "i" (4937d1f7-f513-4bef-8717-57bb57299020) is no longer in event_series. This run deleted nothing; its only
+#   audit row is its creation (2026-11-18 05:23 UTC). Someone else removed it.
+
+# Left out
+# Dave Müller (Police Summit 2025, speaker "From Video to Evidence, the Xprotect Evidence Manager"): not loaded. The saved text of
+#   7dbbaaa7 reads "Dave M&uuml;ller (Milestone Systems)"; the name with "ü" is not on any saved page, so no mention can be made.
+# FOR THE OWNER: cleaner bug. The page-text save leaves the HTML entity "&uuml;" undecoded (here in pasted text made by save-pasted.mts,
+#   whose decode() knows only &nbsp; &amp; &quot; &#39; &lt; &gt; and numeric entities). Named entities such as &uuml; stay as written.
+
+# Page check on the running dev server (:3000, signed in as the DB-test approver; fetch, no browser)
+# /partners → HTTP 200; Milestone Systems listed: Technology · Website · 43 events · next "GSX 2026".
+# /partners/fb9e82c7-a975-431b-b1a7-7ad83305d9eb → HTTP 200, no error text; 43 editions with role, people and our accounts:
+#   Trygg & Säker 2026 (25 Nov 2026): Speaker Mats Ståhl · 9 accounts (Helsingborg Municipality, Nacka Municipality, Police Region Syd,
+#   Skåne Nordväst Rescue Service, Södertälje Municipality, +4 more); Infopol Xpo 2026 (28 Apr 2026): Exhibitor · 14 accounts;
+#   the other editions show 0 accounts (no account of ours named there yet).

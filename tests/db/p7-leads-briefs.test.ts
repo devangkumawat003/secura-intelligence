@@ -1,11 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { SCUBA_PARTS } from "@/modules/accounts";
-import { addEvidence, addItem, anonClient, cleanupRun, created, expectData, loose, newAccount, newClaim, newPerson, readClaim, runDbTests, serviceClient, signInAs, token, userIdOf, type Db } from "./helpers";
+import { addEvidence, addItem, anonClient, cleanupRun, created, expectData, loose, newAccount, newClaim, newPerson, readClaim, runDbTests, serviceClient, signInAs, token, userIdOf, type Db, setScore } from "./helpers";
 
 /**
  * P7 leads and briefs (9.9, 9.10, 9.12, FR-CHAMP-6, S-6): the lead gate
- * (Tier 1/2, Proven DJI dock of the agency, a champion that is not lost, not
- * suppressed), one open lead per agency, disqualify with a reason; a brief
+ * (Tier 1/2, Proven DJI dock of the agency, a contact with status Champion or
+ * Decision maker and a valid work email, not suppressed), one open lead per agency, disqualify with a reason; a brief
  * pre-filled by the app, Ready only by approver/admin and only with five
  * answers, owner/next action/date, no suppression and a job checked within
  * 12 months; the stale view; anon sees nothing.
@@ -59,10 +58,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
   async function tier1Agency(): Promise<string> {
     const id = await newAccount(member);
     expect((await member.rpc("set_dfr_profile", { p_account_id: id, p_agency_type: "police_local" })).error).toBeNull();
-    for (const part of SCUBA_PARTS) {
-      const { error } = await member.rpc("set_scuba_part", { p_account_id: id, p_part: part, p_value: 3, p_reason: "test: top marks" });
-      expect(error).toBeNull();
-    }
+    await setScore(member, id);
     return id;
   }
 
@@ -71,7 +67,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
     const claim = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: accountId, p_value: { vendor, model: "Dock 3", count: 1 } });
     const page = await addItem(member, `p7/dock/${token()}`, "primary");
     await addEvidence(member, claim, page.item_id, "supports", `The agency operates one ${vendor} Dock 3.`);
-    expect((await readClaim(member, claim)).confidence).toBe("confirmed");
+    expect((await readClaim(member, claim)).confidence).toBe("verified");
     return claim;
   }
 
@@ -88,6 +84,8 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
     await addEvidence(member, role, page.item_id, "supports", "Captain X leads our drone program.");
     const championId = expectData(await member.rpc("create_champion", { p_person_id: personId, p_agency_account_id: accountId, p_evidence_claim_id: role }), "create_champion");
     mine.champions.add(championId);
+    // S-local-33: contact status Champion (needs the Verified proof above).
+    expect((await member.rpc("set_contact_status", { p_champion_id: championId, p_status: "champion" })).error).toBeNull();
     return { championId, personId, employmentId };
   }
 
@@ -109,7 +107,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
     const agency = await tier1Agency();
     const dock = await dockFact(agency, "DJI");
     const ch = await champion(agency);
-    const leadId = expectData(await qualify(member, agency, ch.championId, dock), "qualify_lead");
+    const leadId = expectData(await qualify(approver, agency, ch.championId, dock), "qualify_lead");
     return { agency, dock, ...ch, leadId };
   }
 
@@ -127,6 +125,14 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
     it.each(["lead", "brief", "v_brief_stale"])("anon cannot read %s", async (table) => {
       const { data, error } = await loose(anonClient()).from(table).select("*").limit(1);
       expect(error !== null || (data ?? []).length === 0).toBe(true);
+    });
+    it("V7: a member cannot qualify or disqualify (approver or admin only)", async () => {
+      const agency = await tier1Agency();
+      const dock = await dockFact(agency, "DJI");
+      const ch = await champion(agency);
+      expect((await qualify(member, agency, ch.championId, dock)).error?.code).toBe("42501");
+      const leadId = expectData(await qualify(approver, agency, ch.championId, dock), "qualify_lead");
+      expect((await member.rpc("disqualify_lead", { p_lead_id: leadId, p_reason: "wrong_unit", p_note: "test" })).error?.code).toBe("42501");
     });
     it("anon cannot qualify", async () => {
       const { error } = await loose(anonClient()).rpc("qualify_lead", { p_account_id: "00000000-0000-0000-0000-000000000000", p_champion_id: "00000000-0000-0000-0000-000000000000", p_dock_claim_id: "00000000-0000-0000-0000-000000000000" });
@@ -150,7 +156,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
       expect((await member.rpc("set_dfr_profile", { p_account_id: agency, p_agency_type: "police_local" })).error).toBeNull();
       const dock = await dockFact(agency, "DJI");
       const ch = await champion(agency);
-      const { error } = await qualify(member, agency, ch.championId, dock);
+      const { error } = await qualify(approver, agency, ch.championId, dock);
       expect(error?.hint).toBe("scuba_tier");
     });
 
@@ -158,7 +164,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
       const agency = await tier1Agency();
       const dock = await dockFact(agency, "Skydio");
       const ch = await champion(agency);
-      const { error } = await qualify(member, agency, ch.championId, dock);
+      const { error } = await qualify(approver, agency, ch.championId, dock);
       expect(error?.hint).toBe("not_dji");
     });
 
@@ -166,7 +172,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
       const agency = await tier1Agency();
       const claim = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: agency, p_value: { vendor: "DJI", count: 1 } });
       const ch = await champion(agency);
-      const { error } = await qualify(member, agency, ch.championId, claim);
+      const { error } = await qualify(approver, agency, ch.championId, claim);
       expect(error?.hint).toBe("dock_claim");
     });
 
@@ -179,7 +185,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
       const row = expectData(await member.from("v_dfr_account_profile").select("dji_dock_proven, parent_dji_dock_proven").eq("account_id", unit).single(), "unit profile");
       expect(row).toEqual({ dji_dock_proven: false, parent_dji_dock_proven: true });
       const ch = await champion(unit);
-      const { error } = await qualify(member, unit, ch.championId, parentDock);
+      const { error } = await qualify(approver, unit, ch.championId, parentDock);
       expect(error?.hint).toBe("dock_claim");
     });
 
@@ -188,8 +194,26 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
       const other = await tier1Agency();
       const dock = await dockFact(agency, "DJI");
       const ch = await champion(other);
-      const { error } = await qualify(member, agency, ch.championId, dock);
+      const { error } = await qualify(approver, agency, ch.championId, dock);
       expect(error?.hint).toBe("champion");
+    });
+
+    it("S-local-33: refuses a contact whose status is Drone advocate; Decision maker qualifies", async () => {
+      const agency = await tier1Agency();
+      const dock = await dockFact(agency, "DJI");
+      const ch = await champion(agency);
+      expect((await member.rpc("set_contact_status", { p_champion_id: ch.championId, p_status: "drone_advocate" })).error).toBeNull();
+      expect((await qualify(approver, agency, ch.championId, dock)).error?.hint).toBe("champion");
+      expect((await member.rpc("set_contact_status", { p_champion_id: ch.championId, p_status: "decision_maker", p_reason: "signs the budget" })).error).toBeNull();
+      expectData(await qualify(approver, agency, ch.championId, dock), "qualify_lead");
+    });
+
+    it("S-local-55: a contact with no valid work email still qualifies (owner decision 25)", async () => {
+      const agency = await tier1Agency();
+      const dock = await dockFact(agency, "DJI");
+      const ch = await champion(agency);
+      expect((await serviceClient().from("person_email").update({ status: "bounced" }).eq("person_id", ch.personId)).error).toBeNull();
+      expectData(await qualify(approver, agency, ch.championId, dock), "qualify_lead");
     });
 
     it("refuses a suppressed agency", async () => {
@@ -197,19 +221,19 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
       const dock = await dockFact(agency, "DJI");
       const ch = await champion(agency);
       await suppress(agency);
-      const { error } = await qualify(member, agency, ch.championId, dock);
+      const { error } = await qualify(approver, agency, ch.championId, dock);
       expect(error?.hint).toBe("suppressed");
     });
 
     it("refuses a second open lead for the same agency; allowed again after disqualify", async () => {
       const { agency, dock, championId, leadId } = await readyLead();
-      const again = await qualify(member, agency, championId, dock);
+      const again = await qualify(approver, agency, championId, dock);
       expect(again.error?.hint).toBe("open_lead");
-      expect((await member.rpc("disqualify_lead", { p_lead_id: leadId, p_reason: "wrong_unit", p_note: "test" })).error).toBeNull();
+      expect((await approver.rpc("disqualify_lead", { p_lead_id: leadId, p_reason: "wrong_unit", p_note: "test" })).error).toBeNull();
       const lead = expectData(await member.from("lead").select("status, disqualify_reason").eq("id", leadId).single(), "read lead");
       expect(lead.status).toBe("disqualified");
       expect(lead.disqualify_reason).toBe("wrong_unit");
-      const third = await qualify(member, agency, championId, dock);
+      const third = await qualify(approver, agency, championId, dock);
       expect(third.error).toBeNull();
     });
   });

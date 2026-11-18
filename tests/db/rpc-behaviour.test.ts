@@ -212,35 +212,35 @@ describe.skipIf(!runDbTests)("P3 RPC behaviour", () => {
 
     it("Strong → likely; + Primary → confirmed", async () => {
       const claim = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: account });
-      expect((await readClaim(member, claim)).confidence).toBe("unverified");
+      expect((await readClaim(member, claim)).confidence).toBe("single_weak_source");
       const strong = await addItem(member, "conf/strong", "strong");
       await addEvidence(member, claim, strong.item_id);
       expect((await readClaim(member, claim)).confidence).toBe("likely");
       const primary = await addItem(member, "conf/primary", "primary");
       await addEvidence(member, claim, primary.item_id);
-      expect((await readClaim(member, claim)).confidence).toBe("confirmed");
+      expect((await readClaim(member, claim)).confidence).toBe("verified");
     });
 
     it("a member cannot override confidence; a lead can, with a reason", async () => {
       const claim = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: account });
       const byMember = await member.rpc("set_confidence_override", {
         p_claim_id: claim,
-        p_override: "confirmed",
+        p_override: "verified",
         p_reason: "I called them",
       });
       expect(byMember.error?.code).toBe("42501");
 
-      const noReason = await lead.rpc("set_confidence_override", { p_claim_id: claim, p_override: "confirmed" });
+      const noReason = await lead.rpc("set_confidence_override", { p_claim_id: claim, p_override: "verified" });
       expect(noReason.error).not.toBeNull();
 
       const ok = await lead.rpc("set_confidence_override", {
         p_claim_id: claim,
-        p_override: "confirmed",
+        p_override: "verified",
         p_reason: "Confirmed by phone with the unit",
       });
       expect(ok.error).toBeNull();
       const row = await readClaim(member, claim);
-      expect(row).toMatchObject({ confidence: "unverified", confidence_override: "confirmed" });
+      expect(row).toMatchObject({ confidence: "single_weak_source", confidence_override: "verified" });
     });
 
     it("a stage claim without a stage is rejected", async () => {

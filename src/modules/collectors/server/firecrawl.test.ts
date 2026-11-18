@@ -1,5 +1,13 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { PDF_MAX_PAGES, scrapePage, webSearch, type FirecrawlConfig } from "./firecrawl";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { PDF_MAX_PAGES, newsSearchFirecrawl, scrapePage, webSearch, type FirecrawlConfig } from "./firecrawl";
+import { configureBlockPause, configureGap, resetGates } from "./limiter";
+
+// The shared pace is tested in limiter.test.ts; no waiting here.
+beforeEach(() => {
+  resetGates();
+  configureGap("firecrawl", 0);
+  configureBlockPause("firecrawl", 0);
+});
 
 const config: FirecrawlConfig = { baseUrl: "https://fc.test", apiKey: "fc-test", pricePerCredit: 0.001 };
 
@@ -73,5 +81,24 @@ describe("scrapePage (Firecrawl v2)", () => {
   it("finds the publish date under any of its names", async () => {
     mockFetch(200, { success: true, data: { markdown: "t", metadata: { "article:published_time": "2026-06-22T08:00:00Z" } } });
     expect((await scrapePage(config, "https://a.no")).publishedAt).toBe("2026-06-22T08:00:00Z");
+  });
+});
+
+describe("newsSearchFirecrawl (Firecrawl v2, source news)", () => {
+  it("asks for news in the country and returns items with the publisher's address and a date", async () => {
+    const calls = mockFetch(200, { success: true, creditsUsed: 2, data: { news: [{ title: "Politie maakt jacht op inbrekers met drone", url: "https://www.hln.be/leuven/x", date: "3 days ago", snippet: "…" }] } });
+    const r = await newsSearchFirecrawl(config, { query: "politie drone", country: "be", limit: 5 }, new Date("2026-11-12T12:00:00Z"));
+    expect(calls[0]?.url).toBe("https://fc.test/v2/search");
+    expect(calls[0]?.body).toMatchObject({ query: "politie drone", sources: [{ type: "news" }], country: "BE", location: "Belgium", limit: 5 });
+    expect(r.items).toEqual([{ title: "Politie maakt jacht op inbrekers met drone", link: "https://www.hln.be/leuven/x", publishedAt: "2026-11-09T12:00:00.000Z", sourceName: null, sourceUrl: null }]);
+    expect(r.credits).toBe(2);
+  });
+});
+
+describe("Firecrawl per-minute limit", () => {
+  it("a 429 waits for the window and tries once more, then gives up", async () => {
+    const calls = mockFetch(429, { success: false, error: "Rate limit exceeded" });
+    await expect(webSearch(config, { query: "politie drone", country: "BE" })).rejects.toThrow(/too many requests/);
+    expect(calls).toHaveLength(2);
   });
 });

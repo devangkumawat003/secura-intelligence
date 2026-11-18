@@ -39,7 +39,7 @@ if (cmd === "list") {
   groups.forEach((g, i) => {
     const ids = [...g.answers.map((x) => x.id), ...(g.date ? [g.date.id] : [])];
     console.log(`\n#${i + 1} ${g.question}${g.moneyKind ? `/${g.moneyKind}` : ""} · second reader: ${g.verdict ?? "-"} · ${JSON.stringify(g.fields)}`);
-    console.log(`   page: ${g.page?.title ?? "?"} · ${g.page?.url ?? "?"} · published ${g.page?.publishDate ?? "?"} · [${g.sourceItemId}]`);
+    console.log(`   page: ${g.page?.title ?? "?"} · ${g.page?.url ?? "?"} · published ${g.page?.seenDate ?? "?"} · [${g.sourceItemId}]`);
     for (const x of [...g.answers, ...(g.date ? [g.date] : [])]) {
       console.log(`   - ${x.field} = ${JSON.stringify(x.value)} · words: "${x.words.replace(/\s+/g, " ").slice(0, 400)}"${x.wordsEnglish ? `\n     EN: "${x.wordsEnglish.replace(/\s+/g, " ").slice(0, 300)}"` : ""}${x.verifierNote ? `\n     second reader: ${x.verifierNote.slice(0, 200)}` : ""}`);
     }
@@ -64,7 +64,7 @@ if (cmd === "list") {
       const gids = [...g.answers.map((x) => x.id), ...(g.date ? [g.date.id] : [])];
       const newest = [...g.answers, ...(g.date ? [g.date] : [])].some((x) => !a2 || ((x as { createdAt?: string }).createdAt ?? "9") > a2);
       console.log(`\n#${i + 1} ${g.question}${g.moneyKind ? `/${g.moneyKind}` : ""} · second reader: ${g.verdict ?? "-"} · ${JSON.stringify(g.fields)}${a2 && !newest ? " · (old)" : ""}`);
-      console.log(`   page: ${g.page?.title ?? "?"} · ${g.page?.url ?? "?"} · published ${g.page?.publishDate ?? "?"} · [${g.sourceItemId}]`);
+      console.log(`   page: ${g.page?.title ?? "?"} · ${g.page?.url ?? "?"} · published ${g.page?.seenDate ?? "?"} · [${g.sourceItemId}]`);
       for (const x of [...g.answers, ...(g.date ? [g.date] : [])]) {
         console.log(`   - ${x.field} = ${JSON.stringify(x.value)} · words: "${x.words.replace(/\s+/g, " ").slice(0, 600)}"${x.wordsEnglish ? `\n     EN: "${x.wordsEnglish.replace(/\s+/g, " ").slice(0, 400)}"` : ""}${x.verifierNote ? `\n     second reader: ${x.verifierNote.slice(0, 200)}` : ""}`);
       }
@@ -94,7 +94,7 @@ if (cmd === "list") {
       const gids = [...g.answers.map((x) => x.id), ...(g.date ? [g.date.id] : [])];
       const seen = earlier && gids.every((x) => earlier.includes(x));
       console.log(`\n#${i + 1} ${g.question}${g.moneyKind ? `/${g.moneyKind}` : ""} · second reader: ${g.verdict ?? "-"} · ${JSON.stringify(g.fields)}${seen ? " · (seen)" : ""}`);
-      console.log(`   page: ${g.page?.title ?? "?"} · ${g.page?.url ?? "?"} · published ${g.page?.publishDate ?? "?"} · [${g.sourceItemId}]`);
+      console.log(`   page: ${g.page?.title ?? "?"} · ${g.page?.url ?? "?"} · published ${g.page?.seenDate ?? "?"} · [${g.sourceItemId}]`);
       for (const x of [...g.answers, ...(g.date ? [g.date] : [])]) {
         console.log(`   - ${x.field} = ${JSON.stringify(x.value)} · words: "${x.words.replace(/\s+/g, " ").slice(0, 600)}"${x.wordsEnglish ? `\n     EN: "${x.wordsEnglish.replace(/\s+/g, " ").slice(0, 400)}"` : ""}${x.verifierNote ? `\n     second reader: ${x.verifierNote.slice(0, 200)}` : ""}`);
       }
@@ -121,7 +121,7 @@ if (cmd === "list") {
     for (const { g, i } of fresh) {
       const gids = [...g.answers.map((x) => x.id), ...(g.date ? [g.date.id] : [])];
       console.log(`\n#${i + 1} ${g.question}${g.moneyKind ? `/${g.moneyKind}` : ""} · second reader: ${g.verdict ?? "-"} · ${JSON.stringify(g.fields)}`);
-      console.log(`   page: ${g.page?.title ?? "?"} · ${g.page?.url ?? "?"} · published ${g.page?.publishDate ?? "?"} · [${g.sourceItemId}]`);
+      console.log(`   page: ${g.page?.title ?? "?"} · ${g.page?.url ?? "?"} · published ${g.page?.seenDate ?? "?"} · [${g.sourceItemId}]`);
       for (const x of [...g.answers, ...(g.date ? [g.date] : [])]) {
         console.log(`   - ${x.field} = ${JSON.stringify(x.value)} · words: "${x.words.replace(/\s+/g, " ").slice(0, 600)}"${x.wordsEnglish ? `\n     EN: "${x.wordsEnglish.replace(/\s+/g, " ").slice(0, 400)}"` : ""}${x.verifierNote ? `\n     second reader: ${x.verifierNote.slice(0, 200)}` : ""}`);
       }

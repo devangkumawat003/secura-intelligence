@@ -1,0 +1,70 @@
+{
+  "country": "PT",
+  "not_included": [
+    {
+      "native_name": "Associações Humanitárias de Bombeiros (412) and their Corpos de Bombeiros (434)",
+      "proof_url": "https://prociv.gov.pt/pt/bombeiros/corpos-de-bombeiros/dados-gerais/",
+      "reason": "Phase 0 counts 'Corpos de Bombeiros 434' and 'AHB 412' (pages 2be51ca5, c2cef769). No official name list was reached: the national register RNBP is not downloadable, the ANEPC GIS portal answers 'Request Rejected', dados.gov.pt has counts only (INE). BASE's entity search holds about 290 associations under inconsistent spellings ('Assoc. Humanitária…', missing accents), not a register. Left out for the owner: import from the RNBP if ANEPC provides it. Municipal brigades (Bombeiros Sapadores / Municipais) are departments of the município and are covered by the município rows."
+    },
+    {
+      "native_name": "Freguesias (3,258)",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/freguesias/",
+      "reason": "Parishes have no civil-protection or fire mandate; the buying level for civil protection is the município (Serviço Municipal de Proteção Civil in every município). Counted on DGAL page 79352807."
+    },
+    {
+      "native_name": "Comunidade Intermunicipal da Península de Setúbal",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=entidades&id=5711496",
+      "reason": "On the BASE entity register (NIF 519234740, saved as page e4bc7c13) but not on DGAL's list of entidades intermunicipais (updated 19/02/2025), where Setúbal's municipalities sit in the Área Metropolitana de Lisboa. Left for the owner: a new CIM or a different body?"
+    },
+    {
+      "native_name": "GNR units: Unidade de Controlo Costeiro, Unidade de Emergência de Proteção e Socorro (GIPS), Unidade de Intervenção (GIOP), territorial commands",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/601701-2025",
+      "reason": "Units of the Guarda Nacional Republicana (existing account); they tender in the GNR's name (NIF 600008878). Not split into accounts; the GNR Dock 2 lead stays on the GNR account."
+    },
+    {
+      "native_name": "ANEPC regional and sub-regional commands (CREPC, CSREPC) and Força Especial de Proteção Civil",
+      "proof_url": "https://ted.europa.eu/en/notice/-/detail/581911-2026",
+      "reason": "Parts of the ANEPC (existing account); no separate legal entity."
+    },
+    {
+      "native_name": "Polícia Municipal (Lisboa, Porto and other municipal police)",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/municipios/",
+      "reason": "Municipal police services are departments of the município, which is the buyer; covered by the município rows."
+    },
+    {
+      "native_name": "Marinha, Estado-Maior do Exército, EMGFA, Ministério da Defesa Nacional",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=15138190",
+      "reason": "Military buyers. The Marinha buys for the Autoridade Marítima Nacional (existing account; contract page beaca7bf, buyer 'Ministério da Defesa Nacional - Marinha', NIF 600012662). The Força Aérea is included (fire-support UAS for civil protection); the Army, EMGFA and the ministry are not public-safety buyers in this study. Polícia Judiciária Militar left out for the same reason."
+    },
+    {
+      "native_name": "APFF - Administração do Porto da Figueira da Foz, SA; APVC - Administração do Porto de Viana do Castelo; old Azores port administrations (APTO, APISM, Terceira e Graciosa)",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=entidades&id=59509",
+      "reason": "Older BASE entities. Viana do Castelo is now in APDL ('Douro, Leixões e Viana do Castelo'); the Azores ports are run by Portos dos Açores, SA. Whether APFF is still a separate company was not checked; left out."
+    },
+    {
+      "native_name": "Instituto Nacional de Emergência Médica regional delegations; Azores and Madeira EMS",
+      "proof_url": "https://www.base.gov.pt/",
+      "reason": "Parts of INEM (included). No separate Azores or Madeira EMS body was looked up (gap)."
+    },
+    {
+      "native_name": "Aeroportos da Madeira - ANAM S.A.",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=entidades&id=11853",
+      "reason": "Older BASE entity; Madeira's airports are run by ANA today (our reading, not checked on a saved page)."
+    },
+    {
+      "native_name": "Autoridade Nacional da Aviação Civil (ANAC)",
+      "proof_url": "https://www.base.gov.pt/",
+      "reason": "Aviation regulator, not a public-safety buyer."
+    },
+    {
+      "native_name": "Município de Vila do Bispo, Portimão, Lagos, Albufeira, Aveiro, Soure, Cascais, Lisboa",
+      "proof_url": "https://portalautarquico.dgal.gov.pt/pt-PT/subsetor-da-administracao-local/entidades-autarquicas/municipios/",
+      "reason": "Already accounts from the leads-first import (7 Nov 2026); not added twice."
+    },
+    {
+      "native_name": "Comunidade Intermunicipal da Região de Coimbra",
+      "proof_url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=entidades&id=30819",
+      "reason": "Already an account (leads-first import)."
+    }
+  ]
+}

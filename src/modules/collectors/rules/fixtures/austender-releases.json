@@ -1,0 +1,110 @@
+{
+ "uri": "https://api.tenders.gov.au/ocds/findByDates/contractPublished/2026-11-16T00:00:00Z/2026-11-18T00:00:00Z",
+ "publisher": {
+  "name": "Department of Finance"
+ },
+ "releases": [
+  {
+   "ocid": "prod-2aff41dbf8e049fc900fce33fea6fc13",
+   "id": "prod-2aff41dbf8e049fc900fce33fea6fc13-55d0419b28b33c478673cf193503713f",
+   "date": "2026-11-17T07:16:59Z",
+   "initiationType": "tender",
+   "language": "EN",
+   "parties": [
+    {
+     "id": "91fdd9fa4f754e9f81577a43ace030a2",
+     "name": "Brighton Technologies Group Pty Ltd",
+     "additionalIdentifiers": [
+      {
+       "id": "71068606717",
+       "scheme": "AU-ABN"
+      }
+     ],
+     "address": {
+      "streetAddress": "PO Box 284",
+      "locality": "PANANIA",
+      "region": "NSW",
+      "postalCode": "2213",
+      "countryName": "Australia"
+     },
+     "contactPoint": {
+      "email": "redacted@example.org"
+     },
+     "roles": [
+      "supplier"
+     ]
+    },
+    {
+     "id": "0ecb828acc717bd4921605ac33868594",
+     "name": "Department of Parliamentary Services",
+     "roles": [
+      "procuringEntity"
+     ],
+     "additionalIdentifiers": [
+      {
+       "id": "52997141147",
+       "scheme": "AU-ABN"
+      }
+     ],
+     "address": {},
+     "contactPoint": {
+      "email": "redacted@example.org"
+     }
+    }
+   ],
+   "awards": [
+    {
+     "id": "CN4289349-94ae350ab1644741a3c2ca365141def7",
+     "suppliers": [
+      {
+       "id": "91fdd9fa4f754e9f81577a43ace030a2",
+       "name": "Brighton Technologies Group Pty Ltd"
+      }
+     ],
+     "status": "active",
+     "date": "2026-11-17T07:16:59Z"
+    }
+   ],
+   "contracts": [
+    {
+     "id": "CN4289349",
+     "awardID": "CN4289349-94ae350ab1644741a3c2ca365141def7",
+     "dateSigned": "2026-11-17T07:16:59Z",
+     "description": "Pager System Supply & Support - Corp Ser",
+     "title": "6000003706",
+     "items": [
+      {
+       "id": "32130000-94ae350ab1644741a3c2ca365141def7",
+       "classification": {
+        "scheme": "UNSPSC",
+        "id": "32130000"
+       }
+      }
+     ],
+     "period": {
+      "startDate": "2026-11-10T13:00:00Z",
+      "endDate": "2029-11-09T13:00:00Z"
+     },
+     "value": {
+      "currency": "AUD",
+      "amount": "19099.72"
+     },
+     "status": "active"
+    }
+   ],
+   "tag": [
+    "contract"
+   ],
+   "tender": {
+    "id": "prod-2aff41dbf8e049fc900fce33fea6fc13",
+    "procurementMethod": "limited",
+    "procurementMethodDetails": "Limited tender",
+    "limitedTenderExempt": "1"
+   }
+  }
+ ],
+ "links": {
+  "self": "https://api.tenders.gov.au/ocds/findByDates/contractPublished/2026-11-16T00:00:00Z/2026-11-18T00:00:00Z",
+  "next": "https://api.tenders.gov.au/ocds/findByDates/contractPublished/2026-11-16T00:00:00Z/2026-11-18T00:00:00Z?cursor=VaR_BkcoQW9OdzhKbW84YUVES1VOT05ESTRPVEU0TVNsRFRqUXlPRGt4T0RFPWQ&prevcursor=initial&lastcursor=initial"
+ }
+}

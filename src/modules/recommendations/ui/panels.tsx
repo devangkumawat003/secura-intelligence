@@ -1,8 +1,8 @@
 import "server-only";
 import { SectionCard } from "@/shared/ui/section-card";
 import { PRIORITY_WORDS as W } from "@/shared/ui/words";
-import { getAccountTimeline, getPriorityAccounts, getStaleRecords } from "../server/queries";
-import { BuyingSignalsList, PriorityAccountsList, StaleRecordsList } from "./priority-view";
+import { getPriorityAccounts, getStaleRecords } from "../server/queries";
+import { PriorityAccountsList, StaleRecordsList } from "./priority-view";
 
 /** Inbox › Priority accounts. Render inside <Suspense>. */
 export async function PriorityAccountsSection() {
@@ -20,16 +20,6 @@ export async function StaleRecordsSection() {
   return (
     <SectionCard title={`${W.staleTitle} · ${total}`} about={W.staleAbout}>
       <StaleRecordsList rows={rows} total={total} />
-    </SectionCard>
-  );
-}
-
-/** Account page › Buying signals. Render inside <Suspense>. */
-export async function AccountSignalsPanel({ accountId, accountName }: { accountId: string; accountName: string }) {
-  const signals = await getAccountTimeline(accountId, accountName, 20);
-  return (
-    <SectionCard title={W.signalsTitle} about={W.signalsAbout}>
-      <BuyingSignalsList signals={signals} />
     </SectionCard>
   );
 }

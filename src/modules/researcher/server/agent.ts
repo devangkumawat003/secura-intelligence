@@ -6,7 +6,9 @@ import { z } from "zod";
 import { aiProviderConfig, beginRun, finishRun, livePrompt, loadAiBudget, loadAiUsage, modelFor } from "@/modules/extraction/server";
 import type { Json } from "@/shared/db/types";
 import { createClient } from "@/shared/supabase/server";
+import { approvalFor } from "../rules/approval-policy";
 import { pageContext } from "../rules/page-context";
+import { skillsIndex } from "../rules/skill-file";
 import { contextLine } from "./context";
 import { saveThread } from "./threads";
 import { researcherTools, type ToolTrace } from "./tools";
@@ -19,7 +21,7 @@ import { researcherTools, type ToolTrace } from "./tools";
  * tool call; the conversation is saved when the stream ends, even if the
  * browser went away. Writes are only ever proposed (see ../rules/write-tools.ts).
  */
-export const MAX_STEPS = 12;
+export const MAX_STEPS = 15;
 const PER_TURN_USD = 0.5;
 const TURNS_PER_MINUTE = 10;
 
@@ -74,10 +76,13 @@ export async function researcherChatResponse(req: Request): Promise<Response> {
   if (!modelId) return json(503, "No model is set (AI_MODEL_AGENT).");
 
   const ctx = pageContext(body.route);
-  const [where, runId] = await Promise.all([
+  const [where, runId, thread, skills] = await Promise.all([
     contextLine(ctx),
     beginRun(supabase, { step: "chat", promptVersionId: prompt.id, model: modelId, trigger: "ui", accountId: ctx.accountId, goal: firstUserText(messages), params: { threadId: body.id, route: ctx.route } }),
+    supabase.from("chat_thread").select("auto_approve_radar").eq("id", body.id).maybeSingle(),
+    supabase.from("agent_skill").select("name, description").eq("status", "live").order("name"),
   ]);
+  const session = { autoApproveRadar: thread.data?.auto_approve_radar === true };
 
   let toolCost = 0;
   let stepNo = 0;
@@ -110,10 +115,11 @@ export async function researcherChatResponse(req: Request): Promise<Response> {
 
   const result = streamText({
     model,
-    instructions: `${prompt.body}\n\n## Now\n\nToday is ${new Date().toISOString().slice(0, 10)}. ${where}`,
+    instructions: `${prompt.body}\n\n## Skills\n\n${skillsIndex(skills.data ?? [])}\n\n## Now\n\nToday is ${new Date().toISOString().slice(0, 10)}. ${where}${session.autoApproveRadar ? " The person auto-approved radar searches for this conversation." : ""}`,
     messages: await convertToModelMessages(messages, { tools, ignoreIncompleteToolCalls: true }),
     tools,
     stopWhen: isStepCount(MAX_STEPS),
+    toolApproval: ({ toolCall }) => approvalFor(toolCall.toolName, session),
     onEnd: async (event) => {
       const tokensIn = event.totalUsage.inputTokens ?? 0;
       const tokensOut = event.totalUsage.outputTokens ?? 0;

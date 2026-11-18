@@ -1,24 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import {
-  ActionList,
-  ActionListItem,
-  Badge,
-  Box,
-  Button,
-  CheckCircleIcon,
-  Dropdown,
-  DropdownButton,
-  DropdownOverlay,
-  EmptyState,
-  Link,
-  Text,
-  TextInput,
-} from "@razorpay/blade/components";
+import { Button, EmptyState, Popover } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { blockAction } from "@/modules/blocking";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Card } from "@/shared/ui/card";
 import { DoneCard, useDoneItems } from "@/shared/ui/done-card";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { requestNavCountsRefresh } from "@/shared/ui/nav-refresh";
@@ -35,6 +21,7 @@ import { formatDay } from "../pages/labels";
 import { CreateEventForm } from "./create-event-form";
 import { CreateOrganisationForm } from "./create-organisation-form";
 import { CreatePersonForm } from "./create-person-form";
+import ev from "../evidence.module.css";
 import { RecordSearch, ResultAlert } from "./fields";
 
 /** A card may carry its page's web address (for the title link). */
@@ -70,9 +57,9 @@ export function MatchCards({ cards, variant = "match" }: { cards: readonly CardI
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
+    <div className={ev.list}>
       {rows.length === 0 ? (
-        <EmptyState asset={<EmptyStateIcon icon={CheckCircleIcon} />} title={EMPTY[variant].title} description={EMPTY[variant].description} />
+        <EmptyState title={EMPTY[variant].title}>{EMPTY[variant].description}</EmptyState>
       ) : (
         rows.map((r) =>
           r.done ? (
@@ -82,7 +69,30 @@ export function MatchCards({ cards, variant = "match" }: { cards: readonly CardI
           ),
         )
       )}
-    </Box>
+    </div>
+  );
+}
+
+/** A small menu of block choices (title + one-line hint each). */
+function BlockMenu({ label, items, disabled }: { label: string; items: { key: string; title: string; hint: string; onClick: () => void }[]; disabled: boolean }) {
+  if (disabled) {
+    return (
+      <Button variant="text" disabled>
+        {label}
+      </Button>
+    );
+  }
+  return (
+    <Popover label={label} button={label} align="left">
+      <div className={k.stack} style={{ gap: 2 }}>
+        {items.map((i) => (
+          <button key={i.key} type="button" className={ev.menuItem} onClick={i.onClick}>
+            <span>{i.title}</span>
+            <span className={k.small}>{i.hint}</span>
+          </button>
+        ))}
+      </div>
+    </Popover>
   );
 }
 
@@ -176,212 +186,149 @@ function MatchNameCard({
   };
 
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      gap="spacing.4"
-      padding="spacing.5"
-      borderWidth="thin"
-      borderColor="surface.border.gray.muted"
-      borderRadius="medium"
-    >
-      <Box display="flex" flexDirection="column" gap="spacing.2">
-        <Box display="flex" gap="spacing.3" alignItems="flex-start" flexWrap="wrap">
-          {!newAgency && (
-            <Badge size="small" color="neutral">
-              {NAME_KIND_WORDS[mention.kind]}
-            </Badge>
-          )}
-          <Text size="small" color="surface.text.gray.muted">
-            {newAgency ? "Named on" : "Seen on"}
-          </Text>
-          <Box flex="1" minWidth="0px">
-            {page.id ? (
-              <PageTitleLink title={page.title} url={page.url ?? ""} href={`/pages/${page.id}`} />
-            ) : (
-              <Text size="small">{page.title}</Text>
-            )}
-          </Box>
-          {newAgency && formatDay(mention.createdAt) && (
-            <Text size="small" color="surface.text.gray.muted">
-              {`on ${formatDay(mention.createdAt) ?? ""}`}
-            </Text>
-          )}
-        </Box>
+    <Card>
+      <div className={k.stack} style={{ gap: "var(--s2)" }}>
+        <div className={ev.meta} style={{ alignItems: "flex-start" }}>
+          {!newAgency ? <span className={k.small} style={{ fontWeight: 600 }}>{NAME_KIND_WORDS[mention.kind]}</span> : null}
+          <span className={k.small}>{newAgency ? "Named on" : "Seen on"}</span>
+          <span style={{ flex: 1, minWidth: 0 }}>
+            {page.id ? <PageTitleLink title={page.title} url={page.url ?? ""} href={`/pages/${page.id}`} /> : <span className={k.small}>{page.title}</span>}
+          </span>
+          {newAgency && formatDay(mention.createdAt) ? <span className={k.small}>{`on ${formatDay(mention.createdAt) ?? ""}`}</span> : null}
+        </div>
         {newAgency ? <NewAgencyQuestion mention={mention} best={best} /> : <Question mention={mention} best={best} />}
         <InContext mention={mention} />
-      </Box>
+      </div>
 
-      {mode.type === "ask" && newAgency && (
-        <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
-          <Button icon={ACTION_ICONS.add} variant="primary" isDisabled={isPending} onClick={() => setMode({ type: "new" })}>
+      {mode.type === "ask" && newAgency ? (
+        <div className={ev.actions}>
+          <Button variant="primary" disabled={isPending} onClick={() => setMode({ type: "new" })}>
             Add to the universe
           </Button>
-          <Button icon={ACTION_ICONS.search} variant="secondary" isDisabled={isPending} onClick={() => setMode({ type: "other" })}>
+          <Button disabled={isPending} onClick={() => setMode({ type: "other" })}>
             It&apos;s an existing one
           </Button>
-          <Button icon={ACTION_ICONS.reject} variant="secondary" isDisabled={isPending} onClick={() => setMode({ type: "dismiss" })}>
+          <Button disabled={isPending} onClick={() => setMode({ type: "dismiss" })}>
             Not relevant
           </Button>
-          <Dropdown>
-            <DropdownButton variant="tertiary" size="small" isDisabled={isPending}>
-              Block
-            </DropdownButton>
-            <DropdownOverlay>
-              <ActionList>
-                {[
-                  <ActionListItem
-                    key="block"
-                    value="block"
-                    title={BLOCK_STRENGTH_WORDS.block.action}
-                    description={BLOCK_STRENGTH_WORDS.block.hint}
-                    onClick={() => blockName("block")}
-                  />,
-                  <ActionListItem
-                    key="never"
-                    value="never"
-                    title={BLOCK_STRENGTH_WORDS.never.action}
-                    description={BLOCK_STRENGTH_WORDS.never.hint}
-                    onClick={() => blockName("never")}
-                  />,
-                ]}
-              </ActionList>
-            </DropdownOverlay>
-          </Dropdown>
-        </Box>
-      )}
+          <BlockMenu
+            label="Block"
+            disabled={isPending}
+            items={[
+              { key: "block", title: BLOCK_STRENGTH_WORDS.block.action, hint: BLOCK_STRENGTH_WORDS.block.hint, onClick: () => blockName("block") },
+              { key: "never", title: BLOCK_STRENGTH_WORDS.never.action, hint: BLOCK_STRENGTH_WORDS.never.hint, onClick: () => blockName("never") },
+            ]}
+          />
+        </div>
+      ) : null}
 
-      {mode.type === "ask" && !newAgency && (
-        <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
+      {mode.type === "ask" && !newAgency ? (
+        <div className={ev.actions}>
           {best ? (
             <>
-              <Button icon={ACTION_ICONS.accept} variant="primary" isLoading={isPending} onClick={() => yesSame(best)}>
+              <Button variant="primary" disabled={isPending} aria-busy={isPending} onClick={() => yesSame(best)}>
                 Yes, same
               </Button>
-              <Button icon={ACTION_ICONS.reject} variant="secondary" isDisabled={isPending} onClick={() => setMode({ type: "new" })}>
+              <Button disabled={isPending} onClick={() => setMode({ type: "new" })}>
                 No, it&apos;s new
               </Button>
             </>
           ) : (
-            <Button icon={ACTION_ICONS.add} variant="primary" isDisabled={isPending} onClick={() => setMode({ type: "new" })}>
+            <Button variant="primary" disabled={isPending} onClick={() => setMode({ type: "new" })}>
               Add as new
             </Button>
           )}
-          <Button icon={ACTION_ICONS.reject} variant="secondary" isDisabled={isPending} onClick={() => setMode({ type: "dismiss" })}>
+          <Button disabled={isPending} onClick={() => setMode({ type: "dismiss" })}>
             Not relevant
           </Button>
-          <Button icon={ACTION_ICONS.never} variant="secondary" isDisabled={isPending} onClick={() => blockName("never")}>
+          <Button disabled={isPending} onClick={() => blockName("never")}>
             Never show this name again
           </Button>
-          <Dropdown>
-            <DropdownButton variant="tertiary" size="small" isDisabled={isPending}>
-              More
-            </DropdownButton>
-            <DropdownOverlay>
-              <ActionList>
-                {[
-                  <ActionListItem
-                    key="block"
-                    value="block"
-                    title="Block this name"
-                    description={BLOCK_STRENGTH_WORDS.block.hint}
-                    onClick={() => blockName("block")}
-                  />,
-                ]}
-              </ActionList>
-            </DropdownOverlay>
-          </Dropdown>
-          <Link icon={ACTION_ICONS.search} variant="button" size="small" onClick={() => setMode({ type: "other" })} isDisabled={isPending}>
+          <BlockMenu
+            label="More"
+            disabled={isPending}
+            items={[{ key: "block", title: "Block this name", hint: BLOCK_STRENGTH_WORDS.block.hint, onClick: () => blockName("block") }]}
+          />
+          <Button variant="text" onClick={() => setMode({ type: "other" })} disabled={isPending}>
             {best ? "It's someone else" : "We know it under another name"}
-          </Link>
-        </Box>
-      )}
+          </Button>
+        </div>
+      ) : null}
 
-      {mode.type === "other" && (
-        <Box display="flex" flexDirection="column" gap="spacing.3">
-          {mention.candidates.length > (newAgency ? 0 : 1) && (
-            <Box display="flex" flexDirection="column" gap="spacing.2">
-              <Text size="small" color="surface.text.gray.muted">
-                Other close matches
-              </Text>
-              <Box display="flex" gap="spacing.2" flexWrap="wrap">
+      {mode.type === "other" ? (
+        <div className={k.stack} style={{ gap: "var(--s3)" }}>
+          {mention.candidates.length > (newAgency ? 0 : 1) ? (
+            <div className={k.stack} style={{ gap: "var(--s2)" }}>
+              <span className={k.small}>Other close matches</span>
+              <div className={ev.actions}>
                 {mention.candidates.slice(newAgency ? 0 : 1).map((c) => (
-                  <Button
-                    key={`${c.targetId ?? ""}-${c.seriesId ?? ""}-${c.label}`}
-                    size="small"
-                    variant="secondary"
-                    isDisabled={isPending}
-                    onClick={() => yesSame(c)}
-                  >
+                  <Button key={`${c.targetId ?? ""}-${c.seriesId ?? ""}-${c.label}`} disabled={isPending} onClick={() => yesSame(c)}>
                     {`${c.label} (${alikePercent(c.score)})`}
                   </Button>
                 ))}
-              </Box>
-            </Box>
-          )}
+              </div>
+            </div>
+          ) : null}
           <OtherSearch mention={mention} busy={isPending} onLink={link} onNewEdition={(series) => setMode({ type: "new", series })} />
-          <Box>
-            <Button icon={ACTION_ICONS.back} size="small" variant="tertiary" onClick={backToAsk}>
+          <div>
+            <Button variant="text" onClick={backToAsk}>
               Back
             </Button>
-          </Box>
-        </Box>
-      )}
+          </div>
+        </div>
+      ) : null}
 
-      {mode.type === "new" && mention.kind === "account" && (
-        <CreateOrganisationForm mention={mention} onDone={finish} onCancel={backToAsk} />
-      )}
-      {mode.type === "new" && mention.kind === "person" && (
+      {mode.type === "new" && mention.kind === "account" ? <CreateOrganisationForm mention={mention} onDone={finish} onCancel={backToAsk} /> : null}
+      {mode.type === "new" && mention.kind === "person" ? (
         <CreatePersonForm mention={mention} pageAccounts={pageAccounts} onDone={finish} onCancel={backToAsk} />
-      )}
-      {mode.type === "new" && mention.kind === "event" && (
+      ) : null}
+      {mode.type === "new" && mention.kind === "event" ? (
         <CreateEventForm mention={mention} initialSeries={mode.series ?? null} onDone={finish} onCancel={backToAsk} />
-      )}
+      ) : null}
 
-      {mode.type === "dismiss" && (
+      {mode.type === "dismiss" ? (
         <form
           onSubmit={(e) => {
             e.preventDefault();
             dismiss();
           }}
         >
-          <Box display="flex" flexDirection="column" gap="spacing.3">
-            <TextInput
-              label="Why is it not relevant?"
-              placeholder="Not an agency · wrong words highlighted · not about drones"
-              value={reason}
-              onChange={({ value }) => setReason(value ?? "")}
-              maxCharacters={500}
-              autoFocus
-            />
-            <Box display="flex" gap="spacing.3">
-              <Button icon={ACTION_ICONS.setAside} type="submit" variant="secondary" color="negative" isLoading={isPending}>
+          <div className={k.stack} style={{ gap: "var(--s3)" }}>
+            <label className={k.field}>
+              <span className={k.small}>Why is it not relevant?</span>
+              <input
+                className={k.control}
+                placeholder="Not an agency · wrong words highlighted · not about drones"
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                maxLength={500}
+                autoFocus
+              />
+            </label>
+            <div className={ev.actions}>
+              <Button type="submit" danger disabled={isPending} aria-busy={isPending}>
                 Set aside
               </Button>
-              <Button variant="tertiary" isDisabled={isPending} onClick={backToAsk}>
+              <Button variant="text" disabled={isPending} onClick={backToAsk}>
                 Cancel
               </Button>
-            </Box>
-          </Box>
+            </div>
+          </div>
         </form>
-      )}
+      ) : null}
 
       <ResultAlert result={result} onDismiss={() => setResult(null)} />
-    </Box>
+    </Card>
   );
 }
 
 /** New agencies: the name in large type, and the closest one we have, if any. */
 function NewAgencyQuestion({ mention, best }: { mention: QueueMention; best: Candidate | null }) {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.1" minWidth="0px">
-      <Text size="large" weight="semibold">{`“${mention.rawText}”`}</Text>
-      {best && (
-        <Text size="small" color="surface.text.gray.muted">
-          {`Closest we have: ${best.label} (${alikePercent(best.score)})`}
-        </Text>
-      )}
-    </Box>
+    <div className={k.stack} style={{ gap: 2, minWidth: 0 }}>
+      <b className={ev.bigLine}>{`“${mention.rawText}”`}</b>
+      {best ? <span className={k.small}>{`Closest we have: ${best.label} (${alikePercent(best.score)})`}</span> : null}
+    </div>
   );
 }
 
@@ -389,30 +336,24 @@ function NewAgencyQuestion({ mention, best }: { mention: QueueMention; best: Can
 function Question({ mention, best }: { mention: QueueMention; best: Candidate | null }) {
   if (!best) {
     return (
-      <Text size="large">
+      <p className={ev.bigLine}>
         {"We don't know "}
-        <Text as="span" size="large" weight="semibold">{`“${mention.rawText}”`}</Text>
+        <b>{`“${mention.rawText}”`}</b>
         {" yet."}
-      </Text>
+      </p>
     );
   }
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.1">
-      <Text size="large">
+    <div className={k.stack} style={{ gap: 2 }}>
+      <p className={ev.bigLine}>
         {"Is "}
-        <Text as="span" size="large" weight="semibold">{`“${mention.rawText}”`}</Text>
+        <b>{`“${mention.rawText}”`}</b>
         {" the same as "}
-        <Text as="span" size="large" weight="semibold">
-          {best.label}
-        </Text>
+        <b>{best.label}</b>
         {`? (${alikePercent(best.score)})`}
-      </Text>
-      {best.detail && (
-        <Text size="small" color="surface.text.gray.muted">
-          {best.detail}
-        </Text>
-      )}
-    </Box>
+      </p>
+      {best.detail ? <span className={k.small}>{best.detail}</span> : null}
+    </div>
   );
 }
 
@@ -420,13 +361,11 @@ function Question({ mention, best }: { mention: QueueMention; best: Candidate | 
 function InContext({ mention }: { mention: QueueMention }) {
   if (!mention.prefix && !mention.suffix) return null;
   return (
-    <Text size="small" color="surface.text.gray.muted">
+    <span className={k.small} style={{ overflowWrap: "anywhere" }}>
       {mention.prefix ? `…${mention.prefix} ` : ""}
-      <Text as="span" size="small" weight="semibold" color="surface.text.gray.normal">
-        {mention.rawText}
-      </Text>
+      <b style={{ color: "var(--ink)" }}>{mention.rawText}</b>
       {mention.suffix ? ` ${mention.suffix}…` : ""}
-    </Text>
+    </span>
   );
 }
 
@@ -475,16 +414,16 @@ function OtherSearch({
       actionText="Choose"
       onPick={() => undefined}
       renderExtra={(s) => (
-        <Box display="flex" gap="spacing.2" flexWrap="wrap" marginTop="spacing.2">
-          {s.editions.map((e) => (
-            <Button icon={ACTION_ICONS.accept} key={e.id} size="small" variant="secondary" isDisabled={busy} onClick={() => onLink(e.id, `${s.name} ${e.label}`)}>
-              {`It's the ${e.label} one`}
+        <div className={ev.actions} style={{ marginTop: "var(--s2)" }}>
+          {s.editions.map((ed) => (
+            <Button key={ed.id} disabled={busy} onClick={() => onLink(ed.id, `${s.name} ${ed.label}`)}>
+              {`It's the ${ed.label} one`}
             </Button>
           ))}
-          <Button icon={ACTION_ICONS.add} size="small" variant="tertiary" onClick={() => onNewEdition({ id: s.id, name: s.name })}>
+          <Button variant="text" onClick={() => onNewEdition({ id: s.id, name: s.name })}>
             Another year
           </Button>
-        </Box>
+        </div>
       )}
     />
   );

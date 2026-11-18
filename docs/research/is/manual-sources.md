@@ -38,3 +38,17 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 20 | mbl.is articles | Cloudflare bot check on plain fetch; the saved copies came through the app | Drone and SAR news |
 | 21 | petapixel.com Grindavík story | HTTP 403 | None; the DJI pages cover the same story |
 | 22 | Job ads (island.is Starfatorg, police pages) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+
+Seen while looking for events; not collected (social posts, video, LinkedIn) or not usable as they are. The owner may add them by hand as pasted text.
+
+| # | Source | What it shows | Why not collected |
+| --- | --- | --- | --- |
+| E1 | YouTube, DJI Enterprise "Integrating Drone Technology Into Law Enforcement, Live from EPC 2024" | A speaker from the "Icelandic Police for Civil Protection" at the European Police Congress 2024 in Berlin | Video only; the speaker's name is not in the search snippet |
+| E2 | rescue.is talk pages for Björgun 2024 (for example "Notkun dróna í neyðaraðgerðum", 12 Oct 2024, and the English "Use of drones in volcanic eruption and crisis situation"), saved as `32265986` and `75c7d6e8` | Drone talks at Björgun 2024 | Our text cleaner drops the speaker block; the speakers-2024 page is a 404. A pasted copy of the 2024 programme with speaker names would let us load Björgun 2024 |
+| E3 | Landsbjörg and Rescue conference Facebook and Instagram posts (Björgun 2026, RESCUE26 opening) | Photos and opening addresses | Social posts |
+| E4 | Haraldur Hringsson LinkedIn posts (Surge Security Workshop, Geneva; Löggæsla og samfélagið 2021) | National Commissioner inspector at workshops | LinkedIn (NFR-6); the 2021 edition is outside 2024 to 2027 |
+| E5 | Facebook group post "Drónar og öryggi, Ráðstefna í HR 21. október" | The Icelandic name and date of the Reykjavik University drone conference | Facebook; we loaded the edition from ru.is pages instead |
+| E6 | North Atlantic Coast Guard Forum summit, Reykjavík, week of 19 Oct 2026 (canada.ca release `17fa25d4`) and the NACGF meeting in Reykjavík in late April 2026 (IMRF) | The Icelandic Coast Guard hosted as chair | No Icelandic Coast Guard person named; not loaded. An lhg.is news page would name the hosts |
+| E7 | Ráðstefna um aðgerðamál, Húsavík (vikubladid.is `ef24931e`) | Police, ICE-SAR regional commands, fire services and 112 in the North East met; Páley Borgþórsdóttir signed an agreement there | The saved page is undated; the other article on it is from February 2023 |

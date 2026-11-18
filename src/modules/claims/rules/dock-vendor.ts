@@ -7,7 +7,7 @@
  * second proof on the same page.
  *
  * Unknown is never DJI: it can't make a lead (rule 9.12) and scores like any
- * proven non-DJI dock (SCUBA Clarity 2).
+ * proven non-DJI dock (Fit + Intent: a non-DJI dock signal).
  */
 export const DOCK_VENDOR_UNKNOWN = "Unknown";
 

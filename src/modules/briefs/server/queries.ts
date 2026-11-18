@@ -113,10 +113,10 @@ export async function prefillForLead(supabase: Supabase, leadId: string) {
     const q = await bestQuote(supabase, c.id);
     return { claimId: f.claimId, sentence: f.sentence, when: f.when, confidenceWord: f.confidenceWord, quote: q.quote, sourceUrl: q.url };
   };
-  const confirmedFirst = (list: ClaimRow[]) => [...list].sort((a, b) => ({ confirmed: 0, likely: 1, unverified: 2, contradicted: 3 })[effective(a)] - ({ confirmed: 0, likely: 1, unverified: 2, contradicted: 3 })[effective(b)]);
+  const confirmedFirst = (list: ClaimRow[]) => [...list].sort((a, b) => ({ verified: 0, likely: 1, single_weak_source: 2, sources_disagree: 3 })[effective(a)] - ({ verified: 0, likely: 1, single_weak_source: 2, sources_disagree: 3 })[effective(b)]);
   const dock = await withQuote(accountFacts.find((c) => c.id === lead.first_signal_claim_id) ?? confirmedFirst(accountFacts.filter((c) => c.claim_type === "dock_deployment"))[0]);
-  const stage = await withQuote(confirmedFirst(accountFacts.filter((c) => c.claim_type === "stage" && effective(c) !== "contradicted"))[0]);
-  const others = await Promise.all(confirmedFirst(accountFacts.filter((c) => ["tender", "grant", "initiative"].includes(c.claim_type) && effective(c) !== "contradicted")).slice(0, 4).map(withQuote));
+  const stage = await withQuote(confirmedFirst(accountFacts.filter((c) => c.claim_type === "stage" && effective(c) !== "sources_disagree"))[0]);
+  const others = await Promise.all(confirmedFirst(accountFacts.filter((c) => ["tender", "grant", "initiative"].includes(c.claim_type) && effective(c) !== "sources_disagree")).slice(0, 4).map(withQuote));
   const roleFacts = await Promise.all(confirmedFirst(champFacts.filter((c) => c.claim_type === "person_role")).slice(0, 3).map(withQuote));
   const statements = await Promise.all(confirmedFirst(champFacts.filter((c) => c.claim_type === "kundali.statement")).slice(0, 3).map(withQuote));
   const prof = profile.data as { agency_type: string | null; size_band: string | null; tier: number | null; score: number | null; path_in: string | null } | null;

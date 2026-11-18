@@ -17,6 +17,48 @@ const SCHEMA: Record<string, unknown> = { type: "object", additionalProperties: 
 
 export type TranslateResult = { ok: true; chars: number; costUsd: number; cached: boolean } | { ok: false; message: string };
 
+/** A failed call in words a person can act on (QA 11 Nov 2026: a refused connection showed as raw text). */
+export function plainTranslateError(msg: string): string {
+  if (/ECONNREFUSED|fetch failed|ENOTFOUND|EAI_AGAIN|socket hang up/i.test(msg))
+    return process.env.NODE_ENV === "production"
+      ? "The AI service could not be reached. Try again in a few minutes."
+      : "The AI service could not be reached. On a laptop, start it with npm run ai:proxy.";
+  if (/abort|timed? ?out/i.test(msg)) return "The AI service took too long to answer. Try again.";
+  return `Could not translate: ${msg}`;
+}
+
+/** Shared checks before any translation call: provider, switch, monthly budget. */
+async function translateReady(db: Db): Promise<{ ok: true; config: NonNullable<ReturnType<typeof aiProviderConfig>["config"]> } | { ok: false; message: string }> {
+  const provider = aiProviderConfig();
+  if (!provider.config) return { ok: false, message: provider.reason };
+  const [on, budget, usage] = await Promise.all([db.rpc("ai_enabled", { p_step: "translate" }), loadAiBudget(db), loadAiUsage(db)]);
+  if (!on.data) return { ok: false, message: "Translation is switched off in Settings › AI." };
+  if (usage.monthUsd >= budget.monthlyUsd) return { ok: false, message: `This month's AI budget is used up (${usage.monthUsd.toFixed(2)} of ${budget.monthlyUsd} USD).` };
+  return { ok: true, config: provider.config };
+}
+
+/**
+ * A short quote in English, for reading only (Signals drawer, account review).
+ * Not stored and never proof: the original words stay the evidence. One ai_run row per call.
+ */
+export async function translateText(db: Db, text: string, sourceItemId: string | null): Promise<{ ok: true; text: string } | { ok: false; message: string }> {
+  const ready = await translateReady(db);
+  if (!ready.ok) return ready;
+  const prompt = await livePrompt(db, "translate");
+  const model = modelFor(ready.config, "reader", prompt.model);
+  if (!model) return { ok: false, message: "No model is set (AI_MODEL_READER)." };
+  const runId = await beginRun(db, { step: "translate", promptVersionId: prompt.id, model, sourceItemId, trigger: "ui" });
+  try {
+    const r = await chatJson(ready.config, { model, system: prompt.body, user: text.slice(0, CHUNK), schemaName: "translation", schema: SCHEMA, maxTokens: 2000, timeoutMs: 60_000 }, (raw) => out.parse(raw));
+    await finishRun(db, runId, { status: "succeeded", tokensIn: r.tokensIn, tokensOut: r.tokensOut, costUsd: r.costUsd });
+    return { ok: true, text: r.json.text };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    await finishRun(db, runId, { status: "failed", error: msg });
+    return { ok: false, message: plainTranslateError(msg) };
+  }
+}
+
 function chunks(text: string): string[] {
   const parts: string[] = [];
   let buf = "";
@@ -38,11 +80,9 @@ function chunks(text: string): string[] {
 export async function translatePage(db: Db, itemId: string, trigger: "ui" | "job"): Promise<TranslateResult> {
   const { data: have } = await db.from("source_item_translation").select("text").eq("source_item_id", itemId).maybeSingle();
   if (have?.text) return { ok: true, chars: have.text.length, costUsd: 0, cached: true };
-  const provider = aiProviderConfig();
-  if (!provider.config) return { ok: false, message: provider.reason };
-  const [on, budget, usage] = await Promise.all([db.rpc("ai_enabled", { p_step: "translate" }), loadAiBudget(db), loadAiUsage(db)]);
-  if (!on.data) return { ok: false, message: "Translation is switched off in Settings › AI." };
-  if (usage.monthUsd >= budget.monthlyUsd) return { ok: false, message: `This month's AI budget is used up (${usage.monthUsd.toFixed(2)} of ${budget.monthlyUsd} USD).` };
+  const ready = await translateReady(db);
+  if (!ready.ok) return ready;
+  const provider = { config: ready.config };
   const { data: item } = await db.from("source_item").select("snapshot_path, language").eq("id", itemId).maybeSingle();
   const text = await readSnapshot(db, item?.snapshot_path ?? null);
   if (!text) return { ok: false, message: "The page has no saved text." };
@@ -70,6 +110,6 @@ export async function translatePage(db: Db, itemId: string, trigger: "ui" | "job
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     await finishRun(db, runId, { status: "failed", tokensIn, tokensOut, costUsd, error: msg });
-    return { ok: false, message: `Could not translate the page: ${msg}` };
+    return { ok: false, message: plainTranslateError(msg) };
   }
 }

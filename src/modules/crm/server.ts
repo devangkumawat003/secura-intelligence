@@ -20,4 +20,4 @@ export { argusSource, fixtureSource, type CrmSource } from "./server/argus-clien
 export { flytforceSource } from "./server/flytforce-client";
 export { crmSystemConfig, isCrmSystem, listCrmSystems, type CrmSyncMode, type CrmSystemConfig } from "./server/systems";
 export { McpClient, withRetry } from "./server/mcp-client";
-export { CrmSyncSettingsPanel, IntroducersPanel, WaysInPanel } from "./ui/panels";
+export { CrmSyncSettingsPanel } from "./ui/panels";

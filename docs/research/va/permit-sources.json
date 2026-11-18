@@ -1,0 +1,19 @@
+{
+  "country": "VA",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Not identified (airspace managed with Italy: ENAC, ENAV)", "url": "https://www.enac.gov.it/sicurezza-aerea/droni/zone-geografiche-space/voli-con-droni-uas-limitazioni-riserve-dello/" },
+  "stateOperations": {
+    "summary": "Who authorises drone flights over the Vatican and whether the Gendarmeria flies drones: not found (country map F2). Security flights around the Vatican seen in search are Italian Polizia di Stato flights.",
+    "published": "nothing found",
+    "evidence": [
+      { "url": "https://questure.poliziadistato.it/Roma/articolo/199868299a7510bd0700775735", "words": "DRONI DELLA POLIZIA DI STATO IN SORVOLO SILENZIOSO." }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    { "what": "Any Vatican drone authority, register or permit list", "searched": ["Firecrawl: \"Stato della Città del Vaticano droni divieto sorvolo autorizzazione Gendarmeria drone\" (results are Italian ENAC and Questura di Roma pages)"] }
+  ],
+  "ownerQuestions": []
+}

@@ -1,0 +1,39 @@
+{
+  "country": "TR",
+  "source_list": "Official Turkish lists (AFAD il müdürlükleri, EGM il emniyet müdürlükleri, İçişleri valilikler, TBB büyükşehir ve il belediyeleri) and official sites, feed tr-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Presidency of Migration Management",
+      "native_name": "Göç İdaresi Başkanlığı",
+      "country": "TR",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.goc.gov.tr/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (page f0c863d7): 'T.C. İçişleri Bakanlığı Göç İdaresi Başkanlığı'. Its Sınır Yönetimi Genel Müdürlüğü bought drones through DMO (map §B, page 3eb365ad)."
+    },
+    {
+      "name": "General Directorate of Prisons and Detention Houses",
+      "native_name": "Ceza ve Tevkifevleri Genel Müdürlüğü",
+      "country": "TR",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://cte.adalet.gov.tr/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (page 70eef047): 'Ceza ve Tevkifevleri Genel Müdürlüğü'. Prisons (map §B)."
+    },
+    {
+      "name": "State Airports Authority",
+      "native_name": "Devlet Hava Meydanları İşletmesi Genel Müdürlüğü",
+      "country": "TR",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.dhmi.gov.tr/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (page 0b76d5e7): 'Devlet Hava Meydanları İşletmesi Genel Müdürlüğü' (DHMİ). Map §B ⚠."
+    }
+  ]
+}

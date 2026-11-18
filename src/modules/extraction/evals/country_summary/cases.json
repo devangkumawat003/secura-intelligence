@@ -1,0 +1,458 @@
+{
+ "step": "country_summary",
+ "builtAt": "2026-11-10",
+ "note": "Dev has no accepted country facts yet (10 Nov 2026): these cases use the proposed ones. The app reads accepted facts only.",
+ "cases": [
+  {
+   "id": "country_summary-1",
+   "key": "BE",
+   "label": "BE",
+   "user": "Today: 2026-11-10\nCountry: Belgium\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [approvers] Police zones: Need and priority: the zonal safety plan (zonaal veiligheidsplan / plan zonal de sécurité), prepared by the zonal safety council (mayors, public prosecutor, korpschef, Federal Police director-coordinator) and approved by the Ministers of Interior and Justice,,. It is a multi-year plan, not always six years: MIDOW's \"geldt voor vier jaar\"; CARMA's current plan is 2026 to 2031 (correction from ). Quote: \"geldt voor vier jaar\"\n[F2] (2026-11-10) [approvers] Police zones: Real example (CARMA, Genk): the 18 Sep 2025 police council agenda notes the college's award to DroneLand, €9,506.59, to replace a \"DJI M30\"; the 21 Mar 2024 agenda notes \"de huur van een drone in a box … geraamde kostprijs van € 10.460,90 incl. btw\", \"Concreet gaat het om een DJI dock\". Genk's college put the Citymesh Safety-Drone item on the council agenda on 31 Jan 2023. Quote: \"Concreet gaat het om een DJI dock\"\n[F3] (2026-11-10) [approvers] Police zones: Het Houtsche (13 Jul 2026, after the reform): korpschef and the director of Personnel and Resources up to \"10.000 euro exclusief btw\"; governor informed Quote: \"10.000 euro exclusief btw\"\n[F4] (2026-11-10) [approvers] Police zones: National bodies' own plans: Civil Protection: €30,000 for one drone (2021); \"elk jaar in 35.000 euro\" for one camera drone and €10,000 maintenance, 2022 to 2025. Quote: \"elk jaar in 35.000 euro\"\n[F5] (2026-11-10) [approvers] Police zones: National bodies' own plans: Prisons: SPF Justice tender for \"la mise à disposition de la technologie Drone-in-a-Box pour une durée d'un an avec une possible reconduction d'un an\". Quote: \"la mise à disposition de la technologie Drone-in-a-Box pour une durée d’un an avec une possible reconduction d’un an\"\n[F6] (2026-11-10) [approvers] Police zones: National bodies' own plans: Infrabel: \"installations fixes de type Drone-in-a-Box sur des sites stratégiques\", with a dedicated five-year tender planned. Quote: \"installations fixes de type Drone-in-a-Box sur des sites stratégiques\"\n[F7] (2026-11-10) [approvers] Police zones: National bodies' own plans: MDK: roadmap for structural drones and a SAR-drone proof of concept with SkeyDrone, \"In 2026 volgt de operationele fase\",. Quote: \"In 2026 volgt de operationele fase\"\n[F8] (2026-11-10) [approvers] Fire and rescue zones: Example: Ardooie's zone council PDF for Midwest records the Citymesh Safety Drones agreement: \"Citymesh voorziet op haar kosten in een Safety Drone (2 per hulpverleningszone) en een docking…\". Zone 1's zone council ended its Citymesh agreement on 29 Jun 2026. Quote: \"Citymesh voorziet op haar kosten in een Safety Drone (2 per hulpverleningszone) en een docking\"\n[F9] (2026-11-10) [approvers] Federal bodies: Civil Protection and NCCN: FPS Interior; the Civil Security central purchasing body (\"opdrachtencentrale van de Civiele Veiligheid\") had in 2021 \"geen vragen van de hulpverleningszones om een overheidsopdracht te openen voor de aankoop van drones\",,. Quote: \"geen vragen van de hulpverleningszones om een overheidsopdracht te openen voor de aankoop van drones\"\n[F10] (2026-11-10) [approvers] Federal bodies: Customs: FPS Finance Division Achats, 2017 open tender \"Bestek nr. S&L/DA/2017/106\" for 1 professional and 2 training drones. Quote: \"Bestek nr. S&L/DA/2017/106\"\n[F11] (2026-11-10) [approvers] Regional and other buyers: Municipalities: college and council; e.g. Blankenberge \"aankoop van een drone bij hoogdringendheid. Akteneming.\". Quote: \"aankoop van een drone bij hoogdringendheid. Akteneming.\"\n[F12] (2026-11-10) [basics] Reforms in the last 5 years: Police reform: law of 25 May 2026 (passed 13 May, published 22 Jun, in force ten days after publication). The police council is abolished and the police college takes all its powers (budget, staff, korpschef, safety plan, procurement); it meets \"minstens tienmaal per jaar\"; municipal councils take note of the budget, vote the dotations and get a yearly report; single-municipality zones get legal personality; the korpschef mandate is 5 years, renewable once,,. The last police councils met in June 2026 (Pajottenland, 22 Jun). Quote: \"minstens tienmaal per jaar\"\n[F13] (2026-11-10) [basics] Reforms in the last 5 years: Fire funding in Wallonia: the provinces take over the municipalities' share step by step, 15% in 2026, 100% in 2030,. Quote: \"Et en 2030, à 100% de sorte que la contribution des communes aux zones de secours deviendra alors nulle.\"\n[F14] (2026-11-10) [chinese drones] Chinese drones: Federal Police: \"Sinds 2020 heeft de federale politie 48 drones van Chinese makelij aangekocht\"; buying them is \"het resultaat van een afweging tussen het bekende risico op cyberveiligheid en hun prestaties\"; since 2021 \"een nota van de Algemene Directie van de bestuurlijke politie\" applies to every use of Chinese drones (answer published 5 Nov 2025). Quote: \"het resultaat van een afweging tussen het bekende risico op cyberveiligheid en hun prestaties\"\n[F15] (2026-11-10) [chinese drones] Chinese drones: Since 2021 the Federal Police keeps flight data on the drone and \"het gebruik van 'Clouddiensten' van de fabrikant, categoriek uitgesloten\" (Senate answer 7-1396, received 25 Nov 2021). Press: police drones of €70,000 each no longer used for sensitive missions (\"kijkt China mee\"). Quote: \"kijkt China mee\"\n[F16] (2026-11-10) [chinese drones] Chinese drones: Infrabel: \"le marché est aujourd'hui largement dominé par des acteurs non européens\"; it writes \"les exigences de cybersécurité et de souveraineté dans la préparation des marchés publics\". Quote: \"les exigences de cybersécurité et de souveraineté dans la préparation des marchés publics\"\n[F17] (2026-11-10) [chinese drones] Advice: The Federal Police weighs the cyber risk against performance, keeps flight data on the drone and has excluded the maker's cloud services since 2021, under an internal note; Infrabel writes sovereignty into its tenders. No law, circular or procurement rule against DJI was found. Who: The Federal Police (its own note); Infrabel (its own tenders). What it means for us: The Federal Police bought 48 Chinese-made drones since 2020, so DJI is possible, but a dock offer must work without the maker's cloud. Quote: \"het resultaat van een afweging tussen het bekende risico op cyberveiligheid en hun prestaties\"\n[F18] (2026-11-10) [money band] Under €140,000: Negotiated procedure without prior publication (art. 42 §1 1° a; royal decree art. 90), every buyer incl. local. Liège: only when the spend \"est inférieure à 140.000,00 EUR HTVA\" Quote: \"est inférieure à 140.000,00 EUR HTVA\"\n[F19] (2026-11-10) [money band] From €140,000: EU publication (TED), federal buyers (\"geplaatst door de federale aanbestedende overheden\") Quote: \"geplaatst door de federale aanbestedende overheden\"\n[F20] (2026-11-10) [procurement] Frameworks and central purchasing: Central purchasing is allowed: \"Een aanbestedende overheid kan leveringen en/of diensten verwerven van een aankoopcentrale\" (art. 47 §1). Quote: \"Een aanbestedende overheid kan leveringen en/of diensten verwerven van een aankoopcentrale\"\n[F21] (2026-11-10) [procurement] Frameworks and central purchasing: Port of Antwerp-Bruges: new drone-as-a-service framework, \"De huidige overeenkomst voor dit dronenetwerk loopt af\" (TED 426265-2026; also 189101 and 209549-2026, no award yet); €3M is the ceiling of 189101-2026, not the estimate. Quote: \"De huidige overeenkomst voor dit dronenetwerk loopt af\"\n[F22] (2026-11-10) [procurement] Rental, leasing, drone as a service: Brussels-Capital-Ixelles: \"accord-cadre … deux lots\" for the rental of a DIAB network and flight system (TED 380788-2026; procedure type not on the saved page). Quote: \"accord-cadre\"\n[F23] (2026-11-10) [procurement] Rental, leasing, drone as a service: Port of Antwerp-Bruges wants \"een drone-as-a-service model waarbij de opdrachtgever geen eigenaar is van hardware/software\" and a minimum average turnover of €600,000 over three years. Quote: \"een drone-as-a-service model waarbij de opdrachtgever geen eigenaar is van hardware/software\"",
+   "inputs": [
+    {
+     "id": "ec9ebc67-5ae3-4111-85ac-37011c83a0c5",
+     "text": "[approvers] Police zones: Need and priority: the zonal safety plan (zonaal veiligheidsplan / plan zonal de sécurité), prepared by the zonal safety council (mayors, public prosecutor, korpschef, Federal Police director-coordinator) and approved by the Ministers of Interior and Justice,,. It is a multi-year plan, not always six years: MIDOW's \"geldt voor vier jaar\"; CARMA's current plan is 2026 to 2031 (correction from ). Quote: \"geldt voor vier jaar\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "474ffe39-e5a7-46f8-8a00-e7ab2c4ffdc6",
+     "text": "[approvers] Police zones: Real example (CARMA, Genk): the 18 Sep 2025 police council agenda notes the college's award to DroneLand, €9,506.59, to replace a \"DJI M30\"; the 21 Mar 2024 agenda notes \"de huur van een drone in a box … geraamde kostprijs van € 10.460,90 incl. btw\", \"Concreet gaat het om een DJI dock\". Genk's college put the Citymesh Safety-Drone item on the council agenda on 31 Jan 2023. Quote: \"Concreet gaat het om een DJI dock\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "fde0089d-27ab-4ed5-9383-68e18a7bdb06",
+     "text": "[approvers] Police zones: Het Houtsche (13 Jul 2026, after the reform): korpschef and the director of Personnel and Resources up to \"10.000 euro exclusief btw\"; governor informed Quote: \"10.000 euro exclusief btw\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "88b5793d-5885-4a8f-a89d-f13f14f3156d",
+     "text": "[approvers] Police zones: National bodies' own plans: Civil Protection: €30,000 for one drone (2021); \"elk jaar in 35.000 euro\" for one camera drone and €10,000 maintenance, 2022 to 2025. Quote: \"elk jaar in 35.000 euro\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "f217564e-b115-4176-a900-da9a190294c9",
+     "text": "[approvers] Police zones: National bodies' own plans: Prisons: SPF Justice tender for \"la mise à disposition de la technologie Drone-in-a-Box pour une durée d'un an avec une possible reconduction d'un an\". Quote: \"la mise à disposition de la technologie Drone-in-a-Box pour une durée d’un an avec une possible reconduction d’un an\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "0c26893e-4301-4e00-91a5-e7c98ce5aac2",
+     "text": "[approvers] Police zones: National bodies' own plans: Infrabel: \"installations fixes de type Drone-in-a-Box sur des sites stratégiques\", with a dedicated five-year tender planned. Quote: \"installations fixes de type Drone-in-a-Box sur des sites stratégiques\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F6"
+    },
+    {
+     "id": "7da906be-c1f7-4586-a525-21db0e19a001",
+     "text": "[approvers] Police zones: National bodies' own plans: MDK: roadmap for structural drones and a SAR-drone proof of concept with SkeyDrone, \"In 2026 volgt de operationele fase\",. Quote: \"In 2026 volgt de operationele fase\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F7"
+    },
+    {
+     "id": "72e58921-6d34-4f2c-b3f5-23cfc665a514",
+     "text": "[approvers] Fire and rescue zones: Example: Ardooie's zone council PDF for Midwest records the Citymesh Safety Drones agreement: \"Citymesh voorziet op haar kosten in een Safety Drone (2 per hulpverleningszone) en een docking…\". Zone 1's zone council ended its Citymesh agreement on 29 Jun 2026. Quote: \"Citymesh voorziet op haar kosten in een Safety Drone (2 per hulpverleningszone) en een docking\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F8"
+    },
+    {
+     "id": "983c9b8d-f5fb-4691-8555-fd0198417394",
+     "text": "[approvers] Federal bodies: Civil Protection and NCCN: FPS Interior; the Civil Security central purchasing body (\"opdrachtencentrale van de Civiele Veiligheid\") had in 2021 \"geen vragen van de hulpverleningszones om een overheidsopdracht te openen voor de aankoop van drones\",,. Quote: \"geen vragen van de hulpverleningszones om een overheidsopdracht te openen voor de aankoop van drones\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F9"
+    },
+    {
+     "id": "dd2d0db3-7151-4fac-95fe-fe864a814995",
+     "text": "[approvers] Federal bodies: Customs: FPS Finance Division Achats, 2017 open tender \"Bestek nr. S&L/DA/2017/106\" for 1 professional and 2 training drones. Quote: \"Bestek nr. S&L/DA/2017/106\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F10"
+    },
+    {
+     "id": "f2a2d59c-7e55-4acf-97cd-75c8db9a587f",
+     "text": "[approvers] Regional and other buyers: Municipalities: college and council; e.g. Blankenberge \"aankoop van een drone bij hoogdringendheid. Akteneming.\". Quote: \"aankoop van een drone bij hoogdringendheid. Akteneming.\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F11"
+    },
+    {
+     "id": "bcb82556-7b17-4797-a7cd-a679dc8463c1",
+     "text": "[basics] Reforms in the last 5 years: Police reform: law of 25 May 2026 (passed 13 May, published 22 Jun, in force ten days after publication). The police council is abolished and the police college takes all its powers (budget, staff, korpschef, safety plan, procurement); it meets \"minstens tienmaal per jaar\"; municipal councils take note of the budget, vote the dotations and get a yearly report; single-municipality zones get legal personality; the korpschef mandate is 5 years, renewable once,,. The last police councils met in June 2026 (Pajottenland, 22 Jun). Quote: \"minstens tienmaal per jaar\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F12"
+    },
+    {
+     "id": "72e510f2-1a6a-44d7-bbf0-565c3ea2a3cf",
+     "text": "[basics] Reforms in the last 5 years: Fire funding in Wallonia: the provinces take over the municipalities' share step by step, 15% in 2026, 100% in 2030,. Quote: \"Et en 2030, à 100% de sorte que la contribution des communes aux zones de secours deviendra alors nulle.\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F13"
+    },
+    {
+     "id": "8794ef9b-0473-487a-b127-626ca73a3ef5",
+     "text": "[chinese drones] Chinese drones: Federal Police: \"Sinds 2020 heeft de federale politie 48 drones van Chinese makelij aangekocht\"; buying them is \"het resultaat van een afweging tussen het bekende risico op cyberveiligheid en hun prestaties\"; since 2021 \"een nota van de Algemene Directie van de bestuurlijke politie\" applies to every use of Chinese drones (answer published 5 Nov 2025). Quote: \"het resultaat van een afweging tussen het bekende risico op cyberveiligheid en hun prestaties\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F14"
+    },
+    {
+     "id": "1dc44eda-1879-4dd7-93b4-2ba85b818fd2",
+     "text": "[chinese drones] Chinese drones: Since 2021 the Federal Police keeps flight data on the drone and \"het gebruik van 'Clouddiensten' van de fabrikant, categoriek uitgesloten\" (Senate answer 7-1396, received 25 Nov 2021). Press: police drones of €70,000 each no longer used for sensitive missions (\"kijkt China mee\"). Quote: \"kijkt China mee\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F15"
+    },
+    {
+     "id": "3d1a741c-f0a9-496a-8924-299c4c4925ef",
+     "text": "[chinese drones] Chinese drones: Infrabel: \"le marché est aujourd'hui largement dominé par des acteurs non européens\"; it writes \"les exigences de cybersécurité et de souveraineté dans la préparation des marchés publics\". Quote: \"les exigences de cybersécurité et de souveraineté dans la préparation des marchés publics\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F16"
+    },
+    {
+     "id": "26270b0a-a9b3-4fc5-a3be-201263ce284e",
+     "text": "[chinese drones] Advice: The Federal Police weighs the cyber risk against performance, keeps flight data on the drone and has excluded the maker's cloud services since 2021, under an internal note; Infrabel writes sovereignty into its tenders. No law, circular or procurement rule against DJI was found. Who: The Federal Police (its own note); Infrabel (its own tenders). What it means for us: The Federal Police bought 48 Chinese-made drones since 2020, so DJI is possible, but a dock offer must work without the maker's cloud. Quote: \"het resultaat van een afweging tussen het bekende risico op cyberveiligheid en hun prestaties\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F17"
+    },
+    {
+     "id": "3a989b9d-c5b5-4783-9023-c7f7c58ab222",
+     "text": "[money band] Under €140,000: Negotiated procedure without prior publication (art. 42 §1 1° a; royal decree art. 90), every buyer incl. local. Liège: only when the spend \"est inférieure à 140.000,00 EUR HTVA\" Quote: \"est inférieure à 140.000,00 EUR HTVA\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F18"
+    },
+    {
+     "id": "1fac73e9-caaf-4a01-b140-f1f52c442593",
+     "text": "[money band] From €140,000: EU publication (TED), federal buyers (\"geplaatst door de federale aanbestedende overheden\") Quote: \"geplaatst door de federale aanbestedende overheden\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F19"
+    },
+    {
+     "id": "86d8159c-41eb-448e-9b5c-9717f8d9d3c2",
+     "text": "[procurement] Frameworks and central purchasing: Central purchasing is allowed: \"Een aanbestedende overheid kan leveringen en/of diensten verwerven van een aankoopcentrale\" (art. 47 §1). Quote: \"Een aanbestedende overheid kan leveringen en/of diensten verwerven van een aankoopcentrale\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F20"
+    },
+    {
+     "id": "f512f5f1-55ab-4024-8615-a5b0ffab6a0f",
+     "text": "[procurement] Frameworks and central purchasing: Port of Antwerp-Bruges: new drone-as-a-service framework, \"De huidige overeenkomst voor dit dronenetwerk loopt af\" (TED 426265-2026; also 189101 and 209549-2026, no award yet); €3M is the ceiling of 189101-2026, not the estimate. Quote: \"De huidige overeenkomst voor dit dronenetwerk loopt af\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F21"
+    },
+    {
+     "id": "ca7defb4-1a5b-4acb-a6a7-91f9af0866ea",
+     "text": "[procurement] Rental, leasing, drone as a service: Brussels-Capital-Ixelles: \"accord-cadre … deux lots\" for the rental of a DIAB network and flight system (TED 380788-2026; procedure type not on the saved page). Quote: \"accord-cadre\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F22"
+    },
+    {
+     "id": "7d681427-556a-4b15-857f-9adb8b9180d0",
+     "text": "[procurement] Rental, leasing, drone as a service: Port of Antwerp-Bruges wants \"een drone-as-a-service model waarbij de opdrachtgever geen eigenaar is van hardware/software\" and a minimum average turnover of €600,000 over three years. Quote: \"een drone-as-a-service model waarbij de opdrachtgever geen eigenaar is van hardware/software\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F23"
+    }
+   ]
+  },
+  {
+   "id": "country_summary-2",
+   "key": "NO",
+   "label": "NO",
+   "user": "Today: 2026-11-10\nCountry: Norway\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [approvers] Fire (municipal or IKS): The need: the fire chief or drone project lead proposes. The case paper is the saksfremlegg. At KBR the plan grew in steps: small drones, then thermal, then \"drone i boks\",. Quote: \"drone i boks\"\n[F2] (2026-11-10) [approvers] Police: Politiet asks; the allocation letter from the Justice Ministry sets the task: \"videreutvikle dronekapasiteten\". Quote: \"videreutvikle dronekapasiteten\"\n[F3] (2026-11-10) [basics] Recent changes: Police Directorate budget chapter folded into kap. 440 in 2026. Quote: \"440 frå og med statsbudsjettet for 2026.\"\n[F4] (2026-11-10) [basics] Languages: bokmål and nynorsk (both official Norwegian); Sámi in the north. Search in bokmål and nynorsk: the 2025 police drone money appears in nynorsk (\"Midlar til dronar\"). Quote: \"Midlar til dronar\"\n[F5] (2026-11-10) [chinese drones] Advice: The minister's answer of 2 Dec 2025 says police drone purchasing will involve risk assessments of the intelligence threat from China. Who: The police (the new drone-capacity money). What it means for us: No ban, but a DJI dock offer to the police will face a China risk assessment; the money is framed as drone-incident capacity, not DFR. Quote: \"etterretningstrusselen fra Kina\"\n[F6] (2026-11-10) [flight] Docks: the specific category with an operating permit (SORA). Luftfartstilsynet's page names \"docking-stasjoner, drone-in-a-box\". KBR has such a permit (May 2025). Quote: \"docking-stasjoner, drone-in-a-box\"\n[F7] (2026-11-10) [money band] From NOK 500,000 (all buyers (FOA scope floor)): Part I only (basic principles, protocol); publication: none (anskaffelsesforskriften (forskrift 2016-08-12-974), § 1-1) Quote: \"med en anslått verdi som er lik eller overstiger 500 000 kroner eksklusive merverdiavgift\"\n[F8] (2026-11-10) [money band] From NOK 62,900,000 (works (EEA threshold)): EU procedures; publication: Doffin + TED (anskaffelsesforskriften, § 5-3 (1) c) Quote: \"62,9 millioner kroner ekskl. mva. for bygge- og anleggskontrakter.\"\n[F9] (2026-11-10) [money band] From NOK 11,600,000 (bodies outside offentleglova (public access to contracts)): must give public access to goods and services contracts; publication: on request (anskaffelsesforskriften, § 7-3) Quote: \"skal gi allmennheten innsyn i vare- og tjenestekontrakter med en verdi på minst 11,6 millioner kroner ekskl. mva.\"\n[F10] (2026-11-10) [money band] From NOK 500,000 (all buyers (protocol duty)): record main facts in a protocol; publication: none (open under offentleglova) (anskaffelsesforskriften, § 7-1 (3)) Quote: \"Vesentlige forhold for gjennomføringen av anskaffelsen skal nedtegnes eller samles i en protokoll.\"\n[F11] (2026-11-10) [money band] From NOK 500,000 (utilities incl. airports and ports (scope floor)): Part I only; publication: none (forsyningsforskriften (forskrift 2016-08-12-975), § 1-1 (e: havner og lufthavner)) Quote: \"med en anslått verdi som er lik eller overstiger 500 000 kroner eksklusive merverdiavgift, knyttet til utøvelsen av følgende forsyningsaktiviteter\"\n[F12] (2026-11-10) [money band] Below 500,000: procurement law doesn't apply. But most municipal purchasing rules still ask for three written quotes from 100,000 (Kristiansund, Lindesnes, Senja; all still written for the old floor). DFØ recommends this room for pilots and proofs of concept. Quote: \"• Ved anskaffelser fra 100 000 til 500 000 kroner skal det forespørres minst tre skriftlige\"\n[F13] (2026-11-10) [money band] From NOK 500,000 (all buyers (LOA scope floor)): outside procurement law below this value; publication: none (anskaffelsesloven (lov 2016-06-17-73), § 2 first paragraph) Quote: \"med en anslått verdi som er lik eller overstiger 500 000 kroner eksklusive merverdiavgift\"\n[F14] (2026-11-10) [money band] From NOK 2,500,000 (other buyers (municipalities, IKS, hospital trusts), goods and services (EEA threshold)): EU procedures (§ 13-1); publication: Doffin, forwarded to TED (§ 21-1) (anskaffelsesforskriften, § 5-3 (1) b) Quote: \"2,5 millioner kroner ekskl. mva. for andre oppdragsgiveres vare- og tjenestekontrakter og plan- og designkonkurranser\"\n[F15] (2026-11-10) [money band] From NOK 5,000,000 (defence and security (FOSA), goods and services (Part II)): restricted, negotiated with notice, competitive dialogue (§ 5-1); publication: Doffin + TED (forskrift om forsvars- og sikkerhetsanskaffelser, § 2-2 (1)) Quote: \"Forskriftens del II gjelder kontrakter der den anslåtte verdi overstiger 5 millioner kroner ekskl. mva. for vare- og tjenestekontrakter\"\n[F16] (2026-11-10) [money band] From NOK 1,630,000 (state bodies, goods and services (EEA threshold, Part III)): EU procedures (§ 13-1); publication: Doffin, forwarded to TED (§ 21-1) (anskaffelsesforskriften, § 5-3 (1) a) Quote: \"1,63 millioner kroner ekskl. mva. for statlige myndigheters vare- og tjenestekontrakter og plan- og designkonkurranser\"\n[F17] (2026-11-10) [money band] From NOK 500,000 (defence and security (FOSA) scope floor and protocol): Part I; protocol; publication: none (forskrift om forsvars- og sikkerhetsanskaffelser (forskrift 2013-10-04-1185), § 2-1 (1), § 3-11 (1)) Quote: \"Forskriftens del I gjelder for alle anskaffelser som omfattes av denne forskrift med en anslått verdi som er lik eller overstiger 500 000 kroner eksklusive merverdiavgift.\"\n[F18] (2026-11-10) [money band] From NOK 1,300,000 (all buyers (national threshold, Part II)): open or restricted competition (§ 8-3); publication: Doffin (§ 8-17) (anskaffelsesforskriften, § 5-1 (2) a) Quote: \"kontrakter med en anslått verdi på minst 1,3 millioner kroner ekskl. mva., men som ikke overstiger EØS-terskelverdiene i § 5-3 første ledd\"\n[F19] (2026-11-10) [money band] From NOK 5,000,000 (utilities incl. airports and ports, goods and services (EEA threshold)): utilities procedures; publication: Doffin + TED (forsyningsforskriften, § 5-2 (1) a) Quote: \"5 millioner kroner ekskl. mva. for vare- og tjenestekontrakter og plan- og designkonkurranser\"\n[F20] (2026-11-10) [procurement] PFT \"Dronesystemer\": (2025, NOK 300M): buyers PFT, PST, Forsvarsmateriell; Lot 3 DFR (NOK 150M) won by Equipnor, ELEFUN and Nokia. Quote: \"Dronesystemer\"",
+   "inputs": [
+    {
+     "id": "b22d8609-1744-46a3-8015-892479eb79a7",
+     "text": "[approvers] Fire (municipal or IKS): The need: the fire chief or drone project lead proposes. The case paper is the saksfremlegg. At KBR the plan grew in steps: small drones, then thermal, then \"drone i boks\",. Quote: \"drone i boks\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "e7601db8-ef74-4803-b6d4-ed94d85e28fc",
+     "text": "[approvers] Police: Politiet asks; the allocation letter from the Justice Ministry sets the task: \"videreutvikle dronekapasiteten\". Quote: \"videreutvikle dronekapasiteten\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "eda58603-6f32-4682-8608-c4e9b03936b5",
+     "text": "[basics] Recent changes: Police Directorate budget chapter folded into kap. 440 in 2026. Quote: \"440 frå og med statsbudsjettet for 2026.\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F3"
+    },
+    {
+     "id": "531a2927-9caa-4664-8ccc-939804fb3051",
+     "text": "[basics] Languages: bokmål and nynorsk (both official Norwegian); Sámi in the north. Search in bokmål and nynorsk: the 2025 police drone money appears in nynorsk (\"Midlar til dronar\"). Quote: \"Midlar til dronar\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F4"
+    },
+    {
+     "id": "8d10073c-27fe-4f37-9ed8-5f73eeb1e95d",
+     "text": "[chinese drones] Advice: The minister's answer of 2 Dec 2025 says police drone purchasing will involve risk assessments of the intelligence threat from China. Who: The police (the new drone-capacity money). What it means for us: No ban, but a DJI dock offer to the police will face a China risk assessment; the money is framed as drone-incident capacity, not DFR. Quote: \"etterretningstrusselen fra Kina\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F5"
+    },
+    {
+     "id": "f5e52eaf-a152-463d-b4cd-ee4fd47748c4",
+     "text": "[flight] Docks: the specific category with an operating permit (SORA). Luftfartstilsynet's page names \"docking-stasjoner, drone-in-a-box\". KBR has such a permit (May 2025). Quote: \"docking-stasjoner, drone-in-a-box\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F6"
+    },
+    {
+     "id": "d1d8b845-2a93-4d2c-b10a-c2268182686d",
+     "text": "[money band] From NOK 500,000 (all buyers (FOA scope floor)): Part I only (basic principles, protocol); publication: none (anskaffelsesforskriften (forskrift 2016-08-12-974), § 1-1) Quote: \"med en anslått verdi som er lik eller overstiger 500 000 kroner eksklusive merverdiavgift\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F7"
+    },
+    {
+     "id": "5dd1e87c-a28c-4dc6-ae54-5b8e82f3154c",
+     "text": "[money band] From NOK 62,900,000 (works (EEA threshold)): EU procedures; publication: Doffin + TED (anskaffelsesforskriften, § 5-3 (1) c) Quote: \"62,9 millioner kroner ekskl. mva. for bygge- og anleggskontrakter.\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F8"
+    },
+    {
+     "id": "356871a0-ba88-4b0a-ba9c-8fab91c5dad4",
+     "text": "[money band] From NOK 11,600,000 (bodies outside offentleglova (public access to contracts)): must give public access to goods and services contracts; publication: on request (anskaffelsesforskriften, § 7-3) Quote: \"skal gi allmennheten innsyn i vare- og tjenestekontrakter med en verdi på minst 11,6 millioner kroner ekskl. mva.\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F9"
+    },
+    {
+     "id": "ed47def0-2870-4829-9657-03accb102342",
+     "text": "[money band] From NOK 500,000 (all buyers (protocol duty)): record main facts in a protocol; publication: none (open under offentleglova) (anskaffelsesforskriften, § 7-1 (3)) Quote: \"Vesentlige forhold for gjennomføringen av anskaffelsen skal nedtegnes eller samles i en protokoll.\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F10"
+    },
+    {
+     "id": "a05701a9-4f40-4b06-a5bc-6a68e2a335a6",
+     "text": "[money band] From NOK 500,000 (utilities incl. airports and ports (scope floor)): Part I only; publication: none (forsyningsforskriften (forskrift 2016-08-12-975), § 1-1 (e: havner og lufthavner)) Quote: \"med en anslått verdi som er lik eller overstiger 500 000 kroner eksklusive merverdiavgift, knyttet til utøvelsen av følgende forsyningsaktiviteter\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F11"
+    },
+    {
+     "id": "39595c1d-e32e-483e-9b1b-6becc21ef11a",
+     "text": "[money band] Below 500,000: procurement law doesn't apply. But most municipal purchasing rules still ask for three written quotes from 100,000 (Kristiansund, Lindesnes, Senja; all still written for the old floor). DFØ recommends this room for pilots and proofs of concept. Quote: \"• Ved anskaffelser fra 100 000 til 500 000 kroner skal det forespørres minst tre skriftlige\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F12"
+    },
+    {
+     "id": "521cb2da-d346-4a62-bedc-720d8b6a8dae",
+     "text": "[money band] From NOK 500,000 (all buyers (LOA scope floor)): outside procurement law below this value; publication: none (anskaffelsesloven (lov 2016-06-17-73), § 2 first paragraph) Quote: \"med en anslått verdi som er lik eller overstiger 500 000 kroner eksklusive merverdiavgift\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F13"
+    },
+    {
+     "id": "d6d5d855-1307-415f-bb8a-35425fc69625",
+     "text": "[money band] From NOK 2,500,000 (other buyers (municipalities, IKS, hospital trusts), goods and services (EEA threshold)): EU procedures (§ 13-1); publication: Doffin, forwarded to TED (§ 21-1) (anskaffelsesforskriften, § 5-3 (1) b) Quote: \"2,5 millioner kroner ekskl. mva. for andre oppdragsgiveres vare- og tjenestekontrakter og plan- og designkonkurranser\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F14"
+    },
+    {
+     "id": "9b7bf4e6-92e0-408a-9b59-e58403423fbc",
+     "text": "[money band] From NOK 5,000,000 (defence and security (FOSA), goods and services (Part II)): restricted, negotiated with notice, competitive dialogue (§ 5-1); publication: Doffin + TED (forskrift om forsvars- og sikkerhetsanskaffelser, § 2-2 (1)) Quote: \"Forskriftens del II gjelder kontrakter der den anslåtte verdi overstiger 5 millioner kroner ekskl. mva. for vare- og tjenestekontrakter\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F15"
+    },
+    {
+     "id": "ee28ec11-fd26-4af3-becd-9a82f8c690e9",
+     "text": "[money band] From NOK 1,630,000 (state bodies, goods and services (EEA threshold, Part III)): EU procedures (§ 13-1); publication: Doffin, forwarded to TED (§ 21-1) (anskaffelsesforskriften, § 5-3 (1) a) Quote: \"1,63 millioner kroner ekskl. mva. for statlige myndigheters vare- og tjenestekontrakter og plan- og designkonkurranser\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F16"
+    },
+    {
+     "id": "c30c655a-c8d6-4422-b21e-bdccf99f2bd0",
+     "text": "[money band] From NOK 500,000 (defence and security (FOSA) scope floor and protocol): Part I; protocol; publication: none (forskrift om forsvars- og sikkerhetsanskaffelser (forskrift 2013-10-04-1185), § 2-1 (1), § 3-11 (1)) Quote: \"Forskriftens del I gjelder for alle anskaffelser som omfattes av denne forskrift med en anslått verdi som er lik eller overstiger 500 000 kroner eksklusive merverdiavgift.\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F17"
+    },
+    {
+     "id": "a8f35f75-4e82-49de-83ab-813664d8699b",
+     "text": "[money band] From NOK 1,300,000 (all buyers (national threshold, Part II)): open or restricted competition (§ 8-3); publication: Doffin (§ 8-17) (anskaffelsesforskriften, § 5-1 (2) a) Quote: \"kontrakter med en anslått verdi på minst 1,3 millioner kroner ekskl. mva., men som ikke overstiger EØS-terskelverdiene i § 5-3 første ledd\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F18"
+    },
+    {
+     "id": "8f2765cb-9f79-49e5-a55e-f8dcb32de20b",
+     "text": "[money band] From NOK 5,000,000 (utilities incl. airports and ports, goods and services (EEA threshold)): utilities procedures; publication: Doffin + TED (forsyningsforskriften, § 5-2 (1) a) Quote: \"5 millioner kroner ekskl. mva. for vare- og tjenestekontrakter og plan- og designkonkurranser\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F19"
+    },
+    {
+     "id": "390e6425-3166-450e-b927-4fb3efb1e110",
+     "text": "[procurement] PFT \"Dronesystemer\": (2025, NOK 300M): buyers PFT, PST, Forsvarsmateriell; Lot 3 DFR (NOK 150M) won by Equipnor, ELEFUN and Nokia. Quote: \"Dronesystemer\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F20"
+    }
+   ]
+  },
+  {
+   "id": "country_summary-3",
+   "key": "DK",
+   "label": "DK",
+   "user": "Today: 2026-11-10\nCountry: Denmark\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [chinese drones] Restriction: The 2025 UAS purchasing system of DALO and the Danish National Police lets them refuse third-country firms; separately, the security service PET advised the police in 2023 to show restraint with Chinese surveillance gear, DJI drones included. Who: DALO and the Danish National Police (the purchasing system); the PET advice was given to Rigspolitiet. What it means for us: A DJI dock through the national police looks unlikely; the emergency agency bought from the Danish firm Upteko, and no ban or exclusion rule naming DJI was found. Quote: \"DALO and the Danish National Police reserve the right to deny applicants that are third-country economic operators admission to the DPS\"",
+   "inputs": [
+    {
+     "id": "36053725-3cda-44c2-9500-14ad2c94b59b",
+     "text": "[chinese drones] Restriction: The 2025 UAS purchasing system of DALO and the Danish National Police lets them refuse third-country firms; separately, the security service PET advised the police in 2023 to show restraint with Chinese surveillance gear, DJI drones included. Who: DALO and the Danish National Police (the purchasing system); the PET advice was given to Rigspolitiet. What it means for us: A DJI dock through the national police looks unlikely; the emergency agency bought from the Danish firm Upteko, and no ban or exclusion rule naming DJI was found. Quote: \"DALO and the Danish National Police reserve the right to deny applicants that are third-country economic operators admission to the DPS\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    }
+   ]
+  },
+  {
+   "id": "country_summary-4",
+   "key": "EE",
+   "label": "EE",
+   "user": "Today: 2026-11-10\nCountry: Estonia\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [chinese drones] Restriction: From 1 Nov 2026 the procurement act makes every tender weigh security risks (RHS § 2 (2)); the State Information System Authority said in Dec 2025 that Chinese drones carry a real risk. The act names no country or DJI. Who: All public buyers running tenders. What it means for us: A DJI lead is possible today, but the clause gives a buyer grounds to exclude a DJI dock (the file's reading). Quote: \"ning kindlasti on seal reaalne risk\"",
+   "inputs": [
+    {
+     "id": "88e0794f-5867-4bd3-ad5b-20c634e6a386",
+     "text": "[chinese drones] Restriction: From 1 Nov 2026 the procurement act makes every tender weigh security risks (RHS § 2 (2)); the State Information System Authority said in Dec 2025 that Chinese drones carry a real risk. The act names no country or DJI. Who: All public buyers running tenders. What it means for us: A DJI lead is possible today, but the clause gives a buyer grounds to exclude a DJI dock (the file's reading). Quote: \"ning kindlasti on seal reaalne risk\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    }
+   ]
+  },
+  {
+   "id": "country_summary-5",
+   "key": "CZ",
+   "label": "CZ",
+   "user": "Today: 2026-11-10\nCountry: Czechia\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [chinese drones] Restriction: NÚKIB's binding warning of 3 Sep 2025 rates the threat of data transfer to China and remote management from China as High; obliged bodies must weigh it in their risk analysis, and its guidance covers how to apply it in tenders. Who: Bodies obliged under the cyber security act; whether police or regional fire services are obliged is an open question in the file. What it means for us: It names no drone or DJI, but an obliged buyer can use it against a DJI dock; NÚKIB judges drones over critical infrastructure case by case. Quote: \"Úřad hrozbu hodnotí na úrovni Vysoká\"",
+   "inputs": [
+    {
+     "id": "0dbf255e-ee6d-4875-9177-e49640839046",
+     "text": "[chinese drones] Restriction: NÚKIB's binding warning of 3 Sep 2025 rates the threat of data transfer to China and remote management from China as High; obliged bodies must weigh it in their risk analysis, and its guidance covers how to apply it in tenders. Who: Bodies obliged under the cyber security act; whether police or regional fire services are obliged is an open question in the file. What it means for us: It names no drone or DJI, but an obliged buyer can use it against a DJI dock; NÚKIB judges drones over critical infrastructure case by case. Quote: \"Úřad hrozbu hodnotí na úrovni Vysoká\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    }
+   ]
+  },
+  {
+   "id": "country_summary-6",
+   "key": "ES",
+   "label": "ES",
+   "user": "Today: 2026-11-10\nCountry: Spain\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [chinese drones] Ban: On 15 Jul 2026 Air Force units wrote that DJI systems are not allowed; the next day the Air Force Staff narrowed the ban to air bases, aerodromes and security zones (news only). Who: The Spanish Air Force only; no law, BOE text or Interior statement against DJI was found. What it means for us: No bar for police or civil protection today: the Guardia Civil keeps buying DJI, but an industry source warns the ban could be written into the BOE. Quote: \"no está permitido el uso de sistemas de la marca DJI (independientemente del modelo peso o tipo de misión)\"",
+   "inputs": [
+    {
+     "id": "fa73727d-5a88-4fca-8b70-7030e5833994",
+     "text": "[chinese drones] Ban: On 15 Jul 2026 Air Force units wrote that DJI systems are not allowed; the next day the Air Force Staff narrowed the ban to air bases, aerodromes and security zones (news only). Who: The Spanish Air Force only; no law, BOE text or Interior statement against DJI was found. What it means for us: No bar for police or civil protection today: the Guardia Civil keeps buying DJI, but an industry source warns the ban could be written into the BOE. Quote: \"no está permitido el uso de sistemas de la marca DJI (independientemente del modelo peso o tipo de misión)\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    }
+   ]
+  },
+  {
+   "id": "country_summary-7",
+   "key": "PL",
+   "label": "PL",
+   "user": "Today: 2026-11-10\nCountry: Poland\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [chinese drones] Restriction: Since 2026 the cybersecurity law lets the digital minister declare a hardware or software supplier high-risk; key and important entities must then stop using and phase out its ICT products within 7 years. No decision naming DJI was found. Who: Key and important entities under the cybersecurity law; whether police or fire services count is not on a page. What it means for us: No bar today and the police have bought DJI, but a future decision naming DJI would force covered buyers to phase out a DJI dock. Quote: \"dostawcy sprzętu lub oprogramowania za dostawcę wysokiego ryzyka\"",
+   "inputs": [
+    {
+     "id": "6ed8c3dc-1afa-4823-8441-514be7d83553",
+     "text": "[chinese drones] Restriction: Since 2026 the cybersecurity law lets the digital minister declare a hardware or software supplier high-risk; key and important entities must then stop using and phase out its ICT products within 7 years. No decision naming DJI was found. Who: Key and important entities under the cybersecurity law; whether police or fire services count is not on a page. What it means for us: No bar today and the police have bought DJI, but a future decision naming DJI would force covered buyers to phase out a DJI dock. Quote: \"dostawcy sprzętu lub oprogramowania za dostawcę wysokiego ryzyka\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    }
+   ]
+  },
+  {
+   "id": "country_summary-8",
+   "key": "RO",
+   "label": "RO",
+   "user": "Today: 2026-11-10\nCountry: Romania\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [chinese drones] Restriction: A 2021 emergency ordinance lets only firms from the EU, EEA, WTO procurement agreement states and EU candidates bid in public tenders (reported in the news). No rule against Chinese drones was found. Who: Bidders in public tenders. What it means for us: News read it as excluding Chinese companies. Fire, civil protection and mountain rescue keep receiving DJI drones. Quote: \"astfel de sisteme se regăsesc și în alte țări membre UE\"",
+   "inputs": [
+    {
+     "id": "52a79eb6-4fc0-4880-8590-b2142babbaee",
+     "text": "[chinese drones] Restriction: A 2021 emergency ordinance lets only firms from the EU, EEA, WTO procurement agreement states and EU candidates bid in public tenders (reported in the news). No rule against Chinese drones was found. Who: Bidders in public tenders. What it means for us: News read it as excluding Chinese companies. Fire, civil protection and mountain rescue keep receiving DJI drones. Quote: \"astfel de sisteme se regăsesc și în alte țări membre UE\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    }
+   ]
+  },
+  {
+   "id": "country_summary-9",
+   "key": "TR",
+   "label": "TR",
+   "user": "Today: 2026-11-10\nCountry: Türkiye\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [chinese drones] Restriction: Under procurement law 4734 art. 63, listed goods, unmanned aircraft included, must get a 15% price advantage when domestic, and below the threshold a buyer may admit only domestic bidders. No rule against Chinese or DJI drones was found. Who: Public buyers under law 4734; defence, security and intelligence purchases exempted under art. 3 b fall outside. What it means for us: A Turkish DJI dealer can bid, but a DJI dock is not domestic goods and loses 15% on price against a Turkish system with at least 51% local content. Quote: \"%15 oranında fiyat avantajı sağlanması mecburidir\"",
+   "inputs": [
+    {
+     "id": "da0d9e32-57a1-4e3f-9195-90945c90a722",
+     "text": "[chinese drones] Restriction: Under procurement law 4734 art. 63, listed goods, unmanned aircraft included, must get a 15% price advantage when domestic, and below the threshold a buyer may admit only domestic bidders. No rule against Chinese or DJI drones was found. Who: Public buyers under law 4734; defence, security and intelligence purchases exempted under art. 3 b fall outside. What it means for us: A Turkish DJI dealer can bid, but a DJI dock is not domestic goods and loses 15% on price against a Turkish system with at least 51% local content. Quote: \"%15 oranında fiyat avantajı sağlanması mecburidir\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    }
+   ]
+  },
+  {
+   "id": "country_summary-10",
+   "key": "CH",
+   "label": "CH",
+   "user": "Today: 2026-11-10\nCountry: Switzerland\nSections: basics, procurement, approvers, thresholds, money band, flight, Chinese drones, buying window.\n\nInputs (cite these refs only):\n[F1] (2026-11-10) [approvers] Commune and insurer: Communes run local fire brigades and some city police. In 19 cantons the cantonal building insurer (Gebäudeversicherung) funds fire vehicles, materials and equipment, together CHF 260M a year. For fire equipment the insurer is the funder to know. Quote: \"Die Kantonalen Gebäudeversicherungen unterstützen die Feuerwehren mit jährlich CHF 260 Millionen.\"\n[F2] (2026-11-10) [chinese drones] Restriction: For the army's running mini-drone purchase, the Federal Council looks at certifications including the Blue Label, which shows a system has no Chinese components; there is no general rule. Who: Army purchases only; no police or cantonal rule on DJI was found. What it means for us: A DJI dock would not pass a Blue Label requirement, but police and cantonal buyers are not bound by it, and a public body flies a DJI Matrice 210 V2. Quote: \"das ausweist, dass das betreffende System keine chinesischen Komponenten enthält\"\n[F3] (2026-11-10) [procurement] Direct award: Cantons and communes: under CHF 150,000 for goods (under CHF 100,000 where the old IVöB 2001 still applies). Federal: under CHF 150,000. Schutz & Rettung Zürich bought drones for about CHF 25,000 (2020). Quote: \"1 Für Kantone, die der revidierten IVöB (IVöB 2019) beigetreten sind, gilt hier neu \"unter 150'000\".\"",
+   "inputs": [
+    {
+     "id": "c51b1940-0f98-4521-b11b-6189181221db",
+     "text": "[approvers] Commune and insurer: Communes run local fire brigades and some city police. In 19 cantons the cantonal building insurer (Gebäudeversicherung) funds fire vehicles, materials and equipment, together CHF 260M a year. For fire equipment the insurer is the funder to know. Quote: \"Die Kantonalen Gebäudeversicherungen unterstützen die Feuerwehren mit jährlich CHF 260 Millionen.\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F1"
+    },
+    {
+     "id": "171fb69c-04af-47bc-bf10-62c218c01b94",
+     "text": "[chinese drones] Restriction: For the army's running mini-drone purchase, the Federal Council looks at certifications including the Blue Label, which shows a system has no Chinese components; there is no general rule. Who: Army purchases only; no police or cantonal rule on DJI was found. What it means for us: A DJI dock would not pass a Blue Label requirement, but police and cantonal buyers are not bound by it, and a public body flies a DJI Matrice 210 V2. Quote: \"das ausweist, dass das betreffende System keine chinesischen Komponenten enthält\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F2"
+    },
+    {
+     "id": "ff2dc58d-67e3-4203-acbc-5794b0b18d90",
+     "text": "[procurement] Direct award: Cantons and communes: under CHF 150,000 for goods (under CHF 100,000 where the old IVöB 2001 still applies). Federal: under CHF 150,000. Schutz & Rettung Zürich bought drones for about CHF 25,000 (2020). Quote: \"1 Für Kantone, die der revidierten IVöB (IVöB 2019) beigetreten sind, gilt hier neu \"unter 150'000\".\"",
+     "knownDate": "2026-11-10",
+     "kind": "fact",
+     "ref": "F3"
+    }
+   ]
+  }
+ ]
+}

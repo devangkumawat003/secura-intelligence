@@ -1,0 +1,51 @@
+{
+  "country": "MC",
+  "source_list": "Official Monegasque pages (gouv.mc, mairie.mc, ports-monaco.com) and the map's saved article, feed mc-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Department of the Interior",
+      "native_name": "Département de l'Intérieur",
+      "country": "MC",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.gouv.mc/Gouvernement-et-Institutions/Le-Gouvernement/Departement-de-l-Interieur",
+      "checked_on": "2026-11-12",
+      "notes": "gouv.mc page (page 584940a4): 'Département de l'Intérieur' ... 'Sécurité publique', 'Sécurité civile'. Its operational services: 'Compagnie des Sapeurs-Pompiers, Compagnie des carabiniers du Prince, Direction de la Sûreté Publique' (page d5ff841e)."
+    },
+    {
+      "name": "Prince's Carabiniers Company",
+      "native_name": "Compagnie des Carabiniers du Prince",
+      "country": "MC",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://lobservateurdemonaco.com/infos/la-police-monegasque-utilise-des-drones-a-monaco/",
+      "checked_on": "2026-11-12",
+      "notes": "Article (map §B, page d5ff841e): 'Compagnie des carabiniers du Prince', a service under the département de l'Intérieur; 'la Force publique dispose également d'unités drone'. Capitals as in the official name.",
+      "parent": "Département de l'Intérieur"
+    },
+    {
+      "name": "Monaco City Hall",
+      "native_name": "Mairie de Monaco",
+      "country": "MC",
+      "agency_type": "municipality",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.mairie.mc/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (page 442f483d): 'Mairie de Monaco'. The commune of Monaco."
+    },
+    {
+      "name": "Monaco Ports Company",
+      "native_name": "Société d’Exploitation des Ports de Monaco",
+      "country": "MC",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.ports-monaco.com/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (page ef077537): 'Société d’Exploitation des Ports de Monaco (SEPM)'."
+    }
+  ]
+}

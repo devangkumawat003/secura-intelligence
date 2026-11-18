@@ -1,0 +1,61 @@
+/* V7-11a: blocking module helpers (tokens only). */
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  min-width: 0;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+.menuWrap {
+  position: relative;
+  display: inline-block;
+}
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 40;
+  min-width: 240px;
+  max-width: min(320px, calc(100vw - 32px));
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(26, 29, 33, 0.1);
+  padding: var(--s1);
+  display: flex;
+  flex-direction: column;
+}
+.menuItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  min-height: var(--control);
+  padding: var(--s2) var(--s3);
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.menuItem:hover,
+.menuItem:focus-visible {
+  background: var(--fill);
+}
+.danger {
+  color: var(--danger);
+}
+.lead {
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  margin: 0;
+  overflow-wrap: anywhere;
+}

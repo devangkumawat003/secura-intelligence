@@ -42,3 +42,13 @@
 ## P11b (2 Nov 2026)
 
 - Inbox gains **Priority accounts** (first section, `PriorityAccountsSection`) and **Stale records** (`StaleRecordsSection`), both from `@/modules/recommendations/server` (an allowed import from P11b). Pending review has the **Source** filter (`?origin=`, FR-AIC-6, P11a).
+
+## V7-7 (11 Nov 2026): Review queue `/review`
+
+`/review` no longer redirects to To do. `ui/review-queue.tsx` (`ReviewQueueView`, server; boards V7_Review*) with quick-view tabs and counts (`server/review-queue.ts` › `getReviewTabCounts`; Scope country applied where the view has one):
+- **AI suggestions** (default): `listReviewQueue({ page, country, sort: "most" })` from `@/modules/accounts/server`, one row per account → `/accounts/[id]/review`; Start review opens the first.
+- **Match review** (`?tab=match`): `listMatchCountries` (v_pending_names per country); Start matching opens the **Match drawer** (`&match=<name_key>&mc=<country|none>`, `getPendingName`: pages, parked count, candidates by `top_account_matches` within the country, ≥ 0.4) with Link / Create account (agency type; reason when a close match exists) / Dismiss (reason) → `server/review-actions.ts` adapters over evidence `linkPendingNameAction`, `createAccountsFromPendingNamesAction`, `dismissPendingNameAction`; Next name.
+- **Processing errors** (`?tab=errors`): collectors `listUnreadableBySource` (grouped by the feed that found them); Retry / Retry all → collectors `retryUnreadablePagesAction` (approver/admin, ≤ 10 a click; a readable copy is saved as a new page and the old one is dismissed with an audited reason); a source opens a drawer with its pages (`&source=`).
+- **Came back** (`?tab=came-back`, the bell links here): blocking `listCameBack` + Keep blocked / Let it through (`decideCameBackFormAction` → `decideCameBackAction`).
+- **Added by hand** (`?tab=by-hand`): `listAddedByHand` = `source_item` with `created_by` set and no `feed_hit` (no `captured_via` column on `source_item`). No country filter (pages have none).
+Words: `V7_REVIEW_WORDS` (`src/shared/ui/words-v7-admin.ts`, re-exported from `words.ts`). Allowed imports gain `@/modules/accounts/server`, `@/modules/collectors/server`, `@/modules/admin/server` (user names).

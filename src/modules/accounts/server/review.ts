@@ -25,10 +25,10 @@ import {
   type ReviewQuestion,
 } from "../rules/answers";
 import { findDisagreements } from "../rules/disagreements";
-import { scubaTotal, suggestScuba, tierFor, type ScubaManual } from "../rules/scuba";
+import { scoreFitIntent } from "../rules/fit-intent";
 import { countryName, formatDate } from "./format";
 import { getAccountClaims, getAccountCore, toDisagreementFact } from "./queries";
-import { loadScubaInput, loadScubaRules } from "./scuba";
+import { loadScoreInput, loadScoringRules } from "./scoring";
 import { guessPersonName } from "../rules/person-guess";
 import { REVIEW_LABELS } from "../ui/review/labels";
 import type { ClaimView } from "./types";
@@ -48,7 +48,7 @@ import type {
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
-const answerRowSchema = z.object({
+export const answerRowSchema = z.object({
   id: z.uuid(),
   account_id: z.uuid(),
   person_id: z.uuid().nullable(),
@@ -72,14 +72,15 @@ const answerRowSchema = z.object({
       tier: z.enum(SOURCE_TIERS),
       publish_date: z.string().nullable(),
       fetched_at: z.string(),
+      language: z.string().nullable().optional(),
     })
     .nullable(),
 });
 
-const ANSWER_COLUMNS =
-  "id, account_id, person_id, question, field, value, words, words_en, source_item_id, quote_start, quote_end, group_key, origin, verifier_verdict, verifier_note, created_at, source_item(url, title, tier, publish_date, fetched_at)";
+export const ANSWER_COLUMNS =
+  "id, account_id, person_id, question, field, value, words, words_en, source_item_id, quote_start, quote_end, group_key, origin, verifier_verdict, verifier_note, created_at, source_item(url, title, tier, publish_date, fetched_at, language)";
 
-function toAnswer(r: z.infer<typeof answerRowSchema>): ReviewAnswer {
+export function toAnswer(r: Omit<z.infer<typeof answerRowSchema>, "account_id">): ReviewAnswer {
   const si = r.source_item;
   return {
     id: r.id,
@@ -102,6 +103,7 @@ function toAnswer(r: z.infer<typeof answerRowSchema>): ReviewAnswer {
           tier: si.tier,
           seenDate: si.publish_date ?? si.fetched_at.slice(0, 10),
           seenFromPublishDate: si.publish_date !== null,
+          language: si.language ?? null,
         }
       : null,
   };
@@ -109,12 +111,29 @@ function toAnswer(r: z.infer<typeof answerRowSchema>): ReviewAnswer {
 
 /** Open answers of one agency (≤ 1000, oldest first). */
 export async function loadOpenAnswers(supabase: Supabase, accountId: string, ids?: string[]): Promise<ReviewAnswer[]> {
-  let query = supabase.from("research_answer").select(ANSWER_COLUMNS).eq("account_id", accountId).eq("status", "proposed");
+  // Contact status suggestions (reader v4) are confirmed on the Contact record, not here (S-local-43).
+  let query = supabase.from("research_answer").select(ANSWER_COLUMNS).eq("account_id", accountId).eq("status", "proposed").neq("field", "contact_status");
   if (ids) query = query.in("id", ids);
   const { data, error } = await query.order("created_at").limit(1000);
   if (error) throw new Error(`Could not load answers: ${error.message}`);
   return z.array(answerRowSchema).parse(data).map(toAnswer);
 }
+
+/**
+ * The account's open answers, once per request: the review screen reads them for its page groups and again for the
+ * fact groups (`getAccountFactGroups`). React `cache` dedupes within one render; outside a render it just calls through.
+ */
+export const openAnswersOf = cache(async (accountId: string): Promise<ReviewAnswer[]> => loadOpenAnswers(await createClient(), accountId));
+
+/** The vendors a saved page names, once per page per request (snapshot reads are the slow part of the screen). */
+const vendorsInSnapshot = cache(async (snapshotPath: string | null): Promise<string[]> => {
+  try {
+    const text = await readSnapshot(await createClient(), snapshotPath);
+    return text ? vendorMentions(text).map((m) => m.vendor) : [];
+  } catch {
+    return []; // unreadable page: only Unknown is offered
+  }
+});
 
 // ---------------------------------------------------------------------------
 // The screen
@@ -145,7 +164,7 @@ const EDITABLE_FIELDS: Record<ReviewQuestion, string[]> = {
   date: [],
 };
 
-function summaryOf(g: AnswerGroup, personName: string | null): string {
+export function summaryOf(g: AnswerGroup, personName: string | null): string {
   const values = Object.values(g.fields).map(String);
   if (g.question === "people") return [personName ?? "Someone not matched yet", ...values.slice(0, 1)].join(" · ");
   if (g.question === "date" && g.date) return showValue("date", g.date);
@@ -166,7 +185,7 @@ function answerView(a: ReviewAnswer): ReviewAnswerView {
   };
 }
 
-function groupView(
+export function groupView(
   g: AnswerGroup,
   conflicts: Set<string>,
   agreed: Set<string>,
@@ -205,6 +224,8 @@ function groupView(
           seen: g.page.seenDate
             ? factWhen({ eventDate: null, datePrecision: null, seenDate: g.page.seenDate, seenFromPublishDate: g.page.seenFromPublishDate })
             : null,
+          sourceItemId: g.sourceItemId,
+          english: /^en\b/i.test(g.page.language ?? ""),
         }
       : null,
     origin: g.origin,
@@ -234,12 +255,12 @@ function knownView(c: ClaimView): KnownFactView {
   return { id: c.id, sentence: c.sentence, when: c.when, confidence: c.confidence, disputed: c.disputed };
 }
 
-function snapshot(total: number | null, cutoffs: { tier1Min: number; tier2Min: number }): ScoreSnapshot {
-  return { total, tier: total === null ? null : tierFor(total, cutoffs) };
+function snapshot(s: { fit: number; intent: number; tier: 1 | 2 | 3 }): ScoreSnapshot {
+  return { tier: s.tier, fit: s.fit, intent: s.intent };
 }
 
 /** Person names marked on these pages (any resolution but dismissed), for the Who leads pre-fill. */
-async function markedPeopleOf(supabase: Supabase, itemIds: string[]): Promise<Map<string, string[]>> {
+export async function markedPeopleOf(supabase: Supabase, itemIds: string[]): Promise<Map<string, string[]>> {
   const out = new Map<string, string[]>();
   if (itemIds.length === 0) return out;
   const { data } = await supabase.from("mention").select("source_item_id, raw_text").eq("entity_kind", "person").neq("resolution", "dismissed").in("source_item_id", itemIds.slice(0, 200)).limit(1000);
@@ -248,24 +269,19 @@ async function markedPeopleOf(supabase: Supabase, itemIds: string[]): Promise<Ma
 }
 
 /** Vendors each dock suggestion's saved page names (the Vendor picker; owner, 3 Nov 2026). At most 20 pages. */
-async function pageVendorsOf(supabase: Supabase, itemIds: string[]): Promise<Map<string, string[]>> {
+export async function pageVendorsOf(supabase: Supabase, itemIds: string[]): Promise<Map<string, string[]>> {
   const out = new Map<string, string[]>();
   if (itemIds.length === 0) return out;
   const { data } = await supabase.from("source_item").select("id, snapshot_path").in("id", itemIds.slice(0, 20));
   await Promise.all(
     (data ?? []).map(async (row) => {
-      try {
-        const text = await readSnapshot(supabase, row.snapshot_path ?? null);
-        out.set(row.id, text ? vendorMentions(text).map((m) => m.vendor) : []);
-      } catch {
-        out.set(row.id, []); // unreadable page: only Unknown is offered
-      }
+      out.set(row.id, await vendorsInSnapshot(row.snapshot_path ?? null));
     }),
   );
   return out;
 }
 
-async function personNamesOf(supabase: Supabase, ids: string[]): Promise<Map<string, string>> {
+export async function personNamesOf(supabase: Supabase, ids: string[]): Promise<Map<string, string>> {
   if (ids.length === 0) return new Map();
   const { data, error } = await supabase.from("person").select("id, full_name").in("id", ids.slice(0, 200));
   if (error) throw new Error(`Could not load people: ${error.message}`);
@@ -273,13 +289,19 @@ async function personNamesOf(supabase: Supabase, ids: string[]): Promise<Map<str
 }
 
 /** Everything the agency review screen shows. */
-export const getAgencyReview = cache(async (accountId: string): Promise<AgencyReviewLookup> => {
+/**
+ * What both the review screen and the fact groups (`getAccountFactGroups`) start from, once per request: the account,
+ * its facts, its open answers grouped per page, the disagreements, and the names / vendors the group views need.
+ */
+export const reviewBaseOf = cache(async (accountId: string) => {
+  // Facts and answers need only the id: start them with the account (each query is a network round trip).
+  const early = Promise.all([getAccountClaims(accountId), openAnswersOf(accountId)]);
+  early.catch(() => undefined); // awaited below; a lookup that ends early must not leave it unhandled
   const lookup = await getAccountCore(accountId);
-  if (lookup.status !== "found") return lookup;
+  if (lookup.status !== "found") return { found: false as const, lookup };
   const account = lookup.account;
   const supabase = await createClient();
-
-  const [claims, answers] = await Promise.all([getAccountClaims(account.id), loadOpenAnswers(supabase, account.id)]);
+  const [claims, answers] = account.id === accountId ? await early : await Promise.all([getAccountClaims(account.id), openAnswersOf(account.id)]);
   const groups = groupAnswers(answers);
   const facts = claims.map(toDisagreementFact);
   const conflicts = conflictingGroupKeys(groups, facts, account.anchorClaimId);
@@ -289,6 +311,17 @@ export const getAgencyReview = cache(async (accountId: string): Promise<AgencyRe
     markedPeopleOf(supabase, [...new Set(groups.filter((g) => g.question === "people" && !g.personId).map((g) => g.sourceItemId))]),
     pageVendorsOf(supabase, [...new Set(groups.filter((g) => g.question === "dock").map((g) => g.sourceItemId))]),
   ]);
+  return { found: true as const, lookup, account, supabase, claims, answers, groups, facts, conflicts, agreed, personNames, markedPeople, pageVendors };
+});
+
+export const getAgencyReview = cache(async (accountId: string): Promise<AgencyReviewLookup> => {
+  // The score inputs need only the id: load them beside the review base, not after it (each query is a round trip,
+  // ~180 ms from the dev laptop to the dev database, 18 Nov 2026).
+  const scoreLoad = createClient().then((c) => Promise.all([loadScoreInput(c, accountId), loadScoringRules(c)]));
+  scoreLoad.catch(() => undefined); // awaited below; a lookup that ends early must not leave it unhandled
+  const base = await reviewBaseOf(accountId);
+  if (!base.found) return base.lookup;
+  const { account, supabase, claims, answers, groups, facts, conflicts, agreed, personNames, markedPeople, pageVendors } = base;
 
   const questions = REVIEW_QUESTIONS.map((question) => {
     const known =
@@ -319,14 +352,12 @@ export const getAgencyReview = cache(async (accountId: string): Promise<AgencyRe
   );
 
   let impact: { before: ScoreSnapshot; after: ScoreSnapshot } | null = null;
-  const loaded = await loadScubaInput(supabase, account.id);
+  const [loaded, rules] = account.id === accountId ? await scoreLoad : await Promise.all([loadScoreInput(supabase, account.id), loadScoringRules(supabase)]);
   if (loaded) {
-    const rules = await loadScubaRules(supabase);
     const today = new Date();
-    const manual: ScubaManual = loaded.manual;
-    const before = scubaTotal(suggestScuba(loaded.input, rules.params, today), manual);
-    const after = scubaTotal(suggestScuba(withAnswersAccepted(loaded.input, groups), rules.params, today), manual);
-    impact = { before: snapshot(before, rules.cutoffs), after: snapshot(after, rules.cutoffs) };
+    const before = scoreFitIntent(loaded.input, today, rules.params);
+    const after = scoreFitIntent(withAnswersAccepted(loaded.input, groups), today, rules.params);
+    impact = { before: snapshot(before), after: snapshot(after) };
   }
 
   return {
@@ -368,14 +399,27 @@ const queueRowSchema = z.object({
  * Agencies with open answers, ranked: answers that can make a lead (docks,
  * stage) first, then flagged answers, then the oldest. Paged (≤ 50 per page).
  */
-export async function listReviewQueue({ page = 1 }: { page?: number } = {}): Promise<ReviewQueuePage> {
+export async function listReviewQueue({
+  page = 1,
+  country = null,
+  sort = "lead",
+}: {
+  page?: number;
+  /** ISO-2 scope (V7 Scope menu); null = every country. */
+  country?: string | null;
+  /** "lead" (default): lead answers first; "most": accounts with the most suggestions first (V7 Review queue). */
+  sort?: "lead" | "most";
+} = {}): Promise<ReviewQueuePage> {
   await requireUser();
   const p = z.number().int().min(1).max(10_000).catch(1).parse(page);
   const supabase = await createClient();
   const from = (p - 1) * REVIEW_QUEUE_PAGE_SIZE;
-  const { data, error, count } = await supabase
+  let q = supabase
     .from("v_review_queue")
-    .select("account_id, canonical_name, country_code, open_answers, lead_answers, flagged_answers, oldest_at", { count: "exact" })
+    .select("account_id, canonical_name, country_code, open_answers, lead_answers, flagged_answers, oldest_at", { count: "exact" });
+  if (country && /^[A-Z]{2}$/.test(country)) q = q.eq("country_code", country);
+  if (sort === "most") q = q.order("open_answers", { ascending: false });
+  const { data, error, count } = await q
     .order("lead_answers", { ascending: false })
     .order("flagged_answers", { ascending: false })
     .order("oldest_at", { ascending: true })

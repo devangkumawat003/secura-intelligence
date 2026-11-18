@@ -22,3 +22,13 @@
 - Add event: pick an **existing** edition by search, role, topic, optional proof fact about this person → `add_appearance`. Editions are not created here (FR-EVT-4: they come from matching names on saved pages).
 - Add community: pick an existing community, or create one (`create_community`) and then join (`add_membership`).
 - Not built yet: series/edition pages, the event roadmap (FR-EVT-5, V2), ranking (FR-EVT-7, V2).
+
+## V7-6 scope (built 10 Nov 2026, S-local-38)
+
+- Events list (upcoming editions with Go/No-Go; series with plain counts), Series record (Add edition), Edition record with six tabs: Overview (Why go, Our participation), Programme (speakers, panellists, organisers from `event_appearance`), Exhibitors (`event_presence`; the previous edition's list when this one is not published), Attendees (every appearance; quick views All / Champions / Leads / Customers; Add attendees → `add_appearance`), Meetings (Add meeting, Mark held / Cancel meeting), Outcome (Event ROI).
+- **Event ROI (`v_event_outcome`)**, shown only after the event and only when the Go/No-Go is Go with a way of taking part:
+  - **Cost** = `event_participation.budget` + currency.
+  - **Accounts met** = distinct accounts (merged → winner) of meetings with status Held.
+  - **Activity since** = accepted facts (`claim`, status not archived) on those accounts created after the edition's end date (end date, else start date).
+  - **Inbound requests** = `warm_path` rows (not gone) for those accounts first seen after the end date. The app has no inbound-request table, so this is the closest record of someone reaching us.
+  - No end or start date → all counts 0.

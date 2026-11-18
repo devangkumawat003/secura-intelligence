@@ -1,21 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import {
-  Accordion,
-  AccordionItem,
-  AccordionItemBody,
-  AccordionItemHeader,
-  Alert,
-  ArrowLeftIcon,
-  Box,
-  EmptyState,
-  FileTextIcon,
-  Heading,
-  Skeleton,
-  Text,
-} from "@razorpay/blade/components";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
+import { Banner, Disclosure, EmptyState } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { ConfidenceBadge } from "@/shared/ui/confidence-badge";
 import { LoadingBlock } from "@/shared/ui/loading";
@@ -23,6 +10,7 @@ import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { SectionCard } from "@/shared/ui/section-card";
 import { SetByLine } from "@/shared/ui/set-by-line";
 import { StageChip } from "@/shared/ui/stage-chip";
+import c from "../claims.module.css";
 import { proofExplanation } from "../../rules/fact-words";
 import type { ClaimPageData, TeamMember, Viewer } from "../../server/read/types";
 import { EditFactButton } from "./edit-fact";
@@ -32,11 +20,11 @@ import { TechnicalDetails } from "./why-panel";
 
 function BackLink({ claim }: { claim: Pick<ClaimPageData, "account"> | null }) {
   return claim?.account ? (
-    <AppLink href={`/accounts/${claim.account.id}`} size="small" icon={ArrowLeftIcon}>
+    <AppLink href={`/accounts/${claim.account.id}`} size="small">
       {claim.account.name}
     </AppLink>
   ) : (
-    <AppLink href="/todo#check" size="small" icon={ArrowLeftIcon}>
+    <AppLink href="/todo#check" size="small">
       To do
     </AppLink>
   );
@@ -54,20 +42,16 @@ function proofLine(claim: ClaimPageData): string {
 
 function Masthead({ claim }: { claim: ClaimPageData }) {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.5" marginBottom="spacing.7">
-      <Box>
+    <div className={c.masthead}>
+      <div className={k.small}>
         <BackLink claim={claim} />
-      </Box>
-      <Box>
-        <Text size="xsmall" weight="semibold" color="surface.text.gray.muted" textTransform="uppercase">
-          {`Fact · ${STATUS_TEXT[claim.status]}${claim.ownerName ? ` · followed up by ${claim.ownerName}` : ""}`}
-        </Text>
-        <Box marginTop="spacing.2" maxWidth="900px">
-          <Heading as="h1" size="large">
-            {claim.sentence}
-          </Heading>
-        </Box>
-        <Box display="flex" flexWrap="wrap" alignItems="center" gap="spacing.3" marginTop="spacing.4">
+      </div>
+      <div className={k.stack}>
+        <span className={k.small}>
+          {`Fact, ${STATUS_TEXT[claim.status]}${claim.ownerName ? `, followed up by ${claim.ownerName}` : ""}`}
+        </span>
+        <h1 className={c.title}>{claim.sentence}</h1>
+        <div className={c.wrap}>
           <ConfidenceBadge
             confidence={claim.confidence}
             computed={claim.computedConfidence}
@@ -76,64 +60,37 @@ function Masthead({ claim }: { claim: ClaimPageData }) {
             size="medium"
           />
           {claim.stage && <StageChip stage={claim.stage} size="medium" />}
-          {claim.person && claim.account && (
-            <Text size="small" color="surface.text.gray.muted">{`About ${claim.person.name}`}</Text>
-          )}
-        </Box>
-        {claim.overrideSetBy && (
-          <Box marginTop="spacing.2">
-            <SetByLine who={claim.overrideSetBy.who} when={claim.overrideSetBy.when} />
-          </Box>
-        )}
+          {claim.person && claim.account && <span className={k.small}>{`About ${claim.person.name}`}</span>}
+        </div>
+        {claim.overrideSetBy && <SetByLine who={claim.overrideSetBy.who} when={claim.overrideSetBy.when} />}
         <When claim={claim} />
         {claim.setByHand.fields && (
-          <Box marginTop="spacing.2">
-            <SetByLine who={claim.setByHand.fields.who} when={claim.setByHand.fields.when} reason={claim.setByHand.fields.reason} />
-          </Box>
+          <SetByLine who={claim.setByHand.fields.who} when={claim.setByHand.fields.when} reason={claim.setByHand.fields.reason} />
         )}
         {claim.status !== "archived" && !claim.mergedIntoId && (
-          <Box display="flex" flexDirection="column" gap="spacing.3" alignItems="flex-start" marginTop="spacing.4">
+          <div>
             <EditFactButton key={`${claim.eventDateIso}-${claim.stage}-${JSON.stringify(claim.valueRaw)}`} claim={claim} />
-          </Box>
+          </div>
         )}
-      </Box>
+      </div>
 
-      <Box display="flex" flexDirection="column" gap="spacing.1" maxWidth="720px">
-        <Text size="small" weight="semibold">
-          What would make this proven
-        </Text>
-        <Text size="small" color="surface.text.gray.muted">
-          {proofLine(claim)}
-        </Text>
-      </Box>
+      <div className={k.stack} style={{ gap: 4, maxWidth: 720 }}>
+        <b className={k.small}>What would make this proven</b>
+        <span className={k.muted}>{proofLine(claim)}</span>
+      </div>
 
       {claim.mergedIntoId && (
-        <Alert
-          color="notice"
-          emphasis="subtle"
-          isFullWidth
-          isDismissible={false}
-          title="This fact was combined with another"
-          description="Its proof moved to the fact that was kept."
-        />
-      )}
-      {claim.mergedIntoId && (
-        <Box>
+        <Banner title="This fact was combined with another">
+          Its proof moved to the fact that was kept.{" "}
           <AppLink href={`/claims/${claim.mergedIntoId}`} size="small">
             Open the fact that was kept
           </AppLink>
-        </Box>
+        </Banner>
       )}
       {claim.status === "archived" && !claim.mergedIntoId && (
-        <Alert
-          color="information"
-          emphasis="subtle"
-          isFullWidth
-          isDismissible={false}
-          description="This fact was set aside as not relevant. It no longer counts for the agency's stage or your to-do list."
-        />
+        <Banner>This fact was set aside as not relevant. It no longer counts for the agency&apos;s stage or your to-do list.</Banner>
       )}
-    </Box>
+    </div>
   );
 }
 
@@ -143,73 +100,55 @@ function Masthead({ claim }: { claim: ClaimPageData }) {
  */
 function When({ claim }: { claim: ClaimPageData }) {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.1" marginTop="spacing.3">
-      <Text size="medium" weight="semibold">
-        {claim.when.charAt(0).toUpperCase() + claim.when.slice(1)}
-      </Text>
+    <div className={k.stack} style={{ gap: 4 }}>
+      <b>{claim.when.charAt(0).toUpperCase() + claim.when.slice(1)}</b>
       {claim.dateWords && (
-        <Box display="flex" flexWrap="wrap" gap="spacing.2" alignItems="center">
-          <Text size="small" color="surface.text.gray.muted">{`The page says “${claim.dateWords.words}” ·`}</Text>
+        <div className={c.wrap}>
+          <span className={k.small}>{`The page says “${claim.dateWords.words}”:`}</span>
           <PageTitleLink
             title={claim.dateWords.page.title}
             url={claim.dateWords.page.url}
             href={`/pages/${claim.dateWords.page.id}`}
             size="small"
           />
-        </Box>
+        </div>
       )}
       {claim.setByHand.date && (
         <SetByLine who={claim.setByHand.date.who} when={claim.setByHand.date.when} reason={claim.setByHand.date.reason} />
       )}
-    </Box>
+    </div>
   );
 }
 
 function Columns({ main, side }: { main: ReactNode; side: ReactNode }) {
   return (
-    <Box display="grid" gridTemplateColumns={{ base: "minmax(0, 1fr)", xl: "minmax(0, 2fr) minmax(0, 1fr)" }} gap="spacing.6">
-      <Box display="flex" flexDirection="column" gap="spacing.6" minWidth="0px">
-        {main}
-      </Box>
-      <Box display="flex" flexDirection="column" gap="spacing.6" minWidth="0px">
-        {side}
-      </Box>
-    </Box>
+    <div className={c.columns}>
+      <div className={c.col}>{main}</div>
+      <div className={c.col}>{side}</div>
+    </div>
   );
 }
 
 function More({ claim, viewer }: { claim: ClaimPageData; viewer: Viewer }) {
   const showCombine = claim.duplicates.length > 0 && claim.status !== "archived";
   return (
-    <Accordion variant="transparent" size="medium">
-      {[
-        viewer.canOverride ? (
-          <AccordionItem key="set-by-hand">
-            <AccordionItemHeader title="Set by hand" subtitle="Approvers only. Override what the sources say." />
-            <AccordionItemBody>
-              <SetByHandPanel key={claim.override ?? "none"} claim={claim} viewer={viewer} />
-            </AccordionItemBody>
-          </AccordionItem>
-        ) : null,
-        showCombine ? (
-          <AccordionItem key="combine">
-            <AccordionItemHeader
-              title="Same fact entered twice? Combine"
-              subtitle={`${claim.duplicates.length} look${claim.duplicates.length === 1 ? "s" : ""} the same: same agency, same kind, same month.`}
-            />
-            <AccordionItemBody>
-              <CombinePanel claim={claim} />
-            </AccordionItemBody>
-          </AccordionItem>
-        ) : null,
-        <AccordionItem key="technical">
-          <AccordionItemHeader title="Technical details" subtitle="For admins: rule version, origins, keys." />
-          <AccordionItemBody>
-            <TechnicalDetails claim={claim} />
-          </AccordionItemBody>
-        </AccordionItem>,
-      ].filter((x) => x !== null)}
-    </Accordion>
+    <div>
+      {viewer.canOverride ? (
+        <Disclosure summary="Set by hand: approvers only. Override what the sources say.">
+          <SetByHandPanel key={claim.override ?? "none"} claim={claim} viewer={viewer} />
+        </Disclosure>
+      ) : null}
+      {showCombine ? (
+        <Disclosure
+          summary={`Same fact entered twice? Combine. ${claim.duplicates.length} look${claim.duplicates.length === 1 ? "s" : ""} the same: same agency, same kind, same month.`}
+        >
+          <CombinePanel claim={claim} />
+        </Disclosure>
+      ) : null}
+      <Disclosure summary="Technical details: for admins, rule version, origins, keys.">
+        <TechnicalDetails claim={claim} />
+      </Disclosure>
+    </div>
   );
 }
 
@@ -235,33 +174,24 @@ export function ClaimView({ claim, team, viewer }: { claim: ClaimPageData; team:
           </SectionCard>
         }
       />
-      <Box marginTop="spacing.6">
-        <SectionCard title="More">
-          <More claim={claim} viewer={viewer} />
-        </SectionCard>
-      </Box>
+      <SectionCard title="More">
+        <More claim={claim} viewer={viewer} />
+      </SectionCard>
     </>
   );
 }
 
 export function ClaimPageSkeleton() {
-  return (
-    <Box display="flex" flexDirection="column" gap="spacing.6" aria-busy="true">
-      <Skeleton height="16px" width="160px" borderRadius="medium" />
-      <Skeleton height="40px" width="60%" borderRadius="medium" />
-      <Skeleton height="24px" width="240px" borderRadius="medium" />
-      <LoadingBlock rows={8} />
-    </Box>
-  );
+  return <LoadingBlock rows={8} />;
 }
 
 export function ClaimNotFound() {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.5">
-      <Box>
+    <div className={k.stack}>
+      <div className={k.small}>
         <BackLink claim={null} />
-      </Box>
-      <EmptyState asset={<EmptyStateIcon icon={FileTextIcon} />} title="Fact not found" description="This fact does not exist, or you do not have access to it." />
-    </Box>
+      </div>
+      <EmptyState title="Fact not found">This fact does not exist, or you do not have access to it.</EmptyState>
+    </div>
   );
 }

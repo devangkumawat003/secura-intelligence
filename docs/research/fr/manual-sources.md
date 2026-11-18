@@ -39,3 +39,8 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 20 | TED 175835-2020 and 215294-2021 | Title and CPV only [`fc9675a2`, `e17ec01a`] | The 2020 and 2021 ministry drone notices |
 | 21 | BOAMP and PLACE (marches-publics.gouv.fr) | Not searched | National drone and dock notices below the EU threshold |
 | 22 | Job ads (Place de l'emploi public, SDIS sites) | Not searched | Drone pilot and drone coordinator posts |
+| 23 | ENSOSP PNRS: Rencontres nationales du RETEX 2025 synthesis and SDIS 44 round table PDFs (events run, 18 Nov 2026) | Time-out for our fetcher, Firecrawl and Wayback | SDIS speakers at the 2025 RETEX meetings |
+| 24 | congres2024.pompiers.fr (Mâcon 2024 programme PDFs) | Host gone ("Site not installed") | 2024 congress round tables and speakers |
+| 25 | milipol.com speakers page; interschutz.de session pages | JavaScript, empty saved text [`b0fc3de8`] | Milipol 2025 French speakers; Interschutz 2026 French wildfire lecture speakers |
+| 26 | DGSCGC, SDIS 74, SDIS 83, Paris Police Prefecture posts on Mondial Secours et Protection 2026, Eurosatory 2026, Journées Drones | Facebook and Instagram, not collected | Conference speakers and stand teams |
+| 27 | ATLAS21 (SDIS 21 drone team) journée technique, Dijon | Announced on X only | SDIS drone pilots' technical day |

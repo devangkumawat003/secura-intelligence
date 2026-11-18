@@ -44,3 +44,14 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 24 | Job ads (inPA, VVF and regional concorsi) | Not searched | Drone pilot and drone coordinator posts |
 | 25 | quadricottero.com plain saves | Tag cloud only [`df65c105`, `cb215ea0`, `a70abb7e`, `6dfabbb6`, `acab3ec5`, `86a541b9`, `09a656cc`] | None; pasted copies are saved |
 | 26 | questure.poliziadistato.it plain save | The cleaner dropped the list [`7648622f`] | None; the list is saved as pasted text |
+
+## Events research, 18 Nov 2026
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| E1 | instagram.com/reel/DTaBMiLk2yh (Ministero dell'Interno, Corpo Nazionale dei Vigili del Fuoco at INTERSCHUTZ 2026) | Instagram, not collected | Who from the CNVVF went to Hannover, 1 to 6 June 2026 |
+| E2 | instagram.com/p/DeOsHmdMIKv ("Droni e ambiente: la Sardegna protagonista al convegno") | Instagram, not collected | Which Sardinian officials spoke, at which event |
+| E3 | Roma Drone Conference 2025 programme (romadrone.it/programma.html, Nov 2025) | The page now shows 2026; no Wayback copy after Dec 2024 | Speakers of 6 Nov 2025, "Droni salvavita" session (118 and health agencies) |
+| E4 | Dronitaly 2024 session programmes (PDF per session on dronitaly.it) | Not fetched (links behind the programme script) | Police, fire and civil protection speakers, 9 to 11 Oct 2024 |
+| E5 | Le Giornate di Polizia Locale 2025 speakers | Names render by script in a pop-up | City police commanders, 18 to 20 Sept 2025 |
+| E6 | Programma_sett_2026-del-27-agosto.pdf (Giornate di Polizia Locale 2026) | Our reader kept pages 1 to 15 of 40 [`ff079266`] | The remaining sessions and speakers |
+| E7 | LinkedIn post of Osservatori Digital Innovation on the Osservatorio Droni 2025 conference | LinkedIn, not collected | Public-safety speakers named |

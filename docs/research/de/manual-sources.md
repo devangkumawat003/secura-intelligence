@@ -48,3 +48,9 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 31 | Bundestag Drucksache 21/8140 (22 Sep 2026); NRW Landtag 17/9463 (2020, DJI and Yuneec table) | Read, not saved; NRW only as an unofficial copy | Federal and NRW drone fleets by maker |
 | 32 | DJI's German "Dock as First Responder" marketing; the Frequentis page on DroneResponseNet | Not saved | DJI's German DFR wording; the project's partners |
 | 33 | Stuttgarter Zeitung, Lichtenwald fire drone grant | Seen as a lead only | The BW grant amount for a fire drone |
+| 34 | gpec.de/en/drones and gpec.de/en/ccc, GPEC 2026 agendas [f2c3fcd7] [f06992ce] (events research, 18 Nov 2026) | Our fetch saves the page without its agenda table | GPEC 2026 drone forum: Thomas Meyn, Kriminaldirektor, Polizei Niedersachsen ("DRONE Response Net"); Leitstellenkongress: Silke Burkhardt (Polizei Berlin), Jan Fleischer (Polizeiinspektion Zentrale Dienste Sachsen-Anhalt). Paste the agenda text to load them |
+| 35 | gpec.de German programme pages | The German URLs answer 404 | Full GPEC 2026 agendas with speakers |
+| 36 | Interschutz 2026 session pages for Per Kleist and Thomas Wienecke [824b5b0e] | The forum list names them under "vfdb", not under their agency | Whether they spoke for Berliner Feuerwehr and Kreis Soest |
+| 37 | Behörden Spiegel Digitaler Katastrophenschutz-Kongress 2023 and 2026 programmes [57791a67]; IdF NRW Fachtagung Drohnen (Oct 2026, social media only); BOS-Tag 2025 flyer [6dfe99c4] (event name not in the saved text) | PDF text not extracted, or the page lacks the event name | Drone panel speakers (Berliner Feuerwehr), BOS-Tag speakers from Landkreis Ludwigsburg |
+| 38 | Grant Thornton event "Cybersicherheit und Drohnen", 10 Nov 2026 | Page answered 404 to our fetch | Jürgen Künstner, Landesamt für Zentrale Polizeiliche Dienste NRW, as speaker |
+| 39 | European Police Congress 2025 programme | Not found online | EPC 2025 speakers |

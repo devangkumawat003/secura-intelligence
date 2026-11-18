@@ -2,18 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Alert,
-  Box,
-  Button,
-  Chip,
-  ChipGroup,
-  Heading,
-  Text,
-  TextArea,
-  TextInput,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Button } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import type { SelectedText } from "@/shared/ui/text-selection-toolbar";
 import { CLAIM_TYPE_SPECS, validateClaimDraft, type ClaimDraftProblem } from "../../rules/claim-types";
 import { factSentence } from "../../rules/fact-words";
@@ -39,6 +29,7 @@ import {
   subjectNeeds,
   valueFieldsFor,
 } from "./form-model";
+import c from "../claims.module.css";
 import { BigChoice, FieldSelect, SubjectPicker } from "./parts";
 
 const NOT_SET = "__not_set__";
@@ -81,34 +72,32 @@ export function NewClaimForm({
 
   if (!claimType) {
     return (
-      <Box display="flex" flexDirection="column" gap="spacing.4">
-        <Heading as="h3" size="small">
-          What does this sentence say?
-        </Heading>
-        <Box display="grid" gridTemplateColumns={{ base: "1fr", m: "repeat(3, minmax(0, 1fr))" }} gap="spacing.3">
-          {MAIN_FACT_KINDS.map((k) => (
-            <BigChoice key={k.type} label={k.label} hint={k.hint} onClick={() => setClaimType(k.type)} />
+      <div className={k.stack} style={{ gap: "var(--s4)" }}>
+        <h3 className={k.h3}>What does this sentence say?</h3>
+        <div className={c.choiceGrid}>
+          {MAIN_FACT_KINDS.map((kind) => (
+            <BigChoice key={kind.type} label={kind.label} hint={kind.hint} onClick={() => setClaimType(kind.type)} />
           ))}
-        </Box>
+        </div>
         {showOther ? (
-          <Box display="grid" gridTemplateColumns={{ base: "1fr", m: "repeat(3, minmax(0, 1fr))" }} gap="spacing.3">
-            {[...OTHER_FACT_KINDS, ...PERSON_FACT_KINDS].map((k) => (
-              <BigChoice key={k.type} label={k.label} hint={k.hint} onClick={() => setClaimType(k.type)} />
+          <div className={c.choiceGrid}>
+            {[...OTHER_FACT_KINDS, ...PERSON_FACT_KINDS].map((kind) => (
+              <BigChoice key={kind.type} label={kind.label} hint={kind.hint} onClick={() => setClaimType(kind.type)} />
             ))}
-          </Box>
+          </div>
         ) : (
-          <Box>
-            <Button variant="tertiary" size="small" onClick={() => setShowOther(true)}>
+          <div>
+            <Button variant="text" onClick={() => setShowOther(true)}>
               Other: a tender, funding, an initiative, or something about a person
             </Button>
-          </Box>
+          </div>
         )}
-        <Box>
-          <Button icon={ACTION_ICONS.accept} variant="tertiary" size="small" onClick={onUseExisting}>
+        <div>
+          <Button variant="text" onClick={onUseExisting}>
             It&apos;s more proof for a fact I already have
           </Button>
-        </Box>
-      </Box>
+        </div>
+      </div>
     );
   }
 
@@ -259,19 +248,23 @@ function FactDetails({
       );
     }
     return (
-      <TextInput
-        key={f.key}
-        label={f.label.replace(" (optional)", "")}
-        name={f.key}
-        necessityIndicator={f.required ? "required" : "optional"}
-        type={f.kind === "number" ? "number" : "text"}
-        placeholder={f.placeholder}
-        value={valueInputs[f.key] ?? ""}
-        onChange={({ value }) => set(value ?? "")}
-        helpText={f.help}
-        validationState={err(key) ? "error" : "none"}
-        errorText={err(key)}
-      />
+      <label key={f.key} className={k.field}>
+        <span className={k.small}>
+          {f.label.replace(" (optional)", "")}
+          {f.required ? " (required)" : " (optional)"}
+        </span>
+        <input
+          className={k.control}
+          name={f.key}
+          type={f.kind === "number" ? "number" : "text"}
+          placeholder={f.placeholder}
+          value={valueInputs[f.key] ?? ""}
+          aria-invalid={err(key) ? true : undefined}
+          onChange={(e) => set(e.target.value)}
+        />
+        {f.help ? <span className={k.small}>{f.help}</span> : null}
+        {err(key) ? <span className={k.errorText}>{err(key)}</span> : null}
+      </label>
     );
   };
 
@@ -283,17 +276,19 @@ function FactDetails({
       }}
       noValidate
     >
-      <Box display="flex" flexDirection="column" gap="spacing.5">
-        <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-          <Button size="small" variant="tertiary" icon={ACTION_ICONS.back} onClick={onBack} isDisabled={isSaving}>
+      <div className={k.stack} style={{ gap: "var(--s4)" }}>
+        <div className={c.wrap}>
+          <Button variant="text" onClick={onBack} disabled={isSaving}>
             Change
           </Button>
-          <Heading as="h3" size="small">
-            {FACT_KIND_LABEL[claimType] ?? spec.label}
-          </Heading>
-        </Box>
+          <h3 className={k.h3}>{FACT_KIND_LABEL[claimType] ?? spec.label}</h3>
+        </div>
 
-        {err("quote") && <Alert color="negative" emphasis="subtle" isFullWidth isDismissible={false} description={err("quote")} />}
+        {err("quote") && (
+          <p className={k.errorText} role="alert">
+            {err("quote")}
+          </p>
+        )}
 
         {needs.person && (
           <SubjectPicker label="Who?" kind="person" linked={people} value={personId} onChange={setPersonId} errorText={err("subjectPersonId")} />
@@ -310,36 +305,30 @@ function FactDetails({
         )}
 
         {spec.hasStage && (
-          <Box display="flex" flexDirection="column" gap="spacing.2">
-            <ChipGroup
-              label="Where are they with drones?"
-              selectionType="single"
-              value={stage ?? ""}
-              onChange={({ values }) => {
-                const v = values[0];
-                setStage(v && (DFR_STAGES as readonly string[]).includes(v) ? (v as DfrStage) : null);
-              }}
-              necessityIndicator="required"
-              validationState={err("stage") && !stageWordProblem ? "error" : "none"}
-              errorText={err("stage")}
-            >
+          <div className={k.stack} style={{ gap: "var(--s2)" }}>
+            <fieldset className={c.radioRow} aria-invalid={err("stage") && !stageWordProblem ? true : undefined}>
+              <legend>Where are they with drones? (required)</legend>
               {STAGE_ORDER.map((s) => (
-                <Chip key={s} value={s}>
-                  {STAGE_LABELS[s]}
-                </Chip>
+                <label key={s} className={k.choice}>
+                  <input
+                    type="radio"
+                    name="new-fact-stage"
+                    value={s}
+                    checked={stage === s}
+                    onChange={() => setStage((DFR_STAGES as readonly string[]).includes(s) ? (s as DfrStage) : null)}
+                  />
+                  <span>{STAGE_LABELS[s]}</span>
+                </label>
               ))}
-            </ChipGroup>
+            </fieldset>
+            {err("stage") && !stageWordProblem ? <span className={k.errorText}>{err("stage")}</span> : null}
             {(stageWordProblem || liveStageWords.length > 0) && (
-              <Alert
-                color={stageWordProblem ? "negative" : "notice"}
-                emphasis="subtle"
-                isFullWidth
-                isDismissible={false}
-                title={`Not “${STAGE_LABELS.deployed}” yet`}
-                description={`The sentence says “${(liveStageWords.length > 0 ? liveStageWords : ["will"]).join("”, “")}”: that is a plan, not something they do now. Pick “${STAGE_LABELS.intent}”, “${STAGE_LABELS.pilot}” or “${STAGE_LABELS.procurement}”, or highlight a sentence that says they use drones now.`}
-              />
+              <div className={`${c.notice} ${stageWordProblem ? c.noticeBad : ""}`} role={stageWordProblem ? "alert" : "note"}>
+                <b>{`Not “${STAGE_LABELS.deployed}” yet`}</b>
+                <span>{`The sentence says “${(liveStageWords.length > 0 ? liveStageWords : ["will"]).join("”, “")}”: that is a plan, not something they do now. Pick “${STAGE_LABELS.intent}”, “${STAGE_LABELS.pilot}” or “${STAGE_LABELS.procurement}”, or highlight a sentence that says they use drones now.`}</span>
+              </div>
             )}
-          </Box>
+          </div>
         )}
 
         <DateChoice
@@ -352,80 +341,74 @@ function FactDetails({
 
         {mainFields.map(renderField)}
 
-        <Box>
-          <Button icon={showMore ? ACTION_ICONS.collapse : ACTION_ICONS.expand} iconPosition="right" size="small" variant="tertiary" onClick={() => setShowMore((v) => !v)}>
+        <div>
+          <Button variant="text" aria-expanded={showMore} onClick={() => setShowMore((v) => !v)}>
             {showMore ? "Fewer details" : "More details"}
           </Button>
-        </Box>
+        </div>
         {showMore && (
-          <Box display="flex" flexDirection="column" gap="spacing.4">
+          <div className={k.stack} style={{ gap: "var(--s4)" }}>
             {moreFields.map(renderField)}
-            <TextArea
-              label="Your translation (optional)"
-              name="translation"
-              value={translation}
-              onChange={({ value }) => setTranslation(value ?? "")}
-              helpText="Shown under the original sentence."
-              numberOfLines={2}
-              maxCharacters={4000}
-            />
-          </Box>
+            <label className={k.field}>
+              <span className={k.small}>Your translation (optional)</span>
+              <textarea
+                className={k.control}
+                name="translation"
+                value={translation}
+                onChange={(e) => setTranslation(e.target.value)}
+                rows={2}
+                maxLength={4000}
+              />
+              <span className={k.small}>Shown under the original sentence.</span>
+            </label>
+          </div>
         )}
 
         {otherProblems.length > 0 && (
-          <Alert
-            color="negative"
-            emphasis="subtle"
-            isFullWidth
-            isDismissible={false}
-            title="Check these"
-            description={otherProblems.map(([, m]) => m).join(" ")}
-          />
+          <div className={`${c.notice} ${c.noticeBad}`} role="alert">
+            <b>Check these</b>
+            <span>{otherProblems.map(([, m]) => m).join(" ")}</span>
+          </div>
         )}
         {failure && (
-          <Alert
-            color="negative"
-            emphasis="subtle"
-            isFullWidth
-            title="Not saved"
-            description={failure.message}
-            actions={failure.claimId ? { primary: { text: "Open the fact", onClick: () => router.push(`/claims/${failure.claimId}`) } } : undefined}
-            onDismiss={() => setFailure(null)}
-          />
+          <div className={`${c.notice} ${c.noticeBad}`} role="alert">
+            <b>Not saved</b>
+            <span>{failure.message}</span>
+            <div className={c.wrap}>
+              {failure.claimId ? (
+                <Button variant="secondary" onClick={() => router.push(`/claims/${failure.claimId}`)}>
+                  Open the fact
+                </Button>
+              ) : null}
+              <Button variant="text" onClick={() => setFailure(null)}>
+                Dismiss
+              </Button>
+            </div>
+          </div>
         )}
 
         {existing ? (
-          <Box
-            display="flex"
-            flexDirection="column"
-            gap="spacing.3"
-            padding="spacing.4"
-            borderRadius="medium"
-            borderWidth="thin"
-            borderColor="surface.border.primary.normal"
-          >
-            <Text weight="semibold">You already have this fact:</Text>
-            <Text>{factSentence(existing)}</Text>
-            {duplicates && duplicates.length > 1 && (
-              <Text size="small" color="surface.text.gray.muted">{`And ${duplicates.length - 1} more like it.`}</Text>
-            )}
-            <Box display="flex" gap="spacing.3" flexWrap="wrap">
-              <Button icon={ACTION_ICONS.accept} variant="primary" isLoading={isSaving} onClick={() => addToExisting(existing)}>
+          <div className={c.notice}>
+            <b>You already have this fact:</b>
+            <span>{factSentence(existing)}</span>
+            {duplicates && duplicates.length > 1 && <span className={k.small}>{`And ${duplicates.length - 1} more like it.`}</span>}
+            <div className={c.wrap}>
+              <Button variant="primary" disabled={isSaving} aria-busy={isSaving} onClick={() => addToExisting(existing)}>
                 Add this as proof
               </Button>
-              <Button icon={ACTION_ICONS.add} variant="secondary" isDisabled={isSaving} onClick={() => submit(true)}>
+              <Button variant="secondary" disabled={isSaving} onClick={() => submit(true)}>
                 It&apos;s a different fact
               </Button>
-            </Box>
-          </Box>
+            </div>
+          </div>
         ) : (
-          <Box display="flex" justifyContent="flex-end">
-            <Button icon={ACTION_ICONS.save} type="submit" variant="primary" isLoading={isSaving}>
+          <div style={{ display: "flex", justifyContent: "flex-end" }}>
+            <Button type="submit" variant="primary" disabled={isSaving} aria-busy={isSaving}>
               Save fact
             </Button>
-          </Box>
+          </div>
         )}
-      </Box>
+      </div>
     </form>
   );
 }

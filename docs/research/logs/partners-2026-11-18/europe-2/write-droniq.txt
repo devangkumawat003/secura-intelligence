@@ -1,0 +1,37 @@
+WRITE
+partner Droniq → account [7c545200-6038-4d4f-a61a-630c7ab6be88]
+ADDED event aero24: AERODRONES 2024 [77e8aa0b-2e51-4cb7-9c0a-68b2b4c33973] · from "AERODRONES 2024"
+  ADDED presence Droniq as exhibitor (booth Hall A2) · page c21c6452: "the Droniq stand was one of the most frequented places in Hall A2"
+  CREATE person Jan-Eric Putze → [832a3bd9-b728-439e-bd72-db64863ae19e] @ Droniq as "CEO" · page c21c6452
+    ADDED appearance Jan-Eric Putze as speaker
+ADDED event aero25: AERODRONES 2025 [c22cbbf7-bccb-4f1a-9337-a87fe1388bc4] · from "AERO Drones"
+  ADDED presence Droniq as exhibitor (booth hall B4, stand 400) · page 89d45574: "hall B4, stand 400"
+FOUND event aero25p: AERODRONES 2025 [c22cbbf7-bccb-4f1a-9337-a87fe1388bc4] · from "AERO Drones"
+  ADDED presence Droniq as presenter · page 89d45574: "Presentations & panel discussions by Droniq at AERO Drones"
+ADDED event sec24: Security Essen 2024 [0bc7a69c-b2d1-4249-a720-e9a177cbf30c] · dates 2024-09-17→2024-09-20 · from "Security Essen 2024"
+  CREATE person Alexander Tummes → [dfba00eb-3451-4b2d-9763-8700996d86c4] @ Droniq as "expert for aviation law" · page cd7c1e6d
+    ADDED appearance Alexander Tummes as speaker
+  LINK person Jan-Eric Putze → [832a3bd9-b728-439e-bd72-db64863ae19e] (already at Droniq)
+    ADDED appearance Jan-Eric Putze as speaker
+ADDED event husum25: HUSUM WIND 2025 [1114cd3b-018f-4ae7-b806-913d9fe89a0b] · from "HUSUM WIND 2025"
+  LINK person Alexander Tummes → [dfba00eb-3451-4b2d-9763-8700996d86c4] (already at Droniq)
+    ADDED appearance Alexander Tummes as speaker
+FOUND event xpe26: XPONENTIAL Europe 2026 [42a18d22-7c71-4eb4-b32d-91bf7f4ce743] · from "XPONENTIAL Europe"
+  ADDED presence Droniq as presenter · page 89b5ebc3: "Droniq was also featured in the conference program"
+  CREATE person Ralph Schepp → [35024683-bbb1-4c1b-80ac-b68a3604adc8] @ Droniq · page 89b5ebc3
+    ADDED appearance Ralph Schepp as panellist
+  LINK person Jan-Eric Putze → [832a3bd9-b728-439e-bd72-db64863ae19e] (already at Droniq)
+    contact only (page role "spokesperson" is not an appearance)
+FOUND event ila26: ILA Berlin 2026 [d102e168-8518-43fc-b7a6-530c8277f260] · from "ILA Berlin 2026"
+  ADDED presence Droniq as exhibitor (booth DFS booth, Hall C / Booth 201) · page ad7a25d5: "DFS German Air Traffic Control booth, Hall C / Booth 201"
+  LINK person Jan-Eric Putze → [832a3bd9-b728-439e-bd72-db64863ae19e] (already at Droniq)
+    ADDED appearance Jan-Eric Putze as speaker
+FOUND event eudex26: EUDEX 2026 [76ec6dc0-0d78-44c4-bef4-57aa85b4c98d] · dates 2026-09-22→2026-09-25 · from "EUDEX 2026"
+  ADDED presence Droniq as exhibitor (booth Hall 3, Booth 3A27) · page bf43fc02: "Visit us in Hall 3, Booth 3A27"
+FOUND event sec26: Security Essen 2026 [76ff4a65-2165-4eb8-8a08-55870d2479a9] · from "Security Essen 2026"
+  LINK person Alexander Tummes → [dfba00eb-3451-4b2d-9763-8700996d86c4] (already at Droniq)
+    ADDED appearance Alexander Tummes as speaker
+  CREATE person Thilo Vogt → [0bba43f9-a38a-4618-9579-5cc94cbc8a0a] @ Droniq · page bf43fc02
+    ADDED appearance Thilo Vogt as panellist
+
+WRITE SUMMARY: 9 editions in the file · loaded 9 (new series 4, joined an existing series 5: Security Essen; XPONENTIAL Europe; ILA Berlin; EUDEX) · presences exhibitor 4, presenter 2 · people 4 new, 5 linked · appearances speaker 6, panellist 2 · contact only 1 · held 0 · skipped/failed 0 · left out 0

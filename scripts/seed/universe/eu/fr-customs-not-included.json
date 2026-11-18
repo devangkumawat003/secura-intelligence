@@ -1,0 +1,15 @@
+{
+  "country": "FR",
+  "not_included": [
+    {
+      "native_name": "Directions régionales des douanes (40 in the DILA directory)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Direction%20g%C3%A9n%C3%A9rale%20des%20douanes%20et%20droits%20indirects%22%20or%20%28pivot%20like%20%22%25%5C%22drddi%5C%22%25%22%20and%20search%28nom%2C%22interr%C3%A9gionale%22%29%29%20or%20search%28nom%2C%22garde-c%C3%B4tes%22%29&order_by=nom",
+      "reason": "Under the 12 directions interrégionales (added)."
+    },
+    {
+      "native_name": "Service des douanes - Saint-Pierre-et-Miquelon; Wallis-et-Futuna; Nouvelle-Calédonie; Polynésie française",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Territories with their own ISO codes, outside FR."
+    }
+  ]
+}

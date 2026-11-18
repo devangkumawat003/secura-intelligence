@@ -28,12 +28,19 @@ export const DISQUALIFY_REASONS = [
 ] as const;
 export type DisqualifyReason = (typeof DISQUALIFY_REASONS)[number];
 
+/** Reasons a closed lead can carry: a person's disqualify reasons, plus `undone` (an automatic MQL a person undid, S-local-51). Never offered on a form. */
+export const LEAD_CLOSE_REASONS = [...DISQUALIFY_REASONS, "undone"] as const;
+export type LeadCloseReason = (typeof LEAD_CLOSE_REASONS)[number];
+
 /** Activity kinds that move a lead forward (FR-LOOP-5). */
 export const LEAD_ACTIVITIES = ["sent", "genuine_reply", "meeting_held", "crm_pipeline_entry"] as const;
 export type LeadActivity = (typeof LEAD_ACTIVITIES)[number];
 
-/** Champion statuses (9.8) as the lead rule sees them; owned by champions. */
+/** Champion statuses (9.8, superseded by 9.6 contact status); kept for old rows. */
 export type ChampionStatusInput = "candidate" | "engaged" | "champion" | "lost";
+
+/** Contact status (9.6, S-local-33) as the lead rule sees them; owned by champions. Null = Not checked yet. */
+export type ContactStatusInput = "champion" | "decision_maker" | "drone_advocate" | "not_relevant" | null;
 
 export type EmailStatusInput = "valid" | "risky" | "bounced";
 

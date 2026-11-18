@@ -1,22 +1,30 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { SettingsPageTitle } from "@/modules/admin/server";
-import { AiFeaturesPanel } from "@/modules/extraction/server";
-import { LoadingBlock } from "@/shared/ui/loading";
+import { SettingsAiView } from "@/modules/admin/server";
+import { Small } from "@/shared/kit";
 import { SectionErrorBoundary } from "@/shared/ui/section-error";
-import { SETTINGS_WORDS as S } from "@/shared/ui/words";
 
-export const metadata: Metadata = { title: `${S.ai.title} · ${S.title}` };
+export const metadata: Metadata = { title: "AI agent · Settings" };
+type SP = Promise<Record<string, string | string[] | undefined>>;
 
-export default function AiSettingsPage() {
+async function Body({ searchParams }: { searchParams: SP }) {
+  await searchParams;
+  return <SettingsAiView />;
+}
+
+/** V7-7 Settings › AI agent (board V7_Settings). */
+export default function Page({ searchParams }: { searchParams: SP }) {
   return (
-    <>
-      <SettingsPageTitle title={S.ai.title} description={S.ai.description} />
-      <SectionErrorBoundary label="the AI settings">
-        <Suspense fallback={<LoadingBlock />}>
-          <AiFeaturesPanel />
-        </Suspense>
-      </SectionErrorBoundary>
-    </>
+    <SectionErrorBoundary label="AI agent">
+      <Suspense
+        fallback={
+          <div aria-busy="true" style={{ padding: "var(--s5) 0" }}>
+            <Small>Loading…</Small>
+          </div>
+        }
+      >
+        <Body searchParams={searchParams} />
+      </Suspense>
+    </SectionErrorBoundary>
   );
 }

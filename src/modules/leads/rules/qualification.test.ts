@@ -15,7 +15,7 @@ function dock(over: Partial<DockClaimInput> = {}): DockClaimInput {
   return {
     id: "clm-dock",
     subjectAccountId: AGENCY,
-    confidence: "confirmed",
+    confidence: "verified",
     value: { vendor: "DJI", model: "Dock 2", count: 3 },
     ...over,
   };
@@ -24,7 +24,7 @@ function dock(over: Partial<DockClaimInput> = {}): DockClaimInput {
 function champ(over: Partial<LeadChampionInput> = {}): LeadChampionInput {
   return {
     id: "chp-1",
-    championStatus: "candidate",
+    contactStatus: "champion",
     emails: [{ email: "chief@pd.example.gov", status: "valid", suppressed: false }],
     employment: { endDate: null, lastVerifiedAt: new Date("2026-06-01T00:00:00Z") },
     accountSuppressed: false,
@@ -48,8 +48,8 @@ describe("9.12 Has a DJI Dock: Confirmed dock_deployment claim at the agency its
     ["Confirmed at the agency", [dock()], "clm-dock"],
     ["Confirmed at the parent body only does not count", [dock({ subjectAccountId: PARENT })], null],
     ["Likely does not count", [dock({ confidence: "likely" })], null],
-    ["Unverified does not count", [dock({ confidence: "unverified" })], null],
-    ["Contradicted does not count", [dock({ confidence: "contradicted" })], null],
+    ["Unverified does not count", [dock({ confidence: "single_weak_source" })], null],
+    ["Contradicted does not count", [dock({ confidence: "sources_disagree" })], null],
     ["claim at an unrelated account does not count", [dock({ subjectAccountId: "acc-other" })], null],
     ["other vendor (Skydio) does not count", [dock({ value: { vendor: "Skydio" } })], null],
     ["no dock claim", [], null],
@@ -101,12 +101,16 @@ describe("vendor match: case-insensitive on the first word", () => {
   });
 });
 
-describe("9.12 We can approach: at least one approachable champion", () => {
+describe("9.12 We can approach: at least one approachable contact (Champion or Decision maker)", () => {
   it.each([
     ["one approachable champion", [champ()], ["chp-1"]],
     ["no champions", [], []],
-    ["champion lost", [champ({ championStatus: "lost" })], []],
-    ["email bounced", [champ({ emails: [{ email: "a@x.gov", status: "bounced", suppressed: false }] })], []],
+    ["status Drone advocate", [champ({ contactStatus: "drone_advocate" })], []],
+    ["status Not checked yet", [champ({ contactStatus: null })], []],
+    ["status Decision maker counts", [champ({ contactStatus: "decision_maker" })], ["chp-1"]],
+    // Owner decision 25: no email needed; an opted-out email still blocks.
+    ["email bounced still counts", [champ({ emails: [{ email: "a@x.gov", status: "bounced", suppressed: false }] })], ["chp-1"]],
+    ["email opted out", [champ({ emails: [{ email: "a@x.gov", status: "valid", suppressed: true }] })], []],
     [
       "verified 13 months ago",
       [champ({ employment: { endDate: null, lastVerifiedAt: new Date("2025-09-29T00:00:00Z") } })],
@@ -114,8 +118,8 @@ describe("9.12 We can approach: at least one approachable champion", () => {
     ],
     ["account suppressed", [champ({ accountSuppressed: true })], []],
     [
-      "one lost, one engaged → only the engaged one",
-      [champ({ id: "chp-lost", championStatus: "lost" }), champ({ id: "chp-eng", championStatus: "engaged" })],
+      "one not relevant, one decision maker → only the decision maker",
+      [champ({ id: "chp-lost", contactStatus: "not_relevant" }), champ({ id: "chp-eng", contactStatus: "decision_maker" })],
       ["chp-eng"],
     ],
   ] as const)("%s", (_c, champions, expected) => {

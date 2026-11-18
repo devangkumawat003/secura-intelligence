@@ -3,12 +3,13 @@
 import { unstable_rethrow } from "next/navigation";
 import { refresh } from "next/cache";
 import { z } from "zod";
-import { refreshScuba } from "@/modules/accounts/server";
+import { refreshScore } from "@/modules/accounts/server";
 import { requireUser } from "@/shared/auth/session";
 import { rescoreAgencies } from "@/shared/rescore";
 import type { Json } from "@/shared/db/types";
 import { createClient } from "@/shared/supabase/server";
 import { HAND_CLAIM_TYPES, validateClaimDraft } from "../../rules/claim-types";
+import { stageScopeFromWords, withStageScope } from "../../rules/stage-scope";
 import { DEFAULT_CONFIDENCE_PARAMS, computeConfidence } from "../../rules/confidence";
 import { factSentence } from "../../rules/fact-words";
 import { CLAIM_TYPES, DATE_PRECISIONS, DFR_STAGES, SOURCE_TIERS, STANCES } from "../../rules/vocab";
@@ -85,11 +86,11 @@ async function readSaved(supabase: Supabase, claimId: string): Promise<ClaimSave
 /** When the read-back fails, still answer with what we know. */
 const fallbackSaved = (claimId: string): ClaimSaved => ({
   claimId,
-  confidence: "unverified",
+  confidence: "single_weak_source",
   isManual: false,
   disputed: false,
   sentence: "The fact is saved.",
-  proof: { label: "unverified", disputed: false, supportingOrigins: { primary: 0, strong: 0, weak: 0 }, strongOriginsToConfirm: DEFAULT_CONFIDENCE_PARAMS.strongOriginsToConfirm },
+  proof: { label: "single_weak_source", disputed: false, supportingOrigins: { primary: 0, strong: 0, weak: 0 }, strongOriginsToConfirm: DEFAULT_CONFIDENCE_PARAMS.strongOriginsToConfirm },
 });
 
 // ---------------------------------------------------------------------------
@@ -222,7 +223,8 @@ export async function createClaimFromQuote(input: CreateClaimFromQuoteInput): Pr
     p_claim_type: draft.claimType,
     p_subject_account_id: draft.subjectAccountId ?? undefined,
     p_subject_person_id: draft.subjectPersonId ?? undefined,
-    p_value: draft.value as Json, // plain JSON object validated by CLAIM_VALUE_SCHEMAS
+    // S-local-45: a stage fact is marked dock / drones from its quote's words unless the person chose.
+    p_value: withStageScope(draft.claimType, draft.value as Record<string, unknown>, d.quote) as Json, // plain JSON object validated by CLAIM_VALUE_SCHEMAS
     p_stage: draft.stage ?? undefined,
     p_program: "dfr", // never a date here: set_claim_date adds it with its words, after the proof
 
@@ -271,7 +273,7 @@ export async function createClaimFromQuote(input: CreateClaimFromQuoteInput): Pr
 
   const saved = await readSaved(supabase, claimId);
   refresh();
-  await rescoreAgencies(refreshScuba, { claimIds: [claimId] });
+  await rescoreAgencies(refreshScore, { claimIds: [claimId] });
   return { ok: true, message, ...(saved ?? fallbackSaved(claimId)) };
 }
 
@@ -295,7 +297,7 @@ export async function addQuoteToClaim(input: AddQuoteToClaimInput): Promise<AddQ
   const d = parsed.data;
   const supabase = await createClient();
 
-  const { data: claim, error: claimError } = await supabase.from("claim").select("status").eq("id", d.claimId).maybeSingle();
+  const { data: claim, error: claimError } = await supabase.from("claim").select("status, claim_type").eq("id", d.claimId).maybeSingle();
   if (claimError) return { ok: false, message: claimDbMessage(claimError, "Could not load the fact") };
   if (!claim) return { ok: false, message: "That fact no longer exists." };
   if (claim.status === "archived") return { ok: false, message: "That fact was set aside. Pick another one." };
@@ -315,8 +317,12 @@ export async function addQuoteToClaim(input: AddQuoteToClaimInput): Promise<AddQ
     p_captured_via: "manual",
   });
   if (error) return { ok: false, message: claimDbMessage(error, "The proof could not be added") };
+  // S-local-45: supporting proof about the dock marks a stage fact as about the dock (code; never over a person's choice).
+  if (claim.claim_type === "stage" && d.stance === "supports" && stageScopeFromWords(d.quote) === "dock") {
+    await supabase.rpc("set_stage_scope", { p_claim_id: d.claimId, p_scope: "dock", p_by_hand: false, p_reason: "S-local-45: the new proof names a dock, drone-in-a-box or DFR" });
+  }
 
-  await rescoreAgencies(refreshScuba, { claimIds: [d.claimId] });
+  await rescoreAgencies(refreshScore, { claimIds: [d.claimId] });
   const saved = await readSaved(supabase, d.claimId);
   refresh();
   return {

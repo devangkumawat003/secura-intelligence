@@ -1,9 +1,7 @@
-"use client";
-
-import { useRouter } from "next/navigation";
-import { Box, Heading, Tabs, TabItem, TabList, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableHeaderRow, TableRow, Text } from "@razorpay/blade/components";
-import { AppLink } from "@/shared/ui/app-link";
-import { KeyFigure } from "@/shared/ui/key-figure";
+import Link from "next/link";
+import { DataTable, H3, Muted, Small, Stack, Tabs } from "@/shared/kit";
+import { Icon } from "@/shared/shell/icons";
+import { KeyFigure, KeyFigures } from "@/shared/ui/key-figure";
 import { REPORT_WORDS as W } from "@/shared/ui/words";
 import type { AiReportView, QualityView, ReportTab, WeeklyRow } from "../server/queries";
 
@@ -13,134 +11,92 @@ const fmtWeek = (iso: string) => new Intl.DateTimeFormat("en-GB", { day: "numeri
 
 function Weekly({ rows }: { rows: WeeklyRow[] }) {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
-      <Box overflowX="auto">
-        <Table data={{ nodes: rows.map((r) => ({ ...r, id: r.week })) }} rowDensity="compact" gridTemplateColumns="120px repeat(4, minmax(110px, 1fr))">
-          {(nodes) => (
-            <>
-              <TableHeader>
-                <TableHeaderRow>
-                  <TableHeaderCell>{W.week}</TableHeaderCell>
-                  <TableHeaderCell>{W.weekly.triaged}</TableHeaderCell>
-                  <TableHeaderCell>{W.weekly.accepted}</TableHeaderCell>
-                  <TableHeaderCell>{W.weekly.qualified}</TableHeaderCell>
-                  <TableHeaderCell>{W.weekly.ready}</TableHeaderCell>
-                </TableHeaderRow>
-              </TableHeader>
-              <TableBody>
-                {nodes.map((r) => (
-                  <TableRow key={r.id} item={r}>
-                    <TableCell>{fmtWeek(r.week)}</TableCell>
-                    <TableCell>{String(r.triaged)}</TableCell>
-                    <TableCell>{String(r.accepted)}</TableCell>
-                    <TableCell>{r.qualified ? <AppLink href="/leads" size="small">{String(r.qualified)}</AppLink> : "0"}</TableCell>
-                    <TableCell>{r.ready ? <AppLink href="/briefs" size="small">{String(r.ready)}</AppLink> : "0"}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </>
-          )}
-        </Table>
-      </Box>
-      <Text size="small" color="surface.text.gray.muted">{`${W.weekly.outreach}: ${W.weekly.onHold}`}</Text>
-    </Box>
+    <Stack gap={3}>
+      <DataTable
+        rows={rows}
+        rowKey={(r) => r.week}
+        columns={[
+          { key: "week", header: W.week, cell: (r) => fmtWeek(r.week) },
+          { key: "triaged", header: W.weekly.triaged, align: "right", cell: (r) => String(r.triaged) },
+          { key: "accepted", header: W.weekly.accepted, align: "right", cell: (r) => String(r.accepted) },
+          { key: "qualified", header: W.weekly.qualified, align: "right", cell: (r) => (r.qualified ? <Link href="/leads">{String(r.qualified)}</Link> : "0") },
+          { key: "ready", header: W.weekly.ready, align: "right", cell: (r) => (r.ready ? <Link href="/briefs">{String(r.ready)}</Link> : "0") },
+        ]}
+      />
+      <Small>{`${W.weekly.outreach}: ${W.weekly.onHold}`}</Small>
+    </Stack>
   );
 }
 
 function Quality({ q }: { q: QualityView }) {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.5">
-      <Box display="flex" gap="spacing.4" flexWrap="wrap">
+    <Stack gap={5}>
+      <KeyFigures>
         <KeyFigure label={W.quality.precision} value="—" hint={W.quality.precisionNotMeasured} />
         <KeyFigure label={W.quality.contradicted} value={q.contradicted} />
         <KeyFigure label={W.quality.staleStages} value={q.staleStages} />
-      </Box>
-      <Heading as="h3" size="small">
-        {W.quality.tierMix}
-      </Heading>
-      <Box display="flex" gap="spacing.4" flexWrap="wrap">
+      </KeyFigures>
+      <H3>{W.quality.tierMix}</H3>
+      <KeyFigures>
         {q.tiers.map((t) => (
           <KeyFigure key={String(t.tier)} label={W.quality.tierLabel(t.tier)} value={t.count} />
         ))}
-      </Box>
-      <AppLink href="/accounts" size="small">
-        Open Accounts
-      </AppLink>
-    </Box>
+      </KeyFigures>
+      <Link href="/accounts">Open Accounts</Link>
+    </Stack>
   );
 }
 
 function Ai({ a }: { a: AiReportView }) {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.5">
-      <Box display="flex" gap="spacing.4" flexWrap="wrap">
+    <Stack gap={5}>
+      <KeyFigures>
         <KeyFigure label={W.ai.decided} value={a.decided} />
         <KeyFigure label={W.ai.approvalRate} value={pct(a.rate)} />
         <KeyFigure label={W.ai.costPerApproved} value={usd(a.costPerApproved)} />
         <KeyFigure label={W.ai.switchesOff} value={a.switchesOff} />
-      </Box>
-      <AppLink href="/settings/ai/monitoring" size="small">
-        {W.ai.details}
-      </AppLink>
-      <Heading as="h3" size="small">
-        {W.ai.feeds}
-      </Heading>
+      </KeyFigures>
+      <Link href="/settings/ai/monitoring">{W.ai.details}</Link>
       {a.feeds.length === 0 ? (
-        <Text size="small" color="surface.text.gray.muted">
-          No data source or feed is switched on.
-        </Text>
+        <>
+          <H3>{W.ai.feeds}</H3>
+          <Muted>No data source or feed is switched on.</Muted>
+        </>
       ) : (
-        <Box overflowX="auto">
-          <Table data={{ nodes: a.feeds }} rowDensity="compact" gridTemplateColumns="minmax(220px, 2fr) 110px 110px 90px 120px">
-            {(nodes) => (
-              <>
-                <TableHeader>
-                  <TableHeaderRow>
-                    <TableHeaderCell>{W.ai.feed}</TableHeaderCell>
-                    <TableHeaderCell>{W.ai.pagesMonth}</TableHeaderCell>
-                    <TableHeaderCell>{W.ai.withFacts}</TableHeaderCell>
-                    <TableHeaderCell>{W.ai.yield}</TableHeaderCell>
-                    <TableHeaderCell>{W.ai.costMonth}</TableHeaderCell>
-                  </TableHeaderRow>
-                </TableHeader>
-                <TableBody>
-                  {nodes.map((r) => (
-                    <TableRow key={r.id} item={r}>
-                      <TableCell>
-                        <AppLink href={`/research/feeds/${r.id}`} size="small">
-                          {r.name}
-                        </AppLink>
-                      </TableCell>
-                      <TableCell>{String(r.pagesMonth)}</TableCell>
-                      <TableCell>{String(r.withFacts)}</TableCell>
-                      <TableCell>{pct(r.yield)}</TableCell>
-                      <TableCell>{usd(r.costMonth)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </>
-            )}
-          </Table>
-        </Box>
+        <DataTable
+          title={W.ai.feeds}
+          icon={<Icon name="markets" size={16} />}
+          rows={a.feeds}
+          rowKey={(r) => r.id}
+          columns={[
+            { key: "feed", header: W.ai.feed, cell: (r) => <Link href={`/research/feeds/${r.id}`}>{r.name}</Link> },
+            { key: "pages", header: W.ai.pagesMonth, align: "right", cell: (r) => String(r.pagesMonth) },
+            { key: "facts", header: W.ai.withFacts, align: "right", cell: (r) => String(r.withFacts) },
+            { key: "yield", header: W.ai.yield, align: "right", cell: (r) => pct(r.yield) },
+            { key: "cost", header: W.ai.costMonth, align: "right", cell: (r) => usd(r.costMonth) },
+          ]}
+        />
       )}
-    </Box>
+    </Stack>
   );
 }
 
 export function ReportsView({ tab, weekly, quality, ai }: { tab: ReportTab; weekly: WeeklyRow[] | null; quality: QualityView | null; ai: AiReportView | null }) {
-  const router = useRouter();
+  const href = (v: ReportTab) => (v === "weekly" ? "/reports" : `/reports?tab=${v}`);
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.5">
-      <Tabs value={tab} onChange={(v) => router.push(v === "weekly" ? "/reports" : `/reports?tab=${v}`)}>
-        <TabList>
-          <TabItem value="weekly">{W.tabs.weekly}</TabItem>
-          <TabItem value="quality">{W.tabs.quality}</TabItem>
-          <TabItem value="ai">{W.tabs.ai}</TabItem>
-        </TabList>
-      </Tabs>
+    <Stack gap={5}>
+      <Tabs
+        label="Reports"
+        active={href(tab)}
+        items={[
+          { label: W.tabs.weekly, href: href("weekly") },
+          { label: W.tabs.quality, href: href("quality") },
+          { label: W.tabs.ai, href: href("ai") },
+        ]}
+      />
       {tab === "weekly" && weekly && <Weekly rows={weekly} />}
       {tab === "quality" && quality && <Quality q={quality} />}
       {tab === "ai" && ai && <Ai a={ai} />}
-    </Box>
+    </Stack>
   );
 }

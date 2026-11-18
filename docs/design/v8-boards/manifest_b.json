@@ -1,0 +1,191 @@
+[
+ {
+  "file": "V8_Contacts.dc.html",
+  "title": "Contacts · Contacts",
+  "route": "/contacts",
+  "h": 2640,
+  "plan": "The contacts table moves into a card with a title row and a footer. Champion and Decision maker tags take their colours. Quick views, filters and columns stay as they are."
+ },
+ {
+  "file": "V8_Contact.dc.html",
+  "title": "Contacts · Contact record",
+  "route": "/contacts/[id]",
+  "h": 1130,
+  "plan": "Status shows the Champion tag in its colour. When the Auto-accept job set the status, a small line under it says \"Set automatically, 16 Nov 2026\" with Undo. Colleagues sit in a card."
+ },
+ {
+  "file": "V8_ContactActivity.dc.html",
+  "title": "Contacts · Contact record · Activity",
+  "route": "/contacts/[id]/activity",
+  "h": 860,
+  "plan": "The activity list sits in a card with its description as the card subtitle. Status shows the Champion tag in its colour. The empty state keeps its wording."
+ },
+ {
+  "file": "V8_ContactHistory.dc.html",
+  "title": "Contacts · Contact record · History",
+  "route": "/contacts/[id]/history",
+  "h": 860,
+  "plan": "The change list moves into a card, grouped by year, newest first. Status shows the Champion tag in its colour."
+ },
+ {
+  "file": "V8_Person.dc.html",
+  "title": "Contacts · Contact record (people address)",
+  "route": "/people/[id]",
+  "h": 1120,
+  "plan": "The old people address opens the same contact record. Colleagues sit in a card with the Contacts colour. A status not checked yet stays plain text."
+ },
+ {
+  "file": "V8_Events.dc.html",
+  "title": "Events · Events",
+  "route": "/events",
+  "h": 1120,
+  "plan": "Upcoming editions and Series each move into a card with the Events colour, and the headings become the card titles. Test records are left out of the board. Counts are right-aligned."
+ },
+ {
+  "file": "V8_Edition.dc.html",
+  "title": "Events · Edition record",
+  "route": "/events/[id]",
+  "h": 890,
+  "plan": "Our participation sits in a card with the Events colour. The board shows Infopol Xpo 2028, a real edition, instead of an empty test record. Exhibitors from the 2026 edition fill the side list."
+ },
+ {
+  "file": "V8_EditionAttendees.dc.html",
+  "title": "Events · Edition record · Attendees",
+  "route": "/events/[id]/attendees",
+  "h": 860,
+  "plan": "The attendees table sits in a card, with Add attendees in the card title row. No attendee is known for any edition yet, so the empty state keeps its wording."
+ },
+ {
+  "file": "V8_EditionExhibitors.dc.html",
+  "title": "Events · Edition record · Exhibitors",
+  "route": "/events/[id]/exhibitors",
+  "h": 1060,
+  "plan": "Exhibitors move into a table card, filled with the 7 agencies from the 2026 edition. A Verified dock shows a green dot. The side list names the two with a dock."
+ },
+ {
+  "file": "V8_EditionProgramme.dc.html",
+  "title": "Events · Edition record · Programme",
+  "route": "/events/[id]/programme",
+  "h": 860,
+  "plan": "The programme section sits in a card with the Events colour. The empty state keeps its wording and its one button. The side list points to the 2026 exhibitors."
+ },
+ {
+  "file": "V8_EditionMeetings.dc.html",
+  "title": "Events · Edition record · Meetings",
+  "route": "/events/[id]/meetings",
+  "h": 860,
+  "plan": "The meetings table sits in a card, with Add meeting in the card title row. No meeting is logged yet, so the empty state stays. The side list suggests who to meet."
+ },
+ {
+  "file": "V8_EditionOutcome.dc.html",
+  "title": "Events · Edition record · Outcome",
+  "route": "/events/[id]/outcome",
+  "h": 930,
+  "plan": "Event ROI sits in a card with the Events colour; its explanation becomes the card subtitle. Status keeps its empty state."
+ },
+ {
+  "file": "V8_Communities.dc.html",
+  "title": "Events · Communities",
+  "route": "/events/communities",
+  "h": 860,
+  "plan": "The communities table moves into a card with the Events colour. No community is recorded yet, so the empty state keeps its wording."
+ },
+ {
+  "file": "V8_Series.dc.html",
+  "title": "Events · Event series",
+  "route": "/events/series/[id]",
+  "h": 910,
+  "plan": "Editions move into a table card with the Events colour; Repeat attendees sits in a card with the Contacts colour. The board shows the Infopol Xpo series with its 2026 and 2028 editions."
+ },
+ {
+  "file": "V8_Markets.dc.html",
+  "title": "Markets · Markets",
+  "route": "/markets",
+  "h": 2270,
+  "plan": "The map tiles take the blue ramp: High darkest, Medium mid, Low light, no dock white with a hairline. The map and the country table each sit in a card, and the stacked dock bars use the same ramp."
+ },
+ {
+  "file": "V8_Messaging.dc.html",
+  "title": "Markets · Messaging matrix",
+  "route": "/markets/messaging",
+  "h": 1590,
+  "plan": "The matrix moves into a table card with the Markets colour. The \"No playbooks yet\" notice stays above it as a plain card. Cell words keep their wording."
+ },
+ {
+  "file": "V8_MarketsReports.dc.html",
+  "title": "Markets · Reports",
+  "route": "/markets/reports",
+  "h": 860,
+  "plan": "The reports table moves into a card with the Markets colour, filled with the Europe DJI Dock Leads report built on 9 Nov 2026. Ready shows a green dot."
+ },
+ {
+  "file": "V8_CountryBE.dc.html",
+  "title": "Markets · Belgium",
+  "route": "/countries/[code]",
+  "h": 2400,
+  "plan": "Country basics and Rules on Chinese drones each sit in a card, with Add a fact in the title row. Agency types becomes a table card with right-aligned counts. Pending facts keep Accept and Reject."
+ },
+ {
+  "file": "V8_CountryBEMarket.dc.html",
+  "title": "Markets · Belgium · Market",
+  "route": "/countries/[code]/market",
+  "h": 2400,
+  "plan": "Each dock group (DJI, maker not named, Citymesh) becomes its own table card, the DJI group in the Leads colour. Evidence words carry coloured dots. Competitors, Resellers and Messaging each sit in a card."
+ },
+ {
+  "file": "V8_CountryBEProcurement.dc.html",
+  "title": "Markets · Belgium · Procurement rules",
+  "route": "/countries/[code]/procurement",
+  "h": 2390,
+  "plan": "Money bands becomes a table card with Add a fact in its title row. Who decides sits in a card with one row per fact, each with its quote, source and Accept or Reject."
+ },
+ {
+  "file": "V8_CountryBEFlight.dc.html",
+  "title": "Markets · Belgium · Flight rules",
+  "route": "/countries/[code]/flight-rules",
+  "h": 860,
+  "plan": "Flight rules sits in a card with the Markets colour and Add a fact in its title row. No flight rule is recorded for Belgium yet, so the empty state keeps its wording."
+ },
+ {
+  "file": "V8_CountryBESources.dc.html",
+  "title": "Markets · Belgium · Sources",
+  "route": "/countries/[code]/sources",
+  "h": 2240,
+  "plan": "Research sources becomes a table card with Add source in its title row; On shows a green dot and counts are right-aligned. The saved pages list sits in its own card."
+ },
+ {
+  "file": "V8_Campaigns.dc.html",
+  "title": "Outreach · Campaigns",
+  "route": "/outreach/campaigns",
+  "h": 990,
+  "plan": "The campaigns table moves into a card with the Outreach colour, its empty state inside the card. No campaign exists yet and none can be built from real records, so the empty state keeps its wording. The lemlist notice sits in a plain card."
+ },
+ {
+  "file": "V8_CampaignNew.dc.html",
+  "title": "Outreach · New campaign",
+  "route": "/outreach/campaigns/new",
+  "h": 990,
+  "plan": "The Audience step and the Campaign summary each sit in a card: Audience in the Accounts colour, the summary in the Outreach colour. There is no saved view yet, so the empty state keeps its wording."
+ },
+ {
+  "file": "V8_Playbooks.dc.html",
+  "title": "Outreach · Playbooks",
+  "route": "/outreach/playbooks",
+  "h": 990,
+  "plan": "The playbooks table moves into a card with the Outreach colour, with the heading as its title. No playbook exists yet, so the empty state keeps its wording."
+ },
+ {
+  "file": "V8_PlaybookNew.dc.html",
+  "title": "Outreach · New playbook",
+  "route": "/outreach/playbooks/new",
+  "h": 1040,
+  "plan": "The sequence and its email editor sit in one card with the Outreach colour; the preview sits in a card on the right. Fields, buttons and words stay as they are."
+ },
+ {
+  "file": "V8_Resources.dc.html",
+  "title": "Outreach · Resources",
+  "route": "/outreach/resources",
+  "h": 990,
+  "plan": "The resources table moves into a card with the Outreach colour. Case studies sits in its own card. Nothing is uploaded yet, so both empty states keep their wording."
+ }
+]

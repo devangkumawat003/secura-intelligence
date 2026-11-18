@@ -1,0 +1,131 @@
+{
+  "country": "ES",
+  "source_list": "DIR3 AGE unit list (page b3ac42fa) and BOE law articles for exact names - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of the Interior",
+      "native_name": "Ministerio del Interior",
+      "country": "ES",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 E00003801 'Ministerio del Interior' (tipo MN, nivel 1; superior 'Administracion del Estado'; principal 'Ministerio del Interior'), NIF S2816001H; DIR3 list saved as page b3ac42fa. Ministry over the Policía Nacional, Guardia Civil, civil protection and prisons (RD 207/2024)."
+    },
+    {
+      "name": "State Secretariat for Security",
+      "native_name": "Secretaría de Estado de Seguridad",
+      "country": "ES",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-3793/texto/bloque/a2",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 E00129101 'S. de E. de Seguridad' (tipo MN, nivel 2; superior 'Ministerio del Interior'; principal 'Ministerio del Interior'), NIF S2816001H; DIR3 list saved as page b3ac42fa. RD 207/2024 art. 2 'Secretaría de Estado de Seguridad' (page 82785c5f). DIR3 writes the name abbreviated. Its SGPGIMS buys equipment for the Guardia Civil (country map §B, page 6b99999a).",
+      "parent": "Ministerio del Interior"
+    },
+    {
+      "name": "Directorate-General for Civil Protection and Emergencies",
+      "native_name": "Dirección General de Protección Civil y Emergencias",
+      "country": "ES",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-3793/texto/bloque/a8-3",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 E00129002 'D.G. de Proteccion Civil y Emergencias' (tipo MN, nivel 3; superior 'S.Gral. de Protección Civil y Emergencias'; principal 'Ministerio del Interior'), NIF S2816016F; DIR3 list saved as page b3ac42fa. RD 207/2024 art. 8 ter 'Dirección General de Protección Civil y Emergencias' (page b2f521a5). DIR3 writes the name abbreviated.",
+      "parent": "Secretaría General de Protección Civil y Emergencias"
+    },
+    {
+      "name": "General Secretariat of Penitentiary Institutions",
+      "native_name": "Secretaría General de Instituciones Penitenciarias",
+      "country": "ES",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 E04796602 'Secretaría General de Instituciones Penitenciarias' (tipo MN, nivel 2; superior 'Ministerio del Interior'; principal 'Ministerio del Interior'); DIR3 list saved as page b3ac42fa. Runs the state prisons outside Cataluña (country map §B, page c907225a).",
+      "parent": "Ministerio del Interior"
+    },
+    {
+      "name": "Ministry of Defence",
+      "native_name": "Ministerio de Defensa",
+      "country": "ES",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 E00003301 'Ministerio de Defensa' (tipo MN, nivel 1; superior 'Administracion del Estado'; principal 'Ministerio de Defensa'); DIR3 list saved as page b3ac42fa. Parent of the UME."
+    },
+    {
+      "name": "Military Emergencies Unit",
+      "native_name": "Unidad Militar de Emergencias",
+      "country": "ES",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-7730/texto/bloque/a37",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 E04720503 'Unidad Militar de Emergencias' (tipo MN, nivel 2; superior 'Ministerio de Defensa'; principal 'Ministerio de Defensa'), NIF S2800475B; DIR3 list saved as page b3ac42fa. Ley 17/2015 art. 37 'La Unidad Militar de Emergencias' (page 1be35cf5). Its own economic section tenders (country map §B).",
+      "parent": "Ministerio de Defensa"
+    },
+    {
+      "name": "Spanish Maritime Safety and Rescue Agency (Salvamento Marítimo)",
+      "native_name": "Sociedad de Salvamento y Seguridad Marítima",
+      "country": "ES",
+      "agency_type": "search_and_rescue",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-16467/texto/bloque/a268",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 EA0045227 'Sociedad de Salvamento y Seguridad Marítima (SASEMAR)' (tipo EE, nivel 5; superior 'Dirección General de la Marina Mercante'; principal 'Ministerio de Transportes y Movilidad Sostenible'), NIF Q2867021D; DIR3 list saved as page b3ac42fa. TRLPEMM art. 268 'Sociedad de Salvamento y Seguridad Marítima' (page 59c4fa84). DIR3 name adds '(SASEMAR)'. Under the Dirección General de la Marina Mercante; public brand Salvamento Marítimo."
+    },
+    {
+      "name": "Customs Surveillance Service",
+      "native_name": "Servicio de Vigilancia Aduanera",
+      "country": "ES",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1982-4571/texto/bloque/ap",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 EA0030923 'Dirección Adjunta de Vigilancia Aduanera' (tipo AT, nivel 5; superior 'Departamento de Aduanas e Impuestos Especiales'; principal 'Ministerio de Hacienda'), NIF Q2826000H; DIR3 list saved as page b3ac42fa. RD 319/1982: 'Servicio de Vigilancia Aduanera' (page 5a1bb4ec). DIR3 lists the unit as 'Dirección Adjunta de Vigilancia Aduanera' inside the Departamento de Aduanas e Impuestos Especiales of the AEAT (Q2826000H). Parent (AEAT) not added as an account: it is the tax agency."
+    },
+    {
+      "name": "Spanish State Ports",
+      "native_name": "Puertos del Estado",
+      "country": "ES",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 EA0001277 'Puertos del Estado' (tipo EP, nivel 3; superior 'Secretaría de Estado de Transportes y Movilidad Sostenible'; principal 'Ministerio de Transportes y Movilidad Sostenible'), NIF Q2867022B; DIR3 list saved as page b3ac42fa. Parent of the 28 Autoridades Portuarias."
+    },
+    {
+      "name": "Aena",
+      "native_name": "Aena, S.M.E., S.A.",
+      "country": "ES",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 EA0008224 'Aena, S.M.E., S.A.' (tipo SM, nivel 4; superior 'Enaire'; principal 'Ministerio de Transportes y Movilidad Sostenible'), NIF A86212420; DIR3 list saved as page b3ac42fa. State-owned operator of the Spanish general-interest airports; buys for them centrally. Airports themselves are not separate legal entities (see es-not-included.json)."
+    },
+    {
+      "name": "National Parks Autonomous Agency",
+      "native_name": "Organismo Autónomo Parques Nacionales",
+      "country": "ES",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://administracionelectronica.gob.es/ctt/resources/Soluciones/238/Descargas/Listado%20Unidades%20AGE.xlsx",
+      "checked_on": "2026-11-12",
+      "notes": "DIR3 EA0043369 'Organismo Autonomo Parques Nacionales' (tipo OA, nivel 4; superior 'Dirección General de Biodiversidad, Bosques y Desertificación'; principal 'Ministerio para la Transición Ecológica y el Reto Demográfico'); DIR3 list saved as page b3ac42fa. DIR3 writes 'Organismo Autonomo Parques Nacionales' without the accent."
+    }
+  ]
+}

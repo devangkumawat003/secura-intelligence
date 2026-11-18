@@ -1,0 +1,114 @@
+[
+ {
+  "file": "V8_Dashboard.dc.html",
+  "title": "Dashboard · Dashboard",
+  "route": "/dashboard",
+  "h": 2220,
+  "plan": "KPI tiles, the two charts and the four bottom cards take their object colours. The Priority table moves into a card with a signals title row; New dock tags turn rose and evidence shows a green dot. A new Pending review card lists accounts with items added automatically and links to all of them; the Waiting for you counts move under its Open Review queue link."
+ },
+ {
+  "file": "V8_PendingReview.dc.html",
+  "title": "Dashboard · Pending review",
+  "route": "/pending-review",
+  "h": 980,
+  "plan": "New screen, reached from the Dashboard card and the Accounts quick view. One accounts table in a card lists each account with items added automatically, how many, when, and what kinds. Each row opens the account or keeps all its items."
+ },
+ {
+  "file": "V8_Signals.dc.html",
+  "title": "Signals · Signals",
+  "route": "/signals",
+  "h": 2540,
+  "plan": "The signals table moves into a card with a rose title row. Type words become rose tags, and evidence shows a coloured dot (green Verified, blue Likely, grey Single weak source). Priority keeps its amber mark."
+ },
+ {
+  "file": "V8_SignalsDrawer.dc.html",
+  "title": "Signals · Signal panel",
+  "route": "/signals",
+  "h": 2840,
+  "plan": "The same list with one signal open in the side panel. The panel shows the fields a signal row holds (date, type, account, country, agency type, review state, evidence) plus what changed and its AI line."
+ },
+ {
+  "file": "V8_Ask.dc.html",
+  "title": "Ask · Researcher",
+  "route": "/researcher",
+  "h": 870,
+  "plan": "Same layout and words. The conversations list and the ask area each sit in a white card, with the Ask blue on their icons."
+ },
+ {
+  "file": "V8_Leads.dc.html",
+  "title": "Leads · Leads",
+  "route": "/leads",
+  "h": 1440,
+  "plan": "The leads table moves into a card with a green title row; evidence shows a green dot. Two MQL rows show \"Qualified automatically\" with the date and an Undo text button."
+ },
+ {
+  "file": "V8_Accounts.dc.html",
+  "title": "Accounts · Accounts",
+  "route": "/accounts",
+  "h": 2130,
+  "plan": "The accounts table moves into a card with a blue title row. Evidence and freshness show coloured dots. A Pending review quick view with its count is added."
+ },
+ {
+  "file": "V8_AccOverview.dc.html",
+  "title": "Accounts · Account record, Overview",
+  "route": "/accounts/[id]",
+  "h": 1690,
+  "plan": "Evidence and freshness show coloured dots, and the Champion tag turns green. The Added automatically list sits between the key fields and the tabs, with Keep and Undo for each item. The Dock stage rail fills the reached stages in the navy-to-blue ramp."
+ },
+ {
+  "file": "V8_AccContacts.dc.html",
+  "title": "Accounts · Account record, Contacts",
+  "route": "/accounts/[id]/contacts",
+  "h": 2260,
+  "plan": "The contacts table moves into a card with a teal title row, and the Contacts heading becomes its title. The Champion tag turns green."
+ },
+ {
+  "file": "V8_AccActivity.dc.html",
+  "title": "Accounts · Account record, Activity",
+  "route": "/accounts/[id]/activity",
+  "h": 2240,
+  "plan": "Same timeline and words. Evidence words show coloured dots, and the timeline marks take the Accounts blue."
+ },
+ {
+  "file": "V8_AccProcurement.dc.html",
+  "title": "Accounts · Account record, Procurement",
+  "route": "/accounts/[id]/procurement",
+  "h": 1470,
+  "plan": "The open tenders table moves into a card. The Belgium country rules move into one card with an olive Markets title row, one line per rule."
+ },
+ {
+  "file": "V8_AccSources.dc.html",
+  "title": "Accounts · Account record, Sources",
+  "route": "/accounts/[id]/sources",
+  "h": 1860,
+  "plan": "The saved pages table moves into a card with a blue title row. Source type counts on the right become a blue bar list."
+ },
+ {
+  "file": "V8_AccHistory.dc.html",
+  "title": "Accounts · Account record, History",
+  "route": "/accounts/[id]/history",
+  "h": 2360,
+  "plan": "Computed changes and History each move into a card. Rows written by the Auto-accept job show that name and an Undo text button."
+ },
+ {
+  "file": "V8_Kundli.dc.html",
+  "title": "Accounts · Kundli",
+  "route": "/accounts/[id]/kundli",
+  "h": 2020,
+  "plan": "Same document and words. The contents list and the document each sit in a white card."
+ },
+ {
+  "file": "V8_AccReview.dc.html",
+  "title": "Accounts · Account review",
+  "route": "/accounts/[id]/review",
+  "h": 2260,
+  "plan": "The suggestions table moves into a card with a Review queue title row. \"Disagrees\" from the second reviewer shows a red dot."
+ },
+ {
+  "file": "V8_Review.dc.html",
+  "title": "Review queue · Review queue",
+  "route": "/review",
+  "h": 1830,
+  "plan": "The accounts table moves into a card with a Review queue title row. A line above it says items added automatically are on each account and links to the accounts pending review."
+ }
+]

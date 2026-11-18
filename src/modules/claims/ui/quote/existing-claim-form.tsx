@@ -1,14 +1,16 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Alert, Box, Button, Radio, RadioGroup, SearchIcon, Text, TextArea, TextInput } from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Button } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import type { SelectedText } from "@/shared/ui/text-selection-toolbar";
 import { CONFIDENCE_WORDS } from "@/shared/ui/words";
 import { STANCES, type Stance } from "../../rules/vocab";
 import { addQuoteToClaim, searchQuoteClaims } from "../../server/write/actions";
 import type { ClaimOption, ClaimSaved } from "../../server/write/types";
+import c from "../claims.module.css";
 import { STANCE_LABELS, describeClaim } from "./form-model";
+import { RadioList } from "./parts";
 
 const claimHelp = (c: ClaimOption) =>
   [`${CONFIDENCE_WORDS[c.confidence].label}${c.isManual ? " (set by hand)" : ""}`, c.disputed ? "a weaker source disagrees" : null]
@@ -91,86 +93,83 @@ export function ExistingClaimForm({
       }}
       noValidate
     >
-      <Box display="flex" flexDirection="column" gap="spacing.5">
-        <Box display="flex" gap="spacing.3" alignItems="flex-end">
-          <Box flex="1">
-            <TextInput
-              label="Find facts by organisation or person"
-              size="small"
-              icon={SearchIcon}
+      <div className={k.stack} style={{ gap: "var(--s4)" }}>
+        <div className={c.searchRow}>
+          <label className={k.field}>
+            <span className={k.small}>Find facts by organisation or person</span>
+            <input
+              className={k.control}
+              type="search"
               placeholder="Name"
               value={q}
-              onChange={({ value }) => setQ(value ?? "")}
-              onKeyDown={({ key, event }) => {
-                if (key === "Enter") {
-                  event.preventDefault();
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
                   search();
                 }
               }}
-              helpText={searchMessage ?? undefined}
             />
-          </Box>
-          <Button icon={ACTION_ICONS.search} size="small" variant="secondary" isLoading={isSearching} onClick={search}>
+            {searchMessage ? <span className={k.small}>{searchMessage}</span> : null}
+          </label>
+          <Button variant="secondary" disabled={isSearching} aria-busy={isSearching} onClick={search}>
             Search
           </Button>
-        </Box>
+        </div>
 
         {options.length === 0 ? (
-          <Text size="small" color="surface.text.gray.muted">
+          <span className={k.muted}>
             No facts yet about the organisations or people matched on this page. Search by name, or go back and add a new fact.
-          </Text>
+          </span>
         ) : (
-          <Box maxHeight="320px" overflowY="auto" paddingRight="spacing.2">
-            <RadioGroup
+          <div style={{ maxHeight: 320, overflowY: "auto", paddingRight: "var(--s2)" }}>
+            <RadioList
               label="Which fact?"
-              necessityIndicator="required"
-              value={claimId ?? ""}
-              onChange={({ value }) => setClaimId(value)}
-              validationState={error === "Pick a fact." ? "error" : "none"}
-              errorText="Pick a fact."
-              size="small"
-            >
-              {options.map((c) => (
-                <Radio key={c.id} value={c.id} helpText={claimHelp(c)}>
-                  {describeClaim(c)}
-                </Radio>
-              ))}
-            </RadioGroup>
-          </Box>
+              isRequired
+              value={claimId}
+              onChange={setClaimId}
+              errorText={error === "Pick a fact." ? "Pick a fact." : undefined}
+              options={options.map((o) => ({ value: o.id, label: describeClaim(o), help: claimHelp(o) }))}
+            />
+          </div>
         )}
 
-        <RadioGroup label="Does this page agree?" value={stance} onChange={({ value }) => setStance(value === "contradicts" ? "contradicts" : "supports")} labelPosition="top">
-          {STANCES.map((s) => (
-            <Radio
-              key={s}
-              value={s}
-              helpText={s === "supports" ? "It says the same thing." : "It says otherwise. Both pages are shown side by side on the fact."}
-            >
-              {STANCE_LABELS[s]}
-            </Radio>
-          ))}
-        </RadioGroup>
-
-        <TextArea
-          label="Your translation (optional)"
-          name="translation"
-          value={translation}
-          onChange={({ value }) => setTranslation(value ?? "")}
-          helpText="Shown under the original sentence."
-          numberOfLines={2}
-          maxCharacters={4000}
+        <RadioList
+          label="Does this page agree?"
+          value={stance}
+          onChange={(v) => setStance(v === "contradicts" ? "contradicts" : "supports")}
+          options={STANCES.map((s) => ({
+            value: s,
+            label: STANCE_LABELS[s],
+            help: s === "supports" ? "It says the same thing." : "It says otherwise. Both pages are shown side by side on the fact.",
+          }))}
         />
 
+        <label className={k.field}>
+          <span className={k.small}>Your translation (optional)</span>
+          <textarea
+            className={k.control}
+            name="translation"
+            value={translation}
+            onChange={(e) => setTranslation(e.target.value)}
+            rows={2}
+            maxLength={4000}
+          />
+          <span className={k.small}>Shown under the original sentence.</span>
+        </label>
+
         {error && error !== "Pick a fact." && (
-          <Alert color="negative" emphasis="subtle" isFullWidth title="Not saved" description={error} onDismiss={() => setError(null)} />
+          <p className={k.errorText} role="alert">
+            {`Not saved: ${error}`}
+          </p>
         )}
 
-        <Box display="flex" justifyContent="flex-end">
-          <Button icon={ACTION_ICONS.accept} type="submit" variant="primary" isLoading={isSaving}>
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
+          <Button type="submit" variant="primary" disabled={isSaving} aria-busy={isSaving}>
             Add as proof
           </Button>
-        </Box>
-      </Box>
+        </div>
+      </div>
     </form>
   );
 }

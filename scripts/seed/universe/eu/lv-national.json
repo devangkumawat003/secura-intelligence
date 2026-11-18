@@ -1,0 +1,109 @@
+{
+  "country": "LV",
+  "source_list": "Publisko personu un iestāžu saraksts (data.gov.lv open data) and TED buyer names, feed lv-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of the Interior of Latvia",
+      "native_name": "Latvijas Republikas Iekšlietu ministrija",
+      "country": "LV",
+      "agency_type": "ministry_of_interior",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "checked_on": "2026-11-12",
+      "notes": "Publisko personu un iestāžu saraksts extract (page 3a0f7060): 'Latvijas Republikas Iekšlietu ministrija', reģistrācijas Nr. 90000282046, INSTITUTION_OF_DIRECT_ADMINISTRATION, address Čiekurkalna 1. līnija 1 k-2, Rīga, LV-1026. Parent of Valsts policija, VUGD, Valsts robežsardze and NVA (map §B)."
+    },
+    {
+      "name": "State Revenue Service",
+      "native_name": "Valsts ieņēmumu dienests",
+      "country": "LV",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "checked_on": "2026-11-12",
+      "notes": "Publisko personu un iestāžu saraksts extract (page 3a0f7060): 'Valsts ieņēmumu dienests', reģistrācijas Nr. 90000069281, INSTITUTION_OF_DIRECT_ADMINISTRATION, address Talejas iela 1, Rīga, LV-1026, higher authority 'Finanšu ministrija'. VID includes the customs administration (muitas pārvalde, map §B ⚠)."
+    },
+    {
+      "name": "Tax and Customs Police",
+      "native_name": "Nodokļu un muitas policija",
+      "country": "LV",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "checked_on": "2026-11-12",
+      "notes": "Publisko personu un iestāžu saraksts extract (page 3a0f7060): 'Nodokļu un muitas policija', reģistrācijas Nr. 40900041735, INSTITUTION_OF_DIRECT_ADMINISTRATION, address Talejas iela 1, Rīga, LV-1026, higher authority 'Latvijas Republikas Iekšlietu ministrija'. Under the interior ministry per the register.",
+      "parent": "Latvijas Republikas Iekšlietu ministrija"
+    },
+    {
+      "name": "Prison Administration",
+      "native_name": "Ieslodzījuma vietu pārvalde",
+      "country": "LV",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "checked_on": "2026-11-12",
+      "notes": "Publisko personu un iestāžu saraksts extract (page 3a0f7060): 'Ieslodzījuma vietu pārvalde', reģistrācijas Nr. 90000027165, INSTITUTION_OF_DIRECT_ADMINISTRATION, address Mārstaļu iela 19, Rīga, LV-1050, higher authority 'Tieslietu ministrija'. May stop drone flights (drone rules point 3, map §B page e754e8eb). On TED as 'Ieslodzījuma vietu pārvalde' (107 notices, latest 2026-11-11, notice 785229-2026; TED extract page 203ba119)."
+    },
+    {
+      "name": "Emergency Medical Service",
+      "native_name": "Neatliekamās medicīniskās palīdzības dienests",
+      "country": "LV",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "checked_on": "2026-11-12",
+      "notes": "Publisko personu un iestāžu saraksts extract (page 3a0f7060): 'Neatliekamās medicīniskās palīdzības dienests', reģistrācijas Nr. 90009029104, INSTITUTION_OF_DIRECT_ADMINISTRATION, address Laktas iela 8, Rīga, LV-1013, higher authority 'Latvijas Republikas Veselības ministrija'. National ambulance service (map §B ⚠). On TED as 'Neatliekamās medicīniskās palīdzības dienests' (435 notices, latest 2026-11-12, notice 786823-2026; TED extract page 203ba119)."
+    },
+    {
+      "name": "Military Police of the National Armed Forces",
+      "native_name": "Nacionālo bruņoto spēku Militārā policija",
+      "country": "LV",
+      "agency_type": "military_police",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "checked_on": "2026-11-12",
+      "notes": "Publisko personu un iestāžu saraksts extract (page 3a0f7060): 'Nacionālo bruņoto spēku Militārā policija', reģistrācijas Nr. 90000481930, INSTITUTION_OF_DIRECT_ADMINISTRATION, address Ezermalas iela 8, Rīga, LV-1014, higher authority 'Latvijas Republikas Aizsardzības ministrijas Nacionālo bruņoto spēku Apvienotais štābs'. Military police (segment in scope, decision 17)."
+    },
+    {
+      "name": "State Police College",
+      "native_name": "Valsts policijas koledža",
+      "country": "LV",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "checked_on": "2026-11-12",
+      "notes": "Publisko personu un iestāžu saraksts extract (page 3a0f7060): 'Valsts policijas koledža', reģistrācijas Nr. 90000072027, INSTITUTION_OF_DIRECT_ADMINISTRATION, address Ezermalas iela 10, Rīga, LV-1014, higher authority 'Valsts policija'. Police college; staff speak at the national drone conference (map §C, page adbdbca3).",
+      "parent": "Valsts policija"
+    },
+    {
+      "name": "State Border Guard College",
+      "native_name": "Valsts robežsardzes koledža",
+      "country": "LV",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "checked_on": "2026-11-12",
+      "notes": "Publisko personu un iestāžu saraksts extract (page 3a0f7060): 'Valsts robežsardzes koledža', reģistrācijas Nr. 90000014387, INSTITUTION_OF_DIRECT_ADMINISTRATION, address Zavoloko iela 8, Rēzekne, LV-4601, higher authority 'Valsts robežsardze'. Border guard college.",
+      "parent": "Valsts robežsardze"
+    },
+    {
+      "name": "Fire Safety and Civil Protection College",
+      "native_name": "Ugunsdrošības un civilās aizsardzības koledža",
+      "country": "LV",
+      "agency_type": "fire",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31",
+      "checked_on": "2026-11-12",
+      "notes": "Publisko personu un iestāžu saraksts extract (page 3a0f7060): 'Ugunsdrošības un civilās aizsardzības koledža', reģistrācijas Nr. 90000048203, INSTITUTION_OF_DIRECT_ADMINISTRATION, address Ķengaraga iela 3 k-1, Rīga, LV-1063, higher authority 'Valsts ugunsdzēsības un glābšanas dienests'. VUGD's college.",
+      "parent": "Valsts ugunsdzēsības un glābšanas dienests"
+    }
+  ]
+}

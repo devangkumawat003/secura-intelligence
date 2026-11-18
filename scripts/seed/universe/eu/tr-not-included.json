@@ -1,0 +1,55 @@
+{
+  "country": "TR",
+  "not_included": [
+    {
+      "native_name": "Ankara Büyükşehir Belediyesi",
+      "proof_url": "https://www.tbb.gov.tr/tr/buyuksehir-ve-il-belediyeleri",
+      "reason": "Imported here; its İtfaiye Daire Başkanlığı is already an account (leads-first)."
+    },
+    {
+      "native_name": "İzmir and Ordu Büyükşehir Belediyesi",
+      "proof_url": "https://www.tbb.gov.tr/tr/buyuksehir-ve-il-belediyeleri",
+      "reason": "Already accounts (leads-first)."
+    },
+    {
+      "native_name": "İlçe belediyeleri and belde belediyeleri (about 1,300)",
+      "proof_url": "https://www.tbb.gov.tr/tr/buyuksehir-ve-il-belediyeleri",
+      "reason": "Cut at the 81 büyükşehir and il belediyeleri (task: do not list all ~970 district municipalities)."
+    },
+    {
+      "native_name": "Büyükşehir İtfaiye Daire Başkanlıkları (28 besides İzmir and Ankara)",
+      "proof_url": "https://www.tbb.gov.tr/",
+      "reason": "Departments inside the metropolitan municipalities (imported); not separate legal persons. Not split."
+    },
+    {
+      "native_name": "İl Jandarma Komutanlıkları (81)",
+      "proof_url": "https://www.jandarma.gov.tr/",
+      "reason": "Inside the Jandarma Genel Komutanlığı (account), which buys centrally ⚠; jandarma.gov.tr unreachable (map §B)."
+    },
+    {
+      "native_name": "İl özel idareleri (51)",
+      "proof_url": "https://www.icisleri.gov.tr/valilikler",
+      "reason": "Provincial administrations of non-metropolitan provinces; the valilik is imported for each province. Gap if the owner wants them."
+    },
+    {
+      "native_name": "Ticaret Bakanlığı Gümrükler Muhafaza",
+      "proof_url": "https://muhafaza.ticaret.gov.tr/",
+      "reason": "Customs enforcement; the saved page (8df07bb4) says only 'Gümrükler Muhafaza', not the unit's full legal name. Gap."
+    },
+    {
+      "native_name": "112 Acil Çağrı Merkezleri, ambulance services (il sağlık müdürlükleri)",
+      "proof_url": "https://www.saglik.gov.tr/",
+      "reason": "Not reached (map §B ⚠). Gap."
+    },
+    {
+      "native_name": "Port authorities",
+      "proof_url": "https://www.uab.gov.tr/",
+      "reason": "Not reached (map §B ⚠). Gap."
+    },
+    {
+      "native_name": "AKUT and other volunteer SAR associations",
+      "proof_url": "https://www.akut.org.tr/",
+      "reason": "Not looked at (map §B ⚠)."
+    }
+  ]
+}

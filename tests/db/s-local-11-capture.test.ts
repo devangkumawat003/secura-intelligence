@@ -192,15 +192,15 @@ describe.skipIf(!runDbTests)("S-local-11: non-web sources", () => {
       p_value: { roleTitle: "Drone unit lead", proofType: "speaking" },
     });
     await addEvidence(member, claim, note.item_id, "supports", "Captain leads the drone unit");
-    expect((await readClaim(member, claim)).confidence).toBe("unverified");
+    expect((await readClaim(member, claim)).confidence).toBe("single_weak_source");
 
     const refused = await member.rpc("create_champion", { p_person_id: person, p_agency_account_id: account, p_evidence_claim_id: claim });
     expect(refused.error?.hint).toBe("not_confirmed");
 
-    const memberOverride = await member.rpc("set_confidence_override", { p_claim_id: claim, p_override: "confirmed", p_reason: "met in person" });
+    const memberOverride = await member.rpc("set_confidence_override", { p_claim_id: claim, p_override: "verified", p_reason: "met in person" });
     expect(memberOverride.error?.code).toBe("42501");
 
-    const override = await approver.rpc("set_confidence_override", { p_claim_id: claim, p_override: "confirmed", p_reason: "Our team met her at the expo" });
+    const override = await approver.rpc("set_confidence_override", { p_claim_id: claim, p_override: "verified", p_reason: "Our team met her at the expo" });
     expect(override.error).toBeNull();
     const champion = expectData(
       await member.rpc("create_champion", { p_person_id: person, p_agency_account_id: account, p_evidence_claim_id: claim }),

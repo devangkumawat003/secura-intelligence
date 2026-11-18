@@ -1,0 +1,74 @@
+{
+  "country": "RO",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Autoritatea Aeronautică Civilă Română (AACR)",
+    "url": "https://www.caa.ro/ro/pages/drone"
+  },
+  "stateOperations": {
+    "summary": "Drones of the national defence, public order and national security system and customs are 'aeronave de stat' (Codul Aerian art. 3 pct. 10). State UAV registration follows MApN order M.18/2021 and SMFA-43/2016 under the military aviation authority (AAMN); IGSU registered its drones 'ca aeronave de stat' in Sep 2025. State flights are authorised through flight planning with the air force staff or a flight plan (HG 859/2021 art. 6).",
+    "published": "nothing found: the AAMN register is not public; only press releases (IGSU, Border Police) mention certification and registration.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page f36b44a9 (address in the database)",
+        "words": "aeronavele deținute de instituțiile statului din sistemul național de apărare, ordine publică și securitate națională",
+        "english": "aircraft held by state institutions of the national defence, public order and national security system (state aircraft)"
+      },
+      {
+        "url": "saved Phase 0 page 15f8ba16 (address in the database)",
+        "words": "ca aeronave de stat",
+        "english": "as state aircraft (IGSU drone registration, Sep 2025)"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Lista Operatorilor Economici UAS inregistrati",
+      "nameEnglish": "List of registered UAS economic operators",
+      "publisher": "Autoritatea Aeronautică Civilă Română",
+      "url": "https://www.caa.ro/ro/pages/lista-operatorilor-economici-uas-inregistrati",
+      "kind": "other",
+      "format": "html_table",
+      "access": "firecrawl_only",
+      "rowsSeen": 19,
+      "columns": [
+        "Nr. Crt.",
+        "Denumire Operator Economic UAS",
+        "Date de contact",
+        "Tip Operator Economic UAS"
+      ],
+      "publicSafetyRows": "none: all rows are 'Distribuitor UAS-uri cu etichetă de clasă' (distributors of class-labelled drones)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "not shown",
+      "connector": "list_page (html_table) config possible with fetch: firecrawl; but rows are dealers, not drone operators",
+      "evidence": [
+        {
+          "url": "https://www.caa.ro/ro/pages/lista-operatorilor-economici-uas-inregistrati",
+          "words": "SURVEY TOPO SOLUTION SRL | Str. Constantin Brâncuși, nr. 236, Cluj-Napoca, județul Cluj | Distribuitor UAS-uri cu etichetă de clasă",
+          "english": "row 4: Survey Topo Solution SRL, Cluj-Napoca, distributor of class-labelled drones"
+        }
+      ],
+      "notes": "caa.ro answers plain fetches with a bot-check page ('This question is for testing whether you are a human visitor'); Firecrawl rendered it. Survey Topo Solution is the DJI supplier named for IGSU, the Border Police and MApN in Phase 0 (a98f62ce): useful for the dealer layer, not for permits."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "An AACR list of specific-category operational authorisations, STS declarations or LUC holders",
+      "searched": [
+        "https://www.caa.ro/ro/pages/drone (all sections read via Firecrawl)",
+        "AACR lista operatorilor UAS autorizați categoria specifică autorizații de operare",
+        "site:caa.ro UAS operatori autorizati lista LUC"
+      ]
+    },
+    {
+      "what": "MApN AEROFOTO filming approvals",
+      "searched": [
+        "Phase 0 (36ef6479): approvals are issued per request; no public list found"
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

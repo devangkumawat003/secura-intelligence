@@ -156,9 +156,9 @@ function dockDisagreements(facts: DisagreementFact[]): Disagreement[] {
 function stageDisagreement(facts: DisagreementFact[], provenId: string | null | undefined): Disagreement | null {
   const stages = facts.filter((f) => f.claimType === "stage" && f.stage);
   const proven =
-    stages.find((f) => f.id === provenId && f.confidence === "confirmed") ??
+    stages.find((f) => f.id === provenId && f.confidence === "verified") ??
     stages
-      .filter((f) => f.confidence === "confirmed")
+      .filter((f) => f.confidence === "verified")
       .sort((a, b) => month(b.eventDateIso).localeCompare(month(a.eventDateIso)))[0];
   if (!proven?.stage) return null;
   const newer = stages
@@ -182,7 +182,7 @@ function factDisagreements(facts: DisagreementFact[]): Disagreement[] {
     const agree = best(f.proof, "supports");
     const disagree = best(f.proof, "contradicts");
     if (!disagree) continue;
-    if (!(f.disputed || f.confidence === "contradicted" || agree)) continue;
+    if (!(f.disputed || f.confidence === "sources_disagree" || agree)) continue;
     const sides: DisagreementSide[] = [];
     if (agree) sides.push(sideOf(f, `Agrees: “${clip(agree.quote)}”`, "supports"));
     sides.push(sideOf(f, `Disagrees: “${clip(disagree.quote)}”`, "contradicts"));

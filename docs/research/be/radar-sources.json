@@ -1,0 +1,45 @@
+{
+  "country": "BE",
+  "about": "Radar country sources for Belgium (owner, 12 Nov 2026): publishers' own feeds and official sites, from section G of docs/research/be/country-map.md. Loaded by scripts/radar/load-country-sources.ts only after an owner review (set reviewedBy and reviewedOn). Every page found goes through the one save path and waits for a person.",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "newsroomFeeds": [
+    { "name": "Newsroom: VRT NWS (nl)", "url": "https://www.vrt.be/vrtnws/nl.rss.articles.xml", "language": "nl", "checked": "12 Nov 2026: 200, 50 entries", "mapRow": "11 News, vrt.be" },
+    { "name": "Newsroom: VRT NWS (fr)", "url": "https://www.vrt.be/vrtnws/fr.rss.articles.xml", "language": "fr", "checked": "12 Nov 2026: 200, 50 entries", "mapRow": "11 News, vrt.be" },
+    { "name": "Newsroom: HLN", "url": "https://www.hln.be/home/rss.xml", "language": "nl", "checked": "12 Nov 2026: 200, 30 items", "mapRow": "11 News (HLN copy via Wayback in row 15)" },
+    { "name": "Newsroom: Knack", "url": "https://www.knack.be/feed/", "language": "nl", "checked": "12 Nov 2026: 200, 50 items", "mapRow": "11 News, Roularta" },
+    { "name": "Newsroom: KW (Krant van West-Vlaanderen)", "url": "https://kw.be/feed/", "language": "nl", "checked": "12 Nov 2026: 200, 50 items", "mapRow": "11 News, kw.be (robots.txt disallows feeds: recorded, not obeyed, owner 5 Nov 2026)" },
+    { "name": "Newsroom: BRUZZ", "url": "https://www.bruzz.be/rss.xml", "language": "nl", "checked": "12 Nov 2026: 200, 100 items", "mapRow": "11 News" },
+    { "name": "Newsroom: DH (dhnet.be)", "url": "https://www.dhnet.be/rss.xml", "language": "fr", "checked": "12 Nov 2026: 200, 100 items", "mapRow": "11 News, dhnet.be (IPM)" },
+    { "name": "Newsroom: Dronewatch", "url": "https://www.dronewatch.nl/feed/", "language": "nl", "checked": "12 Nov 2026: 200, 15 items", "mapRow": "9 Training / 11 News, dronewatch.nl" },
+    { "name": "Newsroom: Dronewatch EU", "url": "https://www.dronewatch.eu/feed/", "language": "en", "checked": "12 Nov 2026: 200, 10 items", "mapRow": "11 News, dronewatch.eu" }
+  ],
+  "officialSiteSearches": [
+    { "name": "Site: politie.be (police zones)", "site": "politie.be", "language": "nl", "queries": ["site:politie.be (drone OR drones)", "site:politie.be (dronebox OR drone-in-a-box OR dronehaven OR dronenetwerk)"], "schedule": "weekly", "mapRow": "1 Accounts, zone sites (403 to plain fetch, Firecrawl reads them)" },
+    { "name": "Site: police.be (zones de police)", "site": "police.be", "language": "fr", "queries": ["site:police.be (drone OR drones)", "site:police.be (drone-in-a-box OR \"station d'accueil\" OR DIAB)"], "schedule": "weekly", "mapRow": "1 Accounts, zone sites" },
+    { "name": "Site: hulpverleningszone.be (fire and rescue zones)", "site": "hulpverleningszone.be", "language": "nl", "queries": ["site:hulpverleningszone.be (drone OR drones)"], "schedule": "weekly", "mapRow": "4 Budget, fire zone council PDFs" },
+    { "name": "Site: Civil Protection and NCCN", "site": "civieleveiligheid.be", "language": "nl", "queries": ["site:civieleveiligheid.be drone", "site:crisiscentrum.be drone"], "schedule": "weekly", "mapRow": "1 Accounts / 5 Grants" },
+    { "name": "Site: besafe.be (safety plans, police funding)", "site": "besafe.be", "language": "nl", "queries": ["site:besafe.be drone"], "schedule": "monthly", "mapRow": "4 Budget, plan" },
+    { "name": "Site: Chamber written questions", "site": "dekamer.be", "language": "nl", "queries": ["site:dekamer.be drone politie", "site:lachambre.be drone police"], "schedule": "weekly", "mapRow": "8 Parliament, dekamer.be / lachambre.be" },
+    { "name": "Site: Senate written questions", "site": "senate.be", "language": "nl", "queries": ["site:senate.be drone"], "schedule": "monthly", "mapRow": "8 Parliament, senate.be" },
+    { "name": "Site: Flemish Parliament", "site": "vlaamsparlement.be", "language": "nl", "queries": ["site:vlaamsparlement.be drone politie OR brandweer"], "schedule": "weekly", "mapRow": "8 Parliament, vlaamsparlement.be" },
+    { "name": "Site: Walloon council deliberations", "site": "deliberations.be", "language": "fr", "queries": ["site:deliberations.be drone"], "schedule": "weekly", "mapRow": "2 Decision, deliberations.be" },
+    { "name": "Site: police oversight body (COC)", "site": "controleorgaan.be", "language": "nl", "queries": ["site:controleorgaan.be drone", "site:organedecontrole.be drone"], "schedule": "monthly", "mapRow": "7 Privacy, oversight" },
+    { "name": "Site: skeyes (airspace)", "site": "skeyes.be", "language": "nl", "queries": ["site:skeyes.be drone politie OR police"], "schedule": "monthly", "mapRow": "6 Permission, skeyes" },
+    { "name": "Site: el-vinculo awarded suppliers", "site": "el-vinculo.com", "language": "nl", "queries": ["site:el-vinculo.com drone"], "schedule": "weekly", "trust": "strong", "mapRow": "3 Tender, award, el-vinculo.com" }
+  ],
+  "alreadyRunning": [
+    { "source": "EU tenders (TED): BE", "why": "Register connector, daily" },
+    { "source": "News: BE (nl), News: BE (fr)", "why": "Radar country news searches, daily" }
+  ],
+  "notLoaded": [
+    { "source": "Newsroom: TVL (Limburg)", "why": "tvl.be/rss and tvl.be/feed did not connect on 12 Nov 2026; the existing feed fails. Switch it off in Settings › Research sources" },
+    { "source": "hbvl.be, nieuwsblad.be, gva.be (Mediahuis)", "why": "Map row 11: Mediahuis reserves text and data mining; owner terms decision pending (verify-2026-11-05.md §4). Their articles still arrive through the country news searches" },
+    { "source": "sudinfo.be", "why": "Answers 403 (map row 11)" },
+    { "source": "BOSA e-Procurement", "why": "Needs BOSA API access (map row 3, owner needed)" },
+    { "source": "Lokaal Beslist", "why": "Has its own data feed script (lokaal-beslist research feed); a radar connector for it is not built" },
+    { "source": "lblod.<town>.be, meetingburger.net", "why": "Not fetchable (map row 2, manual-sources.md row 21)" },
+    { "source": "Stradalex", "why": "Login for full text (map row 8)" },
+    { "source": "jobpol.be", "why": "403 to plain fetch; drone job ads not researched yet (map row 14)" }
+  ]
+}

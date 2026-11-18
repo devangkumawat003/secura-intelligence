@@ -1,0 +1,60 @@
+{
+  "country": "GR",
+  "not_included": [
+    {
+      "native_name": "Διευθύνσεις Αστυνομίας (about 60, under the ΓΕ.Π.Α.Δ. and Γ.Α.Δ.)",
+      "proof_url": "https://www.astynomia.gr/epikoinonia/genikes-astynomikes-diefthynseis",
+      "reason": "Units of the regional general directorates (imported); not split. Υ.Μ.Ε.Α. already an account."
+    },
+    {
+      "native_name": "Διοικήσεις Πυροσβεστικών Υπηρεσιών (ΔΙ.ΠΥ.) and fire stations",
+      "proof_url": "https://www.taxheaven.gr/law/4662/2020/arthro/79",
+      "reason": "Units under the ΠΕ.ΠΥ.Δ. (imported)."
+    },
+    {
+      "native_name": "Περιφερειακές ενότητες (74)",
+      "proof_url": "https://kede.gr/wp-content/uploads/2026/06/%CE%9D-5314-2026.pdf",
+      "reason": "Parts of the region (account), not legal persons."
+    },
+    {
+      "native_name": "Δημοτικά Λιμενικά Ταμεία and Λιμενικά Ταμεία (about 90)",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "reason": "Small municipal and state port funds; the 12 Οργανισμοί Λιμένος are imported. Gap: add on evidence."
+    },
+    {
+      "native_name": "Καταστήματα Κράτησης (prisons)",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "reason": "Listed in the register under the Ministry of Justice's ΑΦΜ, not separate legal persons; prisons are run by the Υπουργείο Προστασίας του Πολίτη (account)."
+    },
+    {
+      "native_name": "Airports: Διεθνής Αερολιμένας Αθηνών, Fraport Greece (14 airports), Υπηρεσία Πολιτικής Αεροπορίας airports",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "reason": "Not in the Διαύγεια register under these words; not looked up further. Gap."
+    },
+    {
+      "native_name": "Λιμενικό Σώμα regional commands (Περιφερειακές Διοικήσεις, Κεντρικά Λιμεναρχεία)",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "reason": "Units of the coast guard (account)."
+    },
+    {
+      "native_name": "Στρατονομία (military police)",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "reason": "Part of the armed forces under the Υπουργείο Εθνικής Άμυνας (imported)."
+    },
+    {
+      "native_name": "Ελληνική Ομάδα Διάσωσης and other volunteer SAR teams",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "reason": "Volunteer associations, not public buyers (map §B: not buyers)."
+    },
+    {
+      "native_name": "Old municipal entries ΔΗΜΟΣ ΚΕΡΚΥΡΑΣ, ΚΕΦΑΛΟΝΙΑΣ, ΛΕΣΒΟΥ, ΣΑΜΟΥ",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "reason": "Pre-2019 municipalities split by ν. 4555/2018; still 'active' in the register but share their ΑΦΜ with a successor (imported)."
+    },
+    {
+      "native_name": "Ελληνική Αστυνομία, Υπηρεσία Μη Επανδρωμένων Αεροσκαφών, Πυροσβεστικό Σώμα, Λιμενικό Σώμα, Υπουργείο Προστασίας του Πολίτη, Υπουργείο Κλιματικής Κρίσης και Πολιτικής Προστασίας, Περιφέρειες Κεντρικής Μακεδονίας, Βορείου Αιγαίου, Θεσσαλίας, Δήμος Παλαιού Φαλήρου",
+      "proof_url": "https://diavgeia.gov.gr/opendata/organizations.json?status=active",
+      "reason": "Already accounts (leads-first)."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "country": "CZ",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Úřad pro civilní letectví (ÚCL)",
+    "url": "https://www.caa.gov.cz/provoz/bezpilotni-letadla/"
+  },
+  "stateOperations": {
+    "summary": "Police, customs, rescue and fire drones are NOT outside the EU rules: the open and specific categories apply to drones 'pro celní, policejní, záchranné nebo hasičské účely' (zákon o civilním letectví § 54s (2)). Police and HZS drones may depart from the rules of the air where strictly needed (§ 50 (3), § 50a). ÚCL keeps the operator register (§ 54a), shared with ministries and police, not public.",
+    "published": "ÚCL publishes its geographical-zone measures (opatření obecné povahy) on a public page; no list of operators or authorisations.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page daf36312 (address in the database)",
+        "words": "pro celní, policejní, záchranné nebo hasičské účely",
+        "english": "for customs, police, rescue or firefighting purposes (§ 54s (2): the EU open and specific category rules apply)"
+      },
+      {
+        "url": "saved Phase 0 page fc73dc7a (address in the database)",
+        "words": "Registr provozovatelů bezpilotních systémů",
+        "english": "Register of UAS operators (§ 54a; data go to ministries and police, not published)"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Přehled zeměpisných zón pro bezpilotní systémy bez vlivu na klasický provoz s pilotem na palubě",
+      "nameEnglish": "Overview of UAS geographical zones without effect on manned traffic",
+      "publisher": "Úřad pro civilní letectví",
+      "url": "https://www.caa.gov.cz/provoz/bezpilotni-letadla/zemepisne-zony/prehled-zemepisnych-zon-pro-bezpilotni-systemy-bez-vlivu-na-klasicky-provoz-s-pilotem-na-palube/",
+      "kind": "flight_area",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 41,
+      "columns": [
+        "Označení prostoru",
+        "Název prostoru",
+        "Druh prostoru",
+        "Začátek platnosti",
+        "Konec platnosti"
+      ],
+      "publicSafetyRows": "none seen as operators; zones protect sites (LKR319 – ODOS, power, water). GEO1 names a zone manager (a private firm)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "newest measure in the table dated 08/2026 (GEO1, č. j. 12881-26-701 of 06.08.2026); temporary-zone table empty ('—')",
+      "connector": "list_page (html_table) config possible for the zone table, but each zone's operator is only inside its PDF measure; needs a PDF step to read 'Správce zóny'",
+      "evidence": [
+        {
+          "url": "https://www.caa.gov.cz/provoz/bezpilotni-letadla/zemepisne-zony/prehled-zemepisnych-zon-pro-bezpilotni-systemy-bez-vlivu-na-klasicky-provoz-s-pilotem-na-palube/",
+          "words": "Prostory dle čl. 15 odst. 2 nařízení (EU) 2019/947",
+          "english": "Zones under Art. 15(2) of Regulation (EU) 2019/947 (section with one row: GEO1 Moravské Budějovice)"
+        },
+        {
+          "url": "https://www.caa.gov.cz/wp-content/uploads/2026/08/90_12881-26-701-OOP-GEO1-Moravske-Budejovice.pdf",
+          "words": "Správce zóny: FlyinDiamonds s.r.o.",
+          "english": "Zone manager: FlyinDiamonds s.r.o."
+        },
+        {
+          "url": "https://www.caa.gov.cz/wp-content/uploads/2026/08/90_12881-26-701-OOP-GEO1-Moravske-Budejovice.pdf",
+          "words": "V případě splnění podmínek provozního scénáře 2) nebo 3) je umožněno provozovat UAS v rámci BVLOS",
+          "english": "If the conditions of operating scenario 2) or 3) are met, UAS may be flown BVLOS"
+        },
+        {
+          "url": "https://www.caa.gov.cz/wp-content/uploads/2026/08/90_12881-26-701-OOP-GEO1-Moravske-Budejovice.pdf",
+          "words": "V případě provozu letadel Policie České republiky, složek integrovaného záchranného systému nebo Armády České republiky je správce zóny povinen zajistit přerušení veškerého ostatního provozu",
+          "english": "When aircraft of the Czech police, the integrated rescue system or the army fly, the zone manager must stop all other traffic"
+        }
+      ],
+      "notes": "Rows: 11 restricted (LKR310–LKR320), 29 prohibited rows (LKP301–LKP332, some rows hold two zones), 1 Art. 15(2) zone (GEO1). An Art. 15(2) zone is the kind of measure a fixed BVLOS or dock site would need, and it names the zone manager; GEO1 is a test range, not public safety. Watch this section for new GEO rows."
+    },
+    {
+      "name": "DroneMap",
+      "nameEnglish": "DroneMap (official zone map)",
+      "publisher": "Řízení letového provozu ČR for ÚCL",
+      "url": "https://dronemap.gov.cz/",
+      "kind": "flight_area",
+      "format": "map",
+      "access": "open",
+      "rowsSeen": 0,
+      "columns": [],
+      "publicSafetyRows": "not shown",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "not shown",
+      "connector": "not usable: the map loads its zone data through an encrypted JSON layer (aes-json-format.js); use the ÚCL zone page instead",
+      "evidence": [],
+      "notes": "Third-party index (droneavisa.no) says DroneMap offers GeoJSON and ED-318; no download link was visible on the page."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A ÚCL list of operational authorisations (oprávnění k provozu), STS declarations or LUC holders",
+      "searched": [
+        "site:caa.gov.cz seznam provozovatelů bezpilotních systémů oprávnění specifická kategorie",
+        "ÚCL seznam vydaných oprávnění k provozu UAS LUC držitelé",
+        "ÚCL Specifická kategorie and Oprávnění k provozu pages"
+      ]
+    },
+    {
+      "what": "Temporary zones requested by the police (§ 44h)",
+      "searched": [
+        "https://www.caa.gov.cz/provoz/bezpilotni-letadla/zemepisne-zony/prehled-zemepisnych-zon-pro-bezpilotni-systemy-bez-vlivu-na-klasicky-provoz-s-pilotem-na-palube/ (temporary table empty on 18 Nov 2026)"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "Should the radar watch ÚCL's Art. 15(2) zone section (GEO rows)? Each new row is a fixed BVLOS site with a named zone manager."
+  ]
+}

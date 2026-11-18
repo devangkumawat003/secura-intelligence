@@ -1,0 +1,30 @@
+{
+  "country": "FR",
+  "not_included": [
+    {
+      "native_name": "Haut-commissariat de la République - Nouvelle-Calédonie / Polynésie française; Préfecture (Administration supérieure) - Wallis-et-Futuna; Représentation de l'État - Saint-Barthélemy / Saint-Martin; Préfecture - Saint-Pierre-et-Miquelon",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22prefecture%5C%22%25%22&order_by=nom",
+      "reason": "Territories with their own ISO codes (NC, PF, WF, BL, MF, PM), outside FR."
+    },
+    {
+      "native_name": "Préfecture de Paris (préfecture de la région d'Île-de-France)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22prefecture%5C%22%25%22&order_by=nom",
+      "reason": "Not in the DILA prefecture list (the list has no 'Préfecture - Paris' entry). In Paris the Préfecture de police (already an account) holds the police and rescue powers. Add by hand if wanted."
+    },
+    {
+      "native_name": "Secrétariat général commun départemental - Eure-et-Loir",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22prefecture%5C%22%25%22&order_by=nom&offset=100",
+      "reason": "Shared support service of a prefecture, not a separate body."
+    },
+    {
+      "native_name": "Unités d'instruction et d'intervention de la sécurité civile (UIISC 1, 5, 7)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "No DILA entry found; military units of the DGSCGC (already an account). Add by hand with an official page if wanted."
+    },
+    {
+      "native_name": "États-majors interministériels de zone (EMIZ)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "No DILA entry found under that name; the zone prefects are the préfectures of the zone seats (added)."
+    }
+  ]
+}

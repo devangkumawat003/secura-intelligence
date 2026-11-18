@@ -1,0 +1,64 @@
+/* V7-11a: briefs module helpers (tokens only). */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+}
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  min-width: 0;
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+  align-items: flex-end;
+}
+.fields > * {
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .fields > * {
+    width: 240px;
+  }
+  .fields > .wide {
+    width: 320px;
+  }
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.pack {
+  padding: var(--s4);
+  background: var(--fill);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+.pack pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.ok {
+  color: var(--ok);
+}
+.warn {
+  color: var(--act);
+}
+.bad {
+  color: var(--danger);
+}

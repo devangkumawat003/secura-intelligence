@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { refreshScuba } from "@/modules/accounts/server";
+import { refreshScore } from "@/modules/accounts/server";
 import { requireUser } from "@/shared/auth/session";
 import { rescoreAgencies } from "@/shared/rescore";
 import { createClient } from "@/shared/supabase/server";
@@ -60,7 +60,7 @@ export async function createChampionAction(input: z.input<typeof createSchema>):
     p_buying_role: d.buyingRole ?? undefined,
   });
   if (error) return { ok: false, message: plainChampionError(error) };
-  await rescoreAgencies(refreshScuba, { accountIds: [claim.subject_account_id] });
+  await rescoreAgencies(refreshScore, { accountIds: [claim.subject_account_id] });
   return done("Saved as a possible champion.");
 }
 
@@ -84,7 +84,7 @@ export async function setChampionRolesAction(input: z.input<typeof rolesSchema>)
     p_buying_role: parsed.data.buyingRole as string,
   });
   if (error) return { ok: false, message: plainChampionError(error) };
-  await rescoreAgencies(refreshScuba, { championIds: [parsed.data.championId] });
+  await rescoreAgencies(refreshScore, { championIds: [parsed.data.championId] });
   return done("Roles saved.");
 }
 
@@ -102,7 +102,7 @@ export async function promoteChampionAction(input: z.input<typeof decideSchema>)
     p_reason: parsed.data.reason,
   });
   if (error) return { ok: false, message: plainChampionError(error, { approverOnly: true }) };
-  await rescoreAgencies(refreshScuba, { championIds: [parsed.data.championId] });
+  await rescoreAgencies(refreshScore, { championIds: [parsed.data.championId] });
   return done("Confirmed as a champion.");
 }
 
@@ -116,6 +116,6 @@ export async function markChampionLostAction(input: z.input<typeof decideSchema>
     p_reason: parsed.data.reason,
   });
   if (error) return { ok: false, message: plainChampionError(error, { approverOnly: true }) };
-  await rescoreAgencies(refreshScuba, { championIds: [parsed.data.championId] });
+  await rescoreAgencies(refreshScore, { championIds: [parsed.data.championId] });
   return done("Marked as no longer a champion.");
 }

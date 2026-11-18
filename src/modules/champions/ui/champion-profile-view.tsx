@@ -1,67 +1,51 @@
 "use client";
 
-import {
-  Accordion,
-  AccordionItem,
-  AccordionItemBody,
-  AccordionItemHeader,
-  Box,
-  Divider,
-  EmptyState,
-  Heading,
-  Text,
-  UserIcon,
-} from "@razorpay/blade/components";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
+import { Disclosure, EmptyState } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { ConfidenceBadge } from "@/shared/ui/confidence-badge";
 import { PROFILE_ITEM_WORDS } from "@/shared/ui/words";
 import type { ProfileGroup, ProfileItem } from "../server/types";
+import c from "./champions.module.css";
 
 function ItemRow({ item }: { item: ProfileItem }) {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.2" paddingY="spacing.2">
-      <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
-        <Text size="medium">{item.sentence}</Text>
+    <div className={c.item}>
+      <div className={c.wrap}>
+        <span>{item.sentence}</span>
         {item.confidence && <ConfidenceBadge confidence={item.confidence} isManual={item.isManual} size="xsmall" />}
-      </Box>
-      <Box display="flex" gap="spacing.4" alignItems="center" flexWrap="wrap">
-        {item.date && (
-          <Text size="xsmall" color="surface.text.gray.muted">
-            {item.date}
-          </Text>
-        )}
-        {item.proofClaimId ? (
-          <AppLink href={`/claims/${item.proofClaimId}`} size="xsmall">
-            {item.kind === "fact" ? "Open the fact" : "Open its proof"}
-          </AppLink>
-        ) : (
-          <Text size="xsmall" color="surface.text.gray.muted">
-            No proof fact linked yet
-          </Text>
-        )}
-      </Box>
+      </div>
+      <div className={c.wrap}>
+        {item.date && <span className={k.small}>{item.date}</span>}
+        <span className={k.small}>
+          {item.proofClaimId ? (
+            <AppLink href={`/claims/${item.proofClaimId}`} size="xsmall">
+              {item.kind === "fact" ? "Open the fact" : "Open its proof"}
+            </AppLink>
+          ) : (
+            "No proof fact linked yet"
+          )}
+        </span>
+      </div>
       {item.pages.length > 0 && (
-        <Box display="flex" flexDirection="column" gap="spacing.1">
+        <div className={c.stack} style={{ gap: 4 }}>
           {item.pages.map((p) => (
-            <Box key={p.id} display="flex" gap="spacing.2" alignItems="baseline" flexWrap="wrap">
-              <Box flex="1 1 200px" minWidth="0px">
+            <div key={p.id} className={c.wrap} style={{ alignItems: "baseline" }}>
+              <div className={c.grow}>
                 <PageTitleLink title={p.title} url={p.url} size="xsmall" />
-              </Box>
-              {p.publishDate && (
-                <Text size="xsmall" color="surface.text.gray.muted">
-                  {`published ${p.publishDate}`}
-                </Text>
-              )}
-              <AppLink href={`/pages/${p.id}`} size="xsmall" color="neutral">
-                saved copy
-              </AppLink>
-            </Box>
+              </div>
+              {p.publishDate && <span className={k.small}>{`published ${p.publishDate}`}</span>}
+              <span className={k.small}>
+                <AppLink href={`/pages/${p.id}`} size="xsmall" color="neutral">
+                  saved copy
+                </AppLink>
+              </span>
+            </div>
           ))}
-        </Box>
+        </div>
       )}
-    </Box>
+    </div>
   );
 }
 
@@ -72,39 +56,25 @@ function ItemRow({ item }: { item: ProfileItem }) {
  */
 export function ChampionProfileView({ groups }: { groups: ProfileGroup[] }) {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.5">
+    <div className={c.stack} style={{ gap: "var(--s4)" }}>
       {groups.length === 0 ? (
-        <EmptyState
-          size="small"
-          asset={<EmptyStateIcon icon={UserIcon} />}
-          title="Nothing proven about this person yet"
-          description="Highlight a quote on a saved page to add one."
-        />
+        <EmptyState title="Nothing proven about this person yet">Highlight a quote on a saved page to add one.</EmptyState>
       ) : (
-        groups.map((g, i) => (
-          <Box key={g.section} display="flex" flexDirection="column" gap="spacing.2">
-            {i > 0 && <Divider />}
-            <Heading as="h3" size="small">
-              {PROFILE_ITEM_WORDS[g.section]}
-            </Heading>
-            {g.items.map((item) => (
-              <ItemRow key={item.key} item={item} />
-            ))}
-          </Box>
-        ))
+        <div className={c.stack} style={{ gap: "var(--s3)" }}>
+          {groups.map((g) => (
+            <div key={g.section} className={c.group}>
+              <h3 className={k.h3}>{PROFILE_ITEM_WORDS[g.section]}</h3>
+              {g.items.map((item) => (
+                <ItemRow key={item.key} item={item} />
+              ))}
+            </div>
+          ))}
+        </div>
       )}
-      <Accordion variant="transparent" size="medium">
-        <AccordionItem>
-          <AccordionItemHeader title="Technical details" subtitle="Where this profile comes from." />
-          <AccordionItemBody>
-            <Text size="xsmall" color="surface.text.gray.muted">
-              This is the per-person view of facts (claim types person_role and kundali.*), event appearances and
-              community memberships, read live from the view v_champion_profile. It is never stored separately: change
-              a fact and the profile changes with it.
-            </Text>
-          </AccordionItemBody>
-        </AccordionItem>
-      </Accordion>
-    </Box>
+      <Disclosure summary="Technical details: where this profile comes from.">
+        This is the per-person view of facts (claim types person_role and kundali.*), event appearances and community memberships, read live
+        from the view v_champion_profile. It is never stored separately: change a fact and the profile changes with it.
+      </Disclosure>
+    </div>
   );
 }

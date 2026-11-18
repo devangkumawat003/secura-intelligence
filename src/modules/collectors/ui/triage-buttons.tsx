@@ -2,8 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Badge, Box, Button, Text } from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Button, kitStyles as k } from "@/shared/kit";
 import { FEED_WORDS } from "@/shared/ui/words";
 import { triagePageAction } from "../server/actions";
 
@@ -24,17 +23,16 @@ export type TriageInfo = {
 };
 
 export function CollectedLine({ info }: { info: TriageInfo }) {
+  const parts = [
+    info.wordSort ? FEED_WORDS.wordSort[info.wordSort] : null,
+    info.judgeScore !== null ? `AI hint: ${FEED_WORDS.judge[info.judgeScore as 0 | 1 | 2 | 3]}` : null,
+    !info.readable ? FEED_WORDS.unreadable : null,
+  ].filter(Boolean);
   return (
-    <Box display="flex" alignItems="center" gap="spacing.2" flexWrap="wrap">
-      <Text size="xsmall" color="surface.text.gray.muted">
-        {`Found by ${info.feedName}${info.accountHint ? ` while looking for ${info.accountHint.name}` : ""}.`}
-      </Text>
-      {info.wordSort && <Badge size="xsmall" color={info.wordSort === "relevant" ? "positive" : "neutral"}>{FEED_WORDS.wordSort[info.wordSort]}</Badge>}
-      {info.judgeScore !== null && (
-        <Badge size="xsmall" color={info.judgeScore >= 2 ? "positive" : "neutral"}>{`AI hint: ${FEED_WORDS.judge[info.judgeScore as 0 | 1 | 2 | 3]}`}</Badge>
-      )}
-      {!info.readable && <Badge size="xsmall" color="notice">{FEED_WORDS.unreadable}</Badge>}
-    </Box>
+    <span className={k.small}>
+      {`Found by ${info.feedName}${info.accountHint ? ` while looking for ${info.accountHint.name}` : ""}.`}
+      {parts.length ? ` ${parts.join(", ")}` : ""}
+    </span>
   );
 }
 
@@ -48,15 +46,15 @@ export function TriageButtons({ itemId }: { itemId: string }) {
       setDone(r.message);
       if (r.ok) router.refresh();
     });
-  if (done) return <Text size="xsmall" color="surface.text.gray.muted">{done}</Text>;
+  if (done) return <span className={k.small}>{done}</span>;
   return (
-    <Box display="flex" gap="spacing.2">
-      <Button icon={ACTION_ICONS.later} size="xsmall" variant="tertiary" isDisabled={isPending} onClick={() => decide("watching")}>
+    <div className={k.row} style={{ gap: "var(--s2)" }}>
+      <Button variant="text" disabled={isPending} onClick={() => decide("watching")}>
         Save for later
       </Button>
-      <Button icon={ACTION_ICONS.reject} size="xsmall" variant="tertiary" isDisabled={isPending} onClick={() => decide("dismissed")}>
+      <Button variant="text" disabled={isPending} onClick={() => decide("dismissed")}>
         Dismiss
       </Button>
-    </Box>
+    </div>
   );
 }

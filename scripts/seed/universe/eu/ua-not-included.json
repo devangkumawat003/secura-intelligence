@@ -1,0 +1,45 @@
+{
+  "country": "UA",
+  "not_included": [
+    {
+      "native_name": "Головне управління Національної поліції в Автономній Республіці Крим та м. Севастополі (ЄДРПОУ 40108756)",
+      "proof_url": "https://public-api.prozorro.gov.ua/api/2.5/tenders",
+      "reason": "Serves occupied territory (out of scope); in the extract page 14944c44."
+    },
+    {
+      "native_name": "Головне управління ДСНС у Київській області",
+      "proof_url": "https://prozorro.gov.ua/",
+      "reason": "Not found in the feed window or search. Gap."
+    },
+    {
+      "native_name": "Закарпатська, Запорізька, Івано-Франківська, Кіровоградська, Миколаївська обласні державні адміністрації; Київська міська державна адміністрація",
+      "proof_url": "https://prozorro.gov.ua/",
+      "reason": "Not found in the feed window or search under these names. Gap."
+    },
+    {
+      "native_name": "Military units of ДПСУ (прикордонні загони, військові частини), Національна гвардія, ЗСУ, the police assault brigade",
+      "proof_url": "https://public-api.prozorro.gov.ua/api/2.5/tenders",
+      "reason": "Military and combat buyers, out of scope (map §B)."
+    },
+    {
+      "native_name": "Державні пожежно-рятувальні загони and аварійно-рятувальні загони of the ДСНС directorates",
+      "proof_url": "https://prozorro.gov.ua/",
+      "reason": "Units under the oblast directorates (accounts); about one to five per oblast. Not split in this pass."
+    },
+    {
+      "native_name": "Communities (1469 громади) other than the oblast-centre cities",
+      "proof_url": "https://prozorro.gov.ua/",
+      "reason": "Cut at the city councils of the oblast centres under government control (map §A: 1469). Lviv and Cherkasy city councils not found in the feed window (gap); Donetsk, Luhansk and Simferopol occupied."
+    },
+    {
+      "native_name": "Міністерство внутрішніх справ України",
+      "proof_url": "https://prozorro.gov.ua/",
+      "reason": "Not found in the feed window or search. Gap (parent of the police, ДСНС and ДПСУ)."
+    },
+    {
+      "native_name": "Branches of ДП \"АМПУ\" (port administrations) and of ДСГП \"Ліси України\" (лісові офіси)",
+      "proof_url": "https://public-api.prozorro.gov.ua/api/2.5/tenders",
+      "reason": "Branches of the parent accounts."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+Essex Police | Essex Police · 5 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drone Technology - Procurement, Expenditure and Usage | Essex Police · https://www.essex.police.uk/foi-ai/essex-police/other-information/previous-foi-requests/drone-technology---procurement-expenditure-and-usage/ · published 2026-11-11 · [37b2f82a-8f52-4921-8179-280b160a532b]
+   - stage = "deployed" · words: "The Essex Police Drone Team comply with all of the policies and regulations as set out by the Civil Aviation Authority (CAA)."
+     second reader: The passage says the team complies with CAA policies; it does not establish that drones are deployed.
+   ids: 7f057e9d-dc98-45b4-baa9-96f1a964f9d9
+
+#2 money/grant · second reader: wrong · {"grant.amount":"£60,149.57"}
+   page: Drone Technology - Procurement, Expenditure and Usage | Essex Police · https://www.essex.police.uk/foi-ai/essex-police/other-information/previous-foi-requests/drone-technology---procurement-expenditure-and-usage/ · published 2026-11-11 · [37b2f82a-8f52-4921-8179-280b160a532b]
+   - grant.amount = "£60,149.57" · words: "2018 – 2019 01 April – 31 March - **£60,149.57**"
+     second reader: The amount is stated, but as drone-technology spending, not as a grant amount.
+   ids: e36aa6c4-26cf-447a-89af-f35a1ecb281d
+
+#3 money/grant · second reader: wrong · {"grant.amount":"£3,896.84"}
+   page: Drone Technology - Procurement, Expenditure and Usage | Essex Police · https://www.essex.police.uk/foi-ai/essex-police/other-information/previous-foi-requests/drone-technology---procurement-expenditure-and-usage/ · published 2026-11-11 · [37b2f82a-8f52-4921-8179-280b160a532b]
+   - grant.amount = "£3,896.84" · words: "2019 – 2020 01 April – 31 March - **£3,896.84**"
+     second reader: The amount is stated, but as drone-technology spending, not as a grant amount.
+   ids: 946bb1f9-ee57-4c49-883e-2cf7284e6f83
+
+#4 money/grant · second reader: wrong · {"grant.amount":"£8,182.70"}
+   page: Drone Technology - Procurement, Expenditure and Usage | Essex Police · https://www.essex.police.uk/foi-ai/essex-police/other-information/previous-foi-requests/drone-technology---procurement-expenditure-and-usage/ · published 2026-11-11 · [37b2f82a-8f52-4921-8179-280b160a532b]
+   - grant.amount = "£8,182.70" · words: "2020 – 2021 01 April – 31 March - **£8,182.70**"
+     second reader: The amount is stated, but as drone-technology spending, not as a grant amount.
+   ids: 1360d386-8000-46f1-8524-a82a421bc0ca
+
+#5 date · second reader: - · {}
+   page: Top Public Safety Drone Programs in Europe · https://enterprise-insights.dji.com/blog/top-public-safety-drone-programs-in-europe · published 2026-11-03 · [39fbe53e-486e-4633-ba12-5a24238237c1]
+   - date = "2021" · words: "With the help of their drones, Essex Police were able to achieve major successes in the fight against drug-related crime, removing millions of pounds worth of drugs from the streets in 2021 alone."
+   ids: f01e464e-d97c-4312-baea-0c0b6424c5b6

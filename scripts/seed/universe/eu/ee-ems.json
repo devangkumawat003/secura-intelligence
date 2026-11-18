@@ -1,0 +1,29 @@
+{
+  "country": "EE",
+  "source_list": "Äriregistri avaandmed (RIK open data, ettevõtja rekvisiidid) and TED buyer names, feed ee-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Tallinn Emergency Medical Service",
+      "native_name": "Tallinna Kiirabi",
+      "country": "EE",
+      "agency_type": "ems",
+      "region": "Harju maakond",
+      "domain": null,
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "checked_on": "2026-11-12",
+      "notes": "Äriregistri avaandmed extract (page 1ef33e62): 'Tallinna Kiirabi', registrikood 75019371, Kohaliku omavalitsuse asutus / Valla või linna ametiasutuste hallatav asutus, seat Retke tee 1, Kristiine linnaosa, Tallinn, Harju maakond. Tallinn's municipal ambulance service. On TED as 'Tallinna Kiirabi' (37 notices, latest 2026-11-02, notice 758079-2026; TED extract page 1c473957). Region: the maakond of the register seat.",
+      "parent": "Tallinn"
+    },
+    {
+      "name": "Tartu Emergency Medical Service Foundation",
+      "native_name": "Sihtasutus Tartu Kiirabi",
+      "country": "EE",
+      "agency_type": "ems",
+      "region": "Tartu maakond",
+      "domain": null,
+      "proof_url": "https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine",
+      "checked_on": "2026-11-12",
+      "notes": "Äriregistri avaandmed extract (page 1ef33e62): 'Sihtasutus Tartu Kiirabi', registrikood 90007141, Sihtasutus, seat Riia tn 18, Tartu linn, Tartu linn, Tartu maakond. Ambulance foundation (Tartu). On TED as 'Sihtasutus Tartu Kiirabi' (41 notices, latest 2026-09-21, notice 648319-2026; TED extract page 1c473957). Region: the maakond of the register seat."
+    }
+  ]
+}

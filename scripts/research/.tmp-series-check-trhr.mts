@@ -1,0 +1,13 @@
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
+const [file = "", cc = ""] = process.argv.slice(2);
+const data = JSON.parse(fs.readFileSync(file, "utf8")) as { events: { key: string; name: string; year: number }[] };
+const password = `${createHash("sha256").update("secura-p3-db-tests:approver").digest("hex").slice(0, 24)}Aa1!`;
+const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false } });
+await db.auth.signInWithPassword({ email: "p3-test-approver@flytbase.com", password });
+const { data: eds } = await db.from("event_edition").select("year, country_code, event_series(name)").eq("country_code", cc).limit(1000);
+const have = new Set((eds ?? []).map((e: any) => `${e.event_series?.name}|${e.year}`));
+for (const e of data.events) console.log(have.has(`${e.name}|${e.year}`) ? "OK  " : "DIFF", e.key, e.name, e.year);
+console.log("editions in", cc, ":", [...have].join(" ; "));
+process.exit(0);

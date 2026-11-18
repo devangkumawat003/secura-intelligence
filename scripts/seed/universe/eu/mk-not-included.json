@@ -1,0 +1,10 @@
+{
+  "country": "MK",
+  "not_included": [
+    {"native_name": "Сектори за внатрешни работи (СВР) and police stations; Биро за јавна безбедност", "proof_url": "https://mvr.gov.mk/mk-MK/ministerstvo/sektori-za-vnatresni-raboti-i-ps", "reason": "Units of the МВР (existing), which buys; the saved page shows only СВР Велес, so the full list is not on a saved page."},
+    {"native_name": "Затвори (7), казнено поправни домови (4), воспитно поправен дом (1)", "proof_url": "https://www.uis.gov.mk/", "reason": "Units of the Управа за извршување на санкции (imported); counted on its page, names not listed there."},
+    {"native_name": "Територијални противпожарни единици (Skopje + 33 municipalities)", "proof_url": "https://gazibaba.gov.mk/wp-content/uploads/2025/05/zakon-za-pozarnikarstvoto-konsolidirana-verzija-maj-2025.pdf", "reason": "Organisational units of the municipality (Закон за пожарникарството чл. 5 and 'во состав на организационата единица'), so the municipality is the account."},
+    {"native_name": "Армија на Република Северна Македонија; airports (TAV Macedonia concession); national parks Маврово, Галичица, Пелистер; ambulance (ЈЗУ Здравствени домови)", "proof_url": "https://mod.gov.mk/", "reason": "Army is inside the ministry (imported); the others have no saved list page in this pass. Gap."},
+    {"native_name": "Плански региони (8)", "proof_url": "https://mls.gov.mk/mk-MK/opstini-i-regioni/planski-regioni", "reason": "Planning regions, not a tier of self-government (map §A)."}
+  ]
+}

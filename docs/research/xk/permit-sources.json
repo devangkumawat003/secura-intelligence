@@ -1,0 +1,37 @@
+{
+  "country": "XK",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Autoriteti i Aviacionit Civil i Kosovës (AAC)",
+    "url": "https://caa.rks-gov.net/rpas/"
+  },
+  "stateOperations": {
+    "summary": "Law enforcement, defence, internal security, firefighting, SAR and emergency services that fly drones must follow the KFOR institutional UAS regulation and file KFOR's flight-request form. Civil drones must be registered in the SAP register and need prior approval for each operation (Rregullore (AAC) Nr. 01/2026), filed with the air navigation service on form AACK/DSF/GAT-FRM 26.",
+    "published": "The KFOR regulation and its request form are published on the AAC site (2017 files, not opened); no list of approvals.",
+    "evidence": [
+      {
+        "url": "https://caa.rks-gov.net/rpas/",
+        "words": "Agjencitë për zbatim të ligjit, mbrojtje, siguri të brendshme, si dhe shërbimet për shuarje të zjarreve, kërkim-shpëtim dhe shërbimet e njohura emergjente, të cilat operojnë me Sisteme të mjeteve ajrore pa pilot (SAP) duhet ti referohen Rregullores së KFOR-it",
+        "english": "Law-enforcement, defence and internal-security agencies, and firefighting, search-and-rescue and recognised emergency services that operate UAS must refer to the KFOR regulation"
+      },
+      {
+        "url": "https://caa.rks-gov.net/rpas/",
+        "words": "duhet të regjistrohen në regjistrin e sistemeve të mjeteve ajrore pa pilot (SAP) dhe mund të operohen vetëm me aprovim paraprak",
+        "english": "must be registered in the UAS register and may be operated only with prior approval"
+      }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    {
+      "what": "An AAC list of registered drones (regjistri SAP) or approvals",
+      "searched": [
+        "https://caa.rks-gov.net/rpas/ (read via Firecrawl; plain DNS lookup failed on 18 Nov 2026)",
+        "AAC Kosovë dronë regjistri SAP operatorë lista aprovim"
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

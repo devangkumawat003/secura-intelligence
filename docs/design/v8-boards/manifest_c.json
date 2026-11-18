@@ -1,0 +1,149 @@
+[
+ {
+  "file": "V8_Settings.dc.html",
+  "title": "Settings · AI agent",
+  "route": "/settings",
+  "h": 2400,
+  "plan": "Agents, Switches and Scheduled jobs each move into a card with a title row. Live shows a green dot. The settings menu marks AI agent in the settings colour."
+ },
+ {
+  "file": "V8_SetProfile.dc.html",
+  "title": "Settings · Profile",
+  "route": "/settings/profile",
+  "h": 1080,
+  "plan": "Name, email and role sit in one card. The settings menu marks Profile in the settings colour."
+ },
+ {
+  "file": "V8_SetMembers.dc.html",
+  "title": "Settings · Members",
+  "route": "/settings/members",
+  "h": 1720,
+  "plan": "Invite member becomes a card. Members, Pending invites and Roles each move into a card with a title row. The member count moves into the Members card footer."
+ },
+ {
+  "file": "V8_SetSources.dc.html",
+  "title": "Settings · Research sources",
+  "route": "/settings/sources",
+  "h": 2470,
+  "plan": "The radar status block becomes a Scheduled jobs card with its four numbers. The level table moves into a card. On and Off show coloured dots."
+ },
+ {
+  "file": "V8_SetAddSource.dc.html",
+  "title": "Settings · Add source",
+  "route": "/settings/sources/new",
+  "h": 1150,
+  "plan": "The form sits in one card and Before it runs in a second card beside it. Fields, order and words stay as today."
+ },
+ {
+  "file": "V8_SetImports.dc.html",
+  "title": "Settings · Imports",
+  "route": "/settings/imports",
+  "h": 1080,
+  "plan": "The two import rows move into one card. Buttons and words stay as today."
+ },
+ {
+  "file": "V8_SetDataSources.dc.html",
+  "title": "Settings · Data sources",
+  "route": "/settings/data-sources",
+  "h": 1250,
+  "plan": "The data source table and Coverage gaps each move into a card. Overdue shows an ochre dot. Show 30 more moves into the Coverage gaps footer."
+ },
+ {
+  "file": "V8_SetScoring.dc.html",
+  "title": "Settings · Scoring",
+  "route": "/settings/scoring",
+  "h": 1080,
+  "plan": "The tier line (Tier 1: 11–15, Tier 2: 7–10, Tier 3: 0–6) becomes a small Tiers table in a card, with which tiers can be qualified. Recalculate scores stays."
+ },
+ {
+  "file": "V8_SetRankLists.dc.html",
+  "title": "Settings · Rank lists",
+  "route": "/settings/rank-lists",
+  "h": 1080,
+  "plan": "The empty state sits in a Rank lists card with its exact words. No rank list exists yet, so nothing is filled in."
+ },
+ {
+  "file": "V8_SetAIFeatures.dc.html",
+  "title": "Settings · AI features",
+  "route": "/settings/ai-features",
+  "h": 2480,
+  "plan": "Provider and Features each sit in a card; the five Usage & limits numbers become KPI tiles. A new Auto-accept card (decision 23) lists Auto-accept (all), Facts, Contact status, Name matches and MQL qualification with the same On/Off checkboxes. Contact status is Off until its prompt passes the test, and the card shows the undo rate."
+ },
+ {
+  "file": "V8_SetAILogs.dc.html",
+  "title": "Settings · Logs",
+  "route": "/settings/ai-logs",
+  "h": 2800,
+  "plan": "The run log moves into a card with its paging footer. Succeeded and Running show coloured dots. Filters stay above the card."
+ },
+ {
+  "file": "V8_SetPrompts.dc.html",
+  "title": "Settings · Prompts",
+  "route": "/settings/prompts",
+  "h": 1400,
+  "plan": "The prompt list becomes one table in a card. Live version, version count and date move from the grey line into their own columns. Each row keeps its Versions link."
+ },
+ {
+  "file": "V8_SetSkills.dc.html",
+  "title": "Settings · Skills",
+  "route": "/settings/ai-skills",
+  "h": 2140,
+  "plan": "The Skills table moves into a card and Live shows a green dot. Add a skill becomes a second card with the same fields and Save version."
+ },
+ {
+  "file": "V8_SetMonitoring.dc.html",
+  "title": "Settings · Monitoring",
+  "route": "/settings/ai-monitoring",
+  "h": 2180,
+  "plan": "Alerts and Switched off become two small cards side by side. The three approval-rate tables and the test-set scores each move into a card. Passed shows a green dot, Not evaluated yet a grey dot, and the reader-v1 scores stay as plain text."
+ },
+ {
+  "file": "V8_SetIntegrations.dc.html",
+  "title": "Settings · CRM",
+  "route": "/settings/integrations",
+  "h": 1710,
+  "plan": "Argus and FlytForce each become one card with Sync enabled and Sync now in the title row. Synced records, Matching and Exclude from leads stay inside each card in today's order. Skipped, switched off shows a grey dot."
+ },
+ {
+  "file": "V8_SetAudit.dc.html",
+  "title": "Settings · Audit log",
+  "route": "/settings/audit",
+  "h": 1540,
+  "plan": "The audit table moves into a card. The Change column gets more room so long values wrap less, and raw values show in a small code font. Filters stay above the card."
+ },
+ {
+  "file": "V8_Jobs.dc.html",
+  "title": "Settings · Jobs",
+  "route": "/settings/jobs",
+  "h": 3810,
+  "plan": "Redesigned as one view of every worker, radar lane and AI step. Five KPI tiles show today's pages saved, pages read, AI suggestions, items added automatically and new MQLs. Each job is an equal card under Collect, Read, Accept, Index and write, and On request, with its state, what it reads and produces, schedule, last run, 7-day totals and its switch. A Recent runs table closes the page."
+ },
+ {
+  "file": "V8_SetJobsRuns.dc.html",
+  "title": "Settings · Jobs, Registers runs",
+  "route": "/settings/jobs",
+  "h": 2230,
+  "plan": "The Jobs page with a side panel open on Registers (the page behind is cut to the Collect cards). The panel shows what the job reads and produces, the TED timeout error, and its last runs in a small table, with Run now."
+ },
+ {
+  "file": "V8_SetRules.dc.html",
+  "title": "Settings · Rule versions",
+  "route": "/settings/rules",
+  "h": 1450,
+  "plan": "The rule list becomes one table in a card: rule, version, status. Live versions show a green dot; older versions sit under their rule."
+ },
+ {
+  "file": "V8_SetCompliance.dc.html",
+  "title": "Settings · GDPR sign-off",
+  "route": "/settings/compliance",
+  "h": 1080,
+  "plan": "The sign-off status sits in a card with a grey Not recorded dot. The Record GDPR sign-off form becomes a second card with the same fields and button."
+ },
+ {
+  "file": "V8_SetOtherPages.dc.html",
+  "title": "Settings · Other pages",
+  "route": "/settings/other-pages",
+  "h": 1080,
+  "plan": "The list of hidden pages moves into one card titled Other pages. Page names stay links."
+ }
+]

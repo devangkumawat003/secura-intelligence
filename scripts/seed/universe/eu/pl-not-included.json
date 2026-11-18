@@ -1,0 +1,105 @@
+{
+  "country": "PL",
+  "not_included": [
+    {
+      "native_name": "Komendy miejskie, powiatowe i rejonowe Policji (KMP/KPP/KRP)",
+      "proof_url": "https://info.policja.pl/inf/jednostki/47301,Jednostki-Policji.html",
+      "reason": "Below the buying level: the brief and country-map §B name the KWP (and KGP, KSP) as the police buyers (TED notices). One per powiat; not counted, not imported."
+    },
+    {
+      "native_name": "Centralny Pododdział Kontrterrorystyczny Policji \"BOA\"",
+      "proof_url": "https://info.policja.pl/inf/jednostki/47301,Jednostki-Policji.html",
+      "reason": "Part of the KGP (its BIP is inside kgp.bip.policja.gov.pl); covered by the KGP account."
+    },
+    {
+      "native_name": "Centralne Laboratorium Kryminalistyczne Policji; Biuro Spraw Wewnętrznych Policji",
+      "proof_url": "https://info.policja.pl/inf/jednostki/47301,Jednostki-Policji.html",
+      "reason": "Forensic lab and internal affairs: not operational field units."
+    },
+    {
+      "native_name": "Akademia Policji w Szczytnie, CSP Legionowo, Szkoły Policji (Piła, Słupsk, Katowice, Sieradz)",
+      "proof_url": "https://info.policja.pl/inf/jednostki/47301,Jednostki-Policji.html",
+      "reason": "Training schools, not operational."
+    },
+    {
+      "native_name": "Szkoły PSP (SGSP, CS PSP Częstochowa, SA PSP Kraków, SP PSP)",
+      "proof_url": "https://www.gov.pl/web/kgpsp",
+      "reason": "Fire service schools, not operational. Owner may add (SA PSP Kraków hosts the KG PSP search and rescue team meetings)."
+    },
+    {
+      "native_name": "Ochotnicze straże pożarne (OSP)",
+      "proof_url": "https://www.gov.pl/web/kgpsp",
+      "reason": "Volunteer brigades (associations); the gmina buys their kit (OSP law art. 10, f8910b71). Thousands of units, no list page read. Only the leads-first OSP Bodzanowice is in the app."
+    },
+    {
+      "native_name": "Gminy (2,479 incl. the 66 cities with powiat rights)",
+      "proof_url": "https://bdl.stat.gov.pl/api/v1/units?level=6&format=json&lang=pl",
+      "reason": "Cut: the brief names powiats as the municipal level. The 66 cities with powiat rights are in pl-municipalities; the other gminy (about 2,413) are left out. Leads-first gminy Węgierska Górka, Lipowa, Rajcza are already in the app."
+    },
+    {
+      "native_name": "Straże miejskie i gminne",
+      "proof_url": "https://www.gov.pl/web/kgpsp",
+      "reason": "Municipal guards are departments of their gmina (straż gminna law art. 1, 56f37cd7); the city account covers them (e.g. Straż Miejska Miasta Krakowa → City of Kraków)."
+    },
+    {
+      "native_name": "Komenda Miejska PSP m.st. Warszawy; KW PSP w Gdańsku",
+      "proof_url": "https://www.gov.pl/web/kwpsp-warszawa/komendy-powiatowe-psp",
+      "reason": "Already in the app (leads-first); not imported again."
+    },
+    {
+      "native_name": "Oddziały zewnętrzne zakładów karnych (56)",
+      "proof_url": "https://www.sw.gov.pl/jednostki",
+      "reason": "Branches of a zakład karny or areszt śledczy, not separate budget units; covered by their parent unit."
+    },
+    {
+      "native_name": "Zakłady opieki zdrowotnej SW (15), ośrodki szkolenia SW (3), biura CZSW",
+      "proof_url": "https://www.sw.gov.pl/jednostki",
+      "reason": "Health, training and head-office departments, not prisons."
+    },
+    {
+      "native_name": "Nadleśnictwa (about 430)",
+      "proof_url": "https://www.lasy.gov.pl/pl/kontakt/regionalne-dyrekcje-lp",
+      "reason": "Cut: forest districts under the 17 RDLP; ZUP LP buys drones for all units (TED 669480-2026, 4c46a467). RDLP kept as the regional level."
+    },
+    {
+      "native_name": "Regional WOPR units",
+      "proof_url": "https://wopr.pl/",
+      "reason": "No list page read; WOPR national account kept."
+    },
+    {
+      "native_name": "Dysponenci zespołów ratownictwa medycznego (ground EMS)",
+      "proof_url": "https://www.lpr.com.pl/",
+      "reason": "No national list page read (they are in the voivodes' plans). Only LPR imported. Gap for a later pass."
+    },
+    {
+      "native_name": "Polska Agencja Żeglugi Powietrznej (PAŻP)",
+      "proof_url": "https://www.pansa.pl/",
+      "reason": "Air navigation agency (DroneTower, PansaUTM; bought drones, TED 336129-2026, 600291b3). No matching agency type (it is not an airport operator). Owner decision: add or not."
+    },
+    {
+      "native_name": "Urzędy morskie (Gdynia, Szczecin)",
+      "proof_url": "https://www.sar.gov.pl/",
+      "reason": "Maritime administration, no matching agency type; owner decision."
+    },
+    {
+      "native_name": "Parki narodowe (23)",
+      "proof_url": "https://www.gov.pl/web/klimat",
+      "reason": "No list page read. Tatra national park is linked to the TOPR dock test; owner may want them as environment accounts."
+    },
+    {
+      "native_name": "Regionalne zarządy gospodarki wodnej (Wody Polskie)",
+      "proof_url": "https://www.wody.gov.pl/",
+      "reason": "Regional boards of Wody Polskie; national account kept."
+    },
+    {
+      "native_name": "Lotniska użytku publicznego o ograniczonej certyfikacji (8), niepodlegające certyfikacji (29), użytku wyłącznego (14)",
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "reason": "Small aerodromes, mostly run by Aeroklub Polski; only the 15 certified public airports' operators imported."
+    },
+    {
+      "native_name": "Krajowa Administracja Skarbowa: urzędy skarbowe (400), delegatury and oddziały celne",
+      "proof_url": "https://mf-arch2.mf.gov.pl/krajowa-administracja-skarbowa/kas/struktura-organizacyjna",
+      "reason": "Tax offices and customs branches below the UCS; the 16 IAS and 16 UCS are kept."
+    }
+  ]
+}

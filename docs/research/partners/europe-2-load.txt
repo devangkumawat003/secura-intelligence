@@ -1,0 +1,349 @@
+# Europe batch 2 partner events: load (18 Nov 2026)
+# Loader: npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/load-partner-events.mts <file> [--write]
+# Order: Securiton first (creates XPONENTIAL Europe, ILA Berlin, EUDEX, World Border Security Congress), then Droniq and Sirius Insights join them.
+
+## First dry runs (before fixes: Wolf Avionic partner name is 'Wolf Avoinic' in the app; WBSC name and 'Drontex' fixed from the page words; Droniq joins wait for the Securiton write)
+######## securiton DRY RUN
+DRY RUN
+partner Securiton → account [730533f9-e71a-4511-9057-734a069755e2]
+event pp27: "Perimeter Protection" 2027 Nürnberg, DE 2027-01-19→2027-01-21 · page cb352d1e · new series "Perimeter Protection"
+  presence Securiton as exhibitor (booth Hall 2, Stand 302) · page cb352d1e: "At our stand 302 in Hall 2, our specialists will inform you"
+event sec26: "Security Essen" 2026 Essen, DE 2026-09-22→2026-09-25 · page d5db478d · joins series "Security Essen" (named in the file)
+  presence Securiton as exhibitor (booth Hall 7, Stand F12) · page d5db478d: "we will of course be there again this year as exhibitors. At our stand F12 in Ha"
+event eudex26: "EUDEX" 2026 Essen, DE 2026-09-22→2026-09-25 · page d5db478d · own new series "EUDEX"
+  presence Securiton as exhibitor (booth 4B21) · page d5db478d: "Come and visit us at Stand 4B21"
+event sexpo26: "SicherheitsExpo" 2026 München, DE 2026-07-01→2026-07-02 · page b46db2ce · new series "SicherheitsExpo"
+  presence Securiton as exhibitor (booth Hall 2, Stand J03) · page b46db2ce: "Visit us at our stand J03 in Hall 2"
+  person Christoph Süß: NEW contact @ Securiton as "expert in drone detection and defence" · appears as speaker: The Power of Integration – Drone Detection and Robotics in a Shared Situational Awareness Picture · page b46db2ce
+event ila26: "ILA Berlin" 2026 Berlin, DE 2026-06-10→2026-06-14 · page 94077c86 · new series "ILA Berlin"
+  presence Securiton as exhibitor (booth Hall D, Stand 470) · page 94077c86: "You will find us in Hall D at Stand 470"
+event gpec26: "GPEC" 2026 Leipzig, DE 2026-05-20→2026-05-22 · page 2a1a7c11 · joins series "GPEC" (named in the file)
+  presence Securiton as exhibitor · page 2a1a7c11: "We at Securiton Germany are, of course, once again taking part in GPEC and will "
+event wbsc26: "World Border Security Congress" 2026 Vienna, AT 2026-04-14→2026-04-16 · page 471f3f7d · new series "World Border Security Congress"
+  person Christoph Süß: EXISTS at Securiton (created earlier this run, sexpo26) → link · appears as speaker: Threats from the Third Dimension (Technology Workshop) · page 471f3f7d
+event xpe26: "XPONENTIAL Europe" 2026 Düsseldorf, DE 2026-03-24→2026-03-26 · page 9d104567 · new series "XPONENTIAL Europe"
+  presence Securiton as exhibitor (booth Hall 1, Stand A39) · page 9d104567: "Meet us at our stand A39 in Hall 1"
+event etac26: "Enforce Tac" 2026 Nürnberg, DE 2026-02-23→2026-02-25 · page 33efab9e · new series "Enforce Tac"
+  presence Securiton as exhibitor (booth Hall 9, Stand 9-563) · page 33efab9e: "Come and visit us in Hall 9 Stand 9-563 in Nuremberg"
+DRY RUN SUMMARY: 9 editions in the file · would load 9 (new series 7, joined an existing series 2: Security Essen; GPEC) · presences exhibitor 8 · people 1 new, 1 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+######## droniq DRY RUN
+DRY RUN
+partner Droniq → account [7c545200-6038-4d4f-a61a-630c7ab6be88]
+event aero24: "AERODRONES 2024" 2024 Friedrichshafen, DE (no dates) · page c21c6452 · new series "AERODRONES"
+  presence Droniq as exhibitor (booth Hall A2) · page c21c6452: "the Droniq stand was one of the most frequented places in Hall A2"
+  person Jan-Eric Putze: NEW contact @ Droniq as "CEO" · appears as speaker: current development status of Droniq's BOS Radar App · page c21c6452
+event aero25: "AERO Drones" 2025 Friedrichshafen, DE (no dates) · page 89d45574 · joins series "AERODRONES" (named in the file)
+  presence Droniq as exhibitor (booth hall B4, stand 400) · page 89d45574: "hall B4, stand 400"
+event aero25p: "AERO Drones" 2025 Friedrichshafen, DE (no dates) · page 89d45574 · joins series "AERODRONES" (named in the file)
+  presence Droniq as presenter · page 89d45574: "Presentations & panel discussions by Droniq at AERO Drones"
+event sec24: "Security Essen 2024" 2024 Essen, DE 2024-09-17→2024-09-20 · page cd7c1e6d · joins series "Security Essen" (named in the file)
+  person Alexander Tummes: NEW contact @ Droniq as "expert for aviation law" · appears as speaker: EU and national aviation law for drones: safety versus security · page cd7c1e6d
+  person Jan-Eric Putze: EXISTS at Droniq (created earlier this run, aero24) → link · appears as speaker: Drones and airspace - a perfect symbiosis? · page cd7c1e6d
+event husum25: "HUSUM WIND 2025" 2025 Husum, DE (no dates) · page 936cc344 · new series "HUSUM WIND"
+  person Alexander Tummes: EXISTS at Droniq (created earlier this run, sec24) → link · appears as speaker: Alles (r)Recht einfach – Rechtliche Rahmenbedingungen für Drohnenflüge an Onshore- und Offshore-Windkraftanlagen · page 936cc344
+SKIP event xpe26: joinSeries "XPONENTIAL Europe" is not a series in the app or earlier in this file
+SKIP event ila26: joinSeries "ILA Berlin" is not a series in the app or earlier in this file
+SKIP event eudex26: joinSeries "EUDEX" is not a series in the app or earlier in this file
+event sec26: "Security Essen 2026" 2026 Essen, DE (no dates) · page a55b9e8b · joins series "Security Essen" (named in the file)
+  person Alexander Tummes: EXISTS at Droniq (created earlier this run, sec24) → link · appears as speaker: EU- und nationales Luftfahrtrecht für Drohnen: Safety versus Security (II. Europäische Drohnen-Fachtagung) · page a55b9e8b
+  person Thilo Vogt: NEW contact @ Droniq · appears as panellist: Reconnaissance, Detection, Rescue: Drones and Autonomous Systems in Civil Protection (Blaulichtforum) · page bf43fc02
+DRY RUN SUMMARY: 9 editions in the file · would load 6 (new series 4, joined an existing series 2: Security Essen) · presences exhibitor 2, presenter 1 · people 3 new, 3 linked · appearances speaker 5, panellist 1 · contact only 0 · held 0 · skipped/failed 3 · left out 0
+######## sirius-insights DRY RUN
+DRY RUN
+partner Sirius Insights → account [05f7fb6a-0417-4bd7-a7d8-464f52baf55e]
+event cne24: "Combined Naval Event 2024" 2024  (no dates) · page 262a9c06 · new series "Combined Naval Event"
+  presence Sirius Insights as exhibitor · page 262a9c06: "Sirius Insight was pleased to exhibit at Navy Leaders Combined Naval Event 2024"
+event euronaval24: "EURONAVAL" 2024  (no dates) · page 140b93eb · new series "EURONAVAL"
+  presence Sirius Insights as exhibitor · page 140b93eb: "A great four days at EURONAVAL welcoming naval delegations from around the world"
+event dsei25: "DSEI UK 2025" 2025 GB (no dates) · page ecdf09a1 · new series "DSEI UK"
+  presence Sirius Insights as exhibitor (booth Maritime Zone) · page ecdf09a1: "It was a pleasure to meet delegations and visitors at our stand in the Maritime "
+event dimdex26: "DIMDEX 2026" 2026 Doha, QA (no dates) · page 7c0206e5 · new series "DIMDEX"
+  presence Sirius Insights as exhibitor (booth UK Ministry of Defence stand, Hall 6, Stand H6-326) · page 7c0206e5: "Sirius Insight will be exhibiting at DIMDEX 2026 on the UK Ministry of Defence P"
+SKIP event wbsc26: "World Border Security Congress 2026" not on page 8b49c90d or its second pages
+DRY RUN SUMMARY: 5 editions in the file · would load 4 (new series 4, joined an existing series 0) · presences exhibitor 4 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+######## tpi DRY RUN
+DRY RUN
+partner TPI → account [5c8e508f-35f6-4043-8b3f-969333ace330]
+event roadshow24: "DJI Enterprise Roadshow 2024" 2024 PL 2024-05-21→2024-05-28 · page 27d7a916 · new series "DJI Enterprise Roadshow"
+  presence TPI as organiser · page 27d7a916: "Firma TPI rusza z nową trasą po Polsce prezentującą rozwiązania DJI Enterprise"
+event polsecure24: "POLSECURE" 2024 Kielce, PL 2024-04-23→2024-04-25 · page 23f673d6 · joins series "POLSECURE" (named in the file)
+  presence TPI as exhibitor · page 23f673d6: "POLSECURE &lsaquo; List of exhibitors &lsaquo; TPI SPÓŁKA Z OGRANICZONĄ ODPOWIED"
+event polsecure26: "POLSECURE" 2026 Kielce, PL 2026-04-21→2026-04-23 · page 9f082edd · joins series "POLSECURE" (named in the file)
+  presence TPI as exhibitor · page 9f082edd: "POLSECURE &lsaquo; List of exhibitors &lsaquo; TPI SPÓŁKA Z OGRANICZONĄ ODPOWIED"
+event baltexpo25: "BALTEXPO 2025" 2025 Gdańsk, PL (no dates) · page 2b3f416f · new series "BALTEXPO"
+  presence TPI as exhibitor (booth A.13) · page 2b3f416f: "Stand number: A.13"
+event lasexpo26: "LAS-EXPO" 2026 Kielce, PL 2026-03-13→2026-03-15 · page 3e903147 · new series "LAS-EXPO"
+  presence TPI as exhibitor · page 3e903147: "Visit our booth to see firsthand how TPI technologies work for your success!"
+DRY RUN SUMMARY: 5 editions in the file · would load 5 (new series 3, joined an existing series 2: POLSECURE) · presences organiser 1, exhibitor 4 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+######## navigate DRY RUN
+DRY RUN
+partner Navigate → account [a97f642a-2675-49d7-a270-1a238aa254f8]
+event expogas25: "EXPO-GAS" 2025 Kielce, PL 2025-04-08→2025-04-10 · page 9b710dba · new series "EXPO-GAS"
+  presence Navigate as exhibitor · page 9b710dba: "EXPO-GAS &lsaquo; List of exhibitors &lsaquo; NAVIGATE SP. Z O.O."
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+######## wolf-avionic DRY RUN
+DRY RUN
+NOTE partner "Wolf Avionic" is not in the app yet: dry run only; every person counts as new unless a same-name person exists
+event localdrone26: "LocalDrone" 2026 Las Rozas, ES 2026-06-10→2026-06-10 · page 9ecbf89e · joins series "LocalDrone" (named in the file)
+  presence Wolf Avionic as sponsor · page 9ecbf89e: "con el patrocinio de Aeromedia y Wolf Avionic"
+  person Miguel Ángel Burgos: NEW contact @ Wolf Avionic as "CEO" · appears as panellist: Los drones en emergencias: preparación, emergencia y coordinación · page 8224ff61
+  person Juan José González: NEW contact @ Wolf Avionic as "jefe de operaciones UAS" · appears as panellist: Los drones en emergencias: preparación, emergencia y coordinación · page 9ecbf89e
+event dronexpo26: "DroneExpo 2026" 2026 Madrid, ES 2026-11-06→2026-11-06 · page bc948a80 · joins series "Tecnosec DRONExpo" (named in the file)
+  presence Wolf Avionic as presenter · page bc948a80: "junto a su partner tecnológico Wolf Avionic"
+  person Miguel Ángel Burgos: EXISTS at Wolf Avionic (created earlier this run, localdrone26) → link · appears as speaker: El ecosistema de drones de Sant Josep (with Policía Local de Sant Josep de sa Talaia) · page bc948a80
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: LocalDrone; Tecnosec DRONExpo) · presences sponsor 1, presenter 1 · people 2 new, 1 linked · appearances panellist 2, speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+######## topview DRY RUN
+DRY RUN
+partner Topview → account [aabc8ecd-8c77-495a-9aed-7c347c946ee4]
+event wetex25: "WETEX & Dubai Solar Show 2025" 2025 Dubai, AE 2025-09-30→2025-10-02 · page d1f83c82 · new series "WETEX & Dubai Solar Show"
+  presence Topview as exhibitor (booth Hall 6, Stand 6-F8) · page d1f83c82: "Stand nr. 6-F8 – Hall 6"
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+######## zephyr-uas DRY RUN
+DRY RUN
+partner Zephyr UAS → account [5f421926-1ef3-42d2-95c4-6c2999ba9137]
+event drontex24: "Drontex2024" 2024 SK (no dates) · page 3d0106ba · new series "Drontex2024"
+  presence Zephyr UAS as sponsor · page 3d0106ba: "our company was a golden partner of the Drontex2024 conference"
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 1, joined an existing series 0) · presences sponsor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+## Second dry runs
+DRY RUN
+partner Droniq → account [7c545200-6038-4d4f-a61a-630c7ab6be88]
+event aero24: "AERODRONES 2024" 2024 Friedrichshafen, DE (no dates) · page c21c6452 · new series "AERODRONES"
+  presence Droniq as exhibitor (booth Hall A2) · page c21c6452: "the Droniq stand was one of the most frequented places in Hall A2"
+  person Jan-Eric Putze: NEW contact @ Droniq as "CEO" · appears as speaker: current development status of Droniq's BOS Radar App · page c21c6452
+event aero25: "AERO Drones" 2025 Friedrichshafen, DE (no dates) · page 89d45574 · joins series "AERODRONES" (named in the file)
+  presence Droniq as exhibitor (booth hall B4, stand 400) · page 89d45574: "hall B4, stand 400"
+event aero25p: "AERO Drones" 2025 Friedrichshafen, DE (no dates) · page 89d45574 · joins series "AERODRONES" (named in the file)
+  presence Droniq as presenter · page 89d45574: "Presentations & panel discussions by Droniq at AERO Drones"
+event sec24: "Security Essen 2024" 2024 Essen, DE 2024-09-17→2024-09-20 · page cd7c1e6d · joins series "Security Essen" (named in the file)
+  person Alexander Tummes: NEW contact @ Droniq as "expert for aviation law" · appears as speaker: EU and national aviation law for drones: safety versus security · page cd7c1e6d
+  person Jan-Eric Putze: EXISTS at Droniq (created earlier this run, aero24) → link · appears as speaker: Drones and airspace - a perfect symbiosis? · page cd7c1e6d
+event husum25: "HUSUM WIND 2025" 2025 Husum, DE (no dates) · page 936cc344 · new series "HUSUM WIND"
+  person Alexander Tummes: EXISTS at Droniq (created earlier this run, sec24) → link · appears as speaker: Alles (r)Recht einfach – Rechtliche Rahmenbedingungen für Drohnenflüge an Onshore- und Offshore-Windkraftanlagen · page 936cc344
+event xpe26: "XPONENTIAL Europe" 2026 Düsseldorf, DE (no dates) · page 89b5ebc3 · joins series "XPONENTIAL Europe" (named in the file)
+  presence Droniq as presenter · page 89b5ebc3: "Droniq was also featured in the conference program"
+  person Ralph Schepp: NEW contact @ Droniq · appears as panellist: safe and scalable integration of drones into airspace (with Vladimír Foltín, EASA) · page 89b5ebc3
+  person Jan-Eric Putze: EXISTS at Droniq (created earlier this run, aero24) → link · contact only (page role "spokesperson" is not an appearance) · page 89b5ebc3
+event ila26: "ILA Berlin 2026" 2026 Berlin, DE (no dates) · page ad7a25d5 · joins series "ILA Berlin" (named in the file)
+  presence Droniq as exhibitor (booth DFS booth, Hall C / Booth 201) · page ad7a25d5: "DFS German Air Traffic Control booth, Hall C / Booth 201"
+  person Jan-Eric Putze: EXISTS at Droniq (created earlier this run, aero24) → link · appears as speaker: Airspace Sovereignty: An Integrated Approach to UTM and Drone Detection · page ad7a25d5
+event eudex26: "EUDEX 2026" 2026 Essen, DE 2026-09-22→2026-09-25 · page bf43fc02 · joins series "EUDEX" (named in the file)
+  presence Droniq as exhibitor (booth Hall 3, Booth 3A27) · page bf43fc02: "Visit us in Hall 3, Booth 3A27"
+event sec26: "Security Essen 2026" 2026 Essen, DE (no dates) · page a55b9e8b · joins series "Security Essen" (named in the file)
+  person Alexander Tummes: EXISTS at Droniq (created earlier this run, sec24) → link · appears as speaker: EU- und nationales Luftfahrtrecht für Drohnen: Safety versus Security (II. Europäische Drohnen-Fachtagung) · page a55b9e8b
+  person Thilo Vogt: NEW contact @ Droniq · appears as panellist: Reconnaissance, Detection, Rescue: Drones and Autonomous Systems in Civil Protection (Blaulichtforum) · page bf43fc02
+
+DRY RUN SUMMARY: 9 editions in the file · would load 9 (new series 4, joined an existing series 5: Security Essen; XPONENTIAL Europe; ILA Berlin; EUDEX) · presences exhibitor 4, presenter 2 · people 4 new, 5 linked · appearances speaker 6, panellist 2 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+DRY RUN
+partner Sirius Insights → account [05f7fb6a-0417-4bd7-a7d8-464f52baf55e]
+event cne24: "Combined Naval Event 2024" 2024  (no dates) · page 262a9c06 · new series "Combined Naval Event"
+  presence Sirius Insights as exhibitor · page 262a9c06: "Sirius Insight was pleased to exhibit at Navy Leaders Combined Naval Event 2024"
+event euronaval24: "EURONAVAL" 2024  (no dates) · page 140b93eb · new series "EURONAVAL"
+  presence Sirius Insights as exhibitor · page 140b93eb: "A great four days at EURONAVAL welcoming naval delegations from around the world"
+event dsei25: "DSEI UK 2025" 2025 GB (no dates) · page ecdf09a1 · new series "DSEI UK"
+  presence Sirius Insights as exhibitor (booth Maritime Zone) · page ecdf09a1: "It was a pleasure to meet delegations and visitors at our stand in the Maritime "
+event dimdex26: "DIMDEX 2026" 2026 Doha, QA (no dates) · page 7c0206e5 · new series "DIMDEX"
+  presence Sirius Insights as exhibitor (booth UK Ministry of Defence stand, Hall 6, Stand H6-326) · page 7c0206e5: "Sirius Insight will be exhibiting at DIMDEX 2026 on the UK Ministry of Defence P"
+event wbsc26: "World Border Security Congress" 2026 Vienna, AT (no dates) · page 8b49c90d · joins series "World Border Security Congress" (named in the file)
+  presence Sirius Insights as exhibitor (booth 26) · page 8b49c90d: "will be exhibiting at World Border Security Congress in Vienna on Stand 26"
+
+DRY RUN SUMMARY: 5 editions in the file · would load 5 (new series 4, joined an existing series 1: World Border Security Congress) · presences exhibitor 5 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+## WRITE securiton
+WRITE
+partner Securiton → account [730533f9-e71a-4511-9057-734a069755e2]
+ADDED event pp27: Perimeter Protection 2027 [6e2685d1-36a7-47f0-9ff1-174946ea2c13] · dates 2027-01-19→2027-01-21 · from "Perimeter Protection"
+  ADDED presence Securiton as exhibitor (booth Hall 2, Stand 302) · page cb352d1e: "At our stand 302 in Hall 2, our specialists will inform you"
+FOUND event sec26: Security Essen 2026 [76ff4a65-2165-4eb8-8a08-55870d2479a9] · dates 2026-09-22→2026-09-25 · from "Security Essen"
+  ADDED presence Securiton as exhibitor (booth Hall 7, Stand F12) · page d5db478d: "we will of course be there again this year as exhibitors. At our stand F12 in Ha"
+ADDED event eudex26: EUDEX 2026 [76ec6dc0-0d78-44c4-bef4-57aa85b4c98d] · dates 2026-09-22→2026-09-25 · from "EUDEX"
+  ADDED presence Securiton as exhibitor (booth 4B21) · page d5db478d: "Come and visit us at Stand 4B21"
+ADDED event sexpo26: SicherheitsExpo 2026 [c0c90151-ee88-4768-960a-5fb533db7eb0] · dates 2026-07-01→2026-07-02 · from "SicherheitsExpo"
+  ADDED presence Securiton as exhibitor (booth Hall 2, Stand J03) · page b46db2ce: "Visit us at our stand J03 in Hall 2"
+  CREATE person Christoph Süß → [68f957ba-3fff-4653-bcac-9a6659b727de] @ Securiton as "expert in drone detection and defence" · page b46db2ce
+    ADDED appearance Christoph Süß as speaker
+ADDED event ila26: ILA Berlin 2026 [d102e168-8518-43fc-b7a6-530c8277f260] · dates 2026-06-10→2026-06-14 · from "ILA Berlin"
+  ADDED presence Securiton as exhibitor (booth Hall D, Stand 470) · page 94077c86: "You will find us in Hall D at Stand 470"
+FOUND event gpec26: GPEC 2026 [6ad2f2c9-ece9-4f63-be66-6e39029985cb] · dates 2026-05-20→2026-05-22 · from "GPEC"
+  ADDED presence Securiton as exhibitor · page 2a1a7c11: "We at Securiton Germany are, of course, once again taking part in GPEC and will "
+ADDED event wbsc26: World Border Security Congress 2026 [5b0da47a-8062-4617-819b-f777b27e658d] · dates 2026-04-14→2026-04-16 · from "World Border Security Congress"
+  LINK person Christoph Süß → [68f957ba-3fff-4653-bcac-9a6659b727de] (already at Securiton)
+    ADDED appearance Christoph Süß as speaker
+ADDED event xpe26: XPONENTIAL Europe 2026 [42a18d22-7c71-4eb4-b32d-91bf7f4ce743] · dates 2026-03-24→2026-03-26 · from "XPONENTIAL Europe"
+  ADDED presence Securiton as exhibitor (booth Hall 1, Stand A39) · page 9d104567: "Meet us at our stand A39 in Hall 1"
+ADDED event etac26: Enforce Tac 2026 [e4ab9bd8-592d-4c04-bc2c-8eb55fe0aadd] · dates 2026-02-23→2026-02-25 · from "Enforce Tac"
+  ADDED presence Securiton as exhibitor (booth Hall 9, Stand 9-563) · page 33efab9e: "Come and visit us in Hall 9 Stand 9-563 in Nuremberg"
+
+WRITE SUMMARY: 9 editions in the file · loaded 9 (new series 7, joined an existing series 2: Security Essen; GPEC) · presences exhibitor 8 · people 1 new, 1 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+## WRITE droniq
+WRITE
+partner Droniq → account [7c545200-6038-4d4f-a61a-630c7ab6be88]
+ADDED event aero24: AERODRONES 2024 [77e8aa0b-2e51-4cb7-9c0a-68b2b4c33973] · from "AERODRONES 2024"
+  ADDED presence Droniq as exhibitor (booth Hall A2) · page c21c6452: "the Droniq stand was one of the most frequented places in Hall A2"
+  CREATE person Jan-Eric Putze → [832a3bd9-b728-439e-bd72-db64863ae19e] @ Droniq as "CEO" · page c21c6452
+    ADDED appearance Jan-Eric Putze as speaker
+ADDED event aero25: AERODRONES 2025 [c22cbbf7-bccb-4f1a-9337-a87fe1388bc4] · from "AERO Drones"
+  ADDED presence Droniq as exhibitor (booth hall B4, stand 400) · page 89d45574: "hall B4, stand 400"
+FOUND event aero25p: AERODRONES 2025 [c22cbbf7-bccb-4f1a-9337-a87fe1388bc4] · from "AERO Drones"
+  ADDED presence Droniq as presenter · page 89d45574: "Presentations & panel discussions by Droniq at AERO Drones"
+ADDED event sec24: Security Essen 2024 [0bc7a69c-b2d1-4249-a720-e9a177cbf30c] · dates 2024-09-17→2024-09-20 · from "Security Essen 2024"
+  CREATE person Alexander Tummes → [dfba00eb-3451-4b2d-9763-8700996d86c4] @ Droniq as "expert for aviation law" · page cd7c1e6d
+    ADDED appearance Alexander Tummes as speaker
+  LINK person Jan-Eric Putze → [832a3bd9-b728-439e-bd72-db64863ae19e] (already at Droniq)
+    ADDED appearance Jan-Eric Putze as speaker
+ADDED event husum25: HUSUM WIND 2025 [1114cd3b-018f-4ae7-b806-913d9fe89a0b] · from "HUSUM WIND 2025"
+  LINK person Alexander Tummes → [dfba00eb-3451-4b2d-9763-8700996d86c4] (already at Droniq)
+    ADDED appearance Alexander Tummes as speaker
+FOUND event xpe26: XPONENTIAL Europe 2026 [42a18d22-7c71-4eb4-b32d-91bf7f4ce743] · from "XPONENTIAL Europe"
+  ADDED presence Droniq as presenter · page 89b5ebc3: "Droniq was also featured in the conference program"
+  CREATE person Ralph Schepp → [35024683-bbb1-4c1b-80ac-b68a3604adc8] @ Droniq · page 89b5ebc3
+    ADDED appearance Ralph Schepp as panellist
+  LINK person Jan-Eric Putze → [832a3bd9-b728-439e-bd72-db64863ae19e] (already at Droniq)
+    contact only (page role "spokesperson" is not an appearance)
+FOUND event ila26: ILA Berlin 2026 [d102e168-8518-43fc-b7a6-530c8277f260] · from "ILA Berlin 2026"
+  ADDED presence Droniq as exhibitor (booth DFS booth, Hall C / Booth 201) · page ad7a25d5: "DFS German Air Traffic Control booth, Hall C / Booth 201"
+  LINK person Jan-Eric Putze → [832a3bd9-b728-439e-bd72-db64863ae19e] (already at Droniq)
+    ADDED appearance Jan-Eric Putze as speaker
+FOUND event eudex26: EUDEX 2026 [76ec6dc0-0d78-44c4-bef4-57aa85b4c98d] · dates 2026-09-22→2026-09-25 · from "EUDEX 2026"
+  ADDED presence Droniq as exhibitor (booth Hall 3, Booth 3A27) · page bf43fc02: "Visit us in Hall 3, Booth 3A27"
+FOUND event sec26: Security Essen 2026 [76ff4a65-2165-4eb8-8a08-55870d2479a9] · from "Security Essen 2026"
+  LINK person Alexander Tummes → [dfba00eb-3451-4b2d-9763-8700996d86c4] (already at Droniq)
+    ADDED appearance Alexander Tummes as speaker
+  CREATE person Thilo Vogt → [0bba43f9-a38a-4618-9579-5cc94cbc8a0a] @ Droniq · page bf43fc02
+    ADDED appearance Thilo Vogt as panellist
+
+WRITE SUMMARY: 9 editions in the file · loaded 9 (new series 4, joined an existing series 5: Security Essen; XPONENTIAL Europe; ILA Berlin; EUDEX) · presences exhibitor 4, presenter 2 · people 4 new, 5 linked · appearances speaker 6, panellist 2 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+
+## WRITE sirius-insights
+WRITE
+partner Sirius Insights → account [05f7fb6a-0417-4bd7-a7d8-464f52baf55e]
+ADDED event cne24: Combined Naval Event 2024 [93f5d85f-9dc1-4ead-ac7c-9b499d706031] · from "Combined Naval Event 2024"
+  ADDED presence Sirius Insights as exhibitor · page 262a9c06: "Sirius Insight was pleased to exhibit at Navy Leaders Combined Naval Event 2024"
+ADDED event euronaval24: EURONAVAL 2024 [d536c2ab-cbd0-4e62-b24b-27deaea79586] · from "EURONAVAL"
+  ADDED presence Sirius Insights as exhibitor · page 140b93eb: "A great four days at EURONAVAL welcoming naval delegations from around the world"
+ADDED event dsei25: DSEI UK 2025 [2ce5a145-9905-49f2-b44d-37f6681493ba] · from "DSEI UK 2025"
+  ADDED presence Sirius Insights as exhibitor (booth Maritime Zone) · page ecdf09a1: "It was a pleasure to meet delegations and visitors at our stand in the Maritime "
+ADDED event dimdex26: DIMDEX 2026 [1b46e34c-fa50-4781-b88a-c0f86be8c76f] · from "DIMDEX 2026"
+  ADDED presence Sirius Insights as exhibitor (booth UK Ministry of Defence stand, Hall 6, Stand H6-326) · page 7c0206e5: "Sirius Insight will be exhibiting at DIMDEX 2026 on the UK Ministry of Defence P"
+FOUND event wbsc26: World Border Security Congress 2026 [5b0da47a-8062-4617-819b-f777b27e658d] · from "World Border Security Congress"
+  ADDED presence Sirius Insights as exhibitor (booth 26) · page 8b49c90d: "will be exhibiting at World Border Security Congress in Vienna on Stand 26"
+
+WRITE SUMMARY: 5 editions in the file · loaded 5 (new series 4, joined an existing series 1: World Border Security Congress) · presences exhibitor 5 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+## WRITE tpi
+WRITE
+partner TPI → account [5c8e508f-35f6-4043-8b3f-969333ace330]
+ADDED event roadshow24: DJI Enterprise Roadshow 2024 [fd276ba7-61f9-4a5e-a8c5-5f756c088d53] · dates 2024-05-21→2024-05-28 · from "DJI Enterprise Roadshow 2024"
+  ADDED presence TPI as organiser · page 27d7a916: "Firma TPI rusza z nową trasą po Polsce prezentującą rozwiązania DJI Enterprise"
+FOUND event polsecure24: POLSECURE 2024 [9e95433a-9c0e-4b8b-be35-65e049630fa1] · dates 2024-04-23→2024-04-25 · from "POLSECURE"
+  ADDED presence TPI as exhibitor · page 23f673d6: "POLSECURE &lsaquo; List of exhibitors &lsaquo; TPI SPÓŁKA Z OGRANICZONĄ ODPOWIED"
+FOUND event polsecure26: POLSECURE 2026 [bee18770-dd21-45c4-a378-515162dbb6a0] · dates 2026-04-21→2026-04-23 · from "POLSECURE"
+  ADDED presence TPI as exhibitor · page 9f082edd: "POLSECURE &lsaquo; List of exhibitors &lsaquo; TPI SPÓŁKA Z OGRANICZONĄ ODPOWIED"
+ADDED event baltexpo25: BALTEXPO 2025 [1487f7e4-6943-4470-b015-c785bf510030] · from "BALTEXPO 2025"
+  ADDED presence TPI as exhibitor (booth A.13) · page 2b3f416f: "Stand number: A.13"
+ADDED event lasexpo26: LAS-EXPO 2026 [9830368f-328d-400c-aae7-bc207aa35cb9] · dates 2026-03-13→2026-03-15 · from "LAS-EXPO"
+  ADDED presence TPI as exhibitor · page 3e903147: "Visit our booth to see firsthand how TPI technologies work for your success!"
+
+WRITE SUMMARY: 5 editions in the file · loaded 5 (new series 3, joined an existing series 2: POLSECURE) · presences organiser 1, exhibitor 4 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+## WRITE navigate
+WRITE
+partner Navigate → account [a97f642a-2675-49d7-a270-1a238aa254f8]
+ADDED event expogas25: EXPO-GAS 2025 [95f8871d-f379-43d6-9957-31658de64c44] · dates 2025-04-08→2025-04-10 · from "EXPO-GAS"
+  ADDED presence Navigate as exhibitor · page 9b710dba: "EXPO-GAS &lsaquo; List of exhibitors &lsaquo; NAVIGATE SP. Z O.O."
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+## WRITE wolf-avionic
+WRITE
+partner Wolf Avoinic → account [cc4bad20-9875-4101-a7e0-4714092430e0]
+FOUND event localdrone26: LocalDrone 2026 [a9ced23d-fcdd-4db9-a2cc-4cd577d4224c] · dates 2026-06-10→2026-06-10 · from "LocalDrone"
+  ADDED presence Wolf Avoinic as sponsor · page 9ecbf89e: "con el patrocinio de Aeromedia y Wolf Avionic"
+  CREATE person Miguel Ángel Burgos → [ff3578fd-6a0c-42f0-91f4-926c75245dc1] @ Wolf Avoinic as "CEO" · page 8224ff61
+    ADDED appearance Miguel Ángel Burgos as panellist
+  CREATE person Juan José González → [114de033-5e6a-4c89-998a-295a50f50434] @ Wolf Avoinic as "jefe de operaciones UAS" · page 9ecbf89e
+    ADDED appearance Juan José González as panellist
+FOUND event dronexpo26: Tecnosec DRONExpo 2026 [c127f34e-18b0-4393-9ce1-d3da3c2c9f53] · dates 2026-11-06→2026-11-06 · from "DroneExpo 2026"
+  ADDED presence Wolf Avoinic as presenter · page bc948a80: "junto a su partner tecnológico Wolf Avionic"
+  LINK person Miguel Ángel Burgos → [ff3578fd-6a0c-42f0-91f4-926c75245dc1] (already at Wolf Avoinic)
+    ADDED appearance Miguel Ángel Burgos as speaker
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: LocalDrone; Tecnosec DRONExpo) · presences sponsor 1, presenter 1 · people 2 new, 1 linked · appearances panellist 2, speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+## WRITE topview
+WRITE
+partner Topview → account [aabc8ecd-8c77-495a-9aed-7c347c946ee4]
+ADDED event wetex25: WETEX & Dubai Solar Show 2025 [af199584-56fd-4777-ad2d-c227fb63191b] · dates 2025-09-30→2025-10-02 · from "WETEX & Dubai Solar Show 2025"
+  ADDED presence Topview as exhibitor (booth Hall 6, Stand 6-F8) · page d1f83c82: "Stand nr. 6-F8 – Hall 6"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+## WRITE zephyr-uas
+WRITE
+partner Zephyr UAS → account [5f421926-1ef3-42d2-95c4-6c2999ba9137]
+ADDED event drontex24: Drontex 2024 [36c61169-9f0a-4385-ad9b-2617f0e3f816] · from "Drontex"
+  ADDED presence Zephyr UAS as sponsor · page 3d0106ba: "our company was a golden partner of the Drontex2024 conference"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 1, joined an existing series 0) · presences sponsor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+## Series check after the writes (series | editions)
+All new series names equal the event name on the page without the year. Joined on purpose: 'AERO Drones' 2025 -> AERODRONES, 'DroneExpo 2026' -> Tecnosec DRONExpo, 'POLSECURE' -> POLSECURE, 'Security Essen 2024/2026' -> Security Essen.
+
+## Overlap (accounts and partners per edition, after the writes)
+GPEC 2026: accounts 4: Federal Agency for Technical Relief (THW) (presenter); Federal Agency for Technical Relief (THW) [person]; Federal Office of Civil Protection and Disaster Assistance [person]; Augsburg Fire Department (Berufsfeuerwehr) [person]
+   partners: Securiton (exhibitor)
+POLSECURE 2024: accounts 0: 
+   partners: Inn Pro (exhibitor); TPI (exhibitor)
+POLSECURE 2026: accounts 5: Police General Headquarters (exhibitor); Border Guard Headquarters (exhibitor); State Fire Service Headquarters (delegation); Polish Medical Air Rescue (LPR) (delegation); Police General Headquarters [person]
+   partners: TPI (exhibitor)
+Security Essen 2024: accounts 1: Droniq [person]
+   partners: 
+Security Essen 2026: accounts 1: Droniq [person]
+   partners: Milestone Systems (exhibitor); Securiton (exhibitor)
+LocalDrone 2026: accounts 10: Community of Madrid [person]; Wolf Avoinic [person]; Alcobendas City Council [person]; Madrid 112 Security and Emergencies Agency (ASEM) [person]; Las Rozas de Madrid City Council [person]; Benalmádena City Council [person]; Fire Service of the Community of Madrid [person]; Civil Guard [person]; Madrid City Council [person]; Valencia Provincial Fire Consortium [person]
+   partners: Wolf Avoinic (sponsor)
+Tecnosec DRONExpo 2025: accounts 8: National Police (presenter); Military Emergencies Unit (presenter); Civil Guard (presenter); Customs Surveillance Service (presenter); Madrid City Council (presenter); Madrid City Council [person]; Civil Guard [person]; National Police [person]
+   partners: 
+Tecnosec DRONExpo 2026: accounts 5: Madrid City Council (exhibitor); Civil Guard [person]; Sant Josep de sa Talaia Town Council [person]; Madrid City Council [person]; Wolf Avoinic [person]
+   partners: Wolf Avoinic (presenter)
+Perimeter Protection 2027: accounts 0: 
+   partners: Securiton (exhibitor)
+EUDEX 2026: accounts 0: 
+   partners: Securiton (exhibitor); Droniq (exhibitor)
+SicherheitsExpo 2026: accounts 1: Securiton [person]
+   partners: Securiton (exhibitor)
+ILA Berlin 2026: accounts 1: Droniq [person]
+   partners: Securiton (exhibitor); Droniq (exhibitor)
+World Border Security Congress 2026: accounts 1: Securiton [person]
+   partners: Sirius Insights (exhibitor)
+XPONENTIAL Europe 2026: accounts 1: Droniq [person]
+   partners: Securiton (exhibitor); Droniq (presenter)
+Enforce Tac 2026: accounts 0: 
+   partners: Securiton (exhibitor)
+Drontex 2024: accounts 0: 
+   partners: Zephyr UAS (sponsor)
+AERODRONES 2024: accounts 1: Droniq [person]
+   partners: Droniq (exhibitor)
+AERODRONES 2025: accounts 0: 
+   partners: Droniq (exhibitor); Droniq (presenter)
+HUSUM WIND 2025: accounts 1: Droniq [person]
+   partners: 
+Combined Naval Event 2024: accounts 0: 
+   partners: Sirius Insights (exhibitor)
+EURONAVAL 2024: accounts 0: 
+   partners: Sirius Insights (exhibitor)
+DSEI UK 2025: accounts 0: 
+   partners: Sirius Insights (exhibitor)
+DIMDEX 2026: accounts 0: 
+   partners: Sirius Insights (exhibitor)
+DJI Enterprise Roadshow 2024: accounts 0: 
+   partners: TPI (organiser)
+BALTEXPO 2025: accounts 0: 
+   partners: TPI (exhibitor)
+LAS-EXPO 2026: accounts 0: 
+   partners: TPI (exhibitor)
+EXPO-GAS 2025: accounts 0: 
+   partners: Navigate (exhibitor)
+WETEX & Dubai Solar Show 2025: accounts 0: 
+   partners: Topview (exhibitor)

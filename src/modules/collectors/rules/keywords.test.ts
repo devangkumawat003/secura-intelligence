@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DOCK_ONLY_AIRCRAFT, NATIVE_KEYWORDS, VENDOR_WORDS, keywordsFor, languageFor, languageForAgency } from "./keywords";
+import { DOCK_ONLY_AIRCRAFT, NATIVE_KEYWORDS, VENDOR_WORDS, agencyWordsFor, keywordsFor, languageFor, languageForAgency } from "./keywords";
+import { countryNewsQueries } from "./queries";
 import { wordSort } from "./word-sort";
 
 /** FR-SRC-4 native keywords: the Phase 0 words from docs/research/<cc>/country-map.md block H (owner, 6 Nov 2026). */
@@ -116,5 +117,23 @@ describe("FR-SRC-4 native keywords (Phase 0 country maps)", () => {
     ["Belediye drone istasyonu kurdu", "tr", "relevant"],
   ])("word sort: %s (%s) → %s", (text, lang, expected) => {
     expect(wordSort(text, lang).sort).toBe(expected);
+  });
+});
+
+describe("Belgian agency words (12 Nov 2026)", () => {
+  it("are in the Dutch list for the word sort", () => {
+    expect(keywordsFor("nl").agency).toEqual(expect.arrayContaining(["lokale politie", "politiezone", "hulpverleningszone"]));
+  });
+  it("lead Belgium's searches, not the Netherlands'", () => {
+    expect(agencyWordsFor("nl", "BE").slice(0, 3)).toEqual(["lokale politie", "politiezone", "hulpverleningszone"]);
+    expect(agencyWordsFor("nl", "NL")[0]).toBe("politie");
+    expect(new Set(agencyWordsFor("nl", "BE").map((w) => w.toLowerCase())).size).toBe(agencyWordsFor("nl", "BE").length);
+  });
+  it("Belgian country news searches start with them", () => {
+    const q = countryNewsQueries("nl", "BE", undefined, 0).map((x) => x.query);
+    expect(q[0]).toContain('"lokale politie"');
+    expect(q[1]).toContain("politiezone");
+    expect(q[2]).toContain("hulpverleningszone");
+    expect(countryNewsQueries("nl", "NL")[0]?.query.startsWith("politie ")).toBe(true);
   });
 });

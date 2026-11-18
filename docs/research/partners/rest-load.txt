@@ -1,0 +1,375 @@
+Partner events, batch rest (18 Nov 2026). Loader: scripts/research/load-partner-events.mts. Dry runs first (dry-1, then dry-2 for Sorabot after Terra Drone was written), then --write. Series check after the writes at the end.
+
+=== DRY RUNS
+##### advanced-media-amt
+DRY RUN
+partner Advanced Media AMT → account [ce5ee20b-087b-416d-a5aa-456761591942]
+event nestgen24: "NestGen" 2024  2024-02-24→2024-02-24 · page 8f607a64 · joins "NestGen"
+  person Pejman Ghorbani: NEW contact @ Advanced Media AMT · appears as speaker: Best Practices for Data Security in the Era of Drone Docks · page 8f607a64
+event mavic4launch25: "DJI MAVIC 4 PRO Product Launch" 2025 Abu Dhabi, AE 2025-05-22→2025-05-22 · page 39bc5964 · new series "DJI MAVIC 4 PRO Product Launch"
+  presence Advanced Media AMT as organiser · page 39bc5964: "Advanced Media would like to cordially invite you to the official launch of DJI "
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 1, joined an existing series 1: NestGen) · presences organiser 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### aerodyne
+DRY RUN
+partner Aerodyne → account [53f3e90c-dee4-4b6b-be09-740204ee49a3]
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Azfar Helmi: NEW contact @ Aerodyne · appears as speaker: [Case-Study] Optimizing Warehouse Asset Monitoring with Docked Drones · page 7bfc2ac2
+event lima25: "LANGKAWI INTERNATIONAL MARITIME AND AEROSPACE EXHIBITION" 2025 Langkawi, MY 2025-05-20→2025-05-24 · page 2b60a9de · new series "LANGKAWI INTERNATIONAL MARITIME AND AEROSPACE EXHIBITION"
+  presence Aerodyne as exhibitor (booth C014) · page 2b60a9de: "AERODYNE GROUP | MALAYSIA | C014"
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 1, joined an existing series 1: NestGen) · presences exhibitor 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### aeronex
+DRY RUN
+partner Aeronex → account [fda4d7d4-7f85-41ca-afab-ef1d9dd09225]
+event wps25: "World Police Summit 2025" 2025 Dubai, AE 2025-05-13→2025-05-15 · page a71248ed · joins "World Police Summit"
+  presence Aeronex as exhibitor · page a71248ed: "the GNSS.AE team visited the booth of our partner AERONEX, which showcased the l"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: World Police Summit) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### aisc
+DRY RUN
+partner AISC → account [fd75c6a7-bfd4-41b9-92c9-796fca0aaf83]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Arshad Bari: NEW contact @ AISC · appears as speaker: Autonomous Drone-as-First-Responder (ADFR) for Public Safety: How NEOM Is Benefiting from ADFR · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### asy-electronics
+DRY RUN
+partner ASY Electronics → account [e42eda7e-7257-4d2f-bc70-eb9b0e177cfc]
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Alexander Yap: NEW contact @ ASY Electronics · appears as speaker: Securing the Future by Addressing Complex Security Challenges · page 7bfc2ac2
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### dronehub
+DRY RUN
+partner DroneHub → account [d1ed82cb-e3fa-46ec-9f62-c3fc9d5b4155]
+event dronetecx25: "DroneTECX 2025" 2025 Lagos, NG (no dates) · page 0e515d79 · new series "DroneTECX"
+  presence DroneHub as exhibitor · page 0e515d79: "As both an exhibitor and conference speaker, Dronehub Africa had a front-row sea"
+  presence DroneHub as presenter · page 0e515d79: "As both an exhibitor and conference speaker, Dronehub Africa had a front-row sea"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 1, joined an existing series 0) · presences exhibitor 1, presenter 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### fs-systems
+DRY RUN
+partner FS Systems → account [4dcdb2f2-10e9-44bb-b375-8e03f77999bb]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Robert Peacock: NEW contact @ FS Systems · appears as speaker: Building a Proactive Mine Security Program at FQM Kansanshi with Autonomous Drones · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### hdrt
+DRY RUN
+partner HDRT → account [6fcba28a-d6a8-4853-a191-d7f93b5dcf5d]
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Wilmur Lubbe: NEW contact @ HDRT · appears as speaker: BVLOS-Approved Mobilization and Application of Perimeter Security in a Residential Estate · page 7bfc2ac2
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### hover-uav
+DRY RUN
+partner Hover UAV → account [699eb351-df20-4e8f-a49e-48988d3af729]
+event nestgen24: "NestGen" 2024  2024-02-24→2024-02-24 · page 8f607a64 · joins "NestGen"
+  person Jackie Dujmovic: NEW contact @ Hover UAV · appears as speaker: Building Blocks of a Successful Drone -in-a-Box Trial Program · page 8f607a64
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Dylan Bishop: NEW contact @ Hover UAV · appears as speaker: Navigating BVLOS Compliance for Remote Operations Center (ROC) · page 7bfc2ac2
+  person Jackie Dujmovic: EXISTS at Hover UAV (created earlier this run, nestgen24) → link · appears as speaker: Navigating BVLOS Compliance for Remote Operations Center (ROC) · page 7bfc2ac2
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: NestGen) · presences 0 · people 2 new, 1 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### ibn-firnas-drone-center
+DRY RUN
+partner Ibn Firnas Drone Center → account [3ce0736e-6663-4827-91cf-4245e5c7bc22]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Mohammed Kapadia: NEW contact @ Ibn Firnas Drone Center · appears as speaker: Detecting Illegal Dumping and Encroachment Across OQGN's Gas Pipelines with AI Change Detection · page a004b046
+event firnas25: "Ibn Firnas Summit" 2025 Muscat, OM (no dates) · page e26a6a5b · new series "Ibn Firnas Summit"
+  presence Ibn Firnas Drone Center as organiser · page e26a6a5b: "Organised by Ibn Firnas Drone Center in partnership with Ministry of Housing and"
+  person Mohammed bin Abdullah al Harthy: NEW contact @ Ibn Firnas Drone Center as "CEO" · contact only (page role "spokesperson" is not an appearance) · page e26a6a5b
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 1, joined an existing series 1: NestGen) · presences organiser 1 · people 2 new, 0 linked · appearances speaker 1 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+##### ripper-corp
+DRY RUN
+partner Ripper Corp → account [6a34b5ce-3f15-45c3-a5b6-3807036b53e2]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Jason Young: NEW contact @ Ripper Corp · appears as speaker: Running Automated Livestock and Water-Trough Monitoring Across Midfield's Farms with Docked Drones · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### sensorem
+DRY RUN
+partner Sensorem → account [8b28febf-3b5f-444c-b7e3-e9e5dda7a0ac]
+event nestgen24: "NestGen" 2024  2024-02-24→2024-02-24 · page 8f607a64 · joins "NestGen"
+  person Ed Boxall: NEW contact @ Sensorem · appears as speaker: Building Blocks of a Successful Drone -in-a-Box Trial Program · page 8f607a64
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Cooper Smart: NEW contact @ Sensorem · appears as speaker: AI-powered Industrial Site Operations with SensHub in Regional Australia · page 7bfc2ac2
+  person Ed Boxall: EXISTS at Sensorem (created earlier this run, nestgen24) → link · appears as speaker: AI-powered Industrial Site Operations with SensHub in Regional Australia · page 7bfc2ac2
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: NestGen) · presences 0 · people 2 new, 1 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### ssass-holdings
+DRY RUN
+partner SSASS Holdings → account [c439255f-dfff-4422-a828-6c5f2add7a18]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Dean Polley: NEW contact @ SSASS Holdings · appears as speaker: How Siyanda Bakgatla Built First-of-Its-Kind Docked Drone Operations at a Platinum Mine · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### yarra-drones
+DRY RUN
+partner Yarra Drones → account [c1d3de85-4553-45b5-957d-600f17330a26]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Ravi Murty: NEW contact @ Yarra Drones · appears as speaker: How Latrobe City Council Built Australia's First OEM-Agnostic Drone Command Centre · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### ninetenths
+DRY RUN
+partner NineTenths → account [df56173c-4d69-4b2c-955b-ae1f921e14df]
+event sadex25: "SADEX 2025" 2025 Riyadh, SA 2025-09-01→2025-09-03 · page 77d9d4a9 · new series "SADEX"
+  presence NineTenths as exhibitor (booth B7) · page 77d9d4a9: "Location: Stand B7, Riyadh Front Exhibitions and Conferences Center"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### terradrone
+DRY RUN
+partner TerraDrone → account [779d0579-e531-40c0-9302-3de1e561f6db]
+event leap24: "LEAP" 2024 Riyadh, SA 2024-03-04→2024-03-07 · page 55821619 · new series "LEAP"
+  presence TerraDrone as exhibitor (booth H3.A148) · page 55821619: "We invite all attendees to visit our booth at the startup zone H3.A148"
+  person Kota Kandori: NEW contact @ TerraDrone as "CEO General Manager of Terra Drone Arabia and Director of Terra Drone Corporation" · contact only (page role "spokesperson" is not an appearance) · page 55821619
+event fmf25: "Future Minerals Forum 2025" 2025 Riyadh, SA 2025-01-14→2025-01-16 · page 19abd096 · new series "Future Minerals Forum"
+  presence TerraDrone as exhibitor (booth Hub of Excellence, TB-02) · page 19abd096: "Exhibiting at the Hub of Excellence, Booth TB-02"
+  person Mahmoud Attia: NEW contact @ TerraDrone as "Technical & Business Director of Terra Drone Arabia" · contact only (page role "spokesperson" is not an appearance) · page 19abd096
+event cspi25: "国際 建設・測量展" 2025 Chiba, JP 2025-06-18→2025-06-21 · page 11f6dfc2 · new series "国際 建設・測量展"
+  presence TerraDrone as exhibitor · page 11f6dfc2: "「第7回 国際 建設・測量展(CSPI-EXPO2025)」に出展します"
+event highways25: "Highways Saudi Arabia 2025" 2025 Riyadh, SA 2025-10-19→2025-10-20 · page f56fd868 · new series "Highways Saudi Arabia"
+  presence TerraDrone as sponsor · page f56fd868: "announced its participation as a Silver Sponsor at Highways Saudi Arabia 2025"
+  person Ryan Hadi: NEW contact @ TerraDrone as "Country Manager of Terra Drone Arabia" · contact only (page role "spokesperson" is not an appearance) · page f56fd868
+
+DRY RUN SUMMARY: 4 editions in the file · would load 4 (new series 4, joined an existing series 0) · presences exhibitor 3, sponsor 1 · people 3 new, 0 linked · appearances 0 · contact only 3 · held 0 · skipped/failed 0 · left out 0
+##### sorabot
+DRY RUN
+partner Sorabot → account [262ca517-40b9-4010-91f6-3790bb07d800]
+event kobe25: "震災と未来のこうべ博" 2025 Kobe, JP 2025-04-26→2025-04-27 · page a38b2299 · new series "震災と未来のこうべ博"
+  presence Sorabot as exhibitor · page a38b2299: "震災と未来のこうべ博 @兵庫県神戸市 メリケンパーク RedDotDroneJapan株式会社と共同出展"
+event demo25: "DJI Dock3デモ飛行会 in 千葉県君津市" 2025 Kimitsu, JP 2025-05-09→2025-05-09 · page a38b2299 · new series "DJI Dock3デモ飛行会 in 千葉県君津市"
+  presence Sorabot as organiser · page a38b2299: "主催 合同会社SORABOT、Dアカデミー株式会社"
+SKIP event cspi25: joinSeries "国際 建設・測量展" is not a series in the app or earlier in this file
+
+DRY RUN SUMMARY: 3 editions in the file · would load 2 (new series 2, joined an existing series 0) · presences exhibitor 1, organiser 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+##### systronics
+DRY RUN
+partner Systronics → account [45c37e4b-9a4f-4cca-88e8-c6aff6c0939a]
+event dta24: "DronTech Asia 2024" 2024 Bangkok, TH 2024-11-25→2024-11-27 · page d4b6c1f6 · new series "DronTech Asia"
+  presence Systronics as exhibitor · page d4b6c1f6: "DronTech Asia 2024 Exhibitors: ST Engineering, SYSTRONICS"
+event dta26: "DronTech Asia 2026" 2026 Bangkok, TH 2026-11-11→2026-11-13 · page b6809411 · new series "DronTech Asia"
+  presence Systronics as presenter · page b6809411: "Indoor demonstrations will feature ONCOMMAND, Disaster Response ID4 Association "
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 2, joined an existing series 0) · presences exhibitor 1, presenter 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### iot-squared
+DRY RUN
+partner IoT squared → account [5bb5407b-0f10-40b6-8061-78ea9ce59540]
+event scewc25: "SCEWC" 2025 ES (no dates) · page 149eba0c · new series "SCEWC"
+  presence IoT squared as exhibitor (booth Hall 3, Stand D101) · page 149eba0c: "Find iot squared in our Exhibition Area, Stand D101 in Hall 3."
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+DRY RUN
+partner Sorabot → account [262ca517-40b9-4010-91f6-3790bb07d800]
+event kobe25: "震災と未来のこうべ博" 2025 Kobe, JP 2025-04-26→2025-04-27 · page a38b2299 · new series "震災と未来のこうべ博"
+  presence Sorabot as exhibitor · page a38b2299: "震災と未来のこうべ博 @兵庫県神戸市 メリケンパーク RedDotDroneJapan株式会社と共同出展"
+event demo25: "DJI Dock3デモ飛行会 in 千葉県君津市" 2025 Kimitsu, JP 2025-05-09→2025-05-09 · page a38b2299 · new series "DJI Dock3デモ飛行会 in 千葉県君津市"
+  presence Sorabot as organiser · page a38b2299: "主催 合同会社SORABOT、Dアカデミー株式会社"
+event cspi25: "CSPI" 2025 Chiba, JP 2025-06-18→2025-06-21 · page a38b2299 · joins series "国際 建設・測量展" (named in the file)
+  presence Sorabot as exhibitor · page a38b2299: "CSPI @千葉県千葉市 幕張メッセ Atos株式会社と共同出展"
+
+DRY RUN SUMMARY: 3 editions in the file · would load 3 (new series 2, joined an existing series 1: 国際 建設・測量展) · presences exhibitor 2, organiser 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+=== WRITES
+##### advanced-media-amt
+WRITE
+partner Advanced Media AMT → account [ce5ee20b-087b-416d-a5aa-456761591942]
+FOUND event nestgen24: 2024 [e561b41e-5a39-4612-b9a2-8fbececd7719] · dates 2024-02-24→2024-02-24 · from "NestGen"
+  CREATE person Pejman Ghorbani → [dff1bcc4-5843-4ab1-ab9b-bcefade0a919] @ Advanced Media AMT · page 8f607a64
+    ADDED appearance Pejman Ghorbani as speaker
+ADDED event mavic4launch25: DJI MAVIC 4 PRO Product Launch 2025 [c177a86d-4e91-407e-83ea-84b8c643f662] · dates 2025-05-22→2025-05-22 · from "DJI MAVIC 4 PRO Product Launch"
+  ADDED presence Advanced Media AMT as organiser · page 39bc5964: "Advanced Media would like to cordially invite you to the official launch of DJI "
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 1, joined an existing series 1: NestGen) · presences organiser 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### aerodyne
+WRITE
+partner Aerodyne → account [53f3e90c-dee4-4b6b-be09-740204ee49a3]
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Azfar Helmi → [8db711ad-db0f-49d6-b84f-39a09e937f36] @ Aerodyne · page 7bfc2ac2
+    ADDED appearance Azfar Helmi as speaker
+ADDED event lima25: LANGKAWI INTERNATIONAL MARITIME AND AEROSPACE EXHIBITION 2025 [e8762157-20d4-47c1-a5bf-b46728220faf] · dates 2025-05-20→2025-05-24 · from "LANGKAWI INTERNATIONAL MARITIME AND AEROSPACE EXHIBITION"
+  ADDED presence Aerodyne as exhibitor (booth C014) · page 2b60a9de: "AERODYNE GROUP | MALAYSIA | C014"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 1, joined an existing series 1: NestGen) · presences exhibitor 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### aeronex
+WRITE
+partner Aeronex → account [fda4d7d4-7f85-41ca-afab-ef1d9dd09225]
+FOUND event wps25: 2025 [acd171e0-0c41-4a74-92b7-777ec527c7af] · dates 2025-05-13→2025-05-15 · from "World Police Summit 2025"
+  ADDED presence Aeronex as exhibitor · page a71248ed: "the GNSS.AE team visited the booth of our partner AERONEX, which showcased the l"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: World Police Summit) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### aisc
+WRITE
+partner AISC → account [fd75c6a7-bfd4-41b9-92c9-796fca0aaf83]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Arshad Bari → [a8a92db0-06ed-42e5-9fc0-9a4caba6401b] @ AISC · page a004b046
+    ADDED appearance Arshad Bari as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### asy-electronics
+WRITE
+partner ASY Electronics → account [e42eda7e-7257-4d2f-bc70-eb9b0e177cfc]
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Alexander Yap → [ca8c04a1-2752-4ca1-8e20-90e74362dd30] @ ASY Electronics · page 7bfc2ac2
+    ADDED appearance Alexander Yap as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### dronehub
+WRITE
+partner DroneHub → account [d1ed82cb-e3fa-46ec-9f62-c3fc9d5b4155]
+ADDED event dronetecx25: DroneTECX 2025 [a409bed1-a84d-4ff9-bea6-b379af7d02f9] · from "DroneTECX 2025"
+  ADDED presence DroneHub as exhibitor · page 0e515d79: "As both an exhibitor and conference speaker, Dronehub Africa had a front-row sea"
+  ADDED presence DroneHub as presenter · page 0e515d79: "As both an exhibitor and conference speaker, Dronehub Africa had a front-row sea"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 1, joined an existing series 0) · presences exhibitor 1, presenter 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### fs-systems
+WRITE
+partner FS Systems → account [4dcdb2f2-10e9-44bb-b375-8e03f77999bb]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Robert Peacock → [68375e55-bc67-4872-9a6f-aa16463040c8] @ FS Systems · page a004b046
+    ADDED appearance Robert Peacock as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### hdrt
+WRITE
+partner HDRT → account [6fcba28a-d6a8-4853-a191-d7f93b5dcf5d]
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Wilmur Lubbe → [1bcb82ed-a1bc-45a1-a4e4-01b10aa1b28c] @ HDRT · page 7bfc2ac2
+    ADDED appearance Wilmur Lubbe as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### hover-uav
+WRITE
+partner Hover UAV → account [699eb351-df20-4e8f-a49e-48988d3af729]
+FOUND event nestgen24: 2024 [e561b41e-5a39-4612-b9a2-8fbececd7719] · dates 2024-02-24→2024-02-24 · from "NestGen"
+  CREATE person Jackie Dujmovic → [b7d60735-78a8-409a-a249-f101e41c6645] @ Hover UAV · page 8f607a64
+    ADDED appearance Jackie Dujmovic as speaker
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Dylan Bishop → [aea574f0-4176-4a57-b050-9be8e29a57a6] @ Hover UAV · page 7bfc2ac2
+    ADDED appearance Dylan Bishop as speaker
+  LINK person Jackie Dujmovic → [b7d60735-78a8-409a-a249-f101e41c6645] (already at Hover UAV)
+    ADDED appearance Jackie Dujmovic as speaker
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: NestGen) · presences 0 · people 2 new, 1 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### ibn-firnas-drone-center
+WRITE
+partner Ibn Firnas Drone Center → account [3ce0736e-6663-4827-91cf-4245e5c7bc22]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Mohammed Kapadia → [557edf31-da22-4489-bade-033d2b4d0f61] @ Ibn Firnas Drone Center · page a004b046
+    ADDED appearance Mohammed Kapadia as speaker
+ADDED event firnas25: Ibn Firnas Summit 2025 [35d59b6c-ec3d-4769-a550-bbda0b4b2b9f] · from "Ibn Firnas Summit"
+  ADDED presence Ibn Firnas Drone Center as organiser · page e26a6a5b: "Organised by Ibn Firnas Drone Center in partnership with Ministry of Housing and"
+  CREATE person Mohammed bin Abdullah al Harthy → [9e828f48-7e4f-4df9-bd0b-9c7e827b000a] @ Ibn Firnas Drone Center as "CEO" · page e26a6a5b
+    contact only (page role "spokesperson" is not an appearance)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 1, joined an existing series 1: NestGen) · presences organiser 1 · people 2 new, 0 linked · appearances speaker 1 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+##### ripper-corp
+WRITE
+partner Ripper Corp → account [6a34b5ce-3f15-45c3-a5b6-3807036b53e2]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Jason Young → [3ea527ce-bffa-4b56-87ef-646c8b4d5cd3] @ Ripper Corp · page a004b046
+    ADDED appearance Jason Young as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### sensorem
+WRITE
+partner Sensorem → account [8b28febf-3b5f-444c-b7e3-e9e5dda7a0ac]
+FOUND event nestgen24: 2024 [e561b41e-5a39-4612-b9a2-8fbececd7719] · dates 2024-02-24→2024-02-24 · from "NestGen"
+  CREATE person Ed Boxall → [84a2b4d4-d2be-4d77-aa11-33622e6c6342] @ Sensorem · page 8f607a64
+    ADDED appearance Ed Boxall as speaker
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Cooper Smart → [6311f482-c71d-4d80-8cf6-545ae5e18931] @ Sensorem · page 7bfc2ac2
+    ADDED appearance Cooper Smart as speaker
+  LINK person Ed Boxall → [84a2b4d4-d2be-4d77-aa11-33622e6c6342] (already at Sensorem)
+    ADDED appearance Ed Boxall as speaker
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: NestGen) · presences 0 · people 2 new, 1 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### ssass-holdings
+WRITE
+partner SSASS Holdings → account [c439255f-dfff-4422-a828-6c5f2add7a18]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Dean Polley → [2fa80be6-cbfa-441c-986e-b06b2095b6d1] @ SSASS Holdings · page a004b046
+    ADDED appearance Dean Polley as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### yarra-drones
+WRITE
+partner Yarra Drones → account [c1d3de85-4553-45b5-957d-600f17330a26]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Ravi Murty → [62705bba-c27c-4540-afd8-cf3cdf9479c8] @ Yarra Drones · page a004b046
+    ADDED appearance Ravi Murty as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### ninetenths
+WRITE
+partner NineTenths → account [df56173c-4d69-4b2c-955b-ae1f921e14df]
+ADDED event sadex25: SADEX 2025 [4a4d4ff9-8361-4e56-9370-8a2f400d4134] · dates 2025-09-01→2025-09-03 · from "SADEX 2025"
+  ADDED presence NineTenths as exhibitor (booth B7) · page 77d9d4a9: "Location: Stand B7, Riyadh Front Exhibitions and Conferences Center"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### terradrone
+WRITE
+partner TerraDrone → account [779d0579-e531-40c0-9302-3de1e561f6db]
+ADDED event leap24: LEAP 2024 [b19b29ae-a49b-48a7-b896-eb7fa67aea0c] · dates 2024-03-04→2024-03-07 · from "LEAP"
+  ADDED presence TerraDrone as exhibitor (booth H3.A148) · page 55821619: "We invite all attendees to visit our booth at the startup zone H3.A148"
+  CREATE person Kota Kandori → [39446d92-6bee-49e1-8734-a81f3f23ec8c] @ TerraDrone as "CEO General Manager of Terra Drone Arabia and Director of Terra Drone Corporation" · page 55821619
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event fmf25: Future Minerals Forum 2025 [47d4f10a-6511-41f6-a788-2bdda9d37fab] · dates 2025-01-14→2025-01-16 · from "Future Minerals Forum 2025"
+  ADDED presence TerraDrone as exhibitor (booth Hub of Excellence, TB-02) · page 19abd096: "Exhibiting at the Hub of Excellence, Booth TB-02"
+  CREATE person Mahmoud Attia → [c0d26ebf-d95b-4fb5-aaf2-a57bc62c3e8e] @ TerraDrone as "Technical & Business Director of Terra Drone Arabia" · page 19abd096
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event cspi25: 国際 建設・測量展 2025 [df014f6b-5717-443f-a0dc-fe6af2e0d156] · dates 2025-06-18→2025-06-21 · from "国際 建設・測量展"
+  ADDED presence TerraDrone as exhibitor · page 11f6dfc2: "「第7回 国際 建設・測量展(CSPI-EXPO2025)」に出展します"
+ADDED event highways25: Highways Saudi Arabia 2025 [2264a4f5-3410-4ba6-92d9-f06b9ee8644a] · dates 2025-10-19→2025-10-20 · from "Highways Saudi Arabia 2025"
+  ADDED presence TerraDrone as sponsor · page f56fd868: "announced its participation as a Silver Sponsor at Highways Saudi Arabia 2025"
+  CREATE person Ryan Hadi → [a8742f32-154f-45ca-bfa2-7369849de93c] @ TerraDrone as "Country Manager of Terra Drone Arabia" · page f56fd868
+    contact only (page role "spokesperson" is not an appearance)
+
+WRITE SUMMARY: 4 editions in the file · loaded 4 (new series 4, joined an existing series 0) · presences exhibitor 3, sponsor 1 · people 3 new, 0 linked · appearances 0 · contact only 3 · held 0 · skipped/failed 0 · left out 0
+##### systronics
+WRITE
+partner Systronics → account [45c37e4b-9a4f-4cca-88e8-c6aff6c0939a]
+ADDED event dta24: DronTech Asia 2024 [33d5c323-8c30-4708-b613-70a0cc2763db] · dates 2024-11-25→2024-11-27 · from "DronTech Asia 2024"
+  ADDED presence Systronics as exhibitor · page d4b6c1f6: "DronTech Asia 2024 Exhibitors: ST Engineering, SYSTRONICS"
+ADDED event dta26: DronTech Asia 2026 [0e999507-904a-4e12-978e-a035653506f3] · dates 2026-11-11→2026-11-13 · from "DronTech Asia 2026"
+  ADDED presence Systronics as presenter · page b6809411: "Indoor demonstrations will feature ONCOMMAND, Disaster Response ID4 Association "
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 2, joined an existing series 0) · presences exhibitor 1, presenter 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### iot-squared
+WRITE
+partner IoT squared → account [5bb5407b-0f10-40b6-8061-78ea9ce59540]
+ADDED event scewc25: SCEWC 2025 [d73028eb-acbb-408b-95be-d0714af828f2] · from "SCEWC"
+  ADDED presence IoT squared as exhibitor (booth Hall 3, Stand D101) · page 149eba0c: "Find iot squared in our Exhibition Area, Stand D101 in Hall 3."
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### sorabot
+WRITE
+partner Sorabot → account [262ca517-40b9-4010-91f6-3790bb07d800]
+ADDED event kobe25: 震災と未来のこうべ博 2025 [f3dafa0c-9458-4ce3-becc-3f27a7a35d82] · dates 2025-04-26→2025-04-27 · from "震災と未来のこうべ博"
+  ADDED presence Sorabot as exhibitor · page a38b2299: "震災と未来のこうべ博 @兵庫県神戸市 メリケンパーク RedDotDroneJapan株式会社と共同出展"
+ADDED event demo25: DJI Dock3デモ飛行会 in 千葉県君津市 2025 [f90a8ae9-9c10-438d-86b8-80b092046022] · dates 2025-05-09→2025-05-09 · from "DJI Dock3デモ飛行会 in 千葉県君津市"
+  ADDED presence Sorabot as organiser · page a38b2299: "主催 合同会社SORABOT、Dアカデミー株式会社"
+FOUND event cspi25: 国際 建設・測量展 2025 [df014f6b-5717-443f-a0dc-fe6af2e0d156] · dates 2025-06-18→2025-06-21 · from "CSPI"
+  ADDED presence Sorabot as exhibitor · page a38b2299: "CSPI @千葉県千葉市 幕張メッセ Atos株式会社と共同出展"
+
+WRITE SUMMARY: 3 editions in the file · loaded 3 (new series 2, joined an existing series 1: 国際 建設・測量展) · presences exhibitor 2, organiser 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+=== SERIES AND EDITIONS AFTER THE WRITES (series name = event name)
+[NestGen] NestGen | null | defd5371-dafc-473f-8e1c-a5afcdd8cf27 | [{"city":null,"year":2024,"start_date":"2024-02-24","edition_label":"2024"},{"city":null,"year":2025,"start_date":"2025-02-25","edition_label":"2025"},{"city":null,"year":2026,"start_date":"2026-09-29","edition_label":"2026"}]
+[World Police] World Police Summit | AE | 8490051a-27b2-47df-b2a2-b22376cfcba6 | [{"city":"Dubai","year":2025,"start_date":"2025-05-13","edition_label":"2025"},{"city":"Dubai","year":2026,"start_date":"2026-11-16","edition_label":"2026"}]
+[DronTech] DronTech Asia | TH | 89180410-bf1f-42c8-8888-f51ccc049f87 | [{"city":"Bangkok","year":2024,"start_date":"2024-11-25","edition_label":"2024"},{"city":"Bangkok","year":2026,"start_date":"2026-11-11","edition_label":"2026"}]
+[DJI MAVIC] DJI MAVIC 4 PRO Product Launch | AE | 91683891-23e4-4835-9858-9970e53c214c | [{"city":"Abu Dhabi","year":2025,"start_date":"2025-05-22","edition_label":"2025"}]
+[LANGKAWI] LANGKAWI INTERNATIONAL MARITIME AND AEROSPACE EXHIBITION | MY | 7011a83d-6ec4-4051-a3f7-8a6378b3f54b | [{"city":"Langkawi","year":2025,"start_date":"2025-05-20","edition_label":"2025"}]
+[DroneTECX] DroneTECX | NG | 1d56b5f8-d639-4d5c-bf6a-f4b21a285dc8 | [{"city":"Lagos","year":2025,"start_date":null,"edition_label":"2025"}]
+[Ibn Firnas] Ibn Firnas Summit | OM | 1d4646ef-b68d-44ee-8466-4bcc1bf264a3 | [{"city":"Muscat","year":2025,"start_date":null,"edition_label":"2025"}]
+[SADEX] SADEX | SA | 942432cb-47bb-448f-b69d-742c767f811b | [{"city":"Riyadh","year":2025,"start_date":"2025-09-01","edition_label":"2025"}]
+[LEAP] LEAP | SA | 379518f0-a5b5-4dbe-81a1-93a0d1c4c2af | [{"city":"Riyadh","year":2024,"start_date":"2024-03-04","edition_label":"2024"}]
+[Future Minerals] Future Minerals Forum | SA | 8cfefcc0-a210-4d8e-b295-69fdb3a35ff1 | [{"city":"Riyadh","year":2025,"start_date":"2025-01-14","edition_label":"2025"}]
+[建設] 国際 建設・測量展 | JP | 4d719650-d48d-4515-a3fe-ea9f33af0600 | [{"city":"Chiba","year":2025,"start_date":"2025-06-18","edition_label":"2025"}]
+[Highways] Highways Saudi Arabia | SA | 94123be7-2afa-4a8a-b0c9-b8c4c4984dfd | [{"city":"Riyadh","year":2025,"start_date":"2025-10-19","edition_label":"2025"}]
+[こうべ] 震災と未来のこうべ博 | JP | d23d3abf-aece-4612-99c5-b942dd8fce52 | [{"city":"Kobe","year":2025,"start_date":"2025-04-26","edition_label":"2025"}]
+[DJI Dock3] DJI Dock3デモ飛行会 in 千葉県君津市 | JP | 4af39531-94d2-48b3-891c-cd0bf3cf0f1b | [{"city":"Kimitsu","year":2025,"start_date":"2025-05-09","edition_label":"2025"}]
+[SCEWC] SCEWC | ES | 4e648a40-a3f1-45da-8405-256e2314d794 | [{"city":null,"year":2025,"start_date":null,"edition_label":"2025"}]

@@ -1,0 +1,29 @@
+West Mercia Police | West Mercia Police · 4 facts waiting
+
+#1 dock · second reader: wrong · {"count":3}
+   page: FOI 352670 | West Mercia Police · https://www.westmercia.police.uk/foi-ai/west-mercia-police/2024/august/foi-352670/ · published 2026-11-11 · [e948327b-16f0-4927-adad-6ae3fb3b9434]
+   - count = 3 · words: "How many drones do you have? 3"
+     second reader: The 3 is the number of drones, not a dock count.
+   - date = "2023" · words: "How much was spent in calendar year 2023 on drones? £5000"
+     second reader: 2023 is stated as a calendar year, not a full date with a year.
+   ids: c9fe473a-961e-43f4-a84d-727c8d948244,f7994235-7de0-4a97-b772-577ffd1b9bf4
+
+#2 stage · second reader: ok · {"stage":"pilot"}
+   page: FOI 352670 | West Mercia Police · https://www.westmercia.police.uk/foi-ai/west-mercia-police/2024/august/foi-352670/ · published 2026-11-11 · [e948327b-16f0-4927-adad-6ae3fb3b9434]
+   - stage = "pilot" · words: "Proof of concept in progress"
+     second reader: “Proof of concept in progress” supports an ongoing pilot.
+   ids: 1a078075-7496-4f78-8109-0f511c7215f9
+
+#3 money/tender · second reader: wrong · {"tender.estimatedValue":"£5000"}
+   page: FOI 352670 | West Mercia Police · https://www.westmercia.police.uk/foi-ai/west-mercia-police/2024/august/foi-352670/ · published 2026-11-11 · [e948327b-16f0-4927-adad-6ae3fb3b9434]
+   - tender.estimatedValue = "£5000" · words: "How much was spent in calendar year 2023 on drones? £5000"
+     second reader: The words state £5000 was spent, not a tender estimated value.
+   ids: 3f9bfc69-7d07-4bb1-93e6-6b34d19db73b
+
+#4 money/tender · second reader: missed · {"tender.estimatedValue":"£996k"}
+   page: FOI 352670 | West Mercia Police · https://www.westmercia.police.uk/foi-ai/west-mercia-police/2024/august/foi-352670/ · published 2026-11-11 · [e948327b-16f0-4927-adad-6ae3fb3b9434]
+   - tender.estimatedValue = "£996k" · words: "Roughly how much has been spent since contract start? £996k"
+     second reader: Found by the second reader.
+   - tender.estimatedValue = "£448k" · words: "How much was spent in calendar year 2023? £448k"
+     second reader: Found by the second reader.
+   ids: 7a03f364-eab0-4377-98e5-e8afb2ab3563,527e2c49-dc29-4607-83da-78e6c5040730

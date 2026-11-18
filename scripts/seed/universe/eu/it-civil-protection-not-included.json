@@ -1,0 +1,15 @@
+{
+  "country": "IT",
+  "not_included": [
+    {
+      "native_name": "Regional civil protection structures of the other regions",
+      "proof_url": "https://www.protezionecivile.gov.it/",
+      "reason": "In the other regions civil protection is a department of the Regione (no own register entry), so the Regione account stands for it (d.lgs. 1/2018 art. 11, page 3e3835b8)."
+    },
+    {
+      "native_name": "Organizzazioni di volontariato di protezione civile",
+      "proof_url": "https://www.protezionecivile.gov.it/",
+      "reason": "Volunteer associations (e.g. Nucleo ANC Alba, page 3aac904a); thousands of them, not the buying level. Left out."
+    }
+  ]
+}

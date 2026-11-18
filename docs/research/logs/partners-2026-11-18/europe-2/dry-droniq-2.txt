@@ -1,0 +1,28 @@
+DRY RUN
+partner Droniq → account [7c545200-6038-4d4f-a61a-630c7ab6be88]
+event aero24: "AERODRONES 2024" 2024 Friedrichshafen, DE (no dates) · page c21c6452 · new series "AERODRONES"
+  presence Droniq as exhibitor (booth Hall A2) · page c21c6452: "the Droniq stand was one of the most frequented places in Hall A2"
+  person Jan-Eric Putze: NEW contact @ Droniq as "CEO" · appears as speaker: current development status of Droniq's BOS Radar App · page c21c6452
+event aero25: "AERO Drones" 2025 Friedrichshafen, DE (no dates) · page 89d45574 · joins series "AERODRONES" (named in the file)
+  presence Droniq as exhibitor (booth hall B4, stand 400) · page 89d45574: "hall B4, stand 400"
+event aero25p: "AERO Drones" 2025 Friedrichshafen, DE (no dates) · page 89d45574 · joins series "AERODRONES" (named in the file)
+  presence Droniq as presenter · page 89d45574: "Presentations & panel discussions by Droniq at AERO Drones"
+event sec24: "Security Essen 2024" 2024 Essen, DE 2024-09-17→2024-09-20 · page cd7c1e6d · joins series "Security Essen" (named in the file)
+  person Alexander Tummes: NEW contact @ Droniq as "expert for aviation law" · appears as speaker: EU and national aviation law for drones: safety versus security · page cd7c1e6d
+  person Jan-Eric Putze: EXISTS at Droniq (created earlier this run, aero24) → link · appears as speaker: Drones and airspace - a perfect symbiosis? · page cd7c1e6d
+event husum25: "HUSUM WIND 2025" 2025 Husum, DE (no dates) · page 936cc344 · new series "HUSUM WIND"
+  person Alexander Tummes: EXISTS at Droniq (created earlier this run, sec24) → link · appears as speaker: Alles (r)Recht einfach – Rechtliche Rahmenbedingungen für Drohnenflüge an Onshore- und Offshore-Windkraftanlagen · page 936cc344
+event xpe26: "XPONENTIAL Europe" 2026 Düsseldorf, DE (no dates) · page 89b5ebc3 · joins series "XPONENTIAL Europe" (named in the file)
+  presence Droniq as presenter · page 89b5ebc3: "Droniq was also featured in the conference program"
+  person Ralph Schepp: NEW contact @ Droniq · appears as panellist: safe and scalable integration of drones into airspace (with Vladimír Foltín, EASA) · page 89b5ebc3
+  person Jan-Eric Putze: EXISTS at Droniq (created earlier this run, aero24) → link · contact only (page role "spokesperson" is not an appearance) · page 89b5ebc3
+event ila26: "ILA Berlin 2026" 2026 Berlin, DE (no dates) · page ad7a25d5 · joins series "ILA Berlin" (named in the file)
+  presence Droniq as exhibitor (booth DFS booth, Hall C / Booth 201) · page ad7a25d5: "DFS German Air Traffic Control booth, Hall C / Booth 201"
+  person Jan-Eric Putze: EXISTS at Droniq (created earlier this run, aero24) → link · appears as speaker: Airspace Sovereignty: An Integrated Approach to UTM and Drone Detection · page ad7a25d5
+event eudex26: "EUDEX 2026" 2026 Essen, DE 2026-09-22→2026-09-25 · page bf43fc02 · joins series "EUDEX" (named in the file)
+  presence Droniq as exhibitor (booth Hall 3, Booth 3A27) · page bf43fc02: "Visit us in Hall 3, Booth 3A27"
+event sec26: "Security Essen 2026" 2026 Essen, DE (no dates) · page a55b9e8b · joins series "Security Essen" (named in the file)
+  person Alexander Tummes: EXISTS at Droniq (created earlier this run, sec24) → link · appears as speaker: EU- und nationales Luftfahrtrecht für Drohnen: Safety versus Security (II. Europäische Drohnen-Fachtagung) · page a55b9e8b
+  person Thilo Vogt: NEW contact @ Droniq · appears as panellist: Reconnaissance, Detection, Rescue: Drones and Autonomous Systems in Civil Protection (Blaulichtforum) · page bf43fc02
+
+DRY RUN SUMMARY: 9 editions in the file · would load 9 (new series 4, joined an existing series 5: Security Essen; XPONENTIAL Europe; ILA Berlin; EUDEX) · presences exhibitor 4, presenter 2 · people 4 new, 5 linked · appearances speaker 6, panellist 2 · contact only 1 · held 0 · skipped/failed 0 · left out 0

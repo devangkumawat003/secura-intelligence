@@ -1,0 +1,327 @@
+# Partner events, batch americas: loader output (18 Nov 2026)
+# Dry runs (dry-1.txt; Seiler re-run after newSeries: dry-2-seiler.txt), then writes (write-1.txt).
+
+=== DRY RUN 1
+##### drone-nerds
+DRY RUN
+partner Drone Nerds → account [2c540071-690a-48a3-a313-f04d148eeb3e]
+event cuav26: "Commercial UAV Expo" 2026 Las Vegas, US 2026-09-01→2026-09-03 · page 252c7fd6 · new series "Commercial UAV Expo"
+  presence Drone Nerds as exhibitor (booth 831) · page 252c7fd6: "Drone Nerds, Booth 831."
+event elev25: "ElevateUAV Summit" 2025 Miami, US 2025-10-21→2025-10-22 · page e69be541 · new series "ElevateUAV Summit"
+  presence Drone Nerds as organiser · page e69be541: "The ElevateUAV Summit, hosted by Drone Nerds"
+event elev26: "ElevateUAV Summit" 2026 Hallandale Beach, US 2026-11-17→2026-11-18 · page 83a94b17 · new series "ElevateUAV Summit"
+  presence Drone Nerds as organiser · page 83a94b17: "Drone Nerds is bringing its ElevateUAV Summit back for a fourth year"
+event nsa24: "National Sheriffs Association’s Winter Conference" 2024 Washington DC, US 2024-02-03→2024-02-06 · page bf9bb048 · new series "National Sheriffs Association’s Winter Conference"
+  presence Drone Nerds as exhibitor (booth 27) · page bf9bb048: "Drone Nerds will be at NSA Winter Expo from February 3rd through February 6th at"
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Jeremy Schneiderman: NEW contact @ Drone Nerds · appears as panellist: AI-Powered Skies and the Future of Autonomous Drones · page 7bfc2ac2
+
+DRY RUN SUMMARY: 5 editions in the file · would load 5 (new series 4, joined an existing series 1: NestGen) · presences exhibitor 2, organiser 2 · people 1 new, 0 linked · appearances panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### multicopter-warehouse
+DRY RUN
+partner Multicopter Warehouse → account [9b719614-0bca-4d05-8d25-afd85bccb01e]
+event iacp26: "International Association of Chiefs of Police (IACP) Conference" 2026 US 2026-10-24→2026-10-27 · page 70401daa · joins "International Association of Chiefs of Police (IACP) Conference"
+  presence Multicopter Warehouse as exhibitor (booth 1489) · page 70401daa: "Visit Booth 1489 to explore the latest drone technology for law enforcement and "
+event edrs26: "Energy Drone and Robotics Summit" 2026 Houston, US (no dates) · page ecdaac22 · new series "Energy Drone and Robotics Summit"
+  presence Multicopter Warehouse as exhibitor (booth 407 (with FlytBase)) · page ecdaac22: "Visit us at Booth #407"
+event geoweek26: "GeoWeek" 2026 Denver, US 2026-02-16→2026-02-18 · page 4931311d · new series "GeoWeek"
+  presence Multicopter Warehouse as exhibitor (booth 1011) · page 4931311d: "Visit us at Booth #1011"
+event re26: "RE+ 2026" 2026 US 2026-11-17→2026-11-19 · page c00fa49d · new series "RE+"
+  presence Multicopter Warehouse as exhibitor (booth West Hall, W16110) · page c00fa49d: "MultiCopter Warehouse is exhibiting at RE+ 2026! Visit us in the West Hall at Bo"
+event tsps26: "2026 Texas Society of Professional Surveyors Conference" 2026 US 2026-10-07→2026-10-10 · page 0080165b · new series "Texas Society of Professional Surveyors Conference"
+  presence Multicopter Warehouse as exhibitor (booth 301 (with GeoShack)) · page 0080165b: "Visit Booth 301"
+
+DRY RUN SUMMARY: 5 editions in the file · would load 5 (new series 4, joined an existing series 1: International Association of Chiefs of Police (IACP) Conference) · presences exhibitor 5 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### volatus-aerospace
+DRY RUN
+partner Volatus Aerospace → account [412293a0-5dec-4413-acbb-70c3d7570796]
+event mass26: "Maritime & Arctic Security & Safety (MASS) Conference" 2026 St. John's, CA 2026-07-13→2026-07-16 · page 254c2e08 · new series "Maritime & Arctic Security & Safety (MASS) Conference"
+  presence Volatus Aerospace as exhibitor (booth 3) · page 254c2e08: "Visitors are invited to meet the Volatus team at Booth 3 throughout the conferen"
+event fia26: "Farnborough International Airshow" 2026 Farnborough, GB 2026-07-20→2026-07-24 · page 2600ca96 · new series "Farnborough International Airshow"
+  presence Volatus Aerospace as delegation (booth Canadian Pavilion) · page 2600ca96: "As part of the Team Canada delegation, Volatus will join leading Canadian aerosp"
+event nestgen24: "NestGen" 2024  2024-02-24→2024-02-24 · page 8f607a64 · joins "NestGen"
+  person Glen Lynch: NEW contact @ Volatus Aerospace · appears as panellist: CxO Panel Drone Autonomy Vision 2030 · page 8f607a64
+  person Reno Mathews: NEW contact @ Volatus Aerospace · appears as speaker: Mapping Out the US Regulatory Landscape · page 8f607a64
+
+DRY RUN SUMMARY: 3 editions in the file · would load 3 (new series 2, joined an existing series 1: NestGen) · presences exhibitor 1, delegation 1 · people 2 new, 0 linked · appearances panellist 1, speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### uvt
+DRY RUN
+partner UVT → account [5e692436-00b6-4530-8b24-65cb647c43d5]
+event nestgen24: "NestGen" 2024  2024-02-24→2024-02-24 · page 8f607a64 · joins "NestGen"
+  person Chris Fink: NEW contact @ UVT · appears as speaker: Best Practices for Data Security in the Era of Drone Docks · page 8f607a64
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Christopher Baker: NEW contact @ UVT · appears as speaker: Optimizing Facility Operations with Multi-Use Drone Fleets & Centralized Security Operations Center · page 7bfc2ac2
+  person Matt Rybar: NEW contact @ UVT · appears as speaker: Optimizing Facility Operations with Multi-Use Drone Fleets & Centralized Security Operations Center; Integrating Aerial Security with Enterprise-Grade Autonomous Drone Solutions · page 7bfc2ac2
+  person Chris Fink: EXISTS at UVT (created earlier this run, nestgen24) → link · appears as speaker: Integrating Aerial Security with Enterprise-Grade Autonomous Drone Solutions · page 7bfc2ac2
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Christopher Baker: EXISTS at UVT (created earlier this run, nestgen25) → link · appears as speaker: Enabling Drone as a First Responder for High-Value Residential Communities · page a004b046
+event uvtdemo25: "FotoKite & DJI Dock 3 Demonstration" 2025 US 2025-05-19→2025-05-19 · page 66cbd848 · new series "FotoKite & DJI Dock 3 Demonstration"
+  presence UVT as organiser · page 66cbd848: "Join Us for a Docked + Tethered Drone Demonstration at UVT's Innovation Center i"
+event uvtdemo24: "Michigan Remote Operations Demonstration" 2024 Fenton, US 2024-05-06→2024-05-06 · page 72244e0c · new series "Michigan Remote Operations Demonstration"
+  presence UVT as organiser · page 72244e0c: "a public safety drone demonstration hosted at the Unmanned Vehicle Technologies,"
+
+DRY RUN SUMMARY: 5 editions in the file · would load 5 (new series 2, joined an existing series 3: NestGen) · presences organiser 2 · people 3 new, 2 linked · appearances speaker 5 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### titan-protection
+DRY RUN
+partner Titan Protection → account [3e1ac94e-b51e-40bb-8fc3-e6dcb1115730]
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Ryan Smith: NEW contact @ Titan Protection · appears as speaker: AI-Powered Skies and the Future of Autonomous Drones; Advancing Security with Remote Pilots & Autonomous Response and Patrol · page 7bfc2ac2
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Ryan Smith: EXISTS at Titan Protection (created earlier this run, nestgen25) → link · appears as speaker: Blending Human Patrols & Autonomous Drones for 24/7 Perimeter Security · page a004b046
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: NestGen) · presences 0 · people 1 new, 1 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### akaki-kunchulia-consulting
+DRY RUN
+partner Akaki Kunchulia Consulting → account [7d5cc514-bc23-4b76-b54d-162be0f5bf71]
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Akaki Kunchulia: NEW contact @ Akaki Kunchulia Consulting · appears as speaker: Understanding the FAA Regulatory Framework for Docked BVLOS Operations · page 7bfc2ac2
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### uavlatam
+DRY RUN
+partner UAVLatam → account [f9ca7830-62a5-49a2-b2f9-06592cc73764]
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Juan Bergelund: NEW contact @ UAVLatam · appears as speaker: AI-Powered Detection with Docked Drones in High-Stakes Environments · page 7bfc2ac2
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### dslr-pros
+DRY RUN
+partner DSLR Pros → account [fe176cdf-5e08-44f5-b43d-603b726ef233]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Shanear Chiquette: NEW contact @ DSLR Pros · appears as speaker: Turnkey Autonomy in the Wild: Mobile Docking, BVLOS, and Managed Field Ops · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### walross-tech
+DRY RUN
+partner Walross Tech → account [10c47b36-5a8d-47e5-96bf-25da3b90ac06]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Rodrigo Mendoza: NEW contact @ Walross Tech · appears as speaker: Minimizing Fixed Camera Infrastructure in Large Industrial Sites with Autonomous Drones · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### martin-fablet
+DRY RUN
+partner Martin Fablet → account [4dc7132e-06dd-4e5c-a572-40ad4d25a526]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Federico De Hoyos: NEW contact @ Martin Fablet · appears as speaker: From a Gunshot Alert to a Drone Overhead in Minutes Across Montevideo, Uruguay · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### cp-galassi
+DRY RUN
+partner C.P Galassi Ltda → account [aa797e0b-7231-4d5c-828b-4f9e1ba1943b]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Carlos Galassi: NEW contact @ C.P Galassi Ltda · appears as speaker: How Bahia State Civil Police Monitored a Million-Person Crowd at the World's Biggest Street Party with Drones · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### exodrone
+DRY RUN
+partner ExoDrone → account [51e819a7-7f1a-48f6-9841-427634f9c374]
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Jean-Francois Pominville: NEW contact @ ExoDrone · appears as speaker: How GardaWorld Runs Drone-Powered Security from Exo Drone's Centralized Command Center · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### seiler
+DRY RUN
+partner Seiler → account [ba4bb4d7-8b81-426d-b54b-6d22931b47a3]
+event techday26: "Seiler 2nd Annual Tech Day" 2026 Noblesville, US 2026-01-27→2026-01-27 · page 215302cf · new series "Seiler 2nd Annual Tech Day"
+  presence Seiler as organiser · page 215302cf: "Seiler will host a free pre-conference Tech Day this January 27th, 2026!"
+CHECK event ispls26: "ISPLS Conference" would join the existing series "Conférence iSSUE" (score 0.62). Same event → add "join": true; different event → use the page's fuller name
+
+DRY RUN SUMMARY: 2 editions in the file · would load 1 (new series 1, joined an existing series 0) · presences organiser 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+##### flytbase
+DRY RUN
+partner FlytBase → account [1ea7c904-109c-4928-b3a6-cfe32e2b091a]
+event nestgen24: "NestGen" 2024  2024-02-24→2024-02-24 · page 8f607a64 · joins "NestGen"
+  person Achal Negi: NEW contact @ FlytBase · appears as speaker: Integrating Autonomous Enterprise Solutions with Docks · page 8f607a64
+  person Dhiraj Dhule: NEW contact @ FlytBase · appears as speaker: Integrating Autonomous Enterprise Solutions with Docks; Best Practices for Data Security in the Era of Drone Docks · page 8f607a64
+  person Nitin Gupta: NEW contact @ FlytBase · appears as panellist: CxO Panel Drone Autonomy Vision 2030 · page 8f607a64
+  person Neel Sharma: NEW contact @ FlytBase · appears as speaker: Getting Started with Autonomous Dock Operations · page 8f607a64
+  person Jeet Sigalkar: NEW contact @ FlytBase · appears as speaker: Getting Started with Autonomous Dock Operations · page 8f607a64
+event nestgen25: "NestGen" 2025  2025-02-25→2025-02-25 · page 7bfc2ac2 · joins "NestGen"
+  person Havish Bychapur: NEW contact @ FlytBase · appears as speaker: Role of UTM, FTS & DAA for Large-scale BVLOS Operations · page 7bfc2ac2
+  person Dhiraj Dhule: EXISTS at FlytBase (created earlier this run, nestgen24) → link · appears as speaker: Ensuring Enterprise-Grade Data Security with FlytBase Shield · page 7bfc2ac2
+  person Nitin Gupta: EXISTS at FlytBase (created earlier this run, nestgen24) → link · appears as speaker: AI-Powered Skies and the Future of Autonomous Drones · page 7bfc2ac2
+event nestgen26: "NestGen" 2026  2026-09-29→2026-09-29 · page a004b046 · joins "NestGen"
+  person Dhiraj Dhule: EXISTS at FlytBase (created earlier this run, nestgen24) → link · appears as speaker: Redefining Automated Drone Operations in Oil and Gas with an Asset-First Approach · page a004b046
+
+DRY RUN SUMMARY: 3 editions in the file · would load 3 (new series 0, joined an existing series 3: NestGen) · presences 0 · people 6 new, 3 linked · appearances speaker 8, panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+=== DRY RUN 2 (Seiler, ISPLS Conference as its own series)
+DRY RUN
+partner Seiler → account [ba4bb4d7-8b81-426d-b54b-6d22931b47a3]
+event techday26: "Seiler 2nd Annual Tech Day" 2026 Noblesville, US 2026-01-27→2026-01-27 · page 215302cf · new series "Seiler 2nd Annual Tech Day"
+  presence Seiler as organiser · page 215302cf: "Seiler will host a free pre-conference Tech Day this January 27th, 2026!"
+event ispls26: "ISPLS Conference" 2026 Noblesville, US (no dates) · page 215302cf · own new series "ISPLS Conference" (closest "Conférence iSSUE" 0.62, a different event)
+  presence Seiler as exhibitor (booth 101-104 and 121) · page 215302cf: "We will see you all at the conference at our booths #101-104 & 121"
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 2, joined an existing series 0) · presences organiser 1, exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+=== WRITE
+##### drone-nerds
+WRITE
+partner Drone Nerds → account [2c540071-690a-48a3-a313-f04d148eeb3e]
+ADDED event cuav26: Commercial UAV Expo 2026 [78e1b02f-d808-4d9b-a4ae-51c037474f45] · dates 2026-09-01→2026-09-03 · from "Commercial UAV Expo"
+  ADDED presence Drone Nerds as exhibitor (booth 831) · page 252c7fd6: "Drone Nerds, Booth 831."
+ADDED event elev25: ElevateUAV Summit 2025 [6b8af418-a947-44fd-a5e5-2436d6d433ba] · dates 2025-10-21→2025-10-22 · from "ElevateUAV Summit"
+  ADDED presence Drone Nerds as organiser · page e69be541: "The ElevateUAV Summit, hosted by Drone Nerds"
+ADDED event elev26: ElevateUAV Summit 2026 [88b62dd8-dfb9-4da7-8b16-236abf3c714e] · dates 2026-11-17→2026-11-18 · from "ElevateUAV Summit"
+  ADDED presence Drone Nerds as organiser · page 83a94b17: "Drone Nerds is bringing its ElevateUAV Summit back for a fourth year"
+ADDED event nsa24: National Sheriffs Association’s Winter Conference 2024 [2b21e7ff-228d-4259-a030-c9bd0ae257c9] · dates 2024-02-03→2024-02-06 · from "National Sheriffs Association’s Winter Conference"
+  ADDED presence Drone Nerds as exhibitor (booth 27) · page bf9bb048: "Drone Nerds will be at NSA Winter Expo from February 3rd through February 6th at"
+ADDED event nestgen25: NestGen 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Jeremy Schneiderman → [c4a33065-35d9-45ce-a427-d1694ac31b19] @ Drone Nerds · page 7bfc2ac2
+    ADDED appearance Jeremy Schneiderman as panellist
+
+WRITE SUMMARY: 5 editions in the file · loaded 5 (new series 4, joined an existing series 1: NestGen) · presences exhibitor 2, organiser 2 · people 1 new, 0 linked · appearances panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### multicopter-warehouse
+WRITE
+partner Multicopter Warehouse → account [9b719614-0bca-4d05-8d25-afd85bccb01e]
+ADDED event iacp26: International Association of Chiefs of Police (IACP) Conference 2026 [48f95922-997f-433f-af75-b7965c8df1c5] · dates 2026-10-24→2026-10-27 · from "International Association of Chiefs of Police (IACP) Conference"
+  ADDED presence Multicopter Warehouse as exhibitor (booth 1489) · page 70401daa: "Visit Booth 1489 to explore the latest drone technology for law enforcement and "
+ADDED event edrs26: Energy Drone and Robotics Summit 2026 [d04e10b4-085b-4738-a447-89c6302831c0] · from "Energy Drone and Robotics Summit"
+  ADDED presence Multicopter Warehouse as exhibitor (booth 407 (with FlytBase)) · page ecdaac22: "Visit us at Booth #407"
+ADDED event geoweek26: GeoWeek 2026 [2075e3d8-cf31-40e2-85c3-0babf3990c05] · dates 2026-02-16→2026-02-18 · from "GeoWeek"
+  ADDED presence Multicopter Warehouse as exhibitor (booth 1011) · page 4931311d: "Visit us at Booth #1011"
+ADDED event re26: RE+ 2026 [d116d59b-b52a-4181-ba75-fa87034d5e4c] · dates 2026-11-17→2026-11-19 · from "RE+ 2026"
+  ADDED presence Multicopter Warehouse as exhibitor (booth West Hall, W16110) · page c00fa49d: "MultiCopter Warehouse is exhibiting at RE+ 2026! Visit us in the West Hall at Bo"
+ADDED event tsps26: Texas Society of Professional Surveyors Conference 2026 [9d3ca748-9c98-4324-bc95-346e05656aad] · dates 2026-10-07→2026-10-10 · from "2026 Texas Society of Professional Surveyors Conference"
+  ADDED presence Multicopter Warehouse as exhibitor (booth 301 (with GeoShack)) · page 0080165b: "Visit Booth 301"
+
+WRITE SUMMARY: 5 editions in the file · loaded 5 (new series 4, joined an existing series 1: International Association of Chiefs of Police (IACP) Conference) · presences exhibitor 5 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### volatus-aerospace
+WRITE
+partner Volatus Aerospace → account [412293a0-5dec-4413-acbb-70c3d7570796]
+ADDED event mass26: Maritime & Arctic Security & Safety (MASS) Conference 2026 [b2f90798-ccfd-47bc-817f-539f6f42c3ec] · dates 2026-07-13→2026-07-16 · from "Maritime & Arctic Security & Safety (MASS) Conference"
+  ADDED presence Volatus Aerospace as exhibitor (booth 3) · page 254c2e08: "Visitors are invited to meet the Volatus team at Booth 3 throughout the conferen"
+ADDED event fia26: Farnborough International Airshow 2026 [630a0f5d-56cd-4ee1-9ccc-cc179d636b45] · dates 2026-07-20→2026-07-24 · from "Farnborough International Airshow"
+  ADDED presence Volatus Aerospace as delegation (booth Canadian Pavilion) · page 2600ca96: "As part of the Team Canada delegation, Volatus will join leading Canadian aerosp"
+ADDED event nestgen24: NestGen 2024 [e561b41e-5a39-4612-b9a2-8fbececd7719] · dates 2024-02-24→2024-02-24 · from "NestGen"
+  CREATE person Glen Lynch → [1ec47955-b9a1-4e18-a92f-ab1c23525511] @ Volatus Aerospace · page 8f607a64
+    ADDED appearance Glen Lynch as panellist
+  CREATE person Reno Mathews → [71b9391d-ba50-442e-bbfc-c759bd861991] @ Volatus Aerospace · page 8f607a64
+    ADDED appearance Reno Mathews as speaker
+
+WRITE SUMMARY: 3 editions in the file · loaded 3 (new series 2, joined an existing series 1: NestGen) · presences exhibitor 1, delegation 1 · people 2 new, 0 linked · appearances panellist 1, speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### uvt
+WRITE
+partner UVT → account [5e692436-00b6-4530-8b24-65cb647c43d5]
+FOUND event nestgen24: 2024 [e561b41e-5a39-4612-b9a2-8fbececd7719] · dates 2024-02-24→2024-02-24 · from "NestGen"
+  CREATE person Chris Fink → [71243544-77b8-4bc6-a9ef-9c2067d7a178] @ UVT · page 8f607a64
+    ADDED appearance Chris Fink as speaker
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Christopher Baker → [39702a07-fcc6-4e8d-a2a3-766ab7950290] @ UVT · page 7bfc2ac2
+    ADDED appearance Christopher Baker as speaker
+  CREATE person Matt Rybar → [c248c529-00ff-46dc-a3aa-466baf1812be] @ UVT · page 7bfc2ac2
+    ADDED appearance Matt Rybar as speaker
+  LINK person Chris Fink → [71243544-77b8-4bc6-a9ef-9c2067d7a178] (already at UVT)
+    ADDED appearance Chris Fink as speaker
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  LINK person Christopher Baker → [39702a07-fcc6-4e8d-a2a3-766ab7950290] (already at UVT)
+    ADDED appearance Christopher Baker as speaker
+ADDED event uvtdemo25: FotoKite & DJI Dock 3 Demonstration 2025 [52a05858-37f7-4bce-9b26-dd5e38223170] · dates 2025-05-19→2025-05-19 · from "FotoKite & DJI Dock 3 Demonstration"
+  ADDED presence UVT as organiser · page 66cbd848: "Join Us for a Docked + Tethered Drone Demonstration at UVT's Innovation Center i"
+ADDED event uvtdemo24: Michigan Remote Operations Demonstration 2024 [9e262fc9-ca5e-44f1-9f0a-0552eca8215e] · dates 2024-05-06→2024-05-06 · from "Michigan Remote Operations Demonstration"
+  ADDED presence UVT as organiser · page 72244e0c: "a public safety drone demonstration hosted at the Unmanned Vehicle Technologies,"
+
+WRITE SUMMARY: 5 editions in the file · loaded 5 (new series 2, joined an existing series 3: NestGen) · presences organiser 2 · people 3 new, 2 linked · appearances speaker 5 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### titan-protection
+WRITE
+partner Titan Protection → account [3e1ac94e-b51e-40bb-8fc3-e6dcb1115730]
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Ryan Smith → [24495e97-89b3-4803-97a0-b2cf9770219a] @ Titan Protection · page 7bfc2ac2
+    ADDED appearance Ryan Smith as speaker
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  LINK person Ryan Smith → [24495e97-89b3-4803-97a0-b2cf9770219a] (already at Titan Protection)
+    ADDED appearance Ryan Smith as speaker
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: NestGen) · presences 0 · people 1 new, 1 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### akaki-kunchulia-consulting
+WRITE
+partner Akaki Kunchulia Consulting → account [7d5cc514-bc23-4b76-b54d-162be0f5bf71]
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Akaki Kunchulia → [75f82f95-d1f0-4736-9692-d3dfa2e9ee4e] @ Akaki Kunchulia Consulting · page 7bfc2ac2
+    ADDED appearance Akaki Kunchulia as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### uavlatam
+WRITE
+partner UAVLatam → account [f9ca7830-62a5-49a2-b2f9-06592cc73764]
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Juan Bergelund → [7b0be35c-3bfd-4c90-bdf6-c1e8e477910e] @ UAVLatam · page 7bfc2ac2
+    ADDED appearance Juan Bergelund as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### dslr-pros
+WRITE
+partner DSLR Pros → account [fe176cdf-5e08-44f5-b43d-603b726ef233]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Shanear Chiquette → [030b00e3-0765-44d2-b471-66da4a3009d1] @ DSLR Pros · page a004b046
+    ADDED appearance Shanear Chiquette as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### walross-tech
+WRITE
+partner Walross Tech → account [10c47b36-5a8d-47e5-96bf-25da3b90ac06]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Rodrigo Mendoza → [3268ea5a-40bb-4e64-a7c7-4babbae13f97] @ Walross Tech · page a004b046
+    ADDED appearance Rodrigo Mendoza as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### martin-fablet
+WRITE
+partner Martin Fablet → account [4dc7132e-06dd-4e5c-a572-40ad4d25a526]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Federico De Hoyos → [8c9f2720-42f2-45e9-bb10-c6566a1acd0b] @ Martin Fablet · page a004b046
+    ADDED appearance Federico De Hoyos as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### cp-galassi
+WRITE
+partner C.P Galassi Ltda → account [aa797e0b-7231-4d5c-828b-4f9e1ba1943b]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Carlos Galassi → [cb8812e2-753b-46fe-aa84-8f0fd2a597a3] @ C.P Galassi Ltda · page a004b046
+    ADDED appearance Carlos Galassi as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### exodrone
+WRITE
+partner ExoDrone → account [51e819a7-7f1a-48f6-9841-427634f9c374]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  CREATE person Jean-Francois Pominville → [e2a0a4d8-d624-4b8d-9dea-2361a71efd97] @ ExoDrone · page a004b046
+    ADDED appearance Jean-Francois Pominville as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### seiler
+WRITE
+partner Seiler → account [ba4bb4d7-8b81-426d-b54b-6d22931b47a3]
+ADDED event techday26: Seiler 2nd Annual Tech Day 2026 [bc3d7633-4ee6-4dbc-b49e-243b58c812a1] · dates 2026-01-27→2026-01-27 · from "Seiler 2nd Annual Tech Day"
+  ADDED presence Seiler as organiser · page 215302cf: "Seiler will host a free pre-conference Tech Day this January 27th, 2026!"
+ADDED event ispls26: ISPLS Conference 2026 [6a81e9d2-e9ba-41a1-8dd5-28750841284b] · from "ISPLS Conference"
+  ADDED presence Seiler as exhibitor (booth 101-104 and 121) · page 215302cf: "We will see you all at the conference at our booths #101-104 & 121"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 2, joined an existing series 0) · presences organiser 1, exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### flytbase
+WRITE
+partner FlytBase → account [1ea7c904-109c-4928-b3a6-cfe32e2b091a]
+FOUND event nestgen24: 2024 [e561b41e-5a39-4612-b9a2-8fbececd7719] · dates 2024-02-24→2024-02-24 · from "NestGen"
+  CREATE person Achal Negi → [c1d37a47-280b-47b1-b84a-c1664b54309b] @ FlytBase · page 8f607a64
+    ADDED appearance Achal Negi as speaker
+  CREATE person Dhiraj Dhule → [43bd40cf-a231-420e-b98c-1151fd76b959] @ FlytBase · page 8f607a64
+    ADDED appearance Dhiraj Dhule as speaker
+  CREATE person Nitin Gupta → [8cbef716-2800-45bb-92e7-39bafb617d2f] @ FlytBase · page 8f607a64
+    ADDED appearance Nitin Gupta as panellist
+  CREATE person Neel Sharma → [69dc2af5-4c1f-4ac1-92fb-d925ca890768] @ FlytBase · page 8f607a64
+    ADDED appearance Neel Sharma as speaker
+  CREATE person Jeet Sigalkar → [cf144e2e-0e98-4031-bd01-edf709b7d7dd] @ FlytBase · page 8f607a64
+    ADDED appearance Jeet Sigalkar as speaker
+FOUND event nestgen25: 2025 [e26bd06b-d9ce-472d-8975-8326c1024f02] · dates 2025-02-25→2025-02-25 · from "NestGen"
+  CREATE person Havish Bychapur → [efb07b99-0766-4de9-a018-882a241155c2] @ FlytBase · page 7bfc2ac2
+    ADDED appearance Havish Bychapur as speaker
+  LINK person Dhiraj Dhule → [43bd40cf-a231-420e-b98c-1151fd76b959] (already at FlytBase)
+    ADDED appearance Dhiraj Dhule as speaker
+  LINK person Nitin Gupta → [8cbef716-2800-45bb-92e7-39bafb617d2f] (already at FlytBase)
+    ADDED appearance Nitin Gupta as speaker
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · dates 2026-09-29→2026-09-29 · from "NestGen"
+  LINK person Dhiraj Dhule → [43bd40cf-a231-420e-b98c-1151fd76b959] (already at FlytBase)
+    ADDED appearance Dhiraj Dhule as speaker
+
+WRITE SUMMARY: 3 editions in the file · loaded 3 (new series 0, joined an existing series 3: NestGen) · presences 0 · people 6 new, 3 linked · appearances speaker 8, panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

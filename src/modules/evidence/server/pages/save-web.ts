@@ -2,8 +2,13 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/shared/db/types";
 import { createClient } from "@/shared/supabase/server";
+import { decodeScrambledLines } from "@/shared/scrambled-text";
 import { cleanText, contentHash } from "../../rules/content-hash";
+import { findMarkdownMedia, isVideoPageUrl, type MediaCandidate } from "../../rules/media";
 import { normalizeUrl } from "../../rules/url";
+import { loadMediaParams, mediaStepOn, recordPageMedia } from "../media/page-media";
+import { saveVideoSource } from "../media/save-media";
+import { readVideo } from "../media/video";
 import { fetchAndCleanPage, FetchPageError } from "./fetch-page";
 import { SNAPSHOT_BUCKET, snapshotPathFor } from "./queries";
 
@@ -37,6 +42,13 @@ export async function saveWebSource(input: {
   /** A job passes the service-role client; a person's action leaves it out. */
   db?: Db;
 }): Promise<SaveWebSourceResult> {
+  // A YouTube or Vimeo address is saved as a video, its captions as its words (S-local-53). Only while image and
+  // video reading is on; any failure falls through to the normal page save below.
+  if (isVideoPageUrl(input.url)) {
+    const video = await saveVideoPage(input.db ?? (await createClient()), input);
+    if (video) return video;
+  }
+
   let page;
   try {
     page = await fetchAndCleanPage(input.url);
@@ -78,7 +90,28 @@ export async function saveWebSource(input: {
   }
   const row = data?.[0];
   if (!row) return { ok: false, message: "The page could not be saved (no row returned)." };
+  // Images and videos on a new page wait for the media step (S-local-53); quiet, never fails the save.
+  if (row.created) await recordPageMedia(supabase, row.item_id, page.media);
   return { ok: true, itemId: row.item_id, created: row.created, text: page.text, title: page.title ?? null };
+}
+
+/** A video page saved as a `video` item, or null (reading off, or the video could not be read: save it as a page). */
+async function saveVideoPage(db: Db, input: { url: string; tier: "primary" | "strong" | "weak"; isPrimaryPublisher: boolean }): Promise<SaveWebSourceResult | null> {
+  try {
+    if (!(await mediaStepOn(db))) return null;
+    const params = await loadMediaParams(db);
+    if (!params.readVideoPages) return null;
+    const read = await readVideo(input.url, { language: null, limits: { maxSeconds: params.maxVideoSeconds, maxBytes: params.maxVideoBytes }, frames: 0, timeoutMs: params.videoTimeoutSeconds * 1000 });
+    if (!read.ok) return null;
+    const saved = await saveVideoSource({ db, video: read.video, tier: input.tier, isPrimaryPublisher: input.isPrimaryPublisher });
+    if (!saved.ok) return null;
+    // Its key frames (and thumbnail) are read by the media step before the page reader reads the transcript.
+    if (saved.created) await recordPageMedia(db, saved.itemId, findMarkdownMedia("", read.video.url));
+    return { ok: true, itemId: saved.itemId, created: saved.created, text: saved.text, title: read.video.info.title ?? null };
+  } catch (err) {
+    console.warn("saveVideoPage:", err instanceof Error ? err.message : String(err));
+    return null;
+  }
 }
 
 /**
@@ -97,8 +130,11 @@ export async function saveRenderedWebSource(input: {
   text: string;
   tier: "primary" | "strong" | "weak";
   isPrimaryPublisher: boolean;
+  /** The page's images and videos when the caller has its HTML or markdown (S-local-53); else read from markdown links in `text`. */
+  media?: MediaCandidate[];
 }): Promise<SaveWebSourceResult> {
-  const text = cleanText(input.text);
+  // ROT47-scrambled paywall lines (BLOX CMS) are decoded before hashing, as in fetchAndCleanPage.
+  const text = decodeScrambledLines(cleanText(input.text));
   if (!text) return { ok: false, message: "There is no text to save." };
   const hash = contentHash(text);
   const path = snapshotPathFor(hash);
@@ -126,5 +162,6 @@ export async function saveRenderedWebSource(input: {
   }
   const row = data?.[0];
   if (!row) return { ok: false, message: "The page could not be saved (no row returned)." };
+  if (row.created) await recordPageMedia(input.db, row.item_id, input.media ?? findMarkdownMedia(input.text, input.url));
   return { ok: true, itemId: row.item_id, created: row.created, text, title: input.title };
 }

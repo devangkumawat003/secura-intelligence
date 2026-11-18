@@ -66,14 +66,14 @@ describe.skipIf(!runDbTests)("P9d waivers", { timeout: 90_000 }, () => {
     const accountId = expectData(await member.rpc("create_account", { p_kind: "agency", p_canonical_name: operator, p_country_code: "US", p_mention_id: mention }), "create_account");
     created.accounts.add(accountId);
     expect(expectData(await member.from("v_waiver_list").select("account_id").eq("id", id).single(), "after").account_id).toBe(accountId);
-    const signals = expectData(await member.from("v_account_timeline").select("kind, origin, status").eq("account_id", accountId).eq("kind", "waiver_record"), "timeline");
+    const signals = expectData(await member.from("v_account_timeline_live").select("kind, origin, status").eq("account_id", accountId).eq("kind", "waiver_record"), "timeline");
     expect(signals).toEqual([{ kind: "waiver_record", origin: "integration", status: "active" }]);
 
     // "Add as fact": a waiver fact with the certificate's words on a Primary page is Proven, and is a fact signal.
     const claim = await newClaim(member, { p_claim_type: "waiver", p_subject_account_id: accountId, p_value: { authority: "FAA", reference: "107W-2026-02942", sections: ["107.31"], typeTags: ["bvlos"] } });
     await addEvidence(member, claim, page.item_id, "supports", "Waiver Number: 107W-2026-02942");
-    expect((await readClaim(member, claim)).confidence).toBe("confirmed");
-    const fact = expectData(await member.from("v_account_timeline").select("origin, status").eq("account_id", accountId).eq("kind", "waiver"), "fact");
-    expect(fact).toEqual([{ origin: "fact", status: "confirmed" }]);
+    expect((await readClaim(member, claim)).confidence).toBe("verified");
+    const fact = expectData(await member.from("v_account_timeline_live").select("origin, status").eq("account_id", accountId).eq("kind", "waiver"), "fact");
+    expect(fact).toEqual([{ origin: "fact", status: "verified" }]);
   });
 });

@@ -22,6 +22,29 @@ export const COMMUNITY_TYPE_WORDS: Record<CommunityType, string> = {
 export const EDITION_STATUSES = ["expected", "confirmed", "past", "cancelled"] as const;
 export type EditionStatus = (typeof EDITION_STATUSES)[number];
 
-/** event_presence.role: an account (not a person) at an edition (P9e). */
-export const PRESENCE_ROLES = ["exhibitor", "presenter", "delegation", "sponsor"] as const;
+/** event_presence.role: an account (not a person) at an edition (P9e; organiser S-local-58). */
+export const PRESENCE_ROLES = ["exhibitor", "presenter", "delegation", "sponsor", "organiser"] as const;
 export type PresenceRole = (typeof PRESENCE_ROLES)[number];
+
+/** event_participation.decision (S-local-38): our Go/No-Go for an edition. */
+/** event_participation.decision (S-local-38; `maybe` S-local-60): Attending Not set / Yes / Maybe / No. */
+export const PARTICIPATION_DECISIONS = ["undecided", "go", "maybe", "no_go"] as const;
+export type ParticipationDecision = (typeof PARTICIPATION_DECISIONS)[number];
+
+/** event_series.segments (S-local-60): our two markets. DFR = drone first responder (public safety), SSP = security service providers. */
+export const EVENT_SEGMENTS = ["dfr", "ssp"] as const;
+export type EventSegment = (typeof EVENT_SEGMENTS)[number];
+
+/** event_participation.kind (S-local-38): how we take part. */
+export const PARTICIPATION_KINDS = ["visit", "exhibit", "talk", "sponsor", "not_attending"] as const;
+export type ParticipationKind = (typeof PARTICIPATION_KINDS)[number];
+
+/** event_meeting.status (S-local-38). */
+export const MEETING_STATUSES = ["planned", "held", "cancelled"] as const;
+export type MeetingStatus = (typeof MEETING_STATUSES)[number];
+
+/** event_series.cadence and event_series.event_type. */
+export const SERIES_CADENCES = ["annual", "biennial", "irregular", "one_off"] as const;
+export type SeriesCadence = (typeof SERIES_CADENCES)[number];
+export const EVENT_TYPES = ["conference", "expo", "webinar", "roundtable", "summit"] as const;
+export type EventType = (typeof EVENT_TYPES)[number];

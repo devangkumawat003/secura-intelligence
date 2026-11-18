@@ -1,0 +1,35 @@
+{
+  "country": "IT",
+  "not_included": [
+    {
+      "native_name": "SAVE S.p.A. (Venezia, Treviso)",
+      "proof_url": "https://www.enac.gov.it/aeroporti/infrastrutture-aeroportuali/aeroporti-in-italia/",
+      "reason": "Venice and Treviso are on the ENAC list (page ec79b2ef) but the operator is not on the Assaeroporti page and veneziaairport.it answered 403. Add in the sweep with a proof page."
+    },
+    {
+      "native_name": "Aeroporti di Puglia S.p.A. (Bari, Brindisi, Foggia, Taranto)",
+      "proof_url": "https://www.enac.gov.it/aeroporti/infrastrutture-aeroportuali/aeroporti-in-italia/",
+      "reason": "Same: on the ENAC list, not on the Assaeroporti page, own site answered 403."
+    },
+    {
+      "native_name": "Aeroporto Valerio Catullo di Verona Villafranca S.p.A. (Verona, Brescia)",
+      "proof_url": "https://www.enac.gov.it/aeroporti/infrastrutture-aeroportuali/aeroporti-in-italia/",
+      "reason": "Same: on the ENAC list, not on the Assaeroporti page, own site answered 403."
+    },
+    {
+      "native_name": "Pantelleria airport",
+      "proof_url": "https://www.enac.gov.it/aeroporti/infrastrutture-aeroportuali/aeroporti-in-italia/",
+      "reason": "On the ENAC list; operator not on a saved page."
+    },
+    {
+      "native_name": "Toscana Aeroporti Engineering S.r.l., SOGAER Security S.p.A.",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_fiscale_ente,Codice_Categoria,Codice_comune_ISTAT,Indirizzo,Sito_istituzionale&filters=%7B%22Codice_IPA%22%3A%5B%22arlpa_to%22%2C%22arpa_09%22%2C%22arpa_mi%22%2C%22arpa_ve%22%2C%22arpa_fvg%22%2C%22arlpa_ge%22%2C%22arpat%22%2C%22arpa_umb%22%2C%22arpam%22%2C%22arpa_laz%22%2C%22artaa_pe%22%2C%22arlpa_cb%22%2C%22arlpa_%22%2C%22ARPAP%22%2C%22arpab%22%2C%22arpa_ca%22%2C%22arlpa_pa%22%2C%22arpas_ca%22%2C%22ispra_rm%22%2C%22ersaf%22%2C%22afrp%22%2C%22afrstas%22%2C%22ar_072%22%2C%22azcv%22%2C%22arlst%22%2C%22JZXL7734%22%2C%22assapcbz%22%2C%22areu%22%2C%22ares_058%22%2C%22areus%22%2C%22P2PSE8IE%22%2C%22agdogane%22%2C%22SQNI37XJ%22%2C%22EBB7K9F4%22%2C%224CTAAQDI%22%2C%225XFGA83C%22%2C%229C4KQEWC%22%2C%22airgest%22%2C%22FB89OAJZ%22%2C%22FD312VE9%22%2C%22J3M4PQ6R%22%2C%22JU96IVO2%22%2C%22LPO96CVT%22%2C%22PY5FIR5D%22%2C%22QNMEUGZU%22%2C%22sapsl%22%2C%22UH29DKNC%22%2C%22YKPQ2VGC%22%5D%7D",
+      "reason": "Subsidiaries of airport operators already imported."
+    },
+    {
+      "native_name": "Aeroporto di Frosinone S.p.A. in liquidazione",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_fiscale_ente,Codice_Categoria,Codice_comune_ISTAT,Indirizzo,Sito_istituzionale&filters=%7B%22Codice_IPA%22%3A%5B%22arlpa_to%22%2C%22arpa_09%22%2C%22arpa_mi%22%2C%22arpa_ve%22%2C%22arpa_fvg%22%2C%22arlpa_ge%22%2C%22arpat%22%2C%22arpa_umb%22%2C%22arpam%22%2C%22arpa_laz%22%2C%22artaa_pe%22%2C%22arlpa_cb%22%2C%22arlpa_%22%2C%22ARPAP%22%2C%22arpab%22%2C%22arpa_ca%22%2C%22arlpa_pa%22%2C%22arpas_ca%22%2C%22ispra_rm%22%2C%22ersaf%22%2C%22afrp%22%2C%22afrstas%22%2C%22ar_072%22%2C%22azcv%22%2C%22arlst%22%2C%22JZXL7734%22%2C%22assapcbz%22%2C%22areu%22%2C%22ares_058%22%2C%22areus%22%2C%22P2PSE8IE%22%2C%22agdogane%22%2C%22SQNI37XJ%22%2C%22EBB7K9F4%22%2C%224CTAAQDI%22%2C%225XFGA83C%22%2C%229C4KQEWC%22%2C%22airgest%22%2C%22FB89OAJZ%22%2C%22FD312VE9%22%2C%22J3M4PQ6R%22%2C%22JU96IVO2%22%2C%22LPO96CVT%22%2C%22PY5FIR5D%22%2C%22QNMEUGZU%22%2C%22sapsl%22%2C%22UH29DKNC%22%2C%22YKPQ2VGC%22%5D%7D",
+      "reason": "In liquidation."
+    }
+  ]
+}

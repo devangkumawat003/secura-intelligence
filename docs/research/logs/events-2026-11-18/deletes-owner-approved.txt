@@ -1,0 +1,26 @@
+appearances deleted 15 
+mentions unlinked null column mention.status does not exist
+editions deleted undefined update or delete on table "event_edition" violates foreign key constraint "mention_resolved_edition_id_fkey" on table "mention"
+series deleted null update or delete on table "event_series" violates foreign key constraint "event_edition_series_id_fkey" on table "event_edition"
+mentions unlinked null column mention.surface_text does not exist
+editions deleted undefined update or delete on table "event_edition" violates foreign key constraint "mention_resolved_edition_id_fkey" on table "mention"
+series deleted null update or delete on table "event_series" violates foreign key constraint "event_edition_series_id_fkey" on table "event_edition"
+mentions unlinked null new row for relation "mention" violates check constraint "mention_check2"
+editions deleted undefined update or delete on table "event_edition" violates foreign key constraint "mention_resolved_edition_id_fkey" on table "mention"
+series deleted null update or delete on table "event_series" violates foreign key constraint "event_edition_series_id_fkey" on table "event_edition"
+mention dismissed [{"id":"b6535b82-7ee7-4c71-b55d-3799dc8f9fcc"}] 
+editions deleted 5 
+series deleted [{"id":"93c89e59-1e1b-4ae9-9a2b-352cd62979c7","name":"Police Drone Expo xcbqxgdvvh"},{"id":"ad2f8e28-c6b2-4084-b27a-8ee06188c125","name":"Police Drone Expo qpqkvjmfms"},{"id":"4ad951e6-3ef2-40e8-8f04-b6157235d296","name":"Police Drone Expo tqwhbtnjnx"},{"id":"f988baf7-15a7-44c2-9831-40cda1299e80","name":"Drone Expo szqdvcpgjd"},{"id":"6f338b27-b6b2-4d44-81a4-52f7fb730977","name":"x Benelux ’"}] 
+series { id: '4937d1f7-f513-4bef-8717-57bb57299020', name: 'i' }
+editions [ { id: '354dfe76-1333-4c7d-b4ff-72b83b971b0b' } ]
+event_presence 0
+event_meeting 0
+event_participation 0
+event_why_go null
+appearances deleted [{"id":"e1a78417-01eb-472f-8974-3a533495985c","person_id":"8cd7ca15-4e02-47e5-a0ad-69821fa70392"}] 
+mentions dismissed [{"id":"0aff5f85-e3ee-46cf-8e1a-879e33b87a0a","raw_text":"2026 i"}] 
+edition deleted 1 
+series deleted [{"id":"4937d1f7-f513-4bef-8717-57bb57299020","name":"i"}] 
+FlytBase staff appearances deleted: 9 
+FlytBase partner row deleted: [{"id":"3ac9ddbf-5415-4f20-a776-f9fb6affc8e5"}] 
+FlytBase rows left in v_event_accounts: 0

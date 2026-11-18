@@ -1,0 +1,84 @@
+{
+  "country": "MD",
+  "source_list": "Official sites of Moldovan bodies, MTender and Legea 764/2001 (legis.md), feed md-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "General Inspectorate of Carabinieri",
+      "native_name": "Inspectoratul General de Carabinieri",
+      "country": "MD",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.carabinier.gov.md/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (page 165d347d): 'Inspectoratul General de Carabinieri | Republica Moldova | Ministerul Afacerilor Interne'. Gendarmerie (map §B); typed police_national as S-local-27 keeps gendarmeries.",
+      "parent": "Ministerul Afacerilor Interne"
+    },
+    {
+      "name": "State Protection and Guard Service",
+      "native_name": "Serviciul de Protecție și Pază de Stat",
+      "country": "MD",
+      "agency_type": "police_national",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1777297716610?tab=contract-notice",
+      "checked_on": "2026-11-12",
+      "notes": "MTender notice (map §B, page 9301dc42) names the buyer 'Serviciul de Protecție și Pază de Stat' (tender for small and medium unmanned aircraft, 2026). spps.gov.md not reached."
+    },
+    {
+      "name": "Customs Service",
+      "native_name": "Serviciul Vamal al Republicii Moldova",
+      "country": "MD",
+      "agency_type": "customs",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://customs.gov.md/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (page adb7aefc): 'Serviciul Vamal al Republicii Moldova'. Map §B."
+    },
+    {
+      "name": "National Administration of Penitentiaries",
+      "native_name": "Administrația Națională a Penitenciarelor",
+      "country": "MD",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://anp.gov.md/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (page 6c5cdd9e): 'ANP - Administraţia Naţională a Penitenciarelor'. Native name with Romanian comma-below letters. Map §B."
+    },
+    {
+      "name": "National Centre for Pre-hospital Emergency Medical Care",
+      "native_name": "Instituția Medico-Sanitară Publică Centrul Național de Asistență Medicală Urgentă Prespitalicească",
+      "country": "MD",
+      "agency_type": "ems",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.ambulanta.md/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (Wayback Machine copy of 14 May 2026, page 4096573f): 'Denumirea instituției: Instituția Medico-Sanitară Publică Centrul Național de Asistență Medicală Urgentă Prespitalicească (în continuare IMSP CNAMUP)'. National ambulance service."
+    },
+    {
+      "name": "Environmental Protection Inspectorate",
+      "native_name": "Inspectoratul pentru Protecția Mediului",
+      "country": "MD",
+      "agency_type": "environment_agency",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ipm.gov.md/",
+      "checked_on": "2026-11-12",
+      "notes": "Official site (page a2c79c46): 'Inspectoratul pentru protecţia mediului'. Native name with capitals and comma-below letters fixed."
+    },
+    {
+      "name": "Chișinău International Airport",
+      "native_name": "Aeroportul Internațional Chișinău",
+      "country": "MD",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.airport.md/",
+      "checked_on": "2026-11-12",
+      "notes": "Airport site (page a5ae034d): 'Aeroportul Internațional Chișinău'."
+    }
+  ]
+}

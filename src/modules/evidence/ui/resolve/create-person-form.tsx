@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useTransition, type FormEvent } from "react";
-import { Box, Button, Checkbox, Text, TextInput } from "@razorpay/blade/components";
+import { Button, Checkbox } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
+import e from "../evidence.module.css";
 import { createPersonAction, searchAccountsAction } from "../../server/resolve/actions";
 import { STRONG_MATCH, type AccountRef, type QueueMention, type ResolveActionResult } from "../../server/resolve/types";
-import { MoreDetails, RecordSearch, ResultAlert } from "./fields";
+import { MoreDetails, RecordSearch, ResultAlert, TextField } from "./fields";
 import { StrongMatchModal } from "./strong-match-modal";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
 
 const COUNTRY = /^[A-Z]{2}$/;
 
@@ -97,33 +98,20 @@ export function CreatePersonForm({
 
   return (
     <form onSubmit={onSubmit} noValidate aria-label={`Add “${mention.rawText}” as a new person`}>
-      <Box display="flex" flexDirection="column" gap="spacing.4">
-        <TextInput
-          label="Full name"
-          necessityIndicator="required"
-          isRequired
-          value={fullName}
-          onChange={({ value }) => setFullName(value ?? "")}
-          validationState={submitted && nameError ? "error" : "none"}
-          errorText={nameError ?? undefined}
-        />
+      <div className={k.stack} style={{ gap: "var(--s4)" }}>
+        <TextField label="Full name" isRequired value={fullName} onChange={setFullName} error={submitted ? nameError : null} />
 
-        <Box display="flex" flexDirection="column" gap="spacing.2">
-          <Text weight="semibold">Where does this person work?</Text>
-          {options.length > 0 && (
-            <Box display="flex" gap="spacing.2" flexWrap="wrap">
+        <div className={k.stack} style={{ gap: "var(--s2)" }}>
+          <b>Where does this person work?</b>
+          {options.length > 0 ? (
+            <div className={e.actions}>
               {options.map((a) => (
-                <Button
-                  key={a.id}
-                  size="small"
-                  variant={org?.id === a.id ? "primary" : "secondary"}
-                  onClick={() => setOrg(org?.id === a.id ? null : a)}
-                >
+                <Button key={a.id} className={e.pressed} aria-pressed={org?.id === a.id} onClick={() => setOrg(org?.id === a.id ? null : a)}>
                   {a.name}
                 </Button>
               ))}
-            </Box>
-          )}
+            </div>
+          ) : null}
           {searching ? (
             <RecordSearch
               label="Find the organisation"
@@ -136,75 +124,58 @@ export function CreatePersonForm({
               }}
             />
           ) : (
-            <Box>
-              <Button icon={ACTION_ICONS.search} size="small" variant="tertiary" onClick={() => setSearching(true)}>
+            <div>
+              <Button variant="text" onClick={() => setSearching(true)}>
                 {options.length > 0 ? "Somewhere else? Search" : "Search organisations"}
               </Button>
-            </Box>
+            </div>
           )}
-          {!org && (
-            <Text size="xsmall" color="surface.text.gray.muted">
-              Optional. Without it, only the person is added.
-            </Text>
-          )}
-        </Box>
+          {!org ? <span className={k.small}>Optional. Without it, only the person is added.</span> : null}
+        </div>
 
-        {org && (
-          <TextInput
-            label="Their title, as the page writes it"
-            placeholder="Commander, Drone Unit"
-            value={title}
-            onChange={({ value }) => setTitle(value ?? "")}
-          />
-        )}
+        {org ? <TextField label="Their title, as the page writes it" placeholder="Commander, Drone Unit" value={title} onChange={setTitle} /> : null}
 
         <MoreDetails>
-          <Box display="grid" gridTemplateColumns={{ base: "1fr", m: "1fr 1fr" }} gap="spacing.4">
-            <TextInput label="Name in their own language" value={nativeName} onChange={({ value }) => setNativeName(value ?? "")} />
-            <TextInput
+          <div className={e.formGrid}>
+            <TextField label="Name in their own language" value={nativeName} onChange={setNativeName} />
+            <TextField
               label="Country"
               placeholder="PT"
               helpText="Two-letter code."
-              maxCharacters={2}
+              maxLength={2}
               value={country}
-              onChange={({ value }) => setCountry((value ?? "").toUpperCase())}
-              validationState={countryError ? "error" : "none"}
-              errorText={countryError ?? undefined}
+              onChange={(v) => setCountry(v.toUpperCase())}
+              error={countryError}
             />
-            <TextInput
+            <TextField
               label="LinkedIn page"
               placeholder="https://www.linkedin.com/in/…"
               helpText="Their public, professional page only. Typed by hand."
               value={linkedin}
-              onChange={({ value }) => setLinkedin(value ?? "")}
-              validationState={submitted && linkedinError ? "error" : "none"}
-              errorText={linkedinError ?? undefined}
+              onChange={setLinkedin}
+              error={submitted ? linkedinError : null}
             />
-            {org && (
+            {org ? (
               <>
-                <TextInput label="Title in their own language" value={titleNative} onChange={({ value }) => setTitleNative(value ?? "")} />
-                <TextInput label="Team or unit" value={unit} onChange={({ value }) => setUnit(value ?? "")} />
-                <Box display="flex" alignItems="center">
-                  <Checkbox isChecked={verifiedNow} onChange={({ isChecked }) => setVerifiedNow(isChecked)}>
-                    This page shows they work there now
-                  </Checkbox>
-                </Box>
+                <TextField label="Title in their own language" value={titleNative} onChange={setTitleNative} />
+                <TextField label="Team or unit" value={unit} onChange={setUnit} />
+                <Checkbox label="This page shows they work there now" checked={verifiedNow} onChange={(ev) => setVerifiedNow(ev.target.checked)} />
               </>
-            )}
-          </Box>
+            ) : null}
+          </div>
         </MoreDetails>
 
         <ResultAlert result={error} onDismiss={() => setError(null)} />
 
-        <Box display="flex" gap="spacing.3">
-          <Button icon={ACTION_ICONS.add} type="submit" variant="primary" isLoading={isPending && !askReason}>
+        <div className={e.actions}>
+          <Button type="submit" variant="primary" disabled={isPending} aria-busy={isPending && !askReason}>
             Add person
           </Button>
-          <Button variant="tertiary" onClick={onCancel} isDisabled={isPending}>
+          <Button variant="text" onClick={onCancel} disabled={isPending}>
             Cancel
           </Button>
-        </Box>
-      </Box>
+        </div>
+      </div>
 
       <StrongMatchModal
         isOpen={askReason}

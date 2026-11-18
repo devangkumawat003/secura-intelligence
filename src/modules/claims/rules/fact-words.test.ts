@@ -6,6 +6,7 @@ const base = { accountName: "Tagus Regional Guard", personName: null, stage: nul
 describe("factSentence: one plain sentence per fact", () => {
   it.each([
     ["stage", { ...base, claimType: "stage" as const, stage: "pilot" as const, eventDate: "2026-05-14", datePrecision: "month" as const }, "Tagus Regional Guard is testing drones (pilot) (May 2026)."],
+    ["dock model already names the vendor", { ...base, claimType: "dock_deployment" as const, value: { vendor: "DJI", model: "DJI Dock 3", count: null, site: null } }, "Tagus Regional Guard has DJI Dock 3 docks."],
     ["dock with count, model and site", { ...base, claimType: "dock_deployment" as const, value: { vendor: "DJI", model: "Dock 2", count: 3, site: "Santarém" } }, "Tagus Regional Guard has 3 DJI Dock 2 docks at Santarém."],
     ["one dock", { ...base, claimType: "dock_deployment" as const, value: { vendor: "DJI", count: 1 } }, "Tagus Regional Guard has 1 DJI dock."],
     ["dock, vendor unknown", { ...base, claimType: "dock_deployment" as const, value: { vendor: "Unknown" } }, "Tagus Regional Guard has a dock (vendor unknown)."],
@@ -37,11 +38,11 @@ describe("proofExplanation: what would make it proven", () => {
     );
   });
   it("Proven by the agency's own source, with a weaker disagreement", () => {
-    expect(proofExplanation({ label: "confirmed", disputed: true, supportingOrigins: counts(1, 0, 0), strongOriginsToConfirm: 2 })).toMatch(
+    expect(proofExplanation({ label: "verified", disputed: true, supportingOrigins: counts(1, 0, 0), strongOriginsToConfirm: 2 })).toMatch(
       /^Proven by the agency's own source\. A weaker source disagrees/,
     );
   });
   it("Not proven yet with weak sources only", () => {
-    expect(proofExplanation({ label: "unverified", disputed: false, supportingOrigins: counts(0, 0, 2), strongOriginsToConfirm: 2 })).toMatch(/Only weak sources/);
+    expect(proofExplanation({ label: "single_weak_source", disputed: false, supportingOrigins: counts(0, 0, 2), strongOriginsToConfirm: 2 })).toMatch(/Only weak sources/);
   });
 });

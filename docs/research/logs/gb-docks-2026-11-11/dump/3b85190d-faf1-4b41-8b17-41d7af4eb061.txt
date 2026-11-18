@@ -1,0 +1,41 @@
+Leicestershire Police | Leicestershire Police · 5 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Drones - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/b3373380-cc04-4803-8e7b-61f3c88789ec · published 2026-11-05 · [b67abf23-d473-41b9-afa9-34ea2a5b66b2]
+   - stage = "intent" · words: "The force is looking to lease a number of drones for our specialist unit."
+     second reader: “Looking to lease” states an intention, not a purchase or deployment.
+   ids: 0a1516e6-6f17-4e2d-839c-3eedbe720dfd
+
+#2 stage · second reader: wrong · {"stage":"intent"}
+   page: Drones - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/16652ce2-f9fa-4a69-96ee-c4b65a8de5bd · published 2026-11-05 · [8bf4aad0-9aef-4af7-acc3-ccc832d82cb7]
+   - stage = "intent" · words: "The force is looking to lease a number of drones for our specialist unit."
+     second reader: The description says the force is looking to lease, but the notice says the contract was awarded, so the programme has reached procurement.
+   ids: 405d002f-4f6e-4982-b068-0b6a5bd2fecf
+
+#3 money/tender · second reader: ok · {"tender.reference":"20210416105144-30501","tender.estimatedValue":"£0 to £120,000"}
+   page: Drones - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/16652ce2-f9fa-4a69-96ee-c4b65a8de5bd · published 2026-11-05 · [8bf4aad0-9aef-4af7-acc3-ccc832d82cb7]
+   - tender.reference = "20210416105144-30501" · words: "20210416105144-30501"
+     second reader: The procurement reference is stated exactly as given.
+   - tender.estimatedValue = "£0 to £120,000" · words: "£0 to £120,000"
+     second reader: The contract summary states the value as £0 to £120,000.
+   ids: d9789c6a-10b8-4dc9-93df-d7b6864fde70,52808881-0988-46f6-901c-51929baea40d
+
+#4 money/tender · second reader: ok · {"tender.reference":"CONT0289","tender.estimatedValue":"£76,040"}
+   page: Drones Contract - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/506258ed-27a2-4616-852e-9b4beddbd5d3 · published 2026-11-05 · [232b235d-e25e-4f7d-ade9-f0cd7e94db5a]
+   - tender.reference = "CONT0289" · words: "#### **Procurement reference** CONT0289"
+     second reader: The procurement reference is stated as CONT0289.
+   - tender.estimatedValue = "£76,040" · words: "#### **Value of contract** £76,040"
+     second reader: The contract value is stated as £76,040.
+   - date = "2024-04-10" · words: "#### **Awarded date** 10 April 2024"
+     second reader: The awarded date is 10 April 2024.
+   ids: ca3d9518-e41d-4159-bcda-e0d54516941b,a7c45329-f59f-4f55-8035-5cc842a4c94c,91cc4268-5103-454d-aaa9-f416baf38ccc
+
+#5 money/tender · second reader: missed · {"tender.reference":"CONT0289","tender.deadline":"2024-03-31","tender.portal":"YPO Drones and Associated Drone Services framework 1148"}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/506258ed-27a2-4616-852e-9b4beddbd5d3.json (text of the organiser's page) · secura://pasted_text/91dfb982c3abf7790e913320e50fe528a15cbbf4ccab5ead9c80b8108b4277b4 · published 2026-11-05 · [363e4c76-a36f-48f3-9f9d-bfa8e0d9949c]
+   - tender.reference = "CONT0289" · words: ""id": "CONT0289""
+     second reader: Found by the second reader.
+   - tender.deadline = "2024-03-31" · words: ""endDate": "2024-03-31T00:00:00Z""
+     second reader: Found by the second reader.
+   - tender.portal = "YPO Drones and Associated Drone Services framework 1148" · words: ""description": "This is a Contract Award Notice for the provision of drones and equipment following a further competition, using the YPO Drones and Associated Drone Services framework 1148.""
+     second reader: Found by the second reader.
+   ids: d47fb7d5-8329-4950-bd84-2eef536e9617,3b803d1c-3ef7-49da-b045-cffa3c2f9f22,922cd89a-69c7-418d-8fde-ac2a1e0bf4ed

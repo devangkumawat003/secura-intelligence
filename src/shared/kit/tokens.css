@@ -1,0 +1,113 @@
+/*
+ * V7 design tokens (owner decision 18, 10 Nov 2026). The only place raw colour
+ * values live. Source: the secura-intelligence-ui skill and the V7 design canvas.
+ */
+:root {
+  --ground: #fbfbfa;
+  --surface: #ffffff;
+  --ink: #1a1d21;
+  --muted: #5e646e;
+  --faint: #b9bcc2;
+  --hairline: #e6e6e3;
+  --fill: #f1f1ee;
+  --act: #b45309; /* only Priority ("act this week") and the one primary button */
+  --act-ink: #ffffff;
+  --ai: #3b5ba9; /* the AI mark and AI-written text */
+  --danger: #b42318;
+  --ok: #1f6f43;
+  /* TileMap ink tints by priority (V7_Markets): High = --ink, Medium, Low */
+  --tint-medium: #2f5bd3;
+  --tint-low: #a9c0f3;
+
+  --font: var(--font-public-sans), "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* four text sizes: headline 40/44, section 20/28, body 15/22, small 13/18 */
+  --fs-headline: 40px;
+  --lh-headline: 44px;
+  --fs-section: 20px;
+  --lh-section: 28px;
+  --fs-body: 15px;
+  --lh-body: 22px;
+  --fs-small: 13px;
+  --lh-small: 18px;
+
+  /* 8-pt spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 40px;
+  --s8: 48px;
+
+  --radius: 8px;
+  --control: 44px;
+
+  /* Card UI (12 Nov 2026, pending owner sign-off): grey frame, content panel, white cards */
+  --canvas: #ececea; /* app frame and sidebar */
+  --radius-card: 14px;
+  --radius-panel: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(26, 29, 33, 0.04), 0 2px 8px rgba(26, 29, 33, 0.04);
+  --shadow-active: 0 1px 2px rgba(26, 29, 33, 0.06), 0 2px 6px rgba(26, 29, 33, 0.06);
+  --shadow-panel: 0 1px 3px rgba(26, 29, 33, 0.05);
+  /* soft tints: count badges and change chips only */
+  --ok-soft: #e3f3e8;
+  --warn-soft: #fbe3d3;
+  --warn-ink: #8a3b0c;
+  --danger-soft: #fbe4e2;
+  --fs-display: 32px;
+  --lh-display: 36px;
+  --sidebar: 248px;
+  --topbar: 64px;
+  --content-max: 1280px;
+
+  /*
+   * Colour (owner, 17 Nov 2026: "keep our layout, add colour"). One colour per object,
+   * used on its icon, its card's icon tile and its charts. Each pair is ink + soft tint;
+   * the ink passes 4.5:1 on its tint and on white. Amber stays reserved for Priority and
+   * the one primary button.
+   */
+  --brand: #1e3a5f; /* Secura navy: brand mark, active tab, focus */
+  --brand-soft: #e4eaf2;
+  --brand-2: #2f5b8f; /* lighter end of the brand mark gradient */
+  --c-dashboard: #1e3a5f;
+  --c-dashboard-soft: #e4eaf2;
+  --c-signals: #be185d;
+  --c-signals-soft: #fce7f0;
+  --c-ask: #3b5ba9;
+  --c-ask-soft: #e5eaf6;
+  --c-leads: #047857;
+  --c-leads-soft: #d9f2e6;
+  --c-accounts: #1d4ed8;
+  --c-accounts-soft: #e1e9fd;
+  --c-contacts: #0f766e;
+  --c-contacts-soft: #d8f1ee;
+  --c-events: #6d28d9;
+  --c-events-soft: #ede5fc;
+  --c-markets: #4d7c0f;
+  --c-markets-soft: #e8f3d6;
+  --c-outreach: #a21caf;
+  --c-outreach-soft: #f7e3f9;
+  --c-review: #8a3b0c;
+  --c-review-soft: #fbe3d3;
+  --c-settings: #475569;
+  --c-settings-soft: #e8ebf0;
+
+  /* evidence (rule 9.2) and freshness (rule 9.5) words get a coloured dot */
+  --ev-verified: #047857;
+  --ev-likely: #1d4ed8;
+  --ev-weak: #8a9098;
+  --ev-disagree: #b42318;
+  --fresh: #047857;
+  --ageing: #a16207;
+  --stale: #b42318;
+
+  /* sequential blue ramp for ordered series (stage bars, tile map) */
+  --seq-1: #1e3a8a;
+  --seq-2: #2f5bd3;
+  --seq-3: #6b8fe8;
+  --seq-4: #a9c0f3;
+  --seq-5: #dce6fb;
+}

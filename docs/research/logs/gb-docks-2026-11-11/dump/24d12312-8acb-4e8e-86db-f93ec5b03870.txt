@@ -1,0 +1,34 @@
+Norfolk Fire and Rescue Service | Norfolk Fire and Rescue Service · 5 facts waiting
+
+#1 dock · second reader: - · {"site":"Wymondham Fire Station"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published 2018-06-15 · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - site = "Wymondham Fire Station" · words: "The drone is available from today and will be based at Wymondham Fire Station."
+   ids: 14ceddf3-b0f2-497a-81f1-c2b2a0777ed8
+
+#2 dock · second reader: wrong · {"count":7}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published 2018-06-15 · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - count = 7 · words: "A team of seven pilots have had months of training."
+     second reader: Seven is the number of pilots, not the number of docks.
+   ids: 78e2ca60-2149-4aae-92f2-ca035960ec2b
+
+#3 money/grant · second reader: wrong · {"grant.amount":"£250,000"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published 2018-06-15 · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - grant.amount = "£250,000" · words: "The drone, along with a new mobile command centre, which have cost about £250,000, will be used by Norfolk Fire and Rescue Service to deal with a wide range of work."
+     second reader: About £250,000 is stated as the cost of the drone and command centre together, not as a grant amount.
+   ids: 87cc51dd-018c-4dac-9449-263df5dcd044
+
+#4 money/grant · second reader: missed · {"grant.amount":"about £250,000"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published 2018-06-15 · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - grant.amount = "about £250,000" · words: "The drone, along with a new mobile command centre, which have cost about £250,000, will be used by Norfolk Fire and Rescue Service to deal with a wide range of work."
+     second reader: Found by the second reader.
+   ids: d4c09170-291e-4347-bce5-4ee84fe36b13
+
+#5 people · second reader: not_supported · {"proofType":"quoted","role":"chief fire officer","championRole":"running"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published 2018-06-15 · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - proofType = "quoted" · words: "Norfolk's chief fire officer David Ashworth said: 'This is an exciting piece of technology and will assist our incident commanders in understanding exactly what fire support is needed and the sheer area that an incident covers.'"
+     second reader: The passage quotes David Ashworth directly.
+   - role = "chief fire officer" · words: "Norfolk's chief fire officer David Ashworth said:"
+     second reader: The passage identifies David Ashworth as chief fire officer.
+   - championRole = "running" · words: "Norfolk's chief fire officer David Ashworth said: 'This is an exciting piece of technology and will assist our incident commanders in understanding exactly what fire support is needed and the sheer area that an incident covers.'"
+     second reader: The quotation describes benefits of the technology but does not establish that Ashworth is running the programme.
+   ids: 2d896a25-eb47-48b9-a52e-fc0c56b0e191,5a6857a7-1331-4b51-bb05-e16929aadaa3,e1d48a05-fd1c-4c67-93bc-2a76fcb4cde3

@@ -62,6 +62,32 @@ describe("extractHtmlPage", () => {
   });
 });
 
+describe("JSON-LD datePublished", () => {
+  it("reads datePublished from a JSON-LD @graph when no meta tag has a date", () => {
+    const p = extractHtmlPage(
+      `<html><head><title>T</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage"},{"@type":"NewsArticle","datePublished":"2024-03-01T08:00:00+01:00"}]}</script></head><body><p>Body</p></body></html>`,
+      "https://news.example.org/a",
+    );
+    expect(p.publishDate).toBe("2024-03-01");
+  });
+
+  it("skips a broken JSON-LD block", () => {
+    const p = extractHtmlPage(
+      `<html><head><script type="application/ld+json">{not json</script><script type="application/ld+json">[{"datePublished":"2023-06-09"}]</script></head><body><p>x</p></body></html>`,
+      "https://news.example.org/b",
+    );
+    expect(p.publishDate).toBe("2023-06-09");
+  });
+
+  it("keeps the meta tag ahead of JSON-LD", () => {
+    const p = extractHtmlPage(
+      `<html><head><meta property="article:published_time" content="2026-01-02"><script type="application/ld+json">{"datePublished":"2020-01-01"}</script></head><body><p>x</p></body></html>`,
+      "https://news.example.org/c",
+    );
+    expect(p.publishDate).toBe("2026-01-02");
+  });
+});
+
 describe("extractPlainText", () => {
   it("uses the first line as the title", () => {
     const p = extractPlainText("\r\n  Title line \r\n\r\n\r\nBody  text", "https://example.org/x.txt");
@@ -84,5 +110,24 @@ describe("toIsoDate / siteHost", () => {
   it("strips www", () => {
     expect(siteHost("https://www.a.example/x")).toBe("a.example");
     expect(siteHost("not a url")).toBeNull();
+  });
+});
+
+describe("ROT47-scrambled paywall paragraphs (BLOX CMS, 18 Nov 2026)", () => {
+  // "<p>The department already has purchased drone docking stations from Skydio, said the police chief.</p>", ROT47.
+  const scrambled = "kAm%96 56A2CE>6?E 2=C625J 92D AFC492D65 5C@?6 5@4<:?8 DE2E:@?D 7C@> $<J5:@[ D2:5 E96 A@=:46 49:67]k^Am";
+  const plain = "At the center of conversations about police drones are questions from the public about privacy.";
+
+  it("decodes the scrambled line of a plain-text page and keeps the rest as it was", () => {
+    const p = extractPlainText(`${plain}\n\n${scrambled}`, "https://pantagraph.com/x.txt");
+    expect(p.text.split("\n\n")).toEqual([plain, "The department already has purchased drone docking stations from Skydio, said the police chief."]);
+  });
+
+  it("decodes it in an HTML article", () => {
+    const html = `<html><body><article><h1>Police drones</h1><p>${plain}</p><p>${scrambled.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p></article></body></html>`;
+    const p = extractHtmlPage(html, "https://pantagraph.com/news/a.html");
+    expect(p.text).toContain(plain);
+    expect(p.text).toContain("The department already has purchased drone docking stations from Skydio");
+    expect(p.text).not.toContain("kAm");
   });
 });

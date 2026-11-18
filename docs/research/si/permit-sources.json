@@ -1,0 +1,109 @@
+{
+  "country": "SI",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Javna agencija za civilno letalstvo Republike Slovenije (CAA)",
+    "url": "https://www.caa.si/brezpilotni-zrakoplovi.html"
+  },
+  "stateOperations": {
+    "summary": "Police and customs flights are state activities (ZLet-1, 2. člen, judged by the purpose of the flight). Police drones follow the general rules but may depart from them (ZNPPol 114.a člen). Civil protection (ZRP) pilots fly under the 2023 government rule. Bodies with public powers that are not state aircraft must notify the CAA in advance (Uredba o izvajanju Uredbe UAS, 25. člen) and the CAA publishes the list of those declarations.",
+    "published": "Yes, partly: the CAA publishes 'Seznam izjav za potrebe izvajanja javnih pooblastil' (declarations for public-power operations). Police and ZRP do not appear in it.",
+    "evidence": [
+      {
+        "url": "https://www.caa.si/operacije-za-potrebe-izvajanja-javnih-pooblastil.html",
+        "words": "Za takšne operacije je potrebna predhodna priglasitev nameravane dejavnosti agenciji za civilno letalstvo na zgornjem obrazcu.",
+        "english": "Such operations need prior notification of the intended activity to the civil aviation agency on the form above."
+      },
+      {
+        "url": "saved Phase 0 page 4d6f06ea (address in the database)",
+        "words": "Državna aktivnost se presoja glede na namen leta",
+        "english": "A state activity is judged by the purpose of the flight (ZLet-1, 2. člen)"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Seznam imetnikov dovoljenj posebne kategorije in potrjenih izjav za izvajanje šolanja v skladu z STS ('letalske šole') v posebni kategoriji",
+      "nameEnglish": "List of specific-category authorisation holders and of confirmed STS training declarations",
+      "publisher": "Javna agencija za civilno letalstvo",
+      "url": "https://www.caa.si/seznam-imetnikov-dovoljenj-in-izjav-uas.html",
+      "kind": "operational_authorisation",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 73,
+      "columns": [
+        "organizacija",
+        "kontakt",
+        "ulica",
+        "številka ulice",
+        "poštna številka",
+        "pošta"
+      ],
+      "publicSafetyRows": "yes, e.g. GASILSKA ZVEZA KRŠKO (fire association), LUKA KOPER d.d. (port), Ministrstvo za obrambo Republike Slovenije, Zavod za gozdove Slovenije (forestry)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "'(Posodobljeno 01.09.2026)'; file last-modified 25 Sep 2026",
+      "connector": "needs a new connector: a 3-page PDF table (pdf is not a list_page format); the link is a stable label on the page, so a 'pdf' format would make it configuration",
+      "evidence": [
+        {
+          "url": "https://www.caa.si/upload/editor/file/filef0bc9e11fb09e38.pdf",
+          "words": "Seznam imetnikov operativnih dovoljenj in STS v posebni kategoriji",
+          "english": "List of holders of operational authorisations and STS in the specific category"
+        },
+        {
+          "url": "https://www.caa.si/upload/editor/file/filef0bc9e11fb09e38.pdf",
+          "words": "GASILSKA ZVEZA KRŠKO",
+          "english": "Krško fire association (row 14)"
+        }
+      ],
+      "notes": "71 holders of authorisations/STS plus 2 STS training schools. No reference number, aircraft or BVLOS column. The file address changes when the list is updated (filef0bc9e11fb09e38.pdf); read the link from the page."
+    },
+    {
+      "name": "Seznam izjav za izvajanje operacij za potrebe izvajanja javnih pooblastil",
+      "nameEnglish": "List of declarations for operations exercising public powers",
+      "publisher": "Javna agencija za civilno letalstvo",
+      "url": "https://www.caa.si/operacije-za-potrebe-izvajanja-javnih-pooblastil.html",
+      "kind": "state_operation",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 1,
+      "columns": [
+        "Št.",
+        "operator",
+        "Datum veljavnosti"
+      ],
+      "publicSafetyRows": "one public body: Javni zavod Republike Slovenije za varstvo kulturne dediščine (heritage institute); no police, fire or ZRP",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "'Sprememba 01.09.2025'; file of 20 Feb 2026 (1 row); an older file of 15 Dec 2025 had 2 rows",
+      "connector": "needs a new connector: PDF; one or two rows, read by hand",
+      "evidence": [
+        {
+          "url": "https://www.caa.si/upload/editor/file/file4cdde8ef7ca787a.pdf",
+          "words": "Javni zavod Republike Slovenije za varstvo kulturne dediščine   31.12.2026",
+          "english": "Public Institute for the Protection of Cultural Heritage, valid to 31.12.2026"
+        }
+      ],
+      "notes": "Two different PDF addresses are linked from two pages (file4cdde8ef7ca787a.pdf on the list page, file70dc9ec79df1c95.pdf on the public-powers page, older)."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A downloadable geographical-zone file",
+      "searched": [
+        "https://www.caa.si/geografske-omejitve-za-uas.html (seen in search; a third-party index says KMZ + ArcGIS map, not opened)"
+      ]
+    },
+    {
+      "what": "URSZR's list of ZRP drone operators",
+      "searched": [
+        "Phase 0 (5fde50c0) mentions it; no public page found"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "Slovenia's CAA list names Gasilska zveza Krško and Luka Koper. Add both to account research now, or wait for the connector?"
+  ]
+}

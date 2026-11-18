@@ -1,0 +1,15 @@
+{
+  "country": "IT",
+  "not_included": [
+    {
+      "native_name": "CNSAS: 21 Servizi regionali e provinciali",
+      "proof_url": "https://www.cnsas.it/",
+      "reason": "Regional services of the CNSAS; cnsas.it names them only as news sections by region, with no page giving their exact names, so they are not imported in this run. Gap for the owner."
+    },
+    {
+      "native_name": "Soccorso Alpino della Guardia di Finanza (SAGF)",
+      "proof_url": "https://www.gdf.gov.it/",
+      "reason": "Unit of the Guardia di Finanza, which buys centrally."
+    }
+  ]
+}

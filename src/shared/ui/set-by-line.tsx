@@ -1,6 +1,4 @@
-"use client";
-
-import { Text } from "@razorpay/blade/components";
+import k from "@/shared/kit/kit.module.css";
 
 /**
  * "A person always wins": shows who set a value by hand and when, e.g.
@@ -11,18 +9,14 @@ export function SetByLine({
   who,
   when,
   reason,
-  size = "small",
 }: {
   who: string | null;
   when: string | null;
   reason?: string | null;
+  /** Kept for callers; the V7 kit has one small size. */
   size?: "xsmall" | "small";
 }) {
   if (!who && !when) return null;
   const text = ["Set by hand", who ? `by ${who}` : null, when ? `on ${when}` : null].filter(Boolean).join(" ");
-  return (
-    <Text size={size} color="surface.text.gray.muted">
-      {reason ? `${text}: “${reason}”` : text}
-    </Text>
-  );
+  return <span className={k.small}>{reason ? `${text}: “${reason}”` : text}</span>;
 }

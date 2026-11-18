@@ -20,6 +20,8 @@ import { readSnapshot } from "@/modules/extraction/server/db";
 const [cmd = "", ...args] = process.argv.slice(2);
 const db = jobDb();
 const CREDIT_LOG = "docs/research/be/kundli/_firecrawl-credits.log";
+// Research script: rows are untyped JSON from several tables; typed per use below.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = Record<string, any>;
 const day = (s: unknown) => (s ? String(s).slice(0, 10) : "");
 const pageDate = (i: Row | undefined) => (i ? (i.publish_date ? `published ${i.publish_date}` : `no publish date, saved ${day(i.fetched_at)}`) : "");
@@ -87,7 +89,7 @@ if (cmd === "context") {
   L.push("");
 
   const { data: tenders } = await db.from("v_tender_list").select("title, title_en, amount, lifecycle, published_on, awarded_on, supplier_names, dock_words, url, reference").eq("account_id", id);
-  L.push(`## Tenders linked to this agency (${tenders?.length ?? 0})`, ...(tenders ?? []).map((t) => `- ${t.reference ?? ""} ${t.title_en ?? t.title} · ${t.lifecycle} · published ${t.published_on ?? "-"} · awarded ${t.awarded_on ?? "-"} to ${(t.supplier_names ?? []).join(", ") || "-"} · ${t.amount ?? "-"} · dock words ${(t.dock_words ?? []).join(", ") || "-"} · ${t.url}`), "");
+  L.push(`## Tenders linked to this agency (${tenders?.length ?? 0})`, ...(tenders ?? []).map((t) => `- ${t.reference ?? ""} ${t.title_en ?? t.title} · ${t.lifecycle} · published ${t.published_on ?? "-"} · awarded ${t.awarded_on ?? "-"} to ${(t.supplier_names ?? []).join(", ") || "-"} · ${t.amount ?? "-"} · dock words ${(Array.isArray(t.dock_words) ? t.dock_words : []).join(", ") || "-"} · ${t.url}`), "");
   const { data: waivers } = await db.from("v_waiver_list").select("title, issued_on, reference, url").eq("account_id", id);
   L.push(`## Waivers and camera permissions linked (${waivers?.length ?? 0})`, ...(waivers ?? []).map((w) => `- ${w.title} · issued ${w.issued_on ?? "-"} · ${w.reference ?? ""} · ${w.url}`), "");
   const { data: pres } = await db.from("event_presence").select("edition_id, role, words, source_item_id").eq("account_id", id);

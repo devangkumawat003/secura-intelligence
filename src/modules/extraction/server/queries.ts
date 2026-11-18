@@ -114,7 +114,7 @@ export async function getAiSettings(): Promise<AiSettingsView> {
       ? { on: true, reason: null, baseUrl: provider.config.baseUrl, models: provider.config.models }
       : { on: false, reason: provider.reason, baseUrl: null, models: {} },
     switches: switchViews,
-    budget: { perRunUsd: budget.perRunUsd, monthlyUsd: budget.monthlyUsd, maxOpenProposals: budget.maxOpenProposals, pagesPerJob: budget.pagesPerJob },
+    budget: { perRunUsd: budget.perRunUsd, monthlyUsd: budget.monthlyUsd, pagesPerJob: budget.pagesPerJob },
     usage,
     queue: queue.count ?? 0,
     prompts: promptViews,

@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-// To do is the first item in the menu (owner decision, 30 Oct 2026).
+/** V7: the Dashboard is the home page (owner decision 18). */
 export default function Home() {
-  redirect("/todo");
+  redirect("/dashboard");
 }

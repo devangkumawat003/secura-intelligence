@@ -1,0 +1,17 @@
+Environment Agency | Environment Agency · 2 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Environment Agency - 24/7 guaranteed response Drone UAV service - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/882e6864-3cdf-4b10-be9a-c6e1c281207d · published 2026-11-05 · [ee1b8fc8-3cad-4bd3-8de2-0756eb9c06f9]
+   - stage = "intent" · words: "12 month contract to provide a guaranteed quick response (within 6-12 hours) drone service to the Environment Agency to any location within England."
+     second reader: The page describes a contract opportunity; under the rules, a tender is procurement, not intent.
+   ids: c4563bbb-ecd0-41af-85b4-f08146c72179
+
+#2 people · second reader: ok · {"role":"water industry regulation team leader","proofType":"quoted"}
+   page: Environment Agency drones identify 830 actions for Anglian Water’s wastewater network · https://www.cambridgeindependent.co.uk/news/environment-agency-drones-tested-region-s-wastewater-network-9460214/ · published 2026-04-02 · [9d5389a1-ba0d-4580-a74b-4b4f78a5b4e9]
+   - role = "water industry regulation team leader" · words: "Liz Robinson, water industry regulation team leader at the Environment Agency"
+     second reader: The passage gives Liz Robinson this role verbatim.
+   - proofType = "quoted" · words: "Liz Robinson, water industry regulation team leader at the Environment Agency, said: “Anglian Water were classified as a two-star performing company in our last environmental performance assessment."
+     second reader: Liz Robinson is directly quoted in the supplied passage.
+   - role = "director for water" · words: "Helen Wakeham, Environment Agency’s director for water"
+     second reader: The passage gives Helen Wakeham this role verbatim.
+   ids: e13ee0f6-7684-440c-9479-4785b67a9496,437eefa0-3b7b-43c0-b967-f09b45f44e4d,8401d23c-de10-4e3d-a8dd-54c2db12bc9c

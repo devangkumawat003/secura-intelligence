@@ -30,3 +30,14 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 12 | Public finance law (budget calendar), municipal budgets | Not saved | When municipalities and МВР plan drone money |
 | 13 | DJI dealers' public-sector references (drones.bg, store.dji.bg) | drones.bg answers `418`; references not on saved pages | Which dealer sells to МВР, ГДПБЗН or municipalities |
 | 14 | Job ads (МВР, municipalities) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 1 | Bulgarian Security Summit 2026 full programme (bulgariansecuritysummit.com/agenda, run.events app) | Sessions open in script pop-ups; the app is behind a sign-in | Day 2 fire safety and critical infrastructure panels: speakers from ГДПБЗН, СДПБЗН or municipalities |
+| 2 | Facebook posts of ГДПБЗН, МВР, Академия на МВР, Inter Expo Center | Facebook needs a login | Named staff at conferences (e.g. ГДПБЗН conference 9 to 10 Feb 2026 in Sofia, Седмица на пожарната безопасност 2026) |
+| 3 | customs.bg news item on a Bulgarian delegation (Гинка Конярска) | customs.bg did not answer | Customs Agency staff at international conferences |
+| 4 | csd.eu event "Противодействие на контрабандата на цигари на Балканите" | HTTP 4xx | Customs Agency speakers |
+| 5 | coe.int CDPPS 2024 "List of participants" and speakers' CVs (PDF links on `b366a611`) | Not opened in this pass | Other ГДИН staff at CDPPS 2024 |
+| 6 | Inter Drone Expo exhibitor list 2025 and 2026 | Company names are images or script; the saved copy holds addresses only (`face1231`) | Competitor and DJI dealer stands |
+| 7 | Седмица на пожарната безопасност 2025 regional PDF programmes (on `059cfe9b`) | 28 PDFs, not opened | Regional РДПБЗН open days; not conference speakers |

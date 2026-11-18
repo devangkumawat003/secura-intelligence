@@ -7,7 +7,7 @@ import { requireUser } from "@/shared/auth/session";
 import { createClient } from "@/shared/supabase/server";
 import { AI_RUN_STEPS, aiProviderConfig, AiOffError } from "./provider";
 import { readPage } from "./reader";
-import { translatePage } from "./translate";
+import { translatePage, translateText } from "./translate";
 import type { AiActionResult } from "./types";
 import { verifyPage } from "./verifier";
 import { runExtractJob } from "./worker";
@@ -183,6 +183,20 @@ export async function translatePageAction(input: { itemId: string }): Promise<Ai
     return { ok: true, message: r.cached ? "Already translated." : `Translated (${r.chars.toLocaleString("en-GB")} characters).` };
   } catch (err) {
     return failed(err, "translate this page");
+  }
+}
+
+/** "Translate" on a quote (Signals drawer, account review): English for reading only, not stored. */
+export async function translateQuoteAction(input: { text: string; sourceItemId?: string | null }): Promise<{ ok: true; text: string } | { ok: false; message: string }> {
+  try {
+    await requireUser();
+    const parsed = z.object({ text: z.string().trim().min(1).max(6000), sourceItemId: z.uuid().nullish() }).safeParse(input);
+    if (!parsed.success) return { ok: false, message: "Nothing to translate." };
+    const supabase = await createClient();
+    return await translateText(supabase, parsed.data.text, parsed.data.sourceItemId ?? null);
+  } catch (err) {
+    const r = failed(err, "translate this quote");
+    return { ok: false, message: r.message };
   }
 }
 

@@ -12,7 +12,7 @@
 - Closed vocabularies live in `rules/vocab.ts`. DB CHECK lists must match them.
 - `claim.confidence` is written only by the recompute function. Overrides are stored separately and shown as manual.
 - An origin counts once, at its best item's tier. Contradiction wins only from an equal or higher tier; lower is `disputed`.
-- Current stage = most recent Confirmed stage claim by event month; the ladder breaks same-month ties.
+- Stage v2 (S-local-45, 11 Nov 2026): the stage only goes up = highest Verified stage after the newest dated Ended; order key = stated date, else publish date (an undated Ended is held, `heldEndedIds`); a lower fact in a later month after live = Expansion. `dockStage` = the rule over `value.scope = "dock"` facts. Scope from the quote: `rules/stage-scope.ts` (`stageScopeFromWords`, `withStageScope`; dock words in `@/shared/dock-words`), set on create / added proof (`set_stage_scope`, code never overrides a person). SQL parity: `v_dfr_account_profile`, `tests/db/s-local-45-stage-v2.test.ts`.
 - Thresholds are parameters (`DEFAULT_*_PARAMS`), later read from `rule_version.params`. Never hard-code them in callers.
 - Any change to `computeConfidence` needs the SQL parity test updated (P3).
 
@@ -53,3 +53,7 @@
 - `rules/dock-vendor.ts` (client-safe, tested): `DOCK_VENDOR_UNKNOWN` ("Unknown"), `isUnknownDockVendor`, `KNOWN_DOCK_VENDORS`, `vendorMentions(text)` (each vendor a page names with the sentence that names it). `factSentence` says "… has a dock (vendor unknown)." / "… has 4 docks at Affligem (vendor unknown).".
 - `findUndatedTwins` for docks also matches the vendor (`sameDockVendor`, tested): a DJI dock fact never takes the proof of a dock with another or an unknown vendor.
 - `addProofToFact({ claimId, proof, origin })` (`server/write/from-proof.ts`, `/server`): a second proof on a fact just created (same `add_evidence`; 23505 is fine).
+
+## Owner decision 25 (17 Nov 2026)
+- One future-intent list for the app: `DEFAULT_FUTURE_INTENT_PHRASES` (no bare "plans", "proposed", "plant", "compte"; adds nl, no/da/sv and German future markers). `stageWordingViolation` covers Expanded too; `stageForWords` re-tags Deployed / Expanded on future words as Intent (the review screen's `draftFromGroup` uses the same re-tag).
+- `createFactFromProofWith`: a dated dock or stage proof joins `findDatedTwin` (same account, person, type, stage, stated month or year; docks: `sameDockVendor` + `sameDockSite`) instead of creating a twin (rule 9.4 v2). Backfill `scripts/dev/combine-twins.mts` (dry run by default).

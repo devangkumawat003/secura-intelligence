@@ -1,0 +1,106 @@
+{
+  "country": "BE",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "FOD Mobiliteit en Vervoer, Directoraat-generaal Luchtvaart (DGLV)",
+    "url": "https://mobilit.belgium.be/nl/luchtvaart/vliegen-met/drones-uas/categorieen/categorie-specific"
+  },
+  "stateOperations": {
+    "summary": "Police, fire (hulpverleningszones) and Civil Protection drones are state drones under the Interior minister's circular (17 Jul 2026, Moniteur belge 5 Aug 2026), which also covers drone-in-a-box (category DIBS); each state drone is registered with FPS Interior (country map F1-F3). Camera use needs a prior permission in principle from each municipal council, sent to the public prosecutor (camera law).",
+    "published": "The FPS Interior state drone register is not public. What is public, and already read by the app (Waivers page): municipal council and college decisions on police drone camera permissions and dock site agreements, through Lokaal Beslist and deliberations.be (63 approval records, about 50 distinct decisions per factcheck-2026-11-03.md).",
+    "evidence": [
+      {
+        "url": "https://mobilit.belgium.be/nl/luchtvaart/vliegen-met/drones-uas/categorieen/categorie-specific",
+        "words": "Via het Drone Portal voor een verklaring of exploitatievergunning, en via e-mail (uas@mobilit.fgov.be ) voor een LUC of grensoverschrijdende vluchtuitvoeringen."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Mandelijkse cijfers over drones (UAS) in Belgïe",
+      "publisher": "FOD Mobiliteit en Vervoer (data.gov.be)",
+      "url": "https://data.gov.be/nl/datasets/52ea177d3f4c8d863597a45384d2f693b5d6cdfg",
+      "kind": "statistics",
+      "format": "csv",
+      "access": "open",
+      "rowsSeen": 73,
+      "columns": [
+        "Month",
+        "total_valid_A1_A3_pilot_certificates",
+        "total_valid_A2_pilot_certificates",
+        "total_registered_operators",
+        "total_authorisations_given_with_PDRA_risk_assessment",
+        "total_authorisations_given_with_SORA_risk_assessment"
+      ],
+      "publicSafetyRows": "none: national totals only",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "last row 2026/10/31 (dataset page says 'Bijgewerkt 2024-05-23', frequency monthly)",
+      "connector": "not usable as a permit list: counts only (Oct 2026: 49,803 registered operators, 22 PDRA and 93 SORA authorisations)",
+      "evidence": [
+        {
+          "url": "https://datafiles.mobilit.belgium.be/OPENDATA/DGTA/PBCAA_Drones_OpenData.csv",
+          "words": "\"2026/10/31\",\"27494\",\"1379\",\"49803\",\"22\",\"93\""
+        }
+      ],
+      "notes": "Shows the size of the civil specific category; no names."
+    },
+    {
+      "name": "Lokaal Beslist (gemeenteraad / college besluiten) and deliberations.be – camera permissions for police drones and dock site decisions",
+      "publisher": "Agentschap Binnenlands Bestuur (Lokaal Beslist, LBLOD) and Walloon municipalities (deliberations.be)",
+      "url": "https://lokaalbeslist.vlaanderen.be/search/agenda-items/search?filter%5B_all%5D=drone%20camera",
+      "kind": "state_operation",
+      "format": "json_api",
+      "access": "open",
+      "rowsSeen": 1445,
+      "columns": [
+        "title",
+        "session planned start",
+        "governing body",
+        "description",
+        "resolution description"
+      ],
+      "publicSafetyRows": "yes: police zone drone camera permissions and Citymesh/zone dock site decisions, e.g. Waregem college location for a docking station (30 Apr 2024), Poperinge council agreement (27 Oct 2025)",
+      "namesAircraft": false,
+      "namesDock": true,
+      "updated": "newest seen in the first 20: 2023-12-19; the app's own feed is current (Waivers page)",
+      "connector": "already built (Waivers page, Lokaal Beslist data feed at about 1 request/s, decision 16)",
+      "evidence": [
+        {
+          "url": "https://lokaalbeslist.vlaanderen.be/search/agenda-items/search?filter%5B_all%5D=drone%20camera&page%5Bsize%5D=20&page%5Bnumber%5D=0",
+          "words": "Principiële toestemming voor het gebruik van een drone als mobiele camera of tijdelijk vaste camera door de politie."
+        },
+        {
+          "url": "https://lokaalbeslist.vlaanderen.be/search/agenda-items/search?filter%5B_all%5D=drone%20camera&page%5Bsize%5D=20&page%5Bnumber%5D=0",
+          "words": "2023_GR_00191 - Toestemming tot zichtbaar gebruik van een drone (mobiele camera) bij hoogdringendheid op het grondgebied van de Politiezone Gent"
+        }
+      ],
+      "notes": "Re-opened today through its JSON search (1445 hits for 'drone camera', full-text, so not all are drone decisions). The app already reads this source for the Waivers page (63 approval records, about 50 distinct decisions per factcheck-2026-11-03.md). Walloon councils: deliberations.be."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A DGLV list of LUC holders, operational authorisations or STS declarations",
+      "searched": [
+        "Firecrawl: \"mobilit.belgium.be drones liste exploitants UAS autorisation opérationnelle LUC lijst operatoren\"",
+        "mobilit.belgium.be LUC page (read in full: privileges described, no holder list)",
+        "data.gov.be drone dataset (counts only)"
+      ]
+    },
+    {
+      "what": "The FPS Interior register of state drones and DIBS operators",
+      "searched": [
+        "country map F2 (circulars 2022 and 2026: register not public)"
+      ]
+    },
+    {
+      "what": "skeyes approvals of drone-in-a-box sites (e.g. Brussels-Ixelles, 25 Apr 2025)",
+      "searched": [
+        "country map F4 (Waivers page, no skeyes page id)"
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

@@ -1,31 +1,16 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  ActionList,
-  ActionListItem,
-  ActionListItemIcon,
-  ActionListSection,
-  Badge,
-  Box,
-  Button,
-  BookmarkIcon,
-  Dropdown,
-  DropdownIconButton,
-  DropdownOverlay,
-  ExternalLinkIcon,
-  MoreHorizontalIcon,
-  Text,
-  TrashIcon,
-} from "@razorpay/blade/components";
+import { Button, Popover, Small, kitStyles as k } from "@/shared/kit";
 import { createBidAction } from "@/modules/bids";
 import { triagePageAction } from "@/modules/collectors";
-import { AppLink } from "@/shared/ui/app-link";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { BID_WORDS, TENDER_WORDS } from "@/shared/ui/words";
 import { compactMoney } from "../rules/format";
 import type { TenderRow } from "../server/types";
+import s from "./tenders.module.css";
 
 /**
  * One tender on the board (P9c audit, 2 Nov 2026; Jira/Linear card anatomy):
@@ -35,7 +20,6 @@ import type { TenderRow } from "../server/types";
  * from TENDER_WORDS; color never carries meaning alone.
  */
 const W = TENDER_WORDS;
-const LANE_COLOR = { early: "information", closing_soon: "notice", open: "positive", closed: "neutral", awarded: "primary", cancelled: "neutral" } as const;
 
 const formatDate = (iso: string | null) =>
   iso ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso)) : null;
@@ -58,33 +42,28 @@ function CardMenu({ r }: { r: TenderRow }) {
       if (res.ok) router.refresh();
     });
   return (
-    <Dropdown selectionType="single">
-      <DropdownIconButton icon={MoreHorizontalIcon} accessibilityLabel={`${W.moreActions}: ${r.title}`} size="small" />
-      <DropdownOverlay>
-        <ActionList>
-          {[
-            <ActionListSection key="notices" title={W.noticesOfProcedure}>
-              {r.notices.map((n) => (
-                <ActionListItem
-                  key={n.id}
-                  value={`notice-${n.id}`}
-                  title={`${W.viewNotice}${r.notices.length > 1 && n.publishedOn ? ` · ${formatDate(n.publishedOn)}` : ""}`}
-                  leading={<ActionListItemIcon icon={ExternalLinkIcon} />}
-                  onClick={() => window.open(n.url, "_blank", "noopener")}
-                />
-              ))}
-            </ActionListSection>,
-            // Blade's ActionList takes only ActionListItem / ActionListSection children: no fragments, no `false`.
-            ...(r.hiddenWhy
-              ? []
-              : [
-                  <ActionListItem key="save" value="save" title={W.saveForLater} leading={<ActionListItemIcon icon={BookmarkIcon} />} onClick={() => triage("watching")} />,
-                  <ActionListItem key="dismiss" value="dismiss" title={W.dismiss} intent="negative" leading={<ActionListItemIcon icon={TrashIcon} />} onClick={() => triage("dismissed")} />,
-                ]),
-          ]}
-        </ActionList>
-      </DropdownOverlay>
-    </Dropdown>
+    <Popover label={`${W.moreActions}: ${r.title}`} button={<span aria-hidden="true">…</span>}>
+      <div className={k.stack} style={{ gap: 2 }}>
+        <span className={k.small} style={{ padding: "0 var(--s3)" }}>
+          {W.noticesOfProcedure}
+        </span>
+        {r.notices.map((n) => (
+          <a key={n.id} className={s.menuItem} href={n.url} target="_blank" rel="noopener noreferrer">
+            {`${W.viewNotice}${r.notices.length > 1 && n.publishedOn ? ` · ${formatDate(n.publishedOn)}` : ""}`}
+          </a>
+        ))}
+        {r.hiddenWhy ? null : (
+          <>
+            <button type="button" className={s.menuItem} onClick={() => triage("watching")}>
+              {W.saveForLater}
+            </button>
+            <button type="button" className={`${s.menuItem} ${s.menuDanger}`} onClick={() => triage("dismissed")}>
+              {W.dismiss}
+            </button>
+          </>
+        )}
+      </div>
+    </Popover>
   );
 }
 
@@ -93,11 +72,10 @@ function BidButton({ tenderId }: { tenderId: string }) {
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.1">
+    <div className={k.stack} style={{ gap: 2 }}>
       <Button
-        size="xsmall"
-        variant="secondary"
-        isLoading={isPending}
+        disabled={isPending}
+        aria-busy={isPending}
         onClick={() =>
           start(async () => {
             const res = await createBidAction({ tenderId });
@@ -109,20 +87,20 @@ function BidButton({ tenderId }: { tenderId: string }) {
         {BID_WORDS.bidNoBid}
       </Button>
       {error && (
-        <Text size="xsmall" color="feedback.text.negative.intense">
+        <span className={k.errorText} role="alert">
           {error}
-        </Text>
+        </span>
       )}
-    </Box>
+    </div>
   );
 }
 
 /** One line that never wraps (CSS truncation: screen readers still read the full text). */
-function OneLine({ children, muted }: { children: string; muted?: boolean }) {
+function OneLine({ children, muted }: { children: ReactNode; muted?: boolean }) {
   return (
-    <Text size="xsmall" color={muted ? "surface.text.gray.muted" : "surface.text.gray.normal"} truncateAfterLines={1}>
+    <span className={`${k.small} ${s.oneLine}`} style={muted ? { color: "var(--muted)" } : undefined} title={typeof children === "string" ? children : undefined}>
       {children}
-    </Text>
+    </span>
   );
 }
 
@@ -131,97 +109,62 @@ export function TenderCard({ r, canBid }: { r: TenderRow; canBid: boolean }) {
   const money = compactMoney(r.amount, r.currency);
   const biddable = r.lane === "open" || r.lane === "closing_soon" || r.lane === "early";
   const suppliers = r.supplierNames.length ? `${W.awardedSupplier}: ${r.supplierNames[0]}${r.supplierNames.length > 1 ? ` ${W.moreSuppliers(r.supplierNames.length - 1)}` : ""}` : null;
+  const meta = [money, ...r.dockWords.map((d) => `${W.technologies}: ${d.vendor}`)].filter(Boolean).join(", ");
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      gap="spacing.3"
-      padding="spacing.4"
-      borderRadius="medium"
-      borderWidth="thin"
-      borderColor="surface.border.gray.muted"
-      backgroundColor="surface.background.gray.moderate"
-      minWidth="0px"
-    >
-      <Box display="flex" alignItems="center" justifyContent="space-between" gap="spacing.2" minWidth="0px">
-        <Box display="flex" gap="spacing.2" flexWrap="wrap" minWidth="0px">
-          {status && (
-            <Badge size="small" color={LANE_COLOR[r.lane]}>
-              {status}
-            </Badge>
-          )}
-          {r.notices.length > 1 && (
-            <Badge size="small" color="neutral">
-              {W.noticeCount(r.notices.length)}
-            </Badge>
-          )}
-        </Box>
+    <article className={s.card}>
+      <div className={s.cardTop}>
+        <div className={k.row} style={{ gap: "var(--s2)", minWidth: 0 }}>
+          {status && <span className={k.small} style={{ fontWeight: 600, color: "var(--ink)" }}>{status}</span>}
+          {r.notices.length > 1 && <Small>{W.noticeCount(r.notices.length)}</Small>}
+        </div>
         <CardMenu r={r} />
-      </Box>
+      </div>
 
-      <Box display="flex" flexDirection="column" gap="spacing.1" minWidth="0px">
+      <div className={k.stack} style={{ gap: 2, minWidth: 0 }}>
         <PageTitleLink title={r.title} url={r.url} href={`/pages/${r.sourceItemId}`} size="small" />
         {r.titleOriginal && <OneLine muted>{`${W.originalTitle}: ${r.titleOriginal}`}</OneLine>}
-      </Box>
+      </div>
 
-      <Box display="flex" alignItems="center" gap="spacing.2" minWidth="0px">
-        {r.accountId ? (
-          <Box minWidth="0px" flex="1">
-            <AppLink href={`/accounts/${r.accountId}`} size="xsmall">
-              {r.accountName ?? r.buyerName}
-            </AppLink>
-          </Box>
-        ) : (
-          <Box minWidth="0px" flex="1">
+      <div className={k.row} style={{ gap: "var(--s2)", minWidth: 0, flexWrap: "nowrap" }}>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          {r.accountId ? (
+            <OneLine>
+              <Link href={`/accounts/${r.accountId}`}>{r.accountName ?? r.buyerName}</Link>
+            </OneLine>
+          ) : (
             <OneLine muted>{`${r.buyerName} · ${W.unmatched}`}</OneLine>
-          </Box>
-        )}
-        {r.tier !== null && (
-          <Badge size="small" color="primary">
-            {`Tier ${r.tier}`}
-          </Badge>
-        )}
-        {r.country && (
-          <Badge size="small" color="neutral">
-            {r.country}
-          </Badge>
-        )}
-      </Box>
+          )}
+        </div>
+        {r.tier !== null && <Small>{`Tier ${r.tier}`}</Small>}
+        {r.country && <Small>{r.country}</Small>}
+      </div>
 
-      {(money || r.dockWords.length > 0 || r.parsedBy === "ai_suggestion") && (
-        <Box display="flex" gap="spacing.2" flexWrap="wrap">
-          {money && (
-            <Badge size="small" color="neutral">
-              {money}
-            </Badge>
-          )}
-          {r.dockWords.map((d) => (
-            <Badge key={d.vendor} size="small" color={d.vendor === "DJI" ? "positive" : "neutral"}>
-              {`${W.technologies}: ${d.vendor}`}
-            </Badge>
-          ))}
+      {(meta || r.parsedBy === "ai_suggestion") && (
+        <div className={k.row} style={{ gap: "var(--s2)" }}>
+          {meta && <Small>{meta}</Small>}
           {r.parsedBy === "ai_suggestion" && (
-            <Badge size="small" color="information">
+            <span className={k.small} style={{ display: "inline-flex", gap: 4, alignItems: "center" }}>
+              <span className={k.ai} aria-hidden="true">AI</span>
               {W.sourceAi}
-            </Badge>
+            </span>
           )}
-        </Box>
+        </div>
       )}
 
       {suppliers && <OneLine>{suppliers}</OneLine>}
       {r.hiddenWhy && <OneLine muted>{r.hiddenWhy === "dismissed" ? W.dismissed : r.relevanceReason ? W.lowRelevanceWhy(r.relevanceReason) : W.lowRelevance}</OneLine>}
 
       {(r.bidStage || (canBid && biddable)) && (
-        <Box display="flex" alignItems="center" gap="spacing.3">
+        <div className={k.row}>
           {r.bidStage ? (
-            <AppLink href={`/tenders?tab=bids#bid-${r.bidId ?? ""}`} size="xsmall">
+            <Link className={k.small} href={`/tenders?tab=bids#bid-${r.bidId ?? ""}`}>
               {`${BID_WORDS.title}: ${BID_WORDS.stages[r.bidStage as keyof typeof BID_WORDS.stages] ?? r.bidStage}`}
-            </AppLink>
+            </Link>
           ) : (
             <BidButton tenderId={r.id} />
           )}
-        </Box>
+        </div>
       )}
-    </Box>
+    </article>
   );
 }

@@ -1,0 +1,21 @@
+{
+ "events": [
+  {"key":"d24d25","item":"1c1ba0e3-e0f7-407e-b9d9-dc14d2bd8b20","name":"Defence24 Days","year":2025,"city":"Warszawa","country":"PL","start":"2025-05-06","end":"2025-05-07"},
+  {"key":"granice24","item":"62251c9e-0ae6-423c-b713-c55b73a1e08e","name":"Wschodnie Targi Ochrony Granic","year":2024,"city":"Depułtycze Królewskie","country":"PL","start":"2024-06-18","end":"2024-06-19"}
+ ],
+ "people": [
+  {"key":"turbiarz","item":"f67ae60d-0490-4ee6-8d05-fe176b63dc97","name":"Bartłomiej Turbiarz","fullName":"Bartłomiej Turbiarz","country":"PL","account":"Central Board of the Prison Service","titleWords":"Zastępca Dyrektora Generalnego Służby Więzienej","title":"Zastępca Dyrektora Generalnego Służby Więziennej","verified":false},
+  {"key":"szyszko","item":"f67ae60d-0490-4ee6-8d05-fe176b63dc97","name":"Grzegorz Szyszko","fullName":"Grzegorz Szyszko","country":"PL","account":"State Fire Service Headquarters","titleWords":"Zastępca Komendanta Głównego Państwowej Straży Pożarnej","title":"Zastępca Komendanta Głównego Państwowej Straży Pożarnej","verified":false},
+  {"key":"zwol_gr","item":"62251c9e-0ae6-423c-b713-c55b73a1e08e","name":"Sebastian Zwoliński","fullName":"Sebastian Zwoliński","country":"PL","account":"Border Guard Headquarters","verified":false},
+  {"key":"szczachor","item":"62251c9e-0ae6-423c-b713-c55b73a1e08e","name":"Jacek Szcząchor","fullName":"Jacek Szcząchor","country":"PL","account":"Bug River Border Guard Division","titleWords":"Komendant Nadbużańskiego Oddziału Straży Granicznej","title":"Komendant Nadbużańskiego Oddziału Straży Granicznej","verified":false}
+ ],
+ "appearances": [
+  {"person":"turbiarz","event":"d24d25","role":"panellist","topic":"Skok technologiczny w służbach mundurowych"},
+  {"person":"szyszko","event":"d24d25","role":"panellist","topic":"Skok technologiczny w służbach mundurowych"},
+  {"person":"zwol_gr","event":"granice24","role":"attendee","topic":"first day of the fair"},
+  {"person":"szczachor","event":"granice24","role":"attendee","topic":"first day of the fair"}
+ ],
+ "presences": [
+  {"event":"granice24","account":"Bug River Border Guard Division","role":"exhibitor","item":"62251c9e-0ae6-423c-b713-c55b73a1e08e","words":"stoisko Nadbużańskiego Oddziału Straży Granicznej"}
+ ]
+}

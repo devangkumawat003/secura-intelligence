@@ -1,0 +1,62 @@
+{
+  "country": "NL",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Inspectie Leefomgeving en Transport (ILT)", "url": "https://www.ilent.nl/documenten/lijsten/luchtvaart/databestanden/overzicht-uas-operators" },
+  "stateOperations": {
+    "summary": "Since 1 June 2022 state operations fall under the EU drone rules, except military, customs, police, firefighting and border control, which stay under the national Regeling op afstand bestuurde luchtvaartuigen (ROABL); BVLOS for them needs an ILT ontheffing (country map F1). Public bodies such as veiligheidsregio's and municipalities can opt in to the EU rules and then appear in ILT's list as \"State Operator: Yes (EU opt-in)\".",
+    "published": "Yes. (1) ILT's operator list marks state operators that opted in to EU rules (33 rows, e.g. Veiligheidsregio Twente, Rijkswaterstaat, many municipalities). (2) ROABL exemptions for police and Brandweer Nederland were published in the Staatscourant (2018, 2019 per country map). (3) Temporary restricted areas (TGB) for drone flights are ministerial decisions in the Staatscourant, naming the applicant.",
+    "evidence": [
+      { "url": "https://www.ilent.nl/site/binaries/site-content/collections/documents/lijsten/luchtvaart/databestanden/overzicht-uas-operators/export-uas-operators-041126.csv", "words": "NLD-OAT-161/01G;Veiligheidsregio Twente;Yes (EU opt-in)" }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Overzicht UAS operators",
+      "publisher": "Inspectie Leefomgeving en Transport (ILT)",
+      "url": "https://www.ilent.nl/documenten/lijsten/luchtvaart/databestanden/overzicht-uas-operators",
+      "kind": "operational_authorisation",
+      "format": "csv",
+      "access": "open",
+      "rowsSeen": 499,
+      "columns": ["Authorisation number", "UAS operator name", "State Operator", "Risk analysis", "VLOS", "EVLOS", "BVLOS", "Controlled Ground Area", "Sparsely Populated Area", "Populated Area", "Vital Infrastructure", "TED", "Dangerous Goods", "NSAA in Atypical airspace", "NSAA outside Atypical airspace", "Military CTR", "Civil CTR", "Configuration", "Containment", "Issue date", "Expiry date OA", "UDP exemption", "Expiry date UDP exemption", "Remarks"],
+      "publicSafetyRows": "yes, 33 rows \"Yes (EU opt-in)\", e.g. Veiligheidsregio Twente, Rijkswaterstaat, Gemeente Rotterdam, Stadskantoor Gemeente Breda, Gemeente Emmen",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "export-uas-operators-041126.csv (4 Nov 2026)",
+      "connector": "list_page (csv) config exists (ilt_nl)",
+      "evidence": [
+        { "url": "https://www.ilent.nl/site/binaries/site-content/collections/documents/lijsten/luchtvaart/databestanden/overzicht-uas-operators/export-uas-operators-041126.csv", "words": "NLD-OAT-296/01G;Stadskantoor Gemeente Breda;Yes (EU opt-in)" }
+      ],
+      "notes": "Re-checked: State Operator column counts 350 No, 33 Yes (EU opt-in), 115 blank (continuation lines). Police and fire under ROABL are not in this list. Breda flies a DJI Dock 2 (country map F4), so its row is a dock account's permit, though the list does not name the aircraft."
+    },
+    {
+      "name": "Staatscourant – Beschikking van de Minister van Infrastructuur en Waterstaat houdende aanwijzen tijdelijk gebied met beperkingen (TGB)",
+      "publisher": "Minister van Infrastructuur en Waterstaat, via officielebekendmakingen.nl",
+      "url": "https://zoek.officielebekendmakingen.nl/resultaten?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22op%20afstand%20bestuurde%20luchtvaartuigen%22%20and%20cql.textAndIndexes=%22ontheffing%22)",
+      "kind": "flight_area",
+      "format": "search_form",
+      "access": "open",
+      "rowsSeen": 46,
+      "columns": ["title", "publication type (andere beschikking, ministeriële regeling ...)", "Staatscourant number", "date"],
+      "publicSafetyRows": "yes, indirectly: TGB texts name police (\"Nationale Politie, eenheid Landelijke Expertise en Operaties, Afdeling Luchtvaart\") and fire as exempt users; applicants seen are medical (ANWB Medical Air Assistance with Isala hospitals) and event organisers (Pinkpop)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "newest seen: stcrt-2026-38976 (2026); 260 results for the query",
+      "connector": "needs a new connector: the KOOP SRU search API (repository.overheid.nl/sru) returns XML; filter on TGB and ROABL ontheffing",
+      "evidence": [
+        { "url": "https://zoek.officielebekendmakingen.nl/stcrt-2025-33179.html", "words": "Gelezen het verzoek van ANWB Medical Air Assistance, (hierna: ANWB MAA), ontvangen op 25 februari 2025 ... het doel van de vluchten is het uitvoeren van medische BVLOS testvluchten" },
+        { "url": "https://zoek.officielebekendmakingen.nl/stcrt-2026-21170.html", "words": "Beschikking van de Minister van Infrastructuur en Waterstaat houdende aanwijzen TGB Landgraaf" }
+      ],
+      "notes": "Same search surface holds the ROABL ontheffingen for the police Landelijke Eenheid (20 Dec 2018) and Brandweer Nederland (12 Apr 2019) quoted in the country map (not re-opened today). The 2024 police Twente BVLOS exemption was not found there (country map F9)."
+    }
+  ],
+  "notFound": [
+    { "what": "A public list of ROABL ontheffingen (police, fire, customs BVLOS exemptions) since 2022", "searched": ["officielebekendmakingen.nl query \"op afstand bestuurde luchtvaartuigen\" + \"ontheffing\" (260 results; first 50 titles read: TGB designations and regulations, no 2024-2026 police exemption)", "country map F9"] },
+    { "what": "A list of LVNL / GoDrone approvals in control zones", "searched": ["country map F4 (GoDrone is a filing tool, not a published list)"] }
+  ],
+  "ownerQuestions": [
+    "Add the Staatscourant (KOOP SRU API) as a register feed for TGB designations and ROABL exemptions?"
+  ]
+}

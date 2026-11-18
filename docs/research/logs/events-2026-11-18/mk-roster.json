@@ -1,0 +1,975 @@
+{
+ "country": "MK",
+ "made": "2026-11-17T21:49:31.811Z",
+ "accounts": [
+  {
+   "id": "4c3846fc-24b4-4325-9ec0-0c92dadef4c8",
+   "name": "Administration for the Execution of Sanctions",
+   "native": "Управа за извршување на санкции",
+   "region": null,
+   "kind": "agency",
+   "type": "corrections",
+   "aliases": [
+    "Управа за извршување на санкции"
+   ]
+  },
+  {
+   "id": "a0fe165e-69e1-4835-a871-669a8cd66ef2",
+   "name": "City of Skopje",
+   "native": "Град Скопје",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Град Скопје"
+   ]
+  },
+  {
+   "id": "4f5f62a2-a8b6-42f6-a6d6-463270b744d9",
+   "name": "Crisis Management Centre",
+   "native": "Центар за управување со кризи",
+   "region": null,
+   "kind": "agency",
+   "type": "emergency_management",
+   "aliases": [
+    "Центар за управување со кризи"
+   ]
+  },
+  {
+   "id": "a4ef29d5-7d72-499f-808f-a855bade7ad3",
+   "name": "Customs Administration",
+   "native": "Царинска управа",
+   "region": null,
+   "kind": "agency",
+   "type": "customs",
+   "aliases": [
+    "Царинска управа"
+   ]
+  },
+  {
+   "id": "3496e6db-c4aa-4dbc-b713-e9db31d2ea00",
+   "name": "Ministry of Defence",
+   "native": "Министерство за одбрана",
+   "region": null,
+   "kind": "agency",
+   "type": "ministry_of_defence",
+   "aliases": [
+    "Министерство за одбрана"
+   ]
+  },
+  {
+   "id": "00576f67-feb3-4b68-86aa-d227c3b1cd72",
+   "name": "Ministry of Internal Affairs of North Macedonia",
+   "native": "Министерство за внатрешни работи",
+   "region": null,
+   "kind": "agency",
+   "type": "ministry_of_interior",
+   "aliases": [
+    "Министерство за внатрешни работи"
+   ]
+  },
+  {
+   "id": "4f60ff86-7c1a-4b60-93fc-1e1aa9b4c238",
+   "name": "Municipality of Aerodrom",
+   "native": "Општина Аеродром",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Аеродром"
+   ]
+  },
+  {
+   "id": "3d849122-1991-4611-a3de-35dc4e64a01f",
+   "name": "Municipality of Arachinovo",
+   "native": "Општина Арачиново",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Арачиново"
+   ]
+  },
+  {
+   "id": "013a06a7-5d86-4d99-a88e-1fa677066072",
+   "name": "Municipality of Berovo",
+   "native": "Општина Берово",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Берово"
+   ]
+  },
+  {
+   "id": "f75645ed-a1bf-458e-90ba-f922515da790",
+   "name": "Municipality of Bitola",
+   "native": "Општина Битола",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Битола"
+   ]
+  },
+  {
+   "id": "9a6e535c-c70c-4ba2-bdee-0324fdf2e398",
+   "name": "Municipality of Bogdanci",
+   "native": "Општина Богданци",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Богданци"
+   ]
+  },
+  {
+   "id": "6454c537-af5d-436a-bdf2-198546968c36",
+   "name": "Municipality of Bogovinje",
+   "native": "Општина Боговиње",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Боговиње"
+   ]
+  },
+  {
+   "id": "0755d9ad-67a8-480a-a5b3-9cab3446db39",
+   "name": "Municipality of Bosilovo",
+   "native": "Општина Босилово",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Босилово"
+   ]
+  },
+  {
+   "id": "c5701da3-0b27-4f9f-a4e0-e1de99194c23",
+   "name": "Municipality of Brvenica",
+   "native": "Општина Брвеница",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Брвеница"
+   ]
+  },
+  {
+   "id": "6dd855b8-90cb-4f2a-9c7e-6dbe6b39a3d9",
+   "name": "Municipality of Butel",
+   "native": "Општина Бутел",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Бутел"
+   ]
+  },
+  {
+   "id": "1ccf3984-c3de-4d9e-94d2-580724964b18",
+   "name": "Municipality of Centar",
+   "native": "Општина Центар",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Центар"
+   ]
+  },
+  {
+   "id": "b22d23ee-bd7a-4ab6-9e3b-1eb4d506adab",
+   "name": "Municipality of Centar Zhupa",
+   "native": "Општина Центар Жупа",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Центар Жупа"
+   ]
+  },
+  {
+   "id": "f0ecff06-9163-456c-9c6c-c574afaec931",
+   "name": "Municipality of Chair",
+   "native": "Општина Чаир",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Чаир"
+   ]
+  },
+  {
+   "id": "14bb26c5-67f5-4aaa-a9dd-8c3eea9065cc",
+   "name": "Municipality of Chashka",
+   "native": "Општина Чашка",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Чашка"
+   ]
+  },
+  {
+   "id": "197b35b4-48d8-493b-a7d3-4262c304ad22",
+   "name": "Municipality of Cheshinovo",
+   "native": "Општина Чешиново",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Чешиново"
+   ]
+  },
+  {
+   "id": "c25e8276-4b9c-418c-bbb2-7ac5b7c6ee09",
+   "name": "Municipality of Chucher Sandevo",
+   "native": "Општина Чучер Сандево",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Чучер Сандево"
+   ]
+  },
+  {
+   "id": "3bc5c5f7-7c7f-4d75-9f55-32081c020d2f",
+   "name": "Municipality of Debar",
+   "native": "Општина Дебар",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Дебар"
+   ]
+  },
+  {
+   "id": "2b6b866e-3773-423e-b371-1165669c114b",
+   "name": "Municipality of Debarca",
+   "native": "Општина Дебарца",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Дебарца"
+   ]
+  },
+  {
+   "id": "3169d9d7-0db8-4d46-863a-13dcde8a397e",
+   "name": "Municipality of Delchevo",
+   "native": "Општина Делчево",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Делчево"
+   ]
+  },
+  {
+   "id": "f45d93dc-a0cf-4ef4-aa47-2b5f77f32992",
+   "name": "Municipality of Demir Hisar",
+   "native": "Општина Демир Хисар",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Демир Хисар"
+   ]
+  },
+  {
+   "id": "e11b8166-bd81-4527-98b3-c1bcfd529b03",
+   "name": "Municipality of Demir Kapija",
+   "native": "Општина Демир Капија",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Демир Капија"
+   ]
+  },
+  {
+   "id": "ecc2a2dd-9dbf-442b-8570-03dfb3f47d49",
+   "name": "Municipality of Dojrane",
+   "native": "Општина Дојране",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Дојране"
+   ]
+  },
+  {
+   "id": "a5fd25a5-04b0-4dca-af19-a32009d1fa61",
+   "name": "Municipality of Dolneni",
+   "native": "Општина Долнени",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Долнени"
+   ]
+  },
+  {
+   "id": "4bf6fe78-3d74-40e3-959f-8fd2ece3ed29",
+   "name": "Municipality of Gazi Baba",
+   "native": "Општина Гази Баба",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Гази Баба"
+   ]
+  },
+  {
+   "id": "4c9e6c55-b559-4f77-b8f6-2a1966346e14",
+   "name": "Municipality of Gevgelija",
+   "native": "Општина Гевгелија",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Гевгелија"
+   ]
+  },
+  {
+   "id": "4147aedb-44c7-42e1-bb8b-c3c5a5ba8bb5",
+   "name": "Municipality of Gjorche Petrov",
+   "native": "Општина Ѓорче Петров",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Ѓорче Петров"
+   ]
+  },
+  {
+   "id": "bbc3a19f-ac5b-4f36-9ff3-69bdec103330",
+   "name": "Municipality of Gostivar",
+   "native": "Општина Гостивар",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Гостивар"
+   ]
+  },
+  {
+   "id": "00f5d99e-08d1-4709-a204-edcba2b08151",
+   "name": "Municipality of Gradsko",
+   "native": "Општина Градско",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Градско"
+   ]
+  },
+  {
+   "id": "62b08114-cdca-418c-8f55-4e9cf5aac9e5",
+   "name": "Municipality of Ilinden",
+   "native": "Општина Илинден",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Илинден"
+   ]
+  },
+  {
+   "id": "f83d9491-d974-4523-a4dc-360a121aa148",
+   "name": "Municipality of Jegunovce",
+   "native": "Општина Јегуновце",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Јегуновце"
+   ]
+  },
+  {
+   "id": "3ae33335-548a-46a1-b0d9-0af2565625bb",
+   "name": "Municipality of Karbinci",
+   "native": "Општина Карбинци",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Карбинци"
+   ]
+  },
+  {
+   "id": "c56749cc-0e04-4360-9620-bf086806fdd3",
+   "name": "Municipality of Karposh",
+   "native": "Општина Карпош",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Карпош"
+   ]
+  },
+  {
+   "id": "dc457f7d-783b-4ad1-862b-efa396be5e8b",
+   "name": "Municipality of Kavadarci",
+   "native": "Општина Кавадарци",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Кавадарци"
+   ]
+  },
+  {
+   "id": "411a522f-1f2b-41f6-8124-4d7604aed88d",
+   "name": "Municipality of Kichevo",
+   "native": "Општина Кичево",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Кичево"
+   ]
+  },
+  {
+   "id": "c3535058-9365-4af7-b871-881f7e444e71",
+   "name": "Municipality of Kisela Voda",
+   "native": "Општина Кисела Вода",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Кисела Вода"
+   ]
+  },
+  {
+   "id": "46f82e6e-54d8-4f1a-b7d3-b7b8089461ee",
+   "name": "Municipality of Kochani",
+   "native": "Општина Кочани",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Кочани"
+   ]
+  },
+  {
+   "id": "46b545c2-2224-4b2e-aa79-f063f8e7de49",
+   "name": "Municipality of Konche",
+   "native": "Општина Конче",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Конче"
+   ]
+  },
+  {
+   "id": "61d539ff-d2cc-4801-8a5e-d2085d310a35",
+   "name": "Municipality of Kratovo",
+   "native": "Општина Кратово",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Кратово"
+   ]
+  },
+  {
+   "id": "56ec547c-a987-42b3-af3d-03e91098d5ee",
+   "name": "Municipality of Kriva Palanka",
+   "native": "Општина Крива Паланка",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Крива Паланка"
+   ]
+  },
+  {
+   "id": "7b1ae91f-2088-4852-b21f-6e42b1033178",
+   "name": "Municipality of Krivogashtani",
+   "native": "Општина Кривогаштани",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Кривогаштани"
+   ]
+  },
+  {
+   "id": "cec61691-df39-469c-addd-d3b68a4a2af1",
+   "name": "Municipality of Krushevo",
+   "native": "Општина Крушево",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Крушево"
+   ]
+  },
+  {
+   "id": "d8618b36-a09b-4144-864b-ebc9a61205f0",
+   "name": "Municipality of Kumanovo",
+   "native": "Општина Куманово",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Куманово"
+   ]
+  },
+  {
+   "id": "ed8b3f63-03d7-49cd-8090-a66af6679094",
+   "name": "Municipality of Lipkovo",
+   "native": "Општина Липково",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Липково"
+   ]
+  },
+  {
+   "id": "10db3488-1239-4e84-901b-c4c5b19a23d7",
+   "name": "Municipality of Lozovo",
+   "native": "Општина Лозово",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Лозово"
+   ]
+  },
+  {
+   "id": "4a57166d-1dd4-471c-9632-54490b321131",
+   "name": "Municipality of Makedonska Kamenica",
+   "native": "Општина Македонска Каменица",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Македонска Каменица"
+   ]
+  },
+  {
+   "id": "8beb6d5a-f67e-48f4-a381-01f133ef1898",
+   "name": "Municipality of Makedonski Brod",
+   "native": "Општина Македонски Брод",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Македонски Брод"
+   ]
+  },
+  {
+   "id": "291cf672-566f-4bf9-937e-a88b27887622",
+   "name": "Municipality of Mavrovo i Rostusha",
+   "native": "Општина Маврово и Ростуша",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Маврово и Ростуша"
+   ]
+  },
+  {
+   "id": "fcba086e-51af-49d4-bca4-7659fbe34acd",
+   "name": "Municipality of Mogila",
+   "native": "Општина Могила",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Могила"
+   ]
+  },
+  {
+   "id": "7f08c6c9-ba98-4bb9-8911-978a4109c005",
+   "name": "Municipality of Negotino",
+   "native": "Општина Неготино",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Неготино"
+   ]
+  },
+  {
+   "id": "471b7d3a-e696-4b35-a751-74b324ac75c7",
+   "name": "Municipality of Novaci",
+   "native": "Општина Новаци",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Новаци"
+   ]
+  },
+  {
+   "id": "778f27d7-1ac8-4cef-832f-a837518c8f02",
+   "name": "Municipality of Novo Selo",
+   "native": "Општина Ново Село",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Ново Село"
+   ]
+  },
+  {
+   "id": "cbc79e04-ee3f-4385-bab5-ac795fd6a48e",
+   "name": "Municipality of Ohrid",
+   "native": "Општина Охрид",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Охрид"
+   ]
+  },
+  {
+   "id": "6d69e7ae-5a59-4f0c-b193-1a0b1c768637",
+   "name": "Municipality of Pehchevo",
+   "native": "Општина Пехчево",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Пехчево"
+   ]
+  },
+  {
+   "id": "e14ca97f-3828-4bf9-abc4-10962e66b5ac",
+   "name": "Municipality of Petrovec",
+   "native": "Општина Петровец",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Петровец"
+   ]
+  },
+  {
+   "id": "222dd565-26ff-4201-bf31-3eba048af253",
+   "name": "Municipality of Plasnica",
+   "native": "Општина Пласница",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Пласница"
+   ]
+  },
+  {
+   "id": "eaf19952-e2ef-4929-a092-05f7bbdea7f4",
+   "name": "Municipality of Prilep",
+   "native": "Општина Прилеп",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Прилеп"
+   ]
+  },
+  {
+   "id": "2129cd04-0614-49f8-97b2-cf886a10984a",
+   "name": "Municipality of Probishtip",
+   "native": "Општина Пробиштип",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Пробиштип"
+   ]
+  },
+  {
+   "id": "20a79408-76e4-4c51-b9e9-373c73cdc57f",
+   "name": "Municipality of Radovish",
+   "native": "Општина Радовиш",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Радовиш"
+   ]
+  },
+  {
+   "id": "6eee6946-9646-4e39-a0bd-935283269a70",
+   "name": "Municipality of Rankovce",
+   "native": "Општина Ранковце",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Ранковце"
+   ]
+  },
+  {
+   "id": "c86bb6d2-bfad-4e4a-a366-cad2eac990bf",
+   "name": "Municipality of Resen",
+   "native": "Општина Ресен",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Ресен"
+   ]
+  },
+  {
+   "id": "0cbee1a0-968b-436f-bd8e-caedff4d6e0c",
+   "name": "Municipality of Rosoman",
+   "native": "Општина Росоман",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Росоман"
+   ]
+  },
+  {
+   "id": "b749d373-f906-4d9a-80d4-1c34f2e844fd",
+   "name": "Municipality of Saraj",
+   "native": "Општина Сарај",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Сарај"
+   ]
+  },
+  {
+   "id": "56652702-1c88-42be-9695-ebbd786ecac2",
+   "name": "Municipality of Shtip",
+   "native": "Општина Штип",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Штип"
+   ]
+  },
+  {
+   "id": "38fa9e4e-924f-4c9a-abf1-9003189998c2",
+   "name": "Municipality of Shuto Orizari",
+   "native": "Општина Шуто Оризари",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Шуто Оризари"
+   ]
+  },
+  {
+   "id": "701c527e-dbb9-4d2f-bbb2-3dad02daa09a",
+   "name": "Municipality of Sopishte",
+   "native": "Општина Сопиште",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Сопиште"
+   ]
+  },
+  {
+   "id": "4b5ff555-fec9-4c89-8191-715b7788aaa4",
+   "name": "Municipality of Staro Nagorichane",
+   "native": "Општина Старо Нагоричане",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Старо Нагоричане"
+   ]
+  },
+  {
+   "id": "c1c1d3aa-cc86-4e55-8752-8f8ead8d1388",
+   "name": "Municipality of Struga",
+   "native": "Општина Струга",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Струга"
+   ]
+  },
+  {
+   "id": "2275a399-0b77-44ac-adf4-2f9d4d17be5e",
+   "name": "Municipality of Strumica",
+   "native": "Општина Струмица",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Струмица"
+   ]
+  },
+  {
+   "id": "a84488d6-9896-4bbd-b86c-8488212b3130",
+   "name": "Municipality of Studenichani",
+   "native": "Општина Студеничани",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Студеничани"
+   ]
+  },
+  {
+   "id": "b6bf5dd2-3029-41a0-b3b4-ec236547b962",
+   "name": "Municipality of Sveti Nikole",
+   "native": "Општина Свети Николе",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Свети Николе"
+   ]
+  },
+  {
+   "id": "909275ba-a904-4260-8feb-9e3c3c191bb9",
+   "name": "Municipality of Tearce",
+   "native": "Општина Теарце",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Теарце"
+   ]
+  },
+  {
+   "id": "ff87d00e-09f2-442b-8f26-d0f70db6e53b",
+   "name": "Municipality of Tetovo",
+   "native": "Општина Тетово",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Тетово"
+   ]
+  },
+  {
+   "id": "de9a1148-bb74-45e8-9140-a2297e31328f",
+   "name": "Municipality of Valandovo",
+   "native": "Општина Валандово",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Валандово"
+   ]
+  },
+  {
+   "id": "199917de-6754-48da-bb91-6d18112c5aa9",
+   "name": "Municipality of Vasilevo",
+   "native": "Општина Василево",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Василево"
+   ]
+  },
+  {
+   "id": "fd5ebde4-d0a5-48f1-88a7-bd537c5d1107",
+   "name": "Municipality of Veles",
+   "native": "Општина Велес",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Велес"
+   ]
+  },
+  {
+   "id": "94d461f0-2299-4551-86f6-685baac7574a",
+   "name": "Municipality of Vevchani",
+   "native": "Општина Вевчани",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Вевчани"
+   ]
+  },
+  {
+   "id": "08ed0203-abcd-4f11-b60f-7efb8b79158b",
+   "name": "Municipality of Vinica",
+   "native": "Општина Виница",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Виница"
+   ]
+  },
+  {
+   "id": "9a93c669-5328-49c7-9210-ce89bd028e34",
+   "name": "Municipality of Vrapchishte",
+   "native": "Општина Врапчиште",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Врапчиште"
+   ]
+  },
+  {
+   "id": "5ba3923c-2d8c-4c0b-b4e5-2b67fa6c036d",
+   "name": "Municipality of Zelenikovo",
+   "native": "Општина Зелениково",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Зелениково"
+   ]
+  },
+  {
+   "id": "69402132-659a-4bcd-a454-9d3d9c8179c6",
+   "name": "Municipality of Zhelino",
+   "native": "Општина Желино",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Желино"
+   ]
+  },
+  {
+   "id": "8565f351-f11f-4a20-af0a-1e03f57b5d62",
+   "name": "Municipality of Zrnovci",
+   "native": "Општина Зрновци",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Општина Зрновци"
+   ]
+  },
+  {
+   "id": "dc3d95bb-fe99-4428-9c08-7b69a4fba87e",
+   "name": "National Forests",
+   "native": "ЈП Национални шуми",
+   "region": null,
+   "kind": "agency",
+   "type": "forestry",
+   "aliases": [
+    "ЈП Национални шуми"
+   ]
+  },
+  {
+   "id": "f3bf2793-e727-4541-b66a-863807da7159",
+   "name": "Protection and Rescue Directorate",
+   "native": "Дирекција за заштита и спасување",
+   "region": null,
+   "kind": "agency",
+   "type": "emergency_management",
+   "aliases": [
+    "Дирекција за заштита и спасување"
+   ]
+  }
+ ],
+ "people": []
+}

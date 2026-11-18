@@ -6,7 +6,7 @@ import { agentCapsSchema, agentStopReason, availableTools, PLAYBOOKS, RESEARCH_S
 import type { Db } from "../db";
 import { livePrompt } from "../prompts";
 import { aiProviderConfig, chatJson, modelFor, type AiProviderConfig } from "../provider";
-import { readPage } from "../reader";
+import { readAndVerify } from "../read-and-verify";
 import { beginRun, finishRun } from "../runs";
 import { loadAiBudget, loadAiUsage } from "../worker";
 
@@ -163,7 +163,7 @@ export async function runResearch(
     // The page reader on what was saved (in budget), so the agency's review fills up.
     let proposals = 0;
     for (const itemId of saved.slice(0, caps.agentReadPages)) {
-      const read = await readPage(db, itemId, { config: provider.config, trigger: input.trigger }).catch(() => null);
+      const read = await readAndVerify(db, itemId, { config: provider.config, trigger: input.trigger }).catch(() => null);
       if (read?.status === "succeeded") {
         proposals += read.proposals;
         usage.costUsd += read.costUsd;

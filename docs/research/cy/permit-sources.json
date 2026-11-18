@@ -1,0 +1,110 @@
+{
+  "country": "CY",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Τμήμα Πολιτικής Αεροπορίας (Department of Civil Aviation, DCA)",
+    "url": "https://drones.gov.cy/"
+  },
+  "stateOperations": {
+    "summary": "No saved rule exempts police or fire drones from the civil rules; in 2021 the police said its flights follow the civil aviation rules. Civil drone flights were banned for security reasons on 4 Mar 2026 (any make).",
+    "published": "nothing found about state drone operations.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page 3dff849f (address in the database)",
+        "words": "τους κανονισμούς της πολιτικής αεροπορίας",
+        "english": "the civil aviation regulations (police statement, 2021)"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Μητρώο Αδειούχων Οργανισμών Πτητικής Λειτουργίας Μη Επανδρωμένων Αεροσκαφών (drones)",
+      "nameEnglish": "Register of licensed drone flight-operation organisations",
+      "publisher": "Τμήμα Πολιτικής Αεροπορίας (on data.gov.cy, dataset 518)",
+      "url": "https://data.gov.cy/en/dataset/518/dcat-ap-2.0/xml",
+      "kind": "operational_authorisation",
+      "format": "csv",
+      "access": "open",
+      "rowsSeen": 3,
+      "columns": [
+        "A/A",
+        "Name",
+        "Accountable Manager",
+        "Address",
+        "Email",
+        "Website1",
+        "Website2",
+        "TEL1",
+        "TEL2",
+        "FAX"
+      ],
+      "publicSafetyRows": "none seen (360 iFLY LTD, S & M PHOTO SHINE LTD, Τεχνολογικό Πανεπιστήμιο Κύπρου)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "dataset dct:modified 2025-01-02; the '(τρέχων)' (current) resource has no file and points to an old DCA page that shows 'No documents found'",
+      "connector": "list_page (csv) config possible, but the list is stale (pre-EU 2015 national licence regime)",
+      "evidence": [
+        {
+          "url": "https://data.gov.cy/en/dataset/518/dcat-ap-2.0/xml",
+          "words": "Κατάλογος Αδειούχων Οργανισμών Πτητικής Λειτουργίας Drones (τρέχων)",
+          "english": "Catalogue of licensed drone flight-operation organisations (current) – resource title"
+        },
+        {
+          "url": "https://www.mcw.gov.cy/mcw/dca/dca.nsf/All/4F389263530F1832C2257F1B003E6CCF?OpenDocument",
+          "words": "ΚΔΠ 402/2015 (27.11.2015) - Περί Πολιτικής Αεροπορίας (Προϋποθέσεις για Διενέργεια Πτήσεων στην Κυπριακή Δημοκρατία από Μη Επανδρωμένα Αεροσκάφη) Διάταγμα του 2015",
+          "english": "the 2015 national drone decree the old licences were issued under"
+        }
+      ],
+      "notes": "Also offered as xlsx. Treat as a historical list."
+    },
+    {
+      "name": "CYP_GeoZones (geo-zones file)",
+      "nameEnglish": "Cyprus UAS geographical zones file",
+      "publisher": "Τμήμα Πολιτικής Αεροπορίας",
+      "url": "https://drones.gov.cy/geo-zones-file/",
+      "kind": "flight_area",
+      "format": "json_api",
+      "access": "open",
+      "rowsSeen": 141,
+      "columns": [
+        "identifier",
+        "country",
+        "name",
+        "type",
+        "restriction",
+        "reason",
+        "regulationExemption",
+        "message",
+        "zoneAuthority",
+        "geometry"
+      ],
+      "publicSafetyRows": "yes as protected sites, not operators: 'Αρχηγείο Αστυνομίας' (police HQ), police stations ('Αστυν. Σταθμός Λακατάμιας' …), 'Κεντρικές Φυλακές Κύπρου' (central prisons)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "file CYP_GeoZones_06_05_25.json (6 May 2025)",
+      "connector": "needs a new connector: ED-269 JSON; useful only to map police and prison sites, not permits",
+      "evidence": [
+        {
+          "url": "https://drones.gov.cy/wp-content/uploads/2025/05/CYP_GeoZones_06_05_25.json",
+          "words": "Αρχηγείο Αστυνομίας",
+          "english": "Police headquarters (zone name)"
+        }
+      ],
+      "notes": "drones.gov.cy answers 403 to some plain fetches (Phase 0); this file downloaded directly on 18 Nov 2026."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A current DCA list of specific-category operational authorisations or LUC holders under EU 2019/947",
+      "searched": [
+        "site:drones.gov.cy operational authorisation list operators OR εξουσιοδότηση",
+        "data.gov.cy μητρώο αδειοδοτημένων φορέων εκμετάλλευσης UAS ειδική κατηγορία"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "The open-data register stops at three pre-2021 licences. Ask the DCA whether it will publish the EU-era list?"
+  ]
+}

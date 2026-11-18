@@ -1,0 +1,60 @@
+National Police Air Service | National Police Air Service · 9 facts waiting
+
+#1 dock · second reader: ok · {"model":"S-100 Camcopter"}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published 2025-11-01 · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - model = "S-100 Camcopter" · words: "BVLOS program centres around the Scheibel S-100 Camcopter, used by multiple military and defence organisations around the world. The"
+     second reader: The passage names the S-100 Camcopter model.
+   ids: b60a9c2d-fbe5-426d-afe2-03a402167195
+
+#2 stage · second reader: ok · {"stage":"pilot"}
+   page: Data from the Sky: The oversight of police drones in England and Wales · https://researchportal.northumbria.ac.uk/ws/portalfiles/portal/224915253/1-s2.0-S2212473X26000428-main.pdf · published 2026-11-10 · [9186fea3-b932-4ab5-b588-731654adf6bf]
+   - stage = "pilot" · words: "The NPAS is trialling the operation of police drones Beyond Visual Line of Sight (BVLOS) with the UK CAA"
+     second reader: “Is trialling” supports the pilot stage.
+   ids: ee5b0f09-1f43-4abf-bcb3-3809fd106724
+
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: Data from the Sky: The oversight of police drones in England and Wales - ScienceDirect · https://www.sciencedirect.com/science/article/pii/S2212473X26000428 · published 2026-11-11 · [22ff8e95-ff9f-49bd-8036-e42749ae5d56]
+   - stage = "pilot" · words: "The NPAS is trialling the operation of police drones Beyond Visual Line of Sight (BVLOS) with the UK CAA"
+     second reader: The text explicitly says NPAS is trialling drone operations, supporting pilot.
+   ids: 45a3564f-1981-424a-beb7-54d8921a6093
+
+#4 money/tender · second reader: ok · {"tender.portal":"EU Supply e-tendering portal"}
+   page: BLC-Aviation-0030 - RFI - Airborne EO/ IR Imaging Systems and Air to Ground Communication Systems for UAV/Drones - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/ef65fb0f-eaaa-4615-a993-2664729de546 · published 2026-11-05 · [71359fc0-010b-4ac5-8117-4ad39e73598d]
+   - tender.portal = "EU Supply e-tendering portal" · words: "The exercise is being undertaken via the EU Supply e-tendering portal:"
+     second reader: The passage names the EU Supply e-tendering portal.
+   - date = "2021-10-11" · words: "The information requested (due to be submitted onto this site by 17:00 (BST) on October 11th 2021)"
+     second reader: The passage gives October 11th 2021 as the submission deadline.
+   ids: feb390d3-853a-43fb-89a1-06d0bdc45399,0b19e7b2-9ab4-4bb3-a21e-166d19051787
+
+#5 money/grant · second reader: ok · {"grant.amount":"£10.6m"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1895692 (text of the organiser's page) · secura://pasted_text/61eefdc827f73585bf015f1611dab7b0c05bdbaebd02987e9bffa4b9d62548a8 · published 2026-11-05 · [00a154a4-c0ed-4f16-9300-1e2e01d8e3d8]
+   - grant.amount = "£10.6m" · words: "The Home Office provided £10.6m to NPAS in FY2025/26."
+     second reader: The amount is stated in the passage; the blank agency does not change the supported value.
+   - grant.amount = "£34.5m" · words: "the Home Office has committed £34.5m to NPAS to support the replacement of 7 helicopters."
+     second reader: The passage states that the Home Office has committed £34.5m to NPAS.
+   ids: 09ace7c1-8cc8-4e8f-97e1-4ab1e08a8887,8d1c2698-bebe-442a-b438-52175f072330
+
+#6 people · second reader: - · {"role":"Assistant Chief Constable","proofType":"speaking"}
+   page: NPAS leaders to discuss the future of police aviation at ESS 2026 | National Police Air Service · https://www.npas.police.uk/news/npas-leaders-discuss-future-police-aviation-ess-2026 · published 2026-11-03 · [acdafc56-ce42-4b9f-9203-1321b2752dad]
+   - role = "Assistant Chief Constable" · words: "Assistant Chief Constable Lee Berry"
+   - proofType = "speaking" · words: "Assistant Chief Constable Lee Berry and Head of Flight Operations Paul Watts will represent the National Police Air Service at The Emergency Services Show 2026, taking part in a session titled 'National Police Air Service and Innovations in the Sky'."
+   - role = "Head of Flight Operations" · words: "Head of Flight Operations Paul Watts"
+   ids: cdf3e414-13fc-47b6-a818-72fe7798e7df,fc11847a-e911-4c97-8f25-2b4f5b308abd,e7e02841-8219-4f49-9620-1391a00a01c7
+
+#7 people · second reader: ok · {"role":"Head of Global Sales"}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published 2025-11-01 · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - role = "Head of Global Sales" · words: "Hunter, Head of Global Sales at Schiebel said: “We"
+     second reader: The page gives this role for Neil Hunter.
+   ids: db688fb0-25b4-4f6a-a408-e7926f044d52
+
+#8 people · second reader: ok · {"proofType":"quoted"}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published 2025-11-01 · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - proofType = "quoted" · words: "Hunter, Head of Global Sales at Schiebel said: “We"
+     second reader: The page introduces Neil Hunter's remarks with “said,” so he is quoted.
+   ids: a8683221-e0a8-4201-bf94-21fad96ffe10
+
+#9 date · second reader: ok · {}
+   page: UK Police Deploying Drones over London Streets · https://theaviationist.com/2025/11/01/uk-police-deploying-drones-over-london-streets/ · published 2025-11-01 · [1d1d2dfd-e19d-4b89-96c8-e42198124336]
+   - date = "2025-08-03" · words: "ug. 3, 2025, NPAS introduced the Beyond Visual Line of Sight (BVLOS) UAS program, to trial unmanned helicopters in the policing role, to"
+     second reader: The page states the date as Aug. 3, 2025.
+   ids: 638cda5c-3142-407d-814b-6b17a29da734

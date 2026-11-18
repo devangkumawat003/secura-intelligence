@@ -1,7 +1,5 @@
-"use client";
-
-import { Box, Text } from "@razorpay/blade/components";
-import { AppLink } from "@/shared/ui/app-link";
+import Link from "next/link";
+import { kitStyles as k } from "@/shared/kit";
 import { CRM_SYSTEM_WORDS, type CrmSystem } from "../rules/vocab";
 
 /**
@@ -28,25 +26,17 @@ export function HiddenCrmLine({
   if (showing) {
     if (systems.length === 0) return null;
     return (
-      <Box display="flex" gap="spacing.2" alignItems="center" flexWrap="wrap">
-        <Text size="small" color="surface.text.gray.muted">
-          {`Showing ${noun} that are in ${names}.`}
-        </Text>
-        <AppLink href={hideHref} size="small">
-          Hide them
-        </AppLink>
-      </Box>
+      <p className={k.small}>
+        {`Showing ${noun} that are in ${names}. `}
+        <Link href={hideHref}>Hide them</Link>
+      </p>
     );
   }
   if (count === 0) return null;
   return (
-    <Box display="flex" gap="spacing.2" alignItems="center" flexWrap="wrap">
-      <Text size="small" color="surface.text.gray.muted">
-        {`${count.toLocaleString("en-GB")} hidden because they are in ${names}.`}
-      </Text>
-      <AppLink href={showHref} size="small">
-        Show
-      </AppLink>
-    </Box>
+    <p className={k.small}>
+      {`${count.toLocaleString("en-GB")} hidden because they are in ${names}. `}
+      <Link href={showHref}>Show</Link>
+    </p>
   );
 }

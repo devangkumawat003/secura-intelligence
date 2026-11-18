@@ -1,0 +1,236 @@
+/* V7-9 Dashboard layout (board V7_Dashboard). Values come from the kit tokens. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--s4);
+}
+@media (max-width: 1000px) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.railBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+.railBody > .railItem:last-child {
+  border-bottom: 0;
+}
+.headlineLine {
+  margin: calc(-1 * var(--s4)) 0 var(--s2);
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  padding: 18px 20px;
+  border-right: 1px solid var(--hairline);
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+.kpi:last-child {
+  border-right: 0;
+}
+.kpi:hover .kpiLabel,
+.kpi:focus-visible .kpiLabel {
+  text-decoration: underline;
+}
+.kpiLabel {
+  font-weight: 600;
+}
+.kpiValue {
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi:nth-child(2n) {
+    border-right: 0;
+  }
+  .kpi:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--hairline);
+  }
+}
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s8);
+  align-items: flex-start;
+}
+.main {
+  flex: 3 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s7);
+}
+.rail {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+}
+@media (max-width: 640px) {
+  .main {
+    flex-basis: 100%;
+  }
+  .rail {
+    flex-basis: 100%;
+  }
+}
+.priority {
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.priorityHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s4) 20px;
+  flex-wrap: wrap;
+}
+.priorityTitle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--act);
+}
+.signal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s4);
+  padding: 18px 20px;
+  border-top: 1px solid var(--hairline);
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .signal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.signalHead {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.signalName {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+}
+.signalName:hover {
+  text-decoration: underline;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 6px var(--s4);
+  margin: 0;
+}
+.facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .facts dd {
+    margin-bottom: var(--s2);
+  }
+}
+.empty {
+  padding: 18px 20px;
+  border-top: 1px solid var(--hairline);
+}
+.railSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+.railHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s3);
+}
+.railItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  min-width: 0;
+}
+.railItem a {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.railItem a:hover {
+  text-decoration: underline;
+}
+.countryLink {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+}
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  align-items: flex-start;
+  min-width: 0;
+  padding: var(--s4) var(--s5);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow-wrap: anywhere;
+}
+.errorText {
+  color: var(--danger);
+}

@@ -42,7 +42,7 @@ const emails = await inChunks(pids, (ids) => (f, t) => db.from("person_email").s
 
 const docks = await inChunks(accIds, (ids) => (f, t) => db.from("claim").select("subject_account_id, confidence").eq("claim_type", "dock_deployment").neq("status", "archived").in("subject_account_id", ids).range(f, t));
 const dockAcc = new Map<string, string>();
-for (const d of docks) { const k = s(d.subject_account_id); if (dockAcc.get(k) !== "confirmed") dockAcc.set(k, s(d.confidence)); }
+for (const d of docks) { const k = s(d.subject_account_id); if (dockAcc.get(k) !== "verified") dockAcc.set(k, s(d.confidence)); }
 
 const pclaims = await inChunks(pids, (ids) => (f, t) => db.from("claim").select("id, claim_type, confidence, confidence_override, value, event_date, subject_account_id, subject_person_id").in("subject_person_id", ids).neq("status", "archived").range(f, t));
 const evidence = await inChunks(pclaims.map((c) => s(c.id)), (ids) => (f, t) => db.from("claim_evidence").select("claim_id, source_item_id, quote, stance").in("claim_id", ids).range(f, t));
@@ -87,7 +87,7 @@ const out = people.filter((p) => !p.merged_into_id).map((p) => {
   const accountIds = [...new Set(jobs.map((j) => s(j.account_id)))];
   const verified = jobs.map((j) => s(j.last_verified_at)).filter(Boolean).sort().at(-1) ?? "";
   const droneRole = roles.some((r) => DRONE.test(JSON.stringify(r.value ?? {}))) || jobs.some((j) => DRONE.test(`${s(j.title)} ${s(j.title_native)}`));
-  const confirmedRole = roles.some((r) => conf(r) === "confirmed");
+  const confirmedRole = roles.some((r) => conf(r) === "verified");
   const em = emails.filter((e) => s(e.person_id) === id);
   return {
     person_id: id,

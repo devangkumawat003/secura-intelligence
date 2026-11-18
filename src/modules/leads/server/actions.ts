@@ -23,7 +23,9 @@ function plain(e: DbError, fallback: string): string {
     case "not_dji":
       return "Only a DJI dock makes a lead. Other dock makers stay prospects.";
     case "champion":
-      return "Pick a champion at this agency who is not lost.";
+      return "Pick a contact at this agency with status Champion or Decision maker.";
+    case "suppressed_email":
+      return "This contact has opted out of email.";
     case "not_verified_recently":
       return "This champion's job was not verified in the last 12 months. Verify it on their page first.";
     case "employment_ended":

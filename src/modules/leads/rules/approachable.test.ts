@@ -7,7 +7,7 @@ const d = (iso: string) => new Date(iso);
 /** An approachable champion; override one field per row. */
 function base(over: Partial<ApproachableInput> = {}): ApproachableInput {
   return {
-    championStatus: "candidate",
+    contactStatus: "decision_maker",
     emails: [{ email: "chief@pd.example.gov", status: "valid", suppressed: false }],
     employment: { endDate: null, lastVerifiedAt: d("2026-06-01T00:00:00Z") },
     accountSuppressed: false,
@@ -16,20 +16,21 @@ function base(over: Partial<ApproachableInput> = {}): ApproachableInput {
   };
 }
 
-describe("9.12 We can approach: champion status Candidate or higher", () => {
+describe("9.12 We can approach: contact status Champion or Decision maker (S-local-33)", () => {
   it.each([
-    ["candidate", true],
-    ["engaged", true],
     ["champion", true],
-    ["lost", false],
+    ["decision_maker", true],
+    ["drone_advocate", false],
+    ["not_relevant", false],
+    [null, false],
   ] as const)("%s → approachable %s", (status, expected) => {
-    const result = checkApproachable(base({ championStatus: status }));
+    const result = checkApproachable(base({ contactStatus: status }));
     expect(result.approachable).toBe(expected);
-    if (!expected) expect(result.reasons).toEqual(["champion_lost"]);
+    if (!expected) expect(result.reasons).toEqual(["not_champion_or_decision_maker"]);
   });
 });
 
-describe("9.12 We can approach: a valid, unsuppressed person_email", () => {
+describe("9.12 v2 We can approach: no email needed, an opted-out email blocks", () => {
   it.each([
     ["valid → counts", [{ email: "a@x.gov", status: "valid", suppressed: false }], "a@x.gov"],
     ["risky → does not count", [{ email: "a@x.gov", status: "risky", suppressed: false }], null],
@@ -55,8 +56,10 @@ describe("9.12 We can approach: a valid, unsuppressed person_email", () => {
   ] as const)("%s", (_c, emails, expected) => {
     const result = checkApproachable(base({ emails: [...emails] }));
     expect(result.email).toBe(expected);
-    expect(result.approachable).toBe(expected !== null);
-    if (expected === null) expect(result.reasons).toEqual(["no_valid_email"]);
+    // Owner decision 25: no email needed; only an opted-out email blocks.
+    const optedOut = emails.some((e) => e.suppressed);
+    expect(result.reasons).toEqual(optedOut ? ["email_opted_out"] : []);
+    expect(result.approachable).toBe(!optedOut);
   });
 });
 
@@ -99,18 +102,17 @@ describe("9.12 We can approach: agency not in v_suppression_effective", () => {
 });
 
 describe("every failing condition is reported", () => {
-  it("lost, bounced, stale and suppressed together", () => {
+  it("not relevant, bounced, stale and suppressed together", () => {
     const result = checkApproachable(
       base({
-        championStatus: "lost",
+        contactStatus: "not_relevant",
         emails: [{ email: "a@x.gov", status: "bounced", suppressed: false }],
         employment: { endDate: d("2025-01-01T00:00:00Z"), lastVerifiedAt: d("2024-01-01T00:00:00Z") },
         accountSuppressed: true,
       }),
     );
     expect(result.reasons).toEqual([
-      "champion_lost",
-      "no_valid_email",
+      "not_champion_or_decision_maker",
       "employment_ended",
       "not_verified_recently",
       "account_suppressed",

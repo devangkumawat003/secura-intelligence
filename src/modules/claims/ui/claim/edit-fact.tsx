@@ -1,18 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Box,
-  Button,
-  Chip,
-  ChipGroup,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-  TextArea,
-  TextInput,
-} from "@razorpay/blade/components";
+import { Button, ControlledModal } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { CLAIM_TYPE_SPECS } from "../../rules/claim-types";
 import { DFR_STAGES, type DfrStage } from "../../rules/vocab";
 import type { ClaimPageData } from "../../server/read/types";
@@ -22,7 +12,7 @@ import { NO_DATE_CHOICE, STAGE_LABELS, STAGE_ORDER, buildValue, valueFieldsFor, 
 import { FieldSelect } from "../quote/parts";
 import { FeedbackAlert } from "./claim-actions";
 import { useClaimAction } from "./use-action";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import c from "../claims.module.css";
 
 const NOT_SET = "__not_set__";
 
@@ -91,100 +81,109 @@ export function EditFactButton({ claim }: { claim: ClaimPageData }) {
 
   return (
     <>
-      <Button variant="secondary" size="small" icon={ACTION_ICONS.edit} onClick={open}>
+      <Button variant="secondary" onClick={open}>
         Edit
       </Button>
       {!isOpen && <FeedbackAlert feedback={feedback} />}
-      <Modal isOpen={isOpen} onDismiss={() => setIsOpen(false)} size="medium" accessibilityLabel="Edit this fact">
-        <ModalHeader title="Edit this fact" subtitle="Your change is marked as set by hand and is never overwritten automatically." />
-        <ModalBody>
-          <Box display="flex" flexDirection="column" gap="spacing.5">
-            {spec.hasStage && (
-              <ChipGroup
-                label="Where are they with drones?"
-                selectionType="single"
-                value={stage ?? ""}
-                onChange={({ values }) => {
-                  const v = values[0];
-                  setStage(v && (DFR_STAGES as readonly string[]).includes(v) ? (v as DfrStage) : null);
-                }}
-              >
-                {STAGE_ORDER.map((s) => (
-                  <Chip key={s} value={s}>
-                    {STAGE_LABELS[s]}
-                  </Chip>
-                ))}
-              </ChipGroup>
-            )}
+      <ControlledModal
+        isOpen={isOpen}
+        onDismiss={() => setIsOpen(false)}
+        wide
+        title="Edit this fact"
+        description="Your change is marked as set by hand and is never overwritten automatically."
+        footer={
+          <>
+            <Button variant="text" onClick={() => setIsOpen(false)} disabled={isPending}>
+              Cancel
+            </Button>
+            <Button variant="primary" onClick={save} disabled={isPending} aria-busy={isPending}>
+              Save change
+            </Button>
+          </>
+        }
+      >
+        <div className={k.stack} style={{ gap: "var(--s4)" }}>
+          {spec.hasStage && (
+            <fieldset className={c.radioRow}>
+              <legend>Where are they with drones?</legend>
+              {STAGE_ORDER.map((s) => (
+                <label key={s} className={k.choice}>
+                  <input
+                    type="radio"
+                    name="edit-fact-stage"
+                    value={s}
+                    checked={stage === s}
+                    onChange={() => setStage((DFR_STAGES as readonly string[]).includes(s) ? (s as DfrStage) : null)}
+                  />
+                  <span>{STAGE_LABELS[s]}</span>
+                </label>
+              ))}
+            </fieldset>
+          )}
 
-            {fields.map((f) =>
-              f.kind === "select" ? (
-                <FieldSelect
-                  key={f.key}
-                  label={f.label}
-                  isRequired={f.required}
-                  value={inputs[f.key] || (f.required ? null : NOT_SET)}
-                  options={[...(f.required ? [] : [{ value: NOT_SET, title: "Not sure" }]), ...(f.options ?? [])]}
-                  onChange={(v) => setInputs((prev) => ({ ...prev, [f.key]: !v || v === NOT_SET ? "" : v }))}
-                  helpText={f.help}
-                />
-              ) : (
-                <TextInput
-                  key={f.key}
-                  label={f.label.replace(" (optional)", "")}
+          {fields.map((f) =>
+            f.kind === "select" ? (
+              <FieldSelect
+                key={f.key}
+                label={f.label}
+                isRequired={f.required}
+                value={inputs[f.key] || (f.required ? null : NOT_SET)}
+                options={[...(f.required ? [] : [{ value: NOT_SET, title: "Not sure" }]), ...(f.options ?? [])]}
+                onChange={(v) => setInputs((prev) => ({ ...prev, [f.key]: !v || v === NOT_SET ? "" : v }))}
+                helpText={f.help}
+              />
+            ) : (
+              <label key={f.key} className={k.field}>
+                <span className={k.small}>
+                  {f.label.replace(" (optional)", "")}
+                  {f.required ? " (required)" : " (optional)"}
+                </span>
+                <input
+                  className={k.control}
                   name={f.key}
-                  necessityIndicator={f.required ? "required" : "optional"}
                   type={f.kind === "number" ? "number" : "text"}
                   placeholder={f.placeholder}
                   value={inputs[f.key] ?? ""}
-                  onChange={({ value }) => setInputs((prev) => ({ ...prev, [f.key]: value ?? "" }))}
-                  helpText={f.help}
+                  onChange={(e) => setInputs((prev) => ({ ...prev, [f.key]: e.target.value }))}
                 />
-              ),
-            )}
+                {f.help ? <span className={k.small}>{f.help}</span> : null}
+              </label>
+            ),
+          )}
 
-            <DateChoice
-              value={date}
-              onChange={setDate}
-              isDisabled={isPending}
-              pagePicker={
-                claim.proofPages.length > 0 ? (
-                  <FieldSelect
-                    label="Which page says when?"
-                    isRequired
-                    value={dateItemId}
-                    options={claim.proofPages.map((p) => ({ value: p.id, title: p.title }))}
-                    onChange={setDateItemId}
-                    helpText="Only pages that are proof for this fact."
-                  />
-                ) : undefined
-              }
-            />
+          <DateChoice
+            value={date}
+            onChange={setDate}
+            isDisabled={isPending}
+            pagePicker={
+              claim.proofPages.length > 0 ? (
+                <FieldSelect
+                  label="Which page says when?"
+                  isRequired
+                  value={dateItemId}
+                  options={claim.proofPages.map((p) => ({ value: p.id, title: p.title }))}
+                  onChange={setDateItemId}
+                  helpText="Only pages that are proof for this fact."
+                />
+              ) : undefined
+            }
+          />
 
-            <TextArea
-              label="Why are you changing it?"
-              necessityIndicator="required"
+          <label className={k.field}>
+            <span className={k.small}>Why are you changing it? (required)</span>
+            <textarea
+              className={k.control}
               value={reason}
-              onChange={({ value }) => setReason(value ?? "")}
+              onChange={(e) => setReason(e.target.value)}
               placeholder="e.g. The page says Dock 2, not Dock 3."
-              numberOfLines={2}
-              maxCharacters={500}
+              rows={2}
+              maxLength={500}
             />
-            {localError && <FeedbackAlert feedback={{ tone: "negative", text: localError }} />}
-            {isOpen && feedback?.tone === "negative" && <FeedbackAlert feedback={feedback} />}
-          </Box>
-        </ModalBody>
-        <ModalFooter>
-          <Box display="flex" justifyContent="flex-end" gap="spacing.3">
-            <Button variant="tertiary" onClick={() => setIsOpen(false)} isDisabled={isPending}>
-              Cancel
-            </Button>
-            <Button icon={ACTION_ICONS.save} variant="primary" onClick={save} isLoading={isPending}>
-              Save change
-            </Button>
-          </Box>
-        </ModalFooter>
-      </Modal>
+          </label>
+          {localError && <FeedbackAlert feedback={{ tone: "negative", text: localError }} />}
+          {isOpen && feedback?.tone === "negative" && <FeedbackAlert feedback={feedback} />}
+        </div>
+      </ControlledModal>
     </>
   );
 }

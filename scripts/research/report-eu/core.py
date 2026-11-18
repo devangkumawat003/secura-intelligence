@@ -178,7 +178,7 @@ for c in RAW["claims"]:
         if stage not in STAGE_OF_INTEREST and not from_tender and (c.get("stage") or "") not in ("pilot", "procurement"):
             continue
         item = PAPER.setdefault(aid, {"account_id": aid, "cc": a["country_code"], "type": tlabel(a.get("agency_type")), "agency": a["canonical_name"], "stage": stage or (c.get("stage") or "").capitalize() or "Not placed", "docs": [], "ff": in_flytforce(aid), "people": people_of(aid)})
-        conf = {"confirmed": "Verified", "likely": "Likely", "unverified": "Single weak source", "contradicted": "Conflicting"}.get((c.get("confidence_override") or c.get("confidence") or "").lower(), "Single weak source")
+        conf = {"verified": "Verified", "likely": "Likely", "single_weak_source": "Single weak source", "sources_disagree": "Conflicting"}.get((c.get("confidence_override") or c.get("confidence") or "").lower(), "Single weak source")
         item["docs"].append({"kind": kind, "conf": conf, "en": x.get("quote_translation") or x.get("quote"), "q": x.get("quote"), "url": s.get("url"), "date": s.get("publish_date"), "claim": c["claim_type"]})
         break
 PAPER = sorted(PAPER.values(), key=lambda p: (CN.get(p["cc"], p["cc"]), tsort_key(p["type"]), p["agency"]))

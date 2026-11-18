@@ -38,3 +38,17 @@ describe("isUnknownVendorAnswer", () => {
     [3, false],
   ])("%s → %s", (v, want) => expect(isUnknownVendorAnswer(v)).toBe(want));
 });
+
+describe("owner decision 25: dock words in every language we hold", () => {
+  it.each([
+    ["Norwegian", "Politiet har satt opp en dronestasjon på taket."],
+    ["Italian", "Il comune ha installato una stazione droni sul tetto."],
+    ["Spanish", "La policía instaló una estación de drones en la comisaría."],
+    ["Polish", "Straż pożarna otrzymała stację dokującą dla drona."],
+    ["Finnish", "Pelastuslaitos otti käyttöön drooniaseman."],
+  ])("a dock: %s", (_c, words) => expect(mentionsDock(words)).toBe(true));
+  it.each([
+    ["Polish first aid", "Udzielono pierwszej pomocy poszkodowanym."],
+    ["Italian first response", "Il drone per il primo intervento è stato pilotato dagli agenti."],
+  ])("not a dock: %s", (_c, words) => expect(mentionsDock(words)).toBe(false));
+});

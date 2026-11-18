@@ -30,11 +30,11 @@ export const WORDS = {
 
 /** Confidence labels (rule 9.2) and what each means in one line. */
 export const CONFIDENCE_WORDS = {
-  confirmed: { label: "Proven", hint: "Backed by the agency's own source, or by two independent trusted sources." },
-  likely: { label: "Probably true", hint: "One trusted source so far. One more independent source makes it proven." },
-  unverified: { label: "Not proven yet", hint: "Only weak sources so far. Find the agency's own page or trusted press." },
-  contradicted: { label: "Sources disagree", hint: "A source as strong as the best support says otherwise. Decide on the fact page." },
-} as const satisfies Record<"confirmed" | "likely" | "unverified" | "contradicted", { label: string; hint: string }>;
+  verified: { label: "Verified", hint: "Backed by the agency's own source, or by two independent trusted sources." },
+  likely: { label: "Likely", hint: "One trusted source so far. One more independent source makes it verified." },
+  single_weak_source: { label: "Single weak source", hint: "Only weak sources so far. Find the agency's own page or trusted press." },
+  sources_disagree: { label: "Sources disagree", hint: "A source as strong as the best support says otherwise. Decide on the fact page." },
+} as const satisfies Record<"verified" | "likely" | "single_weak_source" | "sources_disagree", { label: string; hint: string }>;
 
 export const DISPUTED_WORDS = {
   label: "A weaker source disagrees",
@@ -226,22 +226,19 @@ export function internalSourceLabel(url: string | null | undefined): string | nu
   return CAPTURE_WORDS[m[1] as keyof typeof CAPTURE_WORDS] ?? "Saved text";
 }
 
-/** SCUBA (owner decision 7): each part 0–3, total 15. */
-export const SCUBA_PART_WORDS = {
-  scale: { label: "Scale", hint: "How big the agency is: national agency or ministry is high, a single small unit is low." },
-  clarity: { label: "Clarity", hint: "How clear and specific their drone use is: proven DJI docks in use is high." },
-  urgency: { label: "Urgency", hint: "How close they are to buying now: a tender or a pilot in the last 6 months is high." },
-  budget: { label: "Budget", hint: "Whether money is there: a proven grant, tender or budget line is high." },
-  authority: { label: "Authority", hint: "Whether we know someone who decides: a confirmed champion who signs the budget is high." },
-} as const satisfies Record<"scale" | "clarity" | "urgency" | "budget" | "authority", { label: string; hint: string }>;
+/**
+ * Account score (owner decision 25, rule 9.7 v2): Fit and Intent, 0–100 each (HubSpot "Fit" and 6sense / Demandbase
+ * "Intent"); tiers as in account-based marketing.
+ */
+export const SCORE_WORDS = {
+  fit: { label: "Fit", hint: "Who the account is: segment, national / regional / local, country priority and a proven drone programme. 0–100." },
+  intent: { label: "Intent", hint: "How close it is to buying: DJI dock, dock tender, pilot or procurement, grant, permit, a champion. Recent, verified signals count most. 0–100." },
+} as const;
 
-/** SCUBA ratings, value 0–3. */
-export const SCUBA_RATING_WORDS = { 3: "High", 2: "Med-High", 1: "Med", 0: "Low" } as const;
-
-export const SCUBA_TIER_WORDS = {
-  1: { label: "Tier 1", hint: "11–15 points. Research fully; can become a lead." },
-  2: { label: "Tier 2", hint: "7–10 points. Light research; can become a lead." },
-  3: { label: "Tier 3", hint: "0–6 points. Not a lead yet; cannot be qualified." },
+export const ACCOUNT_TIER_WORDS = {
+  1: { label: "Tier 1", hint: "High Fit and high Intent. Can become a lead." },
+  2: { label: "Tier 2", hint: "High Fit or high Intent. Can become a lead." },
+  3: { label: "Tier 3", hint: "Neither yet. Not a lead; cannot be qualified." },
 } as const;
 
 /** Blocking (owner decision 6). */
@@ -286,19 +283,19 @@ export const LEAD_WORDS = {
   },
   missing: {
     confirmed_dji_dock: "a Proven DJI dock fact",
-    approachable_champion: "a champion we can approach (valid email, checked in the last 12 months, not suppressed)",
+    approachable_champion: "a Champion or Decision maker we can approach (valid email, checked in the last 12 months, not suppressed)",
     scuba_tier: "a Tier 1 or Tier 2 score",
   },
   // FR-LOOP-6 lead re-check; "Flagged" is the § 2b word.
   flagged: "Flagged",
   recheck: {
     dock_not_proven: "the dock fact is no longer Proven",
-    champion_lost: "the champion is no longer a champion",
+    champion_lost: "the contact is no longer a Champion or Decision maker",
     champion_not_verified: "the champion's job was not verified in 12 months",
   },
   notApproachable: {
-    champion_lost: "no longer a champion",
-    no_valid_email: "no valid work email",
+    not_champion_or_decision_maker: "status is not Champion or Decision maker",
+    email_opted_out: "email opted out",
     employment_ended: "left the job",
     not_verified_recently: "job not checked in 12 months",
     account_suppressed: "agency suppressed",
@@ -309,6 +306,8 @@ export const LEAD_WORDS = {
     champion_unreachable: "Champion unreachable",
     existing_relationship: "Existing relationship",
     other: "Other",
+    // S-local-51: an MQL qualified automatically and then undone by a person.
+    undone: "Undone",
   },
 } as const;
 
@@ -400,7 +399,7 @@ export const ORIGIN_WORDS = { ai: "Source: AI", import: "Source: Import", manual
 export const SUGGESTION_WORDS = {
   one: "AI suggestion",
   many: "AI suggestions",
-  status: { proposed: "Pending review", accepted: "Approved", edited: "Approved with changes", rejected: "Rejected" },
+  status: { proposed: "Pending review", accepted: "Approved", edited: "Approved with changes", rejected: "Rejected", undone: "Undone" },
   verdict: { ok: "Verification agrees", wrong: "Flagged by verification", not_supported: "Flagged: not supported", missed: "Found by verification" },
 } as const;
 export const INBOX_WORDS = {
@@ -425,7 +424,7 @@ export const ACCOUNTS_OVERVIEW_WORDS = {
     facts: { label: "Researched", help: "At least one accepted fact" },
     dji: { label: "DJI dock confirmed", help: "A confirmed DJI Dock deployment on the account itself (a parent's dock does not count)" },
     champion: { label: "Champion identified", help: "At least one candidate or champion" },
-    tier12: { label: "Tier 1–2", help: "SCUBA score Tier 1 or 2" },
+    tier12: { label: "Tier 1–2", help: "Tier 1 or 2 (Fit and Intent)" },
     qualified: { label: "Qualified leads", help: "Accounts with a qualified lead" },
   },
   views: { all: "All accounts", ready: "Ready to qualify", new: "Added this week", pending: "Pending review", not_researched: "Not researched", vendor_unknown: "Dock vendor unknown" }, // vendor_unknown: CRM picklist "Unknown"
@@ -634,9 +633,10 @@ export const DATA_SOURCE_WORDS = {
     ted: "TED (EU)",
     ocds: "OCDS API",
     rss_atom: "RSS / Atom",
-    list_page: "Web page list (coming soon)",
+    list_page: "Web page list",
     faa_part107: "FAA Part 107 waivers",
     find_a_tender: "Find a Tender (UK)",
+    boamp: "BOAMP (France)",
   },
   connectorHelp: {
     find_a_tender: "UK public procurement notices (OCDS API, Open Government Licence, no key).",
@@ -734,8 +734,9 @@ export const DATA_SOURCE_WORDS = {
     ted: "EU, EEA and Swiss notices on Tenders Electronic Daily. Choose countries.",
     ocds: "Any portal that publishes OCDS release packages.",
     rss_atom: "Any RSS or Atom feed. The AI suggests the tender details.",
-    list_page: "A portal page that lists notices, with PDFs.",
+    list_page: "A published list page or CSV file, such as a regulator's drone operator list.",
     faa_part107: "US flight waivers (Part 107).",
+    boamp: "French public procurement notices (BOAMP open data, no key).",
   },
   tedCountries: "Countries",
   addCountries: "Add countries",
@@ -767,11 +768,12 @@ export const SETTINGS_WORDS = {
   members: { title: "Members", description: "Everyone who can sign in, and their role. Admins can change roles." }, // GitHub / Linear / Slack "Members"
   imports: { title: "Imports", description: "Add accounts or research in bulk from a file." }, // HubSpot "Imports"
   dataSources: { title: "Data sources", description: "Where tender notices come from." }, // Airbyte / Fivetran
-  scoring: { title: "Scoring", description: "How accounts are scored (SCUBA) and tiered." }, // HubSpot / Salesforce "Lead scoring"
+  scoring: { title: "Scoring", description: "How accounts are scored (Fit and Intent) and tiered." }, // HubSpot / Salesforce "Lead scoring"
   rankLists: { title: "Rank lists", description: "Each country's police and fire ranks, and the level each rank means." },
   ai: { title: "AI features", description: "Turn AI features on or off and watch usage. Nothing the AI suggests counts until a person approves it." },
   logs: { title: "Logs", description: "Every AI run: what it read, what it suggested and what failed validation." }, // Vercel / OpenAI "Logs"
   prompts: { title: "Prompts", description: "The instructions each AI feature uses, with versions." }, // OpenAI / LangSmith "Prompts"
+  skills: { title: "Skills", description: "Instructions the Researcher loads for recurring tasks, with versions. It sees only live skills." }, // Agent Skills (Anthropic / OpenAI) "Skills"
   auditLog: { title: "Audit log", description: "Every change: who or what made it (a person, a job, the AI), what changed and why. Approvers and admins only." }, // Salesforce / GitHub "Audit log"
   jobs: { title: "Jobs", description: "Scheduled jobs: their switch, last run and failures in the last 7 days." }, // Vercel / GitHub Actions "Jobs"
   ruleVersions: { title: "Rule versions", description: "Every threshold the rules use, with its versions. A change closes the current version and opens a new one." }, // FR-LOOP-3
@@ -795,8 +797,8 @@ export const SETTINGS_WORDS = {
   importResearch: { title: "Import research", format: "JSON", hint: "Answers from your research pipeline. Each one is checked against its source.", action: "Import research" },
   backToImports: "Back to Imports",
   // Scoring
-  scoringHint: "Each account gets a SCUBA score (Scale, Clarity, Urgency, Budget, Authority) suggested from its verified facts. Parts set by hand are never changed.",
-  tiers: "Tier 1: 11–15 · Tier 2: 7–10 · Tier 3: 0–6. Only Tier 1 and 2 can be qualified as leads.",
+  scoringHint: "Each account gets a Fit score (who it is) and an Intent score (how close it is to buying), 0–100 each, from its verified facts. Tier 1 = both high, Tier 2 = one of them. Scores are re-checked every night and whenever a fact or contact changes.",
+  tiers: "Tier 1: Fit and Intent both 60 or more · Tier 2: one of them 60 or more · Tier 3: neither. Only Tier 1 and 2 can be qualified as leads.",
   recalculate: "Recalculate scores", // HubSpot / Salesforce
   // Data sources / rank lists
   openDataSources: "Manage data sources",
@@ -815,7 +817,6 @@ export const SETTINGS_WORDS = {
   monthlySpend: "Monthly spend",
   runsToday: "Runs today",
   pendingReview: "Pending review",
-  pendingLimit: (n: number) => `AI pauses at ${n}`,
   unread: "Unread sources",
   unreadHint: (n: number) => `${n} per run`,
   approvalRate: "Approval rate",
@@ -879,6 +880,12 @@ export const AI_FEATURE_WORDS = {
   chat: { label: "Researcher", hint: "The chat assistant. Every change it proposes needs your approval." },
   kundli: { label: "Kundli", hint: "The research dossier for one account, on request." },
   account_brief: { label: "Account Brief", hint: "The summary card built from approved facts." },
+  signal_summary: { label: "Signal summary", hint: "Adds one cited line to each signal." },
+  contact_summary: { label: "Contact summary", hint: "The contact's Summary, from accepted facts." },
+  country_summary: { label: "Country summary", hint: "The country Summary and Procurement summary, from accepted country facts." },
+  event_why_go: { label: "Why go", hint: "Why an edition is worth attending, from who presented or exhibited." },
+  personal_fields: { label: "Opening line and Why now", hint: "Drafts per campaign contact; a person approves before the contact is Ready." },
+  vision: { label: "Image and video analysis", hint: "Reads the photos and video frames on saved pages and describes any dock, drone or control screen it sees." },
 } as const;
 
 /** Parent account on the account page (FR-ACCT-2). "Parent account" / "Units" follow CRM account-hierarchy convention (ux-audit § 2b). */
@@ -973,7 +980,7 @@ export const PRIORITY_WORDS = {
   signalsTitle: "Buying signals", // 6sense / ZoomInfo
   signalsAbout: "Everything that tells us this account is moving, newest first. Only accepted facts count as proof.",
   noSignals: "No buying signals yet.",
-  origin: { fact: "Fact", ai_suggestion: "Pending review", integration: "Source: Integration", crm: "Warm introduction", research: "Research run", stale: "Stale", event: "Event" }, // § 2b; Event (P9e)
+  origin: { fact: "Fact", ai_suggestion: "Pending review", integration: "Source: Integration", crm: "Warm introduction", research: "Research run", stale: "Stale", event: "Event", meeting: "Meeting" }, // § 2b; Event (P9e)
   kind: {
     stage: "Stage",
     tender: "Tender",
@@ -991,6 +998,7 @@ export const PRIORITY_WORDS = {
     waiver_record: "Certificate of Waiver",
     event_person: "At an event",
     event_presence: "At an event",
+    event_meeting: "Meeting", // S-local-38: a meeting at an event (Salesforce Activity: Meeting)
   },
   suggestionsOnPage: (n: number) => `${n} AI suggestion${n === 1 ? "" : "s"} on this source`,
   // Stale records (Inbox)
@@ -1019,7 +1027,7 @@ export const EVENT_WORDS = {
   },
   status: { expected: "Expected", confirmed: "Confirmed", past: "Past", cancelled: "Cancelled" }, // PRD FR-EVT-5
   appearanceRoles: { speaker: "Speaker", panellist: "Panelist", attendee: "Attendee", exhibitor: "Exhibitor", organiser: "Organizer" }, // Cvent roles
-  presenceRoles: { exhibitor: "Exhibitor", presenter: "Presenter", delegation: "Delegation", sponsor: "Sponsor" },
+  presenceRoles: { exhibitor: "Exhibitor", presenter: "Presenter", delegation: "Delegation", sponsor: "Sponsor", organiser: "Organiser" },
   noDate: "Dates not announced",
   empty: "No events yet. Add an event from a saved page on a person's page (Events and communities), or record an account at an event here.",
   emptyCommunities: "No communities yet. Add one on a person's page.",
@@ -1109,4 +1117,835 @@ export const REPORT_WORDS = {
     costMonth: "Cost this month",
     details: "Approval rate by prompt version, fact type and source, alerts and test-set scores: Settings › AI › Monitoring.",
   },
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* V7 sections (owner decision 18, 10 Nov 2026). Words from the V7 boards. */
+/* ------------------------------------------------------------------ */
+
+/** V7 Contacts and Contact record (boards V7_Contacts, V7_Contact, V7_AccContacts; rule 9.6, S-local-33). */
+export const V7_CONTACT_WORDS = {
+  title: "Contacts",
+  description: (n: number) => `${n.toLocaleString("en-GB")} people named on saved pages, with their public work role. Professional information only.`,
+  addContact: "Add contact",
+  status: {
+    champion: "Champion",
+    decision_maker: "Decision maker",
+    drone_advocate: "Drone advocate",
+    not_relevant: "Not relevant",
+  },
+  statusNotSet: "Not checked yet",
+  statusHelp:
+    "Champion: spoke for drones in public and can influence buying. Decision maker: can influence buying, no pro-drone statement yet. Drone advocate: spoke for drones, no say in buying. Not relevant.",
+  statusChoiceHelp: {
+    champion: "Spoke for drones in public and can influence buying. Needs a Verified fact about their drone work at this account.",
+    decision_maker: "Can influence buying, no pro-drone statement yet.",
+    drone_advocate: "Spoke for drones, no say in buying.",
+    not_relevant: "Not a target.",
+  },
+  proposedByAi: "Proposed by AI",
+  proposedByAiInline: "proposed by AI",
+  setByHand: (who: string | null, day: string | null) => `Set by hand${who ? ` by ${who}` : ""}${day ? ` on ${day}` : ""}`,
+  former: "Former",
+  email: { verified: "Verified", unverified: "Unverified", not_found: "Not found" },
+  notDated: "Not dated",
+  noEventKnown: "No event known",
+  quickViews: { tier12: "At Tier 1–2 accounts", champions: "Champions", decisionMakers: "Decision makers", all: "All" },
+  filters: { country: "Country", account: "Account", status: "Status", search: "Search", searchPlaceholder: "Name or town" },
+  columns: { name: "Name", title: "Title", account: "Account", status: "Status", email: "Email", roleLastConfirmed: "Role last confirmed", whereToMeet: "Where to meet" },
+  sortNote: "sorted by status, select rows to add to a campaign or export",
+  howToRead:
+    "A person sets the status; AI only proposes it. Email shows Verified when a work email has been checked, Unverified when one is found but not checked, and Not found when none is found.",
+  accHowToRead: "Titles are as the page writes them. A person sets the status; AI only proposes it.",
+  accFoot: (n: number) => `${n.toLocaleString("en-GB")} ${n === 1 ? "contact" : "contacts"} · select rows to add to a campaign or export`,
+  empty: "No contacts match these filters.",
+  emptyAll: "No contacts yet. People named on saved pages show here once their work role is recorded.",
+  clearFilters: "Clear filters",
+  export: "Export",
+  // Record page
+  confirmStatus: "Confirm status",
+  block: "Block",
+  tabs: { overview: "Overview", activity: "Activity", history: "History" },
+  keyFields: { status: "Status", email: "Email", roleLastConfirmed: "Role last confirmed", whereToMeet: "Where to meet" },
+  noEvent: "No event",
+  noneKnown: "None known",
+  sections: { summary: "Summary", facts: "Facts", nextStep: "Next step", jobs: "Employment history", events: "Events", account: "Account", otherAccounts: "Other accounts", colleagues: "Colleagues", activity: "Activity", history: "History" },
+  current: "Current",
+  colleaguesAt: (account: string) => `Colleagues at ${account}`,
+  warmPath: "Warm path",
+  activityAbout: "Everything recorded about this person, newest first: accepted facts, event appearances and warm paths from our CRM.",
+  askAgent: "Ask agent to find",
+  noFacts: "No facts about this person yet.",
+  noJobs: "No job recorded.",
+  noEvents: "No event appearances recorded.",
+  activityFoot: (n: number) => `${n.toLocaleString("en-GB")} ${n === 1 ? "fact" : "facts"} · newest first, not dated last`,
+  activityEmpty: "Nothing recorded for this person yet.",
+  historyEmptyTitle: "No changes recorded yet",
+  historyEmpty: "Status, title and email changes will show here with who made them and when.",
+  confirmTitle: "Confirm status",
+  confirmReason: "Reason (optional)",
+  confirmSave: "Save status",
+  confirmDone: (label: string) => `Status set to ${label}.`,
+  blockTitle: "Block",
+  blockReason: "Reason",
+  blockNote: "Note (optional)",
+  blockSave: "Block",
+  noAccount: "Not at an account yet",
+  source: (n: number) => `${n} ${n === 1 ? "source" : "sources"}`,
+} as const;
+
+/** V7 Events (V7-6, S-local-38): words copied from boards V7_Events, V7_Series, V7_Edition*. */
+export const V7_EVENT_WORDS = {
+  title: "Events",
+  description: "Where our accounts speak, exhibit and attend. Upcoming editions first, then every series.",
+  addEvent: "Add event",
+  upcoming: "Upcoming editions",
+  series: "Series",
+  col: {
+    edition: "Edition",
+    date: "Date",
+    place: "Place",
+    whyGo: "Why go",
+    goNoGo: "Go/No-Go",
+    series: "Series",
+    cadence: "Cadence",
+    editions: "Editions",
+    lastTime: "Our accounts last time",
+    champions: "Champions",
+    leads: "Leads",
+    customers: "Customers",
+    status: "Status",
+    agenciesThere: "Agencies there",
+    contact: "Contact",
+    account: "Account",
+    roleAtEvent: "Role at the event",
+    whatShowed: "What they showed",
+    dock: "Dock",
+    when: "When",
+    owner: "Owner",
+    goal: "Goal",
+    topic: "Topic",
+  },
+  howToRead: "Counts count editions. Programme and exhibitor lists come in as pasted text or files when an event app cannot be read.",
+  rankHelp: "Contacts and accounts at the latest edition: champions, accounts with an open lead, and customers. Each count opens that list.",
+  notFound: "Not found yet",
+  noUpcoming: "No upcoming editions",
+  noUpcomingText: "Add an event from a page, pasted text or a team note.",
+  noSeries: "No events yet",
+  agencies: (n: number) => `${n} ${n === 1 ? "agency" : "agencies"}`,
+  decision: { undecided: "Not decided", go: "Go", maybe: "Maybe", no_go: "No-Go" },
+  kind: { visit: "Visit only", exhibit: "Exhibit (stand)", talk: "Give a talk", sponsor: "Sponsor", not_attending: "Not attending" },
+  cadence: { annual: "Yearly", biennial: "Every 2 years", irregular: "Irregular", one_off: "Once" },
+  eventType: { conference: "Conference", expo: "Expo", webinar: "Webinar", roundtable: "Roundtable", summit: "Summit" },
+  editionStatus: { expected: "Expected", confirmed: "Confirmed", past: "Past", cancelled: "Cancelled" },
+  meetingStatus: { planned: "Planned", held: "Held", cancelled: "Cancelled" },
+  // Series record
+  seriesContext: "Event series",
+  addEdition: "Add edition",
+  nextEditionLine: (status: string, date: string) => `Next edition ${status.toLowerCase()}: ${date}`,
+  noNextEdition: "No next edition known",
+  kfEditions: "Editions",
+  kfEditionsNote: "In our records",
+  kfNextEdition: "Next edition",
+  kfAgenciesLastTime: "Agencies last time",
+  presentedIn: (label: string) => `Presented in ${label}`,
+  kfReturning: "Repeat attendees", // event marketing (Cvent, Bizzabo); QA 11 Nov 2026
+  kfReturningNote: "Across editions",
+  returningHelp: "Contacts seen at two or more editions of this event.",
+  editionsTitle: "Editions",
+  notPublished: "Not published yet",
+  presented: "presented",
+  didNotAttend: "Secura did not attend",
+  returningTitle: "Repeat attendees",
+  noneYet: "None yet",
+  returningEmpty: "A contact who attends two or more editions shows here.",
+  organiser: "Organiser",
+  // Edition record
+  previousEdition: (label: string) => `Previous edition: ${label}`,
+  previousEditionTitle: "Previous edition",
+  seriesLink: (name: string) => `Series: ${name}`,
+  goNoGoLine: { undecided: "Go/No-Go not decided", go: "Go", maybe: "Maybe", no_go: "No-Go" },
+  decide: "Decide Go/No-Go",
+  tabs: { overview: "Overview", programme: "Programme", exhibitors: "Exhibitors", attendees: "Attendees", meetings: "Meetings", outcome: "Outcome" },
+  kfWithDock: "With a dock",
+  kfContactsExpected: "Our contacts expected",
+  programmeNotPublished: "Programme not published",
+  fromProgramme: "From the programme",
+  kfCallForSpeakers: "Call for speakers closes",
+  notFoundShort: "Not found",
+  callForSpeakersNote: "Last day to propose a talk. Ask the organiser",
+  noneFound: "None found",
+  whyGo: "Why go",
+  participation: "Our participation",
+  howTakePart: "How will we take part?",
+  participationHelp: "After you choose, you set who is responsible and the budget. Results (accounts met, meetings, deals moved) are logged on the Outcome tab after the event.",
+  undecided: "Undecided",
+  ownerLabel: "Owner",
+  budgetLabel: "Budget",
+  currencyLabel: "Currency",
+  noteLabel: "Note",
+  decidedBy: (who: string, day: string) => `Decided by ${who} on ${day}`,
+  notSet: "Not set",
+  exhibitorsIn: (label: string) => `Exhibitors in ${label}`,
+  more: (n: number) => `+${n} more`,
+  // Programme
+  programme: "Programme",
+  programmeEmptyText: (label: string) => `The organiser has not published the ${label} programme. A saved search on its site adds it when it appears; a pasted programme or PDF also works.`,
+  addProgramme: "Add programme as a page",
+  lastEdition: "Last edition",
+  lastEditionLine: (label: string, n: number) => `${label}: ${n} ${n === 1 ? "demo or presentation" : "demos and presentations"}`,
+  seeExhibitors: "See exhibitors",
+  // Exhibitors
+  exhibitors: "Exhibitors",
+  showingEdition: (thisLabel: string, prevLabel: string) => `The ${thisLabel} list is not published yet. Showing the ${prevLabel} edition.`,
+  agenciesAt: (n: number, label: string) => `${n} ${n === 1 ? "agency" : "agencies"} at the ${label} edition`,
+  noExhibitors: "No exhibitors known yet",
+  noExhibitorsText: "Exhibitor lists come in as a saved page, pasted text or a file.",
+  marketLink: (country: string) => `${country} market`,
+  // Attendees
+  attendees: "Attendees",
+  addAttendees: "Add attendees",
+  noAttendees: "No attendees known yet",
+  noAttendeesText: "Attendees come from the programme, a registration list or the team. Our contacts and target accounts are flagged when they appear.",
+  targetExpected: "Target accounts expected",
+  noneKnownYet: "None known yet",
+  views: { all: "All", champions: "Champions", leads: "Leads", customers: "Customers" },
+  flags: { champion: "Champion", lead: "Lead", customer: "Customer", target: "Target account" },
+  none: "None",
+  // Meetings
+  meetings: "Meetings",
+  addMeeting: "Add meeting",
+  noMeetings: "No meetings planned",
+  noMeetingsText: "The team adds meetings before or during the event. Each one links to the contact and shows on the account Activity.",
+  whoToMeet: "Who to meet",
+  exhibitedLastTime: "Exhibited last time",
+  markHeld: "Mark held",
+  cancel: "Cancel meeting",
+  // Outcome
+  roi: "Event ROI",
+  roiAbout: "Shown after the event, and only if the Go/No-Go is Attend, Exhibit, Speak or Sponsor. It compares what we spent with what came back.",
+  cost: "Cost",
+  costAbout: "From the budget set at Go/No-Go",
+  accountsMet: "Accounts met",
+  accountsMetAbout: "From meetings logged at the event",
+  activitySince: "Activity since",
+  activitySinceAbout: "New contacts, stage changes and inbound requests from those accounts",
+  inbound: "Inbound requests",
+  inboundAbout: "Requests that name this event as the source",
+  status: "Status",
+  notStarted: "Not started",
+  notStartedUndecided: "The Go/No-Go is not decided, so there is nothing to measure yet.",
+  notStartedBefore: "The event has not ended yet. Event ROI is shown after the event.",
+  noGoText: "We are not attending, so there is no ROI.",
+  completed: "Completed",
+  completedText: "Measured from meetings marked held and records added since the event ended.",
+  previousNoRoi: (label: string) => `${label}: Secura did not attend, so there is no ROI.`,
+  previousRoi: (label: string, met: number) => `${label}: ${met} ${met === 1 ? "account" : "accounts"} met.`,
+  noPrevious: "No previous edition",
+  // Forms
+  save: "Save",
+  eventName: "Event name",
+  year: "Year",
+  city: "City (optional)",
+  country: "Country (optional)",
+  whereFrom: "Where is the event from?",
+  sourcePage: "A web page",
+  sourceText: "Pasted text",
+  sourceNote: "Our team saw it",
+  pageAddress: "Page address",
+  textLabel: "Text that names the event",
+  textFrom: "Where is this text from?",
+  publisher: "Who published this?",
+  howKnow: "How do you know?",
+  startDate: "Start date (optional)",
+  endDate: "End date (optional)",
+  eventWebsite: "Event website (optional)",
+  contactLabel: "Contact",
+  searchContact: "Search contacts by name",
+  accountLabel: "Account (optional)",
+  accountHint: "Leave empty to use the contact's current account.",
+  roleLabel: "Role at the event",
+  topicLabel: "Topic (optional)",
+  whenLabel: "When (optional)",
+  goalLabel: "Goal (optional)",
+  noMatches: "No contacts match.",
+  done: {
+    decided: "Go/No-Go saved.",
+    meeting: "Meeting added. It shows on the account Activity.",
+    meetingStatus: "Meeting updated.",
+    attendee: "Attendee added.",
+    edition: (label: string) => `Added the ${label} edition.`,
+  },
+} as const;
+
+/** V7 Accounts list and Account record (boards V7_Accounts, V7_Acc*, V7_KundliView). Words copied from the boards. */
+export const V7_ACCOUNT_WORDS = {
+  title: "Accounts",
+  playbookLabel: "Playbook", // board V7_AccOverview: "Playbook: …" under What to say
+  description: (n: number, countries: number) =>
+    `${n.toLocaleString("en-GB")} public-safety agencies in ${countries} ${countries === 1 ? "country" : "countries"}. The list opens on agencies with a dock; every agency is one tap away.`,
+  addAccount: "Add account",
+  quickViews: { dock: "With a dock", flytforce: "In FlytForce", tier1: "Tier 1", tier2: "Tier 2", all: "All" },
+  filters: { country: "Country", agencyType: "Agency type", dockStage: "Dock stage", owner: "Owner", search: "Search", searchPlaceholder: "Name or town", noOwner: "No owner" },
+  columns: {
+    account: "Account",
+    dockStage: "Dock stage",
+    evidence: "Evidence",
+    tier: "Tier",
+    freshness: "Freshness",
+    topContact: "Top contact",
+    kundli: "Kundli",
+    nextStep: "Next step",
+  },
+  evidenceHelp: "Verified: an official record or 2 independent sources. Likely: one good source. Single weak source: not enough yet.",
+  freshnessHelp: "Age of the newest fact: Fresh under 6 months, Ageing 6 to 12, Stale over 12.",
+  notScored: "Not scored",
+  noStage: "Not set",
+  nobodyNamed: "Nobody named",
+  emailState: { verified: "Email verified", unverified: "Email not checked", not_found: "No email" },
+  generate: "Generate",
+  open: "Open",
+  empty: "No rows match these filters.",
+  sortNote: "sorted by tier, then score, select rows to assign, add to a campaign or export",
+  howToRead: "Tier and score are computed by code from accepted facts. Next step is worded by AI from the missing part; a person picks what to do.",
+  bulk: { assignOwner: "Assign owner", addToCampaign: "Add to campaign", exportCsv: "Export CSV" },
+  addModal: {
+    title: "Add account",
+    body: "The name goes to Match review first, so it is never added twice.",
+    name: "Name",
+    namePlaceholder: "Official name",
+    country: "Country",
+    website: "Website",
+    ok: "Add",
+    done: "Added to Match review.",
+  },
+  assignModal: { title: "Assign owner", owner: "Owner", ok: "Assign" },
+  // Account record
+  owner: (name: string | null) => `Owner: ${name ?? "Not set"}`,
+  findChampion: "Find a champion",
+  addToOutreach: "Add to outreach",
+  kundli: "Kundli",
+  kundliNotGenerated: "Not generated yet. About 15 minutes; it saves every page it reads and sends what it finds to review.",
+  kundliLine: (version: number, day: string) => `Version ${version}, generated ${day}.`,
+  kundliChanged: (n: number) => `${n} ${n === 1 ? "record" : "records"} changed since.`,
+  generateKundli: "Generate Kundli",
+  regenerate: "Regenerate",
+  exampleKundli: "Example Kundli",
+  openKundli: "Open Kundli",
+  generating: "Generating the Kundli. This takes about 15 minutes; you can leave this page.",
+  keyFields: { dockStage: "Dock stage", droneStage: "Drone stage", evidence: "Evidence", tier: "Tier", freshness: "Freshness" },
+  // S-local-45 (owner, 11 Nov 2026): Dock stage = facts about the dock / DFR programme; Drone stage = any drone use.
+  noDockStage: "Not known yet",
+  droneStageLine: (stage: string) => `Drone stage: ${stage}`,
+  expansion: (stage: string) => `Expansion: ${stage}`,
+  dockStageHelp: "How far the dock or DFR programme has got, from facts about the dock only. It only goes up; only a newer Ended brings it down. Drone stage counts any drone use.",
+  heldEnded: (n: number) => `${n === 1 ? "An Ended fact has" : `${n} Ended facts have`} no date from the page, so the stage is not ended: date to check.`,
+  score: (n: number) => `Score ${n}`,
+  newestFact: (day: string) => `Newest fact: ${day}`,
+  tabs: { overview: "Overview", contacts: "Contacts", activity: "Activity", procurement: "Procurement", sources: "Sources", history: "History" },
+  sections: {
+    summary: "Summary",
+    whoToContact: "Who to contact",
+    whyNow: "Why reach out now",
+    whatToSay: "What to say",
+    openQuestions: "Open questions", // field contract (secura-intelligence-ui)
+    whereToMeet: "Where to meet",
+    dockStage: "Dock stage",
+    gaps: "Gaps to verify",
+    contacts: "Contacts",
+    related: "Related accounts",
+    procurement: "Procurement",
+    stillToFind: "Still to find",
+    activity: "Activity",
+    otherLevels: "Same list, other levels",
+    purchaseHistory: "Purchase history",
+    openTenders: "Open tenders",
+    missingData: "Missing data",
+    researchedWith: "Researched with",
+    savedPages: "Saved pages",
+    byKind: "Source type",
+    history: "History",
+  },
+  askAgent: "Ask agent to find",
+  noEvent: "No event known",
+  noEmailYet: "No email or phone yet",
+  // Activity
+  activityCount: (n: number) => `${n} accepted ${n === 1 ? "fact" : "facts"} · newest first, not dated last`,
+  activityFilters: { all: "All", dock: "Dock", money: "Money", stage: "Stage" },
+  activityKind: { stage: "Stage", money: "Money", dock: "New dock" },
+  quoteAndSource: "Quote and source",
+  pendingReview: "Pending review",
+  activityEmpty: "No activity yet.",
+  // Procurement
+  foundInRecords: "Found in records",
+  notFoundYet: "Not found yet",
+  noPurchases: "No purchase found in records yet.",
+  noOpenTenders: "No open tender for this account.",
+  // Sources
+  sourcesIntro: "Every page the research saved for this account. The last column says how many facts on this account came from each page; click it to see them.",
+  sourceColumns: { page: "Page", publisher: "Publisher", kind: "Source type", published: "Published", saved: "Saved", facts: "Facts used on this account" },
+  publishedHelp: "The date the page itself states it was published. Saved is the day we stored our copy.",
+  noPublishDate: "Not stated",
+  sourcesSortNote: "newest published first; pages with no publish date by the day saved",
+  factsHelp: "Facts taken from this page that a person checked and accepted. Only these appear on the account.",
+  facts: (n: number) => `${n} ${n === 1 ? "fact" : "facts"}`,
+  sourcesFoot: (total: number, shown: number) => `${total} saved ${total === 1 ? "page" : "pages"}, ${shown} shown, newest saved first`,
+  sourcesHowToRead: "Each saved page is kept exactly as it was read. Open one to see its quotes and which facts came from it.",
+  openResearchSources: "Open Research sources",
+  fromShown: (n: number) => `From the ${n} ${n === 1 ? "page" : "pages"} shown`,
+  fromAll: (n: number) => `All ${n} saved ${n === 1 ? "page" : "pages"}`,
+  noSources: "No saved pages for this account yet.",
+  // History
+  historyColumns: { when: "When", what: "What changed", from: "From", to: "To", source: "Source", by: "By" },
+  historyEmptyTitle: "No changes recorded yet",
+  historyEmpty:
+    "History starts when the nightly change job runs. Until then, the facts and their dates are on Activity. A value set by hand will show here as Set by hand, with who and when.",
+  historyMembers: "History is visible to approvers and admins.",
+  // Kundli document
+  kundliTitle: (name: string) => `Kundli: ${name}`,
+  kundliExample: (n: number) =>
+    `Example built from the ${n} accepted ${n === 1 ? "fact" : "facts"}. A generated Kundli adds web research and runs about 20 pages as a PDF.`,
+  contents: "Contents",
+  kundliSections: [
+    "Executive summary",
+    "Internal history",
+    "Organisation",
+    "Budget and investment signals",
+    "Ownership and signal sources",
+    "Account status and expansion",
+    "People to contact",
+    "Strategic assessment",
+    "Country presence",
+  ],
+  otherSections: "The other sections fill in when generated.",
+  citesFacts: (n: number) => `Cites ${n} accepted ${n === 1 ? "fact" : "facts"}`,
+  kundliNotFact: "A research document, not a fact. Facts come only from the review screen.",
+} as const;
+
+/** V7 Signals and notifications (boards V7_Signals, V7_SignalsTender; rule 9.15; S-local-35/36). */
+export const V7_SIGNAL_WORDS = {
+  title: "Signals",
+  description: (n: number) =>
+    `${n.toLocaleString("en-GB")} ${n === 1 ? "signal" : "signals"} in the last 15 months, newest first. Accepted facts and official records raise a signal; a record not yet matched or reviewed says Pending review.`,
+  export: "Export",
+  quickViews: { all: "All", priority: "Priority", money: "Money", bids: "Bids", new_dock: "New dock", competitor: "Competitor", waiver: "Waivers (permissions)", check_needed: "Check needed" },
+  filters: { type: "Type", country: "Country", agencyType: "Agency type", reviewState: "Review state", search: "Search", searchPlaceholder: "Name or town" },
+  reviewStates: { reviewed: "Reviewed", pending_review: "Pending review" },
+  columns: { date: "Date", type: "Type", account: "Account", what: "What changed", evidence: "Evidence" },
+  typeHelp:
+    "Set by a rule: Money (tenders), New dock, Competitor, Waiver (a permission to fly, such as a council camera-drone permission), Check needed, Stage moved, People, Event",
+  types: { money: "Money", new_dock: "New dock", competitor: "Competitor", waiver: "Waiver", check_needed: "Check needed", stage_moved: "Stage moved", expansion: "Expansion", people: "People", event: "Event" },
+  notMatched: "(not matched)",
+  pendingReview: "Pending review",
+  priority: "Priority",
+  actThisWeek: "Priority: act this week",
+  foot: (n: number) => `${n.toLocaleString("en-GB")} ${n === 1 ? "signal" : "signals"} · newest first, not dated last`,
+  howToRead: "Each row is one change in an accepted fact. The evidence line is written by code; the quote and the AI reason open in the side panel.",
+  empty: "No signals match these filters.",
+  clearFilters: "Clear filters",
+  rollUpTitle: (n: number) => `${n.toLocaleString("en-GB")} more Priority ${n === 1 ? "signal" : "signals"}, by type and country`,
+  // Evidence line (written by code)
+  officialRecord: (register: string | null) =>
+    register ? `Official record (${/^[a-z]{2,5}$/.test(register) ? register.toUpperCase() : register})` : "Official record",
+  sources: (n: number) => `${n} ${n === 1 ? "source" : "sources"}`,
+  accountRecord: "Account record",
+  contactRecord: "Contact record",
+  eventRecord: "Event record",
+  // What changed
+  tenderOpened: (t: string) => `Tender opened: ${t}`,
+  tenderAwarded: (t: string) => `Tender awarded: ${t}`,
+  tenderPlanned: (t: string) => `Planning notice: ${t}`,
+  waiverIssued: (t: string) => `Waiver issued: ${t}`,
+  stageMoved: (from: string | null, to: string | null) => `Dock stage moved${from ? ` from ${from}` : ""} to ${to ?? "none"}`,
+  // S-local-45: a plan, tender or pilot for more after the Dock stage went live.
+  expansionLine: (step: string, dockStage: string | null) => `Expansion: ${step}${dockStage ? ` (Dock stage ${dockStage})` : ""}`,
+  contactJoined: (name: string, status: string) => `${name} joined (${status})`,
+  contactLeft: (name: string, status: string) => `${name} left (${status})`,
+  attends: (event: string) => `At ${event}`,
+  sourcesDisagree: "Sources disagree",
+  stages: { intent: "Intent", pilot: "Pilot", procurement: "Procurement", deployed: "Deployed", expanded: "Expanded", ended: "Ended" } as Record<string, string>,
+  contactStatus: { champion: "Champion", decision_maker: "Decision maker" } as Record<string, string>,
+  // Drawer
+  drawerEyebrow: (type: string) => `Signal · ${type}`,
+  ruleFired: (rule: string) => `Rule: ${rule}`,
+  setByRule: (type: string) => `Set by a rule: ${type}`,
+  priorityRules: {
+    new_verified_dji_dock: "New Verified DJI dock",
+    dock_tender_open: "Dock tender open or closing",
+    dock_tender_closing: "Dock tender open or closing",
+    stage_moved_up: "Stage moved up",
+    expansion_at_dji_dock: "Expansion at a DJI dock account",
+    contact_joined: "Champion or waiver change",
+    contact_left: "Champion or waiver change",
+    waiver_issued: "Champion or waiver change",
+    waiver_expiring: "Champion or waiver change",
+  },
+  whyItMatters: "Why it matters",
+  reviewRecord: "Open in the review list",
+  openFullRecord: "Open full record",
+  matchReview: "Match review",
+  notFound: "This signal is no longer in the list.",
+  keys: {
+    account: "Account",
+    country: "Country",
+    agencyType: "Agency type",
+    date: "Date",
+    evidence: "Evidence",
+    buyer: "Buyer",
+    notice: "Notice",
+    published: "Published",
+    deadline: "Deadline",
+    value: "Value",
+    operator: "Operator",
+    issued: "Issued",
+    expires: "Expires",
+    reference: "Reference",
+  },
+  notStated: "Not stated",
+  notFoundYet: "Not found yet",
+  // Tender drawer › Bid
+  tenderStatus: { open: "Tender open", early: "Planning notice", awarded: "Tender awarded", other: "Tender" },
+  bidNotDecided: "Bid/No-Bid not decided",
+  bid: "Bid",
+  decision: "Decision",
+  decisionChoices: { undecided: "Not decided", bid: "Bid", no_bid: "No bid" },
+  reason: "Reason",
+  note: "Note",
+  owner: "Owner",
+  partner: "Partner",
+  deadline: "Deadline",
+  notSet: "Not set",
+  bidSteps: ["Bid/No-Bid pending", "Bid, then Proposal, then Submitted", "Closed won, Closed lost or Withdrawn"],
+  bidStays: "Bids stay in this app. Nothing is written to FlytForce or Argus. A person sets every stage.",
+  saveDecision: "Save decision",
+  bidStage: (s: string) => `Bid stage: ${s}`,
+  openBids: "Open in Bids",
+  // Notifications bell
+  bell: {
+    label: "Notifications",
+    markAllRead: "Mark all as read",
+    nothingNew: "Nothing new.",
+    reviewLine: (n: number) => `${n.toLocaleString("en-GB")} AI suggestions to review`,
+    cameBack: (n: number) => `${n.toLocaleString("en-GB")} blocked items came back`,
+    tendersClosing: (n: number) => `${n.toLocaleString("en-GB")} tenders closing soon`,
+    reviewQueue: "Review queue",
+    signals: "Signals",
+    accounts: "Accounts",
+    allRead: "Marked as read.",
+  },
+  // Watch
+  watch: "Watch",
+  watching: "Watching",
+  watched: "You will be notified of changes to this account.",
+  unwatched: "You will no longer be notified of changes to this account.",
+} as const;
+
+/** V7 Leads list and board (boards V7_Leads, V7_LeadsBoard; rule 9.12; S-local-34). Words copied from the boards. */
+export const V7_LEAD_WORDS = {
+  title: "Leads",
+  description:
+    "Marketing Qualified Lead (MQL): a Verified DJI dock of its own, Tier 1 or 2, and an approachable champion, qualified by the owner.",
+  boardDescription: "Board view: our progress with each lead. Cards move when a contact is found, added to outreach, replies, or a deal is created.",
+  viewToggle: { label: "View", list: "List", board: "Board" },
+  qualify: "Qualify",
+  disqualify: "Disqualify",
+  breadcrumbBoard: "Board",
+  quickViews: { mql: "MQL", one_step_away: "One step away", candidate: "Candidates", disqualified: "Disqualified" },
+  columns: { account: "Account", tier: "Tier", evidence: "Evidence", missing: "Missing", next: "Next step", owner: "Owner" },
+  help: {
+    missing: "Which part of an MQL is still missing: a Verified DJI dock of its own, an approachable champion, or Tier 1 or 2.",
+    next: "One suggested next step from what is missing. Nothing runs until you click it.",
+  },
+  missing: { confirmed_dji_dock: "A Verified DJI dock", approachable_champion: "A champion", scuba_tier: "Tier 1 or 2", nothing: "Nothing" },
+  needs: { confirmed_dji_dock: "needs a Verified DJI dock", approachable_champion: "needs a champion", scuba_tier: "needs Tier 1 or 2" },
+  tier: (tier: number | null, score: number | null) => (tier === null ? "Not scored" : `Tier ${tier}${score !== null ? ` · ${score}` : ""}`),
+  tierShort: (tier: number | null) => (tier === null ? "Not scored" : `Tier ${tier}`),
+  withSales: (crm: string) => `With sales: open deal in ${crm}. Shown here for reference; sales owns the next step.`,
+  mqlSince: (day: string) => `MQL since ${day}`,
+  disqualifiedOn: (reason: string, day: string) => `${reason}, ${day}`,
+  noOwner: "No owner",
+  sortNote: "sorted by tier, then score",
+  howToRead:
+    "An approachable champion is a Champion or Decision maker with a verified work email, a role confirmed in the last 12 months, and not on the opt-out list. Only the owner qualifies an MQL, with a reason.",
+  summary: (mql: number, oneStep: number, candidates: number) =>
+    mql > 0
+      ? `${mql} MQL. ${oneStep} one step away, ${candidates} candidate${candidates === 1 ? "" : "s"}.`
+      : `No MQL yet. ${oneStep} one step away, ${candidates} candidate${candidates === 1 ? "" : "s"}.`,
+  empty: "No rows match these filters.",
+  emptyAll: "No account is a candidate or one step away yet.",
+  filters: { country: "Country", owner: "Owner", tier: "Tier", search: "Search", searchPlaceholder: "Account name" },
+  tierOptions: { "1": "Tier 1", "2": "Tier 2" },
+  board: {
+    columns: {
+      researching: "Researching",
+      ready_to_contact: "Ready to contact",
+      in_outreach: "In outreach",
+      replied: "Replied",
+      meeting_booked: "Meeting booked",
+      handed_to_sales: "Handed to sales",
+      not_now: "Not now",
+    },
+    empty: {
+      researching: "Empty",
+      ready_to_contact: "No MQL yet",
+      in_outreach: "Empty",
+      replied: "Empty. Cards arrive when lemlist reports a reply.",
+      meeting_booked: "Empty. Cards arrive when a meeting is logged.",
+      handed_to_sales: "Empty",
+    },
+    handedNote: "Open deals in FlytForce; deal stage shown read-only",
+    more: (n: number) => `+${n} more`,
+    notNow: (n: number) => `Not now: ${n} · every move is written to the account History with a reason`,
+    dealStage: (crm: string, status: string) => `${crm}: ${status}`,
+  },
+  modal: {
+    title: "Qualify as MQL",
+    description: "Only an approver or admin qualifies. The database checks every part again.",
+    account: "Account",
+    dockFact: "Dock fact",
+    contact: "Approachable contact",
+    note: "Note (optional)",
+    submit: "Qualify",
+    cancel: "Cancel",
+    noCandidates: "No account meets every part yet.",
+    disqualifyTitle: "Disqualify",
+    reason: "Reason",
+    reasonNote: "Note",
+    reasonNoteHint: "Required when the reason is Other.",
+  },
+  crm: { flytforce: "FlytForce", argus: "Argus" },
+} as const;
+
+/** V7 Dashboard (V7-9, board V7_Dashboard). Words copied from the board; numbers come from data. */
+export const V7_DASHBOARD_WORDS = {
+  title: "Dashboard",
+  europe: "Europe",
+  factsUpTo: (day: string) => `facts accepted up to ${day}`,
+  tiersUpdated: (when: string) => `tiers and stages updated ${when}`,
+  kpi: {
+    mql: "MQLs",
+    mqlNote: "Accounts ready to hand to sales",
+    oneStep: "One step from qualified",
+    priority: "Priority signals",
+    priorityNote: "New facts to act on this week",
+    tenders: "Open dock tenders",
+    tendersNote: "Public tenders with no winner yet",
+  },
+  /** What one-step-away accounts still miss, in the board's phrasing ("missing a champion"). */
+  part: { confirmed_dji_dock: "a Verified DJI dock", approachable_champion: "a champion", scuba_tier: "Tier 1 or 2" },
+  priorityTitle: "Priority",
+  prioritySub: (n: number) => `${n} ${n === 1 ? "signal" : "signals"} to act on this week`,
+  allSignals: "All signals",
+  whatHappened: "What happened",
+  whyItMatters: "Why it matters",
+  source: "Source",
+  openTender: "Open tender",
+  noPriority: "No Priority signal this week.",
+  byCountry: "By country",
+  allMarkets: "All markets",
+  countryCols: { country: "Country", priority: "Priority", accounts: "Accounts", dji: "Accounts with known DJI Docks", tenders: "Open tenders" },
+  noCountry: "No country with a dock yet.",
+  oneStepTitle: "Leads one step away",
+  missing: (part: string) => `missing ${part}`,
+  allLeads: "All leads",
+  noOneStep: "No account is one step away yet.",
+  waitingTitle: "Waiting for you",
+  waiting: {
+    suggestions: (n: number) => (n === 1 ? "AI suggestion" : "AI suggestions"),
+    names: (n: number) => (n === 1 ? "name to match" : "names to match"),
+    errors: (n: number) => (n === 1 ? "processing error" : "processing errors"),
+    cameBack: (n: number) => (n === 1 ? "blocked item came back" : "blocked items came back"),
+  },
+  nothingWaiting: "Nothing to review.",
+  openReview: "Open Review queue",
+  editionsTitle: "Upcoming editions",
+  championsAttending: (n: number) => `${n} ${n === 1 ? "champion" : "champions"} attending`,
+  allEvents: "All events",
+  kundlisTitle: "Kundlis",
+  kundliNone: "None generated yet.",
+  kundliReady: (n: number) => `${n} ready`,
+  kundliChanged: (n: number) => `${n} changed since`,
+  kundliMissing: (n: number) => `${n} Tier 1–2 ${n === 1 ? "account" : "accounts"} with a DJI dock ${n === 1 ? "has" : "have"} none.`,
+  recordsChanged: (n: number) => `${n} ${n === 1 ? "record" : "records"} changed since`,
+  allAccounts: "All accounts",
+  /* card UI (12 Nov 2026): chart and Priority table */
+  signalsByWeek: "Signals by week",
+  signalsByWeekNote: (n: number) => `${n} reviewed in the last 12 weeks`,
+  noSignalsByWeek: "No reviewed signal in the last 12 weeks.",
+  djiByCountryNote: "Verified and not yet verified",
+  cols: { account: "Account", type: "Type", action: "Next best action" },
+  loading: "Loading…",
+  couldNotLoad: (what: string) => `Could not load ${what}.`,
+  retry: "Retry",
+} as const;
+
+
+// V7-7: Review queue, Add page, Settings words (boards V7_Review*, V7_AddPage, V7_Set*).
+export { V7_REVIEW_WORDS, V7_ADD_PAGE_WORDS, V7_SETTINGS_WORDS } from "./words-v7-admin";
+
+/** Screen rule (owner decision 5): never show rule numbers, FR ids, phase names or S-local codes. Strips "(P6c)", "(S-local-43)", "(NFR-6)", "(PRD 15.2 …)" etc. from stored notes. */
+export function screenNote(note: string | null | undefined): string {
+  if (!note) return "";
+  return note
+    .replace(/\s*\((?:[^()]*?\b(?:S-local-\d+|S-\d+|P\d+[a-z+]*|V7-\d+[a-z]?|N?FR-[A-Z]+-?\d+|NFR-\d+|PRD [\d.]+|rule \d+\.\d+)\b[^()]*)\)/g, "")
+    .replace(/\s+([.,;])/g, "$1")
+    .trim();
+}
+
+/**
+ * S-local-44 (owner, 11 Nov 2026): a force taking part in a national program.
+ * Words from Salesforce Nonprofit Cloud Program Management (Program, Program
+ * member) under the CRM "Related accounts" list.
+ */
+export const PROGRAM_WORDS = {
+  programLine: (name: string) => `Program: ${name}`,
+  memberLine: "Program member",
+  members: "Program members",
+  membersHelp: "Forces and services that take part in a program this account runs. Each one's stage and docks come from its own facts; nothing passes along the link.",
+  noDock: "No dock fact",
+  makerNotNamed: "Dock, maker not named",
+  add: "Add program",
+  addTitle: "Add program",
+  addBody: "Link this account to the account that runs a program it takes part in. Docks, stages and money are never passed along the link.",
+  programAccount: "Account that runs the program",
+  programAccountHint: "Start typing; pick a name from the list.",
+  proof: "Proof",
+  proofHint: "An Initiative fact on this account, with its quote.",
+  noFact: "This account has no Initiative fact yet. Add one from a page that names this account in the program, then link it here.",
+  reason: "Note (optional)",
+  addOk: "Add program",
+  end: "End",
+  endTitle: (name: string) => `End program link: ${name}`,
+  endDate: "End date",
+  endReason: "Why",
+  endOk: "End link",
+} as const;
+
+/**
+ * Markets › country priority (rule 9.14), QA 11 Nov 2026. "Override" is the Salesforce / HubSpot word for
+ * a hand-set value that replaces a calculated one; "Calculated" is the value the rule gives.
+ */
+export const COUNTRY_PRIORITY_WORDS = {
+  override: "Override priority",
+  overrideTitle: (country: string) => `Override priority: ${country}`,
+  overrideAbout: (calculated: string) => `The calculated priority is ${calculated}. It stays visible next to the value you set.`,
+  useCalculated: "Use the calculated priority",
+  calculated: "Calculated priority",
+  calculatedNote: (p: string) => `calculated: ${p}`,
+  calculatedHelp:
+    "What the rule gives from the evidence: High = 2 or more Verified DJI docks and no legally binding rule against Chinese drones for police or fire; Medium = at least 1 DJI dock and no ban for police or fire; Low = everything else.",
+  bindingLabel: (yes: boolean) => `Legally binding: ${yes ? "Yes" : "No"}`,
+  bindingHelp:
+    "Legally binding means a law or regulation, not advice. A legally binding restriction or ban that covers police or fire stops a country from being High priority; a ban also stops Medium.",
+} as const;
+
+/**
+ * Auto-accept with Undo (owner decision 23, S-local-51). "Added automatically", Keep, Undo and Keep all are
+ * the owner's words; item lines name the thing the batch added in the app's existing words.
+ */
+export const AUTO_ACCEPT_WORDS = {
+  title: "Added automatically",
+  keep: "Keep",
+  undo: "Undo",
+  keepAll: "Keep all",
+  kinds: {
+    fact: "Fact",
+    contact_status: "Contact status",
+    email: "Email",
+    employment: "Role verified",
+    name: "Account match",
+    lead: "MQL",
+  },
+  contactStatus: (name: string, status: string) => `${name}: ${status}`,
+  email: (email: string, status: string) => `${email} (${status})`,
+  employment: (name: string, title: string | null) => `${name}${title ? `, ${title}` : ""}: role verified`,
+  name: (raw: string) => `“${raw}” matched to this account`,
+  lead: "Marketing Qualified Lead (MQL), qualified automatically",
+  unknownPerson: "Contact",
+  emailStatus: { valid: "Valid", risky: "Risky", bounced: "Bounced" } as Record<string, string>,
+  // V8 boards (V8_AccOverview, V8_PendingReview, V8_Dashboard, V8_Leads, V8_SetAIFeatures, V8_Jobs), 17 Nov 2026.
+  undoAll: "Undo all",
+  pendingReview: "Pending review",
+  /** "from the run on 17 Nov 2026" / "from the runs on 16 and 17 Nov 2026". */
+  fromRuns: (days: string[]) =>
+    days.length <= 1 ? `from the run on ${days[0] ?? ""}` : `from the runs on ${days.slice(0, -1).join(", ")} and ${days[days.length - 1]}`,
+  /** Source line of an item with no page (an MQL): the job's name. */
+  jobName: "Auto-accept",
+  undoModal: {
+    titleItem: "Undo",
+    titleAll: "Undo all",
+    descriptionItem: "Undo reverses what this item added. Undoing a fact, contact status, email or job check also undoes the MQL it led to. A person's Keep or Undo is final.",
+    descriptionAll: "Undo reverses everything the batches did on this account, including the MQL. A person's Keep or Undo is final.",
+    reason: "Reason",
+    reasonHint: "At least 3 characters.",
+    cancel: "Cancel",
+  },
+  page: {
+    title: "Pending review",
+    description: "Accounts with items added automatically that nobody has kept or undone yet.",
+    tableTitle: "Accounts",
+    columns: { account: "Account", country: "Country", items: "Items", added: "Added", includes: "Includes" },
+    openAccount: "Open account",
+    sub: (accounts: number, items: number) => `${accounts} ${accounts === 1 ? "account" : "accounts"}, ${items} ${items === 1 ? "item" : "items"}`,
+    foot: (accounts: number) => `${accounts} ${accounts === 1 ? "account" : "accounts"}, most items first`,
+    howTo:
+      "Each account lists what the Auto-accept job added from its runs. Open the account to keep or undo each item. Undo reverses everything the batch did, including the MQL. A person's Keep or Undo is final.",
+    empty: "No accounts pending review.",
+  },
+  dashboard: {
+    items: (n: number) => `${n} ${n === 1 ? "item" : "items"}`,
+    note: "Added automatically. Keep or undo on each account.",
+    all: "All pending review",
+    empty: "No accounts pending review.",
+  },
+  leads: { qualified: (day: string) => `Qualified automatically, ${day}` },
+  /** Settings › AI features, Auto-accept card (V8_SetAIFeatures). */
+  switches: {
+    title: "Auto-accept",
+    cols: { name: "Name", switch: "Switch" },
+    undoRate: (pct: string | null, days: number, limit: string) =>
+      `Undo rate, last ${days === 14 ? "2 weeks" : `${days} days`}: ${pct ?? "—"}. Pauses above ${limit}.`,
+    rows: {
+      auto_accept: { name: "Auto-accept (all)", about: "Switching this off stops every automatic accept. What was already added stays on its account with Undo." },
+      auto_accept_facts: { name: "Facts", about: "Accepts suggested facts that passed the quote check and belong to an account." },
+      auto_accept_contacts: { name: "Contact status", about: "Accepts suggested contact status, emails with a source and job checks from a dated page." },
+      auto_accept_names: { name: "Name matches", about: "Links a name only when exactly one account in the same country scores 0.6 or more." },
+      auto_qualify: { name: "MQL qualification", about: "Qualifies an MQL when the lead rule passes. Undo on the account reverses it." },
+    },
+  },
+} as const;
+
+/**
+ * Partners (S-local-58, owner 18 Nov 2026). Channel-partner words (PRM: Partners, Partner type, Region;
+ * Reseller, System integrator, Distributor, Technology partner) and event words (Exhibitors, Sponsors,
+ * Speakers, Organiser).
+ */
+export const PARTNER_WORDS = {
+  title: "Partners",
+  description: "Partners from the Secura partners page and our CRM, with the events they attend.",
+  partner: "Partner",
+  columns: { name: "Name", type: "Type", region: "Region", source: "Source", events: "Events", nextEvent: "Next event", edition: "Edition", role: "Role", people: "People", accounts: "Accounts", partner: "Partner" },
+  types: { technology: "Technology", reseller: "Reseller", integrator: "System integrator", distributor: "Distributor", other: "Other" },
+  sources: { website: "Website", crm: "CRM" },
+  filters: { type: "Type", region: "Region", source: "Source", search: "Search", searchPlaceholder: "Partner name" },
+  sourceOptions: { website: "Website", crm: "CRM", both: "Website and CRM" },
+  notListed: "Not listed",
+  noEvent: "No event known",
+  none: "None",
+  sortNote: "sorted by name",
+  empty: "No partners match these filters.",
+  emptyAll: "No partners yet. They are added from the Secura partners page and the CRM sync.",
+  kfType: "Type",
+  kfRegion: "Region",
+  kfSource: "Source",
+  kfEvents: "Events",
+  notes: "Notes",
+  events: "Events",
+  eventsEmpty: "No events known for this partner yet.",
+  accountsAt: (n: number) => `${n} ${n === 1 ? "account" : "accounts"}`,
+  sectionAtEdition: "Partners",
+  editionEmpty: "No partners known at this edition yet.",
+  viaPerson: (role: string, name: string) => `${role}: ${name}`,
+  websitePage: "Secura partners page",
+  sortedNewest: "Newest edition first, undated last.",
 } as const;

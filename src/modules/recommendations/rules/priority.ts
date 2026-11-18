@@ -2,7 +2,7 @@ import type { LeadMissingPart } from "@/modules/leads";
 
 /**
  * Account priority (owner decision 14), pure. No new score: Priority reuses
- * the SCUBA tier, the lead qualification criteria (rule 9.12) and how recent
+ * the tier (Fit + Intent), the lead qualification criteria (rule 9.12) and how recent
  * the account's buying signals are. Cut-offs from `rule_version 'priority'`.
  *  - High: Tier 1 or 2, at most one qualification criterion missing, and a
  *    buying signal within `highSignalDays`.

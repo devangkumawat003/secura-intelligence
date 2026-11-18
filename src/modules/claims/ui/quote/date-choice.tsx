@@ -1,8 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Box, Button, Radio, RadioGroup, Text, TextInput } from "@razorpay/blade/components";
+import { useId, type ReactNode } from "react";
+import { Button } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import type { DatePrecision } from "../../rules/vocab";
+import c from "../claims.module.css";
 import { DATE_CHOICE_WORDS, PRECISION_LABELS, previewStatedDate, type DateChoiceValue } from "./form-model";
 import { FieldSelect } from "./parts";
 
@@ -29,52 +31,65 @@ export function DateChoice({
   errorText?: string;
   isDisabled?: boolean;
 }) {
+  const name = useId();
   const preview = previewStatedDate(value.words, value.precision);
   const wordsError = errorText ?? (!preview.ok && preview.message ? preview.message : undefined);
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
-      <RadioGroup
-        label="When did this happen?"
-        value={value.mode}
-        isDisabled={isDisabled}
-        onChange={({ value: mode }) => onChange({ ...value, mode: mode === "stated" ? "stated" : "none" })}
-      >
-        <Radio value="none" helpText={DATE_CHOICE_WORDS.none.hint}>
-          {DATE_CHOICE_WORDS.none.label}
-        </Radio>
-        <Radio value="stated">{DATE_CHOICE_WORDS.stated.label}</Radio>
-      </RadioGroup>
+    <div className={k.stack} style={{ gap: "var(--s3)" }}>
+      <fieldset className={c.radioStack} disabled={isDisabled}>
+        <legend>When did this happen?</legend>
+        <label className={k.choice}>
+          <input
+            type="radio"
+            name={name}
+            value="none"
+            checked={value.mode !== "stated"}
+            onChange={() => onChange({ ...value, mode: "none" })}
+          />
+          <span className={k.stack} style={{ gap: 2 }}>
+            <span>{DATE_CHOICE_WORDS.none.label}</span>
+            <span className={k.small}>{DATE_CHOICE_WORDS.none.hint}</span>
+          </span>
+        </label>
+        <label className={k.choice}>
+          <input
+            type="radio"
+            name={name}
+            value="stated"
+            checked={value.mode === "stated"}
+            onChange={() => onChange({ ...value, mode: "stated" })}
+          />
+          <span>{DATE_CHOICE_WORDS.stated.label}</span>
+        </label>
+      </fieldset>
 
       {value.mode === "stated" && (
-        <Box display="flex" flexDirection="column" gap="spacing.3" paddingLeft="spacing.6">
+        <div className={c.indent}>
           {pagePicker}
-          <TextInput
-            label="The words on the page that say when"
-            necessityIndicator="required"
-            placeholder="e.g. in June 2024"
-            value={value.words}
-            isDisabled={isDisabled}
-            onChange={({ value: words }) => onChange({ ...value, words: words ?? "" })}
-            helpText={DATE_CHOICE_WORDS.stated.hint}
-            validationState={wordsError ? "error" : "none"}
-            errorText={wordsError}
-          />
+          <label className={k.field}>
+            <span className={k.small}>The words on the page that say when (required)</span>
+            <input
+              className={k.control}
+              placeholder="e.g. in June 2024"
+              value={value.words}
+              disabled={isDisabled}
+              aria-invalid={wordsError ? true : undefined}
+              onChange={(e) => onChange({ ...value, words: e.target.value })}
+            />
+            <span className={k.small}>{DATE_CHOICE_WORDS.stated.hint}</span>
+            {wordsError ? <span className={k.errorText}>{wordsError}</span> : null}
+          </label>
           {suggestedWords && suggestedWords !== value.words && (
-            <Box>
-              <Button
-                size="small"
-                variant="tertiary"
-                isDisabled={isDisabled}
-                onClick={() => onChange({ ...value, words: suggestedWords, precision: null })}
-              >
+            <div>
+              <Button variant="text" disabled={isDisabled} onClick={() => onChange({ ...value, words: suggestedWords, precision: null })}>
                 {`Use “${suggestedWords}” from the sentence you selected`}
               </Button>
-            </Box>
+            </div>
           )}
           {preview.ok && (
-            <Box display="flex" flexDirection="column" gap="spacing.2">
-              <Text size="small">{`The page says: ${preview.label}`}</Text>
+            <div className={k.stack} style={{ gap: "var(--s2)" }}>
+              <span>{`The page says: ${preview.label}`}</span>
               {preview.allowed.length > 1 && (
                 <FieldSelect<DatePrecision>
                   label="How exact?"
@@ -84,10 +99,10 @@ export function DateChoice({
                   helpText="You can keep it less exact than the words, never more."
                 />
               )}
-            </Box>
+            </div>
           )}
-        </Box>
+        </div>
       )}
-    </Box>
+    </div>
   );
 }

@@ -1,0 +1,57 @@
+DRY RUN
+event mil25: "Milipol 2025" 2025 Villepinte 2025-11-18→2025-11-21
+event es24: "Eurosatory" 2024 Villepinte 2024-06-17→2024-06-21
+event es26: "Eurosatory" 2026 Villepinte 2026-06-15→2026-06-19
+event crim25: "JOURNEES UTILISATEURS CRIMSON" 2025 Valabre 2025-09-17→2025-09-18
+event jd25: "JOURNÉES DRONES" 2025 Biscarrosse (no dates on the page)
+event cnsp24: "congrès national des sapeurs-pompiers" 2024 Mâcon 2024-09-25→2024-09-28
+event cnsp25: "congrès national des sapeurs-pompiers" 2025 Le Mans 2025-10-08→2025-10-11
+event sdm24: "Salon des maires" 2024 Paris (no dates on the page)
+event sdm25: "Salon des maires" 2025 Paris 2025-11-18→2025-11-20
+event cdm25: "Congrès des maires" 2025 Paris 2025-11-18→2025-11-20
+person André Petillot: EXISTS → link @ National Gendarmerie as "Major général de la Gendarmerie nationale (MGGN)" · verified now
+person Jean-François Valynseele: new @ National Gendarmerie as "Chef du Service du pilotage et de la cohérence capacitaire (SP2C)" · verified now
+person Guillaume Poumeau de Laforrest: new @ National Gendarmerie as "Chargé de mission au Service de la transformation (S.T.)" · verified now
+person Bertin Malhet: new @ National Gendarmerie as "Inspecteur de la gendarmerie mobile" · verified now
+person Arnaud de Cacqueray: new @ Paris Fire Brigade as "Commandant de la Brigade de sapeurs-pompiers de Paris (BSPP)" · not verified (page older or undated)
+person Philippe Tireloque: new @ National Police as "Directeur national de la Sécurité publique" · not verified (page older or undated)
+person Renaud Bernhardt: new @ National Police as "Contrôleur général, sous-directeur aux frontières (DNPAF)" · not verified (page older or undated)
+person Emmanuel Josse: new @ Gendarmerie Air Forces Command as "Commandant des forces aériennes de la gendarmerie nationale" · not verified (page older or undated)
+person Éric Espinal: new @ Gendarmerie Air Forces Command as "Commandant des forces aériennes de la gendarmerie nationale en second" · not verified (page older or undated)
+person Christophe Blanc: new @ National Gendarmerie as "Chef du Département géo-exploitation opérationnelle (DGEO), SP2C" · verified now
+person Hubert Bonneau: new @ National Gendarmerie as "Directeur général de la Gendarmerie nationale (DGGN)" · verified now
+person Jean-Pierre Gesnot: new @ National Gendarmerie as "Général de division, Commandement de la gendarmerie pour les réserves et la jeunesse" · verified now
+person Frédéric Pignaud: new @ Saône-et-Loire Fire and Rescue Service as "Directeur départemental du SDIS de Saône-et-Loire" · not verified (page older or undated)
+person Marc Rallu: new @ Sarthe Fire and Rescue Service as "Lieutenant-colonel, coordinateur général du 131e congrès national" · not verified (page older or undated)
+person François Gros: new @ Prefecture of Gironde as "Chef d'état-major interministériel de la zone de défense et de sécurité Sud-Ouest" · not verified (page older or undated)
+appearance petillot @ es26 as attendee: visite du stand du ministère de l'Intérieur
+appearance valynseele @ es26 as attendee: échange avec le MGGN sur le stand du ministère de l'Intérieur
+appearance poumeau @ es26 as speaker: évolution des menaces et adaptation de la gendarmerie (cycle Sécurité urbaine et protection des territoires)
+appearance malhet @ es26 as speaker: ordre public et gestion des foules
+appearance cacqueray @ es26 as speaker: Gestion des crises majeures : les catastrophes naturelles dans le continuum de sécurité
+appearance tireloque @ es26 as speaker: Maintien de l'ordre et gestion des foules
+appearance bernhardt @ es26 as speaker: Sécurité transfrontalière et contrôle des flux
+appearance josse @ es24 as speaker: rôle de la troisième dimension en sécurité publique; avenir des drones (conférences FAGN)
+appearance espinal @ es24 as attendee: conférences des FAGN
+appearance blanc @ mil25 as exhibitor: stand gestion de crise gendarmerie et IGN
+appearance bonneau @ sdm25 as speaker: action de la gendarmerie auprès des élus
+appearance bonneau @ cdm25 as attendee: signature de la convention AMF et Gendarmerie nationale
+appearance bonneau @ sdm24 as attendee: visite du salon, 20 novembre 2024
+appearance gesnot @ cdm25 as panellist: table ronde sur l'engagement de la jeunesse
+appearance pignaud @ cnsp24 as organiser: coprésident du congrès
+appearance rallu @ cnsp25 as organiser: coordinateur général du 131e congrès
+appearance gros @ jd25 as speaker: Panorama de l'actualité Drones (séance plénière)
+presence GIGN (Gendarmerie Intervention Group) @ mil25 as exhibitor: "le GIGN, dont le stand en surplomb domine l'espace d'exposition, prése"
+presence Gendarmerie Air Forces Command @ mil25 as presenter: "les Forces aériennes de la gendarmerie nationale (FAGN), représentées "
+presence National Gendarmerie @ es26 as exhibitor: "Sur le stand du ministère de l'Intérieur, la Gendarmerie nationale a v"
+presence GIGN (Gendarmerie Intervention Group) @ es26 as presenter: "Le pôle contre-terrorisme, animé par le Groupe d'intervention de la Ge"
+presence Directorate General for Civil Security and Crisis Management @ es26 as presenter: "Chef d'état major de la Direction générale de la Sécurité civile et de"
+presence Gendarmerie Air Forces Command @ es24 as presenter: "plusieurs conférences ont été dispensées par les Forces aériennes de l"
+presence Ministry of the Interior @ es24 as exhibitor: "Le stand de 405 m2du MIOM, où étaient représentés la gendarmerie et la"
+presence National Gendarmerie @ es24 as exhibitor: "où étaient représentés la gendarmerie et la police nationales, ainsi q"
+presence National Police @ es24 as exhibitor: "où étaient représentés la gendarmerie et la police nationales"
+presence Rhône and Lyon Metropolis Fire and Rescue Service @ crim25 as presenter: "Présenté par le SDMIS 69 et UAVIA"
+presence Finistère Fire and Rescue Service @ crim25 as presenter: "Présenté par le SDIS 29"
+presence National Gendarmerie @ sdm25 as exhibitor: "À travers ses stands et ses interventions sur différentes thématiques "
+presence National Gendarmerie @ sdm24 as exhibitor: "la gendarmerie est très présente au Salon des maires et des collectivi"
+presence Sarthe Fire and Rescue Service @ cnsp25 as presenter: "le SDIS 72 accueille le 131e congrès national des sapeurs-pompiers de "

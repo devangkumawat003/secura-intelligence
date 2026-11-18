@@ -1,0 +1,32 @@
+{
+  "country": "ME",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Agencija za civilno vazduhoplovstvo (ACV)",
+    "url": "https://www.caa.me/me/letačke-operacije-bespilotne-letilice"
+  },
+  "stateOperations": {
+    "summary": "The ACV rule does not apply to UAS while, under state control, they carry out military, customs, police, SAR, firefighting, border or coast-guard and similar activities.",
+    "published": "nothing found.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page d9147289 (address in the database)",
+        "words": "dok pod kontrolom i odgovornošću države obavljaju vojne, carinske ili policijske aktivnosti, aktivnosti traganja i spašavanja, protivpožarne aktivnosti",
+        "english": "while under state control and responsibility they carry out military, customs or police activities, search and rescue, firefighting"
+      }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    {
+      "what": "An ACV list of registered UAS operators, authorisations or flight approvals",
+      "searched": [
+        "https://www.caa.me/me/letačke-operacije-bespilotne-letilice (rules, CTR conditions, forms; registration on dron.caa.me)",
+        "site:caa.me dronovi operateri lista odobrenja"
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

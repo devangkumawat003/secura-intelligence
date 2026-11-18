@@ -1,0 +1,67 @@
+{
+  "country": "FR",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Direction générale de l'Aviation civile (DGAC), Direction de la sécurité de l'Aviation civile (DSAC)", "url": "https://www.ecologie.gouv.fr/politiques-publiques/exploitation-drones-categorie-specifique" },
+  "stateOperations": {
+    "summary": "Police nationale, gendarmerie, customs and state civil-security drones are state aircraft under the arrêté of 24 March 2023 (categories Ouverte, Intermédiaire, Certifiée - Aéronautique d'Etat), registered by their own autorité d'emploi; SDIS drones are being moved into state rules after décret 2026-316 (country-map F1). Every police or gendarmerie camera flight needs a written prefect's order under L. 242-5 CSI, for at most three months.",
+    "published": "No register of state drones or state-operator approvals. What is public: each prefect's camera order (arrêté autorisant la captation ... au moyen de caméras installées sur des aéronefs), posted on the prefecture site and in its recueil des actes administratifs, naming the police or gendarmerie unit, the number of cameras and the communes; and SUP AIP temporary restricted zones for state drones (titles say \"aéronefs d'État sans équipage à bord\").",
+    "evidence": [
+      { "url": "https://www.oise.gouv.fr/Actions-de-l-Etat/Securites/Securite-publique/Arretes-autorisant-la-captation-l-enregistrement-et-la-transmission-d-images-au-moyen-de-cameras-installees-sur-des-aeronefs", "words": "Voici les arrêtés autorisant la captation, l’enregistrement et la transmission d’images au moyen de caméras installées sur des aéronefs. Ils sont également publiés sur le recueil des actes administratifs de la préfecture de l'Oise." },
+      { "url": "https://www.oise.gouv.fr/contenu/telechargement/96623/693300/file/2026.11.04%20-%20arr%C3%AAt%C3%A9%20drone.pdf", "words": "Vu la demande en date du 04 novembre 2026 formée par la direction interdépartementale de la police nationale de l'Oise visant à obtenir l'autorisation de capter, d'enregistrer et de transmettre des images au moyen de deux caméras installées sur les aéronefs sur les communes de Creil et Nogent-sur-Oise" }
+    ]
+  },
+  "sources": [
+    {
+      "name": "SUP AIP METROPOLE",
+      "publisher": "Service de l'information aéronautique (SIA), DGAC",
+      "url": "https://www.sia.aviation-civile.gouv.fr/documents/supaip/aip/id/6",
+      "kind": "flight_area",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 113,
+      "columns": ["number", "title", "validity (Valide du ... au ...)", "IFR/VFR", "AIRAC"],
+      "publicSafetyRows": "yes, e.g. \"128/2026 Transport de défibrillateurs par drones au profit du SAMU 76\"; state drone zones (\"084/2026 ... au profit d’évolutions d’aéronefs d’État sans équipage à bord\"); 34 of 113 SUP AIP in force are drone zones",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "list in force on 18 Nov 2026; newest drone row 238/2026 (valid from 2026-11-17)",
+      "connector": "list_page (html_table) config possible for the list; the operator (\"GESTIONNAIRES\") is only inside each SUP PDF, so naming the operator needs a new connector: list row → PDF text (lf_sup_<year>_<nnn>_fr.pdf)",
+      "evidence": [
+        { "url": "https://www.sia.aviation-civile.gouv.fr/documents/supaip/aip/id/6", "words": "128/2026 Transport de défibrillateurs par drones au profit du SAMU 76 Valide du 2026-07-01 au 2027-12-31" },
+        { "url": "https://www.sia.aviation-civile.gouv.fr/documents/supaip/aip/id/6", "words": "111/2026 Création d'une Zone Réglementée Temporaire (ZRT) 'FIRMINY' au profit de vols d'aéronefs sans équipage à bord, hors vue de jour et de nuit, dans la région de Saint-Etienne" },
+        { "url": "https://www.sia.aviation-civile.gouv.fr/media/store/documents/file/l/f/lf_sup_2026_128_fr.pdf", "words": "GESTIONNAIRES DELIVRONE" },
+        { "url": "https://www.sia.aviation-civile.gouv.fr/media/store/documents/file/l/f/lf_sup_2026_111_fr.pdf", "words": "GESTIONNAIRES HEXADRONE" }
+      ],
+      "notes": "Each SUP PDF names the operator under \"GESTIONNAIRES\" / \"ORGANISME GESTIONNAIRE\" (seen: EOS TECHNOLOGIE, HEXADRONE, DELAIR, DELIVRONE, INNOV'ATM). A permanent ZRT for BVLOS around one site is the French trace of a fixed dock; none of the eight PDFs read named a dock. The public-safety beneficiary (SAMU 76, hospitals) is in the title, the operator is a contractor."
+    },
+    {
+      "name": "Arrêtés autorisant la captation, l’enregistrement et la transmission d’images au moyen de caméras installées sur des aéronefs",
+      "publisher": "Préfecture de l'Oise (one of about 100 prefecture sites with the same kind of page)",
+      "url": "https://www.oise.gouv.fr/Actions-de-l-Etat/Securites/Securite-publique/Arretes-autorisant-la-captation-l-enregistrement-et-la-transmission-d-images-au-moyen-de-cameras-installees-sur-des-aeronefs",
+      "kind": "state_operation",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 6,
+      "columns": ["PDF title", "size", "date"],
+      "publicSafetyRows": "yes, every order is for police or gendarmerie, e.g. the direction interdépartementale de la police nationale de l'Oise, two cameras, Creil and Nogent-sur-Oise, 5 Nov 2026",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "newest PDF dated 04/11/2026",
+      "connector": "needs a new connector: a list page of PDF links per prefecture, and the PDFs are scans (no text layer; Firecrawl failed with ERR_HTTP2_PROTOCOL_ERROR), so OCR is needed",
+      "evidence": [
+        { "url": "https://www.oise.gouv.fr/contenu/telechargement/96623/693300/file/2026.11.04%20-%20arr%C3%AAt%C3%A9%20drone.pdf", "words": "La captation, l'enregistrement et la transmission d'images par la direction interdépartementale de la police nationale de l'Oise est autorisée le 5 novembre 2026 de 09h30 à 14h" }
+      ],
+      "notes": "Same kind of page found by search on morbihan.gouv.fr, loire.gouv.fr, moselle.gouv.fr and gard.gouv.fr (not opened). Most orders are one-day event authorisations; a standing order (up to three months, renewable) is the trace of a permanent police drone, and the country map notes the Nièvre case. The order cites the ministerial arrêté of 19 April 2023 on the maximum number of aircraft cameras per département (not opened)."
+    }
+  ],
+  "notFound": [
+    { "what": "A public list of civil operators with an operational authorisation, STS declaration or LUC (DSAC / AlphaTango)", "searched": ["Firecrawl: \"DGAC liste des exploitants UAS autorisation d'exploitation catégorie spécifique LUC titulaires\"", "Firecrawl: \"ecologie.gouv.fr drones liste exploitants titulaires LUC certificat d'exploitant d'UAS léger\"", "ecologie.gouv.fr page Exploitation de drones en catégorie spécifique (read in full: no list, only forms and the AlphaTango portal)"] },
+    { "what": "A data.gouv.fr dataset of registered drone operators", "searched": ["Firecrawl: \"data.gouv.fr drones exploitants enregistrés jeu de données AlphaTango\""] },
+    { "what": "A register of state drones or of autorité d'emploi approvals (arrêté of 24 March 2023)", "searched": ["country map F2 and F9", "same searches as above"] }
+  ],
+  "ownerQuestions": [
+    "Prefecture camera orders: about 100 prefecture sites, scanned PDFs. Worth an OCR connector, or only for the departments with known dock interest?",
+    "SUP AIP: the beneficiary (SAMU, hospital) is in the title and the operator in the PDF. Read every drone SUP PDF (34 in force) as a register source?"
+  ]
+}

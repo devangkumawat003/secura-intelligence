@@ -1,0 +1,39 @@
+{
+  "country": "BG",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "ГД „Гражданска въздухоплавателна администрация“ (ГД ГВА)",
+    "url": "https://www.caa.bg/bg/category/633"
+  },
+  "stateOperations": {
+    "summary": "The amended Civil Aviation Act exempts drones flown in the public interest by state bodies for protection, defence, national security, crime, public order, fire safety, disasters and emergency medical care from the zone ban (чл. 62в). The draft decree gives such flights priority and requires each state body to adopt its own drone rules. State flights use the airspace coordination centre under Наредба № 19 of 2023.",
+    "published": "nothing found: no state drone register or list.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page d6eea5d4 (address in the database)",
+        "words": "за дейности, извършвани в обществен интерес от държавни органи за охрана, отбрана, национална сигурност",
+        "english": "for activities in the public interest by state bodies for protection, defence, national security (чл. 62в)"
+      },
+      {
+        "url": "saved Phase 0 page b3a38fde (address in the database)",
+        "words": "собствени правила за използване на БЛС",
+        "english": "their own rules for using drones (draft decree)"
+      }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    {
+      "what": "A ГД ГВА register or list of operators, specific-category authorisations (разрешение за експлоатация в специфична категория), LUC or STS",
+      "searched": [
+        "https://www.caa.bg/bg/category/633 and /633/29606 (drone section)",
+        "ГД ГВА регистър оператори безпилотни летателни системи разрешения специфична категория списък",
+        "site:caa.bg регистри БЛС оператори LUC",
+        "iisda.government.bg service 121379 (the authorisation as an administrative service; no register link)"
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

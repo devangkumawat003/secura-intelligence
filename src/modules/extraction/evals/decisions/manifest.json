@@ -1,0 +1,788 @@
+{
+  "note": "Cases from past review decisions (plan contextual-reader-and-auto-accept.md Part B). Not ground truth: 'left' is a weak 'not accepted' label. Page text is not stored; scripts/dev/score-decisions.mts reads it from the database when asked.",
+  "reviewer": "p3-test-approver@flytbase.com",
+  "window": {
+    "from": "2026-11-01",
+    "to": "2026-11-13"
+  },
+  "exportedAt": "2026-11-17T21:32:14.156Z",
+  "totals": {
+    "cases": 8520,
+    "accounts": 553,
+    "decided": 4193,
+    "left": 4327
+  },
+  "countries": {
+    "AD": {
+      "accounts": 1,
+      "cases": 10,
+      "byOutcome": {
+        "accepted": {
+          "stage": 3,
+          "people": 1
+        },
+        "left": {
+          "people": 4,
+          "stage": 2
+        }
+      }
+    },
+    "AL": {
+      "accounts": 2,
+      "cases": 13,
+      "byOutcome": {
+        "accepted": {
+          "stage": 4
+        },
+        "left": {
+          "dock": 3,
+          "money": 1,
+          "date": 1,
+          "people": 4
+        }
+      }
+    },
+    "AT": {
+      "accounts": 8,
+      "cases": 71,
+      "byOutcome": {
+        "accepted": {
+          "stage": 18,
+          "date": 4,
+          "people": 2
+        },
+        "left": {
+          "date": 6,
+          "people": 18,
+          "stage": 5,
+          "money": 6,
+          "dock": 12
+        }
+      }
+    },
+    "BA": {
+      "accounts": 3,
+      "cases": 10,
+      "byOutcome": {
+        "accepted": {
+          "stage": 4,
+          "date": 1
+        },
+        "left": {
+          "people": 2,
+          "money": 2,
+          "date": 1
+        }
+      }
+    },
+    "BE": {
+      "accounts": 119,
+      "cases": 2202,
+      "byOutcome": {
+        "rejected": {
+          "people": 24,
+          "dock": 9,
+          "stage": 34,
+          "date": 8,
+          "money": 11
+        },
+        "accepted": {
+          "stage": 549,
+          "people": 391,
+          "date": 93,
+          "dock": 80,
+          "money": 11
+        },
+        "left": {
+          "dock": 158,
+          "stage": 305,
+          "date": 135,
+          "people": 250,
+          "money": 136
+        },
+        "edited": {
+          "stage": 8
+        }
+      }
+    },
+    "BG": {
+      "accounts": 4,
+      "cases": 25,
+      "byOutcome": {
+        "accepted": {
+          "stage": 7,
+          "date": 2,
+          "money": 3
+        },
+        "left": {
+          "money": 10,
+          "date": 1,
+          "dock": 2
+        }
+      }
+    },
+    "CH": {
+      "accounts": 19,
+      "cases": 232,
+      "byOutcome": {
+        "accepted": {
+          "stage": 78,
+          "date": 8,
+          "money": 23,
+          "people": 12
+        },
+        "left": {
+          "dock": 17,
+          "date": 27,
+          "money": 15,
+          "stage": 34,
+          "people": 18
+        }
+      }
+    },
+    "CY": {
+      "accounts": 2,
+      "cases": 36,
+      "byOutcome": {
+        "accepted": {
+          "stage": 3,
+          "money": 10,
+          "date": 3
+        },
+        "left": {
+          "stage": 8,
+          "money": 5,
+          "date": 4,
+          "dock": 3
+        }
+      }
+    },
+    "CZ": {
+      "accounts": 2,
+      "cases": 73,
+      "byOutcome": {
+        "accepted": {
+          "dock": 4,
+          "stage": 11,
+          "date": 1,
+          "money": 2,
+          "people": 2
+        },
+        "left": {
+          "date": 3,
+          "dock": 19,
+          "stage": 12,
+          "money": 6,
+          "people": 13
+        }
+      }
+    },
+    "DE": {
+      "accounts": 24,
+      "cases": 392,
+      "byOutcome": {
+        "accepted": {
+          "stage": 90,
+          "people": 24,
+          "money": 27,
+          "date": 19,
+          "dock": 20
+        },
+        "left": {
+          "dock": 51,
+          "people": 47,
+          "stage": 55,
+          "money": 28,
+          "date": 31
+        }
+      }
+    },
+    "DK": {
+      "accounts": 21,
+      "cases": 235,
+      "byOutcome": {
+        "left": {
+          "stage": 67,
+          "money": 30,
+          "date": 28,
+          "dock": 22,
+          "people": 18
+        },
+        "accepted": {
+          "people": 14,
+          "stage": 34,
+          "money": 18,
+          "date": 4
+        }
+      }
+    },
+    "EE": {
+      "accounts": 3,
+      "cases": 33,
+      "byOutcome": {
+        "accepted": {
+          "stage": 9,
+          "date": 2,
+          "money": 3
+        },
+        "left": {
+          "people": 3,
+          "stage": 2,
+          "dock": 8,
+          "money": 3,
+          "date": 3
+        }
+      }
+    },
+    "ES": {
+      "accounts": 12,
+      "cases": 235,
+      "byOutcome": {
+        "left": {
+          "dock": 24,
+          "money": 43,
+          "stage": 23,
+          "date": 15,
+          "people": 28
+        },
+        "accepted": {
+          "stage": 43,
+          "money": 20,
+          "dock": 23,
+          "date": 9,
+          "people": 6
+        },
+        "edited": {
+          "people": 1
+        }
+      }
+    },
+    "FI": {
+      "accounts": 29,
+      "cases": 252,
+      "byOutcome": {
+        "left": {
+          "stage": 34,
+          "people": 24,
+          "date": 25,
+          "money": 28,
+          "dock": 24
+        },
+        "accepted": {
+          "people": 8,
+          "stage": 75,
+          "date": 11,
+          "money": 18,
+          "dock": 5
+        }
+      }
+    },
+    "FR": {
+      "accounts": 11,
+      "cases": 104,
+      "byOutcome": {
+        "accepted": {
+          "stage": 24,
+          "date": 3,
+          "dock": 4,
+          "money": 4,
+          "people": 2
+        },
+        "left": {
+          "stage": 19,
+          "date": 10,
+          "money": 26,
+          "people": 10,
+          "dock": 2
+        }
+      }
+    },
+    "GB": {
+      "accounts": 51,
+      "cases": 1022,
+      "byOutcome": {
+        "accepted": {
+          "stage": 304,
+          "people": 82,
+          "date": 38,
+          "money": 55,
+          "dock": 37
+        },
+        "left": {
+          "money": 124,
+          "stage": 143,
+          "people": 72,
+          "date": 77,
+          "dock": 84
+        },
+        "edited": {
+          "dock": 6
+        }
+      }
+    },
+    "GR": {
+      "accounts": 7,
+      "cases": 54,
+      "byOutcome": {
+        "accepted": {
+          "stage": 14,
+          "date": 1
+        },
+        "left": {
+          "money": 23,
+          "dock": 11,
+          "stage": 4,
+          "date": 1
+        }
+      }
+    },
+    "HR": {
+      "accounts": 5,
+      "cases": 125,
+      "byOutcome": {
+        "accepted": {
+          "money": 13,
+          "stage": 21,
+          "date": 7,
+          "dock": 2,
+          "people": 1
+        },
+        "left": {
+          "stage": 16,
+          "money": 37,
+          "dock": 11,
+          "people": 14,
+          "date": 3
+        }
+      }
+    },
+    "HU": {
+      "accounts": 4,
+      "cases": 35,
+      "byOutcome": {
+        "left": {
+          "stage": 6,
+          "money": 6,
+          "date": 2,
+          "dock": 7
+        },
+        "accepted": {
+          "money": 8,
+          "stage": 5,
+          "date": 1
+        }
+      }
+    },
+    "IE": {
+      "accounts": 9,
+      "cases": 168,
+      "byOutcome": {
+        "accepted": {
+          "stage": 46,
+          "people": 2,
+          "money": 17,
+          "date": 6,
+          "dock": 4
+        },
+        "left": {
+          "dock": 10,
+          "people": 2,
+          "money": 24,
+          "date": 18,
+          "stage": 39
+        }
+      }
+    },
+    "IS": {
+      "accounts": 3,
+      "cases": 53,
+      "byOutcome": {
+        "left": {
+          "stage": 7,
+          "dock": 5,
+          "money": 14,
+          "people": 6
+        },
+        "accepted": {
+          "people": 4,
+          "stage": 16,
+          "dock": 1
+        }
+      }
+    },
+    "IT": {
+      "accounts": 6,
+      "cases": 131,
+      "byOutcome": {
+        "accepted": {
+          "stage": 28,
+          "date": 5,
+          "people": 10,
+          "dock": 8,
+          "money": 3
+        },
+        "left": {
+          "stage": 17,
+          "date": 13,
+          "money": 24,
+          "people": 14,
+          "dock": 9
+        }
+      }
+    },
+    "LI": {
+      "accounts": 1,
+      "cases": 8,
+      "byOutcome": {
+        "accepted": {
+          "stage": 2
+        },
+        "left": {
+          "stage": 4,
+          "date": 2
+        }
+      }
+    },
+    "LT": {
+      "accounts": 6,
+      "cases": 53,
+      "byOutcome": {
+        "accepted": {
+          "stage": 18,
+          "people": 2,
+          "date": 3,
+          "money": 10,
+          "dock": 1
+        },
+        "left": {
+          "date": 2,
+          "money": 11,
+          "dock": 5,
+          "stage": 1
+        }
+      }
+    },
+    "LU": {
+      "accounts": 7,
+      "cases": 72,
+      "byOutcome": {
+        "accepted": {
+          "people": 5,
+          "stage": 14,
+          "money": 3,
+          "date": 2
+        },
+        "left": {
+          "stage": 9,
+          "money": 23,
+          "dock": 5,
+          "date": 8,
+          "people": 3
+        }
+      }
+    },
+    "LV": {
+      "accounts": 7,
+      "cases": 86,
+      "byOutcome": {
+        "accepted": {
+          "stage": 24,
+          "date": 5,
+          "money": 7
+        },
+        "left": {
+          "dock": 8,
+          "people": 21,
+          "money": 10,
+          "stage": 9,
+          "date": 2
+        }
+      }
+    },
+    "MC": {
+      "accounts": 1,
+      "cases": 9,
+      "byOutcome": {
+        "accepted": {
+          "stage": 2,
+          "date": 1
+        },
+        "left": {
+          "date": 2,
+          "people": 4
+        }
+      }
+    },
+    "MD": {
+      "accounts": 5,
+      "cases": 34,
+      "byOutcome": {
+        "accepted": {
+          "stage": 5,
+          "money": 6
+        },
+        "left": {
+          "people": 5,
+          "stage": 5,
+          "dock": 5,
+          "money": 8
+        }
+      }
+    },
+    "ME": {
+      "accounts": 3,
+      "cases": 18,
+      "byOutcome": {
+        "accepted": {
+          "stage": 10,
+          "money": 2
+        },
+        "left": {
+          "people": 2,
+          "stage": 1,
+          "money": 3
+        }
+      }
+    },
+    "MK": {
+      "accounts": 1,
+      "cases": 3,
+      "byOutcome": {
+        "left": {
+          "stage": 1,
+          "dock": 1
+        },
+        "accepted": {
+          "stage": 1
+        }
+      }
+    },
+    "MT": {
+      "accounts": 1,
+      "cases": 15,
+      "byOutcome": {
+        "accepted": {
+          "stage": 2,
+          "date": 1,
+          "money": 3
+        },
+        "left": {
+          "money": 2,
+          "date": 1,
+          "stage": 4,
+          "people": 2
+        }
+      }
+    },
+    "NL": {
+      "accounts": 28,
+      "cases": 476,
+      "byOutcome": {
+        "left": {
+          "stage": 89,
+          "dock": 39,
+          "money": 37,
+          "date": 43,
+          "people": 33
+        },
+        "accepted": {
+          "stage": 137,
+          "date": 28,
+          "money": 33,
+          "people": 18,
+          "dock": 19
+        }
+      }
+    },
+    "NO": {
+      "accounts": 81,
+      "cases": 1413,
+      "byOutcome": {
+        "accepted": {
+          "stage": 326,
+          "dock": 24,
+          "money": 272,
+          "date": 49,
+          "people": 56
+        },
+        "left": {
+          "stage": 185,
+          "dock": 106,
+          "money": 195,
+          "date": 106,
+          "people": 91
+        },
+        "edited": {
+          "stage": 3
+        }
+      }
+    },
+    "PL": {
+      "accounts": 6,
+      "cases": 246,
+      "byOutcome": {
+        "accepted": {
+          "stage": 41,
+          "people": 8,
+          "date": 7,
+          "dock": 49,
+          "money": 9
+        },
+        "left": {
+          "people": 10,
+          "stage": 47,
+          "date": 6,
+          "dock": 36,
+          "money": 33
+        }
+      }
+    },
+    "PT": {
+      "accounts": 11,
+      "cases": 59,
+      "byOutcome": {
+        "accepted": {
+          "stage": 15,
+          "date": 6,
+          "money": 13,
+          "dock": 1
+        },
+        "left": {
+          "money": 14,
+          "dock": 9,
+          "date": 1
+        }
+      }
+    },
+    "RO": {
+      "accounts": 8,
+      "cases": 60,
+      "byOutcome": {
+        "accepted": {
+          "stage": 10,
+          "date": 1,
+          "money": 13
+        },
+        "left": {
+          "money": 12,
+          "date": 5,
+          "stage": 17,
+          "dock": 2
+        }
+      }
+    },
+    "RS": {
+      "accounts": 2,
+      "cases": 9,
+      "byOutcome": {
+        "accepted": {
+          "stage": 5
+        },
+        "left": {
+          "people": 3,
+          "stage": 1
+        }
+      }
+    },
+    "SE": {
+      "accounts": 20,
+      "cases": 231,
+      "byOutcome": {
+        "accepted": {
+          "stage": 58,
+          "money": 56,
+          "people": 17,
+          "date": 12,
+          "dock": 5
+        },
+        "left": {
+          "date": 11,
+          "stage": 21,
+          "people": 15,
+          "money": 20,
+          "dock": 16
+        }
+      }
+    },
+    "SI": {
+      "accounts": 3,
+      "cases": 11,
+      "byOutcome": {
+        "accepted": {
+          "stage": 5,
+          "date": 2
+        },
+        "left": {
+          "stage": 1,
+          "money": 3
+        }
+      }
+    },
+    "SK": {
+      "accounts": 5,
+      "cases": 116,
+      "byOutcome": {
+        "accepted": {
+          "stage": 23,
+          "people": 4,
+          "money": 18,
+          "date": 7,
+          "dock": 1
+        },
+        "left": {
+          "dock": 22,
+          "money": 11,
+          "people": 11,
+          "stage": 18,
+          "date": 1
+        }
+      }
+    },
+    "TR": {
+      "accounts": 5,
+      "cases": 39,
+      "byOutcome": {
+        "left": {
+          "dock": 8,
+          "people": 13,
+          "stage": 1,
+          "money": 5
+        },
+        "accepted": {
+          "stage": 10,
+          "date": 2
+        }
+      }
+    },
+    "UA": {
+      "accounts": 6,
+      "cases": 41,
+      "byOutcome": {
+        "left": {
+          "stage": 3,
+          "money": 13,
+          "date": 1,
+          "dock": 18
+        },
+        "accepted": {
+          "stage": 6
+        }
+      }
+    },
+    "XK": {
+      "accounts": 1,
+      "cases": 10,
+      "byOutcome": {
+        "left": {
+          "stage": 3,
+          "money": 1
+        },
+        "accepted": {
+          "stage": 2,
+          "money": 3,
+          "date": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+/* Markets and country record layout bits (V7-5). Colours only from tokens. */
+.factRows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.factRow {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: var(--s2) var(--s4);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.factRow:last-child {
+  border-bottom: 0;
+}
+.factBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+.factLabel {
+  font-weight: 500;
+}
+.legendRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  font-size: var(--fs-small);
+  color: var(--muted);
+  align-items: center;
+}
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 1px solid var(--hairline);
+}
+.swatch[data-tone="high"] {
+  background: var(--seq-1);
+  border-color: var(--seq-1);
+}
+.swatch[data-tone="medium"] {
+  background: var(--tint-medium);
+  border-color: var(--tint-medium);
+}
+.swatch[data-tone="low"] {
+  background: var(--tint-low);
+  border-color: var(--tint-low);
+}
+.swatch[data-tone="none"] {
+  background: var(--surface);
+  border-color: var(--faint);
+}
+.barCell {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 120px;
+}
+.barCell > :last-child {
+  flex: 1;
+}
+@media (max-width: 600px) {
+  .factRow {
+    grid-template-columns: 1fr;
+  }
+}

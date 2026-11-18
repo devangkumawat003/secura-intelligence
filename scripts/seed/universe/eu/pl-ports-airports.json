@@ -1,0 +1,193 @@
+{
+  "country": "PL",
+  "source_list": "Port authority sites; ULC \"Rejestr Lotnisk Cywilnych\" 20.04.2026 (saved 5eef9574) and airport sites, checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Port of Gdańsk Authority",
+      "native_name": "Zarząd Morskiego Portu Gdańsk S.A.",
+      "country": "PL",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "portgdansk.pl",
+      "proof_url": "https://www.portgdansk.pl/",
+      "checked_on": "2026-11-12",
+      "notes": "Port authority of Gdańsk, a port of basic importance (ports law, country-map §B, a4c9a16c); company name on portgdansk.pl. KRS/REGON not read. Region blank."
+    },
+    {
+      "name": "Port of Gdynia Authority",
+      "native_name": "Zarząd Morskiego Portu Gdynia S.A.",
+      "country": "PL",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "port.gdynia.pl",
+      "proof_url": "https://www.port.gdynia.pl/",
+      "checked_on": "2026-11-12",
+      "notes": "Port authority of Gdynia, a port of basic importance (a4c9a16c); company name and REGON 191920577 on port.gdynia.pl. Region blank."
+    },
+    {
+      "name": "Szczecin and Świnoujście Seaports Authority",
+      "native_name": "Zarząd Morskich Portów Szczecin i Świnoujście S.A.",
+      "country": "PL",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": "port.szczecin.pl",
+      "proof_url": "https://www.port.szczecin.pl/",
+      "checked_on": "2026-11-12",
+      "notes": "Port authority of Szczecin and Świnoujście, ports of basic importance (a4c9a16c); port.szczecin.pl writes \"Zarząd Morskich Portów Szczecin i Świnoujście SA\". Region blank."
+    },
+    {
+      "name": "Polish Airports State Enterprise (PPL)",
+      "native_name": "Polskie Porty Lotnicze S.A.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "polskieportylotnicze.pl",
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of \"Lotnisko Chopina w Warszawie\" (reg. no. 38, EPWA) and \"Lotnisko Warszawa – Radom\" (reg. no. 64, EPRA), one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Łódź Airport",
+      "native_name": "Port Lotniczy Łódź im. Władysława Reymonta Sp. z o.o.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Łódź (reg. no. 35, EPLL), one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Poznań-Ławica Airport",
+      "native_name": "Port Lotniczy Poznań – Ławica Sp. z o.o.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Poznań - Ławica (reg. no. 39, EPPO), one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Gdańsk Airport",
+      "native_name": "Port Lotniczy Gdańsk Sp. z o.o.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Gdańsk im. Lecha Wałęsy (reg. no. 41, EPGD), one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Rzeszów-Jasionka Airport",
+      "native_name": "Port Lotniczy Rzeszów-Jasionka im. Rodziny Ulmów Sp. z o.o.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Rzeszów - Jasionka (reg. no. 48, EPRZ); name split over two lines in the register text, one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Katowice Airport (GTL)",
+      "native_name": "Górnośląskie Towarzystwo Lotnicze S.A.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Katowice - Pyrzowice (reg. no. 54, EPKT), one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Bydgoszcz Airport",
+      "native_name": "Port Lotniczy Bydgoszcz S.A. im. Ignacego Jana Paderewskiego",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Bydgoszcz (reg. no. 55, EPBY), one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Wrocław Airport",
+      "native_name": "Port Lotniczy Wrocław S.A.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Wrocław - Strachowice (reg. no. 57, EPWR), one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Olsztyn-Mazury Airport",
+      "native_name": "Warmia i Mazury Sp. z o.o.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Olsztyn-Mazury (reg. no. 59, EPSY), one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Warsaw-Modlin Airport",
+      "native_name": "Mazowiecki Port Lotniczy Warszawa-Modlin Sp. z o.o.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Warszawa/Modlin (reg. no. 60, EPMO); name split over two lines in the register text, one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Lublin Airport",
+      "native_name": "Port Lotniczy Lublin S.A.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://ulc.gov.pl/_download/lotniska/rejestr/Rejestr_Lotnisk_Cywilnych_20.04.2026.pdf",
+      "checked_on": "2026-11-12",
+      "notes": "ULC \"Rejestr Lotnisk Cywilnych\" (20.04.2026, saved 5eef9574): manager of Lublin (reg. no. 63, EPLB), one of the 15 certified public airports. Region blank. KRS not read."
+    },
+    {
+      "name": "Kraków Airport",
+      "native_name": "Międzynarodowy Port Lotniczy im. Jana Pawła II Kraków-Balice sp. z o.o.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "krakowairport.pl",
+      "proof_url": "https://www.krakowairport.pl/pl/o-lotnisku",
+      "checked_on": "2026-11-12",
+      "notes": "Operator of Kraków – Balice, one of the 15 certified public airports in the ULC register (saved 5eef9574; the operator cell is garbled there); company name from krakowairport.pl \"O lotnisku\". Region blank."
+    },
+    {
+      "name": "Szczecin-Goleniów Airport",
+      "native_name": "Port Lotniczy Szczecin-Goleniów",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "airport.com.pl",
+      "proof_url": "https://www.airport.com.pl/",
+      "checked_on": "2026-11-12",
+      "notes": "Szczecin – Goleniów, one of the 15 certified public airports in the ULC register (saved 5eef9574; operator cell not in the saved text). airport.com.pl calls itself \"Port Lotniczy Szczecin Goleniów\"; legal form (Sp. z o.o.) not read. Region blank."
+    },
+    {
+      "name": "Zielona Góra-Babimost Airport",
+      "native_name": "Lotnisko Zielona Góra/Babimost Sp. z o.o.",
+      "country": "PL",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": "lotnisko.lubuskie.pl",
+      "proof_url": "https://www.lotnisko.lubuskie.pl/",
+      "checked_on": "2026-11-12",
+      "notes": "Zielona Góra - Babimost (reg. no. 58, EPZG), one of the 15 certified public airports in the ULC register (saved 5eef9574; the operator cell is garbled there). Company name from the footer of lotnisko.lubuskie.pl. Region blank."
+    }
+  ]
+}

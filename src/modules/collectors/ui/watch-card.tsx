@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, Box, Button, Text, TextArea } from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { AppLink } from "@/shared/ui/app-link";
+import Link from "next/link";
+import { Button, Small, Stack, kitStyles as k } from "@/shared/kit";
 import { createWatchForAccountAction, runFeedNowAction, setFeedEnabledAction, setWatchQueriesAction } from "../server/actions";
 import type { AccountWatchView } from "../server/types";
 import { ACCOUNT_RESEARCH_WORDS as W } from "@/shared/ui/words";
@@ -16,74 +15,93 @@ export function WatchCard({ w }: { w: AccountWatchView }) {
   const [text, setText] = useState(w.queries.map((q) => q.query).join("\n"));
   if (!w.feed) {
     return (
-      <Box display="flex" flexDirection="column" gap="spacing.3">
-        <Text size="small" color="surface.text.gray.muted">No news alerts set up for this agency yet. Suggested searches:</Text>
+      <Stack gap={3}>
+        <Small>No news alerts set up for this agency yet. Suggested searches:</Small>
         {w.suggested.map((q) => (
-          <Text key={q} size="xsmall"><code>{q}</code></Text>
+          <span key={q} className={k.small} style={{ overflowWrap: "anywhere" }}>
+            <code>{q}</code>
+          </span>
         ))}
         {w.canManage && (
-          <Box>
-            <Button icon={ACTION_ICONS.add} size="small" variant="secondary" isLoading={isPending} onClick={() => run(() => createWatchForAccountAction({ accountId: w.accountId }))}>
+          <div>
+            <Button disabled={isPending} aria-busy={isPending} onClick={() => run(() => createWatchForAccountAction({ accountId: w.accountId }))}>
               Set up news alerts
             </Button>
-          </Box>
+          </div>
         )}
         <Message m={message} />
-      </Box>
+      </Stack>
     );
   }
   const f = w.feed;
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
-      <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-        <Badge size="small" color={f.enabled ? "positive" : "neutral"}>{f.enabled ? W.alertsOn : W.alertsOff}</Badge>
-        <Text size="xsmall" color="surface.text.gray.muted">
+    <Stack gap={3}>
+      <div className={k.row}>
+        <span style={{ fontWeight: 500 }}>{f.enabled ? W.alertsOn : W.alertsOff}</span>
+        <Small>
           {f.lastRunOn ? `${W.alertsLine(f.cadenceDays, f.pagesFromAlerts)} · last run ${f.lastRunOn}` : f.enabled ? W.alertsLine(f.cadenceDays, f.pagesFromAlerts) : W.alertsNever}
-        </Text>
-        <AppLink href={`/research/feeds/${f.id}`} size="xsmall">Runs and pages</AppLink>
-      </Box>
-      {w.newsOff && f.enabled && (
-        <Text size="xsmall" color="feedback.text.notice.intense">The news lane is switched off on Research, so these alerts do not run.</Text>
-      )}
-      {f.lastRunStatus === "failed" && f.lastRunError && (
-        <Text size="xsmall" color="feedback.text.negative.intense">{f.lastRunError}</Text>
-      )}
+        </Small>
+        <Link className={k.small} href={`/research/feeds/${f.id}`}>
+          Runs and pages
+        </Link>
+      </div>
+      {w.newsOff && f.enabled && <span className={k.small} style={{ fontWeight: 600, color: "var(--ink)" }}>The news lane is switched off on Research, so these alerts do not run.</span>}
+      {f.lastRunStatus === "failed" && f.lastRunError && <span className={k.errorText}>{f.lastRunError}</span>}
       {editing ? (
         <>
-          <TextArea label="Searches, one per line" value={text} onChange={({ value }) => setText(value ?? "")} numberOfLines={5} helpText="Leave empty to go back to the suggested searches. A search you edit is never changed by automation." />
-          <Box display="flex" gap="spacing.3">
-            <Button icon={ACTION_ICONS.save} size="small" variant="primary" isLoading={isPending} onClick={() => run(async () => { const r = await setWatchQueriesAction({ feedId: f.id, queries: text.split("\n") }); if (r.ok) setEditing(false); return r; })}>
+          <label className={k.field}>
+            <span className={k.small}>Searches, one per line</span>
+            <textarea className={k.control} rows={5} value={text} onChange={(e) => setText(e.target.value)} />
+            <span className={k.small}>Leave empty to go back to the suggested searches. A search you edit is never changed by automation.</span>
+          </label>
+          <div className={k.row}>
+            <Button
+              variant="primary"
+              disabled={isPending}
+              aria-busy={isPending}
+              onClick={() =>
+                run(async () => {
+                  const r = await setWatchQueriesAction({ feedId: f.id, queries: text.split("\n") });
+                  if (r.ok) setEditing(false);
+                  return r;
+                })
+              }
+            >
               Save searches
             </Button>
-            <Button size="small" variant="tertiary" onClick={() => setEditing(false)}>Cancel</Button>
-          </Box>
+            <Button variant="text" onClick={() => setEditing(false)}>
+              Cancel
+            </Button>
+          </div>
         </>
       ) : (
-        <Box display="flex" flexDirection="column" gap="spacing.1">
+        <Stack gap={1}>
           {w.queries.map((q) => (
-            <Text key={q.id} size="xsmall">
+            <span key={q.id} className={k.small} style={{ overflowWrap: "anywhere" }}>
               <code>{q.query}</code>
-              {q.locked && <Text as="span" size="xsmall" color="surface.text.gray.muted"> · set by hand</Text>}
-            </Text>
+              {q.locked && " · set by hand"}
+            </span>
           ))}
-        </Box>
+        </Stack>
       )}
-      <Box display="flex" gap="spacing.3" flexWrap="wrap">
+      <div className={k.row}>
         {!editing && (
-          <Button icon={ACTION_ICONS.edit} size="xsmall" variant="tertiary" onClick={() => setEditing(true)}>Edit searches</Button>
+          <Button variant="text" onClick={() => setEditing(true)}>
+            Edit searches
+          </Button>
         )}
         {w.canManage && (
           <>
-            <Button size="xsmall" variant="secondary" isLoading={isPending} onClick={() => run(() => setFeedEnabledAction({ feedId: f.id, enabled: !f.enabled }))}>
+            <Button disabled={isPending} aria-busy={isPending} onClick={() => run(() => setFeedEnabledAction({ feedId: f.id, enabled: !f.enabled }))}>
               {f.enabled ? "Switch off" : "Switch on"}
             </Button>
-            <Button icon={ACTION_ICONS.run} size="xsmall" variant="secondary" isDisabled={!f.enabled || isPending} onClick={() => run(() => runFeedNowAction({ feedId: f.id }))}>
+            <Button disabled={!f.enabled || isPending} onClick={() => run(() => runFeedNowAction({ feedId: f.id }))}>
               Run now
             </Button>
           </>
         )}
-      </Box>
+      </div>
       <Message m={message} />
-    </Box>
+    </Stack>
   );
 }

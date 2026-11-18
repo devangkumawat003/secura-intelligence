@@ -1,0 +1,95 @@
+{
+ "events": [
+  {
+   "key": "dv25",
+   "item": "5038aa71",
+   "name": "DroneVision",
+   "year": 2025,
+   "city": "Liège",
+   "country": "BE"
+  },
+  {
+   "key": "pscr24",
+   "item": "adbf0a38",
+   "name": "UAS Portfolio Workshop",
+   "year": 2024,
+   "city": "Gaithersburg",
+   "country": "US",
+   "start": "2024-02-07",
+   "end": "2024-02-08"
+  }
+ ],
+ "people": [
+  {
+   "key": "jamar",
+   "item": "5038aa71",
+   "name": "Hervé Jamar",
+   "fullName": "Hervé Jamar",
+   "country": "BE",
+   "account": "Governor of the province of Liège",
+   "titleWords": "Gouverneur de la province de Liège",
+   "title": "Gouverneur de la province de Liège",
+   "verified": false
+  },
+  {
+   "key": "gregoire",
+   "item": "5038aa71",
+   "name": "Quentin Grégoire",
+   "fullName": "Quentin Gregoire",
+   "country": "BE",
+   "account": "Zone de Secours Vesdre-Hoëgne & Plateau",
+   "titleWords": "Commandant de la Zone de Secours 4",
+   "title": "Commandant de Zone",
+   "verified": false
+  },
+  {
+   "key": "ramaekers",
+   "item": "adbf0a38",
+   "name": "Bart Ramaekers",
+   "fullName": "Bart Ramaekers",
+   "country": "BE",
+   "account": "Police zone CARMA (5909)",
+   "titleWords": "Bart Ramaekers, Superintendent",
+   "title": "Superintendent",
+   "verified": false
+  },
+  {
+   "key": "monnens",
+   "item": "adbf0a38",
+   "name": "Peter Monnens",
+   "fullName": "Peter Monnens",
+   "country": "BE",
+   "account": "Police zone CARMA (5909)",
+   "titleWords": "Peter Monnens, Inspector",
+   "title": "Inspector",
+   "verified": false
+  }
+ ],
+ "appearances": [
+  {
+   "person": "jamar",
+   "event": "dv25",
+   "role": "organiser",
+   "topic": "Gouverneur, organisateur de DroneVision; intervention"
+  },
+  {
+   "person": "gregoire",
+   "event": "dv25",
+   "role": "speaker",
+   "topic": "Représentant des Disciplines opérationnelles, conférence de presse"
+  },
+  {
+   "person": "ramaekers",
+   "event": "pscr24",
+   "role": "speaker",
+   "topic": "UAS use in policezone Carma; proof of concept PZ CARMA Genk"
+  },
+  {
+   "person": "monnens",
+   "event": "pscr24",
+   "role": "speaker",
+   "topic": "UAS use in policezone Carma; proof of concept PZ CARMA Genk"
+  }
+ ],
+ "presences": []
+}

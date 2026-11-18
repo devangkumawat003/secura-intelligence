@@ -1,0 +1,514 @@
+British Transport Police | British Transport Police · 73 facts waiting
+
+#1 dock · second reader: wrong · {"count":7}
+   page: BTP expands drone capability with launch of seventh remote site | British Transport Police · https://www.btp.police.uk/news/btp/news/england/btp-expands-drone-capability-with-launch-of-seventh-remote-site/ · published 2026-11-05 · [e1f0fde9-dd2b-4b29-820c-ee3a25a8f2f3]
+   - count = 7 · words: "with seven operational sites now live"
+     second reader: Seven is the number of operational sites, not a stated count of docks.
+   ids: 28eb2eb1-b76d-43bd-9b15-650be159c5c3
+
+#2 dock · second reader: ok · {"count":2,"site":"Edinburgh and Glasgow"}
+   page: BTP expands drone capability in Scotland | British Transport Police · https://www.btp.police.uk/news/btp/news/scotland/btp-expands-drone-capability-in-scotland/ · published 2026-11-05 · [5b9829a5-9d4a-4d3e-9a6c-e8402ecaef85]
+   - count = 2 · words: "BTP’s two drones are carried in BTP cars based in Edinburgh and Glasgow"
+     second reader: “Two drones” states the count as 2.
+   - site = "Edinburgh and Glasgow" · words: "BTP’s two drones are carried in BTP cars based in Edinburgh and Glasgow"
+     second reader: The page says the two drones are carried in cars based in Edinburgh and Glasgow.
+   ids: 8585ca97-4509-4ff9-860b-0b1525a212da,e2fac282-14f5-418a-86d9-6ae18074391d
+
+#3 dock · second reader: ok · {"count":7}
+   page: BT brings drone technology to British Transport Police - Mobile Europe · https://www.mobileeurope.co.uk/bt-business-btp-drones/ · published 2026-09-18 · [3745fe0a-1725-452d-97d2-847692e1ce71]
+   - count = 7 · words: "BTP currently has seven of these sites"
+     second reader: The page states BTP currently has seven of the drone-in-a-box sites.
+   ids: 8e0af076-cfc8-48dc-8616-8be5faee8f07
+
+#4 dock · second reader: ok · {"count":10}
+   page: Project Falcon DJI Drone In a Box (DIAB) Hardware and Associated Support - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191 · published 2026-11-05 · [f3f1a85f-df14-465f-b6db-6827c1885ada]
+   - count = 10 · words: "The requirement is for supply of ten plus (10+) Drones in a Box (DIAB), together with associated hardware and support."
+     second reader: The requirement explicitly says ten plus (10+) DIABs.
+   ids: 5e39fedc-f0df-4db2-be92-31b2fa9574e9
+
+#5 dock · second reader: missed · {"model":"Matrice 4TD","site":"England","vendor":"iRed Limited"}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191.json (text of the organiser's page) · secura://pasted_text/1afa4cefbb40a04e9e568210df7e1844717a60b975f9a262d0d0114ef18eb24c · published 2026-11-05 · [dfd80c2c-3aaa-4b5c-bd9a-2204740f2646]
+   - model = "Matrice 4TD" · words: "The DJI Dock 3 and Matrice 4TD DIAB Warranty"
+     second reader: Found by the second reader.
+   - site = "England" · words: ""region": "England", "countryName": "United Kingdom""
+     second reader: Found by the second reader.
+   - vendor = "iRed Limited" · words: ""name": "iRed Limited""
+     second reader: Found by the second reader.
+   ids: 04bebf1d-9e3e-44a8-bc46-5ea58630965c,95e4c874-0b01-446a-afd5-e9480d4ea9db,e11a10f5-0324-4c05-9a85-0abd27ef8947
+
+#6 dock · second reader: ok · {"vendor":"DJI"}
+   page: Drones watching over the rail network and keeping the public safe - Emergency Services Times · https://emergencyservicestimes.com/2026/07/27/drones-watching-over-the-rail-network-and-keeping-the-public-safe/ · published 2026-07-26 · [7365213f-7426-4ccc-8822-33390ff2cee6]
+   - vendor = "DJI" · words: "BTP is using DJI drones and DJI software"
+     second reader: The page explicitly says BTP is using DJI drones and DJI software.
+   - date = "2026-07-27" · words: "Catherine Levin 27 July 2026"
+     second reader: The page gives 27 July 2026 as the article date.
+   ids: 43e80137-0bdb-465e-b579-71bcf7fe5f7a,8db4e60b-4fa1-4cac-bf4d-e8355708b7d4
+
+#7 dock · second reader: wrong · {"count":2}
+   page: Drones watching over the rail network and keeping the public safe - Emergency Services Times · https://emergencyservicestimes.com/2026/07/27/drones-watching-over-the-rail-network-and-keeping-the-public-safe/ · published 2026-07-26 · [7365213f-7426-4ccc-8822-33390ff2cee6]
+   - count = 2 · words: "at each location there are two drones, so one is always available for use."
+     second reader: Two drones are stated per location, not two docks.
+   ids: 3ac170b2-55f9-442c-83fb-b558ce3c70da
+
+#8 dock · second reader: missed · {"site":"Selhurst DFR"}
+   page: Drones watching over the rail network and keeping the public safe - Emergency Services Times · https://emergencyservicestimes.com/2026/07/27/drones-watching-over-the-rail-network-and-keeping-the-public-safe/ · published 2026-07-26 · [7365213f-7426-4ccc-8822-33390ff2cee6]
+   - site = "Selhurst DFR" · words: "For my visit we get eyes on the Selhurst DFR, which is in Croydon, South London."
+     second reader: Found by the second reader.
+   - site = "Croydon, South London" · words: "For my visit we get eyes on the Selhurst DFR, which is in Croydon, South London."
+     second reader: Found by the second reader.
+   ids: 820b149c-0957-4e7b-be74-6d28b9255511,fa8280c1-50c0-4d56-9151-1415ccb2865a
+
+#9 dock · second reader: ok · {"vendor":"DJI"}
+   page: UTM finds a place in public safety · https://globalairspaceradar.com/stories/utm-finds-a-place-in-public-safety/ · published 2026-11-10 · [48bfdaf2-cef5-4d08-b655-fac784cbc044]
+   - vendor = "DJI" · words: "The use of drones is already well-established in this organisation with a flight operations room in place to manage a fleet of DJI drones."
+     second reader: The passage explicitly says the fleet consists of DJI drones.
+   ids: 1d9cc439-8645-49df-83fa-9d4a844da5e7
+
+#10 dock · second reader: missed · {"vendor":"Dronecloud"}
+   page: UTM finds a place in public safety · https://globalairspaceradar.com/stories/utm-finds-a-place-in-public-safety/ · published 2026-11-10 · [48bfdaf2-cef5-4d08-b655-fac784cbc044]
+   - vendor = "Dronecloud" · words: "Dronecloud will automatically submit a drone operator’s flight plan to the BTP for review."
+     second reader: Found by the second reader.
+   ids: 92ee5e06-5c63-4550-9a00-79c490fe2d29
+
+#11 dock · second reader: ok · {"vendor":"DJI","model":"Dock 3"}
+   page: Have BTP Changed The Use of Drones Forever? · https://www.cctvusergroup.com/post/have-btp-changed-the-use-of-drones-forever · published 2025-05-07 · [18994cd1-76d7-49aa-8a66-36d03a97686a]
+   - vendor = "DJI" · words: "DJI Dock 3"
+     second reader: The page names DJI Dock 3 as the system BTP are believed to be using.
+   - model = "Dock 3" · words: "DJI Dock 3"
+     second reader: The page names the model as Dock 3.
+   ids: 0d6e76aa-3b59-4b13-af30-23bb602de55e,f76e8c5f-3f36-41af-93ac-53af4c785731
+
+#12 dock · second reader: ok · {"count":2,"site":"Manchester"}
+   page: How 'groundbreaking' drones are combatting trespassing on railway | ITV News · https://www.itv.com/news/granada/2026-08-18/how-groundbreaking-drones-are-combatting-trespassing-on-railway · published 2026-08-19 · [f562d2c6-96de-49b6-b351-b4922301094a]
+   - count = 2 · words: "Currently, there are seven sites across the UK using the drone in a box system, with two boxes at each location, including new deployments in Manchester, Leeds, and Leicester."
+     second reader: The text states there are two boxes at each location.
+   - site = "Manchester" · words: "Currently, there are seven sites across the UK using the drone in a box system, with two boxes at each location, including new deployments in Manchester, Leeds, and Leicester."
+     second reader: Manchester is explicitly named among the new deployments.
+   - site = "Leeds" · words: "Currently, there are seven sites across the UK using the drone in a box system, with two boxes at each location, including new deployments in Manchester, Leeds, and Leicester."
+     second reader: Leeds is explicitly named among the new deployments.
+   - site = "Leicester" · words: "Currently, there are seven sites across the UK using the drone in a box system, with two boxes at each location, including new deployments in Manchester, Leeds, and Leicester."
+     second reader: Leicester is explicitly named among the new deployments.
+   ids: b8fc730f-17cc-4c3d-bac3-2e2a4c694b7b,dfb9acb4-5901-4a99-82ac-427b8637b998,44a9ad61-38d3-4148-ab36-5e81f73bc9ec,e47f865a-c4ec-4163-9c85-f4b5fc626e31
+
+#13 dock · second reader: missed · {"site":"Leeds"}
+   page: Police increase drone launch sites to seven during pioneering project · https://www.railadvent.co.uk/2026/08/police-increase-drone-launch-sites-to-seven-during-pioneering-project.html · published 2026-11-11 · [161f992f-2bb0-4ee6-99e1-679e6ae0822c]
+   - site = "Leeds" · words: "The first launch site was established in Leeds in April 2025"
+     second reader: Found by the second reader.
+   ids: 6fdd84da-bd0b-42bd-9be4-0f57057087da
+
+#14 dock · second reader: ok · {"count":7}
+   page: BTP expands drone capability with launch of seventh remote site · https://www.suasnews.com/2026/08/btp-expands-drone-capability-with-launch-of-seventh-remote-site/ · published 2026-08-20 · [c3e6159b-e8e6-45b9-bcf7-89e4ab294f5b]
+   - count = 7 · words: "with seven operational sites now live"
+     second reader: The passage states seven operational sites are now live.
+   ids: 29f6e25a-c371-406d-a78e-e322b68eb9f4
+
+#15 dock · second reader: ok · {"site":"Leeds"}
+   page: BTP expands drone capability with launch of seventh remote site · https://www.suasnews.com/2026/08/btp-expands-drone-capability-with-launch-of-seventh-remote-site/ · published 2026-08-20 · [c3e6159b-e8e6-45b9-bcf7-89e4ab294f5b]
+   - site = "Leeds" · words: "Since launching our first site in Leeds in April 2025"
+     second reader: The page says the first site launched in Leeds in April 2025.
+   - date = "2025-04" · words: "Since launching our first site in Leeds in April 2025"
+     second reader: The page states the first site launched in April 2025.
+   ids: 00c0f2e5-5849-422a-9a78-60338270d4b1,3a104207-a049-42c5-a422-b67395af9cf1
+
+#16 dock · second reader: missed · {"site":"south London"}
+   page: BTP expands drone capability with launch of seventh remote site · https://www.suasnews.com/2026/08/btp-expands-drone-capability-with-launch-of-seventh-remote-site/ · published 2026-08-20 · [c3e6159b-e8e6-45b9-bcf7-89e4ab294f5b]
+   - site = "south London" · words: "four sites have been introduced across south London, as well as Leicester and Manchester."
+     second reader: Found by the second reader.
+   - site = "Leicester" · words: "four sites have been introduced across south London, as well as Leicester and Manchester."
+     second reader: Found by the second reader.
+   - site = "Manchester" · words: "four sites have been introduced across south London, as well as Leicester and Manchester."
+     second reader: Found by the second reader.
+   ids: a1f32424-c31b-443f-8456-0b332c08b297,3384099a-9928-47fa-b3bb-466aa58ea235,d0edc4ef-7a04-478b-9276-50b689de641e
+
+#17 dock · second reader: missed · {"site":"Leeds"}
+   page: British Transport Police Pioneers Remote 'Drone in a Box' Technology to Enhance Rail Safety - Iprosurv · https://iprosurv.com/british-transport-police-pioneers-remote-drone-in-a-box-technology-to-enhance-rail-safety/ · published 2025-05-13 · [c774b9ed-bd79-4cb2-8e9e-f1715ac01494]
+   - site = "Leeds" · words: "at a pilot site in Leeds"
+     second reader: Found by the second reader.
+   ids: 4997aa2e-51b3-4179-b4d7-fa487c189daf
+
+#18 dock · second reader: missed · {"count":1,"site":"Edinburgh"}
+   page: Plans for new Edinburgh police crack drone team in fight against crime · https://www.edinburghlive.co.uk/news/edinburgh-news/plans-new-edinburgh-police-crack-33442414 · published 2026-02-17 · [b859ab7a-d2d2-41af-a1ae-d99e7fe5c460]
+   - count = 1 · words: "The drones would be bought and operated by the British Transport Police, with one to be procured for each city."
+     second reader: Found by the second reader.
+   - site = "Edinburgh" · words: "Plans are under way to set up a permanent police drone team in Edinburgh, according to a policing body report."
+     second reader: Found by the second reader.
+   - site = "Glasgow" · words: "A similar team will be set up in Glasgow, with ten pilots across both cities to be trained on how to operate the vehicles."
+     second reader: Found by the second reader.
+   ids: 5439caa5-3110-47c1-815e-b14ff4c5032d,9d915f1b-f3c3-40ba-b77a-fa229a2af490,f474083a-96d9-4353-91f2-f6e9bb3a546e
+
+#19 stage · second reader: - · {"stage":"expanded"}
+   page: BTP become first police force to launch remote 'drone in a box' capability | British Transport Police · https://www.btp.police.uk/news/btp/news/england/btp-become-first-police-force-to-launch-remote-drone-in-a-box-capability/ · published 2026-11-03 · [2729f806-46a2-4ef3-b507-8b28ca19430f]
+   - stage = "expanded" · words: "I’m excited to work with rail industry partners to expand this across the railway as we work together to keep the public safe and reduce disruption."
+   ids: ea3c6802-d284-4953-b99b-7cd454bb81a4
+
+#20 stage · second reader: wrong · {"stage":"deployed"}
+   page: Network Rail and BTP showcase drone capability for Rail Safety Week · https://www.networkrailmediacentre.co.uk/news/network-rail-and-btp-showcase-drone-capability-for-rail-safety-week · published 2026-11-05 · [6ede6d2c-316b-4c32-8910-71f5e387bfae]
+   - stage = "deployed" · words: "BTP demonstrated its remotely operated drone in Leicester."
+     second reader: The page says BTP demonstrated the drone; a demonstration alone does not justify deployed.
+   ids: a2059d2a-49a7-4c4f-8968-bfd6dec33403
+
+#21 stage · second reader: wrong · {"stage":"deployed"}
+   page: Police chief vows drone crackdown on 'dementor-like' off-road bike menace · https://www.chroniclelive.co.uk/news/north-east-news/police-drone-off-road-bikes-27859219 · published 2023-10-06 · [e440b8ab-cece-4888-b9e7-8054479d76c4]
+   - stage = "deployed" · words: "has previously partnered with the British Transport Police to use a drone in locating them"
+     second reader: The page describes a previous partnership, not a currently deployed British Transport Police programme.
+   ids: af34c730-10f8-4a16-97c0-8d6d1baeaec7
+
+#22 stage · second reader: wrong · {"stage":"procurement"}
+   page: Government-funded competition drives innovation in UK railways · https://www.government-transformation.com/innovation/government-funded-competition-drives-innovation-in-uk-railways · published 2026-05-15 · [de0663c7-2f8c-4729-8b13-f9fa9238e991]
+   - stage = "procurement" · words: "Among last year’s winners were the British Transport Police, who developed ‘Falcon Outpost’, a rapidly deployable drone-in-a-box intended to maintain public safety"
+     second reader: The passage says the Police developed the drone-in-a-box, but it does not state that it was purchased, tendered, or otherwise in procurement.
+   ids: c8933883-1018-4531-ae07-0c324af10d9a
+
+#23 stage · second reader: ok · {"stage":"intent"}
+   page: Scaling BVLOS Operations for Critical National Infrastructure - Project SOCNI - Project - GTR - UKRI · https://gtr.ukri.org/find-research-and-innovation/project/b03a2935-b770-419f-b549-a3d484ba5d2b · published 2026-11-10 · [b58c0478-6121-4b04-871f-9fc103e794af]
+   - stage = "intent" · words: "Engaging with Network Rail, British Transport Police (BTP), Transport for Wales (TfW) NATS en Route (NERL) and drone operators Railscape t/a RUAS over the CNI network, we will create a structured approach to designing, deploying and testing safety mitigations."
+     second reader: “we will create” describes planned work, supporting intent.
+   ids: c52fbe1e-af34-4f7b-a7fe-6822b5130c49
+
+#24 stage · second reader: wrong · {"stage":"deployed"}
+   page:  · https://committees.parliament.uk/oralevidence/10554/html/ · published 2026-11-10 · [d7c106f1-15b9-4774-8134-691654b66dbe]
+   - stage = "deployed" · words: "A future state for me is that we launch and fly a drone down."
+     second reader: The quoted sentence describes a future state; under the stage rules it supports intent, not deployed.
+   ids: d3ffd941-5b25-4789-8a68-4ec7e9bffd70
+
+#25 stage · second reader: ok · {"stage":"intent"}
+   page: News search - drone | British Transport Police · https://www.btp.police.uk/news/news-search/?q=drone · published 2026-11-10 · [40d44e2d-d6a5-4e41-8f05-108b77770f65]
+   - stage = "intent" · words: "British Transport Police (BTP) are introducing their own drone technology to Scotland’s railways to improve safety, reduce disruption and respond more quickly to incidents."
+     second reader: The page says BTP are introducing the technology; this supports intent, not a completed deployment.
+   ids: ae983354-7f96-40ea-afc6-1fb19342f103
+
+#26 stage · second reader: not_supported · {"stage":"intent"}
+   page: BVLOS Drone Pilot | 14 September, 2026 | Jobs and careers with BTP · https://vacancies.btp.police.uk/jobs/job/BVLOS-Drone-Pilot/1691 · published 2026-11-10 · [204428db-74e9-4af4-9f61-d9d038c8ab82]
+   - stage = "intent" · words: "Working towards the Drone Development Programme strategy, you will undertake a structured programme of training and accreditation before operating drones daily to provide real-time intelligence, support incident response, save lives, reduce disruption and respond to incidents across the railway n"
+     second reader: The quoted passage is truncated; it ends “railway n” whereas the page says “railway network.”
+   - date = "2026-09-14" · words: "Completed applications must be submitted by 11.59pm, Monday 14th September 2026"
+     second reader: The quoted deadline states Monday 14th September 2026, matching the proposed date.
+   ids: 383d2bbd-0e3d-4dc8-b369-eb27eb55b5ef,b25192ef-afa2-4205-b51e-d55beca0c211
+
+#27 stage · second reader: ok · {"stage":"deployed"}
+   page: UTM finds a place in public safety · https://globalairspaceradar.com/stories/utm-finds-a-place-in-public-safety/ · published 2026-11-10 · [48bfdaf2-cef5-4d08-b655-fac784cbc044]
+   - stage = "deployed" · words: "The use of drones is already well-established in this organisation with a flight operations room in place to manage a fleet of DJI drones."
+     second reader: The page says drone use is already well-established and describes an existing fleet and flight operations room.
+   ids: 08b57b54-7a06-4f54-a62a-a14d7ff32634
+
+#28 stage · second reader: ok · {"stage":"procurement"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1910174 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1910174 · published 2026-11-10 · [2480027d-f456-4d35-8ca8-f1e629876d34]
+   - stage = "procurement" · words: "BTP have confirmed that they have procured drone-jamming technology but for security reasons it would not be appropriate to disclose the specific model."
+     second reader: BTP state they have procured drone-jamming technology, which supports procurement stage.
+   ids: c7854d83-4351-4b70-8ff9-44b34c3551f0
+
+#29 stage · second reader: ok · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1947745 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1947745 · published 2026-11-10 · [30255a1e-f489-4a2f-88b5-3b1aa60c0c3d]
+   - stage = "intent" · words: "By 2027, the Future of Flight Programme aims to achieve routine integration of BVLOS drone operations by delivering the necessary airspace management and technology that enables such operations to take place."
+     second reader: The answer says the programme “aims” to achieve routine integration, which supports intent.
+   - date = "2027" · words: "By 2027, the Future of Flight Programme aims to achieve routine integration of BVLOS drone operations by delivering the necessary airspace management and technology that enables such operations to take place."
+     second reader: The answer explicitly states “By 2027”.
+   ids: 040b2949-7019-4062-bf1c-03af8ebd1c46,412d5a7f-7dec-4516-ae98-cb0fbd78305e
+
+#30 stage · second reader: wrong · {"stage":"expanded"}
+   page: How 'groundbreaking' drones are combatting trespassing on railway | ITV News · https://www.itv.com/news/granada/2026-08-18/how-groundbreaking-drones-are-combatting-trespassing-on-railway · published 2026-08-19 · [f562d2c6-96de-49b6-b351-b4922301094a]
+   - stage = "expanded" · words: "Following a pilot it has now been rolled out in Manchester - one of the country's hotspots for trespassers."
+     second reader: This describes rollout in Manchester after a pilot, but does not establish expansion to more sites or drones after a first deployment.
+   ids: 04e23750-00c1-4067-9eb7-be0c06bd29b3
+
+#31 stage · second reader: ok · {"stage":"expanded"}
+   page: Police increase drone launch sites to seven during pioneering project · https://www.railadvent.co.uk/2026/08/police-increase-drone-launch-sites-to-seven-during-pioneering-project.html · published 2026-11-11 · [161f992f-2bb0-4ee6-99e1-679e6ae0822c]
+   - stage = "expanded" · words: "British Transport Police (BTP) now has seven operational sites with the capability to launch its pioneering ‘Drone in a Box’ (DIAB)."
+     second reader: Seven operational sites, following the first site and four added sites, supports expansion.
+   - stage = "deployed" · words: "British Transport Police (BTP) now has seven operational sites with the capability to launch its pioneering ‘Drone in a Box’ (DIAB)."
+     second reader: The page describes seven operational sites with launch capability and drones already in operational use.
+   ids: aff2db30-5c6a-49a5-8321-a9ed1c45fdc8,1357c7e1-e28e-42c1-a57e-a0cd8842df93
+
+#32 stage · second reader: ok · {"stage":"expanded"}
+   page: BTP expands drone capability with launch of seventh remote site · https://www.suasnews.com/2026/08/btp-expands-drone-capability-with-launch-of-seventh-remote-site/ · published 2026-08-20 · [c3e6159b-e8e6-45b9-bcf7-89e4ab294f5b]
+   - stage = "expanded" · words: "has completed the first phase of its pioneering ‘Drone in a Box’ (DIAB) project with seven operational sites now live"
+     second reader: Seven operational sites now live after a first phase supports an expanded stage.
+   ids: 69f08f30-e049-462f-b58f-b3af8a462938
+
+#33 stage · second reader: ok · {"stage":"deployed"}
+   page: Police Professional | BTP first force to launch remote ‘drone in a box’ capability · https://policeprofessional.com/news/btp-first-force-to-launch-remote-drone-in-a-box-capability/ · published 2026-11-11 · [e40767b4-960e-46bf-ad6b-19089a6ef689]
+   - stage = "deployed" · words: "British Transport Police (BTP) has launched a groundbreaking new remote ‘drone in a box’ capability – the first force to operationalise this advanced drone technology."
+     second reader: The page says BTP has launched the capability, supporting a deployed stage.
+   - date = "2025-05-06" · words: "May 6, 2025"
+     second reader: The page gives the date as May 6, 2025.
+   ids: c4df329f-be54-40b0-9560-7cbf0eb90d40,364ef863-450c-40f7-937e-e72f3272ca19
+
+#34 stage · second reader: wrong · {"stage":"pilot"}
+   page: Police Professional | BTP first force to launch remote ‘drone in a box’ capability · https://policeprofessional.com/news/btp-first-force-to-launch-remote-drone-in-a-box-capability/ · published 2026-11-11 · [e40767b4-960e-46bf-ad6b-19089a6ef689]
+   - stage = "pilot" · words: "BTP hosted a launch event at one of the pilot sites in Leeds, which involved a live demonstration of the drone capability"
+     second reader: A pilot site is mentioned, but a live demonstration alone does not establish a pilot stage.
+   ids: 80ba0280-bc94-4777-8223-53435cbfaa9e
+
+#35 stage · second reader: wrong · {"stage":"expanded"}
+   page: Police Professional | BTP expands remote drone network · https://policeprofessional.com/news/btp-expands-remote-drone-network/ · published 2026-11-11 · [47a4f7cd-8936-4aaf-810a-c7089d182ce1]
+   - stage = "expanded" · words: "BTP said its seventh site has now gone live, with the network covering known trespass hotspots in south London, Leeds, Leicester and Manchester."
+     second reader: A seventh site has gone live after the first site, supporting an expanded stage.
+   - date = "2026" · words: "Aug 20, 2026"
+     second reader: The page gives the full date as Aug 20, 2026, not just the year.
+   ids: 6b786387-12cf-4e87-bcab-0d19bee0511c,97a23c35-d48b-46f8-9778-8cfc25c91a8c
+
+#36 stage · second reader: ok · {"stage":"deployed"}
+   page: UK police drones in 2026 | Vu Agency Blog · https://vu.co.uk/blog/police-drones-britain · published 2026-03-08 · [e3d9c613-3242-4173-88a1-9054a76eaecf]
+   - stage = "deployed" · words: "British Transport Police became the first force to operationalise remote "drone in a box" capability in May 2025, flying drones from a London control room to railway hotspots."
+     second reader: The passage says BTP operationalised the capability and flew drones from a London control room.
+   - date = "2025-05" · words: "British Transport Police became the first force to operationalise remote "drone in a box" capability in May 2025, flying drones from a London control room to railway hotspots."
+     second reader: The passage states May 2025.
+   ids: 8a3ab844-6296-4c8b-9697-0ab41ae419a0,5df6d27f-e53c-44e4-9c91-c450d5037473
+
+#37 stage · second reader: ok · {"stage":"deployed"}
+   page: BTP becomes first police force to launch remote 'drone in a box' capability - Emergency Services Times · https://emergencyservicestimes.com/2025/05/06/btp-becomes-first-police-force-to-launch-remote-drone-in-a-box-capability/ · published 2025-05-05 · [1f292172-a3df-48b0-a0eb-69134b95f167]
+   - stage = "deployed" · words: "British Transport Police (BTP) has launched its groundbreaking new remote ‘drone in a box’ capability"
+     second reader: The page says BTP has launched the capability, supporting deployed status.
+   ids: c2ccf9be-2e04-4d58-80cc-46f05de3abe6
+
+#38 stage · second reader: ok · {"stage":"deployed"}
+   page: British Transport Police Pioneers Remote 'Drone in a Box' Technology to Enhance Rail Safety - Iprosurv · https://iprosurv.com/british-transport-police-pioneers-remote-drone-in-a-box-technology-to-enhance-rail-safety/ · published 2025-05-13 · [c774b9ed-bd79-4cb2-8e9e-f1715ac01494]
+   - stage = "deployed" · words: "The British Transport Police (BTP) has become the first police force in the UK to operationalise a remote ‘drone in a box’ capability"
+     second reader: It says BTP has operationalised the capability, supporting deployed status.
+   ids: 70d82cb8-9a0a-49b7-9fed-8cafcbaf94f5
+
+#39 stage · second reader: ok · {"stage":"deployed"}
+   page: Data from the Sky: The oversight of police drones in England and Wales - ScienceDirect · https://www.sciencedirect.com/science/article/pii/S2212473X26000428 · published 2026-11-11 · [22ff8e95-ff9f-49bd-8036-e42749ae5d56]
+   - stage = "deployed" · words: "An example of this is the ‘Drone in a Box’ technology that is being used by the British Transport Police"
+     second reader: The text says Drone in a Box technology is being used by British Transport Police.
+   ids: c39f9adc-1d46-4a64-be11-df39068232fa
+
+#40 stage · second reader: ok · {"stage":"procurement"}
+   page: Drone Airspace Unified Traffic Management - Find a Tender · https://www.find-tender.service.gov.uk/Notice/075043-2026 · published 2026-11-11 · [816000ac-60fc-4a07-b2ac-89f4eac7a04d]
+   - stage = "procurement" · words: "Contract award notice - Procurement Act 2023"
+     second reader: The page identifies this as a contract award notice, which supports procurement.
+   - date = "2026-08-07" · words: "Award decision date 7 August 2026"
+     second reader: The award decision date is stated as 7 August 2026.
+   ids: b81e67f9-fbbb-4ade-b4eb-5e4e65285c6d,cb19331a-d7b5-40dc-b495-6933470a40f4
+
+#41 stage · second reader: ok · {"stage":"intent"}
+   page: Plans for new Edinburgh police crack drone team in fight against crime · https://www.edinburghlive.co.uk/news/edinburgh-news/plans-new-edinburgh-police-crack-33442414 · published 2026-02-17 · [b859ab7a-d2d2-41af-a1ae-d99e7fe5c460]
+   - stage = "intent" · words: "The drones would be bought and operated by the British Transport Police, with one to be procured for each city."
+     second reader: “Would be bought” and “to be procured” describe a planned purchase, so intent is justified.
+   ids: 891fae12-901d-4e2a-9281-950c57e63079
+
+#42 stage · second reader: ok · {"stage":"intent"}
+   page: Police drone team could soon hit the skies above Edinburgh in a bid to prevent crime · https://www.heraldscotland.com/news/25863371.drones-taking-crime-across-edinburgh-glasgow/ · published 2026-02-17 · [e297838e-5c58-45dd-be5a-f797c65e95dd]
+   - stage = "intent" · words: "The drones would be bought and operated by the British Transport Police, one for each city"
+     second reader: “Would be bought” describes a planned purchase, so intent is justified.
+   ids: ef5e8638-4809-4a9c-8285-22b337b6ca53
+
+#43 stage · second reader: ok · {"stage":"deployed"}
+   page: Police drone team could soon hit the skies above Edinburgh in a bid to prevent crime · https://www.heraldscotland.com/news/25863371.drones-taking-crime-across-edinburgh-glasgow/ · published 2026-02-17 · [e297838e-5c58-45dd-be5a-f797c65e95dd]
+   - stage = "deployed" · words: "BTP announced it had launched a remote ‘drone in a box’ capability"
+     second reader: The page says BTP “had launched” this capability, supporting deployed.
+   ids: 60b9b4f5-edcf-4773-8c9e-705401ccdf5f
+
+#44 stage · second reader: ok · {"stage":"deployed"}
+   page: BTP launches remote ‘drone in a box’ capability | 10 things to know about Live Facial Recognition technology - Emergency Services Times (Wayback Machine copy of 2025-07-20) · https://web.archive.org/web/20250720121241/https://emergencyservicestimes.com/2025/05/06/btp-launches-remote-drone-in-a-box-capability-10-things-to-know-about-live-facial-recognition-technology/ · published 2025-05-06 · [62a6ef85-af11-473c-bb27-e0b9726b0ed8]
+   - stage = "deployed" · words: "British Transport Police (BTP) has become the first police force to operationalise remote ‘drone in a box’ technology."
+     second reader: The page says BTP has operationalised the technology, supporting the deployed stage.
+   ids: 06c0ff5d-ebfa-4703-8dec-ca5cf46571b1
+
+#45 stage · second reader: ok · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1904767 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1904767 · published 2026-11-11 · [f591c04b-e14b-433a-80fe-dcaae590d3bf]
+   - stage = "deployed" · words: "the deployment of Beyond Visual Line of Sight drones, which provide early situational awareness to support officers on the ground and inform decision-making at live incidents"
+     second reader: The answer says BVLOS drones are deployed to provide situational awareness at live incidents.
+   ids: 00e72469-2735-4293-b42e-5508bbd25cfa
+
+#46 stage · second reader: wrong · {"stage":"deployed"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1911739 · https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1911739 · published 2026-11-11 · [947855be-bac9-4df0-b5fd-4e47b98c0373]
+   - stage = "deployed" · words: "state operated drone flights, which can include those operated by British Transport Police"
+     second reader: The passage says such flights can include BTP, but does not establish that BTP drones are currently deployed.
+   ids: da740369-5eec-4e6b-9c6d-c68f10684ba2
+
+#47 money/tender · second reader: ok · {"tender.estimatedValue":37000}
+   page: Purchase of Drones - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/86431fbd-5705-4ae5-8be4-069d4da3ac34 · published 2026-11-05 · [bf8bc3e3-d1f2-4673-a406-e59b7425278a]
+   - tender.estimatedValue = 37000 · words: "£37,000"
+     second reader: The page lists the contract value as £37,000.
+   ids: 96708aba-75fb-4d0b-b806-c1868247888f
+
+#48 money/tender · second reader: ok · {"tender.reference":"BTP9288","tender.estimatedValue":"£33,000"}
+   page: Drones Insurance - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/eb5db66f-0bf2-4a21-ab91-9ec9d160a578 · published 2026-11-05 · [0104b94a-d3ad-4cd1-9898-ddec1081e3b7]
+   - tender.reference = "BTP9288" · words: "#### **Procurement reference** BTP9288"
+     second reader: The procurement reference is stated as BTP9288.
+   - tender.estimatedValue = "£33,000" · words: "#### **Value of contract** £33,000"
+     second reader: The value of contract is stated as £33,000.
+   ids: 8ce429bb-9fc2-4d93-a268-0a93a8859a1f,03c19519-7400-4ece-8d30-6eec2f6007c2
+
+#49 money/tender · second reader: missed · {"tender.estimatedValue":"£600,000"}
+   page: BTP expands drone capability with launch of seventh remote site | British Transport Police · https://www.btp.police.uk/news/btp/news/england/btp-expands-drone-capability-with-launch-of-seventh-remote-site/ · published 2026-11-05 · [e1f0fde9-dd2b-4b29-820c-ee3a25a8f2f3]
+   - tender.estimatedValue = "£600,000" · words: "drone deployments have helped prevent an estimated 7,911 delay minutes and delivered more than £600,000 in potential disruption savings to the railway."
+     second reader: Found by the second reader.
+   ids: 13507cd2-5624-475d-9d28-fc11f792fca9
+
+#50 money/tender · second reader: ok · {"tender.reference":"BTPCON1017","tender.estimatedValue":286587}
+   page: Project Falcon DJI Drone In a Box (DIAB) Hardware and Associated Support - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191 · published 2026-11-05 · [f3f1a85f-df14-465f-b6db-6827c1885ada]
+   - tender.reference = "BTPCON1017" · words: "BTPCON1017"
+     second reader: The procurement reference is BTPCON1017.
+   - tender.estimatedValue = 286587 · words: "£286,587"
+     second reader: The contract value is stated as £286,587.
+   ids: 727afa1a-4540-4bcb-8f8a-ca515de346b5,73bdcde8-946c-476d-9e69-cc80e50413cf
+
+#51 money/tender · second reader: wrong · {"tender.title":"Project Falcon DJI Drone In a Box (DIAB) Hardware and Associated Support","tender.reference":"BTPCON1017","tender.deadline":"2025-06-05","tender.estimatedValue":286587}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191.json (text of the organiser's page) · secura://pasted_text/1afa4cefbb40a04e9e568210df7e1844717a60b975f9a262d0d0114ef18eb24c · published 2026-11-05 · [dfd80c2c-3aaa-4b5c-bd9a-2204740f2646]
+   - tender.title = "Project Falcon DJI Drone In a Box (DIAB) Hardware and Associated Support" · words: ""title": "Project Falcon DJI Drone In a Box (DIAB) Hardware and Associated Support""
+     second reader: The page gives this exact tender title.
+   - tender.reference = "BTPCON1017" · words: ""id": "BTPCON1017""
+     second reader: The tender ID is BTPCON1017.
+   - tender.deadline = "2025-06-05" · words: ""endDate": "2025-06-05T12:00:00+01:00""
+     second reader: The tender end date is 2025-06-05.
+   - tender.estimatedValue = 286587 · words: ""amount": 286587, "currency": "GBP""
+     second reader: 286587 GBP is shown as the tender value, not specifically as an estimated value.
+   ids: 711ba538-885c-4525-8d54-7f17bae55c07,ff96bbdc-63ce-4d9b-9650-25b581d22b93,d9440aba-9dcc-4306-bb92-d7abc07cfe3f,23ad85a9-16e8-4d75-baad-05950b033983
+
+#52 money/grant · second reader: ok · {"grant.amount":"£199 819"}
+   page: First of a Kind funding awarded for 26 rail innovation projects · https://www.railbusinessuk.com/uk/2025/09/03/first-of-a-kind-funding-awarded-for-26-rail-innovation-projects/ · published 2025-09-03 · [ba58ffd2-57cc-4541-ac06-21b2540cd2ef]
+   - grant.amount = "£199 819" · words: "Falcon Outpost British Transport Police £199 819"
+     second reader: The Falcon Outpost entry lists British Transport Police and £199 819.
+   ids: 1693f876-ee2f-463a-92d6-0f5dc400cb51
+
+#53 money/tender · second reader: ok · {"tender.title":"Project Falcon DJI Drone In a Box (DIAB) Hardware and Associated Support Hardware and Associated Support"}
+   page: Drone Consult — Defense Drone Intelligence · https://drone-consult.com/organizations/a8d93709-2592-46ef-bc23-d76633233a2b · published 2026-11-10 · [ceb19b94-5253-4de3-951c-f27820b5398f]
+   - tender.title = "Project Falcon DJI Drone In a Box (DIAB) Hardware and Associated Support Hardware and Associated Support" · words: "Project Falcon DJI Drone In a Box (DIAB) Hardware and Associated Support Hardware and Associated Support"
+     second reader: The listed contract title matches the passage.
+   - date = "2025-09-03" · words: "AwardedWon by iRed LimitedGBP 287KAwarded 3 Sept 2025"
+     second reader: The passage states the award date as 3 Sept 2025.
+   ids: 757fcbe9-7092-4758-9c79-4862a129ff25,0762cab5-ce91-4289-a6e5-0ea0abb49326
+
+#54 money/tender · second reader: ok · {"tender.title":"Drones and Accessories"}
+   page: Drone Consult — Defense Drone Intelligence · https://drone-consult.com/organizations/a8d93709-2592-46ef-bc23-d76633233a2b · published 2026-11-10 · [ceb19b94-5253-4de3-951c-f27820b5398f]
+   - tender.title = "Drones and Accessories" · words: "Drones and Accessories"
+     second reader: “Drones and Accessories” is listed as a contract title.
+   - tender.title = "Drone and Accessories" · words: "Drone and Accessories"
+     second reader: “Drone and Accessories” is listed as a contract title.
+   - tender.title = "Purchase of Drones" · words: "Purchase of Drones"
+     second reader: “Purchase of Drones” is listed as a contract title.
+   - tender.title = "Drone package" · words: "Drone package"
+     second reader: “Drone package” is listed as a contract title.
+   - date = "2024-11-21" · words: "AwardedWon by COPTRZGBP 27KAwarded 21 Nov 2024"
+     second reader: The passage states the award date as 21 Nov 2024.
+   ids: 2afc8f20-5508-447f-bb84-fab7699c31d0,4cb00e47-a0b3-4794-beb5-744bc48e15ae,9cda2dcc-1bf0-4075-bf4d-961d497581bb,b892c4b9-d2b3-4d0f-b2c0-5df939a95d03,4a51c32e-935a-455c-a6bf-8d6f042c877b
+
+#55 money/grant · second reader: missed · {"grant.amount":"£600,000"}
+   page: Police Professional | BTP expands remote drone network · https://policeprofessional.com/news/btp-expands-remote-drone-network/ · published 2026-11-11 · [47a4f7cd-8936-4aaf-810a-c7089d182ce1]
+   - grant.amount = "£600,000" · words: "BTP said deployments during the period had helped prevent an estimated 7,911 minutes of delay and delivered more than £600,000 in potential disruption savings to the railway."
+     second reader: Found by the second reader.
+   ids: 7b0d96a8-352d-477f-99aa-814d2a261193
+
+#56 money/tender · second reader: ok · {"tender.estimatedValue":"£64,860 excluding VAT"}
+   page: Drone Airspace Unified Traffic Management - Find a Tender · https://www.find-tender.service.gov.uk/Notice/075043-2026 · published 2026-11-11 · [816000ac-60fc-4a07-b2ac-89f4eac7a04d]
+   - tender.estimatedValue = "£64,860 excluding VAT" · words: "£64,860 excluding VAT"
+     second reader: The contract value is stated as £64,860 excluding VAT.
+   ids: e490a15d-3826-4a77-ac82-cf6b68ae2d43
+
+#57 money/tender · second reader: missed · {"tender.estimatedValue":"£77,832 including VAT"}
+   page: Drone Airspace Unified Traffic Management - Find a Tender · https://www.find-tender.service.gov.uk/Notice/075043-2026 · published 2026-11-11 · [816000ac-60fc-4a07-b2ac-89f4eac7a04d]
+   - tender.estimatedValue = "£77,832 including VAT" · words: "£77,832 including VAT"
+     second reader: Found by the second reader.
+   ids: 8c18e961-7c52-45bf-8c35-99e3b3dfc1e7
+
+#58 people · second reader: - · {"role":"Politimester","proofType":"quoted"}
+   page: Britisk transportpoliti flyr BVLOS fra syv dronebokser · https://droneavisa.no/britisk-transportpoliti-flyr-bvlos-fra-syv-dronebokser/ · published 2026-08-20 · [33458e1e-d6db-4622-9e24-a5f1358c9985]
+   - role = "Politimester" · words: "Politimester Lucy D’Orsi sier at kapasiteten «hjelper oss å nå hendelser raskere»"
+     EN: "Chief Constable Lucy D’Orsi says the capability “helps us reach incidents faster”"
+   - proofType = "quoted" · words: "Politimester Lucy D’Orsi sier at kapasiteten «hjelper oss å nå hendelser raskere»"
+     EN: "Chief Constable Lucy D’Orsi says the capability “helps us reach incidents faster”"
+   ids: 59bce904-f300-4f79-9710-c98c42018f86,539e0f81-d903-4002-a037-e59165e61388
+
+#59 people · second reader: not_supported · {"role":"Chief Constable","proofType":"named_in_case_study"}
+   page: Chief officers | British Transport Police · https://www.btp.police.uk/police-forces/british-transport-police/areas/about-us/about-us/our-people/chief-officers/ · published 2026-11-10 · [af44b2a0-9545-4ed6-989e-7366f7741420]
+   - role = "Chief Constable" · words: "Chief Constable Lucy D'Orsi"
+     second reader: The page identifies Lucy D'Orsi as Chief Constable.
+   - proofType = "named_in_case_study" · words: "Lucy D'Orsi joined British Transport Police as Chief Constable in March 2021, from her previous position as Deputy Assistant Commissioner for Specialist Operations at the Metropolitan Police Service. She is also the National Police lead for Taser and Counter Drone UK capabilities."
+     second reader: The biography does not identify this as a case study.
+   ids: 626a4f60-90e8-4f82-bb68-2a98cc4015ac,0d6ed8a2-e338-4153-9962-fc7b18964865
+
+#60 people · second reader: not_supported · {"role":"Head of Drones Program","proofType":"quoted","championRole":"running"}
+   page: How 'groundbreaking' drones are combatting trespassing on railway | ITV News · https://www.itv.com/news/granada/2026-08-18/how-groundbreaking-drones-are-combatting-trespassing-on-railway · published 2026-08-19 · [f562d2c6-96de-49b6-b351-b4922301094a]
+   - role = "Head of Drones Program" · words: ""This is about reducing trespass and disruption," Simon Bachelor, Head of Drones Program at British Transport Police said."
+     second reader: The passage gives Simon Bachelor the title Head of Drones Program.
+   - proofType = "quoted" · words: ""This is about reducing trespass and disruption," Simon Bachelor, Head of Drones Program at British Transport Police said."
+     second reader: Simon Bachelor is quoted in the passage.
+   - championRole = "running" · words: ""This is about reducing trespass and disruption," Simon Bachelor, Head of Drones Program at British Transport Police said."
+     second reader: The passage states his title but does not say that he is running the programme.
+   ids: 24be9b2f-25c2-4291-90f5-d56d40dae68f,9b779464-7dc6-469d-9aef-6bcfba9a4977,f14450b1-300b-4a36-b64c-5944d70490a6
+
+#61 people · second reader: ok · {"role":"BTP Chief Constable"}
+   page: Police increase drone launch sites to seven during pioneering project · https://www.railadvent.co.uk/2026/08/police-increase-drone-launch-sites-to-seven-during-pioneering-project.html · published 2026-11-11 · [161f992f-2bb0-4ee6-99e1-679e6ae0822c]
+   - role = "BTP Chief Constable" · words: "BTP Chief Constable Lucy D’Orsi"
+     second reader: The page identifies Lucy D’Orsi as BTP Chief Constable.
+   ids: 7acb4240-9bfc-4926-83b6-3b6b2716aa44
+
+#62 people · second reader: ok · {"role":"BTP Chief Constable","proofType":"quoted"}
+   page: BTP expands drone capability with launch of seventh remote site · https://www.suasnews.com/2026/08/btp-expands-drone-capability-with-launch-of-seventh-remote-site/ · published 2026-08-20 · [c3e6159b-e8e6-45b9-bcf7-89e4ab294f5b]
+   - role = "BTP Chief Constable" · words: "BTP Chief Constable Lucy D’Orsi said: “We’re just over a year on from our first site launch in Leeds"
+     second reader: The page identifies Lucy D’Orsi as BTP Chief Constable.
+   - proofType = "quoted" · words: "BTP Chief Constable Lucy D’Orsi said: “We’re just over a year on from our first site launch in Leeds"
+     second reader: Lucy D’Orsi is explicitly introduced with “said” before her quoted remarks.
+   ids: 3eecfdf2-dc30-4e63-b889-cb5646bdcf1c,0cb97bab-18ea-4e82-b53c-4b2765c7ae68
+
+#63 people · second reader: ok · {"role":"Chief Constable","proofType":"quoted"}
+   page: Police Professional | BTP first force to launch remote ‘drone in a box’ capability · https://policeprofessional.com/news/btp-first-force-to-launch-remote-drone-in-a-box-capability/ · published 2026-11-11 · [e40767b4-960e-46bf-ad6b-19089a6ef689]
+   - role = "Chief Constable" · words: "Chief Constable Lucy D’Orsi said: “Our new ‘drone in a box’ capability is going to be transformational to our ability to reduce disruption across the rail network."
+     second reader: The passage names Lucy D’Orsi as Chief Constable.
+   - proofType = "quoted" · words: "Chief Constable Lucy D’Orsi said: “Our new ‘drone in a box’ capability is going to be transformational to our ability to reduce disruption across the rail network."
+     second reader: The passage directly quotes Lucy D’Orsi.
+   ids: 4db7d911-6abd-4693-96b8-d662fd5eead9,f65d4501-f64d-41e0-af29-b8abf3263005
+
+#64 people · second reader: ok · {"role":"Chief Constable","proofType":"quoted"}
+   page: Police Professional | BTP expands remote drone network · https://policeprofessional.com/news/btp-expands-remote-drone-network/ · published 2026-11-11 · [47a4f7cd-8936-4aaf-810a-c7089d182ce1]
+   - role = "Chief Constable" · words: "Chief Constable Lucy D’Orsi"
+     second reader: The page names Lucy D’Orsi as Chief Constable.
+   - proofType = "quoted" · words: "Chief Constable Lucy D’Orsi said the remote capability was helping the force “reach incidents faster, make better-informed decisions and minimise disruption to the railway while keeping people safe”."
+     second reader: The passage attributes the quoted statement to Lucy D’Orsi.
+   ids: aa2a97fd-b815-420e-b79f-7b80b1d24bb7,c1ad8182-8abe-4786-b00e-d1577b0f9f73
+
+#65 people · second reader: ok · {"role":"Chief Constable of BTP"}
+   page: BTP becomes first police force to launch remote 'drone in a box' capability - Emergency Services Times · https://emergencyservicestimes.com/2025/05/06/btp-becomes-first-police-force-to-launch-remote-drone-in-a-box-capability/ · published 2025-05-05 · [1f292172-a3df-48b0-a0eb-69134b95f167]
+   - role = "Chief Constable of BTP" · words: "Chief Constable of BTP Lucy D’Orsi."
+     second reader: The page identifies Lucy D’Orsi as Chief Constable of BTP.
+   ids: 3c043306-15ef-4328-bb19-660e1038c37b
+
+#66 people · second reader: ok · {"role":"Chief Constable"}
+   page: British Transport Police Pioneers Remote 'Drone in a Box' Technology to Enhance Rail Safety - Iprosurv · https://iprosurv.com/british-transport-police-pioneers-remote-drone-in-a-box-technology-to-enhance-rail-safety/ · published 2025-05-13 · [c774b9ed-bd79-4cb2-8e9e-f1715ac01494]
+   - role = "Chief Constable" · words: "Chief Constable Lucy D’Orsi highlighted the transformative potential of this technology:"
+     second reader: The page identifies Lucy D’Orsi as Chief Constable.
+   ids: edcb8767-2966-48ca-81e5-61f8a0e1f752
+
+#67 date · second reader: wrong · {}
+   page: BTP expands drone capability with launch of seventh remote site | British Transport Police · https://www.btp.police.uk/news/btp/news/england/btp-expands-drone-capability-with-launch-of-seventh-remote-site/ · published 2026-11-05 · [e1f0fde9-dd2b-4b29-820c-ee3a25a8f2f3]
+   - date = "2025-04" · words: "Since launching our first site in Leeds in April 2025"
+     second reader: The page says April 2025, not the partial date value 2025-04.
+   ids: 63ac7605-edcb-41e7-81c7-fe10701488f3
+
+#68 date · second reader: ok · {}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/86431fbd-5705-4ae5-8be4-069d4da3ac34.json (text of the organiser's page) · secura://pasted_text/1fd310f4f22683f3fbe6c46020837105e85a2ecddf0a0ae2e175bf87b35a9cfb · published 2026-11-05 · [9c0fc403-d503-4268-8c4a-300c5e6bbd1a]
+   - date = "2024-01-24" · words: ""date": "2024-01-24T00:00:00Z""
+     second reader: The award date is 2024-01-24.
+   ids: a5e443ee-9673-4c86-a50a-d519146692fb
+
+#69 date · second reader: ok · {}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191.json (text of the organiser's page) · secura://pasted_text/1afa4cefbb40a04e9e568210df7e1844717a60b975f9a262d0d0114ef18eb24c · published 2026-11-05 · [dfd80c2c-3aaa-4b5c-bd9a-2204740f2646]
+   - date = "2025-09-03" · words: ""startDate": "2025-09-03T00:00:00+01:00""
+     second reader: The contract period start date is 2025-09-03.
+   ids: d814d7e7-cc4d-42b4-a401-74680e085975
+
+#70 date · second reader: ok · {}
+   page: Drone Consult — Defense Drone Intelligence · https://drone-consult.com/organizations/a8d93709-2592-46ef-bc23-d76633233a2b · published 2026-11-10 · [ceb19b94-5253-4de3-951c-f27820b5398f]
+   - date = "2024-06-06" · words: "AwardedWon by iRed LimitedGBP 26KAwarded 6 Jun 2024"
+     second reader: The passage states the award date as 6 Jun 2024.
+   ids: d89d531a-c643-4f9e-a6fd-dc64eefad11e
+
+#71 date · second reader: ok · {}
+   page: Drone Consult — Defense Drone Intelligence · https://drone-consult.com/organizations/a8d93709-2592-46ef-bc23-d76633233a2b · published 2026-11-10 · [ceb19b94-5253-4de3-951c-f27820b5398f]
+   - date = "2024-01-24" · words: "AwardedWon by iRed LimitedGBP 37KAwarded 24 Jan 2024"
+     second reader: The passage states the award date as 24 Jan 2024.
+   ids: e3890728-d80e-484a-a0e5-1dbf1a3d3508
+
+#72 date · second reader: ok · {}
+   page: Drone Consult — Defense Drone Intelligence · https://drone-consult.com/organizations/a8d93709-2592-46ef-bc23-d76633233a2b · published 2026-11-10 · [ceb19b94-5253-4de3-951c-f27820b5398f]
+   - date = "2022-05-23" · words: "AwardedWon by Vantage UAV LimitedGBP 33KAwarded 23 May 2022"
+     second reader: The passage states the award date as 23 May 2022.
+   ids: e5ba6f27-2746-4aa8-b72d-c9d51a808f79
+
+#73 date · second reader: ok · {}
+   page: How 'groundbreaking' drones are combatting trespassing on railway | ITV News · https://www.itv.com/news/granada/2026-08-18/how-groundbreaking-drones-are-combatting-trespassing-on-railway · published 2026-08-19 · [f562d2c6-96de-49b6-b351-b4922301094a]
+   - date = "2025-05" · words: "First introduced in May 2025, the "drone in a box" system places the small aircraft inside weatherproof pods positioned alongside key railway tracks."
+     second reader: The page says the system was first introduced in May 2025.
+   ids: cb9b1669-f7dd-4b00-a60f-4dd5810fbadb

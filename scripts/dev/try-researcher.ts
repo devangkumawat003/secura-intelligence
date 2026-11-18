@@ -43,7 +43,7 @@ async function main() {
       const data = buf.slice(0, cut).replace(/^data: /, "");
       buf = buf.slice(cut + 2);
       if (data === "[DONE]") continue;
-      const ev = JSON.parse(data) as { type: string; delta?: string; toolName?: string; input?: unknown; output?: { summary?: string }; errorText?: string; messageMetadata?: unknown };
+      const ev = JSON.parse(data) as { type: string; delta?: string; toolName?: string; input?: unknown; output?: { summary?: string }; errorText?: string; messageMetadata?: unknown; toolCallId?: string };
       if (ev.type === "text-delta") line += ev.delta ?? "";
       else {
         if (line) {
@@ -53,6 +53,7 @@ async function main() {
         if (ev.type === "tool-input-available") console.log(`→ ${ev.toolName} ${JSON.stringify(ev.input).slice(0, 200)}`);
         else if (ev.type === "tool-output-available") console.log(`← ${(ev.output?.summary ?? "").split("\n")[0]?.slice(0, 200)}`);
         else if (ev.type === "error" || ev.type === "tool-output-error") console.log(`! ${ev.errorText}`);
+        else if (ev.type === "tool-approval-request") console.log(`⏸ waiting for Approve (${ev.toolCallId})`);
         else if (ev.type === "finish") console.log(`finish ${JSON.stringify(ev.messageMetadata ?? {})}`);
       }
     }

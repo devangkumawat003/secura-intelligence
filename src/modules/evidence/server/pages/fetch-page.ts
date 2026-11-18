@@ -119,7 +119,10 @@ const safeLookup: LookupFunction = (hostname, options, callback) => {
 
 type RawResponse = { status: number; headers: IncomingMessage["headers"]; body: Buffer | null };
 
-function request(url: URL, signal: AbortSignal, readBody: boolean): Promise<RawResponse> {
+type RequestOptions = { accept: string; maxBytes: number };
+const PAGE_REQUEST: RequestOptions = { accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1", maxBytes: FETCH_LIMITS.maxBytes };
+
+function request(url: URL, signal: AbortSignal, readBody: boolean, opts: RequestOptions = PAGE_REQUEST): Promise<RawResponse> {
   const mod = url.protocol === "https:" ? https : http;
   return new Promise((resolve, reject) => {
     const req = mod.request(
@@ -130,7 +133,7 @@ function request(url: URL, signal: AbortSignal, readBody: boolean): Promise<RawR
         signal,
         headers: {
           "user-agent": FETCH_LIMITS.userAgent,
-          accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1",
+          accept: opts.accept,
           "accept-encoding": "gzip, deflate, br",
           "accept-language": "*",
         },
@@ -142,10 +145,11 @@ function request(url: URL, signal: AbortSignal, readBody: boolean): Promise<RawR
           resolve({ status, headers: res.headers, body: null });
           return;
         }
+        const tooLarge = `The ${opts === PAGE_REQUEST ? "page" : "file"} is larger than ${Math.round(opts.maxBytes / 1_048_576)} MB.`;
         const declared = Number(res.headers["content-length"] ?? "0");
-        if (declared > FETCH_LIMITS.maxBytes) {
+        if (declared > opts.maxBytes) {
           res.destroy();
-          reject(new FetchPageError("too_large", "The page is larger than 5 MB."));
+          reject(new FetchPageError("too_large", tooLarge));
           return;
         }
         const enc = String(res.headers["content-encoding"] ?? "").toLowerCase();
@@ -161,10 +165,10 @@ function request(url: URL, signal: AbortSignal, readBody: boolean): Promise<RawR
         let size = 0;
         stream.on("data", (chunk: Buffer) => {
           size += chunk.length;
-          if (size > FETCH_LIMITS.maxBytes) {
+          if (size > opts.maxBytes) {
             res.destroy();
             stream.destroy();
-            reject(new FetchPageError("too_large", "The page is larger than 5 MB."));
+            reject(new FetchPageError("too_large", tooLarge));
             return;
           }
           chunks.push(chunk);
@@ -262,4 +266,45 @@ export async function fetchAndCleanPage(rawUrl: string): Promise<CleanedPage> {
     normalizedUrl: normalizeUrl(fetched.finalUrl),
     contentHash: contentHash(page.text),
   };
+}
+
+/** The URL's shape and every address its host resolves to are public (the same checks as a page fetch). */
+export async function assertPublicUrl(rawUrl: string): Promise<URL> {
+  const url = checkUrlShape(rawUrl);
+  await assertPublicHost(url);
+  return url;
+}
+
+export type FetchedBinary = { finalUrl: string; contentType: string; bytes: Buffer };
+
+/**
+ * SSRF-safe download of a media file (an image found on a saved page, S-local-53): the same address checks,
+ * redirect handling and deadline as a page, its own size cap, and only the content types asked for.
+ */
+export async function fetchPublicBinary(rawUrl: string, opts: { maxBytes: number; types: readonly string[]; timeoutMs?: number }): Promise<FetchedBinary> {
+  const signal = AbortSignal.timeout(opts.timeoutMs ?? FETCH_LIMITS.timeoutMs);
+  const req: RequestOptions = { accept: `${opts.types.join(",")};q=1.0,*/*;q=0.1`, maxBytes: opts.maxBytes };
+  let url = checkUrlShape(rawUrl);
+  for (let hop = 0; hop <= FETCH_LIMITS.maxRedirects; hop++) {
+    await assertPublicHost(url);
+    let res: RawResponse;
+    try {
+      res = await request(url, signal, true, req);
+    } catch (err) {
+      if (err instanceof FetchPageError) throw err;
+      if (signal.aborted || (err instanceof Error && err.name === "AbortError")) throw new FetchPageError("timeout", "The file took too long to download.");
+      throw new FetchPageError("network", `Could not download the file: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.location;
+      if (!location) throw new FetchPageError("http_error", `The site answered ${res.status} without a redirect target.`);
+      url = checkUrlShape(new URL(location, url).toString());
+      continue;
+    }
+    if (res.status < 200 || res.status >= 300) throw new FetchPageError("http_error", `The site answered HTTP ${res.status}.`);
+    const contentType = String(res.headers["content-type"] ?? "").split(";")[0]?.trim().toLowerCase() ?? "";
+    if (!opts.types.includes(contentType)) throw new FetchPageError("unsupported_type", `This address returns ${contentType || "an unknown type"}.`);
+    return { finalUrl: url.toString(), contentType, bytes: res.body ?? Buffer.alloc(0) };
+  }
+  throw new FetchPageError("too_many_redirects", "The file redirected more than 5 times.");
 }

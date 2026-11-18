@@ -1,0 +1,12 @@
+{
+  "country": "BA",
+  "not_included": [
+    {"native_name": "Cantonal ministries of interior (8 not yet in: Unsko-sanski, Posavski, Bosansko-podrinjski, Srednjobosanski, Hercegovačko-neretvanski, Zapadnohercegovački, Sarajevo, Kanton 10)", "proof_url": "https://fbihvlada.gov.ba/bs/korisni-linkovi", "reason": "Real buyers (map §B), but no saved page gives each ministry's full native name (Croatian-language cantons write 'unutarnjih poslova' and 'Županija'); the canton sites show only 'Ministarstvo unutrašnjih poslova'. Gap: save each cantonal MUP's own page, then import with the canton as parent."},
+    {"native_name": "Kantonalne uprave civilne zaštite (10)", "proof_url": "https://fbihvlada.gov.ba/bs/korisni-linkovi", "reason": "Same as the cantonal MUPs: short names only on the canton sites (Tuzla, Zenica-Doboj, Srednjobosanski seen). Gap."},
+    {"native_name": "Policijske uprave / centri javne bezbjednosti of MUP RS; Policija Brčko distrikta BiH", "proof_url": "https://mup.vladars.rs/", "reason": "mup.vladars.rs timed out (also through Firecrawl, no Wayback copy). MUP RS (existing) buys centrally. Gap."},
+    {"native_name": "Grad Sarajevo", "proof_url": "http://fzs.ba/wp-content/uploads/2026/01/Sifarnik-JLS-i-naseljenih-mjesta-u-F-BiH_stanje31122025.xlsx", "reason": "Not a separate JLS in the FZS code list (its four municipalities are); city of Sarajevo needs its own proof page. Gap."},
+    {"native_name": "Uprava za indirektno oporezivanje BiH; Ministarstvo odbrane BiH and OS BiH; Agencija za policijsku podršku", "proof_url": "https://msb.gov.ba/hr/o-ministarstvu", "reason": "Not on a saved page in this pass. Gap."},
+    {"native_name": "Airports (Sarajevo, Banja Luka, Tuzla, Mostar), JP Šume Republike Srpske and FBiH cantonal forest companies, national parks (Sutjeska, Kozara, Una, Drina), EMS institutes, professional fire units, GSS BiH", "proof_url": "https://fbihvlada.gov.ba/bs/korisni-linkovi", "reason": "No official list page read (TED has no BiH buyers of their own; e-Nabavke ejn.gov.ba did not answer). Gap."},
+    {"native_name": "Mjesne zajednice; naseljena mjesta (3,300 in FBiH)", "proof_url": "http://fzs.ba/wp-content/uploads/2026/01/Sifarnik-JLS-i-naseljenih-mjesta-u-F-BiH_stanje31122025.xlsx", "reason": "Parts of the JLS (account)."}
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "country": "MK",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Агенција за цивилно воздухопловство (ACV / CAA)",
+    "url": "https://drone.gov.mk/"
+  },
+  "stateOperations": {
+    "summary": "The 2024 aviation law applies to state aircraft only where it says so; state unmanned aircraft fly under special conditions set by the interior minister and others (two-column PDF, hard to read).",
+    "published": "nothing found about state drone operations.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page d2fb858e (address in the database)",
+        "words": "Државен воздухоплов без екипаж може да лета",
+        "english": "A state unmanned aircraft may fly [under special conditions] (Закон за воздухопловство 14/2024)"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Статистика на летови",
+      "nameEnglish": "Flight statistics",
+      "publisher": "Агенција за цивилно воздухопловство",
+      "url": "https://drone.gov.mk/app/flight_statistics.php",
+      "kind": "statistics",
+      "format": "html_table",
+      "access": "firecrawl_only",
+      "rowsSeen": 0,
+      "columns": [
+        "Оператори",
+        "Дронови",
+        "Летови вкупно",
+        "Часови во воздух",
+        "Летови во периодот"
+      ],
+      "publicSafetyRows": "not shown (counts only)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "live (period filter 7/30/90/365 days)",
+      "connector": "not usable for permits: counts only",
+      "evidence": [
+        {
+          "url": "https://drone.gov.mk/app/flight_statistics.php",
+          "words": "1,753 Оператори 1,658 Дронови 11,630 Летови вкупно",
+          "english": "1,753 operators, 1,658 drones, 11,630 flights in total"
+        }
+      ],
+      "notes": "drone.gov.mk refused a plain connection on 18 Nov 2026; Firecrawl read it."
+    },
+    {
+      "name": "УАС — Резервација на воздушен простор",
+      "nameEnglish": "UAS airspace reservation (public live map)",
+      "publisher": "Агенција за цивилно воздухопловство",
+      "url": "https://drone.gov.mk/app/public_map.php",
+      "kind": "flight_area",
+      "format": "map",
+      "access": "firecrawl_only",
+      "rowsSeen": 0,
+      "columns": [],
+      "publicSafetyRows": "not shown",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "live",
+      "connector": "not usable yet: a live map of active and planned flights and zones; whether it shows the operator was not tested",
+      "evidence": [
+        {
+          "url": "https://drone.gov.mk/app/public_map.php",
+          "words": "2Активни летови 13Планирани летови 0Планирани зони 1Активни зони 52Трајни зони",
+          "english": "2 active flights, 13 planned flights, 0 planned zones, 1 active zone, 52 permanent zones"
+        }
+      ],
+      "notes": "Every civil flight is announced here ('Најава на лет'), so repeated flights at one place could reveal a fixed site, if the map exposes flight positions."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A list of operators authorised in the specific category ('Операции во посебна категорија')",
+      "searched": [
+        "https://drone.gov.mk/ (#PK section and documents)",
+        "site:drone.gov.mk OR site:caa.gov.mk оператори посебна категорија листа одобренија беспилотни"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "drone.gov.mk shows a live map of announced flights. Should we test whether it exposes flight positions and operators (it would reveal fixed dock sites)?"
+  ]
+}

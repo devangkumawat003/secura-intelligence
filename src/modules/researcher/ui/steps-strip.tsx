@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircleIcon, Box, Button, CheckCircleIcon, ChevronDownIcon, ChevronUpIcon, Link, Spinner, Text } from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { AppLink } from "@/shared/ui/app-link";
+import Link from "next/link";
+import { Button, kitStyles as k } from "@/shared/kit";
+import s from "./researcher.module.css";
 import type { ToolOutput } from "../server/tools";
 
 /**
@@ -77,32 +77,27 @@ function StepDetail({ step }: { step: ToolStep }) {
   const out = asOutput(step.output);
   const summary = out?.summary ?? step.errorText ?? "";
   const rows = ["web_search", "site_search", "news_search", "tender_search"].includes(step.tool) ? searchRows(summary) : [];
+  const failed = isFailed(step);
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.1" paddingLeft="spacing.6" minWidth="0px">
-      <Text size="small" color={isFailed(step) ? "feedback.text.negative.intense" : "surface.text.gray.subtle"}>
+    <div className={s.indent}>
+      <span className={failed ? k.errorText : k.small}>
         {[isRunning(step) ? `${words(step.tool).running}…` : words(step.tool).done.replace(/^./, (c) => c.toUpperCase()), inputLine(step.input)].filter(Boolean).join(" · ")}
-      </Text>
+      </span>
       {rows.length > 0 ? (
-        <Box as="section" display="flex" flexDirection="column" gap="spacing.2" paddingTop="spacing.1">
+        <div className={k.stack} style={{ gap: "var(--s2)", paddingTop: "var(--s1)" }}>
           {rows.slice(0, 10).map((r) => (
-            <Box key={r.url} display="flex" flexDirection="column" minWidth="0px">
-              <Link href={r.url} target="_blank" rel="noreferrer noopener" size="small" icon={ACTION_ICONS.external} iconPosition="right">
+            <div key={r.url} className={k.stack} style={{ gap: 0, minWidth: 0 }}>
+              <a href={r.url} target="_blank" rel="noreferrer noopener" className={k.small}>
                 {r.title.length > 90 ? `${r.title.slice(0, 87)}…` : r.title}
-              </Link>
-              <Text size="xsmall" color="surface.text.gray.muted">
-                {[host(r.url), r.snippet && (r.snippet.length > 140 ? `${r.snippet.slice(0, 137)}…` : r.snippet)].filter(Boolean).join(" · ")}
-              </Text>
-            </Box>
+              </a>
+              <span className={k.small}>{[host(r.url), r.snippet && (r.snippet.length > 140 ? `${r.snippet.slice(0, 137)}…` : r.snippet)].filter(Boolean).join(" · ")}</span>
+            </div>
           ))}
-        </Box>
-      ) : (
-        summary && (
-          <Text size="small" color={isFailed(step) ? "feedback.text.negative.intense" : "surface.text.gray.muted"}>
-            {(summary.split("\n")[0] ?? "").slice(0, 240)}
-          </Text>
-        )
-      )}
-    </Box>
+        </div>
+      ) : summary ? (
+        <span className={failed ? k.errorText : k.small}>{(summary.split("\n")[0] ?? "").slice(0, 240)}</span>
+      ) : null}
+    </div>
   );
 }
 
@@ -111,60 +106,55 @@ export function StepsStrip({ steps }: { steps: ToolStep[] }) {
   const running = steps.find(isRunning);
   const failed = steps.filter(isFailed);
   const counts = new Map<string, number>();
-  for (const s of steps) counts.set(s.tool, (counts.get(s.tool) ?? 0) + 1);
+  for (const st of steps) counts.set(st.tool, (counts.get(st.tool) ?? 0) + 1);
   const summary = [...counts.entries()].map(([tool, n]) => `${words(tool).done}${n > 1 ? ` (${n})` : ""}`).join(" · ");
   const line = running ? `${words(running.tool).running}…${inputLine(running.input) ? ` ${inputLine(running.input)}` : ""}` : summary.replace(/^./, (c) => c.toUpperCase());
   const saved = steps
-    .filter((s) => s.tool === "open_and_save" && !isFailed(s))
-    .flatMap((s) => asOutput(s.output)?.links ?? [])
+    .filter((st) => st.tool === "open_and_save" && !isFailed(st))
+    .flatMap((st) => asOutput(st.output)?.links ?? [])
     .filter((l) => l.href.startsWith("/pages/"));
-  const links = [...new Map(steps.flatMap((s) => asOutput(s.output)?.links ?? []).filter((l) => !l.href.startsWith("/pages/")).map((l) => [l.href, l])).values()].slice(0, 3);
+  const links = [...new Map(steps.flatMap((st) => asOutput(st.output)?.links ?? []).filter((l) => !l.href.startsWith("/pages/")).map((l) => [l.href, l])).values()].slice(0, 3);
+  const cut = (label: string) => (label.length > 50 ? `${label.slice(0, 47)}…` : label);
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.2" paddingY="spacing.3" paddingX="spacing.4" borderRadius="medium" backgroundColor="surface.background.gray.moderate" minWidth="0px">
-      <Box display="flex" alignItems="center" gap="spacing.3" minWidth="0px">
-        <Box aria-hidden display="flex" flexShrink={0}>
-          {running ? <Spinner size="medium" accessibilityLabel="Working" /> : failed.length ? <AlertCircleIcon size="medium" color="feedback.icon.notice.intense" /> : <CheckCircleIcon size="medium" color="surface.icon.gray.muted" />}
-        </Box>
-        <Box flex="1" minWidth="0px">
-          <Text size="small" color="surface.text.gray.subtle">
-            {line}
-          </Text>
-        </Box>
-        <Button size="small" variant="tertiary" icon={open ? ChevronUpIcon : ChevronDownIcon} iconPosition="right" onClick={() => setOpen((v) => !v)}>
+    <div className={s.strip}>
+      <div className={s.stripHead}>
+        <span className={s.dot} data-state={running ? "running" : failed.length ? "failed" : "done"} aria-hidden="true" />
+        <span className={s.stripLine}>{line}</span>
+        <Button variant="text" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {open ? "Hide steps" : `Show steps (${steps.length})`}
         </Button>
-      </Box>
-      {!open && failed.map((s) => <StepDetail key={s.id} step={s} />)}
-      {saved.length > 0 && (
-        <Box display="flex" gap="spacing.3" flexWrap="wrap" alignItems="center" paddingLeft="spacing.7" minWidth="0px">
-          <Text size="small" color="surface.text.gray.muted">
-            Saved:
-          </Text>
-          {saved.slice(0, 4).map((l) => (
-            <AppLink key={l.href} href={l.href} size="small">
-              {l.label.length > 50 ? `${l.label.slice(0, 47)}…` : l.label}
-            </AppLink>
+      </div>
+      {!open && failed.map((st) => <StepDetail key={st.id} step={st} />)}
+      {saved.length > 0 ? (
+        <p className={k.small} style={{ paddingLeft: "var(--s5)" }}>
+          {"Saved: "}
+          {saved.slice(0, 4).map((l, i) => (
+            <span key={l.href}>
+              {i > 0 ? " · " : ""}
+              <Link href={l.href}>{cut(l.label)}</Link>
+            </span>
           ))}
-          {saved.length > 4 && <Text size="small" color="surface.text.gray.muted">{`+${saved.length - 4}`}</Text>}
-        </Box>
-      )}
-      {open && (
-        <Box display="flex" flexDirection="column" gap="spacing.3" paddingTop="spacing.1">
-          {steps.map((s) => (
-            <StepDetail key={s.id} step={s} />
+          {saved.length > 4 ? ` +${saved.length - 4}` : ""}
+        </p>
+      ) : null}
+      {open ? (
+        <div className={k.stack} style={{ gap: "var(--s3)", paddingTop: "var(--s1)" }}>
+          {steps.map((st) => (
+            <StepDetail key={st.id} step={st} />
           ))}
-        </Box>
-      )}
-      {!running && links.length > 0 && (
-        <Box display="flex" gap="spacing.4" flexWrap="wrap" paddingLeft="spacing.7">
-          {links.map((l) => (
-            <AppLink key={l.href} href={l.href} size="small">
-              {l.label.length > 50 ? `${l.label.slice(0, 47)}…` : l.label}
-            </AppLink>
+        </div>
+      ) : null}
+      {!running && links.length > 0 ? (
+        <p className={k.small} style={{ paddingLeft: "var(--s5)" }}>
+          {links.map((l, i) => (
+            <span key={l.href}>
+              {i > 0 ? " · " : ""}
+              <Link href={l.href}>{cut(l.label)}</Link>
+            </span>
           ))}
-        </Box>
-      )}
-    </Box>
+        </p>
+      ) : null}
+    </div>
   );
 }

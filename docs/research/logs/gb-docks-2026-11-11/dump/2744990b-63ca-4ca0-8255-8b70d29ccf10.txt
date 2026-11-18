@@ -1,0 +1,19 @@
+Dyfed-Powys Police | Dyfed-Powys Police · 3 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones, helicopter and fleet 501/2025 (Wayback Machine copy of 2025-08-12) · https://web.archive.org/web/20250812021023/https://www.dyfed-powys.police.uk/foi-ai/dyfed-powys-police/disclosure-2025/july/drones-helicopter-and-fleet-5012025/ · published 2026-11-11 · [4b265824-43ef-4494-8694-9bc7a44d73c8]
+   - stage = "deployed" · words: "Yes, we deploy drones in accordance with the Civil Aviation Authority's Operational Authorisation."
+     second reader: The response explicitly says the force deploys drones under the stated authorisation.
+   ids: fa38e4c3-ecc7-4718-9478-b44123562eaf
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Drones 299/2026 | Dyfed-Powys Police · https://www.dyfed-powys.police.uk/foi-ai/dyfed-powys-police/disclosure-2026/april/drones-2992026/ · published 2026-11-11 · [893cf237-9fa4-4cd2-8e5e-a247d4bac6ba]
+   - stage = "deployed" · words: "The drone platforms currently in operational use"
+     second reader: “Currently in operational use” supports the deployed stage.
+   ids: ac8dc301-5170-46fb-a240-9d38363757f1
+
+#3 money/tender · second reader: wrong · {"tender.estimatedValue":"£450 per person"}
+   page: Drones, helicopter and fleet 501/2025 (Wayback Machine copy of 2025-08-12) · https://web.archive.org/web/20250812021023/https://www.dyfed-powys.police.uk/foi-ai/dyfed-powys-police/disclosure-2025/july/drones-helicopter-and-fleet-5012025/ · published 2026-11-11 · [4b265824-43ef-4494-8694-9bc7a44d73c8]
+   - tender.estimatedValue = "£450 per person" · words: "£450 per person. The course is a five day initial course – 9am – 5pm."
+     second reader: £450 per person is a training-course cost, not a tender estimated value.
+   ids: 0d01baf5-d604-4b37-a261-a74345415961

@@ -1,38 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ComponentRef, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import type { UIMessage } from "ai";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  ActionList,
-  ActionListItem,
-  ActionListItemIcon,
-  ActionListSection,
-  Badge,
-  Box,
-  Button,
-  CloseIcon,
-  Drawer,
-  DrawerBody,
-  DrawerHeader,
-  Dropdown,
-  DropdownIconButton,
-  DropdownOverlay,
-  MaximizeIcon,
-  MessageSquareIcon,
-  MoreHorizontalIcon,
-  PlusIcon,
-  SparklesIcon,
-  Text,
-  TextArea,
-  Tooltip,
-  TooltipInteractiveWrapper,
-} from "@razorpay/blade/components";
+import { Button, kitStyles as k } from "@/shared/kit";
 import { useAssistantPanel } from "@/shared/ui/assistant-panel";
-import { HEADER_BAR_HEIGHT } from "@/shared/ui/brand-logo";
 import type { ThreadRow } from "../server/threads";
 import { recentThreadsAction, threadMessagesAction } from "../server/ui-actions";
 import { ResearcherChat } from "./chat";
+import s from "./researcher.module.css";
 
 /**
  * The Researcher beside every page (owner, 1 Nov 2026; side-panel audit the same day).
@@ -41,6 +18,8 @@ import { ResearcherChat } from "./chat";
  * closing the panel and a page reload (its id in sessionStorage, its messages from the
  * server); a Recent menu continues an earlier one; the top-bar button says when the
  * Researcher is working or waiting for an approval while the panel is closed.
+ * V7 kit (V7-11a): the drawer is a plain fixed panel. While closed it is `hidden`
+ * (the chat stays mounted); it never marks the page aria-hidden.
  */
 const STORE_KEY = "researcher.panel.thread";
 const newId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}`);
@@ -67,16 +46,17 @@ const noSubscribe = () => () => {};
 
 export function ResearcherDock() {
   const { open, setOpen, docked, width } = useAssistantPanel();
-  // The panel renders only in the browser: Blade's non-lazy Drawer renders its body on the client but not on the
-  // server, which broke hydration on every page (P12 e2e, 2 Nov 2026). It is closed on first paint, so nothing changes.
+  // The panel renders only in the browser (it depends on the screen width); it is closed on first paint.
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
   const pathname = usePathname();
   const router = useRouter();
   const [thread, setThread] = useState<{ id: string; messages: UIMessage[]; mount: number } | null>(null);
   const [chatState, setChatState] = useState<ChatState>({ busy: false, waiting: false, title: null });
   const [recent, setRecent] = useState<ThreadRow[] | null>(null);
-  const buttonRef = useRef<ComponentRef<typeof Button> | null>(null);
-  const composerRef = useRef<ComponentRef<typeof TextArea> | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const composerRef = useRef<HTMLTextAreaElement | null>(null);
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const restoring = useRef(false);
 
   const startThread = useCallback((id: string, messages: UIMessage[]) => {
@@ -127,49 +107,90 @@ export function ResearcherDock() {
       .catch(() => undefined);
   }, [docked, thread]);
 
+  // Clicking outside the Conversations menu closes it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onDoc = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest(`.${s.menu},[aria-haspopup="menu"]`)) setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    return () => document.removeEventListener("mousedown", onDoc);
+  }, [menuOpen]);
+
   // The full page has its own chat.
   if (pathname?.startsWith("/researcher")) return null;
 
+  const openMenu = () => {
+    setMenuOpen((v) => !v);
+    if (!menuOpen) void recentThreadsAction().then(setRecent).catch(() => setRecent([]));
+  };
+  const others = (recent ?? []).filter((r) => r.id !== thread?.id);
   const menu = (
-    <Dropdown
-      onOpenChange={(isOpen) => {
-        if (isOpen) void recentThreadsAction().then(setRecent).catch(() => setRecent([]));
-      }}
-    >
-      <DropdownIconButton icon={MoreHorizontalIcon} accessibilityLabel="Conversations: new, recent, full page" size="medium" />
-      <DropdownOverlay>
-        <ActionList>
-          <ActionListItem title="New conversation" value="new" leading={<ActionListItemIcon icon={PlusIcon} />} onClick={() => startThread(newId(), [])} />
-          <ActionListItem
-            title="Open on the full page"
-            value="full"
-            leading={<ActionListItemIcon icon={MaximizeIcon} />}
+    <div style={{ position: "relative" }}>
+      <Button variant="text" aria-haspopup="menu" aria-expanded={menuOpen} aria-label="Conversations: new, recent, full page" onClick={openMenu}>
+        Conversations
+      </Button>
+      {menuOpen ? (
+        <div
+          role="menu"
+          aria-label="Conversations"
+          className={s.menu}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              setMenuOpen(false);
+            }
+          }}
+        >
+          <button
+            type="button"
+            role="menuitem"
             onClick={() => {
+              setMenuOpen(false);
+              startThread(newId(), []);
+            }}
+          >
+            New conversation
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setMenuOpen(false);
               setOpen(false);
               router.push(thread ? `/researcher?c=${thread.id}` : "/researcher");
             }}
-          />
-          <ActionListSection title="Recent">
-            {(recent ?? []).filter((t) => t.id !== thread?.id).length === 0 ? (
-              <ActionListItem title={recent === null ? "Loading…" : "No earlier conversations"} value="none" isDisabled />
-            ) : (
-              (recent ?? [])
-                .filter((t) => t.id !== thread?.id)
-                .map((t) => (
-                  <ActionListItem
-                    key={t.id}
-                    value={t.id}
-                    title={short(t.title, 48)}
-                    description={when(t.lastMessageAt)}
-                    leading={<ActionListItemIcon icon={MessageSquareIcon} />}
-                    onClick={() => void threadMessagesAction(t.id).then((m) => startThread(t.id, m)).catch(() => undefined)}
-                  />
-                ))
-            )}
-          </ActionListSection>
-        </ActionList>
-      </DropdownOverlay>
-    </Dropdown>
+          >
+            Open on the full page
+          </button>
+          <div className={s.menuGroup} role="presentation">
+            Recent
+          </div>
+          {others.length === 0 ? (
+            <button type="button" role="menuitem" disabled>
+              {recent === null ? "Loading…" : "No earlier conversations"}
+            </button>
+          ) : (
+            others.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuOpen(false);
+                  void threadMessagesAction(r.id)
+                    .then((m) => startThread(r.id, m))
+                    .catch(() => undefined);
+                }}
+              >
+                <span>{short(r.title, 48)}</span>
+                <span className={k.small}>{when(r.lastMessageAt)}</span>
+              </button>
+            ))
+          )}
+        </div>
+      ) : null}
+    </div>
   );
 
   const chat: ReactNode = thread && (
@@ -186,85 +207,89 @@ export function ResearcherDock() {
   );
   const conversationTitle = chatState.title ? short(chatState.title, 60) : "New conversation";
 
+  // Escape closes the panel, unless it was meant for an open menu inside it.
+  const onPanelKey = (e: ReactKeyboardEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement;
+    if (e.key === "Escape" && !e.defaultPrevented && !target.closest('[role="menu"],[role="listbox"],dialog')) {
+      setMenuOpen(false);
+      hide();
+      return;
+    }
+    // The narrow-screen drawer keeps Tab inside it while open.
+    if (e.key === "Tab" && !docked && drawerRef.current) {
+      const items = [...drawerRef.current.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),textarea,input,select,[tabindex]:not([tabindex="-1"])')];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  };
+
+  const head = (
+    <div className={s.panelHead}>
+      <div className={s.panelTitle}>
+        <b>Researcher</b>
+        <span className={k.small}>{conversationTitle}</span>
+      </div>
+      {menu}
+      <Button variant="text" aria-label="Close the Researcher (Escape)" onClick={hide}>
+        Close
+      </Button>
+    </div>
+  );
+
   return (
     <>
-      <Box display="flex" alignItems="center" gap="spacing.2">
-        {!open && chatState.busy && (
-          <Badge size="small" color="information">
-            Working…
-          </Badge>
-        )}
-        {!open && !chatState.busy && chatState.waiting && (
-          <Badge size="small" color="notice">
-            Needs your approval
-          </Badge>
-        )}
-        <Tooltip content={open ? "Close the Researcher (⌘J)" : "Open the Researcher next to this page (⌘J)"}>
-          <TooltipInteractiveWrapper>
-            <Button ref={buttonRef} size="small" variant={open ? "tertiary" : "secondary"} icon={SparklesIcon} onClick={open ? hide : show}>
-              Researcher
-            </Button>
-          </TooltipInteractiveWrapper>
-        </Tooltip>
-      </Box>
-
-      {!mounted ? null : docked ? (
-        // A side column, not a dialog: the page stays usable beside it.
-        <Box
-          position="fixed"
-          top={HEADER_BAR_HEIGHT}
-          right="spacing.0"
-          bottom="spacing.0"
-          width={width}
-          zIndex={10}
-          display={open ? "flex" : "none"}
-          flexDirection="column"
-          backgroundColor="surface.background.gray.subtle"
-          borderLeftWidth="thin"
-          borderLeftColor="surface.border.gray.muted"
+      <div className={s.topButton}>
+        {!open && chatState.busy ? <span className={k.small}>Working…</span> : null}
+        {!open && !chatState.busy && chatState.waiting ? <span className={k.small}>Needs your approval</span> : null}
+        <Button
+          ref={buttonRef}
+          variant={open ? "text" : "secondary"}
+          title={open ? "Close the Researcher (⌘J)" : "Open the Researcher next to this page (⌘J)"}
+          aria-expanded={open}
+          onClick={open ? hide : show}
         >
-          <section
-            aria-label="Researcher"
-            onKeyDown={(e) => {
-              // Escape closes the panel, unless it was meant for an open menu or list inside it.
-              const t = e.target as HTMLElement;
-              if (e.key === "Escape" && !e.defaultPrevented && !t.closest('[role="menu"],[role="listbox"],[role="dialog"],[aria-expanded="true"]')) hide();
-            }}
-            style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}
-          >
-            <Box display="flex" alignItems="center" gap="spacing.3" paddingX="spacing.5" paddingY="spacing.3" borderBottomWidth="thin" borderBottomColor="surface.border.gray.muted">
-              <SparklesIcon size="medium" color="surface.icon.primary.normal" />
-              <Box flex="1" minWidth="0px" display="flex" flexDirection="column">
-                <Text size="medium" weight="semibold">
-                  Researcher
-                </Text>
-                <Text size="small" color="surface.text.gray.muted" truncateAfterLines={1}>
-                  {conversationTitle}
-                </Text>
-              </Box>
-              {menu}
-              <Button size="medium" variant="tertiary" icon={CloseIcon} accessibilityLabel="Close the Researcher (Escape)" onClick={hide} />
-            </Box>
-            <Box flex="1" minHeight="0px" paddingX="spacing.5" paddingBottom="spacing.4">
-              {chat}
-            </Box>
-          </section>
-        </Box>
+          Researcher
+        </Button>
+      </div>
+
+      {/* Portalled to <body>: the top bar uses backdrop-filter, which makes it the containing block of
+          position: fixed children, so the dock rendered inside it was drawn in the top bar (18 Nov 2026). */}
+      {!mounted
+        ? null
+        : createPortal(
+            docked ? (
+        // A side column, not a dialog: the page stays usable beside it.
+        <section aria-label="Researcher" className={s.dock} style={{ width }} hidden={!open} onKeyDown={onPanelKey}>
+          {head}
+          <div className={s.panelBody}>{chat}</div>
+        </section>
       ) : (
-        <Drawer isOpen={open} onDismiss={hide} showOverlay isLazy={false} initialFocusRef={composerRef} accessibilityLabel="Researcher">
-          <DrawerHeader title="Researcher" subtitle={conversationTitle} />
-          <DrawerBody>
-            <Box display="flex" flexDirection="column" height="100%" minHeight="0px" gap="spacing.2">
-              <Box display="flex" justifyContent="flex-end">
-                {menu}
-              </Box>
-              <Box flex="1" minHeight="0px">
-                {chat}
-              </Box>
-            </Box>
-          </DrawerBody>
-        </Drawer>
-      )}
+        <>
+          {open ? <button type="button" className={s.scrim} aria-label="Close the Researcher" tabIndex={-1} onClick={hide} /> : null}
+          <section
+            ref={drawerRef}
+            role="dialog"
+            aria-modal={open ? "true" : undefined}
+            aria-label="Researcher"
+            className={s.drawer}
+            hidden={!open}
+            onKeyDown={onPanelKey}
+          >
+            {head}
+            <div className={s.panelBody}>{chat}</div>
+          </section>
+        </>
+      ),
+            document.body,
+          )}
     </>
   );
 }

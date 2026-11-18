@@ -1,62 +1,112 @@
 import { describe, expect, it } from "vitest";
-import { currentStage, futureIntentPhrases, stageWordingViolation, type StageClaimInput } from "./stage";
+import { currentStage, dockStage, futureIntentPhrases, stageWordingViolation, stageForWords, type StageClaimInput } from "./stage";
 
 const claim = (
   id: string,
   stage: StageClaimInput["stage"],
-  date: string,
-  confidence: StageClaimInput["confidence"] = "confirmed",
-): StageClaimInput => ({ id, stage, eventDate: new Date(date), confidence });
+  date: string | null,
+  confidence: StageClaimInput["confidence"] = "verified",
+  scope?: StageClaimInput["scope"],
+): StageClaimInput => ({ id, stage, orderDate: date ? new Date(date) : null, confidence, scope });
 
-describe("9.3 current stage = most recent Confirmed stage claim", () => {
-  it("a 2022 Ended never outranks a 2026 Deployed", () => {
-    const result = currentStage([
-      claim("old-ended", "ended", "2022-03-01T00:00:00Z"),
-      claim("new-deployed", "deployed", "2026-05-01T00:00:00Z"),
-    ]);
-    expect(result).toEqual({ stage: "deployed", anchorClaimId: "new-deployed" });
+const stageOf = (...c: StageClaimInput[]) => currentStage(c)?.stage ?? null;
+
+describe("9.3 v2 (S-local-45): the stage only goes up", () => {
+  it.each([
+    ["Pilot then Procurement → Procurement", [["pilot", "2025-01-01"], ["procurement", "2026-01-01"]], "procurement"],
+    ["Procurement then Pilot (bought for a trial) → Procurement", [["procurement", "2025-01-01"], ["pilot", "2026-01-01"]], "procurement"],
+    ["Deployed then a plan for more → Deployed", [["deployed", "2025-05-01"], ["intent", "2026-11-05"]], "deployed"],
+    ["Expanded then Deployed → Expanded", [["expanded", "2025-06-01"], ["deployed", "2026-03-01"]], "expanded"],
+    ["BTP: Deployed, Expanded, tender, plan → Expanded", [["deployed", "2025-05-01"], ["expanded", "2026-02-01"], ["procurement", "2026-11-05"], ["intent", "2026-11-06"]], "expanded"],
+    ["Intent then Pilot then Intent → Pilot", [["intent", "2024-01-01"], ["pilot", "2025-01-01"], ["intent", "2026-01-01"]], "pilot"],
+  ] as const)("%s", (_c, facts, expected) => {
+    expect(stageOf(...facts.map(([st, d], i) => claim(`c${i}`, st, `${d}T00:00:00Z`)))).toBe(expected);
   });
 
-  it("a newer Ended does end the program", () => {
-    const result = currentStage([
-      claim("deployed", "deployed", "2024-01-10T00:00:00Z"),
-      claim("ended", "ended", "2026-02-10T00:00:00Z"),
-    ]);
-    expect(result?.stage).toBe("ended");
+  it("the anchor is the newest fact at the highest stage", () => {
+    const r = currentStage([claim("d1", "deployed", "2024-01-01T00:00:00Z"), claim("d2", "deployed", "2026-01-01T00:00:00Z"), claim("p", "pilot", "2026-06-01T00:00:00Z")]);
+    expect(r?.anchorClaimId).toBe("d2");
   });
 
-  it("Likely stage claims never set the stage", () => {
-    const result = currentStage([
-      claim("pilot", "pilot", "2025-05-01T00:00:00Z"),
-      claim("likely-deployed", "deployed", "2026-05-01T00:00:00Z", "likely"),
-    ]);
-    expect(result?.stage).toBe("pilot");
+  it("Likely facts never set the stage", () => {
+    expect(stageOf(claim("p", "pilot", "2025-05-01T00:00:00Z"), claim("d", "deployed", "2026-05-01T00:00:00Z", "likely"))).toBe("pilot");
   });
 
-  it("no Confirmed claim → no stage", () => {
+  it("no Verified fact → no stage", () => {
     expect(currentStage([claim("a", "pilot", "2026-01-01T00:00:00Z", "likely")])).toBeNull();
   });
 
-  it.each([
-    ["Ended beats Expanded", "ended", "expanded"],
-    ["Expanded beats Deployed", "expanded", "deployed"],
-    ["Deployed beats Procurement", "deployed", "procurement"],
-    ["Procurement beats Pilot", "procurement", "pilot"],
-    ["Pilot beats Intent", "pilot", "intent"],
-  ] as const)("same-month tie: %s (ladder order)", (_c, winner, loser) => {
-    const result = currentStage([
-      claim("loser", loser, "2026-05-28T00:00:00Z"),
-      claim("winner", winner, "2026-05-02T00:00:00Z"),
-    ]);
-    expect(result?.stage).toBe(winner);
+  it("with no Ended, undated facts count (only the highest matters)", () => {
+    expect(stageOf(claim("p", "pilot", "2025-01-01T00:00:00Z"), claim("d", "deployed", null))).toBe("deployed");
+  });
+});
+
+describe("9.3 v2: only a newer Ended brings it down", () => {
+  it("a newer Ended ends it", () => {
+    expect(stageOf(claim("d", "deployed", "2024-01-10T00:00:00Z"), claim("e", "ended", "2026-02-10T00:00:00Z"))).toBe("ended");
   });
 
-  it("ladder does not apply across months: April Ended loses to May Pilot", () => {
-    const result = currentStage([
-      claim("ended", "ended", "2026-04-30T00:00:00Z"),
-      claim("pilot", "pilot", "2026-05-01T00:00:00Z"),
-    ]);
-    expect(result?.stage).toBe("pilot");
+  it("an older Ended never outranks a newer fact; the newer fact restarts the stage", () => {
+    expect(stageOf(claim("e", "ended", "2022-03-01T00:00:00Z"), claim("d", "deployed", "2026-05-01T00:00:00Z"))).toBe("deployed");
+    expect(stageOf(claim("d", "deployed", "2024-01-01T00:00:00Z"), claim("e", "ended", "2025-01-01T00:00:00Z"), claim("p", "pilot", "2026-01-01T00:00:00Z"))).toBe("pilot");
+  });
+
+  it.each(["intent", "pilot", "procurement", "deployed", "expanded"] as const)("same month: Ended beats %s", (other) => {
+    expect(stageOf(claim("o", other, "2026-05-28T00:00:00Z"), claim("e", "ended", "2026-05-02T00:00:00Z"))).toBe("ended");
+  });
+
+  it("an Ended with only the saved day ends nothing and is held for a person", () => {
+    const r = currentStage([claim("d", "deployed", "2024-01-01T00:00:00Z"), claim("e", "ended", null)]);
+    expect(r?.stage).toBe("deployed");
+    expect(r?.heldEndedIds).toEqual(["e"]);
+  });
+
+  it("after a dated Ended, undated facts do not restart the stage", () => {
+    expect(stageOf(claim("d", "deployed", "2024-01-01T00:00:00Z"), claim("e", "ended", "2025-01-01T00:00:00Z"), claim("p", "pilot", null))).toBe("ended");
+  });
+});
+
+describe("9.3 v2: Expansion (a lower fact after the stage went live)", () => {
+  it("Deployed, then a plan for more → Expansion: Intent", () => {
+    const r = currentStage([claim("d", "deployed", "2025-05-01T00:00:00Z"), claim("plan", "intent", "2026-11-05T00:00:00Z")]);
+    expect(r).toMatchObject({ stage: "deployed", expansion: { stage: "intent", claimId: "plan" } });
+  });
+
+  it("the highest later step wins: a tender after the plan → Expansion: Procurement", () => {
+    const r = currentStage([claim("d", "deployed", "2025-05-01T00:00:00Z"), claim("plan", "intent", "2026-03-01T00:00:00Z"), claim("t", "procurement", "2026-09-01T00:00:00Z")]);
+    expect(r?.expansion).toEqual({ stage: "procurement", claimId: "t" });
+  });
+
+  it("the pilot before going live is history, not an Expansion", () => {
+    expect(currentStage([claim("p", "pilot", "2024-01-01T00:00:00Z"), claim("d", "deployed", "2025-01-01T00:00:00Z")])?.expansion).toBeNull();
+  });
+
+  it("a lower fact from the same month as the first live fact is not an Expansion (the same article's backstory)", () => {
+    expect(currentStage([claim("d", "deployed", "2025-05-03T00:00:00Z"), claim("p", "pilot", "2025-05-03T00:00:00Z")])?.expansion).toBeNull();
+  });
+
+  it("no Expansion before the stage is live", () => {
+    expect(currentStage([claim("pr", "procurement", "2025-01-01T00:00:00Z"), claim("i", "intent", "2026-01-01T00:00:00Z")])?.expansion).toBeNull();
+  });
+
+  it("once the new sites are live the stage is Expanded and the plan is history", () => {
+    const r = currentStage([claim("d", "deployed", "2024-01-01T00:00:00Z"), claim("plan", "intent", "2025-01-01T00:00:00Z"), claim("x", "expanded", "2026-01-01T00:00:00Z")]);
+    expect(r).toMatchObject({ stage: "expanded", expansion: null });
+  });
+});
+
+describe("9.3 v2: Dock stage uses only facts about the dock", () => {
+  const facts = [
+    claim("handheld", "deployed", "2018-01-01T00:00:00Z", "verified", "drones"),
+    claim("dock-pilot", "pilot", "2026-03-01T00:00:00Z", "verified", "dock"),
+    claim("old", "expanded", "2020-01-01T00:00:00Z"),
+  ];
+  it("Drone stage counts every fact; Dock stage only the dock facts", () => {
+    expect(currentStage(facts)?.stage).toBe("expanded");
+    expect(dockStage(facts)?.stage).toBe("pilot");
+  });
+  it("no dock fact → no Dock stage", () => {
+    expect(dockStage([claim("h", "deployed", "2018-01-01T00:00:00Z")])).toBeNull();
   });
 });
 
@@ -68,7 +118,8 @@ describe("9.3 / 9.13 stage words: future intent never sets Deployed", () => {
     ["pt pretende (accented text)", "A GNR pretende instalar drones nas esquadras.", ["pretende"]],
     ["es tiene previsto", "La policía tiene previsto desplegar drones.", ["tiene previsto"]],
     ["fr prévoit (accent-insensitive)", "La gendarmerie prévoit des drones.", ["prevoit"]],
-    ["de plant", "Die Polizei plant Drohnen an Stationen.", ["plant"]],
+    ["de soll", "Die Polizei soll Drohnen an Stationen bekommen.", ["soll"]],
+    ["no skal", "Politiet skal ta i bruk droner.", ["skal"]],
   ])("%s", (_c, quote, expected) => {
     expect(futureIntentPhrases(quote)).toEqual(expect.arrayContaining(expected));
   });
@@ -77,13 +128,23 @@ describe("9.3 / 9.13 stage words: future intent never sets Deployed", () => {
     ["operating program", "The unit is operating three DJI Docks across the county."],
     ["past tense", "Officers launched the drone from the dock 42 times last month."],
     ["word inside another word is ignored (goodwill)", "A goodwill gesture from the vendor."],
+    // Owner decision 25: these mostly do not mean the future.
+    ["English plant", "Drones watch the treatment plant."],
   ])("no future intent: %s", (_c, quote) => {
     expect(futureIntentPhrases(quote)).toEqual([]);
   });
 
-  it("Deployed with future wording is a violation; Pilot is not", () => {
+  it("Deployed or Expanded with future wording is a violation; Pilot is not", () => {
     const quote = "The council will approve a pilot.";
     expect(stageWordingViolation("deployed", quote)).toEqual(["will"]);
+    expect(stageWordingViolation("expanded", quote)).toEqual(["will"]);
     expect(stageWordingViolation("pilot", quote)).toEqual([]);
+  });
+
+  it("stageForWords re-tags Deployed / Expanded on future words as Intent (owner decision 25)", () => {
+    expect(stageForWords("deployed", "The force will use docks.")).toBe("intent");
+    expect(stageForWords("expanded", "Plans to add two more docks: the city plans to add them.")).toBe("intent");
+    expect(stageForWords("deployed", "The force uses docks.")).toBe("deployed");
+    expect(stageForWords("pilot", "The force will test docks.")).toBe("pilot");
   });
 });

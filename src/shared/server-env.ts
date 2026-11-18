@@ -36,10 +36,22 @@ const serverSchema = z.object({
   FIRECRAWL_API_KEY: optional(z.string().min(1)),
   FIRECRAWL_BASE_URL: optional(z.url()),
   FIRECRAWL_PRICE_PER_CREDIT: optional(z.coerce.number().min(0)),
+  // Search index embeddings (owner decision 22, S-local-50): an OpenAI-compatible /v1/embeddings endpoint, local by
+  // default (Ollama). Unset = the index is full-text only and the indexer leaves embeddings for later.
+  EMBED_BASE_URL: optional(z.url()),
+  EMBED_MODEL: optional(z.string().min(1)),
+  EMBED_API_KEY: optional(z.string().min(1)),
   // Bearer secret for POST /api/jobs/* (the nightly scheduler). Unset = routes refuse.
   JOB_SECRET: optional(z.string().min(16)),
   // Slack incoming webhook for AI alerts (FR-AIC-10 auto-pause, drift check). Unset = alerts show in the app only.
   SLACK_ALERT_WEBHOOK_URL: optional(z.url()),
+  // The Auto-accept user's password (owner decision 23, S-local-51). The job signs in as
+  // auto-accept@flytbase.com with it (scripts/dev/create-auto-accept-user.ts). Unset = the job does not run.
+  AUTO_ACCEPT_PASSWORD: optional(z.string().min(16)),
+  // Video reading (S-local-53): yt-dlp (captions, stream addresses) and ffmpeg (key frames). Unset = these defaults;
+  // a missing program just leaves videos unread.
+  YT_DLP_PATH: optional(z.string().min(1)),
+  FFMPEG_PATH: optional(z.string().min(1)),
 });
 
 export const serverEnv = serverSchema.parse({
@@ -58,9 +70,15 @@ export const serverEnv = serverSchema.parse({
   AI_MODEL_AGENT: process.env.AI_MODEL_AGENT,
   AI_PRICE_IN_PER_M: process.env.AI_PRICE_IN_PER_M,
   AI_PRICE_OUT_PER_M: process.env.AI_PRICE_OUT_PER_M,
+  EMBED_BASE_URL: process.env.EMBED_BASE_URL,
+  EMBED_MODEL: process.env.EMBED_MODEL,
+  EMBED_API_KEY: process.env.EMBED_API_KEY,
   FIRECRAWL_API_KEY: process.env.FIRECRAWL_API_KEY,
   FIRECRAWL_BASE_URL: process.env.FIRECRAWL_BASE_URL,
   FIRECRAWL_PRICE_PER_CREDIT: process.env.FIRECRAWL_PRICE_PER_CREDIT,
   JOB_SECRET: process.env.JOB_SECRET,
   SLACK_ALERT_WEBHOOK_URL: process.env.SLACK_ALERT_WEBHOOK_URL,
+  AUTO_ACCEPT_PASSWORD: process.env.AUTO_ACCEPT_PASSWORD,
+  YT_DLP_PATH: process.env.YT_DLP_PATH,
+  FFMPEG_PATH: process.env.FFMPEG_PATH,
 });

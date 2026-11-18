@@ -1,0 +1,49 @@
+Lancashire Constabulary | Lancashire Constabulary · 6 facts waiting
+
+#1 dock · second reader: wrong · {"vendor":"DJI","model":"Matrice 300","count":3}
+   page: Drones - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/22f78d04-3584-4bc6-acad-6aefe880abb1 · published 2026-11-05 · [0cfb4485-3ab9-45ed-88f8-9a7fd26d208b]
+   - vendor = "DJI" · words: "3 x DJI Matrice 300 drones"
+     second reader: DJI is named as the drone maker, not as the maker of a dock.
+   - model = "Matrice 300" · words: "3 x DJI Matrice 300 drones"
+     second reader: Matrice 300 is the drone model, not a dock model.
+   - count = 3 · words: "3 x DJI Matrice 300 drones"
+     second reader: The count is of drones, not docks.
+   ids: ca544d6c-978f-4460-a118-02731af521d1,a5b534ce-704c-48ed-ad56-4a664e5ae664,dc698d77-1867-4f91-ab13-fb03e4e22f1c
+
+#2 money/tender · second reader: wrong · {"tender.reference":"BLPD: 50089","tender.estimatedValue":"£46,000"}
+   page: Drones - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/22f78d04-3584-4bc6-acad-6aefe880abb1 · published 2026-11-05 · [0cfb4485-3ab9-45ed-88f8-9a7fd26d208b]
+   - tender.reference = "BLPD: 50089" · words: "BLPD: 50089"
+     second reader: The procurement reference is stated exactly as BLPD: 50089.
+   - tender.estimatedValue = "£46,000" · words: "£46,000"
+     second reader: The page calls £46,000 the value of the contract, not its estimated value.
+   ids: 0df7d71d-9a7f-4223-8e6f-7677bc5bbfe5,365843f8-33e7-445d-a7aa-0fef98b3c6d0
+
+#3 money/tender · second reader: ok · {"tender.reference":"Intend 2313","tender.estimatedValue":36000,"tender.deadline":"2024-11-23"}
+   page: Drone Equipment Conversion - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/9165f77b-ba1d-4900-8da7-7e337a9ffcd8 · published 2026-11-05 · [6099ac43-58c8-4a7b-9ba2-1baede432e1e]
+   - tender.reference = "Intend 2313" · words: "#### **Procurement reference** Intend 2313"
+     second reader: The procurement reference is stated as “Intend 2313”.
+   - tender.estimatedValue = 36000 · words: "#### **Value of contract** £36,000"
+     second reader: The contract value is £36,000.
+   - tender.deadline = "2024-11-23" · words: "#### **Closing date** 23 November 2024"
+     second reader: The closing date is 23 November 2024.
+   ids: 541dee6e-a2c8-4783-920f-bdca2679ac08,eeae3ccf-eabc-4fd6-bee8-2ef737ea3b26,9034942a-614d-4087-a1d2-0e00eac7976a
+
+#4 people · second reader: ok · {"role":"Lancashire Police and Crime Commissioner","proofType":"quoted"}
+   page: A decade on: How ‘indispensable’ drones reshaped British policing forever · https://www.heliguy.com/blogs/posts/how-drones-reshapes-british-policing-forever/ · published 2025-03-14 · [d54c3546-a783-4243-89e0-30265806de44]
+   - role = "Lancashire Police and Crime Commissioner" · words: ""The use of drones is a vital tactic and is an area of policing that is only set to grow,” said Lancashire Police and Crime Commissioner Clive Grunshaw."
+     second reader: The quote identifies him as Lancashire Police and Crime Commissioner.
+   - proofType = "quoted" · words: ""The use of drones is a vital tactic and is an area of policing that is only set to grow,” said Lancashire Police and Crime Commissioner Clive Grunshaw."
+     second reader: The quote is explicitly attributed to Clive Grunshaw.
+   ids: f7cad908-9164-4a59-9449-1451a75733c1,dd419c40-75d7-4a6d-9243-2b5f0a87a303
+
+#5 date · second reader: ok · {}
+   page: Drone Equipment Conversion - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/9165f77b-ba1d-4900-8da7-7e337a9ffcd8 · published 2026-11-05 · [6099ac43-58c8-4a7b-9ba2-1baede432e1e]
+   - date = "2024-12-01" · words: "#### **Contract start date** 1 December 2024"
+     second reader: The contract start date is 1 December 2024.
+   ids: 037045d5-ccb6-4497-8ac2-9b88240a2b10
+
+#6 date · second reader: ok · {}
+   page: Drone Equipment Conversion - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/9165f77b-ba1d-4900-8da7-7e337a9ffcd8 · published 2026-11-05 · [6099ac43-58c8-4a7b-9ba2-1baede432e1e]
+   - date = "2024-11-30" · words: "#### **Awarded date** 30 November 2024"
+     second reader: The awarded date is 30 November 2024.
+   ids: b495c2a5-faef-4293-ae1c-49c161134c1e

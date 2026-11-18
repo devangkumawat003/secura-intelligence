@@ -2,34 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  ClipboardIcon,
-  Collapsible,
-  CollapsibleBody,
-  CollapsibleLink,
-  DatePicker,
-  Divider,
-  EmptyState,
-  FileUpload,
-  Link,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-  Radio,
-  RadioGroup,
-  Text,
-  TextArea,
-  TextInput,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
-import { AppLink } from "@/shared/ui/app-link";
-import { KeyFigure } from "@/shared/ui/key-figure";
+import Link from "next/link";
+import { Button, EmptyState, Muted, Small, Stack, kitStyles as k } from "@/shared/kit";
+import { KeyFigure, KeyFigures } from "@/shared/ui/key-figure";
 import { SectionCard } from "@/shared/ui/section-card";
 import { SelectField } from "@/shared/ui/select-field";
 import { LoadingBlock } from "@/shared/ui/loading";
@@ -38,18 +13,9 @@ import { BID_DOC_MAX_BYTES } from "../rules/doc-type";
 import { BID_MOVES, BID_REASONS, isClosed, needsCloser, needsReason, type BidReason, type BidStage } from "../rules/stage";
 import { advanceBidAction, bidDocumentLinkAction, listBidDocumentsAction, saveBidDetailsAction, uploadBidDocumentAction } from "../server/actions";
 import type { BidActionResult, BidBoard, BidDocumentView, BidView } from "../server/types";
+import { Dialog } from "./dialog";
 
 const W = BID_WORDS;
-const STAGE_COLOR: Record<BidStage, "neutral" | "information" | "notice" | "positive" | "negative" | "primary"> = {
-  undecided: "notice",
-  no_bid: "neutral",
-  bid: "information",
-  preparing: "information",
-  submitted: "primary",
-  won: "positive",
-  lost: "negative",
-  withdrawn: "neutral",
-};
 
 const formatDate = (iso: string | null) =>
   iso ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso)) : null;
@@ -79,37 +45,42 @@ function useBidAction() {
 }
 
 const Message = ({ m }: { m: BidActionResult | null }) =>
-  m ? <Alert color={m.ok ? "positive" : "negative"} emphasis="subtle" isFullWidth isDismissible={false} description={m.message} /> : null;
+  m ? (
+    <p className={m.ok ? k.small : k.errorText} role={m.ok ? "status" : "alert"}>
+      {m.message}
+    </p>
+  ) : null;
 
 function ReasonModal({ bid, to, onClose }: { bid: BidView; to: BidStage; onClose: () => void }) {
   const { run, isPending, message } = useBidAction();
   const [reason, setReason] = useState<BidReason>("not_a_fit");
   const [note, setNote] = useState("");
   return (
-    <Modal isOpen onDismiss={onClose} size="small" accessibilityLabel={W.stages[to]}>
-      <ModalHeader title={`${W.stages[to]}: ${bid.title}`} />
-      <ModalBody>
-        <Box display="flex" flexDirection="column" gap="spacing.4">
-          <SelectField label={W.reasonLabel[to as keyof typeof W.reasonLabel] ?? W.reasonLabel.no_bid} value={reason} onChange={(v) => setReason(v as BidReason)} items={BID_REASONS.map((r) => ({ value: r, title: W.reasons[r] }))} />
-          <TextArea label={W.note} necessityIndicator={reason === "other" ? "required" : "optional"} value={note} onChange={({ value }) => setNote(value ?? "")} numberOfLines={2} maxCharacters={1000} />
-          <Message m={message} />
-        </Box>
-      </ModalBody>
-      <ModalFooter>
-        <Box display="flex" justifyContent="flex-end" gap="spacing.3">
-          <Button variant="tertiary" onClick={onClose} isDisabled={isPending}>
+    <Dialog
+      title={`${W.stages[to]}: ${bid.title}`}
+      onClose={onClose}
+      footer={
+        <>
+          <Button variant="text" onClick={onClose} disabled={isPending}>
             {W.cancel}
           </Button>
-          <Button icon={ACTION_ICONS.save} variant="primary" isLoading={isPending} onClick={() => run(() => advanceBidAction({ bidId: bid.id, stage: to, reason, note: note || undefined }), (r) => r.ok && onClose())}>
+          <Button variant="primary" disabled={isPending} aria-busy={isPending} onClick={() => run(() => advanceBidAction({ bidId: bid.id, stage: to, reason, note: note || undefined }), (r) => r.ok && onClose())}>
             {W.save}
           </Button>
-        </Box>
-      </ModalFooter>
-    </Modal>
+        </>
+      }
+    >
+      <SelectField label={W.reasonLabel[to as keyof typeof W.reasonLabel] ?? W.reasonLabel.no_bid} value={reason} onChange={(v) => setReason(v as BidReason)} items={BID_REASONS.map((r) => ({ value: r, title: W.reasons[r] }))} />
+      <label className={k.field}>
+        <span className={k.small}>{`${W.note}${reason === "other" ? " (required)" : " (optional)"}`}</span>
+        <textarea className={k.control} rows={2} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} required={reason === "other"} />
+      </label>
+      <Message m={message} />
+    </Dialog>
   );
 }
 
-const dayOf = (iso: string | null) => (iso ? new Date(iso) : null);
+const dayOf = (iso: string | null) => (iso ? isoDay(new Date(iso)) : "");
 const isoDay = (d: Date | null) => (d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : "");
 
 function DetailsModal({ bid, users, onClose }: { bid: BidView; users: BidBoard["users"]; onClose: () => void }) {
@@ -117,52 +88,27 @@ function DetailsModal({ bid, users, onClose }: { bid: BidView; users: BidBoard["
   const [ownerId, setOwnerId] = useState(bid.ownerId ?? "");
   const [bidder, setBidder] = useState<"" | "secura" | "partner">(bid.bidder ?? "");
   const [partnerName, setPartnerName] = useState(bid.partnerName ?? "");
-  const [qa, setQa] = useState<Date | null>(dayOf(bid.qaDeadline));
-  const [due, setDue] = useState<Date | null>(dayOf(bid.submissionDeadline));
+  const [qa, setQa] = useState<string>(dayOf(bid.qaDeadline));
+  const [due, setDue] = useState<string>(dayOf(bid.submissionDeadline));
   const [amount, setAmount] = useState(bid.bidAmount !== null ? String(bid.bidAmount) : "");
   const [currency, setCurrency] = useState(bid.bidCurrency ?? "");
   const [note, setNote] = useState(bid.note ?? "");
   const amountNumber = amount.trim() === "" ? null : Number(amount.replace(/[\s,]/g, ""));
+  const field = { flex: "1 1 200px", minWidth: 0 } as const;
   return (
-    <Modal isOpen onDismiss={onClose} size="medium" accessibilityLabel={W.editTitle(bid.title)}>
-      <ModalHeader title={W.editTitle(bid.title)} subtitle={W.editSubtitle} />
-      <ModalBody>
-        <Box display="flex" flexDirection="column" gap="spacing.4">
-          <SelectField label={W.owner} value={ownerId || "none"} onChange={(v) => setOwnerId(v === "none" ? "" : v)} items={[{ value: "none", title: W.noOwner }, ...users.map((u) => ({ value: u.id, title: u.name }))]} />
-          <RadioGroup label={W.bidder} value={bidder} onChange={({ value }) => setBidder(value as typeof bidder)}>
-            <Radio value="secura">{W.bidders.secura}</Radio>
-            <Radio value="partner">{W.bidders.partner}</Radio>
-          </RadioGroup>
-          {bidder === "partner" && <TextInput label={W.partner} value={partnerName} onChange={({ value }) => setPartnerName(value ?? "")} necessityIndicator="required" />}
-          <Box display="flex" gap="spacing.4" flexWrap="wrap">
-            <Box flex="1" minWidth="200px">
-              <DatePicker label={W.clarificationDeadline} selectionType="single" value={qa} onChange={(d) => setQa(d instanceof Date ? d : null)} />
-            </Box>
-            <Box flex="1" minWidth="200px">
-              <DatePicker label={W.submissionDeadline} selectionType="single" value={due} onChange={(d) => setDue(d instanceof Date ? d : null)} />
-            </Box>
-          </Box>
-          <Box display="flex" gap="spacing.4" flexWrap="wrap">
-            <Box flex="2" minWidth="200px">
-              <TextInput label={W.bidAmount} value={amount} onChange={({ value }) => setAmount(value ?? "")} type="number" />
-            </Box>
-            <Box flex="1" minWidth="120px">
-              <TextInput label={W.currency} value={currency} onChange={({ value }) => setCurrency((value ?? "").toUpperCase())} placeholder="NOK" maxCharacters={3} />
-            </Box>
-          </Box>
-          <TextArea label={W.note} value={note} onChange={({ value }) => setNote(value ?? "")} numberOfLines={3} maxCharacters={1000} />
-          <Message m={message} />
-        </Box>
-      </ModalBody>
-      <ModalFooter>
-        <Box display="flex" justifyContent="flex-end" gap="spacing.3">
-          <Button variant="tertiary" onClick={onClose} isDisabled={isPending}>
+    <Dialog
+      title={W.editTitle(bid.title)}
+      subtitle={W.editSubtitle}
+      onClose={onClose}
+      footer={
+        <>
+          <Button variant="text" onClick={onClose} disabled={isPending}>
             {W.cancel}
           </Button>
-          <Button icon={ACTION_ICONS.save}
+          <Button
             variant="primary"
-            isLoading={isPending}
-            isDisabled={amountNumber !== null && Number.isNaN(amountNumber)}
+            aria-busy={isPending}
+            disabled={isPending || (amountNumber !== null && Number.isNaN(amountNumber))}
             onClick={() =>
               run(
                 () =>
@@ -171,8 +117,8 @@ function DetailsModal({ bid, users, onClose }: { bid: BidView; users: BidBoard["
                     ownerId: ownerId || null,
                     bidder: bidder || null,
                     partnerName,
-                    qaDeadline: isoDay(qa),
-                    submissionDeadline: isoDay(due),
+                    qaDeadline: qa,
+                    submissionDeadline: due,
                     bidAmount: amountNumber,
                     bidCurrency: currency,
                     note,
@@ -183,90 +129,128 @@ function DetailsModal({ bid, users, onClose }: { bid: BidView; users: BidBoard["
           >
             {W.save}
           </Button>
-        </Box>
-      </ModalFooter>
-    </Modal>
+        </>
+      }
+    >
+      <SelectField label={W.owner} value={ownerId || "none"} onChange={(v) => setOwnerId(v === "none" ? "" : v)} items={[{ value: "none", title: W.noOwner }, ...users.map((u) => ({ value: u.id, title: u.name }))]} />
+      <fieldset className={k.stack} style={{ border: 0, padding: 0, margin: 0, gap: 4 }}>
+        <legend className={k.small}>{W.bidder}</legend>
+        {(["secura", "partner"] as const).map((v) => (
+          <label key={v} className={k.row} style={{ minHeight: "var(--control)", gap: "var(--s2)" }}>
+            <input type="radio" name="bidder" value={v} checked={bidder === v} onChange={() => setBidder(v)} />
+            <span>{W.bidders[v]}</span>
+          </label>
+        ))}
+      </fieldset>
+      {bidder === "partner" && (
+        <label className={k.field}>
+          <span className={k.small}>{`${W.partner} (required)`}</span>
+          <input className={k.control} value={partnerName} onChange={(e) => setPartnerName(e.target.value)} required />
+        </label>
+      )}
+      <div className={k.row} style={{ gap: "var(--s4)", alignItems: "flex-start" }}>
+        <label className={k.field} style={field}>
+          <span className={k.small}>{W.clarificationDeadline}</span>
+          <input className={k.control} type="date" value={qa} onChange={(e) => setQa(e.target.value)} />
+        </label>
+        <label className={k.field} style={field}>
+          <span className={k.small}>{W.submissionDeadline}</span>
+          <input className={k.control} type="date" value={due} onChange={(e) => setDue(e.target.value)} />
+        </label>
+      </div>
+      <div className={k.row} style={{ gap: "var(--s4)", alignItems: "flex-start" }}>
+        <label className={k.field} style={{ flex: "2 1 200px", minWidth: 0 }}>
+          <span className={k.small}>{W.bidAmount}</span>
+          <input className={k.control} type="number" value={amount} onChange={(e) => setAmount(e.target.value)} />
+        </label>
+        <label className={k.field} style={{ flex: "1 1 120px", minWidth: 0 }}>
+          <span className={k.small}>{W.currency}</span>
+          <input className={k.control} value={currency} onChange={(e) => setCurrency(e.target.value.toUpperCase())} placeholder="NOK" maxLength={3} />
+        </label>
+      </div>
+      <label className={k.field}>
+        <span className={k.small}>{W.note}</span>
+        <textarea className={k.control} rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
+      </label>
+      <Message m={message} />
+    </Dialog>
   );
 }
 
 function Documents({ bid }: { bid: BidView }) {
   const [docs, setDocs] = useState<BidDocumentView[] | null>(null);
   const [file, setFile] = useState<File | null>(null);
+  const [tooBig, setTooBig] = useState(false);
   const { run, isPending, message } = useBidAction();
   const load = () => {
     void listBidDocumentsAction({ bidId: bid.id }).then(setDocs);
   };
   return (
-    <Collapsible onExpandChange={({ isExpanded }) => isExpanded && docs === null && load()}>
-      <CollapsibleLink>{`${W.files} (${bid.documentCount})`}</CollapsibleLink>
-      <CollapsibleBody>
-        <Box display="flex" flexDirection="column" gap="spacing.3" paddingTop="spacing.3">
-          {docs === null ? (
-            <LoadingBlock rows={1} />
-          ) : docs.length === 0 ? (
-            <Text size="small" color="surface.text.gray.muted">
-              {W.noFiles}
-            </Text>
-          ) : (
-            docs.map((d) => (
-              <Box key={d.id} display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
-                <Link icon={ACTION_ICONS.download}
-                  variant="button"
-                  size="small"
-                  onClick={() => {
-                    void bidDocumentLinkAction({ documentId: d.id }).then((r) => {
-                      if (r.ok && r.url) window.open(r.url, "_blank", "noopener");
-                    });
-                  }}
-                >
-                  {d.fileName}
-                </Link>
-                <Text size="xsmall" color="surface.text.gray.muted">
-                  {`${Math.max(1, Math.round(d.sizeBytes / 1024))} KB · ${formatDate(d.uploadedAt) ?? ""}${d.uploadedBy ? ` · ${d.uploadedBy}` : ""}`}
-                </Text>
-              </Box>
-            ))
-          )}
-          <FileUpload
-            label={W.addFile}
-            uploadType="single"
-            maxSize={BID_DOC_MAX_BYTES}
-            helpText={W.filesHint}
-            fileList={file ? [file] : []}
-            onChange={({ fileList }) => setFile(fileList[0] ?? null)}
-            onDrop={({ fileList }) => setFile(fileList[0] ?? null)}
-            onRemove={() => setFile(null)}
-            onDismiss={() => setFile(null)}
+    <details className={k.disclose} onToggle={(e) => e.currentTarget.open && docs === null && load()}>
+      <summary>{`${W.files} (${bid.documentCount})`}</summary>
+      <div className={k.stack} style={{ gap: "var(--s3)", paddingTop: "var(--s3)" }}>
+        {docs === null ? (
+          <LoadingBlock rows={1} />
+        ) : docs.length === 0 ? (
+          <Small>{W.noFiles}</Small>
+        ) : (
+          docs.map((d) => (
+            <div key={d.id} className={k.row}>
+              <button
+                type="button"
+                className={k.textBtn}
+                onClick={() => {
+                  void bidDocumentLinkAction({ documentId: d.id }).then((r) => {
+                    if (r.ok && r.url) window.open(r.url, "_blank", "noopener");
+                  });
+                }}
+              >
+                {d.fileName}
+              </button>
+              <Small>{`${Math.max(1, Math.round(d.sizeBytes / 1024))} KB, ${formatDate(d.uploadedAt) ?? ""}${d.uploadedBy ? `, ${d.uploadedBy}` : ""}`}</Small>
+            </div>
+          ))
+        )}
+        <label className={k.field}>
+          <span className={k.small}>{W.addFile}</span>
+          <input
+            type="file"
+            onChange={(e) => {
+              const f = e.target.files?.[0] ?? null;
+              const big = Boolean(f && f.size > BID_DOC_MAX_BYTES);
+              setTooBig(big);
+              setFile(big ? null : f);
+            }}
           />
-          <Box>
-            <Button icon={ACTION_ICONS.upload}
-              size="small"
-              variant="secondary"
-              isDisabled={!file}
-              isLoading={isPending}
-              onClick={() => {
-                if (!file) return;
-                const form = new FormData();
-                form.set("bidId", bid.id);
-                form.set("file", file);
-                run(
-                  () => uploadBidDocumentAction(form),
-                  (r) => {
-                    if (r.ok) {
-                      setFile(null);
-                      load();
-                    }
-                  },
-                );
-              }}
-            >
-              {W.upload}
-            </Button>
-          </Box>
-          <Message m={message} />
-        </Box>
-      </CollapsibleBody>
-    </Collapsible>
+          <span className={k.small}>{W.filesHint}</span>
+          {tooBig ? <span className={k.errorText}>{`File is larger than ${Math.round(BID_DOC_MAX_BYTES / 1024 / 1024)} MB.`}</span> : null}
+        </label>
+        <div>
+          <Button
+            disabled={!file || isPending}
+            aria-busy={isPending}
+            onClick={() => {
+              if (!file) return;
+              const form = new FormData();
+              form.set("bidId", bid.id);
+              form.set("file", file);
+              run(
+                () => uploadBidDocumentAction(form),
+                (r) => {
+                  if (r.ok) {
+                    setFile(null);
+                    load();
+                  }
+                },
+              );
+            }}
+          >
+            {W.upload}
+          </Button>
+        </div>
+        <Message m={message} />
+      </div>
+    </details>
   );
 }
 
@@ -277,26 +261,20 @@ function BidCard({ bid, users, canClose }: { bid: BidView; users: BidBoard["user
   const due = bid.daysLeft;
   const moves = BID_MOVES[bid.stage].filter((m) => canClose || !needsCloser(m));
   return (
-    <Box id={`bid-${bid.id}`} display="flex" flexDirection="column" gap="spacing.2" paddingY="spacing.4">
-      <Box display="flex" alignItems="flex-start" gap="spacing.3" flexWrap="wrap">
-        <Box flex="1" minWidth="240px" display="flex" flexDirection="column" gap="spacing.1">
-          <AppLink href={`/pages/${bid.sourceItemId}`}>{bid.title}</AppLink>
-          <Text size="small" color="surface.text.gray.muted">
+    <div id={`bid-${bid.id}`} className={k.stack} style={{ gap: "var(--s2)" }}>
+      <div className={k.row} style={{ alignItems: "flex-start" }}>
+        <div className={k.stack} style={{ flex: "1 1 240px", minWidth: 0, gap: 2 }}>
+          <Link href={`/pages/${bid.sourceItemId}`}>{bid.title}</Link>
+          <Small>
             {[bid.accountName ?? bid.buyerName, bid.country, bid.ownerName ? `owner ${bid.ownerName}` : "no owner", bid.bidder ? (bid.bidder === "partner" ? `partner ${bid.partnerName ?? ""}` : W.bidders.secura) : null]
               .filter(Boolean)
-              .join(" · ")}
-          </Text>
-        </Box>
-        <Badge size="small" color={STAGE_COLOR[bid.stage]}>
-          {W.stages[bid.stage]}
-        </Badge>
-        {!isClosed(bid.stage) && due !== null && (
-          <Badge size="small" color={due < 0 ? "negative" : due <= 14 ? "notice" : "neutral"}>
-            {W.dueBadge(due)}
-          </Badge>
-        )}
-      </Box>
-      <Text size="small">
+              .join(", ")}
+          </Small>
+        </div>
+        <span style={{ fontWeight: 600 }}>{W.stages[bid.stage]}</span>
+        {!isClosed(bid.stage) && due !== null && <span className={due < 0 ? k.errorText : k.small}>{W.dueBadge(due)}</span>}
+      </div>
+      <Small>
         {[
           bid.qaDeadline ? `${W.clarificationDeadline} ${formatDate(bid.qaDeadline)}` : null,
           bid.submissionDeadline ? `${W.submissionDeadline} ${formatDate(bid.submissionDeadline)}` : null,
@@ -305,39 +283,31 @@ function BidCard({ bid, users, canClose }: { bid: BidView; users: BidBoard["user
           bid.supplierNames.length ? `${TENDER_WORDS.awardedSupplier}: ${bid.supplierNames.join("; ")}` : null,
         ]
           .filter(Boolean)
-          .join(" · ") || " "}
-      </Text>
-      {bid.note && (
-        <Text size="small" color="surface.text.gray.muted">
-          {bid.note}
-        </Text>
-      )}
-      <Box display="flex" gap="spacing.3" flexWrap="wrap" alignItems="center">
+          .join(", ") || " "}
+      </Small>
+      {bid.note && <Muted>{bid.note}</Muted>}
+      <div className={k.row}>
         {moves.map((m) => (
-          <Button icon={m === "bid" ? ACTION_ICONS.accept : m === "no_bid" ? ACTION_ICONS.reject : undefined}
+          <Button
             key={m}
-            size="xsmall"
-            variant={m === "bid" || m === "submitted" || m === "won" ? "secondary" : "tertiary"}
-            isLoading={isPending}
+            variant={m === "bid" || m === "submitted" || m === "won" ? "secondary" : "text"}
+            disabled={isPending}
+            aria-busy={isPending}
             onClick={() => (needsReason(m) ? setReasonFor(m) : run(() => advanceBidAction({ bidId: bid.id, stage: m })))}
           >
             {W.stages[m]}
           </Button>
         ))}
-        {!canClose && BID_MOVES[bid.stage].some(needsCloser) && (
-          <Text size="xsmall" color="surface.text.gray.muted">
-            {W.closerOnly}
-          </Text>
-        )}
-        <Button icon={ACTION_ICONS.edit} size="xsmall" variant="tertiary" onClick={() => setEditing(true)}>
+        {!canClose && BID_MOVES[bid.stage].some(needsCloser) && <Small>{W.closerOnly}</Small>}
+        <Button variant="text" onClick={() => setEditing(true)}>
           {W.edit}
         </Button>
-      </Box>
+      </div>
       <Documents bid={bid} />
       <Message m={message} />
       {reasonFor && <ReasonModal bid={bid} to={reasonFor} onClose={() => setReasonFor(null)} />}
       {editing && <DetailsModal bid={bid} users={users} onClose={() => setEditing(false)} />}
-    </Box>
+    </div>
   );
 }
 
@@ -347,23 +317,22 @@ export function BidsView({ board }: { board: BidBoard }) {
   const open = board.bids.filter((b) => !isClosed(b.stage));
   const closed = board.bids.filter((b) => isClosed(b.stage));
   const list = (bids: BidView[]) => (
-    <Box display="flex" flexDirection="column">
-      {bids.map((b, i) => (
-        <Box key={b.id}>
-          {i > 0 && <Divider />}
+    <ul className={k.plainList}>
+      {bids.map((b) => (
+        <li key={b.id}>
           <BidCard bid={b} users={board.users} canClose={board.canClose} />
-        </Box>
+        </li>
       ))}
-    </Box>
+    </ul>
   );
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.5">
-      <Box display="flex" gap="spacing.4" flexWrap="wrap">
+    <Stack gap={5}>
+      <KeyFigures>
         <KeyFigure label={W.kpi.due} value={String(s.dueSoon)} hint={W.kpi.dueHint} />
         <KeyFigure label={W.kpi.winRate} value={s.winRate === null ? "—" : `${Math.round(s.winRate * 100)}%`} hint={W.wonLost(s.won, s.lost)} />
         <KeyFigure label={W.kpi.decided} value={String(s.decided)} />
-      </Box>
-      {board.bids.length === 0 && <EmptyState asset={<EmptyStateIcon icon={ClipboardIcon} />} title={W.emptyTitle} description={W.empty} />}
+      </KeyFigures>
+      {board.bids.length === 0 && <EmptyState title={W.emptyTitle}>{W.empty}</EmptyState>}
       {open.length > 0 && (
         <SectionCard title={`${W.sections.open} · ${open.length}`} about={W.sectionHints.open}>
           {list(open)}
@@ -371,19 +340,15 @@ export function BidsView({ board }: { board: BidBoard }) {
       )}
       {(s.byBidder.length > 0 || s.lossReasons.length > 0) && (
         <SectionCard title={W.sections.winLoss} about={W.sectionHints.winLoss}>
-          <Box display="flex" flexDirection="column" gap="spacing.2">
+          <Stack gap={2}>
             {s.byBidder.map((b) => (
-              <Text key={b.bidder} size="small">{`${W.bidders[b.bidder]}: ${W.wonLost(b.won, b.lost)}`}</Text>
+              <Small key={b.bidder}>{`${W.bidders[b.bidder]}: ${W.wonLost(b.won, b.lost)}`}</Small>
             ))}
             {s.byCountry.slice(0, 8).map((c) => (
-              <Text key={c.country} size="small">{`${c.country}: ${W.wonLost(c.won, c.lost)}`}</Text>
+              <Small key={c.country}>{`${c.country}: ${W.wonLost(c.won, c.lost)}`}</Small>
             ))}
-            {s.lossReasons.length > 0 && (
-              <Text size="small" color="surface.text.gray.muted">
-                {`${W.lossReasons}: ${s.lossReasons.map((r) => `${W.reasons[r.reason]} ${r.count}`).join(" · ")}`}
-              </Text>
-            )}
-          </Box>
+            {s.lossReasons.length > 0 && <Muted>{`${W.lossReasons}: ${s.lossReasons.map((r) => `${W.reasons[r.reason]} ${r.count}`).join(", ")}`}</Muted>}
+          </Stack>
         </SectionCard>
       )}
       {closed.length > 0 && (
@@ -391,7 +356,7 @@ export function BidsView({ board }: { board: BidBoard }) {
           {list(closed)}
         </SectionCard>
       )}
-    </Box>
+    </Stack>
   );
 }
 
@@ -400,14 +365,13 @@ export function AccountBidsCard({ board }: { board: BidBoard }) {
   if (board.bids.length === 0) return null;
   return (
     <SectionCard title={`${W.title} · ${board.bids.length}`} about={W.accountCard}>
-      <Box display="flex" flexDirection="column">
-        {board.bids.map((b, i) => (
-          <Box key={b.id}>
-            {i > 0 && <Divider />}
+      <ul className={k.plainList}>
+        {board.bids.map((b) => (
+          <li key={b.id}>
             <BidCard bid={b} users={board.users} canClose={board.canClose} />
-          </Box>
+          </li>
         ))}
-      </Box>
+      </ul>
     </SectionCard>
   );
 }

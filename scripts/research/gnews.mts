@@ -58,7 +58,7 @@ for (const a of (accounts ?? []).filter((x) => !skip.has(x.canonical_name)).filt
   const [subFrom, subTo] = (process.env.NATIVE_NAME_SUB ?? "").split("=>");
   const pressName = a.native_name && subFrom ? a.native_name.replace(subFrom, subTo ?? "") : a.native_name;
   if (nativeWords.length && pressName) qs = [{ query: `"${pressName}" (${nativeWords.join(" OR ")})`, language: nativeLang, country: cc.toUpperCase() } as (typeof qs)[number], ...qs].slice(0, MAX_QUERIES);
-  const ctx: SaveContext = { db, feedId: feed!.id, runId, accountHintId: a.id, accountHintName: a.canonical_name, language: qs[0]?.language ?? "nl", country: cc.toUpperCase(), tier: "strong", isPrimaryPublisher: false, judge: false, autoRead: true };
+  const ctx: SaveContext = { db, feedId: feed!.id, runId, accountHintId: a.id, accountHintName: a.canonical_name, language: qs[0]?.language ?? "nl", country: cc.toUpperCase(), tier: "strong", isPrimaryPublisher: false, judge: false, autoRead: process.env.AUTO_READ !== "0" };
   let found = 0, saved = 0, props = 0; const seen = new Set<string>(); const out: string[] = []; let error: string | undefined;
   try {
     for (const q of qs) {
@@ -73,6 +73,16 @@ for (const a of (accounts ?? []).filter((x) => !skip.has(x.canonical_name)).filt
         if (!words.some((w) => it.title.toLowerCase().includes(w))) continue;
         // …and the agency's place (Google returns drone news from anywhere in the country).
         const placeWords = [a.canonical_name, a.native_name ?? ""].map(placeOf).join(" ").toLowerCase().split(/[^a-zà-ÿ]+/).filter((w) => w.length >= 4 && !["zone", "police", "politie", "capitale", "centre", "noord", "zuid", "oost", "west", "regio", "region"].includes(w));
+        // Country fix (Greece/Bulgaria, 12 Nov 2026): PLACE_UNICODE=1 keeps Greek and Cyrillic letters in the place words
+        // (the a-z split drops them, so no Greek headline ever passed), compares without accents, matches on a stem
+        // (first PLACE_STEM letters, default 5: Greek and Bulgarian names change their endings), and skips PLACE_STOP words.
+        if (process.env.PLACE_UNICODE === "1") {
+          const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ς/g, "σ");
+          const stop = new Set((process.env.PLACE_STOP ?? "").split(",").map((w) => fold(w.trim())).filter(Boolean));
+          const stem = Number(process.env.PLACE_STEM ?? "5");
+          const pw = [a.native_name ?? ""].map(placeOf).join(" ").split(/[^\p{L}]+/u).map(fold).filter((w) => w.length >= 4 && !stop.has(w)).map((w) => w.slice(0, Math.max(stem, 4)));
+          if (pw.length && !pw.some((w) => fold(it.title).includes(w))) continue;
+        } else
         if (placeWords.length && !placeWords.some((w) => it.title.toLowerCase().includes(w))) continue;
         seen.add(it.link);
         const url = await resolveGoogleNewsLink(it.link).catch(() => null);

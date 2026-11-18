@@ -14,10 +14,10 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
-type Ev = { key: string; item: string; name: string; year?: number; city?: string; country?: string; start?: string; end?: string };
-type Pe = { key: string; item: string; name: string; fullName: string; account?: string; titleWords?: string; title?: string; verified: boolean };
+type Ev = { key: string; item: string; name: string; join?: boolean; year?: number; city?: string; country?: string; start?: string; end?: string };
+type Pe = { key: string; item: string; name: string; fullName: string; country?: string; account?: string; titleWords?: string; title?: string; verified: boolean };
 type Ap = { person: string; event: string; role: "speaker" | "panellist" | "attendee" | "exhibitor" | "organiser"; topic?: string };
-type Pr = { event: string; account: string; role: "exhibitor" | "presenter" | "delegation" | "sponsor"; item: string; words: string };
+type Pr = { event: string; account: string; country?: string; role: "exhibitor" | "presenter" | "delegation" | "sponsor" | "organiser"; item: string; words: string }; // organiser: S-local-58
 const [file = "", ...flags] = process.argv.slice(2);
 const WRITE = flags.includes("--write");
 const data: { events: Ev[]; people: Pe[]; appearances: Ap[]; presences: Pr[] } = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -38,14 +38,19 @@ const { mentionContext } = await import("@/modules/evidence/rules/capture");
 const texts = new Map<string, string>();
 async function itemId(prefix: string): Promise<string> {
   if (prefix.length === 36) return prefix;
-  const { data: rows } = await db.from("source_item").select("id").like("id::text" as never, `${prefix}%`).limit(2);
-  if (rows?.length === 1 && rows[0]) return rows[0].id;
-  // PostgREST can't LIKE a uuid; fall back to a range on the id.
+  // PostgREST can't LIKE a uuid: look the prefix up as a range on the id. Retry on a database error (18 Nov 2026:
+  // under parallel load a failed read came back as "0 matches" and silently skipped whole events).
   const lo = `${prefix}${"0".repeat(8 - prefix.length)}-0000-0000-0000-000000000000`;
   const hi = `${prefix}${"f".repeat(8 - prefix.length)}-ffff-ffff-ffff-ffffffffffff`;
-  const { data: r2 } = await db.from("source_item").select("id").gte("id", lo).lte("id", hi).limit(2);
-  if (r2?.length !== 1 || !r2[0]) throw new Error(`page ${prefix}: ${r2?.length ?? 0} matches`);
-  return r2[0].id;
+  for (let attempt = 1; ; attempt++) {
+    const { data: r2, error } = await db.from("source_item").select("id").gte("id", lo).lte("id", hi).limit(2);
+    if (error) {
+      if (attempt < 4) { await new Promise((r) => setTimeout(r, 1500 * attempt)); continue; }
+      throw new Error(`page ${prefix}: lookup failed: ${error.message}`);
+    }
+    if (r2?.length !== 1 || !r2[0]) throw new Error(`page ${prefix}: ${r2?.length ?? 0} matches`);
+    return r2[0].id;
+  }
 }
 async function textOf(id: string): Promise<string> {
   if (texts.has(id)) return texts.get(id)!; // set just above
@@ -54,10 +59,13 @@ async function textOf(id: string): Promise<string> {
   texts.set(id, t);
   return t;
 }
-async function accountId(name: string): Promise<string> {
-  const { data: a } = await db.from("account").select("id").eq("canonical_name", name).is("merged_into_id", null).limit(2);
-  if (a?.length !== 1 || !a[0]) throw new Error(`account "${name}": ${a?.length ?? 0} matches`);
-  return a[0].id;
+async function accountId(name: string, country?: string): Promise<string> {
+  const { data: a } = await db.from("account").select("id, country_code").eq("canonical_name", name).is("merged_into_id", null).limit(10);
+  // The same canonical name can exist in several countries (e.g. "Civil Protection"): prefer the one in COUNTRY.
+  const inCountry = (a ?? []).filter((r) => r.country_code === (country ?? process.env.COUNTRY ?? "be").toUpperCase());
+  const pick = a?.length === 1 ? a : inCountry;
+  if (pick?.length !== 1 || !pick[0]) throw new Error(`account "${name}": ${a?.length ?? 0} matches`);
+  return pick[0].id;
 }
 
 const report: string[] = [];
@@ -68,6 +76,15 @@ for (const e of data.events) {
   const id = await itemId(e.item);
   const t = await textOf(id);
   if (!checkQuote({ pageText: t, quote: e.name }).found) { report.push(`SKIP event ${e.key}: "${e.name}" not on page ${e.item}`); continue; }
+  // Guard (18 Nov 2026, Norway): the app joins a strong fuzzy match (score ≥ 0.6) to an existing series, so
+  // "Brannkonferansen" landed on BRANNVESENKONFERANSEN. A join to a series with a different name needs "join": true.
+  const norm = (x: string) => x.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\b(19|20)\d{2}\b/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const { data: tm } = await db.rpc("top_event_matches", { p_name: e.name.replace(/\b(19|20)\d{2}\b/g, "").trim(), p_year: e.year ?? undefined, p_limit: 3 });
+  const best = ((tm ?? []) as { series_name: string; score: number }[]).find((m) => Number(m.score) >= 0.6);
+  if (best && norm(best.series_name) !== norm(e.name) && !e.join) {
+    report.push(`${WRITE ? "SKIP" : "CHECK"} event ${e.key}: "${e.name}" would join the existing series "${best.series_name}" (score ${Number(best.score).toFixed(2)}). Same event → add "join": true; different event → rename to the page's fuller name`);
+    continue;
+  }
   if (!WRITE) { report.push(`event ${e.key}: "${e.name}" ${e.year ?? ""} ${e.city ?? ""} ${e.start ? `${e.start}→${e.end ?? e.start}` : "(no dates on the page)"}`); continue; }
   const r = await addEventFromSource({ itemId: id, text: t, eventName: e.name, year: e.year, city: e.city, country: e.country });
   if (!r.ok) { report.push(`FAIL event ${e.key}: ${r.message}`); continue; }
@@ -106,7 +123,7 @@ for (const p of data.people) {
     let job = "";
     if (p.account) {
       // An existing person named at an agency on this page: add that job unless they already hold one there.
-      const acc = await accountId(p.account);
+      const acc = await accountId(p.account, p.country);
       const { data: jobs } = await db.from("employment").select("id").eq("person_id", linkedId).eq("account_id", acc).is("end_date", null);
       if (!jobs?.length) {
         const j = await db.rpc("add_employment", { p_person_id: linkedId, p_account_id: acc, p_title: p.title, p_last_verified_at: p.verified ? new Date().toISOString() : undefined });
@@ -116,9 +133,9 @@ for (const p of data.people) {
     report.push(`LINKED ${p.fullName} (existing contact)${job}`); continue;
   }
   const r = await createPersonAction({
-    mentionId: row.mention_id, fullName: p.fullName, country: "BE",
+    mentionId: row.mention_id, fullName: p.fullName, country: (p.country ?? process.env.COUNTRY ?? "be").toUpperCase(),
     reason: "Named on a saved event or agency page (buying committee research, owner 3 Nov 2026)",
-    employment: p.account ? { accountId: await accountId(p.account), title: p.title, verifiedNow: p.verified } : undefined,
+    employment: p.account ? { accountId: await accountId(p.account, p.country), title: p.title, verifiedNow: p.verified } : undefined,
   });
   if (!r.ok) { report.push(`FAIL person ${p.key}: ${r.message}`); continue; }
   const { data: np } = await db.from("person").select("id").eq("full_name", p.fullName).order("created_at", { ascending: false }).limit(1);
@@ -141,7 +158,7 @@ for (const pr of data.presences) {
   if (!WRITE) { report.push(`presence ${pr.account} @ ${pr.event} as ${pr.role}: "${pr.words.slice(0, 70)}"`); continue; }
   const eid = editions.get(pr.event);
   if (!eid) { report.push(`SKIP presence ${pr.account} @ ${pr.event}: event missing`); continue; }
-  const r = await addEventPresenceAction({ editionId: eid, accountId: await accountId(pr.account), role: pr.role, page: id, words: pr.words });
+  const r = await addEventPresenceAction({ editionId: eid, accountId: await accountId(pr.account, pr.country), role: pr.role, page: id, words: pr.words });
   report.push(r.ok ? `ADDED presence ${pr.account} @ ${pr.event} as ${pr.role}` : `FAIL presence ${pr.account} @ ${pr.event}: ${r.message}`);
 }
 

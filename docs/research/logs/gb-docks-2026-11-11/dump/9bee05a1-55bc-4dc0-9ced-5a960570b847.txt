@@ -1,0 +1,107 @@
+Maritime and Coastguard Agency | Maritime and Coastguard Agency · 16 facts waiting
+
+#1 dock · second reader: ok · {"site":"Caernarfon"}
+   page: Drone joins HM Coastguard air, land and sea rescue teams · https://hmcoastguard.uk/news/drone-joins-hm-coastguard-air-land-and-sea-rescue-teams · published 2026-11-06 · [7ea69a08-0a67-43c9-b2ce-7f5e8524e13a]
+   - site = "Caernarfon" · words: "The drone, initially trialled a year ago during the first easing of pandemic restrictions, will fly from the HM Coastguard helicopter base at Caernarfon"
+     second reader: The page names Caernarfon as the drone’s flight base.
+   ids: 33cbcd6f-48cb-4aef-a5bd-d36cffd2d849
+
+#2 stage · second reader: wrong · {"stage":"pilot"}
+   page: HMCG DRONE TECHNOLOGY TRIAL - PART 1: PURCHASE OF DRONE EQUIPMENT - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/9a989f2d-23c5-406f-bb52-62ef8e17c865 · published 2026-11-05 · [33c835d3-b295-4552-b37a-1e79e52971e0]
+   - stage = "pilot" · words: "Two Coastguard Rescue Service (CRS) teams will take part in the trial"
+     second reader: The trial is described as future participation, so this supports intent, not a running pilot.
+   ids: f67a50d4-01e9-4435-b9b1-ea51ddcb5610
+
+#3 stage · second reader: wrong · {"stage":"pilot"}
+   page: Supply of Drones and Associated Training for HMCG - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/3c2d4a55-e4cd-4dfd-b27e-4f5bee58dc31 · published 2026-11-05 · [4afc8c36-442a-47cc-9f6e-15c2eb0cce99]
+   - stage = "pilot" · words: "MCA intends to continue the trial for the use of drone platforms within HM Coastguard's normal area of responsibility"
+     second reader: The notice says MCA intends to continue the trial, which supports intent, not a running pilot.
+   ids: e5b8c18c-c451-4b71-87b8-a6f3ea2b41e0
+
+#4 stage · second reader: wrong · {"stage":"pilot"}
+   page: [Withdrawn] MCA and RNLI test drones in real-life search and rescue scenarios · https://www.gov.uk/government/news/mca-and-rnli-test-drones-in-real-life-search-and-rescue-scenarios · published 2025-12-22 · [685af7b8-d979-46bb-bcbe-4b93dfc68513]
+   - stage = "pilot" · words: "to take part in these emerging trials to test the viability of drone technology"
+     second reader: The cited words describe an opportunity to take part in emerging trials, not a running pilot.
+   ids: 702f3a50-d26a-4f79-9228-0f35b61b78c9
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/1950139 (text of the organiser's page) · secura://pasted_text/0ab454ec9ec284d7f9b7d53da5ce55e64a48ffb0e6fcef539d649b4dbdf1071d · published 2026-11-05 · [f4e1e282-3095-4073-a829-9e4a5a9d9b96]
+   - stage = "intent" · words: "The Maritime and Coastguard Agency are in the process of initiating discussions with the Civil Aviation Authority on the appropriate regulatory arrangements to enable the testing of the interoperability of unmanned surface craft and airborne drones."
+     second reader: The page says discussions are being initiated to enable testing; this supports intent, not a trial or deployment.
+   ids: af0f4880-7dcf-4b25-85d9-14a20498b8dd
+
+#6 stage · second reader: ok · {"stage":"intent"}
+   page: Maritime and Coastguard Agency (MCA) Drone Demonstration & Development Pathfinder · https://cp.catapult.org.uk/project/maritime-and-coastguard-agency-mca-drone-demonstration-development-pathfinder/ · published 2026-11-11 · [7f301198-6bff-43a2-bdb1-c56cededbb9f]
+   - stage = "intent" · words: "This Pathfinder project aims to explore and develop, through demonstration, the regulatory environment to support the use of BVLOS drones in all classes of airspace."
+     second reader: “Aims to explore and develop” supports intent.
+   ids: 51a82948-18b9-4a0a-b522-fa5d4d330117
+
+#7 stage · second reader: ok · {"stage":"intent"}
+   page: Drones could form key part of next generation of UK search and rescue · https://hmcoastguard.uk/news/drones-could-form-key-part-next-generation-uk-search-and-rescue · published 2026-11-11 · [7c8d8dc5-9133-46b6-89d3-ee342ce249d7]
+   - stage = "intent" · words: "A new project will investigate if drones could also boost missions by visiting rescue sites ahead of air, sea or land based recovery teams; by providing a full picture of the situation and helping to develop the appropriate response."
+     second reader: “Will investigate” describes planned work, supporting intent.
+   - date = "2020-02-05" · words: "Published 5 February 2020"
+     second reader: The page gives the publication date as 5 February 2020.
+   ids: c4076eb1-1b03-4bd1-8a4a-df71e8af93c8,0bb54ea7-0c8b-40a7-9149-a19f0d59e1a2
+
+#8 money/tender · second reader: ok · {"tender.portal":"https://www.delta-esourcing.com/delta/respondToList.html?noticeId=412056495","tender.estimatedValue":"£0"}
+   page: Drone Demonstration and Development Project - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/168ceb47-8eed-4230-9f6c-ca0478eeedbc · published 2026-11-05 · [85f7c2d2-2571-42fc-993b-8b55b45a14b0]
+   - tender.portal = "https://www.delta-esourcing.com/delta/respondToList.html?noticeId=412056495" · words: "- https://www.delta-esourcing.com/delta/respondToList.html?noticeId=412056495"
+     second reader: The exact Delta e-sourcing URL appears under Links.
+   - tender.estimatedValue = "£0" · words: "**Value of contract** £0"
+     second reader: The contract value is stated as £0.
+   ids: c22b61cc-7f59-4f00-bc93-8bea8c4e3b15,d0391ce5-c924-4587-ae04-a884e8608fb1
+
+#9 money/tender · second reader: ok · {"tender.reference":"tender_348937/1189910"}
+   page: HMCG DRONE TECHNOLOGY TRIAL - PART 1: PURCHASE OF DRONE EQUIPMENT - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/9a989f2d-23c5-406f-bb52-62ef8e17c865 · published 2026-11-05 · [33c835d3-b295-4552-b37a-1e79e52971e0]
+   - tender.reference = "tender_348937/1189910" · words: "tender\_348937/1189910"
+     second reader: The procurement reference is shown as tender_348937/1189910.
+   ids: a92dca7d-7769-4ed5-804e-44ce21ad9bed
+
+#10 money/tender · second reader: ok · {"tender.estimatedValue":"£23,000"}
+   page: HMCG DRONE TECHNOLOGY TRIAL - PART 1: PURCHASE OF DRONE EQUIPMENT - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/9a989f2d-23c5-406f-bb52-62ef8e17c865 · published 2026-11-05 · [33c835d3-b295-4552-b37a-1e79e52971e0]
+   - tender.estimatedValue = "£23,000" · words: "£23,000"
+     second reader: The contract value is £23,000.
+   ids: 3ef47fb6-6b93-4e0a-9654-5f68f3a58d63
+
+#11 money/tender · second reader: wrong · {"tender.reference":"tender_491911/1479176","tender.estimatedValue":"£41,862.29"}
+   page: Supply of Drones and Associated Training for HMCG - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/3c2d4a55-e4cd-4dfd-b27e-4f5bee58dc31 · published 2026-11-05 · [4afc8c36-442a-47cc-9f6e-15c2eb0cce99]
+   - tender.reference = "tender_491911/1479176" · words: "tender\_491911/1479176"
+     second reader: The procurement reference appears in the supplied words; the backslash is an escape before the underscore.
+   - tender.estimatedValue = "£41,862.29" · words: "£41,862.29 to £300,000"
+     second reader: The stated contract value is a range, £41,862.29 to £300,000; the proposal gives only its lower bound.
+   ids: fc53e5fe-fa5d-46e9-861a-d5748cd7b567,9f447850-a171-44e3-bcbe-1bcc4d6d209c
+
+#12 money/grant · second reader: ok · {"grant.programme":"This Pathfinder project"}
+   page: Maritime and Coastguard Agency (MCA) Drone Demonstration & Development Pathfinder · https://cp.catapult.org.uk/project/maritime-and-coastguard-agency-mca-drone-demonstration-development-pathfinder/ · published 2026-11-11 · [7f301198-6bff-43a2-bdb1-c56cededbb9f]
+   - grant.programme = "This Pathfinder project" · words: "This Pathfinder project aims to explore and develop, through demonstration, the regulatory environment to support the use of BVLOS drones in all classes of airspace."
+     second reader: The passage identifies this as a Pathfinder project.
+   ids: ed17fc7c-c3cc-4344-8024-35069d6d46fa
+
+#13 people · second reader: not_supported · {"role":"Director of Her Majesty’s Coastguard","proofType":"quoted","championRole":"running"}
+   page: Drone joins HM Coastguard air, land and sea rescue teams · https://hmcoastguard.uk/news/drone-joins-hm-coastguard-air-land-and-sea-rescue-teams · published 2026-11-06 · [7ea69a08-0a67-43c9-b2ce-7f5e8524e13a]
+   - role = "Director of Her Majesty’s Coastguard" · words: "Director of Her Majesty’s Coastguard, Claire Hughes"
+     second reader: The page gives Claire Hughes this exact role.
+   - proofType = "quoted" · words: "Director of Her Majesty’s Coastguard, Claire Hughes said: “Summers on the coast are always busy and we will continue to use technology which could potentially save lives."
+     second reader: The passage identifies Claire Hughes’s statement as direct speech.
+   - championRole = "running" · words: "Director of Her Majesty’s Coastguard, Claire Hughes said: “Summers on the coast are always busy and we will continue to use technology which could potentially save lives."
+     second reader: The quote says they will continue using technology; it does not state that Claire Hughes is running the programme.
+   ids: 1fcb3004-92c3-401f-ba73-1322a8d61e6a,cb5050ef-1af0-4ab4-b372-84e98e45c553,78da260c-8713-4761-a954-636beb8c837b
+
+#14 people · second reader: ok · {"role":"aviation technical assurance manager at the MCA"}
+   page: [Withdrawn] MCA and RNLI test drones in real-life search and rescue scenarios · https://www.gov.uk/government/news/mca-and-rnli-test-drones-in-real-life-search-and-rescue-scenarios · published 2025-12-22 · [685af7b8-d979-46bb-bcbe-4b93dfc68513]
+   - role = "aviation technical assurance manager at the MCA" · words: "Phil Hanson, aviation technical assurance manager at the MCA"
+     second reader: The page gives Phil Hanson’s role as aviation technical assurance manager at the MCA.
+   ids: e5c4f06b-340a-4261-ad67-4e1474d61fa0
+
+#15 people · second reader: ok · {"proofType":"quoted"}
+   page: [Withdrawn] MCA and RNLI test drones in real-life search and rescue scenarios · https://www.gov.uk/government/news/mca-and-rnli-test-drones-in-real-life-search-and-rescue-scenarios · published 2025-12-22 · [685af7b8-d979-46bb-bcbe-4b93dfc68513]
+   - proofType = "quoted" · words: "Phil Hanson, aviation technical assurance manager at the MCA, said: ‘The MCA is always ready to embrace working with new technology"
+     second reader: The cited words show Phil Hanson speaking directly in a quotation.
+   ids: 1f25ad1e-77c0-47c2-a640-38068ea913de
+
+#16 date · second reader: ok · {}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/3c2d4a55-e4cd-4dfd-b27e-4f5bee58dc31.json (text of the organiser's page) · secura://pasted_text/2f6125c0e4137138f7599ff70f51953a508fe73d7d57ca7fe73360c616efbb87 · published 2026-11-05 · [de00ad34-d7a8-4b36-a741-10f81e076c39]
+   - date = "2025-05-12" · words: ""startDate": "2025-05-12T00:00:00+01:00""
+     second reader: The contract-period start date is 2025-05-12.
+   ids: 4c7132d0-6760-490a-921c-b170709ddf88

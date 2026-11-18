@@ -1,0 +1,20 @@
+{
+  "country": "IT",
+  "not_included": [
+    {
+      "native_name": "Regione Calabria",
+      "proof_url": "https://www.regione.calabria.it/",
+      "reason": "Already in the app (leads-first batch 2800ed16)."
+    },
+    {
+      "native_name": "Province (86 bodies, IndicePA category L5 minus consortia)",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_fiscale_ente,Codice_Categoria,Codice_comune_ISTAT,Indirizzo,Sito_istituzionale&filters=%7B%22Codice_IPA%22%3A%5B%22r_piemon%22%2C%22r_vda%22%2C%22r_lombar%22%2C%22r_trenti%22%2C%22p_bz%22%2C%22p_TN%22%2C%22r_veneto%22%2C%22r_friuve%22%2C%22r_liguri%22%2C%22r_emiro%22%2C%22r_toscan%22%2C%22r_umbria%22%2C%22r_marche%22%2C%22r_lazio%22%2C%22r_abruzz%22%2C%22r_molise%22%2C%22r_campan%22%2C%22r_puglia%22%2C%22r_basili%22%2C%22r_sicili%22%2C%22r_sardeg%22%2C%22B7CST6TG%22%2C%22cm_me%22%2C%22cmba%22%2C%22cmbo%22%2C%22cmct%22%2C%22cmdca%22%2C%22cmdrc%22%2C%22cmfi%22%2C%22cmge%22%2C%22cmmi%22%2C%22cmna%22%2C%22cmrc%22%2C%22cmto%22%2C%22p_pa%22%2C%22p_ve%22%5D%7D",
+      "reason": "Left out: the buying level for public-safety drones is the region, the città metropolitana, the comune or the State office (country-map §B/§C); provinces keep only roads and schools. Can be added on owner request."
+    },
+    {
+      "native_name": "Consigli regionali / Assemblee legislative",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_fiscale_ente,Codice_Categoria,Codice_comune_ISTAT,Indirizzo,Sito_istituzionale&filters=%7B%22Codice_IPA%22%3A%5B%22r_piemon%22%2C%22r_vda%22%2C%22r_lombar%22%2C%22r_trenti%22%2C%22p_bz%22%2C%22p_TN%22%2C%22r_veneto%22%2C%22r_friuve%22%2C%22r_liguri%22%2C%22r_emiro%22%2C%22r_toscan%22%2C%22r_umbria%22%2C%22r_marche%22%2C%22r_lazio%22%2C%22r_abruzz%22%2C%22r_molise%22%2C%22r_campan%22%2C%22r_puglia%22%2C%22r_basili%22%2C%22r_sicili%22%2C%22r_sardeg%22%2C%22B7CST6TG%22%2C%22cm_me%22%2C%22cmba%22%2C%22cmbo%22%2C%22cmct%22%2C%22cmdca%22%2C%22cmdrc%22%2C%22cmfi%22%2C%22cmge%22%2C%22cmmi%22%2C%22cmna%22%2C%22cmrc%22%2C%22cmto%22%2C%22p_pa%22%2C%22p_ve%22%5D%7D",
+      "reason": "Regional parliaments, not buyers; the Giunta (the Regione row) buys."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+Hereford & Worcester Fire and Rescue Service | Hereford & Worcester Fire and Rescue Service · 6 facts waiting
+
+#1 dock · second reader: missed · {"vendor":"Coptrz Ltd"}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/93af1eda-1b23-4748-a7ee-e183ea1a8962.json (text of the organiser's page) · secura://pasted_text/55066caff9435fcadf5904079d6fbe6cf1f92140914c6f3b5422e54d26678ebe · published 2026-11-05 · [20acc0a5-604b-4d29-b744-d64dd4320159]
+   - vendor = "Coptrz Ltd" · words: ""name": "Coptrz Ltd""
+     second reader: Found by the second reader.
+   ids: fe0be9f7-5fcf-4bc2-9c62-4415e98cd7c0
+
+#2 money/tender · second reader: ok · {"tender.reference":"HWFRS/55"}
+   page: Drones (Un-manned Aerial Vehicles) - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/7bf7b90e-cef9-4604-b577-4a6ec87bdfa0 · published 2026-11-05 · [e1aacce0-eefd-4c38-9289-bfd81992b3f7]
+   - tender.reference = "HWFRS/55" · words: "#### **Procurement reference** HWFRS/55"
+     second reader: The procurement reference is stated as HWFRS/55.
+   - date = "2018-09-03" · words: "#### **Contract start date** 3 September 2018"
+     second reader: The page gives the contract start date as 3 September 2018.
+   ids: d1f33e6a-3a4d-476f-8fb3-c35c77f37d58,91a78fd7-f80c-40c8-974e-d0267fa57359
+
+#3 money/tender · second reader: ok · {"tender.reference":"20230727104356-57008"}
+   page: Drones Unmanned Aerial Vehicles and Associated Services - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/f4ef486d-57bb-41ce-b992-f055b39b6e2a · published 2026-11-05 · [68544a8e-1371-4cfb-a433-f5f9bb33308a]
+   - tender.reference = "20230727104356-57008" · words: "20230727104356-57008"
+     second reader: The procurement reference is stated exactly as proposed.
+   ids: a842df80-fb46-4b3a-9f70-1d5ce0616bfd
+
+#4 money/tender · second reader: ok · {"tender.reference":"20230930171357-57008"}
+   page: Drones Unmanned Aerial Vehicles and Associated Services - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/93af1eda-1b23-4748-a7ee-e183ea1a8962 · published 2026-11-05 · [4ea22ef8-11d7-40ba-b83f-a3ba8d9d0db6]
+   - tender.reference = "20230930171357-57008" · words: "20230930171357-57008"
+     second reader: The procurement reference is stated exactly as given.
+   ids: eb22e62c-5d57-47a8-aef3-a939c90750db
+
+#5 money/tender · second reader: missed · {"tender.estimatedValue":28562}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/93af1eda-1b23-4748-a7ee-e183ea1a8962.json (text of the organiser's page) · secura://pasted_text/55066caff9435fcadf5904079d6fbe6cf1f92140914c6f3b5422e54d26678ebe · published 2026-11-05 · [20acc0a5-604b-4d29-b744-d64dd4320159]
+   - tender.estimatedValue = 28562 · words: ""value": { "amount": 28562, "currency": "GBP" }, "suppliers": [ { "id": "GB-CFS-259990", "name": "Coptrz Ltd""
+     second reader: Found by the second reader.
+   ids: 4408198f-54a9-44f4-bf35-7d621ad70afc
+
+#6 date · second reader: ok · {}
+   page: https://www.contractsfinder.service.gov.uk/Published/Notice/releases/93af1eda-1b23-4748-a7ee-e183ea1a8962.json (text of the organiser's page) · secura://pasted_text/55066caff9435fcadf5904079d6fbe6cf1f92140914c6f3b5422e54d26678ebe · published 2026-11-05 · [20acc0a5-604b-4d29-b744-d64dd4320159]
+   - date = "2023-08-25" · words: ""date": "2023-08-25T00:00:00+01:00""
+     second reader: The date is stated as 2023-08-25.
+   ids: 3c880ef5-3f2e-4603-95e9-0b4eda402b89

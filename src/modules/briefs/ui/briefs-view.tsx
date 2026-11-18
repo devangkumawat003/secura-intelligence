@@ -2,26 +2,8 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Divider,
-  Dropdown,
-  DropdownOverlay,
-  EmptyState,
-  FileTextIcon,
-  Heading,
-  SelectInput,
-  Text,
-  TextArea,
-  TextInput,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
+import { Button, EmptyState, PageHeader } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { SectionCard } from "@/shared/ui/section-card";
 import { SetByLine } from "@/shared/ui/set-by-line";
@@ -29,6 +11,7 @@ import { BRIEF_WORDS } from "@/shared/ui/words";
 import { BRIEF_QUESTIONS, PATH_TYPES, type BriefQuestionKey, type PathType } from "../rules/vocab";
 import { archiveBriefAction, createBriefAction, setBriefDraftAction, setBriefReadyAction, updateBriefAction } from "../server/actions";
 import type { AccountBriefView, BriefActionResult, BriefDetail, BriefListRow } from "../server/types";
+import c from "./briefs.module.css";
 
 function useBriefAction() {
   const [isPending, start] = useTransition();
@@ -46,8 +29,11 @@ function useBriefAction() {
   return { run, isPending, message };
 }
 const Message = ({ m }: { m: BriefActionResult | null }) =>
-  m ? <Alert color={m.ok ? "positive" : "negative"} emphasis="subtle" isFullWidth isDismissible={false} description={m.message} /> : null;
-const STATUS_COLOR = { draft: "neutral", ready: "positive", archived: "neutral" } as const;
+  m ? (
+    <p className={`${k.small} ${m.ok ? c.ok : c.bad}`} role={m.ok ? "status" : "alert"}>
+      {m.message}
+    </p>
+  ) : null;
 
 /** `/briefs`: the list; `?create=<leadId>` creates one for that lead first. */
 export function BriefsListView({ rows, createForLead }: { rows: BriefListRow[]; createForLead: string | null }) {
@@ -66,56 +52,40 @@ export function BriefsListView({ rows, createForLead }: { rows: BriefListRow[]; 
     );
   }, [createForLead, run, router]);
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.6">
-      <Box>
-        <Text size="xsmall" weight="semibold" color="surface.text.gray.muted" textTransform="uppercase">
-          Hand-off
-        </Text>
-        <Box display="flex" alignItems="baseline" gap="spacing.4" marginTop="spacing.2">
-          <Heading as="h1" size="large">
+    <div className={c.stack} style={{ gap: "var(--s4)" }}>
+      <PageHeader
+        eyebrow="Hand-off"
+        title={
+          <>
             Champion Briefs
-          </Heading>
-          <Heading as="span" size="large" color="surface.text.gray.muted">
-            {rows.filter((r) => r.status !== "archived").length.toLocaleString("en-GB")}
-          </Heading>
-        </Box>
-        <Box marginTop="spacing.2" maxWidth="760px">
-          <Text color="surface.text.gray.muted">
-            One per qualified lead: five answers written by a person from the accepted facts, frozen at Ready with the facts it cites.
-            This is the pack sales gets.
-          </Text>
-        </Box>
-      </Box>
-      {isPending && <Text size="small">Creating the brief from the accepted facts…</Text>}
+            <span className={k.muted}>{` ${rows.filter((r) => r.status !== "archived").length.toLocaleString("en-GB")}`}</span>
+          </>
+        }
+        description="One per qualified lead: five answers written by a person from the accepted facts, frozen at Ready with the facts it cites. This is the pack sales gets."
+      />
+      {isPending && <span className={k.small}>Creating the brief from the accepted facts…</span>}
       <Message m={message} />
       {rows.length === 0 ? (
-        <EmptyState asset={<EmptyStateIcon icon={FileTextIcon} />} title="No brief yet" description="Qualify a lead on the Leads page, then write its Champion Brief." />
+        <EmptyState title="No brief yet">Qualify a lead on the Leads page, then write its Champion Brief.</EmptyState>
       ) : (
         <SectionCard title="Briefs" about="Newest first.">
-          {rows.map((r, i) => (
-            <Box key={r.id}>
-              {i > 0 && <Divider />}
-              <Box display="flex" flexDirection="column" gap="spacing.1" paddingY="spacing.3">
-                <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-                  <AppLink href={`/briefs/${r.id}`}>{`${r.championName} · ${r.accountName}`}</AppLink>
-                  <Badge size="small" color={STATUS_COLOR[r.status]}>
-                    {BRIEF_WORDS.status[r.status]}
-                  </Badge>
-                  {r.stale && (
-                    <Badge size="small" color="notice">
-                      Stale
-                    </Badge>
-                  )}
-                </Box>
-                <Text size="xsmall" color="surface.text.gray.muted">
-                  {`Owner ${r.ownerName ?? "—"} · next: ${r.nextAction ?? "—"}${r.dueDate ? ` by ${r.dueDate}` : ""} · updated ${r.updatedOn}`}
-                </Text>
-              </Box>
-            </Box>
-          ))}
+          <div>
+            {rows.map((r) => (
+              <div key={r.id} className={c.row}>
+                <div className={c.wrap}>
+                  <AppLink href={`/briefs/${r.id}`}>{`${r.championName}, ${r.accountName}`}</AppLink>
+                  <span className={k.small}>{BRIEF_WORDS.status[r.status]}</span>
+                  {r.stale && <span className={`${k.small} ${c.warn}`}>Stale</span>}
+                </div>
+                <span className={k.small}>
+                  {`Owner ${r.ownerName ?? "—"}, next: ${r.nextAction ?? "—"}${r.dueDate ? ` by ${r.dueDate}` : ""}, updated ${r.updatedOn}`}
+                </span>
+              </div>
+            ))}
+          </div>
         </SectionCard>
       )}
-    </Box>
+    </div>
   );
 }
 
@@ -130,23 +100,19 @@ export function BriefEditorView({ b }: { b: BriefDetail }) {
   const editable = b.status === "draft";
   const save = () => run(() => updateBriefAction({ briefId: b.id, answers, pathType, ownerUserId: owner, nextAction, dueDate: dueDate || null, triggerClaimId: b.triggerClaimId }));
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.6">
-      <Box>
-        <AppLink href="/briefs" size="small">
-          All briefs
-        </AppLink>
-        <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap" marginTop="spacing.2">
-          <Heading as="h1" size="large">{`${b.champion.name}, ${b.account.name}`}</Heading>
-          <Badge size="medium" color={STATUS_COLOR[b.status]}>
-            {BRIEF_WORDS.status[b.status]}
-          </Badge>
-          {b.stale && (
-            <Badge size="medium" color="notice">
-              Stale: a cited fact changed since Ready
-            </Badge>
-          )}
-        </Box>
-        <Box display="flex" gap="spacing.3" flexWrap="wrap" marginTop="spacing.2">
+    <div className={c.stack} style={{ gap: "var(--s4)" }}>
+      <div className={c.stack} style={{ gap: "var(--s2)" }}>
+        <span className={k.small}>
+          <AppLink href="/briefs" size="small">
+            All briefs
+          </AppLink>
+        </span>
+        <h1 className={k.headline}>{`${b.champion.name}, ${b.account.name}`}</h1>
+        <div className={c.wrap}>
+          <span style={{ fontWeight: 500 }}>{BRIEF_WORDS.status[b.status]}</span>
+          {b.stale && <span className={c.warn}>Stale: a cited fact changed since Ready</span>}
+        </div>
+        <div className={c.wrap}>
           <AppLink href={`/accounts/${b.account.id}`} size="small">
             {b.account.name}
           </AppLink>
@@ -156,132 +122,126 @@ export function BriefEditorView({ b }: { b: BriefDetail }) {
           <AppLink href="/leads" size="small">
             The lead
           </AppLink>
-        </Box>
+        </div>
         {b.status === "ready" && <SetByLine who={b.readyBy} when={b.readyOn} />}
-      </Box>
+      </div>
 
       <SectionCard title="Five questions" about="Pre-filled from the accepted facts. Every answer is yours; the facts it cites are frozen when you mark it Ready.">
-        <Box display="flex" flexDirection="column" gap="spacing.4">
+        <div className={c.stack} style={{ gap: "var(--s4)" }}>
           {BRIEF_QUESTIONS.map((q, i) => (
-            <TextArea
-              key={q.key}
-              label={`${i + 1}. ${q.label}`}
-              value={answers[q.key]}
-              isDisabled={!editable}
-              onChange={({ value }) => setAnswers((a) => ({ ...a, [q.key]: value ?? "" }))}
-              numberOfLines={5}
-              maxCharacters={4000}
-            />
+            <label key={q.key} className={k.field}>
+              <span className={k.small}>{`${i + 1}. ${q.label}`}</span>
+              <textarea
+                className={k.control}
+                value={answers[q.key]}
+                disabled={!editable}
+                onChange={(e) => setAnswers((a) => ({ ...a, [q.key]: e.target.value }))}
+                rows={5}
+                maxLength={4000}
+              />
+            </label>
           ))}
-          <Box display="flex" gap="spacing.4" flexWrap="wrap">
-            <Box width={{ base: "100%", s: "240px" }}>
-              <Dropdown selectionType="single">
-                <SelectInput label="Path type" value={pathType ?? ""} isDisabled={!editable} onChange={({ values }) => setPathType((values[0] as PathType) || null)} />
-                <DropdownOverlay>
-                  <ActionList>
-                    {PATH_TYPES.map((p) => (
-                      <ActionListItem key={p} title={BRIEF_WORDS.pathType[p]} value={p} />
-                    ))}
-                  </ActionList>
-                </DropdownOverlay>
-              </Dropdown>
-            </Box>
-            <Box width={{ base: "100%", s: "240px" }}>
-              <Dropdown selectionType="single">
-                <SelectInput label="Owner" value={owner ?? ""} isDisabled={!editable} onChange={({ values }) => setOwner(values[0] || null)} />
-                <DropdownOverlay>
-                  <ActionList>
-                    {b.owners.map((o) => (
-                      <ActionListItem key={o.value} title={o.title} value={o.value} />
-                    ))}
-                  </ActionList>
-                </DropdownOverlay>
-              </Dropdown>
-            </Box>
-            <Box width={{ base: "100%", s: "320px" }}>
-              <TextInput label="Next action" value={nextAction} isDisabled={!editable} onChange={({ value }) => setNextAction(value ?? "")} maxCharacters={500} />
-            </Box>
-            <Box width={{ base: "100%", s: "180px" }}>
-              <TextInput label="Due date (YYYY-MM-DD)" value={dueDate} isDisabled={!editable} onChange={({ value }) => setDueDate(value ?? "")} placeholder="2026-11-15" />
-            </Box>
-          </Box>
-          <Box display="flex" gap="spacing.3" flexWrap="wrap">
+          <div className={c.fields}>
+            <label className={k.field}>
+              <span className={k.small}>Path type</span>
+              <select className={k.control} value={pathType ?? ""} disabled={!editable} onChange={(e) => setPathType((e.target.value as PathType) || null)}>
+                <option value="">Choose…</option>
+                {PATH_TYPES.map((p) => (
+                  <option key={p} value={p}>
+                    {BRIEF_WORDS.pathType[p]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={k.field}>
+              <span className={k.small}>Owner</span>
+              <select className={k.control} value={owner ?? ""} disabled={!editable} onChange={(e) => setOwner(e.target.value || null)}>
+                <option value="">Choose…</option>
+                {b.owners.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className={`${k.field} ${c.wide}`}>
+              <span className={k.small}>Next action</span>
+              <input className={k.control} value={nextAction} disabled={!editable} onChange={(e) => setNextAction(e.target.value)} maxLength={500} />
+            </label>
+            <label className={k.field}>
+              <span className={k.small}>Due date (YYYY-MM-DD)</span>
+              <input className={k.control} value={dueDate} disabled={!editable} onChange={(e) => setDueDate(e.target.value)} placeholder="2026-11-15" />
+            </label>
+          </div>
+          <div className={c.wrap}>
             {editable && (
-              <Button variant="primary" icon={ACTION_ICONS.save} isLoading={isPending} onClick={save}>
+              <Button variant="primary" disabled={isPending} aria-busy={isPending} onClick={save}>
                 Save
               </Button>
             )}
             {editable && b.canReady && (
-              <Button variant="secondary" icon={ACTION_ICONS.markReady} isDisabled={isPending || !b.readiness.ready} onClick={() => run(() => setBriefReadyAction({ briefId: b.id, citedClaimIds: b.suggestedCitedClaimIds }))}>
+              <Button
+                variant="secondary"
+                disabled={isPending || !b.readiness.ready}
+                onClick={() => run(() => setBriefReadyAction({ briefId: b.id, citedClaimIds: b.suggestedCitedClaimIds }))}
+              >
                 Mark Ready
               </Button>
             )}
             {b.status === "ready" && b.canReady && (
-              <Button variant="secondary" icon={ACTION_ICONS.undo} isDisabled={isPending} onClick={() => run(() => setBriefDraftAction({ briefId: b.id }))}>
+              <Button variant="secondary" disabled={isPending} onClick={() => run(() => setBriefDraftAction({ briefId: b.id }))}>
                 Back to draft
               </Button>
             )}
             {b.status !== "archived" && (
-              <Button variant="tertiary" icon={ACTION_ICONS.archive} isDisabled={isPending} onClick={() => run(() => archiveBriefAction({ briefId: b.id }))}>
+              <Button variant="text" disabled={isPending} onClick={() => run(() => archiveBriefAction({ briefId: b.id }))}>
                 Archive
               </Button>
             )}
-          </Box>
+          </div>
           <Message m={message} />
-        </Box>
+        </div>
       </SectionCard>
 
       <SectionCard title="Ready?" about="Everything a Ready brief needs. The database checks the same things when you mark it.">
         {b.readiness.ready ? (
-          <Text size="small" color="feedback.text.positive.intense">
-            Everything is in place.
-          </Text>
+          <span className={c.ok}>Everything is in place.</span>
         ) : (
-          <Box display="flex" flexDirection="column" gap="spacing.1">
+          <ul className={c.stack} style={{ gap: 4, margin: 0, paddingLeft: "var(--s5)" }}>
             {b.readiness.problems.map((p) => (
-              <Text key={p.code} size="small" color="feedback.text.notice.intense">
-                {`• ${p.message}`}
-              </Text>
+              <li key={p.code}>{p.message}</li>
             ))}
-          </Box>
+          </ul>
         )}
       </SectionCard>
 
       <SectionCard title="The pack" about="Appendix A as sales receives it. Copy it out.">
-        <Box padding="spacing.4" backgroundColor="surface.background.gray.moderate" borderRadius="medium" overflowX="auto">
-          <Text as="span" size="small">
-            <pre style={{ margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontFamily: "inherit" }}>{b.markdown}</pre>
-          </Text>
-        </Box>
+        <div className={c.pack}>
+          <pre>{b.markdown}</pre>
+        </div>
       </SectionCard>
-    </Box>
+    </div>
   );
 }
 
 /** Account page › Account Brief: cited bullets from accepted facts, never a fact itself. */
 export function AccountBriefCard({ brief }: { brief: AccountBriefView }) {
   if (brief.bullets.length === 0) {
-    return (
-      <Text size="small" color="surface.text.gray.muted">
-        Nothing to summarise yet: the brief is built only from accepted facts.
-      </Text>
-    );
+    return <span className={k.muted}>Nothing to summarise yet: the brief is built only from accepted facts.</span>;
   }
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.2">
+    <div className={c.stack} style={{ gap: "var(--s2)" }}>
       {brief.bullets.map((x, i) => (
-        <Box key={i} display="flex" gap="spacing.2" minWidth="0px">
-          <Text size="small" color={x.kind === "warning" ? "feedback.text.notice.intense" : undefined}>
-            {`• ${x.text}`}
-          </Text>
-          <AppLink href={`/claims/${x.claimIds[0] ?? ""}`} size="xsmall">
-            {x.claimIds.length === 1 ? "fact" : `${x.claimIds.length} facts`}
-          </AppLink>
-        </Box>
+        <div key={i} style={{ display: "flex", gap: "var(--s2)", minWidth: 0, alignItems: "baseline" }}>
+          <span className={x.kind === "warning" ? c.warn : undefined}>{`• ${x.text}`}</span>
+          <span className={k.small}>
+            <AppLink href={`/claims/${x.claimIds[0] ?? ""}`} size="xsmall">
+              {x.claimIds.length === 1 ? "fact" : `${x.claimIds.length} facts`}
+            </AppLink>
+          </span>
+        </div>
       ))}
-      <Text size="xsmall" color="surface.text.gray.muted">
-        {`A suggestion from ${brief.factsUsed} accepted fact${brief.factsUsed === 1 ? "" : "s"}; nothing here is saved as fact.`}
-      </Text>
-    </Box>
+      <span className={k.small}>{`A suggestion from ${brief.factsUsed} accepted fact${brief.factsUsed === 1 ? "" : "s"}; nothing here is saved as fact.`}</span>
+    </div>
   );
 }

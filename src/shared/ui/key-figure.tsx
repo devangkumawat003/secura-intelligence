@@ -1,41 +1,26 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { Box, Heading, Text } from "@razorpay/blade/components";
+import s from "./ui.module.css";
+import k from "@/shared/kit/kit.module.css";
 
 /**
- * One key-figure tile on a record masthead (Dock Radar pattern,
- * docs/design.md §6.2): small label, the value, an optional hint.
+ * One key figure on a record masthead (docs/design.md §6.2): small label, the
+ * value, an optional hint. V7 kit: plain text, no tile.
  */
 export function KeyFigure({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      gap="spacing.2"
-      padding="spacing.4"
-      borderRadius="medium"
-      borderWidth="thin"
-      borderColor="surface.border.gray.muted"
-      backgroundColor="surface.background.gray.intense"
-      minWidth="140px"
-      flex="1 1 140px"
-    >
-      <Text size="xsmall" weight="semibold" color="surface.text.gray.muted" textTransform="uppercase">
-        {label}
-      </Text>
+    <div className={s.keyFigure}>
+      <span className={k.small}>{label}</span>
       {typeof value === "string" || typeof value === "number" ? (
-        <Heading as="span" size="medium">
-          {String(value)}
-        </Heading>
+        <span className={s.keyFigureValue}>{String(value)}</span>
       ) : (
-        <Box>{value}</Box>
+        <div>{value}</div>
       )}
-      {hint && (
-        <Text size="xsmall" color="surface.text.gray.muted">
-          {hint}
-        </Text>
-      )}
-    </Box>
+      {hint ? <span className={k.small}>{hint}</span> : null}
+    </div>
   );
+}
+
+/** A wrapping row of key figures. */
+export function KeyFigures({ children }: { children: ReactNode }) {
+  return <div className={s.figures}>{children}</div>;
 }

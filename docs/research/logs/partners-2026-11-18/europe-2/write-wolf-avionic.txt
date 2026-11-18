@@ -1,0 +1,14 @@
+WRITE
+partner Wolf Avoinic → account [cc4bad20-9875-4101-a7e0-4714092430e0]
+FOUND event localdrone26: LocalDrone 2026 [a9ced23d-fcdd-4db9-a2cc-4cd577d4224c] · dates 2026-06-10→2026-06-10 · from "LocalDrone"
+  ADDED presence Wolf Avoinic as sponsor · page 9ecbf89e: "con el patrocinio de Aeromedia y Wolf Avionic"
+  CREATE person Miguel Ángel Burgos → [ff3578fd-6a0c-42f0-91f4-926c75245dc1] @ Wolf Avoinic as "CEO" · page 8224ff61
+    ADDED appearance Miguel Ángel Burgos as panellist
+  CREATE person Juan José González → [114de033-5e6a-4c89-998a-295a50f50434] @ Wolf Avoinic as "jefe de operaciones UAS" · page 9ecbf89e
+    ADDED appearance Juan José González as panellist
+FOUND event dronexpo26: Tecnosec DRONExpo 2026 [c127f34e-18b0-4393-9ce1-d3da3c2c9f53] · dates 2026-11-06→2026-11-06 · from "DroneExpo 2026"
+  ADDED presence Wolf Avoinic as presenter · page bc948a80: "junto a su partner tecnológico Wolf Avionic"
+  LINK person Miguel Ángel Burgos → [ff3578fd-6a0c-42f0-91f4-926c75245dc1] (already at Wolf Avoinic)
+    ADDED appearance Miguel Ángel Burgos as speaker
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: LocalDrone; Tecnosec DRONExpo) · presences sponsor 1, presenter 1 · people 2 new, 1 linked · appearances panellist 2, speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

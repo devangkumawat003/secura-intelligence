@@ -1,22 +1,22 @@
-"use client";
-
-import { Badge, SparklesIcon, Tooltip, TooltipInteractiveWrapper, UserIcon } from "@razorpay/blade/components";
+import { AiMark } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 
 export type Origin = "manual" | "ai";
 
 /**
- * Who found this: AI = neutral badge + sparkles + "Found by AI"; a person =
- * neutral badge + person icon. Colour is never the only signal.
+ * Who found this: AI = the AI mark + "Found by AI"; a person = plain words.
+ * Colour is never the only signal.
  */
-export function OriginMarker({ origin, size = "xsmall" }: { origin: Origin; size?: "xsmall" | "small" }) {
+export function OriginMarker({ origin }: { origin: Origin; size?: "xsmall" | "small" }) {
   const isAi = origin === "ai";
   return (
-    <Tooltip content={isAi ? "Suggested by AI and accepted by a person (origin: ai)" : "Added by a person (origin: manual)"}>
-      <TooltipInteractiveWrapper>
-        <Badge color="neutral" size={size} icon={isAi ? SparklesIcon : UserIcon}>
-          {isAi ? "Found by AI" : "Added by a person"}
-        </Badge>
-      </TooltipInteractiveWrapper>
-    </Tooltip>
+    <span
+      className={k.small}
+      title={isAi ? "Suggested by AI and accepted by a person (origin: ai)" : "Added by a person (origin: manual)"}
+      style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
+    >
+      {isAi ? <AiMark /> : null}
+      {isAi ? "Found by AI" : "Added by a person"}
+    </span>
   );
 }

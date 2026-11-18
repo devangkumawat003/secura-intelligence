@@ -1,0 +1,40 @@
+{
+  "country": "RS",
+  "source_list": "Uprava za trezor list of public funds users (KJS, 31 Oct 2026) and the MUP list of police administrations, feed rs-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Ministry of Defence",
+      "native_name": "Ministarstvo odbrane",
+      "country": "RS",
+      "agency_type": "ministry_of_defence",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "checked_on": "2026-11-12",
+      "notes": "Uprava za trezor KJS list of 31 Oct 2026 (extract page 661d44f8): 'МИНИСТАРСТВО ОДБРАНЕ', JBKJS 61040, matični broj 07093608, PIB 102116082, БЕОГРАД. Native name: Latin script, capitals fixed."
+    },
+    {
+      "name": "Administration for the Enforcement of Criminal Sanctions",
+      "native_name": "Uprava za izvršenje krivičnih sankcija",
+      "country": "RS",
+      "agency_type": "corrections",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "checked_on": "2026-11-12",
+      "notes": "Uprava za trezor KJS list of 31 Oct 2026 (extract page 661d44f8): 'МП-УПРАВА ЗА ИЗВРШЕЊЕ КРИВИЧНИХ САНКЦИЈА', JBKJS 10311, matični broj 17855204, PIB 108510096, Београд. Body of the Ministry of Justice (KJS name \"МП-УПРАВА ЗА ИЗВРШЕЊЕ КРИВИЧНИХ САНКЦИЈА\"). Native name: Latin script, capitals fixed."
+    },
+    {
+      "name": "City of Belgrade Secretariat for Defence, Emergency Situations and Coordination",
+      "native_name": "Sekretarijat za poslove odbrane, vanrednih situacija i koordinaciju",
+      "country": "RS",
+      "agency_type": "emergency_management",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "checked_on": "2026-11-12",
+      "notes": "Uprava za trezor KJS list of 31 Oct 2026 (extract page 661d44f8): 'ГРАД БЕОГРАД - ГУ СЕКРЕТАРИЈАТ ЗА ПОСЛОВЕ ОДБРАНЕ, ВАНРЕДНИХ СИТУАЦИЈА И КООРДИНАЦИЈУ', JBKJS 72936, matični broj 17565800, PIB 100065430, БЕОГРАД. Secretariat of the Gradska uprava of Grad Beograd (KJS name \"ГРАД БЕОГРАД - ГУ СЕКРЕТАРИЈАТ ЗА ПОСЛОВЕ ОДБРАНЕ, ВАНРЕДНИХ СИТУАЦИЈА И КООРДИНАЦИЈУ\"). Native name: Latin script, capitals fixed.",
+      "parent": "Grad Beograd"
+    }
+  ]
+}

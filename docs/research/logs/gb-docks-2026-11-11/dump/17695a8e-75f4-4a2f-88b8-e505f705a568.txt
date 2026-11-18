@@ -1,0 +1,115 @@
+Cleveland Police | Cleveland Police · 16 facts waiting
+
+#1 dock · second reader: missed · {"count":2185}
+   page: Police Professional | Drones providing vital ‘eyes in the sky’ for Cleveland Police · https://policeprofessional.com/news/drones-providing-vital-eyes-in-the-sky-for-cleveland-police/ · published 2026-11-11 · [88e212d1-50f9-4818-af17-eacb1ecb0cca]
+   - count = 2185 · words: "DFR adds additional capacity to Cleveland Police’s fleet of “business as usual” drones, which were deployed 2,185 times during 2025."
+     second reader: Found by the second reader.
+   ids: ec68a919-4ea1-4b2e-b41d-e33e8c523578
+
+#2 dock · second reader: ok · {"vendor":"DJI","model":"M30T"}
+   page: FOI 422-24 Drones | Cleveland Police · https://www.cleveland.police.uk/foi-ai/cleveland-police/disclosure/2024/april/foi-422-24-drones/ · published 2026-11-11 · [c5b4dcd4-9f91-4b04-8c41-4e0c66a58254]
+   - vendor = "DJI" · words: "DJI M30T DJI Mavic 3 T DJI Mavic 2 Enterprise Advanced"
+     second reader: All three listed models have DJI as their vendor.
+   - model = "M30T" · words: "DJI M30T"
+     second reader: The listed drone model is DJI M30T.
+   - model = "Mavic 3 T" · words: "DJI Mavic 3 T"
+     second reader: The listed drone model is DJI Mavic 3 T.
+   - model = "Mavic 2 Enterprise Advanced" · words: "DJI Mavic 2 Enterprise Advanced"
+     second reader: The listed drone model is DJI Mavic 2 Enterprise Advanced.
+   ids: f73db830-eeed-4c51-bbd3-f0c4648bb74d,4ba0b084-7cf7-4b34-8d37-12d7147ee4b5,32826677-f885-4235-8fc1-3d739d414dbb,89e4f790-66ba-4566-8288-4ee663d00828
+
+#3 dock · second reader: wrong · {"count":3}
+   page: FOI 498/25 Drones, Helicopter and Collisons | Cleveland Police · https://www.cleveland.police.uk/foi-ai/cleveland-police/disclosure/2025/april/foi-49825-drones-helicopter-and-collisons/ · published 2026-11-11 · [0af274b7-a091-403e-aa2a-ed6e074c8b04]
+   - count = 3 · words: "In April 2020 we had 3 drones"
+     second reader: 3 is the number of drones, not a dock count.
+   - date = "2020-04" · words: "In April 2020 we had 3 drones"
+     second reader: The passage states April 2020.
+   ids: e51e5c6e-2f5d-44ce-8904-a2e70963931a,d5eddaeb-8382-4f2f-bdad-c3c8600e9880
+
+#4 dock · second reader: wrong · {"count":4}
+   page: FOI 498/25 Drones, Helicopter and Collisons | Cleveland Police · https://www.cleveland.police.uk/foi-ai/cleveland-police/disclosure/2025/april/foi-49825-drones-helicopter-and-collisons/ · published 2026-11-11 · [0af274b7-a091-403e-aa2a-ed6e074c8b04]
+   - count = 4 · words: "In April 2021 we had 4 drones"
+     second reader: 4 is the number of drones, not a dock count.
+   - date = "2021-04" · words: "In April 2021 we had 4 drones"
+     second reader: The passage states April 2021.
+   ids: d074323f-e53c-4b25-8b14-bdf012b88373,35299a2b-e267-4b6c-83a1-faec02a45491
+
+#5 dock · second reader: wrong · {"count":9}
+   page: FOI 498/25 Drones, Helicopter and Collisons | Cleveland Police · https://www.cleveland.police.uk/foi-ai/cleveland-police/disclosure/2025/april/foi-49825-drones-helicopter-and-collisons/ · published 2026-11-11 · [0af274b7-a091-403e-aa2a-ed6e074c8b04]
+   - count = 9 · words: "In April 2022 we had 9 drones"
+     second reader: 9 is the number of drones, not a dock count.
+   - date = "2022-04" · words: "In April 2022 we had 9 drones"
+     second reader: The passage states April 2022.
+   ids: 8505a8b1-7be1-4a4c-97e1-ff7b714af408,404a955d-19a1-47f0-b9e3-7cac410fa398
+
+#6 dock · second reader: wrong · {"count":13}
+   page: FOI 498/25 Drones, Helicopter and Collisons | Cleveland Police · https://www.cleveland.police.uk/foi-ai/cleveland-police/disclosure/2025/april/foi-49825-drones-helicopter-and-collisons/ · published 2026-11-11 · [0af274b7-a091-403e-aa2a-ed6e074c8b04]
+   - count = 13 · words: "In April 2024 we had 13 drones"
+     second reader: 13 is the number of drones, not a dock count.
+   - date = "2024-04" · words: "In April 2024 we had 13 drones"
+     second reader: The passage states April 2024.
+   ids: d5589ef9-c57b-4d37-8436-d5e5c0f792d0,a7f264b2-7a8e-45fc-abe6-1ab1dadf1786
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: Police Professional | Drones providing vital ‘eyes in the sky’ for Cleveland Police · https://policeprofessional.com/news/drones-providing-vital-eyes-in-the-sky-for-cleveland-police/ · published 2026-11-11 · [88e212d1-50f9-4818-af17-eacb1ecb0cca]
+   - stage = "deployed" · words: "Since the beginning of this year, DFR has already deployed to 73 live incidents across the Cleveland area."
+     second reader: Deployment to 73 live incidents establishes that DFR is in use.
+   ids: fc605aa9-0b2a-4275-8647-660d6b68a09e
+
+#8 stage · second reader: ok · {"stage":"deployed"}
+   page: Remote first response · https://www.airmedandrescue.com/latest/long-read/remote-first-response · published 2026-07-01 · [d1ce1b99-bd3f-446a-b06d-89a462377651]
+   - stage = "deployed" · words: "Cleveland Police has implemented the drone-as-first-responder (DFR) concept as part of a national UK program that sees drones stationed in weatherproof boxes."
+     second reader: The page says Cleveland Police has implemented the DFR concept.
+   ids: 0d23d15f-b705-4c5a-bd7d-5148f28eb59b
+
+#9 stage · second reader: ok · {"stage":"pilot"}
+   page: Met launches new drone programme to keep Londoners safe · https://www.suasnews.com/2025/10/met-launches-new-drone-programme-to-keep-londoners-safe/ · published 2025-10-23 · [4bfb7229-3862-49b8-9b0b-0d9fed7b2a9d]
+   - stage = "pilot" · words: "Other police forces, such as Norfolk Constabulary, Cleveland Police, West Midlands Police, Hampshire & Isle of Wight Constabulary and Thames Valley Police Joint Operations Unit are also in the trial phase of this technology, which has been pioneered by the NPCC."
+     second reader: Cleveland Police is explicitly described as in the trial phase.
+   ids: fbb9899d-e185-4810-9a26-6ee0ef05fb4b
+
+#10 stage · second reader: ok · {"stage":"deployed"}
+   page: FOI 422-24 Drones | Cleveland Police · https://www.cleveland.police.uk/foi-ai/cleveland-police/disclosure/2024/april/foi-422-24-drones/ · published 2026-11-11 · [c5b4dcd4-9f91-4b04-8c41-4e0c66a58254]
+   - stage = "deployed" · words: "We have the following drones in force"
+     second reader: “We have the following drones in force” supports deployed as currently in force.
+   ids: e3359c5b-636c-42ea-974d-6f9246c55c2e
+
+#11 money/grant · second reader: missed · {"grant.amount":"£1000"}
+   page: FOI 498/25 Drones, Helicopter and Collisons | Cleveland Police · https://www.cleveland.police.uk/foi-ai/cleveland-police/disclosure/2025/april/foi-49825-drones-helicopter-and-collisons/ · published 2026-11-11 · [0af274b7-a091-403e-aa2a-ed6e074c8b04]
+   - grant.amount = "£1000" · words: "The initial external course is approximately £1000 per pilot."
+     second reader: Found by the second reader.
+   ids: 2fa76600-8a6e-4566-ab48-a895d4870bdd
+
+#12 people · second reader: ok · {"role":"Superintendent","proofType":"quoted","championRole":"running"}
+   page: Police Professional | Drones providing vital ‘eyes in the sky’ for Cleveland Police · https://policeprofessional.com/news/drones-providing-vital-eyes-in-the-sky-for-cleveland-police/ · published 2026-11-11 · [88e212d1-50f9-4818-af17-eacb1ecb0cca]
+   - role = "Superintendent" · words: "Superintendent Taryn Evans, strategic lead for the NPCC drones team"
+     second reader: The page gives Taryn Evans’s title as Superintendent.
+   - proofType = "quoted" · words: "Superintendent Taryn Evans, strategic lead for the NPCC drones team, said: “Cleveland Police is the latest force in our early adopters to take on the DFR concept"
+     second reader: The passage says Taryn Evans said the quoted statement.
+   - championRole = "running" · words: "Superintendent Taryn Evans, strategic lead for the NPCC drones team"
+     second reader: The page identifies Taryn Evans as strategic lead for the NPCC drones team.
+   ids: df52578c-3232-4de8-ac9c-0b4f166c9f54,22b23b52-527c-4717-8d0e-e98bd206ba22,a4e128bc-8a21-4f8e-9703-2ffc3b117127
+
+#13 date · second reader: ok · {}
+   page: The drones scattered across the region solving crime without officers attending · https://www.thenorthernecho.co.uk/news/26485076.first-responder-drones-attend-teesside-incidents-scheme-expands/ · published 2026-08-21 · [c2b1780c-244f-49c6-a431-6b959dab1874]
+   - date = "2026-06" · words: "Between January and June 2026, the drones flew 690 missions and were first on scene 477 times."
+     second reader: The passage explicitly gives the period January through June 2026.
+   ids: 0cc78cf1-1ef1-416c-b049-d05719141362
+
+#14 date · second reader: ok · {}
+   page: Drones providing vital ‘eyes in the sky’ for Cleveland Police · https://news.npcc.police.uk/releases/drones-providing-vital-eyes-in-the-sky-for-cleveland-police · published 2026-11-05 · [967c1be3-8115-4d54-a9e7-8ce7917559fd]
+   - date = "2025" · words: "Cleveland Police’s fleet of “business as usual” drones, which were deployed 2,185 times during 2025."
+     second reader: The quoted words state that the business-as-usual drones were deployed during 2025.
+   ids: 4167fc3a-6306-418e-87ca-c4f551d0d8f4
+
+#15 date · second reader: ok · {}
+   page: Remote first response · https://www.airmedandrescue.com/latest/long-read/remote-first-response · published 2026-07-01 · [d1ce1b99-bd3f-446a-b06d-89a462377651]
+   - date = "2026" · words: "Since the beginning of 2026, a DFR has been deployed to 73 incidents across the Cleveland area."
+     second reader: The passage states the year 2026 for the 73 incidents.
+   ids: 5c9531b2-f857-4c04-9dad-8a1cf7a370c4
+
+#16 date · second reader: ok · {}
+   page: FOI 498/25 Drones, Helicopter and Collisons | Cleveland Police · https://www.cleveland.police.uk/foi-ai/cleveland-police/disclosure/2025/april/foi-49825-drones-helicopter-and-collisons/ · published 2026-11-11 · [0af274b7-a091-403e-aa2a-ed6e074c8b04]
+   - date = "2023-04" · words: "In April 2023 we had 9 drones"
+     second reader: The passage states April 2023.
+   ids: 9756ca61-b889-4bdd-a598-21f031647a27

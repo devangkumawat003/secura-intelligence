@@ -3,11 +3,11 @@ import { unstable_rethrow } from "next/navigation";
 import { createClient } from "@/shared/supabase/server";
 
 /**
- * After a fact or champion changes, re-check the agency's SCUBA score
- * (owner decision 7). Best effort: a failed re-check never fails the action
+ * After a fact or champion changes, re-check the agency's score (Fit + Intent)
+ * (owner decision 25). Best effort: a failed re-check never fails the action
  * the person took; the score card's "Re-check score" stays available.
  *
- * The scorer is passed in (accounts' `refreshScuba`) so shared/ never imports
+ * The scorer is passed in (accounts' `refreshScore`) so shared/ never imports
  * a module; callers resolve which agency to re-check.
  */
 export type Rescore = (accountId: string) => Promise<unknown>;

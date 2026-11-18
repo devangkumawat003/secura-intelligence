@@ -1,12 +1,13 @@
 import { isWithinMonths } from "@/shared/time";
-import type { ChampionStatusInput, EmailStatusInput } from "./vocab";
+import type { ContactStatusInput, EmailStatusInput } from "./vocab";
 
 /**
- * Glossary "Approachable" and rule 9.12 "We can approach" (v0.3): a champion
- * with status Candidate or higher (Lost is not), a `person_email` with status
- * valid, employment `last_verified_at` within 12 months, and neither the
- * agency nor the email in `v_suppression_effective`.
- * - A risky or bounced email does not count; a valid but suppressed one doesn't either.
+ * Glossary "Approachable" and rule 9.12 "We can approach" (V7, owner decision
+ * 2 of 10 Nov 2026, S-local-33): a contact with contact status Champion or
+ * Decision maker (Drone advocate, Not relevant and Not checked yet are not), employment `last_verified_at`
+ * within 12 months, and neither the agency nor any of the contact's emails in `v_suppression_effective`.
+ * - Owner decision 25 (17 Nov 2026): no email is needed; the email can be found later. An email that has opted
+ *   out still blocks (`email_opted_out`). Parity: `lead_gate` / `v_lead_board` (S-local-55).
  * - Employment that has ended (end date on or before `now`) is not approachable.
  * - Every failing condition is reported, so the Leads page can say why.
  */
@@ -19,7 +20,7 @@ export type ApproachableParams = {
 export const DEFAULT_APPROACHABLE_PARAMS: ApproachableParams = { verifiedWithinMonths: 12 };
 
 export type ApproachableInput = {
-  championStatus: ChampionStatusInput;
+  contactStatus: ContactStatusInput;
   emails: Array<{ email: string; status: EmailStatusInput; suppressed: boolean }>;
   employment: { endDate: Date | null; lastVerifiedAt: Date | null } | null;
   /** The agency is in `v_suppression_effective` for this program (9.9). */
@@ -29,8 +30,8 @@ export type ApproachableInput = {
 };
 
 export const NOT_APPROACHABLE_REASONS = [
-  "champion_lost",
-  "no_valid_email",
+  "not_champion_or_decision_maker",
+  "email_opted_out",
   "employment_ended",
   "not_verified_recently",
   "account_suppressed",
@@ -40,7 +41,7 @@ export type NotApproachableReason = (typeof NOT_APPROACHABLE_REASONS)[number];
 export type ApproachableResult = {
   approachable: boolean;
   reasons: NotApproachableReason[];
-  /** First valid, unsuppressed address; null when there is none. */
+  /** First valid, unsuppressed address; null when there is none (not needed to be approachable). */
   email: string | null;
 };
 
@@ -48,10 +49,10 @@ export function checkApproachable(input: ApproachableInput): ApproachableResult 
   const params = input.params ?? DEFAULT_APPROACHABLE_PARAMS;
   const reasons: NotApproachableReason[] = [];
 
-  if (input.championStatus === "lost") reasons.push("champion_lost");
+  if (input.contactStatus !== "champion" && input.contactStatus !== "decision_maker") reasons.push("not_champion_or_decision_maker");
 
   const usable = input.emails.find((e) => e.status === "valid" && !e.suppressed);
-  if (!usable) reasons.push("no_valid_email");
+  if (input.emails.some((e) => e.suppressed)) reasons.push("email_opted_out");
 
   const { employment } = input;
   if (employment?.endDate && employment.endDate.getTime() <= input.now.getTime()) {

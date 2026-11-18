@@ -1,0 +1,65 @@
+{
+  "country": "CZ",
+  "not_included": [
+    {
+      "native_name": "Obce outside the 205 ORP (6,053 of 6,258)",
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "reason": "Cut at the ORP level (obce s rozšířenou působností, RPP category KO11): the delegated state-administration tier; every statutární město is also an ORP. Smaller obce run a JSDH and buy small drones themselves (map §B), but 6,258 is too many for this pass."
+    },
+    {
+      "native_name": "Městské části and městské obvody (Prague 57, others)",
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "reason": "Parts of Hlavní město Praha and of the territorially divided statutory cities; the city is the account."
+    },
+    {
+      "native_name": "Policejní prezidium České republiky; Letecká služba; ÚRN",
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "reason": "Internal units of the Policie ČR / Ministry of the Interior (RPP marks the Prezidium as an internal unit); covered by the existing accounts."
+    },
+    {
+      "native_name": "Generální ředitelství HZS ČR",
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "reason": "Part of the Ministry of the Interior (§ 6 (1) zákona 320/2015, map §B); covered by 'Hasičský záchranný sbor České republiky' (existing)."
+    },
+    {
+      "native_name": "Hasičský záchranný sbor hlavního města Prahy; Statutární město Kladno; Statutární město Ústí nad Labem",
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "reason": "Already accounts (leads-first)."
+    },
+    {
+      "native_name": "Jednotky sboru dobrovolných hasičů obcí (JSDH)",
+      "proof_url": "https://www.hzscr.cz/",
+      "reason": "Units of the obec, not legal persons (§ 68 zákona 133/1985); the obec is the buyer."
+    },
+    {
+      "native_name": "Zdravotnická záchranná služba Šumperk; Zdravotnická záchranná služba Jeseník",
+      "proof_url": "https://ares.gov.cz/ekonomicke-subjekty?ico=00852210",
+      "reason": "Old district ZZS still in ARES; the kraj's ZZS (Olomoucký kraj) is the provider today (our reading)."
+    },
+    {
+      "native_name": "Horská služba České republiky, z.s.",
+      "proof_url": "https://ares.gov.cz/ekonomicke-subjekty?ico=00506311",
+      "reason": "Association behind the o.p.s.; the o.p.s. runs the service and is the account."
+    },
+    {
+      "native_name": "Vodní záchranná služba ČČK and other water-rescue associations",
+      "proof_url": "https://ares.gov.cz/ekonomicke-subjekty?ico=03088421",
+      "reason": "About 50 local branches and associations in ARES; no single national body chosen. Gap."
+    },
+    {
+      "native_name": "Ministerstvo spravedlnosti",
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "reason": "Prisons are run by the Vězeňská služba ČR (existing account), which buys itself."
+    },
+    {
+      "native_name": "Správa železnic, ČEZ, ČEPS",
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "reason": "Civil prospects with drones (map §B), not public-safety bodies; not in this pass."
+    },
+    {
+      "native_name": "Vojenské újezdy (4)",
+      "proof_url": "https://rpp-opendata.egon.gov.cz/odrpp/datovasada/ovm.json",
+      "reason": "Military training areas, not buyers of public-safety drones."
+    }
+  ]
+}

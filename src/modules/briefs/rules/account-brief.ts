@@ -11,7 +11,7 @@ export type BriefFact = {
   claimType: string;
   sentence: string;
   when: string | null;
-  confidence: "confirmed" | "likely" | "unverified" | "contradicted";
+  confidence: "verified" | "likely" | "single_weak_source" | "sources_disagree";
   confidenceWord: string;
   personName: string | null;
 };
@@ -20,7 +20,7 @@ export type BriefBullet = { text: string; claimIds: string[]; kind: "dock" | "st
 
 export type AccountBriefView = { bullets: BriefBullet[]; factsUsed: number; contradicted: number };
 
-const RANK = { confirmed: 0, likely: 1, unverified: 2, contradicted: 3 } as const;
+const RANK = { verified: 0, likely: 1, single_weak_source: 2, sources_disagree: 3 } as const;
 
 /** Drops every bullet without a citation, and citations that are not among the facts. */
 export function validateBrief(bullets: BriefBullet[], facts: BriefFact[]): BriefBullet[] {
@@ -29,8 +29,8 @@ export function validateBrief(bullets: BriefBullet[], facts: BriefFact[]): Brief
 }
 
 export function accountBrief(facts: BriefFact[]): AccountBriefView {
-  const usable = facts.filter((f) => f.confidence !== "contradicted").sort((a, b) => RANK[a.confidence] - RANK[b.confidence]);
-  const contradicted = facts.filter((f) => f.confidence === "contradicted");
+  const usable = facts.filter((f) => f.confidence !== "sources_disagree").sort((a, b) => RANK[a.confidence] - RANK[b.confidence]);
+  const contradicted = facts.filter((f) => f.confidence === "sources_disagree");
   const bullets: BriefBullet[] = [];
   const word = (f: BriefFact) => `${f.sentence}${f.when ? ` (${f.when})` : ""} — ${f.confidenceWord}`;
 

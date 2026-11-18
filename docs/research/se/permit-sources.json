@@ -1,0 +1,63 @@
+{
+  "country": "SE",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Transportstyrelsen", "url": "https://www.transportstyrelsen.se/sv/luftfart/flygplatser-flygtrafiktjanst-och-luftrum/luftrum/geografiska-uas-zoner/" },
+  "stateOperations": {
+    "summary": "Military, customs, police, search and rescue, firefighting, coast guard and accident investigation drones are outside TSFS 2017:110 and fly under \"särskilda villkor utfärdade av Transportstyrelsen\"; a state-flight permit gives a \"tillståndsnummer\" (country map F1-F2). Police BVLOS needs an airspace decision per city: a temporary D-område plus a geographic UAS zone (Norrköping 2026). Police camera surveillance by drone is the police's own decision (law 2025:220), published per area.",
+    "published": "No list of state-flight permits. Public: (1) the Police's own drone camera decisions, one news page per area, with dates and a map of the area; (2) Transportstyrelsen press releases on airspace decisions for police BVLOS; (3) the zones themselves on LFV's Drönarkarta.",
+    "evidence": [
+      { "url": "https://polisen.se/aktuellt/nyheter/syd/2026/maj/uas-beslut/", "words": "Polisen har fattat beslut om kamerabevakning med hjälp av drönare över delar av Helsingborgs stad från och med den 19 februari 2026 till och med den 19 februari 2028." },
+      { "url": "https://www.transportstyrelsen.se/sv/om-oss/pressrum/nyhetsarkiv/2026/norrkopingspolisen-far-klartecken-for-dronare-utom-synhall/", "words": "Transportstyrelsen har fattat beslut om att inrätta ett tillfälligt D-område och en geografisk UAS-zon över delar av Norrköping." }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Beslut om kamerabevakning med drönare / UAS-beslut (Polisen nyheter, per polisregion)",
+      "publisher": "Polismyndigheten",
+      "url": "https://polisen.se/aktuellt/nyheter/syd/2026/maj/uas-beslut/",
+      "kind": "state_operation",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 10,
+      "columns": ["title", "area", "valid from", "valid to", "hours", "purpose", "map image"],
+      "publicSafetyRows": "yes, every row is a police drone decision, e.g. Helsingborgs stad (19 Feb 2026 to 19 Feb 2028, \"dygnets alla timmar alla dagar i veckan\"), Gävle Sätra and Gavlehov, Umeå Visionite Arena, Borlänge Tjärna ängar, Kristianstad Charlottesborg, Malmö Araby",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "newest seen: November 2026 (Gävle)",
+      "connector": "needs a new connector: news pages, not one list; regional sections such as /aktuellt/nyheter/syd/beslut-kamerabevakning/ could be read as list pages, or Google News on 'kamerabevakning med drönare' site:polisen.se",
+      "evidence": [
+        { "url": "https://polisen.se/aktuellt/nyheter/syd/2026/maj/uas-beslut/", "words": "Beslutet gäller för dygnets alla timmar alla dagar i veckan." },
+        { "url": "https://polisen.se/aktuellt/nyheter/bergslagen/beslut-kamerabevakning/polisen-kan-komma-att-kamerabevaka-med-dronare-i-tjarna-angar/", "words": "Polismyndigheten har fattat beslut om att vid behov kunna kamerabevaka med drönare i Tjärna ängar Borlänge." }
+      ],
+      "notes": "A two-year, 24/7 decision over a city district (Helsingborg, Norrköping) is the Swedish trace of a standing drone (DFR / dock-type) programme; event decisions are short. Rows seen = search results opened or listed (10), not a full count."
+    },
+    {
+      "name": "Nyhetsarkiv (Pressrum) – airspace decisions, e.g. 'Norrköpingspolisen får klartecken för drönare utom synhåll'",
+      "publisher": "Transportstyrelsen",
+      "url": "https://www.transportstyrelsen.se/sv/om-oss/pressrum/nyhetsarkiv/2026/norrkopingspolisen-far-klartecken-for-dronare-utom-synhall/",
+      "kind": "flight_area",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 1,
+      "columns": ["title", "date", "text"],
+      "publicSafetyRows": "yes: Norrköping police BVLOS (D-område + UAS zone)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "2026 (page carries no date, country map F10)",
+      "connector": "list_page (html_table) config possible on the news archive filtered on drone words, or Google News; one press release per decision",
+      "evidence": [
+        { "url": "https://www.transportstyrelsen.se/sv/om-oss/pressrum/nyhetsarkiv/2026/norrkopingspolisen-far-klartecken-for-dronare-utom-synhall/", "words": "Transportstyrelsen har fattat beslut om att inrätta ett tillfälligt D-område och en geografisk UAS-zon över delar av Norrköping." }
+      ],
+      "notes": "The zones are then published by LFV as AIP SUP and shown on the Drönarkarta (dronechart.lfv.se, JavaScript map). We could not find a readable eSUP index in LFV's eAIP (aro.lfv.se): the search index holds no SUP entries."
+    }
+  ],
+  "notFound": [
+    { "what": "A public list of state-flight permits (särskilda villkor) or specific-category authorisations", "searched": ["country map F2 and F9", "Firecrawl: \"Transportstyrelsen beslut geografisk UAS-zon polisen drönare D-område luftrumsbeslut lista\"", "Firecrawl: \"Transportstyrelsen sök i diariet e-diarium allmänna handlingar\" (no online diarium found)"] },
+    { "what": "A readable list of LFV AIP Supplements for UAS danger areas", "searched": ["aro.lfv.se eAIP AMDT 6-2026 index and searchIndex.js (no SUP entries)", "Firecrawl: \"AIP SUP Sverige LFV tillfälligt farligt område UAS Polismyndigheten BVLOS 2026\""] }
+  ],
+  "ownerQuestions": [
+    "Read the police's drone camera decisions as a register source (regional 'beslut-kamerabevakning' news sections)? They show which cities have standing police drone cover."
+  ]
+}

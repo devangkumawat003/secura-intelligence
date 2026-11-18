@@ -1,34 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type UIMessage } from "ai";
-import {
-  Alert,
-  ArrowDownIcon,
-  Box,
-  Button,
-  CopyIcon,
-  EyeIcon,
-  RefreshIcon,
-  SendIcon,
-  SparklesIcon,
-  StopCircleIcon,
-  Text,
-  TextArea,
-  VisuallyHidden,
-  type BoxProps,
-} from "@razorpay/blade/components";
+import { DefaultChatTransport, lastAssistantMessageIsCompleteWithApprovalResponses, lastAssistantMessageIsCompleteWithToolCalls, type UIMessage } from "ai";
+import { Banner, Button, Checkbox, kitStyles as k } from "@/shared/kit";
 import { requestNavCountsRefresh } from "@/shared/ui/nav-refresh";
+import { isApprovalTool, type RadarToolName, type SkillWriteToolName } from "../rules/approval-policy";
 import { pageContext } from "../rules/page-context";
 import { isWriteTool, WRITE_TOOL_TITLES, type WriteToolName, type WriteToolOutput } from "../rules/write-tools";
 import { approveToolCallAction } from "../server/approve";
-import { contextLabelAction } from "../server/ui-actions";
+import { autoApproveStateAction, contextLabelAction, setAutoApproveAction } from "../server/ui-actions";
 import { ApprovalCard } from "./approval-card";
 import { Markdown } from "./markdown";
 import { RunCard } from "./run-card";
+import s from "./researcher.module.css";
 import { StepsStrip, type ToolStep } from "./steps-strip";
+import { ToolApprovalCard } from "./tool-approval-card";
 
 /**
  * The Researcher chat (P10d, audit 1 Nov 2026), on the AI SDK's useChat:
@@ -38,7 +26,7 @@ import { StepsStrip, type ToolStep } from "./steps-strip";
  * multi-line composer, and the page the person is on shown as context.
  */
 type AnyPart = UIMessage["parts"][number];
-type ToolUIPart = { type: string; toolCallId: string; state: string; input?: unknown; output?: unknown; errorText?: string };
+type ToolUIPart = { type: string; toolCallId: string; state: string; input?: unknown; output?: unknown; errorText?: string; approval?: { id: string; approved?: boolean; isAutomatic?: boolean } };
 type Meta = { createdAt?: number; costUsd?: number } | undefined;
 
 const isToolPart = (p: AnyPart): p is AnyPart & ToolUIPart => p.type.startsWith("tool-") && "toolCallId" in p;
@@ -70,6 +58,7 @@ function newestWaiting(messages: UIMessage[]): string | null {
     for (let j = parts.length - 1; j >= 0; j--) {
       const p = parts[j];
       if (p && isToolPart(p) && isWriteTool(toolName(p)) && p.state === "input-available") return p.toolCallId;
+      if (p && isToolPart(p) && p.state === "approval-requested") return p.toolCallId;
     }
   }
   return null;
@@ -79,9 +68,7 @@ function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <Button
-      size="small"
-      variant="tertiary"
-      icon={CopyIcon}
+      variant="text"
       onClick={() => {
         void navigator.clipboard?.writeText(text).then(() => {
           setCopied(true);
@@ -98,6 +85,7 @@ export function ResearcherChat({
   threadId,
   initialMessages,
   height,
+  className,
   onTurnEnd,
   autoFocus = false,
   wide = false,
@@ -107,7 +95,9 @@ export function ResearcherChat({
 }: {
   threadId: string;
   initialMessages: UIMessage[];
-  height: BoxProps["height"];
+  /** CSS height of the chat (e.g. "100%"); or size it with `className`. */
+  height?: string;
+  className?: string;
   onTurnEnd?: () => void;
   autoFocus?: boolean;
   /** Full page: keep lines readable (760 px column). */
@@ -117,7 +107,7 @@ export function ResearcherChat({
   /** Tells the side panel whether a turn runs or a change waits (its button shows it while closed). */
   onStateChange?: (s: { busy: boolean; waiting: boolean; title: string | null }) => void;
   /** Lets the panel put the first focus in the message box. */
-  composerRef?: { current: ComponentRef<typeof TextArea> | null };
+  composerRef?: { current: HTMLTextAreaElement | null };
 }) {
   const pathname = usePathname() ?? "/";
   const router = useRouter();
@@ -127,7 +117,7 @@ export function ResearcherChat({
   const [contextLabel, setContextLabel] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const atBottomRef = useRef(true);
-  const ownInputRef = useRef<ComponentRef<typeof TextArea> | null>(null);
+  const ownInputRef = useRef<HTMLTextAreaElement | null>(null);
   const inputRef = composerRef ?? ownInputRef;
 
   const transport = useMemo(
@@ -139,11 +129,12 @@ export function ResearcherChat({
       }),
     [],
   );
-  const { messages, sendMessage, status, stop, addToolOutput, error, clearError, regenerate } = useChat({
+  const { messages, sendMessage, status, stop, addToolOutput, addToolApprovalResponse, error, clearError, regenerate } = useChat({
     id: threadId,
     messages: initialMessages,
     transport,
-    sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
+    // Continue after a decided approval card (record change) or a decided radar / skill approval.
+    sendAutomaticallyWhen: (o) => lastAssistantMessageIsCompleteWithToolCalls(o) || lastAssistantMessageIsCompleteWithApprovalResponses(o),
     onFinish: ({ message }) => {
       const waiting = message.parts.find((p) => isToolPart(p) && isWriteTool(toolName(p)) && p.state === "input-available");
       setAnnounce(waiting && isToolPart(waiting) ? `Waiting for your approval: ${WRITE_TOOL_TITLES[toolName(waiting) as WriteToolName]}.` : `Answer ready. ${textOf(message).slice(0, 200)}`);
@@ -151,6 +142,25 @@ export function ResearcherChat({
     },
   });
   const busy = status === "submitted" || status === "streaming";
+  const [autoRadar, setAutoRadar] = useState(false);
+  const [autoNote, setAutoNote] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void autoApproveStateAction(threadId)
+      .then((on) => {
+        if (live) setAutoRadar(on);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [threadId]);
+  const toggleAutoRadar = async (on: boolean) => {
+    setAutoRadar(on);
+    const r = await setAutoApproveAction(threadId, on);
+    setAutoNote(r.message);
+    if (!r.ok) setAutoRadar(!on);
+  };
   const waitingId = newestWaiting(messages);
   const firstQuestion = messages.find((m) => m.role === "user");
   const title = firstQuestion ? textOf(firstQuestion).slice(0, 120) : null;
@@ -223,6 +233,27 @@ export function ResearcherChat({
       }
       if (!isToolPart(p)) return;
       const name = toolName(p);
+      // A radar search or skill save the person decides on (not shown as a card when auto-approved).
+      if (isApprovalTool(name) && p.approval && !p.approval.isAutomatic && ["approval-requested", "approval-responded", "output-denied"].includes(p.state)) {
+        flush();
+        const approvalId = p.approval.id;
+        out.push(
+          <ToolApprovalCard
+            key={p.toolCallId}
+            tool={name as RadarToolName | SkillWriteToolName}
+            input={p.input}
+            state={p.state}
+            approved={p.approval.approved ?? null}
+            isNewest={p.toolCallId === waitingId}
+            waitReason={busy ? "Finishing the answer…" : null}
+            onDecide={(approve) => {
+              void addToolApprovalResponse({ id: approvalId, approved: approve, ...(approve ? {} : { reason: "The person declined." }) });
+              inputRef.current?.focus();
+            }}
+          />,
+        );
+        return;
+      }
       if (!isWriteTool(name)) {
         steps.push({ id: p.toolCallId, tool: name, state: p.state, input: p.input, output: p.output, errorText: p.errorText });
         return;
@@ -250,8 +281,9 @@ export function ResearcherChat({
     return out;
   };
 
+  const column = `${s.thread} ${wide ? s.wide : ""}`;
   return (
-    <Box display="flex" flexDirection="column" height={height} minHeight="0px">
+    <div className={`${s.chat} ${className ?? ""}`} style={height ? { height } : undefined}>
       <div
         ref={scrollRef}
         role="log"
@@ -263,109 +295,89 @@ export function ResearcherChat({
           atBottomRef.current = bottom;
           if (bottom !== atBottom) setAtBottom(bottom);
         }}
-        style={{ flex: "1 1 auto", overflowY: "auto", minHeight: 0 }}
+        className={s.log}
       >
-        <Box display="flex" flexDirection="column" gap="spacing.6" paddingY="spacing.4" paddingRight="spacing.2" maxWidth={wide ? "760px" : "100%"} marginX="auto" width="100%">
-          {messages.length === 0 && (
-            <Box display="flex" flexDirection="column" gap="spacing.4" paddingY="spacing.4">
-              <Box display="flex" alignItems="center" gap="spacing.3">
-                <SparklesIcon size="large" color="surface.icon.primary.normal" />
-                <Text size="large" weight="semibold">
-                  Ask the Researcher
-                </Text>
-              </Box>
-              <Text size="medium" color="surface.text.gray.subtle">
-                It searches the web in the agency&apos;s language, opens and saves pages, reads them and answers from your data. Adding accounts, approving suggestions or starting runs always waits for your approval.
-              </Text>
-              <Box display="flex" flexWrap="wrap" gap="spacing.3">
-                {suggestions(pathname, compact).map((s) => (
-                  <Button key={s} size="small" variant="secondary" onClick={() => send(s)}>
-                    {s}
+        <div className={column}>
+          {messages.length === 0 ? (
+            <div className={k.stack} style={{ gap: "var(--s3)", paddingTop: "var(--s2)" }}>
+              <h2 className={k.section}>Ask the Researcher</h2>
+              <p className={k.muted}>
+                It answers from everything we hold, in any language, and can search the radar&apos;s sources for new pages when you approve. Adding accounts, approving suggestions or starting runs always waits for your approval.
+              </p>
+              <div className={s.chips}>
+                {suggestions(pathname, compact).map((q) => (
+                  <Button key={q} onClick={() => send(q)}>
+                    {q}
                   </Button>
                 ))}
-              </Box>
-              <Text size="small" color="surface.text.gray.muted">
-                Enter sends, Shift+Enter starts a new line. Press ⌘J (Ctrl+J) on any page to open the Researcher next to it.
-              </Text>
-            </Box>
-          )}
+              </div>
+              <span className={k.small}>Enter sends, Shift+Enter starts a new line. Press ⌘J (Ctrl+J) on any page to open the Researcher next to it.</span>
+            </div>
+          ) : null}
           {messages.map((m) => {
             const meta = m.metadata as Meta;
             if (m.role === "user") {
               return (
-                <Box key={m.id} alignSelf="flex-end" maxWidth="85%" paddingX="spacing.5" paddingY="spacing.3" borderRadius="large" backgroundColor="surface.background.gray.moderate">
-                  <Text size="medium">
-                    <span style={{ whiteSpace: "pre-wrap" }}>{textOf(m)}</span>
-                  </Text>
-                </Box>
+                <div key={m.id} className={s.userMsg}>
+                  {textOf(m)}
+                </div>
               );
             }
             const finished = !(busy && m.id === lastAssistantId);
             const text = textOf(m);
             return (
-              <Box key={m.id} display="flex" flexDirection="column" gap="spacing.3" minWidth="0px">
-                <Box display="flex" alignItems="center" gap="spacing.2">
-                  <SparklesIcon size="small" color="surface.icon.primary.normal" />
-                  <Text size="small" weight="semibold">
-                    Researcher
-                  </Text>
-                  {timeOf(meta?.createdAt) && (
-                    <Text size="small" color="surface.text.gray.muted">
-                      {timeOf(meta?.createdAt)}
-                    </Text>
-                  )}
-                </Box>
+              <div key={m.id} className={s.assistantMsg}>
+                <div className={s.who}>
+                  <span className={k.ai} aria-hidden="true">
+                    AI
+                  </span>
+                  <b>Researcher</b>
+                  {timeOf(meta?.createdAt) ? <span className={k.muted}>{timeOf(meta?.createdAt)}</span> : null}
+                </div>
                 {renderAssistant(m)}
-                {finished && text && (
-                  <Box display="flex" gap="spacing.2">
+                {finished && text ? (
+                  <div className={k.row} style={{ gap: "var(--s2)" }}>
                     <CopyButton text={text} />
-                    {m.id === lastAssistantId && status === "ready" && (
-                      <Button size="small" variant="tertiary" icon={RefreshIcon} onClick={() => void regenerate()}>
+                    {m.id === lastAssistantId && status === "ready" ? (
+                      <Button variant="text" onClick={() => void regenerate()}>
                         Regenerate
                       </Button>
-                    )}
-                  </Box>
-                )}
-              </Box>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
             );
           })}
-          {error && (
-            <Alert
-              color="negative"
-              emphasis="subtle"
-              isFullWidth
-              isDismissible={false}
-              title="The Researcher could not answer"
-              description={error.message.replace(/^\{"error":"|"\}$/g, "") || "Try again."}
-              actions={{ primary: { text: "Try again", onClick: () => void regenerate() } }}
-            />
-          )}
-        </Box>
+          {error ? (
+            <div role="alert">
+              <Banner title="The Researcher could not answer">
+                <span>{error.message.replace(/^\{"error":"|"\}$/g, "") || "Try again."} </span>
+                <Button variant="text" onClick={() => void regenerate()}>
+                  Try again
+                </Button>
+              </Banner>
+            </div>
+          ) : null}
+        </div>
       </div>
 
-      <Box display="flex" flexDirection="column" gap="spacing.3" paddingTop="spacing.3" borderTopWidth="thin" borderTopColor="surface.border.gray.muted" maxWidth={wide ? "760px" : "100%"} marginX="auto" width="100%">
-        <Box display="flex" alignItems="center" justifyContent="space-between" gap="spacing.3" flexWrap="wrap" minHeight="24px">
-          <Box display="flex" alignItems="center" gap="spacing.2" minWidth="0px">
-            {!pathname.startsWith("/researcher") && (
-              <>
-                <EyeIcon size="small" color="surface.icon.gray.muted" />
-                <Text size="small" color="surface.text.gray.muted">
-                  {`Looking at: ${contextLabel ?? pageContext(pathname).screen}`}
-                </Text>
-              </>
-            )}
-          </Box>
-          <Box display="flex" alignItems="center" gap="spacing.3">
-            {statusLine && (
-              <Text size="small" color="surface.text.gray.subtle">
-                {statusLine}
-              </Text>
-            )}
-            {!atBottom && messages.length > 0 && (
+      <div className={`${s.composer} ${wide ? s.wide : ""}`}>
+        <div className={s.metaRow}>
+          <span className={k.small} style={{ minWidth: 0 }}>
+            {!pathname.startsWith("/researcher") ? `Looking at: ${contextLabel ?? pageContext(pathname).screen}` : null}
+          </span>
+          <div className={k.row} style={{ gap: "var(--s3)" }}>
+            <Checkbox
+              label="Auto-approve radar searches"
+              checked={autoRadar}
+              disabled={messages.length === 0}
+              title="Radar searches in this conversation run without asking. Record changes always ask."
+              onChange={(e) => void toggleAutoRadar(e.currentTarget.checked)}
+            />
+            {statusLine ? <span className={k.small}>{statusLine}</span> : null}
+            {!atBottom && messages.length > 0 ? (
               <Button
-                size="small"
-                variant="tertiary"
-                icon={ArrowDownIcon}
+                variant="text"
                 onClick={() => {
                   const el = scrollRef.current;
                   if (el) el.scrollTop = el.scrollHeight;
@@ -375,45 +387,41 @@ export function ResearcherChat({
               >
                 Latest
               </Button>
-            )}
-          </Box>
-        </Box>
-        <div role="status" aria-live="polite">
-          <VisuallyHidden>{busy ? statusLine : announce}</VisuallyHidden>
+            ) : null}
+          </div>
         </div>
-        <Box display="flex" gap="spacing.3" alignItems="flex-end">
-          <Box flex="1" minWidth="0px">
-            <TextArea
+        <div role="status" aria-live="polite" className={k.visuallyHidden}>
+          {busy ? statusLine : announce}
+        </div>
+        <div className={s.composerRow}>
+          <label className={k.field} style={{ flex: 1, minWidth: 0 }}>
+            <span className={k.small}>Ask the Researcher</span>
+            <textarea
               ref={inputRef}
-              label="Ask the Researcher"
+              className={k.control}
               placeholder="An account, a region, a page…"
               value={draft}
-              numberOfLines={2}
-              onChange={({ value }) => setDraft(value ?? "")}
-              onKeyDown={({ event }) => {
+              rows={2}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(event) => {
                 if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                   event.preventDefault();
                   send(draft);
                 }
               }}
             />
-          </Box>
+          </label>
           {busy ? (
-            <Button variant="secondary" icon={StopCircleIcon} onClick={() => void stop()}>
-              Stop
-            </Button>
+            <Button onClick={() => void stop()}>Stop</Button>
           ) : (
-            <Button variant="primary" icon={SendIcon} isDisabled={!draft.trim()} onClick={() => send(draft)}>
+            <Button variant="primary" disabled={!draft.trim()} onClick={() => send(draft)}>
               Send
             </Button>
           )}
-        </Box>
-        {cost > 0 && (
-          <Text size="small" color="surface.text.gray.muted">
-            {`This conversation so far: ${cost.toFixed(2)} USD`}
-          </Text>
-        )}
-      </Box>
-    </Box>
+        </div>
+        {autoNote ? <span className={k.small}>{autoNote}</span> : null}
+        {cost > 0 ? <span className={k.small}>{`This conversation so far: ${cost.toFixed(2)} USD`}</span> : null}
+      </div>
+    </div>
   );
 }

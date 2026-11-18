@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   allowedPrecisions,
   dateAtPrecision,
+  foldForMatch,
   isRelativeDateWords,
   parseStatedDate,
   statedDateMatches,
@@ -211,5 +212,31 @@ describe("valueInWords", () => {
     ["name", "Lars Hansen", "Lars Hansens drone team", true],
   ] as const)("%s %j in %j → %s", (kind, value, words, expected) => {
     expect(valueInWords(kind, value, words)).toBe(expected);
+  });
+});
+
+describe("foldForMatch / valueInWords: names in every script (18 Nov 2026)", () => {
+  const rows: [string, "name" | "text", string, string, boolean][] = [
+    ["Greek name in Greek words", "name", "Χρίστος Μαραγκός", "Ο Αρχηγός Χρίστος Μαραγκός δήλωσε", true],
+    ["Greek name in capitals", "name", "Χρίστος Μαραγκός", "ΧΡΙΣΤΟΣ ΜΑΡΑΓΚΟΣ, ΑΡΧΗΓΟΣ", true],
+    ["another Greek name is not this one", "name", "Παναγιώτης Λιασίδης", "Ο Αρχηγός Χρίστος Μαραγκός δήλωσε", false],
+    ["Cyrillic name", "name", "Іван Петренко", "начальник Іван Петренко повідомив", true],
+    ["Cyrillic й is a letter, not an accent", "name", "Мий", "директор Мии сказал", false],
+    ["Turkish name", "name", "Mehmet Hilmi Güler", "Başkanı Dr. Mehmet Hilmi Güler açıkladı", true],
+    ["Cyrillic site text", "text", "Бургас", "две станции в Бургас и Варна", true],
+  ];
+  it.each(rows)("%s", (_n, kind, value, words, want) => expect(valueInWords(kind, value, words)).toBe(want));
+
+  it("keeps non-Latin letters and never folds a non-blank text to empty", () => {
+    expect(foldForMatch("Αστυνομία Κύπρου")).toBe("αστυνομια κυπρου");
+    expect(foldForMatch("ГЛАВНА ДИРЕКЦИЯ")).toBe("главна дирекция");
+    expect(foldForMatch("Χρίστος")).not.toBe(foldForMatch("Νίκος"));
+    expect(foldForMatch("★")).toBe("★");
+    expect(foldForMatch("  ")).toBe("");
+  });
+
+  it("Latin folding is unchanged", () => {
+    expect(foldForMatch("DJIs Dock 3 — Politiet Sør-Øst")).toBe("djis dock 3 politiet sor ost");
+    expect(foldForMatch("Straße, Ærø")).toBe("strasse aero");
   });
 });

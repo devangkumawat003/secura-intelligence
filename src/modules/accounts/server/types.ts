@@ -4,7 +4,6 @@
  * render the same text).
  */
 import type { AgencyType } from "../rules/agency-type";
-import type { ScubaPart, ScubaValue } from "../rules/scuba";
 import type { Confidence, DfrStage } from "@/modules/claims";
 import type { CrmSystem, WayIn } from "@/modules/crm";
 import type { LevelSource, SeniorityLevel } from "@/modules/people";
@@ -25,7 +24,10 @@ export type AccountKind = (typeof ACCOUNT_KINDS)[number];
 export const ACCOUNT_SORTS = ["tier", "name", "last_claim", "added", "country", "type", "facts", "pending"] as const;
 export type AccountSort = (typeof ACCOUNT_SORTS)[number];
 /** Quick views above the table (S-local-18). */
-export const ACCOUNT_VIEWS = ["ready", "new", "pending", "not_researched", "vendor_unknown"] as const;
+export const ACCOUNT_VIEWS = ["ready", "new", "pending", "not_researched", "vendor_unknown", "dock", "flytforce", "tier1", "tier2", "all"] as const;
+/** V7 Accounts quick views (board V7_Accounts): With a dock · In FlytForce · Tier 1 · Tier 2 · All. */
+export const V7_ACCOUNT_VIEWS = ["dock", "flytforce", "tier1", "tier2", "all"] as const;
+export type V7AccountView = (typeof V7_ACCOUNT_VIEWS)[number];
 export type AccountView = (typeof ACCOUNT_VIEWS)[number];
 /** Lead funnel steps; each includes the ones before it (qualified = a qualified lead). */
 export const FUNNEL_STEPS = ["facts", "dji", "champion", "tier12", "qualified"] as const;
@@ -48,8 +50,13 @@ export type AccountListParams = {
   sort: AccountSort;
   /** Null = the column's natural direction (names A→Z, dates and counts newest/most first). */
   dir: "asc" | "desc" | null;
+  /** Null = no quick view. A bare URL opens on "dock" (V7: the list opens on agencies with a dock). */
   view: AccountView | null;
   has: FunnelStep | null;
+  /** V7 Owner filter: a user id, or "none" (no owner yet). */
+  owner: string | null;
+  /** Exactly these accounts (a saved view made from selected rows, campaign audience). */
+  ids: string[] | null;
   /** S-local-19: list top-level accounts with their units nested. */
   group: "parent" | null;
   page: number;
@@ -69,12 +76,15 @@ export type AccountListRow = {
   agencyType: AgencyType | null;
   countryCode: string | null;
   countryName: string | null;
+  /** Drone stage: rule 9.3 v2 over all stage facts (S-local-45). */
   stage: DfrStage | null;
+  /** Dock stage: the same rule over the facts about the dock / DFR programme only (S-local-45). */
+  dockStage: DfrStage | null;
   stageStale: boolean;
   tier: number | null;
   score: number | null;
   tierIsManual: boolean;
-  /** At least one SCUBA part was set by hand. */
+  /** Kept for the list (no score part is set by hand since Fit + Intent). */
   tierHasHandParts: boolean;
   /** No accepted fact yet: show "Not researched yet" instead of a tier. */
   hasFacts: boolean;
@@ -84,6 +94,9 @@ export type AccountListRow = {
   lastClaimDate: string | null;
   lastClaimAgo: string | null;
   ownerName: string | null;
+  ownerId: string | null;
+  /** The Verified stage fact behind `stage` (rule 9.3). */
+  anchorClaimId: string | null;
   /** P6c: "Way in" column. */
   wayIn: WayIn | null;
   /** S-local-15: "In FlytForce" chips. */
@@ -155,10 +168,19 @@ export type AccountCore = {
   computedTier: number | null;
   fitOverride: number | null;
   score: number | null;
+  /** Drone stage (rule 9.3 v2 over all stage facts). */
   stage: DfrStage | null;
   /** When the stage holds, in `factWhen` words ("since May 2026" / "seen in an article from …"). */
   stageWhen: string | null;
   stageStale: boolean;
+  /** S-local-45: Dock stage (facts about the dock / DFR programme only) and its fact. */
+  dockStage: DfrStage | null;
+  dockStageClaimId: string | null;
+  /** A plan, tender or pilot for more after the stage went live ("Expansion: Intent"). Never the stage. */
+  expansion: { stage: DfrStage; claimId: string } | null;
+  dockExpansion: { stage: DfrStage; claimId: string } | null;
+  /** Verified Ended facts with no date from the page: they end nothing until a person dates them. */
+  heldEnded: number;
   anchorClaimId: string | null;
   claimCount: number;
   lastClaimDate: string | null;
@@ -166,7 +188,6 @@ export type AccountCore = {
   championCount: number;
   /** Has a DFR profile (agency type set), so it can be scored. */
   hasProfile: boolean;
-  scuba: ScubaView | null;
   /** At least one accepted fact (not set aside). Without one, the tier reads "Not researched yet". */
   hasFacts: boolean;
   researchStatus: ResearchStatus;
@@ -181,25 +202,6 @@ export type AccountCore = {
   crmSystems: CrmSystem[];
 };
 
-export type ScubaPartView = {
-  part: ScubaPart;
-  /** Value shown: the hand value when set, else the suggestion; null = not checked yet. */
-  value: ScubaValue | null;
-  reason: string | null;
-  suggestedValue: ScubaValue | null;
-  suggestedReason: string | null;
-  setByHand: { by: string; on: string | null; reason: string } | null;
-};
-
-export type ScubaView = {
-  parts: ScubaPartView[];
-  total: number | null;
-  tier: number | null;
-  pathIn: string | null;
-  nextStep: string | null;
-  checkedOn: string | null;
-};
-
 export type EvidenceView = {
   id: string;
   /** Saved page id (two quotes from one page = one source). */
@@ -212,7 +214,10 @@ export type EvidenceView = {
   sourceTitle: string | null;
   sourceUrl: string;
   sourceTier: "primary" | "strong" | "weak";
+  /** The page's own publish date; null when the page states none. */
   publishDate: string | null;
+  /** When we saved the page (use only when there is no publish date). */
+  savedDate: string | null;
 };
 
 export type ClaimView = {
@@ -235,6 +240,8 @@ export type ClaimView = {
   /** The fact as one plain sentence (`factSentence`, no date in it). */
   sentence: string;
   summary: string | null;
+  /** S-local-45: a stage fact about the dock / DFR programme (counts toward Dock stage). */
+  aboutDock: boolean;
   evidenceCount: number;
   contradictingCount: number;
   bestQuote: EvidenceView | null;
@@ -291,6 +298,18 @@ export type RelationshipView = {
   other: AccountRef;
   since: string | null;
   until: string | null;
+  /** The fact that proves the link (S-local-44 program links: an initiative fact on the member). */
+  proof: { claimId: string; title: string | null; label: Confidence } | null;
+};
+
+/** S-local-44: one force or service in a program this account runs, with its own stage and dock facts. */
+export type ProgramMemberRow = {
+  relationshipId: string;
+  member: AccountRef;
+  stage: string | null;
+  docks: { vendor: string; confidence: Confidence }[];
+  proof: { claimId: string; title: string | null; label: Confidence } | null;
+  since: string | null;
 };
 
 export type AccountRelations = {

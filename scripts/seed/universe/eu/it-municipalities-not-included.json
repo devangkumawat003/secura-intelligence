@@ -1,0 +1,15 @@
+{
+  "country": "IT",
+  "not_included": [
+    {
+      "native_name": "Comune della Spezia",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_fiscale_ente,Codice_Categoria,Codice_comune_ISTAT,Indirizzo,Sito_istituzionale&filters=%7B%22Codice_IPA%22%3A%5B%22c_l219%22%2C%22c_l750%22%2C%22c_f952%22%2C%22c_d205%22%2C%22c_a479%22%2C%22c_a182%22%2C%22c_a859%22%2C%22c_l746%22%2C%22c_a326%22%2C%22c_l682%22%2C%22C_C933%22%2C%22c_i829%22%2C%22c_f205%22%2C%22c_a794%22%2C%22c_b157%22%2C%22c_g388%22%2C%22c_d150%22%2C%22c_e897%22%2C%22c_e507%22%2C%22c_e648%22%2C%22c_f704%22%2C%22c_a952%22%2C%22c_l378%22%2C%22c_l781%22%2C%22c_l840%22%2C%22c_a757%22%2C%22c_l407%22%2C%22c_l736%22%2C%22c_g224%22%2C%22c_h620%22%2C%22c_l483%22%2C%22c_e098%22%2C%22c_l424%22%2C%22c_g888%22%2C%22c_e290%22%2C%22c_i480%22%2C%22c_d969%22%2C%22c_e463%22%2C%22c_g535%22%2C%22c_g337%22%2C%22c_h223%22%2C%22c_f257%22%2C%22c_a944%22%2C%22c_d548%22%2C%22c_h199%22%2C%22c_d704%22%2C%22c_h294%22%2C%22c_f023%22%2C%22c_e715%22%2C%22c_g713%22%2C%22c_d612%22%2C%22c_e625%22%2C%22c_g702%22%2C%22c_a390%22%2C%22c_i726%22%2C%22c_e202%22%2C%22c_g999%22%2C%22c_g478%22%2C%22c_l117%22%2C%22c_g479%22%2C%22c_a271%22%2C%22c_e783%22%2C%22c_a462%22%2C%22c_d542%22%2C%22c_m082%22%2C%22c_h282%22%2C%22c_h501%22%2C%22c_e472%22%2C%22c_d810%22%2C%22c_a345%22%2C%22c_l103%22%2C%22c_g482%22%2C%22c_c632%22%2C%22c_b519%22%2C%22c_e335%22%2C%22c_b963%22%2C%22c_a783%22%2C%22c_f839%22%2C%22c_a509%22%2C%22c_h703%22%2C%22c_d643%22%2C%22c_a662%22%2C%22c_l049%22%2C%22c_b180%22%2C%22c_e506%22%2C%22c_a285%22%2C%22c_a669%22%2C%22c_l328%22%2C%22c_g942%22%2C%22c_f052%22%2C%22c_d086%22%2C%22c_c352%22%2C%22c_h224%22%2C%22c_d122%22%2C%22c_f537%22%2C%22c_l331%22%2C%22c_g273%22%2C%22c_f158%22%2C%22c_a089%22%2C%22c_b429%22%2C%22c_c342%22%2C%22c_c351%22%2C%22c_h163%22%2C%22c_i754%22%2C%22c_i452%22%2C%22c_f979%22%2C%22c_b354%22%2C%22c_g113%22%2C%22c_b745%22%5D%7D",
+      "reason": "Already in the app (leads-first batch 2800ed16)."
+    },
+    {
+      "native_name": "Other comuni (7,785 of 7,894) and Unioni di comuni (about 500)",
+      "proof_url": "https://www.istat.it/",
+      "reason": "Cut at the capoluoghi (brief: polizia locale of capoluoghi). Smaller comuni and unioni with drone evidence (e.g. Monfalcone, Unione Colli Mantovani for the Colline Moreniche local police, page 25efd74c) are added one by one by the sweep."
+    }
+  ]
+}

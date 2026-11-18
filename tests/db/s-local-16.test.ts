@@ -95,7 +95,7 @@ describe.skipIf(!runDbTests)("S-local-16 parked suggestions", { timeout: 60_000 
   });
 
   it("nav_counts carries inbox", async () => {
-    const counts = expectData(await member.rpc("nav_counts"), "nav_counts") as { inbox?: number };
+    const counts = expectData(await member.rpc("nav_counts_live"), "nav_counts") as { inbox?: number };
     expect(typeof counts.inbox).toBe("number");
   });
 });

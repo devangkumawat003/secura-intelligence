@@ -97,7 +97,7 @@ export const getFeedsPage = cache(async (): Promise<FeedsPageView> => {
   const supabase = await createClient();
   const [switches, { data: health }, { data: cov }, hidden] = await Promise.all([
     loadSwitches(supabase),
-    selectAll((from, to) => supabase.from("v_feed_health").select(HEALTH_COLUMNS).order("lane").order("name").order("feed_id").range(from, to), { what: "feeds" }).then((data) => ({ data })),
+    selectAll((from, to) => supabase.from("v_feed_health").select(HEALTH_COLUMNS).order("lane").order("name").order("feed_id").range(from, to), { what: "feeds", cap: 200_000 }).then((data) => ({ data })),
     selectAll((from, to) => supabase.from("v_account_coverage").select("account_id, canonical_name, tier, last_page_at, watched").order("account_id").range(from, to), { what: "coverage rows" }).then((data) => ({ data })),
     supabase.from("v_hidden_pages").select("source_item_id", { count: "exact", head: true }),
   ]);

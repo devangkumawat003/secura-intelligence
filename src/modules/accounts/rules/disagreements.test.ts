@@ -97,18 +97,18 @@ describe("findDisagreements: stage", () => {
     fact(id, { claimType: "stage", dock: null, stage: s, confidence, eventDateIso: iso, eventDate: iso.slice(0, 7) });
 
   const cases: { name: string; facts: DisagreementFact[]; count: number }[] = [
-    { name: "newer probably-true different stage", facts: [stage("p", "pilot", "confirmed", "2026-01-01"), stage("d", "deployed", "likely", "2026-06-01")], count: 1 },
-    { name: "newer probably-true same stage → nothing", facts: [stage("p", "pilot", "confirmed", "2026-01-01"), stage("q", "pilot", "likely", "2026-06-01")], count: 0 },
-    { name: "older probably-true stage → nothing", facts: [stage("p", "pilot", "confirmed", "2026-06-01"), stage("i", "intent", "likely", "2026-01-01")], count: 0 },
+    { name: "newer probably-true different stage", facts: [stage("p", "pilot", "verified", "2026-01-01"), stage("d", "deployed", "likely", "2026-06-01")], count: 1 },
+    { name: "newer probably-true same stage → nothing", facts: [stage("p", "pilot", "verified", "2026-01-01"), stage("q", "pilot", "likely", "2026-06-01")], count: 0 },
+    { name: "older probably-true stage → nothing", facts: [stage("p", "pilot", "verified", "2026-06-01"), stage("i", "intent", "likely", "2026-01-01")], count: 0 },
     { name: "no proven stage → nothing", facts: [stage("d", "deployed", "likely", "2026-06-01")], count: 0 },
-    { name: "weak 'not proven yet' stage is ignored", facts: [stage("p", "pilot", "confirmed", "2026-01-01"), stage("d", "deployed", "unverified", "2026-06-01")], count: 0 },
+    { name: "weak 'not proven yet' stage is ignored", facts: [stage("p", "pilot", "verified", "2026-01-01"), stage("d", "deployed", "single_weak_source", "2026-06-01")], count: 0 },
   ];
   it.each(cases)("$name", ({ facts, count }) => {
     expect(findDisagreements({ facts })).toHaveLength(count);
   });
 
   it("uses plain stage words and links the newer fact", () => {
-    const [d] = findDisagreements({ facts: [stage("p", "pilot", "confirmed", "2026-01-01"), stage("d", "deployed", "likely", "2026-06-01")] });
+    const [d] = findDisagreements({ facts: [stage("p", "pilot", "verified", "2026-01-01"), stage("d", "deployed", "likely", "2026-06-01")] });
     expect(d?.what).toBe("Stage: proven “Testing (pilot)”, but a newer source says “Using it”");
     expect(d?.factId).toBe("d");
     expect(d?.sides.map((s) => s.text)).toEqual(["Proven: Testing (pilot) (2026-01)", "Probably true: Using it (2026-06)"]);
@@ -126,7 +126,7 @@ describe("findDisagreements: a source disagrees", () => {
     },
     {
       name: "contradicted fact with only a disagreeing source",
-      f: other("t", { confidence: "contradicted", proof: [proof("b", { stance: "contradicts" })] }),
+      f: other("t", { confidence: "sources_disagree", proof: [proof("b", { stance: "contradicts" })] }),
       count: 1,
     },
     {

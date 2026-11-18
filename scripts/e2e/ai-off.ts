@@ -6,7 +6,6 @@
 //
 //   npm run test:e2e        (needs the dev server: SMOKE_BASE, default http://localhost:3001)
 import { chromium } from "playwright";
-import { SCUBA_PARTS } from "../../src/modules/accounts";
 import { addEvidence, addItem, cleanupRun, expectData, loose, newAccount, newClaim, newPerson, readClaim, serviceClient, signInAs, token, userIdOf } from "../../tests/db/helpers";
 
 const BASE = process.env.SMOKE_BASE ?? "http://localhost:3001";
@@ -40,11 +39,15 @@ async function main() {
     const name = `E2E Regional Guard ${token()}`;
     const agency = await newAccount(member, { name, country: "PT" });
     must(await member.rpc("set_dfr_profile", { p_account_id: agency, p_agency_type: "police_local" }), "profile");
-    for (const part of SCUBA_PARTS) must(await member.rpc("set_scuba_part", { p_account_id: agency, p_part: part, p_value: 3, p_reason: "e2e: set by hand" }), `scuba ${part}`);
+    {
+      const rule = await member.from("rule_version").select("id").eq("rule", "scoring").is("valid_to", null).limit(1).single();
+      must(rule, "scoring rule");
+      must(await member.rpc("save_account_score", { p_account_id: agency, p_fit: 80, p_intent: 80, p_breakdown: { items: [] }, p_rule_version_id: rule.data?.id ?? "" }), "score");
+    }
     const casePage = await addItem(member, `e2e/case-study/${token()}`, "primary");
     const dock = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: agency, p_value: { vendor: "DJI", model: "Dock 2", count: 3 } });
     await addEvidence(member, dock, casePage.item_id, "supports", "The Guard operates three DJI Dock 2 docks.");
-    check("dock fact Proven from a Primary page", (await readClaim(member, dock)).confidence === "confirmed");
+    check("dock fact Proven from a Primary page", (await readClaim(member, dock)).confidence === "verified");
 
     const person = await newPerson(member, `Commander Maria Costa ${token()}`);
     const job = expectData(await member.rpc("add_employment", { p_person_id: person, p_account_id: agency, p_title: "Commander, Drone Unit" }), "employment");
@@ -57,7 +60,7 @@ async function main() {
     check("champion created from a Proven role", !!champion);
 
     // 3. Lead (9.12) and Champion Brief to Ready (9.10, FR-CHAMP-6).
-    const lead = expectData(await member.rpc("qualify_lead", { p_account_id: agency, p_champion_id: champion, p_dock_claim_id: dock }), "qualify");
+    const lead = expectData(await approver.rpc("qualify_lead", { p_account_id: agency, p_champion_id: champion, p_dock_claim_id: dock }), "qualify");
     mine.leads.push(lead);
     const answers = { q1_account_why: "Three DJI docks", q2_trigger: "Expansion planned", q3_champion: "Cmdr. Costa leads it", q4_angle: "Fleet operations", q5_path_in: "Partner intro" };
     const brief = expectData(await member.rpc("create_brief", { p_lead_id: lead, p_answers: answers, p_owner_user_id: approverId, p_next_action: "Call", p_due_date: "2026-12-01" }), "brief");

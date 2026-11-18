@@ -2,35 +2,8 @@
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ActionList,
-  ActionListItem,
-  Alert,
-  Badge,
-  Box,
-  Button,
-  Checkbox,
-  CheckCircleIcon,
-  Dropdown,
-  DropdownOverlay,
-  EmptyState,
-  Heading,
-  SearchIcon,
-  SelectInput,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHeader,
-  TableHeaderCell,
-  TableHeaderRow,
-  TableRow,
-  TableToolbar,
-  Tag,
-  Text,
-} from "@razorpay/blade/components";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
+import { Button, Checkbox, EmptyState, PageHeader, TableCard } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { ConfidenceBadge } from "@/shared/ui/confidence-badge";
 import { LoadingBlock } from "@/shared/ui/loading";
@@ -41,10 +14,11 @@ import { CLAIM_TYPES, CONFIDENCE_LABELS } from "../../rules/vocab";
 import { markFactCheckedAction } from "../../server/read/actions";
 import type { SignalListResult, SignalParams } from "../../server/read/types";
 import { CONFIDENCE_TEXT } from "../claim/claim-actions";
+import { FeedbackAlert } from "../claim/claim-actions";
 import { useClaimAction } from "../claim/use-action";
+import c from "../claims.module.css";
 
 const ALL = "all";
-const tnum = { fontVariantNumeric: "tabular-nums" } as const;
 
 function hrefFor(base: string, params: SignalParams, overrides: Partial<Record<"type" | "confidence" | "unassigned" | "disputed" | "page", string | null>>) {
   const merged: Record<string, string | null> = {
@@ -75,51 +49,31 @@ function FilterSelect({
   onChange: (v: string | null) => void;
 }) {
   return (
-    <Box width={{ base: "100%", s: "200px" }}>
-      <Dropdown selectionType="single">
-        <SelectInput
-          label={label}
-          value={value ?? ALL}
-          onChange={({ values }) => {
-            const v = values[0];
-            onChange(!v || v === ALL ? null : v);
-          }}
-        />
-        <DropdownOverlay>
-          <ActionList>
-            {[{ value: ALL, title: allLabel }, ...options].map((o) => (
-              <ActionListItem key={o.value} title={o.title} value={o.value} />
-            ))}
-          </ActionList>
-        </DropdownOverlay>
-      </Dropdown>
-    </Box>
+    <label className={k.field} style={{ width: "100%", maxWidth: 220 }}>
+      <span className={k.small}>{label}</span>
+      <select className={k.control} value={value ?? ALL} onChange={(e) => onChange(!e.target.value || e.target.value === ALL ? null : e.target.value)}>
+        {[{ value: ALL, title: allLabel }, ...options].map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.title}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
 function Masthead({ total }: { total: number | null }) {
   return (
-    <Box>
-      <Text size="xsmall" weight="semibold" color="surface.text.gray.muted" textTransform="uppercase">
-        To do · Check facts
-      </Text>
-      <Box display="flex" alignItems="baseline" gap="spacing.4" marginTop="spacing.2">
-        <Heading as="h1" size="large">
+    <PageHeader
+      eyebrow="To do, Check facts"
+      title={
+        <>
           Facts to check
-        </Heading>
-        {total !== null && (
-          <Heading as="span" size="large" color="surface.text.gray.muted">
-            {total.toLocaleString("en-GB")}
-          </Heading>
-        )}
-      </Box>
-      <Box marginTop="spacing.2" maxWidth="720px">
-        <Text color="surface.text.gray.muted">
-          Every fact nobody has checked yet, oldest first. If it looks right, mark it checked. If not, open it to
-          find more proof.
-        </Text>
-      </Box>
-    </Box>
+          {total !== null ? <span className={k.muted}>{` ${total.toLocaleString("en-GB")}`}</span> : null}
+        </>
+      }
+      description="Every fact nobody has checked yet, oldest first. If it looks right, mark it checked. If not, open it to find more proof."
+    />
   );
 }
 
@@ -144,226 +98,228 @@ export function SignalsView({
   const firstRow = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const lastRow = Math.min(total, page * pageSize);
 
-  const chips: { key: "type" | "confidence" | "unassigned" | "disputed"; label: string }[] = [];
-  if (params.type) chips.push({ key: "type", label: `Kind: ${CLAIM_TYPE_SPECS[params.type].label}` });
-  if (params.confidence) chips.push({ key: "confidence", label: `Status: ${CONFIDENCE_TEXT[params.confidence]}` });
+  const chips: {
+    key: "type" | "confidence" | "unassigned" | "disputed";
+    label: string;
+  }[] = [];
+  if (params.type)
+    chips.push({
+      key: "type",
+      label: `Kind: ${CLAIM_TYPE_SPECS[params.type].label}`,
+    });
+  if (params.confidence)
+    chips.push({
+      key: "confidence",
+      label: `Status: ${CONFIDENCE_TEXT[params.confidence]}`,
+    });
   if (params.unassigned) chips.push({ key: "unassigned", label: "Nobody on it yet" });
   if (params.disputed) chips.push({ key: "disputed", label: "A weaker source disagrees" });
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.6">
+    <div className={k.stack} style={{ gap: "var(--s5)" }} aria-busy={isNavigating || isPending}>
       <Masthead total={total} />
 
       {chips.length > 0 && (
-        <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-          {chips.map((c) => (
-            <Tag key={c.key} size="medium" onDismiss={() => go(hrefFor(basePath, params, { [c.key]: null }))}>
-              {c.label}
-            </Tag>
+        <div className={c.wrap}>
+          {chips.map((ch) => (
+            <span key={ch.key} className={k.tag} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+              {ch.label}
+              <button
+                type="button"
+                className={k.textBtn}
+                style={{ minHeight: 0, padding: 0 }}
+                aria-label={`Remove filter ${ch.label}`}
+                onClick={() => go(hrefFor(basePath, params, { [ch.key]: null }))}
+              >
+                ×
+              </button>
+            </span>
           ))}
-          <Button variant="tertiary" size="small" onClick={() => go(basePath)}>
+          <Button variant="text" onClick={() => go(basePath)}>
             Clear all
           </Button>
-        </Box>
+        </div>
       )}
 
-      <Box display="flex" gap="spacing.5" flexWrap="wrap" alignItems="flex-end">
+      <div className={c.wrap} style={{ alignItems: "flex-end", gap: "var(--s4)" }}>
         <FilterSelect
           label="Kind of fact"
           allLabel="All kinds"
           value={params.type}
-          options={CLAIM_TYPES.map((t) => ({ value: t, title: CLAIM_TYPE_SPECS[t].label }))}
+          options={CLAIM_TYPES.map((t) => ({
+            value: t,
+            title: CLAIM_TYPE_SPECS[t].label,
+          }))}
           onChange={(v) => go(hrefFor(basePath, params, { type: v }))}
         />
         <FilterSelect
           label="Status"
           allLabel="Any status"
           value={params.confidence}
-          options={CONFIDENCE_LABELS.map((c) => ({ value: c, title: CONFIDENCE_TEXT[c] }))}
+          options={CONFIDENCE_LABELS.map((cl) => ({
+            value: cl,
+            title: CONFIDENCE_TEXT[cl],
+          }))}
           onChange={(v) => go(hrefFor(basePath, params, { confidence: v }))}
         />
-        <Box paddingBottom="spacing.2">
-          <Checkbox isChecked={params.unassigned} onChange={({ isChecked }) => go(hrefFor(basePath, params, { unassigned: isChecked ? "1" : null }))}>
-            Nobody on it yet
-          </Checkbox>
-        </Box>
-        <Box paddingBottom="spacing.2">
-          <Checkbox isChecked={params.disputed} onChange={({ isChecked }) => go(hrefFor(basePath, params, { disputed: isChecked ? "1" : null }))}>
-            A weaker source disagrees
-          </Checkbox>
-        </Box>
-      </Box>
+        <Checkbox
+          label="Nobody on it yet"
+          checked={params.unassigned}
+          onChange={(e) =>
+            go(
+              hrefFor(basePath, params, {
+                unassigned: e.target.checked ? "1" : null,
+              }),
+            )
+          }
+        />
+        <Checkbox
+          label="A weaker source disagrees"
+          checked={params.disputed}
+          onChange={(e) =>
+            go(
+              hrefFor(basePath, params, {
+                disputed: e.target.checked ? "1" : null,
+              }),
+            )
+          }
+        />
+      </div>
 
-      {feedback && (
-        <Alert color={feedback.tone} emphasis="subtle" isFullWidth isDismissible={false} description={feedback.text} />
-      )}
+      <FeedbackAlert feedback={feedback} />
 
       {total === 0 ? (
         result.isFiltered ? (
-          <EmptyState asset={<EmptyStateIcon icon={SearchIcon} />} title="No facts match these filters" description="Clear a filter to see the rest.">
-            <Button variant="secondary" onClick={() => go(basePath)}>
-              Clear filters
-            </Button>
-          </EmptyState>
-        ) : (
           <EmptyState
-            asset={<EmptyStateIcon icon={CheckCircleIcon} />}
-            title="Every fact is checked."
-            description="New facts appear here when you take them from a saved page."
-          />
-        )
-      ) : (
-        <Box>
-          <Table
-            data={{ nodes: rows.map((r) => ({ ...r, id: r.claimId })) }}
-            rowDensity="normal"
-            isRefreshing={isNavigating || isPending}
-            isHeaderSticky
-            toolbar={
-              <TableToolbar
-                title={`${firstRow.toLocaleString("en-GB")}–${lastRow.toLocaleString("en-GB")} of ${total.toLocaleString("en-GB")} · oldest first`}
-              />
+            title="No facts match these filters"
+            action={
+              <Button variant="secondary" onClick={() => go(basePath)}>
+                Clear filters
+              </Button>
             }
           >
-            {(nodes) => (
-              <>
-                <TableHeader>
-                  <TableHeaderRow>
-                    <TableHeaderCell>Fact</TableHeaderCell>
-                    <TableHeaderCell>Status</TableHeaderCell>
-                    <TableHeaderCell>Proof</TableHeaderCell>
-                    <TableHeaderCell>Waiting</TableHeaderCell>
-                    <TableHeaderCell>Who follows up</TableHeaderCell>
-                    <TableHeaderCell>Next</TableHeaderCell>
-                  </TableHeaderRow>
-                </TableHeader>
-                <TableBody>
-                  {nodes.map((r) => (
-                    <TableRow key={r.id} item={r}>
-                      <TableCell>
-                        <Box paddingY="spacing.2" display="flex" flexDirection="column" gap="spacing.1" maxWidth="480px">
+            Clear a filter to see the rest.
+          </EmptyState>
+        ) : (
+          <EmptyState title="Every fact is checked.">New facts appear here when you take them from a saved page.</EmptyState>
+        )
+      ) : (
+        <div>
+          <p className={k.small} style={{ marginBottom: "var(--s2)" }}>
+            <span
+              className={k.num}
+            >{`${firstRow.toLocaleString("en-GB")}–${lastRow.toLocaleString("en-GB")} of ${total.toLocaleString("en-GB")}, oldest first`}</span>
+          </p>
+          <TableCard>
+            <div className={k.tableWrap}>
+              <table className={k.table}>
+                <thead>
+                  <tr>
+                    <th scope="col">Fact</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Proof</th>
+                    <th scope="col">Waiting</th>
+                    <th scope="col">Who follows up</th>
+                    <th scope="col">Next</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r.claimId}>
+                      <td>
+                        <div className={k.stack} style={{ gap: 2, maxWidth: 480 }}>
                           <AppLink href={`/claims/${r.claimId}`} size="small">
                             {r.sentence}
                           </AppLink>
-                          <Text size="xsmall" color="surface.text.gray.muted">
-                            {r.when}
-                          </Text>
-                          <Text size="xsmall" color="surface.text.gray.muted">
-                            {r.proofLine}
-                          </Text>
-                          <Box display="flex" gap="spacing.2" alignItems="center" flexWrap="wrap">
+                          <span className={k.small}>{r.when}</span>
+                          <span className={k.small}>{r.proofLine}</span>
+                          <div className={c.wrap}>
                             {r.stage && <StageChip stage={r.stage} size="xsmall" />}
-                            {r.status === "new" && (
-                              <Badge size="xsmall" color="neutral">
-                                Not checked yet
-                              </Badge>
-                            )}
-                          </Box>
-                        </Box>
-                      </TableCell>
-                      <TableCell>
+                            {r.status === "new" && <span className={k.small}>Not checked yet</span>}
+                          </div>
+                        </div>
+                      </td>
+                      <td>
                         <ConfidenceBadge confidence={r.confidence} isManual={r.isManual} disputed={r.disputed} size="xsmall" />
-                      </TableCell>
-                      <TableCell>
-                        <Box display="flex" flexDirection="column" gap="spacing.1">
-                          <Text size="small">
-                            <span style={tnum}>
-                              {`${r.evidenceCount} quote${r.evidenceCount === 1 ? "" : "s"} · ${r.supportingOrigins} independent source${r.supportingOrigins === 1 ? "" : "s"}`}
-                            </span>
-                          </Text>
-                          <Box display="flex" gap="spacing.2" alignItems="center">
+                      </td>
+                      <td>
+                        <div className={k.stack} style={{ gap: 2 }}>
+                          <span className={k.num}>
+                            {`${r.evidenceCount} quote${r.evidenceCount === 1 ? "" : "s"}, ${r.supportingOrigins} independent source${r.supportingOrigins === 1 ? "" : "s"}`}
+                          </span>
+                          <div className={c.wrap}>
                             {r.contradictingCount > 0 && (
-                              <Text size="xsmall" color="feedback.text.negative.intense">
-                                {`${r.contradictingCount} disagree${r.contradictingCount === 1 ? "s" : ""}`}
-                              </Text>
+                              <span className={k.errorText}>{`${r.contradictingCount} disagree${r.contradictingCount === 1 ? "s" : ""}`}</span>
                             )}
                             {r.hasAiEvidence && <OriginMarker origin="ai" />}
-                          </Box>
-                        </Box>
-                      </TableCell>
-                      <TableCell>
-                        <Text size="small">
-                          <span style={tnum}>{r.ageDays === 0 ? "today" : `${r.ageDays} day${r.ageDays === 1 ? "" : "s"}`}</span>
-                        </Text>
-                      </TableCell>
-                      <TableCell>
+                          </div>
+                        </div>
+                      </td>
+                      <td>
+                        <span className={k.num}>{r.ageDays === 0 ? "today" : `${r.ageDays} day${r.ageDays === 1 ? "" : "s"}`}</span>
+                      </td>
+                      <td>
                         {r.ownerName ? (
-                          <Box>
-                            <Text size="small">{r.ownerId === viewerId ? `${r.ownerName} (you)` : r.ownerName}</Text>
-                            {r.dueDate && (
-                              <Text size="xsmall" color="surface.text.gray.muted">
-                                {`due ${r.dueDate}`}
-                              </Text>
-                            )}
-                          </Box>
+                          <div className={k.stack} style={{ gap: 2 }}>
+                            <span>{r.ownerId === viewerId ? `${r.ownerName} (you)` : r.ownerName}</span>
+                            {r.dueDate && <span className={k.small}>{`due ${r.dueDate}`}</span>}
+                          </div>
                         ) : (
-                          <Badge size="xsmall" color="notice">
-                            Nobody yet
-                          </Badge>
+                          <span className={k.muted}>Nobody yet</span>
                         )}
-                      </TableCell>
-                      <TableCell>
-                        <Box display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
+                      </td>
+                      <td>
+                        <div className={c.wrap}>
                           <Button
-                            icon={ACTION_ICONS.accept}
                             variant="secondary"
-                            size="xsmall"
-                            isDisabled={isPending}
+                            disabled={isPending}
                             onClick={() => run(() => markFactCheckedAction({ claimId: r.claimId }))}
-                            accessibilityLabel={`Looks right: ${r.sentence}`}
+                            aria-label={`Looks right: ${r.sentence}`}
                           >
                             Looks right
                           </Button>
                           <AppLink href={`/claims/${r.claimId}`} size="xsmall">
                             Find proof
                           </AppLink>
-                        </Box>
-                      </TableCell>
-                    </TableRow>
+                        </div>
+                      </td>
+                    </tr>
                   ))}
-                </TableBody>
-              </>
-            )}
-          </Table>
-          <Box display="flex" justifyContent="center" alignItems="center" gap="spacing.5" marginTop="spacing.5">
+                </tbody>
+              </table>
+            </div>
+          </TableCard>
+          <div className={k.tableFoot} style={{ justifyContent: "center", gap: "var(--s4)" }}>
             <Button
-              variant="tertiary"
-              size="small"
-              icon={ACTION_ICONS.previous}
-              isDisabled={page <= 1 || isNavigating}
-              onClick={() => go(hrefFor(basePath, params, { page: page - 1 > 1 ? String(page - 1) : null }))}
+              variant="text"
+              disabled={page <= 1 || isNavigating}
+              onClick={() =>
+                go(
+                  hrefFor(basePath, params, {
+                    page: page - 1 > 1 ? String(page - 1) : null,
+                  }),
+                )
+              }
             >
               Previous
             </Button>
-            <Text size="small" color="surface.text.gray.muted">{`Page ${page} of ${pageCount}`}</Text>
-            <Button
-              variant="tertiary"
-              size="small"
-              icon={ACTION_ICONS.next}
-              iconPosition="right"
-              isDisabled={page >= pageCount || isNavigating}
-              onClick={() => go(hrefFor(basePath, params, { page: String(page + 1) }))}
-            >
+            <span className={k.small}>{`Page ${page} of ${pageCount}`}</span>
+            <Button variant="text" disabled={page >= pageCount || isNavigating} onClick={() => go(hrefFor(basePath, params, { page: String(page + 1) }))}>
               Next
             </Button>
-          </Box>
-        </Box>
+          </div>
+        </div>
       )}
-    </Box>
+    </div>
   );
 }
 
 /** Static shell for `/signals` while the queue streams in. */
 export function SignalsSkeleton() {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.6" aria-busy="true">
+    <div className={k.stack} style={{ gap: "var(--s5)" }} aria-busy="true">
       <Masthead total={null} />
-      <Box display="flex" gap="spacing.4" flexWrap="wrap">
-        {Array.from({ length: 4 }, (_, i) => (
-          <Skeleton key={i} height="36px" width="180px" borderRadius="medium" />
-        ))}
-      </Box>
       <LoadingBlock rows={8} />
-    </Box>
+    </div>
   );
 }

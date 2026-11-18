@@ -35,3 +35,18 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 16 | IAA register of operational authorisations | Not found | Which public bodies hold specific-category permits (BVLOS, docks) |
 | 17 | Council minutes (Clare, Westmeath, Dublin City) | Not searched | Civil Defence drone votes; any dock decision by Dublin City Council |
 | 18 | Job ads (publicjobs.ie, council job pages) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+
+Found during the events run (`docs/research/ie/events.md`). These pages are social media or event apps, so they were not collected. Paste the text by hand if you want the people in the app.
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 19 | Facebook posts by Mayo, Galway, Oranmore and Meath Civil Defence on the Civil Defence Officers Association conference 2025 (Galway) and 2026 (Trim, 4 to 5 Nov) | Social media; not collected | The speaker lists ("Paul Davies, Director, Sea Training International Ltd", others) and which Civil Defence Officers presented |
+| 20 | Facebook post by Meath Crime Prevention, "Emergency Management Conference Ireland 2025", Knightsbrook Hotel, Trim (22 to 23 Oct 2025, the NDFEM Major Emergency Management conference) | Social media; no programme page found | The programme: Garda, HSE and local authority MEM speakers. The NDFEM board report `91b6b8be` gives only the dates |
+| 21 | Facebook post by Waterford Marine Search and Rescue, the first "National Search & Rescue Drone Conference" (speakers Enda Walsh, IAA; Paul Trimble, Sky Watch Northern Ireland; Mark Prendergast, Safe Drone Academy) | Social media; no date on the snippet | Which Coast Guard, Civil Defence and mountain rescue teams attended |
+| 22 | Facebook post by Dublin Fire Brigade, "proud to host this year's Chief Fire Officers annual conference" | Social media; year not shown in the snippet | Whether DFB hosts CFOA 2027, and the date |
+| 23 | Facebook and X posts by the Irish Coast Guard (European Maritime Day 2025 in Cork; EMSA air surveillance workshop 2026 in Dublin; Niall Ferns presenting to volunteers) | Social media; the gov.ie press release `43d71c89` saved only its cookie banner | Coast Guard speakers at the EMSA workshop (22 Sep 2026) and at European Maritime Day 2025 |
+| 24 | Emergency Services & Military Expo 2026 speaker list (emergencyservicesexpo.ie) | Names load by script; the saved copy `3db9403b` has no names | Garda, Defence Forces and DFB speakers at the Dublin and Athlone expos |
+| 25 | The CFOA 2024 Meath programme ("Click here to download the conference programme" on `28f66293`) and the CFOA papers pages | Link target not found by search | Speakers and chairs at CFOA 2024 |
+| 26 | Irish Times, "Drones that support emergency services could be revolutionary" (9 Nov 2025) | Paywall | Dublin Fire Brigade and Dublin City Council drone people named around Aerial Cities 2025 |

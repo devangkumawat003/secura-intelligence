@@ -2,24 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Alert,
-  Box,
-  Button,
-  Card,
-  CardBody,
-  EmptyState,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-  Radio,
-  RadioGroup,
-  Text,
-  UsersIcon,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
+import { Button, ControlledModal, EmptyState } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
+import { Card } from "@/shared/ui/card";
 import { AppLink } from "@/shared/ui/app-link";
 import { ConfidenceBadge } from "@/shared/ui/confidence-badge";
 import { ConfirmWithReasonModal } from "@/shared/ui/confirm-with-reason-modal";
@@ -45,6 +30,7 @@ import {
   PROGRAM_ROLE_OPTIONS,
   programRoleText,
 } from "./bits";
+import c from "./champions.module.css";
 
 type Feedback = { text: string } | null;
 type Modal =
@@ -62,16 +48,16 @@ const NOT_ENOUGH = "A job title alone is not enough. Prove their role in the dro
 
 function Line({ label, children, help }: { label: string; children: string; help?: FieldHelpContent }) {
   const line = (
-    <Text size="small">
-      <Text as="span" size="small" color="surface.text.gray.muted">{`${label}: `}</Text>
+    <span>
+      <span className={k.muted}>{`${label}: `}</span>
       {children}
-    </Text>
+    </span>
   );
   return help ? (
-    <Box display="flex" alignItems="center" gap="spacing.2">
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
       {line}
       <FieldHelp field={label} help={help} />
-    </Box>
+    </span>
   ) : (
     line
   );
@@ -91,58 +77,50 @@ function RecordCard({
   const closed = record.status === "lost";
   const canPromote = record.status === "candidate" || record.status === "engaged";
   return (
-    <Card padding="spacing.5" elevation="none" width="100%">
-      <CardBody>
-        <Box display="flex" flexDirection="column" gap="spacing.3">
-          <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap">
-            <AppLink href={`/accounts/${record.agency.id}`} size="medium">
-              {record.agency.name}
-            </AppLink>
-            <ChampionStatusBadge status={record.status} />
-          </Box>
-          <Box display="flex" flexDirection="column" gap="spacing.1">
-            <Line label="Part in the drone program">{programRoleText(record.championRole)}</Line>
-            <Line label="Buying role" help={BUYING_ROLE_HELP}>{buyingRoleText(record.buyingRole)}</Line>
-            <Line label="Owner">{record.ownerName ?? "No owner"}</Line>
-            <Line label="Added">{record.createdDate ?? "—"}</Line>
-            {closed && record.lostReason && <Line label="Why closed">{record.lostReason}</Line>}
-          </Box>
-          {record.proof && (
-            <Box display="flex" gap="spacing.2" alignItems="baseline" flexWrap="wrap">
-              <Text size="small" color="surface.text.gray.muted">
-                Proof:
-              </Text>
-              <AppLink href={`/claims/${record.proof.claimId}`} size="small">
-                {record.proof.sentence}
-              </AppLink>
-            </Box>
-          )}
-          {!closed && (
-            <Box display="flex" flexDirection="column" gap="spacing.2">
-              <Box display="flex" gap="spacing.3" flexWrap="wrap">
-                <Button variant="secondary" size="small" icon={ACTION_ICONS.edit} isDisabled={busy} onClick={() => onOpen({ kind: "roles", record })}>
-                  Change roles
-                </Button>
-                {canDecide && canPromote && (
-                  <Button variant="secondary" size="small" icon={ACTION_ICONS.confirmChampion} isDisabled={busy} onClick={() => onOpen({ kind: "promote", record })}>
-                    Confirm as champion
-                  </Button>
-                )}
-                {canDecide && (
-                  <Button variant="tertiary" size="small" icon={ACTION_ICONS.dropChampion} isDisabled={busy} onClick={() => onOpen({ kind: "lost", record })}>
-                    No longer a champion
-                  </Button>
-                )}
-              </Box>
-              {!canDecide && (
-                <Text size="xsmall" color="surface.text.gray.muted">
-                  Only an approver or admin can confirm a champion or close a record.
-                </Text>
-              )}
-            </Box>
-          )}
-        </Box>
-      </CardBody>
+    <Card>
+      <div className={c.wrap}>
+        <AppLink href={`/accounts/${record.agency.id}`} size="medium">
+          {record.agency.name}
+        </AppLink>
+        <ChampionStatusBadge status={record.status} />
+      </div>
+      <div className={c.stack} style={{ gap: 2 }}>
+        <Line label="Part in the drone program">{programRoleText(record.championRole)}</Line>
+        <Line label="Buying role" help={BUYING_ROLE_HELP}>
+          {buyingRoleText(record.buyingRole)}
+        </Line>
+        <Line label="Owner">{record.ownerName ?? "No owner"}</Line>
+        <Line label="Added">{record.createdDate ?? "—"}</Line>
+        {closed && record.lostReason && <Line label="Why closed">{record.lostReason}</Line>}
+      </div>
+      {record.proof && (
+        <div className={c.wrap} style={{ alignItems: "baseline" }}>
+          <span className={k.muted}>Proof:</span>
+          <AppLink href={`/claims/${record.proof.claimId}`} size="small">
+            {record.proof.sentence}
+          </AppLink>
+        </div>
+      )}
+      {!closed && (
+        <div className={c.stack}>
+          <div className={c.wrap}>
+            <Button variant="secondary" disabled={busy} onClick={() => onOpen({ kind: "roles", record })}>
+              Change roles
+            </Button>
+            {canDecide && canPromote && (
+              <Button variant="secondary" disabled={busy} onClick={() => onOpen({ kind: "promote", record })}>
+                Confirm as champion
+              </Button>
+            )}
+            {canDecide && (
+              <Button variant="text" disabled={busy} onClick={() => onOpen({ kind: "lost", record })}>
+                No longer a champion
+              </Button>
+            )}
+          </div>
+          {!canDecide && <span className={k.small}>Only an approver or admin can confirm a champion or close a record.</span>}
+        </div>
+      )}
     </Card>
   );
 }
@@ -161,46 +139,42 @@ function MakeCard({
 
   if (usable.length > 0) {
     return (
-      <Box display="flex" flexDirection="column" gap="spacing.3">
-        <Text size="small" color="surface.text.gray.muted">
+      <div className={c.stack} style={{ gap: "var(--s3)" }}>
+        <span className={k.muted}>
           {usable.length === 1
             ? "One proven fact shows their role in a drone program."
             : `${usable.length} proven facts show their role in a drone program.`}
-        </Text>
-        <Box>
-          <Button variant="primary" size="small" icon={ACTION_ICONS.add} isDisabled={busy} onClick={() => onOpen({ kind: "create" })}>
+        </span>
+        <div>
+          <Button variant="primary" disabled={busy} onClick={() => onOpen({ kind: "create" })}>
             Make possible champion
           </Button>
-        </Box>
-      </Box>
+        </div>
+      </div>
     );
   }
 
   if (facts.length > 0 && unproven.length === 0) return null; // every proven fact already has its record
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
-      <Text size="small">{NOT_ENOUGH}</Text>
+    <div className={c.stack} style={{ gap: "var(--s3)" }}>
+      <span>{NOT_ENOUGH}</span>
       {unproven.length > 0 ? (
-        <Box display="flex" flexDirection="column" gap="spacing.2">
-          <Text size="small" color="surface.text.gray.muted">
-            {unproven.length === 1 ? "This fact needs proof:" : "These facts need proof:"}
-          </Text>
+        <div className={c.stack}>
+          <span className={k.muted}>{unproven.length === 1 ? "This fact needs proof:" : "These facts need proof:"}</span>
           {unproven.map((f) => (
-            <Box key={f.claimId} display="flex" gap="spacing.3" alignItems="center" flexWrap="wrap">
+            <div key={f.claimId} className={c.wrap}>
               <AppLink href={`/claims/${f.claimId}`} size="small">
                 {f.sentence}
               </AppLink>
               <ConfidenceBadge confidence={f.confidence} isManual={f.isManual} size="xsmall" />
-            </Box>
+            </div>
           ))}
-        </Box>
+        </div>
       ) : (
-        <Text size="small" color="surface.text.gray.muted">
-          Highlight a quote about their role on a saved page to add a fact.
-        </Text>
+        <span className={k.muted}>Highlight a quote about their role on a saved page to add a fact.</span>
       )}
-    </Box>
+    </div>
   );
 }
 
@@ -218,25 +192,25 @@ function RolesModal({
   const [programRole, setProgramRole] = useState(record.championRole);
   const [buyingRole, setBuyingRole] = useState(record.buyingRole);
   return (
-    <Modal isOpen onDismiss={onClose} size="small" accessibilityLabel="Change roles">
-      <ModalHeader title="Change roles" subtitle={record.agency.name} />
-      <ModalBody>
-        <Box display="flex" flexDirection="column" gap="spacing.4">
-          <Choice label="Part in the drone program" value={programRole} options={PROGRAM_ROLE_OPTIONS} onChange={(v) => setProgramRole(asProgramRole(v))} />
-          <Choice label="Buying role" help={BUYING_ROLE_HELP} value={buyingRole} options={BUYING_ROLE_OPTIONS} onChange={(v) => setBuyingRole(asBuyingRole(v))} />
-        </Box>
-      </ModalBody>
-      <ModalFooter>
-        <Box display="flex" justifyContent="flex-end" gap="spacing.3">
-          <Button variant="tertiary" onClick={onClose} isDisabled={busy}>
+    <ControlledModal
+      isOpen
+      onDismiss={onClose}
+      title="Change roles"
+      description={record.agency.name}
+      footer={
+        <>
+          <Button variant="text" onClick={onClose} disabled={busy}>
             Cancel
           </Button>
-          <Button variant="primary" icon={ACTION_ICONS.save} isLoading={busy} onClick={() => onSave(programRole, buyingRole)}>
+          <Button variant="primary" disabled={busy} aria-busy={busy} onClick={() => onSave(programRole, buyingRole)}>
             Save roles
           </Button>
-        </Box>
-      </ModalFooter>
-    </Modal>
+        </>
+      }
+    >
+      <Choice label="Part in the drone program" value={programRole} options={PROGRAM_ROLE_OPTIONS} onChange={(v) => setProgramRole(asProgramRole(v))} />
+      <Choice label="Buying role" help={BUYING_ROLE_HELP} value={buyingRole} options={BUYING_ROLE_OPTIONS} onChange={(v) => setBuyingRole(asBuyingRole(v))} />
+    </ControlledModal>
   );
 }
 
@@ -255,43 +229,40 @@ function CreateModal({
   const [programRole, setProgramRole] = useState<ChampionRole | null>(null);
   const [buyingRole, setBuyingRole] = useState<BuyingRole | null>(null);
   return (
-    <Modal isOpen onDismiss={onClose} size="medium" accessibilityLabel="Make possible champion">
-      <ModalHeader title="Make possible champion" subtitle={CHAMPION_STATUS_WORDS.candidate.hint} />
-      <ModalBody>
-        <Box display="flex" flexDirection="column" gap="spacing.5">
-          <RadioGroup
-            label="Which proven fact shows their role?"
-            necessityIndicator="required"
-            value={claimId ?? ""}
-            onChange={({ value }) => setClaimId(value)}
-          >
-            {facts.map((f) => (
-              <Radio key={f.claimId} value={f.claimId} helpText={`At ${f.agency.name}`}>
-                {f.sentence}
-              </Radio>
-            ))}
-          </RadioGroup>
-          <Choice label="Part in the drone program (optional)" value={programRole} options={PROGRAM_ROLE_OPTIONS} onChange={(v) => setProgramRole(asProgramRole(v))} />
-          <Choice label="Buying role (optional)" help={BUYING_ROLE_HELP} value={buyingRole} options={BUYING_ROLE_OPTIONS} onChange={(v) => setBuyingRole(asBuyingRole(v))} />
-        </Box>
-      </ModalBody>
-      <ModalFooter>
-        <Box display="flex" justifyContent="flex-end" gap="spacing.3">
-          <Button variant="tertiary" onClick={onClose} isDisabled={busy}>
+    <ControlledModal
+      isOpen
+      wide
+      onDismiss={onClose}
+      title="Make possible champion"
+      description={CHAMPION_STATUS_WORDS.candidate.hint}
+      footer={
+        <>
+          <Button variant="text" onClick={onClose} disabled={busy}>
             Cancel
           </Button>
-          <Button
-            variant="primary"
-            icon={ACTION_ICONS.add}
-            isDisabled={!claimId}
-            isLoading={busy}
-            onClick={() => claimId && onSave(claimId, programRole, buyingRole)}
-          >
+          <Button variant="primary" disabled={!claimId || busy} aria-busy={busy} onClick={() => claimId && onSave(claimId, programRole, buyingRole)}>
             Make possible champion
           </Button>
-        </Box>
-      </ModalFooter>
-    </Modal>
+        </>
+      }
+    >
+      <fieldset className={c.stack} style={{ border: 0, padding: 0, margin: 0 }}>
+        <legend className={k.small} style={{ padding: 0, marginBottom: "var(--s1)" }}>
+          Which proven fact shows their role? (required)
+        </legend>
+        {facts.map((f) => (
+          <label key={f.claimId} className={k.choice}>
+            <input type="radio" name="champion-fact" value={f.claimId} checked={claimId === f.claimId} onChange={() => setClaimId(f.claimId)} />
+            <span className={k.stack} style={{ gap: 2 }}>
+              <span>{f.sentence}</span>
+              <span className={k.small}>{`At ${f.agency.name}`}</span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <Choice label="Part in the drone program (optional)" value={programRole} options={PROGRAM_ROLE_OPTIONS} onChange={(v) => setProgramRole(asProgramRole(v))} />
+      <Choice label="Buying role (optional)" help={BUYING_ROLE_HELP} value={buyingRole} options={BUYING_ROLE_OPTIONS} onChange={(v) => setBuyingRole(asBuyingRole(v))} />
+    </ControlledModal>
   );
 }
 
@@ -333,18 +304,16 @@ export function PersonChampionsView({ data }: { data: PersonChampionsData }) {
   const hasAnything = data.records.length > 0 || data.roleFacts.length > 0;
 
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.4">
+    <div className={c.stack} style={{ gap: "var(--s4)" }}>
       {feedback && (
-        <Alert color="negative" emphasis="subtle" isFullWidth isDismissible onDismiss={() => setFeedback(null)} description={feedback.text} />
+        <p className={k.errorText} role="alert">
+          {feedback.text}{" "}
+          <button type="button" className={k.textBtn} onClick={() => setFeedback(null)}>
+            Dismiss
+          </button>
+        </p>
       )}
-      {!hasAnything && (
-        <EmptyState
-          size="small"
-          asset={<EmptyStateIcon icon={UsersIcon} />}
-          title="Not a champion anywhere yet"
-          description={`${NOT_ENOUGH} Highlight a quote about their role on a saved page.`}
-        />
-      )}
+      {!hasAnything && <EmptyState title="Not a champion anywhere yet">{`${NOT_ENOUGH} Highlight a quote about their role on a saved page.`}</EmptyState>}
       {rows.map(({ id, item, done }) => {
         if (done) return <DoneCard key={id} message={done} onGone={() => forget(id)} />;
         if (item.kind === "make")
@@ -387,7 +356,6 @@ export function PersonChampionsView({ data }: { data: PersonChampionsData }) {
         reasonLabel="Why are they a champion?"
         reasonHelp="For example: pushed for us in the budget meeting."
         confirmText="Confirm as champion"
-        confirmIcon={ACTION_ICONS.confirmChampion}
         isLoading={isPending}
         onDismiss={() => setModal(null)}
         onConfirm={(reason) => {
@@ -403,7 +371,6 @@ export function PersonChampionsView({ data }: { data: PersonChampionsData }) {
         reasonLabel="Why?"
         reasonHelp="For example: said no, or left the role."
         confirmText="Close this record"
-        confirmIcon={ACTION_ICONS.dropChampion}
         isLoading={isPending}
         onDismiss={() => setModal(null)}
         onConfirm={(reason) => {
@@ -412,6 +379,6 @@ export function PersonChampionsView({ data }: { data: PersonChampionsData }) {
           run(recordRow(record), () => markChampionLostAction({ championId: record.id, reason }), PEOPLE_DONE_WORDS.championLost);
         }}
       />
-    </Box>
+    </div>
   );
 }

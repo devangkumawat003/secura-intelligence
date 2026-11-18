@@ -69,7 +69,9 @@ function toChars(text: string): Ch[] {
     // Quote marks are mapped before NFKC, which would split ″ into two primes.
     for (const c of [...m[0]].map(straightQuote).join("").normalize("NFKC")) {
       if (c === SOFT_HYPHEN) continue;
-      out.push({ c: straightQuote(c), start, end });
+      // One entry per UTF-16 unit: the search indexes the joined string in units, so an emoji
+      // (two units) as one entry shifted every later offset (an event name saved as "i", 18 Nov 2026).
+      for (const unit of straightQuote(c).split("")) out.push({ c: unit, start, end });
     }
   }
   return out;

@@ -1,0 +1,30 @@
+South Wales Fire and Rescue Service | South Wales Fire and Rescue Service · 4 facts waiting
+
+#1 stage · second reader: - · {"stage":"deployed"}
+   page: Drones proving to be a powerful asset for high-rise building fire safety - Emergency Services Times · https://emergencyservicestimes.com/2026/05/19/drones-proving-to-be-a-powerful-asset-for-high-rise-building-fire-safety/ · published 2026-05-18 · [eec766fa-e973-4426-b8d8-f188c92b2a2e]
+   - stage = "deployed" · words: "SWFRS says that it has already used it as part of the response to large wildfires."
+   ids: 4e8ec7cc-5813-42eb-b661-22f7db4d55a3
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: South Wales Fire and Rescue Service launches new high-rise safety campaign supported by cutting-edge drone technology - South Wales Fire and Rescue Service · https://www.southwales-fire.gov.uk/newsroom/news/south-wales-fire-and-rescue-service-launches-new-high-rise-safety-campaign-supported-by-cutting-edge-drone-technology/ · published 2026-11-06 · [7a1cc1ef-bf5a-4536-acf7-75f244105c89]
+   - stage = "deployed" · words: "The technology has already been utilised at incidents attend by the Service, including large-scale wildfires, helping crews build a clearer operational picture while reducing risk."
+     second reader: The page says the technology has already been utilised at incidents.
+   ids: dfef602d-68c5-4628-9ce4-19929f3d8ae5
+
+#3 stage · second reader: wrong · {"stage":"pilot"}
+   page: DroneControl Featured on ITV as South Wales Fire and Rescue Service Trials Next-Generation Drone Operations · https://www.dronecontrol.co/post/dronecontrol-featured-on-itv-as-south-wales-fire-and-rescue-service-trials-next-generation-drone-ope · published 2026-05-13 · [73f06be8-55d1-42e9-803a-218c4991d6aa]
+   - stage = "pilot" · words: "the service becoming one of the first in the UK to trial advanced new drone capabilities to support emergency response operations"
+     second reader: The passage says the service was among the first in the UK to trial these capabilities, supporting pilot.
+   - stage = "deployed" · words: "DroneControl’s live streaming and operational management capabilities formed part of the deployed workflow"
+     second reader: “Deployed workflow” describes how the capabilities featured in the workflow; it does not state the service's programme is deployed.
+   ids: 50067b59-0d33-40ec-a09e-2fdcaa77eb65,b794b184-50cf-4361-a97a-04a8b929ca82
+
+#4 people · second reader: not_supported · {"role":"Firefighter and Drone Operator","proofType":"quoted","championRole":"running"}
+   page: South Wales Fire and Rescue Service launches new high-rise safety campaign supported by cutting-edge drone technology - South Wales Fire and Rescue Service · https://www.southwales-fire.gov.uk/newsroom/news/south-wales-fire-and-rescue-service-launches-new-high-rise-safety-campaign-supported-by-cutting-edge-drone-technology/ · published 2026-11-06 · [7a1cc1ef-bf5a-4536-acf7-75f244105c89]
+   - role = "Firefighter and Drone Operator" · words: "Firefighter and Drone Operator, Kev Dite, said:"
+     second reader: Kev Dite is identified as a Firefighter and Drone Operator.
+   - proofType = "quoted" · words: "Firefighter and Drone Operator, Kev Dite, said: “When we arrive at an incident, every second matters."
+     second reader: The passage says Kev Dite said the quoted remarks.
+   - championRole = "running" · words: "Firefighter and Drone Operator, Kev Dite"
+     second reader: The words identify Kev Dite's job title but do not establish that he is running the programme.
+   ids: 972f3c55-0259-4db4-ad4b-629f873f0a32,887a2a00-bb15-4b41-b34e-09c40404ffd4,a4e8e2fc-9008-45ba-9ee9-10d146a0db01

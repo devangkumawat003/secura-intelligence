@@ -1,0 +1,76 @@
+{
+  "country": "LV",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Civilās aviācijas aģentūra (CAA)",
+    "url": "https://droni.caa.gov.lv/"
+  },
+  "stateOperations": {
+    "summary": "A 'Valsts bezpilota gaisa kuģis' is a non-military drone used by a state body on duty (customs, police, state security, SAR, firefighting, civil protection, prisons, border guard, coast guard) (Par aviāciju, art. 1). Under the Cabinet drone rules state bodies may depart from the rules (point 61), need no declaration for a standard scenario (point 66) and may ignore most zone limits (point 67).",
+    "published": "nothing found: no list of state drone users; flight applications stay in the CAA portal (BGKIS).",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page 448f1901 (address in the database)",
+        "words": "Valsts bezpilota gaisa kuģis",
+        "english": "State unmanned aircraft (Par aviāciju, art. 1)"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Civilās aviācijas aģentūras atzītās struktūras",
+      "nameEnglish": "Recognised entities of the Civil Aviation Agency",
+      "publisher": "Civilās aviācijas aģentūra",
+      "url": "https://droni.caa.gov.lv/atzitas-strukturas/",
+      "kind": "other",
+      "format": "html_table",
+      "access": "open",
+      "rowsSeen": 6,
+      "columns": [
+        "name",
+        "address",
+        "website",
+        "email",
+        "exam registration contact",
+        "authorised activities (open / specific category)"
+      ],
+      "publicSafetyRows": "none seen (SIA AERONOVUS, SIA IGJJ, SIA AGTECH, SIA FLYVISION, SIA RAW, SIA VIZU)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "no date on the page",
+      "connector": "not usable for permits: training and exam bodies, not operators (blocks, not a table)",
+      "evidence": [
+        {
+          "url": "https://droni.caa.gov.lv/atzitas-strukturas/",
+          "words": "Atzītās struktūras",
+          "english": "Recognised entities (page heading)"
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A list of issued operational authorisations (ekspluatācijas atļaujas) or LUC holders",
+      "searched": [
+        "https://droni.caa.gov.lv/darbibas-kategorijas/specifiska-kategorija/ekspluatacijas-atlaujas/ (forms and guidance only)",
+        "site:caa.gov.lv bezpilota gaisa kuģu operatori atļaujas saraksts specifiskā kategorija"
+      ]
+    },
+    {
+      "what": "CAA flight-safety review 2023: counts only, e.g. 'izsniegtas 24 jaunas ekspluatācijas atļaujas' (24 new operational authorisations issued) (search snippet, PDF not opened)",
+      "searched": [
+        "https://www.caa.gov.lv/lv/media/3569/download?attachment"
+      ]
+    },
+    {
+      "what": "A downloadable UAS geographical-zone file",
+      "searched": [
+        "https://ais.lgs.lv/page/UAS_geozones (now points only to the map https://airspace.lv/drones; no file link seen)"
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

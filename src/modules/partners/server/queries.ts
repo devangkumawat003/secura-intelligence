@@ -1,0 +1,212 @@
+import "server-only";
+import { cache } from "react";
+import { z } from "zod";
+import { requireUser } from "@/shared/auth/session";
+import { createClient } from "@/shared/supabase/server";
+import { groupByEdition, nextEdition, type PartnerEdition, type PartnerEventRow } from "../rules/events";
+import { PARTNER_TYPES, partnerSource, type PartnerSource, type PartnerType } from "../rules/vocab";
+
+/**
+ * Partners queries (S-local-58). Partners are a small list (the partners page has 90, the CRM about 140), so the
+ * list loads every partner row (≤ 1,000), filters and sorts by name here, and pages 50 at a time.
+ */
+type Supabase = Awaited<ReturnType<typeof createClient>>;
+const MAX = 1000;
+
+const partnerRow = z.object({
+  id: z.uuid(),
+  account_id: z.uuid(),
+  partner_type: z.enum(PARTNER_TYPES),
+  region: z.string().nullable(),
+  website_item_id: z.uuid().nullable(),
+  crm_link_id: z.uuid().nullable(),
+  notes: z.string().nullable(),
+  account: z.object({ canonical_name: z.string(), country_code: z.string().nullable(), domain: z.string().nullable() }).nullable(),
+  crm_link: z.object({ crm_system: z.string(), crm_status: z.string().nullable(), account_manager: z.string().nullable() }).nullable(),
+});
+const SELECT = "id, account_id, partner_type, region, website_item_id, crm_link_id, notes, account:account!partner_account_id_fkey(canonical_name, country_code, domain), crm_link(crm_system, crm_status, account_manager)";
+
+const eventRow = z.object({
+  edition_id: z.uuid(),
+  series_name: z.string(),
+  edition_label: z.string(),
+  year: z.number().nullable(),
+  start_date: z.string().nullable(),
+  end_date: z.string().nullable(),
+  edition_status: z.string(),
+  account_id: z.uuid(),
+  via: z.enum(["presence", "person"]),
+  role: z.string(),
+  person_id: z.uuid().nullable(),
+  person_name: z.string().nullable(),
+});
+const EVENT_SELECT = "edition_id, series_name, edition_label, year, start_date, end_date, edition_status, account_id, via, role, person_id, person_name";
+const toEvent = (r: z.infer<typeof eventRow>): PartnerEventRow => ({
+  editionId: r.edition_id, seriesName: r.series_name, editionLabel: r.edition_label, year: r.year, startDate: r.start_date, endDate: r.end_date,
+  editionStatus: r.edition_status, accountId: r.account_id, via: r.via, role: r.role, personId: r.person_id, personName: r.person_name,
+});
+
+export type PartnerListRow = {
+  id: string;
+  accountId: string;
+  name: string;
+  type: PartnerType;
+  region: string | null;
+  countryCode: string | null;
+  source: PartnerSource;
+  crmSystem: string | null;
+  events: number;
+  next: PartnerEdition | null;
+};
+
+export type PartnerFilters = { type: string; region: string; source: string; q: string; offset: number; limit: number };
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+async function eventsFor(supabase: Supabase, accountIds: string[]): Promise<PartnerEventRow[]> {
+  const out: PartnerEventRow[] = [];
+  for (let i = 0; i < accountIds.length; i += 150) {
+    const { data, error } = await supabase.from("v_event_partners").select(EVENT_SELECT).in("account_id", accountIds.slice(i, i + 150)).limit(MAX);
+    if (error) throw new Error(`partner events: ${error.message}`);
+    out.push(...z.array(eventRow).parse(data ?? []).map(toEvent));
+  }
+  return out;
+}
+
+async function loadPartners(supabase: Supabase): Promise<z.infer<typeof partnerRow>[]> {
+  const { data, error } = await supabase.from("partner").select(SELECT).limit(MAX);
+  if (error) throw new Error(`partners: ${error.message}`);
+  return z.array(partnerRow).parse(data ?? []);
+}
+
+/** `/partners`: filtered, sorted by name, one page; plus the filter options and the total. */
+export async function listPartners(f: PartnerFilters): Promise<{ rows: PartnerListRow[]; total: number; regions: string[] }> {
+  await requireUser();
+  const supabase = await createClient();
+  const all = await loadPartners(supabase);
+  const regions = [...new Set(all.map((p) => p.region).filter((r): r is string => Boolean(r)))].sort();
+  const q = f.q.toLowerCase();
+  const kept = all
+    .filter((p) => !f.type || p.partner_type === f.type)
+    .filter((p) => !f.region || p.region === f.region)
+    .filter((p) => !f.source || partnerSource({ websiteItemId: p.website_item_id, crmLinkId: p.crm_link_id }) === f.source)
+    .filter((p) => !q || (p.account?.canonical_name ?? "").toLowerCase().includes(q))
+    .sort((a, b) => (a.account?.canonical_name ?? "").localeCompare(b.account?.canonical_name ?? ""));
+  const page = kept.slice(f.offset, f.offset + f.limit);
+  const events = await eventsFor(supabase, page.map((p) => p.account_id));
+  const now = today();
+  const rows = page.map((p): PartnerListRow => {
+    const eds = groupByEdition(events.filter((e) => e.accountId === p.account_id));
+    return {
+      id: p.id, accountId: p.account_id, name: p.account?.canonical_name ?? "", type: p.partner_type, region: p.region, countryCode: p.account?.country_code ?? null,
+      source: partnerSource({ websiteItemId: p.website_item_id, crmLinkId: p.crm_link_id }), crmSystem: p.crm_link?.crm_system ?? null,
+      events: eds.length, next: nextEdition(eds, now),
+    };
+  });
+  return { rows, total: kept.length, regions };
+}
+
+export type PartnerEditionView = PartnerEdition & { accounts: Array<{ accountId: string; name: string }> };
+export type PartnerRecord = {
+  id: string;
+  accountId: string;
+  name: string;
+  type: PartnerType;
+  region: string | null;
+  countryCode: string | null;
+  domain: string | null;
+  notes: string | null;
+  source: PartnerSource;
+  websiteItemId: string | null;
+  crm: { system: string; status: string | null; accountManager: string | null } | null;
+  editions: PartnerEditionView[];
+  next: PartnerEdition | null;
+};
+
+/** Our accounts (not partners) at each edition, through their people or a presence (v_event_accounts). */
+async function ourAccountsAt(supabase: Supabase, editionIds: string[]): Promise<Map<string, Array<{ accountId: string; name: string }>>> {
+  const out = new Map<string, Array<{ accountId: string; name: string }>>();
+  if (editionIds.length === 0) return out;
+  const { data, error } = await supabase.from("v_event_accounts").select("edition_id, account_id, account_name").in("edition_id", editionIds).limit(MAX);
+  if (error) throw new Error(`accounts at editions: ${error.message}`);
+  const rows = z.array(z.object({ edition_id: z.uuid(), account_id: z.uuid(), account_name: z.string() })).parse(data ?? []);
+  const ids = [...new Set(rows.map((r) => r.account_id))];
+  const partnerIds = new Set<string>();
+  for (let i = 0; i < ids.length; i += 150) {
+    const { data: pd, error: pe } = await supabase.from("partner").select("account_id").in("account_id", ids.slice(i, i + 150));
+    if (pe) throw new Error(`partner accounts: ${pe.message}`);
+    for (const p of pd ?? []) partnerIds.add(p.account_id);
+  }
+  for (const r of rows) {
+    if (partnerIds.has(r.account_id)) continue;
+    const list = out.get(r.edition_id) ?? [];
+    if (!list.some((a) => a.accountId === r.account_id)) list.push({ accountId: r.account_id, name: r.account_name });
+    out.set(r.edition_id, list);
+  }
+  for (const list of out.values()) list.sort((a, b) => a.name.localeCompare(b.name));
+  return out;
+}
+
+/** `/partners/[id]`: the partner, its editions (roles, people) and our accounts at each one. Null when not found. */
+export const getPartner = cache(async (id: string): Promise<PartnerRecord | null> => {
+  await requireUser();
+  if (!z.uuid().safeParse(id).success) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("partner").select(SELECT).eq("id", id).maybeSingle();
+  if (error) throw new Error(`partner: ${error.message}`);
+  if (!data) return null;
+  const p = partnerRow.parse(data);
+  const eds = groupByEdition(await eventsFor(supabase, [p.account_id]));
+  const accounts = await ourAccountsAt(supabase, eds.map((e) => e.editionId));
+  return {
+    id: p.id, accountId: p.account_id, name: p.account?.canonical_name ?? "", type: p.partner_type, region: p.region, countryCode: p.account?.country_code ?? null,
+    domain: p.account?.domain ?? null, notes: p.notes, source: partnerSource({ websiteItemId: p.website_item_id, crmLinkId: p.crm_link_id }), websiteItemId: p.website_item_id,
+    crm: p.crm_link ? { system: p.crm_link.crm_system, status: p.crm_link.crm_status, accountManager: p.crm_link.account_manager } : null,
+    editions: eds.map((e) => ({ ...e, accounts: accounts.get(e.editionId) ?? [] })),
+    next: nextEdition(eds, today()),
+  };
+});
+
+export type EditionPartnerRow = { partnerId: string; accountId: string; name: string; type: PartnerType; roles: string[]; people: Array<{ personId: string; name: string; role: string }> };
+
+const editionPartnerSchema = z.object({ edition_id: z.uuid(), partner_id: z.uuid(), account_id: z.uuid(), partner_name: z.string(), partner_type: z.enum(PARTNER_TYPES), via: z.enum(["presence", "person"]), role: z.string(), person_id: z.uuid().nullable(), person_name: z.string().nullable() });
+const EDITION_PARTNER_COLUMNS = "edition_id, partner_id, account_id, partner_name, partner_type, via, role, person_id, person_name";
+
+/** Technology partners first, then by name (Events redesign, S-local-60: tech partners lead the card). */
+const partnerOrder = (a: EditionPartnerRow, b: EditionPartnerRow) => Number(b.type === "technology") - Number(a.type === "technology") || a.name.localeCompare(b.name);
+
+function groupPartners(rows: Array<z.infer<typeof editionPartnerSchema>>): EditionPartnerRow[] {
+  const map = new Map<string, EditionPartnerRow>();
+  for (const r of rows) {
+    const e = map.get(r.partner_id) ?? { partnerId: r.partner_id, accountId: r.account_id, name: r.partner_name, type: r.partner_type, roles: [], people: [] };
+    if (r.via === "presence" && !e.roles.includes(r.role)) e.roles.push(r.role);
+    if (r.via === "person" && r.person_id && !e.people.some((p) => p.personId === r.person_id)) e.people.push({ personId: r.person_id, name: r.person_name ?? "", role: r.role });
+    map.set(r.partner_id, e);
+  }
+  return [...map.values()].sort(partnerOrder);
+}
+
+/** Partners at many editions at once (the Events cards and calendar): edition id → partners, technology partners first. */
+export async function getPartnersByEdition(editionIds: string[]): Promise<Map<string, EditionPartnerRow[]>> {
+  await requireUser();
+  const out = new Map<string, EditionPartnerRow[]>();
+  const ids = [...new Set(editionIds)];
+  if (ids.length === 0) return out;
+  const supabase = await createClient();
+  const rows: Array<z.infer<typeof editionPartnerSchema>> = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data, error } = await supabase.from("v_event_partners").select(EDITION_PARTNER_COLUMNS).in("edition_id", ids.slice(i, i + 100)).limit(MAX);
+    if (error) throw new Error(`edition partners: ${error.message}`);
+    rows.push(...z.array(editionPartnerSchema).parse(data ?? []));
+  }
+  const byEdition = new Map<string, Array<z.infer<typeof editionPartnerSchema>>>();
+  for (const r of rows) byEdition.set(r.edition_id, [...(byEdition.get(r.edition_id) ?? []), r]);
+  for (const [id, list] of byEdition) out.set(id, groupPartners(list));
+  return out;
+}
+
+/** The Partners section of an edition page: each partner at it, with its roles and people. */
+export async function getEditionPartners(editionId: string): Promise<EditionPartnerRow[]> {
+  return (await getPartnersByEdition([editionId])).get(editionId) ?? [];
+}
+

@@ -1,0 +1,116 @@
+{
+  "country": "SK",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Dopravný úrad (Transport Authority), divízia civilného letectva",
+    "url": "https://letectvo.nsat.sk/bezpilotne-letectvo/"
+  },
+  "stateOperations": {
+    "summary": "The aviation law applies only 'vo vymedzenom rozsahu' to police, customs, military and state-interest flights (zákon 143/1998 § 1 (3)); the state bodies for state aircraft are the defence and interior ministries (§ 46 (2)). Police, HaZZ (fire and rescue) and mountain rescue may ask for an immediate geographical zone (§ 7a (11)).",
+    "published": "Zone decisions (temporary and permanent) are published as PDFs; the operator and certified-drone registers are not public by law.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page a3983119 (address in the database)",
+        "words": "je neverejný",
+        "english": "is not public (§ 45a (1), the UAS operator register)"
+      },
+      {
+        "url": "saved Phase 0 page a3983119 (address in the database)",
+        "words": "Orgány štátnej správy vo vzťahu k prevádzke štátnych lietadiel sú Ministerstvo obrany Slovenskej republiky a Ministerstvo vnútra Slovenskej republiky",
+        "english": "The state administration bodies for state aircraft are the Ministry of Defence and the Ministry of Interior (§ 46 (2))"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Dočasné (zemepisné oblasti UAS)",
+      "nameEnglish": "Temporary UAS geographical zones",
+      "publisher": "Dopravný úrad / Ministerstvo dopravy SR",
+      "url": "https://letectvo.nsat.sk/bezpilotne-letectvo/zemepisne-oblasti-uas/docasne/",
+      "kind": "flight_area",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 4,
+      "columns": [
+        "Rozhodnutie",
+        "označenie zóny",
+        "platnosť"
+      ],
+      "publicSafetyRows": "none seen; event bans (V4 summit in Trenčín)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "latest decision 202/2026 (12–13 Nov 2026)",
+      "connector": "needs a new connector: a link list of PDF decisions; low value for docks",
+      "evidence": [
+        {
+          "url": "https://www.mindop.sk/fileadmin/dokumenty/civilne-letectvo/zemepisne_oblasti_UAS/rozhodnutie_%C4%8D._197-2026_z%C3%A1kaz_civiln%C3%BDch_letov_a_zemepisn%C3%A1_oblas%C5%A5_UAS_v.r..pdf",
+          "words": "zákaz vykonávania určených civilných letov je vyhlásený z dôvodu zabezpečenia samitu prezidentov krajín V4 a predsedníčky Európskej komisie v Trenčíne",
+          "english": "the ban on civil flights is declared to secure the summit of the V4 presidents and the President of the European Commission in Trenčín"
+        },
+        {
+          "url": "https://www.mindop.sk/fileadmin/dokumenty/civilne-letectvo/zemepisne_oblasti_UAS/rozhodnutie_%C4%8D._197-2026_z%C3%A1kaz_civiln%C3%BDch_letov_a_zemepisn%C3%A1_oblas%C5%A5_UAS_v.r..pdf",
+          "words": "sa nevzťahuje na lety na záchranu ľudského života, sanitné lety a lety pátrania a záchrany (SAR)",
+          "english": "does not apply to life-saving, ambulance and search-and-rescue (SAR) flights"
+        }
+      ],
+      "notes": "Decisions do not name who asked for the zone."
+    },
+    {
+      "name": "Stále (zemepisné oblasti UAS)",
+      "nameEnglish": "Permanent UAS geographical zones",
+      "publisher": "Dopravný úrad / Ministerstvo dopravy SR",
+      "url": "https://letectvo.nsat.sk/bezpilotne-letectvo/zemepisne-oblasti-uas/stale-zemepisne-oblasti-uas/",
+      "kind": "flight_area",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 5,
+      "columns": [
+        "Rozhodnutie"
+      ],
+      "publicSafetyRows": "not shown (PDFs not opened)",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "decisions from 04/2026 to 09/2026 (e.g. 'Rozhodnutie o určení ZO UAS R00001D - Bojnice', 09/2026)",
+      "connector": "needs a new connector: PDF decisions",
+      "evidence": [],
+      "notes": "Five decision PDFs linked (DÚ decision 1/2026, R00001D Bojnice, PUAS001-D, MD SR 104/2026 and 146/2026). The Bojnice PDF did not download cleanly. Not opened one by one."
+    },
+    {
+      "name": "Výnimky",
+      "nameEnglish": "Exemptions",
+      "publisher": "Dopravný úrad",
+      "url": "https://letectvo.nsat.sk/bezpilotne-letectvo/vynimky/",
+      "kind": "other",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 1,
+      "columns": [],
+      "publicSafetyRows": "not shown",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "September 2026",
+      "connector": "not usable: one decision, read by hand",
+      "evidence": [
+        {
+          "url": "https://letectvo.nsat.sk/bezpilotne-letectvo/vynimky/",
+          "words": "Rozhodnutie o udelení výnimky pre UAS Swarm Operations – September 2026 (Remote ID, Green light)",
+          "english": "Decision granting an exemption for UAS swarm operations – September 2026"
+        }
+      ],
+      "notes": "The decision PDF was not opened; the page names no holder."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A list of specific-category operating permits (prevádzkové povolenie) or LUC holders",
+      "searched": [
+        "site:nsat.sk zoznam prevádzkových povolení UAS špecifická kategória",
+        "Dopravný úrad zoznam LUC držiteľov bezpilotné lietadlá",
+        "letectvo.nsat.sk drone menu (all 40 links)"
+      ]
+    }
+  ],
+  "ownerQuestions": []
+}

@@ -207,7 +207,7 @@ describe.skipIf(!runDbTests)("P6b blocking", () => {
       const view = expectData(await member.from("v_came_back").select("hit_id, raw_text, label").eq("block_id", id), "v_came_back");
       expect(view).toHaveLength(1);
       expect(view[0]?.raw_text).toBe(name);
-      const counts = expectData(await member.rpc("nav_counts"), "nav_counts") as { came_back: number };
+      const counts = expectData(await member.rpc("nav_counts_live"), "nav_counts") as { came_back: number };
       expect(counts.came_back).toBeGreaterThanOrEqual(1);
     });
 
@@ -324,7 +324,7 @@ describe.skipIf(!runDbTests)("P6b blocking", () => {
       });
       const page = await addItem(member, `p6b/role/${token()}`, "primary");
       await addEvidence(member, claim, page.item_id, "supports", "Captain X leads our drone program.");
-      expect((await readClaim(member, claim)).confidence).toBe("confirmed");
+      expect((await readClaim(member, claim)).confidence).toBe("verified");
 
       await block({ kind: "person", strength: "block", personId: person, reason: "removed_from_agency" });
       const res = await member.rpc("create_champion", { p_person_id: person, p_agency_account_id: agency, p_evidence_claim_id: claim });

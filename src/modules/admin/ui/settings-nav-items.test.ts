@@ -7,6 +7,7 @@ describe("activeSettingsHref", () => {
     ["/settings/ai", "/settings/ai"],
     ["/settings/ai/logs", "/settings/ai/logs"],
     ["/settings/ai/prompts", "/settings/ai/prompts"],
+    ["/settings/ai/skills", "/settings/ai/skills"],
     ["/settings/data-sources", "/settings/data-sources"],
     ["/settings", null],
     ["/settings/unknown", null],

@@ -21,3 +21,21 @@ export {
   type ChampionRowGroup,
   type GroupableChampionRow,
 } from "./rules/group";
+export {
+  contactStatusWord,
+  emailStateWord,
+  roleLastConfirmedWord,
+  contactStatusLine,
+  type ContactView,
+} from "./rules/contacts";
+export {
+  groupOrgUnits,
+  orgUnitOf,
+  placeKeys,
+  ORG_FUNCTION_WORDS,
+  type OrgChart,
+  type OrgContact,
+  type OrgFunction,
+  type OrgUnit,
+  type OrgUnitGroup,
+} from "./rules/org-units";

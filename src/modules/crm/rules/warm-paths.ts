@@ -21,7 +21,7 @@ import {
  *    and region: a peer to mention, nobody to introduce us.
  *
  * Never: LinkedIn connections, CRM data in AI prompts, automatic path_in,
- * SCUBA points for the way in.
+ * score points for the way in.
  */
 
 export type WarmPathAccount = {

@@ -1,0 +1,30 @@
+{
+  "country": "IT",
+  "not_included": [
+    {
+      "native_name": "Comando provinciale dei vigili del fuoco di Roma",
+      "proof_url": "https://www.vigilfuoco.it/sedi-vvf/comandi-provinciali?page=7",
+      "reason": "Already in the app (leads-first batch 2800ed16); its parent is moved to the Lazio directorate with set-parents."
+    },
+    {
+      "native_name": "Corpo permanente dei vigili del fuoco (Provincia autonoma di Trento)",
+      "proof_url": "https://www.provincia.tn.it/",
+      "reason": "Provincial fire service of an autonomous province, not part of the State corps; no official page reached in this run (vigilfuoco.tn.it did not resolve). Covered by the Provincia autonoma di Trento account until added."
+    },
+    {
+      "native_name": "Berufsfeuerwehr Bozen / Corpo permanente dei vigili del fuoco di Bolzano",
+      "proof_url": "https://www.provincia.bz.it/",
+      "reason": "Provincial fire service of an autonomous province; no official page reached in this run. Covered by the Provincia Autonoma di Bolzano account until added."
+    },
+    {
+      "native_name": "Distaccamenti permanenti e volontari VVF",
+      "proof_url": "https://www.vigilfuoco.it/sedi-vvf/comandi-provinciali",
+      "reason": "Stations under each comando (art. 2 d.lgs. 139/2006); they do not buy. Left out."
+    },
+    {
+      "native_name": "Direzioni centrali del Dipartimento dei vigili del fuoco",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%22m_it%22%2C%22cod_aoo%22%3A%5B%22COM-CA%22%2C%22COM-VI%22%2C%22DIR-SAR%22%2C%22COM-CL%22%2C%22COM-VE%22%2C%22COM-VA%22%2C%22COM-BT%22%2C%22COM-OR%22%2C%22DIR-MOL%22%2C%22COM-FR%22%2C%22COM-FC%22%2C%22COM-KR%22%2C%22COM-BI%22%2C%22COM-MN%22%2C%22COM-VC%22%2C%22COM-AG%22%2C%22COM-RM%22%2C%22COM-PD%22%2C%22COM-VV%22%2C%22COM-PV%22%2C%22COM-LE%22%2C%22COM-MO%22%2C%22COM-SI%22%2C%22DIR-TOS%22%2C%22COM-BN%22%2C%22COM-PZ%22%2C%22COM-RN%22%2C%22COM-FI%22%2C%22COM-SR%22%2C%22COM-BL%22%2C%22COM-MI%22%2C%22COM-PE%22%2C%22COM-BO%22%2C%22COM-TA%22%2C%22COM-CH%22%2C%22COM-CO%22%2C%22COM-PT%22%2C%22COM-GO%22%2C%22COM-MC%22%2C%22COM-RE%22%2C%22COM-PO%22%2C%22COM-RA%22%2C%22COM-AT%22%2C%22DIR-FVG%22%2C%22COM-EN%22%2C%22DIR-CAM%22%2C%22COM-TE%22%2C%22COM-PG%22%2C%22COM-CR%22%2C%22COM-AR%22%2C%22DIR-PIE%22%2C%22COM-NU%22%2C%22COM-SA%22%2C%22COM-CB%22%2C%22COM-LU%22%2C%22COM-VR%22%2C%22DIR-CAL%22%2C%22DIR-ABR%22%2C%22COM-TP%22%2C%22COM-NO%22%2C%22COM-MS%22%2C%22COM-SV%22%2C%22COM-VT%22%2C%22COM-PR%22%2C%22COM-PC%22%2C%22COM-IM%22%2C%22COM-AN%22%2C%22COM-TR%22%2C%22COM-ME%22%2C%22COM-BG%22%2C%22COM-SS%22%2C%22COM-SO%22%2C%22COM-AQ%22%2C%22COM-TO%22%2C%22COM-AP%22%2C%22COM-LO%22%2C%22COM-FG%22%2C%22COM-LT%22%2C%22DIR-EMI%22%2C%22DIR-UMB%22%2C%22COM-RI%22%2C%22COM-TS%22%2C%22COM-IS%22%2C%22COM-VB%22%2C%22COM-CZ%22%2C%22COM-AL%22%2C%22COM-BR%22%2C%22DIR-VEN%22%2C%22COM-LI%22%2C%22COM-PU%22%2C%22COM-RO%22%2C%22COM-CT%22%2C%22COM-GE%22%2C%22DIR-PUG%22%2C%22COM-LC%22%2C%22COM-FE%22%2C%22COM-AV%22%2C%22DIR-SIC%22%2C%22COM-RG%22%2C%22COM-MT%22%2C%22COM-GR%22%2C%22COM-TV%22%2C%22COM-RC%22%2C%22COM-CS%22%2C%22COM-PI%22%2C%22COM-NA%22%2C%22COM-BS%22%2C%22COM-UD%22%2C%22COM-CE%22%2C%22COM-PA%22%2C%22COM-PN%22%2C%22COM-BA%22%2C%22COM-FM%22%2C%22DIR-LIG%22%2C%22COM-CN%22%2C%22COM-SP%22%2C%22DIR-LAZ%22%2C%22DIR-BAS%22%2C%22DIR-MAR%22%2C%22DIR-LOM%22%5D%7D",
+      "reason": "Central offices of the Department in Rome (emergency, logistics, training); the Corpo nazionale account stands for them."
+    }
+  ]
+}

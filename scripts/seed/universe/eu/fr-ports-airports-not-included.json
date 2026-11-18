@@ -1,0 +1,20 @@
+{
+  "country": "FR",
+  "not_included": [
+    {
+      "native_name": "Decentralised seaports (e.g. Calais-Boulogne, Brest, Lorient, Sète, Toulon, Nice, Bastia, Ajaccio)",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Run by regions, départements, CCIs or concession companies. Cut: only the State ports (grands ports maritimes and the Port autonome de Strasbourg). Add by hand per port."
+    },
+    {
+      "native_name": "Aéroport Guadeloupe Pôle Caraïbes operator",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Operating company not found in SIRENE by name. Check by hand."
+    },
+    {
+      "native_name": "Paris-Beauvais and smaller airports",
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records",
+      "reason": "Cut: main airport operators only (Paris, the large regional airports and the overseas départements)."
+    }
+  ]
+}

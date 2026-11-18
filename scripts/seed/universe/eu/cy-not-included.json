@@ -1,0 +1,45 @@
+{
+  "country": "CY",
+  "not_included": [
+    {
+      "native_name": "Κοινοτικά Συμβούλια (286) and community service clusters",
+      "proof_url": "https://www.gov.cy/moi/ypoyrgeio/domh/topiki-aytodioikisi/klados-koinotiton/",
+      "reason": "Small buyers (map §B 'Yes, small'); cut at the 20 municipalities."
+    },
+    {
+      "native_name": "Municipalities in the occupied areas (9)",
+      "proof_url": "https://www.gov.cy/moi/ypoyrgeio/domh/topiki-aytodioikisi/klados-dimon/",
+      "reason": "Exist in law but have no territory under government control."
+    },
+    {
+      "native_name": "Επαρχιακές Διοικήσεις (district administrations)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "State district offices of the Ministry of Interior (imported); not split."
+    },
+    {
+      "native_name": "Joint Rescue Coordination Centre Larnaca (ΚΣΕΔ)",
+      "proof_url": "https://www.mod.gov.cy/mod/cjrcc.nsf/index_gr/index_gr",
+      "reason": "Site certificate expired, page not saved; under the Ministry of Defence (imported). Gap."
+    },
+    {
+      "native_name": "Εθνική Φρουρά, Στρατονομία",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Armed forces under the Ministry of Defence (imported)."
+    },
+    {
+      "native_name": "Υπηρεσία Ασθενοφόρων",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Part of ΟΚΥπΥ (imported)."
+    },
+    {
+      "native_name": "Pre-2024 municipalities on TED (Δήμος Αγίου Δομετίου, Αγλαντζιάς, Γερμασόγειας, Γεροσκήπου, Δερύνειας, Ιδαλίου, Μέσα Γειτονιάς, Σωτήρας and others)",
+      "proof_url": "https://www.gov.cy/moi/20-neoi-dimoi",
+      "reason": "Merged into the 20 new municipalities on 1 Jul 2024."
+    },
+    {
+      "native_name": "Αστυνομία Κύπρου, Πυροσβεστική Υπηρεσία Κύπρου, Πολιτική Άμυνα, Αρχή Λιμένων Κύπρου, Τμήμα Δασών",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Already accounts (leads-first)."
+    }
+  ]
+}

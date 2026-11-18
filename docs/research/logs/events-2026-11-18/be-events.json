@@ -1,0 +1,703 @@
+{
+ "events": [
+  {
+   "key": "ip26",
+   "item": "6dba3750",
+   "name": "Infopol Xpo",
+   "year": 2026,
+   "city": "Kortrijk",
+   "country": "BE"
+  },
+  {
+   "key": "dv26",
+   "item": "4db6a875",
+   "name": "DroneVision",
+   "year": 2026,
+   "city": "Hermalle-sous-Argenteau",
+   "country": "BE",
+   "start": "2026-05-12",
+   "end": "2026-05-12"
+  },
+  {
+   "key": "ism26",
+   "item": "81892578",
+   "name": "Drones and security",
+   "year": 2026,
+   "city": "Brussel",
+   "country": "BE",
+   "start": "2026-03-19",
+   "end": "2026-03-19"
+  },
+  {
+   "key": "ff26",
+   "item": "7fafa966",
+   "name": "Fireforum Congres",
+   "year": 2026,
+   "country": "BE",
+   "start": "2026-11-17",
+   "end": "2026-11-17"
+  },
+  {
+   "key": "ff24",
+   "item": "4437a6a3",
+   "name": "Fireforum Congres",
+   "year": 2024,
+   "country": "BE",
+   "start": "2024-11-14",
+   "end": "2024-11-14"
+  },
+  {
+   "key": "cnc25",
+   "item": "445c7514",
+   "name": "Conférence nationale des Chefs de corps",
+   "year": 2025,
+   "city": "Middelkerke",
+   "country": "BE",
+   "start": "2025-10-16",
+   "end": "2025-10-16"
+  },
+  {
+   "key": "dh26",
+   "item": "5a38a685",
+   "name": "DroneHorizon",
+   "year": 2026,
+   "city": "Antwerp",
+   "country": "BE",
+   "start": "2026-09-15",
+   "end": "2026-09-15"
+  }
+ ],
+ "people": [
+  {
+   "key": "decaluwe",
+   "item": "b34b4ffa",
+   "name": "Carl Decaluwé",
+   "fullName": "Carl Decaluwé",
+   "country": "BE",
+   "account": "Governor of the province of West Flanders",
+   "verified": false,
+   "titleWords": "Gouverneur van West-Vlaanderen",
+   "title": "Gouverneur van West-Vlaanderen"
+  },
+  {
+   "key": "snoeck",
+   "item": "b34b4ffa",
+   "name": "Eric Snoeck",
+   "fullName": "Eric Snoeck",
+   "country": "BE",
+   "account": "Belgian Federal Police",
+   "verified": false,
+   "titleWords": "Commissaris-generaal",
+   "title": "Commissaris-generaal"
+  },
+  {
+   "key": "stakenborg",
+   "item": "b34b4ffa",
+   "name": "Anke Stakenborg",
+   "fullName": "Anke Stakenborg",
+   "country": "BE",
+   "account": "Belgian Federal Police",
+   "verified": false,
+   "titleWords": "HCP – DTO FedPol",
+   "title": "HCP, DTO FedPol"
+  },
+  {
+   "key": "eggermont",
+   "item": "b34b4ffa",
+   "name": "Jeroen Eggermont",
+   "fullName": "Jeroen Eggermont",
+   "country": "BE",
+   "account": "Police zone Antwerpen (5345)",
+   "verified": false,
+   "titleWords": "De heer Jeroen Eggermont - PZA",
+   "title": "Presenter FOCUS (PZA)"
+  },
+  {
+   "key": "desmet",
+   "item": "b34b4ffa",
+   "name": "Steve Desmet",
+   "fullName": "Steve Desmet",
+   "country": "BE",
+   "account": "Police zone Damme/Knokke-Heist (5446)",
+   "verified": false,
+   "titleWords": "Korpschef PZ Damme/Knokke-Heist",
+   "title": "Korpschef"
+  },
+  {
+   "key": "vandierendonck",
+   "item": "b34b4ffa",
+   "name": "Philippe Vandierendonck",
+   "fullName": "Philippe Vandierendonck",
+   "country": "BE",
+   "account": "Police zone Damme/Knokke-Heist (5446)",
+   "verified": false,
+   "titleWords": "1CP PZ Damme/Knokke-Heist",
+   "title": "1CP"
+  },
+  {
+   "key": "verlaenen",
+   "item": "4561f8b8",
+   "name": "Kris Verlaenen",
+   "fullName": "Kris Verlaenen",
+   "country": "BE",
+   "account": "Belgian Federal Police",
+   "verified": false,
+   "titleWords": "Conseiller stratégique opérations",
+   "title": "Conseiller stratégique opérations, DGA"
+  },
+  {
+   "key": "anzalone",
+   "item": "4561f8b8",
+   "name": "Giovanni Anzalone",
+   "fullName": "Giovanni Anzalone",
+   "country": "BE",
+   "account": "Belgian Federal Police",
+   "verified": false,
+   "titleWords": "DCA Liège, Dirops",
+   "title": "Dirops, DCA Liège"
+  },
+  {
+   "key": "jacqueshoussa",
+   "item": "4561f8b8",
+   "name": "Vincent Jacques-Houssa",
+   "fullName": "Vincent Jacques-Houssa",
+   "country": "BE",
+   "account": "Belgian Defence",
+   "verified": false,
+   "titleWords": "Commandant militaire de la province de Liège",
+   "title": "Commandant militaire de la province de Liège"
+  },
+  {
+   "key": "gillet",
+   "item": "4561f8b8",
+   "name": "Alexandre Gillet",
+   "fullName": "Alexandre Gillet",
+   "country": "BE",
+   "account": "Directorate-General Penitentiary Institutions (DG EPI)",
+   "verified": false,
+   "titleWords": "Attaché Sécurité Intégrale",
+   "title": "Attaché Sécurité Intégrale, DGEPI"
+  },
+  {
+   "key": "papy",
+   "item": "4561f8b8",
+   "name": "Alexandre Papy",
+   "fullName": "Alexandre Papy",
+   "country": "BE",
+   "account": "Belgian Defence",
+   "verified": false,
+   "titleWords": "Ecole Royale Militaire, Professeur",
+   "title": "Professeur, Ecole Royale Militaire"
+  },
+  {
+   "key": "tuts",
+   "item": "4561f8b8",
+   "name": "Nicolas Tuts",
+   "fullName": "Nicolas Tuts",
+   "country": "BE",
+   "account": "Civil Protection",
+   "verified": false,
+   "titleWords": "Protection Civile, Chef d’unité",
+   "title": "Chef d’unité"
+  },
+  {
+   "key": "vanstrythem",
+   "item": "81892578",
+   "name": "Michel VAN STRYTHEM",
+   "fullName": "Michel Van Strythem",
+   "country": "BE",
+   "account": "Belgian Defence",
+   "verified": false,
+   "titleWords": "Chief Innovation Defence",
+   "title": "Chief Innovation Defence"
+  },
+  {
+   "key": "jeanmart",
+   "item": "81892578",
+   "name": "Maxime JEANMART",
+   "fullName": "Maxime Jeanmart",
+   "country": "BE",
+   "account": "Belgian Defence",
+   "verified": false,
+   "titleWords": "Défense, DG Jur",
+   "title": "Lieutenant, DG Jur"
+  },
+  {
+   "key": "vankan",
+   "item": "81892578",
+   "name": "Adrien VAN KAN",
+   "fullName": "Adrien Van Kan",
+   "country": "BE",
+   "account": "Belgian Defence",
+   "verified": false,
+   "titleWords": "Defensie, DG Jur",
+   "title": "Vaandrig-ter-zee, DG Jur"
+  },
+  {
+   "key": "dhoore",
+   "item": "81892578",
+   "name": "Justine DHOORE",
+   "fullName": "Justine Dhoore",
+   "country": "BE",
+   "account": "Belgian Defence",
+   "verified": false,
+   "titleWords": "Defensie, DG Jur",
+   "title": "Adjudant, DG Jur"
+  },
+  {
+   "key": "claes",
+   "item": "7fafa966",
+   "name": "Danny Claes",
+   "fullName": "Danny Claes",
+   "country": "BE",
+   "account": "Brandweerzone Rivierenland",
+   "verified": false,
+   "titleWords": "Danny Claes - Brandweerzone Rivierenland"
+  },
+  {
+   "key": "jalet",
+   "item": "7fafa966",
+   "name": "Nicolas Jalet",
+   "fullName": "Nicolas Jalet",
+   "country": "BE",
+   "account": "Brussels Fire Brigade",
+   "verified": false,
+   "titleWords": "Nicolas Jalet - Brandweer Brussel"
+  },
+  {
+   "key": "latour",
+   "item": "5cda6a81",
+   "name": "Stéphane Latour",
+   "fullName": "Stéphane Latour",
+   "country": "BE",
+   "account": "Zone de secours Liège Zone 2 IILE-SRI",
+   "verified": false,
+   "titleWords": "Stéphane Latour - Liege Zone 2 IILE-SRI"
+  },
+  {
+   "key": "gryspeert",
+   "item": "4437a6a3",
+   "name": "Christian Gryspeert",
+   "fullName": "Christian Gryspeert",
+   "country": "BE",
+   "account": "Brandweerzone Midwest",
+   "verified": false,
+   "titleWords": "Christian Gryspeert - HVZ Midwest"
+  },
+  {
+   "key": "hertenweg",
+   "item": "4437a6a3",
+   "name": "Bert Hertenweg",
+   "fullName": "Bert Hertenweg",
+   "country": "BE",
+   "account": "National Crisis Centre (NCCN)",
+   "verified": false,
+   "titleWords": "Bert Hertenweg - Nationaal Crisiscentrum"
+  },
+  {
+   "key": "paelinck",
+   "item": "31509699",
+   "name": "Nicholas Paelinck",
+   "fullName": "Nicholas Paelinck",
+   "country": "BE",
+   "account": "Police zone Westkust (5461)",
+   "verified": false,
+   "titleWords": "Chef de corps de la zone de police Westkust",
+   "title": "Chef de corps"
+  },
+  {
+   "key": "demaertelaere",
+   "item": "aa853011",
+   "name": "Bernard De MAERTELAERE",
+   "fullName": "Bernard De Maertelaere",
+   "country": "BE",
+   "account": "Police zone Wavre (5271)",
+   "verified": true,
+   "titleWords": "chef de corps de la zone de police de Wavre",
+   "title": "Chef de corps"
+  },
+  {
+   "key": "hillewaert",
+   "item": "aa853011",
+   "name": "Hans Hillewaert",
+   "fullName": "Hans Hillewaert",
+   "country": "BE",
+   "account": "Police zone Brussel HOOFDSTAD Elsene (5339)",
+   "verified": true,
+   "titleWords": "conseiller financier de la zone de Bruxelles CAPITALE Ixelles",
+   "title": "Conseiller financier"
+  },
+  {
+   "key": "vanwabeke",
+   "item": "aa853011",
+   "name": "Benny Van Wabeke",
+   "fullName": "Benny Van Wabeke",
+   "country": "BE",
+   "account": "Police zone Deinze-Zulte-Lievegem (5911)",
+   "verified": true,
+   "titleWords": "Chef de corps de la zone de police de Deinze, Zulte, Lievegem",
+   "title": "Chef de corps"
+  },
+  {
+   "key": "slosse",
+   "item": "aa853011",
+   "name": "Olivier Slosse",
+   "fullName": "Olivier Slosse",
+   "country": "BE",
+   "account": "Police zone Brussel Noord (Schaarbeek, Evere, Sint-Joost-ten-Node) (5344)",
+   "verified": true,
+   "titleWords": "Chef de corps de la zone de police Bruxelles Nord",
+   "title": "Chef de corps"
+  },
+  {
+   "key": "smet",
+   "item": "aa853011",
+   "name": "Geert Smet",
+   "fullName": "Geert Smet",
+   "country": "BE",
+   "account": "Police zone Voorkempen (5355)",
+   "verified": true,
+   "titleWords": "Chef de corps de la zone de police Voorkempen",
+   "title": "Chef de corps"
+  },
+  {
+   "key": "berx",
+   "item": "aa853011",
+   "name": "Cathy Berx",
+   "fullName": "Cathy Berx",
+   "country": "BE",
+   "account": "Governor of the province of Antwerp",
+   "verified": true,
+   "titleWords": "gouverneure de la province d’Anvers",
+   "title": "Gouverneure"
+  },
+  {
+   "key": "goovaerts",
+   "item": "aa853011",
+   "name": "Michel Goovaerts",
+   "fullName": "Michel Goovaerts",
+   "country": "BE",
+   "account": "Police zone Brussel HOOFDSTAD Elsene (5339)",
+   "verified": true,
+   "titleWords": "Chef de corps de la zone de police de Bruxelles CAPITALE Ixelles",
+   "title": "Chef de corps"
+  },
+  {
+   "key": "vancrombrugge",
+   "item": "aa853011",
+   "name": "Veerle Van crombrugge",
+   "fullName": "Veerle Van Crombrugge",
+   "country": "BE",
+   "account": "Federal Public Service Home Affairs",
+   "verified": true,
+   "titleWords": "représentante de la Direction générale de la Sécurité et de la Prévention",
+   "title": "Direction générale de la Sécurité et de la Prévention"
+  },
+  {
+   "key": "vanlaer",
+   "item": "ea89374d",
+   "name": "Niels Vanlaer",
+   "fullName": "Niels Vanlaer",
+   "country": "BE",
+   "account": "Port of Antwerp-Bruges",
+   "verified": false,
+   "titleWords": "Harbour Master",
+   "title": "Harbour Master"
+  },
+  {
+   "key": "verstraelen",
+   "item": "ea89374d",
+   "name": "Erwin Verstraelen",
+   "fullName": "Erwin Verstraelen",
+   "country": "BE",
+   "account": "Port of Antwerp-Bruges",
+   "verified": false,
+   "titleWords": "VP Innovation",
+   "title": "VP Innovation"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "decaluwe",
+   "event": "ip26",
+   "role": "speaker",
+   "topic": "Opening INFOPOL I XPO112; toespraak"
+  },
+  {
+   "person": "snoeck",
+   "event": "ip26",
+   "role": "speaker",
+   "topic": "Toespraak, conferentie De politie van de toekomst"
+  },
+  {
+   "person": "stakenborg",
+   "event": "ip26",
+   "role": "speaker",
+   "topic": "Voorstelling digitale transformatiestrategie Federale politie"
+  },
+  {
+   "person": "eggermont",
+   "event": "ip26",
+   "role": "speaker",
+   "topic": "Voorstelling FOCUS, stand van zaken"
+  },
+  {
+   "person": "desmet",
+   "event": "ip26",
+   "role": "speaker",
+   "topic": "Good practice technologie led policing"
+  },
+  {
+   "person": "vandierendonck",
+   "event": "ip26",
+   "role": "speaker",
+   "topic": "Good practice technologie led policing"
+  },
+  {
+   "person": "verlaenen",
+   "event": "dv26",
+   "role": "speaker",
+   "topic": "Application policière de la législation en matière de drones"
+  },
+  {
+   "person": "anzalone",
+   "event": "dv26",
+   "role": "speaker",
+   "topic": "Drone sighting et signalement"
+  },
+  {
+   "person": "jacqueshoussa",
+   "event": "dv26",
+   "role": "speaker",
+   "topic": "Plan d'actions pour un système de défense national"
+  },
+  {
+   "person": "gillet",
+   "event": "dv26",
+   "role": "speaker",
+   "topic": "La problématique des drones au sein des établissements pénitentiaires"
+  },
+  {
+   "person": "papy",
+   "event": "dv26",
+   "role": "panellist",
+   "topic": "moderator: Solutions et perspectives; conclusion"
+  },
+  {
+   "person": "tuts",
+   "event": "dv26",
+   "role": "panellist",
+   "topic": "moderator: Vision et applications"
+  },
+  {
+   "person": "vanstrythem",
+   "event": "ism26",
+   "role": "speaker",
+   "topic": "Keynote speech"
+  },
+  {
+   "person": "jeanmart",
+   "event": "ism26",
+   "role": "speaker",
+   "topic": "UAS, espaces aériens et compétences militaires dans la lutte anti-drones"
+  },
+  {
+   "person": "vankan",
+   "event": "ism26",
+   "role": "speaker",
+   "topic": "C-UAS Operaties in België, huidig juridisch kader"
+  },
+  {
+   "person": "dhoore",
+   "event": "ism26",
+   "role": "speaker",
+   "topic": "De war on drones: middelen en mogelijke aansprakelijkheden van Defensie"
+  },
+  {
+   "person": "verlaenen",
+   "event": "ism26",
+   "role": "speaker",
+   "topic": "Les drones et l'action policière"
+  },
+  {
+   "person": "claes",
+   "event": "ff26",
+   "role": "speaker",
+   "topic": "Erfgoed onder vuur"
+  },
+  {
+   "person": "jalet",
+   "event": "ff26",
+   "role": "speaker",
+   "topic": "De problematiek van brandpreventie bij noodopvangvoorzieningen"
+  },
+  {
+   "person": "latour",
+   "event": "ff26",
+   "role": "speaker",
+   "topic": "Brand van de Kennedy Toren in Luik: brandpreventieanalyse"
+  },
+  {
+   "person": "gryspeert",
+   "event": "ff24",
+   "role": "speaker",
+   "topic": "Lessen uit fatale brand in het voormalige Sheraton hotel (Brussel)"
+  },
+  {
+   "person": "hertenweg",
+   "event": "ff24",
+   "role": "speaker",
+   "topic": "Dit is geen oefening: wat te verwachten in geval van een noodsituatie"
+  },
+  {
+   "person": "paelinck",
+   "event": "cnc25",
+   "role": "organiser",
+   "topic": "Président, Commission Permanente de la Police Locale; accueil"
+  },
+  {
+   "person": "demaertelaere",
+   "event": "cnc25",
+   "role": "speaker",
+   "topic": "La nouvelle norme de financement"
+  },
+  {
+   "person": "hillewaert",
+   "event": "cnc25",
+   "role": "speaker",
+   "topic": "La nouvelle norme de financement"
+  },
+  {
+   "person": "snoeck",
+   "event": "cnc25",
+   "role": "speaker",
+   "topic": "Plan stratégique de la Police Fédérale"
+  },
+  {
+   "person": "vanwabeke",
+   "event": "cnc25",
+   "role": "panellist",
+   "topic": "Fusion de zones de police: témoignage et panel"
+  },
+  {
+   "person": "slosse",
+   "event": "cnc25",
+   "role": "panellist",
+   "topic": "Fusion de zones de police: témoignage et panel"
+  },
+  {
+   "person": "smet",
+   "event": "cnc25",
+   "role": "panellist",
+   "topic": "moderator: panel de discussion sur les fusions"
+  },
+  {
+   "person": "berx",
+   "event": "cnc25",
+   "role": "panellist",
+   "topic": "Panel de discussion sur les fusions"
+  },
+  {
+   "person": "decaluwe",
+   "event": "cnc25",
+   "role": "panellist",
+   "topic": "Panel de discussion sur les fusions"
+  },
+  {
+   "person": "vancrombrugge",
+   "event": "cnc25",
+   "role": "panellist",
+   "topic": "Panel de discussion sur les fusions"
+  },
+  {
+   "person": "goovaerts",
+   "event": "cnc25",
+   "role": "speaker",
+   "topic": "Mot de conclusion"
+  },
+  {
+   "person": "vanlaer",
+   "event": "dh26",
+   "role": "speaker",
+   "topic": "DroneHorizon '26 speaker"
+  },
+  {
+   "person": "verstraelen",
+   "event": "dh26",
+   "role": "speaker",
+   "topic": "DroneHorizon '26 speaker"
+  }
+ ],
+ "presences": [
+  {
+   "event": "ip26",
+   "account": "Brandweerzone Midwest",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "MULTI MKO – MOTOR KAP OVERLEG Brandweerzone Midwest"
+  },
+  {
+   "event": "ip26",
+   "account": "Hulpverleningszone Westhoek",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "CP-OPS – COMMANDOPOST OPERATIES Brandweer Westhoek"
+  },
+  {
+   "event": "ip26",
+   "account": "Civil Protection",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "CIVIELE BESCHERMING: OPSPOREN & BESTRIJDEN VAN GEVAARLIJKE STOFFEN (CBRN) Civiele Bescherming"
+  },
+  {
+   "event": "ip26",
+   "account": "Belgian Defence",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "CAPACITEITEN DOVO TEN BEHOEVE VAN DE NATIE FOD Defensie"
+  },
+  {
+   "event": "ip26",
+   "account": "Hulpverleningszone 1",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "DEMO BLUSROBOT ZONE1"
+  },
+  {
+   "event": "ip26",
+   "account": "112 emergency centres (FPS Interior)",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "TAKEN VAN DE NOODCENTRALE 112 IN HET KADER VAN NOODPLANNING Noodcentrale 112"
+  },
+  {
+   "event": "ip26",
+   "account": "Belgian Federal Police",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "DE SPOORWEGPOLITIE EN DE NOODPLANNING Federal Police Railways"
+  },
+  {
+   "event": "ip26",
+   "account": "FPS Public Health, Food Chain Safety and Environment",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "MEDISCH INTERVENTIEPLAN (MIP) DISCIPLINE 2 FOD Volksgezondheid"
+  },
+  {
+   "event": "ip26",
+   "account": "Governor of the province of West Flanders",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "DEMO-OEFENING CRISISBEHEER Brandweervereniging Vlaanderen & Noodplanning West-Vlaanderen"
+  },
+  {
+   "event": "ip26",
+   "account": "Federal Public Service Home Affairs",
+   "role": "presenter",
+   "item": "6dba3750",
+   "words": "REGISTREER JE OP BE-ALERT IBZ - be alert"
+  }
+ ]
+}

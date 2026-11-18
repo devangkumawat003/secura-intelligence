@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import type { Db } from "./db";
-import type { AiStep } from "./provider";
+import type { AnyAiStep } from "./provider";
 
 /**
  * Prompts are versioned rows (prompt_version); one is live per step. The
@@ -13,7 +13,7 @@ import type { AiStep } from "./provider";
  */
 const PROMPTS_DIR = path.join(process.cwd(), "src", "modules", "extraction", "prompts");
 
-export function promptFile(step: AiStep, version = 1): string | null {
+export function promptFile(step: AnyAiStep, version = 1): string | null {
   const file = path.join(PROMPTS_DIR, step, `v${version}.md`);
   return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
 }
@@ -21,7 +21,7 @@ export function promptFile(step: AiStep, version = 1): string | null {
 const row = z.object({ id: z.uuid(), step: z.string(), version: z.number().int(), label: z.string(), body: z.string(), model: z.string().nullable() });
 export type LivePrompt = z.infer<typeof row>;
 
-export async function livePrompt(db: Db, step: AiStep): Promise<LivePrompt> {
+export async function livePrompt(db: Db, step: AnyAiStep): Promise<LivePrompt> {
   const { data, error } = await db.from("prompt_version").select("id, step, version, label, body, model").eq("step", step).eq("status", "live").maybeSingle();
   if (error) throw new Error(`Could not load the ${step} prompt: ${error.message}`);
   if (data) return row.parse(data);

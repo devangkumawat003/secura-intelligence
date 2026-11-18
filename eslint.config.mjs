@@ -84,6 +84,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generated database types
     "src/shared/db/types.ts",
+    // Design-canvas generators (Python + a Playwright measure script), not app code
+    "docs/design/v8-boards/**",
   ]),
 ]);
 

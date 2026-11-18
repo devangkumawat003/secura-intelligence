@@ -1,31 +1,28 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { Box, Card, CardBody, CardHeader, CardHeaderLeading, CardHeaderTrailing } from "@razorpay/blade/components";
+import { Section } from "@/shared/kit";
 
 /**
  * Record-page section (docs/design.md §6.2): a title, a short "about" line,
  * optional actions on the right. Children carry their own loading, empty
- * and error states.
+ * and error states. V7 kit: separated by a hairline, not a box.
  */
 export function SectionCard({
   title,
   about,
   actions,
   children,
+  icon,
 }: {
   title: string;
   about?: string;
   actions?: ReactNode;
   children: ReactNode;
+  /** The object's icon (`<Icon name=… />`); the card then takes that object's colour. */
+  icon?: ReactNode;
 }) {
   return (
-    <Card padding="spacing.5" elevation="none" width="100%">
-      <CardHeader>
-        <CardHeaderLeading title={title} subtitle={about} />
-        {actions ? <CardHeaderTrailing visual={<Box>{actions}</Box>} /> : null}
-      </CardHeader>
-      <CardBody>{children}</CardBody>
-    </Card>
+    <Section title={title} action={actions} description={about} icon={icon}>
+      {children}
+    </Section>
   );
 }

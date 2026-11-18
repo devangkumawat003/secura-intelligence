@@ -82,11 +82,11 @@ export function computeConfidence(
     (bestSupportingTier === null || tierRank(bestContradictingTier) >= tierRank(bestSupportingTier));
 
   let label: Confidence;
-  if (contradicted) label = "contradicted";
-  else if (supportingOrigins.primary > 0) label = "confirmed";
-  else if (supportingOrigins.strong >= params.strongOriginsToConfirm) label = "confirmed";
+  if (contradicted) label = "sources_disagree";
+  else if (supportingOrigins.primary > 0) label = "verified";
+  else if (supportingOrigins.strong >= params.strongOriginsToConfirm) label = "verified";
   else if (supportingOrigins.strong >= 1) label = "likely";
-  else label = "unverified";
+  else label = "single_weak_source";
 
   return {
     label,

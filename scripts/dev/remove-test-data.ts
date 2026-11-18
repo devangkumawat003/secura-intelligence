@@ -172,6 +172,19 @@ async function main() {
   await del("kundli_doc", "ai_run_id", aiRuns);
   await del("source_item_translation", "source_item_id", items);
   await del("source_item_translation", "ai_run_id", aiRuns);
+  // V7 tables (10–11 Nov 2026) that point at test rows.
+  for (const t of ["account_brief", "contact_summary", "country_summary", "event_why_go", "signal_summary"]) await del(t, "ai_run_id", aiRuns);
+  await unset("campaign_contact", "personal_ai_run_id", aiRuns);
+  await unset("country_fact", "ai_run_id", aiRuns);
+  await del("account_brief", "account_id", accounts);
+  await del("contact_summary", "person_id", persons);
+  for (const t of ["account_change", "account_derived_snapshot", "account_watch", "campaign_contact", "event_meeting"]) await del(t, "account_id", accounts);
+  await del("campaign_contact", "person_id", persons);
+  await del("event_meeting", "person_id", persons);
+  await unset("campaign", "audience_account_id", accounts);
+  await unset("framework", "framework_holder_account_id", accounts);
+  await del("country_fact", "source_item_id", items);
+  await del("framework", "source_item_id", items);
   await del("ai_run_step", "ai_run_id", aiRuns);
   await del("ai_run", "id", aiRuns);
 
@@ -206,6 +219,7 @@ async function main() {
   await unset("employment", "verified_by_claim_id", claims);
   await del("claim", "id", claims);
   await del("mention", "id", allMentions);
+  for (const t of ["event_meeting", "event_participation", "event_why_go"]) await del(t, "edition_id", editions);
   await del("event_edition", "id", editions);
   await del("event_series", "id", series);
   await del("employment", "id", employments);
@@ -215,10 +229,26 @@ async function main() {
   await del("account_alias", "account_id", accounts);
   await del("account_alias", "source_item_id", items);
   await del("account_dfr_profile", "account_id", accounts);
+  // S-local-51 Auto-accept batches of these accounts (after every row that points at them).
+  const batches = await ids("auto_accept_batch", "account_id", accounts);
+  await del("audit_log", "accept_batch_id", batches);
+  await del("audit_log", "entity_id", batches);
+  await del("auto_accept_item_review", "batch_id", batches);
+  await del("auto_accept_batch", "id", batches);
   await unset("account", "merged_into_id", accounts);
   await unset("account", "parent_account_id", accounts);
   await del("account", "id", accounts);
-  await del("source_item", "id", items);
+  // Copies point at their original (origin_item_id / supersedes_item_id): delete leaves first.
+  let left = items;
+  while (left.length) {
+    const refs = new Set(
+      (await rows<{ origin_item_id: string | null; supersedes_item_id: string | null }>("source_item", "id", left, "origin_item_id, supersedes_item_id")).flatMap((r) => [r.origin_item_id, r.supersedes_item_id]).filter((x): x is string => Boolean(x)),
+    );
+    const leaves = left.filter((id) => !refs.has(id));
+    if (!leaves.length) throw new Error("source_item: copy cycle, cannot order the delete");
+    await del("source_item", "id", leaves);
+    left = left.filter((id) => refs.has(id));
+  }
 
   console.log("Removed:");
   console.table(removed);

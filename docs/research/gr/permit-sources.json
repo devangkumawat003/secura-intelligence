@@ -1,0 +1,77 @@
+{
+  "country": "GR",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Αρχή Πολιτικής Αεροπορίας (ΑΠΑ / HCAA)",
+    "url": "https://hcaa.gov.gr/el/faqs/categories/systimata-mi-epandromenon-aeroskafon-smiea-drones"
+  },
+  "stateOperations": {
+    "summary": "No saved rule says whether police, fire or coast guard drones are state aircraft outside the EU rules. Police drone pilots are uniformed staff; π.δ. 75/2020 (amended by π.δ. 56/2026) covers cameras and drones in public places for the police, coast guard and fire service (law-firm summary only). Military UAS fall under the military airworthiness authority (hnmaa.mil.gr, seen in search).",
+    "published": "Every public drone purchase, donation, loan and acceptance committee is a Diavgeia decision; no permit list.",
+    "evidence": [
+      {
+        "url": "https://diavgeia.gov.gr/opendata/search/advanced?q=subject:%22drone%22",
+        "words": "Σύμβαση προμήθειας εξοπλισμού (drone) για τις ανάγκες της Διεύθυνσης Δασών Σερρών.",
+        "english": "Contract to supply equipment (drone) for the Serres forest directorate"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Διαύγεια – αναζήτηση αποφάσεων (θέμα: drone)",
+      "nameEnglish": "Diavgeia decision search (subject: drone)",
+      "publisher": "Διαύγεια (Υπουργείο Ψηφιακής Διακυβέρνησης)",
+      "url": "https://diavgeia.gov.gr/opendata/search/advanced?q=subject:%22drone%22",
+      "kind": "state_operation",
+      "format": "json_api",
+      "access": "open",
+      "rowsSeen": 10,
+      "columns": [
+        "ada",
+        "organizationId",
+        "subject",
+        "issueDate",
+        "decisionTypeId"
+      ],
+      "publicSafetyRows": "yes, e.g. 'Σύμβαση για υπηρεσίες πτήσεων drone στα Πλαίσια Δράσεων Πολιτικής Προστασίας Περιφέρειας Βορείου Αιγαίου' (civil protection flights, North Aegean region); forest directorates; municipalities",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "live search; total 188 decisions with 'drone' in the subject",
+      "connector": "needs a new connector: Diavgeia JSON API (advanced query on subject, then per-decision PDF); it shows buying and use decisions, not permits",
+      "evidence": [
+        {
+          "url": "https://diavgeia.gov.gr/opendata/search/advanced?q=subject:%22drone%22",
+          "words": "Σύμβαση για υπηρεσίες πτήσεων drone στα Πλαίσια Δράσεων Πολιτικής Προστασίας Περιφέρειας Βορείου Αιγαίου / Περιφερειακής Ενότητας Χίου",
+          "english": "Contract for drone flight services for civil protection actions, North Aegean region / Chios"
+        },
+        {
+          "url": "https://diavgeia.gov.gr/opendata/search/advanced?q=subject:%22drone%22",
+          "words": "ΣΥΓΚΡΟΤΗΣΗ ΕΠΙΤΡΟΠΣΗ ΠΑΡΑΛΑΒΗΣ MH ΣΤΕΛΕΧΩΜΕΝΩΝ ΑΕΡΟΣΚΑΦΩΝ (DRONE)",
+          "english": "Setting up an acceptance committee for unmanned aircraft (drone)"
+        }
+      ],
+      "notes": "Searched 'drone' only; the Greek words ΣμηΕΑ / μη επανδρωμένα would add more. Probably overlaps the procurement layer; listed here because it is where Greek state drone use is published."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "An HCAA list of specific-category operational authorisations or LUC holders",
+      "searched": [
+        "ΑΠΑ μητρώο φορέων εκμετάλλευσης ΣμηΕΑ εγκεκριμένοι ειδική κατηγορία κατάλογος",
+        "site:hcaa.gov.gr ΣμηΕΑ λίστα πιστοποιημένων φορέων LUC εξουσιοδότηση λειτουργίας",
+        "https://uas.hcaa.gov.gr/RegistrationProcedures (registration guide only)"
+      ]
+    },
+    {
+      "what": "A data file of geographical zones",
+      "searched": [
+        "third-party index says HCAA offers a map of images only; not opened"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "Diavgeia publishes every Greek public drone decision through an open JSON API. Add it as a connector (procurement and use decisions), or does the tenders layer already cover it?"
+  ]
+}

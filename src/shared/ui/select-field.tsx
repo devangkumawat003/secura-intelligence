@@ -1,8 +1,9 @@
 "use client";
 
-import { ActionList, ActionListItem, Dropdown, DropdownOverlay, SelectInput } from "@razorpay/blade/components";
+import { useId } from "react";
+import k from "@/shared/kit/kit.module.css";
 
-/** One single-choice select (Blade Dropdown + SelectInput + list), for forms and filters. */
+/** One single-choice select (native, V7 kit), for forms and filters. */
 export function SelectField({
   label,
   value,
@@ -18,16 +19,20 @@ export function SelectField({
   isDisabled?: boolean;
   helpText?: string;
 }) {
+  const id = useId();
+  const known = items.some((i) => i.value === value);
   return (
-    <Dropdown selectionType="single">
-      <SelectInput label={label} value={value} isDisabled={isDisabled} helpText={helpText} onChange={({ values }) => values[0] !== undefined && onChange(values[0])} />
-      <DropdownOverlay>
-        <ActionList>
-          {items.map((i) => (
-            <ActionListItem key={i.value} title={i.title} value={i.value} />
-          ))}
-        </ActionList>
-      </DropdownOverlay>
-    </Dropdown>
+    <label className={k.field} htmlFor={id}>
+      <span className={k.small}>{label}</span>
+      <select id={id} className={k.control} value={known ? value : ""} disabled={isDisabled} onChange={(e) => onChange(e.target.value)}>
+        {known ? null : <option value="">Choose…</option>}
+        {items.map((i) => (
+          <option key={i.value} value={i.value}>
+            {i.title}
+          </option>
+        ))}
+      </select>
+      {helpText ? <span className={k.small}>{helpText}</span> : null}
+    </label>
   );
 }

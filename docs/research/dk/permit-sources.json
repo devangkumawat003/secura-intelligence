@@ -1,0 +1,41 @@
+{
+  "country": "DK",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": { "name": "Trafikstyrelsen", "url": "https://www.droneregler.dk/erhvervsdroneflyvning/overblik-over-den-specifikke-kategori/overblik-over-den-specifikke-kategori" },
+  "stateOperations": {
+    "summary": "Police, fire and other public bodies fly as statsluftfartøjer under chapter 5 of the drone order (BEK nr. 527 of 20 May 2025, in force 1 July 2025): they must register as drone operator, do the operational risk assessment in the annex, and agree separation from civil traffic with Trafikstyrelsen (§ 27); municipal fire and regional health drones count as state flights (country map F1-F2). Rigspolitiet keeps no register of police drone use.",
+    "published": "nothing found: no list of state-flight agreements (§ 26), operational authorisations or LUCs. Temporary airspace for drone activity is published as AIP SUP by Naviair, without the operator's name in the one read.",
+    "evidence": [
+      { "url": "https://www.retsinformation.dk/eli/lta/2023/1649", "words": "Dronebekendtgørelsen" }
+    ]
+  },
+  "sources": [
+    {
+      "name": "AIP SUP (AIP Denmark supplements), e.g. AIP SUP 33/26 'Temporary Restricted Area and Temporary Danger Area due to DANEX26'",
+      "publisher": "Naviair, AIM / Aeronautical Information Management",
+      "url": "https://aim.naviair.dk/en/",
+      "kind": "flight_area",
+      "format": "pdf",
+      "access": "open",
+      "rowsSeen": 1,
+      "columns": ["SUP number", "date", "title", "areas", "effective dates"],
+      "publicSafetyRows": "none seen; the SUP read is a drone exercise (DANEX26) and names no operator",
+      "namesAircraft": false,
+      "namesDock": false,
+      "updated": "SUP 33/26 dated 06 AUG 2026; search also found SUP 34/26 and 35/26 (oil-rig drone areas)",
+      "connector": "needs a new connector: the AIM site lists SUPs through a JavaScript page (aim.naviair.dk/en/sup/ returned an 837-byte shell); PDFs are at aim.naviair.dk/media/files/<id>/EK_SUP_<year>_<nn>_en.pdf with random ids",
+      "evidence": [
+        { "url": "https://aim.naviair.dk/media/files/1jans0nimp3/EK_SUP_2026_33_en.pdf", "words": "Due to drone activity a Temporary Restricted Area and a Temporary Danger Area are established in the vicinity of Fredericia and Aarhus." }
+      ],
+      "notes": "Low value for public safety: state flights may fly in or near zones under § 29 without a published area. Military SUPs are separate (flv.dk/milaim, e.g. MIL AIP SUP 04/26 on BVLOS drone activity)."
+    }
+  ],
+  "notFound": [
+    { "what": "A Trafikstyrelsen list of operational authorisations, LUC holders or STS declarations", "searched": ["Firecrawl: \"Trafikstyrelsen liste operatører operationel tilladelse droner specifik kategori LUC\" (only guidance pages on droneregler.dk)", "country map F9"] },
+    { "what": "A list of § 26 state-flight agreements or police/fire drone registrations", "searched": ["country map F2 and F9 (Rigspolitiet: no register of police drone use)"] },
+    { "what": "Zone permissions near safety-critical sites (MitID form, 30-day handling)", "searched": ["country map F4 and F8 (applications only, no published decisions)"] }
+  ],
+  "ownerQuestions": []
+}

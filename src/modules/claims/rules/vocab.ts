@@ -11,7 +11,7 @@ const TIER_RANK: Record<SourceTier, number> = { primary: 3, strong: 2, weak: 1 }
 export const tierRank = (tier: SourceTier) => TIER_RANK[tier];
 
 /** Confidence labels (9.2). */
-export const CONFIDENCE_LABELS = ["confirmed", "likely", "unverified", "contradicted"] as const;
+export const CONFIDENCE_LABELS = ["verified", "likely", "single_weak_source", "sources_disagree"] as const;
 export type Confidence = (typeof CONFIDENCE_LABELS)[number];
 
 /** DFR stage ladder (9.3), in PRD order: first match wins, top = highest priority. */

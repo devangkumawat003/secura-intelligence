@@ -5,10 +5,10 @@ import { CHAMPION_STATUSES, type ChampionStatus } from "./vocab";
 
 describe("9.8 row 1 / FR-CHAMP-3: only a Confirmed claim creates a Candidate", () => {
   it.each([
-    ["Confirmed proof claim → Candidate allowed", "confirmed", true],
+    ["Confirmed proof claim → Candidate allowed", "verified", true],
     ["Likely proof claim → refused", "likely", false],
-    ["Unverified proof claim → refused", "unverified", false],
-    ["Contradicted proof claim → refused", "contradicted", false],
+    ["Unverified proof claim → refused", "single_weak_source", false],
+    ["Contradicted proof claim → refused", "sources_disagree", false],
     ["title only, no claim → refused (FR-CHAMP acceptance)", null, false],
   ] as const)("%s", (_c, confidence, ok) => {
     const result = canCreateCandidate({ proofClaimConfidence: confidence });
@@ -81,5 +81,5 @@ describe("9.8 transitions: named refusals", () => {
 });
 
 it("vocab sanity: every confidence label is handled", () => {
-  expect(CONFIDENCE_LABELS.filter((c) => canCreateCandidate({ proofClaimConfidence: c }).ok)).toEqual(["confirmed"]);
+  expect(CONFIDENCE_LABELS.filter((c) => canCreateCandidate({ proofClaimConfidence: c }).ok)).toEqual(["verified"]);
 });

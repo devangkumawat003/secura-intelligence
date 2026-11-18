@@ -1,0 +1,40 @@
+{
+  "country": "RS",
+  "not_included": [
+    {
+      "native_name": "Privremeni organi opština on the territory of Kosovo (28) and Grad Priština sa privremenim sedištem u Gračanici",
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "reason": "Serbian temporary bodies for municipalities in Kosovo; Kosovo is researched as its own country (XK) with official Kosovo bodies only."
+    },
+    {
+      "native_name": "Mesne zajednice and the other indirect budget users of the towns",
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "reason": "Parts of the town or municipality (account)."
+    },
+    {
+      "native_name": "MUP Sektor za vanredne situacije regional units (uprave and odeljenja za vanredne situacije), Žandarmerija, SAJ, granična policija",
+      "proof_url": "https://www.mup.gov.rs/",
+      "reason": "Units of the MUP, which buys centrally (map §B); no KJS numbers of their own."
+    },
+    {
+      "native_name": "Zavodi za hitnu medicinsku pomoć (Beograd, Novi Sad, Niš, Kragujevac and others)",
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "reason": "Health institutions are not in the KJS list. Gap."
+    },
+    {
+      "native_name": "Vojska Srbije, Vojna policija",
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "reason": "Inside the Ministarstvo odbrane (imported)."
+    },
+    {
+      "native_name": "Gorska služba spasavanja Srbije",
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "reason": "Association, not in the KJS list; map §B page f6e9248c. Gap: add from its own register entry."
+    },
+    {
+      "native_name": "Specijalna luka d.o.o. Pančevo, Srbijavode, JVP Vode Vojvodine, Resavska pećina and nature-protection bodies of towns",
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "reason": "Not public-safety buyers (water management, a single river port company, tourism)."
+    }
+  ]
+}

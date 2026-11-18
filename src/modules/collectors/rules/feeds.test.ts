@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { googleNewsRssUrl, isGoogleNewsLink, parseFeedItems } from "./google-news";
+import { googleNewsRssUrl, isGoogleNewsLink, newsItemsToOpen, parseFeedItems } from "./google-news";
 import { isSuddenDrop, median, yieldFlag } from "./health";
 import { keywordsFor, languageFor } from "./keywords";
-import { accountWatchQueries, pickNames, placeOf, topicQueries } from "./queries";
+import { accountWatchQueries, countryNewsQueries, pickNames, placeOf, siteWatchQueries, topicQueries } from "./queries";
 import { languageForAgency } from "./keywords";
 import { sinceDate, tedNoticeToPage, tedSearchBody } from "./ted";
 import { wordSort } from "./word-sort";
@@ -160,4 +160,63 @@ describe("placeOf (press writes the place, not the official name)", () => {
     ["Zone de Secours Hainaut Centre", "Hainaut Centre"],
     ["Politiet", "Politiet"],
   ])("%s → %s", (n, want) => expect(placeOf(n)).toBe(want));
+});
+
+describe("site watch query template (owner decision 20, web lane)", () => {
+  it("own site first, then name × drone word, name × dock word, in the agency's language", () => {
+    const q = siteWatchQueries({ names: ["Politiezone Antwerpen"], country: "be", language: "nl", domain: "politieantwerpen.be" });
+    const kw = keywordsFor("nl");
+    expect(q[0]?.query.startsWith("site:politieantwerpen.be ")).toBe(true);
+    expect(q[1]?.query).toContain(`"Politiezone Antwerpen"`);
+    expect(q[1]?.query).toContain(kw.drone[0]?.split(" ")[0] ?? "");
+    expect(q.every((x) => x.language === "nl" && x.country === "BE")).toBe(true);
+    expect(q).toHaveLength(3);
+  });
+  it("no domain → name searches only; no names → nothing", () => {
+    expect(siteWatchQueries({ names: ["Brandweer Zone Rand"], country: "BE", language: "nl", domain: null })).toHaveLength(2);
+    expect(siteWatchQueries({ names: [], country: "BE", language: "nl", domain: null })).toEqual([]);
+  });
+});
+
+describe("newsItemsToOpen (radar: only new items, newest first, capped)", () => {
+  const item = (id: string, publishedAt: string | null) => ({ title: id, link: `https://news.google.com/rss/articles/${id}`, publishedAt, sourceName: null, sourceUrl: null });
+  const now = new Date("2026-11-12T12:00:00Z");
+  const items = [item("old", "2026-10-01T00:00:00Z"), item("new", "2026-11-11T00:00:00Z"), item("edge", "2026-11-08T13:00:00Z"), item("undated", null), item("ancient", "2024-01-01T00:00:00Z")];
+  it("after a run: only items since the last run less two days, undated dropped", () => {
+    expect(newsItemsToOpen(items, { lastRunAt: "2026-11-10T12:00:00Z", now, max: 10, firstRunDays: 365 }).map((i) => i.title)).toEqual(["new", "edge"]);
+  });
+  it("first run: the past year, undated kept, newest first", () => {
+    expect(newsItemsToOpen(items, { lastRunAt: null, now, max: 10, firstRunDays: 365 }).map((i) => i.title)).toEqual(["new", "edge", "old", "undated"]);
+  });
+  it("capped", () => {
+    expect(newsItemsToOpen(items, { lastRunAt: null, now, max: 2, firstRunDays: 365 })).toHaveLength(2);
+  });
+});
+
+describe("countryNewsQueries (radar: one set per country and language)", () => {
+  it.each([
+    ["nl", "BE"],
+    ["fr", "BE"],
+    ["de", "DE"],
+    ["no", "NO"],
+  ])("%s / %s: agency × drone, dock words, makers; native words; about ten", (lang, cc) => {
+    const q = countryNewsQueries(lang, cc, undefined, 0);
+    const kw = keywordsFor(lang);
+    expect(q.length).toBeGreaterThanOrEqual(5);
+    expect(q.length).toBeLessThanOrEqual(13);
+    expect(q.every((x) => x.language === lang && x.country === cc)).toBe(true);
+    expect(q[0]?.query.toLowerCase()).toContain((kw.agency[0] ?? "").toLowerCase());
+    expect(q.some((x) => x.query.includes("DJI"))).toBe(true);
+    expect(new Set(q.map((x) => x.query)).size).toBe(q.length);
+  });
+
+  it("owner decision 25: every agency word is searched within a few days; DJI every day", () => {
+    const kw = keywordsFor("en");
+    const seen = new Set<string>();
+    for (let day = 0; day < 30; day++) for (const x of countryNewsQueries("en", "GB", undefined, day)) seen.add(x.query);
+    const all = [...seen].join(" ").toLowerCase();
+    for (const w of kw.agency) expect(all).toContain(w.toLowerCase());
+    for (let day = 0; day < 5; day++) expect(countryNewsQueries("en", "GB", undefined, day).some((x) => x.query.includes("DJI"))).toBe(true);
+    expect(all).toContain("m4td");
+  });
 });

@@ -6,7 +6,7 @@
 
 **Tables owned:** `event_series`, `event_edition`, `event_appearance`, `community`, `community_membership`. **RPCs used:** `add_appearance`, `create_community`, `add_membership` (series/editions are created by `create_event_series` / `create_edition` from matched names, owned by the evidence resolve flow).
 
-**Allowed imports:** `@/shared/*`, `@/modules/evidence/server` (`saveWebSource`, `saveTextSource`, `addEventFromSource`, `getSavedPage`, `getSnapshotText`), `@/modules/extraction` (`checkQuote`, P9e). Others use `@/modules/events` (client-safe: vocab, pure format helpers, types) or `@/modules/events/server` (`PersonEventsPanel`, `getPersonAppearances`, `getPersonMemberships`).
+**Allowed imports:** `@/shared/*`, `@/modules/evidence/server` (`saveWebSource`, `saveTextSource`, `addEventFromSource`, `getSavedPage`, `getSnapshotText`), `@/modules/extraction` (`checkQuote`, P9e), `@/modules/partners/server` (`getEditionPartners`, `getPartnersByEdition` for the cards and the edition side column, S-local-58/60). Others use `@/modules/events` (client-safe: vocab, pure format helpers, types) or `@/modules/events/server` (`PersonEventsPanel`, `getPersonAppearances`, `getPersonMemberships`).
 
 **Rules:**
 - Vocab (`APPEARANCE_ROLES`, `COMMUNITY_TYPES`, `EDITION_STATUSES`) must match the DB CHECK lists exactly.
@@ -34,3 +34,34 @@ Migration `20261102140000_p9e_events.sql` (S-local-23c).
 - **Screens:** `/events` (`EventsPanel`: Events | Communities tabs, sorted by Tier 1 champions → champions → leads → target accounts; each count opens the event page), `/events/[id]` (`EventPagePanel`: editions with status, Set dates, Add account, Attendees with Champion / Lead / Customer / Tier badges), words `EVENT_WORDS`. Event rows also feed Buying signals (`v_account_timeline`, origin `event`).
 - **Server:** `server/reach.ts` (`listEventReach`, `listCommunityReach`, `getEventPage`, `summarizeEvents` for the Researcher's `get_events`), `server/reach-actions.ts` (`addExpectedEditionAction`, `setEditionDatesAction`, `searchAccountsForEventAction`, `addEventPresenceAction`).
 - **Test:** `tests/db/p9e-events.test.ts` (PRD § 8 acceptance, presence, reach, merge).
+
+## V7-6 (10 Nov 2026): Events screens, S-local-38
+
+Migration `20261110213000_s_local_38_events.sql`. Permission `event.plan` (member, approver, admin).
+- **Tables owned (new):** `event_participation` (one per edition: decision undecided/go/no_go, kind visit/exhibit/talk/sponsor/not_attending, owner, budget + currency, note, decided_by/at; CHECKs: Go never with Not attending, No-Go only with Not attending, a budget needs a currency) and `event_meeting` (edition, person, account, meet_at, owner, goal, status planned/held/cancelled). RLS read `event.plan`; writes only through RPCs.
+- **RPCs:** `set_event_participation` (upsert, audited old → new), `add_event_meeting` (account defaults to the contact's one open job; else P0001 "choose the account"), `set_event_meeting_status` (audited). Reused: `create_edition`, `set_edition_dates`, `add_appearance`, `addEventFromSource` (evidence module).
+- **Views:** `v_event_outcome` (Event ROI per edition; exact definitions in the view comment and `spec.md`). `v_account_timeline` (recommendations module) gained a meeting branch: kind `event_meeting`, origin `meeting`, status = meeting status (never `pending_review`).
+- **Screens (V7 kit, boards V7_Events, V7_Series, V7_Edition*):** `/events` (`EventsListPanel`: Upcoming editions with Why go (AiText, null until V7-10) and Go/No-Go; Series with Cadence, Editions, Our accounts last time, and plain counts Champions / Leads / Customers at the latest edition, each linking to `/events/<edition>/attendees?view=…`; Add event modal = save a page / pasted text / team note → `addEventFromSource`), `/events/series/[id]` (`SeriesRecordPanel`, Add edition = `create_edition` Expected + optional `set_edition_dates`), `/events/[id]` + `/programme` `/exhibitors` `/attendees` `/meetings` `/outcome` (`EditionRecordPanel`, one header action "Decide Go/No-Go" on every tab; participation details on Overview). The Scope country cookie filters both lists (edition country, else the series' usual country). An old `/events/<series id>` link redirects to `/events/series/<id>`; `/events?tab=communities` redirects to `/events/communities` (legacy Blade view, listed in Settings › Other pages).
+- **Files:** `rules/v7.ts` (+ test: past/upcoming, previous edition, Go/No-Go text, ROI state, returning contacts), `server/v7-queries.ts`, `server/v7-actions.ts` (`decideGoNoGoAction`, `addMeetingAction`, `setMeetingStatusAction`, `addAttendeeAction`, `addEditionAction`, `addEventAction`, `searchContactsForEventAction`), `server/v7-panels.tsx`, `ui/v7-forms.tsx`, `ui/v7-loading.tsx`. Words: `V7_EVENT_WORDS` in `src/shared/ui/words.ts`.
+- **Reads outside the module:** `claim` (dock_deployment vendors for "With a dock" and the Exhibitors Dock column), `app_user` (owner names), `person` / `employment` / `account` (pickers, names).
+- **Known gaps:** `merge_account` / `merge_person` do not re-point `event_meeting` (views resolve a merged account to its winner); "Call for speakers closes" has no data yet ("Not found"); Add event has no file upload (use the contact page); "Add programme as a page" links to `/add-page` (built in V7-7).
+- **Test:** `tests/db/s-local-38-events.test.ts`.
+
+**V7-9 (10 Nov 2026):** `getUpcomingEditionsWithReach(scope, limit)` (server entry) gives the Dashboard the next upcoming editions with champions and open-lead accounts attending.
+
+## V7-11a (10 Nov 2026)
+- `/events/communities` = `CommunitiesPanel` → `ui/communities-view.tsx` (kit `DataTable`). The legacy Blade `events-view.tsx`, `person-events-view.tsx` and `fields.tsx` (and `EventsPanel`, `EventPagePanel`, `PersonEventsPanel`) were unused and are deleted.
+
+## S-local-58 (18 Nov 2026): partners at events
+- `event_presence.role` gains `organiser` (`PRESENCE_ROLES`, `EVENT_WORDS.presenceRoles`); `add_event_presence` accepts it through the CHECK.
+- `v_event_reach` gains `partners` (distinct partner accounts across the series' editions, from `v_event_partners`, owned by the partners module).
+- The edition Overview shows a Partners section (`EditionPartnersSection` from `@/modules/partners/server`).
+- Loader: `scripts/research/load-partner-events.mts` (partner presence + people from `docs/research/partners/<partner>-events.json`); `load-events-people.mts` accepts presence role `organiser`.
+
+## Events redesign (18 Nov 2026): manager brief via the owner, S-local-60
+Migration `20261118190000_s_local_60_events_redesign.sql`. Boards V10_Events* (V8 canvas, page "Events").
+- **Schema:** `event_series.segments` (dfr / ssp, set by a person), `event_participation.decision` gains `maybe`, `event_edition.venue`, `organiser_email`, `cfs_deadline`, `cfs_url`. RPCs `set_series_segments`, `set_edition_details` (evidence.write), `set_event_attending` (event.plan; only the decision changes, owner / budget / note stay). All audited.
+- **/events** = `EventsPanel` (`server/v8-panels.tsx`): segments All / DFR / SSP (`?seg=`), views List / Calendar / Series (`?view=`), filters Partner attending (`?partners=with`), Attending (`?attending=`), search (`?q=`); Calendar `?month=YYYY-MM`; List `?undated=1` shows editions without a date. Cards: DFR / SSP toggles (`SegmentToggles`), dates, series line, Partners attending (technology partners first, from `getPartnersByEdition` in the partners module), speakers, our accounts, Attending select. The old `EventsListPanel` is removed.
+- **Edition page:** header has Attending, Open website, Decide Go/No-Go (secondary); segment tags, status and partner chips under the title. Overview = Details (Edit details modal: segment, venue, organiser email, call for speakers), call-for-speakers strip (Apply to speak), Overview (AI Why go), Our participation, Our accounts attending, Editions of the series; side column Partners attending → Speakers → Exhibitors.
+- **Files:** `rules/v8.ts` (+ test: month grid, bar lanes, ordinals, call-for-speakers state, date range), `server/v8-queries.ts`, `server/v8-actions.ts`, `server/v8-panels.tsx`, `ui/v8-controls.tsx`, `ui/events-v8.module.css`. Words: `EVENTS_V8_WORDS` in `src/shared/ui/words-v8-events.ts`.
+- **Test:** `tests/db/s-local-60-events-redesign.test.ts`.

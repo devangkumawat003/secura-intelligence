@@ -1,0 +1,65 @@
+{
+  "country": "IT",
+  "source_list": "IndicePA (AgID) open data, Enti: regional 118 emergency bodies with their own legal personality, saved register query 12 Nov 2026; cri.it",
+  "rows": [
+    {
+      "name": "Lombardy Regional Emergency Agency (AREU)",
+      "native_name": "Agenzia Regionale Emergenza Urgenza",
+      "country": "IT",
+      "agency_type": "ems",
+      "region": "Lombardia",
+      "domain": "areu.lombardia.it",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_fiscale_ente,Codice_Categoria,Codice_comune_ISTAT,Indirizzo,Sito_istituzionale&filters=%7B%22Codice_IPA%22%3A%5B%22arlpa_to%22%2C%22arpa_09%22%2C%22arpa_mi%22%2C%22arpa_ve%22%2C%22arpa_fvg%22%2C%22arlpa_ge%22%2C%22arpat%22%2C%22arpa_umb%22%2C%22arpam%22%2C%22arpa_laz%22%2C%22artaa_pe%22%2C%22arlpa_cb%22%2C%22arlpa_%22%2C%22ARPAP%22%2C%22arpab%22%2C%22arpa_ca%22%2C%22arlpa_pa%22%2C%22arpas_ca%22%2C%22ispra_rm%22%2C%22ersaf%22%2C%22afrp%22%2C%22afrstas%22%2C%22ar_072%22%2C%22azcv%22%2C%22arlst%22%2C%22JZXL7734%22%2C%22assapcbz%22%2C%22areu%22%2C%22ares_058%22%2C%22areus%22%2C%22P2PSE8IE%22%2C%22agdogane%22%2C%22SQNI37XJ%22%2C%22EBB7K9F4%22%2C%224CTAAQDI%22%2C%225XFGA83C%22%2C%229C4KQEWC%22%2C%22airgest%22%2C%22FB89OAJZ%22%2C%22FD312VE9%22%2C%22J3M4PQ6R%22%2C%22JU96IVO2%22%2C%22LPO96CVT%22%2C%22PY5FIR5D%22%2C%22QNMEUGZU%22%2C%22sapsl%22%2C%22UH29DKNC%22%2C%22YKPQ2VGC%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (Enti): 'Agenzia Regionale Emergenza Urgenza', codice IPA areu, codice fiscale 11513540960, seat Viale Monza N. 223, comune ISTAT 015146, so region Lombardia. Runs 118 for Lombardy (site areu.lombardia.it); register name is generic, so the parent is set. Saved register query: page f2d3c3f3.",
+      "parent": "Regione Lombardia"
+    },
+    {
+      "name": "Lazio Regional Emergency Health Company (ARES 118)",
+      "native_name": "Azienda Regionale Emergenza Sanitaria - ARES 118",
+      "country": "IT",
+      "agency_type": "ems",
+      "region": "Lazio",
+      "domain": "ares118.it",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_fiscale_ente,Codice_Categoria,Codice_comune_ISTAT,Indirizzo,Sito_istituzionale&filters=%7B%22Codice_IPA%22%3A%5B%22arlpa_to%22%2C%22arpa_09%22%2C%22arpa_mi%22%2C%22arpa_ve%22%2C%22arpa_fvg%22%2C%22arlpa_ge%22%2C%22arpat%22%2C%22arpa_umb%22%2C%22arpam%22%2C%22arpa_laz%22%2C%22artaa_pe%22%2C%22arlpa_cb%22%2C%22arlpa_%22%2C%22ARPAP%22%2C%22arpab%22%2C%22arpa_ca%22%2C%22arlpa_pa%22%2C%22arpas_ca%22%2C%22ispra_rm%22%2C%22ersaf%22%2C%22afrp%22%2C%22afrstas%22%2C%22ar_072%22%2C%22azcv%22%2C%22arlst%22%2C%22JZXL7734%22%2C%22assapcbz%22%2C%22areu%22%2C%22ares_058%22%2C%22areus%22%2C%22P2PSE8IE%22%2C%22agdogane%22%2C%22SQNI37XJ%22%2C%22EBB7K9F4%22%2C%224CTAAQDI%22%2C%225XFGA83C%22%2C%229C4KQEWC%22%2C%22airgest%22%2C%22FB89OAJZ%22%2C%22FD312VE9%22%2C%22J3M4PQ6R%22%2C%22JU96IVO2%22%2C%22LPO96CVT%22%2C%22PY5FIR5D%22%2C%22QNMEUGZU%22%2C%22sapsl%22%2C%22UH29DKNC%22%2C%22YKPQ2VGC%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (Enti): 'Azienda Regionale Emergenza Sanitaria - ARES 118', codice IPA ares_058, codice fiscale 08173691000, seat Via Portuense 240, comune ISTAT 058091, so region Lazio. Saved register query: page f2d3c3f3.",
+      "parent": "Regione Lazio"
+    },
+    {
+      "name": "Sardinia Regional Emergency Company (AREUS)",
+      "native_name": "Azienda Regionale dell'Emergenza Urgenza della Sardegna",
+      "country": "IT",
+      "agency_type": "ems",
+      "region": "Sardegna",
+      "domain": "areus.sardegna.it",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_fiscale_ente,Codice_Categoria,Codice_comune_ISTAT,Indirizzo,Sito_istituzionale&filters=%7B%22Codice_IPA%22%3A%5B%22arlpa_to%22%2C%22arpa_09%22%2C%22arpa_mi%22%2C%22arpa_ve%22%2C%22arpa_fvg%22%2C%22arlpa_ge%22%2C%22arpat%22%2C%22arpa_umb%22%2C%22arpam%22%2C%22arpa_laz%22%2C%22artaa_pe%22%2C%22arlpa_cb%22%2C%22arlpa_%22%2C%22ARPAP%22%2C%22arpab%22%2C%22arpa_ca%22%2C%22arlpa_pa%22%2C%22arpas_ca%22%2C%22ispra_rm%22%2C%22ersaf%22%2C%22afrp%22%2C%22afrstas%22%2C%22ar_072%22%2C%22azcv%22%2C%22arlst%22%2C%22JZXL7734%22%2C%22assapcbz%22%2C%22areu%22%2C%22ares_058%22%2C%22areus%22%2C%22P2PSE8IE%22%2C%22agdogane%22%2C%22SQNI37XJ%22%2C%22EBB7K9F4%22%2C%224CTAAQDI%22%2C%225XFGA83C%22%2C%229C4KQEWC%22%2C%22airgest%22%2C%22FB89OAJZ%22%2C%22FD312VE9%22%2C%22J3M4PQ6R%22%2C%22JU96IVO2%22%2C%22LPO96CVT%22%2C%22PY5FIR5D%22%2C%22QNMEUGZU%22%2C%22sapsl%22%2C%22UH29DKNC%22%2C%22YKPQ2VGC%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (Enti): 'Azienda Regionale dell'Emergenza Urgenza della Sardegna', codice IPA areus, codice fiscale 01526480916, seat Via Luigi Oggiano 25, comune ISTAT 114027, so region Sardegna. Saved register query: page f2d3c3f3.",
+      "parent": "Regione Autonoma della Sardegna"
+    },
+    {
+      "name": "Sicily Emergency Health Service (SEUS 118)",
+      "native_name": "Seus Sicilia Emergenza-Urgenza Sanitaria Scpa",
+      "country": "IT",
+      "agency_type": "ems",
+      "region": "Sicilia",
+      "domain": "118sicilia.it",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=d09adf99-dc10-4349-8c53-27b1e5aa97b6&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_fiscale_ente,Codice_Categoria,Codice_comune_ISTAT,Indirizzo,Sito_istituzionale&filters=%7B%22Codice_IPA%22%3A%5B%22arlpa_to%22%2C%22arpa_09%22%2C%22arpa_mi%22%2C%22arpa_ve%22%2C%22arpa_fvg%22%2C%22arlpa_ge%22%2C%22arpat%22%2C%22arpa_umb%22%2C%22arpam%22%2C%22arpa_laz%22%2C%22artaa_pe%22%2C%22arlpa_cb%22%2C%22arlpa_%22%2C%22ARPAP%22%2C%22arpab%22%2C%22arpa_ca%22%2C%22arlpa_pa%22%2C%22arpas_ca%22%2C%22ispra_rm%22%2C%22ersaf%22%2C%22afrp%22%2C%22afrstas%22%2C%22ar_072%22%2C%22azcv%22%2C%22arlst%22%2C%22JZXL7734%22%2C%22assapcbz%22%2C%22areu%22%2C%22ares_058%22%2C%22areus%22%2C%22P2PSE8IE%22%2C%22agdogane%22%2C%22SQNI37XJ%22%2C%22EBB7K9F4%22%2C%224CTAAQDI%22%2C%225XFGA83C%22%2C%229C4KQEWC%22%2C%22airgest%22%2C%22FB89OAJZ%22%2C%22FD312VE9%22%2C%22J3M4PQ6R%22%2C%22JU96IVO2%22%2C%22LPO96CVT%22%2C%22PY5FIR5D%22%2C%22QNMEUGZU%22%2C%22sapsl%22%2C%22UH29DKNC%22%2C%22YKPQ2VGC%22%5D%7D",
+      "checked_on": "2026-11-12",
+      "notes": "IndicePA (Enti): 'Seus  Sicilia Emergenza-Urgenza Sanitaria Scpa', codice IPA P2PSE8IE, codice fiscale 05871320825, seat Via Caduti senza Croce 28, comune ISTAT 082053, so region Sicilia. Site 118sicilia.it. Saved register query: page f2d3c3f3.",
+      "parent": "Regione Siciliana"
+    },
+    {
+      "name": "Italian Red Cross",
+      "native_name": "Associazione della Croce Rossa Italiana",
+      "country": "IT",
+      "agency_type": "ems",
+      "region": null,
+      "domain": "cri.it",
+      "proof_url": "https://cri.it/chi-siamo/",
+      "checked_on": "2026-11-12",
+      "notes": "cri.it 'Chi siamo' (page 299d28c7): 'Associazione della Croce Rossa Italiana, Via Bernardino Ramazzini 31 - 00151 - Roma', 'P.I. e C.F. 13669721006'. Operational structure of the national civil protection service (art. 13 d.lgs. 1/2018, page 12c7dd45). Region left blank: the address is from the body's own page, not a register."
+    }
+  ]
+}

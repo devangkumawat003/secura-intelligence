@@ -1,0 +1,150 @@
+/*
+ * Shared legacy helpers restyled on the V7 kit (V7-11a). Tokens only; no raw
+ * colours (tokens live in src/shared/kit/tokens.css).
+ */
+
+/* A box for something acted on as a unit (a To do card, a form block). */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.doneMark {
+  color: var(--ok);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Page title links: two lines at most, then an ellipsis. */
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.titleLink {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s1);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+}
+.titleLink:hover .clamp {
+  text-decoration: underline;
+}
+.ext {
+  flex-shrink: 0;
+  padding-top: 3px;
+  color: var(--muted);
+}
+
+.keyFigure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 140px;
+  flex: 1 1 140px;
+}
+.keyFigureValue {
+  font-size: var(--fs-section);
+  line-height: var(--lh-section);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s5);
+}
+
+.help {
+  position: relative;
+  display: inline-block;
+}
+.help > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  color: var(--muted);
+}
+.help > summary::-webkit-details-marker {
+  display: none;
+}
+.helpPanel {
+  position: absolute;
+  z-index: 40;
+  top: 100%;
+  left: 0;
+  width: min(360px, calc(100vw - 32px));
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(26, 29, 33, 0.1);
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.inlineMarks {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s2);
+}
+
+.toolbar {
+  padding: var(--s4);
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(26, 29, 33, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.loading {
+  color: var(--muted);
+  padding: var(--s3) 0;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius);
+  background: var(--surface);
+}

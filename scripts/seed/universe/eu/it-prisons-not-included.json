@@ -1,0 +1,15 @@
+{
+  "country": "IT",
+  "not_included": [
+    {
+      "native_name": "Istituti penitenziari (about 190 prisons)",
+      "proof_url": "https://www.giustizia.it/",
+      "reason": "Prisons do not buy drone or counter-drone systems themselves; the DAP and its provveditorati do (country-map §C). Left out."
+    },
+    {
+      "native_name": "Uffici di esecuzione penale esterna, giustizia minorile",
+      "proof_url": "https://indicepa.gov.it/ipa-dati/api/3/action/datastore_search?resource_id=cdaded04-f84e-4193-a720-47d6d5f422aa&limit=500&fields=Codice_IPA,Denominazione_ente,Codice_uni_aoo,cod_aoo,Denominazione_aoo,Codice_comune_ISTAT,Indirizzo&filters=%7B%22Codice_IPA%22%3A%5B%22m_dg%22%2C%22m_inf%22%5D%2C%22cod_aoo%22%3A%5B%22DAPPR16%22%2C%22DAPPR23%22%2C%22DAPPR03%22%2C%22DAPPR24%22%2C%22DAPPR25%22%2C%22DAPPR20%22%2C%22DAPPR11%22%2C%22DAPPR14%22%2C%22GDAP%22%2C%22DAPPR05%22%2C%22DAPPR18%22%2C%22DAPPR17%22%2C%22DAPPR22%22%2C%22CGCCP%22%5D%7D",
+      "reason": "Probation and juvenile justice offices; outside the segment."
+    }
+  ]
+}

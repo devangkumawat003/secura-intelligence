@@ -1,0 +1,50 @@
+{
+  "country": "BG",
+  "not_included": [
+    {
+      "native_name": "Кметства (3,041) and city districts (райони: Столична община 24, Пловдив 6, Варна 5)",
+      "proof_url": "https://www.nsi.bg/nrnm/ekatte/archive/json/Ekatte-2025-json.zip/download",
+      "reason": "Parts of the община (account)."
+    },
+    {
+      "native_name": "ГДИН territorial services (затвори, областни служби „Изпълнение на наказанията“)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Units of ГДИН (imported); not split."
+    },
+    {
+      "native_name": "Национални паркове Рила, Пирин, Централен Балкан (дирекции under МОСВ)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "No TED notice of their own found; not on the map. Gap."
+    },
+    {
+      "native_name": "Държавни горски и ловни стопанства (ДГС/ДЛС)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Territorial units of the six state forest enterprises (imported)."
+    },
+    {
+      "native_name": "Airports Sofia (SOF Connect), Varna and Burgas (Fraport Twin Star), Ruse, Gorna Oryahovitsa",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Private concessionaires or municipal airports without TED notices under these words. Gap."
+    },
+    {
+      "native_name": "Port operators (Пристанище Варна ЕАД, Пристанище Бургас ЕАД, concession terminals)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Not looked up; the state port owner and maritime authority are imported. Gap."
+    },
+    {
+      "native_name": "Municipal voluntary formations (доброволни формирования)",
+      "proof_url": "https://mvr.bg/gdpbzn",
+      "reason": "Run by the общини (accounts)."
+    },
+    {
+      "native_name": "Централен орган за покупки (ЦОП) at the Ministry of Finance",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Central purchasing body, not an account (map §B)."
+    },
+    {
+      "native_name": "Министерство на вътрешните работи, ГДНП, ГДГП, ГДПБЗН, Агенция „Митници“, Община Бургас",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Already accounts (leads-first)."
+    }
+  ]
+}

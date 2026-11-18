@@ -1,0 +1,125 @@
+Thames Valley Police | Thames Valley Police · 18 facts waiting
+
+#1 dock · second reader: missed · {"vendor":"IDI","model":"ADS","site":"temporary heliport set up for the festival within a temporary restricted area"}
+   page: Police Professional | First responder drone technology trialled at Isle of Wight Festival · https://policeprofessional.com/news/first-responder-drone-technology-trialled-at-isle-of-wight-festival/ · published 2026-11-11 · [da9b22e9-c01c-452e-bf15-845e59491216]
+   - vendor = "IDI" · words: "a drone being flown from an IDI Automated Deployment System (ADS) – essentially a remote box from which the drone is launched."
+     second reader: Found by the second reader.
+   - model = "ADS" · words: "a drone being flown from an IDI Automated Deployment System (ADS) – essentially a remote box from which the drone is launched."
+     second reader: Found by the second reader.
+   - site = "temporary heliport set up for the festival within a temporary restricted area" · words: "which was stationed at a temporary heliport set up for the festival within a temporary restricted area."
+     second reader: Found by the second reader.
+   ids: 90e8d0df-bba5-4b42-bbd2-4ecf37a30f3f,06a27514-beb7-417e-b6a3-01d3fd04b049,66bedbd4-799a-4cbb-b2d6-df7caf449653
+
+#2 stage · second reader: wrong · {"stage":"pilot"}
+   page: Drones strengthening city centre policing · https://news.npcc.police.uk/releases/drones-strengthening-city-centre-policing · published 2026-11-05 · [2c0e754f-be8b-4ed5-a7d3-347d20c5cbc1]
+   - stage = "pilot" · words: "has been testing the DFR concept with trials at the Isle of Wight Festival and Victorious Music Festival in Portsmouth."
+     second reader: The page attributes these trials to the Hampshire and Isle of Wight–Thames Valley joint operations unit, not Thames Valley Police alone.
+   ids: 78e8f985-e3f5-41a3-b032-5215183374b8
+
+#3 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drones strengthening city centre policing · https://news.npcc.police.uk/releases/drones-strengthening-city-centre-policing · published 2026-11-05 · [2c0e754f-be8b-4ed5-a7d3-347d20c5cbc1]
+   - stage = "deployed" · words: "In Southampton, a drone is situated on a rooftop where it can be deployed from the force control room to give a real time picture of incidents."
+     second reader: The Southampton drone is not attributed specifically to Thames Valley Police.
+   ids: de03d27b-bb72-4758-b151-c7f767c7ce38
+
+#4 stage · second reader: ok · {"stage":"deployed"}
+   page: Police Professional | Forces integrate DFR technology into control rooms in first UK trial · https://policeprofessional.com/news/forces-integrate-dfr-technology-into-control-rooms-in-first-uk-trial/ · published 2026-11-05 · [67077af6-1cc1-45d7-88a9-d48dfb9f8d41]
+   - stage = "deployed" · words: "In Southampton, a drone is situated on a rooftop where it can be deployed from the force control room to give a real-time picture of incidents."
+     second reader: The passage says a drone is situated on a rooftop and can be deployed from the control room.
+   ids: 3a61e1f8-675e-44a7-8835-821f76ac7dfc
+
+#5 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drone as First Responder trials underway in Norwich · https://news.npcc.police.uk/releases/drone-as-first-responder-trials-underway-in-norwich · published 2026-11-05 · [0473df3e-ff8c-4d9e-aba5-2ea11fff41b8]
+   - stage = "deployed" · words: "a simulated DFR capability was deployed alongside the force’s routine police drones resource."
+     second reader: The passage describes a trial with a simulated capability, not an ongoing deployment.
+   ids: 8e1baee8-0d33-46fd-99c9-29497b5a25dc
+
+#6 stage · second reader: wrong · {"stage":"pilot"}
+   page: Police Trial Drones As First Responders · https://www.heliguy.com/blogs/posts/police-trial-drones-as-first-responders/ · published 2024-09-18 · [9433f618-b0ce-4ad4-a6e9-3ea6b116254f]
+   - stage = "pilot" · words: "the first led by Hampshire and Isle of Wight Constabulary and Thames Valley Police at the Isle of Wight Festival where a simulated DFR capability was deployed alongside the force’s routine police drones resource."
+     second reader: The festival passage is part of the described DFR trials and supports pilot.
+   - stage = "deployed" · words: "where a simulated DFR capability was deployed alongside the force’s routine police drones resource."
+     second reader: The passage says a simulated capability was deployed at the festival, not that Thames Valley Police deployed DFR in operational use.
+   ids: 756d98ff-4e10-4c7d-828f-2b31a2180d2e,034e1880-852d-40b1-90cd-e56c208394a2
+
+#7 stage · second reader: ok · {"stage":"pilot"}
+   page: Police Professional | Drone as first responder trials underway in Norwich · https://policeprofessional.com/news/drone-as-first-responder-trials-underway-in-norwich/ · published 2026-11-11 · [fd3ab2b6-8271-4a7e-be17-9615d1da3e55]
+   - stage = "pilot" · words: "Hampshire and Isle of Wight Constabulary and Thames Valley Police at the Isle of Wight Festival where a simulated DFR capability was deployed"
+     second reader: The passage names Thames Valley Police as part of the Isle of Wight trial.
+   ids: 134718c0-9522-40aa-bca7-f4e9f2cd19dc
+
+#8 stage · second reader: wrong · {"stage":"pilot"}
+   page: Police Professional | Latest drones as first responder trial provides vital support at music festival · https://policeprofessional.com/news/latest-drones-as-first-responder-trial-provides-vital-support-at-music-festival/ · published 2026-11-11 · [48aab9f4-35e4-4b30-a73d-38d54cc31140]
+   - stage = "pilot" · words: "August saw the latest trial in drone as first responder (DFR) technology, with a team from Hampshire and Isle of Wight Constabulary and Thames Valley Police Joint Operations Unit demonstrating its capabilities"
+     second reader: The passage explicitly describes a trial, supporting pilot.
+   - date = "2024" · words: "Sep 25, 2024"
+     second reader: The page gives the full date as Sep 25, 2024, not just 2024.
+   ids: d456f7a8-f24d-4be6-8d5f-0191c215c631,99461fe1-da4c-400b-aa27-f3f62e55f1cc
+
+#9 stage · second reader: ok · {"stage":"pilot"}
+   page: Drones strengthening city centre policing in UK first - Emergency Services Times · https://emergencyservicestimes.com/2025/06/30/urban-drones-strengthening-city-centre-policing-in-uk-first/ · published 2025-06-29 · [6f1ee439-8601-43e7-b29d-48d76ef76cba]
+   - stage = "pilot" · words: "Hampshire & Isle of Wight Constabulary and Thames Valley Police Joint Operations Unit has integrated Drone as First Responder (DFR) technology to a police control room in the first trial of its kind"
+     second reader: The page explicitly calls the DFR integration the first trial of its kind.
+   ids: fcd37c46-553a-4ddb-a403-df21add0e0f0
+
+#10 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drones strengthening city centre policing in UK first - Emergency Services Times · https://emergencyservicestimes.com/2025/06/30/urban-drones-strengthening-city-centre-policing-in-uk-first/ · published 2025-06-29 · [6f1ee439-8601-43e7-b29d-48d76ef76cba]
+   - stage = "deployed" · words: "In Southampton, a drone is situated on a rooftop where it can be deployed from the force control room to give a real time picture of incidents."
+     second reader: The cited sentence locates the drone in Southampton; it does not establish deployment by Thames Valley Police.
+   ids: 3c73db46-00ed-43b8-8b28-df16d2660512
+
+#11 stage · second reader: ok · {"stage":"deployed"}
+   page: Met Police to send drones to respond to 999 calls · https://www.independent.co.uk/news/uk/crime/met-police-drones-london-crime-scene-b2850684.html · published 2025-10-23 · [06b17532-9a9b-461f-a920-1828399c5590]
+   - stage = "deployed" · words: "Other police forces have already begun rolling out the scheme, including Norfolk Constabulary, West Midlands Police, Hampshire and Isle of Wight Constabulary and Thames Valley Police."
+     second reader: The page says Thames Valley Police have begun rolling out the scheme.
+   ids: 73ef79cf-2f46-46a3-b6a4-c3404d150e05
+
+#12 stage · second reader: ok · {"stage":"intent"}
+   page: Could police use drones to attend emergencies? | ITV News · https://www.itv.com/news/anglia/2023-11-18/police-to-trial-use-of-drones-as-first-responders-to-emergencies · published 2023-11-20 · [5793e74e-cda6-48d1-a8f1-e3f4ae7771e0]
+   - stage = "intent" · words: "Further tests will also take place in Thames Valley Police and Hampshire."
+     second reader: The sentence says further tests will take place, which supports intent.
+   ids: d6a8865f-9e95-4488-bd57-1735ee1965c5
+
+#13 stage · second reader: ok · {"stage":"pilot"}
+   page: Police Professional | First responder drone technology trialled at Isle of Wight Festival · https://policeprofessional.com/news/first-responder-drone-technology-trialled-at-isle-of-wight-festival/ · published 2026-11-11 · [da9b22e9-c01c-452e-bf15-845e59491216]
+   - stage = "pilot" · words: "Hampshire and Isle of Wight Constabulary and Thames Valley Police trialled the innovative technology as part of policing the 2024 Isle of Wight Festival."
+     second reader: The page describes a trial, which supports the pilot stage.
+   - date = "2024" · words: "Hampshire and Isle of Wight Constabulary and Thames Valley Police trialled the innovative technology as part of policing the 2024 Isle of Wight Festival."
+     second reader: The quoted text identifies the Isle of Wight Festival as the 2024 festival.
+   ids: 96f804ae-ed77-4a03-9f02-faa99cc48e3e,3ded3603-3c90-4025-8af6-5281aea95970
+
+#14 stage · second reader: ok · {"stage":"pilot"}
+   page: Police trial using drones as first responders to emergencies · https://www.telegraph.co.uk/news/2024/08/01/police-trial-drones-first-responders-emergencies-norfolk/ · published 2026-11-11 · [f1eb86f7-1ab2-4ee6-8d8f-487164eaea55]
+   - stage = "pilot" · words: "Thames Valley Police tested drone responders at the Isle of Wight Festival this year."
+     second reader: The page says Thames Valley Police tested drone responders at the festival.
+   ids: 1f2ff0e9-feb4-465a-97ff-e0c78503784c
+
+#15 people · second reader: ok · {"role":"NPCC beyond visual line of sight (BVLOS) lead for Hampshire and IOW Constabulary and Thames Valley Police","proofType":"quoted","championRole":"running"}
+   page: Police Professional | Latest drones as first responder trial provides vital support at music festival · https://policeprofessional.com/news/latest-drones-as-first-responder-trial-provides-vital-support-at-music-festival/ · published 2026-11-11 · [48aab9f4-35e4-4b30-a73d-38d54cc31140]
+   - role = "NPCC beyond visual line of sight (BVLOS) lead for Hampshire and IOW Constabulary and Thames Valley Police" · words: "NPCC beyond visual line of sight (BVLOS) lead for Hampshire and IOW Constabulary and Thames Valley Police, Chris Stagg"
+     second reader: The passage states Chris Stagg’s BVLOS lead role for both forces.
+   - proofType = "quoted" · words: "Chris Stagg, said: “Following on from our initial testing at the Isle of Wight Festival in June, our efforts in Portsmouth at the Victorious Music Festival have brought us one step closer"
+     second reader: Chris Stagg is quoted in the supplied passage.
+   - championRole = "running" · words: "NPCC beyond visual line of sight (BVLOS) lead for Hampshire and IOW Constabulary and Thames Valley Police, Chris Stagg"
+     second reader: His stated BVLOS lead role supports the running classification.
+   ids: 7773612f-2a89-4ce5-918e-228450991d05,b9afe473-cae3-4a7d-98ef-336a6f2249d7,1a9e8468-4c1d-4977-a30e-e0621ad20340
+
+#16 people · second reader: ok · {"role":"strategic lead for the National Police Chiefs’ Council Drones team"}
+   page: Drones strengthening city centre policing in UK first - Emergency Services Times · https://emergencyservicestimes.com/2025/06/30/urban-drones-strengthening-city-centre-policing-in-uk-first/ · published 2025-06-29 · [6f1ee439-8601-43e7-b29d-48d76ef76cba]
+   - role = "strategic lead for the National Police Chiefs’ Council Drones team" · words: "Superintendent Taryn Evans, strategic lead for the National Police Chiefs’ Council Drones team."
+     second reader: The page names Taryn Evans as strategic lead for the NPCC Drones team.
+   ids: 0d7d08b9-4f3a-4b9c-b272-49472892ad57
+
+#17 people · second reader: ok · {"role":"Joint Operations Manager for Thames Valley Police and Hampshire and Isle of Wight Constabulary"}
+   page: Drones strengthening city centre policing in UK first - Emergency Services Times · https://emergencyservicestimes.com/2025/06/30/urban-drones-strengthening-city-centre-policing-in-uk-first/ · published 2025-06-29 · [6f1ee439-8601-43e7-b29d-48d76ef76cba]
+   - role = "Joint Operations Manager for Thames Valley Police and Hampshire and Isle of Wight Constabulary" · words: "Superintendent Adrian Hall is Joint Operations Manager for Thames Valley Police and Hampshire and Isle of Wight Constabulary"
+     second reader: The page gives Adrian Hall this Joint Operations Manager role.
+   ids: ada900e1-96f1-47c5-af91-7524d15de9db
+
+#18 people · second reader: ok · {"role":"Pilot and NPCC project lead","championRole":"running"}
+   page: Police Professional | First responder drone technology trialled at Isle of Wight Festival · https://policeprofessional.com/news/first-responder-drone-technology-trialled-at-isle-of-wight-festival/ · published 2026-11-11 · [da9b22e9-c01c-452e-bf15-845e59491216]
+   - role = "Pilot and NPCC project lead" · words: "Pilot and NPCC project lead Chris Stagg led the experienced team running the trial"
+     second reader: The page gives Chris Stagg the exact role “Pilot and NPCC project lead.”
+   - championRole = "running" · words: "Chris Stagg led the experienced team running the trial"
+     second reader: The passage says Chris Stagg led the team running the trial.
+   ids: d78f230f-51ec-485d-8f2b-ef864d29d591,d9bcac33-70d4-475c-8fd0-01675a2d6c38

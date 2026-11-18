@@ -23,3 +23,21 @@
 
 - Settings › **Audit log** (`/settings/audit`, `AuditLogPanel`, `server/console.ts` › `getAuditPage`: newest first, 50 a page, filter by record type and changed-by source; approvers and admins, as RLS `audit.read`; record links via `recordHref`), **Jobs** (`/settings/jobs`, `getJobsPage`: every `job_switch` with its last run and failures in 7 days; switch through `setJobSwitchAction` → `set_job_switch`), **Rule versions** (`/settings/rules`, `getRuleVersions`, read only: params, reason, validity, Live). Group "Administration" in `SETTINGS_NAV`.
 - `rls_report()` (S-local-24, migration `20261102180000_p12_rls_report.sql`, service role only) feeds `tests/db/rls-sweep.test.ts`.
+
+## S-local-37 (10 Nov 2026): saved views
+
+- `saved_view` (owner, page accounts/contacts/leads/signals/events, name, filters = list URL params without `page`, shared, archived_at). RLS: owner sees own + shared (+ any view used as a campaign audience, S-local-39). RPCs `save_view` (same owner/page/name overwrites), `delete_view` (soft; owner or admin), both audited; permission `view.save` (all roles). Migration `20261110183700_s_local_37_saved_views.sql`.
+- Server: `listSavedViews(page)`, `getSavedView(id)` (`@/modules/admin/server`). Client: `SavedViewsMenu({ page, basePath, views })` (`@/modules/admin`), actions `saveViewAction` / `deleteViewAction`, rules `cleanFilters` / `viewHref`.
+- Settings › Administration › **GDPR sign-off** (`/settings/compliance`, page panel from the outreach module).
+
+**V7-3 Watch and notifications (10 Nov 2026, S-local-36).** Tables `account_watch`, `notification` (RLS own rows). RPCs `watch_account`, `unwatch_account`, `mark_notifications_read(ids | null)` (permission `account.watch`, audited), `write_notifications(since)` (service role; called by the recommendations `detect_changes` job). Exports: `WatchButton({accountId})` (server, render in `<Suspense>`; for the account record header), `WatchToggle`, `setWatchAction`, `isWatching`. The bell and "Mark all as read" live in `src/shared/shell` (shared cannot import modules).
+
+## V7-7 (11 Nov 2026): Settings in the kit, member invites (S-local-40)
+- `src/app/(app)/settings/layout.tsx` = `SettingsFrameKit` (`ui/settings-nav-kit.tsx`, CSS `ui/settings-layout.module.css`): kit sub-navigation listing every settings page (`SETTINGS_NAV`, now with Research sources `/settings/sources`, AI agent `/settings/ai`, AI features moved to `/settings/ai/features`); a scrolling row of links on phones. Legacy page bodies stay Blade; `SettingsPageTitle` is now the page's h1. `/settings` redirects to `/settings/ai`.
+- `src/shared/ui/settings-kit-header.tsx`: `SettingsKitHeader` (Settings h1 + Research sources / AI agent / Members tabs). `ui/settings-v7.tsx`: `SettingsAiView` (agents table from `ai_switch` + live `prompt_version`; Ask and Kundli read-only, Page reader and Second reviewer switchable; every step switch; scheduled jobs from `job_switch` with Run now for `feeds` and the CRM syncs; Switch all AI off), `SettingsMembersView` (members + role change for admins, roles table, invite form, pending invites).
+- Table `app_user_invite` (email, role, invited_by, accepted_at/accepted_user_id, cancelled_at/by; one open invite per email; RLS select = `user.manage`). RPCs `invite_member(email, role)` (admin, company domain only, not an existing member), `cancel_invite(id)`; `handle_new_auth_user()` gives the first sign-in with an invited email the invited role and marks the invite accepted.
+- Actions `server/settings-actions.ts`: `setAiSwitchFormAction` (→ extraction `setAiSwitchAction`), `runJobNowFormAction` (→ collectors `runDueFeedsAction`, crm `syncNowAction`), `inviteMemberAction`, `cancelInviteAction`, `setRoleFormAction`. These Settings composers import `@/modules/extraction/server`, `@/modules/collectors/server`, `@/modules/crm/server` (V7-7 exception to "shared only").
+- Words: `V7_SETTINGS_WORDS` in `src/shared/ui/words-v7-admin.ts`.
+
+## V7-11a (10 Nov 2026): no Blade
+- `SettingsPageTitle` = kit `PageHeader`; Profile, Audit log, Jobs, Rule versions in kit (`FilterBar`, `DataTable`, `Pager`, `Disclosure`). The Blade `SettingsNav`, `TeamView`/`TeamPanel` and `RoleForm` were unused and are deleted (Members lives in `settings-v7.tsx`).

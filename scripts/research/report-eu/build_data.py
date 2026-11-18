@@ -39,7 +39,7 @@ COUNTRY_NAMES = {
     "PL": "Poland", "PT": "Portugal", "RO": "Romania", "RS": "Serbia", "SE": "Sweden", "SI": "Slovenia", "SK": "Slovakia",
     "SM": "San Marino", "TR": "Turkey", "UA": "Ukraine", "VA": "Vatican City", "XK": "Kosovo",
 }
-CONF_WORD = {"confirmed": "Verified", "likely": "Likely", "unverified": "Single weak source", "contradicted": "Conflicting"}
+CONF_WORD = {"verified": "Verified", "likely": "Likely", "single_weak_source": "Single weak source", "sources_disagree": "Conflicting"}
 STAGES = ["intent", "pilot", "procurement", "deployed", "expanded", "ended"]
 STAGE_WORD = {"intent": "Evaluating", "pilot": "Pilot", "procurement": "Procurement", "deployed": "Deployed", "expanded": "Expanded", "ended": "Ended"}
 TIER_WORD = {"primary": "Primary", "strong": "Strong", "weak": "Weak"}
@@ -145,7 +145,7 @@ flag_diff = []
 for aid, a in accounts.items():
     cs = by_acc.get(aid, [])
     docks = [c for c in cs if c["claim_type"] == "dock_deployment"]
-    conf_docks = [c for c in docks if (c.get("confidence_override") or c.get("confidence")) == "confirmed"]
+    conf_docks = [c for c in docks if (c.get("confidence_override") or c.get("confidence")) == "verified"]
     dji = [c for c in conf_docks if "DJI" in vendor_of(json.dumps((c.get("value") or {}).get("vendor", "")) + " " + str((c.get("value") or {}).get("model", "")))]
     stage_cs = [c for c in cs if c["claim_type"] == "stage" and c.get("stage")]
     acc_flags[aid] = {"agencies_checked": True, "with_public_evidence": bool(cs), "with_drone_program": bool(stage_cs), "with_dock": bool(docks),

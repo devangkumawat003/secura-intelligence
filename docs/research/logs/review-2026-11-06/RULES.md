@@ -37,3 +37,9 @@ If an accept fails, note the message and move on (do not retry with different va
 
 ## Report
 Write `report-<cc>.md`: one line per account with accepted facts (short, with page id), and a count of facts left by rule number. Totals at the top. Return the totals and anything the owner should look at (strong DJI dock or champion facts you had to leave, odd failures).
+
+## Owner decisions, 11 Nov 2026 (apply to every country)
+- **Dock-only aircraft = DJI dock.** A page naming a DJI Matrice 3D/3TD, 4D/4TD or 5D/5TD (any spelling in `DOCK_ONLY_AIRCRAFT`) passes rule 5 without the word "dock": accept with vendor `DJI` and the aircraft as the model.
+- **Maker not named → vendor `Unknown`.** A fact that passes rule 5 (dock words on the page) but names no maker is accepted with the edit `{"vendor":"Unknown"}`. It counts as "Dock, maker not named", never as DJI. A dealer or integrator (iRed, Colena / Heliguy, Coptrz) is never the vendor: use `Unknown`, or `DJI` only when the words name DJI.
+- **Dock words also include descriptions (rule 5):** drones in weatherproof / rooftop boxes, "boxes on the roof", a "remote box" or Automated Deployment System, drone hubs, drone launch sites, take-off and landing boxes, a drone "situated on a rooftop" and flown from the control room. A page with these words passes rule 5 (vendor `Unknown` unless the maker is named).
+- Rules 2, 3 and 7 still apply: a count still needs the number of docks in the words; "will / plans" is still never Deployed; a second-reader "wrong" is still left.

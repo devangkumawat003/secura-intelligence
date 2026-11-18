@@ -18,6 +18,10 @@
  * - EVERY failure reason is checked for restriction markers, not only the first one.
  * - Only a clean run clears the streak, the strikes and the cooldown. A plain (non-restriction)
  *   failure keeps the strikes, so a restriction after it still escalates.
+ * - A run stopped by our own provider quota (Google News or Firecrawl answering 429 to every
+ *   caller, e.g. a research sweep running beside the radar) says nothing about THIS source:
+ *   no strike, no cooldown, no alert; the provider is paused process-wide instead (limiter.ts).
+ *   Found 12 Nov 2026: such 429s put Belgian watches on 24 h cooldowns.
  *
  * Pure: no I/O; the clock is passed in as `now`.
  */
@@ -38,6 +42,8 @@ export interface BackoffState {
 export type BackoffRun =
   | { kind: "clean" }
   | { kind: "failed"; reasons: string[] }
+  /** Stopped by our own Google News / Firecrawl quota, not by the source: only the reasons are kept. */
+  | { kind: "provider_limit"; reasons: string[] }
   | { kind: "skipped_cooldown" };
 
 export interface BackoffAlert {
@@ -80,6 +86,8 @@ export const RESTRICTION_MARKERS = [
   "authwall",
   "access denied",
   "403 forbidden",
+  // Google News answers 503 with its "unusual traffic" page when it blocks an address (12 Nov 2026).
+  "unusual traffic",
 ] as const;
 
 const HOUR_MS = 3_600_000;
@@ -124,6 +132,12 @@ export function nextBackoffState(state: BackoffState, run: BackoffRun, now: Date
 
   if (run.kind === "clean") {
     return { state: { ...INITIAL_BACKOFF_STATE, lastReasons: [] }, alert: null, skip: false };
+  }
+
+  if (run.kind === "provider_limit") {
+    // Not the source's fault: keep strikes, cooldown and streak as they were; remember why for the run log.
+    const next = { ...state, lastReasons: run.reasons.length ? [...run.reasons] : ["provider limit"] };
+    return { state: next, alert: null, skip: coolingDown(next, now) };
   }
 
   const reasons = run.reasons.length ? [...run.reasons] : ["unknown failure"];

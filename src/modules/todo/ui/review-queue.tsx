@@ -1,0 +1,417 @@
+import "server-only";
+import Link from "next/link";
+import { AGENCY_TYPES, AGENCY_TYPE_LABELS } from "@/modules/accounts";
+import { listReviewQueue } from "@/modules/accounts/server";
+import { listAppUsers } from "@/modules/admin/server";
+import { listCameBack } from "@/modules/blocking/server";
+import { listUnreadableBySource, retryUnreadablePagesAction } from "@/modules/collectors/server";
+import {
+  ActionForm,
+  Button,
+  DataTable,
+  Drawer,
+  EmptyState,
+  Field,
+  Input,
+  LinkButton,
+  PageHeader,
+  Pager,
+  QuickViews,
+  Select,
+  Small,
+  Stack,
+  TextLink,
+  formatDay,
+  kitStyles,
+  listParams,
+  type Column,
+} from "@/shared/kit";
+import { countryName, getScopeCountry } from "@/shared/shell/scope";
+import { BLOCK_TARGET_WORDS } from "@/shared/ui/words";
+import { V7_REVIEW_WORDS as W } from "@/shared/ui/words-v7-admin";
+import { getPendingName, getReviewTabCounts, listAddedByHand, listMatchCountries, type MatchCountryRow, type AddedByHandRow } from "../server/review-queue";
+import { createNameFormAction, decideCameBackFormAction, dismissNameFormAction, linkNameFormAction } from "../server/review-actions";
+
+type SP = Record<string, string | string[] | undefined>;
+const TABS = ["suggestions", "match", "errors", "came-back", "by-hand"] as const;
+type Tab = (typeof TABS)[number];
+const NO_COUNTRY = "none";
+
+const tabHref = (t: Tab) => (t === "suggestions" ? "/review" : `/review?tab=${t}`);
+const cname = (c: string | null | undefined) => (c ? countryName(c) : W.unknownCountry);
+const KIND_WORDS: Record<string, string> = { web: "Web page", pasted_text: "Pasted text", file: "File", team_note: "Team note" };
+
+/** `/review` (boards V7_Review, V7_ReviewMatch, V7_ReviewErrors, V7_ReviewCameBack). Render inside <Suspense>. */
+export async function ReviewQueueView({ searchParams }: { searchParams: SP }) {
+  const lp = listParams("/review", searchParams);
+  const tab: Tab = (TABS as readonly string[]).includes(lp.get("tab")) ? (lp.get("tab") as Tab) : "suggestions";
+  const scope = await getScopeCountry();
+  const [counts, errors] = await Promise.all([getReviewTabCounts(scope), listUnreadableBySource(scope)]);
+
+  const views = [
+    { label: W.tabs.suggestions, href: tabHref("suggestions"), count: counts.suggestions, active: tab === "suggestions" },
+    { label: W.tabs.match, href: tabHref("match"), count: counts.match, active: tab === "match" },
+    { label: W.tabs.errors, href: tabHref("errors"), count: errors.total, active: tab === "errors" },
+    { label: W.tabs.cameBack, href: tabHref("came-back"), count: counts.cameBack, active: tab === "came-back" },
+    { label: W.tabs.byHand, href: tabHref("by-hand"), count: counts.byHand, active: tab === "by-hand" },
+  ];
+
+  if (tab === "match") return <MatchTab lp={lp} scope={scope} views={views} />;
+  if (tab === "errors") return <ErrorsTab lp={lp} views={views} sources={errors.sources} total={errors.total} />;
+  if (tab === "came-back") return <CameBackTab views={views} />;
+  if (tab === "by-hand") return <ByHandTab lp={lp} views={views} />;
+  return <SuggestionsTab lp={lp} scope={scope} views={views} />;
+}
+
+type Views = Parameters<typeof QuickViews>[0]["items"];
+type LP = ReturnType<typeof listParams>;
+
+function Header({ intro, actions, views }: { intro: string; actions?: React.ReactNode; views: Views }) {
+  return (
+    <>
+      <PageHeader title={W.title} description={intro} actions={actions} />
+      <QuickViews items={views} />
+    </>
+  );
+}
+
+/* ---------------- AI suggestions ---------------- */
+
+async function SuggestionsTab({ lp, scope, views }: { lp: LP; scope: string | null; views: Views }) {
+  const q = await listReviewQueue({ page: lp.page, country: scope, sort: "most" });
+  const first = q.rows[0];
+  const columns: Column<(typeof q.rows)[number]>[] = [
+    {
+      key: "account",
+      header: W.cols.account,
+      cell: (r) => (
+        <Link href={`/accounts/${r.accountId}/review`} style={{ fontWeight: 600, textDecoration: "none" }}>
+          {r.name}
+        </Link>
+      ),
+    },
+    { key: "country", header: W.cols.country, cell: (r) => r.countryName || W.unknownCountry },
+    { key: "pending", header: W.cols.pending, align: "right", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.openAnswers.toLocaleString("en-GB")}</span> },
+  ];
+  return (
+    <Stack gap={5}>
+      <Header
+        intro={W.intro}
+        views={views}
+        actions={
+          <>
+            <LinkButton href="/add-page">{W.addPage}</LinkButton>
+            <LinkButton href={first ? `/accounts/${first.accountId}/review` : "/review"} variant="primary" disabled={!first}>
+              {W.startReview}
+            </LinkButton>
+          </>
+        }
+      />
+      <DataTable
+        columns={columns}
+        rows={q.rows}
+        rowKey={(r) => r.accountId}
+        caption={W.tabs.suggestions}
+        empty={<EmptyState title={W.emptySuggestions} />}
+        foot={<Pager page={q.page} pageSize={q.pageSize} total={q.total} hrefFor={(p) => lp.href({ page: p })} sortNote={W.sortMost.toLowerCase()} />}
+        howToRead={W.howSuggestions}
+      />
+    </Stack>
+  );
+}
+
+/* ---------------- Match review ---------------- */
+
+const matchHref = (lp: LP, country: string, key: string) => lp.href({ match: key, mc: country || NO_COUNTRY });
+
+async function MatchTab({ lp, scope, views }: { lp: LP; scope: string | null; views: Views }) {
+  const countries = await listMatchCountries(scope);
+  const matchKey = lp.get("match");
+  const mcParam = lp.get("mc");
+  const mc = mcParam === NO_COUNTRY ? "" : mcParam;
+  const detail = matchKey ? await getPendingName(matchKey, mc) : null;
+  const first = countries[0];
+  const shown = countries.slice(lp.offset, lp.offset + lp.pageSize);
+  const columns: Column<MatchCountryRow>[] = [
+    { key: "country", header: W.cols.country, cell: (r) => <b>{cname(r.country)}</b> },
+    { key: "names", header: W.cols.names, align: "right", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.names.toLocaleString("en-GB")}</span> },
+    { key: "mentions", header: W.cols.mentions, align: "right", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.mentions.toLocaleString("en-GB")}</span> },
+    { key: "go", header: <span className={kitStyles.visuallyHidden}>{W.startMatching}</span>, cell: (r) => <LinkButton href={matchHref(lp, r.country, r.firstKey)} variant="text">{W.startMatching}</LinkButton> },
+  ];
+  return (
+    <Stack gap={5}>
+      <Header
+        intro={W.introMatch}
+        views={views}
+        actions={
+          <LinkButton href={first ? matchHref(lp, first.country, first.firstKey) : "/review?tab=match"} variant="primary" disabled={!first}>
+            {W.startMatching}
+          </LinkButton>
+        }
+      />
+      <DataTable
+        columns={columns}
+        rows={shown}
+        rowKey={(r) => r.country || NO_COUNTRY}
+        caption={W.tabs.match}
+        empty={<EmptyState title={W.emptyMatch} />}
+        foot={<Pager page={lp.page} pageSize={lp.pageSize} total={countries.length} hrefFor={(p) => lp.href({ page: p })} sortNote={W.sortCountries.toLowerCase()} />}
+        howToRead={W.howMatch}
+      />
+      {matchKey ? <MatchDrawer lp={lp} detail={detail} /> : null}
+    </Stack>
+  );
+}
+
+function MatchDrawer({ lp, detail }: { lp: LP; detail: Awaited<ReturnType<typeof getPendingName>> }) {
+  const close = lp.href({ match: null, mc: null });
+  if (!detail) {
+    return (
+      <Drawer title={W.tabs.match} closeHref={close}>
+        <EmptyState title={W.emptyMatch} />
+      </Drawer>
+    );
+  }
+  const hidden = detail.mentionIds.map((id) => <input key={id} type="hidden" name="mentionId" value={id} />);
+  const strong = detail.bestScore !== null && detail.bestScore > 0.6;
+  const typeOptions = AGENCY_TYPES.map((t) => ({ value: t, label: AGENCY_TYPE_LABELS[t] }));
+  return (
+    <Drawer
+      title={detail.name}
+      subtitle={[detail.nameEnglish, cname(detail.country), detail.domain].filter(Boolean).join(" · ")}
+      closeHref={close}
+      footer={detail.nextKey ? <LinkButton href={matchHref(lp, detail.country, detail.nextKey)}>{W.match.next}</LinkButton> : null}
+    >
+      <Stack gap={4}>
+        {detail.parked > 0 ? <Small>{W.match.parked(detail.parked)}</Small> : null}
+        <Stack gap={2}>
+          <b>{W.match.pages}</b>
+          {detail.pages.map((p) => (
+            <TextLink key={p.id} href={`/pages/${p.id}`}>
+              {p.title}
+            </TextLink>
+          ))}
+        </Stack>
+        <Stack gap={2}>
+          <b>{W.match.candidates}</b>
+          {detail.candidates.length === 0 ? <Small>{W.match.noCandidates}</Small> : null}
+          {detail.candidates.map((c) => (
+            <ActionForm key={c.accountId} action={linkNameFormAction}>
+              {hidden}
+              <input type="hidden" name="accountId" value={c.accountId} />
+              <div style={{ display: "flex", gap: "var(--s3)", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
+                <span style={{ minWidth: 0 }}>
+                  <TextLink href={`/accounts/${c.accountId}`}>{c.name}</TextLink>
+                  <Small>
+                    {" "}
+                    {c.alias ? `“${c.alias}” · ` : ""}
+                    {W.match.similarity} {Math.round(c.score * 100)}%
+                  </Small>
+                </span>
+                <Button type="submit">{W.match.link}</Button>
+              </div>
+            </ActionForm>
+          ))}
+        </Stack>
+        <ActionForm action={createNameFormAction}>
+          {hidden}
+          <Stack gap={3}>
+            <b>{W.match.create}</b>
+            {strong ? <Small>{W.match.strongHeld}</Small> : null}
+            <Field label={W.match.agencyType}>
+              <Select name="agencyType" options={typeOptions} placeholder="" defaultValue={detail.agencyType ?? ""} required />
+            </Field>
+            {strong ? (
+              <Field label={W.match.createReason}>
+                <Input name="reason" minLength={3} maxLength={300} />
+              </Field>
+            ) : null}
+            <div>
+              <Button type="submit">{W.match.create}</Button>
+            </div>
+          </Stack>
+        </ActionForm>
+        <ActionForm action={dismissNameFormAction}>
+          {hidden}
+          <Stack gap={3}>
+            <Field label={W.match.dismissReason}>
+              <Input name="reason" minLength={3} maxLength={300} required />
+            </Field>
+            <div>
+              <Button type="submit" variant="text">
+                {W.match.dismiss}
+              </Button>
+            </div>
+          </Stack>
+        </ActionForm>
+      </Stack>
+    </Drawer>
+  );
+}
+
+/* ---------------- Processing errors ---------------- */
+
+type Sources = Awaited<ReturnType<typeof listUnreadableBySource>>["sources"];
+
+function ErrorsTab({ lp, views, sources, total }: { lp: LP; views: Views; sources: Sources; total: number }) {
+  const key = (s: Sources[number]) => s.feedId ?? "none";
+  const open = lp.get("source");
+  const openSource = open ? sources.find((s) => key(s) === open) : undefined;
+  const allIds = sources.flatMap((s) => s.pages.map((p) => p.itemId));
+  const retryForm = (ids: string[], label: string, variant: "secondary" | "text" = "text") => (
+    <ActionForm action={retryUnreadablePagesAction}>
+      {ids.map((id) => (
+        <input key={id} type="hidden" name="itemId" value={id} />
+      ))}
+      <Button type="submit" variant={variant} disabled={ids.length === 0}>
+        {label}
+      </Button>
+    </ActionForm>
+  );
+  const shown = sources.slice(lp.offset, lp.offset + lp.pageSize);
+  const columns: Column<Sources[number]>[] = [
+    {
+      key: "source",
+      header: W.cols.source,
+      cell: (s) => (
+        <Link href={lp.href({ source: key(s) })} scroll={false} style={{ fontWeight: 600 }}>
+          {s.name || W.noSource}
+        </Link>
+      ),
+    },
+    { key: "country", header: W.cols.country, cell: (s) => cname(s.country) },
+    { key: "n", header: W.cols.unreadable, align: "right", cell: (s) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{s.pages.length}</span> },
+    { key: "retry", header: <span className={kitStyles.visuallyHidden}>{W.retry}</span>, cell: (s) => retryForm(s.pages.map((p) => p.itemId), W.retry) },
+  ];
+  return (
+    <Stack gap={5}>
+      <Header intro={W.introErrors} views={views} actions={retryForm(allIds, W.retryAll, "secondary")} />
+      <DataTable
+        columns={columns}
+        rows={shown}
+        rowKey={key}
+        caption={W.tabs.errors}
+        empty={<EmptyState title={W.emptyErrors} />}
+        foot={<Pager page={lp.page} pageSize={lp.pageSize} total={sources.length} hrefFor={(p) => lp.href({ page: p })} sortNote={W.unreadableTotal(total)} />}
+        howToRead={W.howErrors}
+      />
+      {openSource ? (
+        <Drawer title={openSource.name || W.noSource} subtitle={cname(openSource.country)} closeHref={lp.href({ source: null })} footer={retryForm(openSource.pages.map((p) => p.itemId), W.retryAll, "secondary")}>
+          <Stack gap={3}>
+            {openSource.pages.map((p) => (
+              <Stack key={p.itemId} gap={1}>
+                <TextLink href={`/pages/${p.itemId}`}>{p.title}</TextLink>
+                <Small>
+                  {p.reason} · {formatDay(p.updatedAt)}
+                </Small>
+                {retryForm([p.itemId], W.retry)}
+              </Stack>
+            ))}
+          </Stack>
+        </Drawer>
+      ) : null}
+    </Stack>
+  );
+}
+
+/* ---------------- Came back ---------------- */
+
+async function CameBackTab({ views }: { views: Views }) {
+  const cards = await listCameBack(100);
+  if (cards.length === 0) {
+    return (
+      <Stack gap={5}>
+        <Header intro={W.introCameBack} views={views} />
+        <EmptyState title={W.cameBackEmpty} action={<TextLink href="/blocked">{W.openBlocked}</TextLink>}>
+          {W.cameBackEmptyBody}
+        </EmptyState>
+      </Stack>
+    );
+  }
+  type Card = (typeof cards)[number];
+  const decide = (c: Card, decision: "kept_blocked" | "let_through", label: string, variant: "secondary" | "text") => (
+    <ActionForm action={decideCameBackFormAction}>
+      <input type="hidden" name="hitId" value={c.hitId} />
+      <input type="hidden" name="decision" value={decision} />
+      <input type="hidden" name="isWebsite" value={String(c.targetKind === "website")} />
+      <Button type="submit" variant={variant}>
+        {label}
+      </Button>
+    </ActionForm>
+  );
+  const columns: Column<Card>[] = [
+    {
+      key: "what",
+      header: W.cols.what,
+      cell: (c) => (
+        <Stack gap={1}>
+          <b>{c.rawText}</b>
+          <Small>{BLOCK_TARGET_WORDS[c.targetKind]}</Small>
+        </Stack>
+      ),
+    },
+    {
+      key: "blocked",
+      header: W.cols.blocked,
+      cell: (c) => (
+        <Small>
+          {c.label}
+          {c.blockedByName ? ` · ${c.blockedByName}` : ""}
+          {c.blockedAt ? ` · ${formatDay(c.blockedAt)}` : ""}
+        </Small>
+      ),
+    },
+    { key: "page", header: W.cols.page, cell: (c) => (c.itemId ? <TextLink href={`/pages/${c.itemId}`}>{c.itemTitle ?? c.itemUrl ?? "page"}</TextLink> : "—") },
+    {
+      key: "do",
+      header: <span className={kitStyles.visuallyHidden}>{W.keepBlocked}</span>,
+      cell: (c) => (
+        <div style={{ display: "flex", gap: "var(--s2)", flexWrap: "wrap" }}>
+          {decide(c, "kept_blocked", W.keepBlocked, "secondary")}
+          {decide(c, "let_through", W.letThrough, "text")}
+        </div>
+      ),
+    },
+  ];
+  return (
+    <Stack gap={5}>
+      <Header intro={W.introCameBack} views={views} actions={<LinkButton href="/blocked">{W.openBlocked}</LinkButton>} />
+      <DataTable columns={columns} rows={cards} rowKey={(c) => c.hitId} caption={W.tabs.cameBack} />
+    </Stack>
+  );
+}
+
+/* ---------------- Added by hand ---------------- */
+
+async function ByHandTab({ lp, views }: { lp: LP; views: Views }) {
+  const [list, users] = await Promise.all([listAddedByHand(lp.offset, lp.pageSize), listAppUsers()]);
+  const who = (id: string | null) => (id ? (users.find((u) => u.id === id)?.display_name ?? users.find((u) => u.id === id)?.email ?? "") : "");
+  const columns: Column<AddedByHandRow>[] = [
+    {
+      key: "page",
+      header: W.cols.page,
+      cell: (r) => (
+        <Stack gap={1}>
+          <TextLink href={`/pages/${r.id}`}>{r.title}</TextLink>
+          {r.capturedFrom ? <Small>{r.capturedFrom}</Small> : null}
+        </Stack>
+      ),
+    },
+    { key: "kind", header: W.cols.kind, cell: (r) => KIND_WORDS[r.kind] ?? r.kind },
+    { key: "by", header: W.cols.addedBy, cell: (r) => who(r.createdBy) },
+    { key: "on", header: W.cols.added, cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{formatDay(r.createdAt)}</span> },
+  ];
+  return (
+    <Stack gap={5}>
+      <Header intro={W.introByHand} views={views} actions={<LinkButton href="/add-page" variant="primary">{W.addPage}</LinkButton>} />
+      <DataTable
+        columns={columns}
+        rows={list.rows}
+        rowKey={(r) => r.id}
+        caption={W.tabs.byHand}
+        empty={<EmptyState title={W.emptyByHand} />}
+        foot={<Pager page={lp.page} pageSize={lp.pageSize} total={list.total} hrefFor={(p) => lp.href({ page: p })} />}
+      />
+    </Stack>
+  );
+}

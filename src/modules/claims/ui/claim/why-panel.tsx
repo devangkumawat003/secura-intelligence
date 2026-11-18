@@ -1,6 +1,7 @@
 "use client";
 
-import { Badge, Box, Text } from "@razorpay/blade/components";
+import k from "@/shared/kit/kit.module.css";
+import c from "../claims.module.css";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { CONFIDENCE_WORDS } from "@/shared/ui/words";
 import type { ClaimPageData, OriginGroup } from "../../server/read/types";
@@ -8,31 +9,29 @@ import { TierBadge } from "./evidence";
 
 function Origins({ title, groups }: { title: string; groups: OriginGroup[] }) {
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.2">
-      <Text size="xsmall" weight="semibold" color="surface.text.gray.muted">
+    <div className={k.stack} style={{ gap: "var(--s2)" }}>
+      <b className={k.small}>
         {`${title}: ${groups.length} independent origin${groups.length === 1 ? "" : "s"}`}
-      </Text>
+      </b>
       {groups.map((g) => (
-        <Box key={g.originId} display="flex" gap="spacing.2" alignItems="center" flexWrap="wrap">
+        <div key={g.originId} className={c.wrap}>
           <TierBadge tier={g.tier} />
           {g.root ? (
             <PageTitleLink title={g.root.title} url={g.root.url} href={`/pages/${g.root.id}`} size="xsmall" />
           ) : (
-            <Text size="xsmall">Original page</Text>
+            <span className={k.small}>Original page</span>
           )}
-          <Text size="xsmall" color="surface.text.gray.muted">
-            {`${g.pages.length} page${g.pages.length === 1 ? "" : "s"} · ${g.quoteCount} quote${g.quoteCount === 1 ? "" : "s"}`}
-          </Text>
-        </Box>
+          <span className={k.small}>
+            {`${g.pages.length} page${g.pages.length === 1 ? "" : "s"}, ${g.quoteCount} quote${g.quoteCount === 1 ? "" : "s"}`}
+          </span>
+        </div>
       ))}
-    </Box>
+    </div>
   );
 }
 
 const Row = ({ label, value }: { label: string; value: string }) => (
-  <Text size="xsmall" color="surface.text.gray.muted">
-    {`${label}: ${value}`}
-  </Text>
+  <span className={k.small}>{`${label}: ${value}`}</span>
 );
 
 /**
@@ -44,7 +43,7 @@ export function TechnicalDetails({ claim }: { claim: ClaimPageData }) {
   const v = why.ruleVersion;
   const s = why.supportingOrigins;
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3">
+    <div className={k.stack} style={{ gap: "var(--s2)" }}>
       <Row label="Claim type" value={`${claim.typeLabel} (${claim.claimType})`} />
       <Row label="Program" value={claim.program.toUpperCase()} />
       {claim.valueFields.map((f) => (
@@ -58,11 +57,7 @@ export function TechnicalDetails({ claim }: { claim: ClaimPageData }) {
       />
       <Row label="Computed label" value={`${why.computed} (${CONFIDENCE_WORDS[why.computed].label})${why.disputed ? ", disputed" : ""}`} />
       {claim.computedConfidence !== why.computed && (
-        <Box>
-          <Badge size="xsmall" color="notice">
-            {`Stored label is ${claim.computedConfidence}; it updates on the next recompute`}
-          </Badge>
-        </Box>
+        <span className={k.small}>{`Stored label is ${claim.computedConfidence}; it updates on the next recompute`}</span>
       )}
       <Row label="Supporting origins" value={`primary ${s.primary} · strong ${s.strong} · weak ${s.weak}`} />
       <Row
@@ -71,6 +66,6 @@ export function TechnicalDetails({ claim }: { claim: ClaimPageData }) {
       />
       <Origins title="Supporting" groups={why.supporting} />
       {why.contradicting.length > 0 && <Origins title="Contradicting" groups={why.contradicting} />}
-    </Box>
+    </div>
   );
 }

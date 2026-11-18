@@ -1,0 +1,29 @@
+Shropshire Fire and Rescue Service | Shropshire Fire and Rescue Service · 4 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Matrice 30T"}
+   page: Shropshire Fire and Rescue · https://coptrz.com/case-studies/shropshire-fire-and-rescue/ · published 2026-11-11 · [30661347-97f9-4da5-8edb-f9bb916aa7b9]
+   - vendor = "DJI" · words: "DJI Matrice 30T"
+     second reader: The named product is made by DJI in the quoted text.
+   - model = "Matrice 30T" · words: "DJI Matrice 30T"
+     second reader: The page lists DJI Matrice 30T under Hardware.
+   ids: b8b59bb2-33ca-4acc-91f7-25cc2229daa3,170881ce-b291-419f-9402-11307cd9e440
+
+#2 dock · second reader: ok · {"model":"Mavic 3T"}
+   page: Shropshire Fire and Rescue · https://coptrz.com/case-studies/shropshire-fire-and-rescue/ · published 2026-11-11 · [30661347-97f9-4da5-8edb-f9bb916aa7b9]
+   - model = "Mavic 3T" · words: "DJI Mavic 3T"
+     second reader: The page lists DJI Mavic 3T under Hardware.
+   ids: 6a1f5261-c37f-404f-8d8c-d9f561e73a52
+
+#3 dock · second reader: missed · {"model":"CZI LP12 Searchlight and Broadcasting System","vendor":"CZI"}
+   page: Shropshire Fire and Rescue · https://coptrz.com/case-studies/shropshire-fire-and-rescue/ · published 2026-11-11 · [30661347-97f9-4da5-8edb-f9bb916aa7b9]
+   - model = "CZI LP12 Searchlight and Broadcasting System" · words: "CZI LP12 Searchlight and Broadcasting System"
+     second reader: Found by the second reader.
+   - vendor = "CZI" · words: "CZI LP12 Searchlight and Broadcasting System"
+     second reader: Found by the second reader.
+   ids: 51008870-221f-441a-85b7-e10cfd0281c4,21d6a317-d419-496e-9736-7c4b3931024c
+
+#4 stage · second reader: not_supported · {"stage":"deployed"}
+   page: Shropshire Fire and Rescue · https://coptrz.com/case-studies/shropshire-fire-and-rescue/ · published 2026-11-11 · [30661347-97f9-4da5-8edb-f9bb916aa7b9]
+   - stage = "deployed" · words: "The adoption of drone technology has significantly transformed their operational capabilities, improving firefighter safety and situational awareness."
+     second reader: The passage describes benefits but does not state that the drones are currently in use.
+   ids: 10f17771-b40e-4930-aad6-c1248cf15f8e

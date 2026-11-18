@@ -1,0 +1,95 @@
+{
+  "country": "PL",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Urząd Lotnictwa Cywilnego (ULC), Departament Bezzałogowych Statków Powietrznych",
+    "url": "https://ulc.gov.pl/drony"
+  },
+  "stateOperations": {
+    "summary": "Police, Border Guard, PSP (state fire service) and SOP drones are state aircraft from 1 Oct 2026 (Prawo lotnicze art. 2 pkt 2 lit. b), but the drone chapter still applies to them. Each service chief keeps a separate register of its own unmanned aircraft (art. 44 ust. 2). The services fly in segregated airspace without the civil rules on statutory tasks (art. 156a ust. 4); BVLOS in controlled airspace runs under an agreement with PAŻP (art. 156g ust. 5). Civil operators (OSP volunteer fire brigades, towns) register in KSID and fly under STS declarations or a ULC authorisation.",
+    "published": "nothing found: the service registers are internal; ULC publishes no list of authorisations, declarations or LUC holders.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page 0e5e9489 (address in the database)",
+        "words": "prowadzą odrębnie dla każdej ze służb rejestry",
+        "english": "keep separately, for each service, registers [of their unmanned aircraft] (Prawo lotnicze art. 44 ust. 2)"
+      },
+      {
+        "url": "saved Phase 0 page 0e5e9489 (address in the database)",
+        "words": "na podstawie porozumienia z Polską Agencją Żeglugi Powietrznej",
+        "english": "on the basis of an agreement with the Polish Air Navigation Services Agency (art. 156g ust. 5, BVLOS of the services)"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Lista Operatorów Szkolących",
+      "nameEnglish": "List of training operators",
+      "publisher": "Urząd Lotnictwa Cywilnego",
+      "url": "https://ulc.gov.pl/drony/prowadzenie-szkolen/lista-operatorow-szkolacych",
+      "kind": "other",
+      "format": "pdf",
+      "access": "firecrawl_only",
+      "rowsSeen": 20,
+      "columns": [
+        "Nr w wykazie",
+        "Nazwa operatora szkolącego",
+        "Adres siedziby",
+        "Dane kontaktowe",
+        "NIP,REGON",
+        "Miejsce prowadzenia szkoleń",
+        "Zakres kompetencji"
+      ],
+      "publicSafetyRows": "none seen in the first 20 of 122 pages",
+      "namesAircraft": true,
+      "namesDock": false,
+      "updated": "file Lista_operatorow_szkolących_13.11.2026.pdf; page says 'Aktualizacja: 04.11.2026' in the search snippet",
+      "connector": "needs a new connector: a 122-page PDF of label rows (pdf is not a list_page format); low value, the rows are training firms",
+      "evidence": [
+        {
+          "url": "https://ulc.gov.pl/_download/2026/Lista_operatorow_szkol%C4%85cych_13.11.2026.pdf",
+          "words": "przeprowadzanie szkolenia praktycznego i oceny umiejętności praktycznych w ramach uzyskanego zezwolenia na operację (Matrice 4 series)",
+          "english": "conducting practical training and assessment under an operational authorisation held (Matrice 4 series), row S005"
+        }
+      ],
+      "notes": "UAS operators allowed to train STS pilots, not a permit list. ulc.gov.pl answers plain fetches with an Incapsula check page; Firecrawl reads it. Only 20 of 122 PDF pages were read (Firecrawl PDF page cap); rows run S003…S047 in those pages."
+    }
+  ],
+  "notFound": [
+    {
+      "what": "A ULC list of operational authorisations (zezwolenia na operację), STS declarations or LUC holders",
+      "searched": [
+        "ULC drone menu (Kategoria szczególna, Certyfikat LUC, Uzyskiwanie zezwoleń) read via Firecrawl",
+        "site:ulc.gov.pl wykaz zezwoleń kategoria szczególna",
+        "site:ulc.gov.pl LUC lista operatorów bezzałogowych"
+      ]
+    },
+    {
+      "what": "KSID open dataset on dane.gov.pl (dataset 4874, 'Krajowy System Informacji Dronowej (KSID)'): mentioned, not found. dane.gov.pl's own post says it holds counts of missions, STS declarations, operators and pilots (2024-2025), so statistics only",
+      "searched": [
+        "https://dane.gov.pl/pl/dataset/4874,krajowy-system-informacji-dronowej-ksid (connection refused 18 Nov 2026, also via Firecrawl)",
+        "api.dane.gov.pl/1.4/datasets/4874/resources (timeout)"
+      ]
+    },
+    {
+      "what": "PAŻP UAS geographical zones as a downloadable file",
+      "searched": [
+        "https://www.pansa.pl/strefy-geograficzne/ (seen in search only, not opened)",
+        "PAŻP strefy geograficzne UAS ED-269 pobierz plik"
+      ]
+    },
+    {
+      "what": "Any public register of police / PSP / Border Guard drones",
+      "searched": [
+        "Prawo lotnicze art. 44 (Phase 0)",
+        "ULC and PAŻP sites"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "ULC lists no authorisations. Should we ask ULC for one under the access-to-public-information law (dostęp do informacji publicznej)? It would show which OSP units and towns hold specific-category authorisations.",
+    "dane.gov.pl refused our connection on 18 Nov 2026. Retry from Railway, or drop it, since it only holds counts?"
+  ]
+}

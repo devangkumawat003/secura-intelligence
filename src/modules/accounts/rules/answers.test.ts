@@ -13,7 +13,7 @@ import {
   withAnswersAccepted,
   type ReviewAnswer,
 } from "./answers";
-import { suggestScuba, DEFAULT_SCUBA_PARAMS, type ScubaInput } from "./scuba";
+import { scoreFitIntent, type FitIntentInput } from "./fit-intent";
 import { inWords } from "./value-check";
 
 const PAGE_A = "00000000-0000-4000-8000-00000000000a";
@@ -118,6 +118,18 @@ describe("groupAnswers", () => {
     expect(groups.map((g) => `${g.question}:${g.moneyKind ?? "-"}`)).toEqual(["money:tender", "money:grant", "date:-"]);
   });
 
+  it("within a question, newest publish date first; pages with no publish date last, newest saved first", () => {
+    const page = (seenDate: string, seenFromPublishDate: boolean) => ({ title: "P", url: "u", tier: "strong" as const, seenDate, seenFromPublishDate });
+    const groups = groupAnswers([
+      ans({ question: "stage", field: "stage", value: "pilot", sourceItemId: "p1", page: page("2026-11-03", false) }),
+      ans({ question: "stage", field: "stage", value: "intent", sourceItemId: "p2", page: page("2021-02-01", true) }),
+      ans({ question: "stage", field: "stage", value: "deployed", sourceItemId: "p3", page: page("2024-05-10", true) }),
+      ans({ question: "stage", field: "stage", value: "expanded", sourceItemId: "p4", page: page("2026-10-01", false) }),
+      ans({ question: "dock", field: "vendor", value: "DJI", sourceItemId: "p5", page: page("2019-01-01", true) }),
+    ]);
+    expect(groups.map((g) => g.sourceItemId)).toEqual(["p5", "p3", "p2", "p1", "p4"]);
+  });
+
   it("the worst verdict and the strongest automated origin are shown", () => {
     const rows = dockRows();
     rows[0] = { ...rows[0]!, verdict: "ok", origin: "ai" }; // index 0 exists: dockRows returns four rows
@@ -125,6 +137,15 @@ describe("groupAnswers", () => {
     const [g] = groupAnswers(rows);
     expect(g?.verdict).toBe("not_supported");
     expect(g?.origin).toBe("ai");
+  });
+});
+
+describe("owner decision 25: future words make the stage Intent", () => {
+  it("deployed from future words becomes Intent", () => {
+    const [g] = groupAnswers([ans({ question: "stage", field: "stage", value: "deployed", words: "The police will deploy docked drones next year." })]);
+    const r = g ? draftFromGroup(g) : null;
+    expect(r?.ok).toBe(true);
+    if (r?.ok) expect(r.draft.stage).toBe("intent");
   });
 });
 
@@ -177,6 +198,17 @@ describe("draftFromGroup", () => {
       expect(r).toMatchObject({ ok: false, problem: "not_in_words", message: "vendor" });
     });
 
+    it("owner decision 25: the reader's vendor sentence is a second proof when the quote does not name it", () => {
+      const rows = [
+        ans({ question: "dock", field: "count", value: 3, groupKey: "v1", words: "Drie dronedokken staan op het dak van het commissariaat. Er zijn 3 docks." }),
+        ans({ question: "dock", field: "vendor", value: "DJI", groupKey: "v1", words: "De toestellen zijn van DJI." }),
+      ];
+      const [g] = groupAnswers(rows);
+      const r = g ? draftFromGroup(g) : null;
+      expect(r?.ok && r.draft.value).toMatchObject({ vendor: "DJI" });
+      expect(r?.ok && r.draft.vendorProof).toEqual({ itemId: PAGE_A, quote: "De toestellen zijn van DJI." });
+    });
+
     it("a vendor in the quote needs no second proof", () => {
       const [g] = groupAnswers(dockRows());
       const r = g ? draftFromGroup(g, {}, undefined, pageVendors) : null;
@@ -208,11 +240,6 @@ describe("draftFromGroup", () => {
     ["person not matched", [ans({ question: "people", field: "role", value: "head of drones" })], "need_person"],
     ["dock with no maker", [ans({ question: "dock", field: "count", value: 3 })], "bad_value"],
     ["unknown stage", [ans({ question: "stage", field: "stage", value: "launched" })], "bad_value"],
-    [
-      "deployed from future words",
-      [ans({ question: "stage", field: "stage", value: "deployed", words: "The police will deploy docked drones next year." })],
-      "stage_words",
-    ],
     ["date alone", [ans({ question: "date", field: "date", value: "2026", words: "in 2026" })], "date_only"],
   ] as const)("%s → %s", (_n, rows, problem) => {
     const [g] = groupAnswers([...rows]);
@@ -304,23 +331,15 @@ describe("reviewGaps", () => {
 });
 
 describe("impact preview", () => {
-  it("an agency's own page proving a DJI dock lifts Clarity to High", () => {
-    const base: ScubaInput = {
-      accountName: "Tagus",
-      agencyType: "police_local",
-      sizeBand: "regional",
-      currentStage: null,
-      stageFacts: [],
-      docks: [],
-      money: [],
-      champions: [],
-    };
-    const before = suggestScuba(base, DEFAULT_SCUBA_PARAMS, new Date("2026-10-30T00:00:00Z"));
-    const after = suggestScuba(withAnswersAccepted(base, groupAnswers(dockRows())), DEFAULT_SCUBA_PARAMS, new Date("2026-10-30T00:00:00Z"));
-    expect(before.clarity.value).toBe(0);
-    expect(after.clarity.value).toBe(3);
-    const press = suggestScuba(withAnswersAccepted(base, groupAnswers(dockRows("g", PAGE_A, "strong"))), DEFAULT_SCUBA_PARAMS);
-    expect(press.clarity.value).toBe(1);
+  it("an agency's own page proving a DJI dock lifts Intent; trusted press lifts it less", () => {
+    const base: FitIntentInput = { agencyType: "police_local", sizeBand: "regional", countryPriority: "medium", facts: [], contactStatuses: [] };
+    const today = new Date("2026-10-30T00:00:00Z");
+    const before = scoreFitIntent(base, today);
+    const after = scoreFitIntent(withAnswersAccepted(base, groupAnswers(dockRows())), today);
+    expect(before.intent).toBe(0);
+    expect(after.intent).toBe(40);
+    const press = scoreFitIntent(withAnswersAccepted(base, groupAnswers(dockRows("g", PAGE_A, "strong"))), today);
+    expect(press.intent).toBe(24);
   });
 });
 

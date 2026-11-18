@@ -1,0 +1,18 @@
+{
+  "country": "IT",
+  "source_list": "IndicePA AOO register (Comando Generale Capitanerie di Porto - Guardia Costiera, MIT register); guardiacostiera.gov.it 'Organizzazione', checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Italian Coast Guard Headquarters",
+      "native_name": "Comando Generale del Corpo delle Capitanerie di Porto - Guardia Costiera",
+      "country": "IT",
+      "agency_type": "coast_guard",
+      "region": "Lazio",
+      "domain": "guardiacostiera.gov.it",
+      "proof_url": "https://www.guardiacostiera.gov.it/portale/organizzazione",
+      "checked_on": "2026-11-12",
+      "notes": "guardiacostiera.gov.it 'Organizzazione' (page b66d073b). IndicePA (AOO, page e63b11dd): 'Comando Generale Capitanerie di Porto - Guardia Costiera', codice AOO CGCCP (codice univoco A651153) of 'Ministero delle infrastrutture e dei trasporti' (codice IPA m_inf), office Viale Dell'Arte 16, comune ISTAT 058091, so region Lazio. The Corps 'dipende dalla Marina militare' (art. 132 d.lgs. 66/2010, page 006755e3), so parent is the Ministero della Difesa; it works functionally for the MIT (its AOO sits in the MIT register).",
+      "parent": "Ministero della Difesa"
+    }
+  ]
+}

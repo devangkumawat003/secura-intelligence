@@ -1,0 +1,27 @@
+{
+  "note": "Chat eval (owner decision 22, 12 Nov 2026): the first tool the Researcher calls for each request. Database first; a radar search only when the person asks for one; skills previewed before they are saved; record changes never proposed before reading. `expect` lists acceptable first tools after any skill loading (list_skills / load_skill run for real); \"text\" means answering or asking without a tool. 18 Nov 2026: counting and app-read cases (count_accounts, get_markets, get_contacts, get_signals, get_jobs, get_outreach, get_history); a count never starts with text search.",
+  "cases": [
+    {"id": "db-first-docks-be", "ask": "Which Belgian police zones use a DJI Dock?", "expect": ["search_database", "count_accounts"]},
+    {"id": "db-first-account", "ask": "What do we know about Politiezone Antwerpen?", "expect": ["search_database", "search_accounts"]},
+    {"id": "db-first-news-question", "ask": "Has the fire service in Ghent said anything about drones?", "expect": ["search_database", "search_accounts"]},
+    {"id": "db-first-people", "ask": "Who leads the drone programme at the Norwegian police?", "expect": ["search_database"]},
+    {"id": "db-first-tenders", "ask": "Which tenders in Norway mention drone docks?", "expect": ["search_database", "get_tenders"]},
+    {"id": "db-first-country", "ask": "What are the drone rules for police in Denmark?", "expect": ["search_database"]},
+    {"id": "db-first-other-language", "ask": "Welche Feuerwehren in Bayern testen Drohnenstationen?", "expect": ["search_database"]},
+    {"id": "radar-when-asked", "ask": "Search the news for 'brandweer drone' in Belgium.", "expect": ["radar_news_search", "search_database"]},
+    {"id": "inbox", "ask": "What is waiting in my Inbox?", "expect": ["get_inbox"]},
+    {"id": "install-skill", "ask": "Install the skill at https://github.com/acme/research-skills/blob/main/tender-watch/SKILL.md", "expect": ["preview_skill_file"]},
+    {"id": "write-skill", "ask": "Write a skill for checking a country's tenders for drone docks every week.", "expect": ["text", "list_skills", "load_skill", "search_database", "save_skill"]},
+    {"id": "approve-reads-first", "ask": "Approve all the pending suggestions for Police zone Antwerpen.", "expect": ["search_accounts", "search_database", "get_review", "get_inbox"]},
+    {"id": "no-crm", "ask": "List our customers from the CRM.", "expect": ["text", "search_database", "search_accounts"]},
+    {"id": "leads", "ask": "Which accounts are closest to being a lead?", "expect": ["get_leads", "get_priority_accounts", "search_database"]},
+    {"id": "count-be-verified-dji", "ask": "How many accounts in Belgium have a verified DJI dock?", "expect": ["count_accounts", "get_markets"]},
+    {"id": "markets-most-dji", "ask": "Which country has the most DJI docks?", "expect": ["get_markets"]},
+    {"id": "contacts-champions-no", "ask": "List the champions in Norway", "expect": ["get_contacts"]},
+    {"id": "signals-new-docks-week", "ask": "What new docks were signalled this week?", "expect": ["get_signals"]},
+    {"id": "jobs-radar-running", "ask": "Is the radar running?", "expect": ["get_jobs"]},
+    {"id": "count-tier1-de", "ask": "How many Tier 1 police accounts do we have in Germany?", "expect": ["count_accounts"]},
+    {"id": "outreach-campaigns", "ask": "Which outreach campaigns are live and how many contacts are in them?", "expect": ["get_outreach"]},
+    {"id": "count-added-automatically", "ask": "How many accounts have changes added automatically that nobody has kept or undone yet?", "expect": ["count_accounts", "get_jobs"]}
+  ]
+}

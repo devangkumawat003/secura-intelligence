@@ -1,0 +1,41 @@
+{
+  "country": "LT",
+  "checkedOn": "2026-11-18",
+  "reviewedBy": null,
+  "reviewedOn": null,
+  "authority": {
+    "name": "Transporto kompetencijų agentūra (TKA)",
+    "url": "https://tka.lt/katalogas/bendra-informacija-2/"
+  },
+  "stateOperations": {
+    "summary": "A 'Valstybės orlaivis' is one used by defence, customs and interior bodies; state drones of the defence system, intelligence, STT, VAT and statutory bodies have their own regime; the use order (except defence) is set by the government-authorised body (aviation law art. 16 (9); LTSA order 2BE-188, in force 1 Apr 2025).",
+    "published": "nothing found.",
+    "evidence": [
+      {
+        "url": "saved Phase 0 page f00571e5 (address in the database)",
+        "words": "Valstybės bepiločių orlaivių, išskyrus krašto apsaugos sistemos institucijų naudojamus valstybės bepiločius orlaivius, naudojimo tvarką nustato Vyriausybės įgaliota institucija",
+        "english": "The order for using state drones, except those of the defence system, is set by the body authorised by the government (art. 16 (9))"
+      }
+    ]
+  },
+  "sources": [],
+  "notFound": [
+    {
+      "what": "A TKA list of specific-category permits (naudojimo leidimai) or LUC holders",
+      "searched": [
+        "https://tka.lt/katalogas/bendra-informacija-2/ (all tabs read via Firecrawl; plain fetch answers 403)",
+        "site:tka.lt bepiločių orlaivių naudotojų sąrašas leidimai specialioji kategorija LUC",
+        "TKA išduoti bepiločių orlaivių skrydžių leidimai sąrašas"
+      ]
+    },
+    {
+      "what": "TKA open-data page",
+      "searched": [
+        "https://tka.lt/katalogas/atviru-duomenu-portalas/ (linked, not opened)"
+      ]
+    }
+  ],
+  "ownerQuestions": [
+    "TKA says a LUC holder may approve its own flights 'be TKA įsikišimo' (without TKA involvement), so Vilnius-style LUC programmes leave no public permit trace. Ask TKA for its LUC list?"
+  ]
+}

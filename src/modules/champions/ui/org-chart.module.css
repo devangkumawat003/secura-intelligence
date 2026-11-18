@@ -1,0 +1,105 @@
+/* Org chart on the account's Contacts tab (board V9_AccContacts). Tokens only. */
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rootNode {
+  padding: 10px var(--s5);
+  border-radius: var(--radius);
+  background: var(--c-accounts-soft);
+  color: var(--c-accounts);
+  font-weight: 600;
+  text-align: center;
+  max-width: 100%;
+}
+.stem {
+  width: 1px;
+  height: var(--s4);
+  background: var(--hairline);
+}
+.lead {
+  display: grid;
+  gap: var(--s2);
+  width: min(260px, 100%);
+}
+.units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s5) var(--s4);
+  align-items: start;
+  margin-top: var(--s2);
+}
+@media (max-width: 1100px) {
+  .units {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .units {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.unit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+  padding-top: var(--s3);
+  border-top: 2px solid var(--hairline);
+}
+.unitHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s2);
+  font-weight: 600;
+}
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px var(--s3);
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.person:hover {
+  border-color: var(--faint);
+}
+.person:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.person[data-tone="leads"] {
+  border-color: var(--c-leads);
+  background: var(--c-leads-soft);
+}
+.person[data-tone="accounts"] {
+  border-color: var(--c-accounts);
+  background: var(--c-accounts-soft);
+}
+.person[data-tone="contacts"] {
+  border-color: var(--c-contacts);
+  background: var(--c-contacts-soft);
+}
+.name {
+  font-weight: 600;
+}
+.title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--hairline);
+}

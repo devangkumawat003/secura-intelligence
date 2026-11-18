@@ -1,0 +1,39 @@
+{
+  "country": "RS",
+  "source_list": "Uprava za trezor list of public funds users (KJS, 31 Oct 2026) and the MUP list of police administrations, feed rs-full-uni - checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Port Governance Agency",
+      "native_name": "Agencija za upravljanje lukama",
+      "country": "RS",
+      "agency_type": "port_authority",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "checked_on": "2026-11-12",
+      "notes": "Uprava za trezor KJS list of 31 Oct 2026 (extract page 661d44f8): 'АГЕНЦИЈА ЗА УПРАВЉАЊЕ ЛУКАМА', JBKJS 85800, matični broj 17847422, PIB 108012345, Београд. Native name: Latin script, capitals fixed."
+    },
+    {
+      "name": "Airports of Serbia",
+      "native_name": "Aerodromi Srbije d.o.o. Niš",
+      "country": "RS",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "checked_on": "2026-11-12",
+      "notes": "Uprava za trezor KJS list of 31 Oct 2026 (extract page 661d44f8): 'Аеродроми Србије друштво с ограниченом одговорношћу Ниш', JBKJS 61233, matični broj 21168734, PIB 109362109, Ниш (Црвени крст). State airport company (Niš Constantine the Great and others). KJS name \"Аеродроми Србије друштво с ограниченом одговорношћу Ниш\". Native name: Latin script, capitals fixed."
+    },
+    {
+      "name": "Belgrade Nikola Tesla Airport",
+      "native_name": "Akcionarsko društvo Aerodrom Nikola Tesla Beograd",
+      "country": "RS",
+      "agency_type": "airport_operator",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://www.trezor.gov.rs/files/services/kjs/arhiva/2026/Spisak%20KJS_2026_10_31.xls",
+      "checked_on": "2026-11-12",
+      "notes": "Uprava za trezor KJS list of 31 Oct 2026 (extract page 661d44f8): 'АКЦИОНАРСКО ДРУШТВО АЕРОДРОМ НИКОЛА ТЕСЛА БЕОГРАД', JBKJS 81570, matični broj 07036540, PIB 100000539, Сурчин. Native name: Latin script, capitals fixed."
+    }
+  ]
+}

@@ -1,10 +1,8 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { Box, EmptyState, Heading, LayersIcon, Text } from "@razorpay/blade/components";
+import { EmptyState, PageHeader as KitPageHeader } from "@/shared/kit";
 import { NAV_ITEMS } from "./nav";
-import { EmptyStateIcon } from "./empty-state-icon";
 
+/** Page header (V7 kit). Same props as the old Blade header. */
 export function PageHeader({
   title,
   description,
@@ -14,27 +12,7 @@ export function PageHeader({
   description?: string;
   actions?: ReactNode;
 }) {
-  return (
-    <Box
-      display="flex"
-      alignItems="flex-start"
-      justifyContent="space-between"
-      gap="spacing.5"
-      marginBottom="spacing.7"
-    >
-      <Box>
-        <Heading as="h1" size="large">
-          {title}
-        </Heading>
-        {description && (
-          <Box marginTop="spacing.2" maxWidth="720px">
-            <Text color="surface.text.gray.muted">{description}</Text>
-          </Box>
-        )}
-      </Box>
-      {actions}
-    </Box>
-  );
+  return <KitPageHeader title={title} description={description} actions={actions} />;
 }
 
 /** Shell page for a menu item whose content arrives in a later phase. */
@@ -45,11 +23,7 @@ export function PlaceholderPage({ href }: { href: string }) {
   return (
     <>
       <PageHeader title={item.label} description={item.description} />
-      <EmptyState
-        asset={<EmptyStateIcon icon={LayersIcon} />}
-        title="Nothing here yet"
-        description={`This page is built in phase ${item.phase}.`}
-      />
+      <EmptyState title="Nothing here yet">{`This page is built in phase ${item.phase}.`}</EmptyState>
     </>
   );
 }

@@ -1,0 +1,160 @@
+{
+  "country": "FR",
+  "source_list": "DILA annuaire de l'administration (OFB, ONF, parcs nationaux, Conservatoire du littoral); SIRENE — checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "Coastal Conservatory",
+      "native_name": "Conservatoire du littoral",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Nouvelle-Aquitaine",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Conservatoire du littoral' (https://lannuaire.service-public.gouv.fr/gouvernement/665d5ccf-4a01-4d95-8226-5dc582b97dc2). SIRENE: SIREN 180005019 'CONSERVATOIRE DE L'ESPACE LITTORAL ET DES RIVAGES LACUSTRES', seat in Corderie royale, rue Audebert 17300 Rochefort (region from that address)."
+    },
+    {
+      "name": "French Biodiversity Agency (OFB)",
+      "native_name": "Office français de la biodiversité",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Île-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Office français de la biodiversité' (https://lannuaire.service-public.gouv.fr/gouvernement/e308ae1b-6b17-4428-a0bb-b43e7c951014). SIRENE: SIREN 130025919 'OFFICE FRANCAIS DE LA BIODIVERSITE (OFB)', seat in 12 cours Louis Lumière 94300 Vincennes (region from that address)."
+    },
+    {
+      "name": "National Forests Office (ONF)",
+      "native_name": "Office national des forêts",
+      "country": "FR",
+      "agency_type": "forestry",
+      "region": "Île-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Office national des forêts (ONF)' (https://lannuaire.service-public.gouv.fr/gouvernement/df4aad5f-3e53-44fe-9ddc-d03ade4ad99b). SIRENE: SIREN 662043116 'OFFICE NATIONAL DES FORETS (ONF)', seat in 2 B avenue du Général Leclerc 94700 Maisons-Alfort (region from that address)."
+    },
+    {
+      "name": "Guiana Amazonian Park",
+      "native_name": "Parc amazonien de Guyane",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Guyane",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc amazonien de Guyane' (https://lannuaire.service-public.gouv.fr/gouvernement/ffc9c178-5688-441a-968f-ff59ebe91a61). SIRENE: SIREN 200008431, seat in Remire-Montjoly (region from that address)."
+    },
+    {
+      "name": "Forêts National Park",
+      "native_name": "Parc national de forêts",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Grand Est",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national de forêts' (https://lannuaire.service-public.gouv.fr/gouvernement/c1538b4f-cae3-4601-ba5b-17d6cc67a37f). SIRENE: SIREN 130025935, seat in Arc-en-Barrois (region from that address)."
+    },
+    {
+      "name": "Guadeloupe National Park",
+      "native_name": "Parc national de la Guadeloupe",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Guadeloupe",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national de la Guadeloupe' (https://lannuaire.service-public.gouv.fr/gouvernement/4e070e92-cabd-4943-b980-99e8b47f7f17). SIRENE: SIREN 189710080, seat in Saint-Claude (region from that address)."
+    },
+    {
+      "name": "Réunion National Park",
+      "native_name": "Parc national de la Réunion",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "La Réunion",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national de la Réunion' (https://lannuaire.service-public.gouv.fr/gouvernement/cf7d2eae-81a7-4d4b-8ea3-e504f1996167). SIRENE: SIREN 200008357, seat in La Plaine-des-Palmistes (region from that address)."
+    },
+    {
+      "name": "Vanoise National Park",
+      "native_name": "Parc national de la Vanoise",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Auvergne-Rhône-Alpes",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national de la Vanoise' (https://lannuaire.service-public.gouv.fr/gouvernement/ef6c23d2-68b3-4fb2-8dc5-e3f44cdbb8b1). SIRENE: SIREN 187300033, seat in Chambéry (region from that address)."
+    },
+    {
+      "name": "Port-Cros National Park",
+      "native_name": "Parc national de Port-Cros",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national de Port-Cros' (https://lannuaire.service-public.gouv.fr/gouvernement/4fd7ad74-6839-493c-9bbf-f1712309262d). SIRENE: SIREN 188300057, seat in Hyères (region from that address)."
+    },
+    {
+      "name": "Calanques National Park",
+      "native_name": "Parc national des Calanques",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national des Calanques' (https://lannuaire.service-public.gouv.fr/gouvernement/c5611760-d3db-47a1-9d17-b5713bf9acef). SIRENE: SIREN 130016793 'ETABLISSEMENT PUBLIC DU PARC NATIONAL DES CALANQUES', seat in Marseille (region from that address)."
+    },
+    {
+      "name": "Cévennes National Park",
+      "native_name": "Parc national des Cévennes",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Occitanie",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national des Cévennes' (https://lannuaire.service-public.gouv.fr/gouvernement/6bc44db2-6f0e-4d4d-a7e4-b2fc6c036394). SIRENE: SIREN 184800050, seat in Florac Trois Rivières (region from that address)."
+    },
+    {
+      "name": "Écrins National Park",
+      "native_name": "Parc national des Écrins",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national des Écrins' (https://lannuaire.service-public.gouv.fr/gouvernement/6ce0a39f-65e0-41df-b2ce-b6946a62d47f). SIRENE: SIREN 180503013, seat in Gap (region from that address)."
+    },
+    {
+      "name": "Pyrénées National Park",
+      "native_name": "Parc national des Pyrénées",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Occitanie",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national des Pyrénées' (https://lannuaire.service-public.gouv.fr/gouvernement/e066d4ac-f4ce-42c9-bf48-cbb952698ce0). SIRENE: SIREN 186500047, seat in Tarbes (region from that address)."
+    },
+    {
+      "name": "Mercantour National Park",
+      "native_name": "Parc national du Mercantour",
+      "country": "FR",
+      "agency_type": "environment_agency",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=nom%3D%22Office%20fran%C3%A7ais%20de%20la%20biodiversit%C3%A9%22%20or%20nom%3D%22Office%20national%20des%20for%C3%AAts%20%28ONF%29%22%20or%20%28search%28nom%2C%22Parc%20national%22%29%20and%20type_organisme%3D%22%C3%89tablissement%20public%22%29%20or%20nom%3D%22Parc%20amazonien%20de%20Guyane%22%20or%20nom%3D%22Conservatoire%20du%20littoral%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [9e3af2f1]) lists 'Parc national du Mercantour' (https://lannuaire.service-public.gouv.fr/gouvernement/59d2f5c7-cffc-4ecf-a825-4f07b22455eb). SIRENE: SIREN 180600058, seat in Nice (region from that address)."
+    }
+  ]
+}

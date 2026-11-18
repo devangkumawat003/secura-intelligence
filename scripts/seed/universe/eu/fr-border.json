@@ -1,0 +1,114 @@
+{
+  "country": "FR",
+  "source_list": "DILA annuaire de l'administration (DNPAF and zonal border police) — checked 12 Nov 2026",
+  "rows": [
+    {
+      "name": "National Border Police Directorate (DNPAF)",
+      "native_name": "Direction nationale de la police aux frontières",
+      "country": "FR",
+      "agency_type": "border_guard",
+      "region": null,
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22dzpn%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22dz_paf%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22sgami%5C%22%25%22%20or%20nom%3D%22Direction%20nationale%20de%20la%20police%20aux%20fronti%C3%A8res%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [0756b36f]) lists 'Direction nationale de la police aux frontières' (https://lannuaire.service-public.gouv.fr/gouvernement/054adf88-db3c-49d0-9f30-7ec17eed1b02); central directorate, no address in the list, region blank. Also runs the police drone units (country-map C).",
+      "parent": "Police nationale"
+    },
+    {
+      "name": "Border Police, Paris airports",
+      "native_name": "Direction de la police aux frontières des aérodromes parisiens (Paris-Charles de Gaulle, du Bourget et de Paris-Orly)",
+      "country": "FR",
+      "agency_type": "border_guard",
+      "region": "Île-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22dzpn%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22dz_paf%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22sgami%5C%22%25%22%20or%20nom%3D%22Direction%20nationale%20de%20la%20police%20aux%20fronti%C3%A8res%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [0756b36f]) lists 'Direction de la police aux frontières des aérodromes parisiens (Paris-Charles de Gaulle, du Bourget et de Paris-Orly)' (https://lannuaire.service-public.gouv.fr/ile-de-france/val-de-marne/af7660a5-81a4-4f3c-b7f3-14c751ef585e). Region from the directory address (commune 94054).",
+      "parent": "Direction nationale de la police aux frontières"
+    },
+    {
+      "name": "Border Police, Antilles",
+      "native_name": "Direction zonale de la police aux frontières - Antilles",
+      "country": "FR",
+      "agency_type": "border_guard",
+      "region": "Martinique",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22dzpn%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22dz_paf%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22sgami%5C%22%25%22%20or%20nom%3D%22Direction%20nationale%20de%20la%20police%20aux%20fronti%C3%A8res%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [0756b36f]) lists 'Direction zonale de la police aux frontières - Antilles' (https://lannuaire.service-public.gouv.fr/martinique/martinique/838e2fa9-b2f3-4725-9ee6-4fcdbd19a4d5). Region from the directory address (commune 97209).",
+      "parent": "Direction nationale de la police aux frontières"
+    },
+    {
+      "name": "Border Police, Ouest",
+      "native_name": "Direction zonale de la police aux frontières - Ouest",
+      "country": "FR",
+      "agency_type": "border_guard",
+      "region": "Bretagne",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22dzpn%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22dz_paf%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22sgami%5C%22%25%22%20or%20nom%3D%22Direction%20nationale%20de%20la%20police%20aux%20fronti%C3%A8res%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [0756b36f]) lists 'Direction zonale de la police aux frontières - Ouest' (https://lannuaire.service-public.gouv.fr/bretagne/ille-et-vilaine/80540d74-863e-46df-84d0-e8d98d05ab6e). Region from the directory address (commune 35238).",
+      "parent": "Direction nationale de la police aux frontières"
+    },
+    {
+      "name": "Border Police, Sud-Ouest",
+      "native_name": "Direction zonale de la police aux frontières - Sud-Ouest",
+      "country": "FR",
+      "agency_type": "border_guard",
+      "region": "Nouvelle-Aquitaine",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22dzpn%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22dz_paf%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22sgami%5C%22%25%22%20or%20nom%3D%22Direction%20nationale%20de%20la%20police%20aux%20fronti%C3%A8res%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [0756b36f]) lists 'Direction zonale de la police aux frontières - Sud-Ouest' (https://lannuaire.service-public.gouv.fr/nouvelle-aquitaine/gironde/e9563caf-d03a-4c6c-b4f3-f953eb7712d4). Region from the directory address (commune 33063).",
+      "parent": "Direction nationale de la police aux frontières"
+    },
+    {
+      "name": "Border Police, Sud-Est",
+      "native_name": "Service zonal de la police aux frontières - Sud-Est",
+      "country": "FR",
+      "agency_type": "border_guard",
+      "region": "Auvergne-Rhône-Alpes",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22dzpn%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22dz_paf%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22sgami%5C%22%25%22%20or%20nom%3D%22Direction%20nationale%20de%20la%20police%20aux%20fronti%C3%A8res%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [0756b36f]) lists 'Service zonal de la police aux frontières - Sud-Est' (https://lannuaire.service-public.gouv.fr/auvergne-rhone-alpes/rhone/5f874d5c-df8f-4d89-87b8-7c4be96451a0). Region from the directory address (commune 69383).",
+      "parent": "Direction nationale de la police aux frontières"
+    },
+    {
+      "name": "Border Police, Nord",
+      "native_name": "Service zonal de la police aux frontières - Nord",
+      "country": "FR",
+      "agency_type": "border_guard",
+      "region": "Hauts-de-France",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22dzpn%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22dz_paf%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22sgami%5C%22%25%22%20or%20nom%3D%22Direction%20nationale%20de%20la%20police%20aux%20fronti%C3%A8res%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [0756b36f]) lists 'Service zonal de la police aux frontières (SZPAF) - Nord' (https://lannuaire.service-public.gouv.fr/hauts-de-france/nord/c2e08222-235f-40b9-ba72-c8c1ac148ad4). Region from the directory address (commune 59350).",
+      "parent": "Direction nationale de la police aux frontières"
+    },
+    {
+      "name": "Border Police, Sud",
+      "native_name": "Service zonal de la police aux frontières - Sud",
+      "country": "FR",
+      "agency_type": "border_guard",
+      "region": "Provence-Alpes-Côte d'Azur",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22dzpn%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22dz_paf%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22sgami%5C%22%25%22%20or%20nom%3D%22Direction%20nationale%20de%20la%20police%20aux%20fronti%C3%A8res%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [0756b36f]) lists 'Service zonal de la police aux frontières (SZPAF) - Sud' (https://lannuaire.service-public.gouv.fr/provence-alpes-cote-d-azur/bouches-du-rhone/0ec9c7bb-fe27-473e-b2d6-78cd994e9f38). Region from the directory address (commune 13214).",
+      "parent": "Direction nationale de la police aux frontières"
+    },
+    {
+      "name": "Border Police, Est",
+      "native_name": "Service zonal de la police aux frontières - Est",
+      "country": "FR",
+      "agency_type": "border_guard",
+      "region": "Grand Est",
+      "domain": null,
+      "proof_url": "https://api-lannuaire.service-public.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?limit=100&select=nom%2Ccode_insee_commune%2Curl_service_public&where=pivot%20like%20%22%25%5C%22dzpn%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22dz_paf%5C%22%25%22%20or%20pivot%20like%20%22%25%5C%22sgami%5C%22%25%22%20or%20nom%3D%22Direction%20nationale%20de%20la%20police%20aux%20fronti%C3%A8res%22&order_by=nom",
+      "checked_on": "2026-11-12",
+      "notes": "DILA directory (saved [0756b36f]) lists 'Service zonal de la police aux frontières (SZPAF)- Est' (https://lannuaire.service-public.gouv.fr/grand-est/moselle/36f95744-9746-4818-9a87-af70dd0bb530). Region from the directory address (commune 57463).",
+      "parent": "Direction nationale de la police aux frontières"
+    }
+  ]
+}

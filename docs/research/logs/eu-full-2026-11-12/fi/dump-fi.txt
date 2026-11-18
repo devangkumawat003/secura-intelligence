@@ -1,0 +1,1066 @@
+
+========== ACCOUNT b4adbb30-dbf7-4ac5-a064-f053296633f2 · National Police Board | Poliisihallitus · 10 facts waiting
+
+#1 dock · second reader: wrong · {"count":220}
+   page: From Annoying and Invasive Buzzer to a Useful Tool – Drones to Assist People - Oamk Journal · https://oamkjournal.oamk.fi/2022/from-annoying-and-invasive-buzzer-to-a-useful-tool-drones-to-assist-people/ · published 2022-11-04 · [c76a48d9-5cb2-450d-a931-0c6f343b218f]
+   - count = 220 · words: "Around 500 trained pilots in the Finnish police force operate with more than 220 drones."
+     second reader: 220 is the number of drones, not docks; the passage states no dock count.
+   ids: 93558115-a024-427a-89ac-8d0ad9edd101
+
+#2 stage · second reader: wrong · {"stage":"intent"}
+   page: Poliisin päivä Paimiossa - Paimio · https://www.paimio.fi/event/poliisin-paiva-paimiossa/ · published 2026-07-10 · [4395b83b-ca48-4c5c-b7f4-a005a9c4912a]
+   - stage = "intent" · words: "Poliisin droonitoimintaan pääsee tutustumaan kello 11.15 ja kello 13, kun poliisin drooni lennähtää ilmaan lentonäytöksessä."
+     EN: "Visitors can learn about police drone operations at 11:15 and 13:00, when the police drone takes off in a flight demonstration."
+     second reader: The page describes a drone flight demonstration; a demonstration alone does not justify the intent stage.
+   - date = "2026-08-29" · words: "29.8.2026 klo 10:00–14:00"
+     EN: "29.8.2026, 10:00–14:00"
+     second reader: The page states the event date and time as 29.8.2026 klo 10:00–14:00.
+   ids: 8e92c434-de36-44dc-bfc6-e612dc2894c9,146d661b-c81d-4b41-8d54-58be6a7dcc55  (date row: 146d661b-c81d-4b41-8d54-58be6a7dcc55)
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Poliisi otti rikoksesta epäillyn kiinni dronen avulla Oulussa (Wayback Machine copy of 2026-04-24) · https://web.archive.org/web/20260424010212/https://poliisi.fi/-/poliisi-otti-rikoksesta-epaillyn-kiinni-dronen-avulla-oulussa · published 2026-04-24 · [2ee4fd19-abe1-4890-89e6-a2ec8da9c3eb]
+   - stage = "deployed" · words: "Lähistöllä ollut toinen poliisipartio otti käyttöön poliisipartion varusteena olleen dronen ja jäljitti sen avulla pakenijan."
+     EN: "A nearby second police patrol used the drone that was part of the police patrol's equipment and tracked the fugitive with it."
+     second reader: Teksti kertoo, että partio otti käyttöön varusteena olleen dronen ja jäljitti sen avulla pakenijan.
+   ids: ef236bd1-048d-4597-a525-419dc5d525c6
+
+#4 stage · second reader: ok · {"stage":"intent"}
+   page: Viranomaiset suunnittelevat droonihälytysjärjestelmää 112-sovellukseen · https://www.suurkeuruu.fi/uutiset/art-2000011920377.html · published 2026-04-03 · [c27a36c2-5129-4c6a-ac02-b86ab1647ec9]
+   - stage = "intent" · words: "hätäkeskuslaitoksen 112 Suomi-sovellukseen kehitetään ominaisuutta, joka varoittaisi ilmasta uhkaavasta vaarasta."
+     EN: "A feature is being developed for the Emergency Response Centre Agency’s 112 Suomi app that would warn of danger from the air."
+     second reader: The text says a warning feature is being developed, supporting intent.
+   ids: 46f1b110-d08a-4f8a-a9d3-3f2e02684567
+
+#5 stage · second reader: ok · {"stage":"procurement"} · (old)
+   page: UAS- havainnointijärjestelmä · https://ted.europa.eu/en/notice/-/detail/438246-2025 · published 2025-07-07 · [7557fb5f-eb83-46e1-8505-e507ef270bc8]
+   - stage = "procurement" · words: "Awarded to: Frontline Responses Finland Oy"
+     EN: "Awarded to: Frontline Responses Finland Oy"
+     second reader: The notice identifies a procurement awardee, supporting the procurement stage.
+   - date = "2025-06-09" · words: "Contract concluded: 2025-06-09"
+     EN: "Contract concluded: 2025-06-09"
+     second reader: The quoted contract-concluded date is 2025-06-09.
+   ids: 4afb9ca5-7b36-47b0-a177-74c7b34bf997,dc89999a-9e8b-463e-8007-a10c830a7efe  (date row: dc89999a-9e8b-463e-8007-a10c830a7efe)
+
+#6 stage · second reader: ok · {"stage":"deployed"}
+   page: Poliisin kuvauskopteri nousee ilmaan joka päivä ja toiminnassa ollaan maailman huipulla – droneilla säästetään rahaa ja aikaa ja pelastetaan ihmishenkiä (Wayback Machine copy of 2026-07-03) · https://web.archive.org/web/20260703082514/https://poliisi.fi/-/poliisin-kuvauskopteri-nousee-ilmaan-joka-paiva-ja-toiminnassa-ollaan-maailman-huipulla-droneilla-saastetaan-rahaa-ja-aikaa-ja-pelastetaan-ihmishenkia · published 2023-02-28 · [c63542b6-e89b-4bcb-a710-321f673e1cdc]
+   - stage = "deployed" · words: "Poliisi käyttää miehittämättömiä ilma-aluksia (UAS, Unmanned Aircraft System), eli droneja operatiivisessa toiminnassaan joka päivä."
+     EN: "The Police use unmanned aircraft (UAS, Unmanned Aircraft System), or drones, in their operational activities every day."
+     second reader: The page says police use drones in operational work every day, supporting deployed.
+   ids: 392ce7b4-1b47-4aab-9166-e0b80adc5bdb
+
+#7 stage · second reader: ok · {"stage":"procurement"}
+   page: Poliisin kuvauskopteri nousee ilmaan joka päivä ja toiminnassa ollaan maailman huipulla – droneilla säästetään rahaa ja aikaa ja pelastetaan ihmishenkiä (Wayback Machine copy of 2026-07-03) · https://web.archive.org/web/20260703082514/https://poliisi.fi/-/poliisin-kuvauskopteri-nousee-ilmaan-joka-paiva-ja-toiminnassa-ollaan-maailman-huipulla-droneilla-saastetaan-rahaa-ja-aikaa-ja-pelastetaan-ihmishenkia · published 2023-02-28 · [c63542b6-e89b-4bcb-a710-321f673e1cdc]
+   - stage = "procurement" · words: "Vuonna 2015 poliisi osti ensimmäisen kuvauskopterin tekniseen tutkintaan."
+     EN: "In 2015, the Police bought their first camera drone for technical investigations."
+     second reader: The page says police bought its first camera drone in 2015, justifying procurement.
+   - date = "2015" · words: "Vuonna 2015 poliisi osti ensimmäisen kuvauskopterin tekniseen tutkintaan."
+     EN: "In 2015, the Police bought their first camera drone for technical investigations."
+     second reader: The passage explicitly states 2015.
+   ids: 744d49f7-0225-4e6b-89f7-ca1c24e64123,342de5dd-3197-4d76-9753-e083acf7f310  (date row: 342de5dd-3197-4d76-9753-e083acf7f310)
+
+#8 stage · second reader: wrong · {"stage":"deployed"}
+   page: From Annoying and Invasive Buzzer to a Useful Tool – Drones to Assist People - Oamk Journal · https://oamkjournal.oamk.fi/2022/from-annoying-and-invasive-buzzer-to-a-useful-tool-drones-to-assist-people/ · published 2022-11-04 · [c76a48d9-5cb2-450d-a931-0c6f343b218f]
+   - stage = "deployed" · words: "They use drones as tools to support their actions and make the workplace safer."
+     second reader: The passage says police use drones, but does not establish that the programme is deployed under the stage rules.
+   ids: d1a96184-f0a2-4eb6-992a-e5185a2a86cc
+
+#9 money/tender · second reader: ok · {"tender.deadline":"2026-04-22"} · (old)
+   page: UAS- laitteet puitejärjestely · https://ted.europa.eu/en/notice/-/detail/182662-2026 · published 2026-03-17 · [7dfb20ba-9050-4a5a-bd01-533815aba50d]
+   - tender.deadline = "2026-04-22" · words: "Deadline for tenders: 2026-04-22"
+     second reader: The page gives the deadline as 2026-04-22.
+   ids: 28e2239f-94d5-4037-8078-35879fae367a
+
+#10 money/tender · second reader: ok · {"tender.estimatedValue":6059520} · (old)
+   page: UAS- havainnointijärjestelmä · https://ted.europa.eu/en/notice/-/detail/438246-2025 · published 2025-07-07 · [7557fb5f-eb83-46e1-8505-e507ef270bc8]
+   - tender.estimatedValue = 6059520 · words: "Awarded value: 6059520 EUR"
+     EN: "Awarded value: 6059520 EUR"
+     second reader: The quoted text states the awarded value as 6059520 EUR.
+   ids: 9203d95b-39c3-4dc6-808a-6fbec438d72c
+
+========== ACCOUNT 3c38ddaf-35ef-45f3-bf0f-69e3ff521a4d · Finnish Border Guard | Rajavartiolaitos · 34 facts waiting
+
+#1 dock · second reader: missed · {"vendor":"Sensofusion Oy"} · (old)
+   page: Gränsbevakningsväsendet anskaffar antidrönarsystem - investeringen på 5 miljoner euro förstärker Finlands gränssäkerhet (Wayback Machine copy of 2026-06-17) · https://web.archive.org/web/20260617134607/https://raja.fi/sv/-/gransbevakningsvasendet-anskaffar-antidronarsystem-investeringen-pa-5-miljoner-euro-forstarker-finlands-granssakerhet · published 2026-03-24 · [8d503c6e-7273-4084-8fcb-03e4b55d5e7e]
+   - vendor = "Sensofusion Oy" · words: "Gränsbevakningsväsendet och finska Sensofusion Oy har avtalat om leverans av ett antidrönarsystem för Gränsbevakningsväsendet."
+     second reader: Found by the second reader.
+   ids: b079e3f9-33bc-4efe-856b-c6947ee4a923
+
+#2 dock · second reader: wrong · {"count":40}
+   page: Unmanned Aircraft Systems I2 (2 - 10 kg) · https://ted.europa.eu/en/notice/-/detail/730928-2023 · published 2023-12-01 · [d1ced1e3-74fa-4d74-922b-e9c77e74cef9]
+   - count = 40 · words: "The target number (40 - 50) of purchased UA-systems shall depend on the price of the systems."
+     second reader: The target is a range of 40–50 systems, not an exact count of 40.
+   ids: ec3151ca-c9a4-4d9f-9507-993f8cc5fcc6
+
+#3 dock · second reader: missed · {"vendor":"Schiebel","model":"Camcopter S-100"} · (old)
+   page: Rajavartiolaitos hankkii miehittämättömän ilmailun järjestelmiä raja- ja meriturvallisuustehtäviin | lentoposti.fi · http://www.lentoposti.fi/uutiset/rajavartiolaitos_hankkii_miehitt_m_tt_m_n_ilmailun_j_rjestelmi_raja_ja_meriturvallisuusteht_viin · published 2026-11-05 · [e5916755-ad46-430f-939d-0f756990fbd4]
+   - vendor = "Schiebel" · words: "sen käytössä oli eri merivartioasemilla sekä ulkovartiolaiva Turvalla Euroopan meriturvallisuusvirasto EMSA:lta lainattu Schiebel Camcopter S-100 -järjestelmä"
+     second reader: Found by the second reader.
+   - model = "Camcopter S-100" · words: "sen käytössä oli eri merivartioasemilla sekä ulkovartiolaiva Turvalla Euroopan meriturvallisuusvirasto EMSA:lta lainattu Schiebel Camcopter S-100 -järjestelmä"
+     second reader: Found by the second reader.
+   ids: f5b820d8-e285-45ab-b2aa-ab660422b4e6,90e6fd57-1865-4464-9e26-b3c5960b2bd0
+
+#4 stage · second reader: - · {"stage":"ended"} · (old)
+   page: Micro-UAS Procurement · https://ted.europa.eu/en/notice/-/detail/730122-2026 · published 2026-10-22 · [3bebe928-8bd8-422d-b1b3-c5ca007e1b81]
+   - stage = "ended" · words: "The Contracting Authority has found the set technical requirements of the procurement to be unnecessarily strict, and will thus cancel the procurement."
+   ids: 6d516496-7c56-4911-be6e-2b3360b30eeb
+
+#5 stage · second reader: ok · {"stage":"intent"} · (old)
+   page: EU grants Finland €32 million for Border Guard counter-drone systems · https://nordicdefencesector.com/en/article/eu-grants-finland-32-million-for-border-guard-counter-drone-systems · published 2026-10-16 · [8e053d1d-f181-4537-971e-df5967e6f19a]
+   - stage = "intent" · words: "Finland will receive €32 million from the European Union to buy drone surveillance and counter-drone systems for the Finnish Border Guard."
+     second reader: The future purchase is stated as an intention, not a completed procurement or deployment.
+   ids: fa880aec-7b4c-441c-a7ea-73ada4573305
+
+#6 stage · second reader: wrong · {"stage":"deployed"} · (old)
+   page: Rajavartiolaitos: Uutta tietoa Pellingin droonista · https://www.mtvuutiset.fi/artikkeli/rajavartiolaitos-uutta-tietoa-pellingin-droonista/9390848 · published 2026-09-10 · [f69df9ad-76d5-4e69-9f90-3ba7f46e75df]
+   - stage = "deployed" · words: "Rajavartiolaitos tutkii droonilöytöä alueloukkauksena."
+     EN: "The Finnish Border Guard is investigating the drone discovery as a territorial violation."
+     second reader: The sentence says the Border Guard is investigating the drone discovery as a territorial violation; it does not say a drone programme is deployed.
+   - date = "2026-09-10" · words: "Julkaistu 10.09.2026 15:46"
+     EN: "Published 10.09.2026 15:46"
+     second reader: The publication line gives 10.09.2026, equivalent to 2026-09-10.
+   ids: 8f6e23b9-1601-4a50-9be6-f1dc9b40c88e,89d964dc-6516-46a8-9d84-8ab72bb959a4  (date row: 89d964dc-6516-46a8-9d84-8ab72bb959a4)
+
+#7 stage · second reader: wrong · {"stage":"deployed"} · (old)
+   page: Rajavartiolaitos: Näin Pellingistä löydetty drooni todennäköisesti tuli Suomeen · https://www.is.fi/kotimaa/art-2000012265709.html · published 2026-09-10 · [28b1a4d7-d737-4661-87e3-1f5d04a114b1]
+   - stage = "deployed" · words: "Rajavartiolaitos kertoo edenneensä Pellingistä 1. syyskuuta löytyneeseen drooniin liittyvässä esitutkinnassa."
+     EN: "The Finnish Border Guard says it has progressed in the preliminary investigation related to the drone found in Pelling on September 1."
+     second reader: The passage says the Border Guard has made progress in an investigation, not that a drone programme is deployed.
+   ids: 4f3ce53e-2b03-4e40-bb0d-17972c0a54e7
+
+#8 stage · second reader: ok · {"stage":"procurement"}
+   page: droonit Archives - Siivet · https://siivet.fi/tag/droonit/ · published 2026-05-26 · [1067bb61-6a77-4612-b8ed-07dc287d0f4c]
+   - stage = "procurement" · words: "Rajavartiolaitos ja suomalainen Sensofusion Oy ovat sopineet vastadroonijärjestelmän toimittamisesta Rajavartiolaitokselle."
+     EN: "The Finnish Border Guard and Finnish company Sensofusion Oy have agreed on the delivery of a counter-drone system to the Finnish Border Guard."
+     second reader: The page says the Border Guard and Sensofusion agreed to supply the counter-drone system, supporting procurement.
+   ids: 728815e3-ca72-428e-842e-46e2912a7094
+
+#9 stage · second reader: ok · {"stage":"procurement"}
+   page: EU-rahoituksella hankittu älykäs teknologia tehostaa rajavalvontaa - Kainuun liitto · https://kainuunliitto.fi/eu-rahoituksella-hankittu-alykas-teknologia-tehostaa-rajavalvontaa/ · published 2026-04-13 · [8617b301-383a-4682-a68d-6a750dfd92d2]
+   - stage = "procurement" · words: "Rajojenvalvontatekniikka-hanke on jo hankkinut ensimmäiset uudet droonit."
+     EN: "The Border Surveillance Technology project has already acquired its first new drones."
+     second reader: The page says the project has already acquired its first new drones; an acquisition supports procurement.
+   ids: 09f25296-81c4-42e8-9ee8-b98405c2ccff
+
+#10 stage · second reader: wrong · {"stage":"deployed"}
+   page: Iitin metsästä löytyi drooni – poliisi ja puolustusvoimat räjäyttivät taistelukärjen, ääni tallentui videolle · https://yle.fi/a/74-20220082 · published 2026-04-11 · [3c20474c-813a-40c9-87fa-2c405e93134e]
+   - stage = "deployed" · words: "Rajavartiolaitos selvittää epäiltyä alueloukkkausta."
+     EN: "The Border Guard is investigating a suspected territorial violation."
+     second reader: The passage says the Border Guard is investigating a suspected territorial violation, not that it has deployed a drone programme.
+   ids: 0300cf19-623a-4d37-8ea5-ea6d32aa5162
+
+#11 stage · second reader: wrong · {"stage":"deployed"}
+   page: Parikkalasta Pyhäjärveltä löytyi drooni – Yle kävi lähistöllä · https://yle.fi/a/74-20218404 · published 2026-03-31 · [97e83d15-aef2-4fda-bf4b-d4802ed101dc]
+   - stage = "deployed" · words: "Rajavartiolaitos havaitsi tiistaina aamulla miehittämättömän ilma-aluksen Parikkalan kunnan alueella sijaitsevan Pyhäjärven jäällä."
+     EN: "The Finnish Border Guard observed an unmanned aircraft on Tuesday morning on the ice of Lake Pyhäjärvi, located in the municipality of Parikkala."
+     second reader: The passage says the Border Guard observed an aircraft; it does not establish a deployed drone programme.
+   ids: c74986d6-72dc-461e-b02c-88d16ba73403
+
+#12 stage · second reader: ok · {"stage":"procurement"} · (old)
+   page: Gränsbevakningsväsendet anskaffar antidrönarsystem - investeringen på 5 miljoner euro förstärker Finlands gränssäkerhet (Wayback Machine copy of 2026-06-17) · https://web.archive.org/web/20260617134607/https://raja.fi/sv/-/gransbevakningsvasendet-anskaffar-antidronarsystem-investeringen-pa-5-miljoner-euro-forstarker-finlands-granssakerhet · published 2026-03-24 · [8d503c6e-7273-4084-8fcb-03e4b55d5e7e]
+   - stage = "procurement" · words: "Gränsbevakningsväsendet och finska Sensofusion Oy har avtalat om leverans av ett antidrönarsystem för Gränsbevakningsväsendet."
+     EN: "The Finnish Border Guard and Finland's Sensofusion Oy have agreed on the delivery of an anti-drone system for the Finnish Border Guard."
+     second reader: The parties have agreed on delivery of the system, which supports procurement.
+   - date = "2026-03-24" · words: "Avtalet mellan Gränsbevakningsväsendet och Sensofusion Oy undertecknades 24.3.2026."
+     EN: "The agreement between the Finnish Border Guard and Sensofusion Oy was signed on 24 March 2026."
+     second reader: The passage states the agreement was signed on 24.3.2026.
+   ids: e175ab84-32c0-4d16-bdee-efb5d45f18fa,5483d4a3-bf6c-4f26-80b2-fb4a6a3d9e26  (date row: 5483d4a3-bf6c-4f26-80b2-fb4a6a3d9e26)
+
+#13 stage · second reader: ok · {"stage":"procurement"}
+   page: Unmanned Aircraft Systems I2 (2 - 10 kg) · https://ted.europa.eu/en/notice/-/detail/356814-2024 · published 2024-06-17 · [8702c684-0896-4eec-80db-f44919ca660a]
+   - stage = "procurement" · words: "requested for tenders regarding Unmanned Aircraft Systems (UAS) for operational use in border environment"
+     second reader: The page describes a tender request, which supports procurement.
+   ids: 4fcab87a-a13d-4dba-b487-1a14026e6c01
+
+#14 stage · second reader: ok · {"stage":"procurement"}
+   page: Unmanned Aircraft Systems <2kg · https://ted.europa.eu/en/notice/-/detail/214436-2024 · published 2024-04-11 · [a77e7b5c-1baf-4cb1-91d7-30cd9a2495de]
+   - stage = "procurement" · words: "Awarded to: Skydata Oy"
+     second reader: The awarded supplier and concluded contract support procurement.
+   - date = "2024-03-25" · words: "Contract concluded: 2024-03-25"
+     second reader: The page gives the contract conclusion date as 2024-03-25.
+   ids: 61c77cb3-ca85-4bb6-b47c-d579d690c659,966588d0-c4f0-45b4-887e-b0de25c0795f  (date row: 966588d0-c4f0-45b4-887e-b0de25c0795f)
+
+#15 stage · second reader: ok · {"stage":"intent"}
+   page: Unmanned Aircraft Systems I2 (2 - 10 kg) · https://ted.europa.eu/en/notice/-/detail/730928-2023 · published 2023-12-01 · [d1ced1e3-74fa-4d74-922b-e9c77e74cef9]
+   - stage = "intent" · words: "The Finnish Border Guard (later also Contracting Authority) is planning to procure Unmanned Aircraft Systems (UAS) for operational use in border environment in accordance with this invitation and its appendices."
+     second reader: “Is planning to procure” supports intent under the stage rules.
+   ids: b954cb80-5f75-41b7-9aae-450388fcf2b3
+
+#16 stage · second reader: ok · {"stage":"procurement"}
+   page: Unmanned Aircraft Systems <2kg · https://ted.europa.eu/en/notice/-/detail/695934-2023 · published 2023-11-16 · [238bf07a-fee1-49df-adfd-0a68341bd1d3]
+   - stage = "procurement" · words: "The Finnish Border Guard (Contracting Authority, Buyer) requests tenders for portable Unmanned Aircraft Systems (UAS) in accordance with the terms of this Call for Tenders and its appendices."
+     second reader: The request for tenders supports procurement stage.
+   ids: cabbf16b-601d-46cb-ab48-2721c0b31ed4
+
+#17 money/tender · second reader: - · {"tender.estimatedValue":"450000 EUR"} · (old)
+   page: Micro-UAS Procurement · https://ted.europa.eu/en/notice/-/detail/730122-2026 · published 2026-10-22 · [3bebe928-8bd8-422d-b1b3-c5ca007e1b81]
+   - tender.estimatedValue = "450000 EUR" · words: "Estimated value: 450000 EUR"
+   ids: 6e84c80e-4966-41e2-ad5c-929478fa7386
+
+#18 money/grant · second reader: ok · {"grant.amount":"€32 million","grant.programme":"Border Management and Visa Instrument (BMVI)"} · (old)
+   page: EU grants Finland €32 million for Border Guard counter-drone systems · https://nordicdefencesector.com/en/article/eu-grants-finland-32-million-for-border-guard-counter-drone-systems · published 2026-10-16 · [8e053d1d-f181-4537-971e-df5967e6f19a]
+   - grant.amount = "€32 million" · words: "Finland will receive €32 million from the European Union to buy drone surveillance and counter-drone systems for the Finnish Border Guard."
+     second reader: The page states that Finland will receive €32 million for the systems.
+   - grant.programme = "Border Management and Visa Instrument (BMVI)" · words: "The money comes from the EU’s Border Management and Visa Instrument (BMVI)."
+     second reader: The page names the Border Management and Visa Instrument (BMVI).
+   ids: 02f5f272-5051-4f52-bd63-20e0ef48c696,8d0018a4-14fa-4227-a53a-6314228df7cc
+
+#19 money/tender · second reader: ok · {"tender.estimatedValue":"450 000 €"} · (old)
+   page: Micro-UAS Procurement · https://ted.europa.eu/en/notice/-/detail/353099-2026 · published 2026-05-22 · [a91218d3-8fff-403d-80d3-2bdaea346189]
+   - tender.estimatedValue = "450 000 €" · words: "The total estimated value of this procurement is 450 000 €."
+     second reader: The quoted sentence states the estimated value as 450 000 €.
+   ids: 69745377-077f-4d77-bb4b-f0499e2f6544
+
+#20 money/grant · second reader: ok · {"grant.programme":"BMVI"}
+   page: EU-rahoituksella hankittu älykäs teknologia tehostaa rajavalvontaa - Kainuun liitto · https://kainuunliitto.fi/eu-rahoituksella-hankittu-alykas-teknologia-tehostaa-rajavalvontaa/ · published 2026-04-13 · [8617b301-383a-4682-a68d-6a750dfd92d2]
+   - grant.programme = "BMVI" · words: "Tuki myönnettiin EU:n sisäasioiden EUSA-rahaston rajaturvallisuuden ja viisumipolitiikan rahoitustukiväline BMVI:stä"
+     EN: "The support was granted from BMVI, the EU Home Affairs EUSA Fund’s financial support instrument for border security and visa policy."
+     second reader: The cited passage identifies BMVI as the funding instrument.
+   ids: e4f17b08-97d2-44c6-b907-2a2fa381c5b6
+
+#21 money/grant · second reader: missed · {"grant.amount":"90 prosenttia"}
+   page: EU-rahoituksella hankittu älykäs teknologia tehostaa rajavalvontaa - Kainuun liitto · https://kainuunliitto.fi/eu-rahoituksella-hankittu-alykas-teknologia-tehostaa-rajavalvontaa/ · published 2026-04-13 · [8617b301-383a-4682-a68d-6a750dfd92d2]
+   - grant.amount = "90 prosenttia" · words: "Tuki kattaa 90 prosenttia hankkeen kokonaisbudjetista."
+     second reader: Found by the second reader.
+   ids: a9f5679e-5b3f-48de-a6d6-bdae3ab193cd
+
+#22 money/grant · second reader: missed · {"grant.amount":"90%"} · (old)
+   page: Gränsbevakningsväsendet anskaffar antidrönarsystem - investeringen på 5 miljoner euro förstärker Finlands gränssäkerhet (Wayback Machine copy of 2026-06-17) · https://web.archive.org/web/20260617134607/https://raja.fi/sv/-/gransbevakningsvasendet-anskaffar-antidronarsystem-investeringen-pa-5-miljoner-euro-forstarker-finlands-granssakerhet · published 2026-03-24 · [8d503c6e-7273-4084-8fcb-03e4b55d5e7e]
+   - grant.amount = "90%" · words: "Investeringen är cirka fem miljoner euro och Europeiska unionen finansierar 90% av den."
+     second reader: Found by the second reader.
+   - grant.amount = "cirka fem miljoner euro" · words: "Investeringen är cirka fem miljoner euro och Europeiska unionen finansierar 90% av den."
+     second reader: Found by the second reader.
+   ids: d1cdd348-19e3-46f3-92e2-6c9518bdb91e,5f8a8f0c-278b-4dec-ad70-dcac1fba366e
+
+#23 money/tender · second reader: ok · {"tender.estimatedValue":2000000} · (old)
+   page: UAS I1-järjestelmän hankinta · https://ted.europa.eu/en/notice/-/detail/861534-2025 · published 2025-12-24 · [110d8508-7ce6-41bb-b6f5-48af6fd63248]
+   - tender.estimatedValue = 2000000 · words: "Awarded value: 2000000 EUR"
+     second reader: The page states an awarded value of 2000000 EUR.
+   ids: 046f6791-c7dd-47e7-a118-b51c222dc127
+
+#24 money/tender · second reader: missed · {"tender.reference":"742148-2025"} · (old)
+   page: UAS I1-järjestelmän hankinta · https://ted.europa.eu/en/notice/-/detail/742148-2025 · published 2025-11-10 · [9f271e01-ccca-4238-8009-9c2722f7c29f]
+   - tender.reference = "742148-2025" · words: "TED notice 742148-2025 (cn-standard)"
+     second reader: Found by the second reader.
+   ids: 8a10d37f-f7bf-4540-bf0b-4a4a861e823a
+
+#25 money/tender · second reader: wrong · {"tender.estimatedValue":4000000}
+   page: Unmanned Aircraft Systems I2 (2 - 10 kg) · https://ted.europa.eu/en/notice/-/detail/356814-2024 · published 2024-06-17 · [8702c684-0896-4eec-80db-f44919ca660a]
+   - tender.estimatedValue = 4000000 · words: "Awarded value: 4000000 EUR"
+     second reader: The amount is stated as an awarded value, not an estimated value.
+   - date = "2024-06-11" · words: "Contract concluded: 2024-06-11"
+     second reader: The stated contract conclusion date is 2024-06-11.
+   ids: ba0429e2-8e93-4c94-940d-05ae5545f607,3db09074-f582-4b6d-99ad-dde586c326fa  (date row: 3db09074-f582-4b6d-99ad-dde586c326fa)
+
+#26 money/tender · second reader: ok · {"tender.estimatedValue":400000}
+   page: Unmanned Aircraft Systems <2kg · https://ted.europa.eu/en/notice/-/detail/214436-2024 · published 2024-04-11 · [a77e7b5c-1baf-4cb1-91d7-30cd9a2495de]
+   - tender.estimatedValue = 400000 · words: "Estimated value: 400000 EUR"
+     second reader: The page states “Estimated value: 400000 EUR”.
+   ids: bff63dbc-068d-4cea-9034-f4ac938ee2a0
+
+#27 money/tender · second reader: ok · {"tender.estimatedValue":454300}
+   page: Unmanned Aircraft Systems <2kg · https://ted.europa.eu/en/notice/-/detail/214436-2024 · published 2024-04-11 · [a77e7b5c-1baf-4cb1-91d7-30cd9a2495de]
+   - tender.estimatedValue = 454300 · words: "Awarded value: 454300 EUR"
+     second reader: The page states “Awarded value: 454300 EUR”.
+   ids: 0fb1154b-d83c-4583-adcc-198768ed242e
+
+#28 money/tender · second reader: missed · {"tender.title":"Unmanned Aircraft Systems <2kg","tender.reference":"214436-2024"}
+   page: Unmanned Aircraft Systems <2kg · https://ted.europa.eu/en/notice/-/detail/214436-2024 · published 2024-04-11 · [a77e7b5c-1baf-4cb1-91d7-30cd9a2495de]
+   - tender.title = "Unmanned Aircraft Systems <2kg" · words: "Title: Unmanned Aircraft Systems <2kg"
+     second reader: Found by the second reader.
+   - tender.reference = "214436-2024" · words: "TED notice 214436-2024 (can-standard)"
+     second reader: Found by the second reader.
+   ids: 07c6811f-f02f-47b2-8989-f073cb39f8c1,47f09777-37ab-4044-84bd-98861f7f6086
+
+#29 money/tender · second reader: missed · {"tender.title":"Unmanned Aircraft Systems I2 (2 - 10 kg)"}
+   page: Unmanned Aircraft Systems I2 (2 - 10 kg) · https://ted.europa.eu/en/notice/-/detail/730928-2023 · published 2023-12-01 · [d1ced1e3-74fa-4d74-922b-e9c77e74cef9]
+   - tender.title = "Unmanned Aircraft Systems I2 (2 - 10 kg)" · words: "Title: Unmanned Aircraft Systems I2 (2 - 10 kg)"
+     second reader: Found by the second reader.
+   ids: cd71413a-72a5-43ae-9d6b-4e91e71a07f6
+
+#30 money/tender · second reader: ok · {"tender.title":"Unmanned Aircraft Systems <2kg","tender.reference":"695934-2023","tender.deadline":"2024-01-15","tender.estimatedValue":"400000"}
+   page: Unmanned Aircraft Systems <2kg · https://ted.europa.eu/en/notice/-/detail/695934-2023 · published 2023-11-16 · [238bf07a-fee1-49df-adfd-0a68341bd1d3]
+   - tender.title = "Unmanned Aircraft Systems <2kg" · words: "Title: Unmanned Aircraft Systems <2kg"
+     second reader: The page gives this exact tender title.
+   - tender.reference = "695934-2023" · words: "TED notice 695934-2023 (cn-standard)"
+     second reader: The page identifies the TED notice as 695934-2023.
+   - tender.deadline = "2024-01-15" · words: "Deadline for tenders: 2024-01-15"
+     second reader: The tender deadline is stated as 2024-01-15.
+   - tender.estimatedValue = "400000" · words: "Estimated value: 400000 EUR"
+     second reader: The page states the estimated value is 400000 EUR.
+   ids: ce777bd1-68c1-491a-9040-53fd38200bd0,93d29523-c5b9-494b-be0a-d7d85414c408,8fe0450b-0437-4bde-8529-7a8574e76cb3,be2ff475-f97a-4a8a-93a1-960d9558e712
+
+#31 money/tender · second reader: wrong · {"tender.title":"Finland-Helsinki: Unmanned aerial vehicles","tender.deadline":"2021-04-19"}
+   page: Finland-Helsinki: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/193108-2021 · published 2021-04-19 · [055c2655-c5f8-4c2c-aecf-f12004d4eaf7]
+   - tender.title = "Finland-Helsinki: Unmanned aerial vehicles" · words: "Title: Finland-Helsinki: Unmanned aerial vehicles"
+     second reader: The title matches the page exactly.
+   - tender.deadline = "2021-04-19" · words: "Published: 2021-04-19"
+     second reader: 2021-04-19 is the publication date, not a stated tender deadline.
+   ids: 6f3d4799-5d46-4091-9132-dcb2be202e0c,e46deaf8-2f12-424a-839d-4ac7da13cf97
+
+#32 money/tender · second reader: missed · {"tender.reference":"193108-2021"}
+   page: Finland-Helsinki: Unmanned aerial vehicles · https://ted.europa.eu/en/notice/-/detail/193108-2021 · published 2021-04-19 · [055c2655-c5f8-4c2c-aecf-f12004d4eaf7]
+   - tender.reference = "193108-2021" · words: "TED notice 193108-2021 (cn-standard)"
+     second reader: Found by the second reader.
+   ids: 0933079b-c3e6-4d2b-addd-0cda4a0f5cad
+
+#33 people · second reader: ok · {"role":"Rajavartiolaitoksen rajojenvalvontatekniikkasektorin johtaja","proofType":"quoted"}
+   page: EU-rahoituksella hankittu älykäs teknologia tehostaa rajavalvontaa - Kainuun liitto · https://kainuunliitto.fi/eu-rahoituksella-hankittu-alykas-teknologia-tehostaa-rajavalvontaa/ · published 2026-04-13 · [8617b301-383a-4682-a68d-6a750dfd92d2]
+   - role = "Rajavartiolaitoksen rajojenvalvontatekniikkasektorin johtaja" · words: "Rajavartiolaitoksen rajojenvalvontatekniikkasektorin johtaja Mika Kiiskinen kertoo, että käytännössä uusi teknologia tarkoittaa välineitä ja järjestelmiä, jotka tehostavat valvontaa, parantavat tilannekuvaa ja nopeuttavat viranomaisten kykyä reagoida."
+     EN: "Mika Kiiskinen, director of the Finnish Border Guard’s border surveillance technology sector, says that in practice the new technology means equipment and systems that improve surveillance, enhance situational awareness and speed up authorities’ ability to respond."
+     second reader: The page names Mika Kiiskinen with this exact role.
+   - proofType = "quoted" · words: "”Olemme onnistuneet kilpailutuksessa ja saaneet sellaista teknologiaa, joka palvelee kenttätoimintaamme”, Kiiskinen sanoo."
+     EN: "“We have succeeded in the tender and obtained technology that serves our field operations,” Kiiskinen says."
+     second reader: The passage directly quotes Kiiskinen.
+   ids: cee3a0bd-6997-47f8-b87f-efd3b3c993c8,bd5c7c65-e997-4c10-a58e-259ca1177cdc
+
+#34 date · second reader: ok · {} · (old)
+   page: Request for Information: UAS · https://ted.europa.eu/en/notice/-/detail/266304-2026 · published 2026-04-20 · [2d0a1f08-05d9-4e15-86d9-bcdb04c735e3]
+   - date = "2027" · words: "The FBG is planning to procure UAS on 2027 and beyond."
+     EN: "The FBG is planning to procure UAS on 2027 and beyond."
+     second reader: The words explicitly say “on 2027 and beyond.”
+   ids: 4275a25c-82b2-4f86-8afa-93b07495e390  (date row: 4275a25c-82b2-4f86-8afa-93b07495e390)
+
+========== ACCOUNT 12fe5dba-d987-474c-8515-2fe6bc629e1e · North Savo Rescue Department | Pohjois-Savon pelastuslaitos · 1 facts waiting
+
+#1 stage · second reader: not_supported · {"stage":"intent"}
+   page: Pohjois-Savon pelastuslaitos haluaa perustaa vapaaehtoisista neljä valmiusjoukkuetta väestönsuojeluun · https://yle.fi/a/74-20248068 · published 2026-09-24 · [a7ad0da1-3d68-476a-a2ee-f04b1395c2f5]
+   - stage = "intent" · words: "Pelastuslaitoksen tavoitteena on koota neljä ryhmää, joissa on mukana yhteensä 160 henkilöä."
+     EN: "The rescue department aims to assemble four groups, with a total of 160 people."
+     second reader: The passage states a goal to form four groups, but does not connect that goal specifically to a drone programme.
+   ids: aa2a7ff8-0135-4004-995e-52b9172b5de5
+
+========== ACCOUNT a203ae0b-dc32-4a6f-8119-52184eb589db · Satakunta Rescue Department | Satakunnan pelastuslaitos · 1 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Viikon kadoksissa ollut vasikka löytyi lennokin avulla – ”Tämä oli ihan hyvä kokeilu” · https://www.satakunnankansa.fi/satakunta/art-2000009182218.html · published 2022-11-05 · [0a06742e-f787-4490-887a-0bc9ad75a0d2]
+   - stage = "deployed" · words: "Euran Paneliassa paikannettiin viikon omilla teillään ollut sonnivasikka maastosta lennokin lämpökameran avulla pyhäinpäivänä."
+     EN: "In Panelia, Eura, a bull calf that had been on its own for a week was located in the terrain on All Saints’ Day with the help of a drone thermal camera."
+     second reader: This describes a single search using a drone’s thermal camera; it does not establish that a drone programme is deployed.
+   ids: 5d02cac1-828d-4158-8fd2-331fa339ffbd
+
+========== ACCOUNT 378ec92b-fcc2-4247-9638-169117cf47f2 · Emergency Response Centre Agency | Hätäkeskuslaitos · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"}
+   page: Viranomaiset suunnittelevat droonihälytysjärjestelmää 112-sovellukseen · https://www.suurkeuruu.fi/uutiset/art-2000011920377.html · published 2026-04-03 · [c27a36c2-5129-4c6a-ac02-b86ab1647ec9]
+   - stage = "intent" · words: "hätäkeskuslaitoksen 112 Suomi-sovellukseen kehitetään ominaisuutta, joka varoittaisi ilmasta uhkaavasta vaarasta."
+     EN: "A feature is being developed for the Emergency Response Centre Agency’s 112 Suomi app that would warn of danger from the air."
+     second reader: The text says a warning feature is being developed, supporting intent.
+   ids: 4cddc00e-7c82-44f0-a9c9-c42c94d1ea59
+
+========== ACCOUNT 6a99be60-557a-4a7c-8ad7-a4858c034ef7 · National Bureau of Investigation | Keskusrikospoliisi · 1 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Iitin metsästä löytyi drooni – poliisi ja puolustusvoimat räjäyttivät taistelukärjen, ääni tallentui videolle · https://yle.fi/a/74-20220082 · published 2026-04-11 · [3c20474c-813a-40c9-87fa-2c405e93134e]
+   - stage = "deployed" · words: "Keskusrikospoliisi ja Rajavartiolaitos selvittävät, liittyykö drooni aiemmin Kouvolasta, Parikkalasta ja Luumäeltä löytyneisiin ukrainalaisiin drooneihin, kertoo rikoskomisario, tutkinnanjohtaja Sami Liimatainen tiedotteessa."
+     EN: "The National Bureau of Investigation and the Border Guard are investigating whether the drone is connected to Ukrainian drones previously found in Kouvola, Parikkala and Luumäki, says Detective Chief Inspector, head of investigation Sami Liimatainen in a release."
+     second reader: The passage says the agencies are investigating a possible link between drones, not that the Bureau has deployed a drone programme.
+   ids: 04d688a3-8156-45e2-ba0d-949d1a4f815f
+
+========== ACCOUNT be558b63-21f5-4d73-a627-0394bb61613f · Häme Police Department | Hämeen poliisilaitos · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Drooneista tuli viranomaisten tärkeitä apulaisia, Hämeen poliisi lennättää niitä jo lähes päivittäin – "Erinomainen väline" · https://www.hameensanomat.fi/paikalliset/5410785 · published 2022-10-13 · [16142bd2-26cf-4638-9bf4-661742ebb997]
+   - stage = "deployed" · words: "Hämeen poliisilaitos käyttää drooneja etsintöjen lisäksi muun muassa yleisötapahtumien valvontaan sekä rikos- ja onnettomuuspaikkojen dokumentointiin."
+     EN: "Häme Police Department uses drones in addition to searches, among other things, to monitor public events and document crime and accident scenes."
+     second reader: The page says the department uses drones for these tasks, supporting deployed.
+   ids: 1ddd3a61-8e40-45e3-a6ab-2d6c76dbc0a8
+
+========== ACCOUNT c64e7cfc-720a-4c83-81b0-80051a78175c · Southeast Finland Police Department | Kaakkois-Suomen poliisilaitos · 8 facts waiting
+
+#1 stage · second reader: ok · {"stage":"intent"} · (old)
+   page: Tampereen Hervannassa alkoi droonihanke, joka voi tuoda poliisille uuden työkalun · https://www.aamulehti.fi/rikos/art-2000011626730.html · published 2025-11-14 · [4130cc93-36fe-46dd-8382-596dd9ebf7ec]
+   - stage = "intent" · words: "selvittävät etäohjattavien droonien käyttöä operatiivisessa poliisitoiminnassa."
+     EN: "are investigating the use of remotely controlled drones in operational police work."
+     second reader: The text says the Kaakkois-Suomen Police Department is investigating use, supporting intent.
+   ids: 05f2d307-98c4-490c-ad61-dc9e771ee0c8
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa (Wayback Machine copy of 2026-06-08) · https://web.archive.org/web/20260608090546/https://poliisi.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published 2025-11-14 · [566e24ea-28b9-49f7-88ae-dbf3f1d77a7c]
+   - stage = "intent" · words: "Tampereen lisäksi vastaava testaus tehdään Kaakkois-Suomen poliisilaitoksen alueella."
+     EN: "In addition to Tampere, similar testing will be carried out in the area of the Southeastern Finland Police Department."
+     second reader: The future test at Southeast Finland supports intent, not a running pilot.
+   - date = "2026" · words: "Järjestelmän käytännön kokeiluvaiheen on suunniteltu alkavan alkuvuonna 2026."
+     EN: "The practical testing phase of the system is planned to begin in early 2026."
+     second reader: The words explicitly state 2026 as the planned trial year.
+   ids: 176f3f3d-b5d6-4bd0-8bf6-826a3ade62f8,b781813a-10e4-4adb-8be4-d005a31aa9cd  (date row: b781813a-10e4-4adb-8be4-d005a31aa9cd)
+
+#3 people · second reader: wrong · {"championRole":"running","role":"Pilottikokeilun ohjausryhmän puheenjohtaja, ylikomisario","proofType":"quoted"} · (old)
+   page: Poliisi voi nyt lähettää droonin edeltä rikospaikalle Kouvolassa ja Tampereella · https://yle.fi/a/74-20231075 · published 2026-06-11 · [d84afe1f-a6a1-4ba3-aae9-41c9437db9f7]
+   - championRole = "running" · words: "Pilottikokeilun ohjausryhmän puheenjohtaja, ylikomisario Asko Sartanen kertoo"
+     EN: "The chair of the pilot trial's steering group, Chief Superintendent Asko Sartanen, says"
+     second reader: The words identify Asko Sartanen as steering-group chair, not as 'running' the programme.
+   - role = "Pilottikokeilun ohjausryhmän puheenjohtaja, ylikomisario" · words: "Pilottikokeilun ohjausryhmän puheenjohtaja, ylikomisario Asko Sartanen kertoo"
+     EN: "The chair of the pilot trial's steering group, Chief Superintendent Asko Sartanen, says"
+     second reader: The passage gives this title and rank next to Asko Sartanen's name.
+   - role = "ylikomisario" · words: "ylikomisario Jukka Lankinen Kaakkois-Suomen poliisista"
+     EN: "Chief Superintendent Jukka Lankinen of the Southeast Finland Police"
+     second reader: The text identifies Jukka Lankinen as ylikomisario.
+   - proofType = "quoted" · words: "Droonia voi käyttää samoihin tehtäviin kuin muitakin poliisipartioiden drooneja, kertoo ylikomisario Jukka Lankinen Kaakkois-Suomen poliisista."
+     EN: "The drone can be used for the same tasks as other police patrol drones, says Chief Superintendent Jukka Lankinen of the Southeast Finland Police."
+     second reader: The passage attributes the statement to Jukka Lankinen.
+   ids: ad290142-958f-48fb-8f8c-c6050ce2b58f,c0f98752-660a-4d0e-88d1-fb6fef4e5fb6,50fd59a2-8e03-4e97-94f1-4038de378452,4352ddb5-abbb-4d5c-8c4a-bd16d49715cb
+
+#4 people · second reader: wrong · {"role":"Ylikomisario","proofType":"quoted","championRole":"running"} · (old)
+   page: Poliisi ottaa uudenlaisia lentäviä drooneja käyttöön Kouvolassa · https://yle.fi/a/74-20210152 · published 2026-02-13 · [bdc7dfc6-89ef-4d5c-bdf5-19e14531bcda]
+   - role = "Ylikomisario" · words: "Ylikomisario Jukka Lankinen kertoo, että Kaakkois-Suomen poliisissa ei ole nimetty tehtäviä, joita erityisesti suoritettaisiin drooneilla."
+     EN: "Chief Superintendent Jukka Lankinen says that the Southeastern Finland Police has not designated tasks that would especially be carried out with drones."
+     second reader: The passage names Jukka Lankinen as Ylikomisario.
+   - proofType = "quoted" · words: "– Drooneja tullaan käyttämään erilaisissa poliisitehtävissä laidasta laitaan, Lankinen sanoo."
+     EN: "“Drones will be used across a wide range of police tasks,” Lankinen says."
+     second reader: The passage is a direct quotation attributed to Lankinen.
+   - championRole = "running" · words: "Ylikomisario Jukka Lankinen kertoo, että Kaakkois-Suomen poliisissa ei ole nimetty tehtäviä, joita erityisesti suoritettaisiin drooneilla."
+     EN: "Chief Superintendent Jukka Lankinen says that the Southeastern Finland Police has not designated tasks that would especially be carried out with drones."
+     second reader: The passage says no particular drone tasks have been named; it does not establish a running champion role.
+   ids: 8452911e-258d-4e82-a471-16114e0e2325,ce108e6c-6943-4986-8a06-b51651003a96,35f22d5f-b78a-41da-adf8-bbde8ab8ddbc
+
+#5 date · second reader: ok · {} · (old)
+   page: Poliisi ottaa uudenlaisia lentäviä drooneja käyttöön Kouvolassa · https://yle.fi/a/74-20210152 · published 2026-02-13 · [bdc7dfc6-89ef-4d5c-bdf5-19e14531bcda]
+   - date = "2026" · words: "13.2.2026 14:03"
+     EN: "13.2.2026 14:03"
+     second reader: The page date is 13.2.2026 14:03.
+   ids: 8d268d3f-0d65-4578-ac8d-f62d5d7b6d11  (date row: 8d268d3f-0d65-4578-ac8d-f62d5d7b6d11)
+
+#6 date · second reader: - · {} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published 2025-11-14 · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - date = "2026" · words: "The plan is to begin the practical testing phase of the system in early 2026. In addition to Tampere, similar testing will be carried out in the area of Southeastern Finland Police Department."
+   ids: 6b5d6c72-1268-4762-9c90-dbd7e356cd60  (date row: 6b5d6c72-1268-4762-9c90-dbd7e356cd60)
+
+#7 date · second reader: ok · {} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Poliisiammattikorkeakoulu · https://polamk.fi/-/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=sv_SE · published 2025-11-14 · [24aec02d-2cbe-41e4-9728-c1cf1924455b]
+   - date = "2026" · words: "Avsikten är att testningen av systemet i praktiken ska inledas i början av 2026."
+     EN: "The intention is for practical testing of the system to begin at the start of 2026."
+     second reader: Texten anger uttryckligen 2026.
+   ids: c3c4e894-fefa-43c0-86c0-feddce536a48  (date row: c3c4e894-fefa-43c0-86c0-feddce536a48)
+
+#8 date · second reader: ok · {} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published 2025-11-14 · [9f474b13-76ba-4e93-ac6e-9addf011d15e]
+   - date = "2026" · words: "Järjestelmän käytännön kokeiluvaiheen on suunniteltu alkavan alkuvuonna 2026."
+     EN: "The system's practical testing phase is planned to begin in early 2026."
+     second reader: The text says the practical trial phase is planned to begin in early 2026 and identifies testing in Southeast Finland.
+   ids: 07ed2e6a-4c6a-47d2-9ba8-85da8c791894  (date row: 07ed2e6a-4c6a-47d2-9ba8-85da8c791894)
+
+========== ACCOUNT 31e48b19-2d74-4c51-8ee0-811ac4d13b86 · Southwest Finland Police Department | Lounais-Suomen poliisilaitos · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Katso videolta, miten poliisin uuden superdronen lämpökameralla etsitään kadonneita · https://www.satakunnankansa.fi/satakunta/art-2000007082265.html · published 2019-08-14 · [96bb898b-3b5a-49a0-9915-05d5e984c6d5]
+   - stage = "deployed" · words: "Virkavalta lennätti turisteja ja arvovieraita pursunneen karhukaupungin taivaalle superdronen, joka toimi poliisin silminä taivaalla."
+     EN: "The police flew a superdrone into the skies over the bear city, crowded with tourists and dignitaries, where it acted as the police's eyes in the sky."
+     second reader: The passage says the drone operated as police eyes in the sky, supporting deployed.
+   ids: 6bc4341b-38d3-4802-b669-77ae21e71d73
+
+========== ACCOUNT 3f201bf0-ae0c-4786-b7f4-ff3a5230e911 · Central Finland Police Department | Sisä-Suomen poliisilaitos · 9 facts waiting
+
+#1 dock · second reader: - · {"site":"Tampere"} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published 2025-11-14 · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - site = "Tampere" · words: "The plan is to begin the practical testing phase of the system in early 2026. In addition to Tampere, similar testing will be carried out in the area of Southeastern Finland Police Department."
+   ids: c8418de8-a542-4293-8ebe-547a0d11530e
+
+#2 dock · second reader: ok · {"site":"lägescentralen vid polisinrättningen i Inre Finland"} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Poliisiammattikorkeakoulu · https://polamk.fi/-/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=sv_SE · published 2025-11-14 · [24aec02d-2cbe-41e4-9728-c1cf1924455b]
+   - site = "lägescentralen vid polisinrättningen i Inre Finland" · words: "I projektet installeras en väderskyddad dockningsstation på taket i Polisyrkeshögskolans byggnad, som fjärrstyrs från lägescentralen vid polisinrättningen i Inre Finland."
+     EN: "In the project, a weather-protected docking station will be installed on the roof of the Police University College building, remotely controlled from the situation centre at the Central Finland Police Department."
+     second reader: Texten anger fjärrstyrning från lägescentralen vid polisinrättningen i Inre Finland.
+   ids: e3eb1f46-7915-4ee4-874e-94c1abc19c2b
+
+#3 dock · second reader: ok · {"site":"Sisä-Suomen poliisilaitoksen tilannekeskuksesta"} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published 2025-11-14 · [9f474b13-76ba-4e93-ac6e-9addf011d15e]
+   - site = "Sisä-Suomen poliisilaitoksen tilannekeskuksesta" · words: "Hankkeessa Poliisiammattikorkeakoulun rakennuksen katolle asennetaan sääsuojattu telakointiasema, jota etäohjataan Sisä-Suomen poliisilaitoksen tilannekeskuksesta."
+     EN: "In the project, a weather-protected docking station will be installed on the roof of the Police University College building and remotely operated from the situation centre of the Central Finland Police Department."
+     second reader: The text states that the docking station is remotely controlled from the Central Finland Police situation centre.
+   ids: 97766422-a95a-4368-a830-4b0f349acb6c
+
+#4 stage · second reader: ok · {"stage":"intent"} · (old)
+   page: Katso, miten poliisin drooni nousee laatikosta ilmaan hetkessä – kokeilu alkaa Hervannassa · https://yle.fi/a/74-20193344 · published 2025-11-13 · [423d9350-26d8-412f-b7e9-93a347ffde26]
+   - stage = "intent" · words: "Tampereen Hervannassa kokeillaan pian uudenlaista poliisitoiminnan tehostamista ensimmäisenä Suomessa, kun Poliisiammattikorkeakoulun katolle asennetaan etäohjattava droonijärjestelmä."
+     EN: "In Tampere's Hervanta, a new kind of police-efficiency measure will soon be tested for the first time in Finland, when a remotely operated drone system is installed on the roof of the Police University College."
+     second reader: The quoted sentence says the trial will happen soon, supporting intent.
+   ids: 5b37db73-fed5-4a80-8462-5d943f49375c
+
+#5 stage · second reader: ok · {"stage":"deployed"}
+   page: Poliisi löysi Kinnulassa maastoon kadonneen vanhemman miehen kauko-ohjattavan dronen avulla | Keski-Suomi | Keskisuomalainen · https://www.ksml.fi/paikalliset/3995289 · published 2021-03-19 · [f2445acf-bf7f-4ed0-a039-b445ee468178]
+   - stage = "deployed" · words: "Sisä-Suomen poliisi kertoo Facebook-sivullaan löytäneensä Kinnulassa torstaina maastoon kadonneen miehen dronen avulla."
+     EN: "Central Finland Police say on their Facebook page that they found a man who had gone missing in the terrain in Kinnula on Thursday with the help of a drone."
+     second reader: The text says police found the missing man using a drone, showing the drone was in use.
+   ids: 9c49105f-6f3c-49f3-935b-0ce53bc305e2
+
+#6 stage · second reader: ok · {"stage":"pilot"} · (old)
+   page: Drone in a box - Poliisiammattikorkeakoulu · https://polamk.fi/drone-in-a-box- · published 2026-11-05 · [7f49585a-bcd8-4e2b-b098-c958fa890f17]
+   - stage = "pilot" · words: "Projekti sisältää käytännön kokeilun ja sen arvioinnin sekä suositukset jatkotoimista."
+     EN: "The project includes a practical trial and its evaluation, as well as recommendations for further action."
+     second reader: The project explicitly includes a practical trial and its evaluation, supporting pilot.
+   - stage = "intent" · words: "Kokeilu monistetaan Kaakkois-Suomen poliisilaitoksen testialueelle."
+     EN: "The trial will be replicated in the test area of the Southeast Finland Police Department."
+     second reader: “Kokeilu monistetaan” describes a planned replication, so intent is justified.
+   ids: 117da23f-d0a6-4437-8032-2889a0e61f41,40bc58b5-a1c7-481e-b5a0-c973a50f66bb
+
+#7 stage · second reader: - · {"stage":"intent"} · (old)
+   page: Drone in a box - Police University College · https://polamk.fi/en/drone-in-a-box-en · published 2026-11-03 · [b1fbaede-4b4d-4a36-b255-26273a3f20de]
+   - stage = "intent" · words: "The project will see the installation of a weather-protected docking station on the roof of the Police University College building."
+   ids: 01221908-a510-4a94-b15a-7c44ce9adfc2
+
+#8 date · second reader: - · {} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published 2025-11-14 · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - date = "2026" · words: "The plan is to begin the practical testing phase of the system in early 2026."
+   ids: edd51780-db65-4906-890a-5cca64aafbd2  (date row: edd51780-db65-4906-890a-5cca64aafbd2)
+
+#9 date · second reader: ok · {} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published 2025-11-14 · [9f474b13-76ba-4e93-ac6e-9addf011d15e]
+   - date = "2026" · words: "Järjestelmän käytännön kokeiluvaiheen on suunniteltu alkavan alkuvuonna 2026."
+     EN: "The system's practical testing phase is planned to begin in early 2026."
+     second reader: The text says the practical trial phase is planned to begin in early 2026.
+   ids: aca16546-6259-4316-8865-4f63c87c539a  (date row: aca16546-6259-4316-8865-4f63c87c539a)
+
+========== ACCOUNT f796589c-7b4f-4307-a324-11a43274a80c · Vantaan ja Keravan hyvinvointialue | Vantaan ja Keravan hyvinvointialue · 5 facts waiting
+
+#1 dock · second reader: missed · {"vendor":"Fotonordic Oy"}
+   page: https://vakehyva.cloudnc.fi/download/noname/%7Bb34d5792-1da3-4a52-9291-defafb39f88d%7D/55685 · https://vakehyva.cloudnc.fi/download/noname/%7Bb34d5792-1da3-4a52-9291-defafb39f88d%7D/55685 · published 2026-11-11 · [698a5334-cbd9-4138-9d9b-ef05f42ac67f]
+   - vendor = "Fotonordic Oy" · words: "päätöksen 7.1.2026 (§ 1, VAKEDno-2025-3846), jolla se hankkii Fotonordic Oy:ltä sanotut ilma-alukset (droonit)."
+     second reader: Found by the second reader.
+   ids: c5a97ceb-0694-49c5-badc-0a04010896cd
+
+#2 stage · second reader: ok · {"stage":"procurement"}
+   page: https://vakehyva.cloudnc.fi/download/noname/%7B1d5c5668-26a0-4a97-9ade-c398f007882f%7D/58246 · https://vakehyva.cloudnc.fi/download/noname/%7B1d5c5668-26a0-4a97-9ade-c398f007882f%7D/58246 · published 2026-11-11 · [dbc473ce-4578-439c-9c91-d4e75735e359]
+   - stage = "procurement" · words: "Päätän hankkia Vantaan ja Keravan hyvinvointialueelle miehittämättömät ilma-alukset ja valita hankinnan sopimustoimittajaksi Mikkelin Valokuvausliike Oy:n."
+     EN: "I decide to acquire unmanned aircraft for the Vantaa and Kerava wellbeing services county and select Mikkelin Valokuvausliike Oy as the contract supplier."
+     second reader: The decision explicitly orders the purchase and selects Mikkelin Valokuvausliike Oy as contract supplier.
+   - date = "2026-05-21" · words: "21.05.2026"
+     EN: "21.05.2026"
+     second reader: The document date is stated as 21.05.2026.
+   ids: f91add90-3678-44c9-a0fc-b24bc443ad8f,2ca3c0bd-68fe-40bc-8ead-bd0b549e05c2  (date row: 2ca3c0bd-68fe-40bc-8ead-bd0b549e05c2)
+
+#3 stage · second reader: ok · {"stage":"procurement"}
+   page: https://vakehyva.cloudnc.fi/download/noname/%7Bb34d5792-1da3-4a52-9291-defafb39f88d%7D/55685 · https://vakehyva.cloudnc.fi/download/noname/%7Bb34d5792-1da3-4a52-9291-defafb39f88d%7D/55685 · published 2026-11-11 · [698a5334-cbd9-4138-9d9b-ef05f42ac67f]
+   - stage = "procurement" · words: "palvelualuejohtaja on tehnyt päätöksen 7.1.2026 (§ 1, VAKEDno-2025-3846), jolla se hankkii Fotonordic Oy:ltä sanotut ilma-alukset (droonit)."
+     EN: "the service area director has made a decision on 7 January 2026 (§ 1, VAKEDno-2025-3846) to procure the aforementioned aircraft (drones) from Fotonordic Oy."
+     second reader: The passage says a decision was made to acquire the drones, supporting procurement.
+   - date = "2026-01-07" · words: "palvelualuejohtaja on tehnyt päätöksen 7.1.2026 (§ 1, VAKEDno-2025-3846), jolla se hankkii Fotonordic Oy:ltä sanotut ilma-alukset (droonit)."
+     EN: "the service area director has made a decision on 7 January 2026 (§ 1, VAKEDno-2025-3846) to procure the aforementioned aircraft (drones) from Fotonordic Oy."
+     second reader: The passage explicitly gives the decision date as 7.1.2026.
+   ids: ebba5d30-c2fb-477c-9496-16e49c65284f,8bc2af44-1d50-4e7f-9361-e6abcbc2b0b4  (date row: 8bc2af44-1d50-4e7f-9361-e6abcbc2b0b4)
+
+#4 money/tender · second reader: ok · {"tender.estimatedValue":"noin 34 000 €"}
+   page: https://vakehyva.cloudnc.fi/download/noname/%7B1d5c5668-26a0-4a97-9ade-c398f007882f%7D/58246 · https://vakehyva.cloudnc.fi/download/noname/%7B1d5c5668-26a0-4a97-9ade-c398f007882f%7D/58246 · published 2026-11-11 · [dbc473ce-4578-439c-9c91-d4e75735e359]
+   - tender.estimatedValue = "noin 34 000 €" · words: "Hankinnan arvioitu kokonaisarvo on noin 34 000 € (alv % 0)."
+     EN: "The estimated total value of the procurement is approximately €34,000 (VAT 0%)."
+     second reader: The page states the estimated total value is approximately €34,000, excluding VAT.
+   ids: 3394aedc-311a-4088-b21b-c044cd006bae
+
+#5 money/tender · second reader: missed · {"tender.estimatedValue":"alle miljoonan euron"}
+   page: https://vakehyva.cloudnc.fi/download/noname/%7B1d5c5668-26a0-4a97-9ade-c398f007882f%7D/58246 · https://vakehyva.cloudnc.fi/download/noname/%7B1d5c5668-26a0-4a97-9ade-c398f007882f%7D/58246 · published 2026-11-11 · [dbc473ce-4578-439c-9c91-d4e75735e359]
+   - tender.estimatedValue = "alle miljoonan euron" · words: "palvelualuejohtaja päättää alle miljoonan euron hankinnoista, sopimuksista ja sitoumuksista."
+     second reader: Found by the second reader.
+   ids: 69c56f2c-7a51-4c43-9916-26884f855587
+
+========== ACCOUNT c541487a-6449-4bce-bcaf-21f08ad06dd0 · Kymenlaakson hyvinvointialue | Kymenlaakson hyvinvointialue · 2 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Hyvinvointi slush tarjoili monipuolisen kattauksen hyvinvointialueella tehtävää kehittämistyötä · https://kymenhva.fi/uutiset/hyvinvointi-slush-tarjoili-monipuolisen-kattauksen-hyvinvointialueella-tehtavaa-kehittamistyota/ · published 2023-02-22 · [4ed5f660-5921-4573-8cf3-fec12b246538]
+   - stage = "deployed" · words: "Pelastustoimen pisteellä huomiota herättivät muun muassa pelastuslaitoksella käytössä olevat digitaaliset ratkaisut, kuten drone ja kauko-ohjattavat laitteet."
+     EN: "At the rescue services point, attention was drawn to digital solutions in use at the rescue department, such as a drone and remote-controlled devices."
+     second reader: The page says the drone is among the digital solutions in use at the rescue department, supporting deployed.
+   ids: 1e7eee12-d72c-4517-a37d-927c84edd5f3
+
+#2 people · second reader: ok · {"role":"kehittämispäällikkö","proofType":"quoted"}
+   page: Hyvinvointi slush tarjoili monipuolisen kattauksen hyvinvointialueella tehtävää kehittämistyötä · https://kymenhva.fi/uutiset/hyvinvointi-slush-tarjoili-monipuolisen-kattauksen-hyvinvointialueella-tehtavaa-kehittamistyota/ · published 2023-02-22 · [4ed5f660-5921-4573-8cf3-fec12b246538]
+   - role = "kehittämispäällikkö" · words: "kehittämispäällikkö Teemu Veneskari kertoo."
+     EN: "development manager Teemu Veneskari says."
+     second reader: The passage identifies Teemu Veneskari as kehittämispäällikkö.
+   - proofType = "quoted" · words: "– Keskustelimme muun muassa siitä, miten pelastuslaitoksen suorituskykyä tulee jokaisena vuoden päivänä ylläpitää, jotta asiakkaamme saavat parasta mahdollista palvelua, kehittämispäällikkö Teemu Veneskari kertoo."
+     EN: "– We discussed, among other things, how the rescue department's capabilities must be maintained every day of the year so that our customers receive the best possible service, development manager Teemu Veneskari says."
+     second reader: The passage includes Teemu Veneskari’s quoted statement.
+   ids: f652c115-bbc8-46f3-aed6-8209b4d8a966,47d19464-2acd-42f3-b646-8e9518be47bb
+
+========== ACCOUNT 940703cf-5564-49d9-a973-e326f31b0f43 · Lapin hyvinvointialue | Lapin hyvinvointialue · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Hankintakalenteri - Lapin hyvinvointialue · https://lapha.fi/tietoameista/hankintakalenteri · published 2026-11-11 · [c6bcc72e-b60e-4d73-ab13-410435b2ecfa]
+   - stage = "procurement" · words: "UAS Droonit 4-5kpl, Pela Tekninen Mika Rantaharju aktiivinen Q2/2026"
+     EN: "UAS drones, 4–5 units, Pela, Technical, Mika Rantaharju, active, Q2/2026"
+     second reader: The page lists UAS drones as active in Q2/2026, which supports a procurement-stage item.
+   ids: e5aaf164-d699-40bd-b87d-a4fff0039b27
+
+========== ACCOUNT b8217c2d-080b-4da1-ac5f-f8472c463a19 · Finnish Defence Forces | Puolustusvoimat · 21 facts waiting
+
+#1 dock · second reader: missed · {"model":"FPV-drooneja","site":"kaikkiin Maavoimien joukko-osastoihin"} · (old)
+   page: Puolustusvoimat tilaa kotimaisia drooneja 14 miljoonalla eurolla · https://www.kauppalehti.fi/uutiset/a/2045a85d-c311-4d71-b6f6-2a94b81609ae · published 2026-08-25 · [3adef043-0b68-4214-876e-8336115467bf]
+   - model = "FPV-drooneja" · words: "Puolustusvoimat tilaa puolustusteknologiayhtiö Insta Groupilta FPV-drooneja."
+     second reader: Found by the second reader.
+   - site = "kaikkiin Maavoimien joukko-osastoihin" · words: "Droonit tulevat käyttöön kaikkiin Maavoimien joukko-osastoihin."
+     second reader: Found by the second reader.
+   ids: f815a815-5684-43ca-b672-5c7fcda4122e,4d791c06-0462-4a99-b0f0-de63599ff45c
+
+#2 dock · second reader: ok · {"vendor":"DJI"} · (old)
+   page: HS: Puolustusvoimat lopetti kiinalaisten droonien käytön tietoturvasyiden vuoksi · https://www.kaleva.fi/hs-puolustusvoimat-lopetti-kiinalaisten-droonien-k/5927835 · published 2023-10-03 · [d9e14a27-9ab0-4afb-bcaf-5769e381aa2d]
+   - vendor = "DJI" · words: "Puolustusvoimat on luopunut kiinalaisen droonivalmistajan DJI:n miehittämättömistä lentolaitteista, kertoo Helsingin Sanomat."
+     EN: "The Finnish Defence Forces have given up the unmanned aircraft of Chinese drone manufacturer DJI, reports Helsingin Sanomat."
+     second reader: The passage names DJI as the Chinese drone manufacturer.
+   ids: 822fbe49-9c13-4d9c-ba11-a78c36e10041
+
+#3 dock · second reader: ok · {"vendor":"Parrot"} · (old)
+   page: HS: Puolustusvoimat lopetti kiinalaisten droonien käytön tietoturvasyiden vuoksi · https://www.kaleva.fi/hs-puolustusvoimat-lopetti-kiinalaisten-droonien-k/5927835 · published 2023-10-03 · [d9e14a27-9ab0-4afb-bcaf-5769e381aa2d]
+   - vendor = "Parrot" · words: "Pääesikunnasta vahvistetaan Helsingin Sanomille, ettei Puolustusvoimissa ole enää käytössä DJI:n lennokkeja. Niiden sijaan käytetään esimerkiksi ranskalaisen Parrot-yhtiön drooneja, jotka on kehitetty sotilaalliseen toimintaympäristöön."
+     EN: "The Defence Command confirms to Helsingin Sanomat that DJI drones are no longer in use in the Finnish Defence Forces. Instead, for example, drones from French company Parrot are used, developed for a military operating environment."
+     second reader: The passage names the French company Parrot as a drone provider.
+   ids: 83dfb4e1-44dd-477e-9376-6d76798088be
+
+#4 stage · second reader: wrong · {"stage":"pilot"} · (old)
+   page: Puolustusvoimat kokeilee VR-laseja droonitorjunnan kouluttamisessa · https://yle.fi/a/74-20254076 · published 2026-10-29 · [e4f0c4a9-58af-42fc-9ff6-6263a83febd8]
+   - stage = "pilot" · words: "Itse harjoittelu virtuaaliympäristössä on alkanut tässä kuussa."
+     EN: "The training in the virtual environment itself began this month."
+     second reader: The text says training in the virtual environment has begun, but does not identify it as a pilot.
+   ids: b5705e02-642b-4ed9-af4b-97a680868906
+
+#5 stage · second reader: wrong · {"stage":"deployed"} · (old)
+   page: Puolustusvoimat hankkii lisää kauko-ohjattavia drooneja – käyttöön kaikissa varuskunnissa · https://yle.fi/a/74-20242736 · published 2026-08-25 · [e59b533c-7183-484c-b9e2-a3dd3367bcf8]
+   - stage = "deployed" · words: "Maavoimat aloitti FPV-droonien lennättäjäkoulutuksen Maasotakoulun varusmiehille syksyllä 2025."
+     EN: "The Army began FPV drone pilot training for conscripts at the Army Academy in autumn 2025."
+     second reader: The passage states that training began, but does not establish that the drones are in use now.
+   - date = "2025" · words: "Maavoimat aloitti FPV-droonien lennättäjäkoulutuksen Maasotakoulun varusmiehille syksyllä 2025."
+     EN: "The Army began FPV drone pilot training for conscripts at the Army Academy in autumn 2025."
+     second reader: The passage says training began in autumn 2025, not on a full date.
+   ids: b961f128-15aa-4014-8783-05da57addb0c,1887f9a4-fe72-4e32-8272-c51c698f80b1  (date row: 1887f9a4-fe72-4e32-8272-c51c698f80b1)
+
+#6 stage · second reader: ok · {"stage":"expanded"} · (old)
+   page: Puolustusvoimat hankkii lisää kauko-ohjattavia drooneja – käyttöön kaikissa varuskunnissa · https://yle.fi/a/74-20242736 · published 2026-08-25 · [e59b533c-7183-484c-b9e2-a3dd3367bcf8]
+   - stage = "expanded" · words: "Tämän vuoden alusta alkaen koulutus on laajentunut muihin joukko-osastoihin, tiedotteessa kerrotaan."
+     EN: "Since the beginning of this year, the training has expanded to other units, the press release says."
+     second reader: The passage says training has expanded to other units.
+   ids: e8c4294f-fda5-4c68-b854-b8bfef2498b1
+
+#7 stage · second reader: ok · {"stage":"procurement"}
+   page: Puolustusvoimat ostaa aseistettavia fpv-droneja – Kaupan arvo reilusti yli 10 miljoonaa · https://www.tekniikkatalous.fi/uutiset/a/7efffc1b-b7c2-417e-be4f-ff50527965cb · published 2026-08-25 · [bf219ae9-8515-4cf2-8130-133200a47854]
+   - stage = "procurement" · words: "Puolustusvoimat on 24. elokuuta solminut Insta Groupin kanssa sopimuksen miehittämättömien ilma-alusjärjestelmien hankinnasta"
+     EN: "The Finnish Defence Forces signed an agreement with Insta Group on August 24 for the procurement of unmanned aircraft systems."
+     second reader: The page says the Defence Forces signed a contract for acquiring unmanned aircraft systems, supporting procurement.
+   ids: 9d11065b-5a8a-4693-8aff-e7384933a681
+
+#8 stage · second reader: ok · {"stage":"deployed"}
+   page: droonit Archives - Siivet · https://siivet.fi/tag/droonit/ · published 2026-05-26 · [1067bb61-6a77-4612-b8ed-07dc287d0f4c]
+   - stage = "deployed" · words: "Puolustusvoimat on ollut pitkään hissukseen käyttämästään drooniteknologiasta."
+     EN: "The Finnish Defence Forces have long been quiet about the drone technology they use."
+     second reader: The wording says the Defence Forces have been using drone technology for a long time, supporting deployed.
+   ids: eb5bef0b-0fa1-4ba7-91bc-7b25c8a6a586
+
+#9 stage · second reader: ok · {"stage":"procurement"}
+   page: droonit Archives - Siivet · https://siivet.fi/tag/droonit/ · published 2026-05-26 · [1067bb61-6a77-4612-b8ed-07dc287d0f4c]
+   - stage = "procurement" · words: "tekniikkaa hankitaan, tutkitaan ja kehitetään"
+     EN: "technology is being procured, researched and developed"
+     second reader: The page says technology is being acquired, which supports procurement.
+   ids: 72ceb4ff-e8ac-4237-b692-ed310226b394
+
+#10 stage · second reader: wrong · {"stage":"deployed"}
+   page: Viranomaiset etsivät droonia yöllä Lemillä Etelä-Karjalassa · https://yle.fi/a/74-20226405 · published 2026-05-17 · [80863410-09d5-4128-ba5b-083e8136afda]
+   - stage = "deployed" · words: "Puolustusvoimat on tehostanut valvontaa itärajalla."
+     EN: "The Finnish Defence Forces have intensified surveillance at the eastern border."
+     second reader: The sentence concerns increased surveillance on the eastern border, not a deployed drone programme.
+   ids: 829a79aa-7753-4ce9-a6e3-bdaa14d72fe7
+
+#11 stage · second reader: wrong · {"stage":"deployed"}
+   page: Authorities worked together effectively to counter drone threat, public communication methods to be further developed - Finnish Government · https://valtioneuvosto.fi/en/-/authorities-worked-together-effectively-to-counter-drone-threat-public-communication-methods-to-be-further-developed · published 2026-05-15 · [196cc239-2298-435d-9109-43ba171467bb]
+   - stage = "deployed" · words: "Public authorities stepped up their surveillance and anti-drone capabilities."
+     second reader: The page says capabilities were stepped up, but this does not establish that the Finnish Defence Forces’ drone programme is deployed.
+   ids: 0c1e9bf4-dd4d-471d-bde5-6aaa3126f499
+
+#12 stage · second reader: wrong · {"stage":"deployed"}
+   page: Iitin metsästä löytyi drooni – poliisi ja puolustusvoimat räjäyttivät taistelukärjen, ääni tallentui videolle · https://yle.fi/a/74-20220082 · published 2026-04-11 · [3c20474c-813a-40c9-87fa-2c405e93134e]
+   - stage = "deployed" · words: "Puolustusvoimat räjäytti droonin taistelukärjen hallitusti yhdessä poliisin kanssa iltakahdeksan jälkeen."
+     EN: "The Finnish Defence Forces detonated the drone's warhead in a controlled manner together with the police after eight in the evening."
+     second reader: The sentence describes controlled detonation of a drone warhead, not deployment of a Defence Forces drone programme.
+   ids: 2f279451-ae4c-4ada-8fb1-4d28561c7608
+
+#13 stage · second reader: wrong · {"stage":"intent"} · (old)
+   page: Droonivalvontaa ilman lennättäjää Imatralla - Reserviläinen · https://reservilainen.fi/droonivalvontaa-ilman-lennattajaa-imatralla/ · published 2026-01-01 · [aa823bf5-d664-4fc5-b21a-61d7eea8e0dd]
+   - stage = "intent" · words: "Yritys on käynyt esittelemässä tuotteitaan myös Puolustusvoimille, ja Koivuharjun mukaan keskusteluyhteys sinne suuntaan on hyvä."
+     EN: "The company has also presented its products to the Finnish Defence Forces, and according to Koivuharju, communication with them is good."
+     second reader: The company presented its products and has a good line of communication, but a presentation alone does not establish an intent stage.
+   ids: 7b66f8f9-e980-4ccb-a9ab-384ac24ff65f
+
+#14 stage · second reader: ok · {"stage":"intent"}
+   page: Puolustusvoimat tarvitsee merkittävästi lisää drooneja: "Volyymit ovat vielä pieniä" · https://www.mtvuutiset.fi/artikkeli/suomi-tarvitsee-merkittavasti-lisaa-drooneja-puhutaan-tuhansista/9267358 · published 2025-12-09 · [bcea9ed7-4d2a-46bd-b7d2-89011cab185a]
+   - stage = "intent" · words: "Ensi vuonna Puolustusvoimat aikoo kuitenkin hankkia useita tuhansia drooneja muun muassa varusmiesten kouluttamista varten, Välimäki kertoo."
+     EN: "Next year, the Finnish Defence Forces nevertheless plans to acquire several thousand drones, among other things for training conscripts, Välimäki says."
+     second reader: The page says the Defence Forces intends to acquire thousands next year, supporting intent.
+   ids: 5cc9d60e-f3ba-4eea-8092-fbda305ebeb1
+
+#15 stage · second reader: ok · {"stage":"deployed"}
+   page: Puolustusvoimat tarvitsee merkittävästi lisää drooneja: "Volyymit ovat vielä pieniä" · https://www.mtvuutiset.fi/artikkeli/suomi-tarvitsee-merkittavasti-lisaa-drooneja-puhutaan-tuhansista/9267358 · published 2025-12-09 · [bcea9ed7-4d2a-46bd-b7d2-89011cab185a]
+   - stage = "deployed" · words: "Puolustusvoimilla on tällä hetkellä koulutuskäytössä suomalaisvalmisteisia fpv-drooneja."
+     EN: "The Finnish Defence Forces currently has Finnish-made FPV drones in training use."
+     second reader: The page says the Finnish-made FPV drones are currently in training use, supporting deployed.
+   ids: baff94cd-6d4a-4bde-a4b8-8e42abb0aa03
+
+#16 stage · second reader: missed · {"stage":"procurement"}
+   page: Puolustusvoimat tarvitsee merkittävästi lisää drooneja: "Volyymit ovat vielä pieniä" · https://www.mtvuutiset.fi/artikkeli/suomi-tarvitsee-merkittavasti-lisaa-drooneja-puhutaan-tuhansista/9267358 · published 2025-12-09 · [bcea9ed7-4d2a-46bd-b7d2-89011cab185a]
+   - stage = "procurement" · words: "Tänä syksynä testikäyttöön hankittujen fpv-lennokkien lennättämistä on alettu kouluttaa varusmiehille, ja ensi vuonna lennättäjäkoulutus laajenee myös muihin joukko-osastoihin."
+     second reader: Found by the second reader.
+   ids: 3c48a75c-4d3f-4bc4-8cac-b3f08eca605b
+
+#17 stage · second reader: ok · {"stage":"procurement"}
+   page: MUAS-LENNOKKIJÄRJESTELMÄN TUOTETUKISOPIMUKSEN JATKAMINEN · https://ted.europa.eu/en/notice/-/detail/103562-2024 · published 2024-02-19 · [be18d7c2-a5ee-4ad4-8017-1f94a2305276]
+   - stage = "procurement" · words: "Jatkettava sopimuskausi alkaa 4.5.2024 ja päättyy 3.5.2028"
+     EN: "The contract period to be extended begins on 4 May 2024 and ends on 3 May 2028"
+     second reader: The text describes an extendable contract period, supporting procurement.
+   - date = "2024-05-04" · words: "Jatkettava sopimuskausi alkaa 4.5.2024 ja päättyy 3.5.2028"
+     EN: "The contract period to be extended begins on 4 May 2024 and ends on 3 May 2028"
+     second reader: The quoted Finnish text states the period begins 4.5.2024.
+   ids: aa111839-06ee-4b91-b274-c5ff98d2f583,603442e1-011f-419b-bb74-620cf7e1192c  (date row: 603442e1-011f-419b-bb74-620cf7e1192c)
+
+#18 stage · second reader: wrong · {"stage":"ended"} · (old)
+   page: HS: Puolustusvoimat lopetti kiinalaisten droonien käytön tietoturvasyiden vuoksi · https://www.kaleva.fi/hs-puolustusvoimat-lopetti-kiinalaisten-droonien-k/5927835 · published 2023-10-03 · [d9e14a27-9ab0-4afb-bcaf-5769e381aa2d]
+   - stage = "ended" · words: "Puolustusvoimat on luopunut kiinalaisen droonivalmistajan DJI:n miehittämättömistä lentolaitteista, kertoo Helsingin Sanomat."
+     EN: "The Finnish Defence Forces have given up the unmanned aircraft of Chinese drone manufacturer DJI, reports Helsingin Sanomat."
+     second reader: The page says the Defence Forces abandoned DJI aircraft, not that the drone programme ended; it still uses Parrot drones and plans a larger procurement.
+   ids: 99760d67-d106-483d-9f8b-ad9d27bbd136
+
+#19 stage · second reader: ok · {"stage":"ended"}
+   page: HS Muuramessa | Puolustusvoimat hyllytti kiinalaiset droonit – Näille miehille se saattoi olla lottovoitto · https://www.hs.fi/suomi/art-2000009857317.html · published 2023-10-03 · [4bfe3e33-e00b-4b85-ae55-c8c04910a5bd]
+   - stage = "ended" · words: "Puolustusvoimat on hyllyttänyt maailman suurimman droonien valmistajan DJI:n miehittämättömät lentolaitteet."
+     EN: "The Finnish Defence Forces has shelved the unmanned aircraft of the world's largest drone manufacturer, DJI."
+     second reader: The page says the Defence Forces has shelved DJI’s unmanned aircraft, supporting ended.
+   ids: 9c193403-0f3a-4d7d-9241-490b5b45b663
+
+#20 money/tender · second reader: missed · {"tender.estimatedValue":"14 miljoonaa euroa"} · (old)
+   page: Puolustusvoimat tilaa kotimaisia drooneja 14 miljoonalla eurolla · https://www.kauppalehti.fi/uutiset/a/2045a85d-c311-4d71-b6f6-2a94b81609ae · published 2026-08-25 · [3adef043-0b68-4214-876e-8336115467bf]
+   - tender.estimatedValue = "14 miljoonaa euroa" · words: "Sopimus on monivuotinen ja arvoltaan optioineen 14 miljoonaa euroa."
+     second reader: Found by the second reader.
+   ids: 8023cbb0-6ec4-4d90-8465-6218c81cb36e
+
+#21 money/tender · second reader: missed · {"tender.estimatedValue":1635445}
+   page: MUAS-LENNOKKIJÄRJESTELMÄN TUOTETUKISOPIMUKSEN JATKAMINEN · https://ted.europa.eu/en/notice/-/detail/103562-2024 · published 2024-02-19 · [be18d7c2-a5ee-4ad4-8017-1f94a2305276]
+   - tender.estimatedValue = 1635445 · words: "Awarded value: 1635445 EUR"
+     second reader: Found by the second reader.
+   ids: e92b771b-7ed6-4272-9b2e-f4b72c79cb48
+
+========== ACCOUNT b3d51d4a-ae05-42df-bb2e-02fee7e9f9b8 · Finnish Defence Forces Logistics Command | Puolustusvoimien logistiikkalaitos · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Lennokkisuorituskyky vahvistuu lisähankinnoilla (Wayback Machine copy of 2026-04-18) · https://web.archive.org/web/20260418221037/https://puolustusvoimat.fi/-/lennokkisuorituskyky-vahvistuu-lisahankinnoilla · published 2025-12-18 · [466eb587-1338-4417-b84f-ca0569428716]
+   - stage = "procurement" · words: "Puolustusvoimien logistiikkalaitos hankkii lennokit Naton hankinta- ja logistiikkaviraston (Nato Support and Procurement Agency, NSPA) kautta"
+     EN: "The Finnish Defence Forces Logistics Command is procuring the drones through the NATO Support and Procurement Agency (NSPA)."
+     second reader: The passage says the Logistics Command acquires the drones through NSPA.
+   ids: 30099135-2dec-4d5f-bce2-d5fa74da9062
+
+========== ACCOUNT a4b3217e-bc10-4581-b529-08bbab515ff7 · Ministry of the Interior | Sisäministeriö · 3 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Instructions for drone sightings in the 112 Suomi app (Wayback Machine copy of 2026-07-06) · https://web.archive.org/web/20260706070521/https://112.fi/en/-/instructions-for-drone-sightings-in-the-112-suomi-app · published 2026-04-15 · [2ae7951e-909f-450c-9f80-da38bc4d97c7]
+   - stage = "deployed" · words: "These instructions have now been added to the Emergency Response Centre Agency’s 112 Suomi app."
+     second reader: The instructions have been added to the app and are available now, supporting deployed.
+   ids: a25e06f2-a7d0-420a-9de3-f5dffd89b927
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Viranomaiset suunnittelevat droonihälytysjärjestelmää 112-sovellukseen · https://www.suurkeuruu.fi/uutiset/art-2000011920377.html · published 2026-04-03 · [c27a36c2-5129-4c6a-ac02-b86ab1647ec9]
+   - stage = "intent" · words: "hätäkeskuslaitoksen 112 Suomi-sovellukseen kehitetään ominaisuutta, joka varoittaisi ilmasta uhkaavasta vaarasta."
+     EN: "A feature is being developed for the Emergency Response Centre Agency’s 112 Suomi app that would warn of danger from the air."
+     second reader: The text says a warning feature is being developed, supporting intent.
+   ids: 637e5b83-2c46-4899-bb2a-4214333665fd
+
+#3 stage · second reader: ok · {"stage":"intent"} · (old)
+   page: Sisäisen turvallisuuden viranomaisten miehittämätöntä ilma-alustoimintaa yhdenmukaistetaan · https://pelastustoimi.fi/-/1410869/sisaisen-turvallisuuden-viranomaisten-miehittamatonta-ilma-alustoimintaa-yhdenmukaistetaan · published 2022-03-01 · [9667bdb3-8937-4b3b-a15b-28be35db6958]
+   - stage = "intent" · words: "Pelastustoimelle, Poliisille ja Rajavartiolaitokselle esitetään seitsemän suositusta, joiden avulla yhdenmukaistetaan miehittämättömien ilma-alusten kutsutunnuksia, koulutusta, käyttöä, tilastointia sekä käsitteistöä."
+     EN: "Seven recommendations are proposed for rescue services, the Police and the Border Guard, to harmonise unmanned aircraft call signs, training, use, statistics and terminology."
+     second reader: The recommendations are proposed, so they support intent.
+   ids: 03ce1924-6e82-474e-b17e-e3ec9efcc0a1
+
+========== ACCOUNT c405baf6-1e70-4f61-b390-014cf32afce8 · National Emergency Supply Agency | Huoltovarmuuskeskus · 4 facts waiting
+
+#1 stage · second reader: ok · {"stage":"procurement"}
+   page: Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment · https://ted.europa.eu/en/notice/-/detail/763892-2026 · published 2026-11-04 · [4f377d3f-5233-435d-9ec7-47a73c56bbb2]
+   - stage = "procurement" · words: "the National Emergency Supply Agency (hereinafter "NESA") is preparing in cooperation with Radiation and Nuclear Safety Authority (hereinafter "STUK") the procurement of remotely operated ground and aerial platforms equipped with ionizing radiation measurement devices."
+     second reader: Preparing procurement and a live tender notice support procurement stage.
+   - date = "2027-01-15" · words: "Deadline for tenders: 2027-01-15"
+     second reader: The deadline is stated as 2027-01-15.
+   ids: d923c0f9-663f-46fc-a888-0a02ffc9523e,d626389b-f49f-432a-9827-8f59a2866e7a  (date row: d626389b-f49f-432a-9827-8f59a2866e7a)
+
+#2 money/tender · second reader: ok · {"tender.title":"Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment","tender.reference":"763892-2026","tender.deadline":"2027-01-15","tender.estimatedValue":11000000}
+   page: Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment · https://ted.europa.eu/en/notice/-/detail/763892-2026 · published 2026-11-04 · [4f377d3f-5233-435d-9ec7-47a73c56bbb2]
+   - tender.title = "Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment" · words: "Title: Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment"
+     second reader: The title matches the page exactly.
+   - tender.reference = "763892-2026" · words: "TED notice 763892-2026 (cn-standard)"
+     second reader: The TED notice reference is 763892-2026.
+   - tender.deadline = "2027-01-15" · words: "Deadline for tenders: 2027-01-15"
+     second reader: The stated deadline is 2027-01-15.
+   - tender.estimatedValue = 11000000 · words: "Estimated value: 11000000 EUR"
+     second reader: The estimated value is stated as 11000000 EUR.
+   ids: 52ca718e-00f8-4329-ada0-9e8a1dd360ef,a71291d7-d061-425c-8112-3f04ff7adedd,315f9ae8-11bb-40f9-8273-ff8ee39518b1,5d34e049-6bc9-445c-af00-c0677a511fce
+
+#3 money/tender · second reader: - · {"tender.estimatedValue":"11000000 EUR"} · (old)
+   page: Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment · https://ted.europa.eu/en/notice/-/detail/607448-2026 · published 2026-09-03 · [2865862f-41bf-4d48-8584-6573eda76a4b]
+   - tender.estimatedValue = "11000000 EUR" · words: "Estimated value: 11000000 EUR"
+   ids: e89134b0-48dc-4d9c-ac33-3323610df1e3
+
+#4 date · second reader: - · {} · (old)
+   page: Remotely Operated Ground (UGV) and Aerial (UAV) Platforms with Ionizing Radiation Measurement Equipment · https://ted.europa.eu/en/notice/-/detail/607448-2026 · published 2026-09-03 · [2865862f-41bf-4d48-8584-6573eda76a4b]
+   - date = "2026" · words: "following quantities will be procured during 2026"
+   ids: 60441753-aae4-4bef-984e-27ec20ce9d02  (date row: 60441753-aae4-4bef-984e-27ec20ce9d02)
+
+========== ACCOUNT a6a7aceb-3b19-4eff-90e8-a7ac2dbc7b5d · Lapland Border Guard District | Lapin rajavartiosto · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"deployed"}
+   page: Iäkäs henkilö eksyi marjametsällä – drone oli ratkaisevassa roolissa etsinnöissä – Päivän Lehti · https://www.paivanlehti.fi/iakas-henkilo-eksyi-marjametsalla-drone-oli-ratkaisevassa-roolissa-etsinnoissa/ · published 2026-11-11 · [1c0a6bec-bc47-4dea-8df9-b69a6787228f]
+   - stage = "deployed" · words: "Etsintään osallistui rajavartioston partioita, kaksi rajakoiraa ja drone."
+     EN: "Border Guard patrols, two border dogs and a drone took part in the search."
+     second reader: The drone was used in the search to locate the person, supporting a deployed stage.
+   ids: 5dfdedeb-2e9b-444e-902f-49978bd74597
+
+========== ACCOUNT f2ac9f17-205c-4bb6-831f-46676d567935 · Gulf of Finland Coast Guard District | Suomenlahden merivartiosto · 3 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Droonit iskivät alle 100 kilometrin päähän Suomen suurimmasta vientisatamasta – valvontaa on tehostettu Kotkassa ja Haminassa · https://yle.fi/a/74-20219590 · published 2026-04-09 · [03d1d26b-05bc-4b72-b800-f5ae7de9e2f4]
+   - stage = "deployed" · words: "Käytännössä merivartiosto partioi veneillä tavallista enemmän merellä, minkä lisäksi vartiolaiva Turva on kohdistettu itäiselle Suomenlahdelle."
+     EN: "In practice, the Coast Guard is patrolling at sea more than usual with boats, and the patrol ship Turva has been assigned to the eastern Gulf of Finland."
+     second reader: The passage describes increased patrols and a ship’s assignment, not a deployed drone programme.
+   ids: 46934e1f-ed2a-4b0a-96c3-778c0d21e84f
+
+#2 stage · second reader: not_supported · {"stage":"intent"} · (old)
+   page: Suomenlahden merivartiosto harjoittelee droonitorjuntaa Kotkan edustalla – apulaiskomentaja: ”Toimintaa tehostettu uhan vuoksi” · https://yle.fi/a/74-20219011 · published 2026-04-04 · [29451901-577f-437e-a10e-103ffaec1f61]
+   - stage = "intent" · words: "Suomenlahden merivartiosto harjoittelee droonitorjuntaa ja ampuu laivatykistöaseilla Kotkan edustalla."
+     EN: "The Gulf of Finland Coast Guard District is training to counter drones and firing ship artillery off Kotka."
+     second reader: The passage describes an exercise, but does not establish the programme stage as intent.
+   - date = "2026-04-04" · words: "4.4.2026 13:32"
+     EN: "4.4.2026 13:32"
+     second reader: The page gives the date as 4.4.2026.
+   ids: c1692eb2-3ba0-44bc-b494-d225f5f64a20,0f8df76d-3c4f-489a-8b1e-6f96c8920e78  (date row: 0f8df76d-3c4f-489a-8b1e-6f96c8920e78)
+
+#3 date · second reader: ok · {} · (old)
+   page: Suomenlahden merivartiosto harjoittelee droonitorjuntaa Kotkan edustalla – apulaiskomentaja: ”Toimintaa tehostettu uhan vuoksi” · https://yle.fi/a/74-20219011 · published 2026-04-04 · [29451901-577f-437e-a10e-103ffaec1f61]
+   - date = "2026" · words: "4.4.2026 13:32"
+     EN: "4.4.2026 13:32"
+     second reader: The timestamp explicitly states the year 2026.
+   ids: 59c411c4-00cd-4260-98ea-0478ff48ab30  (date row: 59c411c4-00cd-4260-98ea-0478ff48ab30)
+
+========== ACCOUNT 2092d56e-d9f9-4d54-a669-16ba941c6678 · Criminal Sanctions Agency | Rikosseuraamuslaitos · 2 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Vankiloiden yllä liikkuviin drooneihin saadaan kohta puuttua · https://yle.fi/a/3-10734042 · published 2019-04-11 · [164fc9e7-fd59-4a45-acc6-680ee7f2f9c9]
+   - stage = "intent" · words: "Rikosseuraamuslaitos saa heinäkuun alusta lähtien puuttua vankila-alueilla liikkuvien miehittämättömien kulkuneuvojen, esimerkiksi droonien kulkuun."
+     EN: "The Criminal Sanctions Agency will be able to intervene in the movement of unmanned vehicles, such as drones, in prison areas from the beginning of July."
+     second reader: The sentence says the agency will gain authority from July, but does not establish a programme intent or deployment stage.
+   ids: 0af86be1-0e24-4ce6-bac6-c4e2198f5cb2
+
+#2 stage · second reader: ok · {"stage":"intent"}
+   page: Uhkaavaksi koettu drone voidaan pysäyttää jopa ampumalla – Vankiloihin automaattiset torjuntajärjestelmät lennokkien torjuntaan · https://www.kaleva.fi/uhkaavaksi-koettu-drone-voidaan-pysayttaa-jopa-amp/1745094 · published 2018-12-21 · [bc53645b-ee13-41b2-a7cb-f8e967559a50]
+   - stage = "intent" · words: "Vankiloissa otetaan käyttöön uudenlainen suojajärjestelmä, joka havaitsee automaattisesti kauko-ohjattavat kulkuneuvot vankila-alueella"
+     EN: "A new type of protection system will be introduced in prisons, which automatically detects remotely controlled vehicles in the prison area."
+     second reader: The system is described as being introduced; this supports intent, not deployment.
+   ids: e5cc919a-87fe-46d0-8fe3-2d7df7110640
+
+========== ACCOUNT 48dacb1b-8b4e-46f8-91ba-8a32180fd5d1 · Port of Helsinki | Helsingin Satama Oy · 1 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"deployed"}
+   page: Drone-lennätystä rajoitetaan Helsingin Sataman alueilla - Vuosaari-lehti · https://vuosaarilehti.fi/2024/04/17/drone-lennatysta-rajoitetaan-helsingin-sataman-alueilla/ · published 2024-04-17 · [bc302d24-bab9-4704-87b9-2447e59ee174]
+   - stage = "deployed" · words: "Helsingin Sataman alueet ovat 18.4.2024 lähtien liikenne- ja viestintävirasto Traficomin määräämiä UAS-lentorajoitusalueita."
+     EN: "The Port of Helsinki areas are UAS flight restriction zones designated by the Finnish Transport and Communications Agency Traficom from 18 April 2024."
+     second reader: The passage says these are UAS flight-restriction areas, not that a drone programme is deployed.
+   - date = "2024-04-18" · words: "Helsingin Sataman alueet ovat 18.4.2024 lähtien liikenne- ja viestintävirasto Traficomin määräämiä UAS-lentorajoitusalueita."
+     EN: "The Port of Helsinki areas are UAS flight restriction zones designated by the Finnish Transport and Communications Agency Traficom from 18 April 2024."
+     second reader: The passage explicitly gives 18.4.2024 as the date the restriction areas take effect.
+   ids: e64de0d6-8b31-4d74-943e-c2964acb0119,3da51f93-1fcd-46b8-8beb-ff35e2d8367f  (date row: 3da51f93-1fcd-46b8-8beb-ff35e2d8367f)
+
+========== ACCOUNT 72f536df-2393-4064-9436-e743b8a0f62d · FinnHEMS | FinnHEMS Oy · 1 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Helikopteritoimijat kampanjoivat lentoturvallisuuden puolesta - väärässä paikassa lentävä drone on uhka | lentoposti.fi · https://www.lentoposti.fi/uutiset/helikopteritoimijat_kampanjoivat_lentoturvallisuuden_puolesta_v_r_ss_paikassa_lent_v_drone_on_uhka · published 2026-11-11 · [066ca6a1-43a8-4d33-8935-966c0105e1de]
+   - stage = "intent" · words: "ovat käynnistäneet turvallisuuskampanjan"
+     EN: "have launched a safety campaign"
+     second reader: FinnHEMS is named among groups launching a safety campaign; this does not establish a drone-programme stage.
+   ids: 63b6dd42-88e9-40bc-8e97-c92584d6d2a1
+
+========== ACCOUNT a09a5561-2a94-433a-824e-97fbd3fed340 · Police University College | Poliisiammattikorkeakoulu · 14 facts waiting
+
+#1 dock · second reader: ok · {"site":"Tampereella"} · (old)
+   page: Poliisi voi nyt lähettää droonin edeltä rikospaikalle Kouvolassa ja Tampereella · https://yle.fi/a/74-20231075 · published 2026-06-11 · [d84afe1f-a6a1-4ba3-aae9-41c9437db9f7]
+   - site = "Tampereella" · words: "Toinen drooni on käytössä Polamkin tiloissa Tampereella."
+     EN: "The other drone is in use at Polamk's premises in Tampere."
+     second reader: The passage names Tampere as the location of Polamk's premises.
+   ids: 29c81d8b-b7db-42fc-bc74-98ef33773f99
+
+#2 dock · second reader: missed · {"site":"Poliisiammattikorkeakoulun katolle"} · (old)
+   page: Poliisi ottaa uudenlaisia lentäviä drooneja käyttöön Kouvolassa · https://yle.fi/a/74-20210152 · published 2026-02-13 · [bdc7dfc6-89ef-4d5c-bdf5-19e14531bcda]
+   - site = "Poliisiammattikorkeakoulun katolle" · words: "Tampereella droonijärjestelmä sijoitetaan Poliisiammattikorkeakoulun katolle."
+     second reader: Found by the second reader.
+   ids: afab6822-e4ad-4f17-a086-3d678f698297
+
+#3 dock · second reader: missed · {"vendor":"Drone in a box","model":"Drone in a box"} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published 2025-11-14 · [9f474b13-76ba-4e93-ac6e-9addf011d15e]
+   - vendor = "Drone in a box" · words: "Drone in a box -järjestelmällä tarkoitetaan etäohjattua, miehittämätöntä ilma-alusjärjestelmää, joka koostuu rakennuksen katolle asennettavasta telakointiasemasta, sen sisällä jatkuvassa lentoonlähtövalmiudessa olevasta droonista ja etäohjausjärjestelmästä."
+     second reader: Found by the second reader.
+   - model = "Drone in a box" · words: "Poliisiammattikorkeakoulussa on alkanut kehittämishanke, jossa selvitetään Drone in a box (DIB) -järjestelmän teknistä ja toiminnallista kyvykkyyttä operatiivisessa kenttätoiminnassa."
+     second reader: Found by the second reader.
+   ids: da6bbfe6-881e-43dd-93f1-f44be90bd469,e3b088c8-da58-4810-a781-e8b9f3bc05bb
+
+#4 dock · second reader: ok · {"site":"Poliisiammattikorkeakoulun rakennuksen katolle"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa (Wayback Machine copy of 2026-06-08) · https://web.archive.org/web/20260608090546/https://poliisi.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published 2025-11-14 · [566e24ea-28b9-49f7-88ae-dbf3f1d77a7c]
+   - site = "Poliisiammattikorkeakoulun rakennuksen katolle" · words: "Hankkeessa Poliisiammattikorkeakoulun rakennuksen katolle asennetaan sääsuojattu telakointiasema"
+     EN: "As part of the project, a weather-protected docking station will be installed on the roof of the Police University College building."
+     second reader: The passage names the Police University College building roof as the docking-station site.
+   ids: c78efcb8-faf5-484f-b99e-7b1804757559
+
+#5 dock · second reader: missed · {"site":"Tampereelle"} · (old)
+   page: Katso, miten poliisin drooni nousee laatikosta ilmaan hetkessä – kokeilu alkaa Hervannassa · https://yle.fi/a/74-20193344 · published 2025-11-13 · [423d9350-26d8-412f-b7e9-93a347ffde26]
+   - site = "Tampereelle" · words: "Testausvaiheessa hankitaan todennäköisesti yksi laatikko Tampereelle ja toinen Kaakkois-Suomen poliisilaitoksen alueelle."
+     second reader: Found by the second reader.
+   - site = "Kaakkois-Suomen poliisilaitoksen alueelle" · words: "Testausvaiheessa hankitaan todennäköisesti yksi laatikko Tampereelle ja toinen Kaakkois-Suomen poliisilaitoksen alueelle."
+     second reader: Found by the second reader.
+   ids: 05ee5c50-4b20-48a7-854d-26f7c48c72cc,86558617-0c22-4509-86cb-a70d98895c67
+
+#6 stage · second reader: ok · {"stage":"pilot"} · (old)
+   page: Poliisilla uusi droonikokeilu – vakavat terveiset Ukrainasta · https://www.is.fi/kotimaa/art-2000012069936.html · published 2026-06-10 · [f1c6677f-77b5-45d6-a493-75f1bb82ea25]
+   - stage = "pilot" · words: "Poliisi kokeilee droonien käyttöä uudella tavalla Tampereella ja Kouvolassa."
+     EN: "The police are testing a new way to use drones in Tampere and Kouvola."
+     second reader: The page says the police are trying this approach; a trial supports the pilot stage.
+   ids: 268b6f69-d340-4867-99d8-e7028386f96a
+
+#7 stage · second reader: ok · {"stage":"intent"} · (old)
+   page: Poliisi ottaa uudenlaisia lentäviä drooneja käyttöön Kouvolassa · https://yle.fi/a/74-20210152 · published 2026-02-13 · [bdc7dfc6-89ef-4d5c-bdf5-19e14531bcda]
+   - stage = "intent" · words: "Vastaavanlainen droonijärjestelmä otetaan keväällä poliisin käyttöön myös Tampereella."
+     EN: "A similar drone system will also be taken into use by the police in Tampere in the spring."
+     second reader: The wording says the system will be taken into police use in spring, indicating intent.
+   ids: 74cff587-b435-42a0-8c69-fecb451fc92e
+
+#8 stage · second reader: ok · {"stage":"intent"} · (old)
+   page: Tampereen Hervannassa alkoi droonihanke, joka voi tuoda poliisille uuden työkalun · https://www.aamulehti.fi/rikos/art-2000011626730.html · published 2025-11-14 · [4130cc93-36fe-46dd-8382-596dd9ebf7ec]
+   - stage = "intent" · words: "selvitetään, miten etäohjauksella toimivaa miehittämätöntä ilma-alusjärjestelmää (Drone in a box, DIB) voitaisiin hyödyntää poliisin operatiivisessa toiminnassa."
+     EN: "it is being investigated how a remotely operated unmanned aircraft system (Drone in a box, DIB) could be used in operational police work."
+     second reader: “voitaisiin hyödyntää” describes investigating how the system could be used, supporting intent.
+   ids: ff66e71d-3b14-413e-bef7-d1cdbfbd91f1
+
+#9 stage · second reader: ok · {"stage":"intent"}
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa (Wayback Machine copy of 2026-06-08) · https://web.archive.org/web/20260608090546/https://poliisi.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published 2025-11-14 · [566e24ea-28b9-49f7-88ae-dbf3f1d77a7c]
+   - stage = "intent" · words: "Järjestelmän käytännön kokeiluvaiheen on suunniteltu alkavan alkuvuonna 2026."
+     EN: "The practical testing phase of the system is planned to begin in early 2026."
+     second reader: The page says the project is at Poliisiammattikorkeakoulu and describes the practical trial as planned.
+   - date = "2026" · words: "Järjestelmän käytännön kokeiluvaiheen on suunniteltu alkavan alkuvuonna 2026."
+     EN: "The practical testing phase of the system is planned to begin in early 2026."
+     second reader: The words explicitly state 2026 as the planned trial year.
+   ids: ce7d7ad2-24f9-42bb-8761-03a531654f8a,f3a3bdfb-e5ce-4616-9229-d271a1eb20d5  (date row: f3a3bdfb-e5ce-4616-9229-d271a1eb20d5)
+
+#10 money/grant · second reader: missed · {"grant.amount":"joistain kymmenistä tuhansista euroista"} · (old)
+   page: Katso, miten poliisin drooni nousee laatikosta ilmaan hetkessä – kokeilu alkaa Hervannassa · https://yle.fi/a/74-20193344 · published 2025-11-13 · [423d9350-26d8-412f-b7e9-93a347ffde26]
+   - grant.amount = "joistain kymmenistä tuhansista euroista" · words: "– Kyse ei ole kuin joistain kymmenistä tuhansista euroista. Hinta-laatusuhde tässä toiminnassa on aivan loistava, Hätönen toteaa."
+     second reader: Found by the second reader.
+   ids: f21a4f67-40e7-409c-86cb-9f846f2d516a
+
+#11 people · second reader: - · {"role":"Superintendent","proofType":"quoted"} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published 2025-11-14 · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - role = "Superintendent" · words: "According to Superintendent Sami Hätönen, a drone-in-a-box system provides undeniable benefits to police work."
+   - proofType = "quoted" · words: "According to Superintendent Sami Hätönen, a drone-in-a-box system provides undeniable benefits to police work."
+   ids: 96859c5d-4418-4cfd-97ea-ec67fa3115e2,41889322-0189-4e37-a2f1-cc7f6c825970
+
+#12 date · second reader: - · {} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=en_US · published 2025-11-14 · [b5880995-5773-4fe5-8707-9f742c2604ed]
+   - date = "2026" · words: "The plan is to begin the practical testing phase of the system in early 2026."
+   ids: be20157d-87b9-4f11-aca9-264e67bec943  (date row: be20157d-87b9-4f11-aca9-264e67bec943)
+
+#13 date · second reader: ok · {} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Poliisiammattikorkeakoulu · https://polamk.fi/-/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=sv_SE · published 2025-11-14 · [24aec02d-2cbe-41e4-9728-c1cf1924455b]
+   - date = "2026" · words: "Avsikten är att testningen av systemet i praktiken ska inledas i början av 2026."
+     EN: "The intention is for practical testing of the system to begin at the start of 2026."
+     second reader: Texten anger uttryckligen 2026.
+   ids: ef7aefba-a78e-4de3-8ab7-ab2630d9bea6  (date row: ef7aefba-a78e-4de3-8ab7-ab2630d9bea6)
+
+#14 date · second reader: ok · {} · (old)
+   page: Etäohjattuja drooneja testataan poliisitoiminnassa - Valtioneuvosto · https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa · published 2025-11-14 · [9f474b13-76ba-4e93-ac6e-9addf011d15e]
+   - date = "2026" · words: "Järjestelmän käytännön kokeiluvaiheen on suunniteltu alkavan alkuvuonna 2026."
+     EN: "The system's practical testing phase is planned to begin in early 2026."
+     second reader: The text says the practical trial phase is planned to begin in early 2026.
+   ids: a8b5f6a3-826f-4ec2-a579-07ff1ec9f7ea  (date row: a8b5f6a3-826f-4ec2-a579-07ff1ec9f7ea)
+
+========== ACCOUNT 832ce2a8-adee-401f-8c28-ac41fc0575be · Port of Naantali | Naantalin Satama Oy · 1 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"intent"}
+   page: Laivaliikenne - Port of Naantali · https://portofnaantali.fi/ohjeet/laivaliikenne/ · published 2019-05-15 · [70d38d84-9d37-4ff6-955a-f9193ea1ca43]
+   - stage = "intent" · words: "Drone-lennätys satama-alueella on kielletty ilman erillistä lupaa. Poikkeuslupa voidaan myöntää tapauskohtaisesti esimerkiksi sataman kohteiden kuvaamiseen, viranomaistoimintaan tai ennalta sovittuun työtehtävään."
+     EN: "Drone flights in the port area are prohibited without a separate permit. An exception permit may be granted on a case-by-case basis, for example for filming port sites, official activities, or a pre-agreed work task."
+     second reader: The quoted text is on the page, but it describes permission rules, not a planned or intended drone programme.
+   ids: f82cf9a8-67f4-4a91-bab4-46db63b2cfed
+
+========== ACCOUNT b61b7ca1-ea7e-46fa-91a9-42d91ab49837 · Port of HaminaKotka | HaminaKotka Satama Oy · 1 facts waiting
+
+#1 stage · second reader: wrong · {"stage":"pilot"}
+   page: Yhteistyötä sataman lastinkäsittelyteknologian uudistamiseksi | READ Xamk · https://read.xamk.fi/2020/logistiikka-ja-merenkulku/yhteistyota-sataman-lastinkasittelyteknologian-uudistamiseksi/ · published 2020-03-29 · [521aac9a-74f4-44b3-a057-b9ceaa5f85de]
+   - stage = "pilot" · words: "Hankkeen aikana HaminaKotkan satamassa testattiin mm. sähkötrukkien käytettävyyttä nykyisten dieselkäyttöisten korvaajina."
+     EN: "During the project, the usability of electric forklifts as replacements for current diesel-powered ones was tested at the Port of HaminaKotka."
+     second reader: The passage supports testing electric forklifts, not a drone-programme pilot.
+   ids: 012d6897-e9cc-495e-a704-ea303eac847f
+
+========== ACCOUNT 2f44364d-f23c-4b85-a7c2-46144a2421ed · Helsinki | Helsinki · 1 facts waiting
+
+#1 stage · second reader: ok · {"stage":"pilot"}
+   page: Drones to Cities – Great Aid if Planned Ahead - Interreg Baltic Sea Region · https://interreg-baltic.eu/project-posts/cityam/drones-to-cities-great-aid-if-planned-ahead/ · published 2026-02-12 · [197f3e8f-5878-4028-aa4a-b3b13ef588c0]
+   - stage = "pilot" · words: "In Helsinki, pilots focused on critical healthcare deliveries, testing drone delivery of medical supplies and water rescue equipment as well as measuring GNSS interference."
+     second reader: The page says CITYAM piloted seven drone use cases and identifies these Helsinki activities as pilots.
+   ids: 02f0c308-ded4-4b9e-8545-8a34caecef37
+
+========== ACCOUNT 8e0436d0-b2d9-405e-9ada-ed98cc661911 · South Savo Rescue Department | Etelä-Savon pelastuslaitos · 3 facts waiting
+
+#1 dock · second reader: missed · {"site":"öljyntorjunta-alueella olevalle luodolle"}
+   page: Droonikuvaus öljyntorjuntatehtävällä | Tärkeissä Töissä · https://tarkeissatoissa.fi/katso/droonikuvaus-oljyntorjuntatehtavalla · published 2026-11-11 · [532d29a8-10b7-4788-8866-ffc1286fb95c]
+   - site = "öljyntorjunta-alueella olevalle luodolle" · words: "Alan O’Leary perusti sellaisen ensiksi öljyntorjunta-alueella olevalle luodolle"
+     second reader: Found by the second reader.
+   - site = "toiseen hiukan suurempaan alukseen" · words: "Siirryttyään toiseen hiukan suurempaan alukseen hän sai sieltä tukikohdalle sopivan paikan."
+     second reader: Found by the second reader.
+   ids: 1aa42be9-fe37-4a7e-aec8-2e27e3832001,71ca244f-14b4-4465-b24c-070f10d330ee
+
+#2 stage · second reader: ok · {"stage":"deployed"}
+   page: Droonikuvaus oli merkittävänä apuna Haukiveden öljyntorjuntatehtävällä | Rantasalmen kunta · https://rantasalmi.fi/droonikuvaus-oli-merkittavana-apuna-haukiveden-oljyntorjuntatehtavalla/ · published 2026-08-31 · [06afc263-c596-4840-ad04-655d7b62a289]
+   - stage = "deployed" · words: "Savonlinnan pääpaloasemalla drooni lisättiin sammutusautoon viime keväänä, jotta se on aina tarvittaessa mukana."
+     EN: "At the Savonlinna main fire station, a drone was added to a fire engine last spring so that it is always along when needed."
+     second reader: The page says the drone was added to a fire engine last spring, supporting deployed status.
+   ids: 7316a030-cdc2-4f1f-9117-88d062d503e0
+
+#3 stage · second reader: ok · {"stage":"deployed"}
+   page: Droonikuvaus öljyntorjuntatehtävällä | Tärkeissä Töissä · https://tarkeissatoissa.fi/katso/droonikuvaus-oljyntorjuntatehtavalla · published 2026-11-11 · [532d29a8-10b7-4788-8866-ffc1286fb95c]
+   - stage = "deployed" · words: "Savonlinnan pääpaloasemalla drooni lisättiin sammutusautoon viime keväänä, jotta se on aina tarvittaessa mukana."
+     EN: "At the Savonlinna main fire station, a drone was added to the fire engine last spring, so that it is always on hand when needed."
+     second reader: The drone was added to the Savonlinna main fire station’s fire engine and is carried whenever needed, supporting deployed status.
+   ids: 85799fb0-1a16-4c3c-bf4e-158b63b92488
+
+========== ACCOUNT c9218f61-83b0-47d2-8ab1-0ae6e4fb9353 · Pirkanmaa Rescue Department | Pirkanmaan pelastuslaitos · 6 facts waiting
+
+#1 dock · second reader: ok · {"vendor":"DJI","model":"Phantom 4"}
+   page: Ilmavoimien Learjet oli törmätä pelastuslaitoksen droneen Valkeakosken yllä - OTKES aloittaa tutkinnan | lentoposti.fi · https://www.lentoposti.fi/uutiset/ilmavoimien_learjet_oli_t_rm_t_pelastuslaitoksen_droneen_valkeakosken_yll_otkes_aloittaa_tutkinnan · published 2026-11-11 · [1d148994-7a32-42c9-8585-715e43fefd4a]
+   - vendor = "DJI" · words: "Pirkanmaan pelastuslaitoksella on käytössään kuusi kaupallisesti saatavilla olevaa DJI:n Phantom 4 -kuvauskopteria"
+     EN: "Pirkanmaa Rescue Department has six commercially available DJI Phantom 4 camera drones in use"
+     second reader: The passage identifies DJI as the manufacturer.
+   - model = "Phantom 4" · words: "Pirkanmaan pelastuslaitoksella on käytössään kuusi kaupallisesti saatavilla olevaa DJI:n Phantom 4 -kuvauskopteria"
+     EN: "Pirkanmaa Rescue Department has six commercially available DJI Phantom 4 camera drones in use"
+     second reader: The passage names the Phantom 4 model.
+   ids: 359ecc36-00d7-4d4a-b0eb-02494fb35af3,787ac5dc-6d19-4e69-a5f7-279e11da9c67
+
+#2 dock · second reader: missed · {"site":"Valkeakoskella"}
+   page: Ilmavoimien Learjet oli törmätä pelastuslaitoksen droneen Valkeakosken yllä - OTKES aloittaa tutkinnan | lentoposti.fi · https://www.lentoposti.fi/uutiset/ilmavoimien_learjet_oli_t_rm_t_pelastuslaitoksen_droneen_valkeakosken_yll_otkes_aloittaa_tutkinnan · published 2026-11-11 · [1d148994-7a32-42c9-8585-715e43fefd4a]
+   - site = "Valkeakoskella" · words: "Vaaratilanne sattui pelastuslaitoksen harjoituksen aikaan Valkeakoskella."
+     second reader: Found by the second reader.
+   ids: 3160ab6f-69a9-4411-ace7-7638eb6bfc89
+
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: Pirkanmaan pelastuslaitos saa videokuvaa suoraan onnettomuuspaikalta · https://www.erillisverkot.fi/palopaallikko-jari-nieminen-video-onnettomuuspaikalta-valittyy-tietoturvallisesti-ryhmavideopalvelulla/ · published 2021-09-07 · [f3e5d9dd-91ba-4765-8f8b-28a87a250ec3]
+   - stage = "pilot" · words: "Pirkanmaan pelastuslaitos otti Erillisverkkojen Ryhmävideopalvelun kokeilukäyttöön jo vuonna 2013"
+     EN: "Pirkanmaa Rescue Department took Erillisverkot's Group Video Service into trial use as early as 2013"
+     second reader: “kokeilukäyttöön” states trial use, supporting pilot.
+   - date = "2013" · words: "Pirkanmaan pelastuslaitos otti Erillisverkkojen Ryhmävideopalvelun kokeilukäyttöön jo vuonna 2013"
+     EN: "Pirkanmaa Rescue Department took Erillisverkot's Group Video Service into trial use as early as 2013"
+     second reader: The passage states that Pirkanmaa Rescue Department began trial use in 2013.
+   ids: 281f95df-202e-4ff2-9950-29b85620e07f,5c62869c-4612-4ed5-af91-00dcb5a5d7a7  (date row: 5c62869c-4612-4ed5-af91-00dcb5a5d7a7)
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: Pirkanmaan pelastuslaitos saa videokuvaa suoraan onnettomuuspaikalta · https://www.erillisverkot.fi/palopaallikko-jari-nieminen-video-onnettomuuspaikalta-valittyy-tietoturvallisesti-ryhmavideopalvelulla/ · published 2021-09-07 · [f3e5d9dd-91ba-4765-8f8b-28a87a250ec3]
+   - stage = "deployed" · words: "tänä päivänä se on laitokselle olennainen työkalu onnettomuuksien ehkäisyssä ja hoidossa"
+     EN: "today it is an essential tool for the department in preventing and dealing with accidents"
+     second reader: The words say it is an essential tool today, not explicitly that the programme is deployed under the stage rules.
+   ids: dd9b74dc-d590-47ee-a132-2e4eb89703d6
+
+#5 stage · second reader: ok · {"stage":"intent"}
+   page: Pelastuslaitoksen drone ja Ilmavoimien lentokone olivat vaarassa törmätä – viranomaiset tutkivat · https://yle.fi/a/3-10658302 · published 2019-02-22 · [68dd3e9e-fdcf-4531-81ea-c01406c91021]
+   - stage = "intent" · words: "Pelastuslaitos on ottamassa kuvauskoptereita käyttöön, jotta niiden avulla saataisiin tilannekuvaa onnettomuuspaikalta."
+     EN: "The rescue department is taking camera drones into use so that they could provide situational awareness from the accident site."
+     second reader: The page says the department is taking camera drones into use, which supports intent.
+   ids: 81a7def6-87f3-4b13-87a6-c66145164443
+
+#6 stage · second reader: ok · {"stage":"deployed"}
+   page: Ilmavoimien Learjet oli törmätä pelastuslaitoksen droneen Valkeakosken yllä - OTKES aloittaa tutkinnan | lentoposti.fi · https://www.lentoposti.fi/uutiset/ilmavoimien_learjet_oli_t_rm_t_pelastuslaitoksen_droneen_valkeakosken_yll_otkes_aloittaa_tutkinnan · published 2026-11-11 · [1d148994-7a32-42c9-8585-715e43fefd4a]
+   - stage = "deployed" · words: "Pirkanmaan pelastuslaitoksella on käytössään kuusi kaupallisesti saatavilla olevaa DJI:n Phantom 4 -kuvauskopteria"
+     EN: "Pirkanmaa Rescue Department has six commercially available DJI Phantom 4 camera drones in use"
+     second reader: “On käytössään” says the department has the drones in use.
+   ids: 857d7542-41b9-418a-8d1c-de88539b4ca9

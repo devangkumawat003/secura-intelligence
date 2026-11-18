@@ -1,106 +1,82 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import {
-  Alert,
-  Badge,
-  Box,
-  Button,
-  CheckCircleIcon,
-  Divider,
-  EmptyState,
-  Heading,
-  Text,
-} from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { EmptyStateIcon } from "@/shared/ui/empty-state-icon";
+import { Banner, EmptyState, LinkButton } from "@/shared/kit";
+import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { SectionCard } from "@/shared/ui/section-card";
 import { INBOX_WORDS, SUGGESTION_WORDS } from "@/shared/ui/words";
 import type { ProcessingError } from "../server/inbox";
 import type { ReviewQueueRow } from "./steps";
+import t from "./todo.module.css";
 
 /** Inbox (P10c): accounts with AI suggestions pending review, then the machine work only a person can do. */
 export function InboxHeader({ accounts, names, errors, aiPaused }: { accounts: number; names: number; errors: number; aiPaused: string | null }) {
-  const router = useRouter();
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.4">
-      <Box display="flex" justifyContent="space-between" alignItems="flex-start" gap="spacing.4" flexWrap="wrap">
-        <Box>
-          <Text size="xsmall" weight="semibold" color="surface.text.gray.muted" textTransform="uppercase">
-            Today
-          </Text>
-          <Heading as="h1" size="large">
-            {INBOX_WORDS.title}
-          </Heading>
-          <Box marginTop="spacing.2">
-            <Text color="surface.text.gray.muted">
-              {`${accounts} account${accounts === 1 ? "" : "s"} with suggestions pending review · ${names} name${names === 1 ? "" : "s"} in match review · ${errors} processing error${errors === 1 ? "" : "s"}`}
-            </Text>
-          </Box>
-        </Box>
-        <Box display="flex" gap="spacing.3" flexWrap="wrap">
-          <Button variant="primary" size="small" icon={ACTION_ICONS.ai} onClick={() => router.push("/researcher")}>
+    <div className={k.stack} style={{ gap: "var(--s4)" }}>
+      <header className={k.pageHeader}>
+        <div className={k.pageHeaderText}>
+          <span className={k.small}>Today</span>
+          <h1 className={k.headline}>{INBOX_WORDS.title}</h1>
+          <p className={k.muted}>
+            {`${accounts} account${accounts === 1 ? "" : "s"} with suggestions pending review, ${names} name${names === 1 ? "" : "s"} in match review, ${errors} processing error${errors === 1 ? "" : "s"}`}
+          </p>
+        </div>
+        <div className={k.pageHeaderActions}>
+          <LinkButton variant="primary" href="/researcher">
             Ask the researcher
-          </Button>
-          <Button variant="secondary" size="small" icon={ACTION_ICONS.add} onClick={() => router.push("/todo#add")}>
-            Add source
-          </Button>
-        </Box>
-      </Box>
-      {aiPaused && <Alert color="notice" emphasis="subtle" isFullWidth isDismissible={false} title="The AI is paused" description={aiPaused} />}
-    </Box>
+          </LinkButton>
+          <LinkButton href="/todo#add">Add source</LinkButton>
+        </div>
+      </header>
+      {aiPaused ? <Banner title="The AI is paused">{aiPaused}</Banner> : null}
+    </div>
   );
 }
 
 export function PendingAccountsTable({ rows }: { rows: readonly ReviewQueueRow[] }) {
-  const router = useRouter();
   if (rows.length === 0) {
-    return <EmptyState asset={<EmptyStateIcon icon={CheckCircleIcon} />} title="Nothing pending review" description="When the AI reads a page about an account you hold, its suggestions wait here." />;
+    return <EmptyState title="Nothing pending review">When the AI reads a page about an account you hold, its suggestions wait here.</EmptyState>;
   }
   return (
-    <Box display="flex" flexDirection="column">
-      {rows.map((r, i) => (
-        <Box key={r.accountId}>
-          {i > 0 && <Divider />}
-          <Box display="flex" alignItems="center" gap="spacing.4" flexWrap="wrap" paddingY="spacing.3">
-            <Box flex="1" minWidth="min(240px, 100%)">
-              <AppLink href={`/accounts/${r.accountId}`} size="medium">
-                {r.name}
-              </AppLink>
-              <Text size="xsmall" color="surface.text.gray.muted">{r.country ?? ""}</Text>
-            </Box>
-            <Badge size="small" color="information">{`${r.openAnswers} ${r.openAnswers === 1 ? SUGGESTION_WORDS.one : SUGGESTION_WORDS.many}`}</Badge>
-            {r.leadAnswers > 0 && <Badge size="small" color="positive">{`Qualification: ${INBOX_WORDS.qualification.would}`}</Badge>}
-            {r.flaggedAnswers > 0 && <Badge size="small" color="notice">{`${r.flaggedAnswers} ${SUGGESTION_WORDS.verdict.wrong.toLowerCase()}`}</Badge>}
-            <Button variant="secondary" size="small" icon={ACTION_ICONS.review} onClick={() => router.push(`/accounts/${r.accountId}/review`)} accessibilityLabel={`Review ${r.name}`}>
-              {`Review (${r.openAnswers})`}
-            </Button>
-          </Box>
-        </Box>
+    <div>
+      {rows.map((r) => (
+        <div key={r.accountId} className={t.row}>
+          <div className={t.grow}>
+            <AppLink href={`/accounts/${r.accountId}`}>{r.name}</AppLink>
+            <span className={k.small}>{r.country ?? ""}</span>
+          </div>
+          <span className={t.meta}>
+            <span className={k.small}>{`${r.openAnswers} ${r.openAnswers === 1 ? SUGGESTION_WORDS.one : SUGGESTION_WORDS.many}`}</span>
+            {r.leadAnswers > 0 ? <span className={k.small}>{`Qualification: ${INBOX_WORDS.qualification.would}`}</span> : null}
+            {r.flaggedAnswers > 0 ? <span className={k.small}>{`${r.flaggedAnswers} ${SUGGESTION_WORDS.verdict.wrong.toLowerCase()}`}</span> : null}
+          </span>
+          <LinkButton href={`/accounts/${r.accountId}/review`} aria-label={`Review ${r.name}`}>{`Review (${r.openAnswers})`}</LinkButton>
+        </div>
       ))}
-    </Box>
+    </div>
   );
 }
 
 export function ProcessingErrorsStrip({ rows, total }: { rows: readonly ProcessingError[]; total: number }) {
   return (
-    <SectionCard title={`${INBOX_WORDS.processingErrors} · ${total}`} about="Pages the AI could not read: a cookie wall, a page that needs JavaScript, a PDF. Open the page to paste its text, or try the address again.">
+    <SectionCard
+      title={`${INBOX_WORDS.processingErrors} (${total})`}
+      about="Pages the AI could not read: a cookie wall, a page that needs JavaScript, a PDF. Open the page to paste its text, or try the address again."
+    >
       {rows.length === 0 ? (
-        <Text size="small" color="surface.text.gray.muted">No processing error.</Text>
+        <span className={k.muted}>No processing error.</span>
       ) : (
-        rows.map((r, i) => (
-          <Box key={r.itemId}>
-            {i > 0 && <Divider />}
-            <Box display="flex" alignItems="center" gap="spacing.3" flexWrap="wrap" paddingY="spacing.2">
-              <Box flex="1" minWidth="min(240px, 100%)">
-                <AppLink href={`/pages/${r.itemId}`} size="small">{r.title}</AppLink>
-                <Text size="xsmall" color="surface.text.gray.muted">{`${r.reason} · ${r.addedOn}`}</Text>
-              </Box>
-              <AppLink href={`/todo#add`} size="xsmall">Paste the text instead</AppLink>
-            </Box>
-          </Box>
-        ))
+        <div>
+          {rows.map((r) => (
+            <div key={r.itemId} className={t.row}>
+              <div className={t.grow}>
+                <AppLink href={`/pages/${r.itemId}`}>{r.title}</AppLink>
+                <span className={k.small}>{`${r.reason}, ${r.addedOn}`}</span>
+              </div>
+              <AppLink href={`/todo#add`}>Paste the text instead</AppLink>
+            </div>
+          ))}
+        </div>
       )}
     </SectionCard>
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Box } from "@razorpay/blade/components";
 import { ORIGIN_FILTER_WORDS, ORIGIN_FILTERS, parseOriginFilter } from "./origin-filter-values";
 import { SelectField } from "./select-field";
 
@@ -12,7 +11,7 @@ export function OriginFilter({ label = "Source" }: { label?: string }) {
   const params = useSearchParams();
   const value = parseOriginFilter(params.get("origin"));
   return (
-    <Box width={{ base: "100%", s: "180px" }}>
+    <div style={{ width: "100%", maxWidth: 220 }}>
       <SelectField
         label={label}
         value={value}
@@ -25,6 +24,6 @@ export function OriginFilter({ label = "Source" }: { label?: string }) {
           router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
         }}
       />
-    </Box>
+    </div>
   );
 }

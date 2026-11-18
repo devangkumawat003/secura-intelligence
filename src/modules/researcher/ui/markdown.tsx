@@ -1,9 +1,6 @@
-"use client";
-
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { Box, Link, Text } from "@razorpay/blade/components";
-import { ACTION_ICONS } from "@/shared/ui/action-icons";
-import { AppLink } from "@/shared/ui/app-link";
+import s from "./researcher.module.css";
 
 /**
  * The few Markdown forms the Researcher writes: paragraphs, bullet and numbered
@@ -12,32 +9,25 @@ import { AppLink } from "@/shared/ui/app-link";
  */
 const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(\s*[^)\s]+\s*\))/g;
 
-function inline(text: string, size: "small" | "medium"): ReactNode[] {
+function inline(text: string): ReactNode[] {
   return text.split(INLINE).map((piece, i) => {
     if (!piece) return null;
-    if (piece.startsWith("**") && piece.endsWith("**")) {
-      return (
-        <Text key={i} as="span" size={size} weight="semibold">
-          {piece.slice(2, -2)}
-        </Text>
-      );
-    }
-    if (piece.startsWith("`") && piece.endsWith("`")) {
-      return (
-        <Text key={i} as="span" size={size} color="surface.text.gray.muted">
-          {piece.slice(1, -1)}
-        </Text>
-      );
-    }
+    if (piece.startsWith("**") && piece.endsWith("**")) return <b key={i}>{piece.slice(2, -2)}</b>;
+    if (piece.startsWith("`") && piece.endsWith("`")) return <code key={i}>{piece.slice(1, -1)}</code>;
     const link = /^\[([^\]]+)\]\(\s*([^)\s]+)\s*\)$/.exec(piece);
     if (link) {
       const [, label = "", href = ""] = link;
-      if (href.startsWith("/")) return <AppLink key={i} href={href} size={size}>{label}</AppLink>;
-      if (/^https?:\/\//.test(href))
+      if (href.startsWith("/"))
         return (
-          <Link key={i} href={href} target="_blank" rel="noreferrer noopener" size={size} icon={ACTION_ICONS.external} iconPosition="right">
+          <Link key={i} href={href}>
             {label}
           </Link>
+        );
+      if (/^https?:\/\//.test(href))
+        return (
+          <a key={i} href={href} target="_blank" rel="noreferrer noopener">
+            {label}
+          </a>
         );
       return label;
     }
@@ -51,20 +41,8 @@ export function Markdown({ text, size = "medium" }: { text: string; size?: "smal
   const flush = () => {
     if (!list) return;
     const l = list;
-    blocks.push(
-      <Box key={`l${blocks.length}`} display="flex" flexDirection="column" gap="spacing.1">
-        {l.items.map((item, i) => (
-          <Box key={i} display="flex" gap="spacing.2" minWidth="0px">
-            <Text size={size} color="surface.text.gray.muted">
-              {l.ordered ? `${i + 1}.` : "•"}
-            </Text>
-            <Box flex="1" minWidth="0px">
-              <Text size={size}>{inline(item, size)}</Text>
-            </Box>
-          </Box>
-        ))}
-      </Box>,
-    );
+    const items = l.items.map((item, i) => <li key={i}>{inline(item)}</li>);
+    blocks.push(l.ordered ? <ol key={`l${blocks.length}`}>{items}</ol> : <ul key={`l${blocks.length}`}>{items}</ul>);
     list = null;
   };
   for (const raw of text.split("\n")) {
@@ -82,15 +60,15 @@ export function Markdown({ text, size = "medium" }: { text: string; size?: "smal
     if (!line.trim()) continue;
     const heading = /^#{1,4}\s+(.*)$/.exec(line);
     blocks.push(
-      <Text key={`p${blocks.length}`} size={size} weight={heading ? "semibold" : "regular"}>
-        {inline(heading?.[1] ?? line, size)}
-      </Text>,
+      <p key={`p${blocks.length}`} className={heading ? s.mdHeading : undefined}>
+        {inline(heading?.[1] ?? line)}
+      </p>,
     );
   }
   flush();
   return (
-    <Box display="flex" flexDirection="column" gap="spacing.3" minWidth="0px">
+    <div className={s.md} style={size === "small" ? { fontSize: "var(--fs-small)", lineHeight: "var(--lh-small)" } : undefined}>
       {blocks}
-    </Box>
+    </div>
   );
 }

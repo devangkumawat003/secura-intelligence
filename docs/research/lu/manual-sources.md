@@ -27,3 +27,16 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 10 | CNPD drone guidance | Not saved | Privacy rules for police and CGDIS drones |
 | 11 | LinkedIn posts by CGDIS GATO staff | Seen in search results; not collected (NFR-6) | Owner may paste public posts by hand |
 | 12 | Commune council minutes (100 commune sites) | Not searched | Communal drone purchases or CGDIS station plans |
+
+## Events research (18 Nov 2026)
+
+Seen in search results while looking for events; not collected (LinkedIn, Facebook, Instagram, X). The owner may paste the public posts by hand.
+
+| # | Source | What it shows | Why not collected |
+| --- | --- | --- | --- |
+| E1 | Léon Gloden LinkedIn post and Ministry of Internal Affairs Facebook and Instagram posts (#cpforum2026) | Léon Gloden and Paul Schroeder (CGDIS) attended the European Civil Protection Forum 2026 in Brussels | LinkedIn and social posts (NFR-6); no gouvernement.lu or 112.public.lu page found |
+| E2 | CGDIS Facebook post and Instagram post "World Fire Congress à Washington DC" (May 2024); fnsp.lu magazine 2024-03 | Paul Schroeder, Colonel Tom Barnig and the FNSP president represented Luxembourg at the first World Fire Congress | Social posts; the magazine PDF was not checked |
+| E3 | Yves Damy LinkedIn post "First FEU Fire Officers Council Meeting as a delegate for CGDIS" | Yves Damy (CGDIS Rescue Zone Centre) at an FEU council meeting | LinkedIn (NFR-6) |
+| E4 | Lloyd Hurst Instagram post (30 Sep 2026) | "Great honour to represent Aeronautical Search and Rescue from CGDIS" at an unnamed event | Instagram; event not named in the snippet |
+| E5 | Instagram post by CTIF Women in Fire and Rescue | Commission meeting in Luxembourg, 3 to 5 March 2026, thanks to "Luxembourg Fire Department" | Instagram; ctif.org pages name no Luxembourg person |
+| E6 | 112.public.lu news list pages (actualites.html?b=…) | The CGDIS news archive | Plain fetch returns a captcha page ("Vérification de sécurité"); not solved. Single news pages fetched through Firecrawl work |

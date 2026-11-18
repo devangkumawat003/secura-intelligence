@@ -1,0 +1,77 @@
+Norfolk Constabulary | Norfolk Constabulary · 12 facts waiting
+
+#1 stage · second reader: not_supported · {"stage":"pilot"}
+   page: Drone as First Responder trials underway in Norwich · https://news.npcc.police.uk/releases/drone-as-first-responder-trials-underway-in-norwich · published 2026-11-05 · [0473df3e-ff8c-4d9e-aba5-2ea11fff41b8]
+   - stage = "pilot" · words: "Norfolk Constabulary’s Drones Team show how an emergency call about a ‘missing person’ could be tasked to a drone stationed in a weatherproof box on a roof nearby."
+     second reader: The passage describes a demonstration of how the response could work; a demonstration alone does not establish a pilot.
+   ids: a81dbf74-0c0f-482c-9783-9c852e75cb9a
+
+#2 stage · second reader: wrong · {"stage":"deployed"}
+   page: New drone will help the county’s firefighters to tackle flames and floods · https://www.edp24.co.uk/news/local-council/20804188.new-drone-will-help-countys-firefighters-tackle-flames-floods/ · published 2018-06-15 · [313ca671-ea40-41f6-bf4d-35347ff81b9f]
+   - stage = "deployed" · words: "It is part of a joint project with Norfolk police, which already has a drone."
+     second reader: These words say the police already have a drone; they do not establish the fire service's stage.
+   ids: fe45e061-8817-4618-881c-f793fd967099
+
+#3 stage · second reader: ok · {"stage":"pilot"}
+   page: Police Professional | Drone as first responder trials underway in Norwich · https://policeprofessional.com/news/drone-as-first-responder-trials-underway-in-norwich/ · published 2026-11-11 · [fd3ab2b6-8271-4a7e-be17-9615d1da3e55]
+   - stage = "pilot" · words: "Norfolk Constabulary has been chosen by the National Police Chiefs’ Council (NPCC) to lead a trial of ‘drone as first responder’ (DFR)"
+     second reader: The page identifies Norfolk’s work as a trial; the headline and article describe trials underway.
+   ids: 61d89793-e957-4734-ab98-ef14a2f94add
+
+#4 stage · second reader: wrong · {"stage":"deployed"}
+   page: PCC Sarah Taylor accompanies The Rt Hon Dame Diana Johnson MP and Home Office officials in double visit to Norwich | Norfolk PCC · https://www.norfolk-pcc.gov.uk/news/pcc-sarah-taylor-accompanies-the-rt-hon-dame-diana-johnson-mp-and-home-office-officials-in-double-visit-to-norwich/ · published 2026-11-11 · [a7e7820a-f44b-4f51-a456-0bb79dd4d4d1]
+   - stage = "deployed" · words: "showcasing the equipment they use to assist with tackling anti-social behaviour in Norwich city centre"
+     second reader: The passage says the team showcases equipment it uses, but does not establish that the programme is deployed; the deployment procedure was only watched.
+   ids: f507aa67-cc6e-4aaa-879d-93cc2600477a
+
+#5 stage · second reader: ok · {"stage":"pilot"}
+   page: Drone as First Responder (DFR) (1) · https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/drone-first-responder-dfr-1 · published 2026-11-11 · [80a16b9c-6778-48a8-b7fc-48dcbe233fc2]
+   - stage = "pilot" · words: "The NPCC already have trials ongoing in other police force areas across the country, including Norfolk Constabulary and Cheshire Police."
+     second reader: Norfolk Constabulary is explicitly listed among the areas with ongoing trials.
+   ids: 1f9c5a2a-8114-4251-ad0f-75762e7e0b3c
+
+#6 stage · second reader: ok · {"stage":"pilot"}
+   page: Met launches new drone programme to keep Londoners safe · https://www.suasnews.com/2025/10/met-launches-new-drone-programme-to-keep-londoners-safe/ · published 2025-10-23 · [4bfb7229-3862-49b8-9b0b-0d9fed7b2a9d]
+   - stage = "pilot" · words: "Other police forces, such as Norfolk Constabulary, Cleveland Police, West Midlands Police, Hampshire & Isle of Wight Constabulary and Thames Valley Police Joint Operations Unit are also in the trial phase of this technology, which has been pioneered by the NPCC."
+     second reader: Norfolk Constabulary is explicitly described as in the trial phase.
+   ids: 3e3d7792-ec0b-44a0-be78-95b96d93fe64
+
+#7 stage · second reader: ok · {"stage":"deployed"}
+   page: Met Police to send drones to respond to 999 calls · https://www.independent.co.uk/news/uk/crime/met-police-drones-london-crime-scene-b2850684.html · published 2025-10-23 · [06b17532-9a9b-461f-a920-1828399c5590]
+   - stage = "deployed" · words: "Other police forces have already begun rolling out the scheme, including Norfolk Constabulary, West Midlands Police, Hampshire and Isle of Wight Constabulary and Thames Valley Police."
+     second reader: The page says Norfolk Constabulary have begun rolling out the scheme.
+   ids: 560f636f-f633-44a6-bec6-72eb8b507f5e
+
+#8 stage · second reader: ok · {"stage":"pilot"}
+   page: Police trial using drones as first responders to emergencies · https://www.telegraph.co.uk/news/2024/08/01/police-trial-drones-first-responders-emergencies-norfolk/ · published 2026-11-11 · [f1eb86f7-1ab2-4ee6-8d8f-487164eaea55]
+   - stage = "pilot" · words: "Norfolk Constabulary is running the trial with unmanned aircraft"
+     second reader: The page says Norfolk Constabulary is running the trial.
+   ids: 075ef559-1add-40a0-bf1b-399361bde2cf
+
+#9 money/tender · second reader: ok · {"tender.estimatedValue":"£0 to £80,000"}
+   page: Unmanned Aerial Aircraft - Contracts Finder · https://www.contractsfinder.service.gov.uk/Notice/045476b6-05f8-43ff-b930-a4337c287659 · published 2026-11-05 · [b851a0b9-931f-4be1-b2cc-907df0d28b50]
+   - tender.estimatedValue = "£0 to £80,000" · words: "£0 to £80,000"
+     second reader: The contract summary states the value as £0 to £80,000.
+   ids: c8eb9615-4a00-4f4a-a58d-9f331392acf8
+
+#10 money/tender · second reader: ok · {"tender.reference":"6089681"}
+   page: Supply of Drones - Find a Tender · https://www.find-tender.service.gov.uk/Notice/016429-2026 · published 2026-11-05 · [c765832b-6e85-4a58-8936-74fcbc3f6b39]
+   - tender.reference = "6089681" · words: "### Reference 6089681"
+     second reader: The reference is stated as 6089681.
+   ids: 4625fdbf-f23c-455f-b613-7b8fce01b390
+
+#11 money/tender · second reader: ok · {"tender.estimatedValue":"£69,793 including VAT"}
+   page: Supply of Drones - Find a Tender · https://www.find-tender.service.gov.uk/Notice/016429-2026 · published 2026-11-05 · [c765832b-6e85-4a58-8936-74fcbc3f6b39]
+   - tender.estimatedValue = "£69,793 including VAT" · words: "- £69,793 including VAT"
+     second reader: The contract value is stated as £69,793 including VAT.
+   ids: 915b4f5a-f30f-4bb4-934f-5b41dee01f52
+
+#12 people · second reader: not_supported · {"role":"Drone Coordinator","proofType":"named_in_case_study","championRole":"running"}
+   page: Drones – five things you need to know | College of Policing · https://www.college.police.uk/article/drones-five-things-you-need-know · published 2026-11-06 · [951e0738-6954-4882-a7d5-eca09aa93f94]
+   - role = "Drone Coordinator" · words: "Written by Jake Fitzsimmons, Drone Coordinator, Norfolk Constabulary"
+     second reader: The page identifies Jake Fitzsimmons as Drone Coordinator at Norfolk Constabulary.
+   - proofType = "named_in_case_study" · words: "Written by Jake Fitzsimmons, Drone Coordinator, Norfolk Constabulary"
+     second reader: The quoted words establish authorship and role, but do not call this a case study.
+   - championRole = "running" · words: "Written by Jake Fitzsimmons, Drone Coordinator, Norfolk Constabulary"
+     second reader: The page gives his title as Drone Coordinator but does not state that he is running the programme.
+   ids: 18b62a37-a4e4-4d65-801d-345f5b201327,3f518972-e0dd-4053-8d6d-62b2b80f3335,83f611cb-64b3-4dd8-8fb2-7bf015b5ff79

@@ -30,3 +30,14 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 12 | Kathimerini drone articles | Paywall; its robots.txt forbids ClaudeBot (recorded only) | Municipal drone networks in Attica |
 | 13 | Dealer pages: Metrica, JGC, Attex, Dronex | Seen in search results only; dronex.gr `403` | Dock prices, public-sector references |
 | 14 | Job ads (police, fire service, municipalities) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 1 | fireservice.gr news "Το Πυροσβεστικό Σώμα στη Διεθνή Έκθεση Άμυνας και Ασφάλειας DEFEA" | Failed twice (fetch and Firecrawl) | Fire Service stand and staff at DEFEA 2025 |
+| 2 | X posts of the Hellenic Police and Fire Service (x.com/hellenicpolice, x.com/pyrosvestiki) | X needs a login | Named officers at DEFEA 2025 |
+| 3 | SafeHeraklion 2025 full programme (safegreece.org) | The saved page lists themes, not speakers | Fire Service, Police and Region of Crete speakers |
+| 4 | KEDE civil protection conference programme (invitation PDF linked "ΕΔΩ" on kede.gr) | Not opened | Fire Service and ministry speakers by session |
+| 5 | Athens Defence Summit 2026 and Athens Defence Conference 2026 speaker lists (athensdefencesummit.org/past-speakers, defence.delphiforum.gr) | Script pages; saved copies hold under 700 characters | Ministry of National Defence and Coast Guard speakers |
+| 6 | Posidonia 2026 conference programme (posidonia-events.com) | Not opened | Hellenic Coast Guard and port authority speakers |
+| 7 | Region of Epirus drone information day, 6 Nov 2026, Ioannina (php.gov.gr invitation) | The saved page holds the invitation only (`8daa4dba`) | Speakers from the Region, the Fire Service and the HCAA |

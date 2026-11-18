@@ -1,0 +1,50 @@
+{
+  "country": "SK",
+  "not_included": [
+    {
+      "native_name": "Obce that are not towns (about 2,750)",
+      "proof_url": "https://api.statistics.sk/rpo/v1/search",
+      "reason": "Cut at town (mesto) status, 141 towns, § 22 zákona 369/1990. Villages under 500 inhabitants need no volunteer fire brigade (§ 33 zákona 314/2001, map §B); the rest buy only small amounts."
+    },
+    {
+      "native_name": "Mesto Šaštín-Stráže",
+      "proof_url": "https://api.statistics.sk/rpo/v1/search?fullName=%C5%A0a%C5%A1t%C3%ADn-Str%C3%A1%C5%BEe",
+      "reason": "A town, but its RPO record did not come up in the search (sports clubs and schools of the town did). Gap."
+    },
+    {
+      "native_name": "Mesto Nitra",
+      "proof_url": "https://api.statistics.sk/rpo/v1/search?fullName=Mesto%20Nitra",
+      "reason": "Already an account (leads-first)."
+    },
+    {
+      "native_name": "Krajské and okresné riaditeľstvá Policajného zboru; krajské and okresné riaditeľstvá HaZZ",
+      "proof_url": "https://www.minv.sk/",
+      "reason": "Units of the Policajný zbor and the HaZZ, both under the Ministry of the Interior, which is the buyer in every police and fire drone notice (map §B). Not in RPO as separate bodies."
+    },
+    {
+      "native_name": "Vojenská polícia",
+      "proof_url": "https://api.statistics.sk/rpo/v1/search?fullName=Vojensk%C3%A1%20pol%C3%ADcia",
+      "reason": "Not found in RPO or as a TED buyer; part of the defence ministry (included). Gap."
+    },
+    {
+      "native_name": "Koordinačné strediská IZS; okresné úrady",
+      "proof_url": "https://www.minv.sk/",
+      "reason": "State offices under the Ministry of the Interior; not buyers of their own."
+    },
+    {
+      "native_name": "Mestské časti of Bratislava and Košice",
+      "proof_url": "https://api.statistics.sk/rpo/v1/search",
+      "reason": "Boroughs of the two cities; the city is the account."
+    },
+    {
+      "native_name": "Letisko Piešťany, a.s.; Letisko Sliač (in liquidation)",
+      "proof_url": "https://api.ted.europa.eu/v3/notices/search",
+      "reason": "Small or closing airports; left out."
+    },
+    {
+      "native_name": "Ministerstvo vnútra SR, Policajný zbor, Hasičský a záchranný zbor, HaZÚ Bratislava, Horská záchranná služba",
+      "proof_url": "https://api.statistics.sk/rpo/v1/search",
+      "reason": "Already accounts (leads-first)."
+    }
+  ]
+}
