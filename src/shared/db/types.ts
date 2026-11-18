@@ -8809,6 +8809,7 @@ export type Database = {
           mention_id: string | null
           origin: string
           person_id: string | null
+          person_mention_id: string | null
           question: string
           quote_end: number | null
           quote_start: number | null
@@ -8840,6 +8841,7 @@ export type Database = {
           mention_id?: string | null
           origin: string
           person_id?: string | null
+          person_mention_id?: string | null
           question: string
           quote_end?: number | null
           quote_start?: number | null
@@ -8871,6 +8873,7 @@ export type Database = {
           mention_id?: string | null
           origin?: string
           person_id?: string | null
+          person_mention_id?: string | null
           question?: string
           quote_end?: number | null
           quote_start?: number | null
@@ -13733,6 +13736,16 @@ export type Database = {
         Args: { p_batch_id: string; p_limit?: number }
         Returns: number
       }
+      confidence_label_of: {
+        Args: {
+          p_best_con: number
+          p_best_sup: number
+          p_strong_needed: number
+          p_sup_primary: number
+          p_sup_strong: number
+        }
+        Returns: string
+      }
       confirm_crm_link: {
         Args: { p_account_id: string; p_link_id: string }
         Returns: undefined
@@ -13753,6 +13766,14 @@ export type Database = {
       contact_has_proof: {
         Args: { p_account_id: string; p_person_id: string }
         Returns: string
+      }
+      correct_source_items: {
+        Args: { p_dry?: boolean; p_examples?: number; p_reason?: string }
+        Returns: Json
+      }
+      correct_source_items_run: {
+        Args: { p_dry: boolean; p_examples?: number; p_reason: string }
+        Returns: Json
       }
       count_refused_website: { Args: { p_url: string }; Returns: undefined }
       create_account: {
@@ -14076,10 +14097,15 @@ export type Database = {
         }[]
       }
       finish_accept_batch: { Args: { p_batch_id: string }; Returns: number }
+      follow_person_mention: {
+        Args: { p_mention_id: string; p_person_id: string }
+        Returns: number
+      }
       has_future_intent_words: {
         Args: { p_phrases: string[]; p_text: string }
         Returns: boolean
       }
+      host_suffixes: { Args: { p_host: string }; Returns: string[] }
       import_find_parent: {
         Args: { p_country: string; p_name: string }
         Returns: string
@@ -14219,6 +14245,7 @@ export type Database = {
           p_mention_id?: string
           p_origin: string
           p_person_id?: string
+          p_person_mention_id?: string
           p_question: string
           p_quote_end: number
           p_quote_start: number
@@ -14856,6 +14883,45 @@ export type Database = {
         Args: { p_account_id: string; p_next_step: string; p_path_in: string }
         Returns: undefined
       }
+      source_copy_root: {
+        Args: {
+          p_content_hash: string
+          p_normalized_url: string
+          p_params?: Json
+          p_snapshot_path: string
+        }
+        Returns: string
+      }
+      source_document_key: {
+        Args: { p_normalized_url: string }
+        Returns: string
+      }
+      source_publication_root: {
+        Args: {
+          p_content_hash: string
+          p_normalized_url: string
+          p_params?: Json
+          p_previous?: string
+          p_snapshot_path: string
+        }
+        Returns: {
+          root: string
+          why: string
+        }[]
+      }
+      source_tier_decision: {
+        Args: {
+          p_kind: string
+          p_params?: Json
+          p_requested: string
+          p_url: string
+        }
+        Returns: {
+          reason: string
+          tier: string
+        }[]
+      }
+      source_url_host: { Args: { p_url: string }; Returns: string }
       stage_rank: { Args: { p_stage: string }; Returns: number }
       stamp_job_check: {
         Args: {

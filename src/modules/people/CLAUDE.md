@@ -51,3 +51,5 @@ Schema change S-local-3 (approved 30 Oct 2026). Migration `20261030100000_p6a_pe
 - The legacy Blade person page (`PersonPagePanel`, person/jobs/emails/facts views, `fields`, `LevelChip`, `PersonPageSkeleton`) was unused (`/people/[id]` uses the contacts record) and is deleted; `PersonNotFound` and Settings › Rank lists (`LaddersView`, `LadderEditor`) are in the kit.
 
 **Remediation plan Phase 2 (19 Nov 2026):** the module's plain-error helper falls back to `plainError` (`@/shared/db-errors`): unknown codes and statement timeouts never show the database text.
+
+**People the AI finds (19 Nov 2026, S-local-71, extraction):** the AI links a name to a person only at the same account (current or past job) or, in the same country, at its parent body or one of its units (`matchPerson`, extraction `rules/person-match.ts`); otherwise the name waits as a person mention and its suggestions carry `research_answer.person_mention_id`. `create_person` from that mention, or `link_mention` to a person, gives the waiting suggestions the person (`follow_person_mention`); `dismiss_mention` rejects them. No person is created automatically.

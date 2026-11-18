@@ -131,3 +131,6 @@
 
 ## Remediation plan Phase 2 (19 Nov 2026)
 - `runDueFeedsAction`: none ran (all switched off or failed) → `ok: false` with the reason; partial → "N feeds due; 3 of 10 ran. 7 not done: <reason>". `runFeedNowAction` failures are plain words.
+
+## S-local-72 (19 Nov 2026): the tier a page is saved with is decided by the database
+- `feed.trust`, `SaveContext.tier` and the research agent's / Researcher's `"strong"` (`server/research.ts`) are now only the **requested** tier. `add_source_item` (rule 9.1 v2, `rule_version 'source_tiers'` v3) makes a page on an agency's own domain Primary and a page on a listed vendor, reseller or service-provider host Strong (never Primary), whatever was asked; other pages keep the requested tier. A page with the same text as an earlier one elsewhere, a new version of the same address, or the same PDF at another query string is linked to the first one's origin (counted once). No collector code changed; new vendor hosts go into the rule version's `vendorHosts`, not into code.

@@ -15,6 +15,22 @@ export {
 } from "./rules/origin";
 
 export {
+  DEFAULT_SOURCE_TIER_PARAMS,
+  SOURCE_TIERS,
+  decideSourceTier,
+  documentKey,
+  hostSuffixes,
+  isCopyCandidate,
+  sourceHost,
+  sourceTierParamsSchema,
+  type PublicationLink,
+  type SourceTierInput,
+  type SourceTierName,
+  type SourceTierParams,
+  type SourceTierReason,
+} from "./rules/source-tier";
+
+export {
   CAPTURE_KINDS,
   internalSourceAddress,
   isInternalSourceAddress,

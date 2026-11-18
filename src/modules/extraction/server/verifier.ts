@@ -12,6 +12,7 @@ import { livePrompt } from "./prompts";
 import { AiOffError, chatJson, modelFor, type AiProviderConfig } from "./provider";
 import { loadProofQuoteParams } from "./proof-quote-params";
 import { beginRun, finishRun, type DroppedRow } from "./runs";
+import { loadPersonCandidates, resolvePagePerson, type PagePerson } from "./page-names";
 import { agencyIdentities } from "./verifier-identity";
 
 /**
@@ -147,15 +148,11 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
         continue;
       }
       const people = [...new Set(missed.map((m) => m.person).filter((p): p is string => !!p))];
-      const personIds = new Map<string, string>();
-      for (const name of people) {
-        const { data: ppl } = await db.from("employment").select("person_id, person(full_name, merged_into_id)").eq("account_id", account.id).is("end_date", null).limit(200);
-        const hit = (ppl ?? []).find((e) => {
-          const p = e.person as { full_name: string; merged_into_id: string | null } | null;
-          return p && p.merged_into_id === null && foldForMatch(p.full_name) === foldForMatch(name);
-        });
-        if (hit) personIds.set(name, hit.person_id);
-      }
+      // The same person rule as the reader (rules/person-match.ts): this account, or a linked parent / unit in the same
+      // country, else the name waits as a person mention with its rows (S-local-71).
+      const candidates = people.length ? await loadPersonCandidates(db, account.id) : { country: null, candidates: [] };
+      const pagePeople = new Map<string, PagePerson>();
+      for (const name of people) pagePeople.set(name, await resolvePagePerson(db, { itemId, pageText: text, name, accountId: account.id, people: candidates }));
       const set = answerSetSchema.parse({
         account: { name: agencyName, country: account.country, nameWords: agencyName, sourceUrl: item.url },
         people: people.map((name) => ({ name, sourceUrl: item.url })),
@@ -164,11 +161,14 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
       const check = checkAnswerSet(set, () => text, await loadProofQuoteParams(db));
       for (const r of check.rejected) dropped.push({ question: r.row.question, field: r.row.field, value: scalar(r.row.value), reason: ANSWER_REJECT_WORDS[r.reason], detail: r.detail ?? null });
       const propose = async (row: CheckedAnswer, index: number) => {
-        const personId = row.question === "people" && row.person ? personIds.get(row.person) : undefined;
-        if (row.question === "people" && !personId) {
-          dropped.push({ question: row.question, field: row.field, value: scalar(row.value), reason: "the person is not matched yet", detail: row.person ?? null });
+        const who = row.question === "people" && row.person ? pagePeople.get(row.person) : undefined;
+        if (row.question === "people" && (!who || who.kind === "dropped")) {
+          dropped.push({ question: row.question, field: row.field, value: scalar(row.value), reason: who?.kind === "dropped" ? who.reason : "the person is not named on the page", detail: row.person ?? null });
           return;
         }
+        const personId = who?.kind === "person" ? who.personId : undefined;
+        const personMentionId = who?.kind === "waiting" ? who.mentionId : undefined;
+        const personKey = personId ?? (personMentionId ? `m-${personMentionId}` : undefined);
         const value: Json = row.value;
         const { error: e } = await db.rpc("propose_answer", {
           p_account_id: account.id,
@@ -182,8 +182,9 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
           p_quote_end: row.end,
           p_origin: "ai",
           p_person_id: personId,
+          p_person_mention_id: personMentionId,
           // One missed group per question and agency (and per person for people rows), never shared across agencies.
-          p_group_key: aiGroupKey({ runId, ownerId: account.id, group: personId ? `${row.group ?? "missed"}:${personId}` : (row.group ?? "missed"), index }),
+          p_group_key: aiGroupKey({ runId, ownerId: account.id, group: personKey ? `${row.group ?? "missed"}:${personKey}` : (row.group ?? "missed"), index }),
           p_ai_run_id: runId,
           p_verifier_verdict: "missed",
           p_verifier_note: "Found by the second reader.",

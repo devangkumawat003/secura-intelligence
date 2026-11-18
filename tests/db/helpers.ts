@@ -362,6 +362,9 @@ export async function cleanupRun(runId: string = RUN_ID): Promise<void> {
   await deleteIn("page_triage", "source_item_id", items);
   await deleteIn("feed_hit", "source_item_id", items);
   await deleteIn("claim_evidence", "id", evidence);
+  // The Researcher's index (S-local-50) may have indexed this run's accounts or pages while the test ran.
+  await deleteIn("search_chunk", "account_id", accounts);
+  await deleteIn("search_chunk", "source_item_id", items);
   await deleteIn("audit_log", "source_item_id", items);
   await deleteIn(
     "audit_log",

@@ -5,8 +5,8 @@ import type { Json } from "@/shared/db/types";
 import { ANSWER_REJECT_WORDS, checkAnswerSet, type CheckedAnswer } from "../rules/answer-check";
 import { IMAGE_DROP_WORDS, limitImageAnswers } from "../rules/image-answers";
 import { aiGroupKey, aiGroupOwner } from "../rules/group-key";
-import { foldForMatch } from "../rules/grounding";
 import { NOT_AGENCY_WORDS, notAgencyKind } from "../rules/not-agency";
+import { escapeLike } from "../rules/person-match";
 import { checkQuote } from "../rules/quote-check";
 import {
   READER_IMAGES_FROM_VERSION,
@@ -19,6 +19,7 @@ import {
 } from "../rules/reader-output";
 import { readSnapshot, type Db } from "./db";
 import { loadPageImages } from "./page-images";
+import { loadPersonCandidates, markName, resolvePagePerson } from "./page-names";
 import { livePrompt } from "./prompts";
 import { AiOffError, chatJson, modelFor, type AiProviderConfig } from "./provider";
 import { loadProofQuoteParams } from "./proof-quote-params";
@@ -29,7 +30,8 @@ import { beginRun, finishRun, type DroppedRow } from "./runs";
  * returns answers in the answer format; the same grounding checks as the
  * import run; an agency links only when we already hold it (exact website
  * or name, through add_mention), else its name waits in To do › New
- * agencies; people match by exact name or wait in Match names; every passing
+ * agencies; people link only within the agency (or its parent / units in the same
+ * country) by exact name, else their name waits in Match review with its rows; every passing
  * row becomes a proposal through propose_answer (origin ai, with the run).
  * Nothing is created, nothing is accepted (FR-SIG-9, FR-AIC-3/4).
  */
@@ -80,54 +82,13 @@ async function universeHint(db: Db): Promise<string> {
   return names.length ? names.join("; ") : "(none yet)";
 }
 
-/** Marks a name on the page once; returns the record it resolved to, if any. */
-async function markName(db: Db, itemId: string, text: string, kind: "account" | "person", textOnPage: string, country: string | null, extra: Record<string, string> = {}) {
-  const hit = checkQuote({ pageText: textOnPage, quote: text });
-  if (!hit.found) return { accountId: null, personId: null, marked: false, mentionId: null, pending: false };
-  const { data: existing } = await db
-    .from("mention")
-    .select("id, resolved_account_id, resolved_person_id, resolution")
-    .eq("source_item_id", itemId)
-    .eq("entity_kind", kind)
-    .ilike("raw_text", text)
-    .limit(1)
-    .maybeSingle();
-  if (existing) return { accountId: existing.resolved_account_id, personId: existing.resolved_person_id, marked: true, mentionId: existing.id, pending: existing.resolution === "proposed" || existing.resolution === "review" };
-  const context: Json = kind === "account" ? { ...(country ? { country } : {}), ...extra } : {};
-  const { data, error } = await db.rpc("add_mention", {
-    p_entity_kind: kind,
-    p_raw_text: textOnPage.slice(hit.start, hit.end),
-    p_source_item_id: itemId,
-    p_text_prefix: textOnPage.slice(Math.max(0, hit.start - 30), hit.start) || undefined,
-    p_text_suffix: textOnPage.slice(hit.end, hit.end + 30) || undefined,
-    p_context: context,
-  });
-  const row = data?.[0];
-  if (error || !row) return { accountId: null, personId: null, marked: false, mentionId: null, pending: false };
-  const { data: m } = await db.from("mention").select("resolved_account_id, resolved_person_id, resolution").eq("id", row.mention_id).maybeSingle();
-  return { accountId: m?.resolved_account_id ?? null, personId: m?.resolved_person_id ?? null, marked: true, mentionId: row.mention_id, pending: m?.resolution === "proposed" || m?.resolution === "review" };
-}
-
 /** Does an account we hold already carry this exact name (any alias)? A person made it an account; respect that. */
 async function heldAccountNamed(db: Db, names: string[]): Promise<boolean> {
   for (const name of names) {
-    const { data } = await db.from("account_alias").select("account_id").ilike("alias", name.replace(/[\\%_]/g, (c) => `\\${c}`)).limit(1);
+    const { data } = await db.from("account_alias").select("account_id").ilike("alias", escapeLike(name)).limit(1);
     if (data && data.length > 0) return true;
   }
   return false;
-}
-
-/** A person we already hold with this exact name, at this agency first, else anywhere (no similarity, no creation). */
-async function findPerson(db: Db, name: string, accountId: string): Promise<string | null> {
-  const want = foldForMatch(name);
-  const { data } = await db.from("employment").select("person_id, person(full_name, merged_into_id)").eq("account_id", accountId).is("end_date", null).limit(200);
-  for (const e of data ?? []) {
-    const p = e.person as { full_name: string; merged_into_id: string | null } | null;
-    if (p && p.merged_into_id === null && foldForMatch(p.full_name) === want) return e.person_id;
-  }
-  const { data: any } = await db.from("person").select("id, full_name").is("merged_into_id", null).ilike("full_name", name).limit(2);
-  if (any && any.length === 1 && any[0] && foldForMatch(any[0].full_name) === want) return any[0].id;
-  return null;
 }
 
 export async function readPage(db: Db, itemId: string, opts: { config: AiProviderConfig; trigger: "job" | "ui" | "eval" }): Promise<ReadPageResult> {
@@ -222,7 +183,13 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
         if (link.pending && link.mentionId) {
           // Keep each person's name too (a person mention on the page): parked people rows carry no person, and
           // without the mention the name was lost; Review › Who leads pre-fills "Who is this?" from it (1 Nov 2026).
-          for (const p of set.people) await markName(db, item.id, p.name, "person", text, null);
+          // S-local-71: each people row also carries its person's mention, so it follows the person a reviewer links
+          // or creates for that name.
+          const personMentions = new Map<string, string>();
+          for (const p of set.people) {
+            const m = await markName(db, item.id, p.name, "person", text, null);
+            if (m.mentionId && m.pending) personMentions.set(p.name, m.mentionId);
+          }
           let parked = 0;
           const owner = aiGroupOwner(null, link.mentionId);
           for (const [index, row] of check.ok.entries()) {
@@ -242,6 +209,7 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
               p_origin: "ai",
               p_group_key: aiGroupKey({ runId, ownerId: owner, group: row.group, index }),
               p_ai_run_id: runId,
+              p_person_mention_id: row.question === "people" && row.person ? personMentions.get(row.person) : undefined,
             });
             if (error) dropped.push({ question: row.question, field: row.field, value: String(row.value), reason: "could not be parked", detail: error.message });
             else parked++;
@@ -255,22 +223,21 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
         continue;
       }
       const accountId = link.accountId;
-      const personIds = new Map<string, string>();
-      for (const p of set.people) {
-        const found = await findPerson(db, p.name, accountId);
-        if (found) personIds.set(p.name, found);
-        else {
-          const marked = await markName(db, item.id, p.name, "person", text, null);
-          if (marked.personId) personIds.set(p.name, marked.personId);
-        }
-      }
+      // People (remediation plan Phase 3 item 5): linked only within this account (or a linked parent / unit in the
+      // same country), else the name waits as a person mention and its rows wait with it (S-local-71), never dropped.
+      const people = set.people.length ? await loadPersonCandidates(db, accountId) : { country: null, candidates: [] };
+      const pagePeople = new Map<string, Awaited<ReturnType<typeof resolvePagePerson>>>();
+      for (const p of set.people) pagePeople.set(p.name, await resolvePagePerson(db, { itemId: item.id, pageText: text, name: p.name, accountId, people }));
       let count = 0;
       const propose = async (row: CheckedAnswer, index: number) => {
-        const personId = row.question === "people" && row.person ? personIds.get(row.person) : undefined;
-        if (row.question === "people" && !personId) {
-          dropped.push({ question: row.question, field: row.field, value: String(row.value), reason: "the person is not matched yet (their name waits in To do)", detail: row.person ?? null });
+        const who = row.question === "people" && row.person ? pagePeople.get(row.person) : undefined;
+        if (row.question === "people" && (!who || who.kind === "dropped")) {
+          dropped.push({ question: row.question, field: row.field, value: String(row.value), reason: who?.kind === "dropped" ? who.reason : "the person is not named on the page", detail: row.person ?? null });
           return;
         }
+        const personId = who?.kind === "person" ? who.personId : undefined;
+        const personMentionId = who?.kind === "waiting" ? who.mentionId : undefined;
+        const statusOwner = personId ?? (personMentionId ? `m-${personMentionId}` : "");
         const value: Json = row.value;
         const { error } = await db.rpc("propose_answer", {
           p_account_id: accountId,
@@ -284,8 +251,9 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
           p_quote_end: row.end,
           p_origin: "ai",
           p_person_id: personId,
+          p_person_mention_id: personMentionId,
           // A contact status is decided on the Contact record, apart from the person's role fact (S-local-43).
-          p_group_key: row.field === "contact_status" ? `ai:${runId}:status:${personId}` : aiGroupKey({ runId, ownerId: accountId, group: row.group, index }),
+          p_group_key: row.field === "contact_status" ? `ai:${runId}:status:${statusOwner}` : aiGroupKey({ runId, ownerId: accountId, group: row.group, index }),
           p_ai_run_id: runId,
         });
         if (error) dropped.push({ question: row.question, field: row.field, value: String(row.value), reason: "could not be proposed", detail: error.message });
