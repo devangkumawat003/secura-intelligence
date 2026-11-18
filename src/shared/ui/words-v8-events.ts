@@ -31,7 +31,7 @@ export const EVENTS_V8_WORDS = {
   upcomingFoot: "Upcoming, soonest first.",
   noUpcoming: "No upcoming events",
   noUpcomingText: "Add an event from a page, pasted text or a team note, or clear the filters.",
-  seriesLine: (cadence: string, n: number) => `${cadence} · ${n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`} edition in the app`,
+  seriesLine: (cadence: string, n: number) => `${cadence}, ${n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`} edition in the app`,
   // Calendar
   today: "Today",
   previousMonth: "Previous month",
@@ -80,6 +80,8 @@ export const EVENTS_V8_WORDS = {
   accountFlags: { customer: "Customer", openDeal: "Open deal", mql: "MQL", champion: "Champion", tier: (n: number) => `Tier ${n}` },
   accountsFilter: { all: "All", customers: "Customers", open_deals: "Open deals", mqls: "MQLs" },
   flagsCol: "Status",
+  flagsHelp:
+    "Customer: a live customer. Open deal: an open deal in FlytForce or Argus. MQL: a Marketing Qualified Lead. Champion: one of its contacts is a Champion. Tier 1 or 2: a target account. With none of these, the cell shows its tier.",
   editionsOf: (series: string) => `Editions of ${series}`,
   openSeries: "Open the series",
   speakersTitle: "Speakers",

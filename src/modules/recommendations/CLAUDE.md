@@ -32,3 +32,6 @@
 - **Freshness:** a person's own change shows within about 30–60 s. `detect-changes.ts` forces a refresh before it reads and before `write_notifications`; a forced refresh waits for a running one.
 - **Dashboard:** `getPrioritySignals(scope, limit)` reads only Priority rows (rule 9.15's cap looks only at those) and builds the drawer details in one batch (`buildDetails`, `nextForMany`); `getSignal` uses the same builder.
 - **Verify:** `npm run perf:queries`; `RUN_DB_TESTS=1 npx vitest run tests/db/s-local-48-read-model.test.ts`.
+
+## Scheduled (18 Nov 2026, remediation plan Phase 2, S-local-66)
+- `runDetectChangesJob` now runs in the radar worker's `changes` lane: right after each `account_scoring` run that is newer than its last success, else every `rule_version 'radar'.jobCadenceHours.detectChanges` (24) h; its switch `detect_changes` is read before `job_begin`. Before this nothing called `POST /api/jobs/detect-changes` (last run 10 Nov). First lane run on dev 18 Nov 2026: 6,211 changes, 25 notifications.

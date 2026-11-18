@@ -165,7 +165,7 @@ export const getPriorityAccounts = cache(async (limit = 25): Promise<PriorityAcc
     // 9.12 criteria: the Leads page's standing when it has one, else what the profile shows.
     const missing: LeadMissingPart[] = st
       ? [...st.missing]
-      : [...(p.dji_dock_proven ? [] : (["confirmed_dji_dock"] as const)), "approachable_champion", ...(p.tier === 1 || p.tier === 2 ? [] : (["scuba_tier"] as const))];
+      : [...(p.dji_dock_proven ? [] : (["confirmed_dji_dock"] as const)), "approachable_champion", ...(p.tier === 1 || p.tier === 2 ? [] : (["tier"] as const))];
     const priority = lead ? "high" : priorityFor({ tier: p.tier, missing: lead ? [] : missing, latestSignalAt: latest }, params, now);
     const next = nextBestAction({
       accountId: p.account_id,

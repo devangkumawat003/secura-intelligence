@@ -23,6 +23,7 @@ import { requireUser } from "@/shared/auth/session";
 import { SectionErrorBoundary } from "@/shared/ui/section-error";
 import { AddedAutomaticallyCard } from "./auto-accept-panels";
 import { AccountPendingEventsCard } from "@/modules/events/server";
+import { AccountLeadQualificationCard } from "@/modules/leads/server";
 import { Icon } from "@/shared/shell/icons";
 import {
   AiMark,
@@ -30,6 +31,7 @@ import {
   BarList,
   Card,
   CardGrid,
+  DetailList,
   DataTable,
   EmptyState,
   EvidenceLine,
@@ -200,7 +202,7 @@ function columns(
       cell: (r) =>
         r.tier ? (
           <Stack gap={1}>
-            <span>Tier {r.tier}</span>
+            <span style={{ whiteSpace: "nowrap" }}>Tier {r.tier}</span>
             {r.score !== null ? <Small>{r.score}</Small> : null}
           </Stack>
         ) : (
@@ -401,7 +403,16 @@ export async function AccountsListV7Panel({
               sortNote={W.sortNote}
             />
           }
-          howToRead={W.howToRead}
+          howToRead={[
+            { term: W.columns.account, text: "The agency, its type and country; opens the account record. The list is sorted by tier, then score." },
+            { term: W.columns.dockStage, text: "How far the dock or DFR programme has got, from accepted facts about the dock only; it only goes up, and only a newer Ended brings it down. With no dock stage, any drone use shows below as the Drone stage." },
+            { term: W.columns.evidence, text: "The evidence word of the account's best dock fact, else of the fact that sets its stage. Verified: an official record or 2 independent sources. Likely: one good source. Single weak source: not enough yet. A word set by hand says so." },
+            { term: W.columns.tier, text: "Tier 1 when Fit and Intent both reach the cut-off (60), Tier 2 when one of them does, Tier 3 when neither does; computed by code from accepted facts. The number under it is the score, the average of Fit and Intent from 0 to 100." },
+            { term: W.columns.freshness, text: "Age of the newest fact on the account: Fresh under 6 months, Ageing 6 to 12, Stale over 12." },
+            { term: W.columns.topContact, text: "The current contact ranked highest: a Champion, then a Decision maker, then a Drone advocate, then one not checked yet; Not relevant and former contacts are left out. The line under the name says whether we have their email." },
+            { term: W.columns.kundli, text: "Open shows the account's research dossier. When there is none, approvers and admins see Generate, which starts one that saves every page it reads and sends what it finds to review." },
+            { term: W.columns.nextStep, text: "One suggested step worked out by code from what is missing, such as a Verified DJI dock, a Champion or Decision maker, or Tier 1 or 2; a person picks what to do." },
+          ]}
         />
       </AccountsSelection>
     </>
@@ -1291,12 +1302,6 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
     .slice(0, 5);
   const docks = claims.filter((c) => c.claimType === "dock_deployment");
   const dockHistory = stageHistory(claims.filter((c) => c.aboutDock));
-  const answer = (title: string, content: ReactNode) => (
-    <div style={{ display: "grid", gap: 4, minWidth: 0, alignContent: "start" }}>
-      <Small>{title}</Small>
-      {content}
-    </div>
-  );
   return (
     <Stack gap={5}>
       <Card
@@ -1309,11 +1314,12 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
         }
       >
         <AiText text={brief.summary} />
-        <div style={{ paddingTop: "var(--s3)", borderTop: "1px solid var(--hairline)" }}>
-          <CardGrid cols={2}>
-            {answer(
-              W.sections.whoToContact,
-              top ? (
+        {/* Record detail rows (owner, 18 Nov 2026: the 2-column grid looked disorganised). */}
+        <div style={{ paddingTop: "var(--s4)", borderTop: "1px solid var(--hairline)" }}>
+          <DetailList
+            rows={[
+              { label: W.sections.whoToContact, value: (
+                top ? (
                 <Stack gap={1}>
                   <span>
                     <Link
@@ -1339,12 +1345,13 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
                 </Stack>
               ) : (
                 <Muted>{W.nobodyNamed}</Muted>
-              ),
-            )}
-            {answer(W.sections.whyNow, <AiText text={brief.whyNow} />)}
-            {answer(
-              W.sections.whatToSay,
-              <Stack gap={1}>
+              )
+              ) },
+              { label: W.sections.whyNow, value: (
+                <AiText text={brief.whyNow} />
+              ) },
+              { label: W.sections.whatToSay, value: (
+                <Stack gap={1}>
                 <AiText text={brief.whatToSay} />
                 {brief.playbook ? (
                   <Small>
@@ -1354,23 +1361,10 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
                     </Link>
                   </Small>
                 ) : null}
-              </Stack>,
-            )}
-            {answer(
-              W.sections.openQuestions,
-              brief.openQuestions.length ? (
-                <Stack gap={1}>
-                  {brief.openQuestions.map((q) => (
-                    <AiText key={q} text={q} as="div" />
-                  ))}
-                </Stack>
-              ) : (
-                <AiText text={null} />
-              ),
-            )}
-            {answer(
-              W.sections.whereToMeet,
-              top?.nextEvent ? (
+              </Stack>
+              ) },
+              { label: W.sections.whereToMeet, value: (
+                top?.nextEvent ? (
                 <span>
                   {top.nextEvent.seriesId ? (
                     <Link href={`/events/${top.nextEvent.seriesId}`}>
@@ -1385,11 +1379,29 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
                 </span>
               ) : (
                 <Muted>{W.noEvent}</Muted>
-              ),
-            )}
-          </CardGrid>
+              )
+              ) },
+              { label: W.sections.openQuestions, value: (
+                brief.openQuestions.length ? (
+                <Stack gap={1}>
+                  {brief.openQuestions.map((q) => (
+                    <AiText key={q} text={q} as="div" />
+                  ))}
+                </Stack>
+              ) : (
+                <AiText text={null} />
+              )
+              ) },
+            ]}
+          />
         </div>
       </Card>
+      {/* Remediation plan Phase 1 item 4: why the account is or isn't an MQL, with Qualify / Disqualify. */}
+      <SectionErrorBoundary label="lead qualification">
+        <Suspense fallback={null}>
+          <AccountLeadQualificationCard accountId={a.id} accountName={a.name} tier={a.tier} />
+        </Suspense>
+      </SectionErrorBoundary>
       <CardGrid cols={2}>
         <Card
           title={W.sections.dockStage}
@@ -1464,6 +1476,11 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
             },
           ]}
           empty={<EmptyState title={W.nobodyNamed} />}
+          howToRead={[
+            { term: "Name", text: "Up to four current contacts at the account; former and Not relevant contacts are left out. The link above opens them all." },
+            { term: "Title", text: "The job title as the saved page writes it." },
+            { term: "Status", text: "Champion first, then Decision maker, Drone advocate and Not checked yet." },
+          ]}
         />
         <Card
           title="Recent activity"
@@ -1668,11 +1685,20 @@ async function ActivityTab({
 }
 
 /** QA 11 Nov 2026: what the tender Status and Bid/No-Bid words mean, from TENDER_WORDS and BID_WORDS. */
-function procurementHowToRead(): string {
-  const lanes = Object.values(TENDER_WORDS.lanes)
+function procurementHowToRead() {
+  // Only the lanes this table shows (open and planned notices); awarded ones are under Purchase history.
+  const lanes = (["early", "open", "closing_soon", "closed"] as const)
+    .map((k) => TENDER_WORDS.lanes[k])
     .map((l) => `${l.label}: ${l.hint.charAt(0).toLowerCase()}${l.hint.slice(1)}.`)
     .join(" ");
-  return `Status: ${lanes} Bid/No-Bid is our decision on a notice: ${BID_WORDS.stages.undecided} (not decided yet), ${BID_WORDS.stages.no_bid}, or ${BID_WORDS.stages.bid}, then ${BID_WORDS.stages.preparing}, ${BID_WORDS.stages.submitted}, ${BID_WORDS.stages.won} or ${BID_WORDS.stages.lost}.`;
+  return [
+    { term: "Notice", text: "A planned or open tender notice for this account from an official register, with the register and the day it was published; opens the notice." },
+    { term: TENDER_WORDS.status, text: lanes },
+    {
+      term: BID_WORDS.bidNoBid,
+      text: `Our decision on the notice: ${BID_WORDS.stages.undecided} (not decided yet), ${BID_WORDS.stages.no_bid}, or ${BID_WORDS.stages.bid}, then ${BID_WORDS.stages.preparing}, ${BID_WORDS.stages.submitted}, ${BID_WORDS.stages.won} or ${BID_WORDS.stages.lost}.`,
+    },
+  ];
 }
 
 async function ProcurementTab({
@@ -1930,7 +1956,14 @@ async function SourcesTab({
             sortNote={W.sourcesSortNote}
           />
         }
-        howToRead={`${W.sourcesIntro} ${W.sourcesHowToRead}`}
+        howToRead={[
+          { term: W.sourceColumns.page, text: "A saved page that proves a fact on this account or names it, kept exactly as it was read. Open one to see its quotes and which facts came from it." },
+          { term: W.sourceColumns.publisher, text: "Who published the page, when it is known." },
+          { term: W.sourceColumns.kind, text: "How the page came in (Team note, Pasted text, File, CRM); for a web page, its source type: Agency's own source, Trusted press or Weak source." },
+          { term: W.sourceColumns.published, text: "The date the page itself states it was published; Not stated when it gives none. Newest published first; pages with no publish date by the day saved." },
+          { term: W.sourceColumns.saved, text: "The day we stored our copy." },
+          { term: W.sourceColumns.facts, text: "How many accepted facts on this account cite the page; click it to see them. Only accepted facts appear on the account." },
+        ]}
       />
     </Stack>
   );
@@ -2007,6 +2040,12 @@ function ComputedChanges({ rows }: { rows: AccountChangeRow[] }) {
         },
       ]}
       empty={<EmptyState title="No computed changes yet." />}
+      howToRead={[
+        { term: W.historyColumns.when, text: "The day the change was found, newest first." },
+        { term: W.historyColumns.what, text: "Which computed value changed: Tier, Dock stage, DJI dock evidence or Priority." },
+        { term: W.historyColumns.from, text: "The value before the change; None when there was none." },
+        { term: W.historyColumns.to, text: "The value after the change; None when it was cleared." },
+      ]}
     />
   );
 }
@@ -2090,6 +2129,14 @@ async function HistoryTab({ a }: { a: AccountCore }) {
               <span>{`${history.rows.length} changes, newest first`}</span>
             ) : undefined
           }
+          howToRead={[
+            { term: W.historyColumns.when, text: "The day of the change, newest first. History covers the account, its facts and its contacts." },
+            { term: W.historyColumns.what, text: "The record and the field that changed. A value a person set shows Set by hand, which automation then leaves alone; a reason shows when one was given." },
+            { term: W.historyColumns.from, text: "The value before the change." },
+            { term: W.historyColumns.to, text: "The value after the change." },
+            { term: W.historyColumns.source, text: "Saved page when the change came from a page (it links to it), else By hand, Job or AI." },
+            { term: W.historyColumns.by, text: "The person who made the change; Code when no person did." },
+          ]}
         />
       ) : (
         <Card title={W.sections.history}>

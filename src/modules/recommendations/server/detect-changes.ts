@@ -67,7 +67,7 @@ export async function computeAccountPriorities(db: Admin, now = new Date()): Pro
       const missing = [
         ...(p.dji_dock_proven ? [] : (["confirmed_dji_dock"] as const)),
         ...((p.candidate_count ?? 0) > 0 ? [] : (["approachable_champion"] as const)),
-        ...(p.tier === 1 || p.tier === 2 ? [] : (["scuba_tier"] as const)),
+        ...(p.tier === 1 || p.tier === 2 ? [] : (["tier"] as const)),
       ];
       const level = priorityFor({ tier: p.tier, missing, latestSignalAt: latest.get(p.account_id) ?? null }, params, now);
       if (level !== "low") out[p.account_id] = level;

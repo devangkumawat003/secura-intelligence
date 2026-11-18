@@ -195,7 +195,7 @@ export const PROFILE_ITEM_WORDS = {
 /** P6a confirmations shown in place. */
 export const PEOPLE_DONE_WORDS = {
   emailAdded: "Email added.",
-  jobVerified: "Marked as still in this job today.",
+  jobVerified: (day: string | null) => (day ? `Role last confirmed: ${day}.` : "Role confirmed."),
   jobEnded: "Job ended. Their champion record here is now closed.",
   moved: (org: string) => `Moved to ${org}. Their old job stays in the history.`,
   levelSet: "Level set by hand.",
@@ -283,8 +283,11 @@ export const LEAD_WORDS = {
   },
   missing: {
     confirmed_dji_dock: "a Proven DJI dock fact",
-    approachable_champion: "a Champion or Decision maker we can approach (valid email, checked in the last 12 months, not suppressed)",
-    scuba_tier: "a Tier 1 or Tier 2 score",
+    // S-local-64 (owner, 18 Nov 2026): the dock must be live and its newest proof at most 24 months old.
+    dji_dock_not_live: "a DJI dock at Pilot, Deployed or Expanded (a planned or ended dock does not count)",
+    dji_dock_too_old: "a DJI dock proof published in the last 24 months",
+    approachable_champion: "a Champion or Decision maker we can approach (job checked in the last 12 months, not suppressed)",
+    tier: "a Tier 1 or Tier 2 score",
   },
   // FR-LOOP-6 lead re-check; "Flagged" is the § 2b word.
   flagged: "Flagged",
@@ -455,6 +458,8 @@ export const TENDER_WORDS = {
   title: "Tenders", // Find a Tender
   description: "Tender notices from your data sources: planning, open, awarded and cancelled notices, with Bid/No-Bid decisions and win/loss.",
   tabs: { notices: "Notices", bids: "Bids" }, // Find a Tender "Notices"; Shipley "Bids"
+  allTenders: "All tenders", // back link from one opened tender (`?record=`)
+  recordGone: "This tender is no longer in the list. It may have been merged with a newer notice.",
   status: "Status", // Find a Tender status filter
   allStatuses: "All statuses",
   // Status values: OCDS stage `planning` (TED prior information notice); Find a Tender Open / Closed / Awarded / Cancelled;
@@ -1192,6 +1197,17 @@ export const V7_CONTACT_WORDS = {
   blockSave: "Block",
   noAccount: "Not at an account yet",
   source: (n: number) => `${n} ${n === 1 ? "source" : "sources"}`,
+  // Verify job (S-local-61): from a fact (dated by its page) or checked today with a note.
+  verifyJob: "Verify job",
+  verifyJobTitle: "Verify job",
+  verifyJobHelp: "Role last confirmed takes the date of the page that shows the job, or today if you checked it yourself. A job counts for an MQL when it was confirmed in the last 12 months.",
+  verifyFromFact: (day: string) => `From this fact, page dated ${day}`,
+  verifyFactUndated: "This fact's page has no date, so it can't confirm the job.",
+  verifyFactOld: "Older than 12 months: it won't count for an MQL.",
+  verifyCheckedToday: "Checked today",
+  verifyCheckedTodayHelp: "You checked it yourself today, for example on the agency's website, by phone or by email.",
+  verifyWhere: "Where you checked",
+  verifySave: "Verify job",
 } as const;
 
 /** V7 Events (V7-6, S-local-38): words copied from boards V7_Events, V7_Series, V7_Edition*. */
@@ -1649,6 +1665,8 @@ export const V7_LEAD_WORDS = {
   viewToggle: { label: "View", list: "List", board: "Board" },
   qualify: "Qualify",
   disqualify: "Disqualify",
+  // S-local-69: lift a person's disqualification ("Undo", the same word as Auto-accept's Undo, decision 23).
+  undo: "Undo",
   breadcrumbBoard: "Board",
   quickViews: { mql: "MQL", one_step_away: "One step away", candidate: "Candidates", disqualified: "Disqualified" },
   columns: { account: "Account", tier: "Tier", evidence: "Evidence", missing: "Missing", next: "Next step", owner: "Owner" },
@@ -1656,11 +1674,28 @@ export const V7_LEAD_WORDS = {
     missing: "Which part of an MQL is still missing: a Verified DJI dock of its own, an approachable champion, or Tier 1 or 2.",
     next: "One suggested next step from what is missing. Nothing runs until you click it.",
   },
-  missing: { confirmed_dji_dock: "A Verified DJI dock", approachable_champion: "A champion", scuba_tier: "Tier 1 or 2", nothing: "Nothing" },
-  needs: { confirmed_dji_dock: "needs a Verified DJI dock", approachable_champion: "needs a champion", scuba_tier: "needs Tier 1 or 2" },
+  missing: {
+    confirmed_dji_dock: "A Verified DJI dock",
+    dji_dock_not_live: "A DJI dock at Pilot, Deployed or Expanded",
+    dji_dock_too_old: "A DJI dock proof from the last 24 months",
+    approachable_champion: "A champion",
+    tier: "Tier 1 or 2",
+    nothing: "Nothing",
+  },
+  needs: {
+    confirmed_dji_dock: "needs a Verified DJI dock",
+    dji_dock_not_live: "needs a DJI dock at Pilot, Deployed or Expanded",
+    dji_dock_too_old: "needs a DJI dock proof from the last 24 months",
+    approachable_champion: "needs a champion",
+    tier: "needs Tier 1 or 2",
+  },
   tier: (tier: number | null, score: number | null) => (tier === null ? "Not scored" : `Tier ${tier}${score !== null ? ` · ${score}` : ""}`),
   tierShort: (tier: number | null) => (tier === null ? "Not scored" : `Tier ${tier}`),
   withSales: (crm: string) => `With sales: open deal in ${crm}. Shown here for reference; sales owns the next step.`,
+  // Table cell (owner, 18 Nov 2026: the full sentence wrapped to three lines); the sentence stays as its tooltip. "Open deal" is the Salesforce term.
+  withSalesShort: (crm: string) => `Open deal in ${crm}`,
+  score: (n: number) => `Score ${n}`,
+  sortedBy: (column: string, dir: "asc" | "desc") => `sorted by ${column.toLowerCase()}, ${dir === "asc" ? "ascending" : "descending"}`,
   mqlSince: (day: string) => `MQL since ${day}`,
   disqualifiedOn: (reason: string, day: string) => `${reason}, ${day}`,
   noOwner: "No owner",
@@ -1712,8 +1747,66 @@ export const V7_LEAD_WORDS = {
     reason: "Reason",
     reasonNote: "Note",
     reasonNoteHint: "Required when the reason is Other.",
+    disqualifyAccountDescription: "This account is not an MQL. Automation will not qualify it while it is disqualified; a person can still qualify it.",
+    undoTitle: "Undo disqualification",
+    undoDescription: "The account goes back to its MQL criteria. Automation can qualify it again when every criterion is met.",
   },
   crm: { flytforce: "FlytForce", argus: "Argus" },
+} as const;
+
+/**
+ * Account record › Overview › Lead qualification card (remediation plan Phase 1 item 4, 18 Nov 2026): each MQL
+ * criterion of rule 9.12 with Met / Not met and the plain reason. Words: "Lead qualification" (Salesforce, HubSpot),
+ * "Champion" / "Decision maker" (MEDDIC), "Suppression list" (email marketing), "MQL" (marketing funnel).
+ */
+export const ACCOUNT_LEAD_WORDS = {
+  title: "Lead qualification",
+  criteria: {
+    dock: "Verified DJI dock",
+    contact: "Champion or Decision maker",
+    tier: "Tier 1 or 2",
+    suppression: "Suppression list",
+  },
+  met: "Met",
+  notMet: "Not met",
+  notChecked: "Not checked",
+  headline: {
+    mql: (day: string, by: string | null) => `MQL since ${day}${by ? `, qualified by ${by}` : ""}.`,
+    candidate: "Meets every criterion. Ready to qualify.",
+    oneStep: (part: string) => `One step away: ${part}.`,
+    notYet: (n: number) => `No MQL yet: ${n} ${n === 1 ? "criterion" : "criteria"} not met.`,
+    tierFirst: "No MQL yet: only Tier 1 or Tier 2 accounts can be an MQL.",
+    disqualified: (reason: string, day: string | null) => `Disqualified: ${reason}${day ? `, ${day}` : ""}.`,
+    flagged: (what: string) => `Flagged: ${what}.`,
+  },
+  /** Why a criterion is not met, by the rule's missing-part key; unknown keys fall back to `otherMissing`. */
+  missing: {
+    confirmed_dji_dock: "No Verified DJI dock fact at this agency yet. A parent body's dock does not count.",
+    dji_dock_not_live: "DJI dock not in use (planned or ended).",
+    dji_dock_too_old: "DJI dock proof older than 24 months.",
+    approachable_champion: "No contact here is an approachable Champion or Decision maker yet.",
+    scuba_tier: "Only Tier 1 or Tier 2 accounts can be an MQL.",
+    tier: "Only Tier 1 or Tier 2 accounts can be an MQL.",
+  } as Readonly<Record<string, string>>,
+  otherMissing: "Another MQL criterion is not met.",
+  noContacts: "No Champion or Decision maker named yet.",
+  approachable: (names: string, more: number) => `Approachable: ${names}${more > 0 ? ` +${more} more` : ""}.`,
+  tierValue: (tier: number | null) => (tier === null ? "Not scored yet." : `Tier ${tier}.`),
+  tierOnly: "Checked only for Tier 1 or 2 accounts.",
+  notListed: "Not on the suppression list: no customer, open deal or do-not-contact record.",
+  /** "Open deal in FlytForce: PZ Westkust". */
+  listedCrm: (reason: string, crm: string, name: string | null) => `${reason} in ${crm}${name ? `: ${name}` : ""}.`,
+  listed: (reason: string) => `${reason}.`,
+  salesOwns: "Sales owns the next step.",
+  onSuppressionList: "on the suppression list",
+  links: {
+    openFact: "Open fact",
+    allFacts: "All facts",
+    findChampion: "Find champion",
+    verifyJob: "Verify job",
+    openContact: "Open contact",
+    leads: "Leads",
+  },
 } as const;
 
 /** V7 Dashboard (V7-9, board V7_Dashboard). Words copied from the board; numbers come from data. */
@@ -1732,7 +1825,13 @@ export const V7_DASHBOARD_WORDS = {
     tendersNote: "Public tenders with no winner yet",
   },
   /** What one-step-away accounts still miss, in the board's phrasing ("missing a champion"). */
-  part: { confirmed_dji_dock: "a Verified DJI dock", approachable_champion: "a champion", scuba_tier: "Tier 1 or 2" },
+  part: {
+    confirmed_dji_dock: "a Verified DJI dock",
+    dji_dock_not_live: "a DJI dock at Pilot, Deployed or Expanded",
+    dji_dock_too_old: "a DJI dock proof from the last 24 months",
+    approachable_champion: "a champion",
+    tier: "Tier 1 or 2",
+  },
   priorityTitle: "Priority",
   prioritySub: (n: number) => `${n} ${n === 1 ? "signal" : "signals"} to act on this week`,
   allSignals: "All signals",
@@ -1782,6 +1881,7 @@ export const V7_DASHBOARD_WORDS = {
 
 // V7-7: Review queue, Add page, Settings words (boards V7_Review*, V7_AddPage, V7_Set*).
 export { V7_REVIEW_WORDS, V7_ADD_PAGE_WORDS, V7_SETTINGS_WORDS } from "./words-v7-admin";
+export { DATA_CHECK_WORDS } from "./words-checks"; // S-local-65 nightly data checks
 
 /** Screen rule (owner decision 5): never show rule numbers, FR ids, phase names or S-local codes. Strips "(P6c)", "(S-local-43)", "(NFR-6)", "(PRD 15.2 …)" etc. from stored notes. */
 export function screenNote(note: string | null | undefined): string {

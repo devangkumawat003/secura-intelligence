@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { requireUser } from "@/shared/auth/session";
+import { plainErrorText } from "@/shared/db-errors";
 import { createClient } from "@/shared/supabase/server";
 import { AI_RUN_STEPS, aiProviderConfig, AiOffError } from "./provider";
 import { readPage } from "./reader";
@@ -62,18 +63,19 @@ export async function readPageWithAiAction(input: { itemId: string }): Promise<A
     if (!provider.config) return { ok: false, message: provider.reason };
     const supabase = await createClient();
     const read = await readPage(supabase, itemId.data, { config: provider.config, trigger: "ui" });
-    if (read.status !== "succeeded") return { ok: false, message: read.message };
+    if (read.status !== "succeeded") return { ok: false, message: plainErrorText(read.message, "The page could not be read. Try again.") };
     let extra = "";
+    let verifierFailed = false;
     if (read.proposals > 0) {
       const v = await verifyPage(supabase, itemId.data, { config: provider.config, trigger: "ui" });
-      extra = v.status === "succeeded" ? ` ${v.message}` : ` (second reader: ${v.message})`;
+      verifierFailed = v.status !== "succeeded";
+      extra = verifierFailed ? ` The second reader did not finish: ${plainErrorText(v.message, "Try again.")} Its suggestions wait for review without that check.` : ` ${v.message}`;
     }
     const waiting = read.agencies.filter((a) => a.waiting).map((a) => a.name);
     revalidate();
-    return {
-      ok: true,
-      message: `${read.message}${extra}${waiting.length ? ` New names wait in To do: ${waiting.join(", ")}.` : ""}`,
-    };
+    const message = `${read.message}${extra}${waiting.length ? ` New names wait in To do: ${waiting.join(", ")}.` : ""}`;
+    // Half done is not done: the page was read, but the second reader failed, so the button says so (and shows it as an alert).
+    return verifierFailed ? { ok: false, message } : { ok: true, message };
   } catch (err) {
     return failed(err, "read this page with AI");
   }

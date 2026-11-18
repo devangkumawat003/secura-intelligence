@@ -1,4 +1,5 @@
 // Pure helpers for the quote → claim actions (no I/O; unit-tested).
+import { looksRaw, plainError } from "@/shared/db-errors";
 import { claimKey } from "../../rules/claim-key";
 import type { ClaimType, DatePrecision, Program } from "../../rules/vocab";
 
@@ -14,13 +15,14 @@ export function claimDbMessage(error: DbError, fallback: string): string {
     case "23503":
       return "The fact, page or record no longer exists. Reload the page and try again.";
     case "23514":
-      return `The database refused a value (${error.message}). Check the fields and try again.`;
+      return "One of the values is not allowed. Check the fields and try again.";
     case "P0001":
     case "P0002":
     case "22023":
-      return error.message;
+      // Our own RPC checks raise short plain sentences; anything that reads like a database message is replaced.
+      return looksRaw(error.message) ? plainError(error, `${fallback}. Try again.`) : error.message;
     default:
-      return `${fallback}: ${error.message}`;
+      return plainError(error, `${fallback}. Try again.`);
   }
 }
 

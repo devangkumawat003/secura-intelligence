@@ -52,3 +52,5 @@
 - **Came back** (`?tab=came-back`, the bell links here): blocking `listCameBack` + Keep blocked / Let it through (`decideCameBackFormAction` → `decideCameBackAction`).
 - **Added by hand** (`?tab=by-hand`): `listAddedByHand` = `source_item` with `created_by` set and no `feed_hit` (no `captured_via` column on `source_item`). No country filter (pages have none).
 Words: `V7_REVIEW_WORDS` (`src/shared/ui/words-v7-admin.ts`, re-exported from `words.ts`). Allowed imports gain `@/modules/accounts/server`, `@/modules/collectors/server`, `@/modules/admin/server` (user names).
+
+**S-local-65 (18 Nov 2026):** Review queue tab **Data quality** (`?tab=checks`, drawer `&check=<key>`): `DataQualityTable` and `countDataCheckIssues` from `@/modules/checks/server` (an allowed import), words `DATA_CHECK_WORDS`. The tab count is the number of checks that found something or failed.

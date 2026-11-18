@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/shared/db/types";
+import { plainErrorText, plainRpcError } from "@/shared/db-errors";
 import { createClient } from "@/shared/supabase/server";
 import { decodeScrambledLines } from "@/shared/scrambled-text";
 import { cleanText, contentHash } from "../../rules/content-hash";
@@ -22,9 +23,7 @@ export const WEBSITE_NEVER_MESSAGE = "This website is set to Never. Unblock it o
 
 function dbMessage(error: DbError, fallback: string): string {
   if (error.hint === "website_never") return WEBSITE_NEVER_MESSAGE;
-  if (error.code === "42501") return "You don't have permission to do this.";
-  if (error.code === "P0001" || error.code === "P0002" || error.code === "22023") return error.message;
-  return `${fallback}: ${error.message}`;
+  return plainRpcError(error, fallback);
 }
 
 const isAlreadyExists = (error: { message: string; statusCode?: string | number }) =>
@@ -68,7 +67,7 @@ export async function saveWebSource(input: {
     });
   // Same content hash → same object already stored: that's fine (snapshots are immutable).
   if (upload.error && !isAlreadyExists(upload.error as { message: string; statusCode?: string })) {
-    return { ok: false, message: `The page text could not be stored: ${upload.error.message}` };
+    return { ok: false, message: plainErrorText(upload.error.message, "The page text could not be stored. Try again.") };
   }
 
   const { data, error } = await supabase.rpc("add_source_item", {
@@ -142,7 +141,7 @@ export async function saveRenderedWebSource(input: {
     .from(SNAPSHOT_BUCKET)
     .upload(path, new Blob([text], { type: "text/plain;charset=utf-8" }), { contentType: "text/plain; charset=utf-8", upsert: false });
   if (upload.error && !isAlreadyExists(upload.error as { message: string; statusCode?: string })) {
-    return { ok: false, message: `The page text could not be stored: ${upload.error.message}` };
+    return { ok: false, message: plainErrorText(upload.error.message, "The page text could not be stored. Try again.") };
   }
   const { data, error } = await input.db.rpc("add_source_item", {
     p_url: input.url,

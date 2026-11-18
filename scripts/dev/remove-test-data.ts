@@ -13,6 +13,7 @@
  * Stops without deleting if a real row (outside the test set) points at a test row.
  */
 import { createClient } from "@supabase/supabase-js";
+import { TEST_DATA_MARKERS as M } from "@/modules/checks";
 
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
@@ -68,7 +69,7 @@ async function main() {
   console.log(`${DRY ? "DRY RUN" : "REMOVE"} on ${new globalThis.URL(URL).hostname}`);
 
   // 1. Seeds.
-  const seedItems = await t("source_item").select("id").like("normalized_url", "https://test-run-%.secura.invalid%");
+  const seedItems = await t("source_item").select("id").like("normalized_url", M.urlLike);
   if (seedItems.error) throw new Error(seedItems.error.message);
   let items: string[] = (seedItems.data ?? []).map((r: { id: string }) => r.id);
   // Later versions of a test page are test pages too.
@@ -77,7 +78,7 @@ async function main() {
     items = uniq(items, await ids("source_item", "origin_item_id", items), await ids("source_item", "supersedes_item_id", items));
   }
 
-  const seedAcc = await t("account").select("id").or("country_code.eq.ZZ,canonical_name.like.E2E *");
+  const seedAcc = await t("account").select("id").or(`country_code.eq.${M.countryCode},canonical_name.like.${M.accountNameLike.replaceAll("%", "*")}`);
   if (seedAcc.error) throw new Error(seedAcc.error.message);
   const mentions = await ids("mention", "source_item_id", items);
   const accounts = uniq(
@@ -85,10 +86,10 @@ async function main() {
     await ids("account", "created_from_item_id", items),
     await ids("mention", "id", mentions, "resolved_account_id"),
   );
-  const seedPer = await t("person").select("id").eq("country_code", "ZZ");
+  const seedPer = await t("person").select("id").eq("country_code", M.countryCode);
   if (seedPer.error) throw new Error(seedPer.error.message);
   const persons = uniq((seedPer.data ?? []).map((r: { id: string }) => r.id), await ids("mention", "id", mentions, "resolved_person_id"));
-  const zzFeeds = await t("feed").select("id").eq("country", "ZZ");
+  const zzFeeds = await t("feed").select("id").eq("country", M.countryCode);
   if (zzFeeds.error) throw new Error(zzFeeds.error.message);
   const feeds = uniq((zzFeeds.data ?? []).map((r: { id: string }) => r.id), await ids("feed", "account_id", accounts));
 

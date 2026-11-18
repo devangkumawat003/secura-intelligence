@@ -6,7 +6,7 @@
 // actions; nothing here decides anything on its own.
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { QuoteTranslate } from "@/modules/extraction";
+import { QuoteText } from "@/modules/extraction";
 import {
   Button,
   Card,
@@ -22,7 +22,6 @@ import {
   Tag,
   formatDay,
   kitStyles as s,
-  useToast,
 } from "@/shared/kit";
 import { CONFIDENCE_WORDS, TIER_WORDS, V7_SIGNAL_WORDS } from "@/shared/ui/words";
 import { V7_REVIEW_WORDS } from "@/shared/ui/words-v7-admin";
@@ -57,7 +56,33 @@ function factLine(g: FactGroupView): string {
     return `${V7_SIGNAL_WORDS.stages[v.toLowerCase()] ?? v}${date}`;
   }
   if (g.question === "money") return `${lead.answers.map((a) => `${FIELD_LABELS[a.field] ?? a.field}: ${a.value}`).join(", ")}${date}`;
+  if (g.question === "dock") {
+    // A dock reads as a dock even when the page names no maker (owner, 18 Nov 2026: a bare site name said nothing).
+    const value = (field: string) => lead.answers.find((a) => a.field === field)?.value ?? null;
+    const parts = [`${FIELD_LABELS.vendor}: ${value("vendor") ?? F.makerNotNamed}`];
+    for (const field of ["model", "count", "site"]) {
+      const v = value(field);
+      if (v) parts.push(`${FIELD_LABELS[field] ?? field}: ${v}`);
+    }
+    return `${parts.join(", ")}${date}`;
+  }
   return lead.summary.split(" · ").join(", ");
+}
+
+/** What blocks or flags a fact, in one tinted note under its headline: the thing to do first, then the reviewer's note. */
+function AttentionNote({ lines }: { lines: string[] }) {
+  if (lines.length === 0) return null;
+  return (
+    <div role="note" style={{ background: "var(--warn-soft)", color: "var(--warn-ink)", borderRadius: "var(--radius)", padding: "var(--s2) var(--s3)" }}>
+      <Stack gap={1}>
+        {lines.map((l) => (
+          <span key={l} className={s.small} style={{ color: "inherit" }}>
+            {l}
+          </span>
+        ))}
+      </Stack>
+    </div>
+  );
 }
 
 /** A stable, URL-safe anchor for a fact row (the key holds page ids and values). */
@@ -68,7 +93,6 @@ type Run = (jobs: Array<() => Promise<{ ok: boolean; message: string }>>) => Pro
 /** Runs actions one after another (each re-checks its fact on the server), then one toast and one refresh. */
 function useRun(): [boolean, Run] {
   const [pending, start] = useTransition();
-  const toast = useToast();
   const after = useAfter();
   const run: Run = (jobs) =>
     new Promise((resolve) =>
@@ -86,8 +110,10 @@ function useRun(): [boolean, Run] {
         const failed = jobs.length - done;
         if (jobs.length === 1) after(firstError ? { ok: false, message: firstError } : { ok: true, message: lastOk });
         else {
-          after({ ok: true, message: F.done(done, failed) });
-          if (firstError) toast(firstError, "error");
+          const message = F.done(done, jobs.length, firstError);
+          // Nothing done is a failure; a partial run says how many were not done and why, in one toast.
+          if (done === 0) after({ ok: false, message });
+          else after({ ok: true, message }, { partial: failed > 0 });
         }
         resolve(failed === 0);
       }),
@@ -243,6 +269,14 @@ function FactRow({ group: g, accountId }: { group: FactGroupView; accountId: str
   const canEdit = lead.editable.length > 0 && g.question !== "date" && !needPerson && g.status !== "known";
   const newest = formatDay(g.newestSeen);
   const meta = [F.sources(g.pageCount), g.bestTier ? TIER_WORDS[g.bestTier].label : null, newest ? F.newest(newest) : null].filter(Boolean).join(", ");
+  const blocked = lead.blocker !== null && !needPerson;
+  // Blocked but fixable in Edit: Edit and accept is the row's button and the greyed Accept is not shown.
+  const editIsMain = blocked && canEdit;
+  const attention = [
+    blocked && lead.blocker ? (lead.blocker.problem === "date_only" ? REVIEW_LABELS.dateOnly : lead.blocker.message) : null,
+    lead.dateLeftOpen ? REVIEW_LABELS.dateOtherPage : null,
+    flagged ? `${F.secondDisagrees}${note ? `: ${note}` : "."}` : null,
+  ].filter((l): l is string => l !== null);
   return (
     <div id={anchorOf(g)} style={{ ...rowPad, display: "flex", gap: "var(--s3)", alignItems: "flex-start", flexWrap: "wrap" }}>
       <div style={{ paddingTop: 10 }}>
@@ -255,6 +289,7 @@ function FactRow({ group: g, accountId }: { group: FactGroupView; accountId: str
             <b style={{ overflowWrap: "anywhere" }}>{factLine(g)}</b>
             <Tag tone={STATUS_TONE[g.status]}>{F.status[g.status]}</Tag>
           </div>
+          <AttentionNote lines={attention} />
           {g.priority ? <Small>{`${V7_SIGNAL_WORDS.whyItMatters}: ${V7_SIGNAL_WORDS.priorityRules[g.priority]}`}</Small> : null}
           {g.matchedClaim ? (
             <Small>
@@ -264,21 +299,22 @@ function FactRow({ group: g, accountId }: { group: FactGroupView; accountId: str
             </Small>
           ) : null}
           <span className={s.small} style={{ display: "flex", gap: "var(--s2)", flexWrap: "wrap", alignItems: "center" }}>
-            <span>{meta}</span>
+            <span>{g.status === "known" ? meta : `${meta}. ${F.ifAccepted}`}</span>
             <DotWord value={g.wouldBe}>{CONFIDENCE_WORDS[g.wouldBe].label}</DotWord>
           </span>
-          {flagged ? <Small>{`${W.cols.second}: ${W.verdict[g.verdict ?? "wrong"]}${note ? `. ${note}` : ""}`}</Small> : null}
-          {lead.blocker && !needPerson ? <Small>{lead.blocker.problem === "date_only" ? REVIEW_LABELS.dateOnly : lead.blocker.message}</Small> : null}
-          {lead.dateLeftOpen ? <Small>{REVIEW_LABELS.dateOtherPage}</Small> : null}
           <PageQuote page={lead} />
           {g.others.length > 0 ? (
-            <details className={s.disclose}>
-              <summary className={s.small}>{F.otherSources(g.others.length)}</summary>
-              <Stack gap={3}>
-                {g.others.map((p) => (
-                  <PageQuote key={p.key} page={p} />
-                ))}
-              </Stack>
+            <details>
+              <summary className={`${s.small} ${s.textBtn}`} style={{ cursor: "pointer", width: "fit-content" }}>
+                {F.otherSources(g.others.length)}
+              </summary>
+              <div style={{ paddingTop: "var(--s2)" }}>
+                <Stack gap={3}>
+                  {g.others.map((p) => (
+                    <PageQuote key={p.key} page={p} />
+                  ))}
+                </Stack>
+              </div>
             </details>
           ) : null}
         </Stack>
@@ -290,7 +326,7 @@ function FactRow({ group: g, accountId }: { group: FactGroupView; accountId: str
           </Button>
         ) : needPerson ? (
           <WhoIsThis group={lead} accountId={accountId} after={after} />
-        ) : (
+        ) : editIsMain ? null : (
           <Button disabled={pending || lead.blocker !== null} onClick={() => void run([acceptJob(accountId, g)])}>
             {F.accept}
           </Button>
@@ -322,10 +358,20 @@ function PageQuote({ page: p }: { page: ReviewGroupView }) {
         </span>
         {blocks.map((b) => (
           <Stack key={b.words} gap={1}>
-            <span style={{ overflowWrap: "anywhere" }}>
-              <Highlighted words={b.words} values={b.rows.map((r) => r.value)} />
-            </span>
-            {p.page?.english && !b.english ? null : <QuoteTranslate text={b.words} sourceItemId={p.page?.sourceItemId ?? null} english={b.english} />}
+            {p.page?.english && !b.english ? (
+              <span style={{ overflowWrap: "anywhere" }}>
+                <Highlighted words={b.words} values={b.rows.map((r) => r.value)} />
+              </span>
+            ) : (
+              // English first, the original (with its values in bold) under it (owner, 18 Nov 2026).
+              <QuoteText
+                text={b.words}
+                english={b.english}
+                sourceItemId={p.page?.sourceItemId ?? null}
+                quoted={false}
+                original={<Highlighted words={b.words} values={b.rows.map((r) => r.value)} />}
+              />
+            )}
           </Stack>
         ))}
       </Stack>

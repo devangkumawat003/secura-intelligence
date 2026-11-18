@@ -65,7 +65,8 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
   /** A Proven dock fact of the agency with the given vendor (agency page = Primary). */
   async function dockFact(accountId: string, vendor: string): Promise<string> {
     const claim = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: accountId, p_value: { vendor, model: "Dock 3", count: 1 } });
-    const page = await addItem(member, `p7/dock/${token()}`, "primary");
+    // S-local-64: a lead's dock needs a proof page dated in the last 24 months.
+    const page = await addItem(member, `p7/dock/${token()}`, "primary", undefined, new Date().toISOString().slice(0, 10));
     await addEvidence(member, claim, page.item_id, "supports", `The agency operates one ${vendor} Dock 3.`);
     expect((await readClaim(member, claim)).confidence).toBe("verified");
     return claim;
@@ -77,7 +78,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
     const employmentId = expectData(await member.rpc("add_employment", { p_person_id: personId, p_account_id: accountId, p_title: "Captain" }), "add_employment");
     mine.employments.add(employmentId);
     // A job counts as checked only once a person verifies it (FR-CHAMP-6); add_employment leaves last_verified_at null.
-    expect((await member.rpc("verify_employment", { p_employment_id: employmentId })).error).toBeNull();
+    expect((await member.rpc("verify_employment", { p_employment_id: employmentId, p_reason: "checked on the agency website" })).error).toBeNull();
     expect((await member.rpc("add_person_email", { p_person_id: personId, p_email: `${token()}@agency.invalid`, p_status: "valid" })).error).toBeNull();
     const role = await newClaim(member, { p_claim_type: "person_role", p_subject_account_id: accountId, p_subject_person_id: personId, p_value: { roleTitle: "Drone program lead", proofType: "quoted" } });
     const page = await addItem(member, `p7/role/${token()}`, "primary");
@@ -157,7 +158,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
       const dock = await dockFact(agency, "DJI");
       const ch = await champion(agency);
       const { error } = await qualify(approver, agency, ch.championId, dock);
-      expect(error?.hint).toBe("scuba_tier");
+      expect(error?.hint).toBe("tier");
     });
 
     it("refuses a non-DJI dock (owner decision 2)", async () => {
@@ -296,7 +297,7 @@ describe.skipIf(!runDbTests)("P7 leads and briefs", { timeout: 90_000 }, () => {
       expect(bd).toBeNull();
       const { error } = await approver.rpc("set_brief_ready", { p_brief_id: id });
       expect(error?.hint).toBe("champion_not_verified");
-      expect((await member.rpc("verify_employment", { p_employment_id: employmentId })).error).toBeNull();
+      expect((await member.rpc("verify_employment", { p_employment_id: employmentId, p_reason: "checked on the agency website" })).error).toBeNull();
       expect((await approver.rpc("set_brief_ready", { p_brief_id: id })).error).toBeNull();
     });
 

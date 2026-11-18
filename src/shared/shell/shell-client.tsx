@@ -198,13 +198,3 @@ export function ContentColumn({ children }: { children: ReactNode }) {
   );
 }
 
-/** Top-bar "Ask about any account or contact": opens the existing Researcher panel. */
-export function AskButton() {
-  const panel = useAssistantPanel();
-  return (
-    <button type="button" className={s.ask} onClick={() => panel.setOpen(true)} style={{ cursor: "pointer", fontFamily: "inherit", fontSize: "var(--fs-body)" }}>
-      <span style={{ fontSize: 11, fontWeight: 600, color: "var(--ai)", marginRight: 6 }}>AI</span>
-      Ask about any account or contact
-    </button>
-  );
-}

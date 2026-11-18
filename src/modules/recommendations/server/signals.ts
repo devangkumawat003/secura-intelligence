@@ -431,7 +431,7 @@ async function nextForMany(supabase: Supabase, accountIds: string[]): Promise<Ma
     const lead = leadInfo?.lead && leadInfo.lead.status !== "disqualified" ? leadInfo.lead : null;
     const missing = leadInfo?.standing
       ? [...leadInfo.standing.missing]
-      : [...(p?.dji_dock_proven ? [] : (["confirmed_dji_dock"] as const)), "approachable_champion" as const, ...(p?.tier === 1 || p?.tier === 2 ? [] : (["scuba_tier"] as const))];
+      : [...(p?.dji_dock_proven ? [] : (["confirmed_dji_dock"] as const)), "approachable_champion" as const, ...(p?.tier === 1 || p?.tier === 2 ? [] : (["tier"] as const))];
     const next = nextBestAction({
       accountId,
       tier: p?.tier ?? null,

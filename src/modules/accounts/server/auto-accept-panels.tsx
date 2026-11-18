@@ -160,7 +160,14 @@ export async function PendingReviewPanel() {
         columns={columns}
         empty={<EmptyState title={W.page.empty} />}
         foot={rows.length ? W.page.foot(rows.length) : undefined}
-        howToRead={W.page.howTo}
+        howToRead={[
+          { term: "Account", text: "An account where the Auto-accept job added something that nobody has kept or undone yet. Open it to keep or undo each item." },
+          { term: "Country", text: "The account's country." },
+          { term: "Items", text: "How many items the Auto-accept job added to this account in runs still pending review. The table lists the accounts with the most items first." },
+          { term: "Added", text: "The day of the newest item still pending review." },
+          { term: "Includes", text: "The kinds of item waiting: Fact, Contact status, Email, Role verified, Account match or MQL." },
+          { term: "Keep all", text: "Keeps everything added automatically on this account. Undo reverses everything a run did, including the MQL. A person's Keep or Undo is final." },
+        ]}
       />
     </Stack>
   );

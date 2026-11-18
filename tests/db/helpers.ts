@@ -160,6 +160,8 @@ export async function addItem(
   path: string,
   tier: Tier,
   hashSeed: string = path,
+  /** The page's publish date (`YYYY-MM-DD`); S-local-64 needs a dated proof for a lead's dock. */
+  publishDate?: string,
 ): Promise<{ item_id: string; created: boolean }> {
   const rows = expectData(
     await db.rpc("add_source_item", {
@@ -167,6 +169,7 @@ export async function addItem(
       p_normalized_url: testUrl(path),
       p_content_hash: fakeHash(hashSeed),
       p_tier: tier,
+      p_publish_date: publishDate,
     }),
     `add_source_item ${path}`,
   );
@@ -365,6 +368,11 @@ export async function cleanupRun(runId: string = RUN_ID): Promise<void> {
     "entity_id",
     uniq(items, mentions, accounts, persons, claims, evidence, employments, series, editions),
   );
+  // S-local-61: a job check links its job to the fact; unlink before the facts go.
+  for (let i = 0; i < claims.length; i += CHUNK) {
+    const { error } = await svc.from("employment").update({ verified_by_claim_id: null }).in("verified_by_claim_id", claims.slice(i, i + CHUNK));
+    if (error) throw new Error(`cleanup unlink employment.verified_by_claim_id: ${error.message}`);
+  }
   await deleteIn("claim", "id", claims);
   await deleteIn("mention", "id", mentions);
   await deleteIn("event_edition", "id", editions);

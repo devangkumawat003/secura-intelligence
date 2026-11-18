@@ -108,7 +108,28 @@ async function suppressionRows(db: Db, system: CrmSystem, policy: SuppressPolicy
 }
 
 const suppressionResult = z.object({ added: z.number(), refreshed: z.number(), expired: z.number() });
-const matchResult = z.object({ linked: z.number(), candidates: z.number() });
+const matchResult = z.object({ linked: z.number(), candidates: z.number(), checked: z.number(), more: z.boolean().default(false) });
+
+/** Most batches one sync runs (300 rows each, S-local-61): 60 × 300 = 18,000 rows. */
+const MAX_MATCH_BATCHES = 60;
+
+/**
+ * match_crm_links in batches (S-local-61): each call checks at most 300 rows so it stays
+ * under the 8 s statement timeout; it is called again while rows are left.
+ */
+async function matchAll(db: Db, system: CrmSystem): Promise<{ linked: number; candidates: number }> {
+  let linked = 0;
+  let candidates = 0;
+  for (let i = 0; i < MAX_MATCH_BATCHES; i++) {
+    const res = await db.rpc("match_crm_links", { p_crm_system: system });
+    if (res.error) throw new Error(`match_crm_links: ${res.error.message}`);
+    const m = matchResult.parse(res.data);
+    linked += m.linked;
+    candidates += m.candidates;
+    if (!m.more) return { linked, candidates };
+  }
+  throw new Error(`match_crm_links: still rows left after ${MAX_MATCH_BATCHES} batches`);
+}
 
 async function loadPolicy(db: Db, system: CrmSystem): Promise<SuppressPolicy> {
   const { data, error } = await db.from("crm_system").select("suppress_policy").eq("system", system).maybeSingle();
@@ -139,9 +160,7 @@ export async function runCrmSync(opts: { system: CrmSystem; trigger: "job" | "ui
 
     const links = await upsertLinks(db, [...companyRows(system, companies), ...contactRows(system, contacts, statusOfCompany)]);
 
-    const matched = await db.rpc("match_crm_links", { p_crm_system: system });
-    if (matched.error) throw new Error(`match_crm_links: ${matched.error.message}`);
-    const m = matchResult.parse(matched.data);
+    const m = await matchAll(db, system);
 
     const gone = await db.rpc("mark_crm_links_gone", { p_crm_system: system, p_started: startedAt.toISOString() });
     if (gone.error) throw new Error(`mark_crm_links_gone: ${gone.error.message}`);

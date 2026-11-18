@@ -21,6 +21,7 @@ import { createClient } from "@/shared/supabase/server";
 import { requireUser } from "@/shared/auth/session";
 import { V7_SETTINGS_WORDS as W } from "@/shared/ui/words-v7-admin";
 import { SettingsKitHeader } from "@/shared/ui/settings-kit-header";
+import { latestRunsByJob } from "../server/latest-runs";
 import { listAppUsers } from "../server/users";
 import { cancelInviteAction, inviteMemberAction, runJobNowFormAction, setAiSwitchFormAction, setRoleFormAction } from "../server/settings-actions";
 
@@ -70,6 +71,17 @@ const JOB_INFO: Record<string, { name: string; schedule: string | null }> = {
   ai_drift: { name: "AI drift check on the test set", schedule: "Monthly" },
   firecrawl: { name: "Firecrawl search and page fetch", schedule: null },
   ai_text: { name: "AI text fields", schedule: null },
+  // The radar's lanes and the jobs it runs (owner decisions 20, 22, 23): names from the Jobs board cards.
+  radar: { name: "Radar worker", schedule: null },
+  ai_extract: { name: "Page reader", schedule: "Every new page" },
+  data_checks: { name: "Data quality checks", schedule: "Daily" },
+  search_index: { name: "Search index", schedule: "Every 10 minutes" },
+  read_model: { name: "Read model", schedule: "Every 20 s" },
+  auto_accept: { name: "Auto-accept (all)", schedule: "After each read" },
+  auto_accept_facts: { name: "Auto-accept: Facts", schedule: null },
+  auto_accept_contacts: { name: "Auto-accept: Contact status", schedule: null },
+  auto_accept_names: { name: "Auto-accept: Name matches", schedule: null },
+  auto_qualify: { name: "Auto-accept: MQL qualification", schedule: null },
 };
 const RUNNABLE = new Set(["feeds", "crm_sync_argus", "crm_sync_flytforce"]);
 
@@ -77,15 +89,13 @@ type JobRow = { job: string; enabled: boolean; note: string | null; lastRun: str
 
 async function loadJobs(): Promise<JobRow[]> {
   const supabase = await createClient();
-  const since = new Date(Date.now() - 31 * 86_400_000).toISOString();
-  const [sw, runs] = await Promise.all([
-    supabase.from("job_switch").select("job, enabled, note").order("job"),
-    supabase.from("job_run").select("job, status, started_at").gte("started_at", since).order("started_at", { ascending: false }).limit(1000),
-  ]);
+  const sw = await supabase.from("job_switch").select("job, enabled, note").order("job");
   if (sw.error) throw new Error(`Could not load the jobs: ${sw.error.message}`);
-  return (sw.data ?? []).map((s) => {
-    const last = (runs.data ?? []).find((r) => r.job === s.job || r.job.startsWith(`${s.job}:`) || (s.job === "feeds" && r.job.startsWith("feed:")));
-    return { job: s.job, enabled: s.enabled, note: s.note, lastRun: last?.started_at ?? null, lastStatus: last?.status ?? null };
+  // The newest run of each job (not the newest 1,000 of all jobs, which the 20-second read model fills).
+  const runs = await latestRunsByJob(supabase, sw.data.map((s) => s.job));
+  return sw.data.map((s) => {
+    const last = runs.get(s.job)?.last ?? null;
+    return { job: s.job, enabled: s.enabled, note: s.note, lastRun: last?.startedAt ?? null, lastStatus: last?.status ?? null };
   });
 }
 
@@ -170,13 +180,49 @@ export async function SettingsAiView() {
       />
       {!ai.provider.on ? <Small>{ai.provider.reason}</Small> : null}
       <Section title={W.agents}>
-        <DataTable columns={agentCols} rows={agentRows} rowKey={(r) => r.key} caption={W.agents} />
+        <DataTable
+          columns={agentCols}
+          rows={agentRows}
+          rowKey={(r) => r.key}
+          caption={W.agents}
+          howToRead={[
+            { term: W.agentCols.agent, text: "The AI step by name." },
+            { term: W.agentCols.job, text: "What the agent does." },
+            { term: W.agentCols.runs, text: "When the agent runs." },
+            { term: W.agentCols.status, text: "Live: it has a live prompt and both its switch and the all-AI switch are on. Off: its own switch or the all-AI switch is off. Proposed: it has no live prompt yet." },
+            { term: W.agentCols.switch, text: "Turns this agent on or off. Only approvers and admins can change it." },
+          ]}
+        />
       </Section>
       <Section title={W.switches}>
-        <DataTable columns={stepCols} rows={stepRows} rowKey={(s) => s.key} caption={W.switches} />
+        <DataTable
+          columns={stepCols}
+          rows={stepRows}
+          rowKey={(s) => s.key}
+          caption={W.switches}
+          howToRead={[
+            { term: W.agentCols.agent, text: "One AI step, with a line on what it does." },
+            { term: W.agentCols.status, text: "Live when its switch and the all-AI switch are both on; otherwise Off." },
+            { term: "Changed", text: "The day the switch was last changed and who changed it. A dash means it has never been changed." },
+            { term: W.agentCols.switch, text: "Turns this step on or off. Only approvers and admins can change it; every change is recorded in the audit log." },
+          ]}
+        />
       </Section>
       <Section title={W.jobs}>
-        <DataTable columns={jobCols} rows={jobs} rowKey={(j) => j.job} caption={W.jobs} empty={<EmptyState title="No scheduled jobs." />} />
+        <DataTable
+          columns={jobCols}
+          rows={jobs}
+          rowKey={(j) => j.job}
+          caption={W.jobs}
+          empty={<EmptyState title="No scheduled jobs." />}
+          howToRead={[
+            { term: W.jobCols.job, text: "The job by name, with the note left on its switch." },
+            { term: W.jobCols.schedule, text: "How often the job runs. A dash means no fixed schedule is listed." },
+            { term: W.jobCols.lastRun, text: "The day of its newest run in the last 31 days, marked failed when that run failed. A dash means no run in that time." },
+            { term: W.jobCols.status, text: "Live when the job's switch is on; Off when it is switched off." },
+            { term: W.runNow, text: "Starts the job straight away. Only all research sources and the two CRM syncs have it, and only approvers and admins can use it while the job is on." },
+          ]}
+        />
       </Section>
       <Section title={W.guardrails}>
         <PlainList>
@@ -270,7 +316,18 @@ export async function SettingsMembersView() {
         </Section>
       ) : null}
       <Section title={W.members}>
-        <DataTable columns={memberCols} rows={users} rowKey={(u) => u.id} caption={W.members} foot={<span>{W.memberCount(users.length)}</span>} />
+        <DataTable
+          columns={memberCols}
+          rows={users}
+          rowKey={(u) => u.id}
+          caption={W.members}
+          foot={<span>{W.memberCount(users.length)}</span>}
+          howToRead={[
+            { term: W.memberCols.name, text: "The member's name and work email, sorted by email. Inactive means the member's account is switched off." },
+            { term: W.memberCols.role, text: "Member, Approver or Admin. Admins can change anyone's role here except their own." },
+            { term: W.memberCols.can, text: "What that role allows." },
+          ]}
+        />
       </Section>
       {isAdmin ? (
         <Section title={W.pendingInvites}>
@@ -278,7 +335,7 @@ export async function SettingsMembersView() {
             caption={W.pendingInvites}
             rows={inviteRows}
             rowKey={(i) => i.id}
-            empty={<EmptyState title={W.noInvites} />}
+            empty={invites.error ? <EmptyState title={W.invitesFailed} /> : <EmptyState title={W.noInvites} />}
             columns={[
               { key: "email", header: W.inviteCols.email, cell: (i) => i.email },
               { key: "role", header: W.inviteCols.role, cell: (i) => ROLE_WORD[i.role] ?? i.role },
@@ -297,6 +354,13 @@ export async function SettingsMembersView() {
                 ),
               },
             ]}
+            howToRead={[
+              { term: W.inviteCols.email, text: "The work email the invite was sent to. Only invites not yet used or cancelled are listed, newest first." },
+              { term: W.inviteCols.role, text: "The role this person gets on their first sign-in with that email." },
+              { term: W.inviteCols.invitedBy, text: "The admin who sent the invite." },
+              { term: W.inviteCols.invited, text: "The day the invite was sent." },
+              { term: W.cancelInvite, text: "Withdraws the invite, so that email no longer gets the role." },
+            ]}
           />
         </Section>
       ) : null}
@@ -308,6 +372,10 @@ export async function SettingsMembersView() {
           columns={[
             { key: "role", header: W.roleCols.role, cell: (r) => <b>{r.role}</b> },
             { key: "can", header: W.roleCols.can, cell: (r) => r.can },
+          ]}
+          howToRead={[
+            { term: W.roleCols.role, text: "The three roles, from the fewest rights to the most." },
+            { term: W.roleCols.can, text: "What each role adds to the one above it." },
           ]}
         />
       </Section>

@@ -41,3 +41,9 @@
 
 ## V7-11a (10 Nov 2026): no Blade
 - `SettingsPageTitle` = kit `PageHeader`; Profile, Audit log, Jobs, Rule versions in kit (`FilterBar`, `DataTable`, `Pager`, `Disclosure`). The Blade `SettingsNav`, `TeamView`/`TeamPanel` and `RoleForm` were unused and are deleted (Members lives in `settings-v7.tsx`).
+
+## Remediation plan Phase 2 (19 Nov 2026): honest Jobs page
+- `server/latest-runs.ts` › `latestRunsByJob(db, jobs, { failedSince? })`: the newest `job_run` per job (one query each on `job_run_job_started_idx`; `feeds` = newest `feed:%` run), plus failures since a date. `getJobsPage` and Settings › AI agent's scheduled jobs use it (they read the newest 1,000 runs of all jobs, which the 20-second read model filled, so other jobs showed "never run"). JOB_INFO names every `job_switch` row (radar, ai_extract, data_checks, auto-accept switches …).
+- Jobs board (`jobs-catalog.ts`): Web search shows `feed_agency_site` (the real gate in `feed_run_begin`) and `firecrawl`; Page reader shows the `reader` AI switch and `ai_extract` (the radar's reading lane); new cards Data quality checks (`data_checks`), AI quality check (`ai_quality`), AI drift check (`ai_drift`), Account scoring (`account_scoring`, no switch row). Words `V8_JOBS_WORDS.cards.*`, `switchNames` (never a raw job key on screen).
+- Status (`jobs-board.ts`): Off when any switch is off; a lane's last run ignores skipped rows (one feed's cooldown says nothing about the lane); a job's 'skipped' row is **Skipped** (new status word), except job_begin's "switched off" row once the switch is on again (Idle). Card errors pass `plainErrorText` (`@/shared/db-errors`).
+- Members: a failed pending-invites read says "Could not load the pending invites" instead of "No pending invites".

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { EmptyState, LinkButton, Small, Stack, TextLink, formatDay } from "@/shared/kit";
+import { QuoteText } from "@/modules/extraction";
+import { EmptyState, LinkButton, Small, Stack, TextLink, formatDay, kitStyles as k } from "@/shared/kit";
 import { RULE_LEVEL_WORDS } from "../rules/vocab";
 import type { CountryFactRow } from "../server/queries";
 import { DecideButtons } from "./forms";
@@ -17,13 +18,34 @@ const host = (url: string) => {
   }
 };
 
-export function SourceLine({ quote, page }: { quote: string; page: { id: string; url: string; title: string | null; publisher?: string | null } }) {
+/** Countries whose official pages are in English: their quotes need no translation. */
+const ENGLISH_COUNTRIES = new Set(["GB", "IE", "MT", "US", "CA", "AU", "NZ"]);
+
+export function SourceLine({
+  quote,
+  page,
+  country,
+}: {
+  quote: string;
+  page: { id: string; url: string; title: string | null; publisher?: string | null };
+  /** The fact's country: outside English-speaking countries the quote gets "Translate to English" (owner, 18 Nov 2026). */
+  country?: string;
+}) {
   // QA 11 Nov 2026: a fact whose saved page could not be loaded showed a blank name.
   const name = page.publisher ?? page.title ?? (page.url ? host(page.url) : null);
+  const translate = country !== undefined && !ENGLISH_COUNTRIES.has(country.toUpperCase());
   return (
-    <Small>
-      “{quote}” · {page.id && name ? <TextLink href={`/pages/${page.id}`}>{name}</TextLink> : (name ?? "Source missing")}
-    </Small>
+    <Stack gap={1}>
+      {/* English first, the original under it (owner, 18 Nov 2026); English-speaking countries show the quote as is. */}
+      {translate ? (
+        <span className={k.small}>
+          <QuoteText text={quote} sourceItemId={page.id || null} />
+        </span>
+      ) : (
+        <Small>“{quote}”</Small>
+      )}
+      <Small>{page.id && name ? <TextLink href={`/pages/${page.id}`}>{name}</TextLink> : (name ?? "Source missing")}</Small>
+    </Stack>
   );
 }
 
@@ -41,7 +63,7 @@ export function FactRows({ facts, canDecide, country, extra }: { facts: CountryF
             </span>
             {f.whoDecides ? <Small>Who decides: {f.whoDecides}</Small> : null}
             {f.meansForUs ? <Small>{f.meansForUs}</Small> : null}
-            <SourceLine quote={f.quote} page={f.page} />
+            <SourceLine quote={f.quote} page={f.page} country={country} />
             {f.status === "proposed" ? (
               <Stack gap={2}>
                 <Small>Pending review{f.capturedVia === "import" ? " · Source: Import" : f.capturedVia === "ai_extract" ? " · Source: AI" : " · Source: Manual"}</Small>

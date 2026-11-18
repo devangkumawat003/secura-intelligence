@@ -251,6 +251,7 @@ export const V7_SETTINGS_WORDS = {
   inviteCols: { email: "Email", role: "Role", invitedBy: "Invited by", invited: "Invited" },
   cancelInvite: "Cancel invite",
   noInvites: "No pending invites.",
+  invitesFailed: "Could not load the pending invites. Reload the page.",
   changeRole: "Change role",
   inactive: "Inactive",
   otherPages: "Other pages",

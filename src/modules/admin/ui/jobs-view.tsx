@@ -1,5 +1,6 @@
 import "server-only";
 import { ActionForm, Button, Card, CardGrid, DataTable, Section, Small, StatCard, Stack, Switch, type Column } from "@/shared/kit";
+import { plainErrorText } from "@/shared/db-errors";
 import { Icon } from "@/shared/shell/icons";
 import { V7_SETTINGS_WORDS } from "@/shared/ui/words-v7-admin";
 import { V8_JOBS_WORDS as W } from "@/shared/ui/words-v8-jobs";
@@ -52,7 +53,8 @@ function SwitchForm({ sw, name, disabled }: { sw: JobCardSwitch; name: string; d
 
 function JobCard({ card, canSwitch }: { card: JobCardView; canSwitch: boolean }) {
   const w = W.cards[card.key];
-  const lastRun = card.lastRunAt ? `${when(card.lastRunAt)}${card.lastError ? `, ${short(card.lastError)}` : ""}` : W.neverRun;
+  // A job's error in plain words: a database message becomes "the error is in the server log".
+  const lastRun = card.lastRunAt ? `${when(card.lastRunAt)}${card.lastError ? `, ${short(plainErrorText(card.lastError, "the error is in the server log"))}` : ""}` : W.neverRun;
   const week = card.week && card.weekRuns > 0 ? W.counts(card.week.in, card.week.out, card.week.usd) : W.runs(card.weekRuns);
   const named = card.switches.length > 1;
   return (
@@ -127,7 +129,22 @@ export async function JobsBoardView() {
         </Section>
       ))}
       <Section title={W.recent.title} id="jobs-recent">
-        <DataTable columns={recentCols} rows={board.recent} rowKey={(r) => r.id} caption={W.recent.title} empty={W.recent.empty} foot={W.recent.newestFirst} />
+        <DataTable
+          columns={recentCols}
+          rows={board.recent}
+          rowKey={(r) => r.id}
+          caption={W.recent.title}
+          empty={W.recent.empty}
+          foot={W.recent.newestFirst}
+          howToRead={[
+            { term: W.recent.cols.job, text: "The job card the run belongs to. The 10 newest runs of the last 7 days are listed; hand-run searches are left out." },
+            { term: W.recent.cols.started, text: "When the run started, in UTC." },
+            { term: W.recent.cols.took, text: "How long the run took. A dash means it is still running or has no finish time." },
+            { term: W.recent.cols.in, text: "How many rows the run took in. AI runs show a dash." },
+            { term: W.recent.cols.out, text: "How many rows the run produced; for an AI run, the suggestions it made. A dash while it is still running." },
+            { term: W.recent.cols.state, text: "Running, Succeeded, Failed or Skipped." },
+          ]}
+        />
       </Section>
     </Stack>
   );

@@ -7,9 +7,10 @@ import { nextBestAction } from "@/modules/recommendations";
 import { requireUser } from "@/shared/auth/session";
 import { selectAll } from "@/shared/paging";
 import { createClient } from "@/shared/supabase/server";
+import { WITH_SALES_COLUMNS, withSalesAccountIds } from "@/shared/with-sales";
 import { BOARD_COLUMNS, LEAD_STATES, type BoardColumnKey, type LeadState } from "../rules/board-column";
 import { isDockVendor, type LeadMissingPart } from "../rules/qualification";
-import { DISQUALIFY_REASONS, LEAD_STATUSES } from "../rules/vocab";
+import { LEAD_CLOSE_REASONS, LEAD_STATUSES } from "../rules/vocab";
 
 /**
  * V7-4 reads for `/leads` (list and board) from `v_lead_board` (S-local-34).
@@ -18,7 +19,7 @@ import { DISQUALIFY_REASONS, LEAD_STATUSES } from "../rules/vocab";
  * `nextBestAction` mapping (owner decision 14), never AI.
  */
 
-const MISSING = ["confirmed_dji_dock", "approachable_champion", "scuba_tier"] as const;
+const MISSING = ["confirmed_dji_dock", "dji_dock_not_live", "dji_dock_too_old", "approachable_champion", "tier"] as const;
 
 const boardRow = z.object({
   account_id: z.uuid(),
@@ -33,7 +34,7 @@ const boardRow = z.object({
   missing: z.array(z.enum(MISSING)),
   lead_id: z.uuid().nullable(),
   lead_status: z.enum(LEAD_STATUSES).nullable(),
-  disqualify_reason: z.enum(DISQUALIFY_REASONS).nullable(),
+  disqualify_reason: z.enum(LEAD_CLOSE_REASONS).nullable(),
   qualified_at: z.string().nullable(),
   disqualified_at: z.string().nullable(),
   in_campaign: z.boolean(),
@@ -58,7 +59,7 @@ export type LeadBoardRow = {
   leadId: string | null;
   leadState: LeadState;
   column: BoardColumnKey;
-  disqualifyReason: (typeof DISQUALIFY_REASONS)[number] | null;
+  disqualifyReason: (typeof LEAD_CLOSE_REASONS)[number] | null;
   qualifiedAt: string | null;
   disqualifiedAt: string | null;
   deal: { system: "argus" | "flytforce"; status: string | null } | null;
@@ -78,7 +79,13 @@ export type LeadListFilters = {
   q: string;
   offset: number;
   limit: number;
+  /** Column sort from the table header (`?sort=` / `?dir=`); default Tier ascending (Tier 1 first, then score). */
+  sort?: { key: LeadSortKey; dir: "asc" | "desc" };
 };
+
+/** Leads table columns that sort in the database (the rest are worked out per page and cannot sort the whole list). */
+export const LEAD_SORT_KEYS = ["account", "tier"] as const;
+export type LeadSortKey = (typeof LEAD_SORT_KEYS)[number];
 
 const ownerNames = cache(async () => {
   const users = await listAppUsers();
@@ -106,7 +113,24 @@ function toRow(r: BoardRowDb, owners: Map<string, string>): LeadBoardRow {
 }
 
 /** Quick view counts (MQL / One step away / Candidates / Disqualified) within the scope country. */
+/**
+ * Accounts with an open FlytForce deal or a live FlytForce customer (owner, 18 Nov 2026): sales owns them, so the
+ * Leads table, its counts and the board leave them out. Reads `crm_link` read-only (as `account-qualification.ts`).
+ */
+const withSalesIds = cache(async (): Promise<Set<string>> => {
+  const supabase = await createClient();
+  const rows = await selectAll(
+    (from, to) => supabase.from("crm_link").select(WITH_SALES_COLUMNS).eq("crm_system", "flytforce").not("account_id", "is", null).is("gone_at", null).order("id").range(from, to),
+    { what: "FlytForce records" },
+  );
+  return withSalesAccountIds(rows);
+});
+
+/** PostgREST `not in` list for the with-sales ids (uuids only, so no quoting needed). */
+const notInList = (ids: Set<string>) => `(${[...ids].join(",")})`;
+
 async function stateCounts(scopeCountry: string | null): Promise<Record<LeadState, number>> {
+  const withSales = await withSalesIds();
   const supabase = await createClient();
   const rows = await selectAll(
     (from, to) => {
@@ -118,6 +142,7 @@ async function stateCounts(scopeCountry: string | null): Promise<Record<LeadStat
   );
   const out: Record<LeadState, number> = { mql: 0, one_step_away: 0, candidate: 0, disqualified: 0 };
   for (const r of rows) {
+    if (r.account_id && withSales.has(r.account_id)) continue;
     const s = z.enum(LEAD_STATES).safeParse(r.lead_state);
     if (s.success) out[s.data] += 1;
   }
@@ -133,7 +158,9 @@ export async function listLeads(f: LeadListFilters): Promise<{
 }> {
   await requireUser();
   const supabase = await createClient();
+  const withSales = await withSalesIds();
   let q = supabase.from("v_lead_board").select(COLUMNS, { count: "exact" });
+  if (withSales.size) q = q.not("account_id", "in", notInList(withSales));
   const country = f.scopeCountry ?? (/^[A-Z]{2}$/.test(f.country) ? f.country : null);
   if (country) q = q.eq("country_code", country);
   if (f.view === "open") q = q.neq("lead_state", "disqualified");
@@ -141,12 +168,16 @@ export async function listLeads(f: LeadListFilters): Promise<{
   if (z.uuid().safeParse(f.owner).success) q = q.eq("owner_user_id", f.owner);
   if (f.tier === "1" || f.tier === "2") q = q.eq("tier", Number(f.tier));
   if (f.q) q = q.ilike("account_name", `%${f.q.replace(/[%_,()]/g, " ")}%`);
+  const asc = (f.sort?.dir ?? "asc") === "asc";
+  const ordered =
+    f.sort?.key === "account"
+      ? q.order("account_name", { ascending: asc })
+      : q
+          .order("tier", { ascending: asc, nullsFirst: false })
+          .order("score", { ascending: !asc, nullsFirst: false })
+          .order("account_name");
   const [res, counts, owners] = await Promise.all([
-    q
-      .order("tier", { ascending: true, nullsFirst: false })
-      .order("score", { ascending: false, nullsFirst: false })
-      .order("account_name")
-      .range(f.offset, f.offset + f.limit - 1),
+    ordered.range(f.offset, f.offset + f.limit - 1),
     stateCounts(f.scopeCountry),
     ownerNames(),
   ]);
@@ -174,7 +205,7 @@ async function withExtras(rows: LeadBoardRow[]): Promise<LeadListRow[]> {
   const [docks, queue, tenders, leads] = await Promise.all([
     supabase.from("claim").select("subject_account_id, confidence, confidence_override, value").eq("claim_type", "dock_deployment").neq("status", "archived").in("subject_account_id", ids).limit(1000),
     supabase.from("v_review_queue").select("account_id, open_answers").in("account_id", ids).limit(1000),
-    supabase.from("v_tender_list").select("account_id, bid_stage, triage_status, word_sort").eq("lifecycle", "open").in("account_id", ids).limit(1000),
+    supabase.from("v_tender_list").select("id, account_id, bid_stage, triage_status, word_sort").eq("lifecycle", "open").in("account_id", ids).limit(1000),
     leadIds.length ? supabase.from("lead").select("id, brief_id").in("id", leadIds).limit(1000) : Promise.resolve({ data: [], error: null }),
   ]);
   for (const r of [docks, queue, tenders, leads]) if (r.error) throw new Error(`Could not load the lead columns: ${r.error.message}`);
@@ -188,9 +219,10 @@ async function withExtras(rows: LeadBoardRow[]): Promise<LeadListRow[]> {
       const conf = c.confidence_override ?? c.confidence;
       if (best === null || RANK[conf] > RANK[best]) best = conf;
     }
-    const undecided = (tenders.data ?? []).filter(
+    const undecidedRows = (tenders.data ?? []).filter(
       (t) => t.account_id === r.accountId && (!t.bid_stage || t.bid_stage === "undecided") && t.triage_status !== "dismissed" && t.word_sort !== "noise",
-    ).length;
+    );
+    const undecided = undecidedRows.length;
     const open = r.leadState === "mql" ? r.leadId : null;
     const next =
       r.deal || r.leadState === "disqualified"
@@ -202,6 +234,7 @@ async function withExtras(rows: LeadBoardRow[]): Promise<LeadListRow[]> {
             openLeadId: open,
             openLeadHasBrief: open ? Boolean(briefOf.get(open)) : false,
             undecidedTenders: undecided,
+            undecidedTenderId: undecidedRows[0]?.id ?? null,
             pendingSuggestions: openAnswers.get(r.accountId) ?? 0,
             staleContactPersonId: null,
           });
@@ -226,7 +259,12 @@ export async function getLeadBoard(scopeCountry: string | null): Promise<{
     ),
     ownerNames(),
   ]);
-  const rows = z.array(boardRow).parse(raw).map((r) => toRow(r, owners));
+  const withSales = await withSalesIds();
+  const rows = z
+    .array(boardRow)
+    .parse(raw)
+    .filter((r) => !withSales.has(r.account_id))
+    .map((r) => toRow(r, owners));
   const ids = rows.map((r) => r.accountId);
   const today = new Date().toISOString().slice(0, 10);
   const events = ids.length

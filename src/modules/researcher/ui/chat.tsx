@@ -64,11 +64,22 @@ function newestWaiting(messages: UIMessage[]): string | null {
   return null;
 }
 
+/** Small icon buttons under an answer (owner, 18 Nov 2026: Claude-style icons, not text links). */
+function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" className={s.iconBtn} aria-label={label} title={label} onClick={onClick}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {children}
+      </svg>
+    </button>
+  );
+}
+
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <Button
-      variant="text"
+    <IconButton
+      label={copied ? "Copied" : "Copy"}
       onClick={() => {
         void navigator.clipboard?.writeText(text).then(() => {
           setCopied(true);
@@ -76,8 +87,15 @@ function CopyButton({ text }: { text: string }) {
         });
       }}
     >
-      {copied ? "Copied" : "Copy"}
-    </Button>
+      {copied ? (
+        <path d="M20 6 9 17l-5-5" />
+      ) : (
+        <>
+          <rect x="9" y="9" width="12" height="12" rx="2" />
+          <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+        </>
+      )}
+    </IconButton>
   );
 }
 
@@ -299,19 +317,19 @@ export function ResearcherChat({
       >
         <div className={column}>
           {messages.length === 0 ? (
-            <div className={k.stack} style={{ gap: "var(--s3)", paddingTop: "var(--s2)" }}>
+            <div className={s.welcome}>
               <h2 className={k.section}>Ask the Researcher</h2>
-              <p className={k.muted}>
+              <p className={k.muted} style={{ margin: 0 }}>
                 It answers from everything we hold, in any language, and can search the radar&apos;s sources for new pages when you approve. Adding accounts, approving suggestions or starting runs always waits for your approval.
               </p>
-              <div className={s.chips}>
+              <div className={s.suggestions}>
                 {suggestions(pathname, compact).map((q) => (
-                  <Button key={q} onClick={() => send(q)}>
+                  <button key={q} type="button" className={s.suggestion} onClick={() => send(q)}>
                     {q}
-                  </Button>
+                  </button>
                 ))}
               </div>
-              <span className={k.small}>Enter sends, Shift+Enter starts a new line. Press ⌘J (Ctrl+J) on any page to open the Researcher next to it.</span>
+              <span className={k.small}>Press ⌘J (Ctrl+J) on any page to open the Researcher next to it.</span>
             </div>
           ) : null}
           {messages.map((m) => {
@@ -336,18 +354,46 @@ export function ResearcherChat({
                 </div>
                 {renderAssistant(m)}
                 {finished && text ? (
-                  <div className={k.row} style={{ gap: "var(--s2)" }}>
+                  <div className={k.row} style={{ gap: 2 }}>
                     <CopyButton text={text} />
                     {m.id === lastAssistantId && status === "ready" ? (
-                      <Button variant="text" onClick={() => void regenerate()}>
-                        Regenerate
-                      </Button>
+                      <IconButton label="Regenerate" onClick={() => void regenerate()}>
+                        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                        <path d="M21 3v6h-6" />
+                      </IconButton>
                     ) : null}
                   </div>
                 ) : null}
               </div>
             );
           })}
+          {busy && statusLine ? (
+            <div className={s.assistantMsg} aria-hidden="true">
+              <div className={s.who}>
+                <span className={k.ai}>AI</span>
+                <b>Researcher</b>
+              </div>
+              <span className={s.typing}>
+                <span className={s.dot} data-state="running" />
+                {statusLine}
+              </span>
+            </div>
+          ) : null}
+          {!atBottom && messages.length > 0 ? (
+            <button
+              type="button"
+              className={s.latest}
+              aria-label="Scroll to the latest message"
+              onClick={() => {
+                const el = scrollRef.current;
+                if (el) el.scrollTop = el.scrollHeight;
+                atBottomRef.current = true;
+                setAtBottom(true);
+              }}
+            >
+              <span className={s.latestArrow} aria-hidden="true" />
+            </button>
+          ) : null}
           {error ? (
             <div role="alert">
               <Banner title="The Researcher could not answer">
@@ -362,64 +408,56 @@ export function ResearcherChat({
       </div>
 
       <div className={`${s.composer} ${wide ? s.wide : ""}`}>
-        <div className={s.metaRow}>
-          <span className={k.small} style={{ minWidth: 0 }}>
-            {!pathname.startsWith("/researcher") ? `Looking at: ${contextLabel ?? pageContext(pathname).screen}` : null}
-          </span>
-          <div className={k.row} style={{ gap: "var(--s3)" }}>
-            <Checkbox
-              label="Auto-approve radar searches"
-              checked={autoRadar}
-              disabled={messages.length === 0}
-              title="Radar searches in this conversation run without asking. Record changes always ask."
-              onChange={(e) => void toggleAutoRadar(e.currentTarget.checked)}
-            />
-            {statusLine ? <span className={k.small}>{statusLine}</span> : null}
-            {!atBottom && messages.length > 0 ? (
-              <Button
-                variant="text"
-                onClick={() => {
-                  const el = scrollRef.current;
-                  if (el) el.scrollTop = el.scrollHeight;
-                  atBottomRef.current = true;
-                  setAtBottom(true);
-                }}
-              >
-                Latest
-              </Button>
-            ) : null}
-          </div>
-        </div>
         <div role="status" aria-live="polite" className={k.visuallyHidden}>
           {busy ? statusLine : announce}
         </div>
-        <div className={s.composerRow}>
-          <label className={k.field} style={{ flex: 1, minWidth: 0 }}>
-            <span className={k.small}>Ask the Researcher</span>
-            <textarea
-              ref={inputRef}
-              className={k.control}
-              placeholder="An account, a region, a page…"
-              value={draft}
-              rows={2}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-                  event.preventDefault();
-                  send(draft);
-                }
-              }}
-            />
+        {/* One rounded box holding the message and Send (chat app composer; owner, 18 Nov 2026). */}
+        <div className={s.composerBox}>
+          <label className={k.visuallyHidden} htmlFor={`composer-${threadId}`}>
+            Ask the Researcher
           </label>
-          {busy ? (
-            <Button onClick={() => void stop()}>Stop</Button>
-          ) : (
-            <Button variant="primary" disabled={!draft.trim()} onClick={() => send(draft)}>
-              Send
-            </Button>
-          )}
+          <textarea
+            id={`composer-${threadId}`}
+            ref={inputRef}
+            className={s.composerInput}
+            placeholder="Ask about an account, a region or a page…"
+            value={draft}
+            rows={2}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                send(draft);
+              }
+            }}
+          />
+          <div className={s.composerActions}>
+            <span className={s.composerOption}>
+              {messages.length > 0 ? (
+              <Checkbox
+                label="Auto-approve radar searches"
+                checked={autoRadar}
+                disabled={messages.length === 0}
+                title="Radar searches in this conversation run without asking. Record changes always ask. Enter sends, Shift+Enter starts a new line."
+                onChange={(e) => void toggleAutoRadar(e.currentTarget.checked)}
+              />
+              ) : null}
+            </span>
+            {busy ? (
+              <Button onClick={() => void stop()}>Stop</Button>
+            ) : (
+              <Button variant="primary" disabled={!draft.trim()} onClick={() => send(draft)}>
+                Send
+              </Button>
+            )}
+          </div>
         </div>
-        {autoNote ? <span className={k.small}>{autoNote}</span> : null}
+        {!pathname.startsWith("/researcher") ? (
+          <div className={s.metaRow}>
+            <span className={k.small} style={{ minWidth: 0 }}>{`Looking at: ${contextLabel ?? pageContext(pathname).screen}`}</span>
+          </div>
+        ) : null}
+        {autoNote && messages.length > 0 ? <span className={k.small}>{autoNote}</span> : null}
         {cost > 0 ? <span className={k.small}>{`This conversation so far: ${cost.toFixed(2)} USD`}</span> : null}
       </div>
     </div>

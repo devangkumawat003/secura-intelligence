@@ -5,7 +5,7 @@ import { getAiSettings } from "@/modules/extraction/server";
 import { requireUser } from "@/shared/auth/session";
 import { MAX_ROWS } from "@/shared/paging";
 import { createClient } from "@/shared/supabase/server";
-import type { JobCardKey } from "@/shared/ui/words-v8-jobs";
+import { V8_JOBS_WORDS, type JobCardKey } from "@/shared/ui/words-v8-jobs";
 import { JOBS, cardForFeed, type JobDef, type JobSource, type JobStage } from "./jobs-catalog";
 
 /**
@@ -15,7 +15,7 @@ import { JOBS, cardForFeed, type JobDef, type JobSource, type JobStage } from ".
  */
 type Db = Awaited<ReturnType<typeof createClient>>;
 
-export type JobStatus = "running" | "idle" | "failed" | "off";
+export type JobStatus = "running" | "idle" | "failed" | "skipped" | "off";
 export type JobCardSwitch = { table: "job_switch" | "ai_switch"; key: string; label: string; on: boolean };
 export type JobCardView = {
   key: JobCardKey;
@@ -94,7 +94,8 @@ function feedRuns<Q extends { in: (c: string, v: string[]) => Q; neq: (c: string
 
 async function feedTotals(db: Db, source: Extract<JobSource, { kind: "feeds" }>, since: string): Promise<Totals> {
   const [last, week] = await Promise.all([
-    feedRuns(db.from("job_run").select("started_at, status, error, feed!inner(kind, schedule, account_id)"), source.lane).order("started_at", { ascending: false }).limit(1).maybeSingle(),
+    // The newest run that did something: one feed's cooldown or switch-off skip says nothing about the lane.
+    feedRuns(db.from("job_run").select("started_at, status, error, feed!inner(kind, schedule, account_id)"), source.lane).neq("status", "skipped").order("started_at", { ascending: false }).limit(1).maybeSingle(),
     windowRows(
       (from, to) => feedRuns(db.from("job_run").select("rows_in, rows_out, cost_usd, feed!inner(kind, schedule, account_id)", { count: "exact" }), source.lane).gte("started_at", since).order("id").range(from, to),
       "the feed runs",
@@ -207,13 +208,16 @@ export async function getJobsBoard(): Promise<JobsBoard> {
         const a = aiSwitch(s.key);
         return { ...s, label: a?.label ?? s.key, on: a?.enabled !== false };
       }
-      return { ...s, label: s.key, on: jobOn(s.key) };
+      return { ...s, label: V8_JOBS_WORDS.switchNames[s.key] ?? V8_JOBS_WORDS.cards[d.key].name, on: jobOn(s.key) };
     });
     const off = !masterOn(d.master) || switches.some((s) => !s.on);
     const last = t.last;
     const running = last?.status === "running" && Date.now() - Date.parse(last.started_at) < RUNNING_FRESH_MS;
-    const status: JobStatus = off ? "off" : running ? "running" : last?.status === "failed" ? "failed" : "idle";
-    return { key: d.key, stage: d.stage, status, lastRunAt: last?.started_at ?? null, lastError: last?.status === "failed" ? last.error : null, week: t.week, weekRuns: t.weekRuns, switches };
+    // The switches decide Off. job_begin writes a 'skipped' row ("switched off") while a switch is off; once it is
+    // on again that row only means the job waits for its next run (Idle). Any other skip shows as Skipped.
+    const skippedOff = last?.status === "skipped" && /switched off/i.test(last.error ?? "");
+    const status: JobStatus = off ? "off" : running ? "running" : last?.status === "failed" ? "failed" : last?.status === "skipped" && !skippedOff ? "skipped" : "idle";
+    return { key: d.key, stage: d.stage, status, lastRunAt: last?.started_at ?? null, lastError: last?.status === "failed" || (last?.status === "skipped" && !skippedOff) ? last.error : null, week: t.week, weekRuns: t.weekRuns, switches };
   });
 
   return { cards, recent, today: todayCounts, addedPending: pending.reduce((a, p) => a + p.items, 0), aiAllOn, canSwitch: user.tokenRole === "approver" || user.tokenRole === "admin" };

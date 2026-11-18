@@ -53,7 +53,10 @@ export async function approveToolCallAction(raw: z.input<typeof inputSchema>): P
           if (r.ok) good++;
           lines.push(`${r.ok ? "Accepted" : "Not accepted"}: ${g.summary}${r.ok ? "" : ` (${r.message})`}`);
         }
-        return { approved: true, ok: good > 0, message: `${good} of ${i.groups.length} became facts.\n${lines.join("\n")}` };
+        // ok only when every group became a fact: a partial result says so, never "done".
+        const total = i.groups.length;
+        const head = good === total ? `${good} of ${total} became facts.` : `${good} of ${total} became facts. ${total - good} not done.`;
+        return { approved: true, ok: good === total, message: `${head}\n${lines.join("\n")}` };
       }
       case "reject_suggestions": {
         const i = WRITE_TOOL_INPUTS.reject_suggestions.parse(checked.data);

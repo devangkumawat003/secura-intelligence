@@ -3,6 +3,7 @@
 import { z } from "zod";
 import type { UIMessage } from "ai";
 import { listResearchRuns } from "@/modules/collectors/server";
+import { plainErrorText, plainRpcError } from "@/shared/db-errors";
 import { createClient } from "@/shared/supabase/server";
 import type { BackgroundRun } from "../rules/write-tools";
 import { pageContext } from "../rules/page-context";
@@ -22,11 +23,19 @@ export type RunProgress = { status: "waiting" | "running" | "succeeded" | "faile
 const runSchema = z.object({ kind: z.enum(["discovery", "research"]), accountId: z.uuid().nullable(), since: z.iso.datetime(), label: z.string().max(300) });
 
 /** The newest run of that kind (and account) started since the approval; "waiting" until it appears. */
+/** How long a background run may take to write its first row before the card says it did not start. */
+const NEVER_STARTED_MS = 3 * 60_000;
+
 export async function runProgressAction(raw: BackgroundRun): Promise<RunProgress> {
   const run = runSchema.parse(raw);
   const rows = await listResearchRuns({ limit: 20, ...(run.accountId ? { accountId: run.accountId } : {}) });
   const mine = rows.filter((r) => r.kind === run.kind && r.startedAt >= run.since);
-  if (mine.length === 0) return { status: "waiting", steps: 0, pagesSaved: 0, proposals: 0, startedOn: null, error: null };
+  if (mine.length === 0) {
+    // A run that has not started after a few minutes never will (the background task failed before its first row).
+    if (Date.now() - Date.parse(run.since) > NEVER_STARTED_MS)
+      return { status: "failed", steps: 0, pagesSaved: 0, proposals: 0, startedOn: null, error: "The run did not start. Ask again, or start it from the account page." };
+    return { status: "waiting", steps: 0, pagesSaved: 0, proposals: 0, startedOn: null, error: null };
+  }
   // A discovery over many countries is several runs (one per batch): add them up.
   const running = mine.some((r) => r.status === "running");
   const failed = mine.find((r) => r.status === "failed");
@@ -36,7 +45,7 @@ export async function runProgressAction(raw: BackgroundRun): Promise<RunProgress
     pagesSaved: new Set(mine.flatMap((r) => r.steps.flatMap((s) => s.savedItemIds))).size,
     proposals: mine.reduce((n, r) => n + r.proposals, 0),
     startedOn: mine[mine.length - 1]?.startedOn ?? null,
-    error: failed?.error ?? null,
+    error: failed ? plainErrorText(failed.error, "The run failed.") : null,
   };
 }
 
@@ -66,6 +75,6 @@ export async function setAutoApproveAction(threadId: string, on: boolean): Promi
   const id = z.uuid().parse(threadId);
   const supabase = await createClient();
   const { error } = await supabase.rpc("set_thread_auto_approve", { p_thread_id: id, p_on: z.boolean().parse(on) });
-  if (error) return { ok: false, message: error.code === "P0002" ? "Send a first message, then switch this on." : error.message };
+  if (error) return { ok: false, message: error.code === "P0002" ? "Send a first message, then switch this on." : plainRpcError(error, "Could not change the setting") };
   return { ok: true, message: on ? "Radar searches run without asking in this conversation." : "Radar searches ask first again." };
 }

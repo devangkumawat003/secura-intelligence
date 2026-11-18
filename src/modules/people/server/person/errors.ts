@@ -1,4 +1,5 @@
 // Turn a database error into plain words for the person page (never a raw DB error).
+import { plainError } from "@/shared/db-errors";
 type DbError = { code?: string | null; message?: string | null };
 
 const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/\.?$/, ".");
@@ -37,6 +38,6 @@ export function plainPersonError(error: DbError, fallback = "Something went wron
       // Our own RPC checks raise short plain sentences; show them as written.
       return message ? sentence(message) : fallback;
     default:
-      return fallback;
+      return plainError(error, fallback);
   }
 }

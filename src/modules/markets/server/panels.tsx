@@ -13,22 +13,22 @@ import {
   HelpTip,
   KeyFields,
   LinkButton,
+  Muted,
   Num,
   PageHeader,
+  PriorityPill,
   Pager,
   PlainList,
   QuickViews,
   Row,
   Section,
   Small,
-  StackedBar,
   StatusLine,
   Stack,
   Tabs,
   TextLink,
   TileMap,
   EUROPE_TILES,
-  INK_TINTS,
   formatDay,
   listParams,
   type Column,
@@ -39,7 +39,7 @@ import { Icon } from "@/shared/shell/icons";
 import { COUNTRY_PRIORITY_WORDS as PW } from "@/shared/ui/words";
 import { getCountrySummaryText, WriteNowButton } from "@/modules/extraction/server";
 import { createClient } from "@/shared/supabase/server";
-import { DOCK_CLASS_WORDS, MARKET_SEGMENTS, NO_RULE_FOUND, PRIORITY_WORDS, RULE_LEVEL_WORDS, SECTION_WORDS, SEGMENT_WORDS, type CountryFactSection } from "../rules/vocab";
+import { MARKET_SEGMENTS, NO_RULE_FOUND, PRIORITY_WORDS, RULE_LEVEL_WORDS, SECTION_WORDS, SEGMENT_WORDS, type CountryFactSection } from "../rules/vocab";
 import { NotFoundYet, FactRows, SourceLine, checkedLine, researchHref } from "../ui/fact-rows";
 import { AddFactButton, AddFrameworkButton, BuildReportButton, ConfirmCellButton, DecideButtons, EditCellButton, SetPriorityButton } from "../ui/forms";
 import { cellKey, getMessagingMatrix, type MessagingCellView } from "./messaging";
@@ -77,14 +77,6 @@ const inEurope = (rows: CountryMarketRow[]) => rows.filter((r) => r.code in EURO
 const priorityWord = (p: CountryMarketRow["priority"]) => PRIORITY_WORDS[p];
 const tone = (r: CountryMarketRow): Tile["tone"] => (r.bucket === "no_dock" ? "none" : r.priority);
 
-/** The board's bar colours: one ink hue, lightness steps (kit INK_TINTS). */
-const DOCK_PARTS = (r: CountryMarketRow) => [
-  { label: DOCK_CLASS_WORDS.dji_verified, value: r.djiVerified, color: INK_TINTS[0] },
-  { label: DOCK_CLASS_WORDS.dji_not_verified, value: r.djiNotVerified, color: INK_TINTS[1] },
-  { label: DOCK_CLASS_WORDS.maker_not_named, value: r.makerNotNamed, color: INK_TINTS[2] },
-  { label: DOCK_CLASS_WORDS.competitor, value: r.competitor, color: INK_TINTS[3] },
-];
-
 const chineseRuleWord = (r: CountryMarketRow) => (r.chineseRuleLevel ? (r.chineseRuleLabel ?? RULE_LEVEL_WORDS[r.chineseRuleLevel].label) : NO_RULE_FOUND);
 
 const setByHandNote = (r: CountryMarketRow) =>
@@ -100,7 +92,7 @@ type View = (typeof VIEWS)[number] | "all" | "";
 export async function MarketsCountriesPanel({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const sp = await searchParams;
   const lp = listParams("/markets", sp);
-  const [market, scope, viewer] = await Promise.all([getCountryMarket(), getScopeCountry(), getMarketsViewer()]);
+  const [market, scope] = await Promise.all([getCountryMarket(), getScopeCountry()]);
   const all = inEurope(market);
   const scoped = scope ? all.filter((r) => r.code === scope) : all;
   const view = lp.get("view") as View;
@@ -110,36 +102,28 @@ export async function MarketsCountriesPanel({ searchParams }: { searchParams: Pr
   const shown = rows.slice(lp.offset, lp.offset + lp.pageSize);
   const exportHref = `/markets/export${view ? `?view=${view}` : ""}`;
 
+  // Owner, 18 Nov 2026: plain numbers (no bars), Priority as one clear mark, the Why column wide enough to read.
+  // Override priority lives on the country page (one button there), not on every row.
+  const count0 = (n: number) => (n > 0 ? <Num>{n}</Num> : <Muted>0</Muted>);
   const columns: Column<CountryMarketRow>[] = [
-    { key: "country", header: "Country", cell: (r) => <TextLink href={`/countries/${r.code}`}>{r.name}</TextLink> },
+    { key: "country", header: "Country", width: "14%", cell: (r) => <TextLink href={`/countries/${r.code}`}>{r.name}</TextLink> },
     {
       key: "priority",
       header: "Priority",
       help: PW.calculatedHelp,
       cell: (r) => (
         <Stack gap={1}>
-          <span>{priorityWord(r.priority)}</span>
+          <span style={{ whiteSpace: "nowrap" }}>{r.priority === "high" ? <PriorityPill label={priorityWord(r.priority)} /> : priorityWord(r.priority)}</span>
           {r.override ? <Small>{setByHandNote(r)}</Small> : null}
-          {viewer.canDecide ? <SetPriorityButton country={r.code} countryName={r.name} current={r.override?.value ?? null} computed={priorityWord(r.computed)} /> : null}
         </Stack>
       ),
     },
-    {
-      key: "dock",
-      header: "Accounts with a dock",
-      help: "One bar per country; each agency counted once, by its strongest proof.",
-      cell: (r) => (
-        <div className={m.barCell}>
-          <Num>{r.accountsWithDock}</Num>
-          {r.accountsWithDock > 0 ? <StackedBar compact label={`${r.name}, accounts with a dock`} parts={DOCK_PARTS(r)} /> : <span />}
-        </div>
-      ),
-    },
-    { key: "dji", header: "Accounts with known DJI Docks", align: "right", cell: (r) => <Num>{r.djiVerified + r.djiNotVerified}</Num> },
-    { key: "comp", header: "Competitor docks", align: "right", cell: (r) => <Num>{r.competitor}</Num> },
-    { key: "tenders", header: "Open dock tenders", align: "right", cell: (r) => <Num>{r.openDockTenders}</Num> },
-    { key: "china", header: "Rules on Chinese drones", cell: (r) => chineseRuleWord(r) },
-    { key: "why", header: "Why", cell: (r) => r.why },
+    { key: "dock", header: "Accounts with a dock", align: "right", help: "Agencies with any dock on a saved page, each counted once.", cell: (r) => count0(r.accountsWithDock) },
+    { key: "dji", header: "Accounts with known DJI Docks", align: "right", cell: (r) => count0(r.djiVerified + r.djiNotVerified) },
+    { key: "comp", header: "Competitor docks", align: "right", cell: (r) => count0(r.competitor) },
+    { key: "tenders", header: "Open dock tenders", align: "right", cell: (r) => count0(r.openDockTenders) },
+    { key: "china", header: "Rules on Chinese drones", cell: (r) => (r.chineseRuleLevel ? chineseRuleWord(r) : <Muted>{chineseRuleWord(r)}</Muted>) },
+    { key: "why", header: "Why", width: "30%", cell: (r) => <span style={{ fontSize: "var(--fs-small)", lineHeight: "var(--lh-small)" }}>{r.why}</span> },
   ];
 
   const tiles: Tile[] = all.map((r) => ({
@@ -182,14 +166,6 @@ export async function MarketsCountriesPanel({ searchParams }: { searchParams: Pr
         <Small>Open a country for its record. The table below has every number.</Small>
       </Section>
       <Section>
-        <div className={m.legendRow} aria-hidden="true">
-          {DOCK_PARTS(withDock[0] ?? all[0] ?? ({} as CountryMarketRow)).map((p) => (
-            <span key={p.label}>
-              <span className={m.swatch} style={{ background: p.color, borderColor: p.color }} />
-              {p.label}
-            </span>
-          ))}
-        </div>
         <DataTable
           caption="Countries"
           columns={columns}
@@ -203,31 +179,16 @@ export async function MarketsCountriesPanel({ searchParams }: { searchParams: Pr
               <Pager page={lp.page} pageSize={lp.pageSize} total={rows.length} hrefFor={(p) => lp.href({ page: p })} />
             </>
           }
-          howToRead={
-            <Stack gap={2}>
-              <span>
-                <b>Priority</b> High: 2 or more verified DJI docks and no legally binding rule against Chinese drones. Medium: at least 1 DJI dock named and no ban for police or fire. Low: everything else. When an approver uses Override priority, the row shows “Set by hand” with the calculated priority next to it.
-              </span>
-              <span>
-                <b>Accounts with a dock</b> One bar per country; each agency counted once, by its strongest proof: DJI dock, verified; DJI dock, not Verified yet; Dock, maker not named; Competitor dock.
-              </span>
-              <span>
-                <b>Accounts with known DJI Docks</b> Accounts whose dock maker is DJI on a page, Verified or not yet. A DJI dock-only aircraft (Matrice 3D/3TD, 4D/4TD, 5D/5TD) counts as a DJI dock. A dock whose maker no page names is counted under Accounts with a dock, maker not named.
-              </span>
-              <span>
-                <b>Competitor docks</b> Agencies using a rival dock provider, e.g. Citymesh in Belgium.
-              </span>
-              <span>
-                <b>Open dock tenders</b> Public tenders for docks that have no winner yet.
-              </span>
-              <span>
-                <b>Rules on Chinese drones</b> Advice: guidance only, not binding. Review: the government is reviewing it. Restriction: a legally binding rule limits use in some cases. Ban: police or fire may not use them.
-              </span>
-              <span>
-                <b>Why</b> The one fact that set the priority.
-              </span>
-            </Stack>
-          }
+          howToRead={[
+            { term: "Country", text: "Opens the country's record, with its rules, buying process and sources." },
+            { term: "Priority", text: "High: 2 or more Verified DJI docks and no binding rule against Chinese drones. Medium: at least 1 DJI dock and no ban for police or fire. Low: everything else. A priority set by hand says so, with the calculated one next to it; change it on the country's record." },
+            { term: "Accounts with a dock", text: "Agencies with any dock on a saved page, each counted once." },
+            { term: "Accounts with known DJI Docks", text: "Agencies whose dock maker is DJI on a page, Verified or not yet. A DJI dock-only aircraft (Matrice 3D/3TD, 4D/4TD, 5TD) counts as a DJI dock." },
+            { term: "Competitor docks", text: "Agencies with a dock from another maker, such as Skydio." },
+            { term: "Open dock tenders", text: "Public tenders for docks with no winner yet." },
+            { term: "Rules on Chinese drones", text: "Advice: guidance only. Review: the government is reviewing it. Restriction: a binding rule limits use in some cases. Ban: police or fire may not use them. None found: no rule on a saved page." },
+            { term: "Why", text: "The facts that set the priority." },
+          ]}
         />
       </Section>
     </>
@@ -349,7 +310,13 @@ export async function MarketsMessagingPanel({ searchParams }: { searchParams: Pr
         columns={columns}
         rows={rows}
         rowKey={(r) => r.code}
-        howToRead="Code suggests each cell from accepted facts that match a playbook trigger; marketing confirms it. “No evidence yet” means no fact supports a message there."
+        howToRead={[
+          { term: "Country", text: "Countries with at least one account with a dock; opens the country's record." },
+          ...MARKET_SEGMENTS.map((seg) => ({
+            term: SEGMENT_WORDS[seg],
+            text: "The playbook to lead with for this agency type in this country. Code suggests the playbook whose Fits view covers the country or agency type when at least one such account has a dock fact; marketing confirms it or sets another, shown as Set by hand. No evidence yet: no account of this type there has a dock fact. Not set yet: no playbook fits.",
+          })),
+        ]}
       />
     </>
   );
@@ -389,7 +356,13 @@ export async function MarketsReportsPanel() {
           rows={reports}
           rowKey={(r) => r.id}
           empty={<Small>No reports yet. Build report records the first one.</Small>}
-          howToRead="Reports use accepted facts only. Each build is dated and kept, so two versions can be compared line by line."
+          howToRead={[
+            { term: "Report", text: "One report, shown at its latest version. Reports use accepted facts only." },
+            { term: "Covers", text: "The countries or topics the report covers." },
+            { term: "Built", text: "The day the latest version was built and how many versions there are; each build is dated and kept, so two versions can be compared line by line. A report not built yet shows the day it was requested." },
+            { term: "Status", text: "Ready once a built file is uploaded; Proposed while it is only a request." },
+            { term: "File", text: "Opens the built file; Not built yet when there is none." },
+          ]}
         />
       </Section>
       <Section title="What changed since the last version" id="changes">
@@ -576,6 +549,10 @@ async function OverviewTab({ row, facts, canDecide }: { row: CountryMarketRow; f
           rows={types}
           rowKey={(t) => t.type}
           empty={<Small>No accounts in this country yet.</Small>}
+          howToRead={[
+            { term: "Agency type", text: "The type set on the account; Not set when nobody has set one." },
+            { term: "Accounts", text: "Accounts of that type in this country, merged duplicates left out, most first." },
+          ]}
         />
       </Section>
       <Section title="Rules on Chinese drones" id="sec-chinese_drones" action={<AddFactButton country={row.code} section="chinese_drones" />}>
@@ -598,7 +575,7 @@ async function ProcurementBody({ row, facts, canDecide, canPropose }: { row: Cou
       cell: (f) => (
         <Stack gap={1}>
           <span>{f.whoDecides ?? ""}</span>
-          <SourceLine quote={f.quote} page={f.page} />
+          <SourceLine quote={f.quote} page={f.page} country={row.code} />
           {f.status === "proposed" ? <Small>Pending review</Small> : null}
         </Stack>
       ),
@@ -611,7 +588,7 @@ async function ProcurementBody({ row, facts, canDecide, canPropose }: { row: Cou
       cell: (f) => (
         <Stack gap={1}>
           <span>{f.name}</span>
-          <SourceLine quote={f.quote} page={f.page} />
+          <SourceLine quote={f.quote} page={f.page} country={row.code} />
           {f.status === "proposed" ? <Small>Pending review</Small> : null}
           {f.status === "proposed" && canDecide ? <FrameworkDecide id={f.id} country={row.code} /> : null}
         </Stack>
@@ -629,7 +606,18 @@ async function ProcurementBody({ row, facts, canDecide, canPropose }: { row: Cou
           <NotFoundYet countryName={row.name} topic="procurement money bands and who decides at each band" />
         ) : (
           <>
-            <DataTable caption="Money bands" columns={bandCols} rows={bands} rowKey={(f) => f.id} foot={<span>{checkedLine(bands) ?? ""}</span>} />
+            <DataTable
+              caption="Money bands"
+              columns={bandCols}
+              rows={bands}
+              rowKey={(f) => f.id}
+              foot={<span>{checkedLine(bands) ?? ""}</span>}
+              howToRead={[
+                { term: "Amount, excluding VAT", text: "The contract value band, as the source states it." },
+                { term: "Procedure", text: "How a public body must buy within that band." },
+                { term: "Who decides", text: "Who signs off a purchase in that band, with the quote and the saved page it comes from. Pending review means nobody has accepted the row yet." },
+              ]}
+            />
             {pendingBands.length && canDecide ? (
               <Disclosure summary={`Pending review (${pendingBands.length})`}>
                 <FactRows facts={pendingBands} canDecide={canDecide} country={row.code} />
@@ -643,7 +631,12 @@ async function ProcurementBody({ row, facts, canDecide, canPropose }: { row: Cou
         {frameworks.length === 0 ? (
           <NotFoundYet countryName={row.name} topic="drone framework agreements and who can call off" />
         ) : (
-          <DataTable caption="Frameworks" columns={fwCols} rows={frameworks} rowKey={(f) => f.id} howToRead="A framework call-off usually has no award notice, so call-offs show up in annual reports and news rather than on TED." />
+          <DataTable caption="Frameworks" columns={fwCols} rows={frameworks} rowKey={(f) => f.id} howToRead={[
+            { term: "Framework", text: "A drone framework agreement, with the quote and saved page it comes from. Pending review means nobody has accepted it yet. A call-off usually has no award notice, so call-offs show up in annual reports and news rather than on TED." },
+            { term: "Who can buy", text: "Which public bodies may call off from the framework; Not found yet when the source does not say." },
+            { term: "Value and term", text: "The framework's value and how long it runs; Not found yet when the source does not say." },
+            { term: "Holders", text: "The suppliers on the framework, linked when they are an account; Not found yet when unknown." },
+          ]} />
         )}
       </Section>
       <FactSection row={row} facts={facts} section="thresholds" canDecide={canDecide} canPropose={canPropose} topic="EU or national tender thresholds" />
@@ -734,6 +727,13 @@ async function MarketTab({ row }: { row: CountryMarketRow }) {
     { key: "stage", header: "Dock stage", cell: (d) => (d.stage ? d.stage[0]?.toUpperCase() + d.stage.slice(1) : "Not known yet") },
     { key: "means", header: "What it means for us", cell: (d) => d.nextAction ?? "" },
   ];
+  const docksHowTo = [
+    { term: "Account", text: "An account in this country with a dock fact of its own, counted once in the table of its strongest proof: DJI Verified, then DJI not Verified, then a competitor, then maker not named. Sorted by name." },
+    { term: "Dock", text: "The maker, model and number of docks from the fact behind the row. A DJI dock at a parent account shows below; it never counts for this account." },
+    { term: "Evidence", text: "Verified, Likely, Single weak source or Sources disagree for that fact; a word set by hand says so." },
+    { term: "Dock stage", text: "How far the account's dock or DFR programme has got, from facts about the dock only; Not known yet when no fact says." },
+    { term: "What it means for us", text: "The next step written on that fact, when there is one." },
+  ];
   const dji = docks.filter((d) => d.dockClass === "dji_verified" || d.dockClass === "dji_not_verified");
   const unnamed = docks.filter((d) => d.dockClass === "maker_not_named");
   const comp = docks.filter((d) => d.dockClass === "competitor");
@@ -756,7 +756,7 @@ async function MarketTab({ row }: { row: CountryMarketRow }) {
                   </>
                 }
                 icon={<Icon name="leads" size={16} />}
-                caption="DJI docks" columns={cols} rows={dji} rowKey={(d) => d.accountId} empty={<Small>None yet.</Small>} />
+                caption="DJI docks" columns={cols} rows={dji} rowKey={(d) => d.accountId} empty={<Small>None yet.</Small>} howToRead={docksHowTo} />
             </Stack>
             {unnamed.length ? (
               <Stack gap={2}>
@@ -767,7 +767,7 @@ async function MarketTab({ row }: { row: CountryMarketRow }) {
                     </>
                   }
                   icon={<Icon name="accounts" size={16} />}
-                  caption="Maker not named" columns={cols} rows={unnamed} rowKey={(d) => d.accountId} />
+                  caption="Maker not named" columns={cols} rows={unnamed} rowKey={(d) => d.accountId} howToRead={docksHowTo} />
               </Stack>
             ) : null}
             {comp.length ? (
@@ -779,7 +779,7 @@ async function MarketTab({ row }: { row: CountryMarketRow }) {
                     </>
                   }
                   icon={<Icon name="accounts" size={16} />}
-                  caption="Competitor docks" columns={cols} rows={comp} rowKey={(d) => d.accountId} />
+                  caption="Competitor docks" columns={cols} rows={comp} rowKey={(d) => d.accountId} howToRead={docksHowTo} />
               </Stack>
             ) : null}
             <Small>
@@ -798,6 +798,10 @@ async function MarketTab({ row }: { row: CountryMarketRow }) {
           rows={[...byVendor.entries()].map(([name, n]) => ({ name, n }))}
           rowKey={(c) => c.name}
           empty={<Small>No competitor dock found.</Small>}
+          howToRead={[
+            { term: "Competitor", text: "A competitor dock maker, such as Skydio, named in a dock fact in this country." },
+            { term: "Accounts", text: "Accounts in the Competitor docks table with a dock fact naming that maker; an account with two makers counts for each." },
+          ]}
         />
       </Section>
       <Section title="Resellers" icon={<Icon name="markets" size={16} />} id="resellers">
@@ -810,6 +814,10 @@ async function MarketTab({ row }: { row: CountryMarketRow }) {
           rows={resellers}
           rowKey={(r) => r.accountId}
           empty={<Small>No reseller recorded yet.</Small>}
+          howToRead={[
+            { term: "Reseller", text: "A reseller account based in this country, or recorded as reselling to an account here; opens the account. Sorted by name." },
+            { term: "What the sources say", text: "The makers it is recorded as reselling now; empty when none is recorded." },
+          ]}
         />
       </Section>
       <MessagingLine row={row} />
@@ -850,6 +858,14 @@ async function SourcesTab({ row, searchParams }: { row: CountryMarketRow; search
               <Pager page={lp.page} pageSize={lp.pageSize} total={total} hrefFor={(p) => lp.href({ page: p })} />
             </>
           }
+          howToRead={[
+            { term: "Source", text: "A saved search or feed for this country." },
+            { term: "Lane", text: "News (news searches and feeds), Register (official tender or permit records) or Agency site." },
+            { term: "Schedule", text: "How often the source runs: Daily, Weekly, Monthly or every so many days." },
+            { term: "Pages read", text: "Every page the source has found, at any time. The table lists the sources with the most first." },
+            { term: "With facts", text: "Pages from this source that a fact cites, archived facts left out." },
+            { term: "Status", text: "On when the source runs; Off when it is switched off." },
+          ]}
         />
       </Section>
       <Section title="Pages" id="fact-pages" description="Saved pages behind this country's facts and frameworks.">

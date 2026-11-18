@@ -3,12 +3,14 @@ import { z } from "zod";
 import type { Json } from "@/shared/db/types";
 import { ANSWER_REJECT_WORDS, checkAnswerSet, type CheckedAnswer } from "../rules/answer-check";
 import { answerSetSchema } from "../rules/answer-schema";
+import { aiGroupKey } from "../rules/group-key";
 import { foldForMatch } from "../rules/grounding";
 import { VERIFIER_JSON_SCHEMA, VERIFIER_JSON_SCHEMA_V2, verifierOutputSchema } from "../rules/reader-output";
 import { VERIFIER_V2_FROM_VERSION, verifierUserMessage, verifierVerdictsV2Schema, type AgencyIdentity, type VerifierReason } from "../rules/verifier-input";
 import { readSnapshot, type Db } from "./db";
 import { livePrompt } from "./prompts";
 import { AiOffError, chatJson, modelFor, type AiProviderConfig } from "./provider";
+import { loadProofQuoteParams } from "./proof-quote-params";
 import { beginRun, finishRun, type DroppedRow } from "./runs";
 import { agencyIdentities } from "./verifier-identity";
 
@@ -159,9 +161,9 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
         people: people.map((name) => ({ name, sourceUrl: item.url })),
         answers: missed.map((m) => ({ question: m.question, field: m.field, value: m.value, words: m.words, sourceUrl: item.url, group: `missed-${m.question}`, person: m.person ?? undefined })),
       });
-      const check = checkAnswerSet(set, () => text);
+      const check = checkAnswerSet(set, () => text, await loadProofQuoteParams(db));
       for (const r of check.rejected) dropped.push({ question: r.row.question, field: r.row.field, value: scalar(r.row.value), reason: ANSWER_REJECT_WORDS[r.reason], detail: r.detail ?? null });
-      const propose = async (row: CheckedAnswer) => {
+      const propose = async (row: CheckedAnswer, index: number) => {
         const personId = row.question === "people" && row.person ? personIds.get(row.person) : undefined;
         if (row.question === "people" && !personId) {
           dropped.push({ question: row.question, field: row.field, value: scalar(row.value), reason: "the person is not matched yet", detail: row.person ?? null });
@@ -180,7 +182,8 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
           p_quote_end: row.end,
           p_origin: "ai",
           p_person_id: personId,
-          p_group_key: `ai:${runId}:${row.group ?? "missed"}`,
+          // One missed group per question and agency (and per person for people rows), never shared across agencies.
+          p_group_key: aiGroupKey({ runId, ownerId: account.id, group: personId ? `${row.group ?? "missed"}:${personId}` : (row.group ?? "missed"), index }),
           p_ai_run_id: runId,
           p_verifier_verdict: "missed",
           p_verifier_note: "Found by the second reader.",
@@ -188,7 +191,7 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
         if (e) dropped.push({ question: row.question, field: row.field, value: scalar(row.value), reason: "could not be proposed", detail: e.message });
         else missedProposed++;
       };
-      for (const row of check.ok) await propose(row);
+      for (const [index, row] of check.ok.entries()) await propose(row, index);
     }
 
     await finishRun(db, runId, { status: "succeeded", tokensIn: out.tokensIn, tokensOut: out.tokensOut, costUsd: out.costUsd, proposals: missedProposed, dropped });

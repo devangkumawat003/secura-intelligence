@@ -43,6 +43,14 @@ function ApprovalTable({ title, rows, threshold, icon }: { title: string; rows: 
         },
         { key: "reason", header: W.topReason, cell: (r) => <span className={k.muted}>{r.topReason ?? "—"}</span> },
       ]}
+      howToRead={[
+        { term: title.replace(/^By /, ""), text: "What the AI suggestions are grouped by. The lowest approval rate comes first." },
+        { term: W.decided, text: "AI suggestions a person decided on in this window." },
+        { term: W.approved, text: "Suggestions approved, with or without changes." },
+        { term: W.rejected, text: "Suggestions rejected." },
+        { term: W.approvalRate, text: `Approved divided by reviewed. Shown in red below ${threshold}%; a source or feature that stays below it is paused automatically.` },
+        { term: W.topReason, text: "The reason given most often when rejecting; a dash means none were rejected." },
+      ]}
     />
   );
 }

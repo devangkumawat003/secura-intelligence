@@ -33,21 +33,28 @@ const ai = (k: string): JobSwitchRef => ({ table: "ai_switch", key: k });
 export const JOBS: JobDef[] = [
   // Collect: the radar lanes (owner decision 20) and the CRM sync (owner decision 8).
   { key: "news", stage: "collect", source: { kind: "feeds", lane: { kinds: ["account_watch"], perAccount: true } }, switches: [job("feed_news")], master: "feeds" },
-  { key: "web", stage: "collect", source: { kind: "feeds", lane: { kinds: ["site"], perAccount: true } }, switches: [job("firecrawl")], master: "feeds" },
+  // Site feeds are lane `agency_site`: feed_run_begin checks `feed_agency_site`; Firecrawl has its own switch.
+  { key: "web", stage: "collect", source: { kind: "feeds", lane: { kinds: ["site"], perAccount: true } }, switches: [job("feed_agency_site"), job("firecrawl")], master: "feeds" },
   { key: "country", stage: "collect", source: { kind: "feeds", lane: { kinds: ["topic", "feed_url"], perAccount: false } }, switches: [job("feed_news")], master: "feeds" },
   { key: "registers", stage: "collect", source: { kind: "feeds", lane: { kinds: ["register"], perAccount: false } }, switches: [job("feed_register")], master: "feeds" },
   { key: "upkeep", stage: "collect", source: { kind: "job", job: "radar_upkeep" }, switches: [], master: null },
   { key: "crm", stage: "collect", source: { kind: "job", job: "crm_sync_argus" }, switches: [job("crm_sync_argus")], master: null },
-  // Read: the AI steps that read every new page.
-  { key: "reader", stage: "read", source: { kind: "ai", steps: ["reader"] }, switches: [ai("reader")], master: "ai" },
+  // Read: the AI steps that read every new page. The radar's reading lane is job `ai_extract` (its own switch).
+  { key: "reader", stage: "read", source: { kind: "ai", steps: ["reader"] }, switches: [ai("reader"), job("ai_extract")], master: "ai" },
   { key: "verifier", stage: "read", source: { kind: "ai", steps: ["verifier"] }, switches: [ai("verifier")], master: "ai" },
   { key: "translate", stage: "read", source: { kind: "ai", steps: ["translate"] }, switches: [ai("translate")], master: "ai" },
   // Accept: the Auto-accept job (owner decision 23) and the change detector that follows accepted facts.
   { key: "autoAccept", stage: "accept", source: { kind: "job", job: "auto_accept" }, switches: [job("auto_accept")], master: null },
   { key: "detect", stage: "accept", source: { kind: "job", job: "detect_changes" }, switches: [job("detect_changes")], master: null },
+  // The quality loop: the radar's checks lane and the AI quality jobs (P11a, owner decision 23).
+  { key: "checks", stage: "accept", source: { kind: "job", job: "data_checks" }, switches: [job("data_checks")], master: null },
+  { key: "aiQuality", stage: "accept", source: { kind: "job", job: "ai_quality" }, switches: [job("ai_quality")], master: null },
+  { key: "aiDrift", stage: "accept", source: { kind: "job", job: "ai_drift" }, switches: [job("ai_drift")], master: null },
   // Index and write: derived data only.
   { key: "aiText", stage: "index", source: { kind: "job", job: "ai_text" }, switches: [job("ai_text")], master: "ai" },
   { key: "searchIndex", stage: "index", source: { kind: "job", job: "search_index" }, switches: [job("search_index")], master: null },
+  // The radar's scoring lane (rule 9.7 v2); job_begin has no switch row for it.
+  { key: "scoring", stage: "index", source: { kind: "job", job: "account_scoring" }, switches: [], master: null },
   { key: "readModel", stage: "index", source: { kind: "job", job: "read_model" }, switches: [job("read_model")], master: null },
   // On request: runs only when a person asks.
   { key: "research", stage: "request", source: { kind: "ai", steps: ["research", "kundli"] }, switches: [ai("research"), ai("kundli")], master: "ai" },

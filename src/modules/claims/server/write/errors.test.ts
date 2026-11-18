@@ -13,10 +13,12 @@ describe("claimDbMessage", () => {
     expect(claimDbMessage({ code, message }, "Failed")).toBe(expected);
   });
 
-  it("unknown codes keep the fallback and the message", () => {
-    expect(claimDbMessage({ code: "XX000", message: "boom" }, "The claim could not be saved")).toBe(
-      "The claim could not be saved: boom",
+  it("unknown codes keep the fallback, never the raw message", () => {
+    expect(claimDbMessage({ code: "XX000", message: "boom" }, "The claim could not be saved")).toBe("The claim could not be saved. Try again.");
+    expect(claimDbMessage({ code: "23514", message: 'new row violates check constraint "claim_value_check"' }, "Failed")).toBe(
+      "One of the values is not allowed. Check the fields and try again.",
     );
+    expect(claimDbMessage({ code: "57014", message: "canceling statement due to statement timeout" }, "Failed")).toBe("This took too long. Try again.");
   });
 });
 

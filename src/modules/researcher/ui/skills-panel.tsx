@@ -66,6 +66,14 @@ export async function SkillsPanel() {
               ),
             },
           ]}
+          howToRead={[
+            { term: "Name", text: "The skill's name and its description. The Researcher sees the name and description of each live skill and loads the full text when it needs it." },
+            { term: "Status", text: "Live: the version the Researcher uses, one per name. Draft: saved but not used yet." },
+            { term: "Version", text: "The version number; each name lists its newest version first." },
+            { term: "Source", text: "Built in, Written in the Researcher, Installed or Edited by hand. An installed skill links to the address it came from." },
+            { term: "Updated", text: "The day this version last changed." },
+            { term: "Actions", text: "Make a draft live (the live version before it is retired), keep a live one as a draft, retire it, or edit its text." },
+          ]}
         />
       </Section>
       <Section title="Add a skill">
@@ -82,6 +90,12 @@ export async function SkillsPanel() {
               { key: "version", header: "Version", align: "right", cell: (r) => `v${r.version}` },
               { key: "origin", header: "Source", cell: (r) => ORIGIN_WORDS[r.origin] ?? r.origin },
               { key: "actions", header: "Actions", cell: (r) => <SkillStatusButton id={r.id} status="live" label="Make live" /> },
+            ]}
+            howToRead={[
+              { term: "Name", text: "The skill's name. Retired versions are no longer used by the Researcher." },
+              { term: "Version", text: "The retired version's number." },
+              { term: "Source", text: "Built in, Written in the Researcher, Installed or Edited by hand." },
+              { term: "Actions", text: "Make live brings this version back; the version live now is retired." },
             ]}
           />
         </Disclosure>

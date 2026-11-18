@@ -244,8 +244,9 @@ function makeGroup(key: string, question: ReviewQuestion, rows: ReviewAnswer[], 
 }
 
 /**
- * Groups open answers into proposed facts. Rows share a group by `group_key`
- * (else by page + person + question); money splits into tender and grant. A
+ * Groups ONE account's open answers into proposed facts (callers load them per
+ * account). Rows share a group by `group_key` + person (else by page + person +
+ * question); money splits into tender and grant. A
  * date row joins the first fact of its group (dock, stage, money, people);
  * without a key it joins the only fact on its page, else it stands alone.
  */
@@ -261,7 +262,8 @@ export function groupAnswers(answers: ReviewAnswer[]): AnswerGroup[] {
     const f = canonicalField(a.question, a.field);
     const sub = a.question === "money" ? `|${f.startsWith("grant.") ? "grant" : "tender"}` : "";
     const base = baseOf(a);
-    const key = `${base}|${a.question}${sub}`;
+    // A key shared by rows about different people never makes one fact (remediation plan Phase 3 item 1).
+    const key = a.groupKey && a.personId ? `${base}|${a.question}${sub}|${a.personId}` : `${base}|${a.question}${sub}`;
     const entry = factRows.get(key) ?? { base, question: a.question, rows: [] };
     entry.rows.push(a);
     factRows.set(key, entry);

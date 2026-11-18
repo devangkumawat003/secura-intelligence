@@ -8,7 +8,18 @@ import {
   type StatedDatePrecision,
 } from "@/modules/extraction";
 import type { createClient } from "@/shared/supabase/server";
-import type { ClaimType, DfrStage } from "../../rules/vocab";
+import { z } from "zod";
+import {
+  DEFAULT_FACT_JOIN_PARAMS,
+  datedTwinMatches,
+  datedTwinWindow,
+  pageSeenDay,
+  sameFactValue,
+  undatedJoinDecision,
+  type FactJoinParams,
+} from "../../rules/fact-join";
+import { BOILERPLATE_QUOTE_MESSAGE, DEFAULT_BOILERPLATE_PATTERNS, boilerplateMatch, parseProofQuoteParams, type ProofQuoteParams } from "../../rules/proof-quote";
+import type { ClaimType, DatePrecision, DfrStage } from "../../rules/vocab";
 import { claimDbMessage } from "./errors";
 import { CLAIM_COLUMNS } from "./queries";
 
@@ -57,7 +68,9 @@ export type QuoteJudgement = { ok: true } | { ok: false; message: string };
  * sent must be in the page's saved text. Pure decision; `quoteOnPage` does the
  * reading. An unreadable snapshot is a refusal, never a pass.
  */
-export function judgeQuote(pageText: string | null, quote: string): QuoteJudgement {
+export function judgeQuote(pageText: string | null, quote: string, boilerplate: readonly string[] = DEFAULT_BOILERPLATE_PATTERNS): QuoteJudgement {
+  // A form label on a notice ("Address for submission…") is on the page but proves nothing (S-local-68).
+  if (quote.trim() && boilerplateMatch(quote, boilerplate)) return { ok: false, message: BOILERPLATE_QUOTE_MESSAGE };
   if (pageText === null) {
     return { ok: false, message: "The saved text of this page could not be read, so the quote cannot be checked. Reload the page and try again." };
   }
@@ -69,7 +82,30 @@ export function judgeQuote(pageText: string | null, quote: string): QuoteJudgeme
 
 /** Reads the page's saved text and judges the quote against it. */
 export async function quoteOnPage(supabase: Supabase, itemId: string, quote: string): Promise<QuoteJudgement> {
-  return judgeQuote(await readPageText(supabase, itemId), quote);
+  const [text, params] = await Promise.all([readPageText(supabase, itemId), loadProofQuoteParams(supabase)]);
+  return judgeQuote(text, quote, params.boilerplate);
+}
+
+/** The live `rule_version 'proof_quote'` params (S-local-68); the defaults when no live row is readable. */
+export async function loadProofQuoteParams(supabase: Supabase): Promise<ProofQuoteParams> {
+  const now = new Date().toISOString();
+  const { data } = await supabase
+    .from("rule_version")
+    .select("params")
+    .eq("rule", "proof_quote")
+    .eq("program", "dfr")
+    .lte("valid_from", now)
+    .or(`valid_to.is.null,valid_to.gt.${now}`)
+    .order("version", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return parseProofQuoteParams(data?.params);
+}
+
+/** The plain refusal when a proof quote is a form label (Accept and added proofs), else null. */
+export async function boilerplateProblem(supabase: Supabase, quote: string): Promise<string | null> {
+  const { boilerplate } = await loadProofQuoteParams(supabase);
+  return boilerplateMatch(quote, boilerplate) ? BOILERPLATE_QUOTE_MESSAGE : null;
 }
 
 /**
@@ -83,71 +119,104 @@ export async function wordsOnPage(supabase: Supabase, itemId: string, words: str
   return text !== null && checkQuote({ pageText: text, quote: words }).found;
 }
 
-/**
- * An existing non-archived fact that is "the same" when no date is stated:
- * same agency + kind (+ stage for stage facts, + person for person facts).
- * Newest first, at most 5 rows (CLAIM_COLUMNS).
- */
-/** Docks are the same fact only with the same vendor (a DJI dock is not a dock of unknown vendor). Pure. */
-export function sameDockVendor(rowValue: unknown, value: Record<string, unknown> | undefined): boolean {
-  const vendorOf = (v: unknown) =>
-    v && typeof v === "object" && "vendor" in v && typeof (v as { vendor: unknown }).vendor === "string"
-      ? (v as { vendor: string }).vendor.trim().toLowerCase()
-      : "";
-  return vendorOf(rowValue) === vendorOf(value);
+type TwinDraft = { claimType: ClaimType; subjectAccountId: string | null; subjectPersonId: string | null; stage: DfrStage | null; value?: Record<string, unknown> };
+
+/** Rule 9.4 v3 params (`rule_version 'claim_key'`); the defaults when no live row is readable. */
+export async function loadFactJoinParams(supabase: Supabase): Promise<FactJoinParams> {
+  const now = new Date().toISOString();
+  const { data } = await supabase
+    .from("rule_version")
+    .select("params")
+    .eq("rule", "claim_key")
+    .eq("program", "dfr")
+    .lte("valid_from", now)
+    .or(`valid_to.is.null,valid_to.gt.${now}`)
+    .order("version", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const parsed = z.object({ undatedJoinMonths: z.number().int().positive().max(120) }).safeParse(data?.params);
+  return parsed.success ? parsed.data : DEFAULT_FACT_JOIN_PARAMS;
 }
 
+/** The day a page was seen (publish date, else saved); null when the page cannot be read. */
+async function pageDay(supabase: Supabase, itemId: string): Promise<string | null> {
+  const { data } = await supabase.from("source_item").select("publish_date, fetched_at").eq("id", itemId).maybeSingle();
+  return data ? pageSeenDay({ publishDate: data.publish_date, fetchedAt: data.fetched_at }) : null;
+}
+
+/**
+ * Existing facts an UNDATED proof on page `proofItemId` may join (rule 9.4 v3, `undatedJoinDecision`): same agency,
+ * kind, stage and person, no stated date, the same value (`sameFactValue`) and a proof page seen within
+ * `undatedJoinMonths` of this page. Newest first. Used to join (from-proof) and to suggest (createClaimFromQuote).
+ */
 export async function findUndatedTwins(
   supabase: Supabase,
-  f: { claimType: ClaimType; subjectAccountId: string | null; subjectPersonId: string | null; stage: DfrStage | null; value?: Record<string, unknown> },
+  f: TwinDraft,
+  proofItemId: string,
 ): Promise<{ rows: unknown[]; error: string | null }> {
   if (!f.subjectAccountId && !f.subjectPersonId) return { rows: [], error: null };
-  let q = supabase.from("claim").select(CLAIM_COLUMNS).eq("claim_type", f.claimType).eq("program", "dfr").neq("status", "archived");
+  let q = supabase
+    .from("claim")
+    .select(CLAIM_COLUMNS)
+    .eq("claim_type", f.claimType)
+    .eq("program", "dfr")
+    .neq("status", "archived")
+    .is("event_date", null);
   q = f.subjectAccountId ? q.eq("subject_account_id", f.subjectAccountId) : q.is("subject_account_id", null);
   q = f.subjectPersonId ? q.eq("subject_person_id", f.subjectPersonId) : q.is("subject_person_id", null);
   if (f.stage) q = q.eq("stage", f.stage);
-  const { data, error } = await q.order("created_at", { ascending: false }).limit(5);
+  const { data, error } = await q.order("created_at", { ascending: false }).limit(200);
   if (error) return { rows: [], error: claimDbMessage(error, "Could not check whether you already have this fact") };
-  const rows = (data ?? []) as Array<{ value?: unknown }>;
-  return { rows: f.claimType === "dock_deployment" ? rows.filter((r) => sameDockVendor(r.value, f.value)) : rows, error: null };
-}
+  const rows = ((data ?? []) as Array<{ id: string; event_date: string | null; value?: unknown }>).filter((r) =>
+    sameFactValue(f.claimType, r.value, f.value),
+  );
+  if (rows.length === 0) return { rows: [], error: null };
 
-/** Two dock sites are the same unless both are named and differ (folded). Pure. */
-export function sameDockSite(rowValue: unknown, value: Record<string, unknown> | undefined): boolean {
-  const siteOf = (v: unknown) =>
-    v && typeof v === "object" && "site" in v && typeof (v as { site: unknown }).site === "string"
-      ? (v as { site: string }).site.normalize("NFD").replace(/\p{Diacritic}/gu, "").trim().toLowerCase()
-      : "";
-  const a = siteOf(rowValue);
-  const b = siteOf(value);
-  return !a || !b || a === b;
-}
-
-/** The first and last day of the stated date's month (or year, for a year-precision date). Pure. */
-export function datedTwinWindow(eventDate: string, precision: "day" | "month" | "year"): { from: string; to: string } {
-  const [y = "1970", m = "01"] = eventDate.split("-");
-  if (precision === "year") return { from: `${y}-01-01`, to: `${y}-12-31` };
-  const last = new Date(Date.UTC(Number(y), Number(m), 0)).getUTCDate();
-  return { from: `${y}-${m}-01`, to: `${y}-${m}-${String(last).padStart(2, "0")}` };
+  const [params, proofDay, ev] = await Promise.all([
+    loadFactJoinParams(supabase),
+    pageDay(supabase, proofItemId),
+    supabase
+      .from("claim_evidence")
+      .select("claim_id, source_item(publish_date, fetched_at)")
+      .eq("stance", "supports")
+      .in(
+        "claim_id",
+        rows.map((r) => r.id),
+      ),
+  ]);
+  if (ev.error) return { rows: [], error: claimDbMessage(ev.error, "Could not check whether you already have this fact") };
+  const daysOf = new Map<string, string[]>();
+  for (const e of ev.data ?? []) {
+    const day = e.source_item ? pageSeenDay({ publishDate: e.source_item.publish_date, fetchedAt: e.source_item.fetched_at }) : null;
+    if (day) daysOf.set(e.claim_id, [...(daysOf.get(e.claim_id) ?? []), day]);
+  }
+  return {
+    rows: rows.filter(
+      (r) => undatedJoinDecision(f.claimType, f.value, proofDay, { eventDate: r.event_date, value: r.value, proofDays: daysOf.get(r.id) ?? [] }, params).join,
+    ),
+    error: null,
+  };
 }
 
 /**
- * Owner decision 25 (17 Nov 2026, replaces rule 9.4's "a match only suggests a merge"): a dated proof joins an
- * existing dock or stage fact of the same agency, person, kind (+ stage) whose stated date falls in the same month (or year, for a
- * year-precision date); for docks also the same vendor and site. Two press articles about one dock then make one
- * Verified fact instead of two Likely ones. A person can still remove a proof or split by hand.
+ * Owner decision 25 (17 Nov 2026), rule 9.4 v3 (19 Nov 2026): a dated proof joins an existing dock or stage fact of
+ * the same agency, person, kind (+ stage) whose stated date falls in the same month (`datedTwinWindow`; a year-only
+ * date never joins), and whose own date is not year-only; docks also the same maker, model and site
+ * (`datedTwinMatches`). Two press articles about one dock then make one Verified fact instead of two Likely ones. Every
+ * fact in the month is looked at. A person can still remove a proof or split by hand.
  */
 export async function findDatedTwin(
   supabase: Supabase,
-  f: { claimType: ClaimType; subjectAccountId: string | null; subjectPersonId: string | null; stage: DfrStage | null; value?: Record<string, unknown> },
+  f: TwinDraft,
   date: { eventDate: string; precision: "day" | "month" | "year" },
 ): Promise<{ id: string | null; error: string | null }> {
   // Only docks and stages: two tenders or grants in one month are often different ones.
   if (!f.subjectAccountId || (f.claimType !== "dock_deployment" && f.claimType !== "stage")) return { id: null, error: null };
   const w = datedTwinWindow(date.eventDate, date.precision);
+  if (!w) return { id: null, error: null };
   let q = supabase
     .from("claim")
-    .select("id, value")
+    .select("id, value, date_precision")
     .eq("claim_type", f.claimType)
     .eq("program", "dfr")
     .neq("status", "archived")
@@ -156,10 +225,12 @@ export async function findDatedTwin(
     .lte("event_date", w.to);
   q = f.subjectPersonId ? q.eq("subject_person_id", f.subjectPersonId) : q.is("subject_person_id", null);
   if (f.stage) q = q.eq("stage", f.stage);
-  const { data, error } = await q.order("created_at", { ascending: true }).limit(10);
+  const { data, error } = await q.order("created_at", { ascending: true }).limit(1000);
   if (error) return { id: null, error: claimDbMessage(error, "Could not check whether you already have this fact") };
-  const rows = (data ?? []) as Array<{ id: string; value?: unknown }>;
-  const match = f.claimType === "dock_deployment" ? rows.find((r) => sameDockVendor(r.value, f.value) && sameDockSite(r.value, f.value)) : rows[0];
+  const rows = (data ?? []) as Array<{ id: string; value?: unknown; date_precision: string | null }>;
+  const match = rows.find((r) =>
+    datedTwinMatches(f.claimType, f.value, { value: r.value, datePrecision: (r.date_precision as DatePrecision | null) ?? null }),
+  );
   return { id: match?.id ?? null, error: null };
 }
 

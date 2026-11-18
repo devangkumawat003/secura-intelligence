@@ -1,6 +1,7 @@
 // Person page (P6a): queries and page panels, re-exported by `@/modules/people/server`.
 // Server actions are imported by the client views directly (./actions, "use server").
 export { getPersonCore, getPersonEmails, getPersonFacts, getPersonJobs } from "./queries";
+export { verifyJobAction } from "./actions";
 export { PersonNotFound } from "../../ui/person/skeletons";
 export type {
   EmailView,

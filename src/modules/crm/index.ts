@@ -74,3 +74,4 @@ export {
 } from "./rules/flytforce-map";
 export type * from "./server/types";
 export { HiddenCrmLine } from "./ui/hidden-crm-line";
+export { crmNameKey, crmMatchParamsSchema, DEFAULT_CRM_MATCH_PARAMS, type CrmMatchParams } from "./rules/name-key";

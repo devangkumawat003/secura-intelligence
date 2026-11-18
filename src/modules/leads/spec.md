@@ -18,6 +18,7 @@ A lead is an agency that **has a DJI Dock and that we can approach**. Both parts
 | Part | Rule |
 | --- | --- |
 | **Has a DJI Dock** | At least one **Confirmed** `dock_deployment` claim at the agency itself with vendor DJI. A parent body's dock does not count; screens show it only as context ("DJI dock at parent") (S-local-30, owner decision 10 Nov 2026). Model (Dock 1, 2, 3) and count are recorded when the source states them [S-7 pending] |
+| **The dock is in use and recent** (S-local-64, owner 18 Nov 2026) | The DJI dock fact is not only planned (at least one supporting quote without the stage words "will", "plans to"… in any language), the agency's Dock stage is Pilot, Deployed or Expanded (Intent, Procurement and Ended never count; no Dock stage yet → the dock fact's own words decide), and its newest proof page (publish date, else the fact's event date) is at most 24 months old; undated never counts. Params `rule_version 'lead'` (`dockMaxMonths`, `dockStages`, `futureIntentPhrases`). Missing parts `dji_dock_not_live`, `dji_dock_too_old` |
 | **We can approach** | At least one champion at the agency with status Candidate or higher, a `person_email` with status valid, employment `last_verified_at` within 12 months, and neither the agency nor the email in `v_suppression_effective` |
 | **Qualified by** | The owner, on the Leads page. Disqualifying takes a reason (wrong unit, dock decommissioned, champion unreachable, existing relationship, other) |
 
@@ -64,3 +65,11 @@ Each count links to the list behind it. Definitions are versioned (NFR-13).
 - Board columns: Researching, Ready to contact, In outreach, Replied, Meeting booked, Handed to sales; Not now counted under the board. Read-only: every move comes from an audited RPC (qualify, disqualify, campaign) or the CRM sync.
 - Data: view `v_lead_board`; rule `rules/board-column.ts`. Qualify / Disqualify: approver or admin only.
 - Verify: `npx vitest run src/modules/leads`; `RUN_DB_TESTS=1 npx vitest run tests/db/s-local-34-lead-board.test.ts tests/db/p7-leads-briefs.test.ts`.
+
+## S-local-64 (18 Nov 2026): the DJI dock's stage and age
+
+- Owner decisions: newest supporting proof page ≤ 24 months (publish date; else `claim.event_date`; undated → does not count); only Dock stage Pilot, Deployed or Expanded counts; planned ("will install a DJI Dock") never counts.
+- Missing-part keys (`LeadMissingPart`): `confirmed_dji_dock` | `dji_dock_not_live` | `dji_dock_too_old` | `approachable_champion` | `tier` (was `scuba_tier`). One dock key at most: no Verified DJI dock → `confirmed_dji_dock`; else the best dock's problem (a passing dock wins; too old before not live).
+- Three copies agree: `rules/qualification.ts` (`dockLiveProblem`, `leadCandidate`), SQL `lead_dock_problem` used by `lead_gate` (hints `dji_dock_not_live`, `dji_dock_too_old`, `tier`) and `v_lead_board.missing`.
+- Tests: table test in `rules/qualification.test.ts`; DB parity `tests/db/s-local-64-lead-dock-age.test.ts` (planned dock refused, 30-month-old dock refused, undated refused, Pilot accepted, Intent / Procurement refused, TS ↔ SQL on the same rows, the phrase list in `rule_version 'lead'` = `DEFAULT_FUTURE_INTENT_PHRASES`).
+

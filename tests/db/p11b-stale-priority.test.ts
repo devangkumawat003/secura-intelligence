@@ -38,7 +38,7 @@ describe.skipIf(!runDbTests)("P11b stale records and buying signals", { timeout:
     expect((await member.rpc("set_dfr_profile", { p_account_id: agency, p_agency_type: "police_local" })).error).toBeNull();
     await setScore(member, agency);
     const dock = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: agency, p_value: { vendor: "DJI", model: "Dock 3", count: 1 } });
-    const page = await addItem(member, `p11b/dock/${token()}`, "primary");
+    const page = await addItem(member, `p11b/dock/${token()}`, "primary", undefined, new Date().toISOString().slice(0, 10)); // S-local-64: dated proof
     await addEvidence(member, dock, page.item_id, "supports", "The agency operates one DJI Dock 3.");
     expect((await readClaim(member, dock)).confidence).toBe("verified");
     const personId = await newPerson(member);
@@ -77,7 +77,7 @@ describe.skipIf(!runDbTests)("P11b stale records and buying signals", { timeout:
     expect((await qualify()).error?.hint).toBe("not_verified_recently");
     expect(checkApproachable({ contactStatus: "champion", emails: [{ email: "x@y.z", status: "valid", suppressed: false }], employment: { endDate: null, lastVerifiedAt: old }, accountSuppressed: false, now }).reasons).toContain("not_verified_recently");
 
-    expect((await member.rpc("verify_employment", { p_employment_id: employmentId })).error).toBeNull();
+    expect((await member.rpc("verify_employment", { p_employment_id: employmentId, p_reason: "checked on the agency website" })).error).toBeNull();
     expect(expectData(await member.from("v_stale_records").select("kind").eq("account_id", agency), "stale after").filter((s) => s.kind === "contact_role")).toEqual([]);
     const leadId = expectData(await qualify(), "qualify_lead");
     mine.leads.add(leadId);

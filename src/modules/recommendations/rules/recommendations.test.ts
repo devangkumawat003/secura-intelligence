@@ -13,10 +13,10 @@ describe("Priority (owner decision 14)", () => {
     ["Tier 1, two missing, recent → medium", { tier: 1, missing: ["confirmed_dji_dock", "approachable_champion"], latestSignalAt: ago(2) }, "medium"],
     ["Tier 1, no signal at all → medium", { tier: 1, missing: [], latestSignalAt: null }, "medium"],
     ["Tier 2, signal 31 days ago → medium", { tier: 2, missing: [], latestSignalAt: ago(31) }, "medium"],
-    ["Tier 3, signal 60 days ago → medium", { tier: 3, missing: ["scuba_tier"], latestSignalAt: ago(60) }, "medium"],
-    ["unscored, signal 90 days ago → medium", { tier: null, missing: ["scuba_tier"], latestSignalAt: ago(90) }, "medium"],
-    ["Tier 3, signal 91 days ago → low", { tier: 3, missing: ["scuba_tier"], latestSignalAt: ago(91) }, "low"],
-    ["unscored, nothing → low", { tier: null, missing: ["scuba_tier"], latestSignalAt: null }, "low"],
+    ["Tier 3, signal 60 days ago → medium", { tier: 3, missing: ["tier"], latestSignalAt: ago(60) }, "medium"],
+    ["unscored, signal 90 days ago → medium", { tier: null, missing: ["tier"], latestSignalAt: ago(90) }, "medium"],
+    ["Tier 3, signal 91 days ago → low", { tier: 3, missing: ["tier"], latestSignalAt: ago(91) }, "low"],
+    ["unscored, nothing → low", { tier: null, missing: ["tier"], latestSignalAt: null }, "low"],
   ] as const)("%s", (_n, input, want) => {
     expect(priorityFor({ ...input, missing: [...input.missing] as LeadMissingPart[] }, DEFAULT_PRIORITY_PARAMS, NOW)).toBe(want);
   });
@@ -36,9 +36,11 @@ describe("Next best action (owner decision 14)", () => {
     ["no DJI dock → find dock evidence", { missing: ["confirmed_dji_dock", "approachable_champion"] }, { kind: "find_dock", href: "/accounts/a1" }],
     ["a dock of unknown vendor → verify dock vendor", { missing: ["confirmed_dji_dock", "approachable_champion"], unknownVendorDock: true }, { kind: "verify_vendor", href: "/accounts/a1" }],
     ["unknown vendor but DJI already proven → not asked", { missing: ["approachable_champion"], unknownVendorDock: true }, { kind: "find_champion", href: "/accounts/a1" }],
+    ["S-local-64: DJI dock only planned → find dock evidence", { missing: ["dji_dock_not_live"] }, { kind: "find_dock", href: "/accounts/a1" }],
+    ["S-local-64: DJI dock proof older than 24 months → find dock evidence", { missing: ["dji_dock_too_old", "approachable_champion"] }, { kind: "find_dock", href: "/accounts/a1" }],
     ["no champion → find who leads", { missing: ["approachable_champion"] }, { kind: "find_champion", href: "/accounts/a1" }],
-    ["unscored → score", { tier: null, missing: ["scuba_tier"] }, { kind: "score", href: "/accounts/a1" }],
-    ["Tier 3 and nothing to do → none", { tier: 3, missing: ["scuba_tier"] }, null],
+    ["unscored → score", { tier: null, missing: ["tier"] }, { kind: "score", href: "/accounts/a1" }],
+    ["Tier 3 and nothing to do → none", { tier: 3, missing: ["tier"] }, null],
   ] as const)("%s", (_n, patch, want) => {
     expect(act({ ...patch, missing: [...((patch as { missing?: readonly LeadMissingPart[] }).missing ?? [])] })).toEqual(want);
   });

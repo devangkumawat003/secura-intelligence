@@ -7,6 +7,7 @@ import { refreshEmploymentLevels } from "@/modules/people/server";
 import { ACCOUNT_KINDS, AGENCY_TYPES } from "@/modules/accounts";
 import { requireUser } from "@/shared/auth/session";
 import { createClient } from "@/shared/supabase/server";
+import { plainErrorText } from "@/shared/db-errors";
 import { isStrongMatch, plainDbError } from "./errors";
 import {
   EVENT_CADENCES,
@@ -466,7 +467,10 @@ export async function createAccountsFromPendingNamesAction(input: z.input<typeof
     const out = (data ?? []) as { mention_id: string; outcome: string; account_id: string | null; detail: string | null }[];
     const created = out.filter((o) => o.outcome === "created").length;
     const needsReview = out.filter((o) => o.outcome === "needs_review").map((o) => o.detail ?? "a strong match");
-    const failed = out.filter((o) => o.outcome === "failed").map((o) => o.detail ?? "failed");
+    const failed = out.filter((o) => o.outcome === "failed").map((o) => plainErrorText(o.detail, "Could not be added."));
+    // Every row failed: say so, never "0 accounts added" as a success.
+    if (created === 0 && needsReview.length === 0 && failed.length > 0)
+      return { ok: false, message: `No account was added. ${failed.length} not done: ${failed[0]}` };
     refresh();
     revalidatePath("/inbox");
     revalidatePath("/todo");
@@ -526,12 +530,19 @@ export async function dismissPendingNameAction(input: z.input<typeof dismissName
     if (!parsed.success) return { ok: false, message: "Say why (at least 3 characters)." };
     const supabase = await createClient();
     let n = 0;
+    const failed: string[] = [];
     for (const id of parsed.data.mentionIds) {
       const { error } = await supabase.rpc("dismiss_mention", { p_mention_id: id, p_reason: parsed.data.reason });
-      if (!error) n++;
+      if (error) failed.push(plainDbError(error));
+      else n++;
     }
+    const total = parsed.data.mentionIds.length;
+    // Nothing dismissed is a failure, never "Dismissed (0 mentions)": the name is still there.
+    if (n === 0) return { ok: false, message: `The name was not dismissed. ${failed[0] ?? "Try again."}` };
     refresh();
     revalidatePath("/inbox");
+    if (failed.length)
+      return { ok: true, created: 0, needsReview: [], failed, message: `${n} of ${total} mentions dismissed. ${failed.length} not done: ${failed[0]}` };
     return { ok: true, created: 0, needsReview: [], failed: [], message: `Dismissed (${n} mention${n === 1 ? "" : "s"}); its suggestions were rejected and the name will not come back.` };
   } catch (err) {
     unstable_rethrow(err);

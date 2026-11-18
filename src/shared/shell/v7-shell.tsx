@@ -10,7 +10,6 @@ import { getUnreadNotifications } from "./notifications";
 import { MarkAllReadButton } from "./notifications-client";
 import { getScopeCountry, listScopeCountries } from "./scope";
 import {
-  AskButton,
   ContentColumn,
   MenuButton,
   MobileNavProvider,
@@ -61,7 +60,7 @@ export function V7Shell({ children, assistant }: { children: ReactNode; assistan
                 <Suspense fallback={<span className={s.crumb} />}>
                   <SectionCrumb />
                 </Suspense>
-                <AskButton />
+                {/* No separate "Ask" box (owner, 18 Nov 2026): it opened the same panel as the Researcher button. */}
                 <Link href="/add-page" className={kitStyles.btn}>
                   Add page
                 </Link>

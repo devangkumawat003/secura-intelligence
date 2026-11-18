@@ -234,12 +234,12 @@ export async function acceptAllAgreedAction(input: z.input<typeof acceptAllSchem
     if (accepted > 0) await refreshScore(accountId);
     refresh(accountId);
     if (accepted === 0) return { ok: false, message: firstError ?? STALE };
-    const skipped = groupKeys.length - accepted;
-    return {
-      ok: true,
-      count: accepted,
-      message: skipped > 0 ? `Accepted ${accepted}. ${skipped} changed meanwhile and wait for you.` : `Accepted ${accepted}.`,
-    };
+    const notDone = todo.length - accepted;
+    const changed = groupKeys.length - todo.length;
+    const parts = [`${accepted} of ${groupKeys.length} accepted.`];
+    if (notDone > 0) parts.push(`${notDone} not done: ${firstError ?? "Try again."}`);
+    if (changed > 0) parts.push(`${changed} changed meanwhile and wait for you.`);
+    return { ok: true, count: accepted, message: accepted === groupKeys.length ? `Accepted ${accepted}.` : parts.join(" ") };
   } catch (err) {
     return failed(err, "accept the answers");
   }

@@ -5,6 +5,7 @@ import { convertToModelMessages, isStepCount, streamText, type UIMessage } from 
 import { z } from "zod";
 import { aiProviderConfig, beginRun, finishRun, livePrompt, loadAiBudget, loadAiUsage, modelFor } from "@/modules/extraction/server";
 import type { Json } from "@/shared/db/types";
+import { plainCaught } from "@/shared/db-errors";
 import { createClient } from "@/shared/supabase/server";
 import { approvalFor } from "../rules/approval-policy";
 import { pageContext } from "../rules/page-context";
@@ -151,6 +152,7 @@ export async function researcherChatResponse(req: Request): Promise<Response> {
       });
       if (err) console.error("chat_save failed", err);
     },
-    onError: (error) => (error instanceof Error ? `The Researcher hit an error: ${error.message.slice(0, 200)}` : "The Researcher hit an error."),
+    // Plain words only: never a database message, code or timeout text (remediation plan Phase 2).
+    onError: (error) => `The Researcher hit an error. ${plainCaught(error, "Try again.").slice(0, 200)}`,
   });
 }

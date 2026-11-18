@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_RADAR_PARAMS, dueOrder, inTrialFollowUp, newsWatchRuns, isDue, parseRadarParams, radarBand, trialFollowUpWindow, watchCadenceDays, watchQueryLimit, type AccountStanding, type DockStageInput, type RadarBand } from "./radar";
+import { DEFAULT_RADAR_PARAMS, dueOrder, inTrialFollowUp, newsWatchRuns, isDue, parseRadarParams, radarBand, scheduledJobDue, trialFollowUpWindow, watchCadenceDays, watchQueryLimit, type AccountStanding, type DockStageInput, type RadarBand } from "./radar";
 
 describe("radar band (owner decision 20)", () => {
   const rows: [string, AccountStanding, RadarBand, number, number | null][] = [
@@ -91,4 +91,20 @@ describe("trial follow-up (Dock stage Pilot, Dock Radar trial recheck port)", ()
     delete older.trialFollowUp;
     expect(parseRadarParams(older).trialFollowUp).toEqual(DEFAULT_RADAR_PARAMS.trialFollowUp);
   });
+});
+
+describe("scheduledJobDue (remediation plan Phase 2)", () => {
+  const H = 3_600_000;
+  const now = 1_000 * H;
+  const rows: [string, number, number, number, boolean][] = [
+    ["never ran → due", 0, 24, 0, true],
+    ["ran 23 h ago, daily → not due", now - 23 * H, 24, 0, false],
+    ["ran 24 h ago, daily → due", now - 24 * H, 24, 0, true],
+    ["ran 2 h ago, but scoring finished after it → due", now - 2 * H, 24, now - 1 * H, true],
+    ["scoring finished before its last run → not due", now - 2 * H, 24, now - 3 * H, false],
+    ["monthly drift, ran 29 days ago → not due", now - 29 * 24 * H, 720, 0, false],
+  ];
+  it.each(rows)("%s", (_n, last, hours, after, due) => expect(scheduledJobDue(last, hours, now, after)).toBe(due));
+  it("defaults: detect_changes daily, ai_text every 6 h, ai_quality daily, ai_drift every 30 days", () =>
+    expect(parseRadarParams({ ...DEFAULT_RADAR_PARAMS, jobCadenceHours: undefined }).jobCadenceHours).toEqual({ detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720 }));
 });

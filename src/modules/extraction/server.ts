@@ -34,6 +34,7 @@ export { runAiQualityJob, runDriftJob, AI_QUALITY_JOB, AI_DRIFT_JOB, type Qualit
 // V7-10 AI text fields (S-local-43): writer, job, screen getters, Write now.
 export { writeAiText, buildInput, callTextModel, type WriteTextResult } from "./server/ai-text/generate";
 export { runAiTextJob, AI_TEXT_JOB, type AiTextJobResult } from "./server/ai-text/job";
+export { getEnglish, runTextTranslateJob, textHash, TEXT_TRANSLATE_JOB, type TextTranslateResult } from "./server/text-translations";
 export {
   getAccountBriefText,
   getSignalSummaries,

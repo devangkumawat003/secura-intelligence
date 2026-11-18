@@ -21,6 +21,8 @@ import {
   Tabs,
   Tag,
   TextLink,
+  parseSort,
+  tableSort,
   type BoardColumn,
   type Column,
 } from "@/shared/kit";
@@ -28,8 +30,8 @@ import { countryName, getScopeCountry, listScopeCountries } from "@/shared/shell
 import { LEAD_WORDS, PRIORITY_WORDS, V7_LEAD_WORDS as W } from "@/shared/ui/words";
 import { LEAD_STATES, type BoardColumnKey, type LeadState } from "../rules/board-column";
 import type { LeadMissingPart } from "../rules/qualification";
-import { DisqualifyButton, QualifyButton, type QualifyChoice } from "../ui/v7-lead-actions";
-import { canQualifyLeads, getLeadBoard, listLeads, type LeadBoardRow, type LeadListRow } from "./board";
+import { DisqualifyButton, QualifyButton, UndoDisqualifyButton, type QualifyChoice } from "../ui/v7-lead-actions";
+import { LEAD_SORT_KEYS, canQualifyLeads, getLeadBoard, listLeads, type LeadBoardRow, type LeadListRow, type LeadSortKey } from "./board";
 import { getLeadsPage } from "./queries";
 
 type SP = Record<string, string | string[] | undefined>;
@@ -63,13 +65,24 @@ async function qualifyChoices(candidateIds: Set<string>): Promise<QualifyChoice[
 }
 
 function NextStep({ r, canQualify }: { r: LeadListRow; canQualify: boolean }) {
-  if (r.deal) return <Muted>{W.withSales(crmWord(r.deal.system))}</Muted>;
+  if (r.deal)
+    return (
+      <span title={W.withSales(crmWord(r.deal.system))} style={{ whiteSpace: "nowrap" }}>
+        <Muted>{W.withSalesShort(crmWord(r.deal.system))}</Muted>
+      </span>
+    );
   if (r.leadState === "disqualified")
-    return <Muted>{W.disqualifiedOn(r.disqualifyReason ? LEAD_WORDS.disqualify[r.disqualifyReason] : "", formatDay(r.disqualifiedAt))}</Muted>;
+    return (
+      <Stack gap={1}>
+        <Muted>{W.disqualifiedOn(r.disqualifyReason ? LEAD_WORDS.disqualify[r.disqualifyReason] : "", formatDay(r.disqualifiedAt))}</Muted>
+        {canQualify && r.leadId && r.disqualifyReason !== "undone" ? <UndoDisqualifyButton leadId={r.leadId} accountName={r.name} /> : null}
+      </Stack>
+    );
   return (
     <Stack gap={1}>
       {r.next && !(r.next.kind === "qualify" && !canQualify) ? <TextLink href={r.next.href}>{PRIORITY_WORDS.actions[r.next.kind]}</TextLink> : r.next ? <span>{PRIORITY_WORDS.actions[r.next.kind]}</span> : <Muted>{PRIORITY_WORDS.noNextAction}</Muted>}
       {r.leadState === "mql" && r.leadId && canQualify ? <DisqualifyButton leadId={r.leadId} accountName={r.name} /> : null}
+      {r.leadState !== "mql" && canQualify ? <DisqualifyButton accountId={r.accountId} accountName={r.name} /> : null}
     </Stack>
   );
 }
@@ -101,11 +114,21 @@ function columns(canQualify: boolean, auto: Map<string, PendingAutoQualified>): 
         </Stack>
       ),
     },
-    { key: "tier", header: W.columns.tier, cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{W.tier(r.tier, r.score)}</span> },
-    { key: "evidence", header: W.columns.evidence, cell: (r) => <EvidenceLine value={r.evidence} /> },
-    { key: "missing", header: W.columns.missing, help: W.help.missing, cell: (r) => (r.leadState === "mql" ? W.missing.nothing : missingWord(r.missing)) },
-    { key: "next", header: W.columns.next, help: W.help.next, cell: (r) => <NextStep r={r} canQualify={canQualify} /> },
-    { key: "owner", header: W.columns.owner, cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{r.ownerName ?? <Muted>{W.noOwner}</Muted>}</span> },
+    {
+      key: "tier",
+      header: W.columns.tier,
+      cell: (r) => (
+        // Tier on its own line, the score under it (no "Tier 1 · 100" chain).
+        <span style={{ display: "flex", flexDirection: "column", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
+          <span>{W.tierShort(r.tier)}</span>
+          {r.tier !== null && r.score !== null ? <Small>{W.score(r.score)}</Small> : null}
+        </span>
+      ),
+    },
+    { key: "evidence", header: W.columns.evidence, sortable: false, cell: (r) => <EvidenceLine value={r.evidence} /> },
+    { key: "missing", header: W.columns.missing, help: W.help.missing, sortable: false, cell: (r) => (r.leadState === "mql" ? W.missing.nothing : missingWord(r.missing)) },
+    { key: "next", header: W.columns.next, help: W.help.next, sortable: false, cell: (r) => <NextStep r={r} canQualify={canQualify} /> },
+    // Owner column removed (owner, 18 Nov 2026: "we will add it later if needed").
   ];
 }
 
@@ -119,8 +142,19 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
   const v = lp.get("view");
   // Legacy `?show=all` (P7 Leads page) keeps its meaning: every row, disqualified included.
   const view = isState(v) ? v : lp.get("show") === "all" ? "all" : "open";
+  const sort = parseSort(lp, LEAD_SORT_KEYS, { key: "tier", dir: "asc" });
   const [list, countries, canQualify] = await Promise.all([
-    listLeads({ scopeCountry: scope, view, country: lp.get("country"), owner: lp.get("owner"), tier: lp.get("tier"), q: lp.get("q"), offset: lp.offset, limit: lp.pageSize }),
+    listLeads({
+      scopeCountry: scope,
+      view,
+      country: lp.get("country"),
+      owner: lp.get("owner"),
+      tier: lp.get("tier"),
+      q: lp.get("q"),
+      offset: lp.offset,
+      limit: lp.pageSize,
+      sort: { key: sort.key as LeadSortKey, dir: sort.dir }, // parseSort only returns LEAD_SORT_KEYS
+    }),
     listScopeCountries(),
     canQualifyLeads(),
   ]);
@@ -156,7 +190,6 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
         keep={["view", "show"]}
         selects={[
           ...(scope ? [] : [{ name: "country", label: W.filters.country, options: countries.map((c) => ({ value: c.code, label: c.name })) }]),
-          { name: "owner", label: W.filters.owner, options: list.ownerOptions },
           { name: "tier", label: W.filters.tier, options: Object.entries(W.tierOptions).map(([value, label]) => ({ value, label })) },
         ]}
         search={{ label: W.filters.search, placeholder: W.filters.searchPlaceholder }}
@@ -166,9 +199,24 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
         rows={list.rows}
         rowKey={(r) => r.accountId}
         columns={columns(canQualify, auto)}
+        sort={tableSort(lp, sort)}
         empty={filtered ? <EmptyState title={W.empty} action={<ClearFiltersButton keep={["view", "show"]} />} /> : <EmptyState title={W.emptyAll} />}
-        foot={<Pager page={lp.page} pageSize={lp.pageSize} total={list.total} hrefFor={(p) => lp.href({ page: p })} sortNote={W.sortNote} />}
-        howToRead={W.howToRead}
+        foot={
+          <Pager
+            page={lp.page}
+            pageSize={lp.pageSize}
+            total={list.total}
+            hrefFor={(p) => lp.href({ page: p })}
+            sortNote={sort.key === "tier" && sort.dir === "asc" ? W.sortNote : W.sortedBy(sort.key === "account" ? W.columns.account : W.columns.tier, sort.dir)}
+          />
+        }
+        howToRead={[
+          { term: "Account", text: "The agency, its type and country. An MQL shows the day it was qualified; one the Auto-accept job qualified says so, with Undo until a person keeps or undoes it." },
+          { term: "Tier", text: "Tier 1 when Fit and Intent both reach the cut-off (60), Tier 2 when one of them does, Tier 3 when neither does. The score under it is the average of Fit and Intent, from 0 to 100; the list sorts by tier, then score." },
+          { term: "Evidence", text: "The best evidence word among the account's own DJI dock facts; a word set by hand wins." },
+          { term: "Missing", text: "What the account still needs to be an MQL: a Verified DJI dock of its own at Pilot, Deployed or Expanded with proof from the last 24 months, an approachable champion, or Tier 1 or 2. An approachable champion is a Champion or Decision maker whose role was confirmed in the last 12 months, with no opted-out email and the agency not on the suppression list; no email is needed." },
+          { term: "Next step", text: "One suggested step worked out from what is missing; nothing runs until you click it. Only an approver or admin can qualify or disqualify an MQL, and disqualifying needs a reason. A disqualified row shows the reason and the day." },
+        ]}
       />
     </Stack>
   );

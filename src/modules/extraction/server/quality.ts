@@ -41,7 +41,7 @@ async function loadDecisions(db: Db, sinceIso: string): Promise<DecisionRow[]> {
   for (let from = 0; ; from += 1000) {
     const { data, error } = await db
       .from("research_answer")
-      .select("status, decided_at, run:ai_run(step), page:source_item(source_id)")
+      .select("status, decided_at, run:ai_run!research_answer_ai_run_fkey(step), page:source_item(source_id)")
       .eq("origin", "ai")
       .neq("status", "proposed")
       .gte("decided_at", sinceIso)

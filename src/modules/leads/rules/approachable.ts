@@ -69,3 +69,17 @@ export function checkApproachable(input: ApproachableInput): ApproachableResult 
 
   return { approachable: reasons.length === 0, reasons, email: usable?.email ?? null };
 }
+
+export type JobRow = { id: string; personId: string; accountId: string; startDate: string | null; endDate: string | null };
+
+/**
+ * The contact's current job, as `lead_gate` reads it: the champion's own employment row when it has one, else the
+ * person's job at the agency, ongoing first (end date empty), then the latest start. Dates are `YYYY-MM-DD`.
+ */
+export function currentJob<J extends JobRow>(jobs: readonly J[], champion: { employmentId: string | null; personId: string; accountId: string }): J | null {
+  if (champion.employmentId !== null) return jobs.find((j) => j.id === champion.employmentId) ?? null;
+  const mine = jobs.filter((j) => j.personId === champion.personId && j.accountId === champion.accountId);
+  const cmpNullsFirst = (a: string | null, b: string | null) => (a === b ? 0 : a === null ? -1 : b === null ? 1 : a < b ? -1 : 1);
+  const cmpDescNullsLast = (a: string | null, b: string | null) => (a === b ? 0 : a === null ? 1 : b === null ? -1 : a > b ? -1 : 1);
+  return [...mine].sort((a, b) => cmpNullsFirst(a.endDate, b.endDate) || cmpDescNullsLast(a.startDate, b.startDate))[0] ?? null;
+}

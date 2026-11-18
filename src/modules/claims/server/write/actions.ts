@@ -5,6 +5,7 @@ import { refresh } from "next/cache";
 import { z } from "zod";
 import { refreshScore } from "@/modules/accounts/server";
 import { requireUser } from "@/shared/auth/session";
+import { plainCaught } from "@/shared/db-errors";
 import { rescoreAgencies } from "@/shared/rescore";
 import type { Json } from "@/shared/db/types";
 import { createClient } from "@/shared/supabase/server";
@@ -205,7 +206,7 @@ export async function createClaimFromQuote(input: CreateClaimFromQuoteInput): Pr
         rows = data ?? [];
       }
     } else {
-      const twins = await findUndatedTwins(supabase, draft);
+      const twins = await findUndatedTwins(supabase, draft, d.itemId);
       if (twins.error) return { ok: false, kind: "error", message: twins.error };
       rows = twins.rows;
     }
@@ -348,7 +349,7 @@ export async function searchQuoteSubjects(input: z.input<typeof searchInput>): P
     return { ok: true, hits: await searchSubjectsQuery(supabase, parsed.data.kind, parsed.data.q) };
   } catch (err) {
     unstable_rethrow(err); // let Next's redirect / request-time signals through
-    return { ok: false, message: err instanceof Error ? err.message : "Search failed." };
+    return { ok: false, message: plainCaught(err, "Search failed. Try again.") };
   }
 }
 
@@ -364,6 +365,6 @@ export async function searchQuoteClaims(input: z.input<typeof claimSearchInput>)
     return { ok: true, hits: await searchClaimsQuery(supabase, parsed.data.q) };
   } catch (err) {
     unstable_rethrow(err); // let Next's redirect / request-time signals through
-    return { ok: false, message: err instanceof Error ? err.message : "Search failed." };
+    return { ok: false, message: plainCaught(err, "Search failed. Try again.") };
   }
 }

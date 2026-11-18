@@ -41,7 +41,8 @@ describe.skipIf(!runDbTests)("S-local-34 Leads board", { timeout: 180_000 }, () 
   }
   async function dock(account: string) {
     const claim = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: account, p_value: { vendor: "DJI", model: "Dock 3", count: 1 } });
-    const page = await addItem(member, `sl34/dock/${token()}`, "primary");
+    // S-local-64: a lead's dock needs a proof page dated in the last 24 months.
+    const page = await addItem(member, `sl34/dock/${token()}`, "primary", undefined, new Date().toISOString().slice(0, 10));
     await addEvidence(member, claim, page.item_id, "supports", "The agency operates one DJI Dock 3.");
     expect((await readClaim(member, claim)).confidence).toBe("verified");
     return claim;
@@ -49,7 +50,7 @@ describe.skipIf(!runDbTests)("S-local-34 Leads board", { timeout: 180_000 }, () 
   async function champion(account: string) {
     const personId = await newPerson(member);
     const job = expectData(await member.rpc("add_employment", { p_person_id: personId, p_account_id: account, p_title: "Captain" }), "add_employment");
-    expect((await member.rpc("verify_employment", { p_employment_id: job })).error).toBeNull();
+    expect((await member.rpc("verify_employment", { p_employment_id: job, p_reason: "checked on the agency website" })).error).toBeNull();
     expect((await member.rpc("add_person_email", { p_person_id: personId, p_email: `${token()}@agency.invalid`, p_status: "valid" })).error).toBeNull();
     const role = await newClaim(member, { p_claim_type: "person_role", p_subject_account_id: account, p_subject_person_id: personId, p_value: { roleTitle: "Drone program lead", proofType: "quoted" } });
     const page = await addItem(member, `sl34/role/${token()}`, "primary");
@@ -138,13 +139,14 @@ describe.skipIf(!runDbTests)("S-local-34 Leads board", { timeout: 180_000 }, () 
       expect(boardColumn(input)).toBe(row.board_column);
     }
     // missing parity with leadCandidate for the candidate (everything present) and the one-step account (no contact).
-    expect(leadCandidate({ agencyAccountId: oneStep, dockClaims: [{ id: "d", subjectAccountId: oneStep, confidence: "verified", value: { vendor: "DJI" } }], champions: [], tier: 1, now }).missing).toEqual(["approachable_champion"]);
+    expect(leadCandidate({ agencyAccountId: oneStep, dockClaims: [{ id: "d", subjectAccountId: oneStep, confidence: "verified", value: { vendor: "DJI" }, proofs: [{ quote: "The agency operates one DJI Dock 3.", publishDate: now }], eventDate: null }], champions: [], tier: 1, dockStage: null, now }).missing).toEqual(["approachable_champion"]);
     expect(
       leadCandidate({
         agencyAccountId: candidate.a,
-        dockClaims: [{ id: "d", subjectAccountId: candidate.a, confidence: "verified", value: { vendor: "DJI" } }],
+        dockClaims: [{ id: "d", subjectAccountId: candidate.a, confidence: "verified", value: { vendor: "DJI" }, proofs: [{ quote: "The agency operates one DJI Dock 3.", publishDate: now }], eventDate: null }],
         champions: [{ id: "c", contactStatus: "champion", emails: [{ email: "x@y.z", status: "valid", suppressed: false }], employment: { endDate: null, lastVerifiedAt: now }, accountSuppressed: false }],
         tier: 1,
+        dockStage: null,
         now,
       }).missing,
     ).toEqual([]);

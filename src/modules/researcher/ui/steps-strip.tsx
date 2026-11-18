@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Button, kitStyles as k } from "@/shared/kit";
+import { kitStyles as k } from "@/shared/kit";
 import s from "./researcher.module.css";
 import type { ToolOutput } from "../server/tools";
 
@@ -49,7 +49,7 @@ function inputLine(input: unknown): string {
   const i = input as Record<string, unknown>;
   const pick = i.query ?? i.url ?? i.region ?? i.domain ?? (Array.isArray(i.countries) ? i.countries.join(", ") : undefined) ?? i.words;
   const cc = typeof i.country === "string" ? i.country : "";
-  return [typeof pick === "string" ? pick : "", cc].filter(Boolean).join(" · ");
+  return [typeof pick === "string" ? pick : "", cc].filter(Boolean).join(", ");
 }
 
 /** "- Title https://… \n  snippet" lines from the search tools → rows. */
@@ -81,7 +81,7 @@ function StepDetail({ step }: { step: ToolStep }) {
   return (
     <div className={s.indent}>
       <span className={failed ? k.errorText : k.small}>
-        {[isRunning(step) ? `${words(step.tool).running}…` : words(step.tool).done.replace(/^./, (c) => c.toUpperCase()), inputLine(step.input)].filter(Boolean).join(" · ")}
+        {[isRunning(step) ? `${words(step.tool).running}…` : words(step.tool).done.replace(/^./, (c) => c.toUpperCase()), inputLine(step.input)].filter(Boolean).join(": ")}
       </span>
       {rows.length > 0 ? (
         <div className={k.stack} style={{ gap: "var(--s2)", paddingTop: "var(--s1)" }}>
@@ -90,7 +90,7 @@ function StepDetail({ step }: { step: ToolStep }) {
               <a href={r.url} target="_blank" rel="noreferrer noopener" className={k.small}>
                 {r.title.length > 90 ? `${r.title.slice(0, 87)}…` : r.title}
               </a>
-              <span className={k.small}>{[host(r.url), r.snippet && (r.snippet.length > 140 ? `${r.snippet.slice(0, 137)}…` : r.snippet)].filter(Boolean).join(" · ")}</span>
+              <span className={k.small}>{[host(r.url), r.snippet && (r.snippet.length > 140 ? `${r.snippet.slice(0, 137)}…` : r.snippet)].filter(Boolean).join(", ")}</span>
             </div>
           ))}
         </div>
@@ -107,7 +107,7 @@ export function StepsStrip({ steps }: { steps: ToolStep[] }) {
   const failed = steps.filter(isFailed);
   const counts = new Map<string, number>();
   for (const st of steps) counts.set(st.tool, (counts.get(st.tool) ?? 0) + 1);
-  const summary = [...counts.entries()].map(([tool, n]) => `${words(tool).done}${n > 1 ? ` (${n})` : ""}`).join(" · ");
+  const summary = [...counts.entries()].map(([tool, n]) => `${words(tool).done}${n > 1 ? ` (${n})` : ""}`).join(", ");
   const line = running ? `${words(running.tool).running}…${inputLine(running.input) ? ` ${inputLine(running.input)}` : ""}` : summary.replace(/^./, (c) => c.toUpperCase());
   const saved = steps
     .filter((st) => st.tool === "open_and_save" && !isFailed(st))
@@ -118,20 +118,28 @@ export function StepsStrip({ steps }: { steps: ToolStep[] }) {
 
   return (
     <div className={s.strip}>
-      <div className={s.stripHead}>
-        <span className={s.dot} data-state={running ? "running" : failed.length ? "failed" : "done"} aria-hidden="true" />
-        <span className={s.stripLine}>{line}</span>
-        <Button variant="text" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          {open ? "Hide steps" : `Show steps (${steps.length})`}
-        </Button>
-      </div>
+      {/* Claude-style tool line (owner, 18 Nov 2026): the whole line is the toggle, a chevron shows it opens. */}
+      <button
+        type="button"
+        className={s.stripHead}
+        aria-expanded={open}
+        aria-label={`${line}. ${open ? "Hide steps" : `Show steps (${steps.length})`}`}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {running ? <span className={s.dot} data-state="running" aria-hidden="true" /> : null}
+        <span className={s.stripLine} data-failed={failed.length ? "yes" : undefined}>
+          {line}
+          {!running ? <span className={s.stripCount}>{` ${steps.length} ${steps.length === 1 ? "step" : "steps"}`}</span> : null}
+        </span>
+        <span className={s.chevron} data-open={open ? "yes" : undefined} aria-hidden="true" />
+      </button>
       {!open && failed.map((st) => <StepDetail key={st.id} step={st} />)}
       {saved.length > 0 ? (
-        <p className={k.small} style={{ paddingLeft: "var(--s5)" }}>
+        <p className={k.small} style={{ margin: 0 }}>
           {"Saved: "}
           {saved.slice(0, 4).map((l, i) => (
             <span key={l.href}>
-              {i > 0 ? " · " : ""}
+              {i > 0 ? ", " : ""}
               <Link href={l.href}>{cut(l.label)}</Link>
             </span>
           ))}
@@ -139,17 +147,17 @@ export function StepsStrip({ steps }: { steps: ToolStep[] }) {
         </p>
       ) : null}
       {open ? (
-        <div className={k.stack} style={{ gap: "var(--s3)", paddingTop: "var(--s1)" }}>
+        <div className={s.stripSteps}>
           {steps.map((st) => (
             <StepDetail key={st.id} step={st} />
           ))}
         </div>
       ) : null}
       {!running && links.length > 0 ? (
-        <p className={k.small} style={{ paddingLeft: "var(--s5)" }}>
+        <p className={k.small} style={{ margin: 0 }}>
           {links.map((l, i) => (
             <span key={l.href}>
-              {i > 0 ? " · " : ""}
+              {i > 0 ? ", " : ""}
               <Link href={l.href}>{cut(l.label)}</Link>
             </span>
           ))}

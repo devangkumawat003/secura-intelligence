@@ -1,4 +1,5 @@
 import "server-only";
+import { plainErrorText, plainRpcError } from "@/shared/db-errors";
 import { createClient } from "@/shared/supabase/server";
 import { cleanText, contentHash } from "../../rules/content-hash";
 import { internalSourceAddress, type NonWebCaptureKind } from "../../rules/capture";
@@ -30,9 +31,7 @@ export const isAlreadyExists = (error: { message: string; statusCode?: string | 
   String(error.statusCode ?? "") === "409" || /already exists|duplicate/i.test(error.message);
 
 export function plainSourceError(error: { code?: string; message: string }, fallback: string): string {
-  if (error.code === "42501") return "You don't have permission to do this.";
-  if (error.code === "P0001" || error.code === "P0002" || error.code === "22023") return error.message;
-  return `${fallback}: ${error.message}`;
+  return plainRpcError(error, fallback);
 }
 
 export async function saveTextSource(input: SaveTextSourceInput): Promise<SaveSourceResult> {
@@ -47,7 +46,7 @@ export async function saveTextSource(input: SaveTextSourceInput): Promise<SaveSo
     .from(SNAPSHOT_BUCKET)
     .upload(path, new Blob([text], { type: "text/plain;charset=utf-8" }), { contentType: "text/plain; charset=utf-8", upsert: false });
   if (upload.error && !isAlreadyExists(upload.error as { message: string; statusCode?: string })) {
-    return { ok: false, message: `The text could not be stored: ${upload.error.message}` };
+    return { ok: false, message: plainErrorText(upload.error.message, "The text could not be stored. Try again.") };
   }
 
   const { data, error } = await supabase.rpc("add_source_item", {

@@ -23,4 +23,5 @@ export { default as kitStyles } from "./kit.module.css";
 export { listParams, type ListParams } from "./list-params";
 export { Field, Input, TextArea, Select, Checkbox } from "./forms";
 export { PAGE_SIZE } from "./list-params";
+export { parseSort, sortRows, tableSort, type SortDir, type SortState, type TableSort } from "./sort";
 export { ControlledModal } from "./dialog";

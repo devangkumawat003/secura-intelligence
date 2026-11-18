@@ -12,7 +12,9 @@ import {
   answerSetUrls,
   checkAnswerSet,
   checkQuote,
+  parseProofQuoteParams,
   type AnswerSet,
+  type ProofQuoteParams,
   type CheckedAnswer,
   type PagePublisher,
 } from "@/modules/extraction";
@@ -104,7 +106,23 @@ async function findPerson(supabase: Supabase, name: string, accountId: string): 
   return null;
 }
 
-async function importSet(supabase: Supabase, set: AnswerSet, index: number): Promise<ResearchSetResult> {
+/** The live proof-quote params (form labels, dock maker window), else the defaults. */
+async function proofQuoteParams(supabase: Supabase): Promise<ProofQuoteParams> {
+  const now = new Date().toISOString();
+  const { data } = await supabase
+    .from("rule_version")
+    .select("params")
+    .eq("rule", "proof_quote")
+    .eq("program", "dfr")
+    .lte("valid_from", now)
+    .or(`valid_to.is.null,valid_to.gt.${now}`)
+    .order("version", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return parseProofQuoteParams(data?.params);
+}
+
+async function importSet(supabase: Supabase, set: AnswerSet, index: number, params: ProofQuoteParams): Promise<ResearchSetResult> {
   const { pages, failed } = await savePages(set);
   const base: ResearchSetResult = {
     name: set.account.name,
@@ -122,7 +140,7 @@ async function importSet(supabase: Supabase, set: AnswerSet, index: number): Pro
   };
   if (pages.size === 0) return base;
 
-  const check = checkAnswerSet(set, (url) => pages.get(url)?.text ?? null);
+  const check = checkAnswerSet(set, (url) => pages.get(url)?.text ?? null, params);
   const rejected: ResearchRejectedRow[] = check.rejected.map((r) => ({
     question: r.row.question,
     field: r.row.field,
@@ -251,7 +269,8 @@ export async function importResearchAction(formData: FormData): Promise<Research
 
     const supabase = await createClient();
     const results: ResearchSetResult[] = [];
-    for (const [i, set] of sets.entries()) results.push(await importSet(supabase, set, i));
+    const params = await proofQuoteParams(supabase);
+    for (const [i, set] of sets.entries()) results.push(await importSet(supabase, set, i, params));
 
     const proposed = results.reduce((n, r) => n + r.proposed, 0);
     const waiting = results.filter((r) => r.status === "waiting_for_match").length;

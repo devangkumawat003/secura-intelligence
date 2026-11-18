@@ -7,6 +7,7 @@ import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import type { Json } from "@/shared/db/types";
 import { requireUser } from "@/shared/auth/session";
+import { plainErrorText } from "@/shared/db-errors";
 import { createClient } from "@/shared/supabase/server";
 import { FEED_SWITCHES, TRIAGE_STATUSES } from "../rules/vocab";
 import { ocdsConfigSchema } from "../rules/ocds";
@@ -129,7 +130,7 @@ export async function runFeedNowAction(input: { feedId: string }): Promise<Colle
     if (!id.success) return { ok: false, message: "Unknown feed." };
     const r = await runFeed(id.data, "ui");
     revalidate();
-    return r.status === "failed" ? { ok: false, message: r.message } : { ok: true, message: `${r.message}${r.alert ? ` Alert: ${r.alert}` : ""}` };
+    return r.status === "failed" ? { ok: false, message: plainErrorText(r.message, "The feed did not run. Try again.") } : { ok: true, message: `${r.message}${r.alert ? ` Alert: ${r.alert}` : ""}` };
   } catch (err) {
     return failed(err, "run the feed");
   }
@@ -140,8 +141,18 @@ export async function runDueFeedsAction(): Promise<CollectorActionResult> {
     if (!(await manager())) return { ok: false, message: "Only an approver or admin can run the feeds." };
     const r = await runDueFeeds({ trigger: "ui", limit: 10 });
     revalidate();
-    const ran = r.results.filter((x) => x.outcome === "started");
-    return { ok: true, message: `${r.due} feed${r.due === 1 ? "" : "s"} due; ran ${ran.length}: ${ran.map((x) => x.message).join(" ") || "nothing to do"}` };
+    const due = `${r.due} feed${r.due === 1 ? "" : "s"} due`;
+    if (r.due === 0) return { ok: true, message: `${due}; nothing to do.` };
+    const good = r.results.filter((x) => x.outcome === "started" && x.status !== "failed");
+    const notDone = r.results.filter((x) => !good.includes(x));
+    const why = (x: (typeof r.results)[number] | undefined) =>
+      x?.outcome === "disabled" ? "Switched off (the feed, its lane, or all feeds)." : plainErrorText(x?.message, "Try again.");
+    // Nothing ran, or every run failed: a failure, never "ran 0".
+    if (good.length === 0) return { ok: false, message: `${due}; none ran. ${why(notDone[0])}` };
+    return {
+      ok: true,
+      message: `${due}; ${good.length} of ${r.results.length} ran.${notDone.length ? ` ${notDone.length} not done: ${why(notDone[0])}` : ""} ${good.map((x) => x.message).join(" ")}`.trim(),
+    };
   } catch (err) {
     return failed(err, "run the due feeds");
   }
@@ -214,7 +225,7 @@ export async function researchAccountAction(input: { accountId: string; playbook
     if (!id.success || !isPlaybook(input.playbook)) return { ok: false, message: "Unknown agency or playbook." };
     const r = await researchAccount({ accountId: id.data, playbook: input.playbook, trigger: "ui" });
     revalidate();
-    return r.status === "failed" ? { ok: false, message: r.message } : { ok: true, message: r.message };
+    return r.status === "failed" ? { ok: false, message: plainErrorText(r.message, "The feed did not run. Try again.") } : { ok: true, message: r.message };
   } catch (err) {
     return failed(err, "run the research");
   }

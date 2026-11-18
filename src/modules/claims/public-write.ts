@@ -23,3 +23,5 @@ export {
   type FactWriteClient,
 } from "./server/write/from-proof";
 export { editFactAction, type EditFactInput } from "./server/write/edit";
+// S-local-68: the live proof-quote params (form labels, dock maker window) for other modules' accept paths.
+export { loadProofQuoteParams } from "./server/write/steps";

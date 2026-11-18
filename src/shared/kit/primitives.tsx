@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { HelpTipButton } from "./help-tip";
 import s from "./kit.module.css";
+import type { SortDir, TableSort } from "./sort";
 
 /**
  * V7 kit, server-friendly primitives (owner decision 18). Built from the
@@ -115,6 +116,36 @@ export function TextLink({ href, children, external }: { href: string; children:
 
 /* ---------------- pills: AI mark, Priority, role tag only ---------------- */
 
+/**
+ * A text shown in English first (S-local-70, owner 18 Nov 2026): the English with the AI mark (a machine translation,
+ * a reading aid), the original language under it in small muted text. Without an English version the original shows
+ * as is. `inline` keeps both on one line (e.g. inside a sentence or a header line).
+ */
+export function Translated({ original, english, inline = false }: { original: string; english?: string | null; inline?: boolean }) {
+  const en = english?.trim() && english.trim() !== original.trim() ? english.trim() : null;
+  if (!en) return <>{original}</>;
+  if (inline)
+    return (
+      <span title={`Original: ${original}`}>
+        <span className={s.ai} aria-label="Translated by AI">
+          AI
+        </span>{" "}
+        {en} <span className={s.small}>({original})</span>
+      </span>
+    );
+  return (
+    <span className={s.stack} style={{ gap: 2, minWidth: 0 }}>
+      <span>
+        <span className={s.ai} aria-label="Translated by AI">
+          AI
+        </span>{" "}
+        {en}
+      </span>
+      <span className={s.small}>{original}</span>
+    </span>
+  );
+}
+
 export function AiMark() {
   return (
     <span className={s.ai} aria-label="Written by AI">
@@ -226,6 +257,29 @@ export function FieldGrid({ fields }: { fields: KeyField[] }) {
           </dt>
           <dd className={s.fieldValue}>{f.value}</dd>
           {f.note ? <dd className={s.small} style={{ margin: 0 }}>{f.note}</dd> : null}
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/**
+ * Record detail rows (Salesforce record detail / HubSpot "About" pattern; owner, 18 Nov 2026): one row per answer,
+ * the label in a fixed left column and the answer on the right, a hairline between rows. Stacks on narrow cards.
+ */
+export function DetailList({ rows }: { rows: KeyField[] }) {
+  return (
+    <dl className={s.detailList}>
+      {rows.map((r) => (
+        <div key={r.label} className={s.detailRow}>
+          <dt className={s.detailLabel}>
+            {r.label}
+            {r.help ? <HelpTip text={r.help} /> : null}
+          </dt>
+          <dd className={s.detailValue}>
+            {r.value}
+            {r.note ? <div className={s.small}>{r.note}</div> : null}
+          </dd>
         </div>
       ))}
     </dl>
@@ -394,6 +448,36 @@ export function Switch({ on, label, disabled }: { on: boolean; label: string; di
 
 /* ---------------- tables ---------------- */
 
+/** One bullet in "How to read this table": the column (or idea) in bold, then one plain sentence. */
+export type HowToReadItem = { term: string; text: string };
+export type HowToReadInput = ReactNode | readonly HowToReadItem[];
+
+const isItemList = (v: HowToReadInput): v is readonly HowToReadItem[] =>
+  Array.isArray(v) && v.every((i) => typeof i === "object" && i !== null && "term" in i && "text" in i);
+
+/**
+ * "How to read this table" under every table (owner, 18 Nov 2026: bullet points, one per column). Collapsed by
+ * default with a chevron, so it never pushes the rows down; opened, it is a bulleted list.
+ */
+export function HowToRead({ items }: { items: HowToReadInput }) {
+  return (
+    <details className={s.howTo}>
+      <summary>How to read this table</summary>
+      {isItemList(items) ? (
+        <ul className={s.howToList}>
+          {items.map((i) => (
+            <li key={i.term}>
+              <b>{i.term}:</b> {i.text}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className={s.howToText}>{items}</div>
+      )}
+    </details>
+  );
+}
+
 export type Column<T> = {
   key: string;
   header: ReactNode;
@@ -401,7 +485,25 @@ export type Column<T> = {
   align?: "right";
   cell: (row: T) => ReactNode;
   width?: string;
+  /** Sortable when DataTable gets `sort`: the direction of the first click (numbers and dates usually "desc"). */
+  sortFirst?: SortDir;
+  /** Set false to keep a column out of sorting. */
+  sortable?: boolean;
 };
+
+/** Small up/down mark on a sortable header: both faint when off, one dark arrow when on. */
+function SortMark({ dir }: { dir: SortDir | null }) {
+  return (
+    <svg className={s.sortMark} width="10" height="14" viewBox="0 0 10 14" aria-hidden="true" focusable="false">
+      <path d="M5 1.5 8.5 5.5h-7z" data-on={dir === "asc" ? "yes" : undefined} />
+      <path d="M5 12.5 1.5 8.5h7z" data-on={dir === "desc" ? "yes" : undefined} />
+    </svg>
+  );
+}
+
+function headerLabel(header: ReactNode, fallback: string): string {
+  return typeof header === "string" ? header : fallback;
+}
 
 /**
  * A table in its own card (owner, 17 Nov 2026: every table sits in a defined
@@ -421,17 +523,21 @@ export function DataTable<T>({
   title,
   icon,
   action,
+  sort,
 }: {
   columns: Column<T>[];
   rows: T[];
   rowKey: (row: T) => string;
   empty?: ReactNode;
   foot?: ReactNode;
-  howToRead?: ReactNode;
+  /** "How to read this table": one bullet per column (`[{ term: column header, text: one plain line }]`), or free text. */
+  howToRead?: HowToReadInput;
   caption?: string;
   title?: ReactNode;
   icon?: ReactNode;
   action?: ReactNode;
+  /** URL-driven sorting (`parseSort` + `tableSort`): every column with `sortable !== false` gets a sort button. */
+  sort?: TableSort;
 }) {
   return (
     <TableCard title={title} icon={icon} action={action}>
@@ -440,12 +546,37 @@ export function DataTable<T>({
           {caption ? <caption className={s.visuallyHidden}>{caption}</caption> : null}
           <thead>
             <tr>
-              {columns.map((c) => (
-                <th key={c.key} className={c.align === "right" ? s.right : undefined} style={c.width ? { width: c.width } : undefined} scope="col">
-                  {c.header}
-                  {c.help ? <HelpTip text={c.help} /> : null}
-                </th>
-              ))}
+              {columns.map((c) => {
+                const canSort = sort !== undefined && c.sortable !== false;
+                const on = canSort && sort.key === c.key ? sort.dir : null;
+                const next: SortDir = on ? (on === "asc" ? "desc" : "asc") : (c.sortFirst ?? "asc");
+                const label = headerLabel(c.header, c.key);
+                return (
+                  <th
+                    key={c.key}
+                    className={c.align === "right" ? s.right : undefined}
+                    style={c.width ? { width: c.width } : undefined}
+                    scope="col"
+                    aria-sort={on === "asc" ? "ascending" : on === "desc" ? "descending" : undefined}
+                  >
+                    {canSort ? (
+                      <Link
+                        href={sort.href(c.key, next)}
+                        scroll={false}
+                        className={s.sortBtn}
+                        data-on={on ? "yes" : undefined}
+                        aria-label={`Sort by ${label}, ${next === "asc" ? "ascending" : "descending"}`}
+                      >
+                        {c.header}
+                        <SortMark dir={on} />
+                      </Link>
+                    ) : (
+                      c.header
+                    )}
+                    {c.help ? <HelpTip text={c.help} /> : null}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
@@ -468,7 +599,7 @@ export function DataTable<T>({
         </table>
       </div>
       {foot ? <div className={s.tableFoot}>{foot}</div> : null}
-      {howToRead ? <Disclosure summary="How to read this table">{howToRead}</Disclosure> : null}
+      {howToRead ? <HowToRead items={howToRead} /> : null}
     </TableCard>
   );
 }

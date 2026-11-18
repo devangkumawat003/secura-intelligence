@@ -1,7 +1,7 @@
 // Database errors from the champion RPCs in plain words (never a raw DB error).
+import { plainError } from "@/shared/db-errors";
 type DbError = { code?: string | null; message?: string | null; hint?: string | null };
 
-const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/\.?$/, ".") : s);
 
 export const CHAMPION_ERRORS = {
   notProven:
@@ -34,6 +34,6 @@ export function plainChampionError(error: DbError, opts: { approverOnly?: boolea
     case "22023":
       return CHAMPION_ERRORS.badValue;
     default:
-      return error.message ? sentence(error.message) : "Something went wrong.";
+      return plainError(error);
   }
 }

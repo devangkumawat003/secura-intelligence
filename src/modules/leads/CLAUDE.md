@@ -12,11 +12,12 @@
 - `leadCandidate()` only says an agency **meets** 9.12. A lead is created only when a person (the owner) qualifies it. No job and no AI creates, qualifies, disqualifies or progresses a lead.
 - Has a DJI Dock: a **Confirmed** `dock_deployment` claim at the agency itself, vendor DJI (first word, any case). A parent body's dock never counts (S-local-30, 10 Nov 2026; `v_dfr_account_profile.parent_dji_dock_proven` is context only). The claim is the anchor (`first_signal_claim_id`, FR-LOOP-1).
 - Approachable: champion Candidate+ (not Lost), a valid unsuppressed email, employment not ended and verified ≤ 12 months, agency not suppressed.
-- Scores well enough: the agency's effective SCUBA tier is in `qualifyingTiers` (1 or 2, owner decision 7, 30 Oct 2026). Tier 3 or no score → `missing` has `scuba_tier`. The caller passes `v_dfr_account_profile.tier`.
+- The dock is in use and recent (S-local-64, owner 18 Nov 2026): `dockLiveProblem` → `dji_dock_not_live` (every supporting quote is worded as a plan, or the agency's Dock stage is known and not Pilot / Deployed / Expanded) or `dji_dock_too_old` (newest proof page's publish date, else the fact's event date, older than 24 months or missing). No Dock stage yet → the dock fact's own words decide. `leadCandidate` picks a passing dock, else shows the closest failing one (`shownDockClaimId`) with its key.
+- Scores well enough: the agency's effective tier (Fit + Intent, rule 9.7 v2) is in `qualifyingTiers` (1 or 2). Tier 3 or no score → `missing` has `tier` (was `scuba_tier` until S-local-64). The caller passes `v_dfr_account_profile.tier`.
 - Disqualify needs a reason from `DISQUALIFY_REASONS`; `other` needs a note.
 - Progress is set **only from activity** (`progressFromActivity`), forward only, skipping allowed; never backwards. Pipeline entry and Disqualified are terminal.
 - One open lead per account + program. `isOpenLead` = not Disqualified (assumption: a pipeline entry stays open and keeps suppressing).
-- Thresholds (`verifiedWithinMonths`, `dockVendors`) come from `rule_version.params`; the defaults here are the starter values.
+- Thresholds come from `rule_version.params`: `'lead'` (`dockMaxMonths`, `dockStages`, `futureIntentPhrases`, S-local-64) and `'recheck'.employmentMonths` (`verifiedWithinMonths`); `server/queries.ts` `loadLeadParams` reads the live rows, the defaults here fill gaps. `dockVendors` stays the code default (owner decision 2).
 
 **Verify:** `npx vitest run src/modules/leads` and `npx eslint src/modules/leads`.
 
@@ -26,7 +27,7 @@
 
 ## P7: the Leads page and the lead record (31 Oct 2026)
 
-- **Server** (`server/queries.ts`): `getLeadsPage()` loads Tier 1/2 profiles, Proven `dock_deployment` facts (the agency's own), champions (not lost) with their emails and current job, `v_suppression_effective` and open leads, runs `leadCandidate` per agency and sorts into Qualified · Ready to qualify · Almost there (with `missing` in plain words from `LEAD_WORDS`) · Disqualified. `getAccountLead(accountId)` gives the same standing for one agency (account page › Lead card). Actions: `qualifyLeadAction({ accountId, championId, dockClaimId, note })`, `disqualifyLeadAction({ leadId, reason, note })`, each → the RPC, plain error from the hint (`scuba_tier`, `dock_claim`, `not_dji`, `champion`, `suppressed`, `open_lead`).
+- **Server** (`server/queries.ts`): `getLeadsPage()` loads Tier 1/2 profiles, Proven `dock_deployment` facts (the agency's own), champions (not lost) with their emails and current job, `v_suppression_effective` and open leads, runs `leadCandidate` per agency and sorts into Qualified · Ready to qualify · Almost there (with `missing` in plain words from `LEAD_WORDS`) · Disqualified. `getAccountLead(accountId)` gives the same standing for one agency (account page › Lead card). Actions: `qualifyLeadAction({ accountId, championId, dockClaimId, note })`, `disqualifyLeadAction({ leadId, reason, note })`, each → the RPC, plain error from the hint (`tier`, `dock_claim`, `not_dji`, `dji_dock_not_live`, `dji_dock_too_old`, `champion`, `suppressed`, `open_lead`).
 - **Database twin of 9.12:** `lead_gate` checks tier (`coalesce(fit_override, tier)` in 1/2), a Proven DJI dock fact of the agency itself (S-local-30), champion at this agency and not lost, no effective suppression; `qualify_lead` adds one open lead per account + program and `qualified_on`. The TS rule also checks the champion's email and the job's verification date, which the brief re-checks at Ready. Only people call these (`lead.qualify`); jobs and AI never do.
 - **UI** (`ui/leads-view.tsx`): `LeadsView` (sections, Qualify modal with champion + dock fact choice, Disqualify modal), `AccountLeadCard`. Words from `LEAD_WORDS` only; no rule numbers on screen. Qualified leads link to "Write the Champion Brief" (`/briefs?create=<leadId>`) or to the brief.
 - **Test:** `tests/db/p7-leads-briefs.test.ts` (gate refusals by hint, one open lead, disqualify + audit, anon).
@@ -50,3 +51,22 @@
 
 ## Owner decision 25 (17 Nov 2026): lead without email (S-local-55)
 - `lead_gate` and `v_lead_board` no longer need a valid email; an opted-out email blocks (hint `suppressed_email`). TS twin `checkApproachable`: reason `email_opted_out` replaces `no_valid_email`. DB test `p7-leads-briefs` ("a contact with no valid work email still qualifies").
+
+## Account Lead qualification card (18 Nov 2026, remediation plan Phase 1 item 4)
+- `server/account-qualification.ts`: `getAccountSuppression(accountId)` (unexpired agency `suppression` rows; a `crm:<system>` row is joined to its live `crm_link` record for the name, open_deal → `open_deal`, customer → `live`) and `getAccountQualification(accountId)` (`getAccountLead` + suppression + `canQualify`). Reads `suppression` and `crm_link` directly (read-only, same reason as `queries.ts`).
+- `server/account-lead-card.tsx`: `AccountLeadQualificationCard` (exported from `server.ts`, rendered on the account Overview). Groups `missing` keys into rows (dock: `confirmed_dji_dock`, `dji_dock_not_live`, `dji_dock_too_old`; contact: `approachable_champion`; tier: `scuba_tier` / `tier`); any other key gets its own Not met row with `ACCOUNT_LEAD_WORDS.missing[key]` or the generic `otherMissing`. Suppression is its own row, so `account_suppressed` is left out of the contact reasons. Tier 3 / unscored accounts are not checked by `loadStandings`: dock and contact say Not checked. An open lead shows its dock fact and champion (Flagged reasons from `recheck`) and Disqualify; Qualify only for a candidate. `QualifyButton` takes `triggerVariant` ("secondary" here).
+
+## S-local-64 (18 Nov 2026): the DJI dock's stage and age (remediation plan Phase 1 item 3)
+- Migration `20261119020000_s_local_64_lead_dock_age.sql`: `rule_version 'lead'` v1 (`dockMaxMonths` 24, `dockStages` pilot/deployed/expanded, `futureIntentPhrases` = `DEFAULT_FUTURE_INTENT_PHRASES`), `has_future_intent_words(text, text[])`, `lead_dock_problem(claim)`; `lead_gate` refuses with hint `dji_dock_not_live` / `dji_dock_too_old` (Tier hint now `tier`); `v_lead_board.missing` uses the same keys (columns unchanged; `dock_claim_id` is the best Verified DJI dock even when it fails).
+- The Dock stage is the precomputed `v_dfr_account_profile.dock_stage` (refreshed about 30 s after a person's change) in SQL and TS alike.
+- `loadStandings`: reads the dock facts' supporting quotes and page dates, the live `'lead'` / `'recheck'` params, and picks the contact's job like `lead_gate` (`currentJob`: own employment row, else ongoing first, then latest start). `getAccountLead` keeps its shape; `standing.missing` can now hold `dji_dock_not_live` / `dji_dock_too_old`, and `standing.dock` is then the failing dock.
+- Words: `LEAD_WORDS.missing`, `V7_LEAD_WORDS.missing` / `needs`, `V7_DASHBOARD_WORDS.part`; plain errors in `server/actions.ts`. Next step for both keys: `find_dock` (recommendations).
+- Not done: `LeadView.recheck` (FR-LOOP-6 flags on open leads) does not yet flag a lead whose dock became too old or not live; no open lead existed on dev on 18 Nov 2026.
+- DB test: `tests/db/s-local-64-lead-dock-age.test.ts`.
+
+## S-local-69: Disqualify any account (18 Nov 2026)
+
+- RPCs `disqualify_account(account, reason, note)` (closes the open MQL, or records a disqualified `lead` row with no champion / dock fact / qualifier) and `undo_disqualify(lead, note)`; both `lead.qualify`, people only, audited. `qualify_lead` refuses the Auto-accept user (hint `disqualified`) while a disqualification is in force, so `auto_qualify` never re-qualifies a person-disqualified or undone account. `v_lead_board` ignores undone disqualifications.
+- Actions `disqualifyAccountAction`, `undoDisqualifyAction` (`server/actions.ts`); form wrappers `disqualifyLeadFormAction` (posts `accountId` or `leadId`) and `undoDisqualifyFormAction`. `DisqualifyButton` takes `leadId` or `accountId`; `UndoDisqualifyButton` (hidden for reason `undone`).
+- The account's Lead qualification card shows Disqualify to approvers/admins on any account without an open MQL, and Undo when it is disqualified by a person; the Leads list shows Disqualify on non-MQL rows and Undo on Disqualified rows. `loadLeads` skips undone rows; `LeadView.championId` / `championName` can be null.
+- Test: `tests/db/s-local-69-disqualify-account.test.ts`.

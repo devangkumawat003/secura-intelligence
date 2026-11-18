@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { judgeQuote, sameDockVendor, datedTwinWindow, sameDockSite } from "./steps";
+import { judgeQuote } from "./steps";
 
 const PAGE = "The “Tagus Regional Guard” has been opera-\ntional with three docked drones since 18 June 2026.";
 
@@ -25,28 +25,19 @@ describe("judgeQuote: quote or nothing (FR-SIG-6, H8)", () => {
   });
 });
 
-describe("sameDockVendor: a dock is the same fact only with the same vendor", () => {
-  it.each([
-    ["same vendor", { vendor: "DJI" }, { vendor: "DJI" }, true],
-    ["case and spaces ignored", { vendor: " citymesh" }, { vendor: "Citymesh" }, true],
-    ["DJI is not Unknown", { vendor: "DJI" }, { vendor: "Unknown" }, false],
-    ["Citymesh is not DJI", { vendor: "Citymesh" }, { vendor: "DJI" }, false],
-    ["no value on the row", null, { vendor: "DJI" }, false],
-  ] as const)("%s", (_c, row, value, same) => expect(sameDockVendor(row, value)).toBe(same));
-});
+// The twin rules (rule 9.4) are tested in rules/fact-join.test.ts.
 
-describe("owner decision 25: dated twins combine", () => {
+describe("judgeQuote: a form label is never proof (S-local-68)", () => {
+  const TENDER = "Address for submission: https://tenders.example.org/1\nThe police seek a supplier of drone docking stations.";
   it.each([
-    ["2026-06-18", "day", { from: "2026-06-01", to: "2026-06-30" }],
-    ["2026-02-01", "month", { from: "2026-02-01", to: "2026-02-28" }],
-    ["2024-02-01", "month", { from: "2024-02-01", to: "2024-02-29" }],
-    ["2026-01-01", "year", { from: "2026-01-01", to: "2026-12-31" }],
-  ] as const)("window for %s (%s)", (date, precision, want) => expect(datedTwinWindow(date, precision)).toEqual(want));
-
-  it.each([
-    ["both empty", {}, {}, true],
-    ["one empty", { site: "Santarém" }, {}, true],
-    ["same, accents and case folded", { site: "Santarém" }, { site: "santarem" }, true],
-    ["different", { site: "Santarém" }, { site: "Lisboa" }, false],
-  ])("sameDockSite: %s", (_c, a, b, want) => expect(sameDockSite(a, b)).toBe(want));
+    ["Address for submission…", "Address for submission: https://tenders.example.org/1", false],
+    ["a normal tender sentence", "The police seek a supplier of drone docking stations.", true],
+  ])("%s", (_, quote, ok) => {
+    const r = judgeQuote(TENDER, quote);
+    expect(r.ok).toBe(ok);
+    if (!r.ok) expect(r.message).toContain("label from the notice form");
+  });
+  it("uses the given list (rule_version params)", () => {
+    expect(judgeQuote(TENDER, "The police seek a supplier of drone docking stations.", ["^\\s*the police seek"]).ok).toBe(false);
+  });
 });

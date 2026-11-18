@@ -44,14 +44,14 @@ async function main() {
       must(rule, "scoring rule");
       must(await member.rpc("save_account_score", { p_account_id: agency, p_fit: 80, p_intent: 80, p_breakdown: { items: [] }, p_rule_version_id: rule.data?.id ?? "" }), "score");
     }
-    const casePage = await addItem(member, `e2e/case-study/${token()}`, "primary");
+    const casePage = await addItem(member, `e2e/case-study/${token()}`, "primary", undefined, new Date().toISOString().slice(0, 10)); // S-local-64: dated proof
     const dock = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: agency, p_value: { vendor: "DJI", model: "Dock 2", count: 3 } });
     await addEvidence(member, dock, casePage.item_id, "supports", "The Guard operates three DJI Dock 2 docks.");
     check("dock fact Proven from a Primary page", (await readClaim(member, dock)).confidence === "verified");
 
     const person = await newPerson(member, `Commander Maria Costa ${token()}`);
     const job = expectData(await member.rpc("add_employment", { p_person_id: person, p_account_id: agency, p_title: "Commander, Drone Unit" }), "employment");
-    must(await member.rpc("verify_employment", { p_employment_id: job }), "verify");
+    must(await member.rpc("verify_employment", { p_employment_id: job, p_reason: "checked on the agency website" }), "verify");
     must(await member.rpc("add_person_email", { p_person_id: person, p_email: `${token()}@guard.invalid`, p_status: "valid" }), "email");
     const role = await newClaim(member, { p_claim_type: "person_role", p_subject_account_id: agency, p_subject_person_id: person, p_value: { roleTitle: "Commander, Drone Unit", proofType: "named_in_case_study" } });
     await addEvidence(member, role, casePage.item_id, "supports", "Commander Maria Costa leads the drone unit.");

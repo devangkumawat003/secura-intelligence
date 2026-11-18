@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
+import { plainErrorText } from "@/shared/db-errors";
 import { createClient } from "@/shared/supabase/server";
 import {
   MAX_FILE_BYTES,
@@ -59,8 +60,8 @@ async function extractText(type: FileType, bytes: Uint8Array): Promise<Extracted
     }
     return { ok: false, message: NO_READABLE_TEXT };
   } catch (err) {
-    const detail = err instanceof Error ? err.message : String(err);
-    return { ok: false, message: `The file could not be read (it may be damaged or password-protected): ${detail}` };
+    console.warn("saveFileSource: could not read the file", err);
+    return { ok: false, message: "The file could not be read (it may be damaged or password-protected)." };
   }
 }
 
@@ -86,7 +87,7 @@ export async function saveFileSource(input: SaveFileSourceInput): Promise<SaveSo
     .from(SNAPSHOT_BUCKET)
     .upload(path, new Blob([bytes], { type }), { contentType: type, upsert: false });
   if (upload.error && !isAlreadyExists(upload.error as { message: string; statusCode?: string })) {
-    return { ok: false, message: `The file could not be stored: ${upload.error.message}` };
+    return { ok: false, message: plainErrorText(upload.error.message, "The file could not be stored. Try again.") };
   }
 
   return saveTextSource({

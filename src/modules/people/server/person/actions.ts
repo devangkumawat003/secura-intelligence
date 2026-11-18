@@ -32,17 +32,31 @@ function done(message: string): PersonActionResult {
 
 // --- Jobs ---------------------------------------------------------------------
 
-const jobSchema = z.object({ employmentId: z.uuid() });
+const jobSchema = z
+  .object({
+    employmentId: z.uuid(),
+    claimId: z.uuid().optional(),
+    note: z.string().trim().max(500).optional(),
+  })
+  .refine((v) => (v.claimId ? !v.note : (v.note?.length ?? 0) >= 3), { message: "Pick a fact, or say where you checked the job." });
 
-/** "Still in this job": stamps last checked = now. */
+/**
+ * Verify job (S-local-61): from a fact (dated by its page) or checked today with a note on
+ * where. The RPC refuses an undated fact, a fact about someone else, and a check with neither.
+ */
 export async function verifyJobAction(input: z.input<typeof jobSchema>): Promise<PersonActionResult> {
   await requireUser();
   const parsed = jobSchema.safeParse(input);
-  if (!parsed.success) return INVALID;
+  if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? INVALID.message };
   const supabase = await createClient();
-  const { error } = await supabase.rpc("verify_employment", { p_employment_id: parsed.data.employmentId });
+  const { data, error } = await supabase.rpc("verify_employment", {
+    p_employment_id: parsed.data.employmentId,
+    p_claim_id: parsed.data.claimId,
+    p_reason: parsed.data.note,
+  });
   if (error) return { ok: false, message: plainPersonError(error) };
-  return done(PEOPLE_DONE_WORDS.jobVerified);
+  revalidatePath("/contacts/[id]", "layout");
+  return done(PEOPLE_DONE_WORDS.jobVerified(data ? data.slice(0, 10) : null));
 }
 
 const levelSchema = z.object({ employmentId: z.uuid(), level: z.enum(LEVELS) });

@@ -90,6 +90,26 @@ describe("answerScalar / readAnswerDate", () => {
 });
 
 describe("groupAnswers", () => {
+  it("two ungrouped AI rows (own keys since Phase 3) make two facts; the old shared key merged them", () => {
+    const one = ans({ question: "dock", field: "vendor", value: "DJI", groupKey: "ai:r:acc:row-1", origin: "ai" });
+    const two = ans({ question: "dock", field: "vendor", value: "Skydio", groupKey: "ai:r:acc:row-2", origin: "ai" });
+    expect(groupAnswers([one, two]).map((g) => g.fields.vendor)).toEqual(["DJI", "Skydio"]);
+    const shared = groupAnswers([{ ...one, groupKey: "ai:r:row" }, { ...two, groupKey: "ai:r:row" }]);
+    expect(shared).toHaveLength(1);
+  });
+
+  it("one key shared by rows about two people makes two facts", () => {
+    const OTHER = "00000000-0000-4000-8000-0000000000bb";
+    const groups = groupAnswers([
+      ans({ question: "people", field: "role", value: "Head of drones", groupKey: "ai:r:row", personId: PERSON }),
+      ans({ question: "people", field: "role", value: "Chief", groupKey: "ai:r:row", personId: OTHER }),
+    ]);
+    expect(groups.map((g) => [g.personId, g.fields.role])).toEqual([
+      [PERSON, "Head of drones"],
+      [OTHER, "Chief"],
+    ]);
+  });
+
   it("rows with one group key make one fact; the date joins it", () => {
     const date = ans({ question: "date", field: "date", value: "2026-06", groupKey: "g1", words: "since June 2026" });
     const groups = groupAnswers([...dockRows(), date]);

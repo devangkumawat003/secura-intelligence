@@ -2,18 +2,23 @@
 export * from "./rules/vocab";
 export {
   checkApproachable,
+  currentJob,
   DEFAULT_APPROACHABLE_PARAMS,
   NOT_APPROACHABLE_REASONS,
   type ApproachableInput,
   type ApproachableParams,
   type ApproachableResult,
+  type JobRow,
   type NotApproachableReason,
 } from "./rules/approachable";
 export {
   leadCandidate,
   isDockVendor,
+  dockLiveProblem,
+  dockProofDate,
   DEFAULT_LEAD_PARAMS,
   type DockClaimInput,
+  type DockLiveProblem,
   type LeadCandidateInput,
   type LeadCandidateResult,
   type LeadChampionInput,

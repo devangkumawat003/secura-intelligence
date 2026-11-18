@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button, Field, Modal, TextArea, kitStyles as s, useToast } from "@/shared/kit";
+import { plainCaught } from "@/shared/db-errors";
 import { EVENT_REVIEW_WORDS as W } from "@/shared/ui/words-v8-events";
 import { keepAllEventRowsAction, keepEventRowsAction, undoEventRowsAction, type EventReviewResult } from "../server/review-actions";
 
@@ -29,7 +30,7 @@ function useRun() {
           router.refresh();
         } else toast(r.message, "error");
       } catch (err) {
-        toast(err instanceof Error ? err.message : "Something went wrong.", "error");
+        toast(plainCaught(err), "error");
       }
     });
   return { pending, run };

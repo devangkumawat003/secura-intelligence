@@ -1,6 +1,7 @@
 import "server-only";
-import { vendorMentions } from "@/modules/claims";
-import { addProofToFactWith, createFactFromProofWith, type FactWriteClient } from "@/modules/claims/server";
+import { plainError } from "@/shared/db-errors";
+import { dockMakerMentions, vendorMentions, type TextSpan } from "@/modules/claims";
+import { addProofToFactWith, createFactFromProofWith, loadProofQuoteParams, type FactWriteClient } from "@/modules/claims/server";
 import { checkQuote, factEligibility, type AutoAcceptSkip } from "@/modules/extraction";
 import { readSnapshot } from "@/modules/extraction/server";
 import { conflictingGroupKeys, draftFromGroup, groupAnswers, type AnswerGroup, type FieldValue } from "../rules/answers";
@@ -33,7 +34,7 @@ export function acceptDbMessage(error: DbError): string {
     case "22023":
       return "One of the values is not allowed. Check and try again.";
     default:
-      return "Could not save the decision. Try again.";
+      return plainError(error, "Could not save the decision. Try again.");
   }
 }
 
@@ -60,7 +61,21 @@ export async function proofContextWith(db: AcceptDb, itemId: string, quote: stri
 async function pageVendorsFor(db: AcceptDb, group: AnswerGroup, edits: Record<string, FieldValue>) {
   if (group.question !== "dock" || typeof edits.vendor !== "string") return [];
   const text = await pageTextWith(db, group.sourceItemId);
-  return text ? vendorMentions(text) : [];
+  if (!text) return [];
+  // Remediation plan Phase 3 item 2: the sentence that proves the maker must be about THIS dock (its product, near
+  // its words, or naming its site), never the first mention anywhere on the page. A maker the page names only
+  // elsewhere is still offered to the person who picked it (a person decides), with that first sentence.
+  const anchors: TextSpan[] = [];
+  for (const a of group.answers) {
+    if (a.sourceItemId !== group.sourceItemId) continue;
+    const hit = checkQuote({ pageText: text, quote: a.words });
+    if (hit.found) anchors.push({ start: hit.start, end: hit.end });
+  }
+  const model = typeof group.fields.model === "string" ? group.fields.model : null;
+  const site = typeof group.fields.site === "string" ? group.fields.site : null;
+  const about = dockMakerMentions(text, { anchors, model, names: [site] }, await loadProofQuoteParams(db));
+  const named = new Set(about.map((m) => m.vendor.toLowerCase()));
+  return [...about, ...vendorMentions(text).filter((m) => !named.has(m.vendor.toLowerCase()))];
 }
 
 /** Creates the fact of one group (with edits) and marks its answers decided. */

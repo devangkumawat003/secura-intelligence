@@ -14,6 +14,7 @@ import {
   type ReactNode,
 } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { plainCaught } from "@/shared/db-errors";
 import s from "./kit.module.css";
 
 /**
@@ -301,12 +302,17 @@ export function ActionForm({
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  // Set at submit, before React re-renders: a second Enter or click in the same moment is ignored.
+  const busy = useRef(false);
   return (
     <form
       id={id}
       className={className}
       onSubmit={(e) => {
         e.preventDefault();
+        if (busy.current) return;
+        busy.current = true;
+        // Read the fields before the fieldset disables them (disabled fields are left out of FormData).
         const fd = new FormData(e.currentTarget);
         setError(null);
         start(async () => {
@@ -321,15 +327,20 @@ export function ActionForm({
               toast(r.error, "error");
             }
           } catch (err) {
-            const msg = err instanceof Error ? err.message : "Something went wrong.";
+            const msg = plainCaught(err);
             setError(msg);
             toast(msg, "error");
+          } finally {
+            busy.current = false;
           }
         });
       }}
       aria-busy={pending}
     >
-      {typeof children === "function" ? children(pending) : children}
+      {/* Every field and button is disabled while the action runs, so no form can be sent twice. */}
+      <fieldset disabled={pending} className={s.formFieldset}>
+        {typeof children === "function" ? children(pending) : children}
+      </fieldset>
       {error ? (
         <p className={s.errorText} role="alert">
           {error}

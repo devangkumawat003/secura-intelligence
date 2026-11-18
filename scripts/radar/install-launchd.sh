@@ -11,7 +11,8 @@ REPO=${0:A:h:h:h}
 AGENTS=~/Library/LaunchAgents
 LOGS=~/Library/Logs/secura
 TEMPLATE=$REPO/scripts/radar/launchd/agent.plist.template
-LANES=${RADAR_LANES:-news,web,registers,reading,indexing,scoring}
+# changes, aitext, aiquality, aidrift: the scheduled jobs (remediation plan Phase 2, S-local-66).
+LANES=${RADAR_LANES:-news,web,registers,reading,indexing,scoring,crm,changes,aitext,aiquality,aidrift,checks}
 uid=$(id -u)
 
 names=(com.secura.ai-proxy com.secura.radar com.secura.radar-summary com.secura.radar-check)

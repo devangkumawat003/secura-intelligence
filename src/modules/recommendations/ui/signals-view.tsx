@@ -2,12 +2,13 @@ import "server-only";
 import Link from "next/link";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
 import { listAppUsers } from "@/modules/admin/server";
-import { QuoteTranslate } from "@/modules/extraction";
+import { QuoteText } from "@/modules/extraction";
 import { WriteNowButton } from "@/modules/extraction/server";
 import { requireUser } from "@/shared/auth/session";
 import {
   AiText,
   DataTable,
+  DetailList,
   Drawer,
   EmptyState,
   FilterBar,
@@ -20,7 +21,6 @@ import {
   Pager,
   PriorityPill,
   QuickViews,
-  QuoteBlock,
   Small,
   Stack,
   Tag,
@@ -128,7 +128,13 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
             <Pager page={lp.page} pageSize={lp.pageSize} total={page.total} hrefFor={(p) => lp.href({ page: p })} />
           </>
         }
-        howToRead={W.howToRead}
+        howToRead={[
+          { term: W.columns.date, text: "When the change happened: the day a notice was published or a waiver issued, the day a stage moved or a contact joined or left. Signals from the last 15 months, newest first, not dated last." },
+          { term: W.columns.type, text: "Set by a rule: Money (tenders), New dock, Competitor, Waiver (a permission to fly, such as a council camera-drone permission), Check needed, Stage moved, Expansion, People or Event." },
+          { term: W.columns.account, text: "The account the signal is about; opens the side panel with the quote and the AI reason. Priority marks only the newest 10 Priority signals; the rest are rolled up by type and country under the Priority view. A name not matched to an account links to Match review." },
+          { term: W.columns.what, text: "One line written by code about what changed, such as a tender opened, a Dock stage moved or a contact joined." },
+          { term: W.columns.evidence, text: "Written by code: Official record for a tender or waiver, the evidence word and number of sources for a fact, else the account, contact or event record. Pending review means the record is not matched or reviewed yet and does not count as proof." },
+        ]}
       />
       {page.rollUp.length ? (
         <Stack gap={2}>
@@ -148,18 +154,10 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
   );
 }
 
-/** Label / value rows for the narrow drawer (board: label left, value right, hairline between). */
+/** Label / value rows for the narrow drawer: the kit's record detail rows (owner, 18 Nov 2026: label and value
+ *  pushed to opposite edges were hard to pair up). */
 function FactRows({ fields }: { fields: KeyField[] }) {
-  return (
-    <dl style={{ margin: 0 }}>
-      {fields.map((f) => (
-        <div key={f.label} style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "10px 0", borderBottom: "1px solid var(--hairline)" }}>
-          <dt style={{ color: "var(--muted)", flex: "none" }}>{f.label}</dt>
-          <dd style={{ margin: 0, textAlign: "right", minWidth: 0, overflowWrap: "anywhere" }}>{f.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
+  return <DetailList rows={fields} />;
 }
 
 function keyFields(d: SignalDetail): KeyField[] {
@@ -185,7 +183,6 @@ function keyFields(d: SignalDetail): KeyField[] {
     ];
   }
   return [
-    { label: W.keys.account, value: d.accountLabel },
     ...(country ? [{ label: W.keys.country, value: country }] : []),
     ...(d.agencyType ? [{ label: W.keys.agencyType, value: agencyLabel(d.agencyType) }] : []),
     { label: W.keys.date, value: d.occurredAt ? formatDay(d.occurredAt) : "—" },
@@ -215,8 +212,14 @@ async function SignalDrawer({ detail: d, closeHref }: { detail: SignalDetail | n
     : null;
   return (
     <Drawer
-      title={d.accountLabel}
-      subtitle={W.drawerEyebrow(d.typeLabel)}
+      // Owner, 18 Nov 2026: the signal itself is the title; the account (a link) and the type sit under it.
+      title={d.what}
+      subtitle={
+        <>
+          {d.accountId ? <Link href={`/accounts/${d.accountId}`}>{d.accountLabel}</Link> : d.accountLabel}
+          {`, ${d.typeLabel}`}
+        </>
+      }
       closeHref={closeHref}
       footer={
         <>
@@ -238,27 +241,26 @@ async function SignalDrawer({ detail: d, closeHref }: { detail: SignalDetail | n
         ) : tenderStatus ? (
           <span>{tenderStatus}</span>
         ) : null}
-        <FactRows fields={keyFields(d)} />
-        <Stack gap={2}>
-          <span>{d.what}</span>
-          {d.quote ? (
-            <>
-              <QuoteBlock quote={d.quote} source={d.sourceItemId ? <Link href={`/pages/${d.sourceItemId}`}>{d.evidence}</Link> : d.evidence} />
-              <QuoteTranslate text={d.quote} sourceItemId={d.sourceItemId} english={d.quoteEnglish} />
-            </>
-          ) : (
-            <Small>{d.evidence}</Small>
-          )}
-          {!d.reviewed ? <Small>{W.pendingReview}</Small> : null}
-          <Small>{d.ruleLine}</Small>
-          {!d.accountId ? <TextLink href="/review?tab=match">{W.matchReview}</TextLink> : null}
-          {d.reviewHref ? <TextLink href={d.reviewHref}>{W.reviewRecord}</TextLink> : null}
-        </Stack>
+        {d.quote ? (
+          <Stack gap={2}>
+            {/* English first, the original under it (owner, 18 Nov 2026). */}
+            <QuoteText text={d.quote} english={d.quoteEnglish} sourceItemId={d.sourceItemId} />
+            <Small>{d.sourceItemId ? <Link href={`/pages/${d.sourceItemId}`}>{d.evidence}</Link> : d.evidence}</Small>
+          </Stack>
+        ) : null}
         <Stack gap={1}>
           <H3>{W.whyItMatters}</H3>
           <AiText text={d.summary} />
           {canWrite && d.claimId && d.accountId ? <WriteNowButton step="signal_summary" itemKey={d.key} /> : null}
         </Stack>
+        <FactRows fields={keyFields(d)} />
+        {!d.reviewed || !d.accountId || d.reviewHref ? (
+          <Stack gap={1}>
+            {!d.reviewed ? <Small>{W.pendingReview}</Small> : null}
+            {!d.accountId ? <TextLink href="/review?tab=match">{W.matchReview}</TextLink> : null}
+            {d.reviewHref ? <TextLink href={d.reviewHref}>{W.reviewRecord}</TextLink> : null}
+          </Stack>
+        ) : null}
         {bidSection}
       </Stack>
     </Drawer>

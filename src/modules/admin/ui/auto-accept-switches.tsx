@@ -67,6 +67,10 @@ export async function AutoAcceptSwitchesView() {
       rows={rows}
       rowKey={(r) => r.key}
       columns={columns}
+      howToRead={[
+        { term: W.cols.name, text: "What the job accepts on its own, with a line on when. Facts, contact status, name matches and MQL qualification each run only while Auto-accept (all) is also on." },
+        { term: W.cols.switch, text: "Turns that part on or off. Only approvers and admins can change it; what was already added stays on its account with Keep and Undo." },
+      ]}
     />
   );
 }

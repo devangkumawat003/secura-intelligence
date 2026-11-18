@@ -161,3 +161,87 @@ describe("checkAnswerSet: unreadable words (ROT47 paywall text)", () => {
     expect(r.rejected[0]?.reason).toBe("words_unreadable");
   });
 });
+
+describe("checkAnswerSet: the maker of THIS dock (remediation plan Phase 3 item 2)", () => {
+  const URL = "https://example.be/nieuws/zone-drone";
+  const advert = "Shop the new DJI Mini 5 Pro today at our partner store.";
+  const ban = "Elsewhere, the city of Gent banned DJI drones from its parks.";
+  const DOCK = "The fire zone installed a docking station on the roof of the Moen fire station.";
+  const filler = " The council also approved new fire engines, a training centre and extra staff for the coming year.".repeat(5);
+  const page = (t: string) => (u: string) => (u === URL ? t : null);
+  const set = (rows: AnswerSet["answers"]): AnswerSet =>
+    answerSetSchema.parse({ account: { name: "Brandweerzone Fluvia", country: "BE", nameWords: "Brandweerzone Fluvia", sourceUrl: URL }, people: [], answers: rows });
+  const vendorRow = (words: string, value = "DJI"): AnswerSet["answers"][number] => ({ question: "dock", field: "vendor", value, words, sourceUrl: URL, group: "d1" });
+
+  const cases: [string, string, string, string | null, string][] = [
+    // name, page text, row words, expected words (null = maker Unknown), expected value
+    ["an advert sentence elsewhere on the page → Unknown", `${advert}\n\n${DOCK}${filler}\n\n${ban}`, DOCK, null, "Unknown"],
+    ["a ban story about another city, far away → Unknown", `${DOCK}${filler}\n\n${ban}`, DOCK, null, "Unknown"],
+    ["the maker in the next sentence of the same paragraph → kept", `${advert}\n\n${DOCK} The station houses a DJI aircraft.`, DOCK, "The station houses a DJI aircraft.", "DJI"],
+    ["a Matrice 3TD sentence far away → DJI (names the dock product)", `${DOCK}${filler}\n\nThe drone is a Matrice 3TD that launches on every 112 call.`, DOCK, "The drone is a Matrice 3TD that launches on every 112 call.", "DJI"],
+    ["a sentence naming this agency → kept", `${DOCK}${filler}\n\nBrandweerzone Fluvia chose DJI for the project.`, DOCK, "Brandweerzone Fluvia chose DJI for the project.", "DJI"],
+  ];
+  it.each(cases)("%s", (_, text, words, wantWords, wantValue) => {
+    const r = checkAnswerSet(set([vendorRow(words)]), page(text));
+    expect(r.rejected).toEqual([]);
+    const row = r.ok.find((o) => o.field === "vendor");
+    expect(row?.value).toBe(wantValue);
+    expect(row?.words).toBe(wantWords ?? words);
+    if (wantWords === null) expect(r.makerUnknown).toEqual([{ row: expect.objectContaining({ value: "DJI" }), from: "DJI" }]);
+    else expect(r.makerUnknown).toEqual([]);
+  });
+
+  it("the maker in the dock's own sentence is kept as it is", () => {
+    const words = "A DJI Dock 3 sits on the roof of the Moen fire station.";
+    const r = checkAnswerSet(set([vendorRow(words)]), page(`${advert}\n\n${words}`));
+    expect(r.ok[0]).toMatchObject({ value: "DJI", words });
+  });
+
+  it("words naming a Matrice 3TD prove DJI without the word DJI", () => {
+    const words = "A Matrice 3TD flies from the docking station on the roof of the Moen fire station.";
+    const r = checkAnswerSet(set([vendorRow(words)]), page(`${advert}\n\n${words}`));
+    expect(r.ok[0]).toMatchObject({ value: "DJI", words });
+  });
+
+  it("a product sentence for another dock model does not prove this dock's maker", () => {
+    const text = `${DOCK}${filler}\n\nThe neighbouring zone runs a DJI Dock 2.`;
+    const r = checkAnswerSet(set([vendorRow(DOCK), { question: "dock", field: "model", value: "Matrice 4TD", words: "Matrice 4TD", sourceUrl: URL, group: "d1" }]), page(`${text} It flies a Matrice 4TD.`));
+    // "Dock 2" is not the Matrice 4TD's dock (Dock 3); the Matrice 4TD sentence is.
+    expect(r.ok.find((o) => o.field === "vendor")?.words).toBe("It flies a Matrice 4TD.");
+  });
+
+  it("no dock words and no sentence about this dock → refused, as before", () => {
+    const words = "The fire zone bought new equipment.";
+    const r = checkAnswerSet(set([vendorRow(words)]), page(`${words}${filler}\n\n${ban}`));
+    expect(r.rejected[0]?.reason).toBe("value_not_in_words");
+  });
+
+  it("the window is a rule param: 0 characters keeps only the dock's own sentence", () => {
+    const text = `${DOCK} The station houses a DJI aircraft.`;
+    const r = checkAnswerSet(set([vendorRow(DOCK)]), page(text), { boilerplate: [], dockMakerWindowChars: 0 });
+    // The next sentence starts one space after the dock's words: 1 character > 0.
+    expect(r.ok[0]?.value).toBe("Unknown");
+  });
+});
+
+describe("checkAnswerSet: form labels are never proof (remediation plan Phase 3 item 4)", () => {
+  const URL = "https://ted.europa.eu/notice/123";
+  const TENDER =
+    "Address for submission: https://tenders.example.org/123\nA contract/lot is awarded: Yes\nThe Police Service of Northern Ireland seeks a supplier of drone docking stations, deadline 12 December 2026.";
+  const page = (u: string) => (u === URL ? TENDER : null);
+  const set = (rows: AnswerSet["answers"]): AnswerSet =>
+    answerSetSchema.parse({ account: { name: "PSNI", country: "GB", nameWords: "Police Service of Northern Ireland", sourceUrl: URL }, people: [], answers: rows });
+  const cases: [string, string, string, string | null][] = [
+    ["Address for submission", "tender.portal", "Address for submission: https://tenders.example.org/123", "boilerplate_quote"],
+    ["A contract/lot is awarded: Yes", "tender.title", "A contract/lot is awarded: Yes", "boilerplate_quote"],
+    ["a normal tender sentence", "tender.title", "seeks a supplier of drone docking stations", null],
+  ];
+  it.each(cases)("%s", (_, field, words, reason) => {
+    const value = field === "tender.title" && reason === null ? "supplier of drone docking stations" : field === "tender.title" ? "contract" : "https://tenders.example.org/123";
+    const r = checkAnswerSet(set([{ question: "money", field, value, words, sourceUrl: URL, group: "m1" }]), page);
+    if (reason) {
+      expect(r.ok).toEqual([]);
+      expect(r.rejected[0]?.reason).toBe(reason);
+    } else expect(r.rejected).toEqual([]);
+  });
+});

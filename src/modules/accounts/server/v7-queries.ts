@@ -106,7 +106,7 @@ export async function accountRowExtras(rows: AccountListRow[]): Promise<Map<stri
       .limit(2000),
     supabase.from("kundli_doc").select("account_id, version").in("account_id", ids).limit(1000),
     supabase.from("lead").select("id, account_id, status, brief_id").in("account_id", ids).neq("status", "disqualified").limit(1000),
-    supabase.from("v_tender_list").select("account_id, bid_stage, triage_status, word_sort").eq("lifecycle", "open").in("account_id", ids).limit(1000),
+    supabase.from("v_tender_list").select("id, account_id, bid_stage, triage_status, word_sort").eq("lifecycle", "open").in("account_id", ids).limit(1000),
     loadFreshnessParams(),
   ]);
   for (const r of [claimsRes, contactsRes, kundliRes, leadsRes, tendersRes]) if (r.error) throw new Error(`Could not load the account columns: ${r.error.message}`);
@@ -125,13 +125,14 @@ export async function accountRowExtras(rows: AccountListRow[]): Promise<Map<stri
     const top = contacts[0];
     const versions = (kundliRes.data ?? []).filter((k) => k.account_id === row.id).map((k) => k.version);
     const lead = (leadsRes.data ?? []).find((l) => l.account_id === row.id) ?? null;
-    const undecided = (tendersRes.data ?? []).filter(
+    const undecidedRows = (tendersRes.data ?? []).filter(
       (t) => t.account_id === row.id && (!t.bid_stage || t.bid_stage === "undecided") && t.triage_status !== "dismissed" && t.word_sort !== "noise",
-    ).length;
+    );
+    const undecided = undecidedRows.length;
     const missing: LeadMissingPart[] = [
       ...(row.djiDockProven ? [] : (["confirmed_dji_dock"] as const)),
       ...(contacts.some((c) => c.contact_status === "champion" || c.contact_status === "decision_maker") ? [] : (["approachable_champion"] as const)),
-      ...(row.tier === 1 || row.tier === 2 ? [] : (["scuba_tier"] as const)),
+      ...(row.tier === 1 || row.tier === 2 ? [] : (["tier"] as const)),
     ];
     const next = nextBestAction({
       accountId: row.id,
@@ -140,6 +141,7 @@ export async function accountRowExtras(rows: AccountListRow[]): Promise<Map<stri
       openLeadId: lead?.id ?? null,
       openLeadHasBrief: Boolean(lead?.brief_id),
       undecidedTenders: undecided,
+      undecidedTenderId: undecidedRows[0]?.id ?? null,
       pendingSuggestions: row.openAnswers,
       staleContactPersonId: null,
       unknownVendorDock: row.dockVendors.some((v) => v.vendor === "Unknown"),
@@ -355,7 +357,10 @@ export async function getAccountHistory(accountId: string): Promise<{ rows: Hist
     supabase.from("claim").select("id").eq("subject_account_id", accountId).limit(1000),
     supabase.from("champion").select("id").eq("agency_account_id", accountId).limit(500),
   ]);
-  const ids = [accountId, ...(claimsRes.data ?? []).map((c) => c.id), ...(champsRes.data ?? []).map((c) => c.id)].slice(0, 300);
+  // A failed read would leave the facts' and contacts' changes out without a word: show an error instead.
+  if (claimsRes.error) throw new Error(`Could not load the history: ${claimsRes.error.message}`);
+  if (champsRes.error) throw new Error(`Could not load the history: ${champsRes.error.message}`);
+  const ids = [accountId, ...claimsRes.data.map((c) => c.id), ...champsRes.data.map((c) => c.id)].slice(0, 300);
   const { data, error } = await supabase
     .from("audit_log")
     .select("id, at, entity_table, field, old_value, new_value, reason, actor_user_id, actor_source, source_item_id")

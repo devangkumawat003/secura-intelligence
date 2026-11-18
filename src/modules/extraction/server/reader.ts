@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { Json } from "@/shared/db/types";
 import { ANSWER_REJECT_WORDS, checkAnswerSet, type CheckedAnswer } from "../rules/answer-check";
 import { IMAGE_DROP_WORDS, limitImageAnswers } from "../rules/image-answers";
+import { aiGroupKey, aiGroupOwner } from "../rules/group-key";
 import { foldForMatch } from "../rules/grounding";
 import { NOT_AGENCY_WORDS, notAgencyKind } from "../rules/not-agency";
 import { checkQuote } from "../rules/quote-check";
@@ -20,6 +21,7 @@ import { readSnapshot, type Db } from "./db";
 import { loadPageImages } from "./page-images";
 import { livePrompt } from "./prompts";
 import { AiOffError, chatJson, modelFor, type AiProviderConfig } from "./provider";
+import { loadProofQuoteParams } from "./proof-quote-params";
 import { beginRun, finishRun, type DroppedRow } from "./runs";
 
 /**
@@ -175,6 +177,7 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
 
     let proposals = 0;
     const agencies: ReadPageResult["agencies"] = [];
+    const proofParams = await loadProofQuoteParams(db);
     // The page's country: its website ending (politiet.no → NO), else a region in its language tag (pt-PT → PT), else unknown.
     const langRegion = /^[a-z]{2,3}-([A-Za-z]{2})$/.exec(item.language ?? "")?.[1]?.toUpperCase() ?? null;
     const fallbackCountry = countryFromUrl(item.url) ?? langRegion ?? "ZZ";
@@ -187,7 +190,7 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
         continue;
       }
       // Each row is checked against the text of the item it cites: the page, or one of its images (S-local-53).
-      const checked = checkAnswerSet(set, (url) => itemOfUrl.get(url)?.text ?? null);
+      const checked = checkAnswerSet(set, (url) => itemOfUrl.get(url)?.text ?? null, proofParams);
       for (const r of checked.rejected) dropped.push({ question: r.row.question, field: r.row.field, value: String(r.row.value), reason: ANSWER_REJECT_WORDS[r.reason], detail: r.detail ?? null });
       // An image proves only a dock's maker and model; its rows form their own fact.
       const limited = limitImageAnswers(checked.ok, imageUrls);
@@ -221,7 +224,8 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
           // without the mention the name was lost; Review › Who leads pre-fills "Who is this?" from it (1 Nov 2026).
           for (const p of set.people) await markName(db, item.id, p.name, "person", text, null);
           let parked = 0;
-          for (const row of check.ok) {
+          const owner = aiGroupOwner(null, link.mentionId);
+          for (const [index, row] of check.ok.entries()) {
             const value: Json = row.value;
             const { error } = await db.rpc("propose_answer", {
               // The generated type wants a string; the SQL accepts null when a pending name (mention) owns the row (S-local-16).
@@ -236,7 +240,7 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
               p_quote_start: row.start,
               p_quote_end: row.end,
               p_origin: "ai",
-              p_group_key: `ai:${runId}:${row.group ?? "row"}`,
+              p_group_key: aiGroupKey({ runId, ownerId: owner, group: row.group, index }),
               p_ai_run_id: runId,
             });
             if (error) dropped.push({ question: row.question, field: row.field, value: String(row.value), reason: "could not be parked", detail: error.message });
@@ -261,7 +265,7 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
         }
       }
       let count = 0;
-      const propose = async (row: CheckedAnswer) => {
+      const propose = async (row: CheckedAnswer, index: number) => {
         const personId = row.question === "people" && row.person ? personIds.get(row.person) : undefined;
         if (row.question === "people" && !personId) {
           dropped.push({ question: row.question, field: row.field, value: String(row.value), reason: "the person is not matched yet (their name waits in To do)", detail: row.person ?? null });
@@ -281,13 +285,13 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
           p_origin: "ai",
           p_person_id: personId,
           // A contact status is decided on the Contact record, apart from the person's role fact (S-local-43).
-          p_group_key: row.field === "contact_status" ? `ai:${runId}:status:${personId}` : `ai:${runId}:${row.group ?? "row"}`,
+          p_group_key: row.field === "contact_status" ? `ai:${runId}:status:${personId}` : aiGroupKey({ runId, ownerId: accountId, group: row.group, index }),
           p_ai_run_id: runId,
         });
         if (error) dropped.push({ question: row.question, field: row.field, value: String(row.value), reason: "could not be proposed", detail: error.message });
         else count++;
       };
-      for (const row of check.ok) await propose(row);
+      for (const [index, row] of check.ok.entries()) await propose(row, index);
       proposals += count;
       agencies.push({ name: agency.name, accountId, proposals: count, waiting: false });
     }

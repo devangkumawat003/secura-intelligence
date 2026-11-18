@@ -39,6 +39,16 @@ export const radarParamsSchema = z.object({
   trialFollowUp: z
     .object({ afterMonths: z.number().int().min(0).max(36), windowDays: z.number().int().min(1).max(365), cadenceDays: z.number().int().min(1) })
     .default({ afterMonths: 3, windowDays: 30, cadenceDays: 1 }),
+  /**
+   * Hours between runs of the worker's scheduled jobs (remediation plan Phase 2, S-local-66): `detect_changes` (stage-move
+   * signals, History, notifications, stored priority; also runs as soon as the nightly `account_scoring` finishes),
+   * `ai_text` (AI summary lines; each run makes at most `ai_budget.pagesPerJob` calls, so it runs several times a day),
+   * `ai_quality` (the 70% acceptance and undo-rate auto-pause, FR-AIC-10, daily) and `ai_drift` (the live reader
+   * prompt re-runs the test set, PRD 15.2, monthly: it costs a model call per gold page).
+   */
+  jobCadenceHours: z
+    .object({ detectChanges: z.number().min(1), aiText: z.number().min(1), aiQuality: z.number().min(1), aiDrift: z.number().min(1) })
+    .default({ detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720 }),
 });
 export type RadarParams = z.infer<typeof radarParamsSchema>;
 
@@ -53,7 +63,17 @@ export const DEFAULT_RADAR_PARAMS: RadarParams = {
   firstRunDays: 365,
   newsWatchBands: ["priority", "tier3", "other"],
   trialFollowUp: { afterMonths: 3, windowDays: 30, cadenceDays: 1 },
+  jobCadenceHours: { detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720 },
 };
+
+/**
+ * Is a scheduled job due (remediation plan Phase 2)? Due when its last success is at least `cadenceHours` old, or when
+ * the job it follows (`afterMs`: the last success of e.g. `account_scoring`) finished after it. 0 = never ran.
+ */
+export function scheduledJobDue(lastMs: number, cadenceHours: number, nowMs: number, afterMs = 0): boolean {
+  if (afterMs > lastMs) return true;
+  return nowMs - lastMs >= cadenceHours * 3_600_000;
+}
 
 export function parseRadarParams(raw: unknown): RadarParams {
   const r = radarParamsSchema.safeParse(raw);

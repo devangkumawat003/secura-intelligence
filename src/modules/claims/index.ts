@@ -34,6 +34,30 @@ export {
   type ClaimValue,
   type ValidatedClaimDraft,
 } from "./rules/claim-types";
-export { DOCK_VENDOR_UNKNOWN, KNOWN_DOCK_VENDORS, isUnknownDockVendor, vendorMentions, type VendorMention } from "./rules/dock-vendor";
+export {
+  DEFAULT_DOCK_MAKER_PARAMS,
+  DOCK_VENDOR_UNKNOWN,
+  KNOWN_DOCK_VENDORS,
+  dockMakerMentions,
+  dockMakerSentence,
+  isUnknownDockVendor,
+  vendorMentions,
+  wordsNameMakersDock,
+  type DockMakerContext,
+  type DockMakerParams,
+  type TextSpan,
+  type VendorMention,
+} from "./rules/dock-vendor";
+export {
+  BOILERPLATE_QUOTE_MESSAGE,
+  BOILERPLATE_QUOTE_WORDS,
+  DEFAULT_BOILERPLATE_PATTERNS,
+  DEFAULT_PROOF_QUOTE_PARAMS,
+  boilerplateMatch,
+  isBoilerplateQuote,
+  parseProofQuoteParams,
+  proofQuoteParamsSchema,
+  type ProofQuoteParams,
+} from "./rules/proof-quote";
 export { factSentence, plainDate, proofExplanation, type FactSentenceInput, type ProofCounts } from "./rules/fact-words";
 export { factWhen, type FactWhenInput } from "./rules/fact-when";

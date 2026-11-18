@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkApproachable, type ApproachableInput } from "./approachable";
+import { checkApproachable, currentJob, type ApproachableInput, type JobRow } from "./approachable";
 
 const now = new Date("2026-10-29T00:00:00Z");
 const d = (iso: string) => new Date(iso);
@@ -117,5 +117,20 @@ describe("every failing condition is reported", () => {
       "not_verified_recently",
       "account_suppressed",
     ]);
+  });
+});
+
+describe("currentJob: the job lead_gate reads", () => {
+  const job = (id: string, over: Partial<JobRow> = {}): JobRow => ({ id, personId: "p1", accountId: "a1", startDate: null, endDate: null, ...over });
+  const who = { employmentId: null, personId: "p1", accountId: "a1" };
+  it.each([
+    ["the champion's own employment row wins", [job("j-old", { endDate: "2020-01-01" }), job("j-now")], { ...who, employmentId: "j-old" }, "j-old"],
+    ["ongoing before ended, whatever the id order", [job("a-ended", { endDate: "2025-01-01", startDate: "2024-01-01" }), job("z-now", { startDate: "2019-01-01" })], who, "z-now"],
+    ["two ongoing → the latest start", [job("j1", { startDate: "2019-01-01" }), job("j2", { startDate: "2023-05-01" })], who, "j2"],
+    ["no start date sorts last", [job("j1"), job("j2", { startDate: "2010-01-01" })], who, "j2"],
+    ["a job at another agency does not count", [job("j-other", { accountId: "a2" })], who, null],
+    ["no jobs", [], who, null],
+  ] as const)("%s", (_c, jobs, champion, expected) => {
+    expect(currentJob([...jobs], champion)?.id ?? null).toBe(expected);
   });
 });

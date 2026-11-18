@@ -6,11 +6,13 @@ import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
 import { getPersonCore, getPersonJobs } from "@/modules/people/server";
 import { jobCheckCounts } from "@/modules/people";
 import { getActiveBlock } from "@/modules/blocking/server";
-import { getContactSummaryText, WriteNowButton } from "@/modules/extraction/server";
+import { QuoteText } from "@/modules/extraction";
+import { getContactSummaryText, getEnglish, WriteNowButton } from "@/modules/extraction/server";
 import { EventRowProof, EventRowReview, PendingReviewMark } from "@/modules/events/server";
 import { requireUser } from "@/shared/auth/session";
 import {
   AiText,
+  Card,
   DataTable,
   EmptyState,
   EVIDENCE_WORD,
@@ -24,7 +26,6 @@ import {
   Pager,
   PlainList,
   QuickViews,
-  QuoteBlock,
   RecordLayout,
   RowCheckbox,
   Section,
@@ -36,6 +37,7 @@ import {
   Tabs,
   TextLink,
   Timeline,
+  Translated,
   H3,
   Row,
   ClearFiltersButton,
@@ -125,6 +127,22 @@ function columns(withAccount: boolean, ids: string[]): Column<ContactRow>[] {
   return cols;
 }
 
+/** "How to read this table", one bullet per column (owner, 18 Nov 2026). */
+function howToRead(withAccount: boolean) {
+  return [
+    { term: W.columns.name, text: "The person; Former when their job at this account has ended." },
+    { term: W.columns.title, text: "The job title as the saved page writes it." },
+    ...(withAccount ? [{ term: W.columns.account, text: "The account where the person works or worked." }] : []),
+    {
+      term: W.columns.status,
+      text: "Champion: spoke for drones in public and can influence buying. Decision maker: can influence buying, no pro-drone statement yet. Drone advocate: spoke for drones, no say in buying. A person sets the status, or the Auto-accept job accepts the AI's proposal with Undo on the account; a status the AI only proposed says Proposed by AI, and Not checked yet means neither.",
+    },
+    { term: W.columns.email, text: "Verified when the person has a work email checked as valid, Unverified when the only one found is risky, Not found when there is none." },
+    { term: W.columns.roleLastConfirmed, text: "The month the person's role at this account was last confirmed; Not dated when it never was." },
+    { term: W.columns.whereToMeet, text: "The next event edition, not yet ended, where the person is listed; No event known when there is none." },
+  ];
+}
+
 function csvRows(rows: ContactRow[]) {
   return rows.map((r) => ({
     key: rowKey(r),
@@ -195,7 +213,7 @@ export async function ContactsListPanel({ searchParams }: { searchParams: SP }) 
             )
           }
           foot={<Pager page={lp.page} pageSize={lp.pageSize} total={list.total} hrefFor={(p) => lp.href({ page: p })} sortNote={W.sortNote} />}
-          howToRead={W.howToRead}
+          howToRead={howToRead(true)}
         />
       </ContactsSelection>
     </>
@@ -234,7 +252,7 @@ export async function AccountContactsPanel({
         columns={columns(false, ids)}
         empty={<EmptyState title={W.emptyAll} />}
         foot={<span>{W.accFoot(rows.length)}</span>}
-        howToRead={W.accHowToRead}
+        howToRead={howToRead(false)}
       />
     </ContactsSelection>
   );
@@ -244,7 +262,7 @@ export async function AccountContactsPanel({
 
 export type ContactTab = "overview" | "activity" | "history";
 
-function FactItem({ f }: { f: ContactFact }) {
+function FactItem({ f, english }: { f: ContactFact; english?: string | null }) {
   const evidence = `${f.sourceLabel ?? ""}${f.sourceLabel ? ", " : ""}${W.source(f.sources)} · ${EVIDENCE_WORD[f.confidence]}${f.setByHand ? " · Set by hand" : ""}`;
   const source = f.sourceUrl ? (
     <a href={f.sourceUrl} target="_blank" rel="noreferrer">
@@ -255,7 +273,18 @@ function FactItem({ f }: { f: ContactFact }) {
   );
   return (
     <article style={{ padding: "12px 0", borderBottom: "1px solid var(--hairline)" }}>
-      {f.quote ? <QuoteBlock quote={f.quote} english={f.quoteEnglish} source={source} /> : <Stack gap={1}><span>{f.sentence}</span><Small>{source}</Small></Stack>}
+      {f.quote ? (
+        // English first, the original under it (owner, 18 Nov 2026; S-local-70).
+        <Stack gap={1}>
+          <QuoteText text={f.quote} english={f.quoteEnglish ?? english ?? null} sourceItemId={null} />
+          <Small>{source}</Small>
+        </Stack>
+      ) : (
+        <Stack gap={1}>
+          <span>{f.sentence}</span>
+          <Small>{source}</Small>
+        </Stack>
+      )}
     </article>
   );
 }
@@ -284,6 +313,8 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
   const main = rows[0] ?? null;
   const setBy = main?.status && main.origin === "manual" ? await userName(main.setBy) : null;
   const base = `/contacts/${person.id}`;
+  // S-local-70: English for the titles on this page (header now; jobs and colleagues below add theirs).
+  const titleEnglish = await getEnglish(rows.map((r) => r.title));
   const country = countryName(main?.countryCode ?? person.countryCode);
 
   const header = (
@@ -292,7 +323,12 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
       description={
         main ? (
           <span>
-            {main.title ? `${main.title} at ` : ""}
+            {main.title ? (
+              <>
+                <Translated original={main.title} english={titleEnglish.get(main.title)} inline />
+                {" at "}
+              </>
+            ) : null}
             <Link href={`/accounts/${main.accountId}`}>{main.accountName}</Link>
             {country ? `, ${country}` : ""}
           </span>
@@ -401,30 +437,47 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
     ]);
     const canWrite = (user.tokenRole === "approver" || user.tokenRole === "admin") && facts.length > 0;
     const step = nextStep(main);
+    const english = await getEnglish([...jobs.map((j) => j.title ?? j.titleNative), ...colleagues.map((c) => c.title), ...facts.filter((f) => !f.quoteEnglish).map((f) => f.quote)]);
     body = (
       <RecordLayout
         main={
           <Stack gap={5}>
-            <Section title={W.sections.summary} action={canWrite ? <WriteNowButton step="contact_summary" itemKey={person.id} /> : undefined}>
+            {/* Owner, 18 Nov 2026: every section is a card, so the page has clear blocks. */}
+            <Card title={W.sections.summary} action={canWrite ? <WriteNowButton step="contact_summary" itemKey={person.id} /> : undefined}>
               <AiText text={summary} />
-            </Section>
-            <Section title={W.sections.facts}>{facts.length ? facts.map((f) => <FactItem key={f.id} f={f} />) : <Muted>{W.noFacts}</Muted>}</Section>
-            <Section title={W.sections.nextStep} action={<TextLink href="/researcher">{W.askAgent}</TextLink>}>
+            </Card>
+            <Card title={W.sections.facts}>
+              {facts.length ? (
+                <div className={ks.factList}>
+                  {facts.map((f) => (
+                    <FactItem key={f.id} f={f} english={f.quote ? english.get(f.quote) : null} />
+                  ))}
+                </div>
+              ) : (
+                <Muted>{W.noFacts}</Muted>
+              )}
+            </Card>
+            <Card title={W.sections.nextStep} action={<TextLink href="/researcher">{W.askAgent}</TextLink>}>
               {step ? <span>{step}</span> : <Muted>—</Muted>}
-            </Section>
-            <Section title={W.sections.jobs}>
+            </Card>
+            <Card title={W.sections.jobs}>
               {jobs.length ? (
                 <PlainList>
                   {jobs.map((j) => (
                     <li key={j.id}>
                       <Stack gap={1}>
                         <span>
-                          {j.title ?? j.titleNative ?? "—"} · <Link href={`/accounts/${j.accountId}`}>{j.accountName}</Link>
+                          {j.title ?? j.titleNative ? <Translated original={(j.title ?? j.titleNative) as string} english={english.get((j.title ?? j.titleNative) as string)} /> : "—"}
                         </span>
+                        <Link href={`/accounts/${j.accountId}`}>{j.accountName}</Link>
                         <Small>
                           {[j.period, j.isCurrent ? null : W.former, j.lastChecked ? `${W.columns.roleLastConfirmed}: ${j.lastChecked}` : null].filter(Boolean).join(" · ")}
                         </Small>
-                        {j.isCurrent ? <VerifyJobButton employmentId={j.id} facts={jobProofFacts(facts, j.accountId)} /> : null}
+                        {j.isCurrent ? (
+                          <div style={{ alignSelf: "flex-start" }}>
+                            <VerifyJobButton employmentId={j.id} facts={jobProofFacts(facts, j.accountId)} />
+                          </div>
+                        ) : null}
                       </Stack>
                     </li>
                   ))}
@@ -432,8 +485,8 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
               ) : (
                 <Muted>{W.noJobs}</Muted>
               )}
-            </Section>
-            <Section title={W.sections.events}>
+            </Card>
+            <Card title={W.sections.events}>
               {appearances.length ? (
                 <PlainList>
                   {appearances.map((a) => (
@@ -457,7 +510,7 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
               ) : (
                 <Muted>{W.noEvents}</Muted>
               )}
-            </Section>
+            </Card>
           </Stack>
         }
         rail={
@@ -474,7 +527,11 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
                     <li key={c.personId}>
                       <Stack gap={1}>
                         <Link href={`/contacts/${c.personId}`}>{c.name}</Link>
-                        {c.title ? <Small>{c.title}</Small> : null}
+                        {c.title ? (
+                          <Small>
+                            <Translated original={c.title} english={english.get(c.title)} />
+                          </Small>
+                        ) : null}
                       </Stack>
                     </li>
                   ))}
@@ -555,7 +612,7 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
     <>
       {header}
       {statusLine}
-      {keyFields}
+      {keyFields ? <Card>{keyFields}</Card> : null}
       {tabs}
       {body}
     </>

@@ -5,6 +5,7 @@ import type { Database } from "@/shared/db/types";
 import { publicEnv } from "@/shared/env";
 import { serverEnv } from "@/shared/server-env";
 import { createAdminClient } from "@/shared/supabase/admin";
+import { WITH_SALES_COLUMNS, withSalesAccountIds } from "@/shared/with-sales";
 import { contactStatusEligibility, jobCheckFromPage, nameAutoLink, type AutoAcceptSkip } from "../rules/auto-accept";
 
 /**
@@ -351,6 +352,13 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
         const report = result.accounts.find((r) => r.accountId === accountId);
         const open = await admin.from("lead").select("id").eq("account_id", accountId).neq("status", "disqualified").limit(1);
         if ((open.data ?? []).length) continue;
+        // With sales (owner, 18 Nov 2026): an open FlytForce deal or a live FlytForce customer never becomes an MQL.
+        const crm = await admin.from("crm_link").select(WITH_SALES_COLUMNS).eq("account_id", accountId).eq("crm_system", "flytforce").is("gone_at", null);
+        if (crm.error) throw new Error(`FlytForce records: ${crm.error.message}`);
+        if (withSalesAccountIds(crm.data ?? []).size) {
+          if (report) report.mql = "with sales in FlytForce";
+          continue;
+        }
         const docks = await admin
           .from("claim")
           .select("id, value, confidence, confidence_override")

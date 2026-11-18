@@ -1,7 +1,7 @@
 // Turn a database error into plain words for the UI (never a raw DB error).
+import { plainError } from "@/shared/db-errors";
 type DbError = { code?: string | null; message?: string | null };
 
-const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/\.?$/, ".") : s);
 
 export function plainDbError(error: DbError, fallback = "Something went wrong."): string {
   switch (error.code) {
@@ -17,6 +17,6 @@ export function plainDbError(error: DbError, fallback = "Something went wrong.")
     case "22023":
       return "One of the values has the wrong format.";
     default:
-      return error.message ? sentence(error.message) : fallback;
+      return plainError(error, fallback);
   }
 }

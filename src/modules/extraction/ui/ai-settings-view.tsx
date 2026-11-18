@@ -260,6 +260,15 @@ export function AiLogsView({ runs }: { runs: AiRunsPage }) {
           { key: "time", header: S.time, cell: (r) => <span className={k.small}>{r.startedAt}</span> },
         ]}
         foot={<Pager page={runs.page} pageSize={runs.pageSize} total={runs.total} hrefFor={(n) => pageHref(runs, n)} />}
+        howToRead={[
+          { term: S.status, text: "Running, Succeeded, Failed or Skipped. Failed runs show in red." },
+          { term: S.feature, text: "The AI feature that ran." },
+          { term: S.source, text: "The saved page the run read, or the account it worked on when there is no page. A failed run shows its error under it." },
+          { term: S.suggestions, text: "How many AI suggestions the run made." },
+          { term: S.failedValidation, text: "How many of the AI's answers were refused by the checks, for example a quote not found on the page." },
+          { term: S.cost, text: "What the model call cost in US dollars; a dash means no cost was recorded." },
+          { term: S.time, text: "When the run started. The newest run is at the top, 25 to a page." },
+        ]}
       />
     </Stack>
   );

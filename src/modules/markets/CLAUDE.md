@@ -27,3 +27,5 @@
 **Loader:** `npx tsx --env-file=.env.local scripts/research/load-country-facts.ts --dry` then without `--dry` (as the DB-test approver). Report generator: `scripts/research/report-eu/run.sh` step 6 uploads a Ready version (`report-eu/upload.mts`).
 
 **Verify:** `npx vitest run src/modules/markets`; DB `RUN_DB_TESTS=1 npx vitest run tests/db/v7-markets.test.ts tests/db/v7-messaging.test.ts` (RLS, role refusals, TS ↔ view parity, scenario on test codes QX / QY); smoke paths in `scripts/smoke/render.ts`.
+
+**Remediation plan Phase 2 (19 Nov 2026):** `getDockAccounts` throws when its stage or parent read fails, and the open dock tenders throw when the superseded check fails (were: rows shown with blanks).

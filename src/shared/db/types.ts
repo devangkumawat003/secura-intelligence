@@ -4707,6 +4707,60 @@ export type Database = {
           },
         ]
       }
+      data_check: {
+        Row: {
+          computed_in: string
+          error: string | null
+          id: string
+          key: string
+          last_run_at: string | null
+          node: string
+          row_count: number | null
+          rule_version_id: string | null
+          sample: Json
+          updated_at: string
+        }
+        Insert: {
+          computed_in: string
+          error?: string | null
+          id?: string
+          key: string
+          last_run_at?: string | null
+          node: string
+          row_count?: number | null
+          rule_version_id?: string | null
+          sample?: Json
+          updated_at?: string
+        }
+        Update: {
+          computed_in?: string
+          error?: string | null
+          id?: string
+          key?: string
+          last_run_at?: string | null
+          node?: string
+          row_count?: number | null
+          rule_version_id?: string | null
+          sample?: Json
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "data_check_rule_version_id_fkey"
+            columns: ["rule_version_id"]
+            isOneToOne: false
+            referencedRelation: "rule_version"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "data_check_rule_version_id_fkey"
+            columns: ["rule_version_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_market"
+            referencedColumns: ["rule_version_id"]
+          },
+        ]
+      }
       employment: {
         Row: {
           accept_batch_id: string | null
@@ -7122,18 +7176,21 @@ export type Database = {
           accept_batch_id: string | null
           account_id: string
           brief_id: string | null
-          champion_id: string
+          champion_id: string | null
           created_at: string
           crm_deal_ref: string | null
           disqualified_at: string | null
           disqualified_by: string | null
           disqualify_note: string | null
           disqualify_reason: string | null
-          first_signal_claim_id: string
+          disqualify_undo_note: string | null
+          disqualify_undone_at: string | null
+          disqualify_undone_by: string | null
+          first_signal_claim_id: string | null
           id: string
           program: string
           qualified_at: string
-          qualified_by_user_id: string
+          qualified_by_user_id: string | null
           qualified_on: Json
           status: string
           updated_at: string
@@ -7142,18 +7199,21 @@ export type Database = {
           accept_batch_id?: string | null
           account_id: string
           brief_id?: string | null
-          champion_id: string
+          champion_id?: string | null
           created_at?: string
           crm_deal_ref?: string | null
           disqualified_at?: string | null
           disqualified_by?: string | null
           disqualify_note?: string | null
           disqualify_reason?: string | null
-          first_signal_claim_id: string
+          disqualify_undo_note?: string | null
+          disqualify_undone_at?: string | null
+          disqualify_undone_by?: string | null
+          first_signal_claim_id?: string | null
           id?: string
           program?: string
           qualified_at?: string
-          qualified_by_user_id: string
+          qualified_by_user_id?: string | null
           qualified_on?: Json
           status?: string
           updated_at?: string
@@ -7162,18 +7222,21 @@ export type Database = {
           accept_batch_id?: string | null
           account_id?: string
           brief_id?: string | null
-          champion_id?: string
+          champion_id?: string | null
           created_at?: string
           crm_deal_ref?: string | null
           disqualified_at?: string | null
           disqualified_by?: string | null
           disqualify_note?: string | null
           disqualify_reason?: string | null
-          first_signal_claim_id?: string
+          disqualify_undo_note?: string | null
+          disqualify_undone_at?: string | null
+          disqualify_undone_by?: string | null
+          first_signal_claim_id?: string | null
           id?: string
           program?: string
           qualified_at?: string
-          qualified_by_user_id?: string
+          qualified_by_user_id?: string | null
           qualified_on?: Json
           status?: string
           updated_at?: string
@@ -7301,6 +7364,13 @@ export type Database = {
           {
             foreignKeyName: "lead_disqualified_by_fkey"
             columns: ["disqualified_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_disqualify_undone_by_fkey"
+            columns: ["disqualify_undone_by"]
             isOneToOne: false
             referencedRelation: "app_user"
             referencedColumns: ["id"]
@@ -9995,6 +10065,44 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_waiver_list"
             referencedColumns: ["account_id"]
+          },
+        ]
+      }
+      text_translation: {
+        Row: {
+          ai_run_id: string | null
+          created_at: string
+          english: string | null
+          is_english: boolean
+          model: string | null
+          original: string
+          text_hash: string
+        }
+        Insert: {
+          ai_run_id?: string | null
+          created_at?: string
+          english?: string | null
+          is_english?: boolean
+          model?: string | null
+          original: string
+          text_hash: string
+        }
+        Update: {
+          ai_run_id?: string | null
+          created_at?: string
+          english?: string | null
+          is_english?: boolean
+          model?: string | null
+          original?: string
+          text_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "text_translation_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -13820,6 +13928,24 @@ export type Database = {
       }
       current_accept_batch: { Args: never; Returns: string }
       custom_access_token_hook: { Args: { event: Json }; Returns: Json }
+      data_check_params: {
+        Args: never
+        Returns: {
+          params: Json
+          rule_version_id: string
+        }[]
+      }
+      data_check_sql: { Args: { p_key: string }; Returns: string }
+      data_check_store: {
+        Args: {
+          p_count: number
+          p_error: string
+          p_key: string
+          p_rule: string
+          p_sample: Json
+        }
+        Returns: undefined
+      }
       decide_answer: {
         Args: {
           p_answer_id: string
@@ -13873,6 +13999,10 @@ export type Database = {
       dismiss_warm_path: {
         Args: { p_path_id: string; p_reason: string }
         Returns: undefined
+      }
+      disqualify_account: {
+        Args: { p_account_id: string; p_note?: string; p_reason: string }
+        Returns: string
       }
       disqualify_lead: {
         Args: { p_lead_id: string; p_note?: string; p_reason: string }
@@ -13946,6 +14076,10 @@ export type Database = {
         }[]
       }
       finish_accept_batch: { Args: { p_batch_id: string }; Returns: number }
+      has_future_intent_words: {
+        Args: { p_phrases: string[]; p_text: string }
+        Returns: boolean
+      }
       import_find_parent: {
         Args: { p_country: string; p_name: string }
         Returns: string
@@ -13987,6 +14121,7 @@ export type Database = {
         Args: { p_appearance_ids?: string[]; p_presence_ids?: string[] }
         Returns: number
       }
+      lead_dock_problem: { Args: { p_claim_id: string }; Returns: string }
       lead_gate: {
         Args: {
           p_account_id: string
@@ -14141,6 +14276,15 @@ export type Database = {
         }
         Returns: string
       }
+      record_data_check: {
+        Args: {
+          p_error?: string
+          p_key: string
+          p_row_count: number
+          p_sample: Json
+        }
+        Returns: undefined
+      }
       record_feed_hit: {
         Args: {
           p_account_hint_id?: string
@@ -14209,6 +14353,8 @@ export type Database = {
         Args: { p_campaign_contact_id: string }
         Returns: undefined
       }
+      rekey_ai_answer_groups: { Args: { p_dry?: boolean }; Returns: Json }
+      rekey_ai_answer_groups_run: { Args: { p_dry: boolean }; Returns: Json }
       remove_campaign_contact: {
         Args: { p_campaign_id: string; p_person_id: string }
         Returns: undefined
@@ -14246,6 +14392,10 @@ export type Database = {
       }
       rule_param_int: {
         Args: { p_default: number; p_key: string; p_rule: string }
+        Returns: number
+      }
+      run_data_check: {
+        Args: { p_key: string; p_params?: Json }
         Returns: number
       }
       save_account_score: {
@@ -14339,6 +14489,10 @@ export type Database = {
           p_steps: Json
         }
         Returns: string
+      }
+      save_text_translations: {
+        Args: { p_ai_run_id?: string; p_model?: string; p_rows: Json }
+        Returns: number
       }
       save_view: {
         Args: {
@@ -14761,6 +14915,10 @@ export type Database = {
           p_reason: string
           p_ref_id: string
         }
+        Returns: undefined
+      }
+      undo_disqualify: {
+        Args: { p_lead_id: string; p_note?: string }
         Returns: undefined
       }
       undo_event_rows: {

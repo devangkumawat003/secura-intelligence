@@ -29,8 +29,9 @@ export type LeadView = {
   id: string;
   accountId: string;
   accountName: string;
-  championId: string;
-  championName: string;
+  /** Null only on a row disqualified while the account was never an MQL (S-local-69). */
+  championId: string | null;
+  championName: string | null;
   status: LeadStatus;
   qualifiedBy: string | null;
   qualifiedOn: string;

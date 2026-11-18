@@ -31,11 +31,13 @@ import { BLOCK_TARGET_WORDS } from "@/shared/ui/words";
 import { V7_REVIEW_WORDS as W } from "@/shared/ui/words-v7-admin";
 import { EVENT_REVIEW_WORDS as EW } from "@/shared/ui/words-v8-events";
 import { countPendingEventRows, listEditionsWithPendingRows, type EditionPendingCount } from "@/modules/events/server";
+import { countDataCheckIssues, DataQualityTable } from "@/modules/checks/server";
+import { DATA_CHECK_WORDS as DW } from "@/shared/ui/words-checks";
 import { getPendingName, getReviewTabCounts, listAddedByHand, listMatchCountries, type MatchCountryRow, type AddedByHandRow } from "../server/review-queue";
 import { createNameFormAction, decideCameBackFormAction, dismissNameFormAction, linkNameFormAction } from "../server/review-actions";
 
 type SP = Record<string, string | string[] | undefined>;
-const TABS = ["suggestions", "match", "errors", "came-back", "by-hand", "events"] as const;
+const TABS = ["suggestions", "match", "errors", "came-back", "by-hand", "events", "checks"] as const;
 type Tab = (typeof TABS)[number];
 const NO_COUNTRY = "none";
 
@@ -48,7 +50,7 @@ export async function ReviewQueueView({ searchParams }: { searchParams: SP }) {
   const lp = listParams("/review", searchParams);
   const tab: Tab = (TABS as readonly string[]).includes(lp.get("tab")) ? (lp.get("tab") as Tab) : "suggestions";
   const scope = await getScopeCountry();
-  const [counts, errors, eventRows] = await Promise.all([getReviewTabCounts(scope), listUnreadableBySource(scope), countPendingEventRows()]);
+  const [counts, errors, eventRows, checkIssues] = await Promise.all([getReviewTabCounts(scope), listUnreadableBySource(scope), countPendingEventRows(), countDataCheckIssues()]);
 
   const views = [
     { label: W.tabs.suggestions, href: tabHref("suggestions"), count: counts.suggestions, active: tab === "suggestions" },
@@ -58,6 +60,8 @@ export async function ReviewQueueView({ searchParams }: { searchParams: SP }) {
     { label: W.tabs.byHand, href: tabHref("by-hand"), count: counts.byHand, active: tab === "by-hand" },
     // S-local-63: event rows research added, pending review.
     { label: EW.queue.tab, href: tabHref("events"), count: eventRows, active: tab === "events" },
+    // S-local-65: nightly data checks that found something (count = checks, not rows).
+    { label: DW.tab, href: tabHref("checks"), count: checkIssues, active: tab === "checks" },
   ];
 
   if (tab === "match") return <MatchTab lp={lp} scope={scope} views={views} />;
@@ -65,6 +69,7 @@ export async function ReviewQueueView({ searchParams }: { searchParams: SP }) {
   if (tab === "came-back") return <CameBackTab views={views} />;
   if (tab === "by-hand") return <ByHandTab lp={lp} views={views} />;
   if (tab === "events") return <EventsTab lp={lp} views={views} />;
+  if (tab === "checks") return <ChecksTab lp={lp} views={views} />;
   return <SuggestionsTab lp={lp} scope={scope} views={views} />;
 }
 
@@ -119,7 +124,11 @@ async function SuggestionsTab({ lp, scope, views }: { lp: LP; scope: string | nu
         caption={W.tabs.suggestions}
         empty={<EmptyState title={W.emptySuggestions} />}
         foot={<Pager page={q.page} pageSize={q.pageSize} total={q.total} hrefFor={(p) => lp.href({ page: p })} sortNote={W.sortMost.toLowerCase()} />}
-        howToRead={W.howSuggestions}
+        howToRead={[
+          { term: W.cols.account, text: "An account with AI suggestions pending review, the most first. Click it to review that account; each suggestion shows its quote on the saved page." },
+          { term: W.cols.country, text: "The account's country." },
+          { term: W.cols.pending, text: "AI suggestions on that account that no one has accepted or rejected yet. Accepting a suggestion is the only way a fact reaches any other screen." },
+        ]}
       />
     </Stack>
   );
@@ -161,7 +170,12 @@ async function MatchTab({ lp, scope, views }: { lp: LP; scope: string | null; vi
         caption={W.tabs.match}
         empty={<EmptyState title={W.emptyMatch} />}
         foot={<Pager page={lp.page} pageSize={lp.pageSize} total={countries.length} hrefFor={(p) => lp.href({ page: p })} sortNote={W.sortCountries.toLowerCase()} />}
-        howToRead={W.howMatch}
+        howToRead={[
+          { term: W.cols.country, text: "The country the names were found in, the most names first. A name with no country never links automatically." },
+          { term: W.cols.names, text: "Different names in that country not yet linked to an account or person." },
+          { term: W.cols.mentions, text: "How many times those names are marked on saved pages." },
+          { term: W.startMatching, text: "Opens the names one by one. Strong matches are suggested; a person always links, creates or dismisses." },
+        ]}
       />
       {matchKey ? <MatchDrawer lp={lp} detail={detail} /> : null}
     </Stack>
@@ -298,7 +312,12 @@ function ErrorsTab({ lp, views, sources, total }: { lp: LP; views: Views; source
         caption={W.tabs.errors}
         empty={<EmptyState title={W.emptyErrors} />}
         foot={<Pager page={lp.page} pageSize={lp.pageSize} total={sources.length} hrefFor={(p) => lp.href({ page: p })} sortNote={W.unreadableTotal(total)} />}
-        howToRead={W.howErrors}
+        howToRead={[
+          { term: W.cols.source, text: "The source that found the pages; Added by hand when no source found them. Click it to see each page and why it could not be read." },
+          { term: W.cols.country, text: "The source's country." },
+          { term: W.cols.unreadable, text: "Pages from that source the app could not read: blocked, empty or only an image. When a site blocks the fetch, the app tries Firecrawl and then the Internet Archive copy first." },
+          { term: W.retry, text: "Tries those pages again; anything still unreadable can be added by hand as pasted text or a file." },
+        ]}
       />
       {openSource ? (
         <Drawer title={openSource.name || W.noSource} subtitle={cname(openSource.country)} closeHref={lp.href({ source: null })} footer={retryForm(openSource.pages.map((p) => p.itemId), W.retryAll, "secondary")}>
@@ -315,6 +334,17 @@ function ErrorsTab({ lp, views, sources, total }: { lp: LP; views: Views; source
           </Stack>
         </Drawer>
       ) : null}
+    </Stack>
+  );
+}
+
+/* ---------------- Data quality (S-local-65) ---------------- */
+
+function ChecksTab({ lp, views }: { lp: LP; views: Views }) {
+  return (
+    <Stack gap={5}>
+      <Header intro={DW.intro} views={views} />
+      <DataQualityTable openKey={lp.get("check") || null} hrefFor={(key) => lp.href({ check: key })} />
     </Stack>
   );
 }
@@ -381,7 +411,18 @@ async function CameBackTab({ views }: { views: Views }) {
   return (
     <Stack gap={5}>
       <Header intro={W.introCameBack} views={views} actions={<LinkButton href="/blocked">{W.openBlocked}</LinkButton>} />
-      <DataTable columns={columns} rows={cards} rowKey={(c) => c.hitId} caption={W.tabs.cameBack} />
+      <DataTable
+        columns={columns}
+        rows={cards}
+        rowKey={(c) => c.hitId}
+        caption={W.tabs.cameBack}
+        howToRead={[
+          { term: W.cols.what, text: "The name or website as it appeared again, and whether it is a person, an agency, a name or a website. The oldest is at the top." },
+          { term: W.cols.blocked, text: "The blocked entry, who blocked it and the day." },
+          { term: W.cols.page, text: "The saved page it appeared on." },
+          { term: W.keepBlocked, text: "Keep blocked leaves it out. Let it through sends this one appearance back to Match review; the block stays." },
+        ]}
+      />
     </Stack>
   );
 }
@@ -416,6 +457,12 @@ async function ByHandTab({ lp, views }: { lp: LP; views: Views }) {
         caption={W.tabs.byHand}
         empty={<EmptyState title={W.emptyByHand} />}
         foot={<Pager page={lp.page} pageSize={lp.pageSize} total={list.total} hrefFor={(p) => lp.href({ page: p })} />}
+        howToRead={[
+          { term: W.cols.page, text: "What a person added, with where it came from when they said so. Only items no source found are listed." },
+          { term: W.cols.kind, text: "Web page, Pasted text, File or Team note." },
+          { term: W.cols.addedBy, text: "The person who added it." },
+          { term: W.cols.added, text: "The day it was added. The newest is at the top." },
+        ]}
       />
     </Stack>
   );
@@ -440,6 +487,10 @@ async function EventsTab({ lp, views }: { lp: LP; views: Views }) {
         caption={EW.queue.tab}
         empty={<EmptyState title={EW.queue.empty} />}
         foot={<Pager page={lp.page} pageSize={lp.pageSize} total={list.rows.length} hrefFor={(p) => lp.href({ page: p })} sortNote={EW.queue.sort.toLowerCase()} />}
+        howToRead={[
+          { term: EW.queue.cols.event, text: "An event that research added speakers, attendees or exhibitors to. Click it to keep or undo them." },
+          { term: EW.queue.cols.pending, text: "Speakers, attendees and exhibitors on that event pending review, each with its page and words. The most first." },
+        ]}
       />
     </Stack>
   );

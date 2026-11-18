@@ -1,4 +1,5 @@
 import "server-only";
+import { withJob } from "@/shared/jobs";
 import { selectAll } from "@/shared/paging";
 import { DEFAULT_RADAR_PARAMS, dueOrder, inTrialFollowUp, isDue, newsWatchRuns, parseRadarParams, radarBand, watchCadenceDays, watchQueryLimit, type RadarBand, type RadarParams } from "../rules/radar";
 import { jobDb, type Db } from "./db";
@@ -27,6 +28,13 @@ export type DueFeed = {
   country: string | null;
   /** In its trial follow-up window (Dock stage Pilot, `trialFollowUp` params): searched daily as a priority account. */
   trialFollowUp?: boolean;
+  /** The account an account watch searches for (null for country and register feeds). Read by the nightly data checks (S-local-65). */
+  accountId?: string | null;
+  /** Days between runs this feed is held to now (its band's cadence for account watches). */
+  cadenceDays?: number;
+  createdAt?: string;
+  /** The feed's lane (`feed.lane`: register · news · agency_site); its switch is job `feed_<lane>`. */
+  feedLane?: string;
 };
 
 export async function loadRadarParams(db: Db = jobDb()): Promise<RadarParams> {
@@ -55,7 +63,7 @@ export async function radarDueLists(p: RadarParams, opts: { country?: string | n
   const [feeds, accounts, tiers, docks, leads, blocks, pilots] = await Promise.all([
     selectAll(
       (from, to) => {
-        let q = db.from("feed").select("id, name, kind, account_id, country, cadence_days, last_run_at, cooldown_until").eq("enabled", true).neq("schedule", "manual");
+        let q = db.from("feed").select("id, name, kind, lane, account_id, country, cadence_days, last_run_at, cooldown_until, created_at").eq("enabled", true).neq("schedule", "manual");
         if (cc) q = q.eq("country", cc);
         return q.order("id").range(from, to);
       },
@@ -104,7 +112,7 @@ export async function radarDueLists(p: RadarParams, opts: { country?: string | n
       maxQueries = watchQueryLimit(band, p);
     }
     if (!isDue({ lastRunAt: f.last_run_at, cadenceDays: cadence, cooldownUntil: f.cooldown_until }, now)) continue;
-    out[lane].push({ id: f.id, name: f.name, lane, band, lastRunAt: f.last_run_at, maxQueries, country: f.country, ...(trialFollowUp ? { trialFollowUp } : {}) });
+    out[lane].push({ id: f.id, name: f.name, lane, band, lastRunAt: f.last_run_at, maxQueries, country: f.country, accountId: f.account_id, cadenceDays: cadence, createdAt: f.created_at, feedLane: f.lane, ...(trialFollowUp ? { trialFollowUp } : {}) });
   }
   return { news: dueOrder(out.news), web: dueOrder(out.web), registers: dueOrder(out.registers) };
 }
@@ -129,10 +137,9 @@ export const RADAR_JOB = "radar";
 
 /** A heartbeat row in job_run (job "radar"): when the worker last ran, and what it did since the last beat. */
 export async function radarHeartbeat(stats: { runs: number; saved: number; note: string }, db: Db = jobDb()): Promise<void> {
-  const begin = await db.rpc("job_begin", { p_job: RADAR_JOB, p_stale_minutes: 10 });
-  const runId = begin.data?.[0]?.run_id;
-  if (!runId) return;
-  await db.rpc("job_finish", { p_run_id: runId, p_status: "succeeded", p_rows_in: stats.runs, p_rows_out: stats.saved, p_error: stats.note || undefined });
+  // withJob: a switched-off 'radar' job (outcome 'disabled') writes its skipped row and nothing else.
+  const r = await withJob(db, RADAR_JOB, async () => stats, { staleMinutes: 10, summary: (s) => ({ rowsIn: s.runs, rowsOut: s.saved, note: s.note || undefined }) });
+  if (r.outcome === "failed") throw new Error(r.message);
 }
 
 export type ScheduledJobsView = {

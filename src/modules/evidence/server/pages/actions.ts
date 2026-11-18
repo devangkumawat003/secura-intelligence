@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 import { z } from "zod";
 import { getBlockById } from "@/modules/blocking/server";
 import { requireUser } from "@/shared/auth/session";
+import { plainRpcError } from "@/shared/db-errors";
 import { PUBLISHER_CHOICES } from "@/shared/ui/words";
 import { createClient } from "@/shared/supabase/server";
 import { validateOriginLink } from "../../rules/origin";
@@ -29,9 +30,7 @@ import {
 type DbError = { code?: string; message: string };
 
 function dbMessage(error: DbError, fallback: string): string {
-  if (error.code === "42501") return "You don't have permission to do this.";
-  if (error.code === "P0001" || error.code === "P0002" || error.code === "22023") return error.message;
-  return `${fallback}: ${error.message}`;
+  return plainRpcError(error, fallback);
 }
 
 // ---------------------------------------------------------------------------

@@ -145,7 +145,19 @@ async function PrioritySignals() {
       }
       action={<TextLink href="/signals?view=priority">{W.allSignals}</TextLink>}
     >
-      <DataTable columns={columns} rows={rows} rowKey={(r) => r.key} caption={W.priorityTitle} empty={<Small>{W.noPriority}</Small>} />
+      <DataTable
+        columns={columns}
+        rows={rows}
+        rowKey={(r) => r.key}
+        caption={W.priorityTitle}
+        empty={<Small>{W.noPriority}</Small>}
+        howToRead={[
+          { term: W.cols.account, text: "The account the signal is about, with its country. Only reviewed Priority signals are listed, the first 5; All signals shows the rest." },
+          { term: W.cols.type, text: "The kind of signal, such as a new dock, money or a contact move." },
+          { term: W.whatHappened, text: "What happened, an AI line on why it matters when one is written, then the evidence word and the day it happened." },
+          { term: W.cols.action, text: "The next step for that account. A money signal opens its tender; a signal with no account goes to Match review." },
+        ]}
+      />
     </Card>
   );
 }

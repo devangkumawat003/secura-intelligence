@@ -49,3 +49,5 @@ Schema change S-local-3 (approved 30 Oct 2026). Migration `20261030100000_p6a_pe
 
 ## V7-11a (10 Nov 2026)
 - The legacy Blade person page (`PersonPagePanel`, person/jobs/emails/facts views, `fields`, `LevelChip`, `PersonPageSkeleton`) was unused (`/people/[id]` uses the contacts record) and is deleted; `PersonNotFound` and Settings › Rank lists (`LaddersView`, `LadderEditor`) are in the kit.
+
+**Remediation plan Phase 2 (19 Nov 2026):** the module's plain-error helper falls back to `plainError` (`@/shared/db-errors`): unknown codes and statement timeouts never show the database text.

@@ -51,7 +51,7 @@ export const REVIEW_LABELS = {
   // Dock vendor (owner, 3 Nov 2026): "Unknown" is the standard empty-value word in CRM picklists.
   vendorPlaceholder: "Select vendor",
   vendorHelp: "Vendors named on this page, or Unknown when the page doesn't say who makes the dock.",
-  vendorMissing: "No vendor in these words. Edit to pick a vendor named on this page, or Unknown.",
+  vendorMissing: "Pick the maker: one named on this page, or Unknown.",
   editConfirm: "Accept with changes",
   valueNotInWords: (field: string) => `“${field}” is not in the words on the page. Fix it or reject the answer.`,
   cancel: "Cancel",
@@ -104,6 +104,9 @@ export const FACT_REVIEW_WORDS = {
   sources: (n: number) => `${n} ${n === 1 ? "source" : "sources"}`,
   newest: (day: string) => `newest ${day}`,
   ifAccepted: "If accepted:",
+  // "Dock, maker not named" is the rules.md 9.12 wording for a dock with no maker on the page.
+  makerNotNamed: "not named",
+  secondDisagrees: "Second reviewer disagrees",
   alreadyAccepted: "Already accepted:",
   priority: "Priority",
   accept: "Accept",
@@ -120,7 +123,9 @@ export const FACT_REVIEW_WORDS = {
   acceptAgreedTitle: "Accept these facts?",
   acceptAgreedBody: "Each fact is created from its first page, and its other pages are added as proof. Facts the second reviewer disagrees with, or that disagree with another source, are left for you.",
   acceptAgreedConfirm: (n: number) => `Accept ${n}`,
-  done: (n: number, failed: number) => `${n} done${failed ? `, ${failed} not done (see the next message)` : ""}.`,
+  /** A bulk run: "5 done." or "2 of 5 done. 3 not done: <first reason>" (never a success toast for 0 done). */
+  done: (n: number, total: number, reason: string | null) =>
+    n === total ? `${n} done.` : `${n} of ${total} done. ${total - n} not done${reason ? `: ${reason}` : "."}`,
   empty: "Nothing to review in this view.",
   emptyAuto: "Nothing added automatically is waiting for Keep or Undo.",
   pageLink: "Open the saved page at the quote",

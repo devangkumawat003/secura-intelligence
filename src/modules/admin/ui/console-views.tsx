@@ -44,6 +44,14 @@ export function AuditLogView({ page }: { page: AuditPage }) {
           { key: "reason", header: "Reason", width: "180px", cell: (r) => <span className={k.muted}>{r.reason ?? "—"}</span> },
         ]}
         foot={<Pager page={page.page} pageSize={page.pageSize} total={page.total} hrefFor={href} />}
+        howToRead={[
+          { term: "When", text: "When the change was saved. The newest change is at the top, 50 to a page." },
+          { term: "Who", text: "The user who made the change, then how: Person, Job, AI or Webhook. With no user it says a person, a job, the AI or a webhook." },
+          { term: "Record", text: "The kind of record that changed. It links to the record when it has its own page: accounts, facts, people, saved pages, briefs and events." },
+          { term: "Field", text: "The field that changed; created means the whole record was added." },
+          { term: "Change", text: "The old value, an arrow, then the new value. Only the new value shows when there was none before; long values are cut short." },
+          { term: "Reason", text: "The reason given with the change; a dash means none was given." },
+        ]}
       />
     </Stack>
   );

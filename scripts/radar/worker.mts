@@ -3,7 +3,7 @@
  *
  *   npm run radar                                   all lanes, all countries, until Ctrl-C
  *   npm run radar -- --country BE                    one country
- *   npm run radar -- --lanes news,reading            some lanes (news · web · registers · reading · accepting · indexing)
+ *   npm run radar -- --lanes news,reading            some lanes (news · web · registers · reading · accepting · indexing · scoring · crm · checks · changes · aitext · aiquality · aidrift)
  *   npm run radar -- --once --lanes news --limit 5   run the first 5 due feeds of each lane once, then stop
  *   npm run radar -- --no-upkeep                     skip creating / refreshing watches at start
  *   npm run radar -- --upkeep-now                    run upkeep at start even if it ran in the last 24 h
@@ -16,6 +16,16 @@
  *   accepting  Auto-accept (owner decision 23, S-local-51): checked AI suggestions, names and MQLs accepted as the
  *              Auto-accept user every 10 minutes (runAutoAcceptJob; its switches and job lock apply), Keep / Undo per account
  *   indexing   the Researcher's search index (owner decision 22): new facts, accounts, contacts… every 10 minutes (saved pages only on request, owner 18 Nov 2026)
+ *   checks     the nightly data checks (S-local-65): once per 24 h, job "data_checks"; results in the Review queue › Data quality
+ *   changes    detect_changes (stage-move signals, account History, notifications, stored priority): right after each
+ *              account_scoring run, else every `jobCadenceHours.detectChanges` (24) h
+ *   translating text_translate (S-local-70: English for contact titles, country facts, proofs, suggestions): hourly
+ *   aitext     ai_text (AI summary lines whose accepted facts changed): every `jobCadenceHours.aiText` (6) h
+ *   aiquality  ai_quality (70% acceptance and undo-rate auto-pause, FR-AIC-10): every `jobCadenceHours.aiQuality` (24) h
+ *   aidrift    ai_drift (the live reader prompt re-runs the test set, PRD 15.2): every `jobCadenceHours.aiDrift` (720) h
+ * Switches (remediation plan Phase 2): the 'radar' job switch pauses every lane; 'feeds' pauses the feed lanes and
+ * 'feed_<lane>' skips that lane's feeds without a run row; a scheduled job's own switch is read before job_begin, and
+ * job_begin (through withJob, @/shared/jobs) runs the work only on outcome 'started'. A paused lane naps 5 minutes.
  * Which feeds are due, in what order and how many searches each runs come from collectors/server/radar.ts and
  * `rule_version 'radar'`. Every run goes through runFeed: switches, cooldown, lock, budgets and back-off apply.
  * Upkeep (watches for new accounts, refreshed template searches, TED feeds) runs at start and every 24 h.
@@ -29,11 +39,18 @@ import { TED_COUNTRIES } from "@/modules/collectors/rules/geography";
 import { runAutoAcceptJob, runExtractJob } from "@/modules/extraction/server";
 import { runSearchIndex } from "@/modules/search/server";
 import { scoreAllAccountsJob } from "@/modules/accounts/server";
+import { listCrmSystems, runCrmSync } from "@/modules/crm/server";
+import { jobFor } from "@/modules/crm";
+import { DATA_CHECKS_JOB, runDataChecksJob } from "@/modules/checks/server";
 import type { RadarParams } from "@/modules/collectors/rules/radar";
 import { postSlackAlert } from "@/shared/slack";
+import { jobsSwitchedOff, lastSucceededAt, withJob } from "@/shared/jobs";
+import { scheduledJobDue } from "@/modules/collectors/rules/radar";
+import { DETECT_CHANGES_JOB, runDetectChangesJob } from "@/modules/recommendations/server";
+import { AI_DRIFT_JOB, AI_QUALITY_JOB, AI_TEXT_JOB, TEXT_TRANSLATE_JOB, runAiQualityJob, runAiTextJob, runDriftJob, runTextTranslateJob } from "@/modules/extraction/server";
 
-type Lane = RadarLane | "reading" | "accepting" | "indexing" | "scoring";
-const ALL_LANES: Lane[] = ["news", "web", "registers", "reading", "accepting", "indexing", "scoring"];
+type Lane = RadarLane | "reading" | "accepting" | "indexing" | "scoring" | "crm" | "checks" | "changes" | "aitext" | "aiquality" | "aidrift" | "translating";
+const ALL_LANES: Lane[] = ["news", "web", "registers", "reading", "accepting", "indexing", "scoring", "crm", "checks", "changes", "aitext", "aiquality", "aidrift", "translating"];
 
 function flag(name: string): string | null {
   const i = process.argv.indexOf(`--${name}`);
@@ -58,7 +75,9 @@ const UPKEEP_MS = 24 * 60 * 60_000;
 
 const db = jobDb();
 let stopping = false;
-const stats: Record<Lane, { runs: number; saved: number; failed: number }> = { news: { runs: 0, saved: 0, failed: 0 }, web: { runs: 0, saved: 0, failed: 0 }, registers: { runs: 0, saved: 0, failed: 0 }, reading: { runs: 0, saved: 0, failed: 0 }, accepting: { runs: 0, saved: 0, failed: 0 }, indexing: { runs: 0, saved: 0, failed: 0 }, scoring: { runs: 0, saved: 0, failed: 0 } };
+const stats = Object.fromEntries(ALL_LANES.map((l) => [l, { runs: 0, saved: 0, failed: 0 }])) as Record<Lane, { runs: number; saved: number; failed: number }>;
+/** What each lane's "saved" count means in the heartbeat and the last line. */
+const SAVED_WORD: Partial<Record<Lane, string>> = { reading: "pages read", accepting: "accepted", indexing: "indexed", scoring: "scored", crm: "CRM records", checks: "issues found", changes: "changes + notifications", aitext: "texts written", aiquality: "paused", aidrift: "drift alerts", translating: "texts translated" };
 
 const stamp = () => new Date().toISOString().slice(11, 19);
 const log = (lane: string, msg: string) => console.log(`${stamp()} ${lane.padEnd(9)} ${msg}`);
@@ -85,6 +104,43 @@ async function nap(ms: number): Promise<void> {
   while (!stopping && Date.now() < end) await new Promise((r) => setTimeout(r, Math.min(1000, end - Date.now())));
 }
 
+// ---- Switches (remediation plan Phase 2): read at most once a minute, shared by the lanes.
+const SWITCH_TTL_MS = 60_000;
+let switchCache: { at: number; off: Promise<Set<string>> } | null = null;
+function switchesOff(): Promise<Set<string>> {
+  if (!switchCache || Date.now() - switchCache.at > SWITCH_TTL_MS) {
+    const off = jobsSwitchedOff(db).catch((e: unknown) => {
+      log("radar", `job switches not read: ${e instanceof Error ? e.message : String(e)}`);
+      return new Set<string>();
+    });
+    switchCache = { at: Date.now(), off };
+  }
+  return switchCache.off;
+}
+const pausedSaid = new Map<string, string>();
+/** Logs a pause line once per lane until it changes. */
+function sayPaused(lane: string, why: string | null): void {
+  if (why === null) {
+    if (pausedSaid.has(lane)) log(lane, "switched back on");
+    pausedSaid.delete(lane);
+  } else if (pausedSaid.get(lane) !== why) {
+    pausedSaid.set(lane, why);
+    log(lane, `paused: ${why}`);
+  }
+}
+/**
+ * The 'radar' job switch stops every lane (and 'feeds' the feed lanes). True = paused: the lane has napped
+ * (or, with --once, should stop) and must not run anything this turn.
+ */
+async function lanePaused(lane: Lane): Promise<boolean> {
+  const off = await switchesOff();
+  const why = off.has("radar") ? "the radar job is switched off" : (lane === "news" || lane === "web" || lane === "registers") && off.has("feeds") ? "all feeds are switched off" : null;
+  sayPaused(lane, why);
+  if (!why) return false;
+  if (!once) await nap(EMPTY_MS);
+  return true;
+}
+
 // One due-list build shared by the lanes, at most every 10 minutes (about 25 reads over 23,000 feeds).
 let params: RadarParams;
 let lists: { at: number; data: Promise<Record<RadarLane, DueFeed[]>> } | null = null;
@@ -102,12 +158,21 @@ function dueLists(force = false): Promise<Record<RadarLane, DueFeed[]>> {
 async function feedLane(lane: RadarLane): Promise<void> {
   let queue: DueFeed[] = [];
   let builtAt = 0;
+  // A feed whose lane switch ('feed_<lane>') is off is left out without a run (before: thousands of 'skipped' rows).
+  const runnable = (f: DueFeed, off: Set<string>) => !f.feedLane || !off.has(`feed_${f.feedLane}`);
   while (!stopping) {
+    if (await lanePaused(lane)) {
+      if (once) break;
+      continue;
+    }
     if (queue.length === 0 || Date.now() - builtAt > LIST_TTL_MS) {
       if (once && builtAt) break;
       // The first build is shared by the lanes; later ones are fresh, so feeds just run are no longer due.
       const all = await dueLists(builtAt > 0);
-      queue = all[lane].slice(0, once && limit ? limit : undefined);
+      const off = await switchesOff();
+      const due = all[lane];
+      queue = due.filter((f) => runnable(f, off)).slice(0, once && limit ? limit : undefined);
+      if (due.length > 0 && queue.length === 0) log(lane, `${due.length} due, but their lane is switched off (${[...new Set(due.map((f) => `feed_${f.feedLane}`))].join(", ")})`);
       builtAt = Date.now();
       if (queue.length === 0) {
         if (once) {
@@ -128,6 +193,14 @@ async function feedLane(lane: RadarLane): Promise<void> {
     }
     const item = queue.shift();
     if (!item) continue;
+    // A lane switched off while its queue was built: drop that lane's feeds from the queue, run none of them.
+    const offNow = await switchesOff();
+    if (!runnable(item, offNow)) {
+      const before = queue.length + 1;
+      queue = queue.filter((f) => runnable(f, offNow));
+      log(lane, `feed_${item.feedLane} switched off: ${before - queue.length} feeds left out`);
+      continue;
+    }
     try {
       const r = await runRadarFeed(item, params, db);
       stats[lane].runs += 1;
@@ -147,6 +220,10 @@ async function feedLane(lane: RadarLane): Promise<void> {
 async function readingLane(): Promise<void> {
   let failedInARow = 0;
   while (!stopping) {
+    if (await lanePaused("reading")) {
+      if (once) break;
+      continue;
+    }
     try {
       const r = await runExtractJob({ trigger: "job" });
       if (r.outcome === "succeeded" || r.outcome === "failed") {
@@ -184,6 +261,10 @@ async function readingLane(): Promise<void> {
 /** Auto-accept right after reading (owner decision 23): its own job lock and switches; every 10 minutes. */
 async function acceptingLane(): Promise<void> {
   while (!stopping) {
+    if (await lanePaused("accepting")) {
+      if (once) break;
+      continue;
+    }
     try {
       const r = await runAutoAcceptJob({ trigger: "job", country });
       if (r.outcome === "succeeded" || r.outcome === "failed") {
@@ -204,6 +285,10 @@ async function acceptingLane(): Promise<void> {
 /** Keeps the search index current (incremental; its own job lock, so a manual `npm run index` and this never overlap). */
 async function indexingLane(): Promise<void> {
   while (!stopping) {
+    if (await lanePaused("indexing")) {
+      if (once) break;
+      continue;
+    }
     try {
       const r = await runSearchIndex({});
       if (r.outcome === "succeeded" || r.outcome === "failed") {
@@ -221,82 +306,253 @@ async function indexingLane(): Promise<void> {
   }
 }
 
-/**
- * Owner decision 25: every account is re-scored (Fit + Intent) once a day, so new facts count and Intent fades as
- * signals age. Its own job lock (`account_scoring`); a person's "Re-check all scores" does the same.
- */
-async function scoringLane(): Promise<void> {
+// ---- Scheduled jobs (remediation plan Phase 2). Each looks once an hour: its switch, then whether it is due (last
+// succeeded job_run of its job), then runs once. A failure posts to Slack (at most every 6 hours per job).
+
+type JobRun = { outcome: string; message: string; count?: number; failedCount?: number };
+type ScheduledJob = {
+  lane: Lane;
+  job: string;
+  /** Hours between runs, read each turn from rule_version 'radar' (jobCadenceHours) or a fixed value. */
+  cadenceHours: () => Promise<number>;
+  /** Also due as soon as this job's newest success is newer than ours. */
+  after?: string;
+  run: () => Promise<JobRun>;
+  /** What the log says before it starts. */
+  starting: string;
+};
+
+let jobParams: { at: number; p: Promise<RadarParams> } | null = null;
+function radarParamsForJobs(): Promise<RadarParams> {
+  if (!jobParams || Date.now() - jobParams.at > LIST_TTL_MS) jobParams = { at: Date.now(), p: loadRadarParams(db) };
+  return jobParams.p;
+}
+
+async function scheduledLane(spec: ScheduledJob): Promise<void> {
+  const { lane, job } = spec;
   while (!stopping) {
+    if (await lanePaused(lane)) {
+      if (once) break;
+      continue;
+    }
     try {
-      const { data } = await db.from("job_run").select("finished_at").eq("job", "account_scoring").eq("status", "succeeded").order("finished_at", { ascending: false }).limit(1).maybeSingle();
-      const last = data?.finished_at ? new Date(data.finished_at).getTime() : 0;
-      if (Date.now() - last >= UPKEEP_MS) {
-        const begin = await db.rpc("job_begin", { p_job: "account_scoring", p_stale_minutes: 180 });
-        const runId = begin.data?.[0]?.run_id;
-        if (runId) {
-          log("scoring", "scoring every account…");
-          try {
-            const r = await scoreAllAccountsJob(db);
-            stats.scoring.runs += 1;
-            stats.scoring.saved += r.checked;
-            stats.scoring.failed += r.failed;
-            const note = `${r.checked} scored, ${r.tierChanged} changed tier, ${r.failed} failed${r.failures.length ? ` (${r.failures.join(" | ")})` : ""}`;
-            log("scoring", note);
-            await db.rpc("job_finish", { p_run_id: runId, p_status: r.failed > 0 && r.failed === r.checked ? "failed" : "succeeded", p_rows_in: r.checked, p_rows_out: r.tierChanged, p_error: note });
-          } catch (err) {
-            const msg = err instanceof Error ? err.message : String(err);
-            log("scoring", `failed: ${msg}`);
-            await db.rpc("job_finish", { p_run_id: runId, p_status: "failed", p_error: msg });
-            await alert("scoring", `account scoring failed: ${msg}`);
+      const off = await switchesOff();
+      // Read before job_begin, so a switched-off job writes no 'skipped' row every hour; job_begin checks it again.
+      if (off.has(job)) sayPaused(lane, `job ${job} is switched off`);
+      else {
+        sayPaused(lane, null);
+        const [last, after, hours] = await Promise.all([lastSucceededAt(db, job), spec.after ? lastSucceededAt(db, spec.after) : Promise.resolve(0), spec.cadenceHours()]);
+        if (scheduledJobDue(last, hours, Date.now(), after)) {
+          log(lane, spec.starting);
+          const r = await spec.run();
+          log(lane, `${r.outcome}: ${r.message}`);
+          if (r.outcome === "succeeded" || r.outcome === "failed") {
+            stats[lane].runs += 1;
+            stats[lane].saved += r.count ?? 0;
+            stats[lane].failed += r.failedCount ?? (r.outcome === "failed" ? 1 : 0);
           }
-        } else log("scoring", `not started (${begin.data?.[0]?.outcome ?? begin.error?.message ?? "no run"})`);
+          if (r.outcome === "failed") await alert(job, `${job} failed: ${r.message.slice(0, 500)}`);
+        } else if (once) log(lane, `not due (last success ${last ? new Date(last).toISOString() : "never"}, every ${hours} h)`);
       }
     } catch (err) {
-      log("scoring", err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      stats[lane].failed += 1;
+      log(lane, msg);
+      await alert(job, `${job} failed: ${msg.slice(0, 500)}`);
     }
     if (once) break;
     await nap(60 * 60_000);
   }
 }
 
-async function upkeep(): Promise<void> {
-  const begin = await db.rpc("job_begin", { p_job: "radar_upkeep", p_stale_minutes: 180 });
-  const runId = begin.data?.[0]?.run_id;
-  if (!runId) {
-    log("upkeep", `not started (${begin.data?.[0]?.outcome ?? begin.error?.message ?? "no run"})`);
-    return;
-  }
-  try {
-    log("upkeep", "creating and refreshing watches…");
-    const news = await ensureAccountWatches({ country });
-    log("upkeep", `news watches: ${news.created} new, ${news.refreshed} refreshed, ${news.failed} failed (${news.agencies} accounts)`);
-    const cn = await ensureCountryNewsFeeds({ country });
-    log("upkeep", `country news: ${cn.feeds} country/language sets, ${cn.created} new, ${cn.failed} failed`);
-    // Owner decision 25: a failure here is no longer swallowed. It is logged on the upkeep run and alerted.
-    let webError: string | null = null;
-    const web = await ensureSiteWatches({ country }).catch(async (e: unknown) => {
-      webError = e instanceof Error ? e.message : String(e);
-      await alert("web-watches", `web watches could not be created: ${webError}`);
-      return { created: 0, refreshed: 0, failed: 0, agencies: 0 };
-    });
-    log("upkeep", `web watches: ${web.created} new, ${web.refreshed} refreshed, ${web.failed} failed`);
-    const accounts = await selectAll((from, to) => db.from("account").select("country_code").is("merged_into_id", null).order("id").range(from, to), { what: "accounts" });
-    const countries = [...new Set(accounts.map((a) => a.country_code).filter((c): c is string => !!c && TED_COUNTRIES.has(c)))].filter((c) => !country || c === country);
-    const ted = await ensureRegisterFeeds(countries);
-    log("upkeep", `TED feeds: ${ted} new (${countries.length} countries covered)`);
-    await db.rpc("job_finish", { p_run_id: runId, p_status: "succeeded", p_rows_in: news.agencies, p_rows_out: news.created + web.created + ted, p_error: `news ${news.created} new/${news.failed} failed · web ${web.created} new/${web.failed} failed${webError ? ` (error: ${webError})` : ""} · TED ${ted} new` });
-    lists = null;
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    log("upkeep", `failed: ${msg}`);
-    await db.rpc("job_finish", { p_run_id: runId, p_status: "failed", p_error: msg });
+/**
+ * Owner decision 25: every account is re-scored (Fit + Intent) once a day, so new facts count and Intent fades as
+ * signals age. Its own job lock (`account_scoring`); a person's "Re-check all scores" does the same.
+ */
+const scoringLane = () =>
+  scheduledLane({
+    lane: "scoring",
+    job: "account_scoring",
+    cadenceHours: async () => 24,
+    starting: "scoring every account…",
+    run: async () => {
+      const r = await withJob(db, "account_scoring", () => scoreAllAccountsJob(db), {
+        staleMinutes: 180,
+        summary: (v) => ({ rowsIn: v.checked, rowsOut: v.tierChanged, failed: v.failed > 0 && v.failed === v.checked, note: `${v.checked} scored, ${v.tierChanged} changed tier, ${v.failed} failed${v.failures.length ? ` (${v.failures.join(" | ")})` : ""}` }),
+      });
+      return { outcome: r.outcome, message: r.message, count: "value" in r ? r.value?.checked : 0, failedCount: "value" in r ? r.value?.failed : undefined };
+    },
+  });
+
+/**
+ * Remediation plan Phase 1 (S-local-61): each configured CRM syncs once a day, read-only, so
+ * customers and open deals stay suppressed (suppression rows expire after 90 days without a
+ * sync). runCrmSync takes the CRM's own switch, lock and job_run; a failure alerts on Slack.
+ */
+async function crmLane(): Promise<void> {
+  while (!stopping) {
+    if (await lanePaused("crm")) {
+      if (once) break;
+      continue;
+    }
+    for (const cfg of listCrmSystems()) {
+      if (stopping || cfg.mode === "off") continue;
+      try {
+        const { data } = await db.from("job_run").select("finished_at").eq("job", jobFor(cfg.system)).eq("status", "succeeded").order("finished_at", { ascending: false }).limit(1).maybeSingle();
+        const last = data?.finished_at ? new Date(data.finished_at).getTime() : 0;
+        if (Date.now() - last < UPKEEP_MS) continue;
+        log("crm", `${cfg.label}: syncing…`);
+        const r = await runCrmSync({ system: cfg.system, trigger: "job" });
+        log("crm", r.message);
+        if (r.outcome === "succeeded") {
+          stats.crm.runs += 1;
+          stats.crm.saved += (r.counts?.companies ?? 0) + (r.counts?.contacts ?? 0);
+        } else if (r.outcome === "failed") {
+          stats.crm.failed += 1;
+          await alert(`crm-${cfg.system}`, r.message);
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        stats.crm.failed += 1;
+        log("crm", `${cfg.label}: ${msg}`);
+        await alert(`crm-${cfg.system}`, `${cfg.label} sync failed: ${msg}`);
+      }
+    }
+    if (once) break;
+    await nap(60 * 60_000);
   }
 }
 
+/**
+ * Remediation plan Phase 2 (S-local-65): the 20 data checks run once a day under the 'data_checks' job lock. Each
+ * check stores what it found on its data_check row (Review queue › Data quality).
+ */
+const checksLane = () =>
+  scheduledLane({
+    lane: "checks",
+    job: DATA_CHECKS_JOB,
+    cadenceHours: async () => 24,
+    starting: "running the data checks…",
+    run: async () => {
+      const r = await withJob(db, DATA_CHECKS_JOB, () => runDataChecksJob(db), {
+        staleMinutes: 60,
+        summary: (v) => {
+          const found = Object.values(v.counts).reduce<number>((n, c) => n + (c ?? 0), 0);
+          const with_ = Object.entries(v.counts).filter(([, c]) => (c ?? 0) > 0).length;
+          return { rowsIn: v.checked, rowsOut: found, failed: v.failed > 0 && v.failed === v.checked, note: `${v.checked} checks, ${with_} found rows (${found} rows), ${v.failed} failed${v.failures.length ? ` (${v.failures.join(" | ")})` : ""}` };
+        },
+      });
+      const v = "value" in r ? r.value : undefined;
+      if (v && v.failed > 0 && r.outcome === "succeeded") await alert("checks", `${v.failed} data checks failed: ${v.failures.join(" | ").slice(0, 500)}`);
+      return { outcome: r.outcome, message: r.message, count: v ? Object.values(v.counts).reduce<number>((n, c) => n + (c ?? 0), 0) : 0, failedCount: v?.failed };
+    },
+  });
+
+/** detect_changes right after the nightly scoring (its stage moves and tier changes become signals), else daily. */
+const changesLane = () =>
+  scheduledLane({
+    lane: "changes",
+    job: DETECT_CHANGES_JOB,
+    after: "account_scoring",
+    cadenceHours: async () => (await radarParamsForJobs()).jobCadenceHours.detectChanges,
+    starting: "detecting account changes…",
+    run: async () => {
+      const r = await runDetectChangesJob();
+      return { outcome: r.outcome, message: r.message, count: r.changes + r.notifications };
+    },
+  });
+
+/** AI summary lines (S-local-43): each run writes at most ai_budget.pagesPerJob texts. */
+const aiTextLane = () =>
+  scheduledLane({
+    lane: "aitext",
+    job: AI_TEXT_JOB,
+    cadenceHours: async () => (await radarParamsForJobs()).jobCadenceHours.aiText,
+    starting: "writing AI text fields…",
+    run: async () => {
+      const r = await runAiTextJob({ trigger: "job" });
+      return { outcome: r.outcome, message: r.message, count: "written" in r ? r.written : 0 };
+    },
+  });
+
+/** English for every text that is not English (S-local-70): contact titles first, at most 400 texts a run, hourly. */
+const translatingLane = () =>
+  scheduledLane({
+    lane: "translating",
+    job: TEXT_TRANSLATE_JOB,
+    cadenceHours: async () => 1,
+    starting: "translating texts into English…",
+    run: async () => {
+      const r = await runTextTranslateJob({ trigger: "job" });
+      return { outcome: r.outcome, message: r.message, count: "saved" in r ? r.saved : 0 };
+    },
+  });
+
+/** The AI quality loop (FR-AIC-10, owner decision 23): acceptance and undo-rate auto-pause. */
+const aiQualityLane = () =>
+  scheduledLane({
+    lane: "aiquality",
+    job: AI_QUALITY_JOB,
+    cadenceHours: async () => (await radarParamsForJobs()).jobCadenceHours.aiQuality,
+    starting: "checking AI acceptance and undo rates…",
+    run: async () => {
+      const r = await runAiQualityJob();
+      return { outcome: r.outcome, message: r.message, count: r.paused.length };
+    },
+  });
+
+/** The drift check (PRD 15.2): the live reader prompt re-runs the test set. */
+const aiDriftLane = () =>
+  scheduledLane({
+    lane: "aidrift",
+    job: AI_DRIFT_JOB,
+    cadenceHours: async () => (await radarParamsForJobs()).jobCadenceHours.aiDrift,
+    starting: "re-running the reader test set…",
+    run: async () => {
+      const r = await runDriftJob();
+      return { outcome: r.outcome, message: r.message, count: r.outcome === "succeeded" && r.message.startsWith("Drift") ? 1 : 0 };
+    },
+  });
+
+async function upkeep(): Promise<void> {
+  if ((await switchesOff()).has("radar")) {
+    log("upkeep", "not started (the radar job is switched off)");
+    return;
+  }
+  const r = await withJob(
+    db,
+    "radar_upkeep",
+    async () => {
+      log("upkeep", "creating and refreshing watches…");
+      const news = await ensureAccountWatches({ country });
+      log("upkeep", `news watches: ${news.created} new, ${news.refreshed} refreshed, ${news.failed} failed (${news.agencies} accounts)`);
+      const cn = await ensureCountryNewsFeeds({ country });
+      log("upkeep", `country news: ${cn.feeds} country/language sets, ${cn.created} new, ${cn.failed} failed`);
+      // Owner decision 25: a failure here is no longer swallowed. It is logged on the upkeep run and alerted.
+      let webError: string | null = null;
+      const web = await ensureSiteWatches({ country }).catch(async (e: unknown) => {
+        webError = e instanceof Error ? e.message : String(e);
+        await alert("web-watches", `web watches could not be created: ${webError}`);
+        return { created: 0, refreshed: 0, failed: 0, agencies: 0 };
+      });
+      log("upkeep", `web watches: ${web.created} new, ${web.refreshed} refreshed, ${web.failed} failed`);
+      const accounts = await selectAll((from, to) => db.from("account").select("country_code").is("merged_into_id", null).order("id").range(from, to), { what: "accounts" });
+      const countries = [...new Set(accounts.map((a) => a.country_code).filter((c): c is string => !!c && TED_COUNTRIES.has(c)))].filter((c) => !country || c === country);
+      const ted = await ensureRegisterFeeds(countries);
+      log("upkeep", `TED feeds: ${ted} new (${countries.length} countries covered)`);
+      return { news, web, ted, webError: webError as string | null };
+    },
+    {
+      staleMinutes: 180,
+      summary: ({ news, web, ted, webError }) => ({ rowsIn: news.agencies, rowsOut: news.created + web.created + ted, note: `news ${news.created} new/${news.failed} failed · web ${web.created} new/${web.failed} failed${webError ? ` (error: ${webError})` : ""} · TED ${ted} new` }),
+    },
+  );
+  if (r.outcome === "succeeded") lists = null;
+  else log("upkeep", r.outcome === "failed" ? `failed: ${r.message}` : `not started (${r.outcome})`);
+}
+
 async function upkeepIfDue(): Promise<void> {
-  const { data } = await db.from("job_run").select("finished_at").eq("job", "radar_upkeep").eq("status", "succeeded").order("finished_at", { ascending: false }).limit(1).maybeSingle();
-  const last = data?.finished_at ? new Date(data.finished_at).getTime() : 0;
-  if (Date.now() - last >= UPKEEP_MS) await upkeep();
+  if (Date.now() - (await lastSucceededAt(db, "radar_upkeep")) >= UPKEEP_MS) await upkeep();
 }
 
 async function upkeepLoop(): Promise<void> {
@@ -310,9 +566,11 @@ async function heartbeatLoop(): Promise<void> {
   let prev = { runs: 0, saved: 0 };
   while (!stopping) {
     await nap(HEARTBEAT_MS);
+    // Switched off: no beat (job_begin would only add a 'skipped' row every 5 minutes); the lanes are paused too.
+    if ((await switchesOff()).has("radar")) continue;
     const runs = Object.values(stats).reduce((n, s) => n + s.runs, 0);
     const saved = Object.values(stats).reduce((n, s) => n + s.saved, 0);
-    const note = (Object.keys(stats) as Lane[]).filter((l) => lanes.includes(l)).map((l) => `${l} ${stats[l].runs} runs/${stats[l].saved} ${l === "reading" ? "pages read" : l === "accepting" ? "accepted" : l === "indexing" ? "indexed" : l === "scoring" ? "scored" : "saved"}/${stats[l].failed} failed`).join(" · ");
+    const note = (Object.keys(stats) as Lane[]).filter((l) => lanes.includes(l)).map((l) => `${l} ${stats[l].runs} runs/${stats[l].saved} ${SAVED_WORD[l] ?? "saved"}/${stats[l].failed} failed`).join(" · ");
     await radarHeartbeat({ runs: runs - prev.runs, saved: saved - prev.saved, note: `${country ? `${country} · ` : ""}${note}` }, db).catch((e) => log("radar", `heartbeat failed: ${e instanceof Error ? e.message : String(e)}`));
     prev = { runs, saved };
     const hours = (t: number) => Math.round((Date.now() - t) / 3_600_000);
@@ -329,10 +587,11 @@ process.on("SIGINT", () => {
 });
 
 log("radar", `lanes ${lanes.join(", ")}${country ? ` · ${country}` : " · all countries"}${once ? " · once" : ""}`);
-await radarHeartbeat({ runs: 0, saved: 0, note: `started: ${lanes.join(", ")}${country ? ` · ${country}` : ""}` }, db).catch(() => undefined);
+if (!(await switchesOff()).has("radar")) await radarHeartbeat({ runs: 0, saved: 0, note: `started: ${lanes.join(", ")}${country ? ` · ${country}` : ""}` }, db).catch(() => undefined);
+else log("radar", "the radar job is switched off: every lane waits until it is switched back on");
 if (upkeepOn) await (upkeepNow ? upkeep() : upkeepIfDue()).catch((e) => log("upkeep", e instanceof Error ? e.message : String(e)));
 const work: Promise<void>[] = lanes.map((l) =>
-  l === "reading" ? readingLane() : l === "accepting" ? acceptingLane() : l === "indexing" ? indexingLane() : l === "scoring" ? scoringLane() : feedLane(l),
+  l === "reading" ? readingLane() : l === "accepting" ? acceptingLane() : l === "indexing" ? indexingLane() : l === "scoring" ? scoringLane() : l === "crm" ? crmLane() : l === "checks" ? checksLane() : l === "changes" ? changesLane() : l === "aitext" ? aiTextLane() : l === "aiquality" ? aiQualityLane() : l === "aidrift" ? aiDriftLane() : l === "translating" ? translatingLane() : feedLane(l),
 );
 if (!once) {
   work.push(heartbeatLoop());
@@ -345,7 +604,7 @@ if (once) {
   // The feed and reading lanes end only when stopping; then the heartbeat and upkeep loops wake and end too.
   await Promise.all(work);
 }
-const total = (Object.keys(stats) as Lane[]).filter((l) => lanes.includes(l)).map((l) => `${l}: ${stats[l].runs} runs, ${stats[l].saved} ${l === "reading" ? "pages read" : "pages saved"}, ${stats[l].failed} failed`).join(" · ");
-await radarHeartbeat({ runs: 0, saved: 0, note: `stopped · ${total}` }, db).catch(() => undefined);
+const total = (Object.keys(stats) as Lane[]).filter((l) => lanes.includes(l)).map((l) => `${l}: ${stats[l].runs} runs, ${stats[l].saved} ${SAVED_WORD[l] ?? "pages saved"}, ${stats[l].failed} failed`).join(" · ");
+if (!(await switchesOff()).has("radar")) await radarHeartbeat({ runs: 0, saved: 0, note: `stopped · ${total}` }, db).catch(() => undefined);
 log("radar", `stopped · ${total}`);
 process.exit(0);

@@ -31,3 +31,5 @@
 **Verify:** `npx vitest run src/modules/champions`.
 
 **Org chart (V9_AccContacts, 18 Nov 2026):** `rules/org-units.ts` (+ table test) groups contacts by their own title: leadership (top-rank word at the start), a place (a town/region of the account's country written in the title, longest match, never one in the account's name), or a function (Logistics and procurement, Dispatch, IT). No unit → counted, not drawn; 12 per unit, then "+N more". Rendered by `ui/org-chart.tsx` (`AccountOrgChart`, server-friendly, exported from `server.ts`). No schema field holds a unit; nothing is stored. `AccountContactsPanel` takes `status` (quick view: status or `none` = Not checked yet), `title`, `icon`, `action`. `listAccountContacts` is per-request cached.
+
+**Remediation plan Phase 2 (19 Nov 2026):** the module's plain-error helper falls back to `plainError` (`@/shared/db-errors`): unknown codes and statement timeouts never show the database text.

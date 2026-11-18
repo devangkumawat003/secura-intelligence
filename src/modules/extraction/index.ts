@@ -62,7 +62,9 @@ export {
   ANSWER_REJECT_WORDS,
   answerSetUrls,
   checkAnswerSet,
+  parseProofQuoteParams,
   type AnswerCheckResult,
+  type ProofQuoteParams,
   type AnswerRejectReason,
   type CheckedAnswer,
   type RejectedAnswer,
@@ -82,7 +84,7 @@ export {
 } from "./rules/reader-output";
 export { ReadWithAiButton } from "./ui/read-with-ai-button";
 export { TranslateButton } from "./ui/translate-button";
-export { QuoteTranslate } from "./ui/quote-translate";
+export { QuoteText, QuoteTranslate } from "./ui/quote-translate";
 export type * from "./server/types";
 export { RESEARCH_TOOLS, PLAYBOOKS, PLAYBOOK_WORDS, researchStepSchema, agentCapsSchema, agentStopReason, availableTools, discoveryCapsSchema, askPlanSchema, type ResearchTool, type Playbook, type ResearchStep, type AgentCaps, type AgentUsage, type DiscoveryCaps, type AskPlan } from "./rules/research-step";
 export { checkKundliDoc, citedPageIds, KUNDLI_CITE, type KundliCheck } from "./rules/kundli-doc";

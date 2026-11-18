@@ -99,6 +99,28 @@
 .textBtn:hover {
   text-decoration-color: var(--ink);
 }
+/* A text button that is a link to another page: the arrow, not the underline (owner, 18 Nov 2026; see globals.css). */
+a.textBtn {
+  text-decoration: none;
+}
+a.textBtn::after {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.22em;
+  background-color: currentColor;
+  opacity: 0.5;
+  -webkit-mask: var(--link-arrow) no-repeat center / contain;
+  mask: var(--link-arrow) no-repeat center / contain;
+}
+a.textBtn:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+}
+a.textBtn:hover::after {
+  opacity: 1;
+}
 .danger {
   color: var(--danger);
 }
@@ -218,6 +240,50 @@
 }
 
 /* ---------- field grid (V9 account record, Details card) ---------- */
+/* Record detail rows (DetailList): label left, answer right, hairline between rows. */
+.detailList {
+  margin: 0;
+  display: grid;
+}
+.detailRow {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--s4);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--hairline);
+}
+.detailRow:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.detailRow:last-child {
+  padding-bottom: 0;
+}
+.detailLabel {
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  font-weight: 500;
+  color: var(--muted);
+}
+.detailValue {
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+@container (max-width: 560px) {
+  .detailRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+@media (max-width: 640px) {
+  .detailRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
 .fieldGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -422,6 +488,27 @@
   padding: 0 10px;
   max-width: 100%;
 }
+/* Dropdowns (owner, 18 Nov 2026: the browser's arrow sat on the right edge). Our own chevron, drawn from two
+   gradients so it takes the --muted token, with room reserved on the right so text never runs under it. */
+select.control {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 40px 0 var(--s3);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+select.control:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
 textarea.control {
   padding: 10px;
   min-height: 96px;
@@ -436,30 +523,93 @@ textarea.control {
   overflow-x: auto;
 }
 .table {
+  /* Space either side of a column divider (owner, 18 Nov 2026). 12px keeps narrow columns from wrapping. */
+  --cell-x: 12px;
   width: 100%;
   border-collapse: collapse;
   font-size: var(--fs-body);
 }
 .table th {
-  padding: 12px 16px 12px 0;
+  padding: 12px var(--cell-x);
   border-bottom: 1px solid var(--hairline);
   font-size: var(--fs-small);
   line-height: var(--lh-small);
   font-weight: 500;
   color: var(--muted);
   text-align: left;
-  white-space: nowrap;
+  /* Headers may wrap (owner, 18 Nov 2026): long headers no longer force wide number columns and squeeze text ones. */
+  white-space: normal;
+  vertical-align: bottom;
 }
 .table td {
   overflow-wrap: break-word;
-  padding: 14px 16px 14px 0;
+  padding: 14px var(--cell-x);
   border-bottom: 1px solid var(--hairline);
   vertical-align: top;
   font-variant-numeric: tabular-nums;
 }
+/* Column dividers on every table (owner, 18 Nov 2026), header included. Cells keep 16px either side of the line;
+   the outer columns get their edge padding from the container rules below. */
+.table th + th,
+.table td + td {
+  border-left: 1px solid var(--hairline);
+}
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
 .table th.right,
 .table td.right {
   text-align: right;
+}
+
+/* Sortable headers (owner, 18 Nov 2026). The whole header is the button; the mark shows the current order. */
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: -6px -8px;
+  padding: 0 8px;
+  border-radius: var(--radius);
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sortBtn:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+.sortBtn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.sortBtn[data-on="yes"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.sortMark {
+  flex: none;
+}
+.sortMark path {
+  fill: var(--faint);
+}
+.sortBtn:hover .sortMark path {
+  fill: var(--muted);
+}
+.sortMark path[data-on="yes"],
+.sortBtn:hover .sortMark path[data-on="yes"] {
+  fill: var(--ink);
+}
+
+/* Row hover, so the eye can follow a row across wide tables. */
+.table tbody tr:hover td {
+  background: var(--ground);
 }
 .cb {
   display: inline-flex;
@@ -570,6 +720,76 @@ details.disclose summary {
   font-size: var(--fs-body);
 }
 
+/* "How to read this table" (owner, 18 Nov 2026): a clear toggle with a chevron, then a bulleted list. */
+.howTo {
+  border-top: 1px solid var(--hairline);
+  padding: 0 var(--s5);
+}
+.howTo > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--control);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink);
+}
+.howTo > summary::-webkit-details-marker {
+  display: none;
+}
+.howTo > summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 120ms ease;
+  flex: none;
+}
+.howTo[open] > summary::before {
+  transform: rotate(45deg);
+}
+.howTo > summary:hover {
+  text-decoration: underline;
+}
+.howTo > summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.howToList {
+  margin: 0;
+  padding: 0 0 var(--s4) var(--s5);
+  display: grid;
+  gap: var(--s2);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--muted);
+  max-width: 880px;
+}
+.howToList b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.howToText {
+  padding-bottom: var(--s4);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--muted);
+  max-width: 880px;
+}
+.card:not(.cardFlush) .tableCard > .howTo {
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .howTo > summary::before {
+    transition: none;
+  }
+}
+
 /* ---------- overlays ---------- */
 .drawerScrim {
   position: fixed;
@@ -608,7 +828,8 @@ details.disclose summary {
 }
 .drawerFoot {
   display: flex;
-  gap: var(--s3);
+  align-items: center;
+  gap: var(--s4);
   flex-wrap: wrap;
   padding: var(--s4) var(--s5);
   border-top: 1px solid var(--hairline);
@@ -988,8 +1209,12 @@ details.disclose summary {
 }
 .cardFlush .table th,
 .cardFlush .table td {
+  padding-left: var(--cell-x);
+  padding-right: var(--cell-x);
+}
+.cardFlush .table th:first-child,
+.cardFlush .table td:first-child {
   padding-left: var(--s5);
-  padding-right: 0;
 }
 .cardFlush .table th:last-child,
 .cardFlush .table td:last-child {
@@ -1017,8 +1242,12 @@ details.disclose summary {
 }
 .tableCard .table th,
 .tableCard .table td {
+  padding-left: var(--cell-x);
+  padding-right: var(--cell-x);
+}
+.tableCard .table th:first-child,
+.tableCard .table td:first-child {
   padding-left: var(--s5);
-  padding-right: 0;
 }
 .tableCard .table th:last-child,
 .tableCard .table td:last-child {
@@ -1050,8 +1279,8 @@ details.disclose summary {
 .card:not(.cardFlush) .tableCard {
   overflow: visible;
 }
-.card:not(.cardFlush) .tableCard .table th,
-.card:not(.cardFlush) .tableCard .table td {
+.card:not(.cardFlush) .tableCard .table th:first-child,
+.card:not(.cardFlush) .tableCard .table td:first-child {
   padding-left: 0;
 }
 .card:not(.cardFlush) .tableCard .table th:last-child,
@@ -1339,6 +1568,7 @@ a.stat:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap; /* "● Single weak source" stays on one line in narrow table columns */
 }
 .dotWord::before {
   content: "";
@@ -1455,4 +1685,23 @@ a.stat:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
+}
+
+/* ActionForm wraps its fields in a fieldset that is disabled while the action runs (no double submit).
+   It takes no space of its own: the form's layout is unchanged. */
+.formFieldset {
+  display: contents;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* A list of facts inside a card (contact record): a hairline between items, none after the last. */
+.factList > article:last-child {
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+.factList > article:first-child {
+  padding-top: 0 !important;
 }

@@ -87,9 +87,10 @@ export function wordsBlocks(answers: ReviewAnswerView[]) {
 export function useAfter() {
   const router = useRouter();
   const toast = useToast();
-  return (r: ReviewActionResult): ReviewActionResult => {
+  /** `partial`: some of a bulk run was done (refresh as a success) but the toast says what was not done. */
+  return (r: ReviewActionResult, opts: { partial?: boolean } = {}): ReviewActionResult => {
     if (r.ok) {
-      toast(r.message);
+      toast(r.message, opts.partial ? "error" : undefined);
       requestNavCountsRefresh();
       router.refresh();
     } else toast(r.message, "error");
@@ -134,7 +135,7 @@ export function RejectModal({
   return (
     <Modal
       trigger={W.reject}
-      triggerVariant="text"
+      triggerVariant="secondary"
       title={W.rejectTitle}
       description={summary}
     >
@@ -237,7 +238,7 @@ export function EditModal({
   return (
     <Modal
       trigger={W.edit}
-      triggerVariant="text"
+      triggerVariant="secondary"
       title={REVIEW_LABELS.editTitle}
       description={REVIEW_LABELS.editIntro}
     >

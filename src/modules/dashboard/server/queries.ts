@@ -109,13 +109,13 @@ export async function getKundliWidget(scope: string | null): Promise<KundliStatu
   return getKundliStatus(scope);
 }
 
-/** The line under the title: newest accepted fact and the last nightly tier and stage run. */
+/** The line under the title: newest accepted fact and the last nightly scoring run (tiers are written by job account_scoring, not detect_changes). */
 export async function getDashboardAsOf(): Promise<{ factsUpTo: string | null; tiersUpdated: string | null }> {
   await requireUser();
   const supabase = await createClient();
   const [fact, job] = await Promise.all([
     supabase.from("claim").select("created_at").neq("status", "archived").order("created_at", { ascending: false }).limit(1).maybeSingle(),
-    supabase.from("job_run").select("finished_at").eq("job", "detect_changes").eq("status", "succeeded").not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("job_run").select("finished_at").eq("job", "account_scoring").eq("status", "succeeded").not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
   return { factsUpTo: fact.data?.created_at ?? null, tiersUpdated: job.data?.finished_at ?? null };
 }

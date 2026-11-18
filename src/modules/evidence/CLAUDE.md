@@ -83,3 +83,7 @@ Everything here is **off** until S-local-53 is applied and the `vision` ai_switc
 - **Types:** S-local-53 applied 18 Nov 2026 and `npm run db:types` run; the temporary casts (`pending-schema.ts`) are removed and the media code uses the generated types.
 - **Page queries:** `getSavedPage` accepts `crm`, `image`, `video` (shown like web pages) and leaves image items out of "copies". The page view shows an image item's description as its text; showing the image itself is not built.
 - Live checks (18 Nov 2026, no DB writes): termaldrone.com's Kadıköy police DJI Dock 3 page → og:image, two embedded YouTube videos and their thumbnails; Delta Police "DJI Dock 2 - First Responder" (YouTube 569uOI7j_Mw, 136 s) → title, description and English captions (3,182 characters) and 5 frames in ~8 s, temp folder gone.
+
+## Remediation plan Phase 2 (19 Nov 2026): plain errors, honest results
+- `plainDbError` (resolve), `dbMessage` (pages), `plainSourceError` (capture) and `save-web.ts` fall back to `@/shared/db-errors` (`plainError` / `plainRpcError` / `plainErrorText`): no Postgres message, code or statement-timeout text reaches a toast; our own P0001 sentences still show. Storage upload errors and unreadable files say so in plain words.
+- `dismissPendingNameAction`: nothing dismissed → `ok: false` ("The name was not dismissed. <reason>"); some → "2 of 5 mentions dismissed. 3 not done: <reason>". `createAccountsFromPendingNamesAction`: every row failed → `ok: false`; row details are plain words.

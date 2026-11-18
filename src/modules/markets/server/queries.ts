@@ -285,14 +285,17 @@ export const getDockAccounts = cache(async (code: string): Promise<DockAccountRo
   const ids = [...byAccount.keys()];
   const profiles = new Map<string, { stage: string | null; parentDji: boolean; parentId: string | null }>();
   if (ids.length) {
-    const { data: prof } = await supabase.from("v_dfr_account_profile").select("account_id, dock_stage, parent_dji_dock_proven, parent_account_id").in("account_id", ids);
+    const { data: prof, error: profError } = await supabase.from("v_dfr_account_profile").select("account_id, dock_stage, parent_dji_dock_proven, parent_account_id").in("account_id", ids);
+    // A failed read would show every dock with no stage: an error state instead.
+    if (profError) fail("dock stages", profError.message);
     // S-local-45: the docks table shows the Dock stage (facts about the dock / DFR programme only).
     for (const p of prof ?? []) if (p.account_id) profiles.set(p.account_id, { stage: p.dock_stage, parentDji: p.parent_dji_dock_proven ?? false, parentId: p.parent_account_id });
   }
   const parentIds = [...new Set([...profiles.values()].filter((p) => p.parentDji && p.parentId).map((p) => p.parentId as string))];
   const parentNames = new Map<string, string>();
   if (parentIds.length) {
-    const { data: parents } = await supabase.from("account").select("id, canonical_name").in("id", parentIds);
+    const { data: parents, error: parentError } = await supabase.from("account").select("id, canonical_name").in("id", parentIds);
+    if (parentError) fail("parent accounts", parentError.message);
     for (const p of parents ?? []) parentNames.set(p.id, p.canonical_name);
   }
   const rows: DockAccountRow[] = [];
@@ -372,7 +375,8 @@ export const getOpenDockTenders = cache(async (code: string): Promise<OpenDockTe
   if (error) fail("open dock tenders", error.message);
   const docky = (data ?? []).filter((r) => Array.isArray(r.dock_words) && r.dock_words.length > 0);
   if (docky.length === 0) return [];
-  const { data: newer } = await supabase.from("source_item").select("supersedes_item_id").in("supersedes_item_id", docky.map((r) => r.source_item_id));
+  const { data: newer, error: newerError } = await supabase.from("source_item").select("supersedes_item_id").in("supersedes_item_id", docky.map((r) => r.source_item_id));
+  if (newerError) fail("open dock tenders", newerError.message);
   const superseded = new Set((newer ?? []).map((n) => n.supersedes_item_id));
   return docky
     .filter((r) => !superseded.has(r.source_item_id))

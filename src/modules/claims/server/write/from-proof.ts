@@ -3,13 +3,14 @@ import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { statedDateMatches } from "@/modules/extraction";
 import { requireUser } from "@/shared/auth/session";
+import { plainCaught } from "@/shared/db-errors";
 import type { Json } from "@/shared/db/types";
 import { createClient } from "@/shared/supabase/server";
 import { validateClaimDraft } from "../../rules/claim-types";
 import { stageScopeFromWords, withStageScope } from "../../rules/stage-scope";
 import { CLAIM_TYPES, DATE_PRECISIONS, DFR_STAGES } from "../../rules/vocab";
 import { claimDbMessage } from "./errors";
-import { archiveEmptyFact, findDatedTwin, findUndatedTwins, setStatedDate } from "./steps";
+import { archiveEmptyFact, boilerplateProblem, findDatedTwin, findUndatedTwins, setStatedDate } from "./steps";
 
 /**
  * Create a fact from proof already on a saved page, through the SAME write path
@@ -75,7 +76,7 @@ export async function createFactFromProof(input: FactFromProofInput): Promise<Fa
     return await createFactFromProofWith(await createClient(), input);
   } catch (err) {
     unstable_rethrow(err); // let Next's redirect / request-time signals through
-    return { ok: false, message: err instanceof Error ? err.message : "The fact could not be saved." };
+    return { ok: false, message: plainCaught(err, "The fact could not be saved. Try again.") };
   }
 }
 
@@ -102,6 +103,8 @@ export async function createFactFromProofWith(supabase: FactWriteClient, input: 
   if (d.date && !statedDateMatches(d.date.words, d.date.eventDate, d.date.datePrecision)) {
     return { ok: false, message: "The date words don't give that date. A date needs words on the page that state it." };
   }
+  const label = await boilerplateProblem(supabase, d.proof.quote);
+  if (label) return { ok: false, message: label };
 
   try {
     const evidenceArgs = {
@@ -116,7 +119,7 @@ export async function createFactFromProofWith(supabase: FactWriteClient, input: 
 
     // Same fact without a stated date: add the proof to it.
     if (!d.date) {
-      const twins = await findUndatedTwins(supabase, draft);
+      const twins = await findUndatedTwins(supabase, draft, d.proof.itemId);
       if (twins.error) return { ok: false, message: twins.error };
       const twin = z.object({ id: z.uuid() }).safeParse(twins.rows[0]);
       if (twin.success) {
@@ -192,7 +195,7 @@ export async function createFactFromProofWith(supabase: FactWriteClient, input: 
     return { ok: true, claimId, createdNew: true };
   } catch (err) {
     unstable_rethrow(err); // let Next's redirect / request-time signals through
-    return { ok: false, message: err instanceof Error ? err.message : "The fact could not be saved." };
+    return { ok: false, message: plainCaught(err, "The fact could not be saved. Try again.") };
   }
 }
 
@@ -228,6 +231,8 @@ export async function addProofToFactWith(
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "The proof is missing something." };
   const { claimId, proof, origin } = parsed.data;
   try {
+    const label = await boilerplateProblem(supabase, proof.quote);
+    if (label) return { ok: false, message: label };
     const { error } = await supabase.rpc("add_evidence", {
       p_claim_id: claimId,
       p_source_item_id: proof.itemId,

@@ -13,6 +13,7 @@ import { createClient } from "@/shared/supabase/server";
 import { V7_CONTACT_WORDS } from "@/shared/ui/words";
 import { CONTACT_STATUSES } from "../rules/vocab";
 import { plainChampionError } from "./errors";
+import { verifyJobAction } from "@/modules/people/server";
 
 // Contact status (rule 9.6, S-local-33) and Block from the Contact record.
 // Zod at the edge, session check, then the audited RPCs set_contact_status /
@@ -84,5 +85,24 @@ export async function blockContactAction(fd: FormData): Promise<ActionResult> {
   } catch (err) {
     unstable_rethrow(err);
     return { ok: false, error: "It could not be blocked. Try again." };
+  }
+}
+
+const verifySchema = z.object({ employmentId: z.uuid(), choice: z.string().min(1, "Pick how you know."), note: z.string().trim().max(500).optional() });
+
+/** Verify job (S-local-61): choice is a fact id, or "today" with a note on where the job was checked. */
+export async function verifyJobFromContactAction(fd: FormData): Promise<ActionResult> {
+  try {
+    const parsed = verifySchema.safeParse({ employmentId: fd.get("employmentId"), choice: fd.get("choice"), note: opt(fd.get("note")) });
+    if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the form and try again." };
+    const { employmentId, choice, note } = parsed.data;
+    const r = await verifyJobAction(choice === "today" ? { employmentId, note } : { employmentId, claimId: choice });
+    if (!r.ok) return { ok: false, error: r.message };
+    revalidatePath("/contacts");
+    revalidatePath("/leads");
+    return { ok: true, message: r.message };
+  } catch (err) {
+    unstable_rethrow(err);
+    return { ok: false, error: "The job could not be verified. Try again." };
   }
 }

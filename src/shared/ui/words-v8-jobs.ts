@@ -16,8 +16,10 @@ export const V8_JOBS_WORDS = {
   },
   stages: { collect: "Collect", read: "Read", accept: "Accept", index: "Index and write", request: "On request" },
   fields: { reads: "Reads", produces: "Produces", schedule: "Schedule", lastRun: "Last run", days7: "7 days" },
-  status: { running: "Running", idle: "Idle", failed: "Failed", off: "Off" },
+  status: { running: "Running", idle: "Idle", failed: "Failed", skipped: "Skipped", off: "Off" },
   neverRun: "Never run",
+  /** Names for the job switches a card shows beside its own (never the raw job key). */
+  switchNames: { feed_agency_site: "Agency websites", firecrawl: "Firecrawl", ai_extract: "Radar" } as Record<string, string>,
   counts: (inN: number, outN: number, usd: number | null) => `${n(inN)} in, ${n(outN)} out${usd === null ? "" : `, ${usd.toFixed(2)} USD`}`,
   runs: (count: number) => `${n(count)} ${count === 1 ? "run" : "runs"}`,
   recent: {
@@ -104,6 +106,34 @@ export const V8_JOBS_WORDS = {
       reads: "Accepted facts",
       produces: "Signals, Priority",
       schedule: "Nightly",
+    },
+    checks: {
+      name: "Data quality checks",
+      about: "Looks for facts and watches that break the rules, such as overdue searches and dock facts without a maker.",
+      reads: "Accepted facts, feeds",
+      produces: "Issues found",
+      schedule: "Daily",
+    },
+    aiQuality: {
+      name: "AI quality check",
+      about: "Undo and rejection rates per source and AI step. Pauses a step that falls below the limit and alerts on Slack.",
+      reads: "Review decisions, undone batches",
+      produces: "Pauses, alerts",
+      schedule: "Daily",
+    },
+    aiDrift: {
+      name: "AI drift check",
+      about: "Re-runs the live page reader prompt on the test set and alerts when it scores lower than its recorded score.",
+      reads: "Test set",
+      produces: "Alerts",
+      schedule: "Monthly",
+    },
+    scoring: {
+      name: "Account scoring",
+      about: "Re-scores Fit and Intent for every account and sets its tier.",
+      reads: "Accepted facts, contacts",
+      produces: "Fit, Intent, tier",
+      schedule: "Daily",
     },
     aiText: {
       name: "AI texts",

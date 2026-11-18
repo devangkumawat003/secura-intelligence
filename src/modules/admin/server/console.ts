@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireUser } from "@/shared/auth/session";
 import { pageRange } from "@/shared/paging";
 import { createClient } from "@/shared/supabase/server";
+import { latestRunsByJob } from "./latest-runs";
 import { listAppUsers } from "./users";
 
 /**
@@ -98,19 +99,15 @@ export async function getJobsPage(): Promise<JobsPage> {
   const user = await requireUser();
   const supabase = await createClient();
   const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
-  const [switches, runs, users] = await Promise.all([
-    supabase.from("job_switch").select("job, enabled, note, changed_by, changed_at").order("job"),
-    supabase.from("job_run").select("job, status, started_at, error").gte("started_at", since).order("started_at", { ascending: false }).limit(1000),
-    listAppUsers(),
-  ]);
+  const switches = await supabase.from("job_switch").select("job, enabled, note, changed_by, changed_at").order("job");
   if (switches.error) throw new Error(`Could not load the jobs: ${switches.error.message}`);
+  const [runs, users] = await Promise.all([latestRunsByJob(supabase, switches.data.map((s) => s.job), { failedSince: since }), listAppUsers()]);
   const name = (id: string | null) => (id ? (users.find((u) => u.id === id)?.display_name ?? "a teammate") : null);
-  const runRows = runs.data ?? [];
   return {
     canSwitch: user.tokenRole === "approver" || user.tokenRole === "admin",
-    rows: (switches.data ?? []).map((s) => {
-      const mine = runRows.filter((r) => r.job === s.job || r.job.startsWith(`${s.job}:`));
-      const last = mine[0];
+    rows: switches.data.map((s) => {
+      const r = runs.get(s.job);
+      const last = r?.last ?? null;
       return {
         job: s.job,
         enabled: s.enabled,
@@ -118,9 +115,9 @@ export async function getJobsPage(): Promise<JobsPage> {
         changedBy: name(s.changed_by),
         changedOn: fmt(s.changed_at),
         lastStatus: last?.status ?? null,
-        lastStarted: fmt(last?.started_at ?? null),
-        lastError: last?.status === "failed" ? (last.error ?? null) : null,
-        failedLast7: mine.filter((r) => r.status === "failed").length,
+        lastStarted: fmt(last?.startedAt ?? null),
+        lastError: last?.status === "failed" ? last.error : null,
+        failedLast7: r?.failedSince ?? 0,
       };
     }),
   };

@@ -25,6 +25,8 @@ export type NextActionInput = {
   openLeadId: string | null;
   openLeadHasBrief: boolean;
   undecidedTenders: number;
+  /** One of those tenders (a notice id): the Next step then opens that tender, not the whole list (owner, 18 Nov 2026). */
+  undecidedTenderId?: string | null;
   pendingSuggestions: number;
   staleContactPersonId: string | null;
   /** A live dock fact whose vendor is Unknown. */
@@ -37,11 +39,14 @@ export function nextBestAction(i: NextActionInput): NextAction {
   const acct = `/accounts/${i.accountId}`;
   if (i.openLeadId && !i.openLeadHasBrief) return { kind: "write_brief", href: `/briefs?create=${i.openLeadId}` };
   if (!i.openLeadId && i.missing.length === 0) return { kind: "qualify", href: "/leads" };
-  if (i.undecidedTenders > 0) return { kind: "bid_decision", href: "/tenders" };
+  if (i.undecidedTenders > 0)
+    return { kind: "bid_decision", href: i.undecidedTenderId ? `/tenders?record=${i.undecidedTenderId}` : "/tenders" };
   if (i.pendingSuggestions > 0) return { kind: "review", href: `${acct}/review` };
   if (i.staleContactPersonId) return { kind: "reverify", href: `/people/${i.staleContactPersonId}` };
   if (i.missing.includes("confirmed_dji_dock") && i.unknownVendorDock) return { kind: "verify_vendor", href: acct };
   if (i.missing.includes("confirmed_dji_dock")) return { kind: "find_dock", href: acct };
+  // S-local-64: a Verified DJI dock that is planned, ended or only proven by pages older than 24 months needs a newer proof.
+  if (i.missing.includes("dji_dock_not_live") || i.missing.includes("dji_dock_too_old")) return { kind: "find_dock", href: acct };
   if (i.missing.includes("approachable_champion")) return { kind: "find_champion", href: acct };
   if (i.tier === null) return { kind: "score", href: acct };
   return null;

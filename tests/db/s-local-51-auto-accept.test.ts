@@ -114,7 +114,7 @@ describe.skipIf(!botReady)("S-local-51 auto-accept with undo", { timeout: 240_00
   it("accept as the bot, then Undo restores fact, evidence, contact status, email, job check and MQL exactly; the answer is never proposed again", async () => {
     const a = await agency();
     const c = await contact(a);
-    const page = await addItem(member, `sl51/dock/${token()}`, "primary");
+    const page = await addItem(member, `sl51/dock/${token()}`, "primary", undefined, new Date().toISOString().slice(0, 10)); // S-local-64: dated proof
     const ans = await answer(member, a, page.item_id);
     const before = {
       champion: expectData(await svc.from("champion").select("contact_status, contact_status_origin, contact_status_set_by, contact_status_set_at, evidence_claim_id").eq("id", c.championId).single(), "champion"),

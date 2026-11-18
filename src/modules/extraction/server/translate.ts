@@ -28,7 +28,7 @@ export function plainTranslateError(msg: string): string {
 }
 
 /** Shared checks before any translation call: provider, switch, monthly budget. */
-async function translateReady(db: Db): Promise<{ ok: true; config: NonNullable<ReturnType<typeof aiProviderConfig>["config"]> } | { ok: false; message: string }> {
+export async function translateReady(db: Db): Promise<{ ok: true; config: NonNullable<ReturnType<typeof aiProviderConfig>["config"]> } | { ok: false; message: string }> {
   const provider = aiProviderConfig();
   if (!provider.config) return { ok: false, message: provider.reason };
   const [on, budget, usage] = await Promise.all([db.rpc("ai_enabled", { p_step: "translate" }), loadAiBudget(db), loadAiUsage(db)]);
