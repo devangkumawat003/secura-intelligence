@@ -3,7 +3,7 @@ import { cache } from "react";
 import { z } from "zod";
 import { requireUser } from "@/shared/auth/session";
 import { createClient } from "@/shared/supabase/server";
-import { APPEARANCE_ROLES, EDITION_STATUSES, EVENT_SEGMENTS, EVENT_TYPES, MEETING_STATUSES, PARTICIPATION_DECISIONS, PARTICIPATION_KINDS, PRESENCE_ROLES, SERIES_CADENCES } from "../rules/vocab";
+import { APPEARANCE_ROLES, EDITION_STATUSES, EVENT_SEGMENTS, EVENT_TYPES, MEETING_STATUSES, PARTICIPATION_DECISIONS, PARTICIPATION_KINDS, PRESENCE_ROLES, REVIEW_STATUSES, SERIES_CADENCES } from "../rules/vocab";
 import { editionDate, editionTitle } from "../rules/format";
 import { isUpcomingEdition, latestPast, nextUpcoming, previousEdition, returningContacts, bySoonest, byNewest, type EditionLike } from "../rules/v7";
 
@@ -136,9 +136,13 @@ const accountAtSchema = z.object({
   is_champion: z.boolean(),
   has_open_lead: z.boolean(),
   is_customer: z.boolean(),
+  /** S-local-62: linked to an Argus / FlytForce company with an open deal. */
+  has_open_deal: z.boolean(),
+  /** S-local-63: from an appearance or presence pending review (undone rows are not in the view). */
+  pending: z.boolean(),
 });
 export type AccountAt = z.infer<typeof accountAtSchema>;
-const ACCOUNT_AT_COLUMNS = "edition_id, account_id, account_name, via, role, person_id, person_name, tier, is_champion, has_open_lead, is_customer";
+const ACCOUNT_AT_COLUMNS = "edition_id, account_id, account_name, via, role, person_id, person_name, tier, is_champion, has_open_lead, is_customer, has_open_deal, pending";
 
 export type OwnerOption = { id: string; name: string };
 
@@ -319,7 +323,7 @@ export async function getSeriesRecord(seriesId: string): Promise<SeriesRecord | 
   const [part, at, apps, organiser] = await Promise.all([
     ids.length ? supabase.from("event_participation").select("edition_id, decision, kind").in("edition_id", ids) : Promise.resolve({ data: [], error: null }),
     accountsAt(supabase, ids),
-    ids.length ? supabase.from("event_appearance").select("person_id, edition_id, person:person_id(full_name)").in("edition_id", ids).limit(1000) : Promise.resolve({ data: [], error: null }),
+    ids.length ? supabase.from("event_appearance").select("person_id, edition_id, person:person_id(full_name)").in("edition_id", ids).neq("review_status", "undone").limit(1000) : Promise.resolve({ data: [], error: null }),
     series.organiserAccountId ? supabase.from("account").select("canonical_name").eq("id", series.organiserAccountId).maybeSingle() : Promise.resolve({ data: null, error: null }),
   ]);
   check(part, "Go/No-Go");
@@ -383,7 +387,7 @@ export const getEditionHeader = cache(async (editionId: string): Promise<Edition
     supabase.from("event_series").select(SERIES_COLUMNS).eq("id", edition.seriesId).single(),
     supabase.from("event_edition").select(EDITION_COLUMNS).eq("series_id", edition.seriesId).limit(500),
     supabase.from("event_participation").select(PARTICIPATION_COLUMNS).eq("edition_id", editionId).maybeSingle(),
-    supabase.from("event_appearance").select("person_id").eq("edition_id", editionId).limit(1000),
+    supabase.from("event_appearance").select("person_id").eq("edition_id", editionId).neq("review_status", "undone").limit(1000),
     supabase.from("event_series").select("organiser:organiser_account_id(canonical_name)").eq("id", edition.seriesId).maybeSingle(),
   ]);
   for (const r of [s, siblings, p, apps]) check(r, "the edition");
@@ -438,6 +442,10 @@ export type PersonAtEdition = {
   personName: string;
   role: (typeof APPEARANCE_ROLES)[number];
   topic: string | null;
+  /** S-local-63: written by research, not yet kept or undone; with its page and words. */
+  pending: boolean;
+  sourceItemId: string | null;
+  words: string | null;
   accountId: string | null;
   accountName: string | null;
   tier: number | null;
@@ -451,12 +459,23 @@ export async function getEditionPeople(editionId: string): Promise<PersonAtEditi
   await requireUser();
   const supabase = await createClient();
   const [apps, at] = await Promise.all([
-    supabase.from("event_appearance").select("id, person_id, role, topic, person:person_id(full_name)").eq("edition_id", editionId).limit(1000),
+    supabase.from("event_appearance").select("id, person_id, role, topic, source_item_id, words, review_status, person:person_id(full_name)").eq("edition_id", editionId).neq("review_status", "undone").limit(1000),
     accountsAt(supabase, [editionId]),
   ]);
   check(apps, "attendees");
   const rows = z
-    .array(z.object({ id: z.uuid(), person_id: z.uuid(), role: z.enum(APPEARANCE_ROLES), topic: z.string().nullable(), person: z.object({ full_name: z.string() }).nullable() }))
+    .array(
+      z.object({
+        id: z.uuid(),
+        person_id: z.uuid(),
+        role: z.enum(APPEARANCE_ROLES),
+        topic: z.string().nullable(),
+        source_item_id: z.uuid().nullable(),
+        words: z.string().nullable(),
+        review_status: z.enum(REVIEW_STATUSES),
+        person: z.object({ full_name: z.string() }).nullable(),
+      }),
+    )
     .parse(apps.data ?? []);
   const byPerson = new Map(at.filter((a) => a.via === "person" && a.person_id).map((a) => [`${a.person_id}:${a.role}`, a]));
   return rows
@@ -468,6 +487,9 @@ export async function getEditionPeople(editionId: string): Promise<PersonAtEditi
         personName: r.person?.full_name ?? "",
         role: r.role,
         topic: r.topic,
+        pending: r.review_status === "pending",
+        sourceItemId: r.source_item_id,
+        words: r.words,
         accountId: a?.account_id ?? null,
         accountName: a?.account_name ?? null,
         tier: a?.tier ?? null,
@@ -479,19 +501,19 @@ export async function getEditionPeople(editionId: string): Promise<PersonAtEditi
     .sort((x, y) => Number(y.isChampion) - Number(x.isChampion) || Number(y.hasOpenLead) - Number(x.hasOpenLead) || x.personName.localeCompare(y.personName));
 }
 
-export type ExhibitorRow = { id: string; accountId: string; accountName: string; role: (typeof PRESENCE_ROLES)[number]; words: string; sourceItemId: string; docks: string[] };
+export type ExhibitorRow = { id: string; accountId: string; accountName: string; role: (typeof PRESENCE_ROLES)[number]; words: string; sourceItemId: string; docks: string[]; pending: boolean };
 
 /** Accounts recorded at an edition (event_presence), with their dock makers. */
 export async function getEditionExhibitors(editionId: string): Promise<ExhibitorRow[]> {
   await requireUser();
   const supabase = await createClient();
-  const r = check(await supabase.from("event_presence").select("id, account_id, role, words, source_item_id, account:account_id(canonical_name)").eq("edition_id", editionId).limit(1000), "exhibitors");
+  const r = check(await supabase.from("event_presence").select("id, account_id, role, words, source_item_id, review_status, account:account_id(canonical_name)").eq("edition_id", editionId).neq("review_status", "undone").limit(1000), "exhibitors");
   const rows = z
-    .array(z.object({ id: z.uuid(), account_id: z.uuid(), role: z.enum(PRESENCE_ROLES), words: z.string(), source_item_id: z.uuid(), account: z.object({ canonical_name: z.string() }).nullable() }))
+    .array(z.object({ id: z.uuid(), account_id: z.uuid(), role: z.enum(PRESENCE_ROLES), words: z.string(), source_item_id: z.uuid(), review_status: z.enum(REVIEW_STATUSES), account: z.object({ canonical_name: z.string() }).nullable() }))
     .parse(r.data ?? []);
   const docks = await dockVendors(supabase, [...new Set(rows.map((x) => x.account_id))]);
   return rows
-    .map((x) => ({ id: x.id, accountId: x.account_id, accountName: x.account?.canonical_name ?? "", role: x.role, words: x.words, sourceItemId: x.source_item_id, docks: docks.get(x.account_id) ?? [] }))
+    .map((x) => ({ id: x.id, accountId: x.account_id, accountName: x.account?.canonical_name ?? "", role: x.role, words: x.words, sourceItemId: x.source_item_id, docks: docks.get(x.account_id) ?? [], pending: x.review_status === "pending" }))
     .sort((a, b) => b.docks.length - a.docks.length || a.accountName.localeCompare(b.accountName));
 }
 

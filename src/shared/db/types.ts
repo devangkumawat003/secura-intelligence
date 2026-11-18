@@ -309,6 +309,7 @@ export type Database = {
           alias_type: string
           created_at: string
           created_by: string | null
+          crm_key: string | null
           id: string
           language: string | null
           source_item_id: string | null
@@ -320,6 +321,7 @@ export type Database = {
           alias_type?: string
           created_at?: string
           created_by?: string | null
+          crm_key?: string | null
           id?: string
           language?: string | null
           source_item_id?: string | null
@@ -331,6 +333,7 @@ export type Database = {
           alias_type?: string
           created_at?: string
           created_by?: string | null
+          crm_key?: string | null
           id?: string
           language?: string | null
           source_item_id?: string | null
@@ -4944,9 +4947,12 @@ export type Database = {
           evidence_claim_id: string | null
           id: string
           person_id: string
+          review_status: string
           role: string
+          source_item_id: string | null
           topic: string | null
           updated_at: string
+          words: string | null
         }
         Insert: {
           created_at?: string
@@ -4955,9 +4961,12 @@ export type Database = {
           evidence_claim_id?: string | null
           id?: string
           person_id: string
+          review_status?: string
           role: string
+          source_item_id?: string | null
           topic?: string | null
           updated_at?: string
+          words?: string | null
         }
         Update: {
           created_at?: string
@@ -4966,9 +4975,12 @@ export type Database = {
           evidence_claim_id?: string | null
           id?: string
           person_id?: string
+          review_status?: string
           role?: string
+          source_item_id?: string | null
           topic?: string | null
           updated_at?: string
+          words?: string | null
         }
         Relationships: [
           {
@@ -5075,6 +5087,41 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["person_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_appearance_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_appearance_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
           },
         ]
       }
@@ -5455,6 +5502,7 @@ export type Database = {
           created_by: string | null
           edition_id: string
           id: string
+          review_status: string
           role: string
           source_item_id: string
           words: string
@@ -5465,6 +5513,7 @@ export type Database = {
           created_by?: string | null
           edition_id: string
           id?: string
+          review_status?: string
           role: string
           source_item_id: string
           words: string
@@ -5475,6 +5524,7 @@ export type Database = {
           created_by?: string | null
           edition_id?: string
           id?: string
+          review_status?: string
           role?: string
           source_item_id?: string
           words?: string
@@ -11443,9 +11493,11 @@ export type Database = {
           edition_id: string | null
           edition_label: string | null
           edition_status: string | null
+          has_open_deal: boolean | null
           has_open_lead: boolean | null
           is_champion: boolean | null
           is_customer: boolean | null
+          pending: boolean | null
           person_id: string | null
           person_name: string | null
           role: string | null
@@ -11534,7 +11586,9 @@ export type Database = {
           partner_type: string | null
           person_id: string | null
           person_name: string | null
+          review_status: string | null
           role: string | null
+          row_id: string | null
           series_id: string | null
           series_name: string | null
           source_item_id: string | null
@@ -11586,6 +11640,7 @@ export type Database = {
           next_status: string | null
           next_year: number | null
           partners: number | null
+          pending: number | null
           people: number | null
           series_id: string | null
           target_accounts: number | null
@@ -13252,8 +13307,11 @@ export type Database = {
           p_edition_id: string
           p_evidence_claim_id?: string
           p_person_id: string
+          p_review_status?: string
           p_role: string
+          p_source_item_id?: string
           p_topic?: string
+          p_words?: string
         }
         Returns: string
       }
@@ -13299,6 +13357,7 @@ export type Database = {
         Args: {
           p_account_id: string
           p_edition_id: string
+          p_review_status?: string
           p_role: string
           p_source_item_id: string
           p_words: string
@@ -13754,6 +13813,11 @@ export type Database = {
         Args: { p_campaigns_get?: string; p_kind: string; p_name: string }
         Returns: string
       }
+      crm_match_params: { Args: never; Returns: Json }
+      crm_name_key: {
+        Args: { p_name: string; p_params: Json }
+        Returns: string
+      }
       current_accept_batch: { Args: never; Returns: string }
       custom_access_token_hook: { Args: { event: Json }; Returns: Json }
       decide_answer: {
@@ -13825,6 +13889,10 @@ export type Database = {
       end_suppression: {
         Args: { p_id: string; p_reason: string }
         Returns: undefined
+      }
+      event_row_decided: {
+        Args: { p_id: string; p_table: string }
+        Returns: boolean
       }
       f_block_domain: { Args: { p_text: string }; Returns: string }
       f_block_norm: { Args: { p_text: string }; Returns: string }
@@ -13898,6 +13966,7 @@ export type Database = {
           run_id: string
         }[]
       }
+      job_check_date: { Args: { p_claim_id: string }; Returns: string }
       job_finish: {
         Args: {
           p_error?: string
@@ -13914,6 +13983,10 @@ export type Database = {
         Returns: undefined
       }
       keep_all_for_account: { Args: { p_account_id: string }; Returns: number }
+      keep_event_rows: {
+        Args: { p_appearance_ids?: string[]; p_presence_ids?: string[] }
+        Returns: number
+      }
       lead_gate: {
         Args: {
           p_account_id: string
@@ -13945,7 +14018,12 @@ export type Database = {
         Returns: undefined
       }
       match_crm_links: {
-        Args: { p_all?: boolean; p_crm_system: string }
+        Args: {
+          p_all?: boolean
+          p_before?: string
+          p_crm_system: string
+          p_max?: number
+        }
         Returns: Json
       }
       merge_account: {
@@ -14625,6 +14703,16 @@ export type Database = {
         Returns: undefined
       }
       stage_rank: { Args: { p_stage: string }; Returns: number }
+      stamp_job_check: {
+        Args: {
+          p_claim_id: string
+          p_employment_id: string
+          p_reason: string
+          p_source: string
+          p_strict: boolean
+        }
+        Returns: string
+      }
       sync_crm_suppression: {
         Args: { p_expiry_days?: number; p_rows: Json; p_source: string }
         Returns: Json
@@ -14674,6 +14762,14 @@ export type Database = {
           p_ref_id: string
         }
         Returns: undefined
+      }
+      undo_event_rows: {
+        Args: {
+          p_appearance_ids?: string[]
+          p_presence_ids?: string[]
+          p_reason?: string
+        }
+        Returns: number
       }
       undo_page_triage: {
         Args: { p_reason?: string; p_source_item_id: string }
@@ -14751,8 +14847,16 @@ export type Database = {
         Returns: undefined
       }
       verify_employment: {
-        Args: { p_claim_id?: string; p_employment_id: string }
-        Returns: undefined
+        Args: {
+          p_claim_id?: string
+          p_employment_id: string
+          p_reason?: string
+        }
+        Returns: string
+      }
+      verify_job_from_proof: {
+        Args: { p_champion_id: string; p_reason?: string }
+        Returns: string
       }
       watch_account: { Args: { p_account_id: string }; Returns: string }
       write_audit: {

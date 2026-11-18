@@ -32,3 +32,12 @@
   - **Activity since** = accepted facts (`claim`, status not archived) on those accounts created after the edition's end date (end date, else start date).
   - **Inbound requests** = `warm_path` rows (not gone) for those accounts first seen after the end date. The app has no inbound-request table, so this is the closest record of someone reaching us.
   - No end or start date → all counts 0.
+
+## S-local-63 (18 Nov 2026): proof on each appearance, Pending review for research rows
+
+- `event_appearance.source_item_id` + `words` (both or neither): the saved page and its words naming the person and showing the role. `add_appearance(..., p_source_item_id, p_words, p_review_status default 'kept')`; `add_event_presence(..., p_review_status default 'kept')`. Words are quote-checked in the app (`checkQuote`) before the call.
+- `review_status` pending | kept | undone on both tables. Research loaders write pending; a person's own entry is kept. Pending rows list everywhere with "Pending review"; undone rows are in no list or count and are never re-added (the add RPCs return them unchanged).
+- `keep_event_rows(p_appearance_ids, p_presence_ids)`, `undo_event_rows(p_appearance_ids, p_presence_ids, p_reason)`: evidence.write, only pending rows, final, audited (field `review_status`), never the Auto-accept user.
+- `v_event_accounts.pending`, `v_event_reach.pending` (accounts known only from pending rows).
+- Screens: edition Overview "Pending review" card (each row: who, role, words + Source link, Keep, Undo with a reason; Keep all for approvers and admins); "Pending review" marker in Accounts attending, Speakers, Exhibitors, Programme and Attendees; account record "Events" card (only when rows are pending); contact Events; partner page Events; Review queue › Events (editions with pending rows, most first).
+- Acceptance: `tests/db/s-local-63-event-proof.test.ts`; `rules/proof.test.ts` (`wordsAroundName`).

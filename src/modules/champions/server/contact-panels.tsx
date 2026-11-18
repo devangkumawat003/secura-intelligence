@@ -4,8 +4,10 @@ import type { ReactNode } from "react";
 import { notFound, redirect } from "next/navigation";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
 import { getPersonCore, getPersonJobs } from "@/modules/people/server";
+import { jobCheckCounts } from "@/modules/people";
 import { getActiveBlock } from "@/modules/blocking/server";
 import { getContactSummaryText, WriteNowButton } from "@/modules/extraction/server";
+import { EventRowProof, EventRowReview, PendingReviewMark } from "@/modules/events/server";
 import { requireUser } from "@/shared/auth/session";
 import {
   AiText,
@@ -54,7 +56,7 @@ import {
   type ContactStatusFilter,
   type ContactView,
 } from "../rules/contacts";
-import { BlockContactButton, ConfirmStatusButton, ContactsSelection } from "../ui/contact-actions";
+import { BlockContactButton, ConfirmStatusButton, ContactsSelection, VerifyJobButton, type VerifyJobFact } from "../ui/contact-actions";
 import {
   getContactAppearances,
   getContactFacts,
@@ -258,6 +260,13 @@ function FactItem({ f }: { f: ContactFact }) {
   );
 }
 
+/** Verify job choices (S-local-61): the person's role and appearance facts at this job's agency. */
+function jobProofFacts(facts: ContactFact[], accountId: string): VerifyJobFact[] {
+  return facts
+    .filter((f) => f.accountId === accountId && (f.claimType === "person_role" || f.claimType === "appearance") && f.confidence !== "sources_disagree")
+    .map((f) => ({ id: f.id, text: `${f.sentence} · ${EVIDENCE_WORD[f.confidence]}`, pageDate: f.pageDate, counts: jobCheckCounts(f.pageDate ? `${f.pageDate}T00:00:00Z` : null, new Date()) }));
+}
+
 function nextStep(r: ContactRow | null): string | null {
   if (!r) return null;
   if (r.emailState === "not_found") return "Find a work email on a public page, then confirm the status.";
@@ -415,6 +424,7 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
                         <Small>
                           {[j.period, j.isCurrent ? null : W.former, j.lastChecked ? `${W.columns.roleLastConfirmed}: ${j.lastChecked}` : null].filter(Boolean).join(" · ")}
                         </Small>
+                        {j.isCurrent ? <VerifyJobButton employmentId={j.id} facts={jobProofFacts(facts, j.accountId)} /> : null}
                       </Stack>
                     </li>
                   ))}
@@ -433,6 +443,13 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
                         <Small>
                           {[(APPEARANCE_ROLE_WORDS as Record<string, string>)[a.role] ?? a.role, a.topic, a.date ? formatDay(a.date) : null].filter(Boolean).join(" · ")}
                         </Small>
+                        {a.pending ? (
+                          <>
+                            <PendingReviewMark />
+                            <EventRowProof sourceItemId={a.sourceItemId} words={a.words} />
+                            <EventRowReview row={{ kind: "appearance", id: a.id }} label={`${a.eventName}, ${(APPEARANCE_ROLE_WORDS as Record<string, string>)[a.role] ?? a.role}`} />
+                          </>
+                        ) : null}
                       </Stack>
                     </li>
                   ))}

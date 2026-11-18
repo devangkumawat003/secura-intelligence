@@ -20,7 +20,10 @@ export const EVENTS_V8_WORDS = {
   openPartners: "All partners",
   speakers: (n: number) => `${n.toLocaleString("en-GB")} ${n === 1 ? "speaker" : "speakers"}`,
   speakersNotPublished: "Speakers not published yet",
-  ourAccounts: (n: number) => `${n.toLocaleString("en-GB")} of our accounts`,
+  accounts: (n: number) => `${n.toLocaleString("en-GB")} ${n === 1 ? "account" : "accounts"}`,
+  /** Card line: customers, open deals and MQLs attending (S-local-62). Empty parts are left out. */
+  accountMix: (c: number, d: number, m: number) =>
+    [c ? `${c} ${c === 1 ? "customer" : "customers"}` : "", d ? `${d} ${d === 1 ? "open deal" : "open deals"}` : "", m ? `${m} ${m === 1 ? "MQL" : "MQLs"}` : ""].filter(Boolean).join(" · "),
   open: "Open",
   noDate: (n: number) => `${n.toLocaleString("en-GB")} more ${n === 1 ? "edition has" : "editions have"} no date yet.`,
   showUndated: "Show them",
@@ -41,8 +44,8 @@ export const EVENTS_V8_WORDS = {
   bothSegments: "DFR and SSP",
   calendarFoot: "Bars show the event's own dates. A partner's name shows on the bar when a partner attends.",
   // Series view
-  seriesCol: { series: "Series", segment: "Segment", cadence: "Cadence", editions: "Editions", last: "Last edition", next: "Next edition", people: "Contacts", accounts: "Our accounts", partners: "Partners attending" },
-  seriesHowTo: "A series is the recurring event (for example The Emergency Tech Show); an edition is one year of it. Contacts and Our accounts add up every edition saved in the app.",
+  seriesCol: { series: "Series", segment: "Segment", cadence: "Cadence", editions: "Editions", last: "Last edition", next: "Next edition", people: "Contacts", accounts: "Accounts", partners: "Partners attending" },
+  seriesHowTo: "A series is the recurring event (for example The Emergency Tech Show); an edition is one year of it. Contacts and Accounts add up every edition saved in the app.",
   seriesFoot: (from: number, to: number, total: number) => `${from}–${to} of ${total.toLocaleString("en-GB")}, most editions first`,
   // Edition page
   details: "Details",
@@ -70,8 +73,13 @@ export const EVENTS_V8_WORDS = {
   openSpeakerPage: "Open the speaker page",
   addCfs: "Add call for speakers",
   overview: "Overview",
-  ourAccountsTitle: "Our accounts attending",
-  noAccounts: "None of our accounts is listed for this edition yet.",
+  accountsTitle: "Accounts attending",
+  noAccounts: "No account is listed for this edition yet.",
+  noAccountsFiltered: "No account of this kind is listed for this edition.",
+  accountsHowTo: "Every account in the app at this edition, through a contact (speaker, panellist) or as a company (exhibitor, sponsor, delegation). Customer and Open deal come from Argus and FlytForce; MQL from Leads. Partners are listed on the right.",
+  accountFlags: { customer: "Customer", openDeal: "Open deal", mql: "MQL", champion: "Champion", tier: (n: number) => `Tier ${n}` },
+  accountsFilter: { all: "All", customers: "Customers", open_deals: "Open deals", mqls: "MQLs" },
+  flagsCol: "Status",
   editionsOf: (series: string) => `Editions of ${series}`,
   openSeries: "Open the series",
   speakersTitle: "Speakers",
@@ -82,4 +90,37 @@ export const EVENTS_V8_WORDS = {
   segmentsSaved: "Segment saved.",
   cancel: "Cancel",
   save: "Save",
+} as const;
+
+/**
+ * S-local-63 (18 Nov 2026): event rows written by research wait for review. Reuses the S-local-51 words
+ * (Pending review, Keep, Undo, Keep all, Reason) and the standard Source and Events.
+ */
+export const EVENT_REVIEW_WORDS = {
+  pendingReview: "Pending review",
+  keep: "Keep",
+  undo: "Undo",
+  keepAll: "Keep all",
+  source: "Source",
+  noWords: "No words saved for this row yet.",
+  events: "Events",
+  howTo: "Research added these rows. Check the words on the saved page, then keep or undo each one. A person's Keep or Undo is final.",
+  undoModal: {
+    title: "Undo",
+    description: "Undo hides this row from every list and count, and research will not add it again. A person's Keep or Undo is final.",
+    reason: "Reason",
+    reasonHint: "At least 3 characters.",
+    cancel: "Cancel",
+  },
+  kept: (n: number) => (n === 1 ? "Kept." : `Kept ${n} rows.`),
+  undone: "Undone.",
+  nothingPending: "Nothing is pending review here.",
+  /** Review queue tab. */
+  queue: {
+    tab: "Events",
+    intro: "Speakers, attendees and exhibitors that research added to events, each with its page and words. Open the event to keep or undo them.",
+    cols: { event: "Event", pending: "Pending" },
+    sort: "Events with the most rows pending review first",
+    empty: "No event rows pending review.",
+  },
 } as const;

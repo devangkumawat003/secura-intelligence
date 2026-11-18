@@ -19,6 +19,7 @@ import {
   Stack,
   StatusLine,
   Tabs,
+  Tag,
   TextLink,
   formatDay,
   kitStyles,
@@ -33,10 +34,12 @@ import { getEditionPartners } from "@/modules/partners/server";
 import { Icon } from "@/shared/shell/icons";
 import { EVENT_WORDS, PARTNER_WORDS, V7_EVENT_WORDS as W } from "@/shared/ui/words";
 import { EVENTS_V8_WORDS as W8 } from "@/shared/ui/words-v8-events";
-import { cfsState, dateRange, daysUntil } from "../rules/v8";
+import { ACCOUNT_FILTERS, cfsState, dateRange, daysUntil, keepAccount, parseAccountFilter } from "../rules/v8";
 import { AttendingSelect, EditDetailsButton } from "../ui/v8-controls";
 import st from "../ui/events-v8.module.css";
 import { getEditionExtras } from "./v8-queries";
+import { EditionPendingCard } from "./review-panels";
+import { PendingReviewMark } from "../ui/event-proof";
 import { PartnerChips, SegmentTags } from "./v8-panels";
 import { editionTitle } from "../rules/format";
 import { goNoGoText, money, outcomeState } from "../rules/v7";
@@ -189,7 +192,7 @@ export async function EditionRecordPanel({ params, tab, searchParams }: { params
   const partners = await getEditionPartners(edition.id);
 
   const body =
-    tab === "overview" ? await overviewTab(header, partners)
+    tab === "overview" ? await overviewTab(header, partners, sp)
     : tab === "programme" ? await programmeTab(header)
     : tab === "exhibitors" ? await exhibitorsTab(header)
     : tab === "attendees" ? await attendeesTab(header, sp)
@@ -267,7 +270,7 @@ function Pair({ label, value }: { label: string; value: ReactNode | null }) {
 
 /** Overview (boards V10_EventPage / V10_EventPageISC): Details, call for speakers, overview, our accounts,
  * editions of the series; the side column starts at the top with Partners attending, then Speakers. */
-async function overviewTab(h: EditionHeader, partners: PartnerRows) {
+async function overviewTab(h: EditionHeader, partners: PartnerRows, sp: SearchParams) {
   const p = h.participation;
   const e = h.edition;
   const now = new Date().toISOString().slice(0, 10);
@@ -349,19 +352,55 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows) {
     </section>
   );
 
+  const accountFilter = parseAccountFilter(sp.accounts);
+  const shownAccounts = extras.accounts.filter((r) => keepAccount(accountFilter, r));
+  const accountsHref = (f: string) => (f === "all" ? `/events/${e.id}` : `/events/${e.id}?accounts=${f}`);
   const accountsTable = (
     <DataTable
-      title={W8.ourAccountsTitle}
+      title={W8.accountsTitle}
       icon={<Icon name="accounts" size={16} />}
-      caption={W8.ourAccountsTitle}
-      rows={extras.accounts}
+      caption={W8.accountsTitle}
+      howToRead={W8.accountsHowTo}
+      action={
+        <QuickViews
+          items={ACCOUNT_FILTERS.map((f) => ({
+            label: W8.accountsFilter[f],
+            href: accountsHref(f),
+            count: extras.accounts.filter((r) => keepAccount(f, r)).length,
+            active: f === accountFilter,
+          }))}
+        />
+      }
+      rows={shownAccounts}
       rowKey={(r) => r.accountId}
       columns={[
-        { key: "account", header: W.col.account, cell: (r) => <TextLink href={`/accounts/${r.accountId}`}>{r.name}</TextLink> },
+        {
+          key: "account",
+          header: W.col.account,
+          cell: (r) => (
+            <Stack gap={1}>
+              <TextLink href={`/accounts/${r.accountId}`}>{r.name}</TextLink>
+              {r.pending ? <PendingReviewMark /> : null}
+            </Stack>
+          ),
+        },
+        {
+          key: "status",
+          header: W8.flagsCol,
+          cell: (r) => (
+            <span className={st.tags}>
+              {r.isCustomer ? <Tag tone="leads">{W8.accountFlags.customer}</Tag> : null}
+              {r.hasOpenDeal ? <Tag tone="outreach">{W8.accountFlags.openDeal}</Tag> : null}
+              {r.isMql ? <Tag tone="leads">{W8.accountFlags.mql}</Tag> : null}
+              {r.hasChampion ? <Tag tone="contacts">{W8.accountFlags.champion}</Tag> : null}
+              {r.tier === 1 || r.tier === 2 ? <Tag tone="accounts">{W8.accountFlags.tier(r.tier)}</Tag> : null}
+            </span>
+          ),
+        },
         { key: "role", header: W8.role, cell: (r) => r.roles.map((x) => (EVENT_WORDS.appearanceRoles as Record<string, string>)[x] ?? (EVENT_WORDS.presenceRoles as Record<string, string>)[x] ?? x).join(", ") },
         { key: "people", header: W.col.contact, align: "right", cell: (r) => <Num>{r.people}</Num> },
       ]}
-      empty={<EmptyState title={W8.noAccounts} />}
+      empty={<EmptyState title={accountFilter === "all" ? W8.noAccounts : W8.noAccountsFiltered} />}
     />
   );
 
@@ -426,6 +465,7 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows) {
               <TextLink href={`/people/${x.personId}`}>{x.personName}</TextLink>
               {x.accountName ? <Small>{x.accountName}</Small> : null}
               {x.topic ? <span className={st.topic}>{x.topic}</span> : null}
+              {x.pending ? <PendingReviewMark /> : null}
             </div>
           ))}
           {speakers.length > 8 ? <TextLink href={`/events/${e.id}/programme`}>{W8.allSpeakers(speakers.length)}</TextLink> : null}
@@ -438,6 +478,7 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows) {
     <div className={st.editionGrid}>
       <div className={st.col}>
         {details}
+        <EditionPendingCard editionId={e.id} editionTitle={h.title} />
         {cfs}
         <Section title={W8.overview} id="why-go" action={canWrite ? <WriteNowButton step="event_why_go" itemKey={e.id} /> : undefined}>
           <AiText text={whyGo.get(e.id) ?? null} />
@@ -475,6 +516,7 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows) {
             {ex.rows.slice(0, 6).map((r) => (
               <div key={r.id} className={st.sideItem}>
                 <TextLink href={`/accounts/${r.accountId}`}>{r.accountName}</TextLink>
+                {r.pending ? <PendingReviewMark /> : null}
               </div>
             ))}
             {ex.rows.length ? <TextLink href={`/events/${e.id}/exhibitors`}>{W.seeExhibitors}</TextLink> : null}
@@ -491,7 +533,16 @@ async function programmeTab(h: EditionHeader) {
   const people = (await getEditionPeople(h.edition.id)).filter((x) => PROGRAMME_ROLES.has(x.role));
   const prev = h.previous ? await getEditionExhibitors(h.previous.id) : [];
   const cols: Column<PersonAtEdition>[] = [
-    { key: "contact", header: W.col.contact, cell: (r) => <TextLink href={`/people/${r.personId}`}>{r.personName}</TextLink> },
+    {
+      key: "contact",
+      header: W.col.contact,
+      cell: (r) => (
+        <Stack gap={1}>
+          <TextLink href={`/people/${r.personId}`}>{r.personName}</TextLink>
+          {r.pending ? <PendingReviewMark /> : null}
+        </Stack>
+      ),
+    },
     { key: "account", header: W.col.account, cell: (r) => (r.accountId ? <TextLink href={`/accounts/${r.accountId}`}>{r.accountName}</TextLink> : <Muted>{W.notFound}</Muted>) },
     { key: "role", header: W.col.roleAtEvent, cell: (r) => EVENT_WORDS.appearanceRoles[r.role] },
     { key: "topic", header: W.col.topic, cell: (r) => r.topic ?? <Muted>{W.notFound}</Muted> },
@@ -526,7 +577,16 @@ async function exhibitorsTab(h: EditionHeader) {
   const vendors = [...new Set(withDock.flatMap((r) => r.docks))].sort();
   const country = h.edition.countryCode ?? h.series.usualCountry;
   const cols: Column<ExhibitorRow>[] = [
-    { key: "account", header: W.col.account, cell: (r) => <TextLink href={`/accounts/${r.accountId}`}>{r.accountName}</TextLink> },
+    {
+      key: "account",
+      header: W.col.account,
+      cell: (r) => (
+        <Stack gap={1}>
+          <TextLink href={`/accounts/${r.accountId}`}>{r.accountName}</TextLink>
+          {r.pending ? <PendingReviewMark /> : null}
+        </Stack>
+      ),
+    },
     {
       key: "showed",
       header: W.col.whatShowed,
@@ -587,7 +647,16 @@ async function attendeesTab(h: EditionHeader, sp: SearchParams) {
   const flags = (p: PersonAtEdition) =>
     [p.isChampion && W.flags.champion, p.hasOpenLead && W.flags.lead, p.isCustomer && W.flags.customer, (p.tier === 1 || p.tier === 2) && W.flags.target].filter(Boolean).join(", ");
   const cols: Column<PersonAtEdition>[] = [
-    { key: "contact", header: W.col.contact, cell: (r) => <TextLink href={`/people/${r.personId}`}>{r.personName}</TextLink> },
+    {
+      key: "contact",
+      header: W.col.contact,
+      cell: (r) => (
+        <Stack gap={1}>
+          <TextLink href={`/people/${r.personId}`}>{r.personName}</TextLink>
+          {r.pending ? <PendingReviewMark /> : null}
+        </Stack>
+      ),
+    },
     { key: "account", header: W.col.account, cell: (r) => (r.accountId ? <TextLink href={`/accounts/${r.accountId}`}>{r.accountName}</TextLink> : <Muted>{W.notFound}</Muted>) },
     { key: "role", header: W.col.roleAtEvent, cell: (r) => EVENT_WORDS.appearanceRoles[r.role] },
     { key: "status", header: W.col.status, cell: (r) => flags(r) || <Muted>{W.none}</Muted> },

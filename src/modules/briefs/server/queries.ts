@@ -102,7 +102,7 @@ export async function prefillForLead(supabase: Supabase, leadId: string) {
     supabase.from("claim").select(CLAIM_COLUMNS).eq("subject_person_id", lead.champion.person_id).neq("status", "archived").limit(100),
     supabase.from("employment").select("title").eq("person_id", lead.champion.person_id).eq("account_id", lead.account_id).is("end_date", null).limit(1).maybeSingle(),
     supabase.from("warm_path").select("words").eq("target_account_id", lead.account_id).in("status", ["suggested", "used"]).limit(5),
-    supabase.from("event_appearance").select("edition:event_edition(edition_label, series:event_series(name))").eq("person_id", lead.champion.person_id).limit(10),
+    supabase.from("event_appearance").select("edition:event_edition(edition_label, series:event_series(name))").eq("person_id", lead.champion.person_id).neq("review_status", "undone").limit(10),
     supabase.from("community_membership").select("community(name)").eq("person_id", lead.champion.person_id).is("until", null).limit(10),
   ]);
   const accountFacts = z.array(claimRow).parse(claims.data ?? []);

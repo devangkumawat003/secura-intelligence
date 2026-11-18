@@ -29,11 +29,13 @@ import {
 import { countryName, getScopeCountry } from "@/shared/shell/scope";
 import { BLOCK_TARGET_WORDS } from "@/shared/ui/words";
 import { V7_REVIEW_WORDS as W } from "@/shared/ui/words-v7-admin";
+import { EVENT_REVIEW_WORDS as EW } from "@/shared/ui/words-v8-events";
+import { countPendingEventRows, listEditionsWithPendingRows, type EditionPendingCount } from "@/modules/events/server";
 import { getPendingName, getReviewTabCounts, listAddedByHand, listMatchCountries, type MatchCountryRow, type AddedByHandRow } from "../server/review-queue";
 import { createNameFormAction, decideCameBackFormAction, dismissNameFormAction, linkNameFormAction } from "../server/review-actions";
 
 type SP = Record<string, string | string[] | undefined>;
-const TABS = ["suggestions", "match", "errors", "came-back", "by-hand"] as const;
+const TABS = ["suggestions", "match", "errors", "came-back", "by-hand", "events"] as const;
 type Tab = (typeof TABS)[number];
 const NO_COUNTRY = "none";
 
@@ -46,7 +48,7 @@ export async function ReviewQueueView({ searchParams }: { searchParams: SP }) {
   const lp = listParams("/review", searchParams);
   const tab: Tab = (TABS as readonly string[]).includes(lp.get("tab")) ? (lp.get("tab") as Tab) : "suggestions";
   const scope = await getScopeCountry();
-  const [counts, errors] = await Promise.all([getReviewTabCounts(scope), listUnreadableBySource(scope)]);
+  const [counts, errors, eventRows] = await Promise.all([getReviewTabCounts(scope), listUnreadableBySource(scope), countPendingEventRows()]);
 
   const views = [
     { label: W.tabs.suggestions, href: tabHref("suggestions"), count: counts.suggestions, active: tab === "suggestions" },
@@ -54,12 +56,15 @@ export async function ReviewQueueView({ searchParams }: { searchParams: SP }) {
     { label: W.tabs.errors, href: tabHref("errors"), count: errors.total, active: tab === "errors" },
     { label: W.tabs.cameBack, href: tabHref("came-back"), count: counts.cameBack, active: tab === "came-back" },
     { label: W.tabs.byHand, href: tabHref("by-hand"), count: counts.byHand, active: tab === "by-hand" },
+    // S-local-63: event rows research added, pending review.
+    { label: EW.queue.tab, href: tabHref("events"), count: eventRows, active: tab === "events" },
   ];
 
   if (tab === "match") return <MatchTab lp={lp} scope={scope} views={views} />;
   if (tab === "errors") return <ErrorsTab lp={lp} views={views} sources={errors.sources} total={errors.total} />;
   if (tab === "came-back") return <CameBackTab views={views} />;
   if (tab === "by-hand") return <ByHandTab lp={lp} views={views} />;
+  if (tab === "events") return <EventsTab lp={lp} views={views} />;
   return <SuggestionsTab lp={lp} scope={scope} views={views} />;
 }
 
@@ -411,6 +416,30 @@ async function ByHandTab({ lp, views }: { lp: LP; views: Views }) {
         caption={W.tabs.byHand}
         empty={<EmptyState title={W.emptyByHand} />}
         foot={<Pager page={lp.page} pageSize={lp.pageSize} total={list.total} hrefFor={(p) => lp.href({ page: p })} />}
+      />
+    </Stack>
+  );
+}
+
+/* ---------------- Events (S-local-63) ---------------- */
+
+async function EventsTab({ lp, views }: { lp: LP; views: Views }) {
+  const list = await listEditionsWithPendingRows();
+  const shown = list.rows.slice(lp.offset, lp.offset + lp.pageSize);
+  const columns: Column<EditionPendingCount>[] = [
+    { key: "event", header: EW.queue.cols.event, cell: (r) => <TextLink href={`/events/${r.editionId}`}>{r.title}</TextLink> },
+    { key: "pending", header: EW.queue.cols.pending, align: "right", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.pending.toLocaleString("en-GB")}</span> },
+  ];
+  return (
+    <Stack gap={5}>
+      <Header intro={EW.queue.intro} views={views} />
+      <DataTable
+        columns={columns}
+        rows={shown}
+        rowKey={(r) => r.editionId}
+        caption={EW.queue.tab}
+        empty={<EmptyState title={EW.queue.empty} />}
+        foot={<Pager page={lp.page} pageSize={lp.pageSize} total={list.rows.length} hrefFor={(p) => lp.href({ page: p })} sortNote={EW.queue.sort.toLowerCase()} />}
       />
     </Stack>
   );

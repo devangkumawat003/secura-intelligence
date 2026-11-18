@@ -214,6 +214,8 @@ export type ContactFact = {
   setByHand: boolean;
   eventDate: string | null;
   seenDate: string | null;
+  /** Newest supporting page's publish date: the date a job check from this fact records (S-local-61). */
+  pageDate: string | null;
   quote: string | null;
   quoteEnglish: string | null;
   sourceLabel: string | null;
@@ -301,6 +303,7 @@ export const getContactFacts = cache(async (personId: string, personName: string
       setByHand: c.confidence_override !== null,
       eventDate: c.event_date,
       seenDate: seen ?? null,
+      pageDate: support.map((e) => e.source_item?.publish_date ?? null).filter((d): d is string => !!d).sort().at(-1) ?? c.event_date,
       quote: first?.quote ?? null,
       quoteEnglish: first?.quote_translation ?? null,
       sourceLabel: src ? (src.publisher && src.publisher !== host ? `${src.publisher}${host ? ` (${host})` : ""}` : (host ?? src.publisher ?? src.title)) : null,
@@ -313,15 +316,29 @@ export const getContactFacts = cache(async (personId: string, personName: string
 
 /* ---------------- event appearances ---------------- */
 
-export type ContactAppearance = { id: string; editionId: string; seriesId: string | null; eventName: string; role: string; topic: string | null; date: string | null; upcoming: boolean };
+export type ContactAppearance = {
+  id: string;
+  editionId: string;
+  seriesId: string | null;
+  eventName: string;
+  role: string;
+  topic: string | null;
+  date: string | null;
+  upcoming: boolean;
+  /** S-local-63: written by research and not yet kept or undone; its page and words. Undone rows are left out. */
+  pending: boolean;
+  sourceItemId: string | null;
+  words: string | null;
+};
 
 export const getContactAppearances = cache(async (personId: string): Promise<ContactAppearance[]> => {
   await requireUser();
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("event_appearance")
-    .select("id, role, topic, edition:event_edition(id, edition_label, year, start_date, end_date, series:event_series(id, name))")
+    .select("id, role, topic, source_item_id, words, review_status, edition:event_edition(id, edition_label, year, start_date, end_date, series:event_series(id, name))")
     .eq("person_id", personId)
+    .neq("review_status", "undone")
     .limit(100);
   if (error) throw new Error(`Could not load event appearances: ${error.message}`);
   const today = new Date().toISOString().slice(0, 10);
@@ -331,6 +348,9 @@ export const getContactAppearances = cache(async (personId: string): Promise<Con
         id: z.uuid(),
         role: z.string(),
         topic: z.string().nullable(),
+        source_item_id: z.uuid().nullable(),
+        words: z.string().nullable(),
+        review_status: z.string(),
         edition: z.object({
           id: z.uuid(),
           edition_label: z.string().nullable(),
@@ -351,6 +371,9 @@ export const getContactAppearances = cache(async (personId: string): Promise<Con
       topic: a.topic,
       date: a.edition.start_date,
       upcoming: (a.edition.end_date ?? a.edition.start_date ?? "") >= today,
+      pending: a.review_status === "pending",
+      sourceItemId: a.source_item_id,
+      words: a.words,
     }))
     .sort((x, y) => (y.date ?? "").localeCompare(x.date ?? ""));
 });

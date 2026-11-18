@@ -25,7 +25,9 @@ Editions 2024, 2025, 2026 and announced 2027, worldwide. Search with `$R scripts
 ## Output (one file per partner with at least one event)
 
 `docs/research/partners/<slug>-events.json`, the loader shape (`scripts/research/load-partner-events.mts`):
-`{ "partner": "<canonical name exactly as in partner-list.tsv>", "events": [{ "key", "item" (36-char page id), "otherItems"?, "name" (exact page words), "year", "start", "end", "city", "country", "role", "words" (the page words that show the role), "booth", "people": [{ "fullName", "title", "titleWords", "role", "topic", "item"? }], "status": "held|announced" }] }`.
+`{ "partner": "<canonical name exactly as in partner-list.tsv>", "events": [{ "key", "item" (36-char page id), "otherItems"?, "name" (exact page words), "year", "start", "end", "city", "country", "role", "words" (the page words that show the role), "booth", "people": [{ "fullName", "title", "titleWords", "role", "topic", "item"?, "words"? }], "status": "held|announced" }] }`.
+
+**Appearance proof and Pending review (S-local-63):** a speaker's or panellist's `words` are the exact page words that **name the person and show the role or session** ("Keynote: Jan Jansen, Milestone Systems"), on the person's `item` or one of the event's pages. The loader quote-checks them; with no `words` it uses the words around the name on the page that names them, and skips the appearance when the role cannot be shown that way. Every presence and appearance is written Pending review; a person keeps or undoes it on the event or partner page, and an undone row is never written again.
 
 Per batch, `docs/research/partners/<batch>-events.md`: per partner the events table (event, edition, city/country, role, people, page id), partners with no event found (and what was checked), overlap with our accounts (events already in the app with our accounts present), notes (resellers on stands, competitors seen), manual sources, searches run.
 
@@ -34,3 +36,16 @@ Load: `$R scripts/research/load-partner-events.mts <file>` (dry run) then `--wri
 ## RAM and tools
 
 As in `events-research.md`: one script at a time, foreground, long timeout, no background jobs, AUTO_READ=0. `R="npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs"`. If a script fails to start on another session's TypeScript error, wait and retry; never edit app code.
+
+## Which partners count (owner, 18 Nov 2026)
+
+Owner's words: "websites partner page and the software integrations page those are our partners also from the hardware page on website only the drones, docks, ground robots count as partners". This replaces the earlier note of the same day that the integrations page did not count.
+
+Partners are:
+
+1. **Every company on secura.flytbase.com/partners.**
+2. **The software integrations on secura.flytbase.com/integrations**, read from the page's hover labels ("Name · Category", saved as pasted text `80747be7-7cf4-48fe-a819-176f7200c677`). Software = the categories Live streaming, Dispatch (CAD), Alarms, UTMs, Detect and avoid, Flight safety, Flight logs, Data processing. Not partners: CCTV cameras, Motion sensors, Fire and smoke, Gate and fence, Acoustic sensing, Gunshot detection (the hardware page lists gunshot detection under Security Sensors). **AVSS** is left out: the strip says "Flight safety", but the hardware page lists it under Payloads (parachutes).
+3. **From secura.flytbase.com/supported-hardware, only the makers in the Drones, Docks and Ground Robots lists** (DJI; DJI, Heisha, Hextronics, Hollyway, Starling; Unitree). The lists come from the page's embedded data, saved as pasted text `8975cdc1-1a1d-4e6c-820f-9c5615aeba12`. Payloads, cameras and sensors are not partners.
+4. **The CRM partner list.**
+
+Never FlytBase itself (FlytBase Flex is ours). A company in two lists has one partner row. Held for the owner, not linked: Avigilon Alta (vs Avigilon, 0.69) and uAvionix Iris (vs uAvionix, 0.64). Intake: `scripts/research/partners-from-site-lists.mts`, log in `docs/research/partners/intake-load.txt`.

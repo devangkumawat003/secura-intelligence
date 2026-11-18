@@ -2,16 +2,18 @@
  * Partner events into the app (S-local-58, owner 18 Nov 2026: "where do our partners go", Milestone first). Reads
  * docs/research/partners/<partner>-events.json:
  *   { partner, events: [{ key, item, name, year, start, end, city, country, role, words, booth,
- *                         people: [{ fullName, title, titleWords, role, topic }], status }] }
+ *                         people: [{ fullName, title, titleWords, role, topic, item, words }], status }] }
  * and writes, signed in as the delegated test approver, through the app's own actions:
  *   event    : the event name on the saved page → series + edition (addEventFromSource); dates only where given
  *              (setEditionDatesAction). Same join guard as load-events-people.mts: a strong fuzzy match to a series
  *              with another name is held unless the event says "join": true.
  *   presence : the partner account × edition × role (exhibitor, presenter, delegation, sponsor, organiser) with the
- *              page and its words (addEventPresenceAction, quote-checked).
+ *              page and its words (quote-checked), written Pending review (S-local-63).
  *   people   : each name on the page → the existing person, or add_mention + createPersonAction with a job at the
  *              partner in the page's title words; then add_appearance (speaker, panellist, attendee, exhibitor,
- *              organiser) with the topic.
+ *              organiser) with the topic and its proof (S-local-63): the person's "words" (naming them and showing the
+ *              role) on their page or the event's pages, else the words around their name on the page that names
+ *              them; quote-checked; written Pending review.
  * Every word is quote-checked against its saved page; a miss skips the row and is reported. Nothing is invented.
  * Second pages: an event's "otherItems" may hold its presence words or names; a person's own "item" is the page that
  * names them (their name and title words are checked there, and their mention is made there).
@@ -25,8 +27,9 @@
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import type { PresenceRole } from "@/modules/events";
 
-type Person = { fullName: string; title?: string; titleWords?: string; role: string; topic?: string; /** the page that names this person, when not the event page */ item?: string };
+type Person = { fullName: string; title?: string; titleWords?: string; role: string; topic?: string; /** the page that names this person, when not the event page */ item?: string; /** S-local-63: the words naming the person and showing the role (on `item` or the event's pages) */ words?: string };
 type Ev = { key: string; item: string; name: string; join?: boolean; year?: number; start?: string; end?: string; city?: string; country?: string; role?: string; words?: string; booth?: string; people?: Person[]; status?: string; /** second pages for the same edition (presence words or names may be there) */ otherItems?: string[]; /** the page says the partner itself presents (a "presenter" presence) */ partnerPresents?: boolean; /** a distinct event whose name scores close to another series: always its own series */ newSeries?: boolean; /** the same event as this existing series (exact series name), named differently on this page */ joinSeries?: string };
 const [file = "", ...flags] = process.argv.slice(2);
 const WRITE = flags.includes("--write");
@@ -41,11 +44,11 @@ if (signErr) throw signErr;
 
 const { readSnapshot } = await import("@/modules/extraction/server");
 const { checkQuote } = await import("@/modules/extraction");
-const { PRESENCE_ROLES } = await import("@/modules/events");
 const { researchEventRoles, researchAppearanceRole } = await import("@/modules/partners");
 const { addEventFromSource } = await import("@/modules/evidence/server/capture/event");
 const { createPersonAction } = await import("@/modules/evidence/server/resolve/actions");
-const { setEditionDatesAction, addEventPresenceAction } = await import("@/modules/events/server/reach-actions");
+const { setEditionDatesAction } = await import("@/modules/events/server/reach-actions");
+const { wordsAroundName } = await import("@/modules/events");
 const { mentionContext } = await import("@/modules/evidence/rules/capture");
 const { splitEventYear } = await import("@/modules/evidence/server/resolve/context");
 
@@ -181,7 +184,20 @@ for (const e of data.events) {
       const pt = await textOf(pid);
       if (checkQuote({ pageText: pt, quote: x.p.fullName }).found && (!x.p.titleWords || checkQuote({ pageText: pt, quote: x.p.titleWords }).found)) { page = pid; break; }
     }
-    return { ...x, page, why: page ? "" : x.p.item ? `name or title words not on its page ${x.p.item.slice(0, 8)}` : "name or title words not on the event's pages" };
+    // S-local-63: the appearance's proof. Given words on the person's page or the event's pages; else the words around
+    // the name on the page that names them.
+    let proof: { item: string; words: string } | null = null;
+    if (page && x.p.words) {
+      const wpage = await pageWith(x.p.item ? own : [page, ...pages], x.p.words);
+      proof = wpage ? { item: wpage, words: x.p.words.trim() } : null;
+    } else if (page) {
+      const pt = await textOf(page);
+      const hit = checkQuote({ pageText: pt, quote: x.p.fullName });
+      const w = hit.found ? wordsAroundName(pt, hit.start, hit.end) : "";
+      proof = w && checkQuote({ pageText: pt, quote: w }).found ? { item: page, words: w } : null;
+    }
+    const why = !page ? (x.p.item ? `name or title words not on its page ${x.p.item.slice(0, 8)}` : "name or title words not on the event's pages") : x.appearance && !proof ? "appearance words not on the page" : "";
+    return { ...x, page: why ? null : page, proof, why };
   }));
 
   const seriesName = splitEventYear(e.name.replace(/\s+/g, " ").trim(), e.year ?? null).name;
@@ -208,9 +224,10 @@ for (const e of data.events) {
   if (presencePage && e.words) for (const role of roles.presence) {
     const tag = `${data.partner} as ${role}${e.booth ? ` (booth ${e.booth})` : ""} · page ${presencePage.slice(0, 8)}: "${e.words.replace(/\n/g, " / ").slice(0, 80)}"`;
     if (!WRITE) { say(`  presence ${tag}`); bump(tally.presences, role); continue; }
-    const pres = await addEventPresenceAction({ editionId, accountId: partner.account_id, role: role as (typeof PRESENCE_ROLES)[number], page: presencePage, words: e.words });
-    if (pres.ok) bump(tally.presences, role);
-    say(pres.ok ? `  ADDED presence ${tag}` : `  FAIL presence ${role}: ${pres.message}`);
+    // Words checked on presencePage above (pageWith → checkQuote); written Pending review (S-local-63).
+    const { error: presErr } = await db.rpc("add_event_presence", { p_account_id: partner.account_id, p_edition_id: editionId, p_role: role as PresenceRole, p_source_item_id: presencePage, p_words: e.words.trim(), p_review_status: "pending" });
+    if (!presErr) bump(tally.presences, role);
+    say(!presErr ? `  ADDED presence ${tag} (pending review)` : `  FAIL presence ${role}: ${presErr.message}`);
   }
   for (const x of checked) {
     const what = x.appearance ? `appears as ${x.appearance}${x.p.topic ? `: ${x.p.topic}` : ""}` : `contact only (page role "${x.p.role}" is not an appearance)`;
@@ -256,9 +273,10 @@ for (const e of data.events) {
       tally.peopleNew++;
     }
     if (!x.appearance) { say(`    ${what}`); tally.contactsOnly++; continue; }
-    const { error } = await db.rpc("add_appearance", { p_person_id: personId, p_edition_id: editionId, p_role: x.appearance, p_topic: x.p.topic || undefined });
+    if (!x.proof) { say(`    SKIP appearance ${x.p.fullName}: appearance words not on the page`); tally.skipped++; continue; }
+    const { error } = await db.rpc("add_appearance", { p_person_id: personId, p_edition_id: editionId, p_role: x.appearance, p_topic: x.p.topic || undefined, p_source_item_id: x.proof.item, p_words: x.proof.words, p_review_status: "pending" });
     if (!error) bump(tally.appearances, x.appearance);
-    say(error ? `    FAIL appearance ${x.p.fullName}: ${error.message}` : `    ADDED appearance ${x.p.fullName} as ${x.appearance}`);
+    say(error ? `    FAIL appearance ${x.p.fullName}: ${error.message}` : `    ADDED appearance ${x.p.fullName} as ${x.appearance} (pending review) · "${x.proof.words.slice(0, 70)}"`);
   }
 }
 

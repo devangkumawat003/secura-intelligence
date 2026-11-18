@@ -20,7 +20,7 @@
 
 **Words:** plain English only. Shared nouns from `@/shared/ui/words.ts`; this page's titles and one-liners live in `ui/steps.ts`. Never show rule numbers, FR ids, phase names, table names or internal codes on screen.
 
-**Allowed imports:** `@/shared/*`, `@/modules/evidence/server`, `@/modules/claims/server`, `@/modules/blocking/server` (sections and their data only), `@/modules/crm` + `@/modules/crm/server` (S-local-15: Agencies with changes hides agencies in a CRM hidden by default, `v_review_queue.crm_systems`; `?showCrm=1` shows them with a `HiddenCrmLine`).
+**Allowed imports:** `@/shared/*`, `@/modules/evidence/server`, `@/modules/claims/server`, `@/modules/blocking/server` (sections and their data only), `@/modules/crm` + `@/modules/crm/server` (S-local-15: Agencies with changes hides agencies in a CRM hidden by default, `v_review_queue.crm_systems`; `?showCrm=1` shows them with a `HiddenCrmLine`). S-local-63: `@/modules/events/server` (`countPendingEventRows`, `listEditionsWithPendingRows`, the Review queue › Events tab).
 
 ## Design note (P6d): text never leaves its box
 - `body { overflow-wrap: anywhere }` (globals.css and the Blade global style in `shared/ui/blade-root.tsx`): long words and URLs break, and flex children with text can shrink.

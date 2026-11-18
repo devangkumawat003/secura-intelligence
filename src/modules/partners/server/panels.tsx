@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { CRM_STATUS_WORDS, CRM_SYSTEM_WORDS } from "@/modules/crm";
 import { editionTitle } from "@/modules/events";
+import { EventRowProof, EventRowReview } from "@/modules/events/server";
+import { EVENT_REVIEW_WORDS } from "@/shared/ui/words-v8-events";
 import {
   ClearFiltersButton,
   DataTable,
@@ -30,6 +32,7 @@ import { getPartner, listPartners, type PartnerEditionView, type PartnerListRow 
 
 type SP = Record<string, string | string[] | undefined>;
 
+const PendingWord = EVENT_REVIEW_WORDS.pendingReview;
 const presenceWord = (role: string) => (EVENT_WORDS.presenceRoles as Record<string, string>)[role] ?? role;
 const appearanceWord = (role: string) => (EVENT_WORDS.appearanceRoles as Record<string, string>)[role] ?? role;
 const crmWord = (system: string | null) => (system ? (CRM_SYSTEM_WORDS as Record<string, string>)[system] ?? system : W.sources.crm);
@@ -124,6 +127,16 @@ export async function PartnerRecordPanel({ params }: { params: Promise<{ id: str
         <Stack gap={1}>
           <TextLink href={`/events/${e.editionId}`}>{editionName(e)}</TextLink>
           <Small>{editionWhen(e)}</Small>
+          {e.pending.map((x) => {
+            const label = `${x.personName ? `${x.personName}, ${appearanceWord(x.role)}` : `${p.name}, ${presenceWord(x.role)}`}, ${editionName(e)}`;
+            return (
+              <Stack key={x.id} gap={1}>
+                <Small>{`${PendingWord}: ${x.personName ? `${x.personName}, ${appearanceWord(x.role)}` : presenceWord(x.role)}`}</Small>
+                <EventRowProof sourceItemId={x.sourceItemId} words={x.words} />
+                <EventRowReview row={{ kind: x.kind, id: x.id }} label={label} />
+              </Stack>
+            );
+          })}
         </Stack>
       ),
     },

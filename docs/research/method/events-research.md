@@ -58,11 +58,13 @@ Web search: use `web-search.mts` (Firecrawl; the owner approved it for this rese
    {
      "events":      [{"key":"dv25","item":"<full 36-character page id>","name":"<event name exactly as on the page>","year":2025,"city":"Liège","country":"BE","start":"2025-05-20","end":"2025-05-20"}],
      "people":      [{"key":"tuts","item":"<page id>","name":"<name exactly as on the page>","fullName":"Nicolas Tuts","country":"BE","account":"<roster canonical name>","titleWords":"<title words exactly as on the page>","title":"<title>","verified":true}],
-     "appearances": [{"person":"tuts","event":"dv25","role":"speaker|panellist|attendee|exhibitor|organiser","topic":"<short topic from the page>"}],
+     "appearances": [{"person":"tuts","event":"dv25","role":"speaker|panellist|attendee|exhibitor|organiser","topic":"<short topic from the page>","item":"<page id that shows the appearance>","words":"<the page's words naming the person and showing the role>"}],
      "presences":   [{"event":"dv25","account":"<roster canonical name>","role":"exhibitor|presenter|delegation|sponsor","item":"<page id>","words":"<the page's words that show it>"}]
    }
    ```
    - Moderators go in as `panellist` with topic "moderator: …".
+   - **Appearance proof (S-local-63):** every appearance carries `item` + `words`: the exact words on that saved page that **name the person and show the role or session** (for example "Panel: drones in policing. Moderator: Jan Jansen, Politie"). A name alone is not enough. The loader quote-checks them; words not on the page skip the row. With no `words`, the loader takes the person's own page (`people[].item`) and the words around their name; give the words yourself whenever the role is not on that line.
+   - **Pending review:** the loader writes every appearance and presence as Pending review. A person keeps or undoes each one on the event page (or the account, contact and partner pages). An undone row is never written again.
    - `verified: true` only when the page is dated within the last 12 months.
    - The dry run prints CHECK when an event name would join an existing series with a different name (the app joins fuzzy matches ≥ 0.6). Same event → add `"join": true` to that event; a different event → use the page's fuller name. Never write past a CHECK.
    - Run the dry run, fix every SKIP you can (exact words), then run `--write`. Keep both outputs in `docs/research/logs/events-2026-11-18/<cc>-load.txt`.

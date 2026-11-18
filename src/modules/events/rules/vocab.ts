@@ -26,6 +26,10 @@ export type EditionStatus = (typeof EDITION_STATUSES)[number];
 export const PRESENCE_ROLES = ["exhibitor", "presenter", "delegation", "sponsor", "organiser"] as const;
 export type PresenceRole = (typeof PRESENCE_ROLES)[number];
 
+/** event_appearance.review_status / event_presence.review_status (S-local-63): research rows start pending; undone rows are hidden. */
+export const REVIEW_STATUSES = ["pending", "kept", "undone"] as const;
+export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+
 /** event_participation.decision (S-local-38): our Go/No-Go for an edition. */
 /** event_participation.decision (S-local-38; `maybe` S-local-60): Attending Not set / Yes / Maybe / No. */
 export const PARTICIPATION_DECISIONS = ["undecided", "go", "maybe", "no_go"] as const;

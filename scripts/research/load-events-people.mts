@@ -5,8 +5,10 @@
  *             page states them (setEditionDatesAction)
  *   person  : the name on a saved page → add_mention → link to the existing person, or create_person + add_employment
  *             with the title in the page's words; "verified now" only when the page is ≤ 12 months old
- *   appears : person × edition × role × topic (add_appearance)
- *   present : account × edition × role, with the page and its words (addEventPresenceAction, quote-checked)
+ *   appears : person × edition × role × topic (add_appearance) with its proof (S-local-63): the page ("item") and the
+ *             words that name the person and show the role ("words"), quote-checked; with no words, the person's own
+ *             page and the words around their name. Every row is written Pending review.
+ *   present : account × edition × role, with the page and its words (quote-checked), Pending review
  * Nothing is invented: each quote must be on its page or the row is skipped and reported.
  *   npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/load-events-people.mts <data.json> [--write]
  */
@@ -16,7 +18,7 @@ import { createClient } from "@supabase/supabase-js";
 
 type Ev = { key: string; item: string; name: string; join?: boolean; year?: number; city?: string; country?: string; start?: string; end?: string };
 type Pe = { key: string; item: string; name: string; fullName: string; country?: string; account?: string; titleWords?: string; title?: string; verified: boolean };
-type Ap = { person: string; event: string; role: "speaker" | "panellist" | "attendee" | "exhibitor" | "organiser"; topic?: string };
+type Ap = { person: string; event: string; role: "speaker" | "panellist" | "attendee" | "exhibitor" | "organiser"; topic?: string; item?: string; words?: string }; // item + words: S-local-63
 type Pr = { event: string; account: string; country?: string; role: "exhibitor" | "presenter" | "delegation" | "sponsor" | "organiser"; item: string; words: string }; // organiser: S-local-58
 const [file = "", ...flags] = process.argv.slice(2);
 const WRITE = flags.includes("--write");
@@ -32,8 +34,9 @@ const { readSnapshot } = await import("@/modules/extraction/server");
 const { checkQuote } = await import("@/modules/extraction");
 const { addEventFromSource } = await import("@/modules/evidence/server/capture/event");
 const { createPersonAction } = await import("@/modules/evidence/server/resolve/actions");
-const { setEditionDatesAction, addEventPresenceAction } = await import("@/modules/events/server/reach-actions");
+const { setEditionDatesAction } = await import("@/modules/events/server/reach-actions");
 const { mentionContext } = await import("@/modules/evidence/rules/capture");
+const { wordsAroundName } = await import("@/modules/events");
 
 const texts = new Map<string, string>();
 async function itemId(prefix: string): Promise<string> {
@@ -60,7 +63,7 @@ async function textOf(id: string): Promise<string> {
   return t;
 }
 async function accountId(name: string, country?: string): Promise<string> {
-  const { data: a } = await db.from("account").select("id, country_code").eq("canonical_name", name).is("merged_into_id", null).limit(10);
+  const { data: a } = await db.from("account").select("id, country_code").eq("canonical_name", name).is("merged_into_id", null).limit(200);
   // The same canonical name can exist in several countries (e.g. "Civil Protection"): prefer the one in COUNTRY.
   const inCountry = (a ?? []).filter((r) => r.country_code === (country ?? process.env.COUNTRY ?? "be").toUpperCase());
   const pick = a?.length === 1 ? a : inCountry;
@@ -143,12 +146,35 @@ for (const p of data.people) {
   report.push(`ADDED ${p.fullName}${p.account ? ` @ ${p.account} as "${p.title}"${p.verified ? " (verified now)" : ""}` : ""}`);
 }
 
+/**
+ * The proof of one appearance (S-local-63): the given page and words, quote-checked; else the person's own page and the
+ * words around their name. Null when neither is on its page (the row is skipped and reported).
+ */
+async function appearanceProof(a: Ap): Promise<{ item: string; words: string; fallback: boolean } | null> {
+  if (a.words) {
+    const pe = data.people.find((x) => x.key === a.person);
+    const id = await itemId(a.item ?? pe?.item ?? "");
+    return checkQuote({ pageText: await textOf(id), quote: a.words }).found ? { item: id, words: a.words.trim(), fallback: false } : null;
+  }
+  const pe = data.people.find((x) => x.key === a.person);
+  if (!pe) return null;
+  const id = await itemId(pe.item);
+  const t = await textOf(id);
+  const hit = checkQuote({ pageText: t, quote: pe.name });
+  if (!hit.found) return null;
+  const words = wordsAroundName(t, hit.start, hit.end);
+  return words && checkQuote({ pageText: t, quote: words }).found ? { item: id, words, fallback: true } : null;
+}
+
 for (const a of data.appearances) {
-  if (!WRITE) { report.push(`appearance ${a.person} @ ${a.event} as ${a.role}${a.topic ? `: ${a.topic}` : ""}`); continue; }
+  const proof = await appearanceProof(a);
+  if (!proof) { report.push(`SKIP appearance ${a.person} @ ${a.event}: words not on page`); continue; }
+  const how = proof.fallback ? " (words around the name on the person's page)" : "";
+  if (!WRITE) { report.push(`appearance ${a.person} @ ${a.event} as ${a.role}${a.topic ? `: ${a.topic}` : ""} · "${proof.words.slice(0, 70)}"${how}`); continue; }
   const pid = persons.get(a.person), eid = editions.get(a.event);
   if (!pid || !eid) { report.push(`SKIP appearance ${a.person} @ ${a.event}: ${!pid ? "person" : "event"} missing`); continue; }
-  const { error } = await db.rpc("add_appearance", { p_person_id: pid, p_edition_id: eid, p_role: a.role, p_topic: a.topic });
-  report.push(error ? `FAIL appearance ${a.person} @ ${a.event}: ${error.message}` : `ADDED appearance ${a.person} @ ${a.event} as ${a.role}`);
+  const { error } = await db.rpc("add_appearance", { p_person_id: pid, p_edition_id: eid, p_role: a.role, p_topic: a.topic, p_source_item_id: proof.item, p_words: proof.words, p_review_status: "pending" });
+  report.push(error ? `FAIL appearance ${a.person} @ ${a.event}: ${error.message}` : `ADDED appearance ${a.person} @ ${a.event} as ${a.role} (pending review)${how}`);
 }
 
 for (const pr of data.presences) {
@@ -158,8 +184,9 @@ for (const pr of data.presences) {
   if (!WRITE) { report.push(`presence ${pr.account} @ ${pr.event} as ${pr.role}: "${pr.words.slice(0, 70)}"`); continue; }
   const eid = editions.get(pr.event);
   if (!eid) { report.push(`SKIP presence ${pr.account} @ ${pr.event}: event missing`); continue; }
-  const r = await addEventPresenceAction({ editionId: eid, accountId: await accountId(pr.account, pr.country), role: pr.role, page: id, words: pr.words });
-  report.push(r.ok ? `ADDED presence ${pr.account} @ ${pr.event} as ${pr.role}` : `FAIL presence ${pr.account} @ ${pr.event}: ${r.message}`);
+  // Words checked above (checkQuote); written Pending review (S-local-63).
+  const { error } = await db.rpc("add_event_presence", { p_account_id: await accountId(pr.account, pr.country), p_edition_id: eid, p_role: pr.role, p_source_item_id: id, p_words: pr.words.trim(), p_review_status: "pending" });
+  report.push(error ? `FAIL presence ${pr.account} @ ${pr.event}: ${error.message}` : `ADDED presence ${pr.account} @ ${pr.event} as ${pr.role} (pending review)`);
 }
 
 console.log((WRITE ? "WRITE" : "DRY RUN") + "\n" + report.join("\n"));

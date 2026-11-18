@@ -22,6 +22,7 @@ import { getAccountBriefText, WriteNowButton } from "@/modules/extraction/server
 import { requireUser } from "@/shared/auth/session";
 import { SectionErrorBoundary } from "@/shared/ui/section-error";
 import { AddedAutomaticallyCard } from "./auto-accept-panels";
+import { AccountPendingEventsCard } from "@/modules/events/server";
 import { Icon } from "@/shared/shell/icons";
 import {
   AiMark,
@@ -1009,6 +1010,11 @@ export async function AccountRecordPanel({
         <SectionErrorBoundary label="what was added automatically">
           <Suspense fallback={null}>
             <AddedAutomaticallyCard accountId={a.id} accountName={a.name} />
+          </Suspense>
+        </SectionErrorBoundary>
+        <SectionErrorBoundary label="event rows pending review">
+          <Suspense fallback={null}>
+            <AccountPendingEventsCard accountId={a.id} />
           </Suspense>
         </SectionErrorBoundary>
         {/* The tabs' own bottom margin is the gap to their content. */}

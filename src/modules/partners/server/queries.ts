@@ -39,11 +39,16 @@ const eventRow = z.object({
   role: z.string(),
   person_id: z.uuid().nullable(),
   person_name: z.string().nullable(),
+  review_status: z.string(),
+  row_id: z.uuid(),
+  source_item_id: z.uuid().nullable(),
+  words: z.string().nullable(),
 });
-const EVENT_SELECT = "edition_id, series_name, edition_label, year, start_date, end_date, edition_status, account_id, via, role, person_id, person_name";
+const EVENT_SELECT = "edition_id, series_name, edition_label, year, start_date, end_date, edition_status, account_id, via, role, person_id, person_name, review_status, row_id, source_item_id, words";
 const toEvent = (r: z.infer<typeof eventRow>): PartnerEventRow => ({
   editionId: r.edition_id, seriesName: r.series_name, editionLabel: r.edition_label, year: r.year, startDate: r.start_date, endDate: r.end_date,
   editionStatus: r.edition_status, accountId: r.account_id, via: r.via, role: r.role, personId: r.person_id, personName: r.person_name,
+  pending: r.review_status === "pending", rowId: r.row_id, sourceItemId: r.source_item_id, words: r.words,
 });
 
 export type PartnerListRow = {

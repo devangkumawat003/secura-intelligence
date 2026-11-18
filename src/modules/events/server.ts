@@ -7,3 +7,8 @@ export { EditionRecordPanel, SeriesRecordPanel, type EditionTab } from "./server
 export { EventsPanel } from "./server/v8-panels";
 export { getEventPage, listCommunityReach, listEventReach, summarizeEvents, type CommunityReachRow, type EventPageView, type EventReachRow } from "./server/reach";
 export { getUpcomingEditionsWithReach } from "./server/v7-queries";
+// S-local-63: event rows pending review (Keep / Undo), for the account, contact and partner pages and the Review queue.
+export { AccountPendingEventsCard, EditionPendingCard, PendingEventRowItem } from "./server/review-panels";
+export { countPendingEventRows, listEditionsWithPendingRows, type EditionPendingCount, type PendingEventRow } from "./server/review-queries";
+export { EventRowProof, PendingReviewMark } from "./ui/event-proof";
+export { EventRowReview } from "./ui/event-review";

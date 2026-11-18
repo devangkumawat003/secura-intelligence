@@ -35,6 +35,7 @@ export const getPersonAppearances = cache(async (personId: string): Promise<Appe
       "id, role, topic, evidence_claim_id, event_edition(edition_label, city, start_date, date_precision, year, event_series(name))",
     )
     .eq("person_id", personId)
+    .neq("review_status", "undone")
     .limit(200);
   if (error) throw new Error("Could not load events. Try again.");
   const rows = z.array(appearanceRowSchema).parse(data);

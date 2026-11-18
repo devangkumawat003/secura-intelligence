@@ -266,8 +266,8 @@ export async function editionInput(db: Db, editionId: string): Promise<TextInput
   if (!ed) return null;
   const series = z.object({ event_series: z.object({ name: z.string() }).nullable() }).catch({ event_series: null }).parse(ed);
   const [presence, appearance] = await Promise.all([
-    db.from("event_presence").select("id, account_id, role, words, created_at").eq("edition_id", editionId).limit(60),
-    db.from("event_appearance").select("id, person_id, role, topic, evidence_claim_id, updated_at").eq("edition_id", editionId).limit(60),
+    db.from("event_presence").select("id, account_id, role, words, created_at").eq("edition_id", editionId).neq("review_status", "undone").limit(60),
+    db.from("event_appearance").select("id, person_id, role, topic, evidence_claim_id, updated_at").eq("edition_id", editionId).neq("review_status", "undone").limit(60),
   ]);
   if (presence.error) throw new Error(`presence: ${presence.error.message}`);
   if (appearance.error) throw new Error(`appearance: ${appearance.error.message}`);

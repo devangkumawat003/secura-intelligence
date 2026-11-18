@@ -118,7 +118,7 @@ async function loadWorld(db: Db) {
     pageAll((a, b) => db.from("employment").select("id, person_id, account_id, end_date, last_verified_at, person(full_name, merged_into_id)").range(a, b), jobRow, "jobs"),
     pageAll((a, b) => db.from("account_relationship").select("id, from_account_id, to_account_id, rel_type, until").is("until", null).range(a, b), relRow, "relationships"),
     pageAll((a, b) => db.from("community_membership").select("id, person_id, community_id, until, community(name)").is("until", null).range(a, b), membershipRow, "memberships"),
-    pageAll((a, b) => db.from("event_appearance").select("id, person_id, edition_id, role, edition:event_edition(edition_label, series:event_series(name))").range(a, b), appearanceRow, "appearances"),
+    pageAll((a, b) => db.from("event_appearance").select("id, person_id, edition_id, role, edition:event_edition(edition_label, series:event_series(name))").neq("review_status", "undone").range(a, b), appearanceRow, "appearances"),
     pageAll((a, b) => db.from("warm_path").select("target_account_id").eq("status", "suggested").range(a, b), targetRow, "open suggestions"),
   ]);
   return { accounts, profiles, links, jobs, relationships, memberships, appearances, existing };

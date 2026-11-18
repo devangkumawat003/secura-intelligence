@@ -43,7 +43,7 @@ async function candidates(db: Db, step: AiTextStep): Promise<string[]> {
       return [...new Set((data ?? []).map((r) => r.person_id))];
     }
     case "event_why_go": {
-      const [p, a] = await Promise.all([db.from("event_presence").select("edition_id").limit(500), db.from("event_appearance").select("edition_id").limit(500)]);
+      const [p, a] = await Promise.all([db.from("event_presence").select("edition_id").neq("review_status", "undone").limit(500), db.from("event_appearance").select("edition_id").neq("review_status", "undone").limit(500)]);
       return [...new Set([...(p.data ?? []), ...(a.data ?? [])].map((r) => r.edition_id))].slice(0, SCAN);
     }
     case "country_summary": {

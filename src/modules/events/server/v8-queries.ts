@@ -5,7 +5,7 @@ import { createClient } from "@/shared/supabase/server";
 import { getPartnersByEdition, type EditionPartnerRow } from "@/modules/partners/server";
 import { editionTitle } from "../rules/format";
 import { bySoonest, isUpcomingEdition } from "../rules/v7";
-import { editionOrdinals, monthGridWeeks, overlapsMonth } from "../rules/v8";
+import { accountRank, editionOrdinals, monthGridWeeks, overlapsMonth } from "../rules/v8";
 import { PARTICIPATION_DECISIONS, type EventSegment, type ParticipationDecision } from "../rules/vocab";
 import {
   accountsAt,
@@ -20,6 +20,7 @@ import {
   toSeries,
   type Supabase,
   type V7Edition,
+  type AccountAt,
   type V7Series,
 } from "./v7-queries";
 
@@ -49,6 +50,10 @@ export type EventCard = V7Edition & {
   decision: ParticipationDecision;
   speakers: number;
   accounts: number;
+  /** Distinct accounts attending that are live customers / have an open deal (Argus, FlytForce) / are MQLs (S-local-62). */
+  customers: number;
+  openDeals: number;
+  mqls: number;
   partners: EditionPartnerRow[];
 };
 
@@ -86,16 +91,21 @@ function matches(base: Base, e: V7Edition, f: EventsFilters): boolean {
 }
 
 /** Speakers (speaker / panellist) and our accounts (through people or presence) per edition. */
-async function countsFor(supabase: Supabase, ids: string[]): Promise<{ speakers: Map<string, number>; accounts: Map<string, number> }> {
+type Counts = { speakers: Map<string, number>; accounts: Map<string, number>; customers: Map<string, number>; openDeals: Map<string, number>; mqls: Map<string, number> };
+
+async function countsFor(supabase: Supabase, ids: string[]): Promise<Counts> {
   const speakers = new Map<string, number>();
   const accounts = new Map<string, number>();
-  if (ids.length === 0) return { speakers, accounts };
+  const customers = new Map<string, number>();
+  const openDeals = new Map<string, number>();
+  const mqls = new Map<string, number>();
+  if (ids.length === 0) return { speakers, accounts, customers, openDeals, mqls };
   const apps: Array<{ edition_id: string; person_id: string }> = [];
   for (let i = 0; i < ids.length; i += 100) {
     const chunk = ids.slice(i, i + 100);
     apps.push(
       ...(await readAll(
-        (f, t) => supabase.from("event_appearance").select("edition_id, person_id").in("edition_id", chunk).in("role", ["speaker", "panellist"]).order("id").range(f, t),
+        (f, t) => supabase.from("event_appearance").select("edition_id, person_id").in("edition_id", chunk).in("role", ["speaker", "panellist"]).neq("review_status", "undone").order("id").range(f, t),
         z.object({ edition_id: z.uuid(), person_id: z.uuid() }),
         "speakers",
       )),
@@ -104,10 +114,17 @@ async function countsFor(supabase: Supabase, ids: string[]): Promise<{ speakers:
   const people = new Map<string, Set<string>>();
   for (const a of apps) people.set(a.edition_id, (people.get(a.edition_id) ?? new Set()).add(a.person_id));
   for (const [id, set] of people) speakers.set(id, set.size);
-  const accts = new Map<string, Set<string>>();
-  for (const a of await accountsAt(supabase, ids)) accts.set(a.edition_id, (accts.get(a.edition_id) ?? new Set()).add(a.account_id));
-  for (const [id, set] of accts) accounts.set(id, set.size);
-  return { speakers, accounts };
+  const at = await accountsAt(supabase, ids);
+  const distinct = (out: Map<string, number>, keep: (a: AccountAt) => boolean) => {
+    const sets = new Map<string, Set<string>>();
+    for (const a of at) if (keep(a)) sets.set(a.edition_id, (sets.get(a.edition_id) ?? new Set()).add(a.account_id));
+    for (const [id, set] of sets) out.set(id, set.size);
+  };
+  distinct(accounts, () => true);
+  distinct(customers, (a) => a.is_customer);
+  distinct(openDeals, (a) => a.has_open_deal);
+  distinct(mqls, (a) => a.has_open_lead);
+  return { speakers, accounts, customers, openDeals, mqls };
 }
 
 async function toCards(supabase: Supabase, base: Base, editions: V7Edition[], f: EventsFilters): Promise<EventCard[]> {
@@ -128,6 +145,9 @@ async function toCards(supabase: Supabase, base: Base, editions: V7Edition[], f:
         decision: base.decisions.get(e.id) ?? "undecided",
         speakers: counts.speakers.get(e.id) ?? 0,
         accounts: counts.accounts.get(e.id) ?? 0,
+        customers: counts.customers.get(e.id) ?? 0,
+        openDeals: counts.openDeals.get(e.id) ?? 0,
+        mqls: counts.mqls.get(e.id) ?? 0,
         partners: partners.get(e.id) ?? [],
       };
     });
@@ -228,7 +248,19 @@ export async function getSeriesListV8(f: EventsFilters): Promise<SeriesRowV8[]> 
 
 /* ---------------- Edition page ---------------- */
 
-export type EditionAccountRow = { accountId: string; name: string; roles: string[]; people: number };
+export type EditionAccountRow = {
+  accountId: string;
+  name: string;
+  roles: string[];
+  people: number;
+  tier: number | null;
+  isCustomer: boolean;
+  hasOpenDeal: boolean;
+  isMql: boolean;
+  hasChampion: boolean;
+  /** S-local-63: known here only from rows pending review. */
+  pending: boolean;
+};
 export type SeriesEditionV8 = { id: string; label: string; dateText: string | null; speakers: number; accounts: number; decision: ParticipationDecision; current: boolean };
 
 /** Our accounts at an edition (people's current jobs and presence), and every edition of its series with counts. */
@@ -247,15 +279,32 @@ export async function getEditionExtras(editionId: string, seriesId: string): Pro
   const decisions = new Map(z.array(z.object({ edition_id: z.uuid(), decision: z.enum(PARTICIPATION_DECISIONS) })).parse(part.data ?? []).map((p) => [p.edition_id, p.decision]));
   const accounts = new Map<string, EditionAccountRow & { peopleSet: Set<string> }>();
   for (const a of at.filter((x) => x.edition_id === editionId)) {
-    const row = accounts.get(a.account_id) ?? { accountId: a.account_id, name: a.account_name, roles: [], people: 0, peopleSet: new Set<string>() };
+    const row = accounts.get(a.account_id) ?? {
+      accountId: a.account_id,
+      name: a.account_name,
+      roles: [],
+      people: 0,
+      tier: a.tier,
+      isCustomer: false,
+      hasOpenDeal: false,
+      isMql: false,
+      hasChampion: false,
+      pending: true,
+      peopleSet: new Set<string>(),
+    };
     if (a.role && !row.roles.includes(a.role)) row.roles.push(a.role);
     if (a.person_id) row.peopleSet.add(a.person_id);
+    row.isCustomer ||= a.is_customer;
+    row.hasOpenDeal ||= a.has_open_deal;
+    row.isMql ||= a.has_open_lead;
+    row.hasChampion ||= a.is_champion;
+    row.pending &&= a.pending;
     accounts.set(a.account_id, row);
   }
   return {
     accounts: [...accounts.values()]
       .map(({ peopleSet, ...r }) => ({ ...r, people: peopleSet.size }))
-      .sort((a, b) => b.people - a.people || a.name.localeCompare(b.name)),
+      .sort((a, b) => accountRank(a) - accountRank(b) || b.people - a.people || a.name.localeCompare(b.name)),
     editions: editions.map((e) => ({
       id: e.id,
       label: e.label,

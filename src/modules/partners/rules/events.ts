@@ -14,7 +14,15 @@ export type PartnerEventRow = {
   role: string;
   personId: string | null;
   personName: string | null;
+  /** S-local-63: pending review (written by research, not yet kept or undone), with the row id and its proof. */
+  pending?: boolean;
+  rowId?: string;
+  sourceItemId?: string | null;
+  words?: string | null;
 };
+
+/** A row pending review on the partner page (S-local-63). */
+export type PartnerPendingRow = { kind: "appearance" | "presence"; id: string; role: string; personName: string | null; sourceItemId: string | null; words: string | null };
 
 export type PartnerEdition = {
   editionId: string;
@@ -27,6 +35,8 @@ export type PartnerEdition = {
   /** Presence roles (exhibitor, sponsor, organiser…), in first-seen order. */
   roles: string[];
   people: Array<{ personId: string; name: string; role: string }>;
+  /** S-local-63: rows of this edition pending review. */
+  pending: PartnerPendingRow[];
 };
 
 /** The date an edition is sorted on: its start date, else 1 January of its year, else none. */
@@ -38,11 +48,13 @@ export function groupByEdition(rows: PartnerEventRow[]): PartnerEdition[] {
   for (const r of rows) {
     let e = map.get(r.editionId);
     if (!e) {
-      e = { editionId: r.editionId, seriesName: r.seriesName, editionLabel: r.editionLabel, year: r.year, startDate: r.startDate, endDate: r.endDate, editionStatus: r.editionStatus, roles: [], people: [] };
+      e = { editionId: r.editionId, seriesName: r.seriesName, editionLabel: r.editionLabel, year: r.year, startDate: r.startDate, endDate: r.endDate, editionStatus: r.editionStatus, roles: [], people: [], pending: [] };
       map.set(r.editionId, e);
     }
     if (r.via === "presence" && !e.roles.includes(r.role)) e.roles.push(r.role);
     if (r.via === "person" && r.personId && !e.people.some((p) => p.personId === r.personId)) e.people.push({ personId: r.personId, name: r.personName ?? "", role: r.role });
+    if (r.pending && r.rowId && !e.pending.some((x) => x.id === r.rowId))
+      e.pending.push({ kind: r.via === "person" ? "appearance" : "presence", id: r.rowId, role: r.role, personName: r.personName, sourceItemId: r.sourceItemId ?? null, words: r.words ?? null });
   }
   return [...map.values()].sort((a, b) => {
     const da = sortDate(a), db = sortDate(b);
