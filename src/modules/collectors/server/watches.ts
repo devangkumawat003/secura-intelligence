@@ -38,7 +38,8 @@ export async function templateQueriesFor(db: Db, account: AccountLite, override:
   return accountWatchQueries(watchInput(account, aliases ?? [], override));
 }
 
-export type EnsureWatchesResult = { created: number; refreshed: number; agencies: number; failed: number };
+/** `enabled`: switched-off account watches upkeep switched on (`enable_account_watches`, rule `upkeepMayEnable`). */
+export type EnsureWatchesResult = { created: number; refreshed: number; agencies: number; failed: number; enabled: number };
 
 /** Runs `fn` over `items`, `n` at a time (thousands of RPC calls; one by one took too long). */
 async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>): Promise<void> {
@@ -133,7 +134,11 @@ async function ensureWatches(w: WatchKind, opts: { country?: string | null } = {
     else refreshed += 1;
   });
   if (blocked) throw new Error(blocked);
-  return { created, refreshed, agencies: accounts.length, failed };
+  // Remediation plan Phase 4 item 2: switch on the account watches the research agent created switched off (and any
+  // other no person chose off; a person's switch-off is final). One call covers news and web watches.
+  const { data: enabled, error: ee } = await db.rpc("enable_account_watches");
+  if (ee) throw new Error(`Could not switch on account watches: ${ee.message}`);
+  return { created, refreshed, agencies: accounts.length, failed, enabled: enabled ?? 0 };
 }
 
 /** Creates the missing news watches (switched on) and refreshes template queries on all of them. Service role. */

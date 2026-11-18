@@ -6,7 +6,9 @@ import { z } from "zod";
  * A skipped page is never hidden or deleted: it stays in Unread and a person can still click Read with AI on it.
  *
  *   noise        our own word sort already marked the page as noise (no drone or dock word where it matters)
- *   same_title   another saved page with the same headline (another outlet or a syndicated copy) was read in the window
+ *   same_title   another saved page with the same headline AND the same text (the same content hash, or linked to the
+ *                same origin: a syndicated copy, S-local-72) was read in the window. A second outlet with its own text is
+ *                read: it is what makes a fact Verified (rule 9.1; owner, remediation plan Phase 4 item 5, 19 Nov 2026).
  *   delivery     the headline is about a drone delivery service only (Wing, Zipline, …) with no public-safety word
  *
  * Thresholds and words live in `rule_version 'pre_read'` (S-local-52). Without that row the check is off and the
@@ -18,12 +20,27 @@ export const preReadParamsSchema = z.object({
   sameTitleDays: z.number().int().min(0).max(90).default(14),
   /** Headlines shorter than this (after folding) are too generic to call the same story. */
   minTitleChars: z.number().int().min(10).max(200).default(24),
+  /** Pre-read v2: a same-headline page is skipped only when it is the same text (hash or origin). False = v1 (headline only). */
+  sameTitleSameTextOnly: z.boolean().default(true),
   skipDelivery: z.boolean().default(true),
 });
 export type PreReadParams = z.infer<typeof preReadParamsSchema>;
 
-export type PreReadPage = { id: string; title: string | null; wordSort: "relevant" | "maybe" | "noise" | null; fetchedAt: string };
-export type ReadTitle = { id: string; key: string; at: string };
+export type PreReadPage = {
+  id: string;
+  title: string | null;
+  wordSort: "relevant" | "maybe" | "noise" | null;
+  fetchedAt: string;
+  /** source_item.content_hash and coalesce(origin_item_id, id): which text this is. */
+  contentHash?: string | null;
+  originId?: string | null;
+};
+export type ReadTitle = { id: string; key: string; at: string; contentHash?: string | null; originId?: string | null };
+
+/** The same text: the same content hash, or the same origin root (S-local-72 links syndicated copies to one origin). */
+export function sameText(a: { contentHash?: string | null; originId?: string | null }, b: { contentHash?: string | null; originId?: string | null }): boolean {
+  return (!!a.contentHash && a.contentHash === b.contentHash) || (!!a.originId && a.originId === b.originId);
+}
 export type PreReadDecision = { read: true } | { read: false; reason: "noise" | "same_title" | "delivery"; detail: string; sameAs?: string };
 
 /** Headline key: NFKC, casefold, the trailing " - Publisher" / " | Publisher" dropped, letters and digits of every script kept. */
@@ -58,8 +75,10 @@ export function preReadDecision(page: PreReadPage, readTitles: readonly ReadTitl
     const key = titleKey(title);
     if (key.length >= params.minTitleChars) {
       const at = new Date(page.fetchedAt).getTime();
-      const twin = readTitles.find((r) => r.id !== page.id && r.key === key && Math.abs(new Date(r.at).getTime() - at) <= params.sameTitleDays * DAY);
-      if (twin) return { read: false, reason: "same_title", detail: "a page with the same headline was already read", sameAs: twin.id };
+      const twin = readTitles.find(
+        (r) => r.id !== page.id && r.key === key && Math.abs(new Date(r.at).getTime() - at) <= params.sameTitleDays * DAY && (!params.sameTitleSameTextOnly || sameText(page, r)),
+      );
+      if (twin) return { read: false, reason: "same_title", detail: params.sameTitleSameTextOnly ? "a copy of this page (same headline, same text) was already read" : "a page with the same headline was already read", sameAs: twin.id };
     }
   }
   return { read: true };

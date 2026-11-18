@@ -22,8 +22,13 @@ describe("preReadDecision (rule pre_read)", () => {
     ["maybe page → read", page({ wordSort: "maybe" }), [], "read"],
     ["no triage row → read", page({ wordSort: null }), [], "read"],
     ["noise page → skip", page({ wordSort: "noise" }), [], "noise"],
-    ["same headline from another outlet 5 days earlier → skip", page({}), [read({})], "same_title"],
-    ["same headline 20 days earlier → read", page({}), [read({ at: "2026-10-21T08:00:00Z" })], "read"],
+    // Pre-read v2 (Phase 4 item 5): the second outlet is read; only a copy of the same text is skipped.
+    ["same headline, another outlet's own text → read", page({ contentHash: "h1", originId: "p1" }), [read({ contentHash: "h2", originId: "r1" })], "read"],
+    ["same headline, no text known on either side → read", page({}), [read({})], "read"],
+    ["same headline, same text (content hash) → skip", page({ contentHash: "h1", originId: "p1" }), [read({ contentHash: "h1", originId: "r1" })], "same_title"],
+    ["same headline, linked to the same origin (syndicated copy) → skip", page({ contentHash: "h1", originId: "r1" }), [read({ contentHash: "h2", originId: "r1" })], "same_title"],
+    ["same text but another headline → read", page({ title: "Another headline about the police drone-in-a-box", contentHash: "h1" }), [read({ contentHash: "h1" })], "read"],
+    ["same copy 20 days earlier → read", page({ contentHash: "h1" }), [read({ contentHash: "h1", at: "2026-10-21T08:00:00Z" })], "read"],
     ["the page itself in the read list → read", page({}), [read({ id: "p1" })], "read"],
     ["short generic headline is never a duplicate", page({ title: "Drones - BBC" }), [read({ key: titleKey("Drones - CNN") })], "read"],
     ["Zipline delivery story → skip", page({ title: "Zipline starts drone delivery in Dallas suburbs" }), [], "delivery"],
@@ -41,8 +46,13 @@ describe("preReadDecision (rule pre_read)", () => {
     expect(preReadDecision(page({ wordSort: "noise", title: "Zipline drone delivery" }), [read({})], off)).toEqual({ read: true });
   });
 
+  it("v1 behaviour (headline only) when the rule version says so", () => {
+    const v1 = preReadParamsSchema.parse({ sameTitleSameTextOnly: false });
+    expect(preReadDecision(page({ contentHash: "h1" }), [read({ contentHash: "h2" })], v1)).toMatchObject({ read: false, reason: "same_title" });
+  });
+
   it("names the page it duplicates", () => {
-    const d = preReadDecision(page({}), [read({ id: "r9" })], params);
+    const d = preReadDecision(page({ contentHash: "h1" }), [read({ id: "r9", contentHash: "h1" })], params);
     expect(d).toMatchObject({ read: false, reason: "same_title", sameAs: "r9" });
   });
 });

@@ -142,3 +142,28 @@ const BAND_RANK: Record<RadarBand, number> = { priority: 0, tier3: 1, other: 2 }
 export function dueOrder<T extends { band: RadarBand; lastRunAt: string | null }>(items: T[]): T[] {
   return [...items].sort((a, b) => BAND_RANK[a.band] - BAND_RANK[b.band] || (a.lastRunAt ?? "").localeCompare(b.lastRunAt ?? ""));
 }
+
+/**
+ * Does upkeep switch this account watch on (remediation plan Phase 4 item 2, S-local-73)? Owner decision 20: every
+ * account watch runs on the radar schedule. The research agent created its watches switched off, and upkeep never
+ * switched a watch on. A person's switch-off is final (precedence ladder): upkeep enables a switched-off account watch
+ * (news or web, with an account, not By hand) only when no person ever chose off for it, i.e. a person's latest
+ * `enabled` change is not `false` and no person created it switched off. SQL twin: `enable_account_watches()`.
+ */
+export type WatchSwitchInput = {
+  kind: string;
+  accountId: string | null;
+  enabled: boolean;
+  schedule: string;
+  /** A person created it switched off (Settings › Add source starts sources off). */
+  createdOffByPerson: boolean;
+  /** A person's `enabled` changes, any order. */
+  personChanges: readonly { enabled: boolean; at: string }[];
+};
+
+export function upkeepMayEnable(w: WatchSwitchInput): boolean {
+  if (w.enabled || !w.accountId || (w.kind !== "account_watch" && w.kind !== "site") || w.schedule === "manual") return false;
+  const latest = [...w.personChanges].sort((a, b) => b.at.localeCompare(a.at))[0];
+  if (latest) return latest.enabled;
+  return !w.createdOffByPerson;
+}

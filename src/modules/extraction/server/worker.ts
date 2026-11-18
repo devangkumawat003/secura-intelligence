@@ -180,7 +180,7 @@ export async function loadPreReadParams(db: Db): Promise<PreReadParams | null> {
   return parsed.success ? parsed.data : null;
 }
 
-const SKIP_WORDS: Record<"noise" | "same_title" | "delivery", string> = { noise: "noise", same_title: "same headline already read", delivery: "drone delivery only" };
+const SKIP_WORDS: Record<"noise" | "same_title" | "delivery", string> = { noise: "noise", same_title: "copy already read", delivery: "drone delivery only" };
 
 function skipSummary(skipped: Map<string, string>): string {
   const n = new Map<string, number>();
@@ -195,10 +195,14 @@ async function preReadSkips(db: Db, queued: { source_item_id: string; title: str
   const out = new Map<string, string>();
   if (!queued.length) return out;
   const ids = queued.map((q) => q.source_item_id);
-  const { data: triage } = await db.from("page_triage").select("source_item_id, word_sort").in("source_item_id", ids);
+  const [{ data: triage }, { data: items }] = await Promise.all([
+    db.from("page_triage").select("source_item_id, word_sort").in("source_item_id", ids),
+    db.from("source_item").select("id, content_hash, origin_item_id").in("id", ids),
+  ]);
   const sort = new Map((triage ?? []).map((t) => [t.source_item_id, t.word_sort as PreReadPage["wordSort"]]));
+  const text = new Map((items ?? []).map((i) => [i.id, { contentHash: i.content_hash, originId: i.origin_item_id ?? i.id }]));
   for (const q of queued) {
-    const page: PreReadPage = { id: q.source_item_id, title: q.title, wordSort: sort.get(q.source_item_id) ?? null, fetchedAt: q.fetched_at ?? new Date().toISOString() };
+    const page: PreReadPage = { id: q.source_item_id, title: q.title, wordSort: sort.get(q.source_item_id) ?? null, fetchedAt: q.fetched_at ?? new Date().toISOString(), ...text.get(q.source_item_id) };
     const readTitles = await sameTitleReads(db, page, params);
     const d = preReadDecision(page, readTitles, params);
     if (d.read) continue;
@@ -221,7 +225,7 @@ async function sameTitleReads(db: Db, page: PreReadPage, params: PreReadParams):
   const day = 86_400_000;
   const { data: twins } = await db
     .from("source_item")
-    .select("id, title, fetched_at")
+    .select("id, title, fetched_at, content_hash, origin_item_id")
     .ilike("title", `${escLike(page.title.slice(0, 40))}%`)
     .neq("id", page.id)
     .gte("fetched_at", new Date(at - params.sameTitleDays * day).toISOString())
@@ -231,5 +235,5 @@ async function sameTitleReads(db: Db, page: PreReadPage, params: PreReadParams):
   if (!same.length) return [];
   const { data: runs } = await db.from("ai_run").select("source_item_id").eq("step", "reader").eq("status", "succeeded").in("source_item_id", same.map((t) => t.id));
   const read = new Set((runs ?? []).map((r) => r.source_item_id));
-  return same.filter((t) => read.has(t.id)).map((t) => ({ id: t.id, key, at: t.fetched_at ?? page.fetchedAt }));
+  return same.filter((t) => read.has(t.id)).map((t) => ({ id: t.id, key, at: t.fetched_at ?? page.fetchedAt, contentHash: t.content_hash, originId: t.origin_item_id ?? t.id }));
 }

@@ -3882,6 +3882,161 @@ export type Database = {
           },
         ]
       }
+      claim_evidence_archive: {
+        Row: {
+          accept_batch_id: string | null
+          archive_reason: string
+          archive_rule: string
+          archived_at: string
+          archived_by: string | null
+          captured_by: string | null
+          captured_via: string
+          claim_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          quote: string
+          quote_hash: string
+          quote_prefix: string | null
+          quote_suffix: string | null
+          quote_translation: string | null
+          source_item_id: string
+          stance: string
+        }
+        Insert: {
+          accept_batch_id?: string | null
+          archive_reason: string
+          archive_rule: string
+          archived_at?: string
+          archived_by?: string | null
+          captured_by?: string | null
+          captured_via: string
+          claim_id: string
+          created_at: string
+          created_by?: string | null
+          id: string
+          quote: string
+          quote_hash: string
+          quote_prefix?: string | null
+          quote_suffix?: string | null
+          quote_translation?: string | null
+          source_item_id: string
+          stance: string
+        }
+        Update: {
+          accept_batch_id?: string | null
+          archive_reason?: string
+          archive_rule?: string
+          archived_at?: string
+          archived_by?: string | null
+          captured_by?: string | null
+          captured_via?: string
+          claim_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          quote?: string
+          quote_hash?: string
+          quote_prefix?: string | null
+          quote_suffix?: string | null
+          quote_translation?: string | null
+          source_item_id?: string
+          stance?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "claim_evidence_archive_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "claim"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_claim_dates"
+            referencedColumns: ["claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["dock_expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["expansion_claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["dock_claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "v_signal_queue"
+            referencedColumns: ["claim_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "claim_evidence_archive_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
       community: {
         Row: {
           community_type: string | null
@@ -5986,6 +6141,7 @@ export type Database = {
           name: string
           note: string | null
           notify: string
+          read_from: string | null
           register_kind: string | null
           schedule: string
           source_id: string | null
@@ -6023,6 +6179,7 @@ export type Database = {
           name: string
           note?: string | null
           notify?: string
+          read_from?: string | null
           register_kind?: string | null
           schedule?: string
           source_id?: string | null
@@ -6060,6 +6217,7 @@ export type Database = {
           name?: string
           note?: string | null
           notify?: string
+          read_from?: string | null
           register_kind?: string | null
           schedule?: string
           source_id?: string | null
@@ -6350,6 +6508,7 @@ export type Database = {
           language: string | null
           locked: boolean
           origin: string
+          position: number | null
           query: string
           retired_at: string | null
         }
@@ -6362,6 +6521,7 @@ export type Database = {
           language?: string | null
           locked?: boolean
           origin?: string
+          position?: number | null
           query: string
           retired_at?: string | null
         }
@@ -6374,6 +6534,7 @@ export type Database = {
           language?: string | null
           locked?: boolean
           origin?: string
+          position?: number | null
           query?: string
           retired_at?: string | null
         }
@@ -8117,6 +8278,8 @@ export type Database = {
           judged_at: string | null
           readable: boolean
           readable_note: string | null
+          sort_rule_version: number
+          sorted_at: string | null
           source_item_id: string
           status: string
           updated_at: string
@@ -8131,6 +8294,8 @@ export type Database = {
           judged_at?: string | null
           readable?: boolean
           readable_note?: string | null
+          sort_rule_version?: number
+          sorted_at?: string | null
           source_item_id: string
           status?: string
           updated_at?: string
@@ -8145,6 +8310,8 @@ export type Database = {
           judged_at?: string | null
           readable?: boolean
           readable_note?: string | null
+          sort_rule_version?: number
+          sorted_at?: string | null
           source_item_id?: string
           status?: string
           updated_at?: string
@@ -10594,24 +10761,6 @@ export type Database = {
           tier: string | null
           title: string | null
           url: string | null
-        }
-        Insert: {
-          fetched_at?: string | null
-          language?: string | null
-          source_id?: string | null
-          source_item_id?: string | null
-          tier?: string | null
-          title?: string | null
-          url?: string | null
-        }
-        Update: {
-          fetched_at?: string | null
-          language?: string | null
-          source_id?: string | null
-          source_item_id?: string | null
-          tier?: string | null
-          title?: string | null
-          url?: string | null
         }
         Relationships: [
           {
@@ -13736,6 +13885,116 @@ export type Database = {
         Args: { p_batch_id: string; p_limit?: number }
         Returns: number
       }
+      cleanup_archive_claim: {
+        Args: { p_claim_id: string; p_dry?: boolean; p_reason?: string }
+        Returns: Json
+      }
+      cleanup_archive_evidence: {
+        Args: {
+          p_dry?: boolean
+          p_evidence_id: string
+          p_reason?: string
+          p_rule: string
+        }
+        Returns: Json
+      }
+      cleanup_gate: {
+        Args: { p_dry: boolean; p_reason: string }
+        Returns: undefined
+      }
+      cleanup_held: {
+        Args: { p_claim_id: string; p_fields: string[] }
+        Returns: string
+      }
+      cleanup_live_claim: {
+        Args: { p_claim_id: string }
+        Returns: {
+          accept_batch_id: string | null
+          claim_key: string | null
+          claim_type: string
+          confidence: string
+          confidence_override: string | null
+          confidence_rule_version: string | null
+          created_at: string
+          created_by: string | null
+          date_precision: string | null
+          date_quote: string | null
+          date_source_item_id: string | null
+          disputed: boolean
+          due_date: string | null
+          event_date: string | null
+          id: string
+          locked_fields: string[]
+          next_action: string | null
+          owner_user_id: string | null
+          program: string
+          stage: string | null
+          status: string
+          subject_account_id: string | null
+          subject_person_id: string | null
+          updated_at: string
+          value: Json
+        }
+        SetofOptions: {
+          from: "*"
+          to: "claim"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      cleanup_merge_claims: {
+        Args: {
+          p_dry?: boolean
+          p_loser: string
+          p_reason?: string
+          p_winner: string
+        }
+        Returns: Json
+      }
+      cleanup_recompute_labels: {
+        Args: { p_dry?: boolean; p_reason?: string }
+        Returns: Json
+      }
+      cleanup_refuse_held: {
+        Args: { p_claim_id: string; p_fields: string[] }
+        Returns: undefined
+      }
+      cleanup_set_claim_date: {
+        Args: {
+          p_claim_id: string
+          p_date_precision: string
+          p_date_quote: string
+          p_dry?: boolean
+          p_event_date: string
+          p_reason?: string
+          p_source_item_id: string
+        }
+        Returns: Json
+      }
+      cleanup_set_dock_vendor: {
+        Args: {
+          p_claim_id: string
+          p_dry?: boolean
+          p_reason?: string
+          p_vendor: string
+        }
+        Returns: Json
+      }
+      cleanup_split_claim: {
+        Args: {
+          p_claim_id: string
+          p_date_precision?: string
+          p_date_quote?: string
+          p_date_source_item_id?: string
+          p_dry?: boolean
+          p_event_date?: string
+          p_evidence_ids: string[]
+          p_reason?: string
+          p_stage?: string
+          p_value?: Json
+        }
+        Returns: Json
+      }
       confidence_label_of: {
         Args: {
           p_best_con: number
@@ -14029,6 +14288,7 @@ export type Database = {
         Args: { p_lead_id: string; p_note?: string; p_reason: string }
         Returns: undefined
       }
+      enable_account_watches: { Args: never; Returns: number }
       end_employment: {
         Args: { p_employment_id: string; p_end_date: string; p_reason?: string }
         Returns: undefined
@@ -14064,6 +14324,7 @@ export type Database = {
           p_keep_due?: boolean
           p_last_alert_at?: string
           p_last_reasons?: string[]
+          p_read_from?: string
           p_rows_in?: number
           p_rows_out?: number
           p_run_id: string
@@ -14398,6 +14659,10 @@ export type Database = {
       resolve_ai_alert: {
         Args: { p_id: string; p_note?: string }
         Returns: undefined
+      }
+      resort_page_triage: {
+        Args: { p_items: Json; p_reason: string; p_rule_version: number }
+        Returns: number
       }
       retire_prompt_version: {
         Args: { p_id: string; p_reason?: string }
@@ -14907,6 +15172,19 @@ export type Database = {
         Returns: {
           root: string
           why: string
+        }[]
+      }
+      source_tier_decide_many: {
+        Args: {
+          p_kinds: string[]
+          p_params?: Json
+          p_requested: string[]
+          p_urls: string[]
+        }
+        Returns: {
+          ord: number
+          reason: string
+          tier: string
         }[]
       }
       source_tier_decision: {

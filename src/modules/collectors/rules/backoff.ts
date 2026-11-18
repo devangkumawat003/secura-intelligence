@@ -86,6 +86,9 @@ export const RESTRICTION_MARKERS = [
   "authwall",
   "access denied",
   "403 forbidden",
+  // Our own messages say "answered HTTP 403" (google-news.ts, firecrawl.ts), which "403 forbidden" never matched
+  // (remediation plan Phase 4, 19 Nov 2026).
+  "http 403",
   // Google News answers 503 with its "unusual traffic" page when it blocks an address (12 Nov 2026).
   "unusual traffic",
 ] as const;

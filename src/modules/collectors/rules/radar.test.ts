@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_RADAR_PARAMS, dueOrder, inTrialFollowUp, newsWatchRuns, isDue, parseRadarParams, radarBand, scheduledJobDue, trialFollowUpWindow, watchCadenceDays, watchQueryLimit, type AccountStanding, type DockStageInput, type RadarBand } from "./radar";
+import { DEFAULT_RADAR_PARAMS, dueOrder, inTrialFollowUp, newsWatchRuns, isDue, parseRadarParams, radarBand, scheduledJobDue, trialFollowUpWindow, upkeepMayEnable, watchCadenceDays, watchQueryLimit, type WatchSwitchInput, type AccountStanding, type DockStageInput, type RadarBand } from "./radar";
 
 describe("radar band (owner decision 20)", () => {
   const rows: [string, AccountStanding, RadarBand, number, number | null][] = [
@@ -107,4 +107,23 @@ describe("scheduledJobDue (remediation plan Phase 2)", () => {
   it.each(rows)("%s", (_n, last, hours, after, due) => expect(scheduledJobDue(last, hours, now, after)).toBe(due));
   it("defaults: detect_changes daily, ai_text every 6 h, ai_quality daily, ai_drift every 30 days", () =>
     expect(parseRadarParams({ ...DEFAULT_RADAR_PARAMS, jobCadenceHours: undefined }).jobCadenceHours).toEqual({ detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720 }));
+});
+
+describe("upkeepMayEnable (Phase 4 item 2: switch on the research agent's watches; a person's switch-off is final)", () => {
+  const base: WatchSwitchInput = { kind: "account_watch", accountId: "a", enabled: false, schedule: "inherit", createdOffByPerson: false, personChanges: [] };
+  const rows: [string, Partial<WatchSwitchInput>, boolean][] = [
+    ["created off by the research agent (a job), never touched by a person", {}, true],
+    ["a web watch, same", { kind: "site" }, true],
+    ["already on", { enabled: true }, false],
+    ["a person switched it off", { personChanges: [{ enabled: false, at: "2026-11-10T00:00:00Z" }] }, false],
+    ["a person switched it off, then on again (latest wins)", { personChanges: [{ enabled: true, at: "2026-11-12T00:00:00Z" }, { enabled: false, at: "2026-11-10T00:00:00Z" }] }, true],
+    ["a person switched it on, then off", { personChanges: [{ enabled: false, at: "2026-11-12T00:00:00Z" }, { enabled: true, at: "2026-11-10T00:00:00Z" }] }, false],
+    ["a person created it switched off", { createdOffByPerson: true }, false],
+    ["By hand (manual schedule)", { schedule: "manual" }, false],
+    ["no account (a country or topic feed)", { accountId: null }, false],
+    ["a register", { kind: "register" }, false],
+  ];
+  it.each(rows)("%s", (_n, patch, want) => {
+    expect(upkeepMayEnable({ ...base, ...patch })).toBe(want);
+  });
 });

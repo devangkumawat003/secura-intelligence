@@ -24,11 +24,11 @@ import { keywordOverride, templateQueriesFor } from "./watches";
 /**
  * The research agent's tools, built on the feeds' tools (design › Architecture:
  * one implementation per feed, two callers). The agent saves pages against
- * the agency's watch feed (created disabled if missing) with the agency as
- * the hint; a person reads them like any collected page.
+ * the agency's watch feed (created switched on if missing: owner decision 20, every account watch runs on the radar
+ * schedule; remediation plan Phase 4 item 2) with the agency as the hint; a person reads them like any collected page.
  */
 async function watchFeedId(db: Db, account: { id: string; canonical_name: string; country_code: string | null }): Promise<string> {
-  const { data } = await db.rpc("create_feed", { p_kind: "account_watch", p_lane: "news", p_name: `Watch: ${account.canonical_name}`, p_account_id: account.id, p_country: account.country_code ?? undefined, p_enabled: false });
+  const { data } = await db.rpc("create_feed", { p_kind: "account_watch", p_lane: "news", p_name: `Watch: ${account.canonical_name}`, p_account_id: account.id, p_country: account.country_code ?? undefined, p_enabled: true });
   if (!data) throw new Error("Could not find or create the agency's watch feed.");
   return data;
 }

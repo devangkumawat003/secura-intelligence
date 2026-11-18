@@ -1,10 +1,12 @@
 import "server-only";
 import { z } from "zod";
 import { nextBackoffState, type BackoffRun, type BackoffState } from "../rules/backoff";
-import { isNewsCapped, mergeNewsItems, NEWS_MAX_SLICES, newsItemsToOpen, newsSince, newsWindowQueries, parseFeedItems } from "../rules/google-news";
+import { isNewsCapped, mergeNewsItems, NEWS_MAX_SLICES, newsWindowQueries, parseFeedItems } from "../rules/google-news";
+import { lookbackDays, NEWS_OVERLAP_DAYS, nextReadFrom, planNewsItems, queryCoverage, readFromFor, REGISTER_OVERLAP_DAYS, webRecency, type NewsPlan, type QueryCoverage } from "../rules/cursor";
+import { runQueries } from "../rules/query-order";
 import { keywordsFor } from "../rules/keywords";
-import { sinceDate } from "../rules/ted";
-import { OCDS_MAX_LOOKBACK_DAYS, ocdsConfigSchema } from "../rules/ocds";
+import { TED_MAX_PAGES, sinceDate } from "../rules/ted";
+import { ocdsConfigSchema } from "../rules/ocds";
 import { faaConfigSchema } from "../rules/faa";
 import { isSuddenDrop } from "../rules/health";
 import { FEED_KINDS, FEED_LANES, type StopReason } from "../rules/vocab";
@@ -51,6 +53,7 @@ const feedRow = z.object({
   last_alert_at: z.string().nullable(),
   last_reasons: z.array(z.string()),
   last_run_at: z.string().nullable(),
+  read_from: z.string().nullable(),
   adapter: z.string().nullable(),
   authority: z.string().nullable(),
   config: z.unknown(),
@@ -96,7 +99,7 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
   const runId = claim.run_id;
   if (!runId) return { ...base, outcome: "failed", status: "failed", message: "Could not start: no run id." };
 
-  const { data: fr, error: fe } = await db.from("feed").select("id, kind, lane, name, account_id, source_url, language, country, budget_run, budget_month, strikes, cooldown_until, failing_since, last_alert_at, last_reasons, last_run_at, adapter, authority, config, trust").eq("id", feedId).single();
+  const { data: fr, error: fe } = await db.from("feed").select("id, kind, lane, name, account_id, source_url, language, country, budget_run, budget_month, strikes, cooldown_until, failing_since, last_alert_at, last_reasons, last_run_at, read_from, adapter, authority, config, trust").eq("id", feedId).single();
   if (fe || !fr) {
     await db.rpc("feed_run_finish", { p_run_id: runId, p_status: "failed", p_error: fe?.message ?? "feed not found", p_stop_reason: "error" });
     return { ...base, outcome: "failed", status: "failed", message: fe?.message ?? "feed not found" };
@@ -105,6 +108,15 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
   const state: BackoffState = { strikes: feed.strikes, cooldownUntil: feed.cooldown_until, failingSince: feed.failing_since, lastAlertAt: feed.last_alert_at, lastReasons: feed.last_reasons };
 
   const hardFailures: string[] = [];
+  // S-local-73 (rules/cursor.ts): where this run reads from, and how far it got.
+  const runStart = new Date();
+  const cursorFeed = { readFrom: feed.read_from, lastRunAt: feed.last_run_at };
+  let since = readFromFor(cursorFeed, runStart, { firstRunDays: opts.firstRunDays ?? 365, overlapDays: NEWS_OVERLAP_DAYS });
+  let overlapDays = NEWS_OVERLAP_DAYS;
+  /** The source said it had more than this run read (a register's request cap, a list not read back to the last sync). */
+  let sourceCapped = false;
+  /** News searches only: how far each search got (a capped search resumes; the rest start from `since`). */
+  let newsCoverage: QueryCoverage[] | undefined;
   /** True when the run stopped on our own Google News / Firecrawl quota (every caller blocked), not on this source. */
   let providerLimit = false;
   const counts = { ...base };
@@ -141,10 +153,20 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
         return counts.stopReason !== null;
       };
 
-      const daysSinceLastRun = feed.last_run_at ? Math.max(1, Math.ceil((Date.now() - new Date(feed.last_run_at).getTime()) / 86_400_000)) + 1 : 90;
+      if (feed.kind === "register") {
+        // Registers read from the cursor less one day (was: the last run + 1 day); first run 90 days.
+        overlapDays = REGISTER_OVERLAP_DAYS;
+        since = readFromFor(cursorFeed, runStart, { firstRunDays: 90, overlapDays });
+      } else if (feed.kind === "feed_url") {
+        since = readFromFor(cursorFeed, runStart, { firstRunDays: 30, overlapDays });
+      }
+      const daysSinceLastRun = lookbackDays(since, runStart);
       if (feed.kind === "register" && (feed.adapter === "ted" || feed.adapter === null)) {
-        const res = await tenderSearchTed({ country: feed.country, sinceYyyymmdd: sinceDate(daysSinceLastRun), limit: Math.min(feed.budget_run, 100) });
+        // Every page of results (Phase 4 item 4): pages of 100, up to TED_MAX_PAGES; saving still stops at the budget.
+        const res = await tenderSearchTed({ country: feed.country, sinceYyyymmdd: sinceDate(daysSinceLastRun), limit: 100, maxPages: TED_MAX_PAGES });
         counts.found = res.pages.length;
+        if (res.capped) sourceCapped = true;
+        if (res.capped) counts.failures.push(`TED holds ${res.total} notices since the last sync; read the first ${res.fetchedPages} pages of 100`);
         for (const page of res.pages) {
           if (capped()) break;
           onOutcome(await saveRendered(ctx, page));
@@ -153,9 +175,10 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
         // Any Open Contracting portal (S-local-20): the register row's config says where and what.
         const cfg = ocdsConfigSchema.safeParse(feed.config);
         if (!cfg.success) throw new IndexError(0, `This register's settings are incomplete: ${cfg.error.issues[0]?.message ?? "check the address and notice link"}.`);
-        const res = await tenderSearchOcds(cfg.data, feed.authority ?? feed.name, new Date(Date.now() - Math.min(daysSinceLastRun, OCDS_MAX_LOOKBACK_DAYS) * 86_400_000));
+        const res = await tenderSearchOcds(cfg.data, feed.authority ?? feed.name, since /* Phase 4: the feed's read-from point (S-local-73), not a 14-day cap */);
         counts.found = res.pages.length;
         if (res.unreadable) counts.failures.push(`${res.unreadable} of ${res.scanned} releases were not in the expected shape and were skipped; check the adapter`);
+        if (res.capped) sourceCapped = true;
         if (res.capped) counts.failures.push(`read ${res.scanned} releases and stopped at ${cfg.data.maxRequests} requests before reaching today; raise "maxRequests" for this register or run it more often`);
         for (const page of res.pages) {
           if (capped()) break;
@@ -176,6 +199,7 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
         counts.found = res.publicSafety;
         counts.failures.push(...res.failures);
         if (res.unreadable) counts.failures.push(`${res.unreadable} rows of the FAA list were not in the expected shape and were skipped; check the adapter`);
+        if (!res.reachedSince) sourceCapped = true;
         if (!res.reachedSince) counts.failures.push(`read ${cfg.maxPages} list pages (${res.scanned} waivers) before reaching the last sync; raise "maxPages" or sync more often`);
         for (const page of res.pages) {
           if (capped()) break;
@@ -198,9 +222,10 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
         // France's BOAMP (S-local-52 adds the adapter value): drone notices since the last sync.
         const cfg = boampConfigSchema.safeParse(feed.config ?? {});
         if (!cfg.success) throw new IndexError(0, `This register's settings are incomplete: ${cfg.error.issues[0]?.message ?? ""}`);
-        const res = await tenderSearchBoamp(cfg.data, new Date(Date.now() - Math.min(daysSinceLastRun, 90) * 86_400_000));
+        const res = await tenderSearchBoamp(cfg.data, since /* Phase 4: the feed's read-from point (S-local-73), not a 90-day cap */);
         counts.found = res.pages.length;
         if (res.unreadable) counts.failures.push(`${res.unreadable} of ${res.scanned} BOAMP notices were not in the expected shape and were skipped; check the adapter`);
+        if (res.capped) sourceCapped = true;
         if (res.capped) counts.failures.push(`read ${res.scanned} notices and stopped at ${cfg.data.maxRequests} requests; raise "maxRequests" or sync more often`);
         for (const page of res.pages) {
           if (capped()) break;
@@ -226,7 +251,6 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
         counts.costUsd += first.costUsd;
         const all = parseFeedItems(first.text);
         // A WordPress feed holds 10-30 items: read older pages while they are still newer than the last run.
-        const since = newsSince(feed.last_run_at, new Date(), 30);
         let added = all.length;
         let lastPage = all;
         for (let n = 2; n <= FEED_MAX_PAGES && needsOlderPage(lastPage, added, since); n++) {
@@ -277,10 +301,12 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
           counts.stopReason = "switch_off";
         } else {
           const queries = await feedQueries(db, feedId, opts.maxQueries);
+          // A cursor pinned back by failed or capped runs widens the recency to the past year (rules/cursor.ts).
+          const recency = webRecency(cursorFeed, runStart);
           for (const q of queries) {
             if (capped()) break;
             // Repeat runs ask for the past month only, so the same top results are not fetched again (owner decision 25).
-            const res = await webSearch(fc, { query: q.query, lang: q.language ?? feed.language ?? "en", country: q.country ?? feed.country, limit: opts.webResults ?? 5, ...(feed.last_run_at ? { recent: "month" as const } : {}) });
+            const res = await webSearch(fc, { query: q.query, lang: q.language ?? feed.language ?? "en", country: q.country ?? feed.country, limit: opts.webResults ?? 5, ...(recency === undefined ? {} : { recent: recency }) });
             counts.found += res.results.length;
             counts.costUsd += res.costUsd;
             for (const r of res.results) {
@@ -303,6 +329,12 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
           viaFirecrawl = true;
           counts.failures.push(`searched through Firecrawl news: ${why}`);
         };
+        // Phase 4 (rules/cursor.ts): each search opens its window oldest first, so a search the cap stops resumes where it
+        // stopped; a search the run never reached starts from `since` again next time.
+        const coverage: QueryCoverage[] = [];
+        newsCoverage = coverage;
+        let decodeTried = 0;
+        let decodeOk = 0;
         for (const q of queries) {
           if (capped()) break;
           if (!viaFirecrawl && fcOn && isPaused("google")) switchToFirecrawl("Google News is paused after a block");
@@ -317,7 +349,6 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
           }
           // A capped Google search loses new stories (rules/google-news.ts › newsWindowQueries): ask again for this run's window.
           if (all !== null && !viaFirecrawl && isNewsCapped(all.length)) {
-            const since = newsSince(feed.last_run_at, new Date(), opts.firstRunDays ?? 365);
             const wide = await widenCappedSearch(q.query, q.language ?? feed.language ?? "en", q.country ?? feed.country, all, since);
             all = wide.items;
             if (wide.stillCapped) counts.failures.push(`a search still returned Google's 100-item cap when split by date; some stories may be missing: ${q.query}`);
@@ -331,36 +362,50 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
             counts.costUsd += r.costUsd;
             all = r.items;
           }
-          if (all === null) continue;
-          // The radar opens only what is new since the last run (each link costs two Google calls to decode).
+          if (all === null) {
+            coverage.push({ kind: "not_run" });
+            continue;
+          }
+          // The radar opens only what is new since `since` (each link costs two Google calls to decode), at most N.
           // Owner decision 25: links another search of this run already opened do not take one of the N slots.
           const fresh = all.filter((it) => !seen.has(it.link));
-          const items = opts.newsItemsPerQuery ? newsItemsToOpen(fresh, { lastRunAt: feed.last_run_at, now: new Date(), max: opts.newsItemsPerQuery, firstRunDays: opts.firstRunDays ?? 365 }) : fresh;
-          counts.found += items.length;
-          for (const it of items) {
+          const plan: NewsPlan = opts.newsItemsPerQuery ? planNewsItems(fresh, { since, max: opts.newsItemsPerQuery }) : { open: fresh, complete: true, resumeFrom: null };
+          counts.found += plan.open.length;
+          let done = 0;
+          for (const it of plan.open) {
             if (capped()) break;
-            if (seen.has(it.link)) continue;
-            seen.add(it.link);
+            if (seen.has(it.link)) {
+              done += 1;
+              continue;
+            }
             let url: string | null;
             try {
               url = await resolveGoogleNewsLink(it.link);
             } catch (err) {
               if (fc && fcOn && isGoogleBlock(err)) {
-                // Blocked while decoding: this search's other Google links are skipped; the next searches use Firecrawl.
+                // Blocked while decoding: this search's other links wait for the next run; the next searches use Firecrawl.
                 switchToFirecrawl(err instanceof Error ? err.message : String(err));
                 break;
               }
               if (err instanceof IndexError) throw err;
               url = null;
             }
+            seen.add(it.link);
+            decodeTried += 1;
+            done += 1;
             if (!url) {
               counts.failures.push(`could not decode a Google News link: ${it.title}`);
               continue;
             }
+            decodeOk += 1;
             onOutcome(await openAndSave(ctx, url));
             await sleep(PAGE_GAP_MS);
           }
+          coverage.push(queryCoverage(plan, done));
         }
+        while (coverage.length < queries.length) coverage.push({ kind: "not_run" });
+        // Every link failed to decode: nothing was read, so the run failed (it used to "succeed" and move on).
+        if (decodeTried > 0 && decodeOk === 0) throw new IndexError(0, `could not decode any of the ${decodeTried} Google News links this run found`);
       }
       if (counts.stopReason === null) counts.stopReason = "done";
     }
@@ -385,6 +430,9 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
   if (alert) console.error(`[feed ${feed.name}] ${alert}`);
 
   const status = hardFailures.length ? "failed" : "succeeded";
+  // The data cursor (rules/cursor.ts): a failed run, a run stopped by a cap or a switch, keeps what it did not see.
+  const stoppedEarly = counts.stopReason === "pages_cap" || counts.stopReason === "budget" || counts.stopReason === "switch_off" || sourceCapped;
+  const readFrom = nextReadFrom({ failed: hardFailures.length > 0, capped: stoppedEarly, since, runStart, overlapDays, ...(newsCoverage && counts.stopReason !== "switch_off" ? { queries: newsCoverage } : {}) });
   const errorText = [alert, ...counts.failures.slice(0, 5)].filter(Boolean).join(" · ") || undefined;
   await db.rpc("feed_run_finish", {
     p_run_id: runId,
@@ -401,6 +449,7 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
     p_last_reasons: next.state.lastReasons,
     // Our own quota stopped the run, not the source: keep the feed due so the next pass tries again (not in 14 days).
     p_keep_due: providerLimit,
+    p_read_from: readFrom.toISOString(),
   });
   const message =
     status === "failed"
@@ -463,10 +512,11 @@ async function operatorClasses(db: Db): Promise<OperatorClasses> {
 
 /** The feed's live searches in template order; the radar runs only the first `max` (its priority band). */
 async function feedQueries(db: Db, feedId: string, max: number | null | undefined): Promise<{ query: string; language: string | null; country: string | null }[]> {
-  const { data: qs } = await db.from("feed_query").select("query, language, country").eq("feed_id", feedId).is("retired_at", null).order("created_at").order("id");
-  const queries = (qs ?? []) as { query: string; language: string | null; country: string | null }[];
-  if (queries.length === 0) throw new IndexError(0, "This feed has no queries yet.");
-  return max ? queries.slice(0, max) : queries;
+  // S-local-73: template position first (rules/query-order.ts), not creation time.
+  const { data: qs } = await db.from("feed_query").select("id, query, language, country, position, created_at").eq("feed_id", feedId).is("retired_at", null);
+  const rows = qs ?? [];
+  if (rows.length === 0) throw new IndexError(0, "This feed has no queries yet.");
+  return runQueries(rows, max).map((r) => ({ query: r.query, language: r.language, country: r.country }));
 }
 
 /** The agency's domain decides the trust level: its own site is Primary; the register is Primary; the press is Strong. */

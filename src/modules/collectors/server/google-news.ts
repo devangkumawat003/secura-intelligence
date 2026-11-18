@@ -1,5 +1,5 @@
 import "server-only";
-import { googleNewsRssUrl, isGoogleNewsLink, parseFeedItems, type RssItem } from "../rules/google-news";
+import { googleNewsRssUrl, isGoogleNewsLink, isNewsFeedText, parseFeedItems, type RssItem } from "../rules/google-news";
 import { fetchText, sleep } from "./db";
 import { pauseProvider, waitTurn } from "./limiter";
 
@@ -31,6 +31,9 @@ export async function newsSearch(query: string, language: string, country: strin
   const res = await fetchText(url, { headers: { accept: "application/rss+xml, application/xml;q=0.9, */*;q=0.5" } });
   if (res.status === 429 || res.status === 503) throw tooMany(res.status);
   if (res.status >= 400) throw new IndexError(res.status, `Google News answered HTTP ${res.status}`);
+  // A 200 that is not a feed (a consent or error page) used to parse as 0 items and "succeed" (remediation plan
+  // Phase 4): it is a failed search, so the feed's read-from point stays where it was (rules/cursor.ts).
+  if (!isNewsFeedText(res.text)) throw new IndexError(res.status, `Google News answered HTTP ${res.status} with a page that is not a news feed`);
   return parseFeedItems(res.text);
 }
 

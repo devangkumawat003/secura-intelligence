@@ -42,9 +42,23 @@ export async function knownItem(db: Db, url: string): Promise<string | null> {
   return data?.id ?? null;
 }
 
-async function afterSave(ctx: SaveContext, itemId: string, created: boolean, text: string, title: string | null): Promise<SaveOutcome> {
+/**
+ * How a saved page is word-sorted (word sort v2, remediation plan Phase 4 item 3): with the page's own language (as
+ * saved, else as read back from the row) next to the feed's, never the feed's alone; a register notice with every
+ * language's words (registers mix languages) and its CPV codes (a drone tender code is always relevant).
+ */
+type SortInput = { language?: string | null; register?: boolean; cpvCodes?: readonly string[] | null };
+
+async function pageLanguage(db: Db, itemId: string): Promise<string | null> {
+  const { data } = await db.from("source_item").select("language").eq("id", itemId).maybeSingle();
+  return data?.language ?? null;
+}
+
+async function afterSave(ctx: SaveContext, itemId: string, created: boolean, text: string, title: string | null, sortInput: SortInput = {}): Promise<SaveOutcome> {
   const read = readability(text);
-  const sort = wordSort(text, ctx.language);
+  const language = sortInput.register ? null : (sortInput.language ?? (await pageLanguage(ctx.db, itemId)));
+  // A page with no language of its own is sorted with every language's words (the feed's language is only a guess).
+  const sort = wordSort(text, language ? [language, ctx.language] : null, null, { cpvCodes: sortInput.cpvCodes ?? null });
   const { error } = await ctx.db.rpc("record_feed_hit", {
     p_feed_id: ctx.feedId,
     p_source_item_id: itemId,
@@ -109,7 +123,7 @@ export async function openAndSave(ctx: SaveContext, url: string, opts: { force?:
   }
   const saved = await saveRenderedWebSource({ db: ctx.db, url: copy.viewUrl, title: copy.title, publisher: copy.publisher, publishDate: copy.publishDate, language: copy.language, text: copy.text, tier: ctx.tier, isPrimaryPublisher: ctx.isPrimaryPublisher });
   if (!saved.ok) return { kind: "failed", reason: `${live.reason}; Wayback copy could not be saved: ${saved.message}` };
-  return afterSave(ctx, saved.itemId, saved.created, saved.text, saved.title);
+  return afterSave(ctx, saved.itemId, saved.created, saved.text, saved.title, { language: copy.language });
 }
 
 /** `force` (Review queue › Processing errors › Retry): fetch again even though the address is saved already. */
@@ -134,7 +148,7 @@ async function openAndSaveLive(ctx: SaveContext, url: string, force: boolean): P
         const title = page.truncatedFromPages ? `${baseTitle} (first ${PDF_MAX_PAGES} of ${page.truncatedFromPages} pages)` : baseTitle;
         const rendered = await saveRenderedWebSource({ db: ctx.db, url: page.url, title, publisher: null, publishDate: page.publishedAt ? page.publishedAt.slice(0, 10) : null, language: page.language, text: page.text, tier: ctx.tier, isPrimaryPublisher: ctx.isPrimaryPublisher });
         if (rendered.ok) {
-          const out = await afterSave(ctx, rendered.itemId, rendered.created, rendered.text, rendered.title);
+          const out = await afterSave(ctx, rendered.itemId, rendered.created, rendered.text, rendered.title, { language: page.language });
           return out.kind === "saved" ? { ...out, costUsd: out.costUsd + page.costUsd } : out;
         }
         return rendered.urlError ? { kind: "refused", reason: rendered.message } : { kind: "failed", reason: `${url}: ${rendered.message}` };
@@ -145,6 +159,12 @@ async function openAndSaveLive(ctx: SaveContext, url: string, force: boolean): P
   }
   if (saved.ok) return afterSave(ctx, saved.itemId, saved.created, saved.text, saved.title);
   return { kind: "failed", reason: `${url}: ${saved.message}` };
+}
+
+/** The CPV codes a register record carries (tenders); a waiver or permit has none. */
+function registerCpv(record: RegisterRecordInput): string[] {
+  const codes = (record.fields as { cpvCodes?: unknown }).cpvCodes;
+  return Array.isArray(codes) ? codes.filter((c): c is string => typeof c === "string") : [];
 }
 
 /**
@@ -180,12 +200,12 @@ export async function registerExtras(ctx: Pick<SaveContext, "db" | "accountHintN
 
 export async function saveRendered(
   ctx: SaveContext,
-  page: { url: string; title: string; publisher: string; publishDate: string | null; language: string; text: string; record?: RegisterRecordInput | null },
+  page: { url: string; title: string; publisher: string; publishDate: string | null; language: string | null; text: string; record?: RegisterRecordInput | null },
 ): Promise<SaveOutcome> {
   const saved = await saveRenderedWebSource({ db: ctx.db, url: page.url, title: page.title, publisher: page.publisher, publishDate: page.publishDate, language: page.language, text: page.text, tier: ctx.tier, isPrimaryPublisher: ctx.isPrimaryPublisher });
   if (!saved.ok) return saved.urlError ? { kind: "refused", reason: saved.message } : { kind: "failed", reason: `${page.url}: ${saved.message}` };
   const registerError = page.record ? await recordRegister(ctx.db, saved.itemId, ctx.feedId, page.record) : null;
-  const outcome = await afterSave(ctx, saved.itemId, saved.created, saved.text, saved.title);
+  const outcome = await afterSave(ctx, saved.itemId, saved.created, saved.text, saved.title, page.record ? { register: true, cpvCodes: registerCpv(page.record) } : { language: page.language });
   // A new register notice also gets the relevance check (the Tenders board hides
   // off-topic notices by default) and, when its title is not English, a
   // translation (the board shows the English title). Hints only; with AI off

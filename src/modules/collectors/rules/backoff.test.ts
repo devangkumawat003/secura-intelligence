@@ -27,6 +27,8 @@ describe("restriction markers", () => {
     ["authwall", true],
     ["Access Denied", true],
     ["403 Forbidden", true],
+    ["Google News answered HTTP 403", true],
+    ["HTTP 404", false],
     ["Google News answered HTTP 503 (its unusual-traffic block)", true],
     ["BROWSER_TIMEOUT", false],
     ["selector miss", false],

@@ -30,6 +30,9 @@ const tag = (xml: string, name: string): string | null => {
   return m ? decodeEntities(m[1] ?? "") : null;
 };
 
+/** Is this answer an RSS or Atom document at all (an empty feed is; a consent or error page is not)? */
+export const isNewsFeedText = (text: string) => /<(?:rss|feed|channel|rdf:RDF)(?:\s|>)/i.test(text.slice(0, 5000));
+
 /** Parses RSS 2.0 (Google News and most newsroom feeds) and Atom into items. */
 export function parseFeedItems(xml: string): RssItem[] {
   const items: RssItem[] = [];

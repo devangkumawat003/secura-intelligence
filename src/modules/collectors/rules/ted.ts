@@ -28,7 +28,21 @@ export const TED_FIELDS = [
  * (tested 1 Nov 2026: 49 of 50 notices were noise). The CPV code for unmanned
  * aerial vehicles (35613000) is searched alongside.
  */
-export const TED_WORDS = ["drone", "drones", "droner", "drönare", "drohne", "drohnen", "dron", "drones", "UAV", "unmanned aerial"] as const;
+export const TED_WORDS = [
+  "drone", "drones", "droner", "drönare", "drohne", "drohnen", "dron", "UAV", "unmanned aerial",
+  // Phase 4 item 4 (19 Nov 2026): the words TED notices use that the first list missed, each from our native lists
+  // (rules/keywords.ts): UAS / RPAS (en, nl, es, pt, fi), Italian SAPR and "aeromobili a pilotaggio remoto",
+  // Polish bezzałogowy / bezzałogowe / bezzałogowych and BSP's spelled form, and the inflected drone words of the
+  // languages TED publishes in. Exact match (`FT=`), so "UAS" no longer finds "Avinor AS". Italian "APR" is left out:
+  // TED's full text ignores case, and "APR" found 196 Hungarian notices dated "ápr." (April) in one year (checked live,
+  // 19 Nov 2026); Italian drone notices also write "pilotaggio remoto", which is searched.
+  "UAS", "RPAS", "SAPR", "aeromobili a pilotaggio remoto", "pilotaggio remoto",
+  "bezzałogowy", "bezzałogowe", "bezzałogowych", "bezzałogowego", "drony", "dronów",
+  "droni", "drona", "drón", "drónok", "drooni", "droonit", "droon", "droonid", "dronas", "dronai", "drons", "dronu", "dronă",
+  "dronovi", "bespilotna letjelica", "bezpilotní", "bezpilotné", "unmanned aircraft", "uncrewed aircraft", "aéronef sans pilote", "no tripulado",
+  // Dock words: a notice for a drone-in-a-box or a DJI Dock may never say "drone" in its own language.
+  "drone-in-a-box", "drone in a box", "DJI Dock", "drone dock", "drone station", "dronestation", "Drohnenstation", "dronestasjon",
+] as const;
 export const TED_CPV_UAV = "35613000";
 
 export function tedSearchBody(input: { country: string | null; sinceYyyymmdd: string; words?: readonly string[]; limit?: number; page?: number }) {
@@ -85,7 +99,7 @@ export type NoticePage = {
   title: string;
   publisher: string;
   publishDate: string | null;
-  language: string;
+  language: string | null;
   text: string;
   buyer: string | null;
   buyerCountry: string | null;
@@ -186,8 +200,21 @@ export function tedNoticeToPage(raw: unknown): NoticePage | null {
         dockWords: findDockWords(text),
       }
     : null;
-  return { url, title, publisher: "TED (Tenders Electronic Daily)", publishDate: date, language: "en", text, buyer, buyerCountry, record: fields ? { kind: "tender", register: "ted", fields, titleLanguage: pickKey(n["title-proc"]) ?? pickKey(n["notice-title"]) } : null };
+  return { url, title, publisher: "TED (Tenders Electronic Daily)", publishDate: date, language: tedLanguage(pickKey(n["description-proc"]) ?? pickKey(n["title-proc"]) ?? pickKey(n["notice-title"])), text, buyer, buyerCountry, record: fields ? { kind: "tender", register: "ted", fields, titleLanguage: pickKey(n["title-proc"]) ?? pickKey(n["notice-title"]) } : null };
 }
+
+/** TED's ISO 639-3 language keys → the two-letter codes our word lists use (word sort v2 reads the page's language). */
+const TED_LANG: Record<string, string> = {
+  eng: "en", fra: "fr", deu: "de", nld: "nl", ita: "it", spa: "es", por: "pt", pol: "pl", ces: "cs", slk: "sk", slv: "sl", hun: "hu", hrv: "hr",
+  ron: "ro", bul: "bg", ell: "el", fin: "fi", swe: "sv", dan: "da", est: "et", lav: "lv", lit: "lt", mlt: "mt", gle: "ga", nor: "no", isl: "is",
+};
+export function tedLanguage(key: string | null): string | null {
+  return key ? (TED_LANG[key.toLowerCase()] ?? null) : null;
+}
+
+/** Up to this many result pages per search (TED v3 page mode). The runner still stops saving at the feed's page budget. */
+export const TED_MAX_PAGES = 20;
+export const TED_PAGE_SIZE = 100;
 
 /** YYYYMMDD for "since N days ago". */
 export function sinceDate(daysAgo: number, now = new Date()): string {
