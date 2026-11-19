@@ -13,6 +13,7 @@ import { listCampaigns, listPlaybooks, listResources } from "@/modules/outreach/
 import { getSignalsPage, listAccountChanges, type SignalListItem } from "@/modules/recommendations/server";
 import { V8_JOBS_WORDS } from "@/shared/ui/words-v8-jobs";
 import { isCrmKey, isCrmName } from "../rules/no-crm";
+import { looseInt } from "../rules/tool-inputs";
 
 /**
  * Read-only answers from the app's own screens for the Researcher (owner, 18 Nov 2026: "can the researcher read
@@ -214,7 +215,7 @@ export const signalsInput = z.object({
   country: z.string().regex(/^[A-Za-z]{2}$/).transform((c) => c.toUpperCase()).optional(),
   accountId: z.uuid().optional(),
   review: z.enum(["reviewed", "pending_review"]).optional(),
-  sinceDays: z.number().int().min(1).max(500).optional().describe("only signals from the last N days (7 = this week)"),
+  sinceDays: looseInt(1, 500).optional().describe("only signals from the last N days (7 = this week)"),
 });
 export type SignalsInput = z.infer<typeof signalsInput>;
 

@@ -1,7 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import { convertToModelMessages, isStepCount, streamText, type UIMessage } from "ai";
+import { convertToModelMessages, InvalidToolInputError, isStepCount, NoSuchToolError, streamText, type UIMessage } from "ai";
 import { z } from "zod";
 import { aiProviderConfig, beginRun, finishRun, livePrompt, loadAiBudget, loadAiUsage, modelFor } from "@/modules/extraction/server";
 import type { Json } from "@/shared/db/types";
@@ -153,6 +153,11 @@ export async function researcherChatResponse(req: Request): Promise<Response> {
       if (err) console.error("chat_save failed", err);
     },
     // Plain words only: never a database message, code or timeout text (remediation plan Phase 2).
-    onError: (error) => `The Researcher hit an error. ${plainCaught(error, "Try again.").slice(0, 200)}`,
+    // A step the model sent with input a tool does not take (19 Nov 2026: `"k": "10"`) is shown on its step only; the
+    // model gets the validation message and tries again in the same turn.
+    onError: (error) =>
+      InvalidToolInputError.isInstance(error) || NoSuchToolError.isInstance(error)
+        ? "This step was sent with input the tool does not take; the Researcher tries again."
+        : `The Researcher hit an error. ${plainCaught(error, "Try again.").slice(0, 200)}`,
   });
 }

@@ -12,9 +12,10 @@ import { summarizeWaivers } from "@/modules/waivers/server";
 import { getAccountTimeline, getPriorityAccounts } from "@/modules/recommendations/server";
 import { summarizeTenders } from "@/modules/tenders/server";
 import { listPendingNames, listProcessingErrors } from "@/modules/todo/server";
-import { getChunk, searchDatabase } from "@/modules/search/server";
-import { SEARCH_KINDS } from "@/modules/search";
+import { getChunk, SEARCH_TOO_SLOW, searchDatabase } from "@/modules/search/server";
+import { normalizeSearchKinds, SEARCH_KINDS, toSearchKind } from "@/modules/search";
 import { compact } from "../rules/compact";
+import { looseInt, searchKindsInput } from "../rules/tool-inputs";
 import { isCrmAddress, withoutCrm } from "../rules/no-crm";
 import { accountHistory, contactsInput, contactsList, countAccounts, countAccountsInput, jobsSummary, marketsTable, outreachSummary, signalsInput, signalsList, type AppRead } from "./app-reads";
 import { parseSkillFile, rawSkillUrl, skillInputSchema } from "../rules/skill-file";
@@ -229,12 +230,16 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
         query: z.string().trim().min(2).max(300).describe("what to find, in any language; names, places, makers, words like dock or drone"),
         country: country.optional(),
         accountId: uuid.optional(),
-        kinds: z.array(z.enum(SEARCH_KINDS)).max(9).optional(),
-        k: z.number().int().min(1).max(25).default(10),
+        kinds: searchKindsInput.optional(),
+        k: looseInt(1, 25).default(10),
       }),
-      execute: run("search_database", false, async ({ query, country: cc, accountId, kinds, k }) => {
+      execute: run("search_database", false, async ({ query, country: cc, accountId, kinds: kindWords, k }) => {
+        // Unknown kind words are dropped (and named back), never a failed call: 19 Nov 2026 the model sent k as "10".
+        const { kinds, dropped } = normalizeSearchKinds(kindWords);
         const r = await searchDatabase(opts.db, query, { country: cc ?? null, accountId: accountId ?? null, kinds }, k);
-        const note = r.note ? ` ${r.note}` : "";
+        const ignored = dropped.length ? ` Ignored kinds ${dropped.map((d) => `"${d}"`).join(", ")} (the kinds are ${SEARCH_KINDS.join(", ")}).` : "";
+        const note = `${r.note ? ` ${r.note}` : ""}${ignored}`;
+        if (r.slow) return fail(`${r.note ?? SEARCH_TOO_SLOW}${ignored} To read one account, use search_accounts then get_account.`);
         if (r.hits.length === 0) return ok(`Nothing in the database matches.${note} Offer a radar search if the person wants new pages.`, { data: { count: 0 } });
         return ok(`${r.hits.length} matches (${r.mode === "hybrid" ? "meaning + words" : "words only"}).${note}`, {
           data: { count: r.hits.length, hits: r.hits.map((h) => ({ kind: h.kind, id: h.id, chunk: h.chunk, title: h.title, status: h.status, country: h.country, accountId: h.accountId, publishedOn: h.publishedOn, href: h.path, snippet: h.snippet })) },
@@ -243,8 +248,10 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
     }),
     read_search_result: tool({
       description: "The full text of one search hit (kind, id and chunk from search_database). A saved page has several chunks; read the next one with chunk + 1.",
-      inputSchema: z.object({ kind: z.enum(SEARCH_KINDS), id: uuid, chunk: z.number().int().min(0).default(0) }),
-      execute: run("read_search_result", false, async ({ kind, id, chunk }) => {
+      inputSchema: z.object({ kind: z.string().trim().min(1).max(40).describe(`the hit's kind: ${SEARCH_KINDS.join(", ")}`), id: uuid, chunk: looseInt(0, 10_000).default(0) }),
+      execute: run("read_search_result", false, async ({ kind: kindWord, id, chunk }) => {
+        const kind = toSearchKind(kindWord);
+        if (!kind) return fail(`"${kindWord}" is not a kind in the index; use the hit's kind (${SEARCH_KINDS.join(", ")}).`);
         const c = await getChunk(opts.db, kind, id, chunk);
         if (!c) return fail("That hit is not in the index.");
         return ok(`${c.title ?? kind} · part ${chunk + 1} of ${c.chunks}\n${c.text}`);
@@ -252,7 +259,7 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
     }),
     read_saved: tool({
       description: "Read the saved text of a page, from a character offset (default 0), up to 6000 characters.",
-      inputSchema: z.object({ itemId: uuid, from: z.number().int().min(0).default(0), chars: z.number().int().min(200).max(6000).default(6000) }),
+      inputSchema: z.object({ itemId: uuid, from: looseInt(0, 100_000_000).default(0), chars: looseInt(200, 6000).default(6000) }),
       execute: run("read_saved", false, async ({ itemId, from, chars }) => {
         const page = await getSavedPage(itemId);
         if (page.status !== "ok") return fail("No such saved page.");

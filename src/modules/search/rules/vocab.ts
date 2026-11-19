@@ -12,6 +12,59 @@ export type SearchKind = (typeof SEARCH_KINDS)[number];
  */
 export const DEFAULT_INDEX_KINDS: readonly SearchKind[] = SEARCH_KINDS.filter((k) => k !== "page");
 
+/**
+ * The words a model or a person naturally uses for each kind (19 Nov 2026: the Researcher sent "person" fine but other
+ * turns send "contact", "people", "fact", "pages"…). Keys are lower-case, spaces and dashes as underscores.
+ */
+const KIND_SYNONYMS: Readonly<Record<string, SearchKind>> = {
+  page: "page", pages: "page", saved_page: "page", saved_pages: "page", article: "page", articles: "page", source: "page", sources: "page", source_item: "page", document: "page", documents: "page", news: "page",
+  claim: "claim", claims: "claim", fact: "claim", facts: "claim", evidence: "claim", proof: "claim",
+  account: "account", accounts: "account", agency: "account", agencies: "account", organisation: "account", organization: "account", organisations: "account", organizations: "account", org: "account",
+  person: "person", persons: "person", people: "person", contact: "person", contacts: "person", champion: "person", champions: "person", employee: "person", staff: "person",
+  event: "event", events: "event", conference: "event", conferences: "event", edition: "event", event_edition: "event",
+  tender: "tender", tenders: "tender", waiver: "tender", waivers: "tender", notice: "tender", notices: "tender", register_record: "tender", procurement: "tender",
+  country_fact: "country_fact", country_facts: "country_fact", country: "country_fact", countries: "country_fact", market: "country_fact", markets: "country_fact", rule: "country_fact", rules: "country_fact",
+  kundli: "kundli", kundlis: "kundli", dossier: "kundli",
+  suggestion: "suggestion", suggestions: "suggestion", ai_suggestion: "suggestion", ai_suggestions: "suggestion", proposal: "suggestion", proposals: "suggestion", research_answer: "suggestion",
+};
+
+/** One kind word → the index's kind, or null when it means nothing we index. Pure. */
+export function toSearchKind(word: string): SearchKind | null {
+  const key = word.trim().toLowerCase().replace(/[\s-]+/g, "_");
+  return KIND_SYNONYMS[key] ?? null;
+}
+
+/**
+ * The kinds filter as sent (any words) → the index's kinds, de-duplicated, plus the words that mean nothing we index.
+ * Unknown words are dropped, never an error: a search with fewer filters is better than a failed turn. When every word
+ * is unknown, `kinds` is empty and the search covers every kind. Pure.
+ */
+export function normalizeSearchKinds(words: readonly string[] | null | undefined): { kinds: SearchKind[]; dropped: string[] } {
+  const kinds: SearchKind[] = [];
+  const dropped: string[] = [];
+  for (const w of words ?? []) {
+    const k = toSearchKind(w);
+    if (k === null) dropped.push(w);
+    else if (!kinds.includes(k)) kinds.push(k);
+  }
+  return { kinds, dropped };
+}
+
+/**
+ * The keyword search needs every word on one chunk (`websearch_to_tsquery`: words are joined with AND), so a long
+ * question ("Gdańsk straż pożarna grupa dronowa dowódca kierownik") often matches nothing. This is the fallback query
+ * with any of the words (websearch `or`), de-duplicated, operators and one-letter words removed; null when fewer than
+ * two words are left (the first search already was the any-word search). Pure.
+ */
+export function anyWordQuery(query: string): string | null {
+  const words: string[] = [];
+  for (const raw of query.toLowerCase().split(/[^\p{L}\p{N}]+/u)) {
+    if (raw.length < 2 || raw === "or" || words.includes(raw)) continue;
+    words.push(raw);
+  }
+  return words.length >= 2 ? words.join(" or ") : null;
+}
+
 /** The screen that shows each kind (Researcher answers link every entity). */
 export function entityPath(kind: SearchKind, id: string, accountId: string | null = null): string {
   switch (kind) {
@@ -41,6 +94,8 @@ export const searchParamsSchema = z.object({
   fullTextWeight: z.number().min(0).default(1),
   semanticWeight: z.number().min(0).default(1),
   k: z.number().int().min(1).max(50).default(10),
+  /** Most keyword matches `search_chunks` ranks (S-local-98c; ranking reads each chunk's tsvector from disk). */
+  rankPool: z.number().int().min(100).max(10000).default(2000),
   embedModel: z.string().min(1).default("bge-m3"),
   dimensions: z.number().int().min(1).default(1024),
   chunkChars: z.number().int().min(400).max(20000).default(3200),

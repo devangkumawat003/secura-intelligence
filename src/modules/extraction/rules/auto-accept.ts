@@ -33,7 +33,9 @@ export type AutoAcceptSkip =
   /** The fact's date: its own words do not state it, or it is the article's publish time. */
   | "date_words"
   /** The money guard (`money-guard.ts`): no drone, UAS, dock or counter-drone named, crewed aircraft, a general budget or another use. */
-  | "money_words";
+  | "money_words"
+  /** The account is a vendor, integrator or other company, not an agency (remediation, 19 Nov 2026): a person decides. */
+  | "not_an_agency";
 
 /**
  * Owner policy. Changed only by an owner decision.

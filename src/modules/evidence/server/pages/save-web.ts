@@ -6,6 +6,7 @@ import { createClient } from "@/shared/supabase/server";
 import { decodeScrambledLines } from "@/shared/scrambled-text";
 import { cleanText, contentHash } from "../../rules/content-hash";
 import { findMarkdownMedia, isVideoPageUrl, type MediaCandidate } from "../../rules/media";
+import { statedPageDate } from "../../rules/page-date";
 import { normalizeUrl } from "../../rules/url";
 import { loadMediaParams, mediaStepOn, recordPageMedia } from "../media/page-media";
 import { saveVideoSource } from "../media/save-media";
@@ -78,7 +79,8 @@ export async function saveWebSource(input: {
     p_snapshot_path: path,
     p_title: page.title ?? undefined,
     p_publisher: page.publisher ?? undefined,
-    p_publish_date: page.publishDate ?? undefined,
+    // S-local-100: a site that states its date only in the text (TED notices, gov.pl articles) gets it from there.
+    p_publish_date: page.publishDate ?? statedPageDate(page.url, page.text)?.date ?? undefined,
     p_language: page.language ?? undefined,
     p_is_primary_publisher: input.isPrimaryPublisher,
   });
@@ -151,7 +153,7 @@ export async function saveRenderedWebSource(input: {
     p_snapshot_path: path,
     p_title: input.title,
     p_publisher: input.publisher ?? undefined,
-    p_publish_date: input.publishDate ?? undefined,
+    p_publish_date: input.publishDate ?? statedPageDate(input.url, text)?.date ?? undefined, // S-local-100
     p_language: input.language ?? undefined,
     p_is_primary_publisher: input.isPrimaryPublisher,
   });

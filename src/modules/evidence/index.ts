@@ -3,6 +3,7 @@
 export { normalizeUrl, isTrackingParam, TRACKING_PARAMS, TRACKING_PARAM_PREFIX } from "./rules/url";
 export { cleanText, contentHash } from "./rules/content-hash";
 export { readability, READABILITY_MIN_CHARS, UNREADABLE_MARKERS, type Readability } from "./rules/readability";
+export { statedPageDate, TED_PUBLICATION_DATE_LABELS, type StatedPageDate } from "./rules/page-date";
 export {
   originOf,
   rootOrigin,

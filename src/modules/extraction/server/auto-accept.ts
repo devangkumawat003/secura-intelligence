@@ -308,11 +308,23 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
       const ids = queue.ids;
       const accountLooks: Look[] = [];
       const names = new Map<string, string>();
+      // Agencies only (remediation, 19 Nov 2026): a vendor, integrator or other company account is never a lead, and
+      // its suggestions are about the company's products or someone else's dock (DJI, TPI, GeoAerospace, Citymesh were
+      // given dock and stage facts). They stay in the Review queue for a person.
+      const notAgency = new Set<string>();
       if (ids.length) {
-        const { data } = await admin.from("account").select("id, canonical_name").in("id", ids);
-        for (const a of data ?? []) names.set(a.id, a.canonical_name);
+        const { data } = await admin.from("account").select("id, canonical_name, kind").in("id", ids);
+        for (const a of data ?? []) {
+          names.set(a.id, a.canonical_name);
+          if (a.kind !== "agency") notAgency.add(a.id);
+        }
       }
       for (const accountId of ids) {
+        if (notAgency.has(accountId)) {
+          result.accounts.push({ accountId, accountName: names.get(accountId) ?? accountId, facts: [], skipped: { not_an_agency: 1 }, jobChecks: 0, contacts: 0, mql: null });
+          accountLooks.push({ id: accountId, newestSeenAt: queue.newest.get(accountId) ?? null, outcome: "nothing" });
+          continue;
+        }
         const plan = await accounts.planAccountFacts(bot.db, accountId);
         const report: AutoAcceptAccountReport = { accountId, accountName: names.get(accountId) ?? accountId, facts: [], skipped: {}, jobChecks: 0, contacts: 0, mql: null };
         for (const s of plan.skipped) {
