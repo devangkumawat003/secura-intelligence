@@ -248,7 +248,8 @@ async function writeKundli(
   const res = await chatJson(config, { model: kundliModel, system, user, schemaName: "kundli", schema: KUNDLI_JSON_SCHEMA, maxTokens: 4000, timeoutMs: 180_000 }, (raw) => kundliOutputSchema.parse(raw));
   addTokens(res.tokensIn, res.tokensOut);
   usage.costUsd += res.costUsd;
-  const checked = checkKundliDoc(res.json.markdown, pages.map((p) => p.id));
+  // Every citation must be a page of this run and every quoted passage must be on the page it cites (Phase 7).
+  const checked = checkKundliDoc(res.json.markdown, pages);
   const { data, error } = await db.rpc("save_kundli_doc", { p_account_id: input.accountId, p_body_md: checked.markdown, p_source_item_ids: checked.cited, p_ai_run_id: runId, p_playbook: "kundli", p_model: kundliModel, p_prompt_version: kundliPrompt.label });
   if (error || !data) throw new Error(`save_kundli_doc: ${error?.message ?? "no id"}`);
   const { data: row } = await db.from("kundli_doc").select("version").eq("id", data).single();

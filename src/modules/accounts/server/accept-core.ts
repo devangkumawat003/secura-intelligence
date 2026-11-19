@@ -4,6 +4,7 @@ import { dockMakerMentions, vendorMentions, type TextSpan } from "@/modules/clai
 import { addProofToFactWith, createFactFromProofWith, loadProofQuoteParams, type FactWriteClient } from "@/modules/claims/server";
 import { checkQuote, factEligibility, type AutoAcceptSkip, type FactCandidate } from "@/modules/extraction";
 import { readSnapshot } from "@/modules/extraction/server";
+import { loadNoticesWith, type NoticeSubject } from "@/modules/tenders/server";
 import { answerScalar, canonicalField, conflictingGroupKeys, draftFromGroup, groupAnswers, type AnswerGroup, type FieldValue } from "../rules/answers";
 import { inWords } from "../rules/value-check";
 import { loadAccountClaimsWith, toDisagreementFact } from "./queries";
@@ -137,9 +138,12 @@ export async function planAccountFacts(db: AcceptDb, accountId: string): Promise
   ]);
   const groups = groupAnswers(answers);
   const conflicts = conflictingGroupKeys(groups, claims.map(toDisagreementFact), profile.data?.anchor_claim_id ?? null);
+  // Money facts: the register notice behind the page (subject, CPV codes) for the money guard.
+  const moneyPages = groups.filter((g) => g.question === "money").map((g) => g.sourceItemId);
+  const notices = moneyPages.length ? await loadNoticesWith(db, moneyPages) : new Map<string, NoticeSubject>();
   const plan: AccountPlan = { accountId, accept: [], skipped: [] };
   for (const g of groups) {
-    const decision = factEligibility(factCandidateOf(g, accountId, conflicts));
+    const decision = factEligibility(factCandidateOf(g, accountId, conflicts, notices));
     if (decision.ok) plan.accept.push({ group: g, key: g.key });
     else plan.skipped.push({ key: g.key, why: decision.why, ...(decision.detail ? { detail: decision.detail } : {}) });
   }
@@ -149,9 +153,10 @@ export async function planAccountFacts(db: AcceptDb, accountId: string): Promise
 /**
  * The job's view of one group (`FactCandidate`, extraction rule), built as the accept path would build the fact: the
  * stage after the stage-word cap, the date the fact would carry, every row's own words (remediation plan Phase 7).
+ * Money facts also carry their page's address and the register notice behind it (`notices`, by page id).
  * Mirrored by the decisions eval (`extraction/evals/decisions-score.ts` › `eligibilityOf`).
  */
-export function factCandidateOf(g: AnswerGroup, accountId: string, conflicts: ReadonlySet<string>): FactCandidate {
+export function factCandidateOf(g: AnswerGroup, accountId: string, conflicts: ReadonlySet<string>, notices?: ReadonlyMap<string, NoticeSubject>): FactCandidate {
   const built = draftFromGroup(g);
   const date = built.ok ? built.draft.date : null;
   return {
@@ -168,6 +173,8 @@ export function factCandidateOf(g: AnswerGroup, accountId: string, conflicts: Re
     rows: g.answers.map((a) => ({ field: canonicalField(g.question, a.field), value: answerScalar(a), words: a.words })),
     stage: built.ok ? built.draft.stage : null,
     pageTitle: g.page?.title ?? null,
+    pageUrl: g.page?.url ?? null,
+    notice: notices?.get(g.sourceItemId) ?? null,
     date: date ? { words: date.words, eventDate: date.eventDate, precision: date.datePrecision } : null,
   };
 }

@@ -24,7 +24,7 @@ import { computeConfidence, dockWordsIn, type Confidence, type DfrStage, type So
 import { DEFAULT_SIGNAL_PRIORITY_PARAMS, signalPriority, type SignalPriorityParams, type SignalPriorityRule } from "@/modules/recommendations";
 import { productOf } from "@/shared/dock-models";
 import { foldName } from "@/shared/name-fold";
-import { draftFromGroup, normalizeStage, proofWords, readAnswerDate, type AnswerGroup, type FieldValue, type ReviewQuestion, type VerifierVerdict } from "./answers";
+import { draftFromGroup, normalizeStage, worstVerdictOf, proofWords, readAnswerDate, type AnswerGroup, type FieldValue, type ReviewQuestion, type VerifierVerdict } from "./answers";
 
 export const CLUSTER_STATUSES = ["new", "changes", "contradicts", "known"] as const;
 export type ClusterStatus = (typeof CLUSTER_STATUSES)[number];
@@ -192,7 +192,6 @@ export function knownKeyOf(k: KnownFact): Slot | null {
 // ---------------------------------------------------------------------------
 
 const TIER_RANK: Record<SourceTier, number> = { primary: 3, strong: 2, weak: 1 };
-const VERDICT_RANK: Record<VerifierVerdict, number> = { wrong: 4, not_supported: 3, missed: 2, ok: 1 };
 const STATUS_RANK: Record<ClusterStatus, number> = { new: 0, changes: 1, contradicts: 2, known: 3 };
 
 const seenOf = (g: AnswerGroup) => g.page?.seenDate?.slice(0, 10) ?? null;
@@ -294,7 +293,7 @@ export function clusterFacts(groups: readonly AnswerGroup[], known: readonly Kno
     );
     const bestTier = [...pages.values()].sort((a, b) => TIER_RANK[b] - TIER_RANK[a])[0] ?? null;
     const newestSeen = sorted.map(seenOf).filter((d): d is string => !!d).sort().at(-1) ?? null;
-    const verdict = sorted.reduce<VerifierVerdict | null>((w, g) => (g.verdict && (!w || VERDICT_RANK[g.verdict] > VERDICT_RANK[w]) ? g.verdict : w), null);
+    const verdict = worstVerdictOf(sorted.map((g) => g.verdict));
 
     clusters.push({
       key,

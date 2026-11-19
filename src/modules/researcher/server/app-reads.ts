@@ -12,6 +12,7 @@ import { getCountryMarket, getDockAccounts, type CountryMarketRow } from "@/modu
 import { listCampaigns, listPlaybooks, listResources } from "@/modules/outreach/server";
 import { getSignalsPage, listAccountChanges, type SignalListItem } from "@/modules/recommendations/server";
 import { V8_JOBS_WORDS } from "@/shared/ui/words-v8-jobs";
+import { isCrmKey, isCrmName } from "../rules/no-crm";
 
 /**
  * Read-only answers from the app's own screens for the Researcher (owner, 18 Nov 2026: "can the researcher read
@@ -353,7 +354,10 @@ export async function jobsSummary(): Promise<AppRead> {
 /* ---------------- get_history ---------------- */
 
 export async function accountHistory(accountId: string): Promise<AppRead> {
-  const [history, changes] = await Promise.all([getAccountHistory(accountId), listAccountChanges(accountId, 50)]);
+  const [rawHistory, changes] = await Promise.all([getAccountHistory(accountId), listAccountChanges(accountId, 50)]);
+  // Recorded changes to CRM-derived data (way in, warm paths, suppression, CRM links) never reach the model (owner
+  // decisions 8, 12). Computed changes are tier, stage, dock evidence and priority only.
+  const history = { ...rawHistory, rows: rawHistory.rows.filter((h) => !isCrmName(h.table) && !(h.field && (isCrmKey(h.field) || isCrmName(h.field)))) };
   const links = [{ label: "Open the account's History", href: `/accounts/${accountId}/history` }];
   if (!history.canRead) {
     return { summary: "Only approvers and admins can read an account's change history; computed changes are below.", data: { count: changes.length, computedChanges: changes.map((c) => ({ field: c.field, from: c.fromValue, to: c.toValue, source: c.source, at: c.at })) }, links };

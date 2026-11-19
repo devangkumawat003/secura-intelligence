@@ -20,7 +20,7 @@
 
 **Rules (pure, tested in `rules/tenders.test.ts`):** `laneOf` / `dayDiff` / `daysLeft` (UTC calendar days; open with deadline ≤ 14 days = closing soon; passed deadline with no award = closed), `findDockWords` / `isDjiDock`, `tenderInsights` (lanes, needs a bid decision, buyers not matched, new this week, wins by supplier over 12 months with the docks those notices name).
 
-**Server:** `getTendersPage(filters)` (≤ 1,000 rows, filters in the URL: `lane`, `country`, `accounts=in|out`, `dock=1`, `new=1`, `hidden=1`, `q`; plus "Tenders found on other pages" from `research_answer` `tender.*` suggestions on non-register pages), `getAccountTenders`, `summarizeTenders` (Researcher `get_tenders`). Panels: `TendersPanel`, `TendersTabsBar`, `AccountTendersPanel` (shown only when the account has tenders).
+**Server:** `getTendersPage(filters)` (≤ 1,000 rows, filters in the URL: `lane`, `country`, `accounts=in|out`, `dock=1`, `new=1`, `hidden=1`, `q`; plus "Tenders found on other pages" from `research_answer` `tender.*` suggestions on non-register pages), `getAccountTenders`, `summarizeTenders` (Researcher `get_tenders`), `loadNoticesWith(db, sourceItemIds)` (register title + CPV codes by page, with the caller's client; the Auto-accept money guard, 19 Nov 2026). Panels: `TendersPanel`, `TendersTabsBar`, `AccountTendersPanel` (shown only when the account has tenders).
 
 **UI** (UI/UX audit, 2 Nov 2026; owner: Kanban like Dock Radar, Trello/Jira board):
 - `ui/tenders-view.tsx`: Notices · Bids as Blade `TabNav` (`NextNavLink` from `src/shared/ui/next-nav-link.tsx`), then the filter bar, the board, **Awarded suppliers** (Blade `Table`) and **AI suggestions: tenders**. `AccountTendersCard` = the same cards in a grid.

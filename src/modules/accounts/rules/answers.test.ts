@@ -11,7 +11,9 @@ import {
   reviewGaps,
   valueAppearsInWords,
   withAnswersAccepted,
+  worstVerdictOf,
   type ReviewAnswer,
+  type VerifierVerdict,
 } from "./answers";
 import { scoreFitIntent, type FitIntentInput } from "./fit-intent";
 import { inWords } from "./value-check";
@@ -157,6 +159,32 @@ describe("groupAnswers", () => {
     const [g] = groupAnswers(rows);
     expect(g?.verdict).toBe("not_supported");
     expect(g?.origin).toBe("ai");
+  });
+});
+
+describe("worstVerdictOf: one checked row never stands for an unchecked one (remediation plan Phase 7)", () => {
+  it.each<[string, (VerifierVerdict | null)[], VerifierVerdict | null]>([
+    ["every row agrees", ["ok", "ok"], "ok"],
+    ["one agrees, one not checked → not checked (was ok)", ["ok", null], null],
+    ["not checked first, then agrees → not checked", [null, "ok"], null],
+    ["found by verification and agrees", ["ok", "missed"], "missed"],
+    ["found by verification and not checked → not checked", ["missed", null], null],
+    ["not checked and wrong → wrong", [null, "wrong"], "wrong"],
+    ["not checked and not supported → not supported", ["not_supported", null], "not_supported"],
+    ["wrong beats not supported", ["not_supported", "wrong", "ok"], "wrong"],
+    ["no row checked", [null, null], null],
+    ["no rows", [], null],
+  ])("%s", (_n, verdicts, expected) => {
+    expect(worstVerdictOf(verdicts)).toBe(expected);
+  });
+
+  it("a group with an agreed row and an unchecked row is not checked", () => {
+    const rows = dockRows();
+    rows[0] = { ...rows[0]!, verdict: "ok" }; // index 0 exists: dockRows returns four rows
+    const [g] = groupAnswers(rows);
+    expect(g?.verdict).toBeNull();
+    const all = groupAnswers(dockRows().map((r) => ({ ...r, verdict: "ok" as const })));
+    expect(all[0]?.verdict).toBe("ok");
   });
 });
 

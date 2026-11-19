@@ -61,3 +61,13 @@ export function parseSearchParams(raw: unknown): SearchParams {
 export function isTransient(message: string): boolean {
   return /fetch failed|timeout|timed out|ECONNRESET|ETIMEDOUT|ENOTFOUND|socket hang up|\b50[234]\b|\b52[0-4]\b|web server is down|too many connections|canceling statement/i.test(message);
 }
+
+/**
+ * Which rows stay in the index (remediation plan Phase 7, 19 Nov 2026). A claim's status is only `new`, `reviewed`
+ * or `archived` (CHECK since P3.4): a merged fact, a fact an Undo removed (S-local-51) and a fact a clean-up set aside
+ * are all `archived`, so `archived` leaves the index. (Before: the drop test looked for "rejected", "retracted" and
+ * "merged", statuses claims never take, so 73 archived facts stayed searchable.) A suggestion is indexed only while it
+ * waits for review (`proposed`): accepted or edited ones became facts, rejected and undone ones are gone.
+ */
+export const isSearchableClaim = (status: string | null | undefined): boolean => status !== "archived";
+export const isSearchableSuggestion = (status: string | null | undefined): boolean => status === "proposed";

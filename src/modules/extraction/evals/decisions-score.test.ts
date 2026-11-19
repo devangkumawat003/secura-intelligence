@@ -90,7 +90,8 @@ describe("auto-accept rules over a case's account, as before the review", () => 
   it.each<[string, () => DecisionCase[], boolean, boolean, string]>([
     ["one strong page, second reader ok: current yes, Part C yes (Likely)", () => dock("p1", "strong"), true, true, "ok"],
     ["one weak page: current yes, Part C no (a single weak source)", () => dock("p1", "weak"), true, false, "one_weak_source"],
-    ["second reader did not check: current yes, Part C no", () => dock("p1", "strong", { verdict: null }), true, false, "unchecked"],
+    // Checked-only (remediation plan Phase 7, 19 Nov 2026): the job no longer takes a group the second reader did not check.
+    ["second reader did not check: current no, Part C no", () => dock("p1", "strong", { verdict: null }), false, false, "unchecked"],
     ["second reader says wrong: both no", () => dock("p1", "primary", { verdict: "wrong" }), false, false, "second_reader_disagrees"],
     ["a drone, not a dock: both no", () => dock("p1", "primary", { words: "The zone flies a DJI Mavic 3 from the station." }).map((c) => (c.field === "model" ? { ...c, value: "Mavic 3" } : c)).filter((c) => c.field !== "count"), false, false, "not_a_dock"],
   ])("%s", (_name, make, cur, partC, partCWhy) => {

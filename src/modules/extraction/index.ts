@@ -87,7 +87,7 @@ export { TranslateButton } from "./ui/translate-button";
 export { QuoteText, QuoteTranslate } from "./ui/quote-translate";
 export type * from "./server/types";
 export { RESEARCH_TOOLS, PLAYBOOKS, PLAYBOOK_WORDS, researchStepSchema, agentCapsSchema, agentStopReason, availableTools, discoveryCapsSchema, askPlanSchema, type ResearchTool, type Playbook, type ResearchStep, type AgentCaps, type AgentUsage, type DiscoveryCaps, type AskPlan } from "./rules/research-step";
-export { checkKundliDoc, citedPageIds, KUNDLI_CITE, type KundliCheck } from "./rules/kundli-doc";
+export { checkKundliDoc, citedPageIds, stripCrmLines, quotedPassages, KUNDLI_CITE, type KundliCheck, type KundliPage, type CrmStrip } from "./rules/kundli-doc";
 export { countryFromUrl } from "./rules/country-from-url";
 // S-local-51 (owner decision 23): Auto-accept rules (pure).
 export {
@@ -113,6 +113,7 @@ export {
   type UndoPauseParams,
 } from "./rules/auto-accept";
 export { stageGuard, namesDrone, autoAcceptDateProblem, type StageGuardRefusal, type StageGuardResult, type StageKind, type DateRefusal } from "./rules/stage-guard";
+export { moneyGuard, namesDroneForMoney, isTenderRegisterUrl, DRONE_CPV_CODES, type MoneyGuardRefusal, type MoneyGuardResult, type MoneyNotice } from "./rules/money-guard";
 export { rotationOrder, isFresh, type QueueCandidate, type Look, type LookOutcome } from "./rules/auto-accept-queue";
 export {
   VERIFIER_REASONS,

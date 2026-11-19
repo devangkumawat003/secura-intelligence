@@ -1,0 +1,17 @@
+/** READ-ONLY: the register notices (title + CPV) behind the decision files' money pages, for the decisions measure. */
+import fs from "node:fs";
+import { loadEnv, serviceClient } from "../seed/lib";
+const db = serviceClient(loadEnv());
+const [dir, out] = [process.argv[2]!, process.argv[3]!]; // <decisions-today dir> <decision-notices.json>
+const ids = new Set<string>();
+for (const f of fs.readdirSync(dir).filter((f) => /^[a-z]{2}\.json$/.test(f))) {
+  for (const c of JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8")).cases) if (c.question === "money" && c.page?.id) ids.add(c.page.id);
+}
+const res: Record<string, { subject: string | null; cpvCodes: string[] }> = {};
+const list = [...ids];
+for (let i = 0; i < list.length; i += 200) {
+  const { data, error } = await db.from("register_record").select("source_item_id, title, cpv_codes").eq("kind", "tender").in("source_item_id", list.slice(i, i + 200));
+  if (error) throw new Error(error.message);
+  for (const r of data ?? []) res[r.source_item_id] = { subject: r.title, cpvCodes: r.cpv_codes ?? [] };
+}
+fs.writeFileSync(out, JSON.stringify(res));

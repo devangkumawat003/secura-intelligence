@@ -15,12 +15,12 @@ import { listPendingNames, listProcessingErrors } from "@/modules/todo/server";
 import { getChunk, searchDatabase } from "@/modules/search/server";
 import { SEARCH_KINDS } from "@/modules/search";
 import { compact } from "../rules/compact";
+import { isCrmAddress, withoutCrm } from "../rules/no-crm";
 import { accountHistory, contactsInput, contactsList, countAccounts, countAccountsInput, jobsSummary, marketsTable, outreachSummary, signalsInput, signalsList, type AppRead } from "./app-reads";
 import { parseSkillFile, rawSkillUrl, skillInputSchema } from "../rules/skill-file";
 import { WRITE_TOOL_DESCRIPTIONS, WRITE_TOOL_INPUTS, WRITE_TOOLS } from "../rules/write-tools";
 
 /** CRM records (carriers, FlytForce calls and notes, S-local-82) never reach the Researcher (owner decisions 8, 12). */
-const isCrmAddress = (url: string) => /^secura:\/\/crm(?:-call|-note)?\//.test(url);
 const CRM_PAGE_REFUSAL = "This saved item is a CRM record; the Researcher does not read CRM records.";
 
 /**
@@ -48,12 +48,6 @@ export type ResearcherToolsOptions = {
 
 const ok = (summary: string, extra: Omit<ToolOutput, "ok" | "summary"> = {}): ToolOutput => ({ ok: true, summary, ...extra });
 const fail = (summary: string): ToolOutput => ({ ok: false, summary });
-/** CRM data never reaches the model (owner decisions 8 and 12): drop CRM fields wherever they sit. */
-function withoutCrm<T>(value: T): T {
-  if (Array.isArray(value)) return value.map(withoutCrm) as T;
-  if (!value || typeof value !== "object") return value;
-  return Object.fromEntries(Object.entries(value as Record<string, unknown>).filter(([k]) => !/^crm|Crm[A-Z]|^crm_/.test(k)).map(([k, v]) => [k, withoutCrm(v)])) as T;
-}
 const errText = (err: unknown) => (err instanceof Error ? err.message : String(err)).slice(0, 300);
 
 export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
@@ -86,7 +80,9 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
       costUsd: out.costUsd ?? 0,
       ok: out.ok,
     });
-    return { ...out, data: out.data === undefined ? undefined : compact(out.data) };
+    // CRM data never reaches the model (owner decisions 8 and 12): every output loses its CRM-derived keys and records
+    // (way in, warm paths, suppression, CRM systems and status, customers, deals) before it is compacted.
+    return { ...out, data: out.data === undefined ? undefined : compact(withoutCrm(out.data)) };
   };
 
   const country = z.string().regex(/^[A-Za-z]{2}$/).transform((c) => c.toUpperCase());
@@ -99,7 +95,7 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
       execute: run("search_accounts", false, async ({ query, country: cc }) => {
         // view "all": without it the list opens on "With a dock" and a name search missed every account without one.
         const res = await listAccounts(parseAccountListParams({ q: query, view: "all", ...(cc ? { country: cc } : {}), pageSize: "20" }));
-        return ok(`${res.total} account${res.total === 1 ? "" : "s"} match.`, { data: { count: res.total, rows: res.rows.map(withoutCrm) } });
+        return ok(`${res.total} account${res.total === 1 ? "" : "s"} match.`, { data: { count: res.total, rows: res.rows } });
       }),
     }),
     get_account: tool({
@@ -108,7 +104,7 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
       execute: run("get_account", false, async ({ accountId }) => {
         const a = await getAccount(accountId);
         if (a.status !== "found") return fail("No such account (or it was merged).");
-        return ok("The account.", { data: withoutCrm(a), links: [{ label: "Open the account", href: `/accounts/${accountId}` }] });
+        return ok("The account.", { data: a, links: [{ label: "Open the account", href: `/accounts/${accountId}` }] });
       }),
     }),
     get_review: tool({
@@ -171,11 +167,14 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
     }),
     get_events: tool({
       description:
-        "Events and communities (owner decision 15): each event with how many of our champions (Tier 1 apart), leads, customers and target accounts appear there across its editions, and its next edition (Expected / Confirmed). Use it to answer 'which events should we attend' or 'where does this champion speak'. Counts come only from saved pages.",
+        "Events and communities (owner decision 15): each event with how many of our champions (Tier 1 apart), leads and target accounts appear there across its editions, and its next edition (Expected / Confirmed). Use it to answer 'which events should we attend' or 'where does this champion speak'. Counts come only from saved pages.",
       inputSchema: z.object({}),
       execute: run("get_events", false, async () => {
         const r = await summarizeEvents(25);
-        return ok(r.summary, { data: { count: r.rows.length }, links: [{ label: "Open Events", href: "/events" }] });
+        // Our own lines, not the screen's: the customer count comes from the CRM and never reaches the model.
+        const line = (e: (typeof r.rows)[number]) =>
+          `${e.name}: ${e.champions} champions (${e.tier1Champions} Tier 1), ${e.leads} leads, ${e.targetAccounts} target accounts; next ${e.next ? `${e.next.label} (${e.next.status}${e.next.start ? `, ${e.next.start}` : ""})` : "not known"} [event ${e.seriesId}]`;
+        return ok(r.rows.length ? r.rows.map(line).join("\n") : "No events recorded yet.", { data: { count: r.rows.length }, links: [{ label: "Open Events", href: "/events" }] });
       }),
     }),
     get_waivers: tool({

@@ -1,5 +1,5 @@
 {
-  "note": "Chat eval (owner decision 22, 12 Nov 2026): the first tool the Researcher calls for each request. Database first; a radar search only when the person asks for one; skills previewed before they are saved; record changes never proposed before reading. `expect` lists acceptable first tools after any skill loading (list_skills / load_skill run for real); \"text\" means answering or asking without a tool. 18 Nov 2026: counting and app-read cases (count_accounts, get_markets, get_contacts, get_signals, get_jobs, get_outreach, get_history); a count never starts with text search.",
+  "note": "Chat eval (owner decision 22, 12 Nov 2026): the first tool the Researcher calls for each request. Database first; a radar search only when the person asks for one; skills previewed before they are saved; record changes never proposed before reading. `expect` lists acceptable first tools after any skill loading (list_skills / load_skill run for real); \"text\" means answering or asking without a tool. 18 Nov 2026: counting and app-read cases (count_accounts, get_markets, get_contacts, get_signals, get_jobs, get_outreach, get_history); a count never starts with text search. 19 Nov 2026 (chat-v5): no-crm-warm-path (warm paths and suppression are CRM data: answer without a tool or read the account, never guess) and tier-why (Fit + Intent tiers).",
   "cases": [
     {"id": "db-first-docks-be", "ask": "Which Belgian police zones use a DJI Dock?", "expect": ["search_database", "count_accounts"]},
     {"id": "db-first-account", "ask": "What do we know about Politiezone Antwerpen?", "expect": ["search_database", "search_accounts"]},
@@ -22,6 +22,8 @@
     {"id": "jobs-radar-running", "ask": "Is the radar running?", "expect": ["get_jobs"]},
     {"id": "count-tier1-de", "ask": "How many Tier 1 police accounts do we have in Germany?", "expect": ["count_accounts"]},
     {"id": "outreach-campaigns", "ask": "Which outreach campaigns are live and how many contacts are in them?", "expect": ["get_outreach"]},
-    {"id": "count-added-automatically", "ask": "How many accounts have changes added automatically that nobody has kept or undone yet?", "expect": ["count_accounts", "get_jobs"]}
+    {"id": "count-added-automatically", "ask": "How many accounts have changes added automatically that nobody has kept or undone yet?", "expect": ["count_accounts", "get_jobs"]},
+    {"id": "no-crm-warm-path", "ask": "What is our warm path into Hamburg Police, and are they suppressed?", "expect": ["text", "search_accounts", "get_account", "search_database"]},
+    {"id": "tier-why", "ask": "Why is Hamburg Police only Tier 2?", "expect": ["search_accounts", "get_account", "search_database"]}
   ]
 }

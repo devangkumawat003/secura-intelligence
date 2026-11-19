@@ -56,3 +56,9 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 28 | swiatdronow.pl, ULC Briefing Dronowy #4 (10 July 2025, online) [`8ffa72d7`] | The name is only in the genitive on the page | Adrian Słowikowski (KGP) was the guest speaker |
 | 29 | azylexpo.pl speakers [`e3c88814`]: insp. Mariusz Siejka | His title is only in the photo file name, without Polish letters | Zastępca Komendanta Wojewódzkiego Policji w Łodzi at Azyl EXPO 2026 |
 | 30 | warsawsecurityforum.org WSF 2026 agenda ("Game of Drones"), ctif.org 2nd international Fire and Rescue conference (Ostrava) | Not saved: long agenda pages, no Polish agency seen in the results | Polish police, SG or PSP speakers |
+
+## People at two near-MQL accounts (19 Nov 2026)
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 31 | Facebook: OSP Bodzanowice-KSRG page (facebook.com/p/OSP-Bodzanowice-KSRG-100064382301656), post with the new board ("Prezes - Jan Bensz ▫Wiceprezes-naczelnik - Robert Roj ▫Zastępca naczelnika - Artur Kik …") and the 10 June 2026 drone post ("dwa drony DJI Matrice!") | Facebook; Firecrawl does not support the site | Who flies the DJI Dock 3 and Matrice 4TD at OSP Bodzanowice; the naczelnik's own words about the drones |
+| 32 | Facebook: Gmina Lipowa posts "Kolejny ważny krok w stronę większego bezpieczeństwa naszej gminy…" and "Nowy sprzęt dla powiatu żywieckiego zaprezentowany w Lipowej" (Wójt Bogusław Wyleciał and dh Grzegorz Habdas named); OSP Wydarzenia Gmina Lipowa post "Supernowoczesne drony w służbie strażaków z naszej gminy!" | Facebook; Firecrawl does not support the site | Who received the DJI Dock 3 and who are the four STS-trained staff ("czterech pracowników") |

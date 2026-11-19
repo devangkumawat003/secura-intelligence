@@ -4,4 +4,5 @@ import "server-only";
 
 export { getAccountTenders, getTendersPage, parseTenderFilters, summarizeTenders } from "./server/queries";
 export { AccountTendersPanel, TendersPanel, TendersTabsBar } from "./server/panels";
+export { loadNoticesWith, type NoticeSubject } from "./server/notices";
 export type * from "./server/types";

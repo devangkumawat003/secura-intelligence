@@ -1,6 +1,6 @@
 import { FUTURE_WORDS } from "./answer-check";
 import { foldForMatch } from "./grounding";
-import { checkKundliDoc, citedPageIds, FACT_HEADINGS } from "./kundli-doc";
+import { citedPageIds, FACT_HEADINGS, KUNDLI_QUOTED, LIST_ITEM, quotedPassages } from "./kundli-doc";
 
 /**
  * The Kundli prompt's automatic checks (P11a, owner decision 3, FR-AIC-8),
@@ -27,39 +27,39 @@ export type KundliTrialScore = {
 
 export type KundliEvalScore = KundliTrialScore & { trials: number; quotesFound: number; gatePassed: boolean; why: string[] };
 
-const QUOTED = /["“”„«»]([^"“”„«»]{8,600})["“”„«»]/g;
 const DEPLOYED = /\b(deployed|deploys|operational|in operation|in service|went live|in use|is using|are using|runs|operates)\b/i;
 
 export function scoreKundliTrial(trial: KundliTrial): KundliTrialScore {
-  const ids = trial.pages.map((p) => p.id.toLowerCase());
   const text = new Map(trial.pages.map((p) => [p.id.toLowerCase(), foldForMatch(p.text)]));
-  const checked = checkKundliDoc(trial.markdown, ids);
   let factLines = 0;
   let quotes = 0;
   let quotesOnPage = 0;
   let overstated = 0;
   let unknownCites = 0;
+  let uncited = 0;
   let inFacts = false;
   for (const line of trial.markdown.split("\n")) {
     if (/^#+\s/.test(line)) {
       inFacts = FACT_HEADINGS.test(line);
       continue;
     }
-    if (!inFacts || !/^\s*[-*•]\s+/.test(line)) continue;
+    if (!inFacts || !LIST_ITEM.test(line)) continue;
     factLines += 1;
     const all = citedPageIds(line);
     unknownCites += all.filter((id) => !text.has(id)).length;
     const cited = all.filter((id) => text.has(id));
-    const quoted = [...line.matchAll(QUOTED)].map((m) => m[1] ?? "").filter((q) => q.trim().split(/\s+/).length >= 4);
+    // A fact line with no citation to a page that was given (none, or only unknown ones): checkKundliDoc drops it.
+    if (cited.length === 0) uncited += 1;
+    const quoted = quotedPassages(line);
     for (const q of quoted) {
       quotes += 1;
       const fq = foldForMatch(q);
       if (cited.some((id) => (text.get(id) ?? "").includes(fq))) quotesOnPage += 1;
     }
-    const lineWithoutQuotes = line.replace(QUOTED, " ");
+    const lineWithoutQuotes = line.replace(KUNDLI_QUOTED, " ");
     if (DEPLOYED.test(lineWithoutQuotes) && !FUTURE_WORDS.test(lineWithoutQuotes) && quoted.some((q) => FUTURE_WORDS.test(q))) overstated += 1;
   }
-  return { factLines, uncited: checked.droppedLines, unknownCites, quotes, quotesOnPage, overstated };
+  return { factLines, uncited, unknownCites, quotes, quotesOnPage, overstated };
 }
 
 export function summariseKundli(trials: readonly KundliTrialScore[]): KundliEvalScore {

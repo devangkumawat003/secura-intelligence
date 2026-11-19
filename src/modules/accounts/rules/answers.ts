@@ -197,20 +197,35 @@ export type AnswerGroup = {
   page: AnswerPage | null;
   personId: string | null;
   origin: AnswerOrigin;
-  /** Worst verdict of the second reader across the rows. */
+  /** Worst verdict of the second reader across the rows; null when any row is not checked (and none is Wrong / Not supported). */
   verdict: VerifierVerdict | null;
   /** Canonical field → value (first row wins). */
   fields: Record<string, FieldValue>;
 };
 
 const VERDICT_RANK: Record<VerifierVerdict, number> = { wrong: 4, not_supported: 3, missed: 2, ok: 1 };
+/** A row with no verdict: between Not supported (3) and Found by verification (2). */
+const UNCHECKED_RANK = 2.5;
 const QUESTION_ORDER: FactQuestion[] = ["dock", "stage", "money", "people"];
 
+/**
+ * The worst second-reader verdict over rows (or groups): Wrong > Not supported > not checked > Found by verification >
+ * Agrees. A row with no verdict makes the whole null ("not checked") unless another row is Wrong or Not supported, so
+ * one checked row never stands for an unchecked one (remediation plan Phase 7, 19 Nov 2026: before, rows with no
+ * verdict were skipped and "ok + unchecked" read as ok, which Auto-accept took as checked). Empty → null.
+ */
+export function worstVerdictOf(verdicts: readonly (VerifierVerdict | null)[]): VerifierVerdict | null {
+  const rank = (v: VerifierVerdict | null) => (v === null ? UNCHECKED_RANK : VERDICT_RANK[v]);
+  let worst: VerifierVerdict | null = null;
+  let seen = false;
+  for (const v of verdicts) {
+    if (!seen || rank(v) > rank(worst)) worst = v;
+    seen = true;
+  }
+  return worst;
+}
 function worstVerdict(rows: ReviewAnswer[]): VerifierVerdict | null {
-  return rows.reduce<VerifierVerdict | null>(
-    (w, r) => (r.verdict && (!w || VERDICT_RANK[r.verdict] > VERDICT_RANK[w]) ? r.verdict : w),
-    null,
-  );
+  return worstVerdictOf(rows.map((r) => r.verdict));
 }
 
 function mostCommon<T>(items: T[]): T | undefined {

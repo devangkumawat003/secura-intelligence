@@ -6,7 +6,8 @@
  *   npm run index -- --kind page,claim     some kinds
  *   npm run index -- --country BE          one country's accounts, pages, tenders and country facts (cursor untouched)
  *   npm run index -- --kind page --batches 1   stop after one batch of 100 per kind (a timing test)
- *   npm run index -- --full                from the start (unchanged rows are still skipped by their hash)
+ *   npm run index -- --full                from the start (unchanged rows are still skipped by their hash); for claims
+ *                                          and suggestions it also removes chunks whose row is gone or archived
  *   npm run index -- --embed-pending       fill vectors for chunks stored without one
  *   npm run index -- --stats               chunks per kind
  *

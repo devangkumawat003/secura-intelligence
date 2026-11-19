@@ -10,6 +10,7 @@
 import { dockWordsIn } from "@/modules/claims";
 import { describesInstalledDrone, isDockServiceCompany, productOf } from "@/shared/dock-models";
 import type { StatedDatePrecision } from "./grounding";
+import { moneyGuard, type MoneyGuardRefusal, type MoneyNotice } from "./money-guard";
 import { autoAcceptDateProblem, stageGuard, type DateRefusal, type StageGuardRefusal } from "./stage-guard";
 
 export type AutoAcceptSkip =
@@ -18,6 +19,8 @@ export type AutoAcceptSkip =
   | "not_ai"
   | "no_account"
   | "second_reader_disagrees"
+  /** The second reader did not check every row (owner plan: accept only rows the second reader checked). */
+  | "not_checked"
   | "conflict"
   | "not_buildable"
   | "no_page"
@@ -28,7 +31,9 @@ export type AutoAcceptSkip =
   /** The stage guard (`stage-guard.ts`): the words name no drone, read as a reject or review kind, or carry a lower stage. */
   | "stage_words"
   /** The fact's date: its own words do not state it, or it is the article's publish time. */
-  | "date_words";
+  | "date_words"
+  /** The money guard (`money-guard.ts`): no drone, UAS, dock or counter-drone named, crewed aircraft, a general budget or another use. */
+  | "money_words";
 
 /**
  * Owner policy (remediation plan Phase 7, 19 Nov 2026): dock facts and name links both feed MQLs, so for now only a
@@ -43,7 +48,8 @@ export type FactCandidate = {
   origin: "manual" | "import" | "ai";
   accountId: string | null;
   question: "dock" | "stage" | "money" | "people" | "date";
-  /** Worst verdict of the second reader over the group's rows (null = not checked). */
+  /** Worst verdict of the second reader over the group's rows; null = at least one row not checked (accounts
+   *  `worstVerdictOf`: a Wrong / Not supported row still wins). */
   verdict: "ok" | "wrong" | "not_supported" | "missed" | null;
   /** Takes part in a disagreement with accepted facts or other new answers. */
   conflicting: boolean;
@@ -59,8 +65,13 @@ export type FactCandidate = {
   rows?: readonly { field: string; value: unknown; words: string }[];
   /** Stage facts: the stage the fact would be accepted at (after the stage-word cap). */
   stage?: string | null;
-  /** The page's title (only used to refuse: a light-show, counter-drone or delivery page). */
+  /** The page's title (only used to refuse: a light-show, counter-drone or delivery page; for money, a tender
+   *  register page's title is the notice's subject). */
   pageTitle?: string | null;
+  /** Money facts: the page's address (is it a tender register?). */
+  pageUrl?: string | null;
+  /** Money facts: the notice behind the page (register title and CPV codes), if any. */
+  notice?: MoneyNotice | null;
   /** The date row that comes with the fact, if any. */
   date?: { words: string; eventDate: string | null; precision: StatedDatePrecision | null } | null;
 };
@@ -95,13 +106,15 @@ export function dockRowsProblem(rows: readonly { field: string; value: unknown; 
   return null;
 }
 
-export type Eligibility = { ok: true } | { ok: false; why: AutoAcceptSkip; detail?: StageGuardRefusal | DateRefusal | string };
+export type Eligibility = { ok: true } | { ok: false; why: AutoAcceptSkip; detail?: StageGuardRefusal | MoneyGuardRefusal | DateRefusal | string };
 
 /**
  * A suggestion is accepted automatically only when: the AI proposed it (it passed the quote check on the
- * saved page to exist at all), it belongs to an account, the second reader did not flag it (a "missed"
- * row found by the second reader counts as agreeing), nothing disagrees with it, it builds into a fact,
- * its page is still there, and a person fact has its person. Everything else waits in the Review queue.
+ * saved page to exist at all), it belongs to an account, the second reader checked every row and agreed
+ * (verdict ok; owner plan item "accept only rows the second reader checked", 19 Nov 2026: a row with no
+ * verdict, or one the second reader found itself ("missed", which nobody else checked), waits for a person),
+ * nothing disagrees with it, it builds into a fact, its page is still there, and a person fact has its
+ * person. Stage, money and date words then pass their guards. Everything else waits in the Review queue.
  */
 export function factEligibility(c: FactCandidate, policy: AutoAcceptPolicy = AUTO_ACCEPT_POLICY): Eligibility {
   if (c.origin !== "ai") return { ok: false, why: "not_ai" };
@@ -109,6 +122,7 @@ export function factEligibility(c: FactCandidate, policy: AutoAcceptPolicy = AUT
   if (c.question === "date") return { ok: false, why: "date_only" };
   if (policy.personOnlyQuestions.includes(c.question)) return { ok: false, why: "person_only" };
   if (c.verdict === "wrong" || c.verdict === "not_supported") return { ok: false, why: "second_reader_disagrees" };
+  if (c.verdict !== "ok") return { ok: false, why: "not_checked", detail: c.verdict === "missed" ? "found_by_second_reader" : "unchecked" };
   if (c.conflicting) return { ok: false, why: "conflict" };
   if (!c.hasPage) return { ok: false, why: "no_page" };
   if (c.question === "people" && !c.personId) return { ok: false, why: "no_person" };
@@ -123,6 +137,10 @@ export function factEligibility(c: FactCandidate, policy: AutoAcceptPolicy = AUT
     // No words given → nothing to check → a person decides.
     const g = stageGuard({ words, stage: c.stage ?? null, title: c.pageTitle ?? null });
     if (!g.ok) return { ok: false, why: "stage_words", detail: g.why };
+  }
+  if (c.question === "money") {
+    const m = moneyGuard({ rows: c.rows ?? [], notice: c.notice ?? null, pageUrl: c.pageUrl ?? null, pageTitle: c.pageTitle ?? null });
+    if (!m.ok) return { ok: false, why: "money_words", detail: m.why };
   }
   if (c.date) {
     const problem = autoAcceptDateProblem(c.date.words, c.date.eventDate, c.date.precision);

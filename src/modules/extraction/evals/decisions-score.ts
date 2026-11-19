@@ -33,6 +33,7 @@ import {
 } from "@/modules/accounts";
 import { DFR_STAGES, type DfrStage, type SourceTier } from "@/modules/claims";
 import { factEligibility, type AutoAcceptPolicy } from "../rules/auto-accept";
+import type { MoneyNotice } from "../rules/money-guard";
 
 // ---------------------------------------------------------------------------
 // The case format (written by the export, one JSON file per country)
@@ -160,7 +161,7 @@ export function accountState(cases: readonly DecisionCase[], ctx: AccountContext
 const idsOfGroup = (g: AnswerGroup) => [...g.answers.map((a) => a.id), ...(g.date ? [g.date.id] : [])];
 
 /** `factEligibility` with the inputs `planAccountFacts` passes (mirrored, pure). */
-export function eligibilityOf(g: AnswerGroup, accountId: string, conflicts: ReadonlySet<string>, policy?: AutoAcceptPolicy) {
+export function eligibilityOf(g: AnswerGroup, accountId: string, conflicts: ReadonlySet<string>, policy?: AutoAcceptPolicy, notices?: ReadonlyMap<string, MoneyNotice>) {
   const built = draftFromGroup(g);
   const date = built.ok ? built.draft.date : null;
   return factEligibility(
@@ -178,6 +179,8 @@ export function eligibilityOf(g: AnswerGroup, accountId: string, conflicts: Read
       rows: g.answers.map((a) => ({ field: canonicalField(g.question, a.field), value: answerScalar(a), words: a.words })),
       stage: built.ok ? built.draft.stage : null,
       pageTitle: g.page?.title ?? null,
+      pageUrl: g.page?.url ?? null,
+      notice: notices?.get(g.sourceItemId) ?? null,
       date: date ? { words: date.words, eventDate: date.eventDate, precision: date.datePrecision } : null,
     },
     policy,
@@ -185,10 +188,10 @@ export function eligibilityOf(g: AnswerGroup, accountId: string, conflicts: Read
 }
 
 /** Variant "current": every row of a group the job would accept → accept. */
-export function currentRuleDecisions(state: AccountState, accountId: string, policy?: AutoAcceptPolicy): Map<string, RuleDecision> {
+export function currentRuleDecisions(state: AccountState, accountId: string, policy?: AutoAcceptPolicy, notices?: ReadonlyMap<string, MoneyNotice>): Map<string, RuleDecision> {
   const out = new Map<string, RuleDecision>();
   for (const g of state.groups) {
-    const e = eligibilityOf(g, accountId, state.conflicts, policy);
+    const e = eligibilityOf(g, accountId, state.conflicts, policy, notices);
     for (const id of idsOfGroup(g)) out.set(id, e.ok ? { accept: true, why: "ok" } : { accept: false, why: e.why });
   }
   return out;

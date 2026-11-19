@@ -4,9 +4,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/shared/db/types";
 import { beginJob } from "@/shared/jobs";
 import { createAdminClient } from "@/shared/supabase/admin";
+import { stripCrmLines } from "@/modules/extraction";
 import { readSnapshot } from "@/modules/extraction/server";
 import { accountText, chunkText, cleanText, claimText, countryFactText, eventText, personText, suggestionText, tenderText, type Built } from "../rules/chunk-text";
-import { DEFAULT_INDEX_KINDS, isTransient, parseSearchParams, type SearchKind, type SearchParams } from "../rules/vocab";
+import { DEFAULT_INDEX_KINDS, isSearchableClaim, isSearchableSuggestion, isTransient, parseSearchParams, type SearchKind, type SearchParams } from "../rules/vocab";
 import { embedConfig, embedTexts, toVector, type EmbedConfig } from "./embed";
 
 /**
@@ -169,7 +170,8 @@ async function loadClaims(db: Db, cur: { at: string; id: string } | null): Promi
   const { data: people } = personIds.length ? await db.from("person").select("id, full_name").in("id", personIds) : { data: [] };
   const personName = new Map((people ?? []).map((x) => [x.id, x.full_name]));
   const entities = rows.map((r) => {
-    if (r.status && /rejected|retracted|merged/.test(r.status)) return { id: r.id, at: r.updated_at, chunks: [] as Chunk[] };
+    // Archived (merged, undone, set aside) facts leave the index; REPLACE_EMPTY deletes their stored chunks.
+    if (!isSearchableClaim(r.status)) return { id: r.id, at: r.updated_at, chunks: [] as Chunk[] };
     const acc = r.subject_account_id ? accounts.get(r.subject_account_id) : undefined;
     const q = quotes.get(r.id) ?? [];
     const confidence = r.confidence_override ?? r.confidence;
@@ -253,7 +255,9 @@ async function loadKundlis(db: Db, cur: { at: string; id: string } | null, p: Se
   const entities = rows.map((r) => {
     const acc = accounts.get(r.account_id);
     const title = `Kundli v${r.version}${acc ? ` · ${acc.name}` : ""}`;
-    return { id: r.id, at: r.created_at, chunks: chunkText(r.body_md, p.chunkChars, p.overlapChars).map((t) => ({ text: t, title, account_id: r.account_id, country: acc?.country ?? null, language: null, status: "kundli", published_on: r.created_at.slice(0, 10), source_item_id: null })) };
+    // CRM data never reaches the Researcher (owner decisions 8, 12): a Kundli's CRM section and lines are not indexed.
+    const body = stripCrmLines(r.body_md).markdown;
+    return { id: r.id, at: r.created_at, chunks: chunkText(body, p.chunkChars, p.overlapChars).map((t) => ({ text: t, title, account_id: r.account_id, country: acc?.country ?? null, language: null, status: "kundli", published_on: r.created_at.slice(0, 10), source_item_id: null })) };
   });
   const last = rows.at(-1);
   return { entities, last: last ? { at: last.created_at, id: last.id } : null };
@@ -282,7 +286,7 @@ async function loadSuggestions(db: Db, cur: { at: string; id: string } | null): 
     // A suggestion read from a CRM call or note (S-local-82) is never indexed (owner decisions 8, 12).
     if (r.source_item_id && crmItems.has(r.source_item_id)) return { id: r.id, at: r.updated_at, chunks: [] as Chunk[] };
     // Only open suggestions are indexed: an accepted one became a fact (indexed as a claim), a rejected one is gone.
-    if (r.status !== "proposed") return { id: r.id, at: r.updated_at, chunks: [] as Chunk[] };
+    if (!isSearchableSuggestion(r.status)) return { id: r.id, at: r.updated_at, chunks: [] as Chunk[] };
     const acc = r.account_id ? accounts.get(r.account_id) : undefined;
     const b = suggestionText({ question: r.question, field: r.field, value: r.value, words: r.words, wordsEn: r.words_en, accountName: acc?.name });
     return { id: r.id, at: r.updated_at, chunks: one(b, { account_id: r.account_id, country: acc?.country ?? null, language: null, status: "pending_review", published_on: null, source_item_id: r.source_item_id }) };
@@ -310,7 +314,7 @@ const REPLACE_EMPTY: ReadonlySet<SearchKind> = new Set(["claim", "country_fact",
 // The run
 // ---------------------------------------------------------------------------
 export type IndexOptions = { kinds?: SearchKind[]; country?: string | null; full?: boolean; maxBatches?: number; log?: (msg: string) => void };
-export type IndexResult = { outcome: "succeeded" | "failed" | "disabled" | "already_running"; indexed: number; skipped: number; chunks: number; unembedded: number; message: string };
+export type IndexResult = { outcome: "succeeded" | "failed" | "disabled" | "already_running"; indexed: number; skipped: number; chunks: number; unembedded: number; removed?: number; message: string };
 
 export async function loadSearchParams(db: Db): Promise<SearchParams> {
   const now = new Date().toISOString();
@@ -326,6 +330,7 @@ export async function runSearchIndex(opts: IndexOptions = {}, db: Db = createAdm
   if (claim.outcome === "already_running") return { outcome: "already_running", indexed: 0, skipped: 0, chunks: 0, unembedded: 0, message: "Indexing is already running." };
   if (claim.outcome !== "started") return { outcome: "disabled", indexed: 0, skipped: 0, chunks: 0, unembedded: 0, message: "The search index switch is off." };
   const totals = { indexed: 0, skipped: 0, chunks: 0, unembedded: 0 };
+  let removed = 0;
   try {
     const params = await loadSearchParams(db);
     const embed = embedConfig();
@@ -348,10 +353,12 @@ export async function runSearchIndex(opts: IndexOptions = {}, db: Db = createAdm
       totals.skipped += r.skipped;
       totals.chunks += r.chunks;
       totals.unembedded += r.unembedded;
+      // A full run also removes chunks whose row is gone or no longer searchable (rows the loaders cannot see).
+      if (opts.full && !opts.country && kind in PRUNE) removed += await pruneStale(db, kind as keyof typeof PRUNE, log);
     }
-    const message = `indexed ${totals.indexed} (${totals.chunks} chunks), unchanged ${totals.skipped}${totals.unembedded ? `, ${totals.unembedded} chunks waiting for embeddings` : ""}${embed ? "" : " · no embedder set (full-text only)"}`;
+    const message = `indexed ${totals.indexed} (${totals.chunks} chunks), unchanged ${totals.skipped}${removed ? `, ${removed} removed (gone or archived)` : ""}${totals.unembedded ? `, ${totals.unembedded} chunks waiting for embeddings` : ""}${embed ? "" : " · no embedder set (full-text only)"}`;
     await claim.finish("succeeded", { rowsIn: totals.indexed + totals.skipped, rowsOut: totals.chunks, note: message });
-    return { outcome: "succeeded", ...totals, message };
+    return { outcome: "succeeded", ...totals, removed, message };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     await claim.finish("failed", { note: message });
@@ -443,6 +450,43 @@ async function indexKind(db: Db, kind: SearchKind, params: SearchParams, embed: 
     await new Promise((res) => setTimeout(res, Math.min(30_000, Math.max(3_000, tSave / 2))));
   }
   return out;
+}
+
+/**
+ * Kinds whose stored chunks are checked against their rows on a full run: a fact or suggestion that was deleted (test
+ * data clean-ups) is never seen again by the loader, and one archived before the drop test was fixed (19 Nov 2026)
+ * sits behind the cursor.
+ */
+const PRUNE = {
+  claim: { table: "claim", keep: isSearchableClaim },
+  suggestion: { table: "research_answer", keep: isSearchableSuggestion },
+} as const;
+
+/** Removes chunks of `kind` whose row no longer exists or is no longer searchable. Returns the entities removed. */
+export async function pruneStale(db: Db, kind: keyof typeof PRUNE, log: (m: string) => void = () => undefined): Promise<number> {
+  const { table, keep } = PRUNE[kind];
+  const ids: string[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db.from("search_chunk").select("entity_id").eq("entity_kind", kind).eq("chunk_no", 0).order("entity_id").range(from, from + 999);
+    if (error) throw new Error(`${kind} chunks: ${error.message}`);
+    ids.push(...(data ?? []).map((d) => d.entity_id));
+    if (!data || data.length < 1000) break;
+  }
+  const stale: string[] = [];
+  for (let i = 0; i < ids.length; i += 200) {
+    const part = ids.slice(i, i + 200);
+    const { data, error } = await db.from(table).select("id, status").in("id", part);
+    if (error) throw new Error(`${table}: ${error.message}`);
+    const status = new Map((data ?? []).map((r) => [r.id, r.status]));
+    for (const id of part) if (!status.has(id) || !keep(status.get(id))) stale.push(id);
+  }
+  for (let i = 0; i < stale.length; i += 50) {
+    const items = stale.slice(i, i + 50).map((id) => ({ entity_kind: kind, entity_id: id, chunks: [] }));
+    const { error } = await db.rpc("search_chunk_replace_many", { p_items: items as unknown as Json });
+    if (error) throw new Error(`${kind}: removing stale chunks: ${error.message}`);
+  }
+  if (stale.length) log(`${kind}: removed ${stale.length} stale entities (row gone or no longer searchable)`);
+  return stale.length;
 }
 
 async function saveCursor(db: Db, kind: SearchKind, at: string, rows: number): Promise<void> {

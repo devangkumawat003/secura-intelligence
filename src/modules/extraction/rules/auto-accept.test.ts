@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { AUTO_ACCEPT_POLICY, contactStatusEligibility, dockRowsProblem, factEligibility, isGenericAgencyName, jobCheckFromPage, looksLikeDock, nameAutoLink, undoRatePause, type AutoAcceptPolicy, type FactCandidate } from "./auto-accept";
 
 const stageWords = "De politie zet sinds maart een drone in bij zoekacties.";
-const base: FactCandidate = { origin: "ai", accountId: "a1", question: "stage", verdict: null, conflicting: false, buildable: true, hasPage: true, personId: null, rows: [{ field: "stage", value: "deployed", words: stageWords }], stage: "deployed" };
+const base: FactCandidate = { origin: "ai", accountId: "a1", question: "stage", verdict: "ok", conflicting: false, buildable: true, hasPage: true, personId: null, rows: [{ field: "stage", value: "deployed", words: stageWords }], stage: "deployed" };
 const dockWords = "De politie gebruikt een DJI Dock 2 op het dak.";
 const dockBase: FactCandidate = { ...base, question: "dock", rows: [{ field: "model", value: "Dock 2", words: dockWords }], dockWords, dockModel: "Dock 2", stage: null };
 /** The dock rules as they will be once the owner lets docks be accepted automatically. */
@@ -10,9 +10,11 @@ const docksOn: AutoAcceptPolicy = { personOnlyQuestions: [], namesPersonOnly: tr
 
 describe("factEligibility (decision 23: which AI suggestions are accepted automatically)", () => {
   it.each<[string, Partial<FactCandidate>, ReturnType<typeof factEligibility>]>([
-    ["AI stage, unchecked by the second reader", {}, { ok: true }],
-    ["AI stage, second reader agrees", { verdict: "ok" }, { ok: true }],
-    ["found by the second reader (missed)", { verdict: "missed" }, { ok: true }],
+    ["AI stage, second reader agrees", {}, { ok: true }],
+    // Owner plan "accept only rows the second reader checked" (19 Nov 2026): no verdict, or a row the second reader
+    // found itself and nobody checked, waits for a person.
+    ["AI stage, a row not checked by the second reader", { verdict: null }, { ok: false, why: "not_checked", detail: "unchecked" }],
+    ["found by the second reader (missed), nobody checked it", { verdict: "missed" }, { ok: false, why: "not_checked", detail: "found_by_second_reader" }],
     ["second reader says wrong", { verdict: "wrong" }, { ok: false, why: "second_reader_disagrees" }],
     ["second reader says not supported", { verdict: "not_supported" }, { ok: false, why: "second_reader_disagrees" }],
     ["a person's own suggestion", { origin: "manual" }, { ok: false, why: "not_ai" }],
@@ -29,7 +31,10 @@ describe("factEligibility (decision 23: which AI suggestions are accepted automa
     ["a trial accepted as Deployed", { rows: [{ field: "stage", value: "deployed", words: "Die Feuerwehr testet seit Mai eine Drohne." }], stage: "deployed" }, { ok: false, why: "stage_words", detail: "overstated" }],
     ["the date is the article's publish time", { date: { words: "14:44, 09 Jun 2026Updated 14:48, 09 Jun 2026", eventDate: "2026-06-09", precision: "day" } }, { ok: false, why: "date_words", detail: "publish_time" }],
     ["a date stated in the sentence", { date: { words: "Sinds maart 2026 zet de politie een drone in.", eventDate: "2026-03-01", precision: "month" } }, { ok: true }],
-    ["money is not stage-guarded", { question: "money", rows: [{ field: "tender.title", value: "Levering van drones", words: "Levering van drones" }], stage: null }, { ok: true }],
+    ["money for drones: not stage-guarded", { question: "money", rows: [{ field: "tender.title", value: "Levering van drones", words: "Levering van drones" }], stage: null }, { ok: true }],
+    ["money: Oslo's window cleaning by drone", { question: "money", rows: [{ field: "tender.title", value: "Facade and window cleaning with drones", words: "Title: Facade and window cleaning with drones" }], stage: null, pageUrl: "https://ted.europa.eu/en/notice/-/detail/114697-2026", notice: { subject: "Facade and window cleaning with drones", cpvCodes: ["90911300"] } }, { ok: false, why: "money_words", detail: "other_use" }],
+    ["money: a police helicopter tender", { question: "money", rows: [{ field: "tender.title", value: "Submission «Polizeihelikopter 2.0»", words: "Title: Submission «Polizeihelikopter 2.0»" }], stage: null }, { ok: false, why: "money_words", detail: "aircraft" }],
+    ["money: a notice for drones by its subject", { question: "money", rows: [{ field: "tender.reference", value: "214436-2024", words: "TED notice 214436-2024 (can-standard)" }], stage: null, pageUrl: "https://ted.europa.eu/en/notice/-/detail/214436-2024", notice: { subject: "Unmanned Aircraft Systems <2kg", cpvCodes: ["34711200"] } }, { ok: true }],
   ])("%s", (_name, patch, expected) => {
     expect(factEligibility({ ...base, ...patch })).toEqual(expected);
   });

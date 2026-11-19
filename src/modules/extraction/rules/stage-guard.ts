@@ -42,18 +42,21 @@ export function namesDrone(words: string): boolean {
 const namesDock = (w: string) => dockWordsIn(w).length > 0 || describesInstalledDrone(w);
 
 // --- Reject kinds ---------------------------------------------------------------------------------------------------
-const LIGHT_SHOW = R(String.raw`light ?show|lichtshow|lysshow|ljusshow|valoshow|drone[- ]?show|droneshow|dronen?show|drohnenshow|spectacle de drones|show de drones|spettacolo di droni|pokaz dronów|drónshow|show aereo`);
+/** Shared with the money guard (`money-guard.ts`). */
+export const LIGHT_SHOW = R(String.raw`light ?show|lichtshow|lysshow|ljusshow|valoshow|drone[- ]?show|droneshow|dronen?show|drohnenshow|spectacle de drones|show de drones|spettacolo di droni|pokaz dronów|drónshow|show aereo`);
 const COUNTER = R(
   String.raw`counter[- ]?(drone|uas)|anti[- ]?(drone|drohn|dron)|antidron|antydron|c-uas|drone ?detecti|detect\w* (of )?(illegal |unknown |hostile |rogue )?drones|drohnenabwehr|drohnendetekt|drohnen-?abwehr|dronedetectie|detectie van drones|onbekende drones|unknown drones|drone sightings?|sightings? of drones|drone incursion|droneobservasjon|droner (er |ble )?observert|ukjente droner|drönarobservation|okända drönare|lutte anti-?drones?|détection de drones|neutrali[sz]\w* (the |a )?drone|jammer|stoorzender|intercept\w*|drone ?alarm|drone attack|droneangreb|droneangrep|dronevern|drönarskydd|wykrywani\w* dronów|drone wall|dronemuur|drohnenwall|droner over|drönare över|drones (spotted|seen) over|gesichtete drohnen|drohnensichtung|drohnenüberflüge|overvlieg\w* (van )?drones`,
 );
-const DELIVERY = R(
+/** Shared with the money guard (`money-guard.ts`). */
+export const DELIVERY = R(
   String.raw`deliver\w* (by|with|using) (a )?drones?|drone[- ]deliver\w*|deliveries (by|with) drones?|deliver\w* (aeds?|defibrillators?|parcels|packages|blood|medic\w*|samples|food|medicines)|levering av (pakker|blod|prøver|medisin)|pakketbezorg\w*|bezorg\w* (met|per) drones?|parcel|package delivery|blood ?samples?|bloedmonster\w*|blodprøve\w*|blodprov\w*|lab(oratory)? samples|medical (transport|supplies|delivery)|medisinsk transport|medicijnen|defibrillat\w*|hjertestarter\w*|hjärtstartare|\baeds?\b|paketdrohne|livraison par drones?|consegna (con|tramite) droni|entrega (con|por) drones?|dostaw\w* (paczek|przesyłek|leków|krwi)|transport (av|of) (prøver|samples|blod|blood)|sample transport|fraktdrön\w*|frakt med drön\w*|droneleveranse|drone delivery`,
 );
 const AIRCRAFT = R(String.raw`helicop\w*|helikop\w*|hélicop\w*|hubschrauber|elicott\w*|śmigłow\w*|vrtul\w*|airplane|aeroplane|flugzeug|vliegtuig|flygplan|lentokone|samolot|letadl\w*|crewed aircraft|manned aircraft|seaplane|watervliegtuig|police aircraft|politiefly|polisflyg`);
 const RULES = R(
   String.raw`no[- ]fly|geo-?zone|flight restriction|restricted airspace|luchtruimbeperking|verboden (te|om) (te )?vliegen|vliegverbod|flyforbud|flygförbud|flugverbot|interdiction de survol|divieto di sorvolo|prohibido volar|illegal(ly)? (flying|flown|drone|flight)|illegale? drone|\bfined\b|\bfines\b|boete|bøter?\b|bußgeld|amende|\bmulta\b|regelgeving|wetgeving|legislation|forskrift|verordnung|législation|u-space|drone rules|droneregels|dronereglar|droneregler|drönarregler|drohnenregeln`,
 );
-const RESEARCH = R(
+/** Shared with the money guard (`money-guard.ts`). */
+export const RESEARCH = R(
   String.raw`universit\w*|hogeschool|hochschule|research project|onderzoeksproject|onderzoeksprogramma|forskningsprosjekt|forskningsprojekt|forschungsprojekt|projet de recherche|progetto di ricerca|proyecto de investigación|test ?bed|proeftuin|living lab|testcentrum|testsenter|test centre|test center|students?\b|studenten|leerlingen|\bphd\b|horizon (2020|europe)|\bh2020\b|\bschool\b|skole\b|scuola|école`,
 );
 const NETWORK = R(String.raw`\bnetwork\b|netwerk|nettverk|nätverk|netzwerk|réseau|association\b|vereniging|forening|förening|verband|verein\b|consorti\w*|samenwerkingsverband|partnership|partnerschap|alliance|alliantie|\bcluster\b`);
