@@ -168,6 +168,8 @@ export const DEFAULT_TRIAL_PHRASES: readonly string[] = [
   "forsøk", "forsøket", "forsøksprosjekt*", "øvelse", "øvelser", "øvelsen", "demonstrasjon*", "prøvedrift*",
   "utprøving*", "prøver ut", "prøves ut", "testdrift*", "försök", "försöket", "försöksverksamhet*", "testverksamhet*",
   "övning", "övningar", "övningen", "provperiod*", "pilotprojektet", "demonstrationen",
+  // da (19 Nov 2026: "forsøgsordningen afsluttet"; compounds only, bare "forsøg" is also "an attempt")
+  "forsøgsordning*", "forsøgsprojekt*", "forsøgsperiode*", "forsøksordning*", "afprøvning*",
   // fi, et
   "kokeilu*", "koelento*", "pilottihanke*", "pilottiprojekti*", "harjoitus*", "testaus*", "testattiin", "katseprojekt*",
   "katsetus*", "pilootprojekt*", "õppus*",
@@ -269,11 +271,18 @@ export function stageWordingViolation(stage: DfrStage, quote: string): string[] 
 export type StageCap = { stage: "intent" | "pilot"; why: "future" | "trial"; phrases: string[] };
 
 /**
- * The cap the words put on a Deployed or Expanded stage: future words → Intent (owner decision 25), else trial / test
- * / exercise / demonstration words → Pilot (remediation plan Phase 7). Null when the words carry the stage, and for
- * every other stage (a Pilot on "will test" stays Pilot; Procurement and Ended are not capped).
+ * The cap the words put on a stage: Deployed or Expanded on future words → Intent (owner decision 25), else on trial /
+ * test / exercise / demonstration words → Pilot (remediation plan Phase 7). Ended on trial / test words → Pilot (owner,
+ * 19 Nov 2026: "a finished trial or test is Pilot, not Ended; Ended means the programme itself stopped"), so "finished
+ * testing", "zakończyło testy", "the trial ended", "Testphase abgeschlossen" stay Pilot; future words never move an
+ * Ended. Null when the words carry the stage, and for every other stage (a Pilot on "will test" stays Pilot;
+ * Procurement is not capped).
  */
 export function stageCapForWords(stage: string, words: string): StageCap | null {
+  if (stage === "ended") {
+    const trial = trialPhrases(words);
+    return trial.length > 0 ? { stage: "pilot", why: "trial", phrases: trial } : null;
+  }
   if (stage !== "deployed" && stage !== "expanded") return null;
   const future = futureIntentPhrases(words);
   if (future.length > 0) return { stage: "intent", why: "future", phrases: future };
@@ -282,7 +291,7 @@ export function stageCapForWords(stage: string, words: string): StageCap | null 
   return null;
 }
 
-/** The stage a quote can carry: Deployed or Expanded on future words → Intent, on trial words → Pilot. */
+/** The stage a quote can carry: Deployed or Expanded on future words → Intent, on trial words → Pilot; Ended on trial words → Pilot. */
 export function stageForWords<S extends string>(stage: S, quote: string): S | "intent" | "pilot" {
   return stageCapForWords(stage, quote)?.stage ?? stage;
 }

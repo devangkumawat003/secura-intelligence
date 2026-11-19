@@ -277,12 +277,18 @@ async function acceptingLane(): Promise<void> {
       if (once) break;
       continue;
     }
+    // Owner, 19 Nov 2026 ("why only every 10 minutes"): while a run still finds work, the next starts after 30 s;
+    // the 10-minute wait is only for a run that found nothing (or failed).
+    let didWork = false;
     try {
-      const r = await runAutoAcceptJob({ trigger: "job", country });
+      // Owner, 19 Nov 2026: "go faster": 100 accounts and 200 names per run (was 25 and 50).
+      const r = await runAutoAcceptJob({ trigger: "job", country, maxAccounts: 100, maxNames: 200 });
       if (r.outcome === "succeeded" || r.outcome === "failed") {
         stats.accepting.runs += 1;
-        stats.accepting.saved += r.totals.facts + r.totals.names + r.totals.contacts + r.totals.jobChecks + r.totals.mqls;
+        const saved = r.totals.facts + r.totals.names + r.totals.contacts + r.totals.jobChecks + r.totals.mqls;
+        stats.accepting.saved += saved;
         if (r.outcome === "failed") stats.accepting.failed += 1;
+        didWork = r.outcome === "succeeded" && saved > 0;
       }
       log("accepting", `${r.outcome}: ${r.message}`);
     } catch (err) {
@@ -290,7 +296,7 @@ async function acceptingLane(): Promise<void> {
       log("accepting", err instanceof Error ? err.message : String(err));
     }
     if (once) break;
-    await nap(10 * 60_000);
+    await nap(didWork ? 30_000 : 10 * 60_000);
   }
 }
 

@@ -5843,6 +5843,337 @@ export type Database = {
           },
         ]
       }
+      event_edition_detail: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          edition_id: string
+          field: string
+          id: string
+          organiser_account_id: string | null
+          review_status: string
+          source_item_id: string
+          value: string
+          words: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          edition_id: string
+          field: string
+          id?: string
+          organiser_account_id?: string | null
+          review_status?: string
+          source_item_id: string
+          value: string
+          words: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          edition_id?: string
+          field?: string
+          id?: string
+          organiser_account_id?: string | null
+          review_status?: string
+          source_item_id?: string
+          value?: string
+          words?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_edition_detail_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_standing"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
+      event_edition_figure: {
+        Row: {
+          basis: string
+          bound: string
+          created_at: string
+          created_by: string | null
+          edition_id: string
+          id: string
+          metric: string
+          review_status: string
+          source_item_id: string
+          unit: string | null
+          value: number
+          words: string
+        }
+        Insert: {
+          basis: string
+          bound: string
+          created_at?: string
+          created_by?: string | null
+          edition_id: string
+          id?: string
+          metric: string
+          review_status?: string
+          source_item_id: string
+          unit?: string | null
+          value: number
+          words: string
+        }
+        Update: {
+          basis?: string
+          bound?: string
+          created_at?: string
+          created_by?: string | null
+          edition_id?: string
+          id?: string
+          metric?: string
+          review_status?: string
+          source_item_id?: string
+          unit?: string | null
+          value?: number
+          words?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_edition_figure_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
       event_meeting: {
         Row: {
           account_id: string
@@ -6051,6 +6382,7 @@ export type Database = {
           edition_id: string
           id: string
           kind: string | null
+          level: string | null
           note: string | null
           owner_user_id: string | null
           updated_at: string
@@ -6065,6 +6397,7 @@ export type Database = {
           edition_id: string
           id?: string
           kind?: string | null
+          level?: string | null
           note?: string | null
           owner_user_id?: string | null
           updated_at?: string
@@ -6079,6 +6412,7 @@ export type Database = {
           edition_id?: string
           id?: string
           kind?: string | null
+          level?: string | null
           note?: string | null
           owner_user_id?: string | null
           updated_at?: string
@@ -6337,6 +6671,11 @@ export type Database = {
         Row: {
           aliases: string[]
           cadence: string
+          closed_at: string | null
+          closed_by: string | null
+          closed_source_item_id: string | null
+          closed_to_companies: boolean
+          closed_words: string | null
           created_at: string
           created_by: string | null
           event_type: string | null
@@ -6354,6 +6693,11 @@ export type Database = {
         Insert: {
           aliases?: string[]
           cadence?: string
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_source_item_id?: string | null
+          closed_to_companies?: boolean
+          closed_words?: string | null
           created_at?: string
           created_by?: string | null
           event_type?: string | null
@@ -6371,6 +6715,11 @@ export type Database = {
         Update: {
           aliases?: string[]
           cadence?: string
+          closed_at?: string | null
+          closed_by?: string | null
+          closed_source_item_id?: string | null
+          closed_to_companies?: boolean
+          closed_words?: string | null
           created_at?: string
           created_by?: string | null
           event_type?: string | null
@@ -6386,6 +6735,48 @@ export type Database = {
           website?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "event_series_closed_by_fkey"
+            columns: ["closed_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_series_closed_source_item_id_fkey"
+            columns: ["closed_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_series_closed_source_item_id_fkey"
+            columns: ["closed_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_series_closed_source_item_id_fkey"
+            columns: ["closed_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_series_closed_source_item_id_fkey"
+            columns: ["closed_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_series_closed_source_item_id_fkey"
+            columns: ["closed_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
           {
             foreignKeyName: "event_series_organiser_account_id_fkey"
             columns: ["organiser_account_id"]
@@ -6476,6 +6867,86 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_waiver_list"
             referencedColumns: ["account_id"]
+          },
+        ]
+      }
+      event_synopsis: {
+        Row: {
+          ai_run_id: string | null
+          built_at: string
+          cited_fact_ids: string[]
+          edition_id: string
+          input_hash: string
+          prompt_version_id: string | null
+          text: string | null
+        }
+        Insert: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_fact_ids?: string[]
+          edition_id: string
+          input_hash: string
+          prompt_version_id?: string | null
+          text?: string | null
+        }
+        Update: {
+          ai_run_id?: string | null
+          built_at?: string
+          cited_fact_ids?: string[]
+          edition_id?: string
+          input_hash?: string
+          prompt_version_id?: string | null
+          text?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_synopsis_ai_run_id_fkey"
+            columns: ["ai_run_id"]
+            isOneToOne: false
+            referencedRelation: "ai_run"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_synopsis_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_synopsis_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_synopsis_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_synopsis_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_synopsis_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_synopsis_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "prompt_version"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -8880,6 +9351,7 @@ export type Database = {
           created_by: string | null
           crm_link_id: string | null
           id: string
+          is_priority: boolean
           notes: string | null
           partner_type: string
           region: string | null
@@ -8892,6 +9364,7 @@ export type Database = {
           created_by?: string | null
           crm_link_id?: string | null
           id?: string
+          is_priority?: boolean
           notes?: string | null
           partner_type: string
           region?: string | null
@@ -8904,6 +9377,7 @@ export type Database = {
           created_by?: string | null
           crm_link_id?: string | null
           id?: string
+          is_priority?: boolean
           notes?: string | null
           partner_type?: string
           region?: string | null
@@ -12579,6 +13053,269 @@ export type Database = {
           },
         ]
       }
+      v_edition_details: {
+        Row: {
+          detail_id: string | null
+          edition_id: string | null
+          field: string | null
+          organiser_account_id: string | null
+          pending: boolean | null
+          source_item_id: string | null
+          source_url: string | null
+          value: string | null
+          words: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_standing"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
+      v_edition_size: {
+        Row: {
+          basis: string | null
+          bound: string | null
+          edition_id: string | null
+          figure_id: string | null
+          metric: string | null
+          pending: boolean | null
+          source_item_id: string | null
+          source_url: string | null
+          unit: string | null
+          value: number | null
+          words: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_edition_figure_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
       v_event_accounts: {
         Row: {
           account_id: string | null
@@ -12675,6 +13412,7 @@ export type Database = {
           edition_label: string | null
           edition_status: string | null
           end_date: string | null
+          is_priority: boolean | null
           partner_id: string | null
           partner_name: string | null
           partner_type: string | null
@@ -14590,10 +15328,37 @@ export type Database = {
       add_contact: {
         Args: {
           p_account_id: string
+          p_basis_claim_id?: string
           p_person_id: string
           p_reason?: string
           p_research_answer_id?: string
           p_status: string
+        }
+        Returns: string
+      }
+      add_edition_detail: {
+        Args: {
+          p_edition_id: string
+          p_field: string
+          p_organiser_account_id?: string
+          p_review_status?: string
+          p_source_item_id: string
+          p_value: string
+          p_words: string
+        }
+        Returns: string
+      }
+      add_edition_figure: {
+        Args: {
+          p_basis: string
+          p_bound: string
+          p_edition_id: string
+          p_metric: string
+          p_review_status?: string
+          p_source_item_id: string
+          p_unit?: string
+          p_value: number
+          p_words: string
         }
         Returns: string
       }
@@ -15034,6 +15799,7 @@ export type Database = {
         Args: { p_account_id: string; p_person_id: string }
         Returns: string
       }
+      contact_list_summary: { Args: { p_country?: string }; Returns: Json }
       correct_crm_record_tiers: {
         Args: { p_dry?: boolean; p_reason?: string }
         Returns: Json
@@ -15435,6 +16201,8 @@ export type Database = {
         Returns: undefined
       }
       keep_all_for_account: { Args: { p_account_id: string }; Returns: number }
+      keep_edition_details: { Args: { p_ids: string[] }; Returns: number }
+      keep_edition_figures: { Args: { p_ids: string[] }; Returns: number }
       keep_event_rows: {
         Args: { p_appearance_ids?: string[]; p_presence_ids?: string[] }
         Returns: number
@@ -15446,6 +16214,17 @@ export type Database = {
           p_champion_id: string
           p_dock_claim_id: string
         }
+        Returns: undefined
+      }
+      lead_state_counts: {
+        Args: { p_country?: string; p_exclude?: string[] }
+        Returns: {
+          lead_state: string
+          n: number
+        }[]
+      }
+      link_appearance_proof: {
+        Args: { p_appearance_id: string; p_claim_id: string }
         Returns: undefined
       }
       link_crm_from_mentions: { Args: never; Returns: number }
@@ -16027,6 +16806,7 @@ export type Database = {
       }
       set_contact_status: {
         Args: {
+          p_basis_claim_id?: string
           p_champion_id: string
           p_reason?: string
           p_research_answer_id?: string
@@ -16064,6 +16844,7 @@ export type Database = {
           p_city?: string
           p_edition_id: string
           p_end?: string
+          p_source_item_id?: string
           p_start: string
           p_url?: string
         }
@@ -16092,6 +16873,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      set_event_attendance: {
+        Args: { p_edition_id: string; p_value: string }
+        Returns: string
+      }
       set_event_attending: {
         Args: { p_decision: string; p_edition_id: string }
         Returns: string
@@ -16099,6 +16884,10 @@ export type Database = {
       set_event_meeting_status: {
         Args: { p_meeting_id: string; p_status: string }
         Returns: undefined
+      }
+      set_event_notes: {
+        Args: { p_edition_id: string; p_notes: string }
+        Returns: string
       }
       set_event_participation: {
         Args: {
@@ -16168,6 +16957,10 @@ export type Database = {
         Args: { p_reason?: string; p_source_item_id: string; p_status: string }
         Returns: undefined
       }
+      set_partner_priority: {
+        Args: { p_partner_id: string; p_priority: boolean }
+        Returns: undefined
+      }
       set_prompt_live: {
         Args: { p_id: string; p_reason?: string }
         Returns: undefined
@@ -16195,6 +16988,15 @@ export type Database = {
         Args: { p_account_id: string; p_status: string }
         Returns: undefined
       }
+      set_series_closed: {
+        Args: {
+          p_closed: boolean
+          p_series_id: string
+          p_source_item_id?: string
+          p_words?: string
+        }
+        Returns: undefined
+      }
       set_series_segments: {
         Args: { p_segments: string[]; p_series_id: string }
         Returns: undefined
@@ -16219,6 +17021,13 @@ export type Database = {
       set_way_in: {
         Args: { p_account_id: string; p_next_step: string; p_path_in: string }
         Returns: undefined
+      }
+      signals_by_day: {
+        Args: { p_country?: string; p_hidden_crm?: string[]; p_since?: string }
+        Returns: {
+          day: string
+          n: number
+        }[]
       }
       source_copy_root: {
         Args: {
@@ -16345,6 +17154,14 @@ export type Database = {
       undo_disqualify: {
         Args: { p_lead_id: string; p_note?: string }
         Returns: undefined
+      }
+      undo_edition_details: {
+        Args: { p_ids: string[]; p_reason: string }
+        Returns: number
+      }
+      undo_edition_figures: {
+        Args: { p_ids: string[]; p_reason: string }
+        Returns: number
       }
       undo_event_rows: {
         Args: {

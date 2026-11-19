@@ -80,6 +80,7 @@ const JOB_INFO: Record<string, { name: string; schedule: string | null }> = {
   auto_accept: { name: "Auto-accept (all)", schedule: "After each read" },
   auto_accept_facts: { name: "Auto-accept: Facts", schedule: null },
   auto_accept_contacts: { name: "Auto-accept: Contact status", schedule: null },
+  auto_accept_events: { name: "Auto-accept: Speakers", schedule: null },
   auto_accept_names: { name: "Auto-accept: Name matches", schedule: null },
   auto_qualify: { name: "Auto-accept: MQL qualification", schedule: null },
 };

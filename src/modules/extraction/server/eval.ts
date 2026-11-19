@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { SCORER_VERSION, goldAgencyMatches, passesGate, scoreCase, summarise, type EvalScore, type ScoredRow, type ScorerVersion } from "../evals/score";
+import { canonicalDockRows } from "../evals/dock-canonical";
 import { answerSetUrls, checkAnswerSet } from "../rules/answer-check";
 import { ANSWER_QUESTIONS, answerSetSchema } from "../rules/answer-schema";
 import { KUNDLI_JSON_SCHEMA, kundliOutputSchema, kundliSystemPrompt, kundliUserMessage } from "../rules/kundli-doc";
@@ -43,12 +44,14 @@ export type GoldCase = z.infer<typeof goldCaseSchema>;
 export const goldSchema = z.object({ version: z.number(), note: z.string().optional(), cases: z.array(goldCaseSchema) });
 export type Gold = z.infer<typeof goldSchema>;
 
-export function loadGold(): Gold {
-  return goldSchema.parse(JSON.parse(fs.readFileSync(path.join(GOLD_DIR, "cases.json"), "utf8")));
+/** The test set: `gold/cases.json`, or another set in the same format (`--gold <file>`, e.g. `evals/dock/cases.json`). */
+export function loadGold(file?: string): Gold {
+  return goldSchema.parse(JSON.parse(fs.readFileSync(file ?? path.join(GOLD_DIR, "cases.json"), "utf8")));
 }
 
-export function goldPageText(c: GoldCase): string {
-  return fs.readFileSync(path.join(GOLD_DIR, c.page), "utf8");
+/** A case's page text; `page` is relative to its set's folder. */
+export function goldPageText(c: GoldCase, file?: string): string {
+  return fs.readFileSync(path.join(file ? path.dirname(file) : GOLD_DIR, c.page), "utf8");
 }
 
 type Log = (line: string) => void;
@@ -64,17 +67,25 @@ export type EvalReaderOptions = {
   saveRawDir?: string;
   /** Score saved raw outputs from `<dir>` instead of calling the model (a page with no file counts as failed). */
   fromRawDir?: string;
+  /** Another test set in the gold format (never recorded by the runner). */
+  goldFile?: string;
+  /** Score only these questions (expected, mustNot and proposed rows of other questions are left out). */
+  questions?: readonly string[];
+  /** Compare dock rows on the product's name (`evals/dock-canonical.ts`; the dock set only). */
+  canonicalDock?: boolean;
 };
 
 export async function evalReader(config: AiProviderConfig, model: string, body: string, log: Log = () => {}, opts: EvalReaderOptions = {}): Promise<EvalScore> {
-  const gold = loadGold();
+  const gold = loadGold(opts.goldFile);
   const scorer = opts.scorer ?? SCORER_VERSION;
+  const keep = <T extends { question: string }>(rows: T[]) => (opts.questions ? rows.filter((r) => opts.questions!.includes(r.question)) : rows); // safe: checked
+  const canon = <T extends ScoredRow>(rows: T[]) => (opts.canonicalDock ? canonicalDockRows(rows) : rows);
   const cases = opts.limit ? gold.cases.slice(0, opts.limit) : gold.cases;
   let failedCases = 0;
   if (opts.saveRawDir) fs.mkdirSync(opts.saveRawDir, { recursive: true });
   const scoreOne = async (c: GoldCase, index: number) => {
     const lines: string[] = [];
-    const text = goldPageText(c);
+    const text = goldPageText(c, opts.goldFile);
     // Exactly what production sends from reader v3 on: the page only (owner, 4 Nov 2026). Before, the eval named the
     // gold agency, which production never did, so scores read better than real use.
     const user = readerUserMessage({ url: c.url, title: null, text });
@@ -118,7 +129,7 @@ export async function evalReader(config: AiProviderConfig, model: string, body: 
       proposed = [];
     }
     const row = (e: GoldCase["expected"][number]) => ({ ...e, person: e.person ?? null });
-    const s = scoreCase(c.id, c.expected.map(row), proposed, text, { scorer, mustNot: (c.mustNot ?? []).map(row) });
+    const s = scoreCase(c.id, canon(keep(c.expected.map(row))), canon(keep(proposed)), text, { scorer, mustNot: canon(keep((c.mustNot ?? []).map(row))) });
     lines.push(`  ${c.id}: expected ${s.expected}, proposed ${s.proposed}, matched ${s.matched}, quotes ${s.quotesFound}/${s.proposed}, overstated ${s.overstated}, invented dates ${s.inventedDates}${scorer >= 2 ? `, rejected again ${s.rejectedProposed}` : ""}`);
     for (const m of s.missed) lines.push(`     missed  ${m.question}.${m.field}=${String(m.value)}`);
     for (const e of s.extra) lines.push(`     extra   ${e.question}.${e.field}=${String(e.value)} | ${e.words.slice(0, 100)}`);

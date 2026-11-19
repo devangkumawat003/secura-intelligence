@@ -1,0 +1,67 @@
+/** Scratch: pick the verifier test-set rows (hand-picked wrong would-accepts + owner rejections + a stratified sample of person-accepted rows). */
+import fs from "node:fs";
+import { rowKind, pageKind } from "/private/tmp/claude-501/-Users-flytbasemacbookm5-1-Git-secura-intelligence/85e8a945-86d2-4156-a6f0-9717408ced82/scratchpad/aa/classify.ts";
+const S = "/private/tmp/claude-501/-Users-flytbasemacbookm5-1-Git-secura-intelligence/85e8a945-86d2-4156-a6f0-9717408ced82/scratchpad";
+const crit = JSON.parse(fs.readFileSync("/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/extraction/evals/acceptance/criteria-2026-11-18.json", "utf8"));
+const choice = new Map<string, string>(crit.kinds.map((k: any) => [k.id, k.choice]));
+const all = JSON.parse(fs.readFileSync(`${S}/aa3/rows-all.json`, "utf8"));
+const pre = JSON.parse(fs.readFileSync(`${S}/aa/analysis.json`, "utf8"));
+const WRONG = [0,5,6,7,8,10,15,16,17,18,20,22,26,31,33,37,38,39,41,43,44,45,50,51,52,53,54,57,61,67,70,71,73,74,75,76,77,81,85,86,88,89,91,100,101,103,104,105,106,107,109,111,112,113,116,118,119,121,124,125,126,127,128,131,132,134,135,136,137,138,140,141,143,161,162,163,164,165,169,180,181,182,183,184,185,186,199,201,202,204,205,206,208,209,213,214,215,216,217,218,219,221,222,223,226,227,229,230,231,233,234,236,237,238,240,242,249,250,253,257,259,262,266,267,278,289,290,293,295];
+const OWNER10 = new Set([267,163,116,226,135,222,236,182,183,237]);
+const byId = new Map<string, any>(all.rows.map((r: any) => [r.id, r]));
+const picks: { id: string; label: "rejected" | "accepted"; why: string; kind: string | null }[] = [];
+for (const i of WRONG) {
+  const w = pre.wrongExamples[i];
+  const k = w.choice === "reject" && w.kind ? w.kind : w.pageKind;
+  picks.push({ id: w.rowId, label: "rejected", why: OWNER10.has(i) ? "preview: ten wrong would-accepts" : "preview: would-accept in a reject kind (hand-checked)", kind: k });
+}
+for (const r of all.rows) if (r.status === "rejected" && r.reason_note !== "the name was dismissed") picks.push({ id: r.id, label: "rejected", why: `owner rejected (${r.reason})`, kind: null });
+const wrongPages = new Set(picks.map((p) => byId.get(p.id)?.source_item_id));
+// Accepted: person-decided, on an account, not an image, not a reject kind under the criteria (stale accepts under the 19 Nov rules).
+const users = all.users as Record<string, string>;
+const cand = all.rows.filter((r: any) => ["accepted", "edited"].includes(r.status) && r.account_id && r.source_item?.capture_kind !== "image" && r.field !== "contact_status");
+const ok: any[] = [];
+for (const r of cand) {
+  const page = r.source_item ? { url: r.source_item.url, title: r.source_item.title, capture_kind: r.source_item.capture_kind, publish_date: r.source_item.publish_date } : null;
+  const q = r.question === "date" ? "date" : r.question;
+  const kind = rowKind({ question: q, field: r.field, value: r.value, words: r.words, personName: r.person_id ? all.people[r.person_id] : null }, page);
+  const pk = pageKind(page);
+  if ((kind && choice.get(kind) === "reject") || choice.get(pk) === "reject") continue;
+  ok.push({ r, kind });
+}
+// hash order (stable)
+const h = (s: string) => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0; return x; };
+const byPage = new Map<string, any[]>();
+for (const o of ok) byPage.set(o.r.source_item_id, [...(byPage.get(o.r.source_item_id) ?? []), o]);
+const target: Record<string, number> = { stage: 55, people: 45, money: 35, date: 30, dock: 30 };
+const got: Record<string, number> = { stage: 0, people: 0, money: 0, date: 0, dock: 0 };
+const perCountry = new Map<string, number>();
+const owner = ok.filter((o) => users[o.r.decided_by]?.startsWith("devang"));
+const chosenPages = new Set<string>();
+const take = (pid: string) => {
+  chosenPages.add(pid);
+  for (const o of (byPage.get(pid) ?? []).slice(0, 8)) {
+    picks.push({ id: o.r.id, label: "accepted", why: users[o.r.decided_by]?.startsWith("devang") ? "owner accepted" : "accepted in review (delegated reviewer)", kind: o.kind });
+    got[o.r.question] = (got[o.r.question] ?? 0) + 1;
+  }
+};
+for (const o of owner) if (!chosenPages.has(o.r.source_item_id)) take(o.r.source_item_id);
+// country of a page = its first row's account country (from decisions files is heavier; use account id prefix map from preview)
+const accCountry = new Map<string, string>();
+for (const f of fs.readdirSync(`${S}/aa/decisions-today`).filter((f) => /^[a-z]{2}\.json$/.test(f))) { const d = JSON.parse(fs.readFileSync(`${S}/aa/decisions-today/${f}`, "utf8")); for (const a of d.accounts) accCountry.set(a.accountId, a.country); }
+const pages = [...byPage.keys()].filter((p) => !wrongPages.has(p)).sort((a, b) => h(a) - h(b));
+for (let round = 0; round < 2000; round++) {
+  const need = Object.keys(target).filter((q) => got[q]! < target[q]!).sort((a, b) => got[a]! / target[a]! - got[b]! / target[b]!);
+  const q = need[0];
+  if (!q) break;
+  const pid = pages.find((p) => !chosenPages.has(p) && (byPage.get(p) ?? []).some((o) => o.r.question === q) && (byPage.get(p) ?? []).length <= 8 && (perCountry.get(accCountry.get(byPage.get(p)![0].r.account_id) ?? "XX") ?? 0) < 6);
+  if (!pid) { target[q] = got[q]!; continue; }
+  const cc = accCountry.get(byPage.get(pid)![0].r.account_id) ?? "XX";
+  perCountry.set(cc, (perCountry.get(cc) ?? 0) + 1);
+  take(pid);
+}
+const out = picks.map((p) => ({ ...p, page: byId.get(p.id)?.source_item_id, question: byId.get(p.id)?.question }));
+fs.writeFileSync(`${S}/vd/picks.json`, JSON.stringify(out, null, 1));
+const c = (l: string) => { const m: Record<string, number> = {}; for (const p of out.filter((x) => x.label === l)) m[p.question] = (m[p.question] ?? 0) + 1; return m; };
+console.log("rejected", out.filter((p) => p.label === "rejected").length, JSON.stringify(c("rejected")), "pages", new Set(out.filter((p) => p.label === "rejected").map((p) => p.page)).size);
+console.log("accepted", out.filter((p) => p.label === "accepted").length, JSON.stringify(c("accepted")), "pages", chosenPages.size, "owner", owner.length, JSON.stringify(Object.fromEntries(perCountry)));

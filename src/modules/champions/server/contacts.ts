@@ -7,7 +7,7 @@ import { requireUser } from "@/shared/auth/session";
 import { selectAll } from "@/shared/paging";
 import { createClient } from "@/shared/supabase/server";
 import { countContactViews, safeSearch, type ContactStatusFilter, type ContactView } from "../rules/contacts";
-import { CONTACT_EMAIL_STATES, CONTACT_STATUSES, type ContactEmailState, type ContactStatus } from "../rules/vocab";
+import { CONTACT_EMAIL_STATES, CONTACT_STATUS_ORIGINS, CONTACT_STATUSES, type ContactEmailState, type ContactStatus, type ContactStatusOrigin } from "../rules/vocab";
 
 // Contacts list and record (rule 9.6, S-local-33, boards V7_Contacts /
 // V7_Contact / V7_ContactActivity / V7_ContactHistory). Reads `v_contact_list`
@@ -30,7 +30,7 @@ const rowSchema = z.object({
   owner_user_id: z.uuid().nullable(),
   champion_id: z.uuid().nullable(),
   contact_status: statusSchema,
-  contact_status_origin: z.enum(["manual", "ai"]).nullable().catch(null),
+  contact_status_origin: z.enum(CONTACT_STATUS_ORIGINS).nullable().catch(null),
   contact_status_set_by: z.uuid().nullable(),
   contact_status_set_at: z.string().nullable(),
   ai_proposed_status: statusSchema,
@@ -57,7 +57,7 @@ export type ContactRow = {
   tier: number | null;
   championId: string | null;
   status: ContactStatus | null;
-  origin: "manual" | "ai" | null;
+  origin: ContactStatusOrigin | null;
   setBy: string | null;
   setAt: string | null;
   aiProposed: ContactStatus | null;

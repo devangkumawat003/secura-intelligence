@@ -43,8 +43,8 @@ export type ContactStatus = (typeof CONTACT_STATUSES)[number];
 /** Rule 9.12 "We can approach": the statuses that can back a lead. */
 export const APPROACHABLE_CONTACT_STATUSES: readonly ContactStatus[] = ["champion", "decision_maker"];
 
-/** Where a contact status came from (`champion.contact_status_origin`). */
-export const CONTACT_STATUS_ORIGINS = ["manual", "ai"] as const;
+/** Where a contact status came from (`champion.contact_status_origin`; `rule` = the Auto-accept job from an accepted fact, S-local-96). */
+export const CONTACT_STATUS_ORIGINS = ["manual", "ai", "rule"] as const;
 export type ContactStatusOrigin = (typeof CONTACT_STATUS_ORIGINS)[number];
 
 /** Email state shown on Contacts (`v_contact_list.email_state`). */

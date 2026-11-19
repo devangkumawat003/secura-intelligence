@@ -10,6 +10,9 @@ import { WITH_SALES_COLUMNS, withSalesAccountIds } from "@/shared/with-sales";
 import { selectAll, selectIn } from "@/shared/paging";
 import { AUTO_ACCEPT_POLICY, contactStatusEligibility, jobCheckFromPage, nameAutoLink, type AutoAcceptSkip } from "../rules/auto-accept";
 import { rotationOrder, type Look, type QueueCandidate } from "../rules/auto-accept-queue";
+import { jobNeedsCheck, ruleReason } from "../rules/contact-status-rule";
+import { planContactStatuses, type SimulatedFact } from "./contact-status-plan";
+import { planEventFacts, simulatedFactsOf, writeEventFact } from "./event-facts";
 
 /**
  * The Auto-accept job (owner decision 23, S-local-51). It signs in as the Auto-accept user
@@ -18,7 +21,9 @@ import { rotationOrder, type Look, type QueueCandidate } from "../rules/auto-acc
  * the `x-accept-batch` header; each account then shows "Added automatically" with Keep and Undo.
  *
  * Order per run: names (auto_accept_names) → facts and job checks (auto_accept_facts) → contact status
- * (auto_accept_contacts, off until a reader prompt with contact status passes the gate) → MQL
+ * (auto_accept_contacts: AI contact-status suggestions, then the contact-status rule over accepted facts, S-local-96:
+ * Champion / Decision maker with origin `rule` and the fact it rests on, MQL accounts first, then a job check from
+ * the newest dated proof) → MQL
  * (auto_qualify, qualify_lead with "Qualified automatically", which runs lead_gate). The master switch
  * `auto_accept` is checked by job_begin; a missing switch row counts as off.
  *
@@ -27,7 +32,7 @@ import { rotationOrder, type Look, type QueueCandidate } from "../rules/auto-acc
  */
 export const AUTO_ACCEPT_JOB = "auto_accept";
 export const AUTO_ACCEPT_EMAIL = "auto-accept@flytbase.com";
-export const AUTO_ACCEPT_SWITCHES = ["auto_accept_facts", "auto_accept_contacts", "auto_accept_names", "auto_qualify"] as const;
+export const AUTO_ACCEPT_SWITCHES = ["auto_accept_facts", "auto_accept_contacts", "auto_accept_events", "auto_accept_names", "auto_qualify"] as const;
 type SubSwitch = (typeof AUTO_ACCEPT_SWITCHES)[number];
 
 type Db = ReturnType<typeof createAdminClient>;
@@ -38,6 +43,8 @@ export type AutoAcceptJobOptions = {
   dry?: boolean;
   /** With `dry` only: preview as if the master switch and the facts / names / qualify switches were on (contact statuses keep their stored switch). */
   preview?: boolean;
+  /** With `dry` only: preview the speakers step and the contact lane as if `auto_accept_events` and `auto_accept_contacts` were on (S-local-96/97). */
+  previewContacts?: boolean;
   /** Accounts with open AI suggestions handled per run (rotation: not looked at since their newest suggestion first, S-local-89). */
   maxAccounts?: number;
   /** Pending names looked at per run (same rotation). */
@@ -54,6 +61,10 @@ export type AutoAcceptAccountReport = {
   skippedDetail?: Record<string, number>;
   jobChecks: number;
   contacts: number;
+  /** Facts from kept event talks (S-local-97): who, which kind, the words, done or not. */
+  eventFacts?: { appearanceId: string; personName: string; kind: "talk" | "title"; summary: string; ok: boolean; claimId?: string; verifiedByRule?: boolean; message?: string }[];
+  /** Contact statuses from the rule (S-local-96): who, which status, the words it read, the job check. */
+  contactStatuses?: { personId: string; personName: string; status: string; why: string; matched: string; basisClaimId: string; jobCheck: string | null; ok: boolean; message?: string }[];
   mql: string | null;
 };
 
@@ -64,7 +75,7 @@ export type AutoAcceptJobResult = {
   switches: Record<SubSwitch, boolean>;
   names: { mentionId: string; rawText: string; accountId: string | null; decision: string }[];
   accounts: AutoAcceptAccountReport[];
-  totals: { batches: number; facts: number; names: number; jobChecks: number; contacts: number; mqls: number; failed: number };
+  totals: { batches: number; facts: number; names: number; jobChecks: number; contacts: number; mqls: number; failed: number; eventFacts?: number };
 };
 
 const noSession = { persistSession: false, autoRefreshToken: false };
@@ -74,7 +85,7 @@ function emptyResult(dry: boolean, outcome: AutoAcceptJobResult["outcome"], mess
     outcome,
     message,
     dry,
-    switches: switches ?? { auto_accept_facts: false, auto_accept_contacts: false, auto_accept_names: false, auto_qualify: false },
+    switches: switches ?? { auto_accept_facts: false, auto_accept_contacts: false, auto_accept_events: false, auto_accept_names: false, auto_qualify: false },
     names: [],
     accounts: [],
     totals: { batches: 0, facts: 0, names: 0, jobChecks: 0, contacts: 0, mqls: 0, failed: 0 },
@@ -213,7 +224,8 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
   let result = emptyResult(dry, "succeeded", "");
   try {
     const stored = await loadSwitches(admin);
-    const switches = dry && opts.preview ? { ...stored, auto_accept_facts: true, auto_accept_names: true, auto_qualify: true } : stored;
+    const previewed = dry && opts.preview ? { ...stored, auto_accept_facts: true, auto_accept_names: true, auto_qualify: true } : stored;
+    const switches = dry && opts.previewContacts ? { ...previewed, auto_accept_contacts: true, auto_accept_events: true } : previewed;
     result = emptyResult(dry, "succeeded", "", switches);
     const bot = await signInBot();
     if ("error" in bot) {
@@ -354,6 +366,40 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
       if (!dry) await recordLooks(admin, "account", accountLooks, job?.runId ?? null);
     }
 
+    // 2b. Speakers (S-local-97): kept event talks become facts, MQL accounts first; at most maxAccounts accounts.
+    let simulated: SimulatedFact[] = [];
+    if (switches.auto_accept_events) {
+      const eventPlan = await planEventFacts(admin, { now: new Date(), country });
+      const taken = new Set<string>();
+      const chosen = eventPlan.items.filter((i) => {
+        if (!taken.has(i.accountId) && taken.size >= maxAccounts) return false;
+        taken.add(i.accountId);
+        return true;
+      });
+      if (dry) simulated = simulatedFactsOf(chosen);
+      for (const item of chosen) {
+        let report = result.accounts.find((r) => r.accountId === item.accountId);
+        if (!report) {
+          report = { accountId: item.accountId, accountName: item.accountName, facts: [], skipped: {}, jobChecks: 0, contacts: 0, mql: null };
+          result.accounts.push(report);
+        }
+        const lines = (kinds: { kind: "talk" | "title"; ok: boolean; claimId?: string; verifiedByRule?: boolean; message?: string }[]) =>
+          kinds.map((k) => ({ appearanceId: item.appearanceId, personName: item.personName, summary: k.kind === "talk" ? (item.talk?.summary ?? "") : (item.title?.roleTitle ?? ""), ...k }));
+        if (dry) {
+          report.eventFacts = [...(report.eventFacts ?? []), ...lines([...(item.talk ? [{ kind: "talk" as const, ok: true }] : []), ...(item.title ? [{ kind: "title" as const, ok: true }] : [])])];
+          continue;
+        }
+        const b = await batchFor(item.accountId);
+        touched.add(item.accountId);
+        const written = await writeEventFact(b, item);
+        for (const w of written) {
+          if (w.ok) result.totals.eventFacts = (result.totals.eventFacts ?? 0) + 1;
+          else if (w.message !== "decided before (rejected or undone)") result.totals.failed += 1;
+        }
+        report.eventFacts = [...(report.eventFacts ?? []), ...lines(written)];
+      }
+    }
+
     // 3. Contact status ------------------------------------------------------------------------------------
     if (switches.auto_accept_contacts) {
       const { data, error } = await admin
@@ -391,6 +437,58 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
           report.contacts += 1;
           result.totals.contacts += 1;
         }
+      }
+
+      // 3b. The contact-status rule over accepted facts (S-local-96). Accounts this run touched first, then MQL
+      // accounts (Verified DJI dock, open DJI dock suggestions), then the rest in rotation; at most maxAccounts accounts.
+      const now = new Date();
+      const plan = await planContactStatuses(admin, { now, country, first: [...touched], simulated });
+      const taken = new Set<string>();
+      for (const item of plan.items) {
+        if (!taken.has(item.accountId) && taken.size >= maxAccounts) continue;
+        taken.add(item.accountId);
+        let report = result.accounts.find((r) => r.accountId === item.accountId);
+        if (!report) {
+          report = { accountId: item.accountId, accountName: item.accountName, facts: [], skipped: {}, jobChecks: 0, contacts: 0, mql: null };
+          result.accounts.push(report);
+        }
+        const s = item.suggestion;
+        const line = { personId: item.personId, personName: item.personName, status: s.status, why: s.why, matched: s.matched, basisClaimId: s.basisClaimId, jobCheck: item.jobCheck?.day ?? null, ok: true };
+        if (dry) {
+          report.contacts += 1;
+          if (item.jobCheck) report.jobChecks += 1;
+          report.contactStatuses = [...(report.contactStatuses ?? []), line];
+          continue;
+        }
+        const b = await batchFor(item.accountId);
+        touched.add(item.accountId);
+        const reason = ruleReason(s);
+        const res = item.championId
+          ? await b.rpc("set_contact_status", { p_champion_id: item.championId, p_status: s.status, p_reason: reason, p_basis_claim_id: s.basisClaimId })
+          : await b.rpc("add_contact", { p_person_id: item.personId, p_account_id: item.accountId, p_status: s.status, p_reason: reason, p_basis_claim_id: s.basisClaimId });
+        if (res.error) {
+          result.totals.failed += 1;
+          report.contactStatuses = [...(report.contactStatuses ?? []), { ...line, ok: false, message: res.error.hint ?? res.error.message }];
+          continue;
+        }
+        report.contacts += 1;
+        result.totals.contacts += 1;
+        // The job check (S-local-61): the status trigger may already have checked it from the Verified proof.
+        let checked: string | null = null;
+        if (item.jobCheck) {
+          const { data: job, error: jobError } = await admin.from("employment").select("last_verified_at").eq("id", item.employmentId).maybeSingle();
+          if (jobError) throw new Error(`job check: ${jobError.message}`);
+          if (jobNeedsCheck(job?.last_verified_at ?? null, now)) {
+            const v = await b.rpc("verify_employment", { p_employment_id: item.employmentId, p_claim_id: item.jobCheck.claimId, p_reason: "job check from the contact's newest dated proof" });
+            if (v.error) result.totals.failed += 1;
+            else {
+              checked = item.jobCheck.day;
+              report.jobChecks += 1;
+              result.totals.jobChecks += 1;
+            }
+          }
+        }
+        report.contactStatuses = [...(report.contactStatuses ?? []), { ...line, jobCheck: checked }];
       }
     }
 

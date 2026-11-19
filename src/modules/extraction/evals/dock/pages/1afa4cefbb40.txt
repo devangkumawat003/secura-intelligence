@@ -1,0 +1,189 @@
+https://www.contractsfinder.service.gov.uk/Published/Notice/releases/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191.json
+https://www.contractsfinder.service.gov.uk/Published/Notice/releases/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191.json
+
+{
+"uri": "https://www.contractsfinder.service.gov.uk/Published/Notice/releases/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191.json",
+"publishedDate": "2025-09-16T09:35:16+01:00",
+"publisher": {
+"name": "Cabinet Office",
+"scheme": "GB-GOR",
+"uid": "D2",
+"uri": "https://www.gov.uk/government/organisations/cabinet-office"
+},
+"version": "1.1",
+"extensions": [
+"https://standard.open-contracting.org/profiles/eu/master/en/extension.json",
+"https://raw.githubusercontent.com/portaledcahn/ocds_tenderDatePublished_extension/master/extension.json",
+"https://raw.githubusercontent.com/open-contracting-extensions/ocds_budget_breakdown_extension/master/extension.json",
+"https://raw.githubusercontent.com/Crown-Commercial-Service/ocds_awards_datePublished_extension/main/extension.json",
+"https://raw.githubusercontent.com/Crown-Commercial-Service/ocds_partyDetails_vcse_extension/main/extension.json",
+"https://raw.githubusercontent.com/Crown-Commercial-Service/ocds_tender_suitability_extension/main/extension.json",
+"https://raw.githubusercontent.com/open-contracting-extensions/ocds_pagination_extension/master/extension.json"
+],
+"license": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+"publicationPolicy": "https://www.gov.uk/government/publications/open-contracting",
+"releases": [
+{
+"ocid": "ocds-b5fd17-b39d58bc-03d6-44e4-8292-e3d7b43d5404",
+"id": "fdfbfc7b-66e1-4a23-b9b1-d5c40168e191-863409",
+"language": "en",
+"date": "2025-09-16T09:35:16+01:00",
+"tag": [
+"award"
+],
+"initiationType": "tender",
+"tender": {
+"id": "BTPCON1017",
+"title": "Project Falcon DJI Drone In a Box (DIAB) Hardware and Associated Support",
+"description": "DJI Dock 3 + M4TD Drone In a Box (DIAB) Hardware and Associated Support pursuant to Framework Agreement Ref Y23046 Emergency Response, Rescue Equipment and Associated Services: Lot 4 Drones and Thermal Camera Imaging.\r\nThe requirement is for supply of ten plus (10+) Drones in a Box (DIAB), together with associated hardware and support.\r\n\r\nMaintenance of Dock 3 & M4TD carried out by a DJI-certified Dock technician every minimum service interval.\r\n\r\nThe DJI Dock 3 and Matrice 4TD DIAB Warranty\r\n\r\nOther associated equipment.",
+"status": "complete",
+"classification": {
+"scheme": "CPV",
+"id": "34144200",
+"description": "Vehicles for the emergency services"
+},
+"additionalClassifications": [
+{
+"scheme": "CPV",
+"id": "34221200",
+"description": "Mobile emergency units"
+},
+{
+"scheme": "CPV",
+"id": "34700000",
+"description": "Aircraft and spacecraft"
+},
+{
+"scheme": "CPV",
+"id": "35100000",
+"description": "Emergency and security equipment"
+},
+{
+"scheme": "CPV",
+"id": "35612500",
+"description": "Search and rescue helicopters"
+},
+{
+"scheme": "CPV",
+"id": "72212130",
+"description": "Aviation ground support and test software development services"
+}
+],
+"items": [
+{
+"id": "1",
+"deliveryAddresses": [
+{
+"region": "England",
+"countryName": "United Kingdom"
+}
+]
+}
+],
+"value": {
+"amount": 286587,
+"currency": "GBP"
+},
+"procurementMethod": "selective",
+"procurementMethodDetails": "Call-off from a framework agreement",
+"tenderPeriod": {
+"endDate": "2025-06-05T12:00:00+01:00"
+},
+"contractPeriod": {
+"startDate": "2025-09-03T00:00:00+01:00",
+"endDate": "2028-09-02T23:59:59+01:00"
+},
+"suitability": {
+"sme": true,
+"vcse": true
+},
+"mainProcurementCategory": "goods"
+},
+"parties": [
+{
+"id": "GB-SRS-sid4gov.cabinetoffice.gov.uk/pH2E93Mx",
+"name": "British Transport Police",
+"identifier": {
+"legalName": "British Transport Police",
+"scheme": "GB-SRS",
+"id": "sid4gov.cabinetoffice.gov.uk/pH2E93Mx"
+},
+"address": {
+"streetAddress": "200 Buckingham Palace Road",
+"locality": "London",
+"postalCode": "SW1W 9TJ",
+"countryName": "England"
+},
+"contactPoint": {
+"name": "Cynthia Crawford",
+"email": "cynthia.crawford@btp.police.uk",
+"telephone": "07515332625"
+},
+"details": {
+"url": "https://www.btp.police.uk/"
+},
+"roles": [
+"buyer"
+]
+},
+{
+"id": "GB-COH-04260219",
+"name": "iRed Limited",
+"identifier": {
+"legalName": "iRed Limited",
+"scheme": "GB-COH",
+"id": "04260219"
+},
+"address": {
+"streetAddress": "Unit 6, The Old Flour Mill, Queen Street, Emsworth, Hampshire, PO10 7BT"
+},
+"details": {
+"scale": "sme",
+"vcse": false
+},
+"roles": [
+"supplier"
+]
+}
+],
+"buyer": {
+"id": "GB-SRS-sid4gov.cabinetoffice.gov.uk/pH2E93Mx",
+"name": "British Transport Police"
+},
+"awards": [
+{
+"id": "ocds-b5fd17-b39d58bc-03d6-44e4-8292-e3d7b43d5404-1",
+"status": "active",
+"date": "2025-09-03T00:00:00+01:00",
+"datePublished": "2025-09-16T09:35:16+01:00",
+"value": {
+"amount": 286587,
+"currency": "GBP"
+},
+"suppliers": [
+{
+"id": "GB-COH-04260219",
+"name": "iRed Limited"
+}
+],
+"contractPeriod": {
+"startDate": "2025-09-03T00:00:00+01:00",
+"endDate": "2028-09-02T23:59:59+01:00"
+},
+"description": "Framework Agreement \r\nKCS EMERGENCY RESPONSE, RESCUE EQUIPMENT AND ASSOCIATED SERVICES FRAMEWORK Y23046\r\nLot 4 Drones and Thermal Camera Imaging",
+"documents": [
+{
+"id": "1",
+"documentType": "awardNotice",
+"description": "Awarded contract notice on Contracts Finder",
+"url": "https://www.contractsfinder.service.gov.uk/Notice/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191",
+"datePublished": "2025-09-16T09:35:16+01:00",
+"format": "text/html",
+"language": "en"
+}
+]
+}
+]
+}
+]
+}

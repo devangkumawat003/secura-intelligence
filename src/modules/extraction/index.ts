@@ -112,6 +112,19 @@ export {
   type UndoPauseDecision,
   type UndoPauseParams,
 } from "./rules/auto-accept";
+export {
+  matchHeadTitle,
+  suggestContactStatus,
+  spokeAtDroneEvent,
+  showsDroneWork,
+  jobCheckFact,
+  jobNeedsCheck,
+  contactStatusRank,
+  SPEAKER_MONTHS,
+  type StatusFact,
+  type StatusSuggestion,
+  type StatusSkip,
+} from "./rules/contact-status-rule";
 export { stageGuard, namesDrone, autoAcceptDateProblem, type StageGuardRefusal, type StageGuardResult, type StageKind, type DateRefusal } from "./rules/stage-guard";
 export { moneyGuard, namesDroneForMoney, isTenderRegisterUrl, DRONE_CPV_CODES, type MoneyGuardRefusal, type MoneyGuardResult, type MoneyNotice } from "./rules/money-guard";
 export { rotationOrder, isFresh, type QueueCandidate, type Look, type LookOutcome } from "./rules/auto-accept-queue";

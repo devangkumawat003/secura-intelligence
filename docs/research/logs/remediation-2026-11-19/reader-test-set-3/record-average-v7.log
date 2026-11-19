@@ -1,0 +1,53 @@
+{
+ "precision": 0.476,
+ "recall": 0.558,
+ "quotesFound": 1,
+ "overstated": 0,
+ "inventedDates": 0,
+ "rejectedProposed": 0,
+ "cases": 120,
+ "scorer": 3,
+ "goldVersion": 3,
+ "runs": 3,
+ "runScores": [
+  {
+   "precision": 0.482,
+   "recall": 0.586,
+   "quotesFound": 1,
+   "overstated": 0,
+   "inventedDates": 0,
+   "rejectedProposed": 0,
+   "cases": 120,
+   "scorer": 3,
+   "goldVersion": 3
+  },
+  {
+   "precision": 0.475,
+   "recall": 0.539,
+   "quotesFound": 1,
+   "overstated": 0,
+   "inventedDates": 0,
+   "rejectedProposed": 0,
+   "cases": 120,
+   "scorer": 3,
+   "goldVersion": 3
+  },
+  {
+   "precision": 0.472,
+   "recall": 0.549,
+   "quotesFound": 1,
+   "overstated": 0,
+   "inventedDates": 0,
+   "rejectedProposed": 0,
+   "cases": 120,
+   "scorer": 3,
+   "goldVersion": 3
+  }
+ ],
+ "fromRaw": [
+  "/Users/flytbasemacbookm5-1/Git/secura-intelligence/docs/research/logs/remediation-2026-11-19/phase7-eval/raw/v7-try1",
+  "/Users/flytbasemacbookm5-1/Git/secura-intelligence/docs/research/logs/remediation-2026-11-19/phase7-eval/raw/v7-try2",
+  "/Users/flytbasemacbookm5-1/Git/secura-intelligence/docs/research/logs/remediation-2026-11-19/phase7-eval/raw/v7-try3"
+ ]
+}
+Recorded the average of 3 runs on reader-v6 (draft).

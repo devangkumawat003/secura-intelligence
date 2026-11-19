@@ -197,6 +197,39 @@ describe("trial words cap the stage at Pilot (remediation plan Phase 7, 19 Nov 2
     expect(trialPhrases(words)).toEqual([]);
   });
 
+  // Owner, 19 Nov 2026: a finished trial or test is Pilot, not Ended; Ended means the programme itself stopped.
+  it.each([
+    ["en", "The force finished testing the docks in March."],
+    ["en", "The trial ended after six months."],
+    ["en", "The pilot project came to an end in 2024."],
+    ["pl", "Tatrzańskie ochotnicze pogotowie ratunkowe zakończyło testy nowych stacji dokujących dla dronów."],
+    ["de", "Die Testphase ist abgeschlossen."],
+    ["de", "Der Pilotversuch der Feuerwehr wurde beendet."],
+    ["da", "Med forsøgsordningen afsluttet, kan vi også begynde at kigge ind i de fremtidige perspektiver"],
+    ["no", "Prøveprosjektet med droner er avsluttet."],
+    ["nl", "Het proefproject met drones is afgerond."],
+    ["fr", "La phase d'expérimentation est terminée."],
+    ["es", "Finalizó la prueba piloto con drones."],
+  ])("%s ended on trial words → pilot: %s", (_lang, words) => {
+    expect(stageCapForWords("ended", words)).toMatchObject({ stage: "pilot", why: "trial" });
+    expect(stageForWords("ended", words)).toBe("pilot");
+  });
+
+  it.each([
+    ["the programme stopped", "The force stopped its drone programme in 2024."],
+    ["a service ended", "Politiet har avsluttet bruken av droner i Oslo."],
+    ["a contract ended", "The drone contract ended in May."],
+    ["a false friend (court trial)", "The drone unit was disbanded after the murder trial."],
+    ["a false friend (drone pilots)", "Drone pilots flew until the service ended."],
+  ])("ended without trial words stays ended: %s", (_c, words) => {
+    expect(stageCapForWords("ended", words)).toBeNull();
+    expect(stageForWords("ended", words)).toBe("ended");
+  });
+
+  it("future words never move an Ended", () => {
+    expect(stageCapForWords("ended", "The force will end its drone programme next year.")).toBeNull();
+  });
+
   it("future words win over trial words (Intent below Pilot); other stages are never capped", () => {
     expect(stageCapForWords("deployed", "Die Polizei will die Drohnen ab 2027 im Testbetrieb erproben")).toMatchObject({ stage: "intent", why: "future" });
     expect(stageCapForWords("pilot", "a trial that will start in May")).toBeNull();

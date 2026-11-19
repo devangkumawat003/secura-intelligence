@@ -1,0 +1,197 @@
+/**
+ * READ-ONLY replay (19 Nov 2026, deleted after use; kept as .txt in the log folder): Auto-accept's fact planning on the
+ * candidates fetched for autoaccept-money-checked (plan of 19 Nov 05:16 UTC), with the second reader's verdicts
+ * replaced by a candidate prompt's verdicts, computed in memory. Nothing is written to the database.
+ *   pass1 <plan-all.json> <out-dir>          groups that would be accepted if every row were ok → candidates.json
+ *   pass2 <out-dir> <prompt.md> [--concurrency 3]   the prompt on every candidate page → verdicts.json (resumable)
+ *   pass3 <plan-all.json> <out-dir> [verdicts.json] the plan again with those verdicts → <out-dir>/plan-all.json
+ * Rows are loaded by id whatever their status now (the Auto-accept switch went on during this work; rows it accepted
+ * since are listed in candidates.json › acceptedSince).
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { loadEnv, serviceClient } from "/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/seed/lib";
+
+const [mode, a1, a2, a3] = process.argv.slice(2);
+const db = serviceClient(loadEnv());
+(globalThis as { __SEED_CLIENT__?: unknown }).__SEED_CLIENT__ = db;
+await import("/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/accounts/server.ts");
+const { ANSWER_COLUMNS, answerRowSchema, toAnswer } = await import("/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/accounts/server/review.ts");
+const { groupAnswers } = await import("/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/accounts/rules/answers.ts");
+const { factEligibility } = await import("/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/extraction/rules/auto-accept.ts");
+const { factCandidateOf } = await import("/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/accounts/server/accept-core.ts");
+const { loadNoticesWith } = await import("/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/tenders/server/notices.ts");
+
+type PlanRow = { id: string; field: string; value: unknown; words: string; verdict: string | null; verifierReason: string | null; sourceItemId: string; createdAt: string; personId: string | null; role: "fact" | "date" };
+type PlanGroup = { accountId: string; key: string; question: string; moneyKind: string | null; verdict: string | null; accept: boolean; why: string | null; detail: string | null; acceptMissedOk: boolean; whyMissedOk: string | null; detailMissedOk: string | null; personId: string | null; fields: Record<string, unknown>; notice: unknown; page: unknown; sourceItemId: string; rows: PlanRow[]; minCreated: string; [k: string]: unknown };
+type Plan = { at: string; accountsTotal: number; order: { accountId: string }[]; groups: PlanGroup[]; errors: unknown[] };
+
+async function loadRows(ids: string[]) {
+  const out: unknown[] = [];
+  for (let i = 0; i < ids.length; i += 150) {
+    const { data, error } = await db.from("research_answer").select(ANSWER_COLUMNS).in("id", ids.slice(i, i + 150));
+    if (error) throw new Error(error.message);
+    out.push(...(data ?? []));
+  }
+  return out.map((r) => toAnswer(answerRowSchema.parse(r)));
+}
+
+/** Re-plan one account's groups (the plan's rows, any status), with verdicts overridden by `verdictOf` when given. */
+async function replanAccount(accountId: string, planGroups: PlanGroup[], verdictOf?: (id: string, old: string | null) => string | null) {
+  const ids = planGroups.flatMap((g) => g.rows.map((r) => r.id));
+  let answers = await loadRows(ids);
+  if (verdictOf) answers = answers.map((a) => ({ ...a, verdict: verdictOf(a.id, a.verdict) as typeof a.verdict }));
+  const groups = groupAnswers(answers);
+  const conflicts = new Set(planGroups.filter((g) => g.why === "conflict").map((g) => g.key));
+  const moneyPages = groups.filter((g) => g.question === "money").map((g) => g.sourceItemId);
+  const notices = moneyPages.length ? await loadNoticesWith(db as never, moneyPages) : new Map();
+  return groups.map((g) => {
+    const cand = factCandidateOf(g, accountId, conflicts, notices);
+    return { g, cand, decision: factEligibility(cand), ifOk: factEligibility({ ...cand, verdict: "ok" }), notice: notices.get(g.sourceItemId) ?? null };
+  });
+}
+
+async function pool<T>(items: T[], n: number, fn: (x: T, i: number) => Promise<void>) {
+  let next = 0;
+  await Promise.all(Array.from({ length: n }, async () => { for (let i = next++; i < items.length; i = next++) await fn(items[i] as T, i); }));
+}
+
+if (mode === "pass1") {
+  const plan = JSON.parse(fs.readFileSync(a1!, "utf8")) as Plan;
+  const outDir = a2!;
+  fs.mkdirSync(outDir, { recursive: true });
+  const byAcc = new Map<string, PlanGroup[]>();
+  for (const g of plan.groups) byAcc.set(g.accountId, [...(byAcc.get(g.accountId) ?? []), g]);
+  const cands: { accountId: string; key: string; question: string; rows: { id: string; sourceItemId: string; status?: string }[]; acceptNow: boolean }[] = [];
+  let done = 0;
+  await pool([...byAcc], 6, async ([acc, gs]) => {
+    for (let t = 0; ; t++) {
+      try {
+        for (const x of await replanAccount(acc, gs)) {
+          if (!x.ifOk.ok) continue;
+          const rows = [...x.g.answers, ...(x.g.date ? [x.g.date] : [])].map((a) => ({ id: a.id, sourceItemId: a.sourceItemId }));
+          cands.push({ accountId: acc, key: x.g.key, question: x.g.question, rows, acceptNow: x.decision.ok });
+        }
+        break;
+      } catch (e) {
+        if (t >= 2) { console.error(acc, e); break; }
+        await new Promise((r) => setTimeout(r, 2000));
+      }
+    }
+    if (++done % 200 === 0) console.error(`${done}/${byAcc.size}`);
+  });
+  // Rows accepted since the plan (the switch went on): status + accept_batch_id now.
+  const rowIds = [...new Set(cands.flatMap((c) => c.rows.map((r) => r.id)))];
+  const acceptedSince: { id: string; status: string; batch: string | null }[] = [];
+  for (let i = 0; i < rowIds.length; i += 150) {
+    const { data, error } = await db.from("research_answer").select("id, status, accept_batch_id").in("id", rowIds.slice(i, i + 150));
+    if (error) throw new Error(error.message);
+    for (const r of data ?? []) if (r.status !== "proposed") acceptedSince.push({ id: r.id, status: r.status, batch: r.accept_batch_id });
+  }
+  const pages = new Set(cands.flatMap((c) => c.rows.map((r) => r.sourceItemId)));
+  fs.writeFileSync(path.join(outDir, "candidates.json"), JSON.stringify({ planAt: plan.at, groups: cands, acceptedSince }));
+  console.error(`candidate groups ${cands.length} (accepted now ${cands.filter((c) => c.acceptNow).length}), rows ${rowIds.length}, pages ${pages.size}, changed status since the plan ${acceptedSince.length} (with a batch ${acceptedSince.filter((x) => x.batch).length})`);
+}
+
+if (mode === "pass2") {
+  const outDir = a1!;
+  const promptFile = a2!;
+  const ci = process.argv.indexOf("--concurrency");
+  const conc = ci > 0 ? Number(process.argv[ci + 1]) : 3;
+  const { VERIFIER_JSON_SCHEMA_V2, verifierOutputSchema, verifierUserMessage, verifierVerdictsV2Schema } = await import("/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/extraction/index.ts");
+  const { aiProviderConfig, chatJson, modelFor, readSnapshot, agencyIdentities } = await import("/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/extraction/server.ts");
+  const provider = aiProviderConfig();
+  if (!provider.config) throw new Error(provider.reason);
+  const model = modelFor(provider.config, "verifier", null)!;
+  const body = fs.readFileSync(promptFile, "utf8");
+  const version = Number(path.basename(promptFile).replace(/\D/g, ""));
+  const cands = JSON.parse(fs.readFileSync(path.join(outDir, "candidates.json"), "utf8")) as { groups: { accountId: string; rows: { id: string; sourceItemId: string }[] }[] };
+  const vfile = path.join(outDir, `verdicts-v${version}.json`);
+  const verdicts: Record<string, { verdict: string; reason: string | null; note: string }> = fs.existsSync(vfile) ? JSON.parse(fs.readFileSync(vfile, "utf8")) : {};
+  const byPage = new Map<string, Set<string>>();
+  for (const g of cands.groups) for (const r of g.rows) byPage.set(r.sourceItemId, (byPage.get(r.sourceItemId) ?? new Set()).add(r.id));
+  const todo = [...byPage].filter(([, ids]) => [...ids].some((id) => !verdicts[id]));
+  console.error(`pages ${byPage.size}, to do ${todo.length}, model ${model}, prompt v${version}`);
+  let done = 0;
+  const failed: string[] = [];
+  const started = Date.now();
+  await pool(todo, conc, async ([pageId, idSet]) => {
+    try {
+      const ids = [...idSet];
+      const answers = await loadRows(ids);
+      const { data: item, error } = await db.from("source_item").select("url, snapshot_path").eq("id", pageId).maybeSingle();
+      if (error || !item) throw new Error(error?.message ?? "no page");
+      const text = await readSnapshot(db as never, item.snapshot_path);
+      if (!text) throw new Error("no text");
+      const accIds = [...new Set(answers.map((a) => (a as unknown as { accountId?: string }).accountId).filter(Boolean))] as string[];
+      const { data: rowsAcc } = await db.from("research_answer").select("id, account_id").in("id", ids).throwOnError();
+      const accOf = new Map((rowsAcc ?? []).map((r) => [r.id, r.account_id as string]));
+      const identity = await agencyIdentities(db as never, [...new Set([...accIds, ...accOf.values()])]);
+      const personIds = [...new Set(answers.map((a) => a.personId).filter((p): p is string => !!p))];
+      const names = new Map<string, string>();
+      if (personIds.length) for (const p of (await db.from("person").select("id, full_name").in("id", personIds).throwOnError()).data ?? []) names.set(p.id, p.full_name);
+      const scalar = (v: unknown) => (typeof v === "string" || typeof v === "number" ? String(v) : JSON.stringify(v));
+      const list = answers.map((a) => ({ id: a.id, agency: identity.get(accOf.get(a.id) ?? "")?.name ?? "", question: a.question, field: a.field, value: scalar(a.value), words: a.words, person: a.personId ? (names.get(a.personId) ?? null) : null }));
+      const user = verifierUserMessage({ url: item.url, text }, list, { version, agencies: [...identity.values()] });
+      for (let t = 1; ; t++) {
+        try {
+          const out = await chatJson(provider.config!, { model, system: body, user, schemaName: "verifier_output", schema: VERIFIER_JSON_SCHEMA_V2, maxTokens: 6000 }, (raw) => {
+            verifierOutputSchema.shape.missed.parse((raw as { missed?: unknown } | null)?.missed);
+            return { verdicts: verifierVerdictsV2Schema.parse((raw as { verdicts?: unknown } | null)?.verdicts) };
+          });
+          for (const id of ids) {
+            const v = out.json.verdicts.find((x) => x.id === id);
+            verdicts[id] = v ? { verdict: v.verdict, reason: v.reason, note: v.note } : { verdict: "none", reason: null, note: "" };
+          }
+          break;
+        } catch (e) {
+          if (t >= 3) throw e;
+          await new Promise((r) => setTimeout(r, 10_000 * t));
+        }
+      }
+    } catch (e) {
+      failed.push(`${pageId}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+    if (++done % 25 === 0) {
+      fs.writeFileSync(vfile, JSON.stringify(verdicts));
+      console.error(`${done}/${todo.length} · ${Math.round((Date.now() - started) / 1000)} s · failed ${failed.length}`);
+    }
+  });
+  fs.writeFileSync(vfile, JSON.stringify(verdicts));
+  console.error(`done; verdicts ${Object.keys(verdicts).length}; failed ${failed.length}\n${failed.slice(0, 10).join("\n")}`);
+}
+
+if (mode === "pass3") {
+  const plan = JSON.parse(fs.readFileSync(a1!, "utf8")) as Plan;
+  const outDir = a2!;
+  const verdicts = JSON.parse(fs.readFileSync(a3 ?? path.join(outDir, "verdicts-v2.json"), "utf8")) as Record<string, { verdict: string }>;
+  const cands = JSON.parse(fs.readFileSync(path.join(outDir, "candidates.json"), "utf8")) as { groups: { accountId: string; key: string }[] };
+  const candAccounts = new Set(cands.groups.map((g) => g.accountId));
+  const byAcc = new Map<string, PlanGroup[]>();
+  for (const g of plan.groups) byAcc.set(g.accountId, [...(byAcc.get(g.accountId) ?? []), g]);
+  const out: PlanGroup[] = plan.groups.filter((g) => !candAccounts.has(g.accountId)).map((g) => ({ ...g, accept: false, acceptMissedOk: false }));
+  let noVerdict = 0;
+  await pool([...candAccounts], 6, async (acc) => {
+    const gs = byAcc.get(acc) ?? [];
+    const old = new Map(gs.map((g) => [g.key, g]));
+    // A row the candidate checked takes its verdict (v1's "missed" rows included: the candidate checked them too);
+    // a row it did not see (outside every candidate group) keeps the plan's verdict. "none" counts as not checked.
+    const res = await replanAccount(acc, gs, (id, prev) => {
+      const v = verdicts[id];
+      if (!v) return prev;
+      if (v.verdict === "none") { noVerdict++; return null; }
+      return v.verdict;
+    });
+    for (const x of res) {
+      const o = old.get(x.g.key);
+      const toRow = (a: (typeof x.g.answers)[number], role: "fact" | "date"): PlanRow => ({ id: a.id, field: a.field, value: a.value, words: a.words, verdict: a.verdict, verifierReason: a.verifierReason ?? null, sourceItemId: a.sourceItemId, createdAt: a.createdAt, personId: a.personId, role });
+      const rows = [...x.g.answers.map((a) => toRow(a, "fact")), ...(x.g.date ? [toRow(x.g.date, "date")] : [])];
+      out.push({ ...(o ?? {}), accountId: acc, key: x.g.key, question: x.g.question, moneyKind: x.g.moneyKind, verdict: x.g.verdict, accept: x.decision.ok, why: x.decision.ok ? null : x.decision.why, detail: x.decision.ok ? null : (x.decision.detail ?? null), acceptMissedOk: x.decision.ok, whyMissedOk: x.decision.ok ? null : x.decision.why, detailMissedOk: x.decision.ok ? null : (x.decision.detail ?? null), personId: x.g.personId, fields: x.g.fields, notice: x.notice, page: x.g.page, sourceItemId: x.g.sourceItemId, rows, minCreated: rows.map((r) => r.createdAt).sort()[0] ?? "" } as PlanGroup);
+    }
+  });
+  fs.writeFileSync(path.join(outDir, "plan-all.json"), JSON.stringify({ ...plan, groups: out }));
+  const acc = out.filter((g) => g.accept);
+  const why: Record<string, number> = {};
+  for (const g of out.filter((g) => !g.accept && candAccounts.has(g.accountId))) why[`${g.why}${g.detail ? `:${g.detail}` : ""}`] = (why[`${g.why}${g.detail ? `:${g.detail}` : ""}`] ?? 0) + 1;
+  console.error(`would accept ${acc.length} groups (plan: ${plan.groups.filter((g) => g.accept).length}); rows with no verdict from the candidate ${noVerdict}; skips on candidate accounts ${JSON.stringify(why)}`);
+}

@@ -1,0 +1,2686 @@
+{
+ "version": 1,
+ "note": "Dock test set v1 (19 Nov 2026): dock rows only. Positive pages: accepted dock rows that pass the 19 Nov owner rules (dock words needed; a dock aircraft alone is not a dock; the model is never a drone; a service company is never the maker) = expected, failing rows = mustNot. Negative pages name no dock; tender pages are notices for docks (money / stage, not a dock): expected none. Built by scripts/dev/eval-build-dock-set.mts. Score with npm run eval -- --gold src/modules/extraction/evals/dock/cases.json --questions dock.",
+ "summary": {
+  "pages": 76,
+  "positive": {
+   "other dock words": 14,
+   "DJI dock named": 22,
+   "dock word": 4
+  },
+  "tender": {
+   "tender for docks": 6
+  },
+  "negative": {
+   "hand-flown DJI drone": 5,
+   "drone count as dock count": 5,
+   "maker or model, no dock": 4,
+   "other aircraft or counter-drone": 4,
+   "site with no dock": 4,
+   "service company as maker": 4,
+   "dock aircraft, no dock words": 4
+  },
+  "countries": {
+   "BE": 10,
+   "CZ": 1,
+   "DE": 7,
+   "ES": 8,
+   "FI": 4,
+   "FR": 1,
+   "GB": 10,
+   "HR": 1,
+   "HU": 1,
+   "IE": 1,
+   "IT": 3,
+   "LV": 1,
+   "NL": 4,
+   "NO": 12,
+   "PL": 7,
+   "PT": 2,
+   "SE": 2,
+   "SK": 1
+  },
+  "expectedRows": 90,
+  "mustNotRows": 86
+ },
+ "cases": [
+  {
+   "id": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)|43700df7afbe",
+   "url": "https://www.rijkswaterstaat.nl/en/news/archive/2026/02/rijkswaterstaat-tests-remotely-operated-drones-for-faster-incident-response",
+   "page": "pages/43700df7afbe.txt",
+   "agency": {
+    "name": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+    "country": "NL",
+    "aliases": [
+     "Rijkswaterstaat"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Kooysluis",
+     "words": "Although the drone has a range of 15 km, it will not fly more than 2 km from its base station at Kooysluis during the trial.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Bodzanowice Volunteer Fire Brigade|ee2f9b038867",
+   "url": "https://olesno.pl/13240/nowoczesne-drony-dla-osp-bodzanowice.html",
+   "page": "pages/ee2f9b038867.txt",
+   "agency": {
+    "name": "Bodzanowice Volunteer Fire Brigade",
+    "country": "PL",
+    "aliases": [
+     "Ochotnicza Straż Pożarna w Bodzanowicach",
+     "OSP Bodzanowice"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Municipality of Breda|7454d81d5de1",
+   "url": "https://www.dronewatch.nl/2024/06/25/breda-mag-als-eerste-gemeente-bvlos-vluchten-vanuit-dronebox-gaan-uitvoeren/",
+   "page": "pages/7454d81d5de1.txt",
+   "agency": {
+    "name": "Municipality of Breda",
+    "country": "NL",
+    "aliases": [
+     "Gemeente Breda"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 1,
+     "words": "één dronebox, van het type DJI Dock 2",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 2",
+     "words": "één dronebox, van het type DJI Dock 2",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Hazeldonk",
+     "words": "vanaf bedrijventerrein Hazeldonk aan de Belgische grens",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "één dronebox, van het type DJI Dock 2",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "British Transport Police|1afa4cefbb40",
+   "url": "secura://pasted_text/1afa4cefbb40a04e9e568210df7e1844717a60b975f9a262d0d0114ef18eb24c",
+   "page": "pages/1afa4cefbb40.txt",
+   "agency": {
+    "name": "British Transport Police",
+    "country": "GB",
+    "aliases": []
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Matrice 4TD",
+     "words": "The DJI Dock 3 and Matrice 4TD DIAB Warranty",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "DJI Dock 3 + M4TD Drone In a Box (DIAB) Hardware and Associated Support",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "DJI Dock 3 + M4TD Drone In a Box (DIAB) Hardware and Associated Support",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Kristiansandsregionen brann og redning IKS|86c7bfbf5936",
+   "url": "https://x.com/DJIEnterprise/status/1883862522572181647",
+   "page": "pages/86c7bfbf5936.txt",
+   "agency": {
+    "name": "Kristiansandsregionen brann og redning IKS",
+    "country": "NO",
+    "aliases": [
+     "Kristiansand brannvesen",
+     "Kristiansandsregionen brann og redning",
+     "Kristiansandregionen Brann og redning",
+     "Kristiansand brann og redning"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "with the DJI Dock 2",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 2",
+     "words": "with the DJI Dock 2",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Tatra Volunteer Mountain Rescue|48b577cc2626",
+   "url": "https://infosecurity24.pl/sluzby-mundurowe/monitoring-bez-operatora-czyli-calodobowy-system-dla-sluzb",
+   "page": "pages/48b577cc2626.txt",
+   "agency": {
+    "name": "Tatra Volunteer Mountain Rescue",
+    "country": "PL",
+    "aliases": [
+     "Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+     "TOPR",
+     "Tatrzańskie Ochotnicze Pogotowie Ratunkowe (TOPR)"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock",
+     "words": "Po wdrożeniu systemu DJI Dock czas uruchomienia bezzałogowca skrócono do kilku minut.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Po wdrożeniu systemu DJI Dock czas uruchomienia bezzałogowca skrócono do kilku minut.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Metropolitan Police Service|d5d836b30581",
+   "url": "https://www.publicsectorexecutive.com/articles/met-police-launches-emergency-drone-response-trial",
+   "page": "pages/d5d836b30581.txt",
+   "agency": {
+    "name": "Metropolitan Police Service",
+    "country": "GB",
+    "aliases": [
+     "Metropolitan Police",
+     "Met Police"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "selected police buildings",
+     "words": "Drones are housed in weather-proof rooftop boxes at selected police buildings.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Port Authority of Barcelona|2885af2cc886",
+   "url": "https://www.instop.es/casos-exito/instop-suministra-el-dji-dock-3-al-puerto-de-barcelona-para-reforzar-la-vigilancia-aerea-y-apoyar-la-respuesta-ante-emergencias/",
+   "page": "pages/2885af2cc886.txt",
+   "agency": {
+    "name": "Port Authority of Barcelona",
+    "country": "ES",
+    "aliases": [
+     "Autoritat Portuària de Barcelona",
+     "Puerto de Barcelona",
+     "Port de Barcelona"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Puerto de Barcelona",
+     "words": "INSTOP ha suministrado el DJI Dock 3 al Puerto de Barcelona y apoyado su instalación y puesta en marcha.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "INSTOP ha suministrado el DJI Dock 3 al Puerto de Barcelona y apoyado su instalación y puesta en marcha.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "INSTOP ha suministrado el DJI Dock 3 al Puerto de Barcelona y apoyado su instalación y puesta en marcha.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "British Transport Police|5e7d865aeaf8",
+   "url": "https://www.itv.com/news/granada/2026-08-18/how-groundbreaking-drones-are-combatting-trespassing-on-railway",
+   "page": "pages/5e7d865aeaf8.txt",
+   "agency": {
+    "name": "British Transport Police",
+    "country": "GB",
+    "aliases": []
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Leeds",
+     "words": "Currently, there are seven sites across the UK using the drone in a box system, with two boxes at each location, including new deployments in Manchester, Leeds, and Leicester.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Manchester",
+     "words": "Currently, there are seven sites across the UK using the drone in a box system, with two boxes at each location, including new deployments in Manchester, Leeds, and Leicester.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Leicester",
+     "words": "Currently, there are seven sites across the UK using the drone in a box system, with two boxes at each location, including new deployments in Manchester, Leeds, and Leicester.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Bohemian Switzerland National Park Administration|7f6dfd2ec3a4",
+   "url": "https://www.instagram.com/reel/DNQow7Ro8Ap/",
+   "page": "pages/7f6dfd2ec3a4.txt",
+   "agency": {
+    "name": "Bohemian Switzerland National Park Administration",
+    "country": "CZ",
+    "aliases": [
+     "Správa Národního parku České Švýcarsko",
+     "Národní park České Švýcarsko"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "NP České Švýcarsko",
+     "words": "kovací stanice DJI Dock 2 pomáhá chránit přírodu i na těžko přístupných místech NP České Švýcarsko.\nV",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "kovací stanice DJI Dock 2 pomáhá chránit přírodu i na těžko přístupných místech NP České Švýcarsko.\nV",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 2",
+     "words": "kovací stanice DJI Dock 2 pomáhá chránit přírodu i na těžko přístupných místech NP České Švýcarsko.\nV",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Metropolitan Police Service|d38ecd896bda",
+   "url": "https://www.heliguy.com/blogs/posts/drone-as-first-responder-uk-policing/",
+   "page": "pages/d38ecd896bda.txt",
+   "agency": {
+    "name": "Metropolitan Police Service",
+    "country": "GB",
+    "aliases": [
+     "Metropolitan Police",
+     "Met Police"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "DJI Dock 3 units with thermal M4TD drones are located on rooftops in the borough of Islington - ready to offer on-demand round-the-clock capability.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "the borough of Islington",
+     "words": "DJI Dock 3 units with thermal M4TD drones are located on rooftops in the borough of Islington - ready to offer on-demand round-the-clock capability.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "DJI Dock 3 units with thermal M4TD drones are located on rooftops in the borough of Islington - ready to offer on-demand round-the-clock capability.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Safety Region Twente|a097bfd23d9c",
+   "url": "https://www.dronewatch.nl/2023/07/19/brandweer-twente-laat-automatische-drone-vooruitvliegen-naar-brand/",
+   "page": "pages/a097bfd23d9c.txt",
+   "agency": {
+    "name": "Safety Region Twente",
+    "country": "NL",
+    "aliases": [
+     "Veiligheidsregio Twente"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Mapture.ai",
+     "words": "Het vliegen met de automatische drone wordt mogelijk gemaakt door een samenwerking met het bedrijf Mapture.ai. Ze hebben een ‘drone in de box‘ ontwikkeld",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Glanerbrug",
+     "words": "De dronebox staat op het dak van de brandweerkazerne in Glanerbrug.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Police University College|7181dafba0f6",
+   "url": "https://polamk.fi/drone-in-a-box-",
+   "page": "pages/7181dafba0f6.txt",
+   "agency": {
+    "name": "Police University College",
+    "country": "FI",
+    "aliases": [
+     "Poliisiammattikorkeakoulu"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Polamkin päärakennuksen katolle",
+     "words": "Hankkeessa Polamkin päärakennuksen katolle asennetaan sääsuojattu telakointi-asema, jonka sisällä on jatkuvassa valmiudessa oleva miehittämätön ilma-alus (UAV).",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Calabria Region|0c92084ebc43",
+   "url": "https://dron-e.it/it/2026/10/19/tolleranza-zero-droni-incendi-calabria/",
+   "page": "pages/0c92084ebc43.txt",
+   "agency": {
+    "name": "Calabria Region",
+    "country": "IT",
+    "aliases": [
+     "Regione Calabria"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Calabria",
+     "words": "DJI DOCK – Operazione Tolleranza Zero – Calabria",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI DOCK",
+     "words": "DJI DOCK – Operazione Tolleranza Zero – Calabria",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "DJI DOCK – Operazione Tolleranza Zero – Calabria",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Swedish Police Authority|31e55e49bd35",
+   "url": "https://www.heliguy.com/blogs/posts/police-trial-drones-as-first-responders/",
+   "page": "pages/31e55e49bd35.txt",
+   "agency": {
+    "name": "Swedish Police Authority",
+    "country": "SE",
+    "aliases": [
+     "Polismyndigheten"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "the Swedish Police Authority used the DJI Dock to test the concept of using drones for first responders.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock",
+     "words": "the Swedish Police Authority used the DJI Dock to test the concept of using drones for first responders.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Police zone CARMA (5909)|f363eb061df3",
+   "url": "https://www.politie.be/5909/sites/5909/files/media/file/2024-03/Publicatie_Politieraad%20Carma%20op%20donderdag%2021%20maart%202024%20%20Agenda%20met%20toelichting%20%283226%29__0.pdf",
+   "page": "pages/f363eb061df3.txt",
+   "agency": {
+    "name": "Police zone CARMA (5909)",
+    "country": "BE",
+    "aliases": [
+     "Lokale Politie CARMA",
+     "de politiezone CARMA",
+     "politie CARMA",
+     "politiezone Carma",
+     "zone de police CARMA",
+     "PZ CARMA",
+     "lokale politie van de zone Carma",
+     "police zone CARMA",
+     "politiezone MidLim"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Concreet gaat het om een DJI dock dat\ngeïnstalleerd zal worden op het dak van transportbedrijf H. Essers.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "dak van transportbedrijf H. Essers",
+     "words": "Concreet gaat het om een DJI dock dat\ngeïnstalleerd zal worden op het dak van transportbedrijf H. Essers.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)|6c4f484c6acf",
+   "url": "https://nl.dronebotics.nl/dronebotics-rijkswaterstaat-drone2go-den-helder/",
+   "page": "pages/6c4f484c6acf.txt",
+   "agency": {
+    "name": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+    "country": "NL",
+    "aliases": [
+     "Rijkswaterstaat"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Voor de proef is een complete drone-in-a-box oplossing geleverd, bestaande uit een DJI Dock 3 met een weerbestendige Matrice 4 TD drone.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Den Helder",
+     "words": "De dronebox staat op een veilige plek opgesteld in de buurt van Den Helder.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "Voor de proef is een complete drone-in-a-box oplossing geleverd, bestaande uit een DJI Dock 3 met een weerbestendige Matrice 4 TD drone.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Lipowa Municipality|98a76b68f4f2",
+   "url": "https://lipowa.pl/nowe-technologie-w-sluzbie-bezpieczenstwa-i-ochrony-srodowiska-w-gminie-lipowa/",
+   "page": "pages/98a76b68f4f2.txt",
+   "agency": {
+    "name": "Lipowa Municipality",
+    "country": "PL",
+    "aliases": [
+     "Gmina Lipowa"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "1 zestaw ze stacją dokującą DJI Dock 3 – pozwalający na w pełni zautomatyzowane, zaplanowane operacje lotnicze.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "1 zestaw ze stacją dokującą DJI Dock 3 – pozwalający na w pełni zautomatyzowane, zaplanowane operacje lotnicze.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 1,
+     "words": "1 zestaw ze stacją dokującą DJI Dock 3 – pozwalający na w pełni zautomatyzowane, zaplanowane operacje lotnicze.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Kristiansandsregionen brann og redning IKS|ddec6b6de64e",
+   "url": "https://www.youtube.com/watch?v=5vDzr7A2Wkc",
+   "page": "pages/ddec6b6de64e.txt",
+   "agency": {
+    "name": "Kristiansandsregionen brann og redning IKS",
+    "country": "NO",
+    "aliases": [
+     "Kristiansand brannvesen",
+     "Kristiansandsregionen brann og redning",
+     "Kristiansandregionen Brann og redning",
+     "Kristiansand brann og redning"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 2",
+     "words": "with the DJI Dock 2",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "with the DJI Dock 2",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Tatra Volunteer Mountain Rescue|0c925c7af7e4",
+   "url": "https://dronedj.com/2026/11/03/dji-drone-poland-mountain-rescue/",
+   "page": "pages/0c925c7af7e4.txt",
+   "agency": {
+    "name": "Tatra Volunteer Mountain Rescue",
+    "country": "PL",
+    "aliases": [
+     "Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+     "TOPR",
+     "Tatrzańskie Ochotnicze Pogotowie Ratunkowe (TOPR)"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 4",
+     "words": "a pilot program involving the newly introduced DJI Dock 4",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "The team has been using DJI Enterprise equipment, including the DJI Dock 3",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "The team has been using DJI Enterprise equipment, including the DJI Dock 3",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "British Transport Police|ea764f543247",
+   "url": "https://www.contractsfinder.service.gov.uk/Notice/fdfbfc7b-66e1-4a23-b9b1-d5c40168e191",
+   "page": "pages/ea764f543247.txt",
+   "agency": {
+    "name": "British Transport Police",
+    "country": "GB",
+    "aliases": []
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "M4TD",
+     "words": "DJI Dock 3 + M4TD Drone In a Box (DIAB) Hardware and Associated Support",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "DJI Dock 3 + M4TD Drone In a Box (DIAB) Hardware and Associated Support",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "DJI Dock 3 + M4TD Drone In a Box (DIAB) Hardware and Associated Support",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": "10",
+     "words": "The requirement is for supply of ten plus (10+) Drones in a Box (DIAB), together with associated hardware and support.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Sant Antoni de Portmany Town Council|25dd947b1a3f",
+   "url": "https://www.hosteltur.com/172905_balears-destina-por-primera-vez-fondos-del-its-a-la-lucha-contra-la-oferta-turistica-ilegal.html",
+   "page": "pages/25dd947b1a3f.txt",
+   "agency": {
+    "name": "Sant Antoni de Portmany Town Council",
+    "country": "ES",
+    "aliases": [
+     "Ajuntament de Sant Antoni de Portmany"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 2",
+     "words": "un dron autónomo DJI Dock 2",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "un dron autónomo DJI Dock 2",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Sant Josep de sa Talaia Town Council|8091baed758b",
+   "url": "https://lavozdeibiza.com/actualidad/como-funciona-el-sistema-para-blindar-el-cielo-del-municipio-mas-grande-de-ibiza-drones-a-100-km-h-pilotos-deslocalizados-y-vuelos-autonomos/",
+   "page": "pages/8091baed758b.txt",
+   "agency": {
+    "name": "Sant Josep de sa Talaia Town Council",
+    "country": "ES",
+    "aliases": [
+     "Ajuntament de Sant Josep de sa Talaia",
+     "Ayuntamiento de Sant Josep",
+     "Ayuntamiento de Sant Josep de sa Talaia"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "El modelo elegido es el DJI Dock 3",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "El modelo elegido es el DJI Dock 3",
+     "person": null
+    }
+   ],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 6,
+     "words": "seis nuevas patrullas aéreas autónomas",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Sant Josep de sa Talaia Town Council|ea261b7a19e8",
+   "url": "https://www.santjosep.org/es/noticia/sant-josep-de-sa-talaia-posa-en-marxa-el-primer-ecosistema-operatiu-de-patrulles-aeries-intel%C2%B7ligents-deuropa-i-reforca-la-seguretat-amb-noves-cameres-intel%C2%B7ligents-i-pantalles-digitals/",
+   "page": "pages/ea261b7a19e8.txt",
+   "agency": {
+    "name": "Sant Josep de sa Talaia Town Council",
+    "country": "ES",
+    "aliases": [
+     "Ajuntament de Sant Josep de sa Talaia",
+     "Ayuntamiento de Sant Josep",
+     "Ayuntamiento de Sant Josep de sa Talaia"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "diferentes puntos del municipio",
+     "words": "El ecosistema está formado por seis bases autónomas distribuidas por diferentes puntos del municipio",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Brandweer Fluvia|8742b11ec3d4",
+   "url": "https://www.nieuwsblad.be/regio/west-vlaanderen/zuid-west-vlaanderen/zwevegem/brandweer-breidt-dronenetwerk-uit-op-strategische-plaats-dit-draagt-rechtstreeks-bij-aan-onze-veiligheid/112707300.html",
+   "page": "pages/8742b11ec3d4.txt",
+   "agency": {
+    "name": "Brandweer Fluvia",
+    "country": "BE",
+    "aliases": [
+     "Fluvia fire brigade",
+     "Fluvia-brandweerzone",
+     "Hulpverleningszone Fluvia"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Moen",
+     "words": "een nieuwe Drone-in-a-Box op de site van afvalintercommunale IMOG in Moen",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 1,
+     "words": "een nieuwe Drone-in-a-Box op de site van afvalintercommunale IMOG in Moen",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Kristiansandsregionen brann og redning IKS|ef652a2e6324",
+   "url": "https://www.uasnorway.no/flyvende-brannbiler-droner-som-forsteinnsats/",
+   "page": "pages/ef652a2e6324.txt",
+   "agency": {
+    "name": "Kristiansandsregionen brann og redning IKS",
+    "country": "NO",
+    "aliases": [
+     "Kristiansand brannvesen",
+     "Kristiansandsregionen brann og redning",
+     "Kristiansandregionen Brann og redning",
+     "Kristiansand brann og redning"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 3,
+     "words": "Allerede i dag har KBR tre drone-i-boks utplassert, to av dem inne på sikret område på brannstasjoner.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "brannstasjoner",
+     "words": "Allerede i dag har KBR tre drone-i-boks utplassert, to av dem inne på sikret område på brannstasjoner.",
+     "person": null
+    }
+   ],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "fire av de syv brannstasjonene har en DJI Mini med seg når de rykker ut.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Mini",
+     "words": "fire av de syv brannstasjonene har en DJI Mini med seg når de rykker ut.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Phantom",
+     "words": "Utviklingen har gått veldig langt siden KBR kjøpte sin første drone, en DJI Phantom, i 2013.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Port Authority of Barcelona|abad2fc60962",
+   "url": "https://www.portdebarcelona.cat/ca/comunicacio/noticies/el-port-de-barcelona-incorpora-un-niu-de-drons-reforcar-la-seguretat",
+   "page": "pages/abad2fc60962.txt",
+   "agency": {
+    "name": "Port Authority of Barcelona",
+    "country": "ES",
+    "aliases": [
+     "Autoritat Portuària de Barcelona",
+     "Puerto de Barcelona",
+     "Port de Barcelona"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "un DJI Dock 3",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "un DJI Dock 3",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": "1",
+     "words": "El nou dispositiu, un DJI Dock 3, es coneix tècnicament com un sistema drone-in-the-box",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "München Fire Department (Berufsfeuerwehr)|a2102eca181b",
+   "url": "https://stadt.muenchen.de/infos/pilotprojekt-automatisierte-drohnen-muenchen.html",
+   "page": "pages/a2102eca181b.txt",
+   "agency": {
+    "name": "München Fire Department (Berufsfeuerwehr)",
+    "country": "DE",
+    "aliases": [
+     "Berufsfeuerwehr München",
+     "Branddirektion München",
+     "Feuerwehr\nMünchen",
+     "Feuerwehr München"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 2,
+     "words": "An zwei Drohnenstandorten (Feuerwache 4 - Schwabing und Feuerwache 5 - Ramersdorf) stehen automatisierte Drohnen in Dockingstationen bereit",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Feuerwache 4 - Schwabing",
+     "words": "An zwei Drohnenstandorten (Feuerwache 4 - Schwabing und Feuerwache 5 - Ramersdorf) stehen automatisierte Drohnen in Dockingstationen bereit",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Feuerwache 5 - Ramersdorf",
+     "words": "An zwei Drohnenstandorten (Feuerwache 4 - Schwabing und Feuerwache 5 - Ramersdorf) stehen automatisierte Drohnen in Dockingstationen bereit",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: dock word); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Brandweer Fluvia|90a511889ad1",
+   "url": "https://belgischeradiounie.net/2025/07/drone-die-de-brandweer-gebruikt-maakt-gecontroleerde-noodlanding-in-achtertuin-in-kuurne/",
+   "page": "pages/90a511889ad1.txt",
+   "agency": {
+    "name": "Brandweer Fluvia",
+    "country": "BE",
+    "aliases": [
+     "Fluvia fire brigade",
+     "Fluvia-brandweerzone",
+     "Hulpverleningszone Fluvia"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 3,
+     "words": "Binnen hulpverleningszone Fluvia zijn momenteel drie van deze DFR-drones (Drone as First Responder), ook wel safety drones genoemd, actief.",
+     "person": null
+    }
+   ],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Kuurne",
+     "words": "De drone die een noodlanding moest maken was gestationeerd op de brandweer kazerne van Kuurne.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "brandweer kazerne van Kuurne",
+     "words": "De drone die een noodlanding moest maken was gestationeerd op de brandweer kazerne van Kuurne.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Police zone Brussel HOOFDSTAD Elsene (5339)|0f8567ec02b9",
+   "url": "https://press.skeyes.be/skeyes-en-skeydrone-ondersteunen-de-inzet-van-drones-bij-de-brusselse-politie",
+   "page": "pages/0f8567ec02b9.txt",
+   "agency": {
+    "name": "Police zone Brussel HOOFDSTAD Elsene (5339)",
+    "country": "BE",
+    "aliases": [
+     "Politiezone Brussel HOOFDSTAD Elsene",
+     "PZ Brussel HOOFDSTAD Elsene",
+     "politiezone Brussel-Hoofdstad-Elsene",
+     "De Lokale Politiezone van Brussel Hoofdstad - Elsene",
+     "politiezone PolBru",
+     "police zone Brussels-Capital-Ixelles",
+     "zone de police Bruxelles-Capitale/Ixelles",
+     "Zone de Police de Bruxelles Capitale Ixelles",
+     "zone de police de Bruxelles-Capitale Ixelles",
+     "zone de police Bruxelles Capitale-Ixelles",
+     "zone Bruxelles-Capitale-Ixelles",
+     "PZ Brussel Hoofdstad-Elsene"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "drone-in-a-box-systemen",
+     "words": "de inzet van drie drone-in-a-box-systemen",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 3,
+     "words": "de inzet van drie drone-in-a-box-systemen",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Police University College|71c43e85ae31",
+   "url": "https://polamk.fi/-/etaohjattuja-drooneja-testataan-poliisitoiminnassa?languageId=sv_SE",
+   "page": "pages/71c43e85ae31.txt",
+   "agency": {
+    "name": "Police University College",
+    "country": "FI",
+    "aliases": [
+     "Poliisiammattikorkeakoulu"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Polisyrkeshögskolans byggnad",
+     "words": "I projektet installeras en väderskyddad dockningsstation på taket i Polisyrkeshögskolans byggnad, som fjärrstyrs från lägescentralen vid polisinrättningen i Inre Finland.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: dock word); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Police University College|4a7ed3804158",
+   "url": "https://web.archive.org/web/20260608090546/https://poliisi.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa",
+   "page": "pages/4a7ed3804158.txt",
+   "agency": {
+    "name": "Police University College",
+    "country": "FI",
+    "aliases": [
+     "Poliisiammattikorkeakoulu"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Poliisiammattikorkeakoulun rakennuksen katolle",
+     "words": "Hankkeessa Poliisiammattikorkeakoulun rakennuksen katolle asennetaan sääsuojattu telakointiasema",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Hulpverleningszone Zuid-West Limburg|3ffb62dfe5cf",
+   "url": "https://www.vrt.be/vrtnws/nl/2026/02/18/autonome-interventiedrone-droneport-sint-truiden-succes/",
+   "page": "pages/3ffb62dfe5cf.txt",
+   "agency": {
+    "name": "Hulpverleningszone Zuid-West Limburg",
+    "country": "BE",
+    "aliases": [
+     "South-West Limburg Emergency Services Zone",
+     "Hulpverleningszone Zuid-West-Limburg",
+     "brandweerzone Zuid-West Limburg"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "DronePort in Sint-Truiden",
+     "words": "De autonome interventiedrone, die op DronePort in Sint-Truiden gestationeerd staat",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Tatra Volunteer Mountain Rescue|7921fcde15bb",
+   "url": "https://tylkomalopolska.pl/drony-topr-pomagaja-ratowac-ludzi-w-tatrach-testy-nowych-stacji-dokujacych-zakonczone",
+   "page": "pages/7921fcde15bb.txt",
+   "agency": {
+    "name": "Tatra Volunteer Mountain Rescue",
+    "country": "PL",
+    "aliases": [
+     "Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+     "TOPR",
+     "Tatrzańskie Ochotnicze Pogotowie Ratunkowe (TOPR)"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Tatrzańskie Ochotnicze Pogotowie Ratunkowe przez pół roku testowało zaawansowany system trzech stacji dokujących DJI DOCK3 i jedną DOCK4 w Tatrach.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "schronisku 5 Stawów Polskich",
+     "words": "Drony zainstalowane przy schronisku nad Morskim Okiem, schronisku 5 Stawów Polskich i Centrali TOPR działały nieprzerwanie, latając zdalnie sterowane przez pilotów z Centrali TOPR.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DOCK3",
+     "words": "Tatrzańskie Ochotnicze Pogotowie Ratunkowe przez pół roku testowało zaawansowany system trzech stacji dokujących DJI DOCK3 i jedną DOCK4 w Tatrach.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 3,
+     "words": "Tatrzańskie Ochotnicze Pogotowie Ratunkowe przez pół roku testowało zaawansowany system trzech stacji dokujących DJI DOCK3 i jedną DOCK4 w Tatrach.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Centrali TOPR",
+     "words": "Drony zainstalowane przy schronisku nad Morskim Okiem, schronisku 5 Stawów Polskich i Centrali TOPR działały nieprzerwanie, latając zdalnie sterowane przez pilotów z Centrali TOPR.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DOCK4",
+     "words": "Tatrzańskie Ochotnicze Pogotowie Ratunkowe przez pół roku testowało zaawansowany system trzech stacji dokujących DJI DOCK3 i jedną DOCK4 w Tatrach.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "schronisku nad Morskim Okiem",
+     "words": "Drony zainstalowane przy schronisku nad Morskim Okiem, schronisku 5 Stawów Polskich i Centrali TOPR działały nieprzerwanie, latając zdalnie sterowane przez pilotów z Centrali TOPR.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Kristiansandsregionen brann og redning IKS|c17286ba7402",
+   "url": "https://www.dronemag.no/flyvende-brannbiler-droner-som-forsteinnsats/",
+   "page": "pages/c17286ba7402.txt",
+   "agency": {
+    "name": "Kristiansandsregionen brann og redning IKS",
+    "country": "NO",
+    "aliases": [
+     "Kristiansand brannvesen",
+     "Kristiansandsregionen brann og redning",
+     "Kristiansandregionen Brann og redning",
+     "Kristiansand brann og redning"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "brannstasjoner",
+     "words": "Allerede i dag har KBR tre drone-i-boks utplassert, to av dem inne på sikret område på brannstasjoner.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 3,
+     "words": "Allerede i dag har KBR tre drone-i-boks utplassert, to av dem inne på sikret område på brannstasjoner.",
+     "person": null
+    }
+   ],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "fire av de syv brannstasjonene har en DJI Mini med seg når de rykker ut.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Mini",
+     "words": "fire av de syv brannstasjonene har en DJI Mini med seg når de rykker ut.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 4,
+     "words": "fire av de syv brannstasjonene har en DJI Mini med seg når de rykker ut.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Kiel Fire Department (Berufsfeuerwehr)|5bf2bd5d886c",
+   "url": "https://droniq.de/drohnen-im-einsatz-was-es-fuer-den-sicheren-regelbetrieb-braucht/",
+   "page": "pages/5bf2bd5d886c.txt",
+   "agency": {
+    "name": "Kiel Fire Department (Berufsfeuerwehr)",
+    "country": "DE",
+    "aliases": [
+     "Berufsfeuerwehr Kiel"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 2,
+     "words": "Dort hat Droniq zwei sogenannte Drone-in-a-Box-Systeme eingerichtet – im konkreten Fall die DJI Dock 2.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Dort hat Droniq zwei sogenannte Drone-in-a-Box-Systeme eingerichtet – im konkreten Fall die DJI Dock 2.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 2",
+     "words": "Dort hat Droniq zwei sogenannte Drone-in-a-Box-Systeme eingerichtet – im konkreten Fall die DJI Dock 2.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Norwegian Police Service|b1345ee86436",
+   "url": "https://www.dronemag.no/norsk-politi-investerer-tungt-i-droner-skal-se-astedet-pa-to-minutter/",
+   "page": "pages/b1345ee86436.txt",
+   "agency": {
+    "name": "Norwegian Police Service",
+    "country": "NO",
+    "aliases": [
+     "Politiet"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Innkjøpene som skjer nå av dronestasjoner er DJIs Dock 3",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "Innkjøpene som skjer nå av dronestasjoner er DJIs Dock 3",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: DJI dock named); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Police University College|319db6d36b71",
+   "url": "https://valtioneuvosto.fi/-/25254699/etaohjattuja-drooneja-testataan-poliisitoiminnassa",
+   "page": "pages/319db6d36b71.txt",
+   "agency": {
+    "name": "Police University College",
+    "country": "FI",
+    "aliases": [
+     "Poliisiammattikorkeakoulu"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Poliisiammattikorkeakoulun rakennuksen katolle",
+     "words": "Hankkeessa Poliisiammattikorkeakoulun rakennuksen katolle asennetaan sääsuojattu telakointiasema, jota etäohjataan Sisä-Suomen poliisilaitoksen tilannekeskuksesta.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: other dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Wiesbaden Fire Department (Berufsfeuerwehr)|c3604123887f",
+   "url": "https://web.archive.org/web/20260702043445/https://www.zeit.de/news/2026-06/22/vogelperspektive-der-vorhut-drohne-startet-schon-bei-alarm",
+   "page": "pages/c3604123887f.txt",
+   "agency": {
+    "name": "Wiesbaden Fire Department (Berufsfeuerwehr)",
+    "country": "DE",
+    "aliases": [
+     "Berufsfeuerwehr Wiesbaden",
+     "Feuerwehr Wiesbaden"
+    ]
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Wiesbaden-Igstadt",
+     "words": "Feuer in einer Ziegelei, Notruf, Alarm - und auf dem Dach der Feuerwache Wiesbaden-Igstadt öffnen sich die beiden Dachhälften einer Drohnen-Dockingstation.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: dock word); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Dublin Fire Brigade|a354effcb4bc",
+   "url": "https://droneinnovationpartnership.com/",
+   "page": "pages/a354effcb4bc.txt",
+   "agency": {
+    "name": "Dublin Fire Brigade",
+    "country": "IE",
+    "aliases": []
+   },
+   "people": [],
+   "expected": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Tara Street",
+     "words": "The trial Dockstation sits at Dublin Fire Brigade, Tara Street, at the centre of the planned operational area, ready to launch on demand for city services and first responders.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (positive: dock word); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-positive"
+  },
+  {
+   "id": "Gryficki County|fab90f66580c",
+   "url": "https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/id/08de4f84-6de1-f705-d6d3-f500016a24ed",
+   "page": "pages/fab90f66580c.txt",
+   "agency": {
+    "name": "Gryficki County",
+    "country": "PL",
+    "aliases": [
+     "Powiat gryficki"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "stacji dokującej do drona",
+     "words": "Zakup i dostawa bezzałogowego statku powietrznego, stacji dokującej do drona z wyposażeniem",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "NaviGate Spółka z ograniczoną odpowiedzialnością",
+     "words": "7.3.1) Nazwa (firma) wykonawcy, któremu udzielono zamówienia: NaviGate Spółka z ograniczoną odpowiedzialnością",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (tender: tender for docks); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-tender"
+  },
+  {
+   "id": "Trysil Municipality|6d2dbf2a6280",
+   "url": "https://www.doffin.no/notices/2024-110631",
+   "page": "pages/6d2dbf2a6280.txt",
+   "agency": {
+    "name": "Trysil Municipality",
+    "country": "NO",
+    "aliases": [
+     "Trysil kommune"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Aviant AS",
+     "words": "Trysil kommune ønsker å inngå en avtale om et pilotprosjekt med dronetransport av varer, med Aviant AS.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (tender: tender for docks); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-tender"
+  },
+  {
+   "id": "Finnmark County Municipality|bcb717b90b90",
+   "url": "https://www.doffin.no/notices/2025-110038",
+   "page": "pages/bcb717b90b90.txt",
+   "agency": {
+    "name": "Finnmark County Municipality",
+    "country": "NO",
+    "aliases": [
+     "Finnmark fylkeskommune"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "Drone-in-a-box av type DJI Dock 3 med drone Matrice 4TD – eller annen med tilsvarende eller bedre egenskaper.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Drone-in-a-box av type DJI Dock 3 med drone Matrice 4TD – eller annen med tilsvarende eller bedre egenskaper.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Matrice 4TD",
+     "words": "Drone-in-a-box av type DJI Dock 3 med drone Matrice 4TD – eller annen med tilsvarende eller bedre egenskaper.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "byggeplasser i Finnmark",
+     "words": "Finnmark fylkeskommune skal anskaffe inntil tre fjernbetjente droner som kan brukes på byggeplasser i Finnmark",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (tender: tender for docks); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-tender"
+  },
+  {
+   "id": "Finnmark County Municipality|245cb36bbae5",
+   "url": "https://ted.europa.eu/en/notice/411667-2025/html",
+   "page": "pages/245cb36bbae5.txt",
+   "agency": {
+    "name": "Finnmark County Municipality",
+    "country": "NO",
+    "aliases": [
+     "Finnmark fylkeskommune"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "The contracting authority would therefore like, as a starting point, \"Drone-in-a-box of type DJI Dock 3 with drone Matrice 4TD - or other with equivalent or better qualities.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 3,
+     "words": "Finnmark county shall procure up to three remote-operated drones that can be used at construction sites in Finnmark, as well as flight operative services thereof.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "construction sites in Finnmark",
+     "words": "Finnmark county shall procure up to three remote-operated drones that can be used at construction sites in Finnmark, as well as flight operative services thereof.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (tender: tender for docks); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-tender"
+  },
+  {
+   "id": "Hungarian National Police Headquarters|9b2db7ea8fc2",
+   "url": "https://ted.europa.eu/en/notice/-/detail/298748-2026",
+   "page": "pages/9b2db7ea8fc2.txt",
+   "agency": {
+    "name": "Hungarian National Police Headquarters",
+    "country": "HU",
+    "aliases": [
+     "Országos Rendőr-főkapitányság"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 1,
+     "words": "a készletébe tartozó 1 darab B/1 kategóriájú vezetékes dokkolóval kiegészített",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (tender: tender for docks); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-tender"
+  },
+  {
+   "id": "Finnmark County Municipality|ff981ed29d8a",
+   "url": "https://www.doffin.no/notices/2025-108716",
+   "page": "pages/ff981ed29d8a.txt",
+   "agency": {
+    "name": "Finnmark County Municipality",
+    "country": "NO",
+    "aliases": [
+     "Finnmark fylkeskommune"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Dock 3",
+     "words": "Drone-in-a-box av type DJI Dock 3 med drone Matrice 4TD – eller annen med tilsvarende eller bedre egenskaper.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Drone-in-a-box av type DJI Dock 3 med drone Matrice 4TD – eller annen med tilsvarende eller bedre egenskaper.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 3,
+     "words": "skal anskaffe inntil tre fjernbetjente droner",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Finnmark",
+     "words": "som kan brukes på byggeplasser i Finnmark",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (tender: tender for docks); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-tender"
+  },
+  {
+   "id": "Fire and Rescue Corps|ee10ff6e78d8",
+   "url": "https://www.zilinak.sk/clanky/41049/video-nova-zbran-pre-zasahy-v-horach-hasici-zo-zilinskeho-kraja-budu-vyuzivat-drony-s-nosnostou-40-kilogramov",
+   "page": "pages/ee10ff6e78d8.txt",
+   "agency": {
+    "name": "Fire and Rescue Corps",
+    "country": "SK",
+    "aliases": [
+     "Hasičský a záchranný zbor"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Flotilu štátnych dronov doplnili tri cargo drony DJI FlyCart 30, ktoré dokážu prepraviť náklad s hmotnosťou až 40 kilogramov.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Výcvikovom centre HaZZ Lešť",
+     "words": "Koncom mája sa vo Výcvikovom centre HaZZ Lešť uskutočnilo školenie pilotov na diaľku pre obsluhu nových cargo dronov DJI FlyCart 30.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI FlyCart 30",
+     "words": "Flotilu štátnych dronov doplnili tri cargo drony DJI FlyCart 30, ktoré dokážu prepraviť náklad s hmotnosťou až 40 kilogramov.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: hand-flown DJI drone); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Ertzaintza (Basque police)|ce25ded1a7ed",
+   "url": "https://www.elsaltodiario.com/policia/armamento-videovigilancia-ertzaintza-2037-camaras-fijas-1435-bodycams-13-drones",
+   "page": "pages/ce25ded1a7ed.txt",
+   "agency": {
+    "name": "Ertzaintza (Basque police)",
+    "country": "ES",
+    "aliases": [
+     "Ertzaintza"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 13,
+     "words": "En 2015, ya contaba con tres drones para vigilancia aérea, y en 2021, esta cifra se incrementó hasta los 13.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: drone count as dock count); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Trnje Volunteer Fire Society|e3e86a63baf6",
+   "url": "https://dvdtrnje.hr/dron-tim/",
+   "page": "pages/e3e86a63baf6.txt",
+   "agency": {
+    "name": "Trnje Volunteer Fire Society",
+    "country": "HR",
+    "aliases": [
+     "Dobrovoljno vatrogasno društvo Trnje"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "DJI bespilotne letjelice\ni prateća oprema",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: maker or model, no dock); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Agency for Maritime Services and Coast (MDK)|c4d1062d346e",
+   "url": "https://www.agentschapmdk.be/nl/kustwacht-verkrijgt-langverwachte-vergunning-voor-dronevluchten-boven-noordzee",
+   "page": "pages/c4d1062d346e.txt",
+   "agency": {
+    "name": "Agency for Maritime Services and Coast (MDK)",
+    "country": "BE",
+    "aliases": [
+     "Agentschap voor Maritieme Dienstverlening en Kust",
+     "Agency for Maritime and Coastal Services",
+     "Agentschap Maritieme Dienstverlening en Kust (MDK)",
+     "Maritieme Dienstverlening en Kust (MDK)",
+     "Agentschap voor Maritieme en Kustdiensten",
+     "Maritieme Dienstverlening en Kust",
+     "agentschap Maritieme Dienstverlening en Kust"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "CAMCOPTER S-100",
+     "words": "De drone die zal worden ingezet, type CAMCOPTER S-100, wordt ter beschikking gesteld door het EMSA (European Maritime Safety Agency).",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "EMSA",
+     "words": "De drone die zal worden ingezet, type CAMCOPTER S-100, wordt ter beschikking gesteld door het EMSA (European Maritime Safety Agency).",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Koksijde",
+     "words": "Het agentschap MDK zal de drone inschakelen bij reddingsoperaties in een zone nabij Koksijde.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: other aircraft or counter-drone); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Regional Environmental Protection Agency Abruzzo|69220185a069",
+   "url": "https://www.artaabruzzo.it/newsreader.php?id=1040",
+   "page": "pages/69220185a069.txt",
+   "agency": {
+    "name": "Regional Environmental Protection Agency Abruzzo",
+    "country": "IT",
+    "aliases": [
+     "Agenzia Regionale per la Protezione Ambientale Abruzzo"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "discarica di Cerratina",
+     "words": "hanno sorvolato per la prima volta la discarica di Cerratina, tra le più grandi d’Abruzzo",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: site with no dock); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Police zone BoDuKaP (5359)|e2a6af905b93",
+   "url": "https://www.nieuwsblad.be/regio/antwerpen/rivierenland/duffel/vier-politiezones-investeren-samen-in-aankoop-van-drones-grote-meerwaarde-voor-onze-operationele-werking/37558631.html",
+   "page": "pages/e2a6af905b93.txt",
+   "agency": {
+    "name": "Police zone BoDuKaP (5359)",
+    "country": "BE",
+    "aliases": [
+     "Lokale Politie BoDuKaP",
+     "politiezone Bodukap",
+     "Bodukap"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Heist-op-den-Berg",
+     "words": "Vier politiezones demonstreerden maandagochtend in Heist-op-den-Berg de mogelijkheden van hun nieuwe drones.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI",
+     "words": "De politiezones kozen specifiek voor deze modellen van het merk DJI omdat ze waterbestendig zijn, beschikken over goede camera’s en goede batterijen.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DroneLand",
+     "words": "Na een openbare aanbesteding kwam leverancier DroneLand als winnaar van het contract uit de bus.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: service company as maker); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Komenda Powiatowa Państwowej Straży Pożarnej w Pile|754d26d96f38",
+   "url": "https://epoznan.pl/news-news-182016-nocne_cwiczenia_z_bezzalogowymi_statkami_powietrznymi",
+   "page": "pages/754d26d96f38.txt",
+   "agency": {
+    "name": "Komenda Powiatowa Państwowej Straży Pożarnej w Pile",
+    "country": "PL",
+    "aliases": []
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Matrice 4TD",
+     "words": "dronów DJI Matrice 4TD, znajdujących się na wyposażeniu JRG 1 i JRG 2 w Pile",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "dronów DJI Matrice 4TD, znajdujących się na wyposażeniu JRG 1 i JRG 2 w Pile",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: dock aircraft, no dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Paris Fire Brigade|57fdc1948d00",
+   "url": "https://www.foxtech.com/2020/drone-helps-fire-fighting-at-notre-dame-cathedral/",
+   "page": "pages/57fdc1948d00.txt",
+   "agency": {
+    "name": "Paris Fire Brigade",
+    "country": "FR",
+    "aliases": [
+     "Brigade de sapeurs-pompiers de Paris"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Matrice M210",
+     "words": "spent Mavic Pro and Matrice M210 unmanned aerial vehicles to help firefighters more comprehensive Mastered the fire data",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Mavic Pro",
+     "words": "firefighters rely on Mavic Pro ’s visible light cameras, optical and electronic zoom lenses To track fire dynamics.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "these drones played an active role in the fire fighting operation of the Notre Dame Cathedral. Plus said: “ Drones allow us to use the fire-fighting tools we have. ” According to Romeo Durscher , Director of DJI Public Safety Integration",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: hand-flown DJI drone); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Police zone Gaume (5299)|2ea3a5d48e4b",
+   "url": "https://www.lavenir.net/regions/luxembourg/virton/2025/10/23/rave-party-massive-illegale-a-latour-sept-organisateurs-identifies-saisie-de-drogue-et-de-materiel-photos-PO2K4D2XYVHWZPWMJF75Q7JHTU/",
+   "page": "pages/2ea3a5d48e4b.txt",
+   "agency": {
+    "name": "Police zone Gaume (5299)",
+    "country": "BE",
+    "aliases": [
+     "Police Locale Gaume",
+     "Police locale - Zone de police de Gaume",
+     "Police de Gaume",
+     "La zone de police de Gaume",
+     "zone de police de Gaume"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 2,
+     "words": "Le dimanche, une opération coordonnée a mobilisé deux escadrons, huit pelotons, deux arroseuses, un véhicule blindé APC, deux drones, un hélicoptère et des équipes spécialisées.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: drone count as dock count); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Norwegian Police Service|9f84031c2844",
+   "url": "https://www.nrk.no/norge/datatilsynet-undersoker-om-politiets-dronebruk-er-ulovlig-1.16371183",
+   "page": "pages/9f84031c2844.txt",
+   "agency": {
+    "name": "Norwegian Police Service",
+    "country": "NO",
+    "aliases": [
+     "Politiet"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Politiet bruker droner fra den kinesiske produsenten DJI",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: maker or model, no dock); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Cagliari airport operator (SOGAER S.p.A.)|d28d2b406ac8",
+   "url": "https://www.sogaer.it/sites/default/files/attachments/Comunicato%20-%20Progetto%20Radardrone%20all%27Aeroporto%20di%20Cagliari.pdf",
+   "page": "pages/d28d2b406ac8.txt",
+   "agency": {
+    "name": "Cagliari airport operator (SOGAER S.p.A.)",
+    "country": "IT",
+    "aliases": [
+     "SOGAER S.p.A."
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Aeroporto di Cagliari",
+     "words": "è stato installato il 31 luglio scorso all’Aeroporto di Cagliari un sistema di intercettazione droni",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "AEROSCOPE",
+     "words": "la stessa azienda ha messo a punto AEROSCOPE, un sistema in grado di riconoscere qualsiasi drone di propria produzione",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Una quota che va dal 70% all’80% del mercato “consumer” dei droni attualmente in circolazione è prodotta dal marchio cinese DJI.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: other aircraft or counter-drone); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Hulpverleningszone 1|b4d0522f1e43",
+   "url": "https://web.archive.org/web/20251222030036/https://www.hln.be/brugge/neen-niet-elke-drone-betekent-gevaar-brugse-politie-doet-oproep-na-reeks-meldingen-over-vermoedelijk-brandweerdrone~aca2e1b2/",
+   "page": "pages/b4d0522f1e43.txt",
+   "agency": {
+    "name": "Hulpverleningszone 1",
+    "country": "BE",
+    "aliases": [
+     "Hulpverleningszone 1 West-Vlaanderen"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "de kazerne aan de Warandebrug",
+     "words": "De drone vertrekt gelijktijdig met de brandweervoertuigen vanuit de kazerne aan de Warandebrug en maakt livebeelden van de plaats van de interventie.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: site with no dock); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Police zone Brussel HOOFDSTAD Elsene (5339)|8edf9ddf5c23",
+   "url": "https://www.bruzz.be/actua/justitie/meer-dan-honderd-illegale-dronevluchten-door-politie-brussel-2025-11-07",
+   "page": "pages/8edf9ddf5c23.txt",
+   "agency": {
+    "name": "Police zone Brussel HOOFDSTAD Elsene (5339)",
+    "country": "BE",
+    "aliases": [
+     "Politiezone Brussel HOOFDSTAD Elsene",
+     "PZ Brussel HOOFDSTAD Elsene",
+     "politiezone Brussel-Hoofdstad-Elsene",
+     "De Lokale Politiezone van Brussel Hoofdstad - Elsene",
+     "politiezone PolBru",
+     "police zone Brussels-Capital-Ixelles",
+     "zone de police Bruxelles-Capitale/Ixelles",
+     "Zone de Police de Bruxelles Capitale Ixelles",
+     "zone de police de Bruxelles-Capitale Ixelles",
+     "zone de police Bruxelles Capitale-Ixelles",
+     "zone Bruxelles-Capitale-Ixelles",
+     "PZ Brussel Hoofdstad-Elsene"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 144,
+     "words": "Tijdens de 144 vluchten die in deze periode zijn uitgevoerd",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Citymesh",
+     "words": "werden de drones van april tot juni 2025 bestuurd door het Vlaamse privébedrijf Citymesh.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: service company as maker); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Municipality of Aveiro|44050f9fc5a7",
+   "url": "https://el-vinculo.com/pt/concurso/aquisicao-de-drone-para-o-municipio-de-aveiro-5818487",
+   "page": "pages/44050f9fc5a7.txt",
+   "agency": {
+    "name": "Municipality of Aveiro",
+    "country": "PT",
+    "aliases": [
+     "Município de Aveiro"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "O equipamento compreende um drone/aeronave DJI Matrice 4TD, uma bateria da série DJI Matrice 4D, um controlo remoto DJI RC Plus 2 Enterprise, um adaptador de alimentação DJI de 240 W, um hub da série DJI Matrice 4D de 240 W e uma mala ou estojo de armazenamento com respetiva alça.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Matrice 4TD",
+     "words": "O equipamento compreende um drone/aeronave DJI Matrice 4TD, uma bateria da série DJI Matrice 4D, um controlo remoto DJI RC Plus 2 Enterprise, um adaptador de alimentação DJI de 240 W, um hub da série DJI Matrice 4D de 240 W e uma mala ou estojo de armazenamento com respetiva alça.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: dock aircraft, no dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Derbyshire Constabulary|9c935e9b9c59",
+   "url": "https://www.pdmro.org.uk/p/blog/police-donate-dji-drone-to-pdmro",
+   "page": "pages/9c935e9b9c59.txt",
+   "agency": {
+    "name": "Derbyshire Constabulary",
+    "country": "GB",
+    "aliases": []
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "a DJI Mavic 2 Enterprise drone generously donated by Derbyshire Constabulary's Drones Team",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Mavic 2 Enterprise",
+     "words": "a DJI Mavic 2 Enterprise drone generously donated by Derbyshire Constabulary's Drones Team",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: hand-flown DJI drone); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Norwegian Coastal Administration|ab77b07a1079",
+   "url": "https://www.skipsrevyen.no/leverer-droner-til-kystverket/233011",
+   "page": "pages/ab77b07a1079.txt",
+   "agency": {
+    "name": "Norwegian Coastal Administration",
+    "country": "NO",
+    "aliases": [
+     "Kystverket"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "ombord i dem fem indre kystverkfartøyene",
+     "words": "Operatør vil være Kystverket, og systemene skal plasseres om bord i dem fem indre kystverkfartøyene.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 5,
+     "words": "Stavanger-selskapet Norse Asset Solutions skal levere fem dronesystemer til Kystverkets miljøovervåkning.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Norse Asset Solutions",
+     "words": "Stavanger-selskapet Norse Asset Solutions skal levere fem dronesystemer til Kystverkets miljøovervåkning.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: drone count as dock count); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "ADAC Air Rescue|afe2aa92cd6d",
+   "url": "https://presse.adac.de/meldungen/adac-stiftung/luftrettung/medicargo-adac-luftrettung-entwickelt-drohnenlogistik.html",
+   "page": "pages/afe2aa92cd6d.txt",
+   "agency": {
+    "name": "ADAC Air Rescue",
+    "country": "DE",
+    "aliases": [
+     "ADAC Luftrettung gGmbH"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Hexakopter",
+     "words": "Bei der Drohne, mit der in Ulm seit 2020 geforscht wird, handelt es sich um einen sogenannten Hexakopter mit einem Durchmesser von 1,24 Metern.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Multirotor",
+     "words": "Unterstützt wird die Entwicklung der Transportdrohne mit dem Namen MediCargo von der Brandenburger Firma Multirotor.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: maker or model, no dock); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "National Maritime Authority|75d703921e18",
+   "url": "https://www.jornaldenegocios.pt/empresas/tecnologias/detalhe/tekever-ganha-contrato-de-1-5-milhoes-de-euros-para-reforcar-vigilancia-maritima-em-portugal",
+   "page": "pages/75d703921e18.txt",
+   "agency": {
+    "name": "National Maritime Authority",
+    "country": "PT",
+    "aliases": [
+     "Autoridade Marítima Nacional"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Tekever",
+     "words": "A Tekever venceu um concurso lançado pela Autoridade Marítima Nacional (AMN) para o fornecimento de um sistema de plataformas aéreas autónomas não tripuladas (\"drones\") destinado a reforçar a ação da Polícia Marítima.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "AR3 EVO",
+     "words": "a solução inclui plataformas AR3 EVO, uma estação de controlo terrestre, formação especializada para operadores e serviços de apoio técnico e manutenção",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: other aircraft or counter-drone); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Estepona City Council|d75f036c68bf",
+   "url": "https://www.elespanol.com/malaga/estepona/20250224/enorme-ventaja-ambiental-usar-drones-limpiar-fachadas-edificios-estepona-hace/926657925_0.html",
+   "page": "pages/d75f036c68bf.txt",
+   "agency": {
+    "name": "Estepona City Council",
+    "country": "ES",
+    "aliases": [
+     "Ayuntamiento de Estepona"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Mirador del Carmen",
+     "words": "ha pasado a incorporar drones para realizar las tareas de adecentamiento de uno de sus inmuebles más icónicos, el Mirador del Carmen.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: site with no dock); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Police Headquarters Aachen|2c7f178296dc",
+   "url": "https://media.frag-den-staat.de/files/foi/757581/2022-12-21-antwortschreiben-ifg-drohnenuav_geschwaerzt.pdf",
+   "page": "pages/2c7f178296dc.txt",
+   "agency": {
+    "name": "Police Headquarters Aachen",
+    "country": "DE",
+    "aliases": [
+     "Polizeipräsidium Aachen",
+     "District Police Authority Aachen",
+     "Kreispolizeibehörde Aachen"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Droniq",
+     "words": "Die Polizei Aachen (Drohnenpiloten) nutzt frei verfügbare Informationen und Hilfsmittel, u.a. auch die Applikation „Droniq“.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: service company as maker); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Baden-Württemberg Police|bbe03c96f2c8",
+   "url": "https://ted.europa.eu/en/notice/-/detail/165904-2026",
+   "page": "pages/bbe03c96f2c8.txt",
+   "agency": {
+    "name": "Baden-Württemberg Police",
+    "country": "DE",
+    "aliases": [
+     "Polizei Baden-Württemberg"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Lieferung von UAS/Drohnen (\"Mehrzweckdrohne\") der Modellreihe DJI Matrice 4 TD inklusive Zubehör, 12 Monaten DJI Care Enterprise Plus",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 37,
+     "words": "Sofortabnahmemenge: 37 Stück DJI Matrice 4 TD inklusiv Standardausstattung",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Matrice 4 TD",
+     "words": "Lieferung von UAS/Drohnen (\"Mehrzweckdrohne\") der Modellreihe DJI Matrice 4 TD inklusive Zubehör, 12 Monaten DJI Care Enterprise Plus",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: dock aircraft, no dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Södertälje Municipality|f2704d2eb73a",
+   "url": "https://www.sodertalje.se/kommun-och-politik/for-medborgare/dronare/",
+   "page": "pages/f2704d2eb73a.txt",
+   "agency": {
+    "name": "Södertälje Municipality",
+    "country": "SE",
+    "aliases": [
+     "Södertälje kommun"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Phantom 4 Pro",
+     "words": "Södertälje kommun använder sig av drönaren av typen Microdrones MD-1000, DJI Phantom 4 Pro och Dji Mini 4 Pro.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dji Mini 4 Pro",
+     "words": "Södertälje kommun använder sig av drönaren av typen Microdrones MD-1000, DJI Phantom 4 Pro och Dji Mini 4 Pro.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Microdrones MD-1000",
+     "words": "Södertälje kommun använder sig av drönaren av typen Microdrones MD-1000, DJI Phantom 4 Pro och Dji Mini 4 Pro.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: hand-flown DJI drone); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Gwent Police|fb29603a7448",
+   "url": "https://policeprofessional.com/news/first-bespoke-drone-launched-by-gwent-police/",
+   "page": "pages/fb29603a7448.txt",
+   "agency": {
+    "name": "Gwent Police",
+    "country": "GB",
+    "aliases": []
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 4,
+     "words": "Gwent Police now has four drones in operation",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Sky Mantis",
+     "words": "two of the new bespoke Sky Mantis.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: drone count as dock count); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Hamburg Police|f07fa802c2ee",
+   "url": "https://www.buergerschaft-hh.de/parldok/dokument/105756/23_05823_drohnen_bei_der_polizei_hamburg.pdf",
+   "page": "pages/f07fa802c2ee.txt",
+   "agency": {
+    "name": "Hamburg Police",
+    "country": "DE",
+    "aliases": [
+     "Polizei Hamburg"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Matrice-Baureihe",
+     "words": "Die Polizei Hamburg plant ein flächendeckendes Drohnennetz in der Stadt und\ntestet laut Artikel der Zeitung „Die Welt“ DJI-Drohnen der Matrice-Baureihe.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Die Polizei Hamburg plant ein flächendeckendes Drohnennetz in der Stadt und\ntestet laut Artikel der Zeitung „Die Welt“ DJI-Drohnen der Matrice-Baureihe.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: maker or model, no dock); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Maritime and Coastguard Agency|040055354f18",
+   "url": "https://airspacechange.caa.co.uk/documents/download/3509",
+   "page": "pages/040055354f18.txt",
+   "agency": {
+    "name": "Maritime and Coastguard Agency",
+    "country": "GB",
+    "aliases": [
+     "HM Coastguard",
+     "Maritime & Coastguard Agency"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Schiebel",
+     "words": "Currently based at Caernarfon Airport, Bristow Helicopters Ltd hold a CAA Operation Authorisation to operate the Schiebel S-100 Camcopter.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "S-100 Camcopter",
+     "words": "Currently based at Caernarfon Airport, Bristow Helicopters Ltd hold a CAA Operation Authorisation to operate the Schiebel S-100 Camcopter.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Caernarfon Airport",
+     "words": "Currently based at Caernarfon Airport, Bristow Helicopters Ltd hold a CAA Operation Authorisation to operate the Schiebel S-100 Camcopter.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: other aircraft or counter-drone); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Riga City Municipality|c0b558a2733d",
+   "url": "https://living-in.eu/stories/riga-turns-european-innovation-smarter-public-services",
+   "page": "pages/c0b558a2733d.txt",
+   "agency": {
+    "name": "Riga City Municipality",
+    "country": "LV",
+    "aliases": [
+     "Rīgas valstspilsētas pašvaldība"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Vecāķi Beach and Lake Ķīšezers",
+     "words": "In Riga, an on-demand drone service is being developed and tested around Vecāķi Beach and Lake Ķīšezers.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: site with no dock); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "West Midlands Fire Service|9086aee32000",
+   "url": "https://www.wmfs.net/foi/20114-drones/",
+   "page": "pages/9086aee32000.txt",
+   "agency": {
+    "name": "West Midlands Fire Service",
+    "country": "GB",
+    "aliases": []
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Mavic 2 Enterprise",
+     "words": "We currently have on lease the DJI Mavic 2 Enterprise which will be trialled on a 12 month programme.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "COLENA LTD T/A HELIGUY",
+     "words": "The Drones are leased from COLENA LTD T/A HELIGUY.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "We currently have on lease the DJI Mavic 2 Enterprise which will be trialled on a 12 month programme.",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: service company as maker); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Cambridgeshire Constabulary|0fc17851f6d3",
+   "url": "https://www.find-tender.service.gov.uk/Notice/010609-2026",
+   "page": "pages/0fc17851f6d3.txt",
+   "agency": {
+    "name": "Cambridgeshire Constabulary",
+    "country": "GB",
+    "aliases": [
+     "The Police and Crime Commissioner for Cambridgeshire"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "M4TD",
+     "words": "2 x DJI M4TD drones for training team",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "2 x DJI M4TD drones for training team",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: dock aircraft, no dock words); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Civil Guard|0ecdaf9d62f2",
+   "url": "https://www.infodron.es/texto-diario/mostrar/5664676/guardia-civil-incorpora-nuevos-drones-aereos-chinos-altas-prestaciones-patrulla-observacion-seguridad",
+   "page": "pages/0ecdaf9d62f2.txt",
+   "agency": {
+    "name": "Civil Guard",
+    "country": "ES",
+    "aliases": [
+     "Guardia Civil",
+     "Dirección General de la Guardia Civil"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 9,
+     "words": "El Ministerio del Interior ha adjudicado a la empresa española Stockrc FPV Aeromodelismo SL el suministro de nueve sistemas de aeronaves pilotadas por control remoto (RPAS)",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "El modelo elegido es, en principio, de la empresa china DJI (DJI Matrice 30 Thermal)",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "DJI Matrice 30 Thermal",
+     "words": "El modelo elegido es, en principio, de la empresa china DJI (DJI Matrice 30 Thermal)",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Torrejón de Ardoz (Madrid)",
+     "words": "La entrega de los RPAS y accesorios tendrá lugar en las instalaciones del Servicio Aéreo de la Guardia Civil, ubicadas en el Instituto Nacional de Técnica Aeroespacial (INTA) en Torrejón de Ardoz (Madrid)",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: hand-flown DJI drone); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  },
+  {
+   "id": "Larvik brannvesen|37f6b7d69e75",
+   "url": "https://www.larvik.kommune.no/media/gimdsmmj/orientering-om-skogbrannen-i-larvik-og-siljanpptx.pdf",
+   "page": "pages/37f6b7d69e75.txt",
+   "agency": {
+    "name": "Larvik brannvesen",
+    "country": "NO",
+    "aliases": [
+     "Larvik brann og redning"
+    ]
+   },
+   "people": [],
+   "expected": [],
+   "mustNot": [
+    {
+     "question": "dock",
+     "field": "count",
+     "value": 1,
+     "words": "1 stk drone, innleid fra Grenland brann og redning",
+     "person": null
+    }
+   ],
+   "audited": "2026-11-19, dock set (negative: drone count as dock count); accepted dock rows passing the 19 Nov rules = expected, rows failing them = mustNot",
+   "source": "dock-negative"
+  }
+ ]
+}

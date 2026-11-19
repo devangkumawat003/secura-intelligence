@@ -8,7 +8,7 @@ import { AUTO_ACCEPT_WORDS } from "@/shared/ui/words";
 import { setJobSwitchFormAction } from "../server/settings-actions";
 
 const W = AUTO_ACCEPT_WORDS.switches;
-const KEYS = ["auto_accept", "auto_accept_facts", "auto_accept_contacts", "auto_accept_names", "auto_qualify"] as const;
+const KEYS = ["auto_accept", "auto_accept_facts", "auto_accept_contacts", "auto_accept_events", "auto_accept_names", "auto_qualify"] as const;
 type Key = (typeof KEYS)[number];
 type Row = { key: Key; on: boolean };
 

@@ -2064,6 +2064,7 @@ export const AUTO_ACCEPT_WORDS = {
     rows: {
       auto_accept: { name: "Auto-accept (all)", about: "Switching this off stops every automatic accept. What was already added stays on its account with Undo." },
       auto_accept_facts: { name: "Facts", about: "Accepts suggested facts that passed the quote check and belong to an account." },
+      auto_accept_events: { name: "Speakers", about: "Turns kept speakers and panellists into facts: a drone talk proves drone work, a head title next to the name proves the job." },
       auto_accept_contacts: { name: "Contact status", about: "Accepts suggested contact status, emails with a source and job checks from a dated page." },
       auto_accept_names: { name: "Name matches", about: "Links a name only when exactly one account in the same country scores 0.6 or more." },
       auto_qualify: { name: "MQL qualification", about: "Qualifies an MQL when the lead rule passes. Undo on the account reverses it." },

@@ -44,7 +44,8 @@ const namesDock = (w: string) => dockWordsIn(w).length > 0 || describesInstalled
 // --- Reject kinds ---------------------------------------------------------------------------------------------------
 /** Shared with the money guard (`money-guard.ts`). */
 export const LIGHT_SHOW = R(String.raw`light ?show|lichtshow|lysshow|ljusshow|valoshow|drone[- ]?show|droneshow|dronen?show|drohnenshow|spectacle de drones|show de drones|spettacolo di droni|pokaz dronów|drónshow|show aereo`);
-const COUNTER = R(
+/** Shared with the event-talk rule (`event-fact-rule.ts`). */
+export const COUNTER = R(
   String.raw`counter[- ]?(drone|uas)|anti[- ]?(drone|drohn|dron)|antidron|antydron|c-uas|drone ?detecti|detect\w* (of )?(illegal |unknown |hostile |rogue )?drones|drohnenabwehr|drohnendetekt|drohnen-?abwehr|dronedetectie|detectie van drones|onbekende drones|unknown drones|drone sightings?|sightings? of drones|drone incursion|droneobservasjon|droner (er |ble )?observert|ukjente droner|drönarobservation|okända drönare|lutte anti-?drones?|détection de drones|neutrali[sz]\w* (the |a )?drone|jammer|stoorzender|intercept\w*|drone ?alarm|drone attack|droneangreb|droneangrep|dronevern|drönarskydd|wykrywani\w* dronów|drone wall|dronemuur|drohnenwall|droner over|drönare över|drones (spotted|seen) over|gesichtete drohnen|drohnensichtung|drohnenüberflüge|overvlieg\w* (van )?drones`,
 );
 /** Shared with the money guard (`money-guard.ts`). */

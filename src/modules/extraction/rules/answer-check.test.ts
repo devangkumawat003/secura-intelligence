@@ -342,7 +342,14 @@ describe("checkAnswerSet: remediation plan Phase 7 (19 Nov 2026), dates and stag
     expect(missed.ok.map((o) => o.value)).toEqual(["pilot"]);
   });
 
-  it("a Pilot, Procurement or Ended stage is never moved; a plain Deployed stays", () => {
+  it("owner, 19 Nov 2026: an Ended on trial words is a finished trial, kept as Pilot (retagged)", () => {
+    const words = "Das Drohnendock ist Teil eines Pilotprojekts, das die Hamburger Polizei derzeit erprobt.";
+    const r = checkAnswerSet(withRows([{ question: "stage", field: "stage", value: "ended", words, sourceUrl: HAM }]), ham);
+    expect(r.ok.map((o) => o.value)).toEqual(["pilot"]);
+    expect(r.retagged[0]).toMatchObject({ from: "ended", to: "pilot", why: "trial" });
+  });
+
+  it("a Pilot, Procurement or Ended stage is never moved by future words; a plain Deployed stays", () => {
     for (const v of ["pilot", "procurement", "ended"]) {
       const r = checkAnswerSet(withRows([{ question: "stage", field: "stage", value: v, words: "Ab 2027 sollen zwei DJI Docks auf Wachen eingesetzt werden.", sourceUrl: HAM }]), ham);
       expect(r.ok.map((o) => o.value)).toEqual([v]);

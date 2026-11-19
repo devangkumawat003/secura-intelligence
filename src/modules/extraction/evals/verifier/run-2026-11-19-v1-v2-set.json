@@ -1,0 +1,3787 @@
+{
+ "setVersion": 1,
+ "model": "gpt-6-luna",
+ "scores": {
+  "v1": {
+   "flaggedRejected": 0.158,
+   "flaggedAccepted": 0.111,
+   "cases": 368,
+   "rejected": 133,
+   "accepted": 235,
+   "noVerdict": 2,
+   "setVersion": 1,
+   "scorer": 1,
+   "byQuestion": {
+    "stage": {
+     "rejected": 97,
+     "flaggedRejected": 16,
+     "accepted": 93,
+     "flaggedAccepted": 16,
+     "noVerdict": 0
+    },
+    "people": {
+     "rejected": 3,
+     "flaggedRejected": 2,
+     "accepted": 46,
+     "flaggedAccepted": 1,
+     "noVerdict": 0
+    },
+    "date": {
+     "rejected": 17,
+     "flaggedRejected": 0,
+     "accepted": 30,
+     "flaggedAccepted": 3,
+     "noVerdict": 2
+    },
+    "dock": {
+     "rejected": 8,
+     "flaggedRejected": 1,
+     "accepted": 31,
+     "flaggedAccepted": 5,
+     "noVerdict": 0
+    },
+    "money": {
+     "rejected": 8,
+     "flaggedRejected": 2,
+     "accepted": 35,
+     "flaggedAccepted": 1,
+     "noVerdict": 0
+    }
+   }
+  },
+  "v2": {
+   "flaggedRejected": 0.647,
+   "flaggedAccepted": 0.098,
+   "cases": 368,
+   "rejected": 133,
+   "accepted": 235,
+   "noVerdict": 2,
+   "setVersion": 1,
+   "scorer": 1,
+   "byQuestion": {
+    "stage": {
+     "rejected": 97,
+     "flaggedRejected": 58,
+     "accepted": 93,
+     "flaggedAccepted": 17,
+     "noVerdict": 0
+    },
+    "people": {
+     "rejected": 3,
+     "flaggedRejected": 3,
+     "accepted": 46,
+     "flaggedAccepted": 1,
+     "noVerdict": 0
+    },
+    "date": {
+     "rejected": 17,
+     "flaggedRejected": 14,
+     "accepted": 30,
+     "flaggedAccepted": 1,
+     "noVerdict": 1
+    },
+    "dock": {
+     "rejected": 8,
+     "flaggedRejected": 5,
+     "accepted": 31,
+     "flaggedAccepted": 3,
+     "noVerdict": 0
+    },
+    "money": {
+     "rejected": 8,
+     "flaggedRejected": 6,
+     "accepted": 35,
+     "flaggedAccepted": 1,
+     "noVerdict": 1
+    }
+   }
+  }
+ },
+ "verdicts": {
+  "v1": {
+   "1459552e-2a7b-409a-921a-c127f1de6ec7": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage recommends that Oslo Municipality create a drone show; it does not state that the municipality intends or plans to do so."
+   },
+   "e490c411-7089-4a39-ba00-ba0ec2d17379": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says the agency is cancelling the Pre-Qualification, supporting an ended stage."
+   },
+   "31f79e07-7870-4733-93c3-45dd13a0fc39": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "DALO awarded the agreement, which supports procurement."
+   },
+   "aa16a93d-0244-4f9b-a7bf-4a04511d2b23": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the agency signed a contract for the purchase, which supports procurement."
+   },
+   "425ef687-ae65-4aef-9baf-364181445f8f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly describes a tender for a contract, which supports procurement."
+   },
+   "14d5c80c-9525-4c50-89fd-02d6ea13b23a": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The sentence says FMI will acquire a vessel; drones are only mentioned as possible future equipment, so it does not establish intent for a drone programme."
+   },
+   "3a09a9ca-af06-4cb1-b640-565a7c315546": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says the Skywall 100 and jammers were purchased last year as part of the Skyfall project."
+   },
+   "013c97f4-ce51-4e9b-8d87-95c64ec8920c": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The police zone participated in Skyfall, but the passage does not say it purchased the equipment."
+   },
+   "790db2a9-271a-4ceb-9f4e-92be40737638": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "Jandarmeria Romana is named as a project participant, not as a purchaser of the equipment."
+   },
+   "54b8892b-7c6b-4648-afef-f95235e0da0c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page describes a call-off on a contract for purchasing drone interception equipment, supporting procurement."
+   },
+   "86c2cdd6-3ced-4b81-8465-11c51a8106d4": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“were purchased” supports procurement, and the passage identifies the Brussels-Capital-Ixelles police zone as a project participant."
+   },
+   "68f36741-e5f6-41ca-a736-f7fc3112f0c7": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies a negotiated procedure and says it was awarded (“Gunning”), supporting procurement."
+   },
+   "c51fb620-c232-45a8-9889-9b835ef4f1ae": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The procedure to purchase drone interception equipment is a procurement action."
+   },
+   "e97d08d5-1b61-4c32-8778-b8836564f988": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says there is a call-off on a contract for the purchase of a drone-interception projectile, supporting procurement."
+   },
+   "138f6f24-e225-4e28-b513-dd42b3af15c7": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage directly attributes the statement to Dirk Van de Sande of police zone Rivierenland."
+   },
+   "c8b08f57-2a39-4d5d-ab61-410011e1507c": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The page says the districts “will benefit” from the solution, but also announces an existing collaboration and describes safety benefits this summer; intent is too limited."
+   },
+   "578d9d21-9e23-40b1-8018-25b830c351b5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Gaat investeren” expresses a future intention, which supports intent."
+   },
+   "1196eef6-94cb-423d-9c1c-022fd54c9361": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "« Mise en service : 2004 » concerns urban video surveillance, not the drone programme; it does not support a deployed drone stage."
+   },
+   "a9a7a128-cf9d-4976-a72b-516352423e26": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice describes development of a framework agreement, which supports procurement."
+   },
+   "02bd2aac-d92b-4080-af2e-bed10686170b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the purchase of an anti-drone device is the priority, indicating intent."
+   },
+   "afd6b004-c9af-40f9-9a4e-037c959dab24": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quote says police intercept the drone when they succeed, supporting current operational use."
+   },
+   "a01f2e41-6664-43db-b845-007d6979fe3d": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The title states a market consultation, not an approved contract, purchase, or tender; it does not justify procurement stage."
+   },
+   "68d42b71-2e6b-44b2-8ff5-d19081ca5d20": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice concerns an acquisition, which supports the procurement stage."
+   },
+   "5c12d503-4121-4337-b2e4-aefd880ce43f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says COMMIT decided to consult the market before publishing the tender; this supports intent."
+   },
+   "e73e6e22-60cd-4db9-b41a-71bfd9761ad0": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the Army purchased ten anti-drone guns; a purchase qualifies as procurement."
+   },
+   "86de7f12-f029-404a-8718-a3636547c01d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice is an award notice and says the contract was awarded; acquisition of the jammers is procurement."
+   },
+   "3d6f66cb-6864-4ada-8d73-60e8ee7b593e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says NPAS was deployed during the incident, supporting the deployed stage."
+   },
+   "aaca6ad8-8f70-435c-b677-a5a54f7c2600": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“proefproject” explicitly identifies the Hawkeye programme as a pilot."
+   },
+   "fdc9ee16-7665-442e-b277-3375d2125636": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The passage describes the 2026 lifeguard season, not a drone programme or its stage."
+   },
+   "47fcdbe2-1294-458b-86e3-363fd09d345d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says police have their own anti-drone unit, supporting that the capability is currently in use."
+   },
+   "321b849d-1fe1-4107-a402-ea3117725b4a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice is a competition inviting tenders from a supplier, so procurement is justified."
+   },
+   "7069a156-ba99-491f-86dc-74d64e77e081": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice invites tenders with negotiation to procure a new video solution, which supports procurement stage."
+   },
+   "c498c9ea-67f3-460a-a3f0-2b192bd328cc": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the publication date as 17.03.2025."
+   },
+   "59a0cc2c-d1a5-4a35-b176-d889a0b4c28e": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The sentence describes a planned major police operation, not the stage of a drone programme."
+   },
+   "8e3bc7c3-c88d-4a29-a28c-8193f5d55468": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The unit is responsible for counter-drone response and reacts when drones are spotted over sensitive facilities, supporting an operational stage."
+   },
+   "c9a51506-4d00-4b81-9b60-05541b461cd0": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The publication date is stated as 27 January 2026."
+   },
+   "77077c71-dffc-4dfe-a481-4727f4c0ba7b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the date as 09.02.2024."
+   },
+   "f072d0d7-a8b5-4bd7-aa53-554040a83c45": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "«vil … utføre» states a future plan, which supports intent."
+   },
+   "764cc172-001e-4e78-bebc-2336762c6287": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "«vil kommunen måtte inngå» describes a future obligation, supporting intent."
+   },
+   "33dfa1a9-ef0e-475c-a8ea-62133fdc7cb9": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names Everdrone as the organisation they work with."
+   },
+   "b8610b38-cb10-407a-ad64-1e4beea9602b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice is an advertised procurement seeking a supplier for equipment and installation."
+   },
+   "31ec2b24-3221-4cde-873a-e278149d1924": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says the trial is ending as planned, supporting the ended stage."
+   },
+   "415a9374-ceab-4560-9d09-0f10f6a52179": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future-tense wording says the system will be able to reach residents, supporting intent."
+   },
+   "5b1c0e1e-20fc-47a5-a285-9e0c29087c92": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“bliver i dag overvåget” states that the systems are in use now."
+   },
+   "61451f6b-2035-4bc8-9140-67afc773e032": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage describes the police changing helicopter colours; it does not support a deployed drone-programme stage."
+   },
+   "b593fc2c-9902-478f-87a0-9d9eeca6e43a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the BBK owns the civil-protection helicopters and describes them as operating at air-rescue stations."
+   },
+   "d6cbc9f4-098f-433b-9c81-ba142b48bd3c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The unit has taken up its duty in Ahrensfelde, which supports deployed."
+   },
+   "25f76575-5db4-4c6f-8239-148952b6eff9": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The sentence says this tender is for procuring a new rescue vehicle, supporting procurement stage."
+   },
+   "3bfc5753-4e44-42bd-b27b-9317c89608dd": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the Authority is preparing to establish U-Space airspace, which supports intent."
+   },
+   "6ea1b32b-7de4-471d-b6da-326558f6a55c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The lot states the delivery and maintenance of ROVs; the page also identifies this as an awarded contract."
+   },
+   "e140ea17-d88d-43ad-9630-6eff76a99bc0": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The text says the police can call up the helicopter, not that it is currently in use; that does not establish deployed."
+   },
+   "d0895b95-2bb1-4ae6-9ea2-49c897c04e20": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The stated initiative to arrange the airspace under U-space rules supports intent, not a completed deployment."
+   },
+   "b2cbccd1-58ea-4072-ba0e-cb8b2186252f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says Enschede has launched a trial, which supports the pilot stage."
+   },
+   "38c3d57e-f9b1-4eb8-bbf4-ab7eaae5f40c": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage says Ariea Vermeulen told the group about Rijkswaterstaat's 25 pilots; it does not state that Ariea herself has a programme role."
+   },
+   "a956ce74-45fc-4c1e-82ce-2dd64160a438": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage describes an aanbestedingstraject and says Boskalis came out best, supporting procurement."
+   },
+   "0bd01091-c5f6-41e3-9093-f0e75201f677": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The words identify Ariea Vermeulen and say she opened the day; they do not give “Ariea Vermeulen van Rijkswaterstaat” as her role."
+   },
+   "161d3d48-9bec-4973-b846-e5d29716848d": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The words establish a detection system is present, not that the programme is deployed; presence of the system alone does not state deployment."
+   },
+   "9e1c09ac-11af-445e-8c7c-11767afc4186": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The funding is explicitly to support procurement of the helicopter and make funds available to procure the plane."
+   },
+   "bc1f82a7-ea29-48f5-a945-41c7b72a9e52": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted passage explicitly states Government investment of €21.5m."
+   },
+   "9d3f2319-48fb-447c-9aaf-25f2e4ff0c9d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly names the Brexit Adjustment Reserve as the funding source."
+   },
+   "cb6d7403-5ea4-4073-b6a2-5a8722cca090": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says drones have been dispatched and delivered defibrillators for over three years, supporting a deployed stage."
+   },
+   "12623334-fe18-4a3a-8deb-7ad9a6070d5c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the seven named Civil Defence Units “have been deployed” to assist communities."
+   },
+   "cabb7264-156d-4db8-a976-78586aaecab6": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the date as 22 april 2024."
+   },
+   "cb24d93e-9c03-4bc8-9bcd-0502e4d2118e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the allocated funding “will support” delivery of the facility, which supports intent."
+   },
+   "b52cd7f0-a008-49eb-8367-2b824ab287e6": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The sentence says Operation Walrus “will target” criminals and work on prevention, supporting intent."
+   },
+   "0482c1a2-dcb7-4dcb-82ff-9a43cc0269de": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states that the first systems for drone defence have already been introduced, supporting deployed."
+   },
+   "0cba0a12-9cf3-4134-8061-a790caa8770d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the automatic drone detection system has been in operation since early 2025, supporting deployed."
+   },
+   "6b77fd7c-c87f-44cb-b0af-d68d5ffd0b70": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The page says Armasuisse has a mandate to procure, but does not state an approved contract, purchase or tender."
+   },
+   "9c84d229-8940-4d61-900e-cf0960cad2ea": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The RFI seeks market information; it does not state that systems have been purchased or deployed."
+   },
+   "747024db-2bba-4700-bd9e-772b4b4f90cb": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice says a contract is to be concluded for the helicopter service, which supports procurement."
+   },
+   "5a7df979-7b2c-4663-b3f9-90e4dd426306": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title is stated exactly as “Submission «Polizeihelikopter 2.0»”."
+   },
+   "3a71772c-defe-4e2f-b16a-f2362a8f6a53": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage says the fixed system provides coverage, but does not establish that the programme is deployed; the event reference is to past Games, not current deployment."
+   },
+   "17894e3c-d9e1-4432-81eb-136d6c0b09ca": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The words state a 94% funding share, not a grant amount; the stated investment is 1.023.725,16 euros."
+   },
+   "84f2cf29-838a-4ddb-a74c-f9cdd19d10f1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future-tense “trafią” supports intent, not a claim that the equipment is already in use."
+   },
+   "74f1aa9d-53e8-4b4e-bbc5-7217878c2f9f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the date as 08.07.2026."
+   },
+   "1b78a39e-f237-4987-adef-950041efc389": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage supports that the system is operated by National Police and Civil Guard personnel, but does not establish the programme stage as deployed."
+   },
+   "fb63e3be-9cba-46ae-a378-20f62a388a13": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future-tense wording “sa ... rozšíri” describes a planned expansion, which supports intent."
+   },
+   "47642153-8e7c-4687-9dd3-eb68bb5b098c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted text calls the order planned, supporting intent."
+   },
+   "81c2144a-d454-4ba7-a6a4-a92b87658c44": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Procedură anulată” means the procedure is cancelled, supporting the ended stage."
+   },
+   "11e6f610-b1b7-4da4-a323-4518641fc980": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The page describes an open tender procedure and a purchase plan; under the stage rules, a tender is procurement, not merely intent."
+   },
+   "3ca9d8fc-2426-431e-8161-ec1f85f42de1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page timestamp gives 03 Jul 2026."
+   },
+   "392bfe73-1f19-485b-8aca-9c5d2372c01a": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage says eight individuals receive training; it does not state a grant amount of eight."
+   },
+   "281f95df-202e-4ff2-9950-29b85620e07f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the service was taken into trial use in 2013, which supports pilot stage."
+   },
+   "02f0c308-ded4-4b9e-8545-8a34caecef37": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says Helsinki pilots focused on healthcare deliveries and describes testing drone deliveries, supporting the pilot stage."
+   },
+   "d92f2af8-d766-461a-b6e7-e0d13bed5209": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the P68 has been in service with Hesse Police since 2012, which supports deployed."
+   },
+   "f64dd075-2629-49fb-b102-7a68981eda8e": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The words say two drones are in use, not that there are two docks; the page does not state a dock count."
+   },
+   "933c9c78-a20c-4030-8c39-d51c20a3d6ec": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names Skyflow Network GmbH as the contracted service provider."
+   },
+   "a9fc6446-44ae-4878-9a6c-22ee2a85608b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly calls this a pilot project and says it aimed to test drone use."
+   },
+   "5aa4aced-aedf-4ec2-a094-bd262c6ad519": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says trials with body cameras have been underway for a few months."
+   },
+   "593ad409-81a8-4c31-8f88-a8c1367c65b1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says the new vehicle has proved its capacity in ground-level fires and fires in larger buildings, supporting deployed."
+   },
+   "dc392d7c-e50f-4fed-9220-94b63879460b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the council has made “tentative plans,” which supports intent."
+   },
+   "a7bf3bc2-58eb-4710-83a4-6997834221ef": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future-tense wording describes a planned event, supporting intent only."
+   },
+   "fe7c1028-d84c-46c4-8714-9f2a7057ceb2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives 15 May 2024 at 16:08; the proposed date matches."
+   },
+   "e23a0737-83e5-4132-af1f-1ae61b49298f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the flights will take place in May and describes plans for one daytime and one nighttime flight, supporting intent."
+   },
+   "d56cdc49-dc3b-478d-aa9f-e21dafbfb4cd": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states “4 september 2026, 18:15,” matching the proposed date."
+   },
+   "41b3475a-70be-4385-babb-96b1a95af8ec": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The region wants the question investigated further before a decision, which supports intent."
+   },
+   "1008f743-77d8-4fc5-8b47-d715a91b397a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says Woensdrecht submitted a subsidy application for development, which supports intent."
+   },
+   "16a31274-a052-4a6c-85ee-d965773289c5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“planned platform” supports intent, not a later stage."
+   },
+   "a936be8f-e202-44ab-ace1-7f224c7d4e7f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage states that the fund awarded £66,259 to the council."
+   },
+   "67b5a19b-0f19-46b9-8111-8f025e33e37d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“arbetar för att skapa förutsättningar” describes work toward a future capability, supporting intent."
+   },
+   "ba33ecd6-f6e2-4ca2-a8df-0f09c1a21198": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "De passage geeft 28 juni 2023; dit komt overeen met de voorgestelde datum."
+   },
+   "024362f0-f5d1-4279-bf3c-5d1f7055916e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the publication date as 11 Dec 2017."
+   },
+   "49217b5f-2ad8-461c-bc1d-288fc3f53301": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says the service has deployed the TOUGHBOOK 33 tablets."
+   },
+   "db31a4ec-4b34-4bb2-9966-8abcc87910b4": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Plans” supports intent; the passage does not claim the deliveries are already in use."
+   },
+   "c42d4ce3-c11d-4c50-a645-dcee061ad869": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the council is issuing a tender and the show depends on procurement, which supports intent."
+   },
+   "a1c090da-8037-4694-85d8-f2d650c14614": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says the council has issued a tender for a drone display, which qualifies as procurement."
+   },
+   "3a9e8f3b-b80f-4461-9671-f016a5e0fba3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the annual gross scholarship amount is 16.800,00 euro."
+   },
+   "4c61efbc-5bd3-4a4f-9a37-b772186eecfb": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The same passage gives 1.400,00 euro monthly."
+   },
+   "91d1aee0-6298-4509-aa12-8661d34d5b96": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“will light up” describes a future plan, supporting intent."
+   },
+   "35050122-7c12-4146-8d56-c391f951ef38": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future-tense statement supports intent, not a claim that deployment is already in use."
+   },
+   "c6ddfce8-f5fa-4777-ae28-73ebd5e9c5f0": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives 09 Jun 2026 as the publication date."
+   },
+   "33b751d9-32c7-4ae9-ba03-76bb4f34666a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the date as “Oct 10, 2019.”"
+   },
+   "b6409085-3aea-4e50-a684-c66c2de1c143": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page describes the new centre as forthcoming, supporting intent."
+   },
+   "cf43de33-c00f-4ac5-9a7a-0399bbe13aae": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the airport tested hydrogen refuelling and flight for the first time, supporting a pilot stage."
+   },
+   "d66d14fe-07c2-4f95-898a-7ddca0787a01": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted sentence says the 16-month project “will explore” using drones, which supports intent."
+   },
+   "f6e34d65-b026-4be5-9896-ed39f60ad40e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names the Morrison Busty low-carbon depot as the solar-panel inspection site."
+   },
+   "6cf1fd99-273d-48af-b8e7-3c4d8f487cb1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the city held another drone show in 2026; this supports a deployed stage."
+   },
+   "43f17227-9919-487c-af5b-514c1bf0bb1d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage states 10 September 2021; the ISO-formatted value matches that date."
+   },
+   "29202de9-9060-4375-bc1c-7739588f0f54": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The article says the drone show is being definitively cancelled; this supports the ended stage."
+   },
+   "b03b55ef-4774-47cc-a6f1-6a6d6642eb02": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the date and time as “1 januari 2026 om 12:45”; the proposed date is correct."
+   },
+   "865032a9-aa09-47f7-b5eb-8790135bf045": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice describes an acquisition of equipment, which justifies procurement."
+   },
+   "00295ad6-d1d2-4b46-9c66-2ca949bc33c5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says the cooperation resulted in procurement of modern equipment and vehicles."
+   },
+   "f35fe38b-508d-476e-ad9d-874b99be263b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The cited text states the proceeding ended in annulment, which supports the ended stage."
+   },
+   "55830b90-ffc3-4b56-9fdd-3d6e7ac2895d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says the platforms are planned for purchase during the first year, which supports intent."
+   },
+   "16e270f9-e37a-4a06-9cac-be5493eac935": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the publication date as 9 July 2026."
+   },
+   "4d70109e-54e8-427a-8073-a2b69ff92141": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the date and time as 17.03.2026 08:09."
+   },
+   "46d02889-7844-4ac2-a96b-9aeb0aa94c0c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The result notice explicitly says the proceeding ended in cancellation."
+   },
+   "9e955d14-0f6c-4dcf-8441-80437cd1e922": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says B2 purchased the listed equipment, which supports procurement."
+   },
+   "e57b23a1-709d-4594-81f1-28211b40887f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the publication date as «16 de septiembre de 2026»."
+   },
+   "045ca328-998f-4c54-97a1-e18912c889e9": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names the vehicle model exactly as UTV CFMOTO U10 PRO."
+   },
+   "20b9fbae-9c3d-412d-9554-e632a4601fd6": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names the tracked platform model as UGV Hector."
+   },
+   "31da8967-ac7f-49c9-9045-d34bf6bfd170": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies ZHT Group as the company providing the vehicle."
+   },
+   "bfa2412c-d055-4907-9ead-7b50ef0c83ce": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies THT Polička as the company donating the UGV Hector platform."
+   },
+   "0e603c94-0d2c-4f5a-a0e9-38bb81832016": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future-tense description of the drones' use supports intent, not a claim that they are deployed."
+   },
+   "1720ec6b-1dab-4c32-ba1f-1a3e2f469ce1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states an estimated value of 5,000,000 Euro excluding VAT."
+   },
+   "318fabe9-6d4c-43a6-8a6a-1a4dd0718b62": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title matches the page text."
+   },
+   "41a4bc54-f967-428f-8567-9b994a2bd171": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "These words say the zone wishes to provide a solution, which supports intent, not procurement."
+   },
+   "5566bdcd-482d-43d0-b570-3b1a1ae61734": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The participation-request deadline is 19/03/2026."
+   },
+   "edf3724a-2234-45ab-9ccf-d59bbce5d875": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The internal identification code matches the stated reference."
+   },
+   "0cd25039-6ec5-4861-a38f-c394cedd8fed": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies DJI as the maker."
+   },
+   "19ea74e7-f595-4f6b-b33f-3bad4a9e8ef3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names the refuge in 5 Stawów Polskich as a drone location."
+   },
+   "2a913d67-9627-4943-83e2-999de2ea95ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Planuje” indicates a plan, so intent is justified."
+   },
+   "2e1b39e5-4771-419b-896b-6f55a20387cd": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names the DJI DOCK3 model."
+   },
+   "341d70ca-83e9-4f2c-a072-6e26235f2550": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage states three DOCK3 stations."
+   },
+   "3d79fea7-5f0a-49f2-9103-97c6b5d4d60b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Testing the system for six months supports the pilot stage."
+   },
+   "801f0ea0-3dce-4c80-951c-6a05566b5e12": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names the TOPR headquarters as a drone location."
+   },
+   "afb73a2f-903f-486a-8065-c20612b0bc5f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names the DJI DOCK4 model."
+   },
+   "179e790a-2b9e-49f9-96b3-c820d2b91c67": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says wardens can now operate drones and describes those drones’ current use with thermal cameras."
+   },
+   "201054c7-486a-42a1-b4e5-65505261a8a5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says Westkust is currently testing the system in cooperation with PZ Antwerpen."
+   },
+   "ab37b50f-cda5-45b8-ae68-f20a36edeb12": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“test momenteel” describes a current test, supporting pilot."
+   },
+   "fa63fe1b-8a10-444e-9b40-a6cb19ab73ab": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says the test is in cooperation with PZ Brussel HOOFDSTAD Elsene."
+   },
+   "1967dce4-a757-43b2-a3ab-5f7be6d1c139": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future, conditional wording supports intent, not deployment."
+   },
+   "dc82e502-dff4-45f0-972a-8841fa9189ae": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly gives 2019 for the test flights."
+   },
+   "ddb0606b-460d-4068-b408-acb067d4b845": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page calls these projects proefprojecten (pilot projects)."
+   },
+   "1bbb2f36-66f2-4d8d-a37d-025118b46153": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The contribution is intended to cover the purchase; the text does not say a purchase or tender has occurred."
+   },
+   "34b48a0c-5122-4348-b86b-1954a4300fe2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future-tense sentence supports intent for the station's placement."
+   },
+   "7a4cc1bf-bdde-4c19-94dd-7b13c6fae45f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names Nadace ORLEN Unipetrol as the donor."
+   },
+   "c716d9bb-30ee-4432-995d-52d6deed9973": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage states that more than 500 thousand crowns were donated."
+   },
+   "3328c12d-0965-4d79-961c-578e4113e57e": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The page says the Foundation donated over CZK 500,000 for the drone, supporting procurement rather than intent."
+   },
+   "6ab9ff2f-47f2-4f4b-9736-b532c3428de5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The contribution is for purchasing the drone and will expand the fleet; this supports procurement."
+   },
+   "2396c991-b895-49a1-9652-ce772e2dbd39": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says the team has already been deployed more than a hundred times this year."
+   },
+   "45b6897c-3c16-4e8c-a23c-b3fb0bcc6a08": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text explicitly says the team was established in 2021."
+   },
+   "33de6697-df14-4d91-9fc6-57e9f00596a5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says Antwerp concludes framework agreements; this supports procurement."
+   },
+   "846a4917-0552-491d-89c4-bf12b39a9625": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The quoted passage is truncated after “0741”; it does not match the page text as provided."
+   },
+   "4a90d923-b73e-4bc6-b862-af0c510815e4": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names the technology as DJI Dock."
+   },
+   "4d8520eb-54c0-421f-a1f9-92697c02f327": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage states that docked drones operated in NPČS."
+   },
+   "a108a68d-1f42-4745-ba37-2038efc972eb": {
+    "verdict": "none",
+    "reason": null,
+    "note": ""
+   },
+   "d3e9bcc8-6f4f-4b3f-befd-9fb479cf07c1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Dnes zde pravidelně létají” says the drones regularly fly there now."
+   },
+   "4c7e8cc0-967e-4288-a140-83e7123381a3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage contains a direct quote attributed to Christiaan De Ridder."
+   },
+   "dba69223-c806-4186-afb7-d650ab781bad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives Christiaan De Ridder’s role as “adjunct-korpschef”."
+   },
+   "f5187ad9-aa89-406c-9c56-a3a42834a4af": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the police zone is testing the system, which supports pilot."
+   },
+   "6a79b915-e2c2-4f13-a0d3-c5a54ce594b9": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The sentence describes the drone as supplementing the park's existing fleet; it does not establish that the new drone is already deployed."
+   },
+   "927b6075-0fed-41f8-90f6-bb45d4566e95": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Doplní” describes a future addition, supporting intent rather than a completed purchase or deployment."
+   },
+   "949c8c24-6210-4ff4-82d6-950f75d408db": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The page says the unit is newly constituted and will be presented with a demonstration flight; it does not establish that it is in use."
+   },
+   "8fa9ee96-d899-4a74-b067-6140f54d985e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage states that multiple entities of the federal police use drones, supporting deployed."
+   },
+   "b1ddefdd-2fff-43ed-8380-778c1b725939": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly includes 2016 among the years in which the Directorate invested €70,000."
+   },
+   "6ab6d7e0-b596-4f22-990b-925d9d12664d": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The quoted passage is missing its beginning and is not an exact passage from the page."
+   },
+   "8e82fc4b-c3aa-4181-be52-1040747b2710": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The quoted passage is missing its beginning and is not an exact passage from the page."
+   },
+   "e122ba8b-e179-4676-8f80-ceb7c0f9a188": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The quoted passage is missing its beginning and is not an exact passage from the page."
+   },
+   "fd406943-6b39-4197-a6d9-8ac1555c9ab1": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The quoted passage is missing its beginning and is not an exact passage from the page."
+   },
+   "af0a778b-e964-4740-b5f6-1b501e713f1f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says field staff were equipped with the drone in the following year, describing equipment already in use."
+   },
+   "29503ef4-40ba-409c-853f-6590dadfea50": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The text says the Westkust corps is testing the drone; it does not say Brussels is testing it."
+   },
+   "9f7a7782-d0f1-4d4a-857b-e9b456fdc493": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page calls it the current pilot project, which supports the pilot stage."
+   },
+   "bdd16b9c-ec6e-4558-a16c-c269f0f5e499": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says Westkust wants to use the drone as a first responder in the future, supporting intent."
+   },
+   "d1ed4e7d-8c86-45bc-a01e-24fb1e3a84df": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The text says the Westkust corps is testing the drone; it does not say Antwerp is testing it."
+   },
+   "9f18a949-d23d-4251-8f8f-c0fdd35a8cfc": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The administration carried out a reconnaissance using its new special drone, supporting the deployed stage."
+   },
+   "b0fe3879-b220-48af-95bc-351f0768af82": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage describes drones actively monitoring and carrying out a mission, supporting deployed."
+   },
+   "b42a401c-09b1-4bd2-bff0-9217db419a9f": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage describes connecting individual training with organizational operations, but does not establish that drones are in use now."
+   },
+   "d076d2ac-8fc0-4a7a-8e18-fa1f44c108c4": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage says funds are being provided to acquire docking stations; it does not state that a purchase or tender has occurred."
+   },
+   "0fdfc9f1-3aef-402d-856f-d00eccd2bbb3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage contains a direct quotation attributed to spokesperson Wouter Bruyns."
+   },
+   "d52d0f6e-c624-40d9-af17-01929674c0fe": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The present-tense description says the drone team detects suspicious situations and intervenes."
+   },
+   "f616c8f5-31f9-4f83-b240-cf0326616f07": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies Wouter Bruyns as a politiewoordvoerder."
+   },
+   "4ba64954-0a5e-460f-9914-d1a3f184ed34": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quote identifies Kev Dite as a Drone Operator."
+   },
+   "621cbf64-aaad-4ede-be02-e3acc66d5b95": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says SWFRS is trialling the drone, supporting pilot stage."
+   },
+   "63c0755b-f91f-48c3-b28e-46ff5903d8aa": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the zone will establish its own drone team in 2026, which supports intent."
+   },
+   "c7137623-6e6b-4c5f-9325-3020ebcfd2aa": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies Leo Mares as Korpschef and says he confirms the team’s establishment."
+   },
+   "40373394-2c6d-4dde-80ac-e9ad1773bf8f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The transcript identifies Sergi Ruiz with this UAS aerial operations role."
+   },
+   "9785ca37-6f99-472f-a85f-f5d5f4f0639c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The transcript names the Dock 3."
+   },
+   "a2d13e28-b7e8-4aa8-91d9-cc529819aae1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The system is permanently ready to operate and integrated into port-police operations, supporting deployed status."
+   },
+   "0f5bb844-66b4-4b8b-9b9d-bd605418ed4b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page reports 225 takeoffs and landings and describes regular current use, supporting deployed."
+   },
+   "4a72bac1-64d8-48fb-bb0e-a1089bf9ca9d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage contains a direct quotation attributed to Pascal Neyman."
+   },
+   "89ed0c13-428b-4fa0-acd9-9a87ac634b1a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Pascal Neyman as a commissaire divisionnaire."
+   },
+   "0f5dbfc6-5546-4467-a9ba-8e5cbb7fa90c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the internal identifier as 2025/275037."
+   },
+   "740fb9f0-5bb3-496b-bbe1-95d1624100ba": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title matches the text on the page."
+   },
+   "83a9ab32-d1bd-42c3-b27c-d542c091424b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives this address for submission."
+   },
+   "8dc44375-1764-4510-bc48-a87dcfeea089": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The estimated value is NOK 300,000; the proposal gives the same amount."
+   },
+   "a3f15099-56f0-434c-bf93-b091294da718": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "“Skal kjøpe” expresses a future purchase, which supports intent only under the stage rules."
+   },
+   "c91504c6-c74a-4546-92f3-76c340665cc2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The stated tender-receipt deadline is 05.01.2026."
+   },
+   "3955e681-c5f6-4630-b255-dbef87fcd889": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The awarded date is stated as 23 August 2018."
+   },
+   "464ca36c-480e-447e-8e5f-62f98288bc6a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice says the contract has been awarded, which supports procurement."
+   },
+   "7acb4240-9bfc-4926-83b6-3b6b2716aa44": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Lucy D’Orsi as BTP Chief Constable."
+   },
+   "aff2db30-5c6a-49a5-8321-a9ed1c45fdc8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Seven operational sites, with sites added since the first, support the expanded stage."
+   },
+   "1af9886b-8018-4a42-a54c-095d3f4e96f3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the drone operation starts on 1 January; this future start supports intent."
+   },
+   "74c966ee-1d66-4912-a854-90be36ca7b37": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies Jan Maertens as commissaris."
+   },
+   "e323781e-47a2-44e5-ab2f-42ef1c7ae007": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage directly quotes Jan Maertens."
+   },
+   "48a63a8c-b633-46db-bc1a-1c56ae2c1738": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly gives 3 August 2026."
+   },
+   "af4f13ce-ab8a-4c7b-95fe-9f82c2e70581": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says the police zone deployed its drone."
+   },
+   "66f5e20b-57cc-410a-a0fd-7de05eb8e754": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future deployment and availability are stated, so this supports intent."
+   },
+   "b1b318d9-d1e1-437a-9c42-8c1783a858d8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage quotes Arnaud Capelle explaining that a vehicle can be followed."
+   },
+   "dac85132-d592-40fe-a5e4-8df79cc8a1e5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted passage gives Capelle’s role as directeur opérationnel de la zone de police Lesse et Lhomme."
+   },
+   "3d999f39-c0ef-49c8-a598-579bea6c2017": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "A project that started with a trial operation supports the pilot stage."
+   },
+   "8380873a-0cab-4b40-b489-45ce7a52b4d2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The police use a drone in the air around once daily, supporting deployed."
+   },
+   "daadf721-eecc-4f12-876e-96753af13e5f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage states that the project started in 2018."
+   },
+   "1141d792-8759-4230-ad3d-e9d2c2be52b6": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the estimated value as EUR 43.000."
+   },
+   "1c30cbbb-56ed-42e0-8ed1-30d66f6e3873": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The unique tender number is stated as Δ.Ο 51/2026."
+   },
+   "4aa060ec-b319-4527-9667-3437068ae9a6": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The proposed title matches the tender title on the page."
+   },
+   "cd505fce-260a-4fe3-be20-f1975f7b18df": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The sentence says the first drone was taken into use in 2013, supporting deployed."
+   },
+   "fec69b8a-28ed-475c-95ee-55054e0eb426": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The sentence explicitly gives the year 2013."
+   },
+   "254f00ad-2736-488c-970f-96857452b20b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the tender deadline as 2024-07-11."
+   },
+   "42dbd9b2-9a70-4dfd-acd1-a2c6be2167c4": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The words give the deadline as 2024-07-11."
+   },
+   "5ca6b944-bd91-4f0e-b04a-76bac89df482": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title matches the page text."
+   },
+   "837155ad-a6b7-4c71-80cc-fb0c441771ee": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states an estimated value of 300000 EUR."
+   },
+   "8f1859d1-31f7-45fc-88aa-9b9b6f3fd027": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "This is a tender procurement notice, which supports procurement stage."
+   },
+   "00634db9-fe85-4928-8bec-63e6019ff275": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says Bert Meskens leads the drone project."
+   },
+   "0dfdd4cf-7edc-45db-974b-0b3c995c44eb": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The words identify Bert Meskens as a hoofdinspecteur."
+   },
+   "346eafe6-2c9b-499d-ab14-a5bc9946c681": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted statement is explicitly attributed to Bert Meskens."
+   },
+   "9f79cd36-6f21-4f60-8155-2b0be6e4fca0": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Gaat voortaan drones inzetten” describes future use, supporting intent."
+   },
+   "0de135f0-c5aa-41c9-879c-1bc1cc70b51f": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The page gives the date as “15-03-2023,” not “2023-03-15.”"
+   },
+   "7984ef31-2bac-4558-bdc3-9b7c3f0399cb": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The awardee is named, but this passage alone does not establish a procurement stage."
+   },
+   "00136acd-cc51-47e0-8657-b132d0984b24": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the Police Force uses the technology for monitoring, searches, rescue operations and security."
+   },
+   "17520289-782b-42e7-b5b0-a412cd40b953": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "„plánuje rozšíriť“ states a plan, which supports intent."
+   },
+   "2ded3316-4ae8-4b29-83c4-601d6547197a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the Fire and Rescue Corps uses the technology."
+   },
+   "364bec2f-4e61-40a4-aee4-19967b2764d3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted passage is explicitly attributed to the minister."
+   },
+   "3de11421-2329-4ae3-9262-ef3face20b82": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page describes pilot projects, including drone use in the mountain rescue service."
+   },
+   "7f8f189a-d407-44e8-b2a7-24c656de3e76": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage gives the role „minister vnútra“ next to Matúš Šutaj Eštok."
+   },
+   "85db11d4-50a9-46cc-aaa6-6ee4e3cc7569": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The caption names Calabria in connection with the Tolleranza Zero operation."
+   },
+   "88c99ed1-9930-43af-87ed-4bbdb64b168e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly says “Nel 2024” and describes the system’s activity that year."
+   },
+   "8abe3f08-85d3-450e-b6dd-4a861bc93c6d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The regional programme “prevede” the hubs, so the passage supports intent."
+   },
+   "a947bc89-d522-490b-b5fa-6b80591cdc93": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The caption explicitly names “DJI DOCK”."
+   },
+   "b7eb0eba-77a8-440d-a084-9f8aa01830fa": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The system produced 394 reports in 2024, supporting that it was in use."
+   },
+   "bc4b02fc-e6a4-439d-b266-beddfbe5a7ca": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says the project progressively expanded over the years."
+   },
+   "bc863a65-d1f3-4f29-9b1c-f71d6f2e92b8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The caption identifies the dock as “DJI DOCK,” supporting DJI as the maker."
+   },
+   "8fa73d67-463c-4e44-a7ae-61b54e6ac949": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quote describes considering the ability to requisition drones, which supports intent."
+   },
+   "9d71cc2e-2627-4c98-8ef5-22f5837af02a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage is a direct quote attributed to Bjørnar Eriksen."
+   },
+   "fee86ebe-ab84-4df6-8ec1-3bfa9df6cb84": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage states that Eriksen is an oberst and districtssjef i HV 16."
+   },
+   "299a7656-cd22-4f6c-b1a9-883d0b2a2d15": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states that the agency entered into the contract on 10 January 2018."
+   },
+   "2df9017d-0700-4f41-90ac-c5f5510f58d2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender title is stated exactly as “Purchase of Drones”."
+   },
+   "335105e9-458c-4101-be8e-c2c08613760c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender value states an amount of 37000 GBP."
+   },
+   "e27e63fa-385b-4780-9565-40cd82d53921": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The endDate gives 2024-01-24."
+   },
+   "f1b35f2c-ff02-4041-817e-93f6b7e6f71e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender id is BTP7626."
+   },
+   "a1ca7def-24e9-4385-aa4e-db5585a77a24": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage attributes the quoted statement to commandant Diemer Kransen."
+   },
+   "bb4a7fb5-b959-43c8-931e-a0fe50c8b78c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "It says the corps gained experience and recently used the drone at the Deurnese Peel wildfire."
+   },
+   "e24ddedf-d5c9-4c8e-82b6-e06c1507b024": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names Diemer Kransen as commandant."
+   },
+   "ee00cde7-ccc5-400e-a450-5563b9b7d4ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text explicitly calls it a successful trial (proef)."
+   },
+   "5ce238e7-da64-4627-ac62-c8179468d7d1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says drone flying has been tested since summer 2025, supporting a pilot stage."
+   },
+   "a580aca3-e8a5-4feb-b5f8-02f089931a67": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted text explicitly gives 2025."
+   },
+   "33172bdf-0020-4615-b1bd-4b0cea7be32b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The cited passage assigns Raffaele Mangiardi the stated sector director role."
+   },
+   "45c621d7-f705-401c-885c-85b3fd6147a1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the contract was concluded on 2026-03-09."
+   },
+   "4e39ffbb-6d16-4138-b8bc-c1209567ad63": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The named awardee and concluded contract support procurement."
+   },
+   "e7db9b52-5c13-4c22-9fe3-07c6737ce928": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title is stated exactly as proposed."
+   },
+   "02cf0575-84eb-45f2-bdf9-6ec706f4fd45": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives Derek Flanagan this role immediately before his statement."
+   },
+   "0d7ed345-621e-4331-9939-f7e702d8c22e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted passage is attributed to Derek Flanagan."
+   },
+   "3c3e77a5-89d0-4e5f-b4c1-72a21a388d88": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Have entered service” supports that the teams are in use."
+   },
+   "2686e1cc-b1e4-44d2-bb5e-b90f57c941bf": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says TOPR has started a pilot program with Dock 4."
+   },
+   "3d015338-bb9a-4517-a903-b1034c104eb5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The test included one DJI Dock 4."
+   },
+   "7a074c01-78b9-4953-bce0-06bfd546a2a5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names DJI as the maker of the Dock 3 and Dock 4 stations."
+   },
+   "9f486f75-0edb-4188-af9a-bf1dd93b78ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states there were three DJI Dock 3 stations."
+   },
+   "a41f51ed-a793-422e-b923-402fe04336f2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page names the model as Dock 4."
+   },
+   "cca4ed2f-0a50-4f6f-ae09-f532af68c573": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page names the model as Dock 3."
+   },
+   "1a46ad88-554c-484c-9535-098778f3a8ce": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the Authority has awarded the contract, which supports procurement."
+   },
+   "dac26a20-a6cb-445d-8fe9-6267ca526c0f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The awarded date is stated as 29 March 2023."
+   },
+   "11c67dc8-104e-46dd-90a0-887b15d07452": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the contract was concluded on 2025-06-25."
+   },
+   "e4274829-6e39-458f-accf-2823d61e72f3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The contract has an awardee, which supports procurement."
+   },
+   "4f555e40-ee34-46d1-b0fe-e78ca9266854": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the procedure identifier as 2021-397969."
+   },
+   "78a41a64-f3a1-4313-9c96-db6c0f83141d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Har til hensikt” states an intention to enter a contract, supporting intent."
+   },
+   "83c53f7c-74c6-4773-94f0-217d3a3e6fcf": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states this exact title."
+   },
+   "a13a8758-1043-4d61-a87d-273d7a928a68": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice type says contract or concession award, supporting procurement."
+   },
+   "6b651b18-d2e3-4bb6-9195-7f2075cf388b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The stated start date is 22/08/2024."
+   },
+   "7488a3a2-9b1c-4da6-a71f-d61d1af960fa": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The stated start date is 28/05/2021."
+   },
+   "a136a150-1f4d-4c0b-98be-098b36770b63": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The contract title is stated exactly in the passage."
+   },
+   "eca8d81e-a9c9-4515-aa19-75e52984a411": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The contract title is stated exactly in the passage."
+   },
+   "4f773723-7c33-467e-9aa2-53f295917e88": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted passage identifies Jan-Erik Sandlie as assisterende direktør in Kriminalomsorgsdirektoratet."
+   },
+   "83599200-4b2c-4ef5-83e1-76b166e871ec": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Sandlie's statement is explicitly quoted in the page as written in an email to Filter Nyheter."
+   },
+   "493914ae-792d-4ed1-a156-e06299d2a70e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states “Trekker: Ariea Vermeulen” for the remotely operated drones project."
+   },
+   "1b6b86e6-632b-4c97-9fe5-e9240c0a2b2d": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "DJI Dock is stated, but the passage describes TOPR operations as an example; it does not establish this as TOPR's dock model."
+   },
+   "9196cdf3-cfb0-4c1c-9d43-826e2f5cd1f6": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The words say the system was implemented for the example, but do not establish that TOPR has deployed it; the specific TOPR deployment is not stated."
+   },
+   "e9fa4218-685a-4a8f-855b-557285aa2b28": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly names DJI Dock as the system implemented in the TOPR example."
+   },
+   "66c75532-6496-464b-b6b6-fdc7ff4b7c43": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly calls it a pilot project."
+   },
+   "7d20ab69-4d34-49c8-8e06-ee06ecc6e4a9": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Christian Schnepf is identified with this IT department role."
+   },
+   "c6ea00a8-7933-4c7b-8b20-60dd0c08d22a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage includes Schnepf’s direct quoted remarks."
+   },
+   "d054b394-884d-4919-ad9e-d936fd2a955a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The third site is a planned extension discussed for early 2026, supporting intent."
+   },
+   "0799f9db-97b3-4b3a-b1df-b40763b31103": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly says the pilot project was initiated in 2020."
+   },
+   "16b2865c-30ee-4c8f-accc-aca84766efe2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“prøveprosjekt” means a trial project, supporting the pilot stage."
+   },
+   "43899666-eab4-4a0a-95e2-f2ad825a9181": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says both countries started using DJI drones, supporting deployed."
+   },
+   "45d6f2eb-7e8d-4730-87df-b8b6a13a0105": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives the procedure’s internal identifier as 6/2026."
+   },
+   "57c5b226-4b74-4a2d-a0fd-d19f50b81b75": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The submission address matches the stated URL; the line break does not change it."
+   },
+   "b42672c2-6698-4293-be56-0c7c9e17ee5f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The offer deadline is stated as 22/10/2026 at 12:00."
+   },
+   "05167e69-d266-487e-a088-3b805592ec9a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the drones were used nationwide 375 times, supporting that they are deployed."
+   },
+   "680dc910-c041-4052-a4db-c435f7fb35ef": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted passage specifies mid-August 2019."
+   },
+   "690f843b-93a4-4adf-a2c8-d80dd36bdc1e": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage says the drones were purchased as part of a pilot project; this supports procurement, not a running pilot stage."
+   },
+   "696c769a-4b4a-417d-b15a-f05832c65a0f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names Peter Wilhelmsson and gives this role immediately after his name."
+   },
+   "c8a95929-4877-4330-9736-29417de0bbfe": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says FMV has procured drones for the Home Guard."
+   },
+   "39213919-15e8-4cce-b536-3c084849e14d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives Marcin Józefowicz this exact role."
+   },
+   "7ea00322-cc3b-4a6e-9619-6fa272b1369c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "It says TOPR progressively added more drones after positive experiences, supporting expansion."
+   },
+   "b3278124-e7d8-447f-a9f7-ee25f4e9aad3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Marcin Józefowicz as “szef sekcji cybertech.”"
+   },
+   "0e2130c7-eb19-48f2-abeb-b123dd97953b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page names Pascal Peters and states his role as directeur général de la police grand-ducale."
+   },
+   "4cf1fcab-df14-4bba-8a49-b10ca285032d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "An award to KING ICT d.o.o. supports procurement."
+   },
+   "b9a33dec-cc14-4242-ac80-a02f3f721d26": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the contract was concluded on 2025-09-22."
+   },
+   "c9492855-cd17-497b-a85b-20ceb3814295": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice reference appears exactly as stated."
+   },
+   "d693d2c0-d4ef-4be3-8967-cb9ab5987827": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The estimated value is stated as 3207056 EUR; the proposal omits the currency."
+   },
+   "de832ef6-2574-461e-8fdc-dc105dd14fd1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title matches the page text."
+   },
+   "00bfe2ed-2da1-4dbb-ac0b-e3eee08d1f13": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says one dronebox is used."
+   },
+   "0d6a46c2-1899-4638-90a2-f04219b41135": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page names the type as DJI Dock 2."
+   },
+   "6585dea8-34fc-468f-b7f2-e19ea6284f36": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says Bredata tests using a drone; this supports a pilot stage."
+   },
+   "a8287c78-2075-4d90-9801-b67808c8aeb3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "DJI is stated in the named dock type, DJI Dock 2."
+   },
+   "1118aaf6-fff9-4abd-86f8-5b527eb1db3c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The award to Hanner & Hanniel, Lda supports procurement."
+   },
+   "476a8208-1913-4052-9bbc-160fb35d1077": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the contract was concluded on 2026-08-07."
+   },
+   "9ed38fcb-fbb7-489b-8052-97aa455350d8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title and value match the page text."
+   },
+   "b0b43016-0f8f-44e4-8849-4832e2c04544": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice reference matches the page text."
+   },
+   "07835dc8-3336-4a11-9cab-cb89530a104f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names Philipp Sennhauser and gives his role as Leiter Verkehrspolizei."
+   },
+   "ca816d04-d9d1-4fc6-aafa-78c5e20e4654": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the police now use drones for traffic controls, supporting deployed."
+   },
+   "aeceefcb-1f1d-4887-8a68-cc25b0ffe38a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives Johan Dahlén this exact role."
+   },
+   "6faa764f-1860-4311-b7e6-efc52f8e6b3d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted statement is attributed to Cuno G. Berther."
+   },
+   "735b448e-e13d-4a8c-8d05-1eb0a073e156": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the cantonal police have used drones since 2019."
+   },
+   "d75b08bf-803d-4d68-a4b1-7a1e3eb4acfc": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives Berther this role verbatim."
+   },
+   "f1978ac7-f23c-4e78-9e71-0fceb2e755e3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the police leadership decided to purchase drones."
+   },
+   "64f213bf-0b19-4766-943e-721d0dddb1fb": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage states there are two drone locations, not that there are two docking stations."
+   },
+   "9aca1466-8dde-4a17-9d26-21b92f369343": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The passage says “Anfang Dezember 2025” (early December 2025), not simply December 2025."
+   },
+   "9ff079c7-f1e3-45c0-b915-a45dc39b163b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly calls it a Pilotprojekt."
+   },
+   "be2ad23d-37ca-4e64-aa07-62b848c9b58b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Feuerwache 4 - Schwabing is named as a drone location with docking stations."
+   },
+   "f9077fca-2f34-415f-81c2-6ecfb92098f3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Feuerwache 5 - Ramersdorf is named as a drone location with docking stations."
+   },
+   "c0d833b2-e779-4bf9-813b-25637fcfe376": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states “Contract concluded: 2026-02-05.”"
+   },
+   "0836aac6-497a-48a2-b2d6-8aa0af991b2e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states “Contract concluded: 2025-10-15.”"
+   },
+   "23765c44-a735-48e8-bf3f-ef9af426f300": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The award and concluded contract justify procurement under the stage rules."
+   },
+   "1ecd6651-7aab-43d2-94c8-fb8a143c0004": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies Mikael Aspelin as flygsystemansvarig at Storstockholms brandförsvar."
+   },
+   "034d2445-16c7-47f0-a718-259d65d40667": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The procedure text says the subject is a public procurement of short-range unmanned aircraft."
+   },
+   "164280c5-3dbc-44db-a803-1b3ac4198007": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title and its wording match the page."
+   },
+   "81cfcd97-04aa-49b3-8bc5-cd9d158c2630": {
+    "verdict": "none",
+    "reason": null,
+    "note": ""
+   },
+   "e5e0bd1e-7b97-4540-a0af-f1cfdc8eacbf": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The estimated value is 1152000.00 EUR."
+   },
+   "0661ddb5-1929-4d65-8b62-2590c17be152": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Páley Borgþórsdóttir as lögreglustjóri."
+   },
+   "7518a384-d71e-4c65-8a2a-d73bda5bfba4": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The text says an order has been placed for six drones; a purchase justifies procurement, not intent alone."
+   },
+   "dd18e62f-3974-4db5-b4af-e9f88785f00b": {
+    "verdict": "not_supported",
+    "reason": null,
+    "note": "The closing and name are shown, but the page does not state that a signature was made."
+   },
+   "1eb1ac87-07e0-4fe4-a276-99892fc0ca1d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text explicitly says this is a pilot project being tested."
+   },
+   "6ff8b618-86a7-4284-9a70-f5d1ba7512d2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies Wolfgang Schäuble as Oberbranddirektor."
+   },
+   "959dc6e5-3d26-4b75-b704-529584cc015f": {
+    "verdict": "wrong",
+    "reason": null,
+    "note": "The text says testing began in early December 2025, not simply in December 2025."
+   },
+   "dc23a390-38f6-43d8-a7e8-9e72619a3116": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says an expansion is planned, which supports intent."
+   },
+   "62d5286b-0e41-465f-845c-2233559766f4": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says drones were integrated into operations in 2019, supporting a deployed stage."
+   },
+   "6a41709e-65eb-4381-a1ee-d803cefa680b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly gives the year 2019."
+   },
+   "971c9e38-29c5-4383-ba30-6d34d2048acb": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies Martin Gurdet and introduces his statement as a quotation."
+   },
+   "3320d082-65aa-4c14-9e4d-8c5dd932bf3b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The possibility of stations at other locations next year supports intent, not deployment."
+   },
+   "38077cf6-9846-4c70-af4e-01f11c9b0428": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly names one DJI DOCK4 station in the Tatra Mountains."
+   },
+   "6462fc3b-bc61-41ad-b946-93e7d705f74f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The system operated for six months at the listed locations as part of a test."
+   },
+   "28f70a58-2de0-4f16-b7b1-de3bac0113ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names DJI as the technology brand."
+   },
+   "44a0960d-6129-4dda-a7f1-4b74a39b0216": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The present-tense statement says three drones currently operate in the park."
+   },
+   "90a31bb7-0e5b-4ed4-971e-ab57326d7b4e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly names the technology DJI Dock."
+   },
+   "fa5d5637-4b48-44ac-a15f-87b6b7e5e4b8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title matches the page text exactly."
+   },
+   "6f8db3a8-e562-4c47-af9b-4c894b9c98ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage quotes Schnepf directly and identifies him as Leitender Branddirektor."
+   },
+   "d6e265b6-eb8b-4511-830a-1097af78d5e7": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage gives Christian Schnepf’s role as “Leitender Branddirektor”."
+   }
+  },
+  "v2": {
+   "1459552e-2a7b-409a-921a-c127f1de6ec7": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The passage proposes that Oslo Municipality should arrange a drone show; it does not say the municipality plans or intends to do so."
+   },
+   "e490c411-7089-4a39-ba00-ba0ec2d17379": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The words cancel a pre-qualification, not the agency’s drone programme; cancellation of this procurement does not show that its drone programme ended."
+   },
+   "aa16a93d-0244-4f9b-a7bf-4a04511d2b23": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The contract is for anti-drone systems; a counter-drone purchase is not a stage of the agency’s own drone programme."
+   },
+   "31f79e07-7870-4733-93c3-45dd13a0fc39": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "DALO is stated to have awarded the agreement, supporting procurement of counter-drone capability."
+   },
+   "425ef687-ae65-4aef-9baf-364181445f8f": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "This is a tender for crewed airborne pollution surveillance, not drones or drone-related equipment."
+   },
+   "14d5c80c-9525-4c50-89fd-02d6ea13b23a": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "This is an intent to acquire a vessel, not the agency’s own drone programme; drones are mentioned only as possible future equipment for the vessel."
+   },
+   "3a09a9ca-af06-4cb1-b640-565a7c315546": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says the Skywall 100 and associated drone jammers were acquired last year as part of Skyfall, which Belgium's national police joined."
+   },
+   "013c97f4-ce51-4e9b-8d87-95c64ec8920c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says the Brussels-Hoofdstad-Elsene police zone took part in Skyfall, where the equipment was acquired."
+   },
+   "790db2a9-271a-4ceb-9f4e-92be40737638": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says Jandarmeria Romana took part in Skyfall, where the equipment was acquired; its role in acquiring it is not specified."
+   },
+   "54b8892b-7c6b-4648-afef-f95235e0da0c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title names Politiezone Antwerpen and says it is calling off a contract to purchase drone-interception equipment, which supports procurement."
+   },
+   "86c2cdd6-3ced-4b81-8465-11c51a8106d4": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says the equipment was purchased as part of Skyfall and names the Brussels-Capital-Ixelles police zone as a project participant; procurement is justified."
+   },
+   "68f36741-e5f6-41ca-a736-f7fc3112f0c7": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The notice is for drone interception equipment, not the stage of the agency's own drone programme. The procurement is drone-related money, not a programme stage."
+   },
+   "e97d08d5-1b61-4c32-8778-b8836564f988": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The contract call-off is for a projectile to intercept drones, not for Police zone Antwerpen’s own drone programme."
+   },
+   "c51fb620-c232-45a8-9889-9b835ef4f1ae": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The words describe procurement of drone-interception equipment, not the stage of the agency’s own drone programme."
+   },
+   "578d9d21-9e23-40b1-8018-25b830c351b5": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The words describe planned investment in counter-drone equipment, not a stage of the agency’s own drone programme."
+   },
+   "c8b08f57-2a39-4d5d-ab61-410011e1507c": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "This is a planned counter-drone detection solution, not a stage of Lokeren’s own drone programme."
+   },
+   "138f6f24-e225-4e28-b513-dd42b3af15c7": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "Dirk Van de Sande is named, but the passage gives no job title or position for him."
+   },
+   "1196eef6-94cb-423d-9c1c-022fd54c9361": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "“Mise en service : 2004” refers to the urban video-surveillance cameras, not the agency’s drone programme."
+   },
+   "afd6b004-c9af-40f9-9a4e-037c959dab24": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "This describes police intercepting a drone used to drop items at the prison, not the agency’s own drone programme."
+   },
+   "02bd2aac-d92b-4080-af2e-bed10686170b": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "L’achat est décrit comme prioritaire, mais la page ne dit pas qu’il est seulement envisagé; « intent » n’est pas établi par ces mots."
+   },
+   "a9a7a128-cf9d-4976-a72b-516352423e26": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice describes a framework agreement for Belgian Defence’s C-UAS domain; a framework agreement is procurement."
+   },
+   "a01f2e41-6664-43db-b845-007d6979fe3d": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The notice is a market consultation for a counter-drone system, not an approved purchase or tender; it does not establish a procurement stage for Belgian Defence's own drone programme."
+   },
+   "68d42b71-2e6b-44b2-8ff5-d19081ca5d20": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "This is a procurement of electric vehicles and charging points, not a purchase or stage of the agency’s drone programme."
+   },
+   "e73e6e22-60cd-4db9-b41a-71bfd9761ad0": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The Army bought ten anti-drone guns; the purchase supports procurement stage."
+   },
+   "86de7f12-f029-404a-8718-a3636547c01d": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The notice is for the Army’s counter-drone jammer purchase, not a stage of its own drone programme."
+   },
+   "5c12d503-4121-4337-b2e4-aefd880ce43f": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The notice concerns an Unmanned Surface Vessel (USV), not drones (uncrewed aircraft)."
+   },
+   "aaca6ad8-8f70-435c-b677-a5a54f7c2600": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The Hawkeye pilot is a camera-and-AI fire-detection project, not a stage of the agency’s own drone programme."
+   },
+   "3d6f66cb-6864-4ada-8d73-60e8ee7b593e": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "NPAS was deployed, but the page identifies its capability here as national crewed air support; the drone operations were by Merseyside Police’s Drones Team."
+   },
+   "fdc9ee16-7665-442e-b277-3375d2125636": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The passage describes the start of the guarded beach season and opening rescue posts, not an IKWV drone programme."
+   },
+   "7069a156-ba99-491f-86dc-74d64e77e081": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The procurement is for a general video solution; mentioning drones as one possible video source does not establish a stage in the agency’s own drone programme."
+   },
+   "47fcdbe2-1294-458b-86e3-363fd09d345d": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The passage describes a police anti-drone unit, not the agency's own drones or a stage in its drone programme."
+   },
+   "321b849d-1fe1-4107-a402-ea3117725b4a": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "This is a procurement for event production and technical services. The mention of a drone is only one filming method, not a drone programme or drone-related purchase."
+   },
+   "c498c9ea-67f3-460a-a3f0-2b192bd328cc": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "This is the article’s publication date, not a date for a drone event or planned activity by the municipality."
+   },
+   "8e3bc7c3-c88d-4a29-a28c-8193f5d55468": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The text describes the police unit responding to sightings and preparing for drone defense, not that its drone programme is deployed; counter-drone activity is not use of its own drones."
+   },
+   "59a0cc2c-d1a5-4a35-b176-d889a0b4c28e": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The passage describes a planned police operation for a football match, not the agency's drone programme."
+   },
+   "77077c71-dffc-4dfe-a481-4727f4c0ba7b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page date is 09.02.2024; the drone operation is planned for the following day, but this proposal gives the page date."
+   },
+   "c9a51506-4d00-4b81-9b60-05541b461cd0": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "La date fournie est la date de publication de l’article, pas la date d’un événement lié au programme de drones."
+   },
+   "f072d0d7-a8b5-4bd7-aa53-554040a83c45": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The planned work is rock clearing, not drone activity; the later drone mention is thermal-search monitoring, not the programme stage described."
+   },
+   "b8610b38-cb10-407a-ad64-1e4beea9602b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender seeks equipment and installation for the control room's drone operations; that procurement justifies the procurement stage."
+   },
+   "764cc172-001e-4e78-bebc-2336762c6287": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The project mentions drones, but the page says Røros Municipality received and forwarded the funding and had no role in carrying out the project; this is not its own drone programme."
+   },
+   "31ec2b24-3221-4cde-873a-e278149d1924": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The agency is named as a project partner, and the page says its drone trial is ending as planned."
+   },
+   "33dfa1a9-ef0e-475c-a8ea-62133fdc7cb9": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "Everdrone is named as a collaborator, but the words do not identify it as the vendor of a drone dock."
+   },
+   "415a9374-ceab-4560-9d09-0f10f6a52179": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the drone system will be able to reach residents starting 1 April 2022 as part of a research and development project; intent is justified."
+   },
+   "d6cbc9f4-098f-433b-9c81-ba142b48bd3c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says the Bundespolizei unit took up duty in Ahrensfelde, supporting deployed."
+   },
+   "5b1c0e1e-20fc-47a5-a285-9e0c29087c92": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "These systems detect unauthorised drones; the page does not say Aarhus Havn’s own drones are in use, so this does not establish a deployed drone programme."
+   },
+   "61451f6b-2035-4bc8-9140-67afc773e032": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The passage describes the federal police’s helicopter livery change, not its drone programme."
+   },
+   "b593fc2c-9902-478f-87a0-9d9eeca6e43a": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The passage describes civil-protection helicopters, not the agency’s drone programme."
+   },
+   "25f76575-5db4-4c6f-8239-148952b6eff9": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The notice is for procuring a new rescue vehicle (Rüstwagen), not drones or drone-related equipment."
+   },
+   "e140ea17-d88d-43ad-9630-6eff76a99bc0": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The passage is about the police helicopter «Libelle», a crewed aircraft, not the agency’s drones."
+   },
+   "6ea1b32b-7de4-471d-b6da-326558f6a55c": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The notice concerns remotely operated underwater vehicles (ROVs) for a dive team, not drones or drone-related equipment."
+   },
+   "3bfc5753-4e44-42bd-b27b-9317c89608dd": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the Authority is preparing to establish U-Space airspace, which supports intent."
+   },
+   "b2cbccd1-58ea-4072-ba0e-cb8b2186252f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says Enschede launched a trial involving drone detection; a running trial justifies the pilot stage."
+   },
+   "d0895b95-2bb1-4ae6-9ea2-49c897c04e20": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The words describe the Port’s initiative to organise airspace under U-space rules, not a stage of its own drone programme."
+   },
+   "0bd01091-c5f6-41e3-9093-f0e75201f677": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The words identify Vermeulen with Rijkswaterstaat and say she opened the day; they do not give her a job title."
+   },
+   "38c3d57e-f9b1-4eb8-bbf4-ab7eaae5f40c": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "Ariea Vermeulen is the person’s name, not her job title or position."
+   },
+   "a956ce74-45fc-4c1e-82ce-2dd64160a438": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The procurement is for redesigning the A.C. de Graafweg and relocating a water pipeline, not for the agency’s drone programme."
+   },
+   "161d3d48-9bec-4973-b846-e5d29716848d": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The passage says a drone-detection system is present; it does not establish that DJI's own drones are deployed."
+   },
+   "cb6d7403-5ea4-4073-b6a2-5a8722cca090": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage names Västra Götalandsregionen and says it has dispatched and delivered defibrillators by drone for over three years."
+   },
+   "9e1c09ac-11af-445e-8c7c-11767afc4186": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The procurement described is for a helicopter and a fixed-wing plane, not drones."
+   },
+   "bc1f82a7-ea29-48f5-a945-41c7b72a9e52": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The €21.5m investment is for a helicopter and fixed-wing plane, not drones or drone-related equipment."
+   },
+   "9d3f2319-48fb-447c-9aaf-25f2e4ff0c9d": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The Brexit Adjustment Reserve funding is for a fixed-wing aircraft and helicopter, not drones or drone-related equipment."
+   },
+   "cabb7264-156d-4db8-a976-78586aaecab6": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The page header gives the article date, not a date for a drone-programme event."
+   },
+   "12623334-fe18-4a3a-8deb-7ad9a6070d5c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says seven Civil Defence Units have been deployed following Storm Chandra."
+   },
+   "cb24d93e-9c03-4bc8-9bcd-0502e4d2118e": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "This is a replacement fire-station headquarters project, not a drone programme stage."
+   },
+   "b52cd7f0-a008-49eb-8367-2b824ab287e6": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "Operation Walrus targets GPS-equipment thieves; the page does not describe the force's drone programme. The mention of criminals using drones is unrelated."
+   },
+   "0482c1a2-dcb7-4dcb-82ff-9a43cc0269de": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The words say counter-drone systems have been introduced, not that the agency's own drone programme is deployed; they concern counter-drone systems, not its drones."
+   },
+   "9c84d229-8940-4d61-900e-cf0960cad2ea": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The RFI seeks information about counter-drone systems; that does not establish a stage of Aargau Cantonal Police’s own drone programme."
+   },
+   "0cba0a12-9cf3-4134-8061-a790caa8770d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says an automatic drone-detection system has been in operation at Zurich Airport since early 2025, supporting deployed."
+   },
+   "6b77fd7c-c87f-44cb-b0af-d68d5ffd0b70": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The Auftrag is to procure a counter-drone system, which supports procurement stage."
+   },
+   "17894e3c-d9e1-4432-81eb-136d6c0b09ca": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "94 % is the share of the investment financed by NextGenerationEU, not a grant amount."
+   },
+   "747024db-2bba-4700-bd9e-772b4b4f90cb": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The contract is for a helicopter, a crewed aircraft, not a drone or drone-related equipment."
+   },
+   "5a7df979-7b2c-4663-b3f9-90e4dd426306": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The tender title refers to a police helicopter procurement, not a drone or drone-related purchase."
+   },
+   "3a71772c-defe-4e2f-b16a-f2362a8f6a53": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The passage describes anti-drone coverage, not a deployed stage for the National Police’s own drones."
+   },
+   "84f2cf29-838a-4ddb-a74c-f9cdd19d10f1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Will reach TOPR” supports intent; the wording refers generally to new tools, so its specific connection to the drones is unclear."
+   },
+   "74f1aa9d-53e8-4b4e-bbc5-7217878c2f9f": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "08.07.2026 is the page date, not the date of the action; the text says it happened yesterday."
+   },
+   "1b78a39e-f237-4987-adef-950041efc389": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "These words say National Police officers operate the counter-drone SIGLO-CD system; they do not establish a stage for the agency’s own drone programme."
+   },
+   "fb63e3be-9cba-46ae-a378-20f62a388a13": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The words describe fire engines for the Fire and Rescue Corps, not drones or drone-related equipment."
+   },
+   "11e6f610-b1b7-4da4-a323-4518641fc980": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The planned order is for a vehicle intended to support automatic UAV operations and integrate the buyer’s dock, so intent is justified."
+   },
+   "47642153-8e7c-4687-9dd3-eb68bb5b098c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The planned order is for a mobile platform to conduct automated UAV operations, so the words support intent for the agency’s drone programme."
+   },
+   "81c2144a-d454-4ba7-a6a4-a92b87658c44": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "„Procedură anulată” means the procedure was cancelled; that supports an ended procurement, not that Moldsilva’s drone programme ended."
+   },
+   "392bfe73-1f19-485b-8aca-9c5d2372c01a": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The words state that the cost of training eight individuals will be covered, not that the grant amount is “eight.”"
+   },
+   "3ca9d8fc-2426-431e-8161-ec1f85f42de1": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "These are the article’s publication and update times, not the date the drone search happened."
+   },
+   "02f0c308-ded4-4b9e-8545-8a34caecef37": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says Helsinki pilots tested drone deliveries and measured interference, supporting a pilot stage for Helsinki."
+   },
+   "281f95df-202e-4ff2-9950-29b85620e07f": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The page describes adoption for trial use in 2013, but this is a group-video service, not a drone programme stage."
+   },
+   "d92f2af8-d766-461a-b6e7-e0d13bed5209": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The passage describes a crewed P68 Observer police airplane, not an uncrewed drone programme."
+   },
+   "f64dd075-2629-49fb-b102-7a68981eda8e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says two drones have been in use in Reutlingen District since 14.10.2026."
+   },
+   "933c9c78-a20c-4030-8c39-d51c20a3d6ec": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Skyflow Network GmbH is identified as the commissioned service provider whose pilots operate the drones."
+   },
+   "a9fc6446-44ae-4878-9a6c-22ee2a85608b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The council’s 2022 project is explicitly described as a pilot to test drone meal deliveries."
+   },
+   "dc392d7c-e50f-4fed-9220-94b63879460b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The council has made tentative plans for a future drone show, which supports intent; the page does not say a show has taken place."
+   },
+   "5aa4aced-aedf-4ec2-a094-bd262c6ad519": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The trial described is of body cameras, not the agency’s own drones."
+   },
+   "fe7c1028-d84c-46c4-8714-9f2a7057ceb2": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The page timestamp is 15 May 2024, but it is the article's publication time, not the date the drone flight occurred."
+   },
+   "593ad409-81a8-4c31-8f88-a8c1367c65b1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says the new truck has proved its capacity at ground-level fires and fires in larger buildings, supporting deployed."
+   },
+   "a7bf3bc2-58eb-4710-83a4-6997834221ef": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage describes a planned drone show in Emmen. It does not say who operates it, so the municipality’s role is unclear."
+   },
+   "e23a0737-83e5-4132-af1f-1ae61b49298f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The flights are planned for May and are carried out for Sölvesborg Municipality among others, so intent is supported."
+   },
+   "d56cdc49-dc3b-478d-aa9f-e21dafbfb4cd": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "This is the article’s publication date, not a date for a drone event or municipal drone programme."
+   },
+   "41b3475a-70be-4385-babb-96b1a95af8ec": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The region says the question should be investigated further before a decision, supporting intent."
+   },
+   "67b5a19b-0f19-46b9-8111-8f025e33e37d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Region Örebro Län is named in the working group, which is working to create conditions for drone traffic; this supports intent."
+   },
+   "16a31274-a052-4a6c-85ee-d965773289c5": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The planned platform concerns food allergen cross-contamination, not the council’s drones or drone-related equipment."
+   },
+   "a936be8f-e202-44ab-ace1-7f224c7d4e7f": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The award funds food-allergen project design and development, not drones or drone-related equipment."
+   },
+   "1008f743-77d8-4fc5-8b47-d715a91b397a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The municipality submitted a subsidy application to develop a drone test location; this supports intent, not a completed or operating programme."
+   },
+   "ba33ecd6-f6e2-4ca2-a8df-0f09c1a21198": {
+    "verdict": "not_supported",
+    "reason": "not_in_text",
+    "note": "The date appears on the page, but it is the article’s publication date, not the date of a drone-programme event."
+   },
+   "024362f0-f5d1-4279-bf3c-5d1f7055916e": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "This is the article’s publication/update date, not a date for a drone event or planned agency action."
+   },
+   "49217b5f-2ad8-461c-bc1d-288fc3f53301": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The passage describes deployed vehicle tablets, not drones or drone-related equipment; mentioning that tablets can view drone images does not make this a drone programme stage."
+   },
+   "db31a4ec-4b34-4bb2-9966-8abcc87910b4": {
+    "verdict": "wrong",
+    "reason": "wrong_entity",
+    "note": "These are Amazon's plans for drone deliveries, not Darlington Borough Council's own drone programme."
+   },
+   "a1c090da-8037-4694-85d8-f2d650c14614": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The Council has issued a tender for a drone display, which supports procurement; the display is still subject to the process."
+   },
+   "c42d4ce3-c11d-4c50-a645-dcee061ad869": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The council is issuing a tender for the drone show, which supports procurement rather than intent."
+   },
+   "91d1aee0-6298-4509-aa12-8661d34d5b96": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The planned future display supports intent; the passage connects it to the Council through the Council’s Halloween programme."
+   },
+   "3a9e8f3b-b80f-4461-9671-f016a5e0fba3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the annual gross scholarship amount as 16.800,00 euro; its activities include analysis of data collected by drones."
+   },
+   "4c61efbc-5bd3-4a4f-9a37-b772186eecfb": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the monthly scholarship amount as 1.400,00 euro; its activities include analysis of data collected by drones."
+   },
+   "35050122-7c12-4146-8d56-c391f951ef38": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The sentence concerns counter-drone equipment, not the stage of Humberside Police’s own drone programme."
+   },
+   "b6409085-3aea-4e50-a684-c66c2de1c143": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the test centre will be established and later names Groningen Seaports as an initiator; it is unclear what drone operations the agency itself will run."
+   },
+   "c6ddfce8-f5fa-4777-ae28-73ebd5e9c5f0": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "These are the article’s publication and update dates, not the date of a drone-related event."
+   },
+   "33b751d9-32c7-4ae9-ba03-76bb4f34666a": {
+    "verdict": "none",
+    "reason": null,
+    "note": ""
+   },
+   "cf43de33-c00f-4ac5-9a7a-0399bbe13aae": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The airport tested refuelling and flying a hydrogen drone for the first time, supporting a pilot stage."
+   },
+   "d66d14fe-07c2-4f95-898a-7ddca0787a01": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The project will explore drone delivery of AEDs, so this supports intent, not a completed deployment."
+   },
+   "f6e34d65-b026-4be5-9896-ed39f60ad40e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The council’s drone inspection is explicitly located at the Morrison Busty low-carbon depot."
+   },
+   "29202de9-9060-4375-bc1c-7739588f0f54": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The municipality rejected a proposed show; this does not establish that an existing drone programme ended."
+   },
+   "43f17227-9919-487c-af5b-514c1bf0bb1d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage gives 10 September 2021 at 17:23; the article describes an operation involving Questura di Reggio Emilia agents and a drone."
+   },
+   "6cf1fd99-273d-48af-b8e7-3c4d8f487cb1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says the City held another drone show in 2026; the show took place, supporting deployed."
+   },
+   "b03b55ef-4774-47cc-a6f1-6a6d6642eb02": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "This is the article’s timestamp, not the date of the drone deployment. The article describes the operation as occurring during oudejaarsnacht."
+   },
+   "865032a9-aa09-47f7-b5eb-8790135bf045": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The notice is for hydrometric stations and navigation-measurement equipment, not drones; it does not establish a stage for the agency’s drone programme."
+   },
+   "55830b90-ffc3-4b56-9fdd-3d6e7ac2895d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says platforms for anti-drone systems are planned for purchase in the first year; this supports intent."
+   },
+   "00295ad6-d1d2-4b46-9c66-2ca949bc33c5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the Vinkovci Public Fire Brigade acquired a firefighting drone, and the quoted procurement supports the procurement stage."
+   },
+   "16e270f9-e37a-4a06-9cac-be5493eac935": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "9 juli 2026 is the article’s publication date, not the date of the drone operation."
+   },
+   "f35fe38b-508d-476e-ad9d-874b99be263b": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The words say the procurement proceeding was annulled, not that the agency's drone programme ended."
+   },
+   "46d02889-7844-4ac2-a96b-9aeb0aa94c0c": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The words say the procurement proceeding was annulled, not that the agency's drone programme ended."
+   },
+   "4d70109e-54e8-427a-8073-a2b69ff92141": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The page shows this as the article's publication time, not the date the operation happened or was planned."
+   },
+   "e57b23a1-709d-4594-81f1-28211b40887f": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "This is the article’s publication date, not a date for the drone contract or another programme event."
+   },
+   "9e955d14-0f6c-4dcf-8441-80437cd1e922": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The inspectorate purchased equipment that includes a drone; purchase justifies the procurement stage."
+   },
+   "045ca328-998f-4c54-97a1-e18912c889e9": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "UTV CFMOTO U10 PRO is a ground vehicle, not a drone dock or drone equipment."
+   },
+   "20b9fbae-9c3d-412d-9554-e632a4601fd6": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "UGV Hector is a tracked ground vehicle, not a drone dock or drone equipment."
+   },
+   "31da8967-ac7f-49c9-9045-d34bf6bfd170": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "ZHT Group supplied a ground vehicle, not a drone dock or drone equipment."
+   },
+   "bfa2412c-d055-4907-9ead-7b50ef0c83ce": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "THT Polička is donating a ground vehicle platform, not a drone dock or drone equipment."
+   },
+   "0e603c94-0d2c-4f5a-a0e9-38bb81832016": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The words say the funding will enable quicker deployment of thermal-imaging drones; this is not an intent to start the programme."
+   },
+   "0cd25039-6ec5-4861-a38f-c394cedd8fed": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says TOPR tested DJI docking stations."
+   },
+   "19ea74e7-f595-4f6b-b33f-3bad4a9e8ef3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text names this shelter as a location where the drones were installed."
+   },
+   "2a913d67-9627-4943-83e2-999de2ea95ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "TOPR plans to expand the system, which supports intent."
+   },
+   "2e1b39e5-4771-419b-896b-6f55a20387cd": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text names DJI DOCK3."
+   },
+   "341d70ca-83e9-4f2c-a072-6e26235f2550": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text states there were three DOCK3 stations."
+   },
+   "3d79fea7-5f0a-49f2-9103-97c6b5d4d60b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Testing for six months supports a pilot stage."
+   },
+   "801f0ea0-3dce-4c80-951c-6a05566b5e12": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text names the TOPR headquarters as a location where the drones were installed."
+   },
+   "afb73a2f-903f-486a-8065-c20612b0bc5f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text names DJI DOCK4."
+   },
+   "1720ec6b-1dab-4c32-ba1f-1a3e2f469ce1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives an estimated value excluding VAT of 5,000,000 euros for the drone-in-a-box tender."
+   },
+   "318fabe9-6d4c-43a6-8a6a-1a4dd0718b62": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender title names the drone-in-a-box solution for Politiezone Antwerpen."
+   },
+   "41a4bc54-f967-428f-8567-9b994a2bd171": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The wording says the police zone wishes to provide a solution; this supports intent, not procurement."
+   },
+   "5566bdcd-482d-43d0-b570-3b1a1ae61734": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "This is the tender's participation-request deadline, stated as 19 March 2026."
+   },
+   "edf3724a-2234-45ab-9ccf-d59bbce5d875": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The procedure's internal identification code is stated exactly."
+   },
+   "179e790a-2b9e-49f9-96b3-c820d2b91c67": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Die Nationalpark-Brandwächter können nun Drohnen bedienen; die Drohnen werden zur Suche nach möglichen Brandherden eingesetzt."
+   },
+   "1967dce4-a757-43b2-a3ab-5f7be6d1c139": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The police will start using drones structurally after council approval, which supports intent."
+   },
+   "dc82e502-dff4-45f0-972a-8841fa9189ae": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says police and fire service conducted test flights in Sint-Andrieswijk in 2019."
+   },
+   "ddb0606b-460d-4068-b408-acb067d4b845": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page calls these proefprojecten (pilot projects), supporting the pilot stage."
+   },
+   "201054c7-486a-42a1-b4e5-65505261a8a5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says Westkust is testing the drone-in-a-box in collaboration with PZ Antwerpen."
+   },
+   "ab37b50f-cda5-45b8-ae68-f20a36edeb12": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text explicitly says PZ Westkust is currently testing the drone-in-a-box."
+   },
+   "fa63fe1b-8a10-444e-9b40-a6cb19ab73ab": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text names PZ Brussel HOOFDSTAD Elsene as a collaborator in the current test."
+   },
+   "1bbb2f36-66f2-4d8d-a37d-025118b46153": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The contribution covers nearly all the amount needed to buy the drone; the text does not say a purchase has been made or approved."
+   },
+   "34b48a0c-5122-4348-b86b-1954a4300fe2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The station is planned for a remote part of the park, supporting an intent stage."
+   },
+   "7a4cc1bf-bdde-4c19-94dd-7b13c6fae45f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text identifies Nadace ORLEN Unipetrol as the donor."
+   },
+   "c716d9bb-30ee-4432-995d-52d6deed9973": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The grant amount is stated as more than 500 thousand crowns."
+   },
+   "3328c12d-0965-4d79-961c-578e4113e57e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The donation is for a new drone; the page describes its acquisition as forthcoming, supporting intent."
+   },
+   "6ab9ff2f-47f2-4f4b-9736-b532c3428de5": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The contribution will cover the purchase, but the page does not say the drone has been purchased; the wording supports intent, not procurement."
+   },
+   "2396c991-b895-49a1-9652-ce772e2dbd39": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says the zone’s drone team has already been deployed more than a hundred times."
+   },
+   "45b6897c-3c16-4e8c-a23c-b3fb0bcc6a08": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly says the team was established in 2021."
+   },
+   "33de6697-df14-4d91-9fc6-57e9f00596a5": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "This says Antwerp concludes framework agreements; it does not say Antwerp procured drones or acquired a drone programme."
+   },
+   "846a4917-0552-491d-89c4-bf12b39a9625": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Liège decided to use the awarded framework agreement to acquire drones, which supports procurement."
+   },
+   "4a90d923-b73e-4bc6-b862-af0c510815e4": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page names DJI Dock and connects it to the park administration’s monitoring work."
+   },
+   "4d8520eb-54c0-421f-a1f9-92697c02f327": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states that docked drones flew in NPČS during the 2025 season."
+   },
+   "a108a68d-1f42-4745-ba37-2038efc972eb": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The stated season is 2025, when the docked drones flew and completed flights."
+   },
+   "d3e9bcc8-6f4f-4b3f-befd-9fb479cf07c1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the park’s drones regularly fly there, supporting deployed."
+   },
+   "4c7e8cc0-967e-4288-a140-83e7123381a3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page quotes Christiaan De Ridder directly about controlling the drone remotely."
+   },
+   "dba69223-c806-4186-afb7-d650ab781bad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage gives De Ridder’s title as adjunct korpschef."
+   },
+   "f5187ad9-aa89-406c-9c56-a3a42834a4af": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The agency is testing the drone-in-a-box, which justifies the pilot stage."
+   },
+   "6a79b915-e2c2-4f13-a0d3-c5a54ce594b9": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The sentence says two drones are already used, while the donated new drone will supplement them; it does not say the new drone is deployed."
+   },
+   "927b6075-0fed-41f8-90f6-bb45d4566e95": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The donation is for a new drone that will supplement the two the park already uses, supporting an intended addition."
+   },
+   "6ab6d7e0-b596-4f22-990b-925d9d12664d": {
+    "verdict": "not_supported",
+    "reason": "not_in_text",
+    "note": "The quoted words omit the start of “Dokovací”; this exact passage is not on the page."
+   },
+   "8e82fc4b-c3aa-4181-be52-1040747b2710": {
+    "verdict": "not_supported",
+    "reason": "not_in_text",
+    "note": "The quoted words omit the start of “Dokovací”; this exact passage is not on the page."
+   },
+   "e122ba8b-e179-4676-8f80-ceb7c0f9a188": {
+    "verdict": "not_supported",
+    "reason": "not_in_text",
+    "note": "The quoted words omit the start of “Dokovací”; this exact passage is not on the page."
+   },
+   "fd406943-6b39-4197-a6d9-8ac1555c9ab1": {
+    "verdict": "not_supported",
+    "reason": "not_in_text",
+    "note": "The quoted words omit the start of “Správce”; this exact passage is not on the page."
+   },
+   "8fa9ee96-d899-4a74-b067-6140f54d985e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says multiple entities of the Federal Police use drones, which supports deployed."
+   },
+   "b1ddefdd-2fff-43ed-8380-778c1b725939": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The words list 2016, 2017 and 2018; the proposed value gives only 2016 rather than the full date stated."
+   },
+   "949c8c24-6210-4ff4-82d6-950f75d408db": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The page says the newly formed unit has two drones and will present them with a demonstration flight; a demonstration alone does not establish deployment."
+   },
+   "9f18a949-d23d-4251-8f8f-c0fdd35a8cfc": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the Bohemian Switzerland National Park Administration immediately conducted a situation assessment with its new special drone; this supports deployed."
+   },
+   "29503ef4-40ba-409c-853f-6590dadfea50": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the drone-in-a-box is being tested in cooperation with PZ Brussel HOOFDSTAD Elsene; this supports a pilot stage."
+   },
+   "9f7a7782-d0f1-4d4a-857b-e9b456fdc493": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page calls it a current trial project, which supports pilot."
+   },
+   "bdd16b9c-ec6e-4558-a16c-c269f0f5e499": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The future wording says Westkust wants to use the drone as a first responder, supporting intent."
+   },
+   "d1ed4e7d-8c86-45bc-a01e-24fb1e3a84df": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the drone-in-a-box is being tested in cooperation with PZ Antwerpen; this supports a pilot stage."
+   },
+   "b0fe3879-b220-48af-95bc-351f0768af82": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says drones conducted monitoring and a mission, so the agency's drone use was deployed."
+   },
+   "af0a778b-e964-4740-b5f6-1b501e713f1f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The NPA equipped its field staff with a thermal-imaging drone; this supports deployed, though the sentence does not give the year."
+   },
+   "d076d2ac-8fc0-4a7a-8e18-fa1f44c108c4": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The park is being provided funds to acquire drone docking stations; this supports planned acquisition, not procurement as an established stage."
+   },
+   "0fdfc9f1-3aef-402d-856f-d00eccd2bbb3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page quotes Wouter Bruyns, the police spokesperson, about the team spotting drones."
+   },
+   "d52d0f6e-c624-40d9-af17-01929674c0fe": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "This describes the team monitoring suspicious situations and risks, not the agency's own drones being used."
+   },
+   "f616c8f5-31f9-4f83-b240-cf0326616f07": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Wouter Bruyns as a police spokesperson."
+   },
+   "b42a401c-09b1-4bd2-bff0-9217db419a9f": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "These words describe linking individual training with the organization’s work; they do not say the drones were used or flown."
+   },
+   "4ba64954-0a5e-460f-9914-d1a3f184ed34": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Kev Dite as a Drone Operator for SWFRS."
+   },
+   "621cbf64-aaad-4ede-be02-e3acc66d5b95": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The service is trialling the drone, which supports the pilot stage."
+   },
+   "40373394-2c6d-4dde-80ac-e9ad1773bf8f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The transcript identifies Sergi Ruiz as responsible for the Port Authority of Barcelona's UAS air operations."
+   },
+   "9785ca37-6f99-472f-a85f-f5d5f4f0639c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The transcript names the Dock 3 as the system being discussed by the Port Authority."
+   },
+   "a2d13e28-b7e8-4aa8-91d9-cc529819aae1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The system is described as permanently ready to operate and integrated into the port police room; the page supports deployed use."
+   },
+   "63c0755b-f91f-48c3-b28e-46ff5903d8aa": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The force plans to establish its own drone team in 2026, which supports intent."
+   },
+   "c7137623-6e6b-4c5f-9325-3020ebcfd2aa": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Leo Mares as korpschef; the page also connects him to confirmation of the drone team."
+   },
+   "0f5dbfc6-5546-4467-a9ba-8e5cbb7fa90c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice gives 2025/275037 as the internal identifier for Bergen brannvesen’s drone procurement."
+   },
+   "740fb9f0-5bb3-496b-bbe1-95d1624100ba": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender title names Bergen brannvesen and its drone procurement."
+   },
+   "83a9ab32-d1bd-42c3-b27c-d542c091424b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "This is the stated electronic submission address for the tender."
+   },
+   "8dc44375-1764-4510-bc48-a87dcfeea089": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice states an estimated value of NOK 300,000; the proposal’s numeric value matches."
+   },
+   "a3f15099-56f0-434c-bf93-b091294da718": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The notice says the agency shall buy the drone, so this is intent, not procurement under the stage rules."
+   },
+   "c91504c6-c74a-4546-92f3-76c340665cc2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender deadline is stated as 05.01.2026."
+   },
+   "0f5bb844-66b4-4b8b-9b9d-bd605418ed4b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The drone took off and landed 225 times in nine months, showing it was in use."
+   },
+   "4a72bac1-64d8-48fb-bb0e-a1089bf9ca9d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Pascal Neyman is directly quoted about the agency's drone."
+   },
+   "89ed0c13-428b-4fa0-acd9-9a87ac634b1a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives Pascal Neyman's title as commissaire divisionnaire."
+   },
+   "7acb4240-9bfc-4926-83b6-3b6b2716aa44": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Lucy D’Orsi as BTP Chief Constable; the title is a valid role."
+   },
+   "aff2db30-5c6a-49a5-8321-a9ed1c45fdc8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Seven operational launch sites show the programme has expanded."
+   },
+   "1af9886b-8018-4a42-a54c-095d3f4e96f3": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The page says it starts on January 1, but gives no year; that future start supports intent, not a dated event."
+   },
+   "74c966ee-1d66-4912-a854-90be36ca7b37": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Jan Maertens as commissaris of the police zone."
+   },
+   "e323781e-47a2-44e5-ab2f-42ef1c7ae007": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage quotes Jan Maertens directly."
+   },
+   "3955e681-c5f6-4630-b255-dbef87fcd889": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice states the contract was awarded on 23 August 2018."
+   },
+   "464ca36c-480e-447e-8e5f-62f98288bc6a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice says the contract was awarded to a supplier, which supports procurement."
+   },
+   "48a63a8c-b633-46db-bc1a-1c56ae2c1738": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page dates the report to 3 August 2026 and names the Lesse et Lhomme police zone."
+   },
+   "af4f13ce-ab8a-4c7b-95fe-9f82c2e70581": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the zone deployed its drone during the forest fire."
+   },
+   "66f5e20b-57cc-410a-a0fd-7de05eb8e754": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "States the drone will be deployed in Rochefort and Houyet, a future plan; intent is the justified stage."
+   },
+   "b1b318d9-d1e1-437a-9c42-8c1783a858d8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Arnaud Capelle is quoted directly while describing the drone's vehicle-tracking capability."
+   },
+   "dac85132-d592-40fe-a5e4-8df79cc8a1e5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text gives Arnaud Capelle's position as operational director of the police zone."
+   },
+   "cd505fce-260a-4fe3-be20-f1975f7b18df": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the department’s first drone was put into use in 2013, which supports deployed."
+   },
+   "fec69b8a-28ed-475c-95ee-55054e0eb426": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly dates the department’s first drone being put into use to 2013."
+   },
+   "3d999f39-c0ef-49c8-a598-579bea6c2017": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the project started with a trial operation in 2018; that supports the pilot stage."
+   },
+   "8380873a-0cab-4b40-b489-45ce7a52b4d2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says one of the police’s drones is airborne about once daily, supporting deployed."
+   },
+   "daadf721-eecc-4f12-876e-96753af13e5f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states the drone project started in 2018."
+   },
+   "1141d792-8759-4230-ad3d-e9d2c2be52b6": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender lists an estimated value of 43,000 EUR; 43.000 is the Greek thousands format."
+   },
+   "1c30cbbb-56ed-42e0-8ed1-30d66f6e3873": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender reference is stated exactly as Δ.Ο 51/2026."
+   },
+   "4aa060ec-b319-4527-9667-3437068ae9a6": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title states procurement of four unmanned aircraft and one base-station system."
+   },
+   "254f00ad-2736-488c-970f-96857452b20b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "This TED notice gives the tender deadline as 2024-07-11."
+   },
+   "42dbd9b2-9a70-4dfd-acd1-a2c6be2167c4": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The value is a tender deadline, not a money field; it is not an amount, tender or grant."
+   },
+   "5ca6b944-bd91-4f0e-b04a-76bac89df482": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "This notice's title describes the drone fleet and docking station tender."
+   },
+   "837155ad-a6b7-4c71-80cc-fb0c441771ee": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice states an estimated value of 300000 EUR for the joint procurement."
+   },
+   "8f1859d1-31f7-45fc-88aa-9b9b6f3fd027": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "A tender notice and deadline establish procurement stage; the buyers intend to jointly buy more devices."
+   },
+   "00634db9-fe85-4928-8bec-63e6019ff275": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says Bert Meskens leads the drone project in PZ VIMA."
+   },
+   "0dfdd4cf-7edc-45db-974b-0b3c995c44eb": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text identifies Bert Meskens as a hoofdinspecteur."
+   },
+   "346eafe6-2c9b-499d-ab14-a5bc9946c681": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted statement is attributed to Bert Meskens."
+   },
+   "9f79cd36-6f21-4f60-8155-2b0be6e4fca0": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Gaat voortaan drones inzetten” describes a planned future deployment, supporting intent."
+   },
+   "0de135f0-c5aa-41c9-879c-1bc1cc70b51f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The contract celebration date is explicitly stated as 15-03-2023."
+   },
+   "7984ef31-2bac-4558-bdc3-9b7c3f0399cb": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The quoted passage names the awardee but does not establish a procurement stage; the purchase is stated elsewhere on the page."
+   },
+   "00136acd-cc51-47e0-8657-b132d0984b24": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says the Police Force uses the technologies; use justifies deployed."
+   },
+   "17520289-782b-42e7-b5b0-a412cd40b953": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The Ministry plans to expand drone use, which supports intent."
+   },
+   "2ded3316-4ae8-4b29-83c4-601d6547197a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says the Fire and Rescue Corps uses the technologies; use justifies deployed."
+   },
+   "364bec2f-4e61-40a4-aee4-19967b2764d3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quoted statement is attributed to the Interior Minister."
+   },
+   "3de11421-2329-4ae3-9262-ef3face20b82": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies drone use in the Mountain Rescue Service as a pilot project."
+   },
+   "7f8f189a-d407-44e8-b2a7-24c656de3e76": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The words identify Matúš Šutaj Eštok as minister of the interior."
+   },
+   "85db11d4-50a9-46cc-aaa6-6ee4e3cc7569": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The caption names Calabria alongside DJI DOCK; the page does not clarify who owns or operates the dock."
+   },
+   "88c99ed1-9930-43af-87ed-4bbdb64b168e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage dates Dron-e’s technical and operational involvement in the project to 2024."
+   },
+   "8abe3f08-85d3-450e-b6dd-4a861bc93c6d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The regional programme provides for creating autonomous drone hubs, which supports an intent stage."
+   },
+   "a947bc89-d522-490b-b5fa-6b80591cdc93": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The caption names DJI DOCK; the page does not clarify who owns or operates the dock."
+   },
+   "b7eb0eba-77a8-440d-a084-9f8aa01830fa": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says Dron-e used its equipment and pilots in the project and the system produced 394 reports in 2024."
+   },
+   "bc4b02fc-e6a4-439d-b266-beddfbe5a7ca": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the Tolleranza Zero project progressively expanded over the years."
+   },
+   "bc863a65-d1f3-4f29-9b1c-f71d6f2e92b8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The caption names DJI as part of the dock label; the page does not clarify who owns or operates the dock."
+   },
+   "8fa73d67-463c-4e44-a7ae-61b54e6ac949": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Heimevernet is considering its ability to requisition drones, which supports an intent stage."
+   },
+   "9d71cc2e-2627-4c98-8ef5-22f5837af02a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Bjørnar Eriksen is directly quoted in the passage."
+   },
+   "fee86ebe-ab84-4df6-8ec1-3bfa9df6cb84": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage gives Eriksen's title as colonel and district chief in HV 16."
+   },
+   "299a7656-cd22-4f6c-b1a9-883d0b2a2d15": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states that Forsvarsmateriell entered the contract on 10 January 2018."
+   },
+   "5ce238e7-da64-4627-ac62-c8179468d7d1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says drone flying has been tested since summer 2025, which supports a pilot stage."
+   },
+   "a580aca3-e8a5-4feb-b5f8-02f089931a67": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly dates the start of testing to summer 2025."
+   },
+   "2df9017d-0700-4f41-90ac-c5f5510f58d2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender title is stated, and British Transport Police is named as the buyer."
+   },
+   "335105e9-458c-4101-be8e-c2c08613760c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender value is 37000 GBP."
+   },
+   "e27e63fa-385b-4780-9565-40cd82d53921": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender deadline is stated as 2024-01-24."
+   },
+   "f1b35f2c-ff02-4041-817e-93f6b7e6f71e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender ID is BTP7626."
+   },
+   "a1ca7def-24e9-4385-aa4e-db5585a77a24": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage attributes the quoted words to commandant Diemer Kransen of the Midden- en West-Brabant fire brigade."
+   },
+   "bb4a7fb5-b959-43c8-931e-a0fe50c8b78c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says the corps gained experience with the drone and recently used it at the Deurnese Peel wildfire."
+   },
+   "e24ddedf-d5c9-4c8e-82b6-e06c1507b024": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Diemer Kransen as a commandant of the Midden- en West-Brabant fire brigade."
+   },
+   "ee00cde7-ccc5-400e-a450-5563b9b7d4ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage calls it a successful trial involving, among other things, the Midden- en West-Brabant fire brigade's drone."
+   },
+   "45c621d7-f705-401c-885c-85b3fd6147a1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The TED notice states the contract was concluded on 2026-03-09."
+   },
+   "4e39ffbb-6d16-4138-b8bc-c1209567ad63": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The awarded drone supply contract is a procurement for the Baden-Württemberg Police buyer."
+   },
+   "e7db9b52-5c13-4c22-9fe3-07c6737ce928": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice title is exactly “Rahmenvertrag Drohnen,” a framework contract for drones."
+   },
+   "33172bdf-0020-4615-b1bd-4b0cea7be32b": {
+    "verdict": "wrong",
+    "reason": "irrelevant",
+    "note": "The title is stated, but the page does not connect Mangiardi or this role to drones."
+   },
+   "02cf0575-84eb-45f2-bdf9-6ec706f4fd45": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Derek Flanagan’s title is stated as “Acting operations manager with the Irish Coast Guard.”"
+   },
+   "0d7ed345-621e-4331-9939-f7e702d8c22e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page directly quotes Derek Flanagan about the drones."
+   },
+   "3c3e77a5-89d0-4e5f-b4c1-72a21a388d88": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The teams entered service, and the Doolin team deployed its drone operationally."
+   },
+   "1a46ad88-554c-484c-9535-098778f3a8ce": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice says the Authority awarded a UAV managed service contract; this supports procurement."
+   },
+   "dac26a20-a6cb-445d-8fe9-6267ca526c0f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The awarded date is explicitly listed as 29 March 2023."
+   },
+   "2686e1cc-b1e4-44d2-bb5e-b90f57c941bf": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says TOPR started a pilot program with Dock 4."
+   },
+   "3d015338-bb9a-4517-a903-b1034c104eb5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text states there was one DJI Dock 4."
+   },
+   "7a074c01-78b9-4953-bce0-06bfd546a2a5": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies the docks as DJI products."
+   },
+   "9f486f75-0edb-4188-af9a-bf1dd93b78ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text states there were three DJI Dock 3 stations."
+   },
+   "a41f51ed-a793-422e-b923-402fe04336f2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies the model as Dock 4."
+   },
+   "cca4ed2f-0a50-4f6f-ae09-f532af68c573": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies the model as Dock 3."
+   },
+   "11c67dc8-104e-46dd-90a0-887b15d07452": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice states that the contract was concluded on 2025-06-25."
+   },
+   "e4274829-6e39-458f-accf-2823d61e72f3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice says the drone-services contract was awarded, which supports procurement."
+   },
+   "4f555e40-ee34-46d1-b0fe-e78ca9266854": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The procedure identifier is stated exactly as 2021-397969."
+   },
+   "78a41a64-f3a1-4313-9c96-db6c0f83141d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The agency intends to enter a contract, which supports intent."
+   },
+   "83c53f7c-74c6-4773-94f0-217d3a3e6fcf": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender title is stated exactly in the quoted words."
+   },
+   "a13a8758-1043-4d61-a87d-273d7a928a68": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The notice type says contract-award notice, but the page also says the agency intends to contract and the notice is cancelled or missing a conclusion; procurement is not established."
+   },
+   "4f773723-7c33-467e-9aa2-53f295917e88": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Sandlie’s title is stated as assisterende direktør i Kriminalomsorgsdirektoratet."
+   },
+   "83599200-4b2c-4ef5-83e1-76b166e871ec": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies Sandlie and says he writes this in an email to Filter Nyheter."
+   },
+   "6b651b18-d2e3-4bb6-9195-7f2075cf388b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page lists this current contract/framework agreement with its start date."
+   },
+   "7488a3a2-9b1c-4da6-a71f-d61d1af960fa": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page lists this current contract/framework agreement with its start date."
+   },
+   "a136a150-1f4d-4c0b-98be-098b36770b63": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title is listed among current contracts or framework agreements relating to drone capability."
+   },
+   "eca8d81e-a9c9-4515-aa19-75e52984a411": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title is listed among current contracts or framework agreements relating to drone capability."
+   },
+   "493914ae-792d-4ed1-a156-e06299d2a70e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Ariea Vermeulen is identified as the trekker of Rijkswaterstaat’s remote-operated-drone project."
+   },
+   "66c75532-6496-464b-b6b6-fdc7ff4b7c43": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The fire department starts a pilot project for drone use."
+   },
+   "7d20ab69-4d34-49c8-8e06-ee06ecc6e4a9": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage identifies Christian Schnepf as head of the IT department at the Munich fire department."
+   },
+   "c6ea00a8-7933-4c7b-8b20-60dd0c08d22a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage quotes Schnepf directly."
+   },
+   "d054b394-884d-4919-ad9e-d936fd2a955a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The third location is discussed for early 2026; this is a planned expansion, so intent is justified."
+   },
+   "1b6b86e6-632b-4c97-9fe5-e9240c0a2b2d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage says TOPR used the DJI Dock system; DJI Dock is the stated dock model."
+   },
+   "9196cdf3-cfb0-4c1c-9d43-826e2f5cd1f6": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Po wdrożeniu” says the system was implemented, and the passage connects it to TOPR’s drone operations."
+   },
+   "e9fa4218-685a-4a8f-855b-557285aa2b28": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The dock is explicitly named DJI Dock, so DJI is the stated maker."
+   },
+   "0799f9db-97b3-4b3a-b1df-b40763b31103": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage states that Monica Mæland initiated the trial project in 2020 for police operational drone use."
+   },
+   "16b2865c-30ee-4c8f-accc-aca84766efe2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The words describe an initiated trial project, which supports the pilot stage."
+   },
+   "43899666-eab4-4a0a-95e2-f2ad825a9181": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The answer says both countries started using DJI drones that autumn; the page identifies the Norwegian police as one of the countries' police services."
+   },
+   "39213919-15e8-4cce-b536-3c084849e14d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives Marcin Józefowicz this exact title and identifies him as a TOPR rescuer; it also connects him to the drone programme."
+   },
+   "7ea00322-cc3b-4a6e-9619-6fa272b1369c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says TOPR progressively added further drones to its fleet after the initial tests, supporting expanded."
+   },
+   "45d6f2eb-7e8d-4730-87df-b8b6a13a0105": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The internal procedure identifier is stated exactly as 6/2026."
+   },
+   "57c5b226-4b74-4a2d-a0fd-d19f50b81b75": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The submission address matches the URL in the page; the line break is only formatting."
+   },
+   "b42672c2-6698-4293-be56-0c7c9e17ee5f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The tender deadline is stated as 22/10/2026, matching 2026-10-22."
+   },
+   "696c769a-4b4a-417d-b15a-f05832c65a0f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The words state Peter Wilhelmsson’s role at FMV, and the page connects him to the drone procurement."
+   },
+   "c8a95929-4877-4330-9736-29417de0bbfe": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says FMV procured drones for the Home Guard."
+   },
+   "05167e69-d266-487e-a088-3b805592ec9a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the police drones were used 375 times by mid-August 2019; the use supports deployed."
+   },
+   "680dc910-c041-4052-a4db-c435f7fb35ef": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Bis Mitte August 2019” gives the stated month and year for the reported use."
+   },
+   "690f843b-93a4-4adf-a2c8-d80dd36bdc1e": {
+    "verdict": "wrong",
+    "reason": "not_in_text",
+    "note": "The words say the drones were acquired for a pilot project; acquisition supports procurement, not the pilot stage itself."
+   },
+   "b3278124-e7d8-447f-a9f7-ee25f4e9aad3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page names Marcin Józefowicz as a TOPR rescuer and gives his role as “szef sekcji cybertech.”"
+   },
+   "00bfe2ed-2da1-4dbb-ac0b-e3eee08d1f13": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says one dronebox is used in the test."
+   },
+   "0d6a46c2-1899-4638-90a2-f04219b41135": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The dronebox is explicitly identified as a DJI Dock 2."
+   },
+   "6585dea8-34fc-468f-b7f2-e19ea6284f36": {
+    "verdict": "wrong",
+    "reason": "overstated",
+    "note": "The text says Bredata can test; that supports intent, not an ongoing pilot stage."
+   },
+   "a8287c78-2075-4d90-9801-b67808c8aeb3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "DJI is stated as the dock maker in the named model."
+   },
+   "0e2130c7-eb19-48f2-abeb-b123dd97953b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives Pascal Peters this exact title; it also connects the police to the drone response."
+   },
+   "4cf1fcab-df14-4bba-8a49-b10ca285032d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The award to KING ICT is stated on this drone-systems tender notice, supporting procurement."
+   },
+   "b9a33dec-cc14-4242-ac80-a02f3f721d26": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice states that the contract was concluded on 2025-09-22."
+   },
+   "c9492855-cd17-497b-a85b-20ceb3814295": {
+    "verdict": "none",
+    "reason": null,
+    "note": ""
+   },
+   "d693d2c0-d4ef-4be3-8967-cb9ab5987827": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The estimated value is stated as 3207056 EUR."
+   },
+   "de832ef6-2574-461e-8fdc-dc105dd14fd1": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title is stated exactly and describes vertical take-off and landing unmanned aircraft systems."
+   },
+   "07835dc8-3336-4a11-9cab-cb89530a104f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Philipp Sennhauser is identified as Leiter Verkehrspolizei; the page connects his police role to the drone operations."
+   },
+   "ca816d04-d9d1-4fc6-aafa-78c5e20e4654": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the police newly use drones for traffic checks, supporting deployed."
+   },
+   "1118aaf6-fff9-4abd-86f8-5b527eb1db3c": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice names the drone contract award, which supports procurement."
+   },
+   "476a8208-1913-4052-9bbc-160fb35d1077": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The contract-concluded date is stated as 2026-08-07."
+   },
+   "9ed38fcb-fbb7-489b-8052-97aa455350d8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title names the acquisition of drones for the Civil Protection Special Force."
+   },
+   "b0b43016-0f8f-44e4-8849-4832e2c04544": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The TED notice reference is stated as 581911-2026."
+   },
+   "aeceefcb-1f1d-4887-8a68-cc25b0ffe38a": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page states Johan Dahlén’s role with the regional UAS group at Police Region Syd."
+   },
+   "c0d833b2-e779-4bf9-813b-25637fcfe376": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The TED notice says the contract was concluded on 2026-02-05, and names the Ministry of Defence as buyer."
+   },
+   "64f213bf-0b19-4766-943e-721d0dddb1fb": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says there are two drone locations, with automated drones ready in docking stations."
+   },
+   "9aca1466-8dde-4a17-9d26-21b92f369343": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page says the department has used the system since early December 2025; the month and year are stated."
+   },
+   "9ff079c7-f1e3-45c0-b915-a45dc39b163b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page explicitly describes a pilot project and says it is evaluating the system’s potential."
+   },
+   "be2ad23d-37ca-4e64-aa07-62b848c9b58b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "This is one of the two named drone locations with a docking station."
+   },
+   "f9077fca-2f34-415f-81c2-6ecfb92098f3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "This is one of the two named drone locations with a docking station."
+   },
+   "6faa764f-1860-4311-b7e6-efc52f8e6b3d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page quotes Cuno G. Berther directly about drone use; the proof type is quoted."
+   },
+   "735b448e-e13d-4a8c-8d05-1eb0a073e156": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "It says the cantonal police has used drones for various operations since 2019, which supports deployed."
+   },
+   "d75b08bf-803d-4d68-a4b1-7a1e3eb4acfc": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The words give Cuno G. Berther's title as drone coordinator at the regional police."
+   },
+   "f1978ac7-f23c-4e78-9e71-0fceb2e755e3": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The police command decided to purchase drones for the regional police, supporting procurement."
+   },
+   "0836aac6-497a-48a2-b2d6-8aa0af991b2e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The TED notice states the contract was concluded on 2025-10-15; on a tender notice, this is the tender's date."
+   },
+   "23765c44-a735-48e8-bf3f-ef9af426f300": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice records an award to a named supplier and a concluded contract, supporting procurement of the National Police's drone systems."
+   },
+   "034d2445-16c7-47f0-a718-259d65d40667": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice identifies a public procurement for short-range unmanned aircraft, which justifies procurement."
+   },
+   "164280c5-3dbc-44db-a803-1b3ac4198007": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The value matches the notice title."
+   },
+   "81cfcd97-04aa-49b3-8bc5-cd9d158c2630": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The notice states that the contract was concluded on this date."
+   },
+   "e5e0bd1e-7b97-4540-a0af-f1cfdc8eacbf": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The estimated value matches the notice."
+   },
+   "1ecd6651-7aab-43d2-94c8-fb8a143c0004": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page identifies Mikael Aspelin as Storstockholms brandförsvar’s flygsystemansvarig."
+   },
+   "0661ddb5-1929-4d65-8b62-2590c17be152": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The page gives Páley Borgþórsdóttir’s title as lögreglustjóri."
+   },
+   "7518a384-d71e-4c65-8a2a-d73bda5bfba4": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The words say the project is planned to begin in September, supporting intent; the page also says an order has been placed."
+   },
+   "dd18e62f-3974-4db5-b4af-e9f88785f00b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The closing name and title appear beneath “Virðingarfyllst,” as the sign-off."
+   },
+   "62d5286b-0e41-465f-845c-2233559766f4": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The quote says the Bergrettungsdienst integrated drones into its operations in 2019, which supports deployed."
+   },
+   "6a41709e-65eb-4381-a1ee-d803cefa680b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "2019 is the year the agency says it integrated drones into its operations."
+   },
+   "971c9e38-29c5-4383-ba30-6d34d2048acb": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Martin Gurdet is quoted directly about the agency integrating drones into its operations."
+   },
+   "1eb1ac87-07e0-4fe4-a276-99892fc0ca1d": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "A pilot project is explicitly stated, and the department is testing the automated drone system."
+   },
+   "6ff8b618-86a7-4284-9a70-f5d1ba7512d2": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text identifies Wolfgang Schäuble as Oberbranddirektor; the page also connects him to the department's drone programme."
+   },
+   "959dc6e5-3d26-4b75-b704-529584cc015f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says testing began Anfang Dezember 2025; 2025-12 captures the stated month and year."
+   },
+   "dc23a390-38f6-43d8-a7e8-9e72619a3116": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The planned extension and third site are future plans, justifying intent."
+   },
+   "3320d082-65aa-4c14-9e4d-8c5dd932bf3b": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "“Być może już w przyszłym roku” means possibly next year; this supports intent for additional docking stations."
+   },
+   "38077cf6-9846-4c70-af4e-01f11c9b0428": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The passage explicitly identifies one DJI DOCK4 among the docking stations tested in the Tatra Mountains."
+   },
+   "6462fc3b-bc61-41ad-b946-93e7d705f74f": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The six-month system operation is described as testing equipment to evaluate its effectiveness, supporting a pilot stage."
+   },
+   "fa5d5637-4b48-44ac-a15f-87b6b7e5e4b8": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The title matches exactly and the notice is for Politie; drones are explicitly included in the insurance tender."
+   },
+   "28f70a58-2de0-4f16-b7b1-de3bac0113ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The park administration is explicitly said to use DJI Dock for regular forest monitoring."
+   },
+   "44a0960d-6129-4dda-a7f1-4b74a39b0216": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text says three specialized drones currently operate in the park, which supports deployed."
+   },
+   "90a31bb7-0e5b-4ed4-971e-ab57326d7b4e": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text names DJI Dock and says the park administration uses the system."
+   },
+   "6f8db3a8-e562-4c47-af9b-4c894b9c98ad": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "Christian Schnepf is quoted while explaining the Munich fire department’s drone approach."
+   },
+   "d6e265b6-eb8b-4511-830a-1097af78d5e7": {
+    "verdict": "ok",
+    "reason": null,
+    "note": "The text gives his title as “Leitender Branddirektor” at the Feuerwehr München."
+   }
+  }
+ },
+ "failures": []
+}

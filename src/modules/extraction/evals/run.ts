@@ -14,6 +14,10 @@
  *       --limit N scores the first N pages only and records nothing.
  *       --save-raw <dir> keeps each page's raw model output; --from-raw <dir> scores those again (no model call,
  *       nothing recorded), e.g. after a scorer change.
+ *   npm run eval -- --gold <cases.json> [--questions dock] [--canonical-dock]
+ *       another test set in the gold format (e.g. evals/dock/cases.json, the dock set of 19 Nov 2026), scored only on
+ *       the listed questions; --canonical-dock compares dock rows on the product's name (evals/dock-canonical.ts).
+ *       Never recorded and never a gate (the gate compares only scores on gold/cases.json).
  *   npm run eval -- --step kundli [--prompt <id>]
  *       one trial Kundli per test-set agency, scored by the automatic checks
  *       (every fact line cited, quotes found, nothing deployed from future
@@ -65,8 +69,10 @@ async function main() {
     if (gate && !score.gatePassed) process.exit(1);
     return;
   }
-  const gold = loadGold();
-  console.log(`Eval: ${candidate.label} on ${gold.cases.length} test-set pages with ${model}`);
+  const goldFile = arg("--gold") ?? undefined;
+  const questions = arg("--questions")?.split(",").filter(Boolean);
+  const gold = loadGold(goldFile);
+  console.log(`Eval: ${candidate.label} on ${gold.cases.length} ${goldFile ? `pages of ${goldFile}` : "test-set pages"}${questions ? ` (${questions.join(", ")} only)` : ""} with ${model}`);
 
   if (step === "kundli") {
     const score = await evalKundli(provider.config, model, candidate.body, (l) => console.log(l));
@@ -85,10 +91,14 @@ async function main() {
   const limit = arg("--limit") ? Number(arg("--limit")) : undefined;
   const saveRawDir = arg("--save-raw") ?? undefined;
   const fromRawDir = arg("--from-raw") ?? undefined;
-  const total = await evalReader(provider.config, model, candidate.body, (l) => console.log(l), { scorer, concurrency, limit, saveRawDir, fromRawDir });
+  const total = await evalReader(provider.config, model, candidate.body, (l) => console.log(l), { scorer, concurrency, limit, saveRawDir, fromRawDir, goldFile, questions, canonicalDock: args.includes("--canonical-dock") });
   const summary = storedReaderScore(total);
   console.log("\nScore:", summary);
   const failed = (total.failedCases ?? 0) > 0;
+  if (goldFile || questions) {
+    console.log(`Scored ${goldFile ?? "the test set"}${questions ? ` on ${questions.join(", ")} only` : ""}: nothing recorded, no gate.`);
+    return;
+  }
   if (limit) {
     console.log(`Only ${limit} pages scored: nothing recorded.`);
   } else if (fromRawDir) {

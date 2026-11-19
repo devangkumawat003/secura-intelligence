@@ -36,12 +36,19 @@ export type AutoAcceptSkip =
   | "money_words";
 
 /**
- * Owner policy (remediation plan Phase 7, 19 Nov 2026): dock facts and name links both feed MQLs, so for now only a
- * person accepts them. The Auto-accept job never accepts a dock fact and never links a name, whatever the switches
- * say; the contact-status lane is unchanged. Changed only by an owner decision.
+ * Owner policy. Changed only by an owner decision.
+ * - 19 Nov 2026 (remediation plan Phase 7): dock facts and name links were left to a person.
+ * - 19 Nov 2026, later (owner: "let them make mistakes … then we can manually undo them"): docks and name links are
+ *   accepted automatically too, and so are rows the second reader found itself (`missed`). Everything stays on the
+ *   account under Added automatically with Keep / Undo; the undo-rate auto-pause still applies.
  */
-export const AUTO_ACCEPT_POLICY = { personOnlyQuestions: ["dock"] as readonly FactCandidate["question"][], namesPersonOnly: true } as const;
-export type AutoAcceptPolicy = { personOnlyQuestions: readonly FactCandidate["question"][]; namesPersonOnly: boolean };
+export const AUTO_ACCEPT_POLICY: AutoAcceptPolicy = { personOnlyQuestions: [], namesPersonOnly: false, acceptSecondReaderFinds: true };
+export type AutoAcceptPolicy = {
+  personOnlyQuestions: readonly FactCandidate["question"][];
+  namesPersonOnly: boolean;
+  /** A group whose rows the second reader found itself (verdict `missed`) counts as checked. */
+  acceptSecondReaderFinds?: boolean;
+};
 
 /** One proposed fact (a group of answers), as the job sees it. */
 export type FactCandidate = {
@@ -122,7 +129,9 @@ export function factEligibility(c: FactCandidate, policy: AutoAcceptPolicy = AUT
   if (c.question === "date") return { ok: false, why: "date_only" };
   if (policy.personOnlyQuestions.includes(c.question)) return { ok: false, why: "person_only" };
   if (c.verdict === "wrong" || c.verdict === "not_supported") return { ok: false, why: "second_reader_disagrees" };
-  if (c.verdict !== "ok") return { ok: false, why: "not_checked", detail: c.verdict === "missed" ? "found_by_second_reader" : "unchecked" };
+  if (c.verdict !== "ok" && !(c.verdict === "missed" && policy.acceptSecondReaderFinds)) {
+    return { ok: false, why: "not_checked", detail: c.verdict === "missed" ? "found_by_second_reader" : "unchecked" };
+  }
   if (c.conflicting) return { ok: false, why: "conflict" };
   if (!c.hasPage) return { ok: false, why: "no_page" };
   if (c.question === "people" && !c.personId) return { ok: false, why: "no_person" };

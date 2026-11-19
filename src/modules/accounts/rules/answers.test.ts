@@ -205,6 +205,17 @@ describe("owner decision 25: future words make the stage Intent", () => {
     const p = plain ? draftFromGroup(plain) : null;
     if (p?.ok) expect(p.draft.stage).toBe("deployed");
   });
+
+  it("owner, 19 Nov 2026: Ended on trial / test words becomes Pilot; Ended on the programme stopping stays Ended", () => {
+    const [g] = groupAnswers([ans({ question: "stage", field: "stage", value: "ended", words: "Tatrzańskie ochotnicze pogotowie ratunkowe zakończyło testy nowych stacji dokujących dla dronów." })]);
+    const r = g ? draftFromGroup(g) : null;
+    expect(r?.ok).toBe(true);
+    if (r?.ok) expect(r.draft.stage).toBe("pilot");
+    const [stopped] = groupAnswers([ans({ question: "stage", field: "stage", value: "ended", words: "The force stopped its drone programme in 2024." })]);
+    const s2 = stopped ? draftFromGroup(stopped) : null;
+    expect(s2?.ok).toBe(true);
+    if (s2?.ok) expect(s2.draft.stage).toBe("ended");
+  });
 });
 
 describe("draftFromGroup", () => {

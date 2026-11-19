@@ -1,0 +1,48 @@
+{
+ "precision": 0.445,
+ "recall": 0.616,
+ "quotesFound": 1,
+ "overstated": 0,
+ "inventedDates": 0,
+ "rejectedProposed": 0,
+ "cases": 120,
+ "scorer": 3,
+ "goldVersion": 4,
+ "runs": 3,
+ "runScores": [
+  {
+   "precision": 0.456,
+   "recall": 0.641,
+   "quotesFound": 1,
+   "overstated": 0,
+   "inventedDates": 0,
+   "rejectedProposed": 0,
+   "cases": 120,
+   "scorer": 3,
+   "goldVersion": 4
+  },
+  {
+   "precision": 0.431,
+   "recall": 0.612,
+   "quotesFound": 1,
+   "overstated": 0,
+   "inventedDates": 0,
+   "rejectedProposed": 0,
+   "cases": 120,
+   "scorer": 3,
+   "goldVersion": 4
+  },
+  {
+   "precision": 0.449,
+   "recall": 0.595,
+   "quotesFound": 1,
+   "overstated": 0,
+   "inventedDates": 0,
+   "rejectedProposed": 0,
+   "cases": 120,
+   "scorer": 3,
+   "goldVersion": 4
+  }
+ ]
+}
+Recorded the average of 3 runs on reader-v10 (draft).

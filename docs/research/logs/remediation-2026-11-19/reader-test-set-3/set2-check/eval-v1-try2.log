@@ -1,0 +1,529 @@
+
+> secura-intelligence@0.1.0 eval
+> tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs src/modules/extraction/evals/run.ts --prompt *** --from-raw /Users/flytbasemacbookm5-1/Git/secura-intelligence/docs/research/logs/remediation-2026-11-19/phase7-eval/raw/v1-try2
+
+Eval: reader-v1 on 120 test-set pages with gpt-6-luna
+  NSW Police Force – POLAIR Remote (Moree)|5857ee1f272d: expected 2, proposed 1, matched 0, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Commander of the Aviation Command
+     missed  people.championRole=running
+     extra   people.role=Superintendent, Commander, Aviation Command | Superintendent, Commander, Aviation Command
+
+NSW Police Force
+
+Superintendent Chris Nicholson
+  NSW Police Force – POLAIR Remote (Moree)|383443ee716f: expected 1, proposed 1, matched 1, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+  NSW Police Force – POLAIR Remote (Moree)|df03c6b66ab9: expected 3, proposed 10, matched 2, quotes 10/10, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Moree Police Inspector
+     extra   people.role=Police Inspector | MOREE Police Inspector Dwayne De Vries said the installation
+     extra   people.championRole=running | NSW Police Superintendent Chris Nicholson (left) with Moree Police Inspector Dwayne De Vries on the 
+     extra   people.role=NSW Police Commissioner | NSW Police Commissioner Mal Lanyon was in Moree on Thursday
+     extra   people.role=Minister for Police and Counter-terrorism | Minister for Police and Counter-terrorism Yasmin Catley
+     extra   people.role=NSW Police Superintendent | NSW Police Superintendent Chris Nicholson (left)
+     extra   people.role=Inspector | led by Inspectors Dwayne De Vries and Shane Robinson.
+     extra   people.role=NSW Police Assistant Commissioner | NSW Police Assistant Commissioner Andrew Holland
+     extra   stage.stage=intent | two drones will be housed on the roof of Moree Police Station
+  Politiet (Norwegian Police Service)|491f72d066b4: expected 4, proposed 12, matched 0, quotes 12/12, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=expanded
+     missed  dock.vendor=DJI
+     missed  dock.model=Dock 3
+     missed  money.tender.estimatedValue=inntil 300 millioner kroner
+     extra   stage.stage=deployed | Politiets bruk av DFR, drone som første respons fra dronestasjoner eller -bokser plassert på sentral
+     extra   stage.stage=intent | Nå er testingen flyttet over i en langt mer operativ fase, med flere geografiske områder, større for
+     extra   stage.stage=intent | men frem til 2028 skal prosjektet bygges videre ut.
+     extra   date.date=2028 | men frem til 2028 skal prosjektet bygges videre ut.
+     extra   dock.model=DJIs Dock 3 | Dronestasjonene politiet nå kjøper inn er DJIs Dock 3.
+     extra   dock.count=2 | det vil være to dronebokser på hver stasjon.
+     extra   money.tender.estimatedValue=300 millioner kroner | politiet har inngått dronekontrakter med en ramme på inntil 300 millioner kroner
+     extra   money.tender.estimatedValue=rundt 150 millioner kroner | om lag halvparten av investeringen – rundt 150 millioner kroner – brukes på dronestasjoner.
+     extra   date.date=2025 | Dronemagasinet skrev i mars 2025 at politiet skulle kjøpe droner og dronesystemer for inntil 300 mil
+     extra   people.role=operativ leder | Det bekrefter operativ leder Jørgen Lunde Ronge i politiets dronetjeneste overfor Dronemagasinet.
+     extra   people.proofType=quoted | sier Ronge til Dronemagasinet.
+     extra   people.championRole=running | Operativ leder Jørgen Lunde Ronge i politiets dronetjeneste
+  Politiet (Norwegian Police Service)|4be21266c383: expected 4, proposed 7, matched 3, quotes 7/7, overstated 0, invented dates 0, rejected again 0
+     missed  people.proofType=speaking
+     extra   stage.stage=deployed | Politiet flyr nå ut Drone As First Responder (DFR) fem norske byer.
+     extra   stage.stage=pilot | Oppskaleringen bygger videre på pilotprosjektet i Oslo politidistrikt.
+     extra   people.proofType=quoted | – Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram,
+     extra   date.date=2026 | – Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram,
+  Polizei Hamburg|2d99fb1023e3: expected 3, proposed 9, matched 1, quotes 9/9, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=intent
+     missed  people.proofType=quoted
+     extra   stage.stage=intent | plant er, die Polizeihubschrauber „Libelle“ und „Libelle 1“ durch Drohnen zu ersetzen. Was das bedeu
+     extra   stage.stage=procurement | Drohnen, von denen bisher 36 Stück des Modells „Autel EuvoMax 4T“ und des Herstellers DJI angeschaff
+     extra   stage.stage=deployed | Eingesetzt wurde eine Polizeidrohne zum Beispiel vergangenen Silvester im Stadtteil Steilshoop
+     extra   people.role=Linken-Abgeordneter | Deniz Celik, Linken-Abgeordneter
+     extra   people.proofType=quoted | „Ein Polizeihubschrauber ist kaum zu übersehen“, sagt Celik.
+     extra   people.role=Sprecher | schreibt ihr Sprecher Christian Schreiber.
+     extra   people.role=SPD-Innenpolitiker | Der SPD-Innenpolitiker Sören Schumacher sagt, seine Fraktion halte den Einsatz der Drohnen für sinnv
+     extra   people.proofType=quoted | Der SPD-Innenpolitiker Sören Schumacher sagt, seine Fraktion halte den Einsatz der Drohnen für sinnv
+  Polizei Hamburg|7f99d511da2f: expected 0, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+  Polizei Hamburg|6b4a4779b4af: expected 7, proposed 8, matched 5, quotes 8/8, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=leitet die Grundsatzabteilung der Hamburger Schutzpolizei
+     missed  people.championRole=running
+     extra   stage.stage=deployed | Seit 2021 nutzt sie Drohnen
+     extra   date.date=2021 | Seit 2021 nutzt sie Drohnen
+     extra   dock.site=Parkplatz des Stage Theaters im Hafen | Zum Hafengeburtstag steht die Drohneneinheit auf dem Parkplatz des Stage Theaters im Hafen.
+  Alberta RCMP (K Division)|5690e20e4709: expected 4, proposed 7, matched 2, quotes 7/7, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=S/Sgt.
+     missed  people.proofType=quoted
+     extra   stage.stage=intent | Red Deer RCMP implement a Drone as First Responder (DFR) program to enhance public safety.
+     extra   people.role=S/Sgt. | S/Sgt. Jay Jestings, Red Deer RCMP
+     extra   people.proofType=quoted | “This endeavour dates back to May of 2024 when the Red Deer RCMP was part of a DFR pilot program hel
+     extra   people.role=Officer-In-Charge | Supt. Glassford, Red Deer RCMP Officer-In-Charge
+     extra   people.championRole=running | Supt. Glassford, Red Deer RCMP Officer-In-Charge, observed the benefits of DFR first-hand during the
+  Alberta RCMP (K Division)|89c29cecc454: expected 2, proposed 5, matched 2, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   people.proofType=quoted | "The Drone as First Responder program has already demonstrated how technology can strengthen emergen
+     extra   people.championRole=running | Superintendent Holly Galssford, Officer in Charge of Red Deer RCMP
+     extra   stage.stage=deployed | The launch and continued success of the DFR program is the result of strong collaboration between Re
+  Alberta RCMP (K Division)|98ddece01585: expected 6, proposed 9, matched 4, quotes 9/9, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=in charge of Air Services in Alberta
+     missed  people.proofType=quoted
+     extra   stage.stage=intent | RCMP in Alberta are hoping to move forward with a plan to use drones to help support police officers
+     extra   people.role=the chief pilot for multiple sites during the testing, and on the steering committee for the project | Constable Anthony Setlack was the chief pilot for multiple sites during the testing, and on the stee
+     extra   people.proofType=quoted | "I could see his hands, I could see they were empty, I could see no weapons. I could see—in his body
+     extra   people.role=who is in charge of Air Services in Alberta | Inspector Corey Blize, who is in charge of Air Services in Alberta.
+     extra   people.proofType=quoted | "We do not record unless there's an operational necessity for evidence purposes," says Blize.
+  Alberta RCMP (K Division)|1a5a9ab38dca: expected 3, proposed 1, matched 0, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Inspector
+     missed  people.proofType=speaking
+     missed  people.championRole=running
+     extra   stage.stage=pilot | Analyzing the K Division Drone as a First Responder Trials
+  York Regional Police|4e4056778003: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Chief
+     missed  people.proofType=speaking
+  York Regional Police|77ddbbd21fe3: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=S/Sgt.
+     missed  people.proofType=speaking
+  York Regional Police|cbddb07e96c7: expected 2, proposed 2, matched 2, quotes 2/2, overstated 0, invented dates 0, rejected again 0
+  Medicine Hat Police Service|1a5a9ab38dca: expected 0, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+  Medicine Hat Police Service|5e3fe2f402e5: expected 1, proposed 2, matched 1, quotes 2/2, overstated 0, invented dates 0, rejected again 0
+     extra   date.date=2026-08-14 | At the conclusion of the pilot on August 14, 2026, MHPS will review the findings and assess whether 
+  Rijkswaterstaat (Directorate-General for Public Works and Water Management)|8a3ff7d46f1e: expected 3, proposed 4, matched 2, quotes 4/4, overstated 1, invented dates 0, rejected again 0
+     missed  dock.vendor=DJI
+     extra   stage.stage=deployed | Daar werkt Rijkswaterstaat samen met de Provincie Noord-Holland en het Nationale Databank Wegverkeer
+     extra   dock.count=1 | Daar werkt Rijkswaterstaat samen met de Provincie Noord-Holland en het Nationale Databank Wegverkeer
+  Norwegian Coastal Administration|e85edd112b9d: expected 6, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=procurement
+     missed  money.tender.deadline=2021-12-08
+     missed  money.tender.portal=https://permalink.mercell.com/166337577.aspx
+     missed  money.tender.estimatedValue=7 500 000 NOK
+     extra   date.date=2021-12-08 | Deadline for receipt of tenders: 08.12.2021 12:00:00+02:00
+     extra   money.tender.estimatedValue=7500000 | Estimated value excluding VAT: 7 500 000 NOK
+  Ministry of Interior of the Slovak Republic|ee827e40a434: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=intent
+  Gard Fire and Rescue Service|e5774e7f2a01: expected 3, proposed 7, matched 3, quotes 7/7, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=deployed | Nous avons pu mettre en œuvre ce drone de levage, pour la première fois de façon opérationnelle : on
+     extra   date.date=2027 | Les pompiers du Gard envisagent d'acquérir un second drone de levage en 2027, avec une capacité de t
+     extra   people.role=référent départemental de l'unité opérationnelle spécialisée du SDIS 30 | explique Fabrice Voland, référent départemental de l'unité opérationnelle spécialisée du SDIS 30.
+     extra   people.proofType=quoted | "Nous avons pu mettre en œuvre ce drone de levage, pour la première fois de façon opérationnelle : o
+  Devon & Cornwall Police|63d7b4d41959: expected 1, proposed 1, matched 1, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+  München Fire Department (Berufsfeuerwehr)|2e6208dd98d3: expected 4, proposed 4, matched 4, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+  Swedish Coast Guard|1ed2cbf982b9: expected 4, proposed 6, matched 3, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     missed  money.tender.estimatedValue=8000000 SEK
+     extra   money.tender.reference=565703-2026 | TED notice 565703-2026 (cn-standard)
+     extra   money.tender.portal=TED | TED notice 565703-2026 (cn-standard)
+     extra   money.tender.estimatedValue=8000000 | Estimated value: 8000000 SEK
+  Police zone Lokeren (5434)|bacfa4b262a4: expected 2, proposed 3, matched 2, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=intent | Tijdens de Lokerse Feestweek zal Politiezone Lokeren voor de eerste keer een dronedetectiesysteem in
+  Bodzanowice Volunteer Fire Brigade|f2494ef2153a: expected 2, proposed 2, matched 2, quotes 2/2, overstated 0, invented dates 0, rejected again 0
+  National Emergency and Civil Protection Authority|85df8bd3cf4f: expected 4, proposed 4, matched 4, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+  Finnish Border Guard|a59d89c3b93f: expected 4, proposed 5, matched 4, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   date.date=2025-04 | Euroopan komission sisäasioiden pääosasto myönsi huhtikuussa 2025 alkaneelle hankkeelle lähes 6,8 mi
+  Civil Guard|33f9fdc4114e: expected 2, proposed 2, matched 1, quotes 2/2, overstated 1, invented dates 0, rejected again 0
+     missed  dock.vendor=DJI
+     extra   stage.stage=deployed | Spain's Guardia Civil used DJI Dock 3 and the Matrice 4D Series for motorsport event security, with 
+  St. Gallen Cantonal Police|082ac65bc66b: expected 1, proposed 4, matched 1, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=Leiter Verkehrspolizei | sagte Philipp Sennhauser, Leiter Verkehrspolizei, an der Medienkonferenz.
+     extra   people.proofType=quoted | sagte Philipp Sennhauser, Leiter Verkehrspolizei, an der Medienkonferenz.
+     extra   people.championRole=running | Zudem setze sich die Polizei dafür ein, dass künftig eine klare rechtliche Grundlage zu diesen Einsä
+  North Jutland Emergency Services|141889e66d18: expected 3, proposed 3, matched 3, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+  Grand Ducal Police|7b337034ef5d: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=deployed
+     missed  date.date=2024
+  Bohemian Switzerland National Park Administration|7e8410780de1: expected 3, proposed 5, matched 3, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   dock.site=NPČS | Za sezónu 2025 dockované drony v NPČS nalétaly něco málo přes 100 hodin a provedly bezmála 450 letů.
+     extra   date.date=2025 | Za sezónu 2025 dockované drony v NPČS nalétaly něco málo přes 100 hodin a provedly bezmála 450 letů.
+  Moldsilva Agency|c68fe9949ddc: expected 4, proposed 6, matched 3, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     missed  money.tender.deadline=2026-09-17
+     extra   stage.stage=procurement | Tipul procedurii
+
+Licitație deschisă
+     extra   money.tender.reference=OCDS-B3WDP1-MD-1786103671162 | Numărul de notificări
+
+OCDS-B3WDP1-MD-1786103671162
+     extra   date.date=2026-09-17 | Termen limită pentru primirea ofertelor sau a cererilor de participare
+
+17.09.2026 / 10:00
+  Andorra Fire Service|5c406d9b403a: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=deployed
+  Croatian Mountain Rescue Service|0ecdde75e1e7: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=voditelj HGSS-ovog Odjela bespilotnih sustava | kaže Filip Biočić, voditelj HGSS-ovog Odjela bespilotnih sustava.
+     extra   people.championRole=running | kaže Filip Biočić, voditelj HGSS-ovog Odjela bespilotnih sustava.
+  Austrian Mountain Rescue|02ccf0b23d43: expected 2, proposed 5, matched 2, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=Geschäftsführer des Österreichischen Bergrettungsdienstes | Martin Gurdet, Geschäftsführer des Österreichischen Bergrettungsdienstes
+     extra   people.proofType=quoted | Martin Gurdet, Geschäftsführer des Österreichischen Bergrettungsdienstes, betont die Bedeutung von I
+     extra   people.championRole=running | Martin Gurdet, Geschäftsführer des Österreichischen Bergrettungsdienstes, betont die Bedeutung von I
+  Irish Coast Guard|287f38df8a9d: expected 3, proposed 4, matched 3, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=deployed | the Doolin UAS team became the first to deploy their drone operationally within hours of the new tea
+  Police Commissioner for Northeast Iceland|c50ba5cadd4e: expected 3, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     missed  dock.model=DJI Dock 3
+     extra   money.grant.amount=2,5 milljóna króna styrk á hverju um sig | óskað eftir 2,5 milljóna króna styrk á hverju um sig í þeim tilgangi að koma verkefninu af stað
+     extra   people.role=lögreglustjóri | Páley Borgþórsdóttir lögreglustjóri
+  General Inspectorate of Romanian Police|eb4d9b2eda74: expected 4, proposed 7, matched 3, quotes 7/7, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=procurement
+     extra   date.date=2023-04-24 | Inspectoratul General al Poliției Române a publicat, pe 24 aprilie 2023, o invitație de participare 
+     extra   stage.stage=ended | Pe 19 mai 2023, IGPR a anunțat că licitația a fost anulată: „Au fost depuse numai oferte inacceptabi
+     extra   date.date=2023-05-19 | Pe 19 mai 2023, IGPR a anunțat că licitația a fost anulată
+     extra   stage.stage=intent | IGPR intenționa să achiziționeze șase sisteme de supraveghere video aeriană, adică drone, și o platf
+  Calabria Region|77c32928c05f: expected 1, proposed 3, matched 0, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Dirigente del Settore “Difesa del Suolo, Tutela del Territorio, Prevenzione Calamità”
+     extra   money.tender.reference=B4BFEDFC85 | CIG è: B4BFEDFC85
+     extra   money.tender.estimatedValue=139639.33 | perunimportodi€139.639,33(oltre7BAcomeperlegge)
+     extra   people.proofType=signing | SottoscrittadalDirigente **RAFFAELE MANGIARDI**
+  State Police|a0853eaafd3b: expected 2, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   money.tender.title=Dronu iegāde | Title: Dronu iegāde
+     extra   money.tender.estimatedValue=3698.26 | Awarded value: 3698.26 EUR
+  ID Vilnius|179c70caea8a: expected 5, proposed 5, matched 3, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     missed  dock.count=12
+     missed  money.tender.portal=https://ted.europa.eu/en/notice/-/detail/855103-2025
+     extra   money.tender.deadline=2026-01-26 | Deadline for tenders: 2026-01-26
+     extra   money.tender.estimatedValue=1900000 EUR | Estimated value: 1900000 EUR
+  Safety Region Midden- en West-Brabant|5d5c813e53a6: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=pilot
+     missed  stage.stage=deployed
+  Kristiansandsregionen brann og redning IKS|e401eb476a75: expected 2, proposed 5, matched 2, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=brannmester | Det sier brannmester i Kristiansandregionen Brann og redning (KBR) Trond Busterud.
+     extra   people.proofType=quoted | – Dronen gir oss mulighet til å kunne vurdere situasjonen mye tidligere slik at vi kan sende riktige
+     extra   people.role=Brannkonstabel i Kristiansand | Brannkonstabel i Kristiansand Sondre Flaa Eieland, har vært med på å teste den fjernstyrte dronen.
+  Police zone Lesse et Lhomme (5313)|26e4d7720a78: expected 1, proposed 1, matched 1, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+  National Police Chiefs' Council|ecb7e7574161: expected 1, proposed 1, matched 0, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Pilot and NPCC project lead
+     extra   stage.stage=pilot | DFR is a concept being developed and tested by the National Police Chiefs’ Council (NPCC) Beyond Vis
+  İzmir Metropolitan Municipality|3cd30cce655d: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=procurement
+     missed  date.date=2026-11-13
+  Tatra Volunteer Mountain Rescue|efd64ade9e2c: expected 11, proposed 8, matched 5, quotes 8/8, overstated 0, invented dates 0, rejected again 0
+     missed  dock.vendor=DJI
+     missed  dock.model=DOCK3
+     missed  dock.model=DOCK4
+     missed  dock.site=schronisko nad Morskim Okiem
+     missed  dock.site=schronisko 5 Stawów Polskich
+     missed  dock.site=Centrala TOPR
+     extra   dock.model=DJI DOCK3 | systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach
+     extra   dock.model=DJI DOCK4 | systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach
+     extra   dock.site=Centrali TOPR | wybór padł na schroniska nad Morskim Okiem i w Dol.5-ciu Stawów Polskich, oraz przy Centrali TOPR
+  Malta Police Force|733beb12b270: expected 4, proposed 4, matched 4, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+  Swedish Defence Materiel Administration|d9e4856ada45: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=system manager for the Home Guard at FMV's Army Materiel division | says Peter Wilhelmsson, system manager for the Home Guard at FMV's Army Materiel division in FMV's p
+     extra   people.proofType=quoted | The procurement and delivery of UAV 06 represents a significant step for the Home Guard's ability to
+  Kymenlaakson hyvinvointialue|809c04f54493: expected 3, proposed 5, matched 3, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=kehittämispäällikkö | kehittämispäällikkö Ninni Taavitsainen sanoo.
+     extra   people.proofType=quoted | kehittämispäällikkö Ninni Taavitsainen sanoo.
+  München Fire Department (Berufsfeuerwehr)|7e224ff4e20e: expected 5, proposed 8, matched 4, quotes 8/8, overstated 0, invented dates 0, rejected again 0
+     missed  dock.count=2
+     extra   stage.stage=pilot | Seit Anfang Dezember 2025 setzt die Feuerwehr München ein automatisiertes Drohnensystem ein
+     extra   stage.stage=intent | Für das erste Quartal in 2026 ist eine Ausdehnung des Projektes durch einen dritten Drohnenstandort 
+     extra   date.date=2026 | Für das erste Quartal in 2026 ist eine Ausdehnung des Projektes durch einen dritten Drohnenstandort 
+     extra   people.proofType=quoted | „Unser erstes Zwischenfazit nach zwei Monaten Testbetrieb ist sehr positiv“, sagt Oberbranddirektor 
+  Estonian Rescue Board|e721a3d65003: expected 3, proposed 7, matched 3, quotes 7/7, overstated 0, invented dates 0, rejected again 0
+     extra   money.tender.deadline=2025-10-27 | Deadline for tenders: 2025-10-27
+     extra   date.date=2025-10-27 | Deadline for tenders: 2025-10-27
+     extra   money.tender.portal=TED | Source: https://ted.europa.eu/en/notice/-/detail/665805-2025
+     extra   money.tender.estimatedValue=600000 | Estimated value: 600000.00 EUR
+  Mossos d'Esquadra (Catalan police)|160aa97fbb46: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=deployed
+  Bern Cantonal Police|f833d4f6ff46: expected 2, proposed 3, matched 0, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=expanded
+     missed  stage.stage=procurement
+     extra   stage.stage=deployed | Auch darum hat die Kapo Bern 60 neue Drohnen beschafft. Sie ersetzen 45 ältere Drohnen und fliegen t
+     extra   people.role=Polizeisprecher | Polizeisprecher Gian Petschen
+     extra   people.proofType=quoted | «An vorderster Front erleben die Einsatzkräfte, wie wirkungsvoll Drohnen in der Polizeiarbeit sein k
+  Calabria Region|026660098ed0: expected 1, proposed 2, matched 1, quotes 2/2, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=Responsabile Unico del Progetto | il Dott. Giovanbattista Iaquinta, è stato nominato il Responsabile Unico del Progetto
+  Paris Fire Brigade|71dcecc673ce: expected 2, proposed 4, matched 1, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     missed  dock.vendor=Azur Drones
+     extra   date.date=2022-11-30 | La brigade de sapeurs-pompiers de Paris a expérimenté, le 30 novembre 2022, le largage d’une bouée d
+     extra   people.role=commandant | explique le commandant Mathieu Giroir, initiateur et coordinateur du projet à la BSPP.
+     extra   people.championRole=running | le commandant Mathieu Giroir, initiateur et coordinateur du projet à la BSPP.
+  Cyprus Police|536aa0a303a3: expected 4, proposed 13, matched 3, quotes 13/13, overstated 0, invented dates 0, rejected again 0
+     missed  date.date=2026-09-29
+     extra   money.tender.title=Δ.Ο 15/2025 για την προμήθεια και Εκπαίδευση στη Χρήση και Συντήρηση ενός (1) Συστήματος Μη Επανδρωμένου Αεροσκάφους (Σ.Μ.Ε.Α) | Δ.Ο 15/2025 για την προμήθεια και Εκπαίδευση στη Χρήση και Συντήρηση ενός (1) Συστήματος Μη Επανδρωμ
+     extra   money.tender.reference=Δ.Ο 15/2025 | Δ.Ο 15/2025 για την προμήθεια και Εκπαίδευση στη Χρήση και Συντήρηση ενός (1) Συστήματος Μη Επανδρωμ
+     extra   money.tender.deadline=2025-09-29 | 29-09-2025 10:00:00
+     extra   money.tender.estimatedValue=360505 | 360505
+     extra   stage.stage=procurement | Δ.Ο 51/2026 Η ΠΡΟΜΗΘΕΙΑ ΤΕΣΣΑΡΩΝ (4) ΜΗ ΕΠΑΝΔΡΩΜΕΝΩΝ ΑΕΡΟΣΚΑΦΩΝ (Μ.Ε.Α) ΚΑΙ ΕΝΟΣ (1) ΣΥΣΤΗΜΑΤΟΣ ΣΤΑΘ
+     extra   money.tender.title=Δ.Ο 51/2026 Η ΠΡΟΜΗΘΕΙΑ ΤΕΣΣΑΡΩΝ (4) ΜΗ ΕΠΑΝΔΡΩΜΕΝΩΝ ΑΕΡΟΣΚΑΦΩΝ (Μ.Ε.Α) ΚΑΙ ΕΝΟΣ (1) ΣΥΣΤΗΜΑΤΟΣ ΣΤΑΘΜΟΥ ΒΑΣΗΣ Μ.Ε.Α | Δ.Ο 51/2026 Η ΠΡΟΜΗΘΕΙΑ ΤΕΣΣΑΡΩΝ (4) ΜΗ ΕΠΑΝΔΡΩΜΕΝΩΝ ΑΕΡΟΣΚΑΦΩΝ (Μ.Ε.Α) ΚΑΙ ΕΝΟΣ (1) ΣΥΣΤΗΜΑΤΟΣ ΣΤΑΘ
+     extra   stage.stage=procurement | Δ.Ο 5/2026 ΠΡΟΣΦΟΡΑ ΓΙΑ ΤΗΝ ΠΡΟΜΗΘΕΙΑ ΕΞΟΠΛΙΣΜΟΥ ΜΕ ΣΚΟΠΟ ΤΗΝ ΚΑΤΑΣΚΕΥΗ ΣΥΣΤΗΜΑΤΟΣ ΠΡΟΣΤΑΣΙΑΣ ΑΠΟ ΜΗ
+     extra   money.tender.title=Δ.Ο 5/2026 ΠΡΟΣΦΟΡΑ ΓΙΑ ΤΗΝ ΠΡΟΜΗΘΕΙΑ ΕΞΟΠΛΙΣΜΟΥ ΜΕ ΣΚΟΠΟ ΤΗΝ ΚΑΤΑΣΚΕΥΗ ΣΥΣΤΗΜΑΤΟΣ ΠΡΟΣΤΑΣΙΑΣ ΑΠΟ ΜΗ ΕΠΑΝΔΡΩΜΕΝΑ ΑΕΡΟΣΚΑΦΗ ΓΙΑ ΤΙΣ ΑΝΑΓΚΕΣ ΤΗΣ ΑΣΤΥΝΟΜΙΑΣ | Δ.Ο 5/2026 ΠΡΟΣΦΟΡΑ ΓΙΑ ΤΗΝ ΠΡΟΜΗΘΕΙΑ ΕΞΟΠΛΙΣΜΟΥ ΜΕ ΣΚΟΠΟ ΤΗΝ ΚΑΤΑΣΚΕΥΗ ΣΥΣΤΗΜΑΤΟΣ ΠΡΟΣΤΑΣΙΑΣ ΑΠΟ ΜΗ
+     extra   money.tender.reference=Δ.Ο 5/2026 | Δ.Ο 5/2026 ΠΡΟΣΦΟΡΑ ΓΙΑ ΤΗΝ ΠΡΟΜΗΘΕΙΑ ΕΞΟΠΛΙΣΜΟΥ ΜΕ ΣΚΟΠΟ ΤΗΝ ΚΑΤΑΣΚΕΥΗ ΣΥΣΤΗΜΑΤΟΣ ΠΡΟΣΤΑΣΙΑΣ ΑΠΟ ΜΗ
+     extra   money.tender.estimatedValue=81760 | 81760
+  Bohemian Switzerland National Park Administration|76a7b27716f1: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=mluvčí Správy národního parku České Švýcarsko | mluvčí Správy národního parku České Švýcarsko Tomáš Salov
+     extra   people.proofType=quoted | „Dron je vybavený běžnou kamerou i infrakamerou a je schopný detekovat i kouř,“ popisuje Salov.
+  Police Commissioner for Northeast Iceland|a28ab476c74d: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=yfirlögregluþjónn á Norðurlandi eystra | Bergur Jónsson, yfirlögregluþjónn á Norðurlandi eystra, segir þetta mikilvægt landsbyggðarmál
+     extra   people.championRole=running | Bergur Jónsson, yfirlögregluþjónn á Norðurlandi eystra, segir þetta mikilvægt landsbyggðarmál fyrir 
+  Police Department under the Ministry of the Interior|3e3b9b5c4b61: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=pilot
+     missed  stage.stage=intent
+  Prehospital Services North Denmark Region|93e6235940cc: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=ended
+  Police zone Geraardsbergen/Lierde (5428)|67df0024323b: expected 3, proposed 5, matched 3, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=Inspecteur | Inspecteur Maryline Dujardin en hoofdinspecteur Kenny Matthijs waren de eerste deelnemers binnen de 
+     extra   people.role=hoofdinspecteur | Inspecteur Maryline Dujardin en hoofdinspecteur Kenny Matthijs waren de eerste deelnemers binnen de 
+  Fire and Rescue Corps|3ecc1d30c51f: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  dock.model=DJI Dock 2
+  Kosovo Police|46918a3e7365: expected 5, proposed 3, matched 2, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     missed  money.tender.title=FURNIZIM ME DRONA EMERGJENT EKSTREM
+     missed  money.tender.reference=2022/214-22-8309-1-2-5/B08-0019202
+     missed  money.tender.estimatedValue=19997
+     extra   money.tender.estimatedValue=19,997.00 | | Vlera e parashikuar | 19,997.00 |
+  National Police Chiefs' Council|0778e83177fd: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Superintendent
+     missed  people.championRole=running
+  Croatian Mountain Rescue Service|aecb09a1be7a: expected 4, proposed 5, matched 4, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   date.date=2013 | Njihova uporaba započela je još 2013. godine
+  Ministry of Interior of Montenegro|53bddb9d5bfb: expected 3, proposed 4, matched 1, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     missed  money.tender.title=Nabavka dronova
+     missed  money.tender.estimatedValue=41320 EUR
+     extra   money.tender.estimatedValue=41320 | Procijenjena vrijednost nabavke: 41320 EUR
+     extra   date.date=2024-12-31 | Datum objave: 2024-12-31 15:00:00
+     extra   date.date=2025-02-03 | Kraj podnošenja: 03.02.2025 10:00
+  Swedish Sea Rescue Society|c22f67a65122: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=deployed
+  Norwegian Police Service|4b5145273684: expected 1, proposed 4, matched 1, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=politioverbetjent | politioverbetjent Jørgen Lunde Ronge
+     extra   people.proofType=quoted | sier politioverbetjent Jørgen Lunde Ronge til Dronemagasinet.
+     extra   people.championRole=running | Lunde Ronge, som har fagansvaret for droner i politiet
+  Hamburg Police|2a1e2f37a771: expected 1, proposed 5, matched 1, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=Polizeipräsident | sagt Polizeipräsident Falk Schnabel im Abendblatt-Interview.
+     extra   people.proofType=quoted | „Ziel ist es, ein flächendeckendes Drohnennetz über Hamburg zu spannen, indem wir auf Dächern ausgew
+     extra   stage.stage=deployed | Schon heute parkt die Polizei Drohnen in einem unauffälligen Pkw-Anhänger an einem erwarteten Einsat
+     extra   stage.stage=deployed | Die Polizei hatte, als ein Beispiel, Silvester eine Drohne in Steilshoop in der Luft, um die Lage zu
+  Tatra Volunteer Mountain Rescue|cd2ae015829e: expected 2, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=expanded
+     extra   stage.stage=pilot | Kolejnym etapem wspólnych działań były testy z wykorzystaniem drona DJI FlyCart 30, które zostały pr
+     extra   date.date=2024-06 | Kolejnym etapem wspólnych działań były testy z wykorzystaniem drona DJI FlyCart 30, które zostały pr
+  Hellenic Fire Service|723a45be391d: expected 3, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     missed  date.date=2024
+     extra   people.role=υπουργός Κλιματικής Κρίσης και Πολιτικής Προστασίας | ο υπουργός Κλιματικής Κρίσης και Πολιτικής Προστασίας, Ευάγγελος Τουρνάς
+     extra   people.proofType=quoted | Όπως τόνισε πρόσφατα ο υπουργός Κλιματικής Κρίσης και Πολιτικής Προστασίας, Ευάγγελος Τουρνάς
+  Dublin Fire Brigade|fe185206629e: expected 4, proposed 4, matched 2, quotes 4/4, overstated 1, invented dates 0, rejected again 0
+     missed  dock.vendor=DJI
+     missed  dock.model=Dock 2
+     extra   date.date=2025 | When:Summer 2025
+     extra   stage.stage=deployed | DFB operator launches the DJI M3TD from a Dock 2 stationed in the Dublin docklands — no crew on site
+  Hungarian Riot Police|bed9a5f9cc13: expected 1, proposed 5, matched 1, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=procurement | Készenléti Rendőrség feltételes közbeszerzési eljárást folytat
+     extra   money.tender.reference=604372-2026 | TED notice 604372-2026 (cn-standard)
+     extra   money.tender.deadline=2026-10-01 | Deadline for tenders: 2026-10-01
+     extra   date.date=2026-10-01 | Deadline for tenders: 2026-10-01
+  Port Authority of Barcelona|efccb7d00352: expected 5, proposed 5, matched 3, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     missed  dock.site=recinto portuario
+     missed  stage.stage=pilot
+     extra   dock.count=1 | un DJI Dock 3
+     extra   people.role=director de Seguridad Corporativa del Port de Barcelona | el director de Seguridad Corporativa del Port de Barcelona, Bernat Baró
+  Rijkswaterstaat (Directorate-General for Public Works and Water Management)|5f5227cb5f88: expected 3, proposed 3, matched 2, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     missed  people.proofType=quoted
+     extra   people.championRole=running | aldus Ariea Vermeulen, coördinator drones bij Rijkswaterstaat.
+  Ministry of Interior of Bulgaria|b4a4134312ae: expected 2, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   money.tender.title=Осигуряване на съвременни технически средства за мониторинг на пътнотранспортни произшествия с две обособени позиции | Title: Осигуряване на съвременни технически средства за мониторинг на пътнотранспортни произшествия 
+     extra   money.tender.estimatedValue=1000000.00 BGN | Estimated value: 1000000.00 BGN
+  General Police Inspectorate|f9e564335fe9: expected 3, proposed 7, matched 2, quotes 7/7, overstated 0, invented dates 0, rejected again 0
+     missed  money.tender.portal=mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747
+     extra   stage.stage=procurement | Termen limită pentru primirea ofertelor sau a cererilor de participare
+
+09.11.2022 / 09:00
+     extra   money.tender.reference=OCDS-B3WDP1-MD-1667307566747 | Numărul de notificări
+
+OCDS-B3WDP1-MD-1667307566747
+     extra   money.tender.deadline=2022-11-09 | Termen limită pentru primirea ofertelor sau a cererilor de participare
+
+09.11.2022 / 09:00
+     extra   money.tender.portal=MTender | mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747
+     extra   money.tender.estimatedValue=520 000.00 MDL | Valoarea totală estimată fără TVA
+
+520 000.00
+MDL
+  Bern Cantonal Police|7b3a49e0eb04: expected 4, proposed 5, matched 4, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=procurement | Die Kapo Bern hat kürzlich 60 neue Drohnen erworben, um ältere Modelle zu ersetzen und ihre Flotte z
+  Federal Civil Protection Administration|b3fccf27236e: expected 2, proposed 6, matched 2, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=deployed | Direktor Federalne uprave civilne zaštite Fahrudin Solak kaže da je upotreba drona u akcijama FUCZ-a
+     extra   people.role=Direktor Federalne uprave civilne zaštite | Direktor Federalne uprave civilne zaštite Fahrudin Solak kaže
+     extra   people.proofType=quoted | Direktor Federalne uprave civilne zaštite Fahrudin Solak kaže da je upotreba drona u akcijama FUCZ-a
+     extra   people.championRole=running | Direktor Federalne uprave civilne zaštite Fahrudin Solak kaže da je upotreba drona u akcijama FUCZ-a
+  National Republican Guard|ad550c3df872: expected 2, proposed 2, matched 1, quotes 2/2, overstated 0, invented dates 0, rejected again 0
+     missed  dock.model=Dock 2
+     extra   people.role=Lieutenant | my name is and I'm a lieutenant from G&R military police from Portugal
+  General Inspectorate of Romanian Police|b538c5ae13a1: expected 1, proposed 1, matched 0, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+     missed  money.tender.title=Sisteme de supraveghere video aeriană
+     extra   stage.stage=intent | Autoritatea contractantă intenţionează achiziţionarea unor Sisteme de supraveghere video aeriană, în
+  Calabria Region|92cd39f9d047: expected 1, proposed 6, matched 1, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=pilot | stiamo già effettuando test per il prossimo futuro
+     extra   people.role=dirigente settore 3 Uoa Forestazione | del dirigente settore 3 Uoa Forestazione Raffaele Mangiardi
+     extra   people.proofType=quoted | “Il progetto Tolleranza Zero – ha sottolineato Mangiardi – è centrale nella strategia di prevenzione
+     extra   people.role=funzionario settore 3 Uoa Forestazione | del funzionario settore 3 Uoa Forestazione Marco Angilletti
+     extra   people.proofType=speaking | del funzionario settore 3 Uoa Forestazione Marco Angilletti su “Droni autonomi per il monitoraggio e
+  Ostrobothnia Police Department|a7971e2420a3: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=deployed
+     missed  stage.stage=expanded
+  Police Commissioner for Northeast Iceland|7bf2ce162b7f: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=intent
+  Police zone Bilzen-Hoeselt-Riemst (5381)|f02150e02893: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=korpschef | aldus korpschef Dirk Claes van de lokale politiezone.
+     extra   people.proofType=quoted | "Het middel dient zijn doel, maar ook niet meer dan dat", aldus korpschef Dirk Claes van de lokale p
+  British Transport Police|2f5bd4fcf3d9: expected 3, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     missed  dock.site=Leeds
+     extra   stage.stage=intent | BTP plans to work closely with rail industry partners to expand this capability across the railway n
+     extra   people.proofType=quoted | Chief Constable Lucy D’Orsi highlighted the transformative potential of this technology:
+
+“Our new ‘
+  Port of Koper|d33bacc872da: expected 2, proposed 6, matched 2, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     extra   money.tender.title=Nakup brezpilotnih zrakoplovov in vzpostavitev sistema za upravljanje omejenega geografskega območja Luke Koper d.d. (sklop 1 in sklop 2) | Title: Nakup brezpilotnih zrakoplovov in vzpostavitev sistema za upravljanje omejenega geografskega 
+     extra   money.tender.reference=736414-2025 | TED notice 736414-2025 (can-standard)
+     extra   money.tender.estimatedValue=152000 | Estimated value: 152000.0000 EUR
+     extra   money.tender.portal=ted.europa.eu | Source: https://ted.europa.eu/en/notice/-/detail/736414-2025
+  Directorate of Defence|d99f15cd3b69: expected 5, proposed 4, matched 4, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     missed  money.tender.estimatedValue=218124
+  München Fire Department (Berufsfeuerwehr)|b68900be3a86: expected 5, proposed 9, matched 5, quotes 9/9, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=Leiter der Abteilung Einsatz-Informations- und Kommunikationstechnik der Feuerwehr München | so Christian Schnepf, Leiter der Abteilung Einsatz-Informations- und Kommunikationstechnik der Feuer
+     extra   people.proofType=quoted | „Mit den automatisierten Drohnen erhalten wir schon auf der Anfahrt ein deutlich besseres Lagebild“,
+     extra   stage.stage=intent | Eine mögliche Erweiterung um einen dritten Drohnenstandort im Landkreis München ist bereits für Anfa
+     extra   date.date=2026 | Eine mögliche Erweiterung um einen dritten Drohnenstandort im Landkreis München ist bereits für Anfa
+  Notodden brannvesen|d9c53ca9f8b3: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=brannsjef | brannsjef Elling Himberg Krosshus
+     extra   people.proofType=quoted | – Dette er et viktig verktøy for oss, sier brannsjef Elling Himberg Krosshus – Den gir oss bedre ove
+  Police Region Väst|366cec9cccfa: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=intent
+  Rijkswaterstaat (Directorate-General for Public Works and Water Management)|aafd6c630f61: expected 2, proposed 26, matched 2, quotes 26/26, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=deployed | Door de inzet van ons eigen droneteam bij Rijkswaterstaat handelen we incidenten nog effectiever af 
+     extra   date.date=2026 | Resultaatverwachting 2026
+
+Dit jaar ronden we onze praktijkproef in Noord-Holland af.
+     extra   people.proofType=named_in_case_study | Trekker: Ariea Vermeulen
+     extra   people.championRole=running | Trekker: Ariea Vermeulen
+     extra   people.role=Trekkers | Trekkers: Herman van Dijk en Sabine Gort
+     extra   people.role=Trekkers | Trekkers: Herman van Dijk en Sabine Gort
+     extra   people.championRole=running | Trekkers: Herman van Dijk en Sabine Gort
+     extra   people.championRole=running | Trekkers: Herman van Dijk en Sabine Gort
+     extra   stage.stage=pilot | Dit jaar bepalen we welke oplossing we willen testen en zullen we deze vervolgens beproeven in de pr
+     extra   date.date=2026 | Resultaatverwachting 2026
+
+Vorig jaar hebben we onderzoek gedaan naar mogelijke innovaties. Daarnaas
+     extra   people.role=Trekkers | Trekkers: Herman van Dijk en Sabine Gort
+     extra   people.role=Trekkers | Trekkers: Herman van Dijk en Sabine Gort
+     extra   stage.stage=intent | Daarnaast gaan we testen met het gelijktijdig gebruiken van meerdere droneboxen.
+     extra   people.role=Trekkers | Trekkers: Karin de Jong , Ruben Roozemond en JaronEnglebert
+     extra   people.role=Trekkers | Trekkers: Karin de Jong , Ruben Roozemond en JaronEnglebert
+     extra   people.role=Trekkers | Trekkers: Karin de Jong , Ruben Roozemond en JaronEnglebert
+     extra   people.role=Trekkers | Trekkers: Harm Helmus en Jaron Englebert
+     extra   people.role=Trekkers | Trekkers: Harm Helmus en Jaron Englebert
+     extra   people.role=Trekkers | Trekkers: Fenna Cleuren en Ruben Roozemond
+     extra   people.role=Trekkers | Trekkers: Fenna Cleuren en Ruben Roozemond
+     extra   people.role=Trekkers | Trekkers: Jelmer de Lange en Anouk Vissers
+     extra   people.role=Trekkers | Trekkers: Jelmer de Lange en Anouk Vissers
+     extra   people.role=Trekkers | Trekkers: Jelmer de Lange en Anouk Vissers
+     extra   people.role=Trekkers | Trekkers: Jelmer de Lange en Anouk Vissers
+  Cyprus Police|30b34795f7e8: expected 3, proposed 4, matched 3, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=procurement | Διαγωνισμός: **Δ.Ο 51/2026 Η ΠΡΟΜΗΘΕΙΑ ΤΕΣΣΑΡΩΝ (4) ΜΗ ΕΠΑΝΔΡΩΜΕΝΩΝ ΑΕΡΟΣΚΑΦΩΝ (Μ.Ε.Α) ΚΑΙ ΕΝΟΣ (1) 
+  Tatra Volunteer Mountain Rescue|ca1bf750544c: expected 2, proposed 5, matched 2, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   dock.vendor=DJI | kompletny system DJI Dock 3 z dronem Matrice 4TD
+     extra   people.role=Szef sekcji Cyber-Tech TOPR, Starszy Instruktor TOPR, Pilot BSP | Marcin Józefowicz, Szef sekcji Cyber-Tech TOPR, Starszy Instruktor TOPR, Pilot BSP, tak podsumowuje 
+     extra   people.championRole=running | W strukturach TOPR ważną rolę odgrywa sekcja Cyber-Tech, którą kieruje Marcin Józefowicz — Starszy I
+  Sant Josep de sa Talaia Town Council|13f9b71bd583: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=deployed
+  St. Gallen Cantonal Police|13f6a2f45246: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=Leiter Verkehrspolizei | sagte Philipp Sennhauser, Leiter Verkehrspolizei.
+     extra   people.proofType=quoted | sagte Philipp Sennhauser, Leiter Verkehrspolizei.
+  Calabria Region|a3cf5cb1e323: expected 1, proposed 4, matched 0, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Dirigente del Settore “Difesa del Suolo, Tutela del Territorio, Prevenzione Calamità”
+     extra   money.tender.reference=49322968 | modificando il contratto in essere come da trattativa MePa n. 49322968
+     extra   money.grant.amount=3000 | per un importo di € 3.000,00 (comprensivo di iva)
+     extra   people.role=Responsabile Unico del Progetto (RUP) | Dipendente Ing. Salvatore De Luca Responsabile Unico del Progetto (RUP)
+     extra   people.proofType=signing | SottoscrittadalRUP **Salvatore De Luca** (confirmadigitale)
+  State Fire and Rescue Service|da463895a897: expected 3, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     missed  money.grant.programme=Interreg V-A Latvijas - Lietuvas pārrobežu sadarbības programma
+     extra   date.date=2019-09 | 2019.gada septembrī Valsts ugunsdzēsības un glābšanas dienests (VUGD) ir saņēmis pirmos 11 bezpilota
+     extra   money.grant.programme=Jauno tehnoloģiju ieviešana pierobežas ārkārtas situāciju apkarošanā (EMERG_TECH, LLI-267) | Interreg V-A Latvijas - Lietuvas pārrobežu sadarbības programmas projekta “Jauno tehnoloģiju ievieša
+  Police zone Dendermonde (5443)|8bf23506a3d6: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=pilot
+  Hampshire Constabulary|4b265c14202e: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=NPCC BVLOS lead for Hampshire & IOW Constabulary and Thames Valley Police | NPCC BVLOS lead for Hampshire & IOW Constabulary and Thames Valley Police, Chris Stagg, said:
+     extra   people.proofType=quoted | NPCC BVLOS lead for Hampshire & IOW Constabulary and Thames Valley Police, Chris Stagg, said:
+  Wiesbaden Fire Department (Berufsfeuerwehr)|ed7db226bd9d: expected 1, proposed 4, matched 1, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=Pressesprecher der Feuerwehr Wiesbaden | Jörg Heck, Pressesprecher der Feuerwehr Wiesbaden
+     extra   people.proofType=quoted | „Wenn man gute Entscheidungen treffen will, braucht man gute Informationen“, begründet Jörg Heck, Pr
+     extra   people.proofType=quoted | Roman Poseck (CDU) teilte der Deutschen Presse-Agentur mit: "Ich begrüße das Drohnenprojekt der Feue
+  Norwegian Police Service|17d3639a73c7: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=har fagansvaret for droner i politiet | Jørgen Lunde Ronge, som har fagansvaret for droner i politiet
+     extra   people.proofType=quoted | – Det gjør oss til en av de største droneoperatørene i landet. Det er en spennende utfordring å få o
+  Safety Region Twente|4ee178436816: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=intent
+  Swedish Defence Materiel Administration|cb5f7d55fc35: expected 1, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel | sier Peter Wilhelmsson, systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel, i FMVs pr
+     extra   people.proofType=quoted | sier Peter Wilhelmsson, systemleder for Hemvärnet ved FMVs virksomhetsområde Armémateriel, i FMVs pr
+  Port Authority of Barcelona|de75f27805db: expected 2, proposed 6, matched 1, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     missed  dock.model=Dock 3
+     extra   dock.vendor=DJI | DJI Dock 3 and FlightHub 2 support remote drone monitoring across more than 1,000 hectares at the@Po
+     extra   dock.model=DJI Dock 3 | DJI Dock 3 and FlightHub 2 support remote drone monitoring across more than 1,000 hectares at the@Po
+     extra   people.role=responsable de las operaciones aéreas UAS | Soy Sergi Ruiz, responsable de las operaciones aéreas UAS de la Autoridad Portuaria de Barcelona.
+     extra   people.proofType=quoted | Soy Sergi Ruiz, responsable de las operaciones aéreas UAS de la Autoridad Portuaria de Barcelona.
+     extra   people.championRole=running | Soy Sergi Ruiz, responsable de las operaciones aéreas UAS de la Autoridad Portuaria de Barcelona.
+  St. Gallen Cantonal Police|aa788b410433: expected 2, proposed 1, matched 1, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Leiter der Verkehrspolizei
+  Monaco Public Security Department|99b94994ed88: expected 2, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=contrôleur général en charge de la Direction de la Sûreté Publique | nous indique Richard Marangoni, contrôleur général en charge de la Direction de la Sûreté Publique
+     extra   people.proofType=quoted | « Concernant le matériel, notre choix s’est porté sur des drones de taille moyenne pour faciliter le
+  Hungarian National Police Headquarters|ad9a67f3ae86: expected 3, proposed 7, matched 3, quotes 7/7, overstated 0, invented dates 0, rejected again 0
+     extra   dock.count=1 | 1 darab B/1 kategóriájú vezetékes dokkolóval kiegészített
+     extra   money.tender.deadline=2026-04-09 | Deadline for tenders: 2026-04-09
+     extra   money.tender.portal=TED | TED notice 129773-2026 (cn-standard)
+     extra   date.date=2026-04-09 | Deadline for tenders: 2026-04-09
+  Tatra Volunteer Mountain Rescue|85a60e88cabc: expected 1, proposed 1, matched 0, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=szef sekcji cybertech
+     extra   stage.stage=deployed | wtedy korzystamy z tego, co mogą drony
+  Federal Ministry of the Interior|66c53377291c: expected 3, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=deployed
+     missed  date.date=2019-08
+     missed  stage.stage=pilot
+  Paris Fire Brigade|e5f3636863da: expected 2, proposed 6, matched 2, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=deployed | La BSPP devient ainsi la première unité d’incendie et de secours du monde à déployer une solution au
+     extra   people.role=commandant | le commandant Mathieu Giroir, coordinateur de ce projet au sein du Bureau Etudes & Prospective de la
+     extra   people.championRole=running | le commandant Mathieu Giroir, coordinateur de ce projet au sein du Bureau Etudes & Prospective de la
+     extra   stage.stage=intent | elle envisage d’utiliser ses drones autonomes pour livrer des défibrillateurs
+  Police and Border Guard Board|b56b16855fbe: expected 2, proposed 3, matched 2, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     extra   money.tender.reference=572880-2026 | TED notice 572880-2026 (can-standard)
+  Calabria Region|75527c4eb2ed: expected 1, proposed 6, matched 0, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=expanded
+     extra   stage.stage=deployed | Oggi però si è evoluta in un vero sistema tecnologico avanzato per il monitoraggio del territorio.
+     extra   stage.stage=deployed | Il punto di forza è la possibilità di vedere in tempo reale, dalla control room, ciò che accade sul 
+     extra   stage.stage=expanded | Siamo partiti con appena cinque droni gestiti da un servizio esterno e oggi abbiamo strutturato un s
+     extra   date.date=2022 | L’operazione “Tolleranza Zero” è partita nel 2022 come una buona pratica
+     extra   people.role=assessore regionale alla forestazione | l’assessore regionale alla forestazione Gianluca Gallo
+     extra   people.proofType=quoted | «In questi anni – ha osservato Pallaria – abbiamo investito molto nell’innovazione
+  Police zone Du Tournaisis (5316)|bdf777b1125b: expected 1, proposed 3, matched 0, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=pilot
+     extra   stage.stage=intent | Grâce à cet accord, nous pouvons déployer deux drones sur les trois jours du festival
+     extra   people.role=directeur des opérations | le commissaire Joël Danis, directeur des opérations à la zone de police du Tournaisis
+     extra   people.proofType=quoted | explique le commissaire Joël Danis
+  Hampshire Constabulary|2ddb3d9f53ad: expected 2, proposed 5, matched 2, quotes 5/5, overstated 0, invented dates 0, rejected again 0
+     extra   dock.vendor=IDI | The trial at the Isle of Wight Festival created a simulated DFR capability in addition to the force’
+     extra   people.role=Pilot and NPCC Project Lead | Pilot and NPCC Project Lead, Chris Stagg, led the experienced team running the trial
+     extra   people.championRole=running | Pilot and NPCC Project Lead, Chris Stagg, led the experienced team running the trial
+  Kristiansandsregionen brann og redning IKS|151a15c70673: expected 2, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   stage.stage=intent | Det neste steget er en middels stor drone som blant annet har termisk kapasitet.
+     extra   people.role=leder for beredskapsavdelingen hos KBR | sier leder for beredskapsavdelingen hos KBR, Vidar Ekse.
+  Duisburg Fire Department (Berufsfeuerwehr)|130ccb0007ca: expected 2, proposed 2, matched 2, quotes 2/2, overstated 0, invented dates 0, rejected again 0
+
+Score: {
+  precision: 0.412,
+  recall: 0.657,
+  quotesFound: 1,
+  overstated: 3,
+  inventedDates: 0,
+  rejectedProposed: 0,
+  cases: 120,
+  scorer: 3,
+  goldVersion: 2
+}
+Scored saved outputs from /Users/flytbasemacbookm5-1/Git/secura-intelligence/docs/research/logs/remediation-2026-11-19/phase7-eval/raw/v1-try2: nothing recorded (record averages with scripts/dev/eval-record-average.mts).

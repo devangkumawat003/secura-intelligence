@@ -46,7 +46,7 @@ import {
   type Tone,
 } from "@/shared/kit";
 import { countryName, getScopeCountry, listScopeCountries } from "@/shared/shell/scope";
-import { APPEARANCE_ROLE_WORDS, CHAMPION_STATUS_WORDS, V7_CONTACT_WORDS as W } from "@/shared/ui/words";
+import { APPEARANCE_ROLE_WORDS, AUTO_ACCEPT_WORDS, CHAMPION_STATUS_WORDS, V7_CONTACT_WORDS as W } from "@/shared/ui/words";
 import {
   contactStatusLine,
   contactStatusWord,
@@ -370,7 +370,9 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
           note: main.status
             ? main.origin === "ai"
               ? W.proposedByAi
-              : W.setByHand(setBy, main.setAt ? formatDay(main.setAt) : null)
+              : main.origin === "rule"
+                ? AUTO_ACCEPT_WORDS.title // S-local-96: set by the Auto-accept job from an accepted fact (Keep / Undo on the account)
+                : W.setByHand(setBy, main.setAt ? formatDay(main.setAt) : null)
             : main.aiProposed
               ? W.proposedByAi
               : undefined,

@@ -1,0 +1,43 @@
+import json,sys
+from collections import Counter
+S='/private/tmp/claude-501/-Users-flytbasemacbookm5-1-Git-secura-intelligence/85e8a945-86d2-4156-a6f0-9717408ced82/scratchpad'
+v3=json.load(open(f'{S}/rp/analysis-strict.json')); b=json.load(open(f'{S}/rpb/analysis-strict.json'))
+cb={(c['country'],c['question']):c for c in b['cells']}
+def f(x): return '–' if x is None else f'{x:.1f}%'
+def dec(c):
+  d=c['decisions']; return (f"{f(d['wrongPct'])} ({d['wouldAccept']})" if d and d['wouldAccept'] else '– (0)')
+def verdict(c):
+  fails=[]
+  if c['criteriaRejectPct'] is not None and c['criteriaRejectPct']>5: fails.append('criteria')
+  d=c['decisions']
+  if not d or d['wouldAccept']<20: fails.append('decisions n<20')
+  elif d['wrongPct']>5: fails.append('decisions')
+  return '**meets**' if not fails else 'fails: '+', '.join(fails)
+keys=sorted({k for k in list(cb)+[(c['country'],c['question']) for c in v3['cells']] if k[0]!='ALL' and k[1]!='ALL'})
+cv={(c['country'],c['question']):c for c in v3['cells']}
+rows=[k for k in keys if (cv.get(k,{}).get('rows',0)>=20 or cb.get(k,{}).get('rows',0)>=20)]
+rows.sort(key=lambda k:(['stage','money','people','dock'].index(k[1]), -(cv.get(k) or cb.get(k))['rows']))
+print('| Country | Question | Facts v1 → v3 | Rows v1 → v3 | Wrong % criteria v1 → v3 | Needs a person % v3 | Wrong % decisions (n) v1 → v3 | Owner rule with v3 |')
+print('| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |')
+for k in rows:
+  a=cb.get(k); c=cv.get(k)
+  if not c: print(f'| {k[0]} | {k[1]} | {a["facts"]} → 0 | {a["rows"]} → 0 | | | | |'); continue
+  print(f"| {k[0]} | {k[1]} | {a['facts'] if a else 0} → {c['facts']} | {a['rows'] if a else 0} → {c['rows']} | {f(a['criteriaRejectPct']) if a else '–'} → {f(c['criteriaRejectPct'])} | {f(c['criteriaReviewPct'])} | {dec(a) if a else '–'} → {dec(c)} | {verdict(c) if c['rows']>=20 else 'n<20 rows'} |")
+print()
+for q in ['stage','money','people','dock','ALL']:
+  a=cb.get(('ALL',q)); c=cv.get(('ALL',q))
+  print(f"| {q} | {a['facts']} → {c['facts']} | {a['rows']} → {c['rows']} | {f(a['criteriaRejectPct'])} → {f(c['criteriaRejectPct'])} | {f(c['criteriaReviewPct'])} | {dec(a)} → {dec(c)} |")
+# overlap of facts
+pv=json.load(open(f'{S}/rp/plan-all.json')); pb=json.load(open(f'{S}/rpb/plan-all.json'))
+A={(g['accountId'],g['key']) for g in pb['groups'] if g['accept']}; B={(g['accountId'],g['key']) for g in pv['groups'] if g['accept']}
+print('v1 facts',len(A),'v3 facts',len(B),'both',len(A&B),'only v1 (v3 refuses)',len(A-B),'only v3 (new)',len(B-A))
+rb={r['factKey']+'|'+r['accountId']:r for r in b['rows']}; rv={r['factKey']+'|'+r['accountId']:r for r in v3['rows']}
+def kinds(rowsmap, keys):
+  cnt=Counter()
+  for r in rowsmap.values():
+    if (r['accountId'],r['factKey']) in keys and r['role']=='fact': cnt[r['choice']]+=1
+  return cnt
+print('rows of facts only v1 accepts, by criteria choice', kinds(rb, A-B))
+print('rows of facts only v3 accepts, by criteria choice', kinds(rv, B-A))
+ex=[r for r in v3['rows'] if (r['accountId'],r['factKey']) in B-A and r['choice']=='reject']
+for r in ex[:10]: print('  new reject-kind', r['country'], r['question'], r['field'], str(r['value'])[:30], r['kind'], r['words'][:100])

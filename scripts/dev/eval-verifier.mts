@@ -34,6 +34,19 @@ const unseen = args.includes("--unseen");
 const tag = flag("--tag");
 
 const ROOT = process.cwd();
+
+// ---- --set: the frozen test set (evals/verifier/cases.json: rejected vs accepted), the gate's measure (19 Nov 2026).
+//   eval-verifier.mts --set [--versions 1,2] [--prompt <id>] [--concurrency 3] [--reuse <run.json>] [--record] [--gate] [--tag t]
+//   --versions: prompt files prompts/verifier/v<N>.md; --prompt: a prompt_version row (draft or live) by id.
+//   --reuse: verdicts of versions already scored in an earlier --set run (same set), so only the new version is called.
+//   --record: record each version's score on the prompt_version row with the same body (record_prompt_eval).
+//   --gate: exit 1 unless the last version beats the live verifier's recorded score (evals/verifier-score.ts).
+// Nothing else is written to the database.
+if (args.includes("--set")) {
+  const { runVerifierSet } = await import("./eval-verifier-set.mjs");
+  await runVerifierSet(args);
+  process.exit(0);
+}
 const SET_DIR = path.join(ROOT, "src/modules/extraction/evals/decisions");
 const OUT_DIR = path.join(ROOT, "src/modules/extraction/evals/verifier");
 const PROMPTS = path.join(ROOT, "src/modules/extraction/prompts/verifier");

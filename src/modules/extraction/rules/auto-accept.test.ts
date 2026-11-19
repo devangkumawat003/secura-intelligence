@@ -7,6 +7,8 @@ const dockWords = "De politie gebruikt een DJI Dock 2 op het dak.";
 const dockBase: FactCandidate = { ...base, question: "dock", rows: [{ field: "model", value: "Dock 2", words: dockWords }], dockWords, dockModel: "Dock 2", stage: null };
 /** The dock rules as they will be once the owner lets docks be accepted automatically. */
 const docksOn: AutoAcceptPolicy = { personOnlyQuestions: [], namesPersonOnly: true };
+/** The policy before the owner's later 19 Nov decision: docks and names by a person, second reader's finds unchecked. */
+const strict: AutoAcceptPolicy = { personOnlyQuestions: ["dock"], namesPersonOnly: true, acceptSecondReaderFinds: false };
 
 describe("factEligibility (decision 23: which AI suggestions are accepted automatically)", () => {
   it.each<[string, Partial<FactCandidate>, ReturnType<typeof factEligibility>]>([
@@ -14,7 +16,7 @@ describe("factEligibility (decision 23: which AI suggestions are accepted automa
     // Owner plan "accept only rows the second reader checked" (19 Nov 2026): no verdict, or a row the second reader
     // found itself and nobody checked, waits for a person.
     ["AI stage, a row not checked by the second reader", { verdict: null }, { ok: false, why: "not_checked", detail: "unchecked" }],
-    ["found by the second reader (missed), nobody checked it", { verdict: "missed" }, { ok: false, why: "not_checked", detail: "found_by_second_reader" }],
+    ["found by the second reader (missed): accepted under the owner's later 19 Nov policy", { verdict: "missed" }, { ok: true }],
     ["second reader says wrong", { verdict: "wrong" }, { ok: false, why: "second_reader_disagrees" }],
     ["second reader says not supported", { verdict: "not_supported" }, { ok: false, why: "second_reader_disagrees" }],
     ["a person's own suggestion", { origin: "manual" }, { ok: false, why: "not_ai" }],
@@ -40,13 +42,18 @@ describe("factEligibility (decision 23: which AI suggestions are accepted automa
   });
 });
 
-describe("owner policy (19 Nov 2026): docks and names are accepted only by a person", () => {
-  it("the policy keeps docks and names manual", () => {
-    expect(AUTO_ACCEPT_POLICY.personOnlyQuestions).toContain("dock");
-    expect(AUTO_ACCEPT_POLICY.namesPersonOnly).toBe(true);
+describe("owner policy (19 Nov 2026, later): docks, names and the second reader's finds are accepted, with Undo", () => {
+  it("the live policy accepts docks and links names", () => {
+    expect(AUTO_ACCEPT_POLICY.personOnlyQuestions).not.toContain("dock");
+    expect(AUTO_ACCEPT_POLICY.namesPersonOnly).toBe(false);
+    expect(AUTO_ACCEPT_POLICY.acceptSecondReaderFinds).toBe(true);
   });
-  it("a dock fact that passes every check still waits for a person", () => {
-    expect(factEligibility(dockBase)).toEqual({ ok: false, why: "person_only" });
+  it("a dock fact that passes every check is accepted", () => {
+    expect(factEligibility(dockBase)).toEqual({ ok: true });
+  });
+  it("under the stricter policy a dock fact waits for a person and a second reader's find is not checked", () => {
+    expect(factEligibility(dockBase, strict)).toEqual({ ok: false, why: "person_only" });
+    expect(factEligibility({ ...base, verdict: "missed" }, strict)).toEqual({ ok: false, why: "not_checked", detail: "found_by_second_reader" });
   });
   it("with docks allowed, the same dock fact passes", () => {
     expect(factEligibility(dockBase, docksOn)).toEqual({ ok: true });

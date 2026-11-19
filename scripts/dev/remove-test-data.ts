@@ -30,12 +30,26 @@ const t = (name: string) => (svc as any).from(name);
 const CHUNK = 100;
 const uniq = (...lists: Iterable<string>[]) => [...new Set(lists.flatMap((l) => [...l]))];
 
+/** The database returns at most 1,000 rows per request, so every read is paged (19 Nov 2026: 1,432 test pages were
+ *  cut to 1,000 and the safety check then saw the rest as real pages). */
+const PAGE = 1000;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function paged<T>(build: () => any, label: string): Promise<T[]> {
+  const out: T[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await build().order("id").range(from, from + PAGE - 1);
+    if (error) throw new Error(`select ${label}: ${error.message}`);
+    out.push(...((data ?? []) as T[]));
+    if ((data ?? []).length < PAGE) return out;
+  }
+}
+
 async function rows<T = Record<string, string | null>>(table: string, column: string, values: string[], pick: string): Promise<T[]> {
   const out: T[] = [];
+  const sel = pick.split(",").map((s) => s.trim()).includes("id") ? pick : `id, ${pick}`;
   for (let i = 0; i < values.length; i += CHUNK) {
-    const { data, error } = await t(table).select(pick).in(column, values.slice(i, i + CHUNK));
-    if (error) throw new Error(`select ${table}.${column}: ${error.message}`);
-    out.push(...((data ?? []) as T[]));
+    const chunk = values.slice(i, i + CHUNK);
+    out.push(...(await paged<T>(() => t(table).select(sel).in(column, chunk), `${table}.${column}`)));
   }
   return out;
 }
@@ -69,29 +83,39 @@ async function main() {
   console.log(`${DRY ? "DRY RUN" : "REMOVE"} on ${new globalThis.URL(URL).hostname}`);
 
   // 1. Seeds.
-  const seedItems = await t("source_item").select("id").like("normalized_url", M.urlLike);
-  if (seedItems.error) throw new Error(seedItems.error.message);
-  let items: string[] = (seedItems.data ?? []).map((r: { id: string }) => r.id);
+  const seedItems = await paged<{ id: string }>(() => t("source_item").select("id").like("normalized_url", M.urlLike), "test pages");
+  let items: string[] = seedItems.map((r) => r.id);
   // Later versions of a test page are test pages too.
   for (let n = -1; n !== items.length; ) {
     n = items.length;
     items = uniq(items, await ids("source_item", "origin_item_id", items), await ids("source_item", "supersedes_item_id", items));
   }
 
-  const seedAcc = await t("account").select("id").or(`country_code.eq.${M.countryCode},canonical_name.like.${M.accountNameLike.replaceAll("%", "*")}`);
-  if (seedAcc.error) throw new Error(seedAcc.error.message);
+  const seedAcc = { data: await paged<{ id: string }>(() => t("account").select("id").or(`country_code.eq.${M.countryCode},canonical_name.like.${M.accountNameLike.replaceAll("%", "*")}`), "test accounts") };
   const mentions = await ids("mention", "source_item_id", items);
   const accounts = uniq(
     (seedAcc.data ?? []).map((r: { id: string }) => r.id),
     await ids("account", "created_from_item_id", items),
     await ids("mention", "id", mentions, "resolved_account_id"),
   );
-  const seedPer = await t("person").select("id").eq("country_code", M.countryCode);
-  if (seedPer.error) throw new Error(seedPer.error.message);
+  const seedPer = { data: await paged<{ id: string }>(() => t("person").select("id").eq("country_code", M.countryCode), "test people") };
   const persons = uniq((seedPer.data ?? []).map((r: { id: string }) => r.id), await ids("mention", "id", mentions, "resolved_person_id"));
-  const zzFeeds = await t("feed").select("id").eq("country", M.countryCode);
-  if (zzFeeds.error) throw new Error(zzFeeds.error.message);
+  const zzFeeds = { data: await paged<{ id: string }>(() => t("feed").select("id").eq("country", M.countryCode), "test feeds") };
   const feeds = uniq((zzFeeds.data ?? []).map((r: { id: string }) => r.id), await ids("feed", "account_id", accounts));
+
+  // 1b. Internal sources (team notes, pasted text, files: `secura://…`, no test-run address) that DB tests save as
+  // evidence on test accounts or people. One counts as a test item only when every fact it supports is about a test
+  // account or person (19 Nov 2026: a test team note on "Agency …" stopped the run).
+  {
+    const testClaims = new Set(uniq(await ids("claim", "subject_account_id", accounts), await ids("claim", "subject_person_id", persons)));
+    const ev = await rows<{ id: string; claim_id: string; source_item_id: string | null }>("claim_evidence", "claim_id", [...testClaims], "id, claim_id, source_item_id");
+    const known = new Set(items);
+    const candidates = uniq(ev.map((e) => e.source_item_id).filter((s): s is string => !!s && !known.has(s)));
+    const internal = (await rows<{ id: string; normalized_url: string }>("source_item", "id", candidates, "id, normalized_url")).filter((s) => s.normalized_url.startsWith("secura://"));
+    const all = await rows<{ id: string; claim_id: string; source_item_id: string }>("claim_evidence", "source_item_id", internal.map((s) => s.id), "id, claim_id, source_item_id");
+    const onlyTest = internal.filter((s) => all.filter((e) => e.source_item_id === s.id).every((e) => testClaims.has(e.claim_id)));
+    items = uniq(items, onlyTest.map((s) => s.id));
+  }
 
   // 2. Dependents.
   const allMentions = uniq(mentions, await ids("mention", "resolved_account_id", accounts), await ids("mention", "resolved_person_id", persons));
@@ -214,6 +238,10 @@ async function main() {
   await del("community_membership", "person_id", persons);
   await del("community_membership", "evidence_claim_id", claims);
 
+  // The Researcher's search index (derived data, S-local-50) points at accounts and pages.
+  await del("search_chunk", "account_id", accounts);
+  await del("search_chunk", "source_item_id", items);
+  await del("search_chunk", "entity_id", uniq(accounts, persons, claims, items));
   await del("claim_evidence", "id", evidence);
   await del("audit_log", "source_item_id", items);
   await del("audit_log", "entity_id", uniq(items, allMentions, accounts, persons, claims, evidence, employments, champions, leads, briefs, feeds, bids, registerRecords));

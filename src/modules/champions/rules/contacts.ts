@@ -66,7 +66,7 @@ export function countContactViews(rows: ContactCountRow[]): Record<ContactView, 
 /** "Decision maker, proposed by AI. No email or phone yet" (board status line). */
 export function contactStatusLine(input: {
   status: ContactStatus | null;
-  origin: "manual" | "ai" | null;
+  origin: "manual" | "ai" | "rule" | null;
   aiProposed: ContactStatus | null;
   emailState: ContactEmailState;
   former: boolean;
