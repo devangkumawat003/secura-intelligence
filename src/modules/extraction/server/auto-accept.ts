@@ -7,7 +7,9 @@ import { serverEnv } from "@/shared/server-env";
 import { beginJob, type BegunJob } from "@/shared/jobs";
 import { createAdminClient } from "@/shared/supabase/admin";
 import { WITH_SALES_COLUMNS, withSalesAccountIds } from "@/shared/with-sales";
-import { contactStatusEligibility, jobCheckFromPage, nameAutoLink, type AutoAcceptSkip } from "../rules/auto-accept";
+import { selectAll, selectIn } from "@/shared/paging";
+import { AUTO_ACCEPT_POLICY, contactStatusEligibility, jobCheckFromPage, nameAutoLink, type AutoAcceptSkip } from "../rules/auto-accept";
+import { rotationOrder, type Look, type QueueCandidate } from "../rules/auto-accept-queue";
 
 /**
  * The Auto-accept job (owner decision 23, S-local-51). It signs in as the Auto-accept user
@@ -36,9 +38,9 @@ export type AutoAcceptJobOptions = {
   dry?: boolean;
   /** With `dry` only: preview as if the master switch and the facts / names / qualify switches were on (contact statuses keep their stored switch). */
   preview?: boolean;
-  /** Accounts with open AI suggestions handled per run (oldest suggestion first). */
+  /** Accounts with open AI suggestions handled per run (rotation: not looked at since their newest suggestion first, S-local-89). */
   maxAccounts?: number;
-  /** Pending names looked at per run. */
+  /** Pending names looked at per run (same rotation). */
   maxNames?: number;
   country?: string | null;
 };
@@ -48,6 +50,8 @@ export type AutoAcceptAccountReport = {
   accountName: string;
   facts: { key: string; question: string; summary: string; ok: boolean; message?: string }[];
   skipped: Partial<Record<AutoAcceptSkip, number>>;
+  /** The finer reason under a skip ("stage_words: no_drone_named"), counted. */
+  skippedDetail?: Record<string, number>;
   jobChecks: number;
   contacts: number;
   mql: string | null;
@@ -104,26 +108,41 @@ async function loadSwitches(admin: Db): Promise<Record<SubSwitch, boolean>> {
 const mentionRow = z.object({ id: z.uuid(), raw_text: z.string(), context: z.record(z.string(), z.unknown()).nullable(), blocked_by_id: z.uuid().nullable() });
 const matchRow = z.array(z.object({ account_id: z.uuid(), score: z.number() }));
 
-/** Pending account names that carry parked suggestions, oldest first. */
+const queueRow = z.object({
+  oldest_open_at: z.string(),
+  newest_open_at: z.string(),
+  looked_at: z.string().nullable(),
+  newest_seen_at: z.string().nullable(),
+});
+const toCandidate = (id: string, r: z.infer<typeof queueRow>): QueueCandidate => ({
+  id,
+  oldestOpenAt: r.oldest_open_at,
+  newestOpenAt: r.newest_open_at,
+  lookedAt: r.looked_at,
+  newestSeenAt: r.newest_seen_at,
+});
+
+/**
+ * Pending account names that carry parked suggestions, in rotation order (S-local-89, `rotationOrder`): names not looked
+ * at since their newest parked suggestion first (oldest first), then the rest. Returns the names and the newest
+ * suggestion each had, for the look the run records.
+ */
 async function pendingNames(admin: Db, limit: number, country: string | null) {
-  const { data, error } = await admin
-    .from("research_answer")
-    .select("mention_id")
-    .is("account_id", null)
-    .eq("status", "proposed")
-    .not("mention_id", "is", null)
-    .order("created_at")
-    .limit(Math.min(limit * 20, 5000));
-  if (error) throw new Error(`parked suggestions: ${error.message}`);
-  const ids = [...new Set((data ?? []).map((r) => r.mention_id).filter((v): v is string => !!v))].slice(0, limit * 3);
-  if (!ids.length) return [];
-  const res = await admin.from("mention").select("id, raw_text, context, blocked_by_id").in("id", ids).eq("entity_kind", "account").in("resolution", ["proposed", "review"]);
-  if (res.error) throw new Error(`names: ${res.error.message}`);
-  return z
-    .array(mentionRow)
-    .parse(res.data)
-    .filter((m) => !country || String(m.context?.country ?? "").toUpperCase() === country)
-    .slice(0, limit);
+  const rows = await selectAll(
+    (from, to) => {
+      let q = admin.from("v_auto_accept_names").select("mention_id, country_code, oldest_open_at, newest_open_at, looked_at, newest_seen_at");
+      if (country) q = q.eq("country_code", country);
+      return q.order("mention_id").range(from, to);
+    },
+    { cap: 100_000, what: "pending names" },
+  );
+  const parsed = z.array(queueRow.extend({ mention_id: z.uuid() })).parse(rows);
+  const newest = new Map(parsed.map((r) => [r.mention_id, r.newest_open_at]));
+  const ids = rotationOrder(parsed.map((r) => toCandidate(r.mention_id, r)), limit);
+  if (!ids.length) return { names: [], newest };
+  const got = await selectIn(ids, (chunk, from, to) => admin.from("mention").select("id, raw_text, context, blocked_by_id").in("id", chunk).order("id").range(from, to), { what: "names" });
+  const byId = new Map(z.array(mentionRow).parse(got).map((m) => [m.id, m]));
+  return { names: ids.map((id) => byId.get(id)).filter((m): m is z.infer<typeof mentionRow> => !!m), newest };
 }
 
 /** A person (or an Undo) already decided this name: never re-decided by automation (precedence ladder 3–4). */
@@ -138,28 +157,32 @@ async function decidedByPerson(admin: Db, mentionId: string): Promise<boolean> {
   return (data ?? []).some((r) => ["linked", "created", "dismissed"].includes(String(r.new_value)) || (r.reason ?? "").startsWith("undone"));
 }
 
-/** Accounts with open AI suggestions, oldest first. */
-async function accountsWithOpenAi(admin: Db, limit: number, country: string | null, first: string[]): Promise<string[]> {
-  // Remediation plan Phase 6: one `.limit(5000)` read returned only the oldest 1,000 suggestions (PostgREST's cap), so
-  // a few accounts with many old suggestions could fill the list. Now read 1,000 at a time until `limit` accounts.
-  const out = new Set(first);
-  for (let from = 0; out.size < limit && from < 50_000; from += 1000) {
-    let q = admin
-      .from("research_answer")
-      .select("account_id, account!inner(country_code, merged_into_id)")
-      .eq("status", "proposed")
-      .eq("origin", "ai")
-      .neq("field", "contact_status")
-      .not("account_id", "is", null)
-      .is("account.merged_into_id", null);
-    if (country) q = q.eq("account.country_code", country);
-    const { data, error } = await q.order("created_at").order("id").range(from, from + 999);
-    if (error) throw new Error(`accounts with suggestions: ${error.message}`);
-    const rows = z.array(z.object({ account_id: z.uuid(), account: z.object({ country_code: z.string().nullable() }) })).parse(data);
-    for (const r of rows) out.add(r.account_id);
-    if (rows.length < 1000) break;
+/**
+ * Accounts with open AI suggestions (not contact status), in rotation order (S-local-89, `rotationOrder`): `first`
+ * (accounts a name was just linked to), then accounts not looked at since their newest suggestion (oldest first), then
+ * the rest, the longest since looked at first. Before, the 25 with the oldest open suggestion every run: skipped
+ * suggestions stay open, so from the third run on the job accepted nothing (preview, 19 Nov 2026).
+ */
+async function accountsWithOpenAi(admin: Db, limit: number, country: string | null, first: string[]) {
+  const rows = await selectAll(
+    (from, to) => {
+      let q = admin.from("v_auto_accept_accounts").select("account_id, country_code, oldest_open_at, newest_open_at, looked_at, newest_seen_at");
+      if (country) q = q.eq("country_code", country);
+      return q.order("account_id").range(from, to);
+    },
+    { cap: 100_000, what: "accounts with open suggestions" },
+  );
+  const parsed = z.array(queueRow.extend({ account_id: z.uuid() })).parse(rows);
+  const newest = new Map(parsed.map((r) => [r.account_id, r.newest_open_at]));
+  return { ids: rotationOrder(parsed.map((r) => toCandidate(r.account_id, r)), limit, first), newest };
+}
+
+/** What the run looked at (S-local-89), so the next run moves on. Service role only; never in a dry run. */
+async function recordLooks(admin: Db, kind: "account" | "mention", looks: Look[], runId: string | null) {
+  for (let i = 0; i < looks.length; i += 200) {
+    const { error } = await admin.rpc("record_auto_accept_looks", { p_kind: kind, p_looks: looks.slice(i, i + 200), p_job_run_id: runId ?? undefined });
+    if (error) throw new Error(`record_auto_accept_looks: ${error.message}`);
   }
-  return [...out].slice(0, limit);
 }
 
 export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<AutoAcceptJobResult> {
@@ -214,8 +237,12 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
 
     // 1. Names -----------------------------------------------------------------------------------------
     const linkedTo: string[] = [];
-    if (switches.auto_accept_names && maxNames > 0) {
-      for (const m of await pendingNames(admin, maxNames, country)) {
+    const nameLooks: Look[] = [];
+    // Owner policy (19 Nov 2026, AUTO_ACCEPT_POLICY): names feed MQLs, so only a person links them for now.
+    if (switches.auto_accept_names && maxNames > 0 && !AUTO_ACCEPT_POLICY.namesPersonOnly) {
+      const pending = await pendingNames(admin, maxNames, country);
+      for (const m of pending.names) {
+        nameLooks.push({ id: m.id, newestSeenAt: pending.newest.get(m.id) ?? null, outcome: "nothing" });
         const mCountry = typeof m.context?.country === "string" ? m.context.country : null;
         const blockRes = m.blocked_by_id
           ? null
@@ -248,20 +275,26 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
         }
         const b = await batchFor(decision.accountId);
         const { error } = await b.rpc("link_mention", { p_mention_id: m.id, p_target_id: decision.accountId, p_add_alias: false });
+        const look = nameLooks[nameLooks.length - 1];
         if (error) {
           result.totals.failed += 1;
+          if (look) look.outcome = "failed";
           result.names[result.names.length - 1] = { mentionId: m.id, rawText: m.raw_text, accountId: decision.accountId, decision: `failed: ${error.message}` };
           continue;
         }
+        if (look) look.outcome = "acted";
         result.totals.names += 1;
         linkedTo.push(decision.accountId);
       }
+      if (!dry) await recordLooks(admin, "mention", nameLooks, job?.runId ?? null);
     }
 
     // 2. Facts and job checks ------------------------------------------------------------------------------
     const touched = new Set<string>(batches.keys());
     if (switches.auto_accept_facts) {
-      const ids = await accountsWithOpenAi(admin, maxAccounts, country, dry ? [] : linkedTo);
+      const queue = await accountsWithOpenAi(admin, maxAccounts, country, dry ? [] : linkedTo);
+      const ids = queue.ids;
+      const accountLooks: Look[] = [];
       const names = new Map<string, string>();
       if (ids.length) {
         const { data } = await admin.from("account").select("id, canonical_name").in("id", ids);
@@ -270,7 +303,13 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
       for (const accountId of ids) {
         const plan = await accounts.planAccountFacts(bot.db, accountId);
         const report: AutoAcceptAccountReport = { accountId, accountName: names.get(accountId) ?? accountId, facts: [], skipped: {}, jobChecks: 0, contacts: 0, mql: null };
-        for (const s of plan.skipped) report.skipped[s.why] = (report.skipped[s.why] ?? 0) + 1;
+        for (const s of plan.skipped) {
+          report.skipped[s.why] = (report.skipped[s.why] ?? 0) + 1;
+          if (s.detail) {
+            const k = `${s.why}: ${s.detail}`;
+            report.skippedDetail = { ...report.skippedDetail, [k]: (report.skippedDetail?.[k] ?? 0) + 1 };
+          }
+        }
         for (const { group, key } of plan.accept) {
           const summary = Object.entries(group.fields).map(([f, v]) => `${f}=${v}`).join(", ");
           if (dry) {
@@ -309,7 +348,10 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
           }
         }
         result.accounts.push(report);
+        const failed = report.facts.some((f) => !f.ok);
+        accountLooks.push({ id: accountId, newestSeenAt: queue.newest.get(accountId) ?? null, outcome: failed ? "failed" : report.facts.length ? "acted" : "nothing" });
       }
+      if (!dry) await recordLooks(admin, "account", accountLooks, job?.runId ?? null);
     }
 
     // 3. Contact status ------------------------------------------------------------------------------------
@@ -398,9 +440,10 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
     const wouldOrDid = dry ? "Would accept" : "Accepted";
     const plannedFacts = result.accounts.reduce((n, a) => n + a.facts.filter((f) => f.ok).length, 0);
     const plannedNames = result.names.filter((n) => n.accountId).length;
+    const namesNote = AUTO_ACCEPT_POLICY.namesPersonOnly ? " Names and dock facts wait for a person (owner policy)." : "";
     result.message = dry
-      ? `${wouldOrDid} ${plannedFacts} facts on ${result.accounts.filter((a) => a.facts.length).length} accounts, link ${plannedNames} of ${result.names.length} names, ${result.accounts.reduce((n, a) => n + a.contacts, 0)} contact statuses.`
-      : `${wouldOrDid} ${t.facts} facts, ${t.names} names, ${t.jobChecks} role checks, ${t.contacts} contact statuses, ${t.mqls} MQLs in ${t.batches} batches${t.failed ? `; ${t.failed} failed` : ""}.`;
+      ? `${wouldOrDid} ${plannedFacts} facts on ${result.accounts.filter((a) => a.facts.length).length} accounts, link ${plannedNames} of ${result.names.length} names, ${result.accounts.reduce((n, a) => n + a.contacts, 0)} contact statuses.${namesNote}`
+      : `${wouldOrDid} ${t.facts} facts, ${t.names} names, ${t.jobChecks} role checks, ${t.contacts} contact statuses, ${t.mqls} MQLs in ${t.batches} batches${t.failed ? `; ${t.failed} failed` : ""}.${namesNote}`;
     await finish("succeeded", result.accounts.length + result.names.length, t.facts + t.names + t.jobChecks + t.contacts + t.mqls, result.message);
     return result;
   } catch (err) {

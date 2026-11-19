@@ -17,6 +17,8 @@
  */
 import {
   agreedGroups,
+  answerScalar,
+  canonicalField,
   clusterFacts,
   conflictingGroupKeys,
   draftFromGroup,
@@ -30,7 +32,7 @@ import {
   type VerifierVerdict,
 } from "@/modules/accounts";
 import { DFR_STAGES, type DfrStage, type SourceTier } from "@/modules/claims";
-import { factEligibility } from "../rules/auto-accept";
+import { factEligibility, type AutoAcceptPolicy } from "../rules/auto-accept";
 
 // ---------------------------------------------------------------------------
 // The case format (written by the export, one JSON file per country)
@@ -158,26 +160,35 @@ export function accountState(cases: readonly DecisionCase[], ctx: AccountContext
 const idsOfGroup = (g: AnswerGroup) => [...g.answers.map((a) => a.id), ...(g.date ? [g.date.id] : [])];
 
 /** `factEligibility` with the inputs `planAccountFacts` passes (mirrored, pure). */
-export function eligibilityOf(g: AnswerGroup, accountId: string, conflicts: ReadonlySet<string>) {
-  return factEligibility({
-    origin: g.origin,
-    accountId,
-    question: g.question,
-    verdict: g.verdict,
-    conflicting: conflicts.has(g.key),
-    buildable: draftFromGroup(g).ok,
-    hasPage: g.page !== null,
-    personId: g.personId,
-    dockWords: g.answers.map((a) => a.words).join(" \n "),
-    dockModel: typeof g.fields.model === "string" ? g.fields.model : null,
-  });
+export function eligibilityOf(g: AnswerGroup, accountId: string, conflicts: ReadonlySet<string>, policy?: AutoAcceptPolicy) {
+  const built = draftFromGroup(g);
+  const date = built.ok ? built.draft.date : null;
+  return factEligibility(
+    {
+      origin: g.origin,
+      accountId,
+      question: g.question,
+      verdict: g.verdict,
+      conflicting: conflicts.has(g.key),
+      buildable: built.ok,
+      hasPage: g.page !== null,
+      personId: g.personId,
+      dockWords: g.answers.map((a) => a.words).join(" \n "),
+      dockModel: typeof g.fields.model === "string" ? g.fields.model : null,
+      rows: g.answers.map((a) => ({ field: canonicalField(g.question, a.field), value: answerScalar(a), words: a.words })),
+      stage: built.ok ? built.draft.stage : null,
+      pageTitle: g.page?.title ?? null,
+      date: date ? { words: date.words, eventDate: date.eventDate, precision: date.datePrecision } : null,
+    },
+    policy,
+  );
 }
 
 /** Variant "current": every row of a group the job would accept → accept. */
-export function currentRuleDecisions(state: AccountState, accountId: string): Map<string, RuleDecision> {
+export function currentRuleDecisions(state: AccountState, accountId: string, policy?: AutoAcceptPolicy): Map<string, RuleDecision> {
   const out = new Map<string, RuleDecision>();
   for (const g of state.groups) {
-    const e = eligibilityOf(g, accountId, state.conflicts);
+    const e = eligibilityOf(g, accountId, state.conflicts, policy);
     for (const id of idsOfGroup(g)) out.set(id, e.ok ? { accept: true, why: "ok" } : { accept: false, why: e.why });
   }
   return out;
@@ -210,7 +221,7 @@ function stageOf(c: FactCluster): DfrStage | null {
  * The relevance condition (Part C.3) is not in this variant: no per-agency relevance is stored on the rows.
  * Accepting a cluster accepts the lead as the fact and every other page group as a proof, so all its rows count.
  */
-export function partCDecision(c: FactCluster, accountId: string, conflicts: ReadonlySet<string>, dockStage: DfrStage | null): RuleDecision {
+export function partCDecision(c: FactCluster, accountId: string, conflicts: ReadonlySet<string>, dockStage: DfrStage | null, policy?: AutoAcceptPolicy): RuleDecision {
   if (c.question === "date") return { accept: false, why: "date_only" };
   if (c.status === "contradicts") return { accept: false, why: "contradicts" };
   if (c.wouldBe !== "verified" && c.wouldBe !== "likely") return { accept: false, why: "one_weak_source" };
@@ -221,7 +232,7 @@ export function partCDecision(c: FactCluster, accountId: string, conflicts: Read
     const up = c.question === "stage" && c.status === "changes" && to !== null && STAGE_HEIGHT[to] > (dockStage ? STAGE_HEIGHT[dockStage] : 0);
     if (!up) return { accept: false, why: c.status === "known" ? "already_known" : "changes_known_fact" };
   }
-  const e = eligibilityOf(c.lead, accountId, conflicts);
+  const e = eligibilityOf(c.lead, accountId, conflicts, policy);
   return e.ok ? { accept: true, why: "ok" } : { accept: false, why: e.why };
 }
 
@@ -230,10 +241,10 @@ export function accountClusters(state: AccountState, ctx: AccountContext, origin
   return clusterFacts(state.groups, ctx.known, state.conflicts, { originOf, dockStage: ctx.dockStage, now: new Date(ctx.firstDecisionAt) });
 }
 
-export function partCRuleDecisions(clusters: readonly FactCluster[], state: AccountState, ctx: AccountContext): Map<string, RuleDecision> {
+export function partCRuleDecisions(clusters: readonly FactCluster[], state: AccountState, ctx: AccountContext, policy?: AutoAcceptPolicy): Map<string, RuleDecision> {
   const out = new Map<string, RuleDecision>();
   for (const c of clusters) {
-    const d = partCDecision(c, ctx.accountId, state.conflicts, ctx.dockStage);
+    const d = partCDecision(c, ctx.accountId, state.conflicts, ctx.dockStage, policy);
     for (const id of c.answerIds) out.set(id, d);
   }
   return out;

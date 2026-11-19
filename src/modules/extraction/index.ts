@@ -92,6 +92,8 @@ export { countryFromUrl } from "./rules/country-from-url";
 // S-local-51 (owner decision 23): Auto-accept rules (pure).
 export {
   factEligibility,
+  dockRowsProblem,
+  AUTO_ACCEPT_POLICY,
   contactStatusEligibility,
   jobCheckFromPage,
   nameAutoLink,
@@ -101,6 +103,7 @@ export {
   NAME_LINK_MIN,
   CONTACT_STATUSES_AUTO,
   type AutoAcceptSkip,
+  type AutoAcceptPolicy,
   type Eligibility,
   type FactCandidate,
   type NameCandidate,
@@ -109,6 +112,8 @@ export {
   type UndoPauseDecision,
   type UndoPauseParams,
 } from "./rules/auto-accept";
+export { stageGuard, namesDrone, autoAcceptDateProblem, type StageGuardRefusal, type StageGuardResult, type StageKind, type DateRefusal } from "./rules/stage-guard";
+export { rotationOrder, isFresh, type QueueCandidate, type Look, type LookOutcome } from "./rules/auto-accept-queue";
 export {
   VERIFIER_REASONS,
   VERIFIER_V2_FROM_VERSION,

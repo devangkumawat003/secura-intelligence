@@ -60,6 +60,10 @@ export type EvalReaderOptions = {
   concurrency?: number;
   /** Only the first N cases (a quick check; never recorded). */
   limit?: number;
+  /** Save each page's raw model output as `<dir>/<case index>.json`, so the run can be scored again later. */
+  saveRawDir?: string;
+  /** Score saved raw outputs from `<dir>` instead of calling the model (a page with no file counts as failed). */
+  fromRawDir?: string;
 };
 
 export async function evalReader(config: AiProviderConfig, model: string, body: string, log: Log = () => {}, opts: EvalReaderOptions = {}): Promise<EvalScore> {
@@ -67,7 +71,8 @@ export async function evalReader(config: AiProviderConfig, model: string, body: 
   const scorer = opts.scorer ?? SCORER_VERSION;
   const cases = opts.limit ? gold.cases.slice(0, opts.limit) : gold.cases;
   let failedCases = 0;
-  const scoreOne = async (c: GoldCase) => {
+  if (opts.saveRawDir) fs.mkdirSync(opts.saveRawDir, { recursive: true });
+  const scoreOne = async (c: GoldCase, index: number) => {
     const lines: string[] = [];
     const text = goldPageText(c);
     // Exactly what production sends from reader v3 on: the page only (owner, 4 Nov 2026). Before, the eval named the
@@ -78,7 +83,12 @@ export async function evalReader(config: AiProviderConfig, model: string, body: 
     try {
       // A dropped connection ("fetch failed", "terminated") is retried, up to 3 tries per page with a pause; a page that
       // still fails is counted in failedCases and the run is not recorded.
-      let out: Awaited<ReturnType<typeof chatJson<ReturnType<typeof readerOutputSchema.parse>>>> | null = null;
+      let out: { json: ReturnType<typeof readerOutputSchema.parse> } | null = null;
+      if (opts.fromRawDir) {
+        const file = path.join(opts.fromRawDir, `${index}.json`);
+        if (!fs.existsSync(file)) throw new Error(`no saved output ${file}`);
+        out = { json: readerOutputSchema.parse(JSON.parse(fs.readFileSync(file, "utf8"))) };
+      }
       for (let attempt = 1; !out; attempt++) {
         try {
           out = await chatJson(config, { model, system: body, user, schemaName: "reader_output", schema: READER_JSON_SCHEMA, maxTokens: 6000 }, (raw) => readerOutputSchema.parse(raw));
@@ -88,6 +98,7 @@ export async function evalReader(config: AiProviderConfig, model: string, body: 
           await new Promise((r) => setTimeout(r, 15_000 * attempt));
         }
       }
+      if (opts.saveRawDir && !opts.fromRawDir) fs.writeFileSync(path.join(opts.saveRawDir, `${index}.json`), JSON.stringify(out.json));
       for (const agency of out.json.agencies) {
         // Scorer 2: only the case's own agency counts (other agencies on the page are neither right nor wrong here).
         if (scorer >= 2 && !goldAgencyMatches(agency, c.agency)) continue;
@@ -119,7 +130,7 @@ export async function evalReader(config: AiProviderConfig, model: string, body: 
   const scores = new Array<Awaited<ReturnType<typeof scoreOne>>>(cases.length);
   let next = 0;
   const workers = Array.from({ length: Math.max(1, Math.min(opts.concurrency ?? 1, cases.length)) }, async () => {
-    for (let i = next++; i < cases.length; i = next++) scores[i] = await scoreOne(cases[i] as GoldCase);
+    for (let i = next++; i < cases.length; i = next++) scores[i] = await scoreOne(cases[i] as GoldCase, i);
   });
   await Promise.all(workers);
   return { ...summarise(scores, { scorer, goldVersion: gold.version }), failedCases };
@@ -174,7 +185,7 @@ const storedReader = z.object({
   rejectedProposed: z.number().catch(0),
   cases: z.number().catch(0),
   // A score stored before 19 Nov 2026 has no scorer or test-set version: version 1 of both.
-  scorer: z.union([z.literal(1), z.literal(2)]).catch(1),
+  scorer: z.union([z.literal(1), z.literal(2), z.literal(3)]).catch(1),
   goldVersion: z.number().catch(1),
 });
 

@@ -120,6 +120,8 @@ Migration of existing rows: Champion → Champion; Economic buyer → Decision m
 
 > **v2, owner decision 25 (17 Nov 2026), replaces SCUBA:** Fit (0–100: segment from the agency type, level national / regional / local from the agency type unless a person set the size, country priority 9.14, proven drone programme) and Intent (0–100: per kind of buying signal the strongest fact, points × evidence factor × recency; DJI dock, dock tender, pilot or procurement, expanded, intent, deployed, grant, waiver, Champion or Decision maker known). Tier 1 = Fit and Intent ≥ cut-off (60), Tier 2 = one of them, Tier 3 = neither. Pure rule `accounts/rules/fit-intent.ts`; weights in `rule_version 'scoring'`. Live 17 Nov 2026 (S-local-56, tier rule A chosen by the owner after the dry run `scripts/dev/score-dry-run.mts`); every account is re-scored daily by the radar's `scoring` lane.
 
+> **v3, owner decision 19 Nov 2026 (Tier 2 = option B, S-local-88):** Tier 1 = Fit ≥ cut-off **and** Intent ≥ cut-off (unchanged). Tier 2 = Intent ≥ cut-off, **or** Fit ≥ cut-off **and** Intent > 0 (`tier2IntentAboveWithFit`, 0; a negative value would be rule A). Tier 3 = the rest. Under rule A every well-fitting agency with no buying signal at all was Tier 2. One definition: `tierOf` in `accounts/rules/fit-intent.ts`; `save_account_score` computes the same from the same `rule_version 'scoring'` v2 params (parity test `tests/db/s-local-88-tier2-option-b.test.ts`). A tier set by hand (`fit_override`, S-local-79) always wins; scoring never changes it.
+
 Five dimensions, each scored 0–3 with a cited claim, total out of 15. Weights are a [DECISION] after the dry run, and every change is logged in `rule_version`.
 
 | Dimension | 0 | 3 |

@@ -226,7 +226,7 @@ When automation and a person disagree, the person's decision stands until a pers
 | 9.4 | Claim key = account + program + claim type + event month. **v2 (decision 25):** a dated dock or stage proof joins the same fact in the same month automatically; other types are suggested | claims |
 | 9.5 | Event date separate from publish date. Deployed with no evidence newer than 12 months → stale. Freshness Fresh < 6 months, Ageing 6–12, Stale > 12 | claims |
 | 9.6 | Contact status: Champion, Decision maker, Drone advocate, Not relevant (V7; replaces buying roles) | champions |
-| 9.7 | **Fit + Intent** (owner decision 25, replaces SCUBA): Fit and Intent 0–100 each; Tier 1 = both ≥ 60, Tier 2 = either, Tier 3 = neither; re-scored daily and on every fact or contact change | accounts |
+| 9.7 | **Fit + Intent** (owner decision 25, replaces SCUBA): Fit and Intent 0–100 each; Tier 1 = both ≥ 60, Tier 2 = Intent ≥ 60 or (Fit ≥ 60 and Intent > 0) (option B, 19 Nov 2026, S-local-88), Tier 3 = the rest; a tier set by hand wins; re-scored daily and on every fact or contact change | accounts |
 | 9.8 | Superseded by 9.6 in V7. Champion status still needs a Verified proof fact (DB) | champions |
 | 9.9 | No Ready brief if agency or email is in `v_suppression_effective` (DB). Manual customer/open-deal rows need source + verified date and expire after 90 days | accounts, briefs |
 | 9.10 | Five questions (account/why, trigger, champion, angle, path in). Any blank → Draft (DB CHECK) | briefs |

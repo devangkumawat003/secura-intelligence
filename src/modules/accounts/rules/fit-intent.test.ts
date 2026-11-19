@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SCORING_PARAMS, monthsAgo, recencyFactor, scoreFitIntent, type FitIntentInput, type ScoreFact } from "./fit-intent";
+import { DEFAULT_SCORING_PARAMS, monthsAgo, recencyFactor, scoreFitIntent, scoringParamsSchema, tierOf, type FitIntentInput, type ScoreFact } from "./fit-intent";
 
 const today = new Date("2026-11-17T00:00:00Z");
 const base: FitIntentInput = { agencyType: "police_local", sizeBand: null, countryPriority: "medium", facts: [], contactStatuses: [] };
@@ -37,7 +37,8 @@ describe("rule 9.7 v2 Intent", () => {
 describe("rule 9.7 v2 tier (cut-off 60)", () => {
   it.each([
     ["both high", 1, { ...base, agencyType: "police_national" as const, countryPriority: "high" as const, facts: [fact({ claimType: "dock_deployment", vendor: "DJI" }), fact({ id: "t", claimType: "tender", title: "dock" })] }],
-    ["Fit only", 2, { ...base, agencyType: "police_national" as const, countryPriority: "high" as const }],
+    ["Fit only, no Intent (option B)", 3, { ...base, agencyType: "police_national" as const, countryPriority: "high" as const }],
+    ["Fit with some Intent", 2, { ...base, agencyType: "police_national" as const, countryPriority: "high" as const, contactStatuses: ["champion"] }],
     ["neither", 3, base],
   ] as [string, number, FitIntentInput][])("%s → Tier %s", (_c, tier, input) => expect(scoreFitIntent(input, today).tier).toBe(tier));
 });
@@ -51,4 +52,43 @@ describe("recency", () => {
     [null, DEFAULT_SCORING_PARAMS.olderFactor],
   ] as const)("%s → %s", (date, f) => expect(recencyFactor(date, today)).toBe(f));
   it("months between dates", () => expect(monthsAgo("2026-05-17", today)).toBe(6));
+});
+
+describe("rule 9.7 v3 tierOf (owner decision 19 Nov 2026, option B; cut-off 60, Intent above 0 with Fit)", () => {
+  it.each([
+    ["Fit 60, Intent 60 → both", 60, 60, 1],
+    ["Fit 100, Intent 100", 100, 100, 1],
+    ["Fit 60, Intent 0 → Fit alone is not enough", 60, 0, 3],
+    ["Fit 100, Intent 0", 100, 0, 3],
+    ["Fit 60, Intent 1 → Fit with some Intent", 60, 1, 2],
+    ["Fit 60, Intent 59", 60, 59, 2],
+    ["Fit 59, Intent 1 → Fit below the cut-off", 59, 1, 3],
+    ["Fit 0, Intent 60 → Intent alone is enough", 0, 60, 2],
+    ["Fit 59, Intent 60", 59, 60, 2],
+    ["Fit 0, Intent 59", 0, 59, 3],
+    ["Fit 0, Intent 0", 0, 0, 3],
+  ] as const)("%s → Tier %s", (_c, fit, intent, tier) => expect(tierOf(fit, intent)).toBe(tier));
+
+  it("the Intent bar with Fit is a param; a negative value is rule A (Fit alone)", () => {
+    const ruleA = { ...DEFAULT_SCORING_PARAMS, tier2IntentAboveWithFit: -1 };
+    expect(tierOf(60, 0, ruleA)).toBe(2);
+    expect(tierOf(59, 0, ruleA)).toBe(3);
+    expect(tierOf(60, 10, { ...DEFAULT_SCORING_PARAMS, tier2IntentAboveWithFit: 10 })).toBe(3);
+    expect(tierOf(60, 11, { ...DEFAULT_SCORING_PARAMS, tier2IntentAboveWithFit: 10 })).toBe(2);
+  });
+
+  it("scoreFitIntent uses tierOf", () => {
+    const fitOnly = { ...base, agencyType: "police_national" as const, countryPriority: "high" as const };
+    const s = scoreFitIntent(fitOnly, today);
+    expect([s.fit, s.intent, s.tier]).toEqual([75, 0, 3]);
+    expect(scoreFitIntent(fitOnly, today, { ...DEFAULT_SCORING_PARAMS, tier2IntentAboveWithFit: -1 }).tier).toBe(2);
+  });
+
+  it("the params schema needs the field and keeps the default", () => {
+    expect(DEFAULT_SCORING_PARAMS.tier2IntentAboveWithFit).toBe(0);
+    expect(scoringParamsSchema.safeParse(DEFAULT_SCORING_PARAMS).success).toBe(true);
+    const without: Partial<typeof DEFAULT_SCORING_PARAMS> = { ...DEFAULT_SCORING_PARAMS };
+    delete without.tier2IntentAboveWithFit;
+    expect(scoringParamsSchema.safeParse(without).success).toBe(false);
+  });
 });

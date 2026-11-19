@@ -4,6 +4,7 @@ export {
   DEFAULT_SCORING_PARAMS,
   LEVEL_OF_TYPE,
   scoreFitIntent,
+  tierOf,
   type FitIntentInput,
   type FitIntentScore,
   type ScoreFact,

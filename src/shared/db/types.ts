@@ -2238,6 +2238,41 @@ export type Database = {
           },
         ]
       }
+      auto_accept_look: {
+        Row: {
+          job_run_id: string | null
+          looked_at: string
+          newest_seen_at: string | null
+          outcome: string
+          subject_id: string
+          subject_kind: string
+        }
+        Insert: {
+          job_run_id?: string | null
+          looked_at?: string
+          newest_seen_at?: string | null
+          outcome: string
+          subject_id: string
+          subject_kind: string
+        }
+        Update: {
+          job_run_id?: string | null
+          looked_at?: string
+          newest_seen_at?: string | null
+          outcome?: string
+          subject_id?: string
+          subject_kind?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "auto_accept_look_job_run_id_fkey"
+            columns: ["job_run_id"]
+            isOneToOne: false
+            referencedRelation: "job_run"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bid: {
         Row: {
           bid_amount: number | null
@@ -2453,6 +2488,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "mention"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "block_hit_mention_id_fkey"
+            columns: ["mention_id"]
+            isOneToOne: false
+            referencedRelation: "v_auto_accept_names"
+            referencedColumns: ["mention_id"]
           },
           {
             foreignKeyName: "block_hit_mention_id_fkey"
@@ -4968,6 +5010,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "mention"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "crm_link_mention_id_fkey"
+            columns: ["mention_id"]
+            isOneToOne: false
+            referencedRelation: "v_auto_accept_names"
+            referencedColumns: ["mention_id"]
           },
           {
             foreignKeyName: "crm_link_mention_id_fkey"
@@ -9713,6 +9762,13 @@ export type Database = {
             foreignKeyName: "research_answer_mention_id_fkey"
             columns: ["mention_id"]
             isOneToOne: false
+            referencedRelation: "v_auto_accept_names"
+            referencedColumns: ["mention_id"]
+          },
+          {
+            foreignKeyName: "research_answer_mention_id_fkey"
+            columns: ["mention_id"]
+            isOneToOne: false
             referencedRelation: "v_resolve_queue"
             referencedColumns: ["mention_id"]
           },
@@ -11394,6 +11450,111 @@ export type Database = {
           },
         ]
       }
+      v_auto_accept_accounts: {
+        Row: {
+          account_id: string | null
+          country_code: string | null
+          looked_at: string | null
+          newest_open_at: string | null
+          newest_seen_at: string | null
+          oldest_open_at: string | null
+          open_rows: number | null
+          outcome: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_bid_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_standing"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_tender_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+        ]
+      }
       v_auto_accept_item: {
         Row: {
           accepted_at: string | null
@@ -11507,6 +11668,19 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      v_auto_accept_names: {
+        Row: {
+          country_code: string | null
+          looked_at: string | null
+          mention_id: string | null
+          newest_open_at: string | null
+          newest_seen_at: string | null
+          oldest_open_at: string | null
+          outcome: string | null
+          parked_rows: number | null
+        }
+        Relationships: []
       }
       v_bid_board: {
         Row: {
@@ -11652,6 +11826,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "mention"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "block_hit_mention_id_fkey"
+            columns: ["mention_id"]
+            isOneToOne: false
+            referencedRelation: "v_auto_accept_names"
+            referencedColumns: ["mention_id"]
           },
           {
             foreignKeyName: "block_hit_mention_id_fkey"
@@ -15193,7 +15374,21 @@ export type Database = {
         Args: { p_mention_id: string; p_person_id: string }
         Returns: number
       }
+      future_intent_parity: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: {
+          evidence_id: string
+          new_answer: boolean
+          old_answer: boolean
+        }[]
+      }
+      future_intent_pattern: { Args: { p_phrases: string[] }; Returns: string }
+      future_intent_text: { Args: { p_text: string }; Returns: string }
       has_future_intent_words: {
+        Args: { p_phrases: string[]; p_text: string }
+        Returns: boolean
+      }
+      has_future_intent_words_v1: {
         Args: { p_phrases: string[]; p_text: string }
         Returns: boolean
       }
@@ -15291,6 +15486,17 @@ export type Database = {
       merge_claim: {
         Args: { p_loser: string; p_reason?: string; p_winner: string }
         Returns: undefined
+      }
+      merge_coverage: {
+        Args: never
+        Returns: {
+          col: string
+          handled: boolean
+          handler: string
+          kind: string
+          ref: string
+          tbl: string
+        }[]
       }
       merge_note: {
         Args: {
@@ -15391,6 +15597,10 @@ export type Database = {
         Returns: string
       }
       recompute_confidence: { Args: { p_claim_id: string }; Returns: undefined }
+      record_auto_accept_looks: {
+        Args: { p_job_run_id?: string; p_kind: string; p_looks: Json }
+        Returns: number
+      }
       record_compliance_signoff: {
         Args: {
           p_document: string

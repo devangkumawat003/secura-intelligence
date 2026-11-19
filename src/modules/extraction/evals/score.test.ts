@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { goldAgencyMatches, passesGate, sameScale, scoreCase, summarise, type ScoredRow } from "./score";
+import { dateInvented, datesDisagree, goldAgencyMatches, passesGate, sameScale, scoreCase, summarise, type ScoredRow } from "./score";
 
 const PAGE = "Launched on June 18, 2026, the DFR program deploys drones. Two DJI Dock 3 units sit in Red Deer. We will add more sites.";
 const expected: ScoredRow[] = [
@@ -79,5 +79,28 @@ describe("goldAgencyMatches", () => {
     [{ name: "Politidirektoratet" }, false],
   ])("%j → %s", (agency, ok) => {
     expect(goldAgencyMatches(agency, gold)).toBe(ok);
+  });
+});
+
+describe("scorer 3 (19 Nov 2026, owner-approved)", () => {
+  const page = "This endeavour dates back to May of 2024 when the Red Deer RCMP joined. Launched on June 18, 2026, the program grew.";
+  const gold: ScoredRow[] = [{ question: "date", field: "date", value: "2024-05", words: "This endeavour dates back to May of 2024" }];
+  it("a correct stated date not in the gold rows is an extra row, not an invented date", () => {
+    const s = scoreCase("c", gold, [{ question: "date", field: "date", value: "2026-06-18", words: "Launched on June 18, 2026" }], page, { scorer: 3 });
+    expect(s).toMatchObject({ matched: 0, inventedDates: 0 });
+    expect(s.extra).toHaveLength(1);
+    expect(scoreCase("c", gold, [{ question: "date", field: "date", value: "2026-06-18", words: "Launched on June 18, 2026" }], page, { scorer: 2 }).inventedDates).toBe(1);
+  });
+  it("a date its words do not state, or one that contradicts the gold date of the same words, is invented", () => {
+    expect(scoreCase("c", gold, [{ question: "date", field: "date", value: "2026-07-01", words: "Launched on June 18, 2026" }], page, { scorer: 3 }).inventedDates).toBe(1);
+    expect(scoreCase("c", gold, [{ question: "date", field: "date", value: "2024-06", words: "dates back to May of 2024 when the Red Deer RCMP joined" }], page, { scorer: 3 }).inventedDates).toBe(1);
+    expect(datesDisagree("2024", "2024-05")).toBe(false);
+    expect(datesDisagree("2024-05", "2024-06-01")).toBe(true);
+    expect(dateInvented({ question: "date", field: "date", value: "2024-05", words: "May of 2024" }, gold)).toBe(false);
+  });
+  it("quotes found uses the app's quote check (curly quotes, hyphenation and spacing as on the page)", () => {
+    const text = "He said “we will fly” and the drone-\nin-a-box was installed.";
+    const row: ScoredRow = { question: "stage", field: "stage", value: "deployed", words: 'the drone-in-a-box was installed' };
+    expect(scoreCase("c", [], [row], text, { scorer: 3 }).quotesFound).toBe(1);
   });
 });

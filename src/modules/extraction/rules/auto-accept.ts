@@ -8,7 +8,9 @@
  */
 
 import { dockWordsIn } from "@/modules/claims";
-import { describesInstalledDrone, productOf } from "@/shared/dock-models";
+import { describesInstalledDrone, isDockServiceCompany, productOf } from "@/shared/dock-models";
+import type { StatedDatePrecision } from "./grounding";
+import { autoAcceptDateProblem, stageGuard, type DateRefusal, type StageGuardRefusal } from "./stage-guard";
 
 export type AutoAcceptSkip =
   | "not_a_dock"
@@ -20,7 +22,21 @@ export type AutoAcceptSkip =
   | "not_buildable"
   | "no_page"
   | "no_person"
-  | "date_only";
+  | "date_only"
+  /** Owner policy (19 Nov 2026): only a person accepts this question (docks feed MQLs). */
+  | "person_only"
+  /** The stage guard (`stage-guard.ts`): the words name no drone, read as a reject or review kind, or carry a lower stage. */
+  | "stage_words"
+  /** The fact's date: its own words do not state it, or it is the article's publish time. */
+  | "date_words";
+
+/**
+ * Owner policy (remediation plan Phase 7, 19 Nov 2026): dock facts and name links both feed MQLs, so for now only a
+ * person accepts them. The Auto-accept job never accepts a dock fact and never links a name, whatever the switches
+ * say; the contact-status lane is unchanged. Changed only by an owner decision.
+ */
+export const AUTO_ACCEPT_POLICY = { personOnlyQuestions: ["dock"] as readonly FactCandidate["question"][], namesPersonOnly: true } as const;
+export type AutoAcceptPolicy = { personOnlyQuestions: readonly FactCandidate["question"][]; namesPersonOnly: boolean };
 
 /** One proposed fact (a group of answers), as the job sees it. */
 export type FactCandidate = {
@@ -39,6 +55,14 @@ export type FactCandidate = {
   dockWords?: string;
   /** Dock facts: the model the reader gave, if any. */
   dockModel?: string | null;
+  /** The fact's rows (not the date): field, value and own words. Dock rows are checked one by one. */
+  rows?: readonly { field: string; value: unknown; words: string }[];
+  /** Stage facts: the stage the fact would be accepted at (after the stage-word cap). */
+  stage?: string | null;
+  /** The page's title (only used to refuse: a light-show, counter-drone or delivery page). */
+  pageTitle?: string | null;
+  /** The date row that comes with the fact, if any. */
+  date?: { words: string; eventDate: string | null; precision: StatedDatePrecision | null } | null;
 };
 
 /**
@@ -55,7 +79,23 @@ export function looksLikeDock(words: string, model: string | null | undefined): 
   return true;
 }
 
-export type Eligibility = { ok: true } | { ok: false; why: AutoAcceptSkip };
+/**
+ * The dock rows one by one (19 Nov 2026, the preview's wrong accepts): a maker that is a service company (Skyflow,
+ * Everdrone) is never the maker; a count or a site whose own words name no dock is a count of drones ("zwei Drohnen")
+ * or the place a drone flew, even when another row of the group names a dock. Null when every row is fine.
+ */
+export function dockRowsProblem(rows: readonly { field: string; value: unknown; words: string }[]): string | null {
+  for (const r of rows) {
+    const value = String(r.value ?? "").trim();
+    const namesDock = dockWordsIn(r.words).length > 0 || describesInstalledDrone(r.words);
+    if (r.field === "vendor" && value && isDockServiceCompany(value)) return `${value} runs or sells drones; it is not the dock maker`;
+    if (r.field === "count" && !namesDock) return "the count's own words name no dock (a count of drones)";
+    if (r.field === "site" && !namesDock) return "the site's own words name no dock";
+  }
+  return null;
+}
+
+export type Eligibility = { ok: true } | { ok: false; why: AutoAcceptSkip; detail?: StageGuardRefusal | DateRefusal | string };
 
 /**
  * A suggestion is accepted automatically only when: the AI proposed it (it passed the quote check on the
@@ -63,16 +103,31 @@ export type Eligibility = { ok: true } | { ok: false; why: AutoAcceptSkip };
  * row found by the second reader counts as agreeing), nothing disagrees with it, it builds into a fact,
  * its page is still there, and a person fact has its person. Everything else waits in the Review queue.
  */
-export function factEligibility(c: FactCandidate): Eligibility {
+export function factEligibility(c: FactCandidate, policy: AutoAcceptPolicy = AUTO_ACCEPT_POLICY): Eligibility {
   if (c.origin !== "ai") return { ok: false, why: "not_ai" };
   if (!c.accountId) return { ok: false, why: "no_account" };
   if (c.question === "date") return { ok: false, why: "date_only" };
+  if (policy.personOnlyQuestions.includes(c.question)) return { ok: false, why: "person_only" };
   if (c.verdict === "wrong" || c.verdict === "not_supported") return { ok: false, why: "second_reader_disagrees" };
   if (c.conflicting) return { ok: false, why: "conflict" };
   if (!c.hasPage) return { ok: false, why: "no_page" };
   if (c.question === "people" && !c.personId) return { ok: false, why: "no_person" };
   if (!c.buildable) return { ok: false, why: "not_buildable" };
-  if (c.question === "dock" && !looksLikeDock(c.dockWords ?? "", c.dockModel)) return { ok: false, why: "not_a_dock" };
+  const words = c.rows ? c.rows.map((r) => r.words).join(" \n ") : (c.dockWords ?? "");
+  if (c.question === "dock") {
+    if (!looksLikeDock(words, c.dockModel)) return { ok: false, why: "not_a_dock" };
+    const problem = dockRowsProblem(c.rows ?? []);
+    if (problem) return { ok: false, why: "not_a_dock", detail: problem };
+  }
+  if (c.question === "stage") {
+    // No words given → nothing to check → a person decides.
+    const g = stageGuard({ words, stage: c.stage ?? null, title: c.pageTitle ?? null });
+    if (!g.ok) return { ok: false, why: "stage_words", detail: g.why };
+  }
+  if (c.date) {
+    const problem = autoAcceptDateProblem(c.date.words, c.date.eventDate, c.date.precision);
+    if (problem) return { ok: false, why: "date_words", detail: problem };
+  }
   return { ok: true };
 }
 

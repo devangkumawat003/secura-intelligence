@@ -2,9 +2,9 @@ import "server-only";
 import { plainError } from "@/shared/db-errors";
 import { dockMakerMentions, vendorMentions, type TextSpan } from "@/modules/claims";
 import { addProofToFactWith, createFactFromProofWith, loadProofQuoteParams, type FactWriteClient } from "@/modules/claims/server";
-import { checkQuote, factEligibility, type AutoAcceptSkip } from "@/modules/extraction";
+import { checkQuote, factEligibility, type AutoAcceptSkip, type FactCandidate } from "@/modules/extraction";
 import { readSnapshot } from "@/modules/extraction/server";
-import { conflictingGroupKeys, draftFromGroup, groupAnswers, type AnswerGroup, type FieldValue } from "../rules/answers";
+import { answerScalar, canonicalField, conflictingGroupKeys, draftFromGroup, groupAnswers, type AnswerGroup, type FieldValue } from "../rules/answers";
 import { inWords } from "../rules/value-check";
 import { loadAccountClaimsWith, toDisagreementFact } from "./queries";
 import { loadOpenAnswers } from "./review";
@@ -123,7 +123,7 @@ export async function acceptGroupWith(db: AcceptDb, accountId: string, group: An
 // --- The Auto-accept job's choice for one account (S-local-51) ---------------------------------------
 
 export type PlannedGroup = { group: AnswerGroup; key: string };
-export type AccountPlan = { accountId: string; accept: PlannedGroup[]; skipped: { key: string; why: AutoAcceptSkip }[] };
+export type AccountPlan = { accountId: string; accept: PlannedGroup[]; skipped: { key: string; why: AutoAcceptSkip; detail?: string }[] };
 
 /**
  * The open suggestions of one account the job may accept: grouped exactly as the review screen groups
@@ -139,21 +139,35 @@ export async function planAccountFacts(db: AcceptDb, accountId: string): Promise
   const conflicts = conflictingGroupKeys(groups, claims.map(toDisagreementFact), profile.data?.anchor_claim_id ?? null);
   const plan: AccountPlan = { accountId, accept: [], skipped: [] };
   for (const g of groups) {
-    const verdict = g.verdict;
-    const decision = factEligibility({
-      origin: g.origin,
-      accountId,
-      question: g.question,
-      verdict,
-      conflicting: conflicts.has(g.key),
-      buildable: draftFromGroup(g).ok,
-      hasPage: g.page !== null,
-      personId: g.personId,
-      dockWords: g.answers.map((a) => a.words).join(" \n "),
-      dockModel: typeof g.fields.model === "string" ? g.fields.model : null,
-    });
+    const decision = factEligibility(factCandidateOf(g, accountId, conflicts));
     if (decision.ok) plan.accept.push({ group: g, key: g.key });
-    else plan.skipped.push({ key: g.key, why: decision.why });
+    else plan.skipped.push({ key: g.key, why: decision.why, ...(decision.detail ? { detail: decision.detail } : {}) });
   }
   return plan;
+}
+
+/**
+ * The job's view of one group (`FactCandidate`, extraction rule), built as the accept path would build the fact: the
+ * stage after the stage-word cap, the date the fact would carry, every row's own words (remediation plan Phase 7).
+ * Mirrored by the decisions eval (`extraction/evals/decisions-score.ts` › `eligibilityOf`).
+ */
+export function factCandidateOf(g: AnswerGroup, accountId: string, conflicts: ReadonlySet<string>): FactCandidate {
+  const built = draftFromGroup(g);
+  const date = built.ok ? built.draft.date : null;
+  return {
+    origin: g.origin,
+    accountId,
+    question: g.question,
+    verdict: g.verdict,
+    conflicting: conflicts.has(g.key),
+    buildable: built.ok,
+    hasPage: g.page !== null,
+    personId: g.personId,
+    dockWords: g.answers.map((a) => a.words).join(" \n "),
+    dockModel: typeof g.fields.model === "string" ? g.fields.model : null,
+    rows: g.answers.map((a) => ({ field: canonicalField(g.question, a.field), value: answerScalar(a), words: a.words })),
+    stage: built.ok ? built.draft.stage : null,
+    pageTitle: g.page?.title ?? null,
+    date: date ? { words: date.words, eventDate: date.eventDate, precision: date.datePrecision } : null,
+  };
 }

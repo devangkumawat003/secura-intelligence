@@ -256,6 +256,8 @@ export type AccountScore = {
   /** The tier Fit and Intent give (null before the first scoring). */
   computedTier: number | null;
   cutoff: number;
+  /** Tier 2 with Fit at the cut-off needs Intent above this (rule 9.7 v3, option B: 0). */
+  intentAboveWithFit: number;
   scoredAt: string | null;
   items: { part: "fit" | "intent"; key: string; points: number; reason: string; claimId: string | null }[];
   /** A person's tier, with who set it, when and why (audit_log via `tier_set_by_hand`). */
@@ -284,6 +286,7 @@ export async function getAccountScore(accountId: string): Promise<AccountScore> 
     tier: p ? (p.fit_override ?? p.tier ?? null) : null,
     computedTier: p?.tier ?? null,
     cutoff: rules.params.tierCutoff,
+    intentAboveWithFit: rules.params.tier2IntentAboveWithFit,
     scoredAt: p?.scored_at ?? null,
     items,
     setByHand: p?.fit_override && h ? { tier: p.fit_override, by: h.by_name, at: h.at, reason: h.reason } : p?.fit_override ? { tier: p.fit_override, by: null, at: null, reason: null } : null,

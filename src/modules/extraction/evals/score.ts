@@ -1,5 +1,6 @@
 import { stageScopeFromWords } from "@/modules/claims";
-import { foldForMatch } from "../rules/grounding";
+import { dateAtPrecision, foldForMatch, parseStatedDate, statedDateMatches, type StatedDatePrecision } from "../rules/grounding";
+import { checkQuote } from "../rules/quote-check";
 import type { AnswerQuestion } from "../rules/answer-schema";
 
 /**
@@ -22,9 +23,14 @@ import type { AnswerQuestion } from "../rules/answer-schema";
  *    `stageScopeFromWords` = "dock"), never general drone use; a date matches an expected date it agrees with at a
  *    coarser precision ("2024" for "2024-05"); rows a person rejected (`mustNot`) are counted as `rejectedProposed`
  *    (they also count against precision, like any extra row).
+ *  - 3 (19 Nov 2026, owner-approved): scorer 2, plus quotes found uses the app's own `checkQuote` (the same check a
+ *    proposal must pass; the folded substring check missed rows that were on the page), and a date is invented only
+ *    when its own words do not state it (`statedDateMatches`) or it contradicts a gold date of the same fact (gold
+ *    and proposed words overlap, values differ at their shared precision). A correct stated date the gold rows simply
+ *    do not hold is an extra row (it still costs precision), not an invented date.
  */
-export const SCORER_VERSION = 2;
-export type ScorerVersion = 1 | 2;
+export const SCORER_VERSION = 3;
+export type ScorerVersion = 1 | 2 | 3;
 
 export type ScoredRow = { question: AnswerQuestion; field: string; value: string | number; words: string; person?: string | null };
 
@@ -63,6 +69,34 @@ const DEPLOYED_RANK = 3;
 
 const key = (r: ScoredRow) => `${r.question}|${r.field}|${typeof r.value === "number" ? r.value : foldForMatch(String(r.value))}|${r.person ? foldForMatch(r.person) : ""}`;
 
+const precisionOf = (v: string): StatedDatePrecision | null => (/^\d{4}$/.test(v) ? "year" : /^\d{4}-\d{2}$/.test(v) ? "month" : /^\d{4}-\d{2}-\d{2}$/.test(v) ? "day" : null);
+const isoOf = (v: string) => (v.length === 4 ? `${v}-01-01` : v.length === 7 ? `${v}-01` : v);
+const RANK: Record<StatedDatePrecision, number> = { year: 1, month: 2, day: 3 };
+
+/** Scorer 3: do two date values disagree at the precision they share ("2024-05" vs "2024-06" yes; "2024" vs "2024-05" no)? */
+export function datesDisagree(a: string, b: string): boolean {
+  const pa = precisionOf(a);
+  const pb = precisionOf(b);
+  if (!pa || !pb) return a !== b;
+  const shared = RANK[pa] <= RANK[pb] ? pa : pb;
+  return dateAtPrecision(isoOf(a), shared) !== dateAtPrecision(isoOf(b), shared);
+}
+
+/** Scorer 3: two rows' words overlap (one holds the other, folded): the same sentence, so the same fact. */
+const wordsOverlap = (a: string, b: string) => {
+  const fa = foldForMatch(a);
+  const fb = foldForMatch(b);
+  return fa !== "" && fb !== "" && (fa.includes(fb) || fb.includes(fa));
+};
+
+/** Scorer 3: a date is invented when its words do not state it, or it contradicts a gold date of the same fact. */
+export function dateInvented(row: ScoredRow, expected: ScoredRow[]): boolean {
+  const v = String(row.value);
+  const p = precisionOf(v);
+  if (!p || "none" in parseStatedDate(row.words) || !statedDateMatches(row.words, isoOf(v), p)) return true;
+  return expected.some((e) => e.question === "date" && e.field === row.field && wordsOverlap(e.words, row.words) && datesDisagree(String(e.value), v));
+}
+
 /** "2024" agrees with "2024-05" and "2024-05-08"; "2024-05" with "2024-05-08". Never the other way round. */
 const coarserDateOf = (proposed: string, expected: string) => expected.length > proposed.length && expected.startsWith(`${proposed}-`);
 
@@ -74,6 +108,7 @@ export function scoreCase(
   opts: { scorer?: ScorerVersion; mustNot?: ScoredRow[] } = {},
 ): CaseScore {
   const v2 = (opts.scorer ?? 1) >= 2;
+  const v3 = (opts.scorer ?? 1) >= 3;
   const want = new Map(expected.map((r) => [key(r), r]));
   const seen = new Set<string>();
   const rejected = new Set((opts.mustNot ?? []).map(key));
@@ -87,7 +122,7 @@ export function scoreCase(
   const foldedPage = foldForMatch(pageText);
   for (const r of proposed) {
     const k = key(r);
-    if (foldedPage.includes(foldForMatch(r.words))) quotesFound++;
+    if (v3 ? checkQuote({ pageText, quote: r.words }).found : foldedPage.includes(foldForMatch(r.words))) quotesFound++;
     if (want.has(k) && !seen.has(k)) {
       seen.add(k);
       matched++;
@@ -105,7 +140,7 @@ export function scoreCase(
     if (v2 && rejected.has(k)) rejectedProposed++;
     const rank = STAGE_RANK[String(r.value)] ?? -1;
     if (r.question === "stage" && rank > bestExpectedStage && rank >= DEPLOYED_RANK && (!v2 || stageScopeFromWords(r.words) === "dock")) overstated++;
-    if (r.question === "date") inventedDates++;
+    if (r.question === "date" && (!v3 || dateInvented(r, expected))) inventedDates++;
   }
   const missed = expected.filter((r) => !seen.has(key(r)));
   return { id, expected: expected.length, proposed: proposed.length, matched, quotesFound, overstated, inventedDates, rejectedProposed, missed, extra };

@@ -11,7 +11,10 @@ import { AGENCY_TYPES, type AgencyType } from "./agency-type";
  * - **Intent** = how close it is to buying: buying signals (DJI dock, dock tender, pilot or procurement, grant,
  *   waiver, a Champion or Decision maker found), each weighted by its evidence and how recent it is. Per kind of
  *   signal only the strongest counts, so five articles about one pilot do not add up.
- * - **Tier** 1 = Fit and Intent both at or above the cut-off; Tier 2 = one of them; Tier 3 = neither.
+ * - **Tier** (`tierOf`): 1 = Fit and Intent both at or above the cut-off; 2 = Intent at the cut-off, or Fit at the
+ *   cut-off with some Intent (above `tier2IntentAboveWithFit`, 0: owner decision 19 Nov 2026, option B); 3 = neither.
+ *   Rule A (17 Nov: Fit alone was enough) put 2,896 accounts with no buying signal in Tier 2.
+ *   A tier set by hand (`fit_override`, S-local-79) always wins; that is the readers' coalesce, not this rule.
  *
  * Pure: the caller passes plain inputs. Every weight lives in `rule_version 'scoring'` (defaults below).
  */
@@ -70,6 +73,11 @@ export type ScoringParams = {
   recency: { withinMonths: number; factor: number }[];
   olderFactor: number;
   tierCutoff: number;
+  /**
+   * Tier 2 with Fit at the cut-off needs Intent above this (exclusive). 0 = option B (owner, 19 Nov 2026): a Fit
+   * account with no buying signal at all is Tier 3. A negative value is rule A (Fit alone is enough).
+   */
+  tier2IntentAboveWithFit: number;
 };
 
 const segment = (points: number, types: AgencyType[]) => Object.fromEntries(types.map((t) => [t, points])) as Partial<Record<AgencyType, number>>;
@@ -106,6 +114,7 @@ export const DEFAULT_SCORING_PARAMS: ScoringParams = {
   ],
   olderFactor: 0.1,
   tierCutoff: 60,
+  tier2IntentAboveWithFit: 0,
 };
 
 const points = z.number().finite();
@@ -128,6 +137,7 @@ export const scoringParamsSchema = z.object({
   recency: z.array(z.object({ withinMonths: z.number().int().positive(), factor })).min(1),
   olderFactor: factor,
   tierCutoff: z.number().min(0).max(100),
+  tier2IntentAboveWithFit: z.number().min(-1).max(100),
 }) satisfies z.ZodType<ScoringParams>;
 
 /** National, regional or local from the agency type (a person's size band wins). */
@@ -207,6 +217,18 @@ function signalOf(f: ScoreFact, p: ScoringParams): { key: string; base: number; 
 
 const round = (n: number) => Math.round(n);
 
+/**
+ * Rule 9.7 v3 tier from Fit and Intent (0–100). The one definition: `save_account_score` (SQL, S-local-88) computes
+ * the same from the same rule_version params (parity test `tests/db/s-local-88-tier2-option-b.test.ts`).
+ */
+export function tierOf(fit: number, intent: number, p: Pick<ScoringParams, "tierCutoff" | "tier2IntentAboveWithFit"> = DEFAULT_SCORING_PARAMS): 1 | 2 | 3 {
+  const hiFit = fit >= p.tierCutoff;
+  const hiIntent = intent >= p.tierCutoff;
+  if (hiFit && hiIntent) return 1;
+  if (hiIntent || (hiFit && intent > p.tier2IntentAboveWithFit)) return 2;
+  return 3;
+}
+
 export function scoreFitIntent(input: FitIntentInput, today: Date, p: ScoringParams = DEFAULT_SCORING_PARAMS): FitIntentScore {
   const items: ScoreItem[] = [];
 
@@ -247,7 +269,5 @@ export function scoreFitIntent(input: FitIntentInput, today: Date, p: ScoringPar
   const sum = (part: "fit" | "intent") => Math.min(100, items.filter((i) => i.part === part).reduce((n, i) => n + i.points, 0));
   const fit = sum("fit");
   const intent = sum("intent");
-  const hi = (n: number) => n >= p.tierCutoff;
-  const tier: 1 | 2 | 3 = hi(fit) && hi(intent) ? 1 : hi(fit) || hi(intent) ? 2 : 3;
-  return { fit, intent, tier, items };
+  return { fit, intent, tier: tierOf(fit, intent, p), items };
 }

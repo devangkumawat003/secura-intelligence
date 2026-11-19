@@ -6,11 +6,14 @@
  *   npm run eval                              (the live reader prompt)
  *   npm run eval -- --prompt <id>             (a draft reader version)
  *   npm run eval:gate -- --prompt <id>        (exit 1 unless it beats the live one)
- *   npm run eval -- [--scorer 1|2] [--concurrency N] [--limit N]
- *       scorer 2 (default since 19 Nov 2026): only the case's own agency, dock-scope overstatement, coarser dates
+ *   npm run eval -- [--scorer 1|2|3] [--concurrency N] [--limit N] [--save-raw <dir> | --from-raw <dir>]
+ *       scorer 3 (default since 19 Nov 2026; scorer 2 + checkQuote and invented = not stated or contradicting gold)
+ *       scorer 2: only the case's own agency, dock-scope overstatement, coarser dates
  *       match (evals/score.ts). The score records `scorer` and `goldVersion`; the live version's score is replaced
  *       only when it was made by another scorer or test set (re-baselining, so the gate compares like with like).
  *       --limit N scores the first N pages only and records nothing.
+ *       --save-raw <dir> keeps each page's raw model output; --from-raw <dir> scores those again (no model call,
+ *       nothing recorded), e.g. after a scorer change.
  *   npm run eval -- --step kundli [--prompt <id>]
  *       one trial Kundli per test-set agency, scored by the automatic checks
  *       (every fact line cited, quotes found, nothing deployed from future
@@ -76,16 +79,20 @@ async function main() {
   }
 
   const scorerArg = Number(arg("--scorer") ?? SCORER_VERSION);
-  if (scorerArg !== 1 && scorerArg !== 2) throw new Error("--scorer is 1 or 2");
+  if (scorerArg !== 1 && scorerArg !== 2 && scorerArg !== 3) throw new Error("--scorer is 1, 2 or 3");
   const scorer = scorerArg as ScorerVersion;
   const concurrency = Math.max(1, Number(arg("--concurrency") ?? 1) || 1);
   const limit = arg("--limit") ? Number(arg("--limit")) : undefined;
-  const total = await evalReader(provider.config, model, candidate.body, (l) => console.log(l), { scorer, concurrency, limit });
+  const saveRawDir = arg("--save-raw") ?? undefined;
+  const fromRawDir = arg("--from-raw") ?? undefined;
+  const total = await evalReader(provider.config, model, candidate.body, (l) => console.log(l), { scorer, concurrency, limit, saveRawDir, fromRawDir });
   const summary = storedReaderScore(total);
   console.log("\nScore:", summary);
   const failed = (total.failedCases ?? 0) > 0;
   if (limit) {
     console.log(`Only ${limit} pages scored: nothing recorded.`);
+  } else if (fromRawDir) {
+    console.log(`Scored saved outputs from ${fromRawDir}: nothing recorded (record averages with scripts/dev/eval-record-average.mts).`);
   } else if (failed) {
     console.log(`Not recorded: ${total.failedCases} page${total.failedCases === 1 ? "" : "s"} failed (the model call did not finish). Run it again.`);
   } else if (candidate.status === "live" && candidate.eval_score) {

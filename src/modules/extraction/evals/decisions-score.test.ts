@@ -68,10 +68,12 @@ const ctx = (over: Partial<AccountContext> = {}): AccountContext => ({
   facts: [],
   ...over,
 });
+const DOCKS_ON = { personOnlyQuestions: [], namesPersonOnly: true } as const;
 function decide(cases: DecisionCase[], c = ctx()) {
   const state = accountState(cases, c);
   const clusters = accountClusters(state, c, originMap(cases));
-  return { state, clusters, current: currentRuleDecisions(state, c.accountId), partC: partCRuleDecisions(clusters, state, c), agreed: agreedRuleDecisions(state) };
+  // These cases are dock facts: score them with docks allowed (the owner keeps docks manual for now, AUTO_ACCEPT_POLICY).
+  return { state, clusters, current: currentRuleDecisions(state, c.accountId, DOCKS_ON), partC: partCRuleDecisions(clusters, state, c, DOCKS_ON), agreed: agreedRuleDecisions(state) };
 }
 const accepts = (m: Map<string, RuleDecision>, cases: DecisionCase[]) => cases.map((c) => m.get(c.id)?.accept ?? false);
 

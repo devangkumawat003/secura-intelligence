@@ -258,7 +258,7 @@ export const SCORE_WORDS = {
 
 export const ACCOUNT_TIER_WORDS = {
   1: { label: "Tier 1", hint: "High Fit and high Intent. Can become a lead." },
-  2: { label: "Tier 2", hint: "High Fit or high Intent. Can become a lead." },
+  2: { label: "Tier 2", hint: "High Intent, or high Fit with some Intent. Can become a lead." },
   3: { label: "Tier 3", hint: "Neither yet. Not a lead; cannot be qualified." },
 } as const;
 
@@ -272,7 +272,10 @@ export const SCORE_CARD_WORDS = {
   of100: (n: number) => `${n} / 100`,
   notScored: "Not scored yet",
   lastScored: (day: string) => `Last scored ${day}`,
-  cutoff: (n: number) => `Tier 1 when Fit and Intent are both ${n} or more, Tier 2 when one of them is, Tier 3 when neither is.`,
+  cutoff: (n: number, intentAboveWithFit = 0) =>
+    intentAboveWithFit < 0
+      ? `Tier 1 when Fit and Intent are both ${n} or more, Tier 2 when one of them is, Tier 3 when neither is.`
+      : `Tier 1 when Fit and Intent are both ${n} or more. Tier 2 when Intent is ${n} or more, or Fit is ${n} or more and Intent is above ${intentAboveWithFit}. Tier 3 otherwise.`,
   noReasons: "No reasons recorded yet. Re-check score works them out from the accepted facts.",
   noSignals: "No buying signal yet.",
   recheck: "Re-check score",
@@ -852,8 +855,8 @@ export const SETTINGS_WORDS = {
   importResearch: { title: "Import research", format: "JSON", hint: "Answers from your research pipeline. Each one is checked against its source.", action: "Import research" },
   backToImports: "Back to Imports",
   // Scoring
-  scoringHint: "Each account gets a Fit score (who it is) and an Intent score (how close it is to buying), 0–100 each, from its verified facts. Tier 1 = both high, Tier 2 = one of them. Scores are re-checked every night and whenever a fact or contact changes.",
-  tiers: "Tier 1: Fit and Intent both 60 or more · Tier 2: one of them 60 or more · Tier 3: neither. Only Tier 1 and 2 can be qualified as leads.",
+  scoringHint: "Each account gets a Fit score (who it is) and an Intent score (how close it is to buying), 0–100 each, from its verified facts. Tier 1 = both high, Tier 2 = high Intent, or high Fit with some Intent. Scores are re-checked every night and whenever a fact or contact changes.",
+  tiers: "Tier 1: Fit and Intent both 60 or more · Tier 2: Intent 60 or more, or Fit 60 or more and Intent above 0 · Tier 3: the rest. Only Tier 1 and 2 can be qualified as leads.",
   recalculate: "Recalculate scores", // HubSpot / Salesforce
   // Data sources / rank lists
   openDataSources: "Manage data sources",

@@ -53,3 +53,9 @@
      - v1 id: `1a9b80e6-4761-4a99-ac62-034ba9f854fa`
      - v7 (DB reader-v6) id: `3a46a5b6-cc98-4dca-8414-f55068c557b2`
   2. Compare the two averages on every gate number.
+
+## Interim (first counted run, test set 2, scorer 2)
+- v7 run 1: precision 0.43, recall 0.563, quotes found 0.989, overstated 2, invented dates 24.
+- **Quotes found is below 100% for the first time.** Every scored row passed `checkQuote`, so the misses come from a difference between `checkQuote` and the scorer's folded-substring check (`foldForMatch` + `includes`) on some of the new pages. A row on the page is being counted as not found.
+- **Fix before using quotes found as a gate number:** make the scorer use `checkQuote`.
+- **Invented dates are not comparable with the 17-page numbers:** the new pages hold only 21 gold date rows.

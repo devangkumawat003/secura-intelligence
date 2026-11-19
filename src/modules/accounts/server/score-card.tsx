@@ -31,7 +31,7 @@ export async function AccountScoreCard({ accountId, canWrite }: { accountId: str
     ? [W.setByLine(sc.setByHand.by, sc.setByHand.at ? formatDay(sc.setByHand.at) : null), W.computed(sc.computedTier), sc.setByHand.reason].filter(Boolean).join(". ")
     : tw?.hint;
   const fields: KeyField[] = [
-    { label: W.tierLabel, value: tw?.label ?? W.notScored, note: tierNote, help: W.cutoff(sc.cutoff) },
+    { label: W.tierLabel, value: tw?.label ?? W.notScored, note: tierNote, help: W.cutoff(sc.cutoff, sc.intentAboveWithFit) },
     { label: SCORE_WORDS.fit.label, value: sc.fit === null ? W.notScored : W.of100(sc.fit), help: SCORE_WORDS.fit.hint },
     { label: SCORE_WORDS.intent.label, value: sc.intent === null ? W.notScored : W.of100(sc.intent), help: SCORE_WORDS.intent.hint },
   ];

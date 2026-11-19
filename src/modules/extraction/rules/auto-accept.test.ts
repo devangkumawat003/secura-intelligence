@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { contactStatusEligibility, factEligibility, isGenericAgencyName, jobCheckFromPage, looksLikeDock, nameAutoLink, undoRatePause, type FactCandidate } from "./auto-accept";
+import { AUTO_ACCEPT_POLICY, contactStatusEligibility, dockRowsProblem, factEligibility, isGenericAgencyName, jobCheckFromPage, looksLikeDock, nameAutoLink, undoRatePause, type AutoAcceptPolicy, type FactCandidate } from "./auto-accept";
 
-const base: FactCandidate = { origin: "ai", accountId: "a1", question: "dock", verdict: null, conflicting: false, buildable: true, hasPage: true, personId: null, dockWords: "De politie gebruikt een DJI Dock 2 op het dak.", dockModel: "Dock 2" };
+const stageWords = "De politie zet sinds maart een drone in bij zoekacties.";
+const base: FactCandidate = { origin: "ai", accountId: "a1", question: "stage", verdict: null, conflicting: false, buildable: true, hasPage: true, personId: null, rows: [{ field: "stage", value: "deployed", words: stageWords }], stage: "deployed" };
+const dockWords = "De politie gebruikt een DJI Dock 2 op het dak.";
+const dockBase: FactCandidate = { ...base, question: "dock", rows: [{ field: "model", value: "Dock 2", words: dockWords }], dockWords, dockModel: "Dock 2", stage: null };
+/** The dock rules as they will be once the owner lets docks be accepted automatically. */
+const docksOn: AutoAcceptPolicy = { personOnlyQuestions: [], namesPersonOnly: true };
 
 describe("factEligibility (decision 23: which AI suggestions are accepted automatically)", () => {
   it.each<[string, Partial<FactCandidate>, ReturnType<typeof factEligibility>]>([
-    ["AI dock, unchecked by the second reader", {}, { ok: true }],
-    ["AI stage, second reader agrees", { question: "stage", verdict: "ok" }, { ok: true }],
+    ["AI stage, unchecked by the second reader", {}, { ok: true }],
+    ["AI stage, second reader agrees", { verdict: "ok" }, { ok: true }],
     ["found by the second reader (missed)", { verdict: "missed" }, { ok: true }],
     ["second reader says wrong", { verdict: "wrong" }, { ok: false, why: "second_reader_disagrees" }],
     ["second reader says not supported", { verdict: "not_supported" }, { ok: false, why: "second_reader_disagrees" }],
@@ -17,10 +22,56 @@ describe("factEligibility (decision 23: which AI suggestions are accepted automa
     ["does not build into a fact", { buildable: false }, { ok: false, why: "not_buildable" }],
     ["page no longer there", { hasPage: false }, { ok: false, why: "no_page" }],
     ["people with no person (Who is this?)", { question: "people", personId: null }, { ok: false, why: "no_person" }],
-    ["people with a person", { question: "people", personId: "p1" }, { ok: true }],
+    ["people with a person", { question: "people", personId: "p1", rows: [{ field: "role", value: "drone pilot", words: "Jan Peeters, drone pilot" }] }, { ok: true }],
     ["a date alone", { question: "date" }, { ok: false, why: "date_only" }],
+    ["stage words name no drone", { rows: [{ field: "stage", value: "ended", words: "Postępowanie/cześć postępowania zakończyła się unieważnieniem" }], stage: "ended" }, { ok: false, why: "stage_words", detail: "no_drone_named" }],
+    ["stage with no words given", { rows: [], stage: "deployed" }, { ok: false, why: "stage_words", detail: "no_drone_named" }],
+    ["a trial accepted as Deployed", { rows: [{ field: "stage", value: "deployed", words: "Die Feuerwehr testet seit Mai eine Drohne." }], stage: "deployed" }, { ok: false, why: "stage_words", detail: "overstated" }],
+    ["the date is the article's publish time", { date: { words: "14:44, 09 Jun 2026Updated 14:48, 09 Jun 2026", eventDate: "2026-06-09", precision: "day" } }, { ok: false, why: "date_words", detail: "publish_time" }],
+    ["a date stated in the sentence", { date: { words: "Sinds maart 2026 zet de politie een drone in.", eventDate: "2026-03-01", precision: "month" } }, { ok: true }],
+    ["money is not stage-guarded", { question: "money", rows: [{ field: "tender.title", value: "Levering van drones", words: "Levering van drones" }], stage: null }, { ok: true }],
   ])("%s", (_name, patch, expected) => {
     expect(factEligibility({ ...base, ...patch })).toEqual(expected);
+  });
+});
+
+describe("owner policy (19 Nov 2026): docks and names are accepted only by a person", () => {
+  it("the policy keeps docks and names manual", () => {
+    expect(AUTO_ACCEPT_POLICY.personOnlyQuestions).toContain("dock");
+    expect(AUTO_ACCEPT_POLICY.namesPersonOnly).toBe(true);
+  });
+  it("a dock fact that passes every check still waits for a person", () => {
+    expect(factEligibility(dockBase)).toEqual({ ok: false, why: "person_only" });
+  });
+  it("with docks allowed, the same dock fact passes", () => {
+    expect(factEligibility(dockBase, docksOn)).toEqual({ ok: true });
+  });
+});
+
+describe("dock rows one by one (the preview's wrong dock accepts, 19 Nov 2026)", () => {
+  const reutlingen = [
+    { field: "model", value: "Matrice 4TD", words: "Drohne DJI Dock 3 & Matrice 4TD" },
+    { field: "count", value: 2, words: "Seit dem 14.10.2026 kommen deshalb im Landkreis Reutlingen für 12 Monate zwei Drohnen zum Einsatz." },
+    { field: "vendor", value: "Skyflow Network GmbH", words: "durch speziell geschulte Drohnenpilotinnen und -piloten der Firma Skyflow Network GmbH, dem beauftragten Dienstleister." },
+  ];
+  const durham = [
+    { field: "vendor", value: "DJI", words: "Using the DJI Dock 2, staff launched the drone directly from the site." },
+    { field: "model", value: "DJI Dock 2", words: "Using the DJI Dock 2, staff launched the drone directly from the site." },
+    { field: "site", value: "Morrison Busty low-carbon depot", words: "Durham County Council has adopted advanced drone technology to inspect over 5,000 solar panels at the Morrison Busty low-carbon depot in the UK." },
+  ];
+  it.each<[string, { field: string; value: unknown; words: string }[], string | null]>([
+    ["8 DE Reutlingen: two drones given as a dock count", reutlingen.slice(0, 2), "the count's own words name no dock (a count of drones)"],
+    ["9 DE Reutlingen: the contracted service provider as the maker", [reutlingen[0]!, reutlingen[2]!], "Skyflow Network GmbH runs or sells drones; it is not the dock maker"],
+    ["10 GB Durham: where the inspection was flown as the dock site", durham, "the site's own words name no dock"],
+    ["a dock count whose words name the docks", [{ field: "count", value: 3, words: "Die Polizei betreibt drei Drohnenstationen (DJI Dock 3)." }], null],
+    ["a dock site named with the dock", [{ field: "site", value: "the fire station roof", words: "A DJI Dock 3 is installed on the fire station roof." }], null],
+  ])("%s", (_n, rows, expected) => {
+    expect(dockRowsProblem(rows)).toBe(expected);
+  });
+  it("with docks allowed, the Reutlingen and Durham groups are still refused", () => {
+    const words = (rows: { words: string }[]) => rows.map((r) => r.words).join(" \n ");
+    expect(factEligibility({ ...dockBase, rows: reutlingen, dockWords: words(reutlingen), dockModel: "Matrice 4TD" }, docksOn)).toMatchObject({ ok: false, why: "not_a_dock" });
+    expect(factEligibility({ ...dockBase, rows: durham, dockWords: words(durham), dockModel: "DJI Dock 2" }, docksOn)).toMatchObject({ ok: false, why: "not_a_dock" });
   });
 });
 
@@ -106,7 +157,8 @@ describe("looksLikeDock (dry run 18 Nov 2026: drones proposed as DJI docks)", ()
   });
 
   it("a dock fact whose words name no dock waits for a person", () => {
-    expect(factEligibility({ ...base, dockWords: "A DJI Matrice 300 RTK was used.", dockModel: "DJI Matrice 300" })).toEqual({ ok: false, why: "not_a_dock" });
+    const w = "A DJI Matrice 300 RTK was used.";
+    expect(factEligibility({ ...dockBase, rows: [{ field: "model", value: "DJI Matrice 300", words: w }], dockWords: w, dockModel: "DJI Matrice 300" }, docksOn)).toEqual({ ok: false, why: "not_a_dock" });
   });
   it("a stage fact is not held by the dock check", () => {
     expect(factEligibility({ ...base, question: "stage", dockWords: "", dockModel: null })).toEqual({ ok: true });

@@ -1,0 +1,42 @@
+import json,sys
+S='/private/tmp/claude-501/-Users-flytbasemacbookm5-1-Git-secura-intelligence/85e8a945-86d2-4156-a6f0-9717408ced82/scratchpad'
+new=json.load(open(f'{S}/aa2/analysis.json')); old=json.load(open(f'{S}/aa/analysis.json'))
+oc={(c['country'],c['question']):c for c in old['cells']}
+def f(x): return '–' if x is None else f'{x:.1f}%'
+def verdict(c):
+  fails=[]
+  if c['criteriaRejectPct'] is not None and c['criteriaRejectPct']>5: fails.append('criteria')
+  d=c['decisions']
+  if not d or d['wouldAccept']<20: fails.append('decisions not measured (n<20)')
+  elif d['wrongPct']>5: fails.append('decisions')
+  return '**meets**' if not fails else 'fails: '+', '.join(fails)
+rows=[c for c in new['cells'] if c['country']!='ALL' and c['question']!='ALL' and c['rows']>=20]
+rows.sort(key=lambda c:(['stage','money','people','dock'].index(c['question']),-c['rows']))
+print('| Country | Question | Accounts | Facts | Rows | Wrong % (criteria) | Before | Needs a person % | Wrong % (decisions, n) | Before (n) | Owner rule (≤ 5%, ≥ 20) |')
+print('| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |')
+for c in rows:
+  o=oc.get((c['country'],c['question']))
+  d=c['decisions']; od=o['decisions'] if o else None
+  print(f"| {c['country']} | {c['question']} | {c['accounts']} | {c['facts']} | {c['rows']} | {f(c['criteriaRejectPct'])} | {f(o['criteriaRejectPct']) if o else '–'} | {f(c['criteriaReviewPct'])} | {f(d['wrongPct']) if d and d['wouldAccept'] else '–'} ({d['wouldAccept'] if d else 0}) | {f(od['wrongPct']) if od and od['wouldAccept'] else '–'} ({od['wouldAccept'] if od else 0}) | {verdict(c)} |")
+print()
+small=[c for c in new['cells'] if c['country']!='ALL' and c['question']!='ALL' and c['rows']<20]
+print('small cells', len(small), sum(c['rows'] for c in small), sum(c['criteriaRejectRows'] for c in small))
+print()
+print('| Question | Accounts | Facts | Rows | Wrong % (criteria) | Before | Facts with a wrong row % | Needs a person % | Wrong % (decisions, n) | Before (n) |')
+print('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
+for q in ['stage','money','people','dock','ALL']:
+  c=next((x for x in new['cells'] if x['country']=='ALL' and x['question']==q),None)
+  o=next((x for x in old['cells'] if x['country']=='ALL' and x['question']==q),None)
+  if not c:
+    print(f"| {q} | 0 | 0 | 0 | – | {f(o['criteriaRejectPct']) if o else '–'} | – | – | – | {f(o['decisions']['wrongPct']) if o and o['decisions'] else '–'} |"); continue
+  d=c['decisions']; od=o['decisions'] if o else None
+  print(f"| {q} | {c['accounts']} | {c['facts']} | {c['rows']} | {f(c['criteriaRejectPct'])} | {f(o['criteriaRejectPct'])} | {f(c['factsRejectPct'])} | {f(c['criteriaReviewPct'])} | {f(d['wrongPct'])} ({d['wouldAccept']}) | {f(od['wrongPct'])} ({od['wouldAccept']}) |")
+print()
+r=new['reach']; print(json.dumps({k:r[k] for k in ['accountsWithOpenAi','accountsWithEligible','totalEligibleFacts','firstWindowFacts','rotationRunsToAll']}))
+for k in ['oldOrder','rotation']: print(k, json.dumps(r[k]))
+print(json.dumps(r['rotationLong']))
+print(json.dumps(new['fixes'],ensure_ascii=False)[:6000])
+# remaining reject kinds among would-accept
+from collections import Counter
+cnt=Counter((x['question'],x['kind']) for x in new['wrongExamples'])
+print(cnt.most_common(25))

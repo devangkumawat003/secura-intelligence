@@ -150,3 +150,5 @@
 
 
 **Remediation plan Phase 5 item 6 (19 Nov 2026):** Settings › Add source, level / applies to "One account", asks for the account's **name** (`resolveAccountName` in `server/source-actions.ts`: exact name, else the one name containing the words, or a pasted account address; several or none → a plain message), never its id. Labels: "Keywords (in the source's language)", column **Type** (was Lane).
+
+**Drone words moved to `@/shared/drone-words` (19 Nov 2026, remediation plan Phase 7):** `NATIVE_KEYWORDS.<lang>.drone` is now `DRONE_WORDS.<lang>` (same words, same order; checked equal when moved), like `dock: DOCK_WORDS.<lang>`. The Auto-accept stage guard (extraction) reads the same lists. Add drone words there.
