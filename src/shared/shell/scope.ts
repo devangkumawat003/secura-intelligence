@@ -28,19 +28,9 @@ export function countryName(iso2: string | null | undefined): string {
 /** Countries that have at least one account (for the Scope menu), by name. */
 export const listScopeCountries = cache(async (): Promise<Array<{ code: string; name: string }>> => {
   const supabase = await createClient();
-  const seen = new Set<string>();
-  // Page through country codes only (≤ 1,000 rows a request).
-  for (let from = 0; from < 20000; from += 1000) {
-    const { data, error } = await supabase
-      .from("account")
-      .select("country_code")
-      .is("merged_into_id", null)
-      .not("country_code", "is", null)
-      .order("country_code")
-      .range(from, from + 999);
-    if (error) throw new Error(`Countries could not be loaded: ${error.message}`);
-    for (const r of data ?? []) if (r.country_code) seen.add(r.country_code.toUpperCase());
-    if (!data || data.length < 1000) break;
-  }
+  // S-local-49: one grouped read (was 13 pages of 1,000 account rows, about 2.4 s on dev; remediation plan Phase 5).
+  const { data, error } = await supabase.rpc("account_countries");
+  if (error) throw new Error(`Countries could not be loaded: ${error.message}`);
+  const seen = new Set((data ?? []).filter((c): c is string => typeof c === "string" && c.length > 0).map((c) => c.toUpperCase()));
   return [...seen].map((code) => ({ code, name: countryName(code) })).sort((a, b) => a.name.localeCompare(b.name));
 });

@@ -17,7 +17,7 @@ export async function parseAsk(db: Db, request: string): Promise<{ plan: AskPlan
   if (!on.data) return { error: "The Ask step is switched off in Settings › AI." };
   const prompt = await livePrompt(db, "ask");
   const model = modelFor(provider.config, "research", prompt.model);
-  if (!model) return { error: "No model is set for the researcher (AI_MODEL_AGENT)." };
+  if (!model) return { error: "AI is not set up for this step. An admin sets it in Settings \u203a AI features." };
   const runId = await beginRun(db, { step: "ask", promptVersionId: prompt.id, model, trigger: "ui" });
   try {
     const res = await chatJson(provider.config, { model, system: prompt.body, user: request.trim().slice(0, 1000), schemaName: "ask_plan", schema: ASK_PLAN_JSON_SCHEMA, maxTokens: 400, timeoutMs: 60_000 }, (raw) => askPlanSchema.parse(raw));

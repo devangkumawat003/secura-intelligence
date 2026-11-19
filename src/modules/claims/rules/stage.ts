@@ -125,23 +125,140 @@ export const DEFAULT_FUTURE_INTENT_PHRASES: readonly string[] = [
   "skal", "vil", "kommer att",
 ];
 
+/**
+ * Trial words (remediation plan Phase 7, 19 Nov 2026): a trial, test, exercise or demonstration is at most a Pilot,
+ * never Deployed or Expanded (rule 9.3, 9.13), whatever the reader chose. Next to the future words on purpose: the
+ * two lists decide the stage a quote can carry (`stageCapForWords`). An entry ending in "*" matches the word's start
+ * ("erprob*" = erprobt, erproben, Erprobung). Left out on purpose: bare "pilot" (a drone pilot), Dutch "pilot"
+ * (the English word), "piloted" / "piloting" ("remotely piloted aircraft"), bare "prova" / "prove" (Italian also
+ * "proof"), Hungarian "gyakorlat" ("in practice"), Polish "pokaz*" ("shows") and bare "pilotaż" (also flying),
+ * Estonian "piloot" (a pilot), "pilotní" / "pilotni" / "пилотн" alone (a pilot's), "test*" as a stem ("testimony").
+ * False friends are blanked first (`TRIAL_FALSE_FRIENDS`).
+ */
+export const DEFAULT_TRIAL_PHRASES: readonly string[] = [
+  // en
+  "trial", "trials", "trialled", "trialed", "trialling", "trialing", "test", "tests", "testing", "tested", "test flight",
+  "test flights", "test phase", "test period", "testbed", "test bed", "proof of concept", "pilot program", "pilot programme",
+  "pilot project", "pilot phase", "pilot scheme", "pilot study", "pilot period", "pilot run", "pilot trial", "field trial", "field test", "evaluation phase", "exercise", "exercises", "drill", "drills", "demonstration",
+  "demonstrations", "demo", "demos",
+  // de
+  "erprob*", "test*phase", "testbetrieb*", "testflug*", "testflüg*", "testlauf*", "testzweck*", "testreihe*", "getestet",
+  "testet", "testen", "pilotprojekt*", "pilotphase*", "pilotbetrieb*", "pilotversuch*", "pilotierung*", "probebetrieb*",
+  "probephase*", "probelauf*", "modellprojekt*", "modellversuch*", "versuchsphase*", "versuchsbetrieb*", "feldversuch*",
+  "übung", "übungen", "großübung*", "vorführung*", "demonstration*",
+  // fr
+  "essai", "essais", "à l'essai", "expérimentation*", "expérimente", "expérimentent", "expérimenter", "projet pilote",
+  "phase pilote", "phase de test", "phase d'essai", "testé", "testée", "testés", "testées", "exercice", "exercices",
+  "démonstration*",
+  // es, ca
+  "prueba", "pruebas", "en pruebas", "período de prueba", "fase de prueba", "proyecto piloto", "programa piloto",
+  "plan piloto", "prueba piloto", "ensayo", "ensayos", "simulacro", "simulacros", "ejercicio", "ejercicios",
+  "demostración*", "experimentación", "experimental",
+  // pt
+  "teste", "testes", "em teste", "fase de testes", "projeto piloto", "projeto-piloto", "programa piloto", "ensaio",
+  "ensaios", "exercício", "exercícios", "demonstração", "demonstrações", "experiência piloto",
+  // it
+  "sperimentazione", "sperimentale", "in prova", "progetto pilota", "fase sperimentale", "esercitazione",
+  "esercitazioni", "dimostrazione", "dimostrazioni", "collaudo",
+  // nl
+  "proef", "proeven", "proefproject*", "proefperiode*", "proefopstelling*", "proefvlucht*", "proefdraai*",
+  "pilotproject*", "pilotfase*", "testfase*", "getest", "oefening", "oefeningen", "demonstratie*",
+  // no, da, sv
+  "tester", "testes", "testet", "testperiode*", "testfase*", "testprosjekt*", "prøveprosjekt*", "pilotprosjekt*",
+  "forsøk", "forsøket", "forsøksprosjekt*", "øvelse", "øvelser", "øvelsen", "demonstrasjon*", "prøvedrift*",
+  "utprøving*", "prøver ut", "prøves ut", "testdrift*", "försök", "försöket", "försöksverksamhet*", "testverksamhet*",
+  "övning", "övningar", "övningen", "provperiod*", "pilotprojektet", "demonstrationen",
+  // fi, et
+  "kokeilu*", "koelento*", "pilottihanke*", "pilottiprojekti*", "harjoitus*", "testaus*", "testattiin", "katseprojekt*",
+  "katsetus*", "pilootprojekt*", "õppus*",
+  // pl
+  "testy", "testów", "testowy*", "testowa*", "testowe*", "testowan*", "pilotażow*", "próbn*", "ćwiczeni*",
+  "eksperyment*",
+  // cs, sk
+  "testování", "testovací*", "zkušební*", "zkušebně", "pilotní projekt*", "pilotním projekt*", "pilotního projekt*", "pilotní provoz*",
+  "pilotný projekt*", "pilotného projekt*", "pilotnom projekt*", "testovanie", "skúšobn*",
+  "cvičení", "cvičenie", "ukázka", "ukážka", "experiment*",
+  // hu
+  "teszt*", "próbaüzem*", "próbarepülés*", "kísérlet*", "pilot projekt*", "pilotprojekt*", "bemutató", "bemutatón", "bemutatója",
+  // ro
+  "testare", "testări", "teste", "proiect pilot", "proiect-pilot", "program pilot", "fază pilot", "exercițiu",
+  "exerciții", "demonstrați*", "experimental*",
+  // hr, sl, sr
+  "testiranj*", "pilot projekt", "pilot-projekt*", "pilotni projekt*", "pilotnog projekt*", "pilotnom projekt*", "probni*", "probno", "vježb*", "preizkus*", "poskusn*",
+  "vaja", "vaje", "demonstracij*", "pokazn*",
+  // bg, uk, sr-Cyrl
+  "тест*", "пилотен проект", "пилотния проект", "пилотна програма", "пілотний проєкт*", "пілотного проєкт*", "изпитан*",
+  "випробуван*", "учение", "учения",
+  "демонстрац*", "експеримент*",
+  // el
+  "δοκιμ*", "πιλοτικ*", "άσκηση", "ασκήσεις", "επίδειξη*", "πειραματικ*",
+  // tr
+  "deneme*", "pilot proje*", "pilot uygulama*", "tatbikat*", "deneysel", "test uçuş*",
+  // lv, lt
+  "izmēģinājum*", "pilotprojekt*", "demonstrācij*", "bandom*", "bandym*", "testav*", "pratyb*",
+];
+
+/**
+ * Phrases that contain a trial word but say nothing about a trial (blanked before the trial words are read): a court
+ * trial, exercising a right or a power, a test result, a pilot's licence.
+ */
+export const TRIAL_FALSE_FRIENDS: readonly string[] = [
+  "stand trial", "on trial for", "murder trial", "criminal trial", "trial court", "court trial", "trial judge", "jury trial",
+  "tested positive", "tests positive", "test positive", "testé positif", "testée positive", "drug test*", "alcohol test*", "breath test*", "testimon*",
+  "testament*", "exercis* of", "exercis* their", "exercis* its", "exercis* his", "exercis* her", "exercis* the right",
+  "exercis* caution", "exercis* power*", "exercis* discretion", "exercis* control", "exercis* authority", "ejercicio de", "en el ejercicio", "ejercicio fiscal",
+  "ejercicio 20*", "exercício de 20*", "exercício fiscal", "dans l'exercice", "l'exercice de ses", "exercice budgétaire",
+  "exercice 20*", "corona-test*", "covid-test*", "pcr-test*", "schnelltest*",
+];
+
 const stripAccents = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "");
 const normalise = (s: string) => stripAccents(s.normalize("NFKC")).toLowerCase().replace(/\s+/g, " ");
+
+/** One phrase as a whole-word pattern; a trailing "*" lets the word go on ("erprob*"). */
+function phraseRe(phrase: string): RegExp {
+  const stem = phrase.endsWith("*");
+  const body = normalise(stem ? phrase.slice(0, -1) : phrase)
+    .split("*")
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/'/g, "['’]"))
+    .join("[\\p{L}\\p{N}]*");
+  return new RegExp(`(?<![\\p{L}\\p{N}])${body}${stem ? "[\\p{L}\\p{N}]*" : ""}(?![\\p{L}\\p{N}])`, "gu");
+}
+
+const phraseCache = new Map<string, RegExp>();
+const cachedRe = (phrase: string) => {
+  let re = phraseCache.get(phrase);
+  if (!re) {
+    re = phraseRe(phrase);
+    phraseCache.set(phrase, re);
+  }
+  re.lastIndex = 0;
+  return re;
+};
+
+/** The phrases of `phrases` found in `text` (whole word, accent- and case-insensitive), after blanking `falseFriends`. */
+function phrasesIn(text: string, phrases: readonly string[], falseFriends: readonly string[] = []): string[] {
+  let haystack = normalise(text);
+  for (const ff of falseFriends) haystack = haystack.replace(cachedRe(ff), (m) => " ".repeat(m.length));
+  const found = new Set<string>();
+  for (const phrase of phrases) if (cachedRe(phrase).test(haystack)) found.add(phrase);
+  return [...found];
+}
 
 /** Future-intent phrases found in `text` (whole-word, accent- and case-insensitive). */
 export function futureIntentPhrases(
   text: string,
   phrases: readonly string[] = DEFAULT_FUTURE_INTENT_PHRASES,
 ): string[] {
-  const haystack = normalise(text);
-  const found = new Set<string>();
-  for (const phrase of phrases) {
-    const needle = normalise(phrase).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    if (new RegExp(`(?<![\\p{L}\\p{N}])${needle}(?![\\p{L}\\p{N}])`, "u").test(haystack)) {
-      found.add(phrase);
-    }
-  }
-  return [...found];
+  return phrasesIn(text, phrases);
+}
+
+/** Trial, test, exercise or demonstration words found in `text` (`DEFAULT_TRIAL_PHRASES`, false friends left out). */
+export function trialPhrases(
+  text: string,
+  phrases: readonly string[] = DEFAULT_TRIAL_PHRASES,
+  falseFriends: readonly string[] = TRIAL_FALSE_FRIENDS,
+): string[] {
+  return phrasesIn(text, phrases, falseFriends);
 }
 
 /** A quote with future-intent wording may not support a Deployed or Expanded claim (re-tag it Intent). */
@@ -149,7 +266,23 @@ export function stageWordingViolation(stage: DfrStage, quote: string): string[] 
   return stage === "deployed" || stage === "expanded" ? futureIntentPhrases(quote) : [];
 }
 
-/** The stage a quote can carry: Deployed or Expanded with future-intent words becomes Intent (owner decision 25). */
-export function stageForWords<S extends string>(stage: S, quote: string): S | "intent" {
-  return (stage === "deployed" || stage === "expanded") && futureIntentPhrases(quote).length > 0 ? "intent" : stage;
+export type StageCap = { stage: "intent" | "pilot"; why: "future" | "trial"; phrases: string[] };
+
+/**
+ * The cap the words put on a Deployed or Expanded stage: future words → Intent (owner decision 25), else trial / test
+ * / exercise / demonstration words → Pilot (remediation plan Phase 7). Null when the words carry the stage, and for
+ * every other stage (a Pilot on "will test" stays Pilot; Procurement and Ended are not capped).
+ */
+export function stageCapForWords(stage: string, words: string): StageCap | null {
+  if (stage !== "deployed" && stage !== "expanded") return null;
+  const future = futureIntentPhrases(words);
+  if (future.length > 0) return { stage: "intent", why: "future", phrases: future };
+  const trial = trialPhrases(words);
+  if (trial.length > 0) return { stage: "pilot", why: "trial", phrases: trial };
+  return null;
+}
+
+/** The stage a quote can carry: Deployed or Expanded on future words → Intent, on trial words → Pilot. */
+export function stageForWords<S extends string>(stage: S, quote: string): S | "intent" | "pilot" {
+  return stageCapForWords(stage, quote)?.stage ?? stage;
 }

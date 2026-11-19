@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { boardColumn, leadCandidate, leadState, type LeadMissingPart } from "@/modules/leads";
+import { boardColumn, leadCandidate, leadState, NOT_LISTED_MISSING, type LeadMissingPart } from "@/modules/leads";
 import { addEvidence, addItem, anonClient, cleanupRun, created, expectData, loose, newAccount, newClaim, newPerson, readClaim, runDbTests, serviceClient, signInAs, token, type Db, setScore } from "./helpers";
 
 /**
@@ -95,6 +95,18 @@ describe.skipIf(!runDbTests)("S-local-34 Leads board", { timeout: 180_000 }, () 
     expect((await approver.rpc("disqualify_lead", { p_lead_id: lead, p_reason: "wrong_unit", p_note: "test" })).error).toBeNull();
     const sales = await agency();
     await dock(sales);
+    // S-local-77: one step away is any tier with exactly one part missing.
+    const tier3 = await agency(false);
+    await setScore(member, tier3, 20, 20);
+    await dock(tier3);
+    await champion(tier3);
+    const tier3DockOnly = await agency(false);
+    await setScore(member, tier3DockOnly, 20, 20);
+    await dock(tier3DockOnly);
+    const unscored = await agency(false);
+    await dock(unscored);
+    await champion(unscored);
+    const nothing = await agency(false);
     expect((await svc.from("crm_link").insert({ crm_system: "flytforce", kind: "customer", crm_id: `zz-${token()}`, crm_name: "ZZ deal", crm_status: "open_deal", account_id: sales }).select("id").single()).error).toBeNull();
 
     const expected: Record<string, { state: string | null; column: string | null; missing: LeadMissingPart[] }> = {
@@ -105,6 +117,10 @@ describe.skipIf(!runDbTests)("S-local-34 Leads board", { timeout: 180_000 }, () 
       [outreach.a]: { state: "mql", column: "in_outreach", missing: [] },
       [notNow.a]: { state: "disqualified", column: "not_now", missing: [] },
       [sales]: { state: "one_step_away", column: "handed_to_sales", missing: ["approachable_champion"] },
+      [tier3]: { state: "one_step_away", column: "researching", missing: ["tier"] },
+      [tier3DockOnly]: { state: null, column: null, missing: ["approachable_champion", "tier"] },
+      [unscored]: { state: "one_step_away", column: "researching", missing: ["tier"] },
+      [nothing]: { state: null, column: null, missing: ["confirmed_dji_dock", "approachable_champion", "tier"] },
     };
     const ids = Object.keys(expected);
     const rows = expectData(
@@ -112,6 +128,22 @@ describe.skipIf(!runDbTests)("S-local-34 Leads board", { timeout: 180_000 }, () 
       "v_lead_board",
     );
     const byId = new Map(rows.map((r) => [r.account_id, r]));
+    // v_lead_standing: the same parts for every account with any part; an account with none is not listed.
+    const standing = expectData(await member.from("v_lead_standing").select("account_id, missing, lead_state").in("account_id", ids), "v_lead_standing");
+    const standingBy = new Map(standing.map((r) => [r.account_id, r]));
+    for (const id of ids) {
+      const want = expected[id];
+      if (!want) continue;
+      const st = standingBy.get(id);
+      if (id === nothing) {
+        expect(st, "an account with no 9.12 part is not in v_lead_standing").toBeUndefined();
+        expect([...NOT_LISTED_MISSING]).toEqual(want.missing);
+        continue;
+      }
+      expect(st?.missing, `standing of ${id}`).toEqual(want.missing);
+      expect(st?.lead_state ?? null).toBe(want.state);
+      if (want.state !== "mql" && want.state !== "disqualified") expect(leadState({ leadStatus: null, tier: null, missing: want.missing })).toBe(want.state);
+    }
     const now = new Date();
     for (const id of ids) {
       const want = expected[id];

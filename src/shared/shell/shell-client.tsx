@@ -7,7 +7,7 @@ import { useAssistantPanel } from "@/shared/ui/assistant-panel";
 import { V7_FOOTER, V7_NAV, isActive, sectionFor, type V7NavItem } from "./nav-v7";
 import { setScopeCountry } from "./scope-actions";
 import { Chevron, Icon } from "./icons";
-import { CountBadge } from "@/shared/kit";
+import { CountBadge, kitStyles } from "@/shared/kit";
 import s from "./shell.module.css";
 
 const MobileNav = createContext<{ open: boolean; setOpen: (v: boolean) => void }>({ open: false, setOpen: () => undefined });
@@ -43,13 +43,32 @@ export function MenuButton() {
   );
 }
 
-function NavLink({ item, pathname, count }: { item: V7NavItem; pathname: string; count?: number }) {
-  if (item.children?.length) return <NavTree item={item} pathname={pathname} count={count} />;
+/** A sidebar count: a number, or a number / "error" with what it counts (Review queue, S-local-80; label follows the number). */
+export type NavCount = number | { value: number | "error"; label: string };
+
+function NavCountBadge({ count, warn }: { count?: NavCount; warn: boolean }) {
+  if (count === undefined) return null;
+  if (typeof count === "number") return count > 0 ? <CountBadge value={count} tone={warn ? "warn" : "neutral"} /> : null;
+  if (count.value === "error")
+    return (
+      <span className={kitStyles.badge} data-tone="warn" role="img" aria-label={count.label} title={count.label}>
+        !
+      </span>
+    );
+  return count.value > 0 ? (
+    <span title={`${count.value.toLocaleString("en-GB")} ${count.label}`}>
+      <CountBadge value={count.value} tone={warn ? "warn" : "neutral"} label={count.label} />
+    </span>
+  ) : null;
+}
+
+function NavLink({ item, pathname, count }: { item: V7NavItem; pathname: string; count?: NavCount }) {
+  if (item.children?.length) return <NavTree item={item} pathname={pathname} count={typeof count === "number" ? count : undefined} />;
   return (
     <Link href={item.href} className={s.navLink} aria-current={isActive(pathname, item) ? "page" : undefined}>
       {item.icon ? <Icon name={item.icon} /> : null}
       <span className={s.navLabel}>{item.label}</span>
-      {count && count > 0 ? <CountBadge value={count} tone={item.href === "/review" ? "warn" : "neutral"} /> : null}
+      <NavCountBadge count={count} warn={item.href === "/review"} />
     </Link>
   );
 }
@@ -103,11 +122,11 @@ export function SidebarNavStatic({ counts, pathname = "" }: { counts?: Record<st
 }
 
 /** Reads the path: render inside <Suspense> with <SidebarFooterNavStatic> as fallback. */
-export function SidebarFooterNav({ counts }: { counts?: Record<string, number> }) {
+export function SidebarFooterNav({ counts }: { counts?: Record<string, NavCount> }) {
   return <SidebarFooterNavStatic counts={counts} pathname={usePathname() ?? ""} />;
 }
 
-export function SidebarFooterNavStatic({ counts, pathname = "" }: { counts?: Record<string, number>; pathname?: string }) {
+export function SidebarFooterNavStatic({ counts, pathname = "" }: { counts?: Record<string, NavCount>; pathname?: string }) {
   return (
     <>
       {V7_FOOTER.map((item) => (

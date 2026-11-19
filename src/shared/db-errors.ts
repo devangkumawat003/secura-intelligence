@@ -4,6 +4,8 @@
  * no Postgres message, code or "canceling statement due to statement timeout" ever reaches the screen.
  * Pure, no I/O. Our own RPC checks raise short plain sentences (code P0001); those are shown as written.
  */
+import { unstable_rethrow } from "next/navigation";
+
 export type DbErrorLike = { code?: string | null; message?: string | null; hint?: string | null; details?: string | null };
 
 export const ERROR_WORDS = {
@@ -84,4 +86,27 @@ export function plainRpcError(error: DbErrorLike, fallback: string): string {
   const message = error.message ?? "";
   if ((error.code === "P0001" || error.code === "P0002" || error.code === "22023") && message && !looksRaw(message)) return message;
   return plainError(error, `${fallback.replace(/\.$/, "")}. Try again.`);
+}
+
+/** True when a thrown read failed because the database took too long (statement timeout, driver timeout). */
+export function isTimeout(err: unknown): boolean {
+  return plainCaught(err, "") === ERROR_WORDS.timeout;
+}
+
+/** Marker returned by `readOrTimeout` when the read took too long. */
+export const TIMED_OUT: unique symbol = Symbol("timed out");
+
+/**
+ * Remediation plan Phase 5: a page section awaits its read through this, and shows "This took too long. Try again."
+ * with Retry on a timeout instead of an error (any other error is rethrown to the section's error boundary).
+ */
+export async function readOrTimeout<T>(read: Promise<T>): Promise<T | typeof TIMED_OUT> {
+  try {
+    return await read;
+  } catch (err) {
+    // Next's redirect / request-time signals pass through untouched.
+    unstable_rethrow(err);
+    if (isTimeout(err)) return TIMED_OUT;
+    throw err;
+  }
 }

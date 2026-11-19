@@ -34,10 +34,10 @@ export async function getWeeklyOutput(weeksBack = 8): Promise<WeeklyRow[]> {
   const weeks = lastWeeks(now, weeksBack);
   const since = `${weeks[weeks.length - 1]}T00:00:00Z`;
   const [triage, accepted, leads, briefs] = await Promise.all([
-    selectAll((f, t) => supabase.from("audit_log").select("at").eq("entity_table", "claim").eq("field", "triage").gte("at", since).order("at").range(f, t), { what: "triage rows", cap: 100_000 }),
-    selectAll((f, t) => supabase.from("research_answer").select("at:decided_at").in("status", ["accepted", "edited"]).gte("decided_at", since).order("decided_at").range(f, t), { what: "approved suggestions", cap: 100_000 }),
-    selectAll((f, t) => supabase.from("lead").select("at:qualified_at").gte("qualified_at", since).order("qualified_at").range(f, t), { what: "leads" }),
-    selectAll((f, t) => supabase.from("brief").select("at:ready_at").gte("ready_at", since).order("ready_at").range(f, t), { what: "briefs" }),
+    selectAll((f, t) => supabase.from("audit_log").select("at").eq("entity_table", "claim").eq("field", "triage").gte("at", since).order("at").order("id").range(f, t), { what: "triage rows", cap: 100_000 }),
+    selectAll((f, t) => supabase.from("research_answer").select("at:decided_at").in("status", ["accepted", "edited"]).gte("decided_at", since).order("decided_at").order("id").range(f, t), { what: "approved suggestions", cap: 100_000 }),
+    selectAll((f, t) => supabase.from("lead").select("at:qualified_at").gte("qualified_at", since).order("qualified_at").order("id").range(f, t), { what: "leads" }),
+    selectAll((f, t) => supabase.from("brief").select("at:ready_at").gte("ready_at", since).order("ready_at").order("id").range(f, t), { what: "briefs" }),
   ]);
   const by = (rows: { at: string | null }[]) => countByWeek(rows.map((r) => r.at), weeks);
   const [tr, ac, ql, rd] = [by(triage), by(accepted), by(leads), by(briefs)];

@@ -8,13 +8,14 @@ import {
   type StatedDatePrecision,
 } from "@/modules/extraction";
 import type { createClient } from "@/shared/supabase/server";
-import { z } from "zod";
 import {
   DEFAULT_FACT_JOIN_PARAMS,
   datedTwinMatches,
   datedTwinWindow,
   pageSeenDay,
+  parseFactJoinParams,
   sameFactValue,
+  undatedJoinsDated,
   undatedJoinDecision,
   type FactJoinParams,
 } from "../../rules/fact-join";
@@ -134,8 +135,14 @@ export async function loadFactJoinParams(supabase: Supabase): Promise<FactJoinPa
     .order("version", { ascending: false })
     .limit(1)
     .maybeSingle();
-  const parsed = z.object({ undatedJoinMonths: z.number().int().positive().max(120) }).safeParse(data?.params);
-  return parsed.success ? parsed.data : DEFAULT_FACT_JOIN_PARAMS;
+  return data ? parseFactJoinParams(data.params) : DEFAULT_FACT_JOIN_PARAMS;
+}
+
+/** The agency's own name (rule 9.4 v4: a dock site that only repeats it is no site); [] when not readable. */
+async function agencyNames(supabase: Supabase, accountId: string | null): Promise<string[]> {
+  if (!accountId) return [];
+  const { data } = await supabase.from("account").select("canonical_name").eq("id", accountId).maybeSingle();
+  return data?.canonical_name ? [data.canonical_name] : [];
 }
 
 /** The day a page was seen (publish date, else saved); null when the page cannot be read. */
@@ -145,8 +152,9 @@ async function pageDay(supabase: Supabase, itemId: string): Promise<string | nul
 }
 
 /**
- * Existing facts an UNDATED proof on page `proofItemId` may join (rule 9.4 v3, `undatedJoinDecision`): same agency,
- * kind, stage and person, no stated date, the same value (`sameFactValue`) and a proof page seen within
+ * Existing facts an UNDATED proof on page `proofItemId` may join (rule 9.4 v3/v4, `undatedJoinDecision`): same
+ * agency, kind, stage and person, no stated date (a dock: dated too, `undatedJoinsDated`), the same value
+ * (`sameFactValue`; docks `sameDock` with the agency's name and the live params) and a proof page seen within
  * `undatedJoinMonths` of this page. Newest first. Used to join (from-proof) and to suggest (createClaimFromQuote).
  */
 export async function findUndatedTwins(
@@ -155,25 +163,20 @@ export async function findUndatedTwins(
   proofItemId: string,
 ): Promise<{ rows: unknown[]; error: string | null }> {
   if (!f.subjectAccountId && !f.subjectPersonId) return { rows: [], error: null };
-  let q = supabase
-    .from("claim")
-    .select(CLAIM_COLUMNS)
-    .eq("claim_type", f.claimType)
-    .eq("program", "dfr")
-    .neq("status", "archived")
-    .is("event_date", null);
+  let q = supabase.from("claim").select(CLAIM_COLUMNS).eq("claim_type", f.claimType).eq("program", "dfr").neq("status", "archived");
+  if (!undatedJoinsDated(f.claimType)) q = q.is("event_date", null);
   q = f.subjectAccountId ? q.eq("subject_account_id", f.subjectAccountId) : q.is("subject_account_id", null);
   q = f.subjectPersonId ? q.eq("subject_person_id", f.subjectPersonId) : q.is("subject_person_id", null);
   if (f.stage) q = q.eq("stage", f.stage);
   const { data, error } = await q.order("created_at", { ascending: false }).limit(200);
   if (error) return { rows: [], error: claimDbMessage(error, "Could not check whether you already have this fact") };
+  const [params, names] = await Promise.all([loadFactJoinParams(supabase), agencyNames(supabase, f.subjectAccountId)]);
   const rows = ((data ?? []) as Array<{ id: string; event_date: string | null; value?: unknown }>).filter((r) =>
-    sameFactValue(f.claimType, r.value, f.value),
+    sameFactValue(f.claimType, r.value, f.value, { params, agencyNames: names }),
   );
   if (rows.length === 0) return { rows: [], error: null };
 
-  const [params, proofDay, ev] = await Promise.all([
-    loadFactJoinParams(supabase),
+  const [proofDay, ev] = await Promise.all([
     pageDay(supabase, proofItemId),
     supabase
       .from("claim_evidence")
@@ -192,7 +195,9 @@ export async function findUndatedTwins(
   }
   return {
     rows: rows.filter(
-      (r) => undatedJoinDecision(f.claimType, f.value, proofDay, { eventDate: r.event_date, value: r.value, proofDays: daysOf.get(r.id) ?? [] }, params).join,
+      (r) =>
+        undatedJoinDecision(f.claimType, f.value, proofDay, { eventDate: r.event_date, value: r.value, proofDays: daysOf.get(r.id) ?? [] }, params, names)
+          .join,
     ),
     error: null,
   };
@@ -201,8 +206,8 @@ export async function findUndatedTwins(
 /**
  * Owner decision 25 (17 Nov 2026), rule 9.4 v3 (19 Nov 2026): a dated proof joins an existing dock or stage fact of
  * the same agency, person, kind (+ stage) whose stated date falls in the same month (`datedTwinWindow`; a year-only
- * date never joins), and whose own date is not year-only; docks also the same maker, model and site
- * (`datedTwinMatches`). Two press articles about one dock then make one Verified fact instead of two Likely ones. Every
+ * date never joins), and whose own date is not year-only; docks also the same dock (`datedTwinMatches` → `sameDock`,
+ * rule 9.4 v4). Two press articles about one dock then make one Verified fact instead of two Likely ones. Every
  * fact in the month is looked at. A person can still remove a proof or split by hand.
  */
 export async function findDatedTwin(
@@ -228,8 +233,9 @@ export async function findDatedTwin(
   const { data, error } = await q.order("created_at", { ascending: true }).limit(1000);
   if (error) return { id: null, error: claimDbMessage(error, "Could not check whether you already have this fact") };
   const rows = (data ?? []) as Array<{ id: string; value?: unknown; date_precision: string | null }>;
+  const [params, names] = f.claimType === "dock_deployment" ? await Promise.all([loadFactJoinParams(supabase), agencyNames(supabase, f.subjectAccountId)]) : [undefined, []];
   const match = rows.find((r) =>
-    datedTwinMatches(f.claimType, f.value, { value: r.value, datePrecision: (r.date_precision as DatePrecision | null) ?? null }),
+    datedTwinMatches(f.claimType, f.value, { value: r.value, datePrecision: (r.date_precision as DatePrecision | null) ?? null }, { params, agencyNames: names }),
   );
   return { id: match?.id ?? null, error: null };
 }

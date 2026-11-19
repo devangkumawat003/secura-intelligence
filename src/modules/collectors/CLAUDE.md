@@ -148,3 +148,5 @@
 - **Search order:** `feed_query.position` (written by `set_feed_queries`), runs use `rules/query-order.ts` › `runQueries` (position, then creation time). The template's first search is "name" × drone × dock, inside every band's `queryLimit` (tested).
 - **Watch upkeep:** `ensureWatches` ends with `enable_account_watches()` (rule `upkeepMayEnable`): a switched-off account watch is switched on unless a person's latest switch change is off or a person created it off. The research agent's `watchFeedId` creates watches switched on. DB test: `RUN_DB_TESTS=1 npx vitest run tests/db/s-local-73-feed-cursor-order.test.ts`.
 
+
+**Remediation plan Phase 5 item 6 (19 Nov 2026):** Settings › Add source, level / applies to "One account", asks for the account's **name** (`resolveAccountName` in `server/source-actions.ts`: exact name, else the one name containing the words, or a pasted account address; several or none → a plain message), never its id. Labels: "Keywords (in the source's language)", column **Type** (was Lane).

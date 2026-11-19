@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/shared/db/types";
+import { loadRuleParams } from "@/shared/rule-params";
 import { MEDIA_FOUND_AS, MEDIA_KINDS, mediaParamsSchema, type MediaCandidate, type MediaParams } from "../../rules/media";
 
 /**
@@ -124,21 +125,6 @@ export async function listImageItems(db: Db, parentItemId: string, limit = 12): 
 
 /** The media limits from `rule_version 'media'` (S-local-53), else the defaults in `mediaParamsSchema`. */
 export async function loadMediaParams(db: Db): Promise<MediaParams> {
-  const now = new Date().toISOString();
-  try {
-    const { data } = await db
-      .from("rule_version")
-      .select("params")
-      .eq("rule", "media")
-      .eq("program", "dfr")
-      .lte("valid_from", now)
-      .or(`valid_to.is.null,valid_to.gt.${now}`)
-      .order("version", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    const parsed = mediaParamsSchema.safeParse(data?.params ?? {});
-    return parsed.success ? parsed.data : mediaParamsSchema.parse({});
-  } catch {
-    return mediaParamsSchema.parse({});
-  }
+  // A bad row or a failed read throws (remediation plan Phase 6); the media step never throws to its caller anyway.
+  return (await loadRuleParams(db, "media", mediaParamsSchema, { defaults: mediaParamsSchema.parse({}) })).params;
 }

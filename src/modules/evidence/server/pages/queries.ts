@@ -216,7 +216,7 @@ const itemSchema = z.object({
   derivation: z.enum(PAGE_DERIVATIONS).nullable(),
   supersedes_item_id: z.uuid().nullable(),
   // image and video items (S-local-53) and crm carriers have public or internal addresses of their own: shown like web pages.
-  capture_kind: z.enum(["web", "pasted_text", "file", "team_note", "crm", "image", "video"]),
+  capture_kind: z.enum(["web", "pasted_text", "file", "team_note", "crm", "image", "video", "crm_call", "crm_note"]),
   captured_from: z.string().nullable(),
   written_by: z.uuid().nullable(),
 });
@@ -298,7 +298,7 @@ export const getSavedPage = cache(async (id: string): Promise<SavedPageLookup> =
       supersededBy,
       copies: z.array(refSchema).parse(copiesRes.data ?? []).map(toRef),
       capture:
-        item.capture_kind === "pasted_text" || item.capture_kind === "file" || item.capture_kind === "team_note"
+        item.capture_kind === "pasted_text" || item.capture_kind === "file" || item.capture_kind === "team_note" || item.capture_kind === "crm_call" || item.capture_kind === "crm_note"
           ? { kind: item.capture_kind, from: item.captured_from, writtenBy }
           : null,
     },

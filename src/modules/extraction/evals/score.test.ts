@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { passesGate, scoreCase, summarise, type ScoredRow } from "./score";
+import { goldAgencyMatches, passesGate, sameScale, scoreCase, summarise, type ScoredRow } from "./score";
 
 const PAGE = "Launched on June 18, 2026, the DFR program deploys drones. Two DJI Dock 3 units sit in Red Deer. We will add more sites.";
 const expected: ScoredRow[] = [
@@ -33,5 +33,51 @@ describe("summarise + passesGate", () => {
     expect(passesGate(worse, clean).why.join()).toContain("recall");
     const invented = summarise([scoreCase("c", expected, [...expected, { question: "date", field: "date", value: "2024-01-01", words: "x" }], PAGE)]);
     expect(passesGate(invented, null).why.join()).toContain("invented date");
+  });
+});
+
+describe("scorer 2 (19 Nov 2026, owner-approved)", () => {
+  const exp: ScoredRow[] = [
+    { question: "stage", field: "stage", value: "pilot", words: "the DFR pilot program" },
+    { question: "date", field: "date", value: "2024-05", words: "dates back to May of 2024" },
+  ];
+  it("a coarser date that agrees with the gold matches; a finer or different one does not", () => {
+    const coarse = scoreCase("c", exp, [{ question: "date", field: "date", value: "2024", words: "dates back to May of 2024" }], PAGE, { scorer: 2 });
+    expect(coarse).toMatchObject({ matched: 1, inventedDates: 0 });
+    expect(scoreCase("c", exp, [{ question: "date", field: "date", value: "2024", words: "x" }], PAGE, { scorer: 1 })).toMatchObject({ matched: 0, inventedDates: 1 });
+    expect(scoreCase("c", exp, [{ question: "date", field: "date", value: "2025", words: "x" }], PAGE, { scorer: 2 })).toMatchObject({ matched: 0, inventedDates: 1 });
+    expect(scoreCase("c", [{ question: "date", field: "date", value: "2024", words: "x" }], [{ question: "date", field: "date", value: "2024-05", words: "x" }], PAGE, { scorer: 2 }).inventedDates).toBe(1);
+  });
+  it("overstated counts only dock / DFR-scope stages, never general drone use", () => {
+    const drones: ScoredRow = { question: "stage", field: "stage", value: "deployed", words: "Seit 2021 nutzt sie Drohnen" };
+    const dock: ScoredRow = { question: "stage", field: "stage", value: "deployed", words: "Two DJI Dock 3 units sit on the roof" };
+    expect(scoreCase("c", exp, [drones], PAGE, { scorer: 1 }).overstated).toBe(1);
+    expect(scoreCase("c", exp, [drones], PAGE, { scorer: 2 }).overstated).toBe(0);
+    expect(scoreCase("c", exp, [dock], PAGE, { scorer: 2 }).overstated).toBe(1);
+  });
+  it("counts rows a person rejected that the reader proposes again", () => {
+    const bad: ScoredRow = { question: "dock", field: "vendor", value: "Skydio", words: "a Skydio drone" };
+    expect(scoreCase("c", exp, [bad], PAGE, { scorer: 2, mustNot: [bad] }).rejectedProposed).toBe(1);
+  });
+  it("records the scorer and test set, and the gate never compares different ones", () => {
+    const a = summarise([scoreCase("c", expected, expected, PAGE, { scorer: 2 })], { scorer: 2, goldVersion: 2 });
+    expect(a).toMatchObject({ scorer: 2, goldVersion: 2 });
+    const old = summarise([scoreCase("c", expected, expected, PAGE)]);
+    expect(sameScale(a, old)).toBe(false);
+    expect(passesGate(a, old).why.join()).toContain("re-score the live version");
+    expect(passesGate(a, a).ok).toBe(true);
+  });
+});
+
+describe("goldAgencyMatches", () => {
+  const gold = { name: "Politiet (Norwegian Police Service)", aliases: ["norsk politi"] };
+  it.each([
+    [{ name: "Politiet" }, true],
+    [{ name: "Politiet", nameEnglish: "Norwegian Police Service" }, true],
+    [{ name: "Norsk politi" }, true],
+    [{ name: "Oslo politidistrikt", nameEnglish: "Oslo Police District" }, false],
+    [{ name: "Politidirektoratet" }, false],
+  ])("%j → %s", (agency, ok) => {
+    expect(goldAgencyMatches(agency, gold)).toBe(ok);
   });
 });

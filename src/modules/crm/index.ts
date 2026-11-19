@@ -75,3 +75,12 @@ export {
 export type * from "./server/types";
 export { HiddenCrmLine } from "./ui/hidden-crm-line";
 export { crmNameKey, crmMatchParamsSchema, DEFAULT_CRM_MATCH_PARAMS, type CrmMatchParams } from "./rules/name-key";
+export {
+  CRM_RECORD_KINDS,
+  CRM_RECORD_TYPES,
+  CRM_RECORD_TYPE_WORDS,
+  crmRecordAddress,
+  scrubContactDetails,
+  type CrmRecordKind,
+  type CrmRecordType,
+} from "./rules/crm-records";

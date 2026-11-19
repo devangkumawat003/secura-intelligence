@@ -1,5 +1,5 @@
 import { productsIn, provesDock } from "@/shared/dock-models";
-import { DOCK_WORDS } from "@/shared/dock-words";
+import { DOCK_WORDS, withoutDockFalseFriends } from "@/shared/dock-words";
 
 /**
  * Words that name a drone dock (owner, 3 Nov 2026: "drone in a box means
@@ -14,11 +14,12 @@ import { DOCK_WORDS } from "@/shared/dock-words";
  */
 export const DOCK_WORD_PATTERNS: readonly RegExp[] = [
   // English
-  /drone[\s-]*in[\s-]*(?:a|the)[\s-]*box/i,
+  // "drones-in-a-box" (Citymesh, Belgium) was missed until 19 Nov 2026.
+  /drones?[\s-]*in[\s-]*(?:a|the)[\s-]*box/i,
   /\bdiab'?s?\b/i,
   /\b(?:drone[\s-]?)?dock(?:s|ed|ing)?\b(?![\s-]*(?:worker|yard|side|lands))/i,
   /docking[\s-]?station/i,
-  /\bdrone[\s-]?(?:station|nest|hangar|box|port)s?\b/i,
+  /\bdrone[\s-]?(?:station|nest|hangar|box|port)(?:e?s)?\b/i,
   /\bbase[\s-]?station/i,
   /\bsafety[\s-]drones?\b/i,
   /\bdrone[\s-]shield\b/i,
@@ -63,9 +64,12 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const SHARED_DOCK_PATTERNS = SHARED_DOCK_TERMS.map((w) => new RegExp(`(^|[^\\p{L}\\p{N}])${escape(w)}`, "u"));
 
 /** True when the words name a drone dock in any language we hold. */
-export function mentionsDock(words: string): boolean {
+export function mentionsDock(text: string): boolean {
+  // A laptop docking station or the "DronePortal" is not a drone dock (`DOCK_FALSE_FRIENDS`, 19 Nov 2026).
+  const words = withoutDockFalseFriends(text);
   if (DOCK_WORD_PATTERNS.some((p) => p.test(words))) return true;
-  // A dock product or dock aircraft by name (DJI Dock 4, Matrice 5TD, Skydio Dock…; `@/shared/dock-models`).
+  // A dock product by name (DJI Dock 4, Skydio Dock…; `@/shared/dock-models`). An aircraft name (Matrice 3TD, M4TD,
+  // M5TD) is not a dock (owner, 19 Nov 2026).
   if (productsIn(words).some(provesDock)) return true;
   const t = fold(words);
   return SHARED_DOCK_PATTERNS.some((p) => p.test(t));

@@ -1,0 +1,16 @@
+-- S-local-78: rule 9.4 v4, the same dock (owner, 19 Nov 2026, after reviewing the 49 dock splits the S-local-74 dry
+-- run planned: about half split the same dock over spelling). Rule params only: no fact is changed.
+--
+-- * rule_version 'claim_key' v2 (closes v1): undatedJoinMonths (12, unchanged) + siteStopWords (articles and
+--   prepositions) + genericSiteWords (words that alone name no place: "selected police buildings", "the capital",
+--   "brannstasjoner", "recinto portuario" …). Read by claims/server/write/steps.ts › loadFactJoinParams and the
+--   clean-up planner; the rule is claims/rules/fact-join.ts (sameDock, dockModelKey, dockSiteRelation), parity test
+--   tests/db/s-local-67-fact-join.test.ts (live params = DEFAULT_FACT_JOIN_PARAMS).
+update public.rule_version set valid_to = now()
+ where rule = 'claim_key' and program = 'dfr' and valid_to is null;
+
+insert into public.rule_version (rule, program, version, params, reason)
+select 'claim_key', 'dfr', coalesce(max(version), 0) + 1,
+       '{"undatedJoinMonths":12,"siteStopWords":["the","a","an","of","at","in","on","near","by","and","to","de","het","een","van","op","te","bij","en","aan","la","le","les","l","des","du","d","sur","aux","au","et","pres","der","die","das","den","dem","im","am","auf","zu","zum","zur","von","und","el","los","las","del","al","y","di","da","dei","della","delle","dello","sull","sulla","sulle","nel","nella","il","lo","gli","e","do","dos","na","no","nos","em","per","det","og","pa","ved","i","w","we","z","przy","u","v","ve"],"genericSiteWords":["police","politie","polizei","policja","poliisi","polis","politi","policia","polizia","fire","brandweer","feuerwehr","building","buildings","byggnad","rakennus","rakennuksen","paarakennuksen","katolle","roof","rooftop","rooftops","dak","station","stations","brannstasjon","brannstasjoner","brannstasjonene","brandstation","feuerwache","feuerwachen","kazerne","brandweerkazerne","kazernes","caserne","casernes","post","posten","headquarters","hq","centrala","base","bases","osp","np","site","sites","location","locations","locatie","locaties","point","points","punto","puntos","selected","several","various","multiple","different","diferentes","distintos","varios","varias","verschillende","strategic","strategische","strategically","entire","whole","all","intera","intero","tutta","tutto","toda","todo","across","throughout","ganze","gesamten","capital","hovedstaden","city","town","municipality","municipio","municipal","gemeente","commune","kommune","kommunen","region","regione","regio","province","provincia","provincie","county","district","area","zone","territory","territorio","country","national","land","port","puerto","porto","haven","hafen","harbour","harbor","recinto","portuario","portuaria","portuale"]}'::jsonb,
+       'S-local-78, rule 9.4 v4: the same dock = same maker (Unknown joins a named maker only with the same dock model and place), the same dock model from the product list (an aircraft is no model), the same place by its words (generic words and the agency''s own name are no place; an empty or generic site joins a named one); the count never decides; an undated dock proof joins a dated dock fact.'
+  from public.rule_version where rule = 'claim_key' and program = 'dfr';

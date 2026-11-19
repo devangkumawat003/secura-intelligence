@@ -4,7 +4,7 @@ import k from "@/shared/kit/kit.module.css";
 import { SectionCard } from "@/shared/ui/section-card";
 import type { PageAi } from "../../server/pages/suggestions";
 
-const QUESTION_WORDS: Record<string, string> = { dock: "Dock", stage: "Stage", money: "Money", people: "Who leads", date: "Date" };
+const QUESTION_WORDS: Record<string, string> = { dock: "Dock", stage: "Stage", money: "Money", people: "Champion", date: "Date" };
 
 /**
  * Page viewer › what the reader proposed but a check refused. The AI suggestions themselves (status, how each compares

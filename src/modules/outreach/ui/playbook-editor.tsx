@@ -141,7 +141,7 @@ export function PlaybookEditor({
         <Field label="Playbook">
           <Input value={name} onChange={(e) => setName(e.target.value)} required maxLength={200} />
         </Field>
-        <Field label="Fits">
+        <Field label="Audience">
           <Select value={fitsViewId} onChange={(e) => setFitsViewId(e.target.value)} placeholder="No saved view" options={views.map((v) => ({ value: v.id, label: v.name }))} />
         </Field>
         <Field label="Status">

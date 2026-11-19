@@ -143,19 +143,27 @@ export function isDockServiceCompany(name: string): boolean {
 }
 
 /**
- * Owner decision, 11 Nov 2026: "a DJI dock-only aircraft counts as a dock". Kept as it stands; the 18 Nov web check
- * found the Matrice 4D / 4TD are also sold without a dock (`soldWithoutDock`), for the owner to decide on.
+ * Owner decision, 19 Nov 2026 (replaces the 11 Nov rule "a DJI dock-only aircraft counts as a dock"): "don't treat dock
+ * aircraft as docks; [a dock] should have the name dock or dock-related words". An aircraft name (Matrice 3TD, M4TD,
+ * M5TD…) never proves a dock by itself; it still tells WHICH maker's dock it is when the words also name a dock
+ * (`namesDockMaker`).
  */
-export const DOCK_AIRCRAFT_PROVES_DOCK = true;
+export const DOCK_AIRCRAFT_PROVES_DOCK = false;
 
-/** True when the product, by itself, says there is a dock. */
+/** True when the product, by itself, says there is a dock: a dock product (DJI's or another maker's), never an aircraft. */
 export function provesDock(p: DockProduct): boolean {
   if (p.kind === "dji_dock" || p.kind === "other_dock") return true;
-  if (p.kind === "dji_dock_aircraft") return DOCK_AIRCRAFT_PROVES_DOCK || !p.soldWithoutDock;
+  if (p.kind === "dji_dock_aircraft") return DOCK_AIRCRAFT_PROVES_DOCK;
   return false;
 }
 
-/** The dock products and dock aircraft spellings, for the stage scope's word list. */
+/**
+ * True when the product tells whose dock it is: a dock, or an aircraft that flies only from that maker's dock ("a DJI
+ * Dock 2 with the Matrice 3TD" → DJI). Used for the maker only, once other words name the dock (owner, 19 Nov 2026).
+ */
+export const namesDockMaker = (p: DockProduct): boolean => provesDock(p) || p.kind === "dji_dock_aircraft";
+
+/** The dock product spellings (docks only, owner 19 Nov 2026), for the stage scope's word list. */
 export const DOCK_PRODUCT_WORDS: readonly string[] = DOCK_PRODUCTS.filter(provesDock).flatMap((p) => p.aliases);
 
 /**

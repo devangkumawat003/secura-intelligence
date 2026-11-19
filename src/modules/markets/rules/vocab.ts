@@ -19,7 +19,7 @@ export type CountryFactSection = (typeof COUNTRY_FACT_SECTIONS)[number];
 export const SECTION_WORDS: Record<CountryFactSection, string> = {
   basics: "Country basics",
   procurement: "Procurement rules",
-  approvers: "Who decides",
+  approvers: "Approvers", // procurement approval authority
   thresholds: "Thresholds",
   money_band: "Money bands",
   flight: "Flight rules",

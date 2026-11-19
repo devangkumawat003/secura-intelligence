@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DOCK_AIRCRAFT_PROVES_DOCK, isDockServiceCompany, productOf, productsIn, provesDock } from "./dock-models";
+import { DOCK_AIRCRAFT_PROVES_DOCK, DOCK_PRODUCT_WORDS, isDockServiceCompany, namesDockMaker, productOf, productsIn, provesDock } from "./dock-models";
 
 describe("productsIn: dock products, dock aircraft and what is not a dock", () => {
   it.each([
@@ -49,13 +49,25 @@ describe("productsIn: dock products, dock aircraft and what is not a dock", () =
 });
 
 describe("provesDock", () => {
-  it("a dock, another maker's dock and (owner, 11 Nov 2026) a DJI dock aircraft prove a dock; drones never do", () => {
+  it("a dock and another maker's dock prove a dock; a dock aircraft (owner, 19 Nov 2026) and drones never do", () => {
+    expect(DOCK_AIRCRAFT_PROVES_DOCK).toBe(false);
     expect(provesDock(productOf("DJI Dock 4")!)).toBe(true); // safe: the table above checks this match
     expect(provesDock(productOf("Skydio Dock")!)).toBe(true); // safe: matched above
-    expect(provesDock(productOf("Matrice 5TD")!)).toBe(true); // safe: matched above
-    expect(provesDock(productOf("M4TD")!)).toBe(DOCK_AIRCRAFT_PROVES_DOCK); // safe: matched above
+    expect(provesDock(productOf("Matrice 5TD")!)).toBe(false); // safe: matched above
+    expect(provesDock(productOf("M3TD")!)).toBe(false); // safe: matched above
+    expect(provesDock(productOf("M4TD")!)).toBe(false); // safe: matched above
     expect(provesDock(productOf("Mavic 3T")!)).toBe(false); // safe: matched above
     expect(provesDock(productOf("Skywall")!)).toBe(false); // safe: matched above
+  });
+  it("a dock aircraft still names the maker; a hand-flown drone does not", () => {
+    expect(namesDockMaker(productOf("Matrice 5TD")!)).toBe(true); // safe: matched above
+    expect(namesDockMaker(productOf("DJI Dock 2")!)).toBe(true); // safe: matched above
+    expect(namesDockMaker(productOf("Mavic 3T")!)).toBe(false); // safe: matched above
+  });
+  it("the dock product words hold docks only, no aircraft", () => {
+    expect(DOCK_PRODUCT_WORDS).toContain("dji dock 3");
+    expect(DOCK_PRODUCT_WORDS).not.toContain("m3td");
+    expect(DOCK_PRODUCT_WORDS).not.toContain("matrice 4td");
   });
   it("the Matrice 4D / 4TD are marked as sold without a dock; the 5TD is not", () => {
     expect(productOf("M4TD")?.soldWithoutDock).toBe(true);

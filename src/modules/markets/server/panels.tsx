@@ -571,7 +571,7 @@ async function ProcurementBody({ row, facts, canDecide, canPropose }: { row: Cou
     { key: "procedure", header: "Procedure", cell: (f) => f.fact },
     {
       key: "who",
-      header: "Who decides",
+      header: "Approvers",
       cell: (f) => (
         <Stack gap={1}>
           <span>{f.whoDecides ?? ""}</span>
@@ -594,9 +594,9 @@ async function ProcurementBody({ row, facts, canDecide, canPropose }: { row: Cou
         </Stack>
       ),
     },
-    { key: "who", header: "Who can buy", cell: (f) => f.whoCanBuy ?? "Not found yet" },
+    { key: "who", header: "Eligible buyers", cell: (f) => f.whoCanBuy ?? "Not found yet" },
     { key: "value", header: "Value and term", cell: (f) => [f.value, f.term].filter(Boolean).join(" · ") || "Not found yet" },
-    { key: "holders", header: "Holders", cell: (f) => (f.holderAccount ? <TextLink href={`/accounts/${f.holderAccount.id}`}>{f.holderAccount.name}</TextLink> : (f.holders ?? "Not found yet")) },
+    { key: "holders", header: "Suppliers", cell: (f) => (f.holderAccount ? <TextLink href={`/accounts/${f.holderAccount.id}`}>{f.holderAccount.name}</TextLink> : (f.holders ?? "Not found yet")) },
   ];
   const pendingBands = bands.filter((b) => b.status === "proposed");
   return (
@@ -615,7 +615,7 @@ async function ProcurementBody({ row, facts, canDecide, canPropose }: { row: Cou
               howToRead={[
                 { term: "Amount, excluding VAT", text: "The contract value band, as the source states it." },
                 { term: "Procedure", text: "How a public body must buy within that band." },
-                { term: "Who decides", text: "Who signs off a purchase in that band, with the quote and the saved page it comes from. Pending review means nobody has accepted the row yet." },
+                { term: "Approvers", text: "Who signs off a purchase in that band, with the quote and the saved page it comes from. Pending review means nobody has accepted the row yet." },
               ]}
             />
             {pendingBands.length && canDecide ? (
@@ -633,9 +633,9 @@ async function ProcurementBody({ row, facts, canDecide, canPropose }: { row: Cou
         ) : (
           <DataTable caption="Frameworks" columns={fwCols} rows={frameworks} rowKey={(f) => f.id} howToRead={[
             { term: "Framework", text: "A drone framework agreement, with the quote and saved page it comes from. Pending review means nobody has accepted it yet. A call-off usually has no award notice, so call-offs show up in annual reports and news rather than on TED." },
-            { term: "Who can buy", text: "Which public bodies may call off from the framework; Not found yet when the source does not say." },
+            { term: "Eligible buyers", text: "Which public bodies may call off from the framework; Not found yet when the source does not say." },
             { term: "Value and term", text: "The framework's value and how long it runs; Not found yet when the source does not say." },
-            { term: "Holders", text: "The suppliers on the framework, linked when they are an account; Not found yet when unknown." },
+            { term: "Suppliers", text: "The suppliers on the framework, linked when they are an account; Not found yet when unknown." },
           ]} />
         )}
       </Section>
@@ -725,14 +725,14 @@ async function MarketTab({ row }: { row: CountryMarketRow }) {
     },
     { key: "evidence", header: "Evidence", cell: (d) => <EvidenceLine value={d.evidence} setByHand={d.setByHand} /> },
     { key: "stage", header: "Dock stage", cell: (d) => (d.stage ? d.stage[0]?.toUpperCase() + d.stage.slice(1) : "Not known yet") },
-    { key: "means", header: "What it means for us", cell: (d) => d.nextAction ?? "" },
+    { key: "means", header: "Next step", cell: (d) => d.nextAction ?? "" },
   ];
   const docksHowTo = [
     { term: "Account", text: "An account in this country with a dock fact of its own, counted once in the table of its strongest proof: DJI Verified, then DJI not Verified, then a competitor, then maker not named. Sorted by name." },
     { term: "Dock", text: "The maker, model and number of docks from the fact behind the row. A DJI dock at a parent account shows below; it never counts for this account." },
     { term: "Evidence", text: "Verified, Likely, Single weak source or Sources disagree for that fact; a word set by hand says so." },
     { term: "Dock stage", text: "How far the account's dock or DFR programme has got, from facts about the dock only; Not known yet when no fact says." },
-    { term: "What it means for us", text: "The next step written on that fact, when there is one." },
+    { term: "Next step", text: "The next step written on that fact, when there is one." },
   ];
   const dji = docks.filter((d) => d.dockClass === "dji_verified" || d.dockClass === "dji_not_verified");
   const unnamed = docks.filter((d) => d.dockClass === "maker_not_named");
@@ -809,14 +809,14 @@ async function MarketTab({ row }: { row: CountryMarketRow }) {
           caption="Resellers"
           columns={[
             { key: "name", header: "Reseller", cell: (r: (typeof resellers)[number]) => <TextLink href={`/accounts/${r.accountId}`}>{r.name}</TextLink> },
-            { key: "says", header: "What the sources say", cell: (r) => (r.resellsFor ? `Resells ${r.resellsFor}` : "") },
+            { key: "says", header: "Brands", cell: (r) => (r.resellsFor ? `Resells ${r.resellsFor}` : "") },
           ]}
           rows={resellers}
           rowKey={(r) => r.accountId}
           empty={<Small>No reseller recorded yet.</Small>}
           howToRead={[
             { term: "Reseller", text: "A reseller account based in this country, or recorded as reselling to an account here; opens the account. Sorted by name." },
-            { term: "What the sources say", text: "The makers it is recorded as reselling now; empty when none is recorded." },
+            { term: "Brands", text: "The makers it is recorded as reselling now; empty when none is recorded." },
           ]}
         />
       </Section>
@@ -886,7 +886,7 @@ async function SourcesTab({ row, searchParams }: { row: CountryMarketRow; search
           </PlainList>
         )}
       </Section>
-      <Section title="Also used" id="also-used">
+      <Section>
         <PlainList>
           <li>
             <TextLink href="/settings/data-sources">Every Europe source</TextLink>

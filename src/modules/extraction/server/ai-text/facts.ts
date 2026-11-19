@@ -35,10 +35,10 @@ const claimRow = z.object({
   confidence: z.string(),
   confidence_override: z.string().nullable(),
   updated_at: z.string(),
-  claim_evidence: z.array(z.object({ quote: z.string(), quote_translation: z.string().nullable(), stance: z.string() })),
+  claim_evidence: z.array(z.object({ quote: z.string(), quote_translation: z.string().nullable(), stance: z.string(), source_item_id: z.uuid().nullable().optional() })),
 });
 
-const COLUMNS = "id, claim_type, subject_account_id, subject_person_id, value, stage, confidence, confidence_override, updated_at, claim_evidence(quote, quote_translation, stance)";
+const COLUMNS = "id, claim_type, subject_account_id, subject_person_id, value, stage, confidence, confidence_override, updated_at, claim_evidence(quote, quote_translation, stance, source_item_id)";
 
 function short(s: string, n: number): string {
   const t = s.replace(/\s+/g, " ").trim();
@@ -50,10 +50,15 @@ async function toFacts(db: Db, rows: z.infer<typeof claimRow>[], accountNames: M
   if (usable.length === 0) return [];
   const ids = usable.map((r) => r.id);
   const personIds = [...new Set(usable.map((r) => r.subject_person_id).filter((x): x is string => !!x))];
-  const [dates, people] = await Promise.all([
+  // CRM calls and notes (S-local-82): the page reader may read them, but their quotes never go into another prompt.
+  const evidenceItems = [...new Set(usable.flatMap((r) => r.claim_evidence.map((e) => e.source_item_id).filter((x): x is string => !!x)))];
+  const [dates, people, crm] = await Promise.all([
     db.from("v_claim_dates").select("claim_id, known_date, event_date").in("claim_id", ids),
     personIds.length ? db.from("person").select("id, full_name").in("id", personIds) : Promise.resolve({ data: [], error: null }),
+    evidenceItems.length ? db.from("source_item").select("id").in("id", evidenceItems.slice(0, 1000)).in("capture_kind", ["crm", "crm_call", "crm_note"]) : Promise.resolve({ data: [], error: null }),
   ]);
+  if (crm.error) throw new Error(`CRM items: ${crm.error.message}`);
+  const crmItems = new Set((crm.data ?? []).map((c) => c.id));
   if (dates.error) throw new Error(`fact dates: ${dates.error.message}`);
   if (people.error) throw new Error(`people: ${people.error.message}`);
   const known = new Map((dates.data ?? []).map((d) => [d.claim_id ?? "", d.known_date]));
@@ -77,7 +82,7 @@ async function toFacts(db: Db, rows: z.infer<typeof claimRow>[], accountNames: M
           value,
         })
       : `${accountName ?? personName ?? "This organisation"}: a ${r.claim_type.replace(/_/g, " ")} fact.`;
-    const ev = r.claim_evidence.find((e) => e.stance === "supports");
+    const ev = r.claim_evidence.find((e) => e.stance === "supports" && !(e.source_item_id && crmItems.has(e.source_item_id)));
     const quote = ev ? short(ev.quote_translation ?? ev.quote, 240) : null;
     const who = personName && !sentence.includes(personName) ? ` (about ${personName})` : "";
     const atWhere = accountName && (r.claim_type === "person_role" || r.claim_type === "appearance") ? ` At ${accountName}.` : "";

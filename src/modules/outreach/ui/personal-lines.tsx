@@ -11,7 +11,7 @@ import { approvePersonalFieldsAction, rejectPersonalFieldsAction } from "../serv
 export function PersonalLinesActions({ id, name, openingLine, whyNow, status }: { id: string; name: string; openingLine: string | null; whyNow: string | null; status: "proposed" | "approved" | null }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--s2)", alignItems: "center" }}>
-      <Modal trigger={status === "approved" ? "Edit" : "Approve"} triggerVariant="text" title={`Opening line and Why now for ${name}`} description="Approved lines fill the playbook's variables for this contact. Nothing is sent from this app.">
+      <Modal trigger={status === "approved" ? "Edit" : "Approve"} triggerVariant="text" title={`Opening line and Trigger event for ${name}`} description="Approved lines fill the playbook's variables for this contact. Nothing is sent from this app.">
         {(close) => (
           <ActionForm action={approvePersonalFieldsAction} onDone={close}>
             {(pending) => (
@@ -20,7 +20,7 @@ export function PersonalLinesActions({ id, name, openingLine, whyNow, status }: 
                 <Field label="Opening line">
                   <TextArea name="opening_line" defaultValue={openingLine ?? ""} maxLength={400} rows={3} />
                 </Field>
-                <Field label="Why now">
+                <Field label="Trigger event">
                   <TextArea name="why_now" defaultValue={whyNow ?? ""} maxLength={400} rows={3} />
                 </Field>
                 <div style={{ display: "flex", gap: "var(--s2)", justifyContent: "flex-end" }}>

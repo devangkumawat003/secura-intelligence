@@ -31,6 +31,7 @@ import type { FactGroupView } from "../../server/fact-groups";
 import type { ReviewGroupView } from "../../server/review-types";
 import { FACT_REVIEW_WORDS as F, FIELD_LABELS, REVIEW_LABELS } from "./labels";
 import { EditModal, Highlighted, RejectModal, WhoIsThis, useAfter, wordsBlocks } from "./review-kit";
+import { secondReaderLine } from "./second-reader";
 
 const W = V7_REVIEW_WORDS.account;
 const QUESTIONS: ReviewQuestion[] = ["dock", "stage", "money", "people", "date"];
@@ -263,8 +264,9 @@ function FactRow({ group: g, accountId }: { group: FactGroupView; accountId: str
   const [pending, run] = useRun();
   const lead = g.lead;
   const pages = [lead, ...g.others];
-  const note = pages.flatMap((p) => p.answers).find((a) => a.verifierNote)?.verifierNote ?? null;
-  const flagged = g.verdict === "wrong" || g.verdict === "not_supported";
+  // The second reader's verdict and reason on every row (S-local-59): red when Wrong / Not supported, muted otherwise.
+  const second = secondReaderLine(g.verdict, pages.flatMap((p) => p.answers));
+  const flagged = second.flagged;
   const needPerson = lead.blocker?.problem === "need_person";
   const canEdit = lead.editable.length > 0 && g.question !== "date" && !needPerson && g.status !== "known";
   const newest = formatDay(g.newestSeen);
@@ -275,7 +277,7 @@ function FactRow({ group: g, accountId }: { group: FactGroupView; accountId: str
   const attention = [
     blocked && lead.blocker ? (lead.blocker.problem === "date_only" ? REVIEW_LABELS.dateOnly : lead.blocker.message) : null,
     lead.dateLeftOpen ? REVIEW_LABELS.dateOtherPage : null,
-    flagged ? `${F.secondDisagrees}${note ? `: ${note}` : "."}` : null,
+    flagged ? second.text : null,
   ].filter((l): l is string => l !== null);
   return (
     <div id={anchorOf(g)} style={{ ...rowPad, display: "flex", gap: "var(--s3)", alignItems: "flex-start", flexWrap: "wrap" }}>
@@ -290,6 +292,7 @@ function FactRow({ group: g, accountId }: { group: FactGroupView; accountId: str
             <Tag tone={STATUS_TONE[g.status]}>{F.status[g.status]}</Tag>
           </div>
           <AttentionNote lines={attention} />
+          {flagged ? null : <Small>{second.text}</Small>}
           {g.priority ? <Small>{`${V7_SIGNAL_WORDS.whyItMatters}: ${V7_SIGNAL_WORDS.priorityRules[g.priority]}`}</Small> : null}
           {g.matchedClaim ? (
             <Small>

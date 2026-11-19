@@ -1,7 +1,7 @@
 import "server-only";
 import Link from "next/link";
 import { connection } from "next/server";
-import { Card, DataTable, EmptyState, FilterBar, LinkButton, Muted, Num, PageHeader, Pager, Small, Tabs, Tag, TextLink, listParams, type Column } from "@/shared/kit";
+import { Card, DataTable, EmptyState, FilterBar, LinkButton, Muted, Num, PageHeader, Pager, Small, Tabs, Tag, TextLink, listParams, parseSort, sortRows, tableSort, type Column } from "@/shared/kit";
 import { countryName, getScopeCountry } from "@/shared/shell/scope";
 import { Icon } from "@/shared/shell/icons";
 import { V7_EVENT_WORDS as W7 } from "@/shared/ui/words";
@@ -99,8 +99,8 @@ function EventCardView({ e }: { e: EventCard }) {
   return (
     <section className={st.card} data-partners={e.partners.length ? "yes" : undefined} aria-label={e.title}>
       <div className={st.cardTop}>
-        <SegmentToggles seriesId={e.seriesId} segments={e.segments} />
         <span className={st.dates}>{dates}</span>
+        <SegmentToggles seriesId={e.seriesId} segments={e.segments} />
       </div>
       <div className={st.titleBlock}>
         <Link href={href} className={st.cardTitle}>
@@ -109,16 +109,11 @@ function EventCardView({ e }: { e: EventCard }) {
         <span style={{ color: "var(--muted)" }}>{place(e.city, e.countryCode) || W7.notFound}</span>
         <Small>{W.seriesLine(cadence, e.ordinal)}</Small>
       </div>
-      {e.partners.length ? (
-        <div className={st.partnerBox}>
-          <span className={st.partnerBoxTitle}>{W.partnersAttending}</span>
-          <PartnerChips partners={e.partners} />
-        </div>
-      ) : (
-        <div className={st.noPartner}>
-          <Small>{W.noPartner}</Small>
-        </div>
-      )}
+      {/* Same block on every card, so cards line up whether or not a partner is known. */}
+      <div className={st.partnerBox}>
+        <span className={st.partnerBoxTitle}>{W.partnersAttending}</span>
+        {e.partners.length ? <PartnerChips partners={e.partners} /> : <Small>{W.noPartner}</Small>}
+      </div>
       <div className={st.facts}>
         {e.speakers ? (
           <span>
@@ -129,9 +124,10 @@ function EventCardView({ e }: { e: EventCard }) {
         )}
         {e.accounts ? (
           <span>
-            <b>{e.accounts.toLocaleString("en-GB")}</b> <Muted>of our accounts</Muted>
+            <b>{e.accounts.toLocaleString("en-GB")}</b> <Muted>{e.accounts === 1 ? "account" : "accounts"}</Muted>
           </span>
         ) : null}
+        {e.customers || e.openDeals || e.mqls ? <b>{W.accountMix(e.customers, e.openDeals, e.mqls)}</b> : null}
       </div>
       <div className={st.cardFoot}>
         <AttendingSelect editionId={e.id} decision={e.decision} />
@@ -291,8 +287,23 @@ async function calendarView(f: EventsFilters, lp: ReturnType<typeof listParams>)
 
 const yearOrDay = (x: { start: string | null; year: number | null }) => (x.start ? dateRange(x.start, null) : x.year ? String(x.year) : null);
 
+/** What each Series column sorts by (dates as ISO text or the year; empty sorts last). */
+const SERIES_SORT: Record<string, (r: SeriesRowV8) => string | number | null> = {
+  series: (r) => r.name,
+  seg: (r) => (r.segments.length ? r.segments.join(",") : null),
+  cadence: (r) => W7.cadence[r.cadence],
+  editions: (r) => r.editions,
+  last: (r) => r.latest.start ?? (r.latest.year ? String(r.latest.year) : null),
+  next: (r) => r.next.start ?? (r.next.year ? String(r.next.year) : null),
+  people: (r) => r.people,
+  accounts: (r) => r.accounts,
+  partners: (r) => r.partners,
+};
+
 async function seriesView(f: EventsFilters, lp: ReturnType<typeof listParams>) {
-  const rows = await getSeriesListV8(f);
+  const sort = parseSort(lp, Object.keys(SERIES_SORT), { key: "editions", dir: "desc" });
+  const all = await getSeriesListV8(f);
+  const rows = sortRows(all, SERIES_SORT[sort.key] ?? SERIES_SORT.editions!, sort.dir); // editions always exists
   const shown = rows.slice(lp.offset, lp.offset + lp.pageSize);
   const cols: Column<SeriesRowV8>[] = [
     {
@@ -309,13 +320,15 @@ async function seriesView(f: EventsFilters, lp: ReturnType<typeof listParams>) {
     },
     { key: "seg", header: W.seriesCol.segment, cell: (r) => (r.segments.length ? <SegmentTags segments={r.segments} /> : <Muted>{W.segmentNotSet}</Muted>) },
     { key: "cadence", header: W.seriesCol.cadence, cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{W7.cadence[r.cadence]}</span> },
-    { key: "editions", header: W.seriesCol.editions, align: "right", cell: (r) => <Num>{r.editions}</Num> },
-    { key: "last", header: W.seriesCol.last, cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{yearOrDay(r.latest) ?? <Muted>{W7.notFound}</Muted>}</span> },
+    { key: "editions", header: W.seriesCol.editions, align: "right", sortFirst: "desc", cell: (r) => <Num>{r.editions}</Num> },
+    { key: "last", header: W.seriesCol.last, sortFirst: "desc", cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{yearOrDay(r.latest) ?? <Muted>{W7.notFound}</Muted>}</span> },
     { key: "next", header: W.seriesCol.next, cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{yearOrDay(r.next) ?? <Muted>{W7.notFound}</Muted>}</span> },
-    { key: "people", header: W.seriesCol.people, align: "right", cell: (r) => <Num>{r.people}</Num> },
-    { key: "accounts", header: W.seriesCol.accounts, align: "right", cell: (r) => <Num>{r.accounts}</Num> },
-    { key: "partners", header: W.seriesCol.partners, align: "right", cell: (r) => (r.partners ? <Num>{r.partners}</Num> : <Muted>0</Muted>) },
+    { key: "people", header: W.seriesCol.people, align: "right", sortFirst: "desc", cell: (r) => (r.people ? <Num>{r.people}</Num> : <Muted>0</Muted>) },
+    { key: "accounts", header: W.seriesCol.accounts, align: "right", sortFirst: "desc", cell: (r) => (r.accounts ? <Num>{r.accounts}</Num> : <Muted>0</Muted>) },
+    { key: "partners", header: W.seriesCol.partners, align: "right", sortFirst: "desc", cell: (r) => (r.partners ? <Num>{r.partners}</Num> : <Muted>0</Muted>) },
   ];
+  const sortedBy = cols.find((c) => c.key === sort.key)?.header;
+  const sortNote = typeof sortedBy === "string" ? `sorted by ${sortedBy.toLowerCase()}, ${sort.dir === "asc" ? "ascending" : "descending"}` : undefined;
   return (
     <DataTable
       title={W.seriesCol.series}
@@ -325,8 +338,19 @@ async function seriesView(f: EventsFilters, lp: ReturnType<typeof listParams>) {
       rows={shown}
       rowKey={(r) => r.id}
       empty={<EmptyState title={W7.noSeries}>{W.noUpcomingText}</EmptyState>}
-      foot={rows.length ? <Pager page={lp.page} pageSize={lp.pageSize} total={rows.length} hrefFor={(p) => lp.href({ page: p })} sortNote="most editions first" /> : undefined}
-      howToRead={W.seriesHowTo}
+      sort={tableSort(lp, sort)}
+      foot={rows.length ? <Pager page={lp.page} pageSize={lp.pageSize} total={rows.length} hrefFor={(p) => lp.href({ page: p })} sortNote={sortNote} /> : undefined}
+      howToRead={[
+        { term: "Series", text: "The recurring event, for example The Emergency Tech Show, with its usual city; an edition is one year of it. Contacts, Accounts and Partners attending add up every edition saved in the app." },
+        { term: "Segment", text: "The public-safety segments the series is for; Not set when nobody has chosen one." },
+        { term: "Cadence", text: "How often the series runs: Yearly, Every 2 years, Irregular or Once." },
+        { term: "Editions", text: "How many editions of the series are saved in the app. The table lists the series with the most editions first." },
+        { term: "Last edition", text: "The date, or the year, of the newest edition that is past; Not found yet when none is saved." },
+        { term: "Next edition", text: "The date, or the year, of the next expected or confirmed edition that has not ended; Not found yet when none is saved." },
+        { term: "Contacts", text: "People seen at any edition who hold a current job at one of our accounts, each counted once. Appearances still pending review count; undone ones do not." },
+        { term: "Accounts", text: "Our accounts at any edition, through one of their people or listed as an organisation, each counted once." },
+        { term: "Partners attending", text: "Partners found on the programme or exhibitor list of any edition, each counted once." },
+      ]}
     />
   );
 }

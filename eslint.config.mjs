@@ -3,6 +3,7 @@ import path from "node:path";
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import secura from "./eslint-rules/secura.mjs";
 
 /**
  * Module boundaries (PRD 14.3/14.4): code may import another module only
@@ -65,10 +66,36 @@ const boundaryRules = [
   })),
 ];
 
+/**
+ * Remediation plan Phase 6 (19 Nov 2026): guardrails for the audit's five bug patterns (eslint-rules/secura.mjs).
+ * Violations that existed when the rules were switched on are frozen in eslint-suppressions.json; new code must pass.
+ * After fixing a frozen site run `npm run lint:prune`.
+ */
+const guardrails = [
+  {
+    files: ["src/**/*.{ts,tsx,mts}", "scripts/**/*.{ts,tsx,mts}"],
+    ignores: ["**/*.test.ts", "**/*.test.tsx"],
+    plugins: { secura },
+    rules: {
+      "secura/no-limit-over-max-rows": "error",
+      "secura/in-list-chunked": "error",
+      "secura/select-all-ordered": "error",
+      "secura/db-error-checked": "error",
+      "secura/no-swallowed-db-error": "error",
+      "secura/job-begin-via-with-job": "error",
+    },
+  },
+  // withJob / beginJob (src/shared/jobs.ts) is the one place that calls job_begin / job_finish.
+  // Allow-list: crm/server/sync.ts checks every outcome and finishes on every path, but has no heartbeat yet; it is
+  // owned by the CRM work in progress (19 Nov 2026). TODO(remediation Phase 6): move it to withJob, then drop this line.
+  { files: ["src/shared/jobs.ts", "src/modules/crm/server/sync.ts"], rules: { "secura/job-begin-via-with-job": "off" } },
+];
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   ...boundaryRules,
+  ...guardrails,
   {
     rules: {
       "@typescript-eslint/no-explicit-any": "error",

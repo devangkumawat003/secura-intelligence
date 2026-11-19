@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import type { Json } from "@/shared/db/types";
 import { ANSWER_REJECT_WORDS, checkAnswerSet, type CheckedAnswer } from "../rules/answer-check";
+import { limitCrmAnswers } from "../rules/crm-scope";
 import { answerSetSchema } from "../rules/answer-schema";
 import { aiGroupKey } from "../rules/group-key";
 import { foldForMatch } from "../rules/grounding";
@@ -61,10 +62,10 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
     dropped: [],
     costUsd: 0,
   });
-  const { data: item } = await db.from("source_item").select("id, url, snapshot_path, source_id").eq("id", itemId).maybeSingle();
+  const { data: item } = await db.from("source_item").select("id, url, snapshot_path, source_id, capture_kind").eq("id", itemId).maybeSingle();
   if (!item) return empty("failed", "The page was not found.");
   const enabled = await db.rpc("ai_enabled", { p_step: "verifier", p_source_id: item.source_id ?? undefined });
-  if (!enabled.data) throw new AiOffError("The second reviewer is switched off.");
+  if (!enabled.data) throw new AiOffError("Verification is switched off.");
 
   const { data: rows, error } = await db
     .from("research_answer")
@@ -81,7 +82,7 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
 
   const prompt = await livePrompt(db, "verifier");
   const model = modelFor(opts.config, "verifier", prompt.model);
-  if (!model) throw new AiOffError("No verifier model is set (AI_MODEL_VERIFIER).");
+  if (!model) throw new AiOffError("AI is not set up for this step. An admin sets it in Settings \u203a AI features.");
   const runId = await beginRun(db, { step: "verifier", promptVersionId: prompt.id, model, sourceItemId: itemId, trigger: opts.trigger });
   const dropped: DroppedRow[] = [];
   // From v2 the second reader is told who each agency is (identity only, never its facts; owner, 18 Nov 2026).
@@ -160,6 +161,9 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
       });
       const check = checkAnswerSet(set, () => text, await loadProofQuoteParams(db));
       for (const r of check.rejected) dropped.push({ question: r.row.question, field: r.row.field, value: scalar(r.row.value), reason: ANSWER_REJECT_WORDS[r.reason], detail: r.detail ?? null });
+      // FlytForce calls and notes (S-local-82): agency facts and job roles only, as in the reader.
+      const scoped = limitCrmAnswers(check.ok, item.capture_kind);
+      for (const d of scoped.dropped) dropped.push({ question: d.row.question, field: d.row.field, value: scalar(d.row.value), reason: d.reason, detail: null });
       const propose = async (row: CheckedAnswer, index: number) => {
         const who = row.question === "people" && row.person ? pagePeople.get(row.person) : undefined;
         if (row.question === "people" && (!who || who.kind === "dropped")) {
@@ -187,19 +191,19 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
           p_group_key: aiGroupKey({ runId, ownerId: account.id, group: personKey ? `${row.group ?? "missed"}:${personKey}` : (row.group ?? "missed"), index }),
           p_ai_run_id: runId,
           p_verifier_verdict: "missed",
-          p_verifier_note: "Found by the second reader.",
+          p_verifier_note: "Found by verification.",
         });
         if (e) dropped.push({ question: row.question, field: row.field, value: scalar(row.value), reason: "could not be proposed", detail: e.message });
         else missedProposed++;
       };
-      for (const [index, row] of check.ok.entries()) await propose(row, index);
+      for (const [index, row] of scoped.ok.entries()) await propose(row, index);
     }
 
     await finishRun(db, runId, { status: "succeeded", tokensIn: out.tokensIn, tokensOut: out.tokensOut, costUsd: out.costUsd, proposals: missedProposed, dropped });
     return {
       runId,
       status: "succeeded",
-      message: `Second reader: ${counts.ok} ok, ${counts.wrong} wrong, ${counts.notSupported} not supported, ${missedProposed} missed item${missedProposed === 1 ? "" : "s"} proposed.`,
+      message: `Verification: ${counts.ok} ok, ${counts.wrong} wrong, ${counts.notSupported} not supported, ${missedProposed} missed item${missedProposed === 1 ? "" : "s"} proposed.`,
       verdicts: counts,
       reasons,
       missedProposed,
@@ -209,6 +213,6 @@ export async function verifyPage(db: Db, itemId: string, opts: { config: AiProvi
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     await finishRun(db, runId, { status: "failed", dropped, error: message });
-    return { ...empty("failed", `The second reader failed: ${message}`, runId), dropped };
+    return { ...empty("failed", `Verification failed: ${message}`, runId), dropped };
   }
 }

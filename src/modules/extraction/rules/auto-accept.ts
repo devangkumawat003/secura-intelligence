@@ -8,7 +8,7 @@
  */
 
 import { dockWordsIn } from "@/modules/claims";
-import { describesInstalledDrone } from "@/shared/dock-models";
+import { describesInstalledDrone, productOf } from "@/shared/dock-models";
 
 export type AutoAcceptSkip =
   | "not_a_dock"
@@ -42,16 +42,16 @@ export type FactCandidate = {
 };
 
 /**
- * A dock fact is accepted automatically only when its own words name a dock, a drone-in-a-box or a
- * dock-only aircraft (the stage-scope word list), and any model it gives is itself a dock or dock-only
- * aircraft. Dry run, 18 Nov 2026: the reader had proposed "DJI Air 3S", "Mavic 3T" and "Matrice 300" as
+ * A dock fact is accepted automatically only when its own words name a dock or a drone-in-a-box (the
+ * stage-scope word list; an aircraft name alone is not a dock: owner, 19 Nov 2026), and any model it gives
+ * is itself a dock, or a dock-only aircraft that says which DJI dock the named dock is. Dry run, 18 Nov 2026: the reader had proposed "DJI Air 3S", "Mavic 3T" and "Matrice 300" as
  * DJI docks; those would have become Verified DJI docks and false MQLs. They wait for a person.
  */
 export function looksLikeDock(words: string, model: string | null | undefined): boolean {
   // A drone installed at a fixed place is a docked drone (owner, 18 Nov 2026; `@/shared/dock-models`).
   if (dockWordsIn(words).length === 0 && !describesInstalledDrone(words)) return false;
   const m = model?.trim();
-  if (m && dockWordsIn(m).length === 0) return false;
+  if (m && dockWordsIn(m).length === 0 && productOf(m)?.kind !== "dji_dock_aircraft") return false;
   return true;
 }
 

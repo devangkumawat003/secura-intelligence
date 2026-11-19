@@ -1,6 +1,7 @@
 "use client";
 
-import { ActionForm, Button, ChoiceList, Field, Modal, Select, Small, Stack, TextArea } from "@/shared/kit";
+import { useState } from "react";
+import { ActionForm, Button, ChoiceList, Field, Input, Modal, Select, Small, Stack, TextArea } from "@/shared/kit";
 import { LEAD_WORDS, V7_LEAD_WORDS as W } from "@/shared/ui/words";
 import { DISQUALIFY_REASONS } from "../rules/vocab";
 import { disqualifyLeadFormAction, qualifyLeadFormAction, undoDisqualifyFormAction } from "../server/v7-actions";
@@ -25,6 +26,10 @@ export function QualifyButton({ choices, triggerVariant = "primary" }: { choices
       description: [`${W.modal.dockFact}: ${c.dock.sentence}`, `${W.modal.contact}: ${p.name}${p.title ? `, ${p.title}` : ""}${p.email ? ` · ${p.email}` : ""}`].join(" · "),
     })),
   );
+  const [q, setQ] = useState("");
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  // Every candidate is passed in (no cap); the search narrows the list on screen only.
+  const shown = words.length ? options.filter((o) => words.every((w) => o.label.toLowerCase().includes(w))) : options;
   return (
     <Modal
       trigger={W.qualify}
@@ -38,7 +43,12 @@ export function QualifyButton({ choices, triggerVariant = "primary" }: { choices
         <ActionForm action={qualifyLeadFormAction} onDone={close}>
           {(pending) => (
             <Stack gap={3}>
-              <ChoiceList name="pick" choices={options} defaultValue={options.length === 1 ? options[0]?.value : undefined} />
+              {options.length > 5 ? (
+                <Field label={W.modal.search} hint={<Small>{W.modal.shown(shown.length, options.length)}</Small>}>
+                  <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={W.modal.searchPlaceholder} autoComplete="off" />
+                </Field>
+              ) : null}
+              {shown.length ? <ChoiceList name="pick" choices={shown} defaultValue={options.length === 1 ? options[0]?.value : undefined} /> : <Small>{W.modal.noMatch}</Small>}
               <Field label={W.modal.note}>
                 <TextArea name="note" rows={2} maxLength={500} />
               </Field>

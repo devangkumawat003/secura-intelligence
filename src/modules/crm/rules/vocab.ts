@@ -81,7 +81,7 @@ export const DEFAULT_WARM_PATH_PARAMS: WarmPathParams = {
 // ---------------------------------------------------------------------------
 
 export const WAY_IN_WORDS = {
-  set: { label: "Way in set", hint: "A person wrote the way in for this agency." },
+  set: { label: "Warm introduction set", hint: "A person wrote the warm introduction for this agency." },
   warm: { label: "Warm path available", hint: "Someone who already trusts Secura can introduce us." },
   nearby: { label: "Nearby customer", hint: "A Secura customer in the same region: a peer to mention, nobody to introduce us." },
 } as const satisfies Record<WayIn, { label: string; hint: string }>;
@@ -106,7 +106,7 @@ export const STRENGTH_WORDS = {
 
 export const WARM_PATH_STATUS_WORDS = {
   suggested: "Suggested",
-  used: "Used as way in",
+  used: "Used as the warm introduction",
   not_useful: "Not useful",
   gone: "No longer found",
 } as const satisfies Record<WarmPathStatus, string>;

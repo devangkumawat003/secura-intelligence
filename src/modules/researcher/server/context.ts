@@ -23,6 +23,8 @@ export async function contextLine(ctx: PageContext): Promise<string> {
     }
     if (ctx.itemId) {
       const p = await getSavedPage(ctx.itemId);
+      // A CRM record's title and address are CRM data (S-local-82): never in the Researcher's context.
+      if (p.status === "ok" && /^secura:\/\/crm(?:-call|-note)?\//.test(p.page.url)) return `The person is on a saved CRM record (page id ${p.page.id}); the Researcher does not read CRM records.`;
       if (p.status === "ok") return `The person is on a saved page: "${p.page.title}" (${p.page.url}, language ${p.page.language ?? "unknown"}, page id ${p.page.id}).`;
     }
   } catch {

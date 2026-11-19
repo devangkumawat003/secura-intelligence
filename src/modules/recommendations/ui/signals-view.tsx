@@ -58,7 +58,7 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
   const exportHref = `/signals/export${lp.href({}).replace(/^\/signals/, "")}`;
 
   const columns: Column<SignalListItem>[] = [
-    { key: "date", header: W.columns.date, width: "120px", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.occurredAt ? formatDay(r.occurredAt) : "—"}</span> },
+    { key: "date", header: W.columns.date, width: "120px", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{r.occurredAt ? formatDay(r.occurredAt) : "—"}</span> },
     { key: "type", header: W.columns.type, help: W.typeHelp, cell: (r) => <Tag tone="signals">{r.typeLabel}</Tag> },
     {
       key: "account",
@@ -68,6 +68,8 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
           <Link href={lp.href({ signal: r.key, page: lp.page > 1 ? lp.page : null })} scroll={false} style={{ fontWeight: 600 }}>
             {r.accountLabel}
           </Link>
+          {/* Owner, 18 Nov 2026: the country under every account name. */}
+          {r.countryCode ? <Small>{countryName(r.countryCode)}</Small> : null}
           {r.priority ? (
             <div>
               <PriorityPill />
@@ -130,7 +132,7 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
         }
         howToRead={[
           { term: W.columns.date, text: "When the change happened: the day a notice was published or a waiver issued, the day a stage moved or a contact joined or left. Signals from the last 15 months, newest first, not dated last." },
-          { term: W.columns.type, text: "Set by a rule: Money (tenders), New dock, Competitor, Waiver (a permission to fly, such as a council camera-drone permission), Check needed, Stage moved, Expansion, People or Event." },
+          { term: W.columns.type, text: "Set by a rule: Money (tenders), New dock, Competitor, Waiver (a permission to fly, such as a council camera-drone permission), Sources disagree, Stage change, Expansion, Job change or Event." },
           { term: W.columns.account, text: "The account the signal is about; opens the side panel with the quote and the AI reason. Priority marks only the newest 10 Priority signals; the rest are rolled up by type and country under the Priority view. A name not matched to an account links to Match review." },
           { term: W.columns.what, text: "One line written by code about what changed, such as a tender opened, a Dock stage moved or a contact joined." },
           { term: W.columns.evidence, text: "Written by code: Official record for a tender or waiver, the evidence word and number of sources for a fact, else the account, contact or event record. Pending review means the record is not matched or reviewed yet and does not count as proof." },

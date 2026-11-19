@@ -208,17 +208,18 @@ const cameBackSchema = z.object({
 });
 
 /** Blocked things that came back and wait for a decision, oldest first. */
-export async function listCameBack(limit: number): Promise<CameBackCard[]> {
+export async function listCameBack(limit: number, country: string | null = null): Promise<CameBackCard[]> {
   await requireUser();
   const n = Math.min(Math.max(1, Math.floor(limit)), 100);
   const supabase = await createClient();
-  const { data, error } = await supabase
+  let q = supabase
     .from("v_came_back")
     .select(
       "hit_id, block_id, raw_text, target_kind, strength, label, reason, note, blocked_by_name, blocked_at, source_item_id, item_title, item_url, mention_id, created_at",
-    )
-    .order("created_at", { ascending: true })
-    .limit(n);
+    );
+  // Scope country (S-local-80): the block's country, else the blocked account's; the same filter as review_counts().
+  if (country) q = q.eq("country_code", country);
+  const { data, error } = await q.order("created_at", { ascending: true }).limit(n);
   if (error) throw new Error("Could not load what came back. Try again.");
   return z
     .array(cameBackSchema)

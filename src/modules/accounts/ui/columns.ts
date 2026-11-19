@@ -21,7 +21,7 @@ export const COLUMNS: readonly ColumnDef[] = [
   { key: "facts", label: "Facts", sort: "facts", width: 90, min: 70, shown: true, help: "Accepted facts" },
   { key: "lastFact", label: "Last fact", sort: "last_claim", width: 130, min: 100, shown: true },
   { key: "added", label: "Added", sort: "added", width: 130, min: 100, shown: true },
-  { key: "wayIn", label: "Way in", sort: null, width: 140, min: 90, shown: false },
+  { key: "wayIn", label: "Warm introduction", sort: null, width: 140, min: 90, shown: false },
   { key: "crm", label: "CRM", sort: null, width: 130, min: 80, shown: false },
   { key: "owner", label: "Owner", sort: null, width: 140, min: 90, shown: true },
 ];

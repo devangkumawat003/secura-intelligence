@@ -232,7 +232,7 @@ export async function addEditionAction(fd: FormData): Promise<ActionResult> {
 const publisher = z.enum(PUBLISHER_CHOICES.map((c) => c.value) as [string, ...string[]], { error: "Say who published it." });
 const publisherTier = (v: string) => {
   const c = PUBLISHER_CHOICES.find((x) => x.value === v);
-  return { tier: c?.tier ?? "weak", isPrimaryPublisher: c?.isPrimaryPublisher ?? false } as const;
+  return { tier: c?.tier ?? "strong", isPrimaryPublisher: c?.isPrimaryPublisher ?? false } as const;
 };
 const addEventSchema = z.object({
   eventName: z.string().min(2, "Give the event name.").max(300),
@@ -280,7 +280,7 @@ export async function addEventAction(fd: FormData): Promise<ActionResult> {
               text: [`${d.eventName}${d.city ? `, ${d.city}` : ""}${d.year && !d.eventName.includes(String(d.year)) ? ` (${d.year})` : ""}`, src.howWeKnow].join("\n\n"),
               capturedFrom: "Seen by our team",
               title: `Team note: ${d.eventName}`,
-              tier: "weak",
+              tier: "primary", // S-local-81
               isPrimaryPublisher: false,
             });
     if (!saved.ok) return { ok: false, error: saved.message };

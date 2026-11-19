@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LinkButton, PlainList, PriorityPill, kitStyles as k } from "@/shared/kit";
 import p from "./priority.module.css";
+import { countryName } from "@/shared/shell/scope";
 import { PRIORITY_WORDS as W } from "@/shared/ui/words";
 import type { PriorityAccountsView, SignalLine, StaleRecordRow } from "../server/queries";
 
@@ -60,6 +61,7 @@ export function PriorityAccountsList({ view }: { view: PriorityAccountsView }) {
                   </Link>
                   <div className={p.tags}>
                     {r.priority === "high" ? <PriorityPill label={`${W.columns.priority}: ${W.levels.high}`} /> : <span>{`${W.columns.priority}: ${W.levels[r.priority]}`}</span>}
+                    {r.countryCode ? <span className={p.tag}>{countryName(r.countryCode)}</span> : null}
                     {r.tier ? <span className={p.tag}>{`Tier ${r.tier}`}</span> : null}
                     <span className={p.tag}>{r.qualified ? W.qualified : `${W.columns.qualification}: ${W.qualification(r.missing.length)}`}</span>
                   </div>

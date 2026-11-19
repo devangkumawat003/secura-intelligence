@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
+import { normalizeUrl } from "@/modules/evidence";
 import { checkQuote } from "@/modules/extraction";
 import { readSnapshot } from "@/modules/extraction/server";
 import { requireUser } from "@/shared/auth/session";
@@ -31,7 +32,7 @@ const friendly = (message: string): string => {
 async function pageQuote(itemId: string, quote: string): Promise<{ ok: true; quote: string } | { ok: false; error: string }> {
   const supabase = await createClient();
   const { data: item } = await supabase.from("source_item").select("id, snapshot_path").eq("id", itemId).maybeSingle();
-  if (!item) return { ok: false, error: "That saved page was not found. Paste the page id from its Pages record." };
+  if (!item) return { ok: false, error: "That saved page was not found. Save it first with Add page, then paste its web address." };
   const text = await readSnapshot(supabase, item.snapshot_path);
   if (text === null) return { ok: false, error: "The saved text of this page could not be read, so the quote cannot be checked." };
   const r = checkQuote({ pageText: text, quote });
@@ -39,8 +40,24 @@ async function pageQuote(itemId: string, quote: string): Promise<{ ok: true; quo
   return { ok: true, quote: text.slice(r.start, r.end) };
 }
 
-/** A page id may be pasted as a full id or as a Pages link (/pages/<id>). */
-const pageIdOf = (raw: string): string | null => raw.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)?.[0]?.toLowerCase() ?? null;
+/**
+ * The saved page a person pasted: its web address (the newest saved copy), or a Pages link (/pages/<id>).
+ * Remediation plan Phase 5 item 6: the form never asks for an id.
+ */
+async function pageIdOf(raw: string): Promise<string | null> {
+  const fromLink = raw.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)?.[0]?.toLowerCase();
+  if (fromLink) return fromLink;
+  if (!/^https?:\/\//i.test(raw.trim())) return null;
+  let normalized: string;
+  try {
+    normalized = normalizeUrl(raw);
+  } catch {
+    return null;
+  }
+  const supabase = await createClient();
+  const { data } = await supabase.from("source_item").select("id").eq("normalized_url", normalized).order("fetched_at", { ascending: false }).limit(1);
+  return data?.[0]?.id ?? null;
+}
 
 const factInput = z.object({
   country: cc,
@@ -61,8 +78,8 @@ export async function proposeCountryFactAction(fd: FormData): Promise<ActionResu
     const parsed = factInput.safeParse(Object.fromEntries(fd));
     if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the form." };
     const v = parsed.data;
-    const itemId = pageIdOf(v.page);
-    if (!itemId) return { ok: false, error: "Paste the saved page's id or its Pages link." };
+    const itemId = await pageIdOf(v.page);
+    if (!itemId) return { ok: false, error: "No saved page has that address. Save it first with Add page, then paste its web address." };
     const q = await pageQuote(itemId, v.quote);
     if (!q.ok) return q;
     const supabase = await createClient();
@@ -166,8 +183,8 @@ export async function addFrameworkAction(fd: FormData): Promise<ActionResult> {
     const parsed = frameworkInput.safeParse(Object.fromEntries(fd));
     if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the form." };
     const v = parsed.data;
-    const itemId = pageIdOf(v.page);
-    if (!itemId) return { ok: false, error: "Paste the saved page's id or its Pages link." };
+    const itemId = await pageIdOf(v.page);
+    if (!itemId) return { ok: false, error: "No saved page has that address. Save it first with Add page, then paste its web address." };
     const q = await pageQuote(itemId, v.quote);
     if (!q.ok) return q;
     const supabase = await createClient();

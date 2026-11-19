@@ -6,10 +6,10 @@ import { EditionRecordPanel } from "@/modules/events/server";
 export const metadata: Metadata = { title: "Event" };
 
 /** Edition record › Overview. An old /events/<series id> link redirects to the series record. */
-export default function EditionPage({ params }: PageProps<"/events/[id]">) {
+export default function EditionPage({ params, searchParams }: PageProps<"/events/[id]">) {
   return (
     <Suspense fallback={<EventsLoading />}>
-      <EditionRecordPanel params={params} tab="overview" />
+      <EditionRecordPanel params={params} searchParams={searchParams} tab="overview" />
     </Suspense>
   );
 }

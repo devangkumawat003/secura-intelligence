@@ -22,6 +22,13 @@ function Weekly({ rows }: { rows: WeeklyRow[] }) {
           { key: "qualified", header: W.weekly.qualified, align: "right", cell: (r) => (r.qualified ? <Link href="/leads">{String(r.qualified)}</Link> : "0") },
           { key: "ready", header: W.weekly.ready, align: "right", cell: (r) => (r.ready ? <Link href="/briefs">{String(r.ready)}</Link> : "0") },
         ]}
+        howToRead={[
+          { term: W.week, text: "The Monday the week starts (UTC). The last 8 weeks, newest first." },
+          { term: W.weekly.triaged, text: "Facts triaged that week, from the audit log. Members see 0 here, because only approvers and admins can read the audit log." },
+          { term: W.weekly.accepted, text: "AI suggestions approved that week, with or without changes." },
+          { term: W.weekly.qualified, text: "Leads qualified that week; the number opens Leads." },
+          { term: W.weekly.ready, text: "Briefs marked Ready that week; the number opens Briefs." },
+        ]}
       />
       <Small>{`${W.weekly.outreach}: ${W.weekly.onHold}`}</Small>
     </Stack>
@@ -74,6 +81,13 @@ function Ai({ a }: { a: AiReportView }) {
             { key: "facts", header: W.ai.withFacts, align: "right", cell: (r) => String(r.withFacts) },
             { key: "yield", header: W.ai.yield, align: "right", cell: (r) => pct(r.yield) },
             { key: "cost", header: W.ai.costMonth, align: "right", cell: (r) => usd(r.costMonth) },
+          ]}
+          howToRead={[
+            { term: W.ai.feed, text: "A data source or feed that is switched on, the busiest first. Click it to open the feed." },
+            { term: W.ai.pagesMonth, text: "Pages the feed found in the last 30 days." },
+            { term: W.ai.withFacts, text: "Pages the feed has ever found that back a fact still in use." },
+            { term: W.ai.yield, text: "Pages with a fact divided by every page the feed has ever found; a dash means it has found none." },
+            { term: W.ai.costMonth, text: "What the feed's runs cost since the first of this month, in US dollars." },
           ]}
         />
       )}

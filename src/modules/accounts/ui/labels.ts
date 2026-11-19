@@ -55,7 +55,7 @@ export const CLAIM_TYPE_LABELS: Record<string, string> = {
   "kundali.statement": "Said in public",
   "kundali.past_work": "Past work",
   "kundali.team": "Team",
-  "kundali.network_path": "Who knows them",
+  "kundali.network_path": "Warm introductions",
 };
 
 /** Relationship label from this account's point of view. */
@@ -65,12 +65,16 @@ export function relationshipLabel(relType: string, direction: "out" | "in"): str
     dsp_for: "Drone service provider for",
     uses_vendor: "Uses vendor",
     partner_case_study: "Partner case study with",
+    resells_for: "Resells",
+    resells_in: "Resells in",
   };
   const inbound: Record<string, string> = {
     integrator_for: "Integrator",
     dsp_for: "Drone service provider",
     uses_vendor: "Customer",
     partner_case_study: "Partner case study with",
+    resells_for: "Reseller",
+    resells_in: "Reseller",
   };
-  return (direction === "out" ? out : inbound)[relType] ?? relType;
+  return (direction === "out" ? out : inbound)[relType] ?? "Related account"; // never the raw type
 }

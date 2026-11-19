@@ -4,7 +4,7 @@ import { type ReactNode, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Banner, Button, ControlledModal, DataTable, Disclosure, Field, FilterBar, H3, Input, KeyFields, Pager, PlainList, Stack, TextArea, kitStyles as k } from "@/shared/kit";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
-import { AI_FEATURE_WORDS, SETTINGS_WORDS as S } from "@/shared/ui/words";
+import { AI_FEATURE_WORDS, AI_MONITORING_WORDS as M, SETTINGS_WORDS as S } from "@/shared/ui/words";
 import { SetByLine } from "@/shared/ui/set-by-line";
 import { createPromptVersionAction, markPromptReviewedAction, retirePromptVersionAction, runExtractNowAction, setAiSwitchAction, setPromptLiveAction } from "../server/actions";
 import type { AiActionResult, AiRunsPage, AiSettingsView, PromptVersionView } from "../server/types";
@@ -87,10 +87,11 @@ function PromptRow({ p, canGoLive }: { p: PromptVersionView; canGoLive: boolean 
           {p.model ? <span className={k.small}>{`model ${p.model}`}</span> : null}
           <span className={k.small}>
             {p.evalScore
-              ? `eval: precision ${Math.round(p.evalScore.precision * 100)}%, recall ${Math.round(p.evalScore.recall * 100)}%, quotes found ${Math.round(p.evalScore.quotesFound * 100)}%, overstated ${p.evalScore.overstated} (${p.evalScore.cases} cases, ${p.evalOn})`
+              ? // AI_MONITORING_WORDS (ML evaluation metrics, PRD 10.7): the same words as Settings › Monitoring.
+              `${M.testSet}: ${M.precision} ${Math.round(p.evalScore.precision * 100)}%, ${M.recall} ${Math.round(p.evalScore.recall * 100)}%, ${M.quotesFound} ${Math.round(p.evalScore.quotesFound * 100)}%, ${M.overstated} ${p.evalScore.overstated} (${p.evalScore.cases} cases, ${p.evalOn})`
               : p.checks
-                ? `automatic checks: ${p.checks.passed ? "passed" : `failed (${p.checks.why.join("; ")})`} on ${p.checks.trials} trial${p.checks.trials === 1 ? "" : "s"}, ${p.evalOn}`
-                : "not evaluated yet"}
+                ? `${M.checks}: ${p.checks.passed ? M.checksPassed : `${M.checksFailed} (${p.checks.why.join("; ")})`} on ${p.checks.trials} trial${p.checks.trials === 1 ? "" : "s"}, ${p.evalOn}`
+                : M.noScore}
           </span>
         </div>
         <div className={k.row} style={{ gap: "var(--s2)", flexWrap: "wrap" }}>

@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { Database } from "@/shared/db/types";
 import { publicEnv } from "@/shared/env";
 import { serverEnv } from "@/shared/server-env";
+import { beginJob, type BegunJob } from "@/shared/jobs";
 import { createAdminClient } from "@/shared/supabase/admin";
 import { WITH_SALES_COLUMNS, withSalesAccountIds } from "@/shared/with-sales";
 import { contactStatusEligibility, jobCheckFromPage, nameAutoLink, type AutoAcceptSkip } from "../rules/auto-accept";
@@ -139,20 +140,26 @@ async function decidedByPerson(admin: Db, mentionId: string): Promise<boolean> {
 
 /** Accounts with open AI suggestions, oldest first. */
 async function accountsWithOpenAi(admin: Db, limit: number, country: string | null, first: string[]): Promise<string[]> {
-  const { data, error } = await admin
-    .from("research_answer")
-    .select("account_id, account!inner(country_code, merged_into_id)")
-    .eq("status", "proposed")
-    .eq("origin", "ai")
-    .neq("field", "contact_status")
-    .not("account_id", "is", null)
-    .is("account.merged_into_id", null)
-    .order("created_at")
-    .limit(5000);
-  if (error) throw new Error(`accounts with suggestions: ${error.message}`);
-  const rows = z.array(z.object({ account_id: z.uuid(), account: z.object({ country_code: z.string().nullable() }) })).parse(data);
-  const ids = rows.filter((r) => !country || r.account.country_code === country).map((r) => r.account_id);
-  return [...new Set([...first, ...ids])].slice(0, limit);
+  // Remediation plan Phase 6: one `.limit(5000)` read returned only the oldest 1,000 suggestions (PostgREST's cap), so
+  // a few accounts with many old suggestions could fill the list. Now read 1,000 at a time until `limit` accounts.
+  const out = new Set(first);
+  for (let from = 0; out.size < limit && from < 50_000; from += 1000) {
+    let q = admin
+      .from("research_answer")
+      .select("account_id, account!inner(country_code, merged_into_id)")
+      .eq("status", "proposed")
+      .eq("origin", "ai")
+      .neq("field", "contact_status")
+      .not("account_id", "is", null)
+      .is("account.merged_into_id", null);
+    if (country) q = q.eq("account.country_code", country);
+    const { data, error } = await q.order("created_at").order("id").range(from, from + 999);
+    if (error) throw new Error(`accounts with suggestions: ${error.message}`);
+    const rows = z.array(z.object({ account_id: z.uuid(), account: z.object({ country_code: z.string().nullable() }) })).parse(data);
+    for (const r of rows) out.add(r.account_id);
+    if (rows.length < 1000) break;
+  }
+  return [...out].slice(0, limit);
 }
 
 export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<AutoAcceptJobResult> {
@@ -162,20 +169,22 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
   const country = opts.country?.trim().toUpperCase() || null;
   const admin = createAdminClient();
 
-  let runId: string | null = null;
+  // Remediation plan Phase 6: beginJob (job_begin + heartbeat + closed when the worker stops, S-local-83).
+  let job: Extract<BegunJob, { outcome: "started" }> | null = null;
   if (!dry) {
-    const begin = await admin.rpc("job_begin", { p_job: AUTO_ACCEPT_JOB, p_stale_minutes: 60 });
-    const claim = begin.data?.[0];
-    if (begin.error || !claim) return emptyResult(dry, "failed", `Could not start ${AUTO_ACCEPT_JOB}: ${begin.error?.message ?? "no claim"}`);
-    if (claim.outcome === "already_running") return emptyResult(dry, "already_running", "Auto-accept is already running.");
-    if (claim.outcome === "disabled" || !claim.run_id) return emptyResult(dry, "disabled", "Auto-accept is switched off.");
-    runId = claim.run_id;
+    const begun = await beginJob(admin, AUTO_ACCEPT_JOB, { staleMinutes: 60 });
+    if (begun.outcome === "failed") return emptyResult(dry, "failed", begun.message);
+    if (begun.outcome === "already_running") return emptyResult(dry, "already_running", "Auto-accept is already running.");
+    if (begun.outcome !== "started") return emptyResult(dry, "disabled", "Auto-accept is switched off.");
+    job = begun;
   } else {
     const master = await admin.from("job_switch").select("enabled").eq("job", AUTO_ACCEPT_JOB).maybeSingle();
     if (master.data && !master.data.enabled && !opts.preview) return emptyResult(dry, "disabled", "Auto-accept is switched off.");
   }
   const finish = async (status: "succeeded" | "failed", rowsIn: number, rowsOut: number, note?: string) => {
-    if (runId) await admin.rpc("job_finish", { p_run_id: runId, p_status: status, p_rows_in: rowsIn, p_rows_out: rowsOut, p_error: note });
+    if (!job) return;
+    const fin = await job.finish(status, { rowsIn, rowsOut, note });
+    if (fin.error) console.warn(`${AUTO_ACCEPT_JOB}: job_finish: ${fin.error}`);
   };
 
   let result = emptyResult(dry, "succeeded", "");
@@ -195,7 +204,7 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
     const batchFor = async (accountId: string): Promise<Db> => {
       let id = batches.get(accountId);
       if (!id) {
-        const { data, error } = await bot.db.rpc("begin_accept_batch", { p_account_id: accountId, p_run_ref: runId ?? undefined });
+        const { data, error } = await bot.db.rpc("begin_accept_batch", { p_account_id: accountId, p_run_ref: job?.runId ?? undefined });
         if (error || !data) throw new Error(`begin_accept_batch: ${error?.message ?? "no batch"}`);
         id = data;
         batches.set(accountId, id);

@@ -36,7 +36,7 @@ export const PERSON_FACT_KINDS: readonly FactKind[] = [
   { type: "kundali.statement", label: "Something they said in public", hint: "A quote, interview or talk where they speak about drones." },
   { type: "kundali.past_work", label: "Their past drone work", hint: "Drone projects they led or worked on before." },
   { type: "kundali.team", label: "Their team", hint: "Who they lead or work with on drones." },
-  { type: "kundali.network_path", label: "Who knows them", hint: "A link to someone we know: a colleague, partner or customer." },
+  { type: "kundali.network_path", label: "Warm introductions", hint: "A link to someone we know: a colleague, partner or customer." },
 ];
 
 export const FACT_KIND_LABEL: Partial<Record<ClaimType, string>> = Object.fromEntries(

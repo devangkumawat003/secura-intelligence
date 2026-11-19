@@ -57,7 +57,7 @@ const addSourceSchema = z
   })
   .superRefine((v, ctx) => {
     if (v.level === "country" && !v.country) ctx.addIssue({ code: "custom", path: ["country"], message: "Pick the country." });
-    if ((v.level === "account" || v.appliesTo === "account") && !v.accountId) ctx.addIssue({ code: "custom", path: ["accountId"], message: "Give the account (its id from the account address)." });
+    if ((v.level === "account" || v.appliesTo === "account") && !v.accountId) ctx.addIssue({ code: "custom", path: ["accountId"], message: "Give the account's name." });
     if (v.appliesTo === "agency_types" && v.agencyTypes.length === 0) ctx.addIssue({ code: "custom", path: ["agencyTypes"], message: "Pick at least one agency type." });
     if ((v.type === "feed_url" || v.type === "list_page") && !v.address) ctx.addIssue({ code: "custom", path: ["address"], message: "Give the address." });
     if (v.address && !/^https:\/\//i.test(v.address)) ctx.addIssue({ code: "custom", path: ["address"], message: "Use a full https:// address." });
@@ -65,17 +65,44 @@ const addSourceSchema = z
 
 const opt = (v: FormDataEntryValue | null) => (typeof v === "string" && v.trim() !== "" ? v : undefined);
 
+const UUID_IN_TEXT = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+
+/**
+ * The account a person typed: its name (exact, else the one name that contains the words), or a pasted account
+ * page address. Several or none → a plain message, never a guess.
+ */
+async function resolveAccountName(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  raw: string | undefined,
+): Promise<{ id?: string; error?: string }> {
+  if (!raw) return {};
+  const text = raw.trim();
+  const fromAddress = UUID_IN_TEXT.exec(text)?.[0];
+  if (fromAddress) return { id: fromAddress };
+  const like = text.replace(/[\\%_]/g, (c) => `\\${c}`);
+  for (const pattern of [like, `%${like}%`]) {
+    const { data, error } = await supabase.from("account").select("id").is("merged_into_id", null).ilike("canonical_name", pattern).limit(2);
+    if (error) return { error: "Could not look up the account. Try again." };
+    if (data.length === 1 && data[0]) return { id: data[0].id };
+    if (data.length > 1) return { error: `More than one account matches “${text}”. Type the full name as its page shows it.` };
+  }
+  return { error: `No account is called “${text}”. Type its name as its page shows it.` };
+}
+
 /** Settings › Add source → create_feed (switched off until a person turns it on, like every new feed). */
 export async function addSourceAction(formData: FormData): Promise<SourceActionResult> {
   try {
     await requireUser();
+    // Remediation plan Phase 5 item 6: the form asks for the account's name, never its id.
+    const account = await resolveAccountName(await createClient(), opt(formData.get("account")));
+    if (account.error) return { ok: false, error: account.error };
     const parsed = addSourceSchema.safeParse({
       name: formData.get("name") ?? "",
       address: opt(formData.get("address")),
       // "where" = europe | account | an ISO-2 country (one select on the form).
       level: formData.get("where") === "europe" ? "europe" : formData.get("where") === "account" ? "account" : "country",
       country: formData.get("where") === "europe" || formData.get("where") === "account" ? undefined : opt(formData.get("where")),
-      accountId: opt(formData.get("accountId")),
+      accountId: account.id,
       type: formData.get("type"),
       watch: opt(formData.get("watch")),
       language: opt(formData.get("language")),
@@ -91,7 +118,7 @@ export async function addSourceAction(formData: FormData): Promise<SourceActionR
     let country: string | undefined = v.level === "country" ? v.country : undefined;
     if (v.level === "account" && v.accountId) {
       const { data: acc } = await supabase.from("account").select("country_code").eq("id", v.accountId).maybeSingle();
-      if (!acc) return { ok: false, error: "No account with that id." };
+      if (!acc) return { ok: false, error: "That account was not found." };
       country = acc.country_code ?? undefined;
     }
     // The kind and lane the runner knows: a feed address → feed_url (news); a register / list page → register lane; a search → topic.

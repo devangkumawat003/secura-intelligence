@@ -124,3 +124,21 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
 /** "November 2026" from "2026-11-…". */
 export const monthTitle = (iso: string): string => `${MONTH_NAMES[Number(iso.slice(5, 7)) - 1] ?? ""} ${iso.slice(0, 4)}`;
 export const MONTH_SHORT = MONTHS;
+
+/* ---------- Accounts attending (S-local-62) ---------- */
+
+export type AccountFlags = { tier: number | null; isCustomer: boolean; hasOpenDeal: boolean; isMql: boolean; hasChampion: boolean };
+export const ACCOUNT_FILTERS = ["all", "customers", "open_deals", "mqls"] as const;
+export type AccountFilter = (typeof ACCOUNT_FILTERS)[number];
+
+/** `?accounts=` → a filter; anything else is All. */
+export function parseAccountFilter(v: unknown): AccountFilter {
+  return typeof v === "string" && (ACCOUNT_FILTERS as readonly string[]).includes(v) ? (v as AccountFilter) : "all";
+}
+export function keepAccount(f: AccountFilter, r: AccountFlags): boolean {
+  return f === "all" || (f === "customers" && r.isCustomer) || (f === "open_deals" && r.hasOpenDeal) || (f === "mqls" && r.isMql);
+}
+/** Sort order: customers, open deals, MQLs, accounts with a Champion, Tier 1–2, the rest. */
+export function accountRank(r: AccountFlags): number {
+  return r.isCustomer ? 0 : r.hasOpenDeal ? 1 : r.isMql ? 2 : r.hasChampion ? 3 : r.tier === 1 || r.tier === 2 ? 4 : 5;
+}

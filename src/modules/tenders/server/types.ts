@@ -76,6 +76,8 @@ export type TenderFilters = {
   source: "all" | "integration" | "ai";
   showHidden: boolean;
   q: string;
+  /** `?record=<notice id>`: open exactly this tender (from a Next step, a search result or a link). */
+  record: string | null;
 };
 
 export type TendersPage = {

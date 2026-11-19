@@ -1,4 +1,5 @@
 import "server-only";
+import { selectAll } from "@/shared/paging";
 import { cache } from "react";
 import { z } from "zod";
 import { requireUser } from "@/shared/auth/session";
@@ -151,16 +152,12 @@ export function check<T extends { error: { message: string } | null }>(r: T, wha
   return r;
 }
 
-/** Every row of a query, 1,000 a request (up to 10,000). */
+/**
+ * Every row of a query, 1,000 a request, through the one paging helper (`selectAll`: ordered query, fails loudly past
+ * 10,000 rows instead of stopping there as it did before remediation plan Phase 6).
+ */
 export async function readAll<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>, schema: z.ZodType<T>, what: string): Promise<T[]> {
-  const out: T[] = [];
-  for (let from = 0; from < 10_000; from += 1000) {
-    const r = check(await page(from, from + 999), what);
-    const rows = r.data ?? [];
-    out.push(...z.array(schema).parse(rows));
-    if (rows.length < 1000) break;
-  }
-  return out;
+  return z.array(schema).parse(await selectAll(page, { cap: 10_000, what }));
 }
 
 export async function accountsAt(supabase: Supabase, editionIds: string[]): Promise<AccountAt[]> {
@@ -183,8 +180,9 @@ async function userNames(supabase: Supabase, ids: Array<string | null>): Promise
 export const listOwnerOptions = cache(async (): Promise<OwnerOption[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase.from("app_user").select("id, display_name, email").eq("active", true).order("display_name").limit(200);
-  if (error) return [];
-  return (data ?? []).map((u) => ({ id: u.id, name: u.display_name || u.email }));
+  // An empty owner list would look like "no teammates": show the page's error state instead.
+  if (error) throw new Error(`Could not load the owners: ${error.message}`);
+  return data.map((u) => ({ id: u.id, name: u.display_name || u.email }));
 });
 
 /** Live dock facts' vendors per account ("Unknown" when the page names no maker). */
@@ -220,24 +218,28 @@ export type SeriesListRow = V7Series & {
   customers: number;
 };
 
-export async function getEventsList(scope: string | null): Promise<{ upcoming: UpcomingRow[]; series: SeriesListRow[] }> {
-  await requireUser();
+/** Series, editions and Go/No-Go rows, read once per request (the Events list and the Dashboard widget share them). */
+const eventsBase = cache(async () => {
   const supabase = await createClient();
   const [seriesRows, editionRows, participation] = await Promise.all([
     readAll((f, t) => supabase.from("event_series").select(SERIES_COLUMNS).order("name").range(f, t), seriesSchema, "events"),
     readAll((f, t) => supabase.from("event_edition").select(EDITION_COLUMNS).order("id").range(f, t), editionSchema, "editions"),
     readAll((f, t) => supabase.from("event_participation").select("edition_id, decision, kind").order("edition_id").range(f, t), participationSchema.pick({ edition_id: true, decision: true, kind: true }), "Go/No-Go"),
   ]);
-  const now = today();
   const series = seriesRows.map(toSeries);
   const editions = editionRows.map(toEdition);
   const part = new Map(participation.map((p) => [p.edition_id, p]));
   const seriesById = new Map(series.map((s) => [s.id, s]));
   const bySeries = new Map<string, V7Edition[]>();
   for (const e of editions) bySeries.set(e.seriesId, [...(bySeries.get(e.seriesId) ?? []), e]);
+  return { series, editions, part, seriesById, bySeries };
+});
 
+/** Upcoming editions in scope, soonest first (no attendance reads). */
+function upcomingOf(base: Awaited<ReturnType<typeof eventsBase>>, scope: string | null, now: string): UpcomingRow[] {
+  const { editions, part, seriesById } = base;
   const inScope = (e: V7Edition) => !scope || (e.countryCode ?? seriesById.get(e.seriesId)?.usualCountry ?? null) === scope;
-  const upcoming = editions
+  return editions
     .filter((e) => isUpcomingEdition(e, now) && inScope(e))
     .sort(bySoonest)
     .map((e) => {
@@ -245,6 +247,15 @@ export async function getEventsList(scope: string | null): Promise<{ upcoming: U
       const p = part.get(e.id);
       return { ...e, seriesName: s?.name ?? "", title: editionTitle(s?.name ?? "", e.label), decision: p?.decision ?? null, kind: p?.kind ?? null };
     });
+}
+
+export async function getEventsList(scope: string | null): Promise<{ upcoming: UpcomingRow[]; series: SeriesListRow[] }> {
+  await requireUser();
+  const supabase = await createClient();
+  const base = await eventsBase();
+  const { series, bySeries } = base;
+  const now = today();
+  const upcoming = upcomingOf(base, scope, now);
 
   const scopedSeries = series.filter((s) => !scope || s.usualCountry === scope || (bySeries.get(s.id) ?? []).some((e) => e.countryCode === scope));
   const refs = new Map(scopedSeries.map((s) => {
@@ -280,7 +291,9 @@ export async function getUpcomingEditionsWithReach(
   scope: string | null,
   limit = 5,
 ): Promise<{ rows: Array<UpcomingRow & { champions: number; leads: number }>; total: number }> {
-  const { upcoming } = await getEventsList(scope);
+  await requireUser();
+  // Dashboard (remediation plan Phase 5): only the upcoming editions, not the series list's attendance reads.
+  const upcoming = upcomingOf(await eventsBase(), scope, today());
   const shown = upcoming.slice(0, Math.max(0, limit));
   if (shown.length === 0) return { rows: [], total: upcoming.length };
   const supabase = await createClient();
@@ -618,4 +631,17 @@ export async function getDockVendors(accountIds: string[]): Promise<Map<string, 
   await requireUser();
   const supabase = await createClient();
   return dockVendors(supabase, accountIds);
+}
+
+/** Country of each account (owner, 18 Nov 2026: the country under every account name). */
+export async function accountCountries(ids: readonly string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  if (ids.length === 0) return out;
+  const supabase = await createClient();
+  for (let i = 0; i < ids.length; i += 200) {
+    const { data, error } = await supabase.from("account").select("id, country_code").in("id", ids.slice(i, i + 200));
+    if (error) throw new Error(`Could not load account countries: ${error.message}`);
+    for (const r of data ?? []) if (r.country_code) out.set(r.id, r.country_code);
+  }
+  return out;
 }

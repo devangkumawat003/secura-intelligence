@@ -112,6 +112,80 @@ export function JobsView({ page }: { page: JobsPage }) {
   );
 }
 
+/** Rule keys in words (remediation plan Phase 5 item 6): never the raw key as a heading. */
+const RULE_NAMES: Record<string, string> = {
+  ai_budget: "AI budgets",
+  claim_key: "Fact matching",
+  confidence: "Evidence",
+  country_priority: "Country priority",
+  crm_match: "CRM matching",
+  data_checks: "Data quality checks",
+  freshness: "Freshness",
+  keywords: "Keywords",
+  lead: "Lead qualification",
+  media: "Images and video",
+  operator_classes: "Operator types",
+  pre_read: "Pre-read check",
+  priority: "Priority",
+  proof_quote: "Proof quotes",
+  radar: "Radar schedule",
+  recheck: "Lead re-check",
+  scoring: "Scoring",
+  search: "Search",
+  signal_priority: "Signal priority",
+  source_tiers: "Source tiers",
+  stage_ladder: "Stage ladder",
+  warm_path_weights: "Warm introduction strength",
+};
+const ruleName = (rule: string) => RULE_NAMES[rule] ?? "Other rule";
+
+/** "highMinVerifiedDji" → "High min verified dji": a parameter name as words. */
+const paramName = (key: string) => {
+  const w = key.replace(/_/g, " ").replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
+  return w.charAt(0).toUpperCase() + w.slice(1);
+};
+const paramValue = (v: unknown): string =>
+  v === null || v === undefined
+    ? "—"
+    : typeof v === "object"
+      ? Array.isArray(v) && v.every((x) => typeof x !== "object")
+        ? v.join(", ")
+        : JSON.stringify(v)
+      : String(v);
+
+/** The params as labelled rows; the raw JSON stays under Technical details. */
+function ParamRows({ params }: { params: string }) {
+  let parsed: unknown = null;
+  try {
+    parsed = JSON.parse(params);
+  } catch {
+    parsed = null;
+  }
+  const entries = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? Object.entries(parsed as Record<string, unknown>) : [];
+  return (
+    <Stack gap={2}>
+      {entries.length ? (
+        <dl style={{ display: "grid", gridTemplateColumns: "minmax(0, 260px) minmax(0, 1fr)", gap: "var(--s1) var(--s4)", margin: 0 }}>
+          {entries.map(([key, v]) => (
+            <div key={key} style={{ display: "contents" }}>
+              <dt className={k.small}>{paramName(key)}</dt>
+              <dd style={{ margin: 0, overflowWrap: "anywhere" }}>{paramValue(v)}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      <Disclosure summary="Technical details">
+        <pre
+          className={k.small}
+          style={{ margin: 0, padding: "var(--s3)", background: "var(--fill)", borderRadius: "var(--radius)", whiteSpace: "pre-wrap", overflowWrap: "anywhere", color: "var(--ink)" }}
+        >
+          {params}
+        </pre>
+      </Disclosure>
+    </Stack>
+  );
+}
+
 /** Settings › Rule versions (read only). */
 export function RuleVersionsView({ rows }: { rows: RuleVersionRow[] }) {
   const rules = [...new Set(rows.map((r) => r.rule))];
@@ -119,7 +193,7 @@ export function RuleVersionsView({ rows }: { rows: RuleVersionRow[] }) {
     <Stack gap={4}>
       {rules.map((rule) => (
         <Stack key={rule} gap={1}>
-          <b>{rule}</b>
+          <b>{ruleName(rule)}</b>
           {rows
             .filter((r) => r.rule === rule)
             .map((r) => (
@@ -127,12 +201,7 @@ export function RuleVersionsView({ rows }: { rows: RuleVersionRow[] }) {
                 <Stack gap={2}>
                   <span className={k.small}>{`Valid from ${r.validFrom ?? "?"}${r.validTo ? ` to ${r.validTo}` : " (open)"}`}</span>
                   {r.reason ? <span style={{ color: "var(--ink)" }}>{r.reason}</span> : null}
-                  <pre
-                    className={k.small}
-                    style={{ margin: 0, padding: "var(--s3)", background: "var(--fill)", borderRadius: "var(--radius)", whiteSpace: "pre-wrap", overflowWrap: "anywhere", color: "var(--ink)" }}
-                  >
-                    {r.params}
-                  </pre>
+                  <ParamRows params={r.params} />
                 </Stack>
               </Disclosure>
             ))}

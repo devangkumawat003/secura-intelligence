@@ -22,7 +22,7 @@ export function plainTranslateError(msg: string): string {
   if (/ECONNREFUSED|fetch failed|ENOTFOUND|EAI_AGAIN|socket hang up/i.test(msg))
     return process.env.NODE_ENV === "production"
       ? "The AI service could not be reached. Try again in a few minutes."
-      : "The AI service could not be reached. On a laptop, start it with npm run ai:proxy.";
+      : "The AI service could not be reached. Try again later, or ask an admin to check Settings › AI features.";
   if (/abort|timed? ?out/i.test(msg)) return "The AI service took too long to answer. Try again.";
   return `Could not translate: ${msg}`;
 }
@@ -46,7 +46,7 @@ export async function translateText(db: Db, text: string, sourceItemId: string |
   if (!ready.ok) return ready;
   const prompt = await livePrompt(db, "translate");
   const model = modelFor(ready.config, "reader", prompt.model);
-  if (!model) return { ok: false, message: "No model is set (AI_MODEL_READER)." };
+  if (!model) return { ok: false, message: "AI is not set up for this step. An admin sets it in Settings \u203a AI features." };
   const runId = await beginRun(db, { step: "translate", promptVersionId: prompt.id, model, sourceItemId, trigger: "ui" });
   try {
     const r = await chatJson(ready.config, { model, system: prompt.body, user: text.slice(0, CHUNK), schemaName: "translation", schema: SCHEMA, maxTokens: 2000, timeoutMs: 60_000 }, (raw) => out.parse(raw));
@@ -88,7 +88,7 @@ export async function translatePage(db: Db, itemId: string, trigger: "ui" | "job
   if (!text) return { ok: false, message: "The page has no saved text." };
   const prompt = await livePrompt(db, "translate");
   const model = modelFor(provider.config, "reader", prompt.model);
-  if (!model) return { ok: false, message: "No model is set (AI_MODEL_READER)." };
+  if (!model) return { ok: false, message: "AI is not set up for this step. An admin sets it in Settings \u203a AI features." };
   const runId = await beginRun(db, { step: "translate", promptVersionId: prompt.id, model, sourceItemId: itemId, trigger });
   let tokensIn = 0;
   let tokensOut = 0;

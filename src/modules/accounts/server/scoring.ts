@@ -3,11 +3,14 @@ import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireUser } from "@/shared/auth/session";
 import type { Database, Json } from "@/shared/db/types";
+import { selectIn } from "@/shared/paging";
+import { loadRuleParams } from "@/shared/rule-params";
 import { createClient } from "@/shared/supabase/server";
 import { AGENCY_TYPES } from "../rules/agency-type";
 import {
   DEFAULT_SCORING_PARAMS,
   scoreFitIntent,
+  scoringParamsSchema,
   type FitIntentInput,
   type ScoreConfidence,
   type ScoreCountryPriority,
@@ -30,22 +33,11 @@ export const SCORE_MESSAGES = {
 
 export type ScoringRules = { ruleVersionId: string; params: ScoringParams };
 
-/** The live `rule_version 'scoring'` row, merged over the defaults. */
+/** The live `rule_version 'scoring'` row, deep-merged over the defaults and parsed whole (a bad row throws). */
 export async function loadScoringRules(db: Db): Promise<ScoringRules> {
-  const now = new Date().toISOString();
-  const { data, error } = await db
-    .from("rule_version")
-    .select("id, params")
-    .eq("rule", "scoring")
-    .eq("program", "dfr")
-    .lte("valid_from", now)
-    .or(`valid_to.is.null,valid_to.gt.${now}`)
-    .order("version", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (error || !data) throw new Error(`No live scoring rule: ${error?.message ?? "missing row"}`);
-  const raw = (data.params ?? {}) as Partial<ScoringParams>;
-  return { ruleVersionId: data.id, params: { ...DEFAULT_SCORING_PARAMS, ...raw } as ScoringParams };
+  const r = await loadRuleParams(db, "scoring", scoringParamsSchema, { defaults: DEFAULT_SCORING_PARAMS, missing: "throw" });
+  // missing: "throw" → a live row exists, so its id is set.
+  return { ruleVersionId: r.ruleVersionId ?? "", params: r.params as ScoringParams };
 }
 
 export type SeenDate = { seenDate: string | null; seenFromPublishDate: boolean };
@@ -101,21 +93,28 @@ async function loadCountryPriorities(db: Db): Promise<Map<string, ScoreCountryPr
 async function loadInputs(db: Db, accountIds: string[], countries: Map<string, ScoreCountryPriority>): Promise<Map<string, { input: FitIntentInput; tier: number | null }>> {
   const out = new Map<string, { input: FitIntentInput; tier: number | null }>();
   if (accountIds.length === 0) return out;
-  const [profiles, accounts, claims, contacts] = await Promise.all([
+  // Remediation plan Phase 6: facts and contacts were one `.limit(10_000)` read each, which PostgREST cut at 1,000
+  // rows without a word (200 accounts with many facts were scored on part of them). Now paged, by id.
+  const [profiles, accounts, claimRows, contactRows] = await Promise.all([
     db.from("account_dfr_profile").select("account_id, agency_type, size_band, tier").in("account_id", accountIds),
     db.from("account").select("id, country_code").in("id", accountIds),
-    db
-      .from("claim")
-      .select("id, subject_account_id, claim_type, stage, value, confidence, confidence_override")
-      .in("subject_account_id", accountIds)
-      .eq("program", "dfr")
-      .neq("status", "archived")
-      .in("claim_type", ["stage", "tender", "grant", "dock_deployment", "waiver"])
-      .limit(10_000),
-    db.from("champion").select("agency_account_id, contact_status").in("agency_account_id", accountIds).limit(10_000),
+    selectIn(accountIds, (chunk, from, to) =>
+      db
+        .from("claim")
+        .select("id, subject_account_id, claim_type, stage, value, confidence, confidence_override")
+        .in("subject_account_id", chunk)
+        .eq("program", "dfr")
+        .neq("status", "archived")
+        .in("claim_type", ["stage", "tender", "grant", "dock_deployment", "waiver"])
+        .order("id")
+        .range(from, to),
+      { what: "scoring facts", cap: 200_000 },
+    ),
+    selectIn(accountIds, (chunk, from, to) => db.from("champion").select("agency_account_id, contact_status").in("agency_account_id", chunk).order("id").range(from, to), { what: "scoring contacts", cap: 200_000 }),
   ]);
-  for (const r of [profiles, accounts, claims, contacts]) if (r.error) throw new Error(`Could not load scoring inputs: ${r.error.message}`);
-  const facts = z.array(claimRow).parse(claims.data);
+  for (const r of [profiles, accounts]) if (r.error) throw new Error(`Could not load scoring inputs: ${r.error.message}`);
+  const contacts = { data: contactRows };
+  const facts = z.array(claimRow).parse(claimRows);
   const known = new Map<string, string | null>();
   for (const ids of chunks(facts.map((f) => f.id), 100)) {
     const { data, error } = await db.from("v_claim_dates").select("claim_id, known_date").in("claim_id", ids);
@@ -237,4 +236,57 @@ export async function refreshAllScores(): Promise<ScoreRunResult> {
 /** The radar's nightly scoring lane (service role): every account, so Intent also decays as signals age. */
 export async function scoreAllAccountsJob(db: Db): Promise<ScoreRunResult> {
   return (await scoreAccountsWith(db, await allProfileIds(db))).result;
+}
+
+// --- The account Overview's Score card (remediation plan Phase 5 item 2) -----------------------------------------
+
+const breakdownSchema = z
+  .object({
+    items: z
+      .array(z.object({ part: z.enum(["fit", "intent"]), key: z.string(), points: z.number(), reason: z.string(), claimId: z.string().optional() }))
+      .catch([]),
+  })
+  .catch({ items: [] });
+
+export type AccountScore = {
+  fit: number | null;
+  intent: number | null;
+  /** The tier the screen uses: set by hand, else computed. */
+  tier: number | null;
+  /** The tier Fit and Intent give (null before the first scoring). */
+  computedTier: number | null;
+  cutoff: number;
+  scoredAt: string | null;
+  items: { part: "fit" | "intent"; key: string; points: number; reason: string; claimId: string | null }[];
+  /** A person's tier, with who set it, when and why (audit_log via `tier_set_by_hand`). */
+  setByHand: { tier: number; by: string | null; at: string | null; reason: string | null } | null;
+  hasProfile: boolean;
+};
+
+/** Fit, Intent, the reasons and the tier for one account, read live (not the precomputed list) so Re-check shows at once. */
+export async function getAccountScore(accountId: string): Promise<AccountScore> {
+  await requireUser();
+  const db = await createClient();
+  const [prof, hand, rules] = await Promise.all([
+    db.from("account_dfr_profile").select("fit_score, intent_score, tier, fit_override, score_breakdown, scored_at").eq("account_id", accountId).maybeSingle(),
+    db.rpc("tier_set_by_hand", { p_account_id: accountId }).maybeSingle(),
+    // A missing or bad scoring row shows on the Score card's error boundary (was: the defaults in silence).
+    loadScoringRules(db),
+  ]);
+  if (prof.error) throw new Error(`Could not load the score: ${prof.error.message}`);
+  if (hand.error) throw new Error(`Could not load who set the tier: ${hand.error.message}`);
+  const p = prof.data;
+  const items = breakdownSchema.parse(p?.score_breakdown ?? {}).items.map((i) => ({ ...i, points: Math.round(i.points), claimId: i.claimId ?? null }));
+  const h = hand.data;
+  return {
+    fit: p?.fit_score ?? null,
+    intent: p?.intent_score ?? null,
+    tier: p ? (p.fit_override ?? p.tier ?? null) : null,
+    computedTier: p?.tier ?? null,
+    cutoff: rules.params.tierCutoff,
+    scoredAt: p?.scored_at ?? null,
+    items,
+    setByHand: p?.fit_override && h ? { tier: p.fit_override, by: h.by_name, at: h.at, reason: h.reason } : p?.fit_override ? { tier: p.fit_override, by: null, at: null, reason: null } : null,
+    hasProfile: Boolean(p),
+  };
 }

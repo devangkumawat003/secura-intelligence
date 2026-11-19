@@ -1,5 +1,5 @@
 import "server-only";
-import { selectAll } from "@/shared/paging";
+import { selectAll, selectIn } from "@/shared/paging";
 import { z } from "zod";
 import { listAppUsers } from "@/modules/admin/server";
 import { CLAIM_TYPES, CONFIDENCE_LABELS, DFR_STAGES, factSentence } from "@/modules/claims";
@@ -125,7 +125,7 @@ async function researchContext(db: Db, account: { id: string; canonical_name: st
     !has("dock_deployment") ? "Docks: does the agency use a drone dock, which maker, how many, where?" : null,
     !has("stage") ? "Stage: pilot, procurement, deployed, expanded or ended, with the words that date it?" : null,
     !has("tender") && !has("grant") ? "Money: a tender, a budget line or a grant?" : null,
-    !has("person_role") ? "Who leads: a named person with a drone-programme role?" : null,
+    !has("person_role") ? "Champion: a named person with a drone-programme role?" : null,
   ].filter((g): g is string => g !== null);
   const { data: mentioned } = await db.from("mention").select("source_item(id, title, url)").eq("resolved_account_id", account.id).limit(20);
   const seen = new Map<string, { id: string; title: string; url: string }>();
@@ -334,7 +334,7 @@ export async function listResearchRuns(opts: { accountId?: string; limit?: numbe
   }
   const pagesOf = new Map(runs.map((r) => [r.id, [...new Set((byRun.get(r.id) ?? []).flatMap((s) => s.savedItemIds))]]));
   const allPages = [...new Set([...pagesOf.values()].flat())];
-  const { data: answers } = allPages.length ? await supabase.from("research_answer").select("source_item_id").in("source_item_id", allPages).limit(5000) : { data: [] };
+  const answers = await selectIn(allPages, (chunk, from, to) => supabase.from("research_answer").select("source_item_id").in("source_item_id", chunk).order("id").range(from, to), { what: "the runs' suggestions", cap: 100_000 });
   const perPage = new Map<string, number>();
   for (const a of answers ?? []) perPage.set(a.source_item_id, (perPage.get(a.source_item_id) ?? 0) + 1);
   return runs.map((r) => ({
@@ -380,7 +380,7 @@ async function unlinkedNamesFor(supabase: Awaited<ReturnType<typeof createClient
   const { data: mentions } = await supabase.from("mention").select("id, raw_text, normalised_text, source_item_id, context").eq("entity_kind", "account").in("resolution", ["proposed", "review"]).in("source_item_id", items).limit(500);
   const list = mentions ?? [];
   if (list.length === 0) return [];
-  const { data: parked } = await supabase.from("research_answer").select("mention_id").eq("status", "proposed").in("mention_id", list.map((m) => m.id)).limit(2000);
+  const parked = await selectIn(list.map((m) => m.id), (chunk, from, to) => supabase.from("research_answer").select("mention_id").eq("status", "proposed").in("mention_id", chunk).order("id").range(from, to), { what: "the suggestions waiting for these names", cap: 100_000 });
   const parkedOf = new Map<string, number>();
   for (const p of parked ?? []) if (p.mention_id) parkedOf.set(p.mention_id, (parkedOf.get(p.mention_id) ?? 0) + 1);
   const groups = new Map<string, UnlinkedName & { items: Set<string> }>();

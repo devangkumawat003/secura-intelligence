@@ -1,14 +1,13 @@
 import "server-only";
 import { cache } from "react";
-import { getKundliStatus, type KundliStatus } from "@/modules/accounts/server";
+import { getKundliStatus, listAutoAcceptAccounts, type KundliStatus, type PendingReviewRow } from "@/modules/accounts/server";
 import { getUpcomingEditionsWithReach } from "@/modules/events/server";
 import type { LeadMissingPart } from "@/modules/leads";
-import { listLeads, type LeadListRow } from "@/modules/leads/server";
+import { getLeadSummary, type LeadBoardRow } from "@/modules/leads/server";
 import { getCountryMarket, type CountryMarketRow } from "@/modules/markets/server";
 import { getPrioritySignals, getSignalsByWeek, type SignalDetail } from "@/modules/recommendations/server";
-import { listProcessingErrors } from "@/modules/todo/server";
 import { requireUser } from "@/shared/auth/session";
-import { getNavCounts } from "@/shared/nav-counts";
+import { getReviewCounts, type ReviewCounts } from "@/shared/review-counts";
 import { createClient } from "@/shared/supabase/server";
 import type { OneStepParts } from "../rules/headline";
 
@@ -21,15 +20,15 @@ import type { OneStepParts } from "../rules/headline";
 
 const LIMIT = 5;
 
-/** Leads in the scope: MQL and one-step counts plus the one-step rows (small set). */
+/** Leads in the scope: MQL and one-step counts plus the one-step rows (one read of the lead board). */
 const oneStep = cache(async (scope: string | null) => {
-  const r = await listLeads({ scopeCountry: scope, view: "one_step_away", country: "", owner: "", tier: "", q: "", offset: 0, limit: 200 });
+  const r = await getLeadSummary(scope);
   const parts: OneStepParts = {};
-  for (const row of r.rows) {
+  for (const row of r.oneStep) {
     const p = row.missing[0] as LeadMissingPart | undefined;
     if (p && row.missing.length === 1) parts[p] = (parts[p] ?? 0) + 1;
   }
-  return { mql: r.counts.mql, oneStep: r.counts.one_step_away, parts, rows: r.rows };
+  return { mql: r.counts.mql, oneStep: r.counts.one_step_away, parts, rows: r.oneStep };
 });
 
 /** Reviewed Priority signals (rule 9.15 cap applied), newest first, with the AI line and next best action for the first five. */
@@ -74,31 +73,21 @@ export async function getCountryWidget(scope: string | null): Promise<CountryMar
   return rows.filter((r) => r.bucket !== "no_dock").slice(0, LIMIT);
 }
 
-export async function getOneStepWidget(scope: string | null): Promise<{ total: number; rows: LeadListRow[] }> {
+export async function getOneStepWidget(scope: string | null): Promise<{ total: number; rows: LeadBoardRow[] }> {
   await requireUser();
   const r = await oneStep(scope);
   return { total: r.oneStep, rows: r.rows.slice(0, LIMIT) };
 }
 
-export type WaitingCounts = { suggestions: number; names: number; errors: number; cameBack: number };
-
 /**
- * Review counts. AI suggestions and names to match follow the scope country;
- * processing errors and came-back items have no country and are counted for all.
+ * The Dashboard's Pending review card: the same counts as the sidebar badge, the bell and the Review queue tabs
+ * (`getReviewCounts`, S-local-80; every tab in the Scope country), plus the first five accounts with items added
+ * automatically.
  */
-export async function getWaitingCounts(scope: string | null): Promise<WaitingCounts> {
+export async function getWaitingWidget(scope: string | null): Promise<{ counts: ReviewCounts; auto: { rows: PendingReviewRow[]; total: number } }> {
   await requireUser();
-  const supabase = await createClient();
-  let namesQ = supabase.from("v_pending_names").select("name_key", { count: "exact", head: true });
-  if (scope) namesQ = namesQ.eq("country", scope);
-  const suggestionsQ = scope
-    ? supabase.from("v_review_queue").select("open_answers").eq("country_code", scope).limit(1000)
-    : null;
-  const [nav, names, errors, scoped] = await Promise.all([getNavCounts(), namesQ, listProcessingErrors(1), suggestionsQ]);
-  if (names.error) throw new Error(`Could not count the names to match: ${names.error.message}`);
-  if (scoped?.error) throw new Error(`Could not count the AI suggestions: ${scoped.error.message}`);
-  const suggestions = scoped ? (scoped.data ?? []).reduce((n, r) => n + (r.open_answers ?? 0), 0) : nav.review;
-  return { suggestions, names: names.count ?? 0, errors: errors.total, cameBack: nav.cameBack };
+  const [counts, auto] = await Promise.all([getReviewCounts(scope), listAutoAcceptAccounts({ scope, offset: 0, pageSize: LIMIT })]);
+  return { counts, auto };
 }
 
 export async function getEditionsWidget(scope: string | null) {

@@ -35,7 +35,7 @@ export async function SkillsPanel() {
           caption="Researcher skills"
           rowKey={(r) => r.id}
           rows={current}
-          empty={<EmptyState title="No skills yet.">Run npm run skills:seed, or ask the Researcher to write one.</EmptyState>}
+          empty={<EmptyState title="No skills yet.">Ask the Researcher to write one.</EmptyState>}
           columns={[
             {
               key: "name",

@@ -1,0 +1,1080 @@
+{
+  "scripts/backfill-register-records.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    },
+    "secura/no-limit-over-max-rows": {
+      "count": 1
+    }
+  },
+  "scripts/dev/.tmp-review-counts.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/dev/combine-twins.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/dev/draft-reader-prompt.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/dev/eval-add-case.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/dev/eval-text-build.ts": {
+    "secura/db-error-checked": {
+      "count": 8
+    }
+  },
+  "scripts/dev/eval-verifier.mts": {
+    "secura/db-error-checked": {
+      "count": 2
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "scripts/dev/fact-groups-report.mts": {
+    "secura/db-error-checked": {
+      "count": 2
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "scripts/dev/phase3-cleanup.mts": {
+    "secura/db-error-checked": {
+      "count": 4
+    }
+  },
+  "scripts/dev/resort-noise.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/dev/score-decisions.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "scripts/dev/setup-registers.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/dev/try-ai-text.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "scripts/e2e/ai-off.ts": {
+    "secura/db-error-checked": {
+      "count": 9
+    },
+    "secura/in-list-chunked": {
+      "count": 5
+    }
+  },
+  "scripts/radar/load-country-sources.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/radar/summary.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/radar/worker.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/.grep.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/.reread.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/.ted-be.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/_tmp_q_cz.mts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "scripts/research/approvals-be.mts": {
+    "secura/db-error-checked": {
+      "count": 4
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "scripts/research/backfill-appearance-proof.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/be-people.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/decide-lookalikes.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/decide-rows.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/dji-dock-mentions.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/events-reverse.mts": {
+    "secura/db-error-checked": {
+      "count": 5
+    }
+  },
+  "scripts/research/events-roster.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/evidence-country.mts": {
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "scripts/research/export-be.mts": {
+    "secura/in-list-chunked": {
+      "count": 2
+    }
+  },
+  "scripts/research/export-country.mts": {
+    "secura/in-list-chunked": {
+      "count": 2
+    }
+  },
+  "scripts/research/framework-mentions.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/gnews.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/kundli-champions.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/kundli-dr.mts": {
+    "secura/db-error-checked": {
+      "count": 17
+    },
+    "secura/in-list-chunked": {
+      "count": 2
+    }
+  },
+  "scripts/research/kundli-export.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    },
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "scripts/research/kundli-save.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/lblod-save.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/link-names.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    },
+    "secura/no-limit-over-max-rows": {
+      "count": 1
+    }
+  },
+  "scripts/research/load-apollo-people.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/load-country-facts.ts": {
+    "secura/db-error-checked": {
+      "count": 4
+    }
+  },
+  "scripts/research/load-events-people.mts": {
+    "secura/db-error-checked": {
+      "count": 6
+    }
+  },
+  "scripts/research/load-partner-events.mts": {
+    "secura/db-error-checked": {
+      "count": 8
+    },
+    "secura/no-limit-over-max-rows": {
+      "count": 1
+    }
+  },
+  "scripts/research/merge-event-series.mts": {
+    "secura/db-error-checked": {
+      "count": 5
+    }
+  },
+  "scripts/research/names-dump.mts": {
+    "secura/db-error-checked": {
+      "count": 6
+    },
+    "secura/in-list-chunked": {
+      "count": 2
+    },
+    "secura/no-limit-over-max-rows": {
+      "count": 3
+    }
+  },
+  "scripts/research/other-authorities-scan.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/page-text.mts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "scripts/research/partners-from-crm.mts": {
+    "secura/db-error-checked": {
+      "count": 5
+    }
+  },
+  "scripts/research/partners-from-integrations.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/partners-from-site-lists.mts": {
+    "secura/db-error-checked": {
+      "count": 5
+    }
+  },
+  "scripts/research/partners-from-website.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/pdf-save.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/people-at-events.mts": {
+    "secura/db-error-checked": {
+      "count": 6
+    }
+  },
+  "scripts/research/people-on-pages.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "scripts/research/people-voice.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/people-web.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/quote-check.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/read-ids.mts": {
+    "secura/no-limit-over-max-rows": {
+      "count": 1
+    }
+  },
+  "scripts/research/read-unread.mts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "scripts/research/report-eu.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/reread-prep.mts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "scripts/research/review.mts": {
+    "secura/db-error-checked": {
+      "count": 8
+    },
+    "secura/no-limit-over-max-rows": {
+      "count": 6
+    }
+  },
+  "scripts/research/save-news-picks.mts": {
+    "secura/db-error-checked": {
+      "count": 4
+    }
+  },
+  "scripts/research/save-pasted.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/research/save-web-picks.mts": {
+    "secura/db-error-checked": {
+      "count": 4
+    }
+  },
+  "scripts/research/se-quote-check.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/se-save-text.mts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "scripts/research/se-waiting.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/series-english-to-cache.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/research/small-buys-be.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "scripts/research/sweep.ts": {
+    "secura/db-error-checked": {
+      "count": 12
+    }
+  },
+  "scripts/research/ted-save.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "scripts/researcher/seed-skills.mts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "scripts/seed/example.ts": {
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "scripts/seed/lib.ts": {
+    "secura/in-list-chunked": {
+      "count": 33
+    }
+  },
+  "scripts/seed/real/run.ts": {
+    "secura/db-error-checked": {
+      "count": 6
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "scripts/smoke/render.ts": {
+    "secura/db-error-checked": {
+      "count": 9
+    }
+  },
+  "src/modules/accounts/server/accept-core.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/accounts/server/parent-actions.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/accounts/server/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "src/modules/accounts/server/review-actions.ts": {
+    "secura/db-error-checked": {
+      "count": 6
+    }
+  },
+  "src/modules/accounts/server/review.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/accounts/server/scoring.ts": {
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "src/modules/accounts/server/v7-queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 6
+    }
+  },
+  "src/modules/admin/server/jobs-board.ts": {
+    "secura/in-list-chunked": {
+      "count": 4
+    }
+  },
+  "src/modules/admin/ui/auto-accept-switches.tsx": {
+    "secura/db-error-checked": {
+      "count": 1
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/blocking/server/actions.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/blocking/server/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 2
+    }
+  },
+  "src/modules/briefs/server/queries.ts": {
+    "secura/db-error-checked": {
+      "count": 15
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 2
+    }
+  },
+  "src/modules/champions/server/contacts.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 3
+    }
+  },
+  "src/modules/champions/server/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/checks/server/job.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/claims/server/read/actions.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/claims/server/read/claim-page.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/claims/server/read/signals.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/claims/server/write/actions.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/claims/server/write/edit.ts": {
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/claims/server/write/from-proof.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/claims/server/write/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 4
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/claims/server/write/steps.ts": {
+    "secura/db-error-checked": {
+      "count": 4
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/collectors/server/actions.ts": {
+    "secura/db-error-checked": {
+      "count": 6
+    }
+  },
+  "src/modules/collectors/server/queries.ts": {
+    "secura/db-error-checked": {
+      "count": 9
+    },
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "src/modules/collectors/server/radar.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/collectors/server/registers.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/collectors/server/research.ts": {
+    "secura/db-error-checked": {
+      "count": 19
+    },
+    "secura/in-list-chunked": {
+      "count": 2
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/collectors/server/runner.ts": {
+    "secura/db-error-checked": {
+      "count": 10
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/collectors/server/save.ts": {
+    "secura/db-error-checked": {
+      "count": 10
+    },
+    "secura/in-list-chunked": {
+      "count": 2
+    }
+  },
+  "src/modules/collectors/server/source-actions.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    },
+    "secura/in-list-chunked": {
+      "count": 2
+    }
+  },
+  "src/modules/collectors/server/source-fetch.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/collectors/server/source-tree.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/collectors/server/watches.ts": {
+    "secura/db-error-checked": {
+      "count": 4
+    }
+  },
+  "src/modules/crm/server/mcp-client.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/crm/server/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "src/modules/dashboard/server/queries.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/events/server/actions.ts": {
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/events/server/queries.ts": {
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/events/server/reach-actions.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/events/server/v7-actions.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/events/server/v7-queries.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    },
+    "secura/in-list-chunked": {
+      "count": 4
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 2
+    }
+  },
+  "src/modules/events/server/v8-queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/evidence/server/capture/event.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/evidence/server/pages/actions.ts": {
+    "secura/db-error-checked": {
+      "count": 4
+    }
+  },
+  "src/modules/evidence/server/pages/queries.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    },
+    "secura/in-list-chunked": {
+      "count": 3
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/evidence/server/pages/save-web.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/evidence/server/pages/suggestions.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "src/modules/evidence/server/resolve/actions.ts": {
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "src/modules/evidence/server/resolve/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 2
+    }
+  },
+  "src/modules/evidence/ui/todo/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/extraction/server/ai-text/facts.ts": {
+    "secura/in-list-chunked": {
+      "count": 5
+    }
+  },
+  "src/modules/extraction/server/ai-text/generate.ts": {
+    "secura/db-error-checked": {
+      "count": 6
+    }
+  },
+  "src/modules/extraction/server/ai-text/inputs.ts": {
+    "secura/db-error-checked": {
+      "count": 7
+    },
+    "secura/in-list-chunked": {
+      "count": 5
+    }
+  },
+  "src/modules/extraction/server/ai-text/job.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/extraction/server/ai-text/read.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 2
+    }
+  },
+  "src/modules/extraction/server/auto-accept.ts": {
+    "secura/db-error-checked": {
+      "count": 9
+    },
+    "secura/in-list-chunked": {
+      "count": 4
+    }
+  },
+  "src/modules/extraction/server/media-step.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/extraction/server/monitoring.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/extraction/server/page-names.ts": {
+    "secura/db-error-checked": {
+      "count": 4
+    }
+  },
+  "src/modules/extraction/server/proof-quote-params.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/extraction/server/quality.ts": {
+    "secura/db-error-checked": {
+      "count": 4
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/extraction/server/queries.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/extraction/server/reader.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "src/modules/extraction/server/relevance.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/extraction/server/research/agent.ts": {
+    "secura/db-error-checked": {
+      "count": 5
+    }
+  },
+  "src/modules/extraction/server/research/ask.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/extraction/server/research/discovery.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "src/modules/extraction/server/text-translations.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/extraction/server/translate.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "src/modules/extraction/server/verifier-identity.ts": {
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "src/modules/extraction/server/verifier.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/extraction/server/worker.ts": {
+    "secura/db-error-checked": {
+      "count": 4
+    },
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "src/modules/imports/server/actions.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/imports/server/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 4
+    }
+  },
+  "src/modules/imports/server/research-actions.ts": {
+    "secura/db-error-checked": {
+      "count": 5
+    }
+  },
+  "src/modules/leads/server/account-qualification.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/leads/server/board.ts": {
+    "secura/in-list-chunked": {
+      "count": 5
+    }
+  },
+  "src/modules/leads/server/queries.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    },
+    "secura/in-list-chunked": {
+      "count": 5
+    }
+  },
+  "src/modules/markets/server/actions.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "src/modules/markets/server/messaging.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    },
+    "secura/in-list-chunked": {
+      "count": 3
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/markets/server/panels.tsx": {
+    "secura/db-error-checked": {
+      "count": 2
+    }
+  },
+  "src/modules/markets/server/queries.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    },
+    "secura/in-list-chunked": {
+      "count": 4
+    }
+  },
+  "src/modules/outreach/server/queries.ts": {
+    "secura/db-error-checked": {
+      "count": 2
+    },
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  },
+  "src/modules/partners/server/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/people/server/ladders/refresh.ts": {
+    "secura/in-list-chunked": {
+      "count": 2
+    }
+  },
+  "src/modules/people/server/person/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 4
+    }
+  },
+  "src/modules/recommendations/server/priority-inputs.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/recommendations/server/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/recommendations/server/signals.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/recommendations/ui/signals-view.tsx": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/reports/server/queries.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/researcher/evals/run.mts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "src/modules/researcher/server/agent.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    }
+  },
+  "src/modules/researcher/server/threads.ts": {
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/researcher/server/tools.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/researcher/server/ui-actions.ts": {
+    "secura/db-error-checked": {
+      "count": 1
+    }
+  },
+  "src/modules/search/server/indexer.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    },
+    "secura/in-list-chunked": {
+      "count": 10
+    }
+  },
+  "src/modules/search/server/search.ts": {
+    "secura/db-error-checked": {
+      "count": 4
+    }
+  },
+  "src/modules/tenders/server/queries.ts": {
+    "secura/in-list-chunked": {
+      "count": 3
+    },
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/modules/todo/server/inbox.ts": {
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/todo/server/review-queue.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    },
+    "secura/in-list-chunked": {
+      "count": 1
+    }
+  },
+  "src/modules/waivers/server/queries.ts": {
+    "secura/no-swallowed-db-error": {
+      "count": 1
+    }
+  },
+  "src/shared/rescore.ts": {
+    "secura/db-error-checked": {
+      "count": 3
+    },
+    "secura/in-list-chunked": {
+      "count": 3
+    }
+  }
+}

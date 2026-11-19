@@ -55,7 +55,7 @@ export const DATA_CHECK_WORDS = {
     own_page_below_primary: "Pages on an agency's own website saved as Strong or Weak instead of Primary.",
     same_content_urls: "One text saved under several web addresses with no origin set, so it counts as several sources.",
     name_low_similarity: "Agency names linked to an account although the names are less than 60% alike.",
-    accepted_unchecked: "Accepted AI suggestions the second reader never checked, or marked wrong or not supported.",
+    accepted_unchecked: "Accepted AI suggestions verification never checked, or marked wrong or not supported.",
     ai_run_stuck: "AI runs still running more than 2 hours after they started.",
     test_data: "Accounts and pages left by tests (country ZZ, E2E names, test-run addresses). They inflate counts.",
   },
@@ -75,7 +75,7 @@ export const DATA_CHECK_WORDS = {
     weak: "Weak",
     // AI run steps (Settings › AI logs)
     reader: "Page reader",
-    verifier: "Second reviewer",
+    verifier: "Verification",
     relevance: "Relevance check",
     translate: "Translation",
     research: "Research run",

@@ -15,6 +15,10 @@ export default function OtherPagesPage() {
         { key: "page", header: "Page", cell: (r) => <Link href={r.href}>{r.label}</Link> },
         { key: "what", header: "What it holds", cell: (r) => <span style={{ color: "var(--muted)" }}>{r.description}</span> },
       ]}
+      howToRead={[
+        { term: "Page", text: "A page that is not in the sidebar. It still works at its own address; click to open it." },
+        { term: "What it holds", text: "What you find on that page." },
+      ]}
     />
   );
 }

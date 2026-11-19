@@ -142,7 +142,7 @@ export async function addAppearanceAction(input: z.input<typeof appearanceSchema
 const publisherChoice = z.enum(PUBLISHER_CHOICES.map((c) => c.value) as [string, ...string[]]);
 const publisherTier = (v: string) => {
   const c = PUBLISHER_CHOICES.find((x) => x.value === v);
-  return { tier: c?.tier ?? "weak", isPrimaryPublisher: c?.isPrimaryPublisher ?? false } as const;
+  return { tier: c?.tier ?? "strong", isPrimaryPublisher: c?.isPrimaryPublisher ?? false } as const;
 };
 
 const newEventFields = {
@@ -210,7 +210,7 @@ export async function addAppearanceFromSourceAction(input: AddAppearanceFromSour
             text: [`${d.eventName}${d.city ? `, ${d.city}` : ""}${d.year && !d.eventName.includes(String(d.year)) ? ` (${d.year})` : ""}`, src.howWeKnow].join("\n\n"),
             capturedFrom: "Seen by our team",
             title: `Team note: ${d.eventName}`,
-            tier: "weak",
+            tier: "primary", // S-local-81
             isPrimaryPublisher: false,
           });
   const where = src.kind === "page" ? "The page is in Saved pages." : src.kind === "pasted_text" ? "The text is in Saved pages." : "Your note is saved with your name.";

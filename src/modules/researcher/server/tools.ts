@@ -19,6 +19,10 @@ import { accountHistory, contactsInput, contactsList, countAccounts, countAccoun
 import { parseSkillFile, rawSkillUrl, skillInputSchema } from "../rules/skill-file";
 import { WRITE_TOOL_DESCRIPTIONS, WRITE_TOOL_INPUTS, WRITE_TOOLS } from "../rules/write-tools";
 
+/** CRM records (carriers, FlytForce calls and notes, S-local-82) never reach the Researcher (owner decisions 8, 12). */
+const isCrmAddress = (url: string) => /^secura:\/\/crm(?:-call|-note)?\//.test(url);
+const CRM_PAGE_REFUSAL = "This saved item is a CRM record; the Researcher does not read CRM records.";
+
 /**
  * The Researcher's tools (P10d; owner decision 22, 12 Nov 2026).
  * - Database: search the index (RAG, `search_database`), read accounts, pages, reviews, leads, tenders… with the
@@ -137,6 +141,7 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
       execute: run("get_page", false, async ({ itemId }) => {
         const page = await getSavedPage(itemId);
         if (page.status !== "ok") return fail("No such saved page.");
+        if (isCrmAddress(page.page.url)) return fail(CRM_PAGE_REFUSAL);
         const [ai, translation] = await Promise.all([getPageAi(itemId, null), getPageTranslation(itemId)]);
         return ok(page.page.title, {
           data: { page: page.page, ai, translation: translation ? { ...translation, text: translation.text.slice(0, 3000) } : null },
@@ -252,6 +257,7 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
       execute: run("read_saved", false, async ({ itemId, from, chars }) => {
         const page = await getSavedPage(itemId);
         if (page.status !== "ok") return fail("No such saved page.");
+        if (isCrmAddress(page.page.url)) return fail(CRM_PAGE_REFUSAL);
         const snap = await getSnapshotText(page.page);
         if (snap.status === "missing") return fail(snap.message);
         const text = snap.text.slice(from, from + chars);

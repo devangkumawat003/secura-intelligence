@@ -58,7 +58,7 @@ describe("quick view counts", () => {
 
 describe("status line (board V7_Contact)", () => {
   it.each([
-    [{ status: null, origin: null, aiProposed: "decision_maker", emailState: "not_found", former: false }, "Decision maker, proposed by AI. No email or phone yet"],
+    [{ status: null, origin: null, aiProposed: "decision_maker", emailState: "not_found", former: false }, "Decision maker, AI suggestion. No email or phone yet"],
     [{ status: "champion", origin: "manual", aiProposed: null, emailState: "verified", former: false }, "Champion"],
     [{ status: null, origin: null, aiProposed: null, emailState: "unverified", former: true }, "Not checked yet, Former"],
   ] as const)("%o", (input, line) => {

@@ -2,6 +2,7 @@
  * Closed lists and screen words of the imports module. The preview states
  * mirror v_import_row.preview_state (migration 20261030170000).
  */
+import { alikePercent } from "@/shared/ui/words";
 
 export const IMPORT_PAGE_SIZE = 100;
 
@@ -35,12 +36,12 @@ export const PREVIEW_STATE_WORDS: Record<PreviewState, { label: string; color: "
   skipped: { label: "Skipped", color: "neutral" },
 };
 
-/** "92% alike"; an exact website or name says so instead of a number. */
+/** "strong match" (match-review words, never the raw score); an exact website or name says so instead. */
 export function matchWords(kind: "domain" | "name" | "similar" | null, score: number | null): string {
   if (kind === "domain") return "same website";
   if (kind === "name") return "same name";
   if (score === null) return "";
-  return `${Math.round(score * 100)}% alike`;
+  return alikePercent(score);
 }
 
 /** "Added 280 agencies, matched 20 existing, skipped 3." (parts with 0 left out). */

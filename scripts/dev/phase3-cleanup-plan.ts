@@ -7,7 +7,7 @@
  *               added; a page the v3 rule would have kept apart starts its own fact (whole pages move, with the
  *               values the accepted suggestions on that page gave).
  *  2. merge   — duplicate live facts: same account, person, kind, stage, stated month (never a year-only date),
- *               docks also the same maker, model and site (`datedTwinMatches`). Docks and stages only, like the
+ *               docks also the same dock (`datedTwinMatches` → `sameDock`, rule 9.4 v4). Docks and stages only, like the
  *               write path (`findDatedTwin`: two tenders in one month are often different ones). Oldest fact wins.
  *  3. labels  — proofs whose quote is a form label (`claims/rules/proof-quote.ts`, rule_version 'proof_quote')
  *               go to the archive; a fact left with no supporting proof is set aside.
@@ -49,7 +49,9 @@ import {
   datedTwinWindow,
   dockVendorKey,
   pageSeenDay,
+  sameDock,
   undatedJoinDecision,
+  undatedJoinsDated,
   type FactJoinParams,
 } from "@/modules/claims/rules/fact-join";
 import { checkQuote, parseStatedDate } from "@/modules/extraction";
@@ -114,6 +116,8 @@ export type PlanInput = {
   /** Claims that back an MQL, a contact status or a brief (never set aside by the clean-up). */
   usedBy: Map<string, string>;
   params: { factJoin: FactJoinParams; proofQuote: ProofQuoteParams; confidence: ConfidenceParams };
+  /** The agencies' own names (rule 9.4 v4: a dock site that only repeats the agency's name is no site). */
+  accountNames?: Map<string, string>;
   /** Only these split reasons / fact kinds (null: all). The owner may apply the split one reason or kind at a time. */
   splitReasons?: readonly SplitReason[] | null;
   splitTypes?: readonly ClaimType[] | null;
@@ -315,12 +319,15 @@ export function planCleanup(input: PlanInput): CleanupPlan {
     type Group = { units: Unit[]; value: Record<string, unknown> | null; date: SplitPlan["date"]; days: string[] };
     const groups: Group[] = [];
     const valueOf = (u: Unit) => u.value ?? c.value;
+    const agency = c.accountId && input.accountNames?.get(c.accountId);
+    const names = agency ? [agency] : [];
+    const ctx = { params: input.params.factJoin, agencyNames: names };
     for (const u of units) {
       let target: Group | undefined;
       if (groups.length > 0) {
         if (!u.date) {
           target = groups.find(
-            (g) => undatedJoinDecision(c.claimType, valueOf(u), u.day, { eventDate: g.date?.eventDate ?? null, value: g.value, proofDays: g.days }, input.params.factJoin).join,
+            (g) => undatedJoinDecision(c.claimType, valueOf(u), u.day, { eventDate: g.date?.eventDate ?? null, value: g.value, proofDays: g.days }, input.params.factJoin, names).join,
           );
         } else if (c.claimType === "dock_deployment" || c.claimType === "stage") {
           const w = datedTwinWindow(u.date.eventDate, u.date.precision);
@@ -330,13 +337,17 @@ export function planCleanup(input: PlanInput): CleanupPlan {
                   g.date &&
                   g.date.eventDate >= w.from &&
                   g.date.eventDate <= w.to &&
-                  datedTwinMatches(c.claimType, valueOf(u), { value: g.value, datePrecision: g.date.precision }),
+                  datedTwinMatches(c.claimType, valueOf(u), { value: g.value, datePrecision: g.date.precision }, ctx),
               )
             : undefined;
         }
       }
       if (target) {
         target.units.push(u);
+        // Rule 9.4 v4: the group's value gathers what its pages state (the first page's words win), so a later page
+        // is compared with everything the fact's pages say, not only the first one.
+        const more = valueOf(u);
+        if (more) target.value = { ...more, ...(target.value ?? {}) };
         if (u.day) target.days.push(u.day);
       } else {
         groups.push({ units: [u], value: valueOf(u), date: u.date, days: u.day ? [u.day] : [] });
@@ -351,9 +362,12 @@ export function planCleanup(input: PlanInput): CleanupPlan {
           : ["other_month", "both dated: dated proofs join only docks and stages"];
       }
       if (g.date) return ["dated_on_undated", "dated proof; the fact has no stated date (a dated proof joins only a fact stated in the same month)"];
-      if (keep.date) return ["undated_on_dated", "undated proof on a dated fact (a dated fact never takes an undated proof)"];
-      const d = lead ? undatedJoinDecision(fact.claimType, valueOf(lead), lead.day, { eventDate: null, value: keep.value, proofDays: keep.days }, input.params.factJoin) : null;
-      if (d && !d.join && d.why === "different") return ["different", "the page names another fact (maker, model, site, count, reference or role differs)"];
+      // Rule 9.4 v4: an undated dock proof may join a dated dock fact, so the reason comes from the dock rule below.
+      if (keep.date && !undatedJoinsDated(fact.claimType)) return ["undated_on_dated", "undated proof on a dated fact (a dated fact never takes an undated proof)"];
+      const d = lead
+        ? undatedJoinDecision(fact.claimType, valueOf(lead), lead.day, { eventDate: keep.date?.eventDate ?? null, value: keep.value, proofDays: keep.days }, input.params.factJoin, names)
+        : null;
+      if (d && !d.join && d.why === "different") return ["different", fact.claimType === "dock_deployment" ? "the page names another dock (maker, dock model or place differs)" : "the page names another fact (reference or role differs)"];
       if (d && !d.join && d.why === "no_day") return ["no_day", "a proof page has no day (no publish date, no saved date)"];
       return ["far_apart", "proof pages more than 12 months apart"];
     };
@@ -363,7 +377,11 @@ export function planCleanup(input: PlanInput): CleanupPlan {
       continue;
     }
     // The group with the page that dates the fact stays on it, else the first page's group.
-    const stay = groups.find((g) => g.units.some((u) => u.pageId === c.dateSourceItemId)) ?? groups[0];
+    // Rule 9.4 v4: else the group that is the fact's own dock (Tatra's Dock 3 fact keeps its Dock 3 pages).
+    const stay =
+      groups.find((g) => g.units.some((u) => u.pageId === c.dateSourceItemId)) ??
+      (c.claimType === "dock_deployment" ? groups.find((g) => sameDock(c.value, g.value, ctx)) : undefined) ??
+      groups[0];
     if (!stay) continue;
     let n = 0;
     for (const g of groups) {
@@ -412,7 +430,7 @@ export function planCleanup(input: PlanInput): CleanupPlan {
     for (const c of live()) {
       if (c.claimType !== "dock_deployment" && c.claimType !== "stage") continue;
       if (!c.accountId || !c.eventDate || !c.datePrecision || c.datePrecision === "year") continue;
-      const key = [c.accountId, c.personId ?? "-", c.claimType, c.stage ?? "-", monthOf(c.eventDate, c.datePrecision), c.claimType === "dock_deployment" ? dockVendorKey(c.value?.vendor) : ""].join("|");
+      const key = [c.accountId, c.personId ?? "-", c.claimType, c.stage ?? "-", monthOf(c.eventDate, c.datePrecision)].join("|");
       byKey.set(key, [...(byKey.get(key) ?? []), c]);
     }
     for (const [key, list] of byKey) {
@@ -420,7 +438,8 @@ export function planCleanup(input: PlanInput): CleanupPlan {
       const sorted = [...list].sort((a, b) => a.createdAt.localeCompare(b.createdAt));
       const winners: SimClaim[] = [];
       for (const c of sorted) {
-        const w = winners.find((x) => datedTwinMatches(c.claimType, c.value, { value: x.value, datePrecision: x.datePrecision }));
+        const an = c.accountId && input.accountNames?.get(c.accountId);
+        const w = winners.find((x) => datedTwinMatches(c.claimType, c.value, { value: x.value, datePrecision: x.datePrecision }, { params: input.params.factJoin, agencyNames: an ? [an] : [] }));
         if (!w) {
           winners.push(c);
           continue;

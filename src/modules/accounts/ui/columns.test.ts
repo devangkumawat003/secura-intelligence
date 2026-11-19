@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { clampWidth, DEFAULT_PREFS, gridTemplate, parsePrefs, resetWidth, setShown, setWidth, visibleColumns } from "./columns";
 
 describe("Accounts table columns (S-local-18)", () => {
-  it("defaults hide Way in and CRM, keep Account first", () => {
+  it("defaults hide Warm introduction and CRM, keep Account first", () => {
     const keys = visibleColumns(DEFAULT_PREFS).map((c) => c.key);
     expect(keys[0]).toBe("account");
     expect(keys).not.toContain("wayIn");

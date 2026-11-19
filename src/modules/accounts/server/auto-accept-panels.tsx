@@ -1,11 +1,12 @@
 import "server-only";
 import Link from "next/link";
-import { AiMark, Card, CountBadge, DataTable, EmptyState, LinkButton, PageHeader, Small, Stack, Tag, formatDay, type Column, type Tone } from "@/shared/kit";
+import { AiMark, Card, CountBadge, DataTable, EmptyState, LinkButton, Pager, Small, Stack, Tag, formatDay, type Column, type Tone } from "@/shared/kit";
 import { Icon } from "@/shared/shell/icons";
-import { countryName, getScopeCountry } from "@/shared/shell/scope";
+import { countryName } from "@/shared/shell/scope";
 import { AUTO_ACCEPT_WORDS as W } from "@/shared/ui/words";
+import { REVIEW_COUNT_WORDS as RW } from "@/shared/ui/words-review-counts";
 import { KeepAllButton, KeepItemButton, UndoAllButton, UndoItemButton } from "../ui/auto-accept";
-import { getPendingAutoAccept, listPendingReview, type AutoAcceptItem, type AutoAcceptItemKind, type PendingReviewRow } from "./auto-accept-queries";
+import { getPendingAutoAccept, listAutoAcceptAccounts, type AutoAcceptItem, type AutoAcceptItemKind, type PendingReviewRow } from "./auto-accept-queries";
 
 /**
  * Owner decision 23 screens (S-local-51): the account record's "Added automatically" card (board V8_AccOverview)
@@ -142,33 +143,30 @@ const columns: Column<PendingReviewRow>[] = [
   },
 ];
 
-/** `/pending-review` (board V8_PendingReview): one accounts table in a card. */
-export async function PendingReviewPanel() {
-  const scope = await getScopeCountry();
-  const rows = await listPendingReview(scope);
-  const items = rows.reduce((a, r) => a + r.items, 0);
+/**
+ * Review queue › Added automatically (S-local-80; was the `/pending-review` page, board V8_PendingReview): accounts in
+ * the Scope country with items nobody has kept or undone, most items first, 50 a page. Keep all asks first.
+ */
+export async function AddedAutomaticallyTable({ scope, page, pageSize, offset, hrefFor }: { scope: string | null; page: number; pageSize: number; offset: number; hrefFor: (page: number) => string }) {
+  const { rows, total } = await listAutoAcceptAccounts({ scope, offset, pageSize });
   return (
-    <Stack gap={4}>
-      <PageHeader title={W.page.title} description={W.page.description} />
-      <DataTable
-        title={W.page.tableTitle}
-        icon={<Icon name="accounts" size={16} />}
-        action={rows.length ? <Small>{W.page.sub(rows.length, items)}</Small> : undefined}
-        caption={W.page.title}
-        rows={rows}
-        rowKey={(r) => r.accountId}
-        columns={columns}
-        empty={<EmptyState title={W.page.empty} />}
-        foot={rows.length ? W.page.foot(rows.length) : undefined}
-        howToRead={[
-          { term: "Account", text: "An account where the Auto-accept job added something that nobody has kept or undone yet. Open it to keep or undo each item." },
-          { term: "Country", text: "The account's country." },
-          { term: "Items", text: "How many items the Auto-accept job added to this account in runs still pending review. The table lists the accounts with the most items first." },
-          { term: "Added", text: "The day of the newest item still pending review." },
-          { term: "Includes", text: "The kinds of item waiting: Fact, Contact status, Email, Role verified, Account match or MQL." },
-          { term: "Keep all", text: "Keeps everything added automatically on this account. Undo reverses everything a run did, including the MQL. A person's Keep or Undo is final." },
-        ]}
-      />
-    </Stack>
+    <DataTable
+      title={W.page.tableTitle}
+      icon={<Icon name="accounts" size={16} />}
+      caption={RW.tabs.auto}
+      rows={rows}
+      rowKey={(r) => r.accountId}
+      columns={columns}
+      empty={<EmptyState title={RW.auto.empty} />}
+      foot={<Pager page={page} pageSize={pageSize} total={total} hrefFor={hrefFor} sortNote={RW.auto.sort.toLowerCase()} />}
+      howToRead={[
+        { term: "Account", text: "An account where the Auto-accept job added something that nobody has kept or undone yet. The tab's number counts these accounts. Open it to keep or undo each item." },
+        { term: "Country", text: "The account's country." },
+        { term: "Items", text: "Items on this account still pending review: the same number as the account's Added automatically card." },
+        { term: "Added", text: "The day of the newest item still pending review." },
+        { term: "Includes", text: "The kinds of item waiting: Fact, Contact status, Email, Role verified, Account match or MQL." },
+        { term: "Keep all", text: "Keeps everything added automatically on this account, after you confirm. Undo reverses everything a run did, including the MQL. A person's Keep or Undo is final." },
+      ]}
+    />
   );
 }

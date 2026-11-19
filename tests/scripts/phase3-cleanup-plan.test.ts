@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_PROOF_QUOTE_PARAMS } from "@/modules/claims";
+import { DEFAULT_FACT_JOIN_PARAMS } from "@/modules/claims/rules/fact-join";
 import { planCleanup, type PlanClaim, type PlanEvidence, type PlanInput, type PlanPage } from "../../scripts/dev/phase3-cleanup-plan";
 
 /** S-local-74 planner: each step applies the existing rule; a person's decision holds the fact. */
@@ -13,7 +14,7 @@ const ev = (id: string, claimId: string, sourceItemId: string, quote: string, cr
 });
 const input = (claims: PlanClaim[], evidence: PlanEvidence[], pages: PlanPage[], pageText = new Map<string, string>()): PlanInput => ({
   claims, evidence, answers: [], pages: new Map(pages.map((p) => [p.id, p])), pageText, usedBy: new Map(),
-  params: { factJoin: { undatedJoinMonths: 12 }, proofQuote: DEFAULT_PROOF_QUOTE_PARAMS, confidence: { strongOriginsToConfirm: 2 } },
+  params: { factJoin: DEFAULT_FACT_JOIN_PARAMS, proofQuote: DEFAULT_PROOF_QUOTE_PARAMS, confidence: { strongOriginsToConfirm: 2 } },
 });
 
 describe("phase 3 clean-up planner", () => {

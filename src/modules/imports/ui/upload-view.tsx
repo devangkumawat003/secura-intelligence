@@ -121,6 +121,16 @@ export function UniverseImportList({ batches }: { batches: ImportBatchSummary[] 
         { key: "matched", header: "Matched", align: "right", cell: (b) => n(b.linked) },
         { key: "skipped", header: "Skipped", align: "right", cell: (b) => n(b.skipped) },
       ]}
+      howToRead={[
+        { term: "File", text: "The CSV file that was uploaded. Click it to open the preview and decide its rows." },
+        { term: "Uploaded", text: "The day the file was uploaded. The newest import is at the top." },
+        { term: "State", text: "Checking: rows are still being compared with our agencies. Waiting for decisions: rows are ready to approve or decide. Finished: every valid row is decided. Thrown away: the import was discarded." },
+        { term: "Rows", text: "Rows in the file, including rows with a problem." },
+        { term: "Still to decide", text: "Rows with no decision yet: not checked yet, new agencies, matches and rows that need a decision. Rows with a problem are not counted." },
+        { term: "Added", text: "Rows a person approved as new agencies." },
+        { term: "Matched", text: "Rows a person linked to an agency we already have." },
+        { term: "Skipped", text: "Rows a person skipped, plus names blocked with Never, which are skipped without asking." },
+      ]}
     />
   );
 }

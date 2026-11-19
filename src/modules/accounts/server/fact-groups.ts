@@ -128,9 +128,12 @@ export const getAccountFactGroups = cache(async (accountId: string): Promise<Acc
   const { agreed, personNames, markedPeople, pageVendors } = r.base;
   const claimById = new Map(claims.map((c) => [c.id, c]));
   const view = (g: AnswerGroup) => groupView(g, conflicts as Set<string>, agreed, personNames, markedPeople, pageVendors);
+  // "N facts from M AI suggestions": M counts the suggestions (answers), the same unit as the Review queue's
+  // AI suggestions column (v_review_queue.open_answers); clusterSummary's `suggestions` counts page groups.
+  const suggestions = new Set(clusters.flatMap((c) => c.answerIds)).size;
   return {
     accountId,
-    counts: clusterSummary(clusters),
+    counts: { ...clusterSummary(clusters), suggestions },
     groups: clusters.map((c: FactCluster) => {
       const m = c.matchedClaimId ? claimById.get(c.matchedClaimId) : undefined;
       return {

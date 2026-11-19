@@ -61,14 +61,14 @@
   gap: var(--s3);
   min-width: 0;
 }
-.card[data-partners="yes"] {
-  border-top: 4px solid var(--c-accounts);
-}
+/* No coloured top band for cards with partners (owner, 18 Nov 2026): it pushed those cards 4px lower than their
+   neighbours. The partner row says it in words instead. */
 .cardTop {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--s2);
+  min-height: 28px;
 }
 .tags {
   display: flex;
@@ -78,7 +78,8 @@
 .dates {
   font-size: var(--fs-small);
   line-height: var(--lh-small);
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--c-events);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -107,19 +108,18 @@
 .facts b {
   font-variant-numeric: tabular-nums;
 }
+/* Partners: a plain labelled row on every card (no tinted box inside the card), so every card has the same shape. */
 .partnerBox {
   display: flex;
   flex-direction: column;
   gap: var(--s1);
-  padding: var(--s3);
-  border-radius: var(--radius);
-  background: var(--c-accounts-soft);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--hairline);
 }
 .partnerBoxTitle {
   font-size: var(--fs-small);
   line-height: var(--lh-small);
-  font-weight: 600;
-  color: var(--c-accounts);
+  color: var(--muted);
 }
 .partnerChips {
   display: flex;
@@ -134,22 +134,32 @@
   font-size: var(--fs-small);
   line-height: var(--lh-small);
 }
+/* One chip style for every partner; technology partners get the soft Accounts tint, not a solid fill. */
 .chip {
   display: inline-flex;
   align-items: center;
+  min-height: 28px;
   padding: 0 var(--s2);
   border-radius: var(--radius-pill);
   background: var(--surface);
   color: var(--ink);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
   font-weight: 500;
   text-decoration: none;
   border: 1px solid var(--hairline);
 }
+.chip:hover {
+  border-color: var(--muted);
+}
 .chip[data-tech="yes"] {
-  background: var(--c-accounts);
-  border-color: var(--c-accounts);
-  color: var(--surface);
+  background: var(--c-accounts-soft);
+  border-color: var(--c-accounts-soft);
+  color: var(--c-accounts);
   font-weight: 600;
+}
+.chip[data-tech="yes"]:hover {
+  border-color: var(--c-accounts);
 }
 .noPartner {
   display: flex;
@@ -176,20 +186,32 @@
 .attendingSelect {
   min-height: var(--control);
   min-width: 120px;
-  padding: 0 var(--s3);
+  padding: 0 40px 0 var(--s3);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
-  background: var(--surface);
+  background-color: var(--surface);
   color: var(--ink);
   font: inherit;
+  /* Same chevron as the kit's select.control. */
+  appearance: none;
+  -webkit-appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
 }
 .attendingSelect[data-v="go"] {
   border-color: var(--ok);
-  background: var(--ok-soft);
+  background-color: var(--ok-soft);
 }
 .attendingSelect[data-v="maybe"] {
   border-color: var(--ageing);
-  background: var(--warn-soft);
+  background-color: var(--warn-soft);
 }
 
 /* ---------- calendar ---------- */
@@ -444,8 +466,9 @@
   min-height: 28px;
   padding: 0 var(--s2);
   border-radius: var(--radius-pill);
-  border: 1px dashed var(--faint);
-  background: var(--surface);
+  /* Off: a quiet grey fill, not a dashed outline (owner, 18 Nov 2026: it read as broken). */
+  border: 1px solid transparent;
+  background: var(--fill);
   color: var(--muted);
   font: inherit;
   font-size: var(--fs-small);
@@ -468,4 +491,45 @@
 }
 .bar[data-seg="none"] {
   border-left-color: var(--faint);
+}
+
+/* Edition › Partners attending (owner, 18 Nov 2026): one row per partner, hairline between rows. */
+.partnerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--hairline);
+}
+.partnerRow:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.partnerRow:last-child {
+  padding-bottom: 0;
+}
+.partnerRowHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+a.partnerName {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+}
+a.partnerName:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+}
+.partnerType {
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--fill);
+  color: var(--muted);
 }

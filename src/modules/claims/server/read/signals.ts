@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { requireUser } from "@/shared/auth/session";
 import { createClient } from "@/shared/supabase/server";
+import { selectIn } from "@/shared/paging";
 import { computeConfidence, DEFAULT_CONFIDENCE_PARAMS } from "../../rules/confidence";
 import { factSentence, proofExplanation } from "../../rules/fact-words";
 import { factWhen } from "../../rules/fact-when";
@@ -110,14 +111,10 @@ async function toSignalRows(rows: Row[]): Promise<SignalRow[]> {
   const ids = rows.map((r) => r.claim_id);
   const [{ names }, proofRes, datesRes] = await Promise.all([
     loadTeam(),
-    supabase
-      .from("claim_evidence")
-      .select("claim_id, stance, quote, source_item(id, origin_item_id, tier)")
-      .in(
-        "claim_id",
-        rows.map((r) => r.claim_id),
-      )
-      .limit(2000),
+    selectIn(ids, (chunk, from, to) => supabase.from("claim_evidence").select("claim_id, stance, quote, source_item(id, origin_item_id, tier)").in("claim_id", chunk).order("id").range(from, to), { what: "the proof for these facts", cap: 50_000 }).then(
+      (data) => ({ data, error: null }),
+      (e: unknown) => ({ data: null, error: { message: e instanceof Error ? e.message : String(e) } }),
+    ),
     supabase.from("v_claim_dates").select("claim_id, seen_date, seen_from_publish_date").in("claim_id", ids),
   ]);
   if (datesRes.error) throw new Error(`Could not load when these facts were seen: ${datesRes.error.message}`);

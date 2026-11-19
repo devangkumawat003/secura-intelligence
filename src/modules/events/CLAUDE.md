@@ -74,3 +74,8 @@ Migration `20261118240000_s_local_63_event_proof_review.sql`.
 - **Used by:** accounts (record), champions (contact Events), partners (partner page), todo (Review queue › Events) through `@/modules/events/server`.
 - **Loaders:** `load-events-people.mts` and `load-partner-events.mts` send `p_source_item_id` + `p_words` per appearance (JSON `item`, `words`; else the person's page and `wordsAroundName`) and write pending. Backfill: `scripts/research/backfill-appearance-proof.mts` (dry run; `--write` after the owner's go).
 - **Test:** `RUN_DB_TESTS=1 npx vitest run tests/db/s-local-63-event-proof.test.ts`.
+
+**Remediation plan Phase 2 (19 Nov 2026):** `listOwnerOptions` throws on a failed read (was: an empty owner select); `plainEventsError` falls back to `@/shared/db-errors`.
+
+## Remediation plan Phase 5 item 1 (19 Nov 2026)
+- `server/v7-queries.ts`: series, editions and Go/No-Go rows are read once per request (`eventsBase`, React `cache`); `upcomingOf` gives the upcoming editions in scope. `getUpcomingEditionsWithReach` (Dashboard) uses only those plus attendance for the editions shown, no longer the whole `getEventsList` (series attendance for every series).

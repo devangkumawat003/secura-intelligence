@@ -69,7 +69,7 @@ export async function readPageWithAiAction(input: { itemId: string }): Promise<A
     if (read.proposals > 0) {
       const v = await verifyPage(supabase, itemId.data, { config: provider.config, trigger: "ui" });
       verifierFailed = v.status !== "succeeded";
-      extra = verifierFailed ? ` The second reader did not finish: ${plainErrorText(v.message, "Try again.")} Its suggestions wait for review without that check.` : ` ${v.message}`;
+      extra = verifierFailed ? ` Verification did not finish: ${plainErrorText(v.message, "Try again.")} Its suggestions wait for review without that check.` : ` ${v.message}`;
     }
     const waiting = read.agencies.filter((a) => a.waiting).map((a) => a.name);
     revalidate();

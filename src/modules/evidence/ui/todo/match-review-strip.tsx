@@ -9,7 +9,7 @@ import { AppLink } from "@/shared/ui/app-link";
 import { ConfirmWithReasonModal } from "@/shared/ui/confirm-with-reason-modal";
 import { requestNavCountsRefresh } from "@/shared/ui/nav-refresh";
 import { SectionCard } from "@/shared/ui/section-card";
-import { INBOX_WORDS, SUGGESTION_WORDS } from "@/shared/ui/words";
+import { INBOX_WORDS, SUGGESTION_WORDS, alikePercent } from "@/shared/ui/words";
 import e from "../evidence.module.css";
 import { createAccountsFromPendingNamesAction, dismissPendingNameAction, type BulkCreateResult } from "../../server/resolve/actions";
 
@@ -118,7 +118,7 @@ export function MatchReviewStrip({ names, total }: { names: readonly PendingName
                       <span className={k.small}>{[n.country, type ? AGENCY_TYPE_LABELS[type] : null, n.domain].filter(Boolean).join(", ") || "country unknown"}</span>
                       {n.questions.length > 0 ? <span className={k.small}>{`found: ${n.questions.map((q) => QUESTION_WORDS[q] ?? q).join(", ")}`}</span> : null}
                       <span className={k.small}>{`${n.parked} ${n.parked === 1 ? SUGGESTION_WORDS.one : SUGGESTION_WORDS.many}`}</span>
-                      {strong ? <span className={k.small}>{`${INBOX_WORDS.needsReview}: looks like an account you hold (${Math.round((n.bestScore ?? 0) * 100)}%)`}</span> : null}
+                      {strong ? <span className={k.small}>{`${INBOX_WORDS.needsReview}: looks like an account you hold (${alikePercent(n.bestScore ?? 0)})`}</span> : null}
                     </div>
                     <div className={e.meta}>
                       {n.pages.slice(0, 3).map((p) => (

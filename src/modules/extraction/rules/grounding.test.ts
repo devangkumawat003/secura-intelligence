@@ -3,6 +3,7 @@ import {
   allowedPrecisions,
   dateAtPrecision,
   foldForMatch,
+  isBareDate,
   isRelativeDateWords,
   parseStatedDate,
   statedDateMatches,
@@ -238,5 +239,86 @@ describe("foldForMatch / valueInWords: names in every script (18 Nov 2026)", () 
   it("Latin folding is unchanged", () => {
     expect(foldForMatch("DJIs Dock 3 — Politiet Sør-Øst")).toBe("djis dock 3 politiet sor ost");
     expect(foldForMatch("Straße, Ærø")).toBe("strasse aero");
+  });
+});
+
+describe("parseStatedDate: month names in every language we read (remediation plan Phase 7, 19 Nov 2026)", () => {
+  it.each([
+    // [language, words, eventDate, precision]
+    ["tr", "14 Nisan 2026'da İstanbul'da", "2026-04-14", "day"],
+    ["tr", "Ağustos 2025 itibarıyla", "2025-08-01", "month"],
+    ["tr", "3 Şubat 2026 tarihinde", "2026-02-03", "day"],
+    ["pl", "14 kwietnia 2026 r.", "2026-04-14", "day"],
+    ["pl", "w październiku 2025", "2025-10-01", "month"],
+    ["cs", "14. dubna 2026", "2026-04-14", "day"],
+    ["cs", "v červenci 2025", "2025-07-01", "month"],
+    ["sk", "14. apríla 2026", "2026-04-14", "day"],
+    ["sk", "v septembri 2025", "2025-09-01", "month"],
+    ["hu", "2026. április 14-én", "2026-04-14", "day"],
+    ["hu", "2026. május 3.", "2026-05-03", "day"],
+    ["ro", "14 aprilie 2026", "2026-04-14", "day"],
+    ["hr", "14. travnja 2026.", "2026-04-14", "day"],
+    ["hr", "u svibnju 2025", "2025-05-01", "month"],
+    ["sl", "14. aprila 2026", "2026-04-14", "day"],
+    ["sl", "julija 2025", "2025-07-01", "month"],
+    ["sr", "14. marta 2026", "2026-03-14", "day"],
+    ["bg", "14 април 2026 г.", "2026-04-14", "day"],
+    ["bg", "през юни 2025", "2025-06-01", "month"],
+    ["uk", "15 березня 2026", "2026-03-15", "day"],
+    ["el", "14 Απριλίου 2026", "2026-04-14", "day"],
+    ["el", "14 Μαΐου 2026", "2026-05-14", "day"],
+    ["fi", "14. huhtikuuta 2026", "2026-04-14", "day"],
+    ["fi", "kesäkuussa 2025", "2025-06-01", "month"],
+    ["et", "14. aprillil 2026", "2026-04-14", "day"],
+    ["lv", "2026. gada 14. aprīlī", "2026-04-14", "day"],
+    ["lv", "2025. gada jūnijā", "2025-06-01", "month"],
+    ["lt", "2026 m. balandžio 14 d.", "2026-04-14", "day"],
+    ["lt", "2025 m. birželio mėn.", "2025-06-01", "month"],
+  ])("%s: %s", (_lang, words, eventDate, precision) => {
+    expect(parseStatedDate(words)).toMatchObject({ eventDate, precision });
+  });
+
+  it("a month word that names different months reads as its year only (listopad: Nov in pl/cs, Oct in hr)", () => {
+    expect(parseStatedDate("14. listopada 2026")).toMatchObject({ eventDate: "2026-01-01", precision: "year" });
+    expect(statedDateMatches("14. listopada 2026", "2026-11-14", "day")).toBe(false);
+    expect(statedDateMatches("14. listopada 2026", "2026-01-01", "year")).toBe(true);
+  });
+
+  it("no year in the words → no date, whatever the language", () => {
+    expect(parseStatedDate("Dron 14 Nisan'da uçtu")).toEqual({ none: "no_year" });
+    expect(parseStatedDate("14 kwietnia")).toEqual({ none: "no_year" });
+    expect(parseStatedDate("balandžio 14 d.")).toEqual({ none: "no_year" });
+  });
+
+  it("a year-first date needs its year mark and a lower-case month (not an English sentence break)", () => {
+    expect(parseStatedDate("by 2026. April saw the first flights")).toMatchObject({ eventDate: "2026-01-01", precision: "year" });
+    expect(parseStatedDate("in 2026 may be extended")).toMatchObject({ eventDate: "2026-01-01", precision: "year" });
+  });
+
+  it("English and German dates read as before", () => {
+    expect(parseStatedDate("Launched on June 18, 2026")).toMatchObject({ eventDate: "2026-06-18", precision: "day" });
+    expect(parseStatedDate("am 18. Juni 2026")).toMatchObject({ eventDate: "2026-06-18", precision: "day" });
+    expect(parseStatedDate("The mail 2026 campaign")).toMatchObject({ precision: "year" });
+  });
+});
+
+describe("isBareDate: words that are only a date never date a fact (remediation plan Phase 7)", () => {
+  it.each([
+    ["October 19, 2026", true],
+    ["Published 3 May 2026", true],
+    ["Monday, October 19, 2026", true],
+    ["Veröffentlicht am 14.04.2026", true],
+    ["Stand: 14.04.2026, 10:30 Uhr", true],
+    ["2026", true],
+    ["May 8, 2026 - Red Deer, Alberta", true],
+    ["OSLO – 14. april 2026", true],
+    ["Launched on June 18, 2026", false],
+    ["in Calgary, August 2025, the force launched drones", false],
+    ["beginning in May 2026", false],
+    ["Seit 2021 nutzt sie Drohnen", false],
+    ["14 Nisan 2026'da DJI Dock 3 kurdu", false],
+    ["no date here", false],
+  ])("%s → %s", (words, bare) => {
+    expect(isBareDate(words)).toBe(bare);
   });
 });

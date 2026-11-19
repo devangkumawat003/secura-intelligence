@@ -4,7 +4,7 @@
  */
 import type { Confidence } from "@/modules/claims";
 import type { Disagreement } from "../rules/disagreements";
-import type { AnswerOrigin, DraftProblem, Gap, ReviewQuestion, VerifierVerdict } from "../rules/answers";
+import type { AnswerOrigin, DraftProblem, Gap, ReviewQuestion, VerifierReasonCode, VerifierVerdict } from "../rules/answers";
 import type { ResearchStatus } from "./types";
 
 export type EditKind = "text" | "number" | "stage" | "date" | "proofType" | "championRole" | "vendor";
@@ -19,6 +19,8 @@ export type ReviewAnswerView = {
   wordsEnglish: string | null;
   verdict: VerifierVerdict | null;
   verifierNote: string | null;
+  /** The second reader's reason for Wrong / Not supported (S-local-59). */
+  verifierReason: VerifierReasonCode | null;
   origin: AnswerOrigin;
 };
 

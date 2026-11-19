@@ -58,7 +58,7 @@ export const REVIEW_LABELS = {
   contradictions: "Where sources disagree",
   contradictionsAbout: "Accepted facts and new answers that say different things.",
   noContradictions: "Nothing disagrees.",
-  gaps: "What is still missing",
+  gaps: "Missing data",
   gapsAbout: "Questions no page answers yet.",
   noGaps: "Nothing obvious is missing.",
   impact: "Effect on the score",
@@ -87,7 +87,7 @@ export const REVIEW_LABELS = {
  */
 export const FACT_REVIEW_WORDS = {
   views: { pending: "Pending review", auto: "Added automatically", all: "All" },
-  filters: { question: "Question", origin: "Source", second: "Second reviewer" },
+  filters: { question: "Question", origin: "Source", second: "Verification" },
   status: { new: "New", changes: "Changes a known fact", contradicts: "Sources disagree", known: "Already known" },
   counts: (c: { facts: number; suggestions: number; new: number; changes: number; contradicts: number; known: number; priority: number }) => {
     const n = (v: number) => v.toLocaleString("en-GB");
@@ -106,7 +106,7 @@ export const FACT_REVIEW_WORDS = {
   ifAccepted: "If accepted:",
   // "Dock, maker not named" is the rules.md 9.12 wording for a dock with no maker on the page.
   makerNotNamed: "not named",
-  secondDisagrees: "Second reviewer disagrees",
+  secondDisagrees: "Flagged by verification", // § 2b
   alreadyAccepted: "Already accepted:",
   priority: "Priority",
   accept: "Accept",
@@ -121,7 +121,7 @@ export const FACT_REVIEW_WORDS = {
   showMore: (n: number) => `Show ${n} more`,
   acceptAgreed: (n: number) => `Accept all shown that agree (${n})`,
   acceptAgreedTitle: "Accept these facts?",
-  acceptAgreedBody: "Each fact is created from its first page, and its other pages are added as proof. Facts the second reviewer disagrees with, or that disagree with another source, are left for you.",
+  acceptAgreedBody: "Each fact is created from its first page, and its other pages are added as proof. Facts flagged by verification, or that disagree with another source, are left for you.",
   acceptAgreedConfirm: (n: number) => `Accept ${n}`,
   /** A bulk run: "5 done." or "2 of 5 done. 3 not done: <first reason>" (never a success toast for 0 done). */
   done: (n: number, total: number, reason: string | null) =>
@@ -148,8 +148,8 @@ export const QUESTION_LABELS: Record<ReviewQuestion, { label: string; hint: stri
   dock: { label: "Docks", hint: "Does the agency run drone docks? Which maker (DJI?), model, how many, where." },
   stage: { label: "Stage", hint: "How far the agency is with drones as first responders." },
   money: { label: "Money", hint: "Tenders and grants for drones." },
-  people: { label: "Who leads", hint: "People with a proven role in the drone program." },
-  date: { label: "When", hint: "Dates a page states in its own words." },
+  people: { label: "Champion", hint: "People with a proven role in the drone program." },
+  date: { label: "Date", hint: "Dates a page states in its own words." },
 };
 
 export const RESEARCH_STATUS_LABELS: Record<ResearchStatus, { label: string; hint: string }> = {
@@ -165,10 +165,10 @@ export const ORIGIN_LABELS = {
 } as const;
 
 export const VERDICT_LABELS = {
-  ok: { label: "Second reader agrees", color: "positive" },
+  ok: { label: "Verification agrees", color: "positive" },
   wrong: { label: "Wrong", color: "negative" },
   not_supported: { label: "Not supported", color: "negative" },
-  missed: { label: "Found by the second reader", color: "information" },
+  missed: { label: "Found by verification", color: "information" },
 } as const;
 
 /** Rejection reasons (closed list), in plain words. */

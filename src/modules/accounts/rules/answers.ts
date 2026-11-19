@@ -23,7 +23,7 @@ import {
   DFR_STAGES,
   DOCK_VENDOR_UNKNOWN,
   isUnknownDockVendor,
-  stageWordingViolation,
+  stageCapForWords,
   type VendorMention,
   type Confidence,
   type DfrStage,
@@ -38,6 +38,10 @@ export type FactQuestion = Exclude<ReviewQuestion, "date">;
 
 export const VERIFIER_VERDICTS = ["ok", "wrong", "not_supported", "missed"] as const;
 export type VerifierVerdict = (typeof VERIFIER_VERDICTS)[number];
+
+/** The second reader's reasons (S-local-59, the FR-SIG-8 codes it can judge from one page), same list as the database CHECK. */
+export const VERIFIER_REASON_CODES = ["wrong_entity", "not_in_text", "overstated", "irrelevant"] as const;
+export type VerifierReasonCode = (typeof VERIFIER_REASON_CODES)[number];
 
 export const ANSWER_ORIGINS = ["manual", "import", "ai"] as const;
 export type AnswerOrigin = (typeof ANSWER_ORIGINS)[number];
@@ -71,6 +75,8 @@ export type ReviewAnswer = {
   origin: AnswerOrigin;
   verdict: VerifierVerdict | null;
   verifierNote: string | null;
+  /** The second reader's reason for Wrong / Not supported (S-local-59); null for ok, v1 verdicts and older rows. */
+  verifierReason?: VerifierReasonCode | null;
   createdAt: string;
   page: AnswerPage | null;
 };
@@ -485,8 +491,10 @@ export function draftFromGroup(
       claimType = "stage";
       stage = normalizeStage(text("stage"));
       if (!stage) return { ok: false, problem: "bad_value", message: "Pick the stage." };
-      // Owner decision 25: words that say the future ("will deploy") make the fact Intent instead of refusing it.
-      if (stageWordingViolation(stage, quote).length > 0) stage = "intent";
+      // Owner decision 25: words that say the future ("will deploy") make the fact Intent instead of refusing it;
+      // trial / test / exercise words make a Deployed or Expanded a Pilot (remediation plan Phase 7). The same cap as
+      // the AI answer check (claims `stageCapForWords`), so a person's Accept and the reader agree.
+      stage = stageCapForWords(stage, quote)?.stage ?? stage;
       value = {};
       break;
     }

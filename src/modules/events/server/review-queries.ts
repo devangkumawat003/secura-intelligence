@@ -116,13 +116,21 @@ export async function getAccountPendingRows(accountId: string): Promise<PendingE
 export type EditionPendingCount = { editionId: string; title: string; pending: number };
 
 /** Review queue › Events: editions with rows pending review, most first. */
-export async function listEditionsWithPendingRows(): Promise<{ rows: EditionPendingCount[]; total: number }> {
+export async function listEditionsWithPendingRows(scope: string | null = null): Promise<{ rows: EditionPendingCount[]; total: number }> {
   await requireUser();
   const supabase = await createClient();
   const edition = z.object({ edition_id: z.uuid() });
+  // Scope country (S-local-80): the edition's country, the same filter as review_counts().
+  const cols = scope ? "edition_id, event_edition!inner(country_code)" : "edition_id";
   const [apps, pres] = await Promise.all([
-    readAll((f, t) => supabase.from("event_appearance").select("edition_id").eq("review_status", "pending").order("id").range(f, t), edition, "pending appearances"),
-    readAll((f, t) => supabase.from("event_presence").select("edition_id").eq("review_status", "pending").order("id").range(f, t), edition, "pending presences"),
+    readAll((f, t) => {
+      const q = supabase.from("event_appearance").select(cols).eq("review_status", "pending");
+      return (scope ? q.eq("event_edition.country_code", scope) : q).order("id").range(f, t);
+    }, edition, "pending appearances"),
+    readAll((f, t) => {
+      const q = supabase.from("event_presence").select(cols).eq("review_status", "pending");
+      return (scope ? q.eq("event_edition.country_code", scope) : q).order("id").range(f, t);
+    }, edition, "pending presences"),
   ]);
   const counts = new Map<string, number>();
   for (const r of [...apps, ...pres]) counts.set(r.edition_id, (counts.get(r.edition_id) ?? 0) + 1);

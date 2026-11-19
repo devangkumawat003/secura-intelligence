@@ -136,6 +136,7 @@ export const tenderFiltersSchema = z.object({
   accounts: z.enum(["all", "in", "out"]).catch("all"),
   showHidden: z.boolean().catch(false),
   q: z.string().max(120).catch(""),
+  record: z.uuid().nullable().catch(null),
 });
 
 export function parseTenderFilters(sp: Record<string, string | string[] | undefined>): TenderFilters {
@@ -153,6 +154,7 @@ export function parseTenderFilters(sp: Record<string, string | string[] | undefi
     accounts: one("accounts") ?? "all",
     showHidden: one("hidden") === "1",
     q: one("q") ?? "",
+    record: one("record") ?? null,
   });
 }
 
@@ -285,9 +287,12 @@ export async function getTendersPage(filters: TenderFilters): Promise<TendersPag
   const byCountry = new Map<string, number>();
   for (const r of visible) if (r.country) byCountry.set(r.country, (byCountry.get(r.country) ?? 0) + 1);
   const others = await otherFinds(supabase, new Set(notices.map((r) => r.sourceItemId)));
-  const filtered = all.filter((r) => matchesFilters(r, filters));
+  // `?record=`: exactly the tender holding this notice (owner, 18 Nov 2026: a link opens the tender itself), hidden or not.
+  const filtered = filters.record
+    ? all.filter((r) => r.id === filters.record || r.notices.some((n) => n.id === filters.record))
+    : all.filter((r) => matchesFilters(r, filters));
   const viewCounts = Object.fromEntries(TENDER_VIEWS.map((v) => [v, filtered.filter((r) => inView(r, v, now)).length])) as Record<TenderView, number>;
-  const rows = filtered.filter((r) => inView(r, filters.view, now));
+  const rows = filters.record ? filtered : filtered.filter((r) => inView(r, filters.view, now));
   return {
     rows,
     total: all.length,

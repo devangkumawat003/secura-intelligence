@@ -96,6 +96,14 @@ export async function PartnersListPanel({ searchParams }: { searchParams: SP }) 
         columns={cols}
         empty={filtered ? <EmptyState title={W.empty} action={<ClearFiltersButton />} /> : <EmptyState title={W.emptyAll} />}
         foot={<Pager page={lp.page} pageSize={lp.pageSize} total={list.total} hrefFor={(p) => lp.href({ page: p })} sortNote={W.sortNote} />}
+        howToRead={[
+          { term: "Name", text: "The partner company and its country; opens the partner's record. The list is sorted by name." },
+          { term: "Type", text: "Technology, Reseller, System integrator, Distributor or Other." },
+          { term: "Region", text: "The region the partner covers; Not listed when none is given." },
+          { term: "Source", text: "Where the partner comes from: Website is the Secura partners page, otherwise the CRM it is in, or both." },
+          { term: "Events", text: "Event editions where the partner is listed, or where one of its people appears, each counted once." },
+          { term: "Next event", text: "The soonest edition the partner attends that is expected or confirmed and has not ended; No event known when there is none." },
+        ]}
       />
     </Stack>
   );
@@ -189,6 +197,12 @@ export async function PartnerRecordPanel({ params }: { params: Promise<{ id: str
         columns={cols}
         empty={<EmptyState title={W.eventsEmpty} />}
         foot={<Small>{W.sortedNewest}</Small>}
+        howToRead={[
+          { term: "Edition", text: "An event edition the partner attends, with its date, newest first and undated last. Rows still pending review show their proof with Keep and Undo." },
+          { term: "Role", text: "How the partner company itself is listed: Exhibitor, Presenter, Delegation, Sponsor or Organiser; None when only its people are listed." },
+          { term: "People", text: "The partner's people at the edition and their role there; the first two are shown." },
+          { term: "Accounts", text: "Our accounts at the same edition, through their people or listed as an organisation, other partners left out." },
+        ]}
       />
     </Stack>
   );

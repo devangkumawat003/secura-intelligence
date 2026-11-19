@@ -1,4 +1,5 @@
 import "server-only";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import {
@@ -32,7 +33,7 @@ import { getEventWhyGo, WriteNowButton } from "@/modules/extraction/server";
 import { requireUser } from "@/shared/auth/session";
 import { getEditionPartners } from "@/modules/partners/server";
 import { Icon } from "@/shared/shell/icons";
-import { EVENT_WORDS, PARTNER_WORDS, V7_EVENT_WORDS as W } from "@/shared/ui/words";
+import { EVENT_WORDS, PARTNER_WORDS, V7_EVENT_WORDS as W, V7_LEAD_WORDS } from "@/shared/ui/words";
 import { EVENTS_V8_WORDS as W8 } from "@/shared/ui/words-v8-events";
 import { ACCOUNT_FILTERS, cfsState, dateRange, daysUntil, keepAccount, parseAccountFilter } from "../rules/v8";
 import { AttendingSelect, EditDetailsButton } from "../ui/v8-controls";
@@ -46,6 +47,7 @@ import { goNoGoText, money, outcomeState } from "../rules/v7";
 import { AddAttendeesButton, AddEditionButton, AddMeetingButton, DecideGoNoGoButton, MeetingStatusButtons } from "../ui/v7-forms";
 import {
   getDockVendors,
+  accountCountries,
   getEditionExhibitors,
   getEditionHeader,
   getEditionMeetings,
@@ -133,7 +135,21 @@ export async function SeriesRecordPanel({ params }: { params: Promise<{ id: stri
         main={
           <>
             <Section title={W.editionsTitle} icon={<Icon name="events" size={16} />} id="editions">
-              <DataTable caption={W.editionsTitle} columns={cols} rows={rec.editions} rowKey={(e) => e.id} empty={<EmptyState title={W.noneYet} />} foot={rec.editions.length ? <span>Newest first</span> : undefined} />
+              <DataTable
+                caption={W.editionsTitle}
+                columns={cols}
+                rows={rec.editions}
+                rowKey={(e) => e.id}
+                empty={<EmptyState title={W.noneYet} />}
+                foot={rec.editions.length ? <span>Newest first</span> : undefined}
+                howToRead={[
+                  { term: W.col.edition, text: "One edition of this series; opens its page. Newest first." },
+                  { term: W.col.date, text: "The day the edition starts, or only its month or year when that is all that is known; Not found yet when nothing is." },
+                  { term: W.col.status, text: "Expected until the organiser publishes dates, then Confirmed, Past or Cancelled." },
+                  { term: W.col.agenciesThere, text: "Accounts in the app seen at the edition, through their people or listed as a company, each counted once. Not published yet means no list is saved for an edition still to come." },
+                  { term: W.col.goNoGo, text: "Our decision for the edition and how we take part. A past edition without a Go says Secura did not attend; a past Go links to its outcome when there is one." },
+                ]}
+              />
             </Section>
             <Section title={W.returningTitle} icon={<Icon name="contacts" size={16} />} id="returning" description={W.returningHelp}>
               {rec.returning.length === 0 ? (
@@ -147,6 +163,10 @@ export async function SeriesRecordPanel({ params }: { params: Promise<{ id: stri
                   ]}
                   rows={rec.returning}
                   rowKey={(r) => r.personId}
+                  howToRead={[
+                    { term: W.col.contact, text: "A person seen at two or more editions of this event; opens their contact page." },
+                    { term: W.col.editions, text: "How many editions of this event the person was seen at, most first. Appearances still pending review count; undone ones do not." },
+                  ]}
                 />
               )}
             </Section>
@@ -354,13 +374,19 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows, sp: SearchPa
 
   const accountFilter = parseAccountFilter(sp.accounts);
   const shownAccounts = extras.accounts.filter((r) => keepAccount(accountFilter, r));
+  const countryOf = await accountCountries(shownAccounts.map((r) => r.accountId));
   const accountsHref = (f: string) => (f === "all" ? `/events/${e.id}` : `/events/${e.id}?accounts=${f}`);
   const accountsTable = (
     <DataTable
       title={W8.accountsTitle}
       icon={<Icon name="accounts" size={16} />}
       caption={W8.accountsTitle}
-      howToRead={W8.accountsHowTo}
+      howToRead={[
+        { term: W.col.account, text: "Every account in the app at this edition, through a contact (speaker, panellist) or as a company (exhibitor, sponsor, delegation). Pending review means it is known here only from rows nobody has kept yet. Partners are listed on the right." },
+        { term: W8.flagsCol, text: "Customer: a live customer in Argus or FlytForce. Open deal: an open deal in FlytForce or Argus. MQL: a Marketing Qualified Lead. Champion: one of its contacts is a Champion. Tier 1 or 2: a target account. With none of these, the cell shows its tier. The table lists customers first, then open deals, MQLs, champions and target accounts." },
+        { term: W8.role, text: "How the account's people or the account itself are listed at the edition." },
+        { term: W.col.contact, text: "How many of the account's people are listed at the edition." },
+      ]}
       action={
         <QuickViews
           items={ACCOUNT_FILTERS.map((f) => ({
@@ -380,6 +406,7 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows, sp: SearchPa
           cell: (r) => (
             <Stack gap={1}>
               <TextLink href={`/accounts/${r.accountId}`}>{r.name}</TextLink>
+              {countryOf.get(r.accountId) ? <Small>{countryName(countryOf.get(r.accountId) ?? "")}</Small> : null}
               {r.pending ? <PendingReviewMark /> : null}
             </Stack>
           ),
@@ -387,6 +414,7 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows, sp: SearchPa
         {
           key: "status",
           header: W8.flagsCol,
+          help: W8.flagsHelp,
           cell: (r) => (
             <span className={st.tags}>
               {r.isCustomer ? <Tag tone="leads">{W8.accountFlags.customer}</Tag> : null}
@@ -394,6 +422,10 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows, sp: SearchPa
               {r.isMql ? <Tag tone="leads">{W8.accountFlags.mql}</Tag> : null}
               {r.hasChampion ? <Tag tone="contacts">{W8.accountFlags.champion}</Tag> : null}
               {r.tier === 1 || r.tier === 2 ? <Tag tone="accounts">{W8.accountFlags.tier(r.tier)}</Tag> : null}
+              {/* Never a blank cell (owner, 18 Nov 2026: "what is status here?"): with no tag, say the tier. */}
+              {!r.isCustomer && !r.hasOpenDeal && !r.isMql && !r.hasChampion && r.tier !== 1 && r.tier !== 2 ? (
+                <Muted>{r.tier ? W8.accountFlags.tier(r.tier) : V7_LEAD_WORDS.tierShort(null)}</Muted>
+              ) : null}
             </span>
           ),
         },
@@ -419,6 +451,13 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows, sp: SearchPa
         { key: "accounts", header: W8.seriesCol.accounts, align: "right", cell: (r) => <Num>{r.accounts}</Num> },
         { key: "attending", header: W8.attending, cell: (r) => W8.attendingChoice[r.decision] },
       ]}
+      howToRead={[
+        { term: W.col.edition, text: "Every edition of the series, newest first; this edition is in bold." },
+        { term: W.col.date, text: "The day the edition starts, or only its month or year when that is all that is known; Not found yet when nothing is." },
+        { term: W8.speakersTitle, text: "Speakers and panellists listed at the edition, each counted once." },
+        { term: W8.seriesCol.accounts, text: "Accounts in the app at the edition, through their people or listed as a company, each counted once." },
+        { term: W8.attending, text: "Whether we attend: Yes, Maybe, No, or Not set." },
+      ]}
     />
   );
 
@@ -429,15 +468,19 @@ async function overviewTab(h: EditionHeader, partners: PartnerRows, sp: SearchPa
       ) : (
         <div className={st.sideList}>
           {partners.map((x) => (
-            <div key={x.partnerId} className={st.sideItem}>
-              <span className={st.headerTags}>
-                <PartnerChips partners={[x]} />
-                <Small>{PARTNER_WORDS.types[x.type]}</Small>
-              </span>
-              {x.roles.length ? <span>{x.roles.map((r) => (EVENT_WORDS.presenceRoles as Record<string, string>)[r] ?? r).join(", ")}</span> : null}
+            // Owner, 18 Nov 2026: one clear row per partner: name and type on one line, its role and people under it.
+            <div key={x.partnerId} className={st.partnerRow}>
+              <div className={st.partnerRowHead}>
+                <Link href={`/partners/${x.partnerId}`} className={st.partnerName}>
+                  {x.name}
+                </Link>
+                <span className={st.partnerType}>{PARTNER_WORDS.types[x.type]}</span>
+              </div>
+              {x.roles.length ? <Small>{x.roles.map((r) => (EVENT_WORDS.presenceRoles as Record<string, string>)[r] ?? r).join(", ")}</Small> : null}
               {x.people.map((pp) => (
                 <Small key={pp.personId}>
-                  <TextLink href={`/contacts/${pp.personId}`}>{pp.name}</TextLink> · {(EVENT_WORDS.appearanceRoles as Record<string, string>)[pp.role] ?? pp.role}
+                  <TextLink href={`/contacts/${pp.personId}`}>{pp.name}</TextLink>
+                  {`, ${(EVENT_WORDS.appearanceRoles as Record<string, string>)[pp.role] ?? pp.role}`}
                 </Small>
               ))}
             </div>
@@ -556,7 +599,18 @@ async function programmeTab(h: EditionHeader) {
               {W.programmeEmptyText(h.edition.label)}
             </EmptyState>
           ) : (
-            <DataTable caption={W.programme} columns={cols} rows={people} rowKey={(r) => r.appearanceId} />
+            <DataTable
+              caption={W.programme}
+              columns={cols}
+              rows={people}
+              rowKey={(r) => r.appearanceId}
+              howToRead={[
+                { term: W.col.contact, text: "A speaker, panellist or organiser on the edition's programme. Pending review means nobody has kept the row yet." },
+                { term: W.col.account, text: "The account where the person works now; Not found yet when no current job is recorded." },
+                { term: W.col.roleAtEvent, text: "Speaker, Panelist or Organizer, as the programme lists them." },
+                { term: W.col.topic, text: "The talk or panel topic from the programme; Not found yet when none is saved." },
+              ]}
+            />
           )}
         </Section>
       }
@@ -612,6 +666,11 @@ async function exhibitorsTab(h: EditionHeader) {
             rowKey={(r) => r.id}
             empty={<EmptyState title={W.noExhibitors}>{W.noExhibitorsText}</EmptyState>}
             foot={ex.rows.length ? <span>{W.agenciesAt(new Set(ex.rows.map((r) => r.accountId)).size, ex.label)}</span> : undefined}
+            howToRead={[
+              { term: W.col.account, text: "An account listed at the edition as a company. When this edition's list is not saved yet, the last edition's list is shown. Accounts with a dock come first." },
+              { term: W.col.whatShowed, text: "The words on the saved page about the account, with its role (Exhibitor, Presenter, Delegation, Sponsor or Organiser) and a link to the page." },
+              { term: W.col.dock, text: "Dock makers named in the account's dock facts, Verified or not; Unknown when a fact names no maker, None found when there is no dock fact." },
+            ]}
           />
         </Section>
       }
@@ -677,6 +736,12 @@ async function attendeesTab(h: EditionHeader, sp: SearchParams) {
             rowKey={(r) => r.appearanceId}
             empty={people.length === 0 ? <EmptyState title={W.noAttendees}>{W.noAttendeesText}</EmptyState> : <EmptyState title="No attendees match this view." action={<TextLink href={lp.href({ view: null })}>{W.views.all}</TextLink>} />}
             foot={rows.length > 0 ? <Pager page={lp.page} pageSize={lp.pageSize} total={rows.length} hrefFor={(p) => lp.href({ page: p })} sortNote="champions and leads first" /> : undefined}
+            howToRead={[
+              { term: W.col.contact, text: "A person listed at the edition in any role; opens their contact page. Pending review means nobody has kept the row yet." },
+              { term: W.col.account, text: "The account where the person works now; Not found yet when no current job is recorded." },
+              { term: W.col.roleAtEvent, text: "Speaker, Panelist, Attendee, Exhibitor or Organizer." },
+              { term: W.col.status, text: "Champion: the person is a Champion at that account. Lead: the account is an MQL. Customer: the account is a live customer in the CRM. Target account: the account is Tier 1 or 2. Champions come first, then leads." },
+            ]}
           />
         </Section>
       }
@@ -724,6 +789,14 @@ async function meetingsTab(h: EditionHeader, owners: Array<{ id: string; name: s
             rowKey={(r) => r.id}
             empty={<EmptyState title={W.noMeetings}>{W.noMeetingsText}</EmptyState>}
             foot={meetings.length ? <span>Soonest first, no time last</span> : undefined}
+            howToRead={[
+              { term: W.col.contact, text: "The person we plan to meet at the edition." },
+              { term: W.col.account, text: "The account the meeting is with." },
+              { term: W.col.when, text: "The day and time of the meeting, soonest first; Not found yet when no time is set." },
+              { term: W.col.owner, text: "Who on our side holds the meeting; Not set when nobody is chosen." },
+              { term: W.col.goal, text: "What the meeting is for, as written when it was added." },
+              { term: W.col.status, text: "Planned, Held or Cancelled, set by a person." },
+            ]}
           />
         </Section>
       }

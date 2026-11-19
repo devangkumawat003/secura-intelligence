@@ -29,3 +29,5 @@
 **Verify:** `npx vitest run src/modules/markets`; DB `RUN_DB_TESTS=1 npx vitest run tests/db/v7-markets.test.ts tests/db/v7-messaging.test.ts` (RLS, role refusals, TS ↔ view parity, scenario on test codes QX / QY); smoke paths in `scripts/smoke/render.ts`.
 
 **Remediation plan Phase 2 (19 Nov 2026):** `getDockAccounts` throws when its stage or parent read fails, and the open dock tenders throw when the superseded check fails (were: rows shown with blanks).
+
+**Remediation plan Phase 5 item 6 (19 Nov 2026, owner-approved labels):** Who decides → **Approvers**; What it means for us → **Next step** (docks table) / **Implications** (Add a fact); Who can buy → **Eligible buyers**; Holders → **Suppliers**; What the sources say → **Brands**; "Also used" has no heading. Add a fact / Add framework take the saved page's **web address** (or a Pages link), never an id: `pageIdOf` finds the newest saved copy by `normalizeUrl` (imports `@/modules/evidence`, client-safe entry).

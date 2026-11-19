@@ -108,7 +108,7 @@ async function saveTextFromForm(kind: "pasted_text" | "team_note", formData: For
     text: parsed.data.text,
     capturedFrom: kind === "team_note" ? (parsed.data.capturedFrom ?? "Seen by our team") : (parsed.data.capturedFrom ?? ""),
     title: `${kind === "team_note" ? "Team note" : "Pasted text"}: ${firstLine}`,
-    tier: kind === "team_note" ? "weak" : tier.success ? tier.data : "weak",
+    tier: kind === "team_note" ? "primary" : tier.success ? tier.data : "strong", // S-local-81: notes Primary, no Weak default
     isPrimaryPublisher: kind === "team_note" ? false : publisher.isPrimaryPublisher,
   });
   if (!saved.ok) return { ok: false, message: saved.message };

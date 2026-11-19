@@ -55,7 +55,7 @@ export async function runDiscovery(db: Db, input: { goal: string; countries: Dis
   if (usage0.monthUsd >= budget.monthlyUsd) return none("skipped", `This month's AI budget is used up (${usage0.monthUsd.toFixed(2)} of ${budget.monthlyUsd} USD).`);
   const prompt = await livePrompt(db, "discovery");
   const model = modelFor(provider.config, "research", prompt.model);
-  if (!model) return none("skipped", "No model is set for the researcher (AI_MODEL_AGENT).");
+  if (!model) return none("skipped", "AI is not set up for this step. An admin sets it in Settings \u203a AI features.");
   const countries = input.countries.slice(0, caps.discoverCountriesPerRun);
   const params: Json = { countries: countries.map((c) => c.country), caps: { ...caps } };
   const runId = await beginRun(db, { step: "discovery", promptVersionId: prompt.id, model, trigger: input.trigger, goal: input.goal, params });

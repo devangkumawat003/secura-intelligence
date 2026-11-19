@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addMonths, cfsState, dateRange, daysUntil, editionOrdinals, monthTitle, monthGridWeeks, overlapsMonth, parseMonth, parseSegment, placeWeek, segmentKey } from "./v8";
+import { accountRank, addMonths, keepAccount, parseAccountFilter, cfsState, dateRange, daysUntil, editionOrdinals, monthTitle, monthGridWeeks, overlapsMonth, parseMonth, parseSegment, placeWeek, segmentKey } from "./v8";
 
 describe("monthGridWeeks (weeks start Monday)", () => {
   it.each([
@@ -96,4 +96,32 @@ describe("dateRange / monthTitle", () => {
     ["2026-11-19", "2026-11-19", "19 Nov 2026"],
   ] as const)("%s %s", (a, b, want) => expect(dateRange(a, b)).toBe(want));
   it("monthTitle", () => expect(monthTitle("2026-11-25")).toBe("November 2026"));
+});
+
+describe("Accounts attending (S-local-62)", () => {
+  const none = { tier: null, isCustomer: false, hasOpenDeal: false, isMql: false, hasChampion: false };
+  it.each([
+    [{ ...none, isCustomer: true, hasOpenDeal: true }, 0],
+    [{ ...none, hasOpenDeal: true, isMql: true }, 1],
+    [{ ...none, isMql: true }, 2],
+    [{ ...none, hasChampion: true, tier: 1 }, 3],
+    [{ ...none, tier: 2 }, 4],
+    [{ ...none, tier: 3 }, 5],
+    [none, 5],
+  ] as const)("rank %#", (r, want) => expect(accountRank(r)).toBe(want));
+  it.each([
+    ["customers", "customers"],
+    ["open_deals", "open_deals"],
+    ["mqls", "mqls"],
+    ["vip", "all"],
+    [undefined, "all"],
+  ] as const)("parse %s", (v, want) => expect(parseAccountFilter(v)).toBe(want));
+  it.each([
+    ["all", none, true],
+    ["customers", { ...none, isCustomer: true }, true],
+    ["customers", { ...none, hasOpenDeal: true }, false],
+    ["open_deals", { ...none, hasOpenDeal: true }, true],
+    ["mqls", { ...none, isMql: true }, true],
+    ["mqls", { ...none, hasChampion: true }, false],
+  ] as const)("keep %s %#", (f, r, want) => expect(keepAccount(f, r)).toBe(want));
 });

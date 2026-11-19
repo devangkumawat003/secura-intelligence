@@ -9,7 +9,8 @@ import { SNAPSHOT_BUCKET, snapshotPathFor } from "../pages/queries";
  * Save text that did not come from fetching a URL (S-local-11): pasted text,
  * a team note, or the text pulled out of an uploaded file. Same steps as a
  * web page: snapshot in storage, then add_source_item (idempotent on the
- * internal address + content hash). Team notes are forced Weak by the DB.
+ * internal address + content hash). The DB decides the tier (rule 9.1 v4, S-local-81): a team note is Primary
+ * (signed by the caller), a CRM carrier Weak, anything asked Weak is Strong.
  */
 export type SaveTextSourceInput = {
   kind: NonWebCaptureKind;

@@ -11,11 +11,13 @@ import { mentionsDock } from "./dock-words";
  * this rule only a dock with maker "Unknown" had to name a dock.
  *
  * - A dock GROUP (the rows of one fact: maker, model, count, site) names a dock when any of its rows' words name one
- *   (`mentionsDock`, every language we hold), or name a dock product or dock aircraft (`@/shared/dock-models`), or its
- *   model value is one. A group that names no dock is refused whole: it is about drones.
+ *   (`mentionsDock`, every language we hold), or name a dock product (`@/shared/dock-models`), or its model value is
+ *   one. A group that names no dock is refused whole: it is about drones. An aircraft that flies only from a dock
+ *   (Matrice 3TD, M4TD, M5TD…) does NOT name a dock (owner, 19 Nov 2026: "don't treat dock aircraft as docks"); it may
+ *   still be the model row and tell the maker (DJI) once other words name the dock.
  * - Each row then has to be the kind of thing its field asks for:
  *   - model: never a hand-flown drone, another aircraft or a counter-drone system (a drone named next to a dock is
- *     the dock's aircraft, not the dock model);
+ *     the dock's aircraft, not the dock model); a dock-only aircraft is allowed (it says which DJI dock);
  *   - maker: never a service company or reseller.
  */
 

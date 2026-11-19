@@ -1,0 +1,1058 @@
+{
+ "builtAt": "2026-11-19T03:05:31.815Z",
+ "params": {
+  "target": 103,
+  "perQuestion": 20,
+  "perCountry": 6,
+  "maxChars": 30000
+ },
+ "pages": 103,
+ "pagesPerQuestion": {
+  "dock": 20,
+  "money": 20,
+  "people": 20,
+  "date": 21,
+  "stage": 86
+ },
+ "pagesPerCountry": {
+  "AD": 1,
+  "AT": 2,
+  "BA": 1,
+  "BE": 6,
+  "BG": 1,
+  "CH": 5,
+  "CY": 2,
+  "CZ": 2,
+  "DE": 6,
+  "DK": 2,
+  "EE": 2,
+  "ES": 5,
+  "FI": 3,
+  "FR": 3,
+  "GB": 6,
+  "GR": 1,
+  "HR": 2,
+  "HU": 2,
+  "IE": 2,
+  "IS": 3,
+  "IT": 5,
+  "LT": 2,
+  "LU": 2,
+  "LV": 2,
+  "MC": 1,
+  "MD": 2,
+  "ME": 1,
+  "MT": 1,
+  "NL": 5,
+  "NO": 6,
+  "PL": 5,
+  "PT": 2,
+  "RO": 2,
+  "SE": 5,
+  "SI": 1,
+  "SK": 2,
+  "TR": 1,
+  "XK": 1
+ },
+ "expectedRows": {
+  "dock": 42,
+  "stage": 100,
+  "money": 48,
+  "date": 21,
+  "people": 29
+ },
+ "mustNotRows": {},
+ "cases": [
+  {
+   "id": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)|8a3ff7d46f1e",
+   "country": "NL",
+   "questions": [
+    "dock"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Norwegian Coastal Administration|e85edd112b9d",
+   "country": "NO",
+   "questions": [
+    "stage",
+    "money"
+   ],
+   "expected": 6,
+   "mustNot": 0
+  },
+  {
+   "id": "Ministry of Interior of the Slovak Republic|ee827e40a434",
+   "country": "SK",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Gard Fire and Rescue Service|e5774e7f2a01",
+   "country": "FR",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Devon & Cornwall Police|63d7b4d41959",
+   "country": "GB",
+   "questions": [
+    "people"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "München Fire Department (Berufsfeuerwehr)|2e6208dd98d3",
+   "country": "DE",
+   "questions": [
+    "stage",
+    "date",
+    "dock"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Swedish Coast Guard|1ed2cbf982b9",
+   "country": "SE",
+   "questions": [
+    "stage",
+    "money"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Police zone Lokeren (5434)|bacfa4b262a4",
+   "country": "BE",
+   "questions": [
+    "people"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Bodzanowice Volunteer Fire Brigade|f2494ef2153a",
+   "country": "PL",
+   "questions": [
+    "dock"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "National Emergency and Civil Protection Authority|85df8bd3cf4f",
+   "country": "PT",
+   "questions": [
+    "stage",
+    "date",
+    "money"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Finnish Border Guard|a59d89c3b93f",
+   "country": "FI",
+   "questions": [
+    "stage",
+    "money",
+    "people"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Civil Guard|33f9fdc4114e",
+   "country": "ES",
+   "questions": [
+    "dock"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "St. Gallen Cantonal Police|082ac65bc66b",
+   "country": "CH",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "North Jutland Emergency Services|141889e66d18",
+   "country": "DK",
+   "questions": [
+    "stage",
+    "people"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Grand Ducal Police|7b337034ef5d",
+   "country": "LU",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Bohemian Switzerland National Park Administration|7e8410780de1",
+   "country": "CZ",
+   "questions": [
+    "stage",
+    "dock"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Moldsilva Agency|c68fe9949ddc",
+   "country": "MD",
+   "questions": [
+    "money"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Andorra Fire Service|5c406d9b403a",
+   "country": "AD",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Croatian Mountain Rescue Service|0ecdde75e1e7",
+   "country": "HR",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Austrian Mountain Rescue|02ccf0b23d43",
+   "country": "AT",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Irish Coast Guard|287f38df8a9d",
+   "country": "IE",
+   "questions": [
+    "stage",
+    "people"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Police Commissioner for Northeast Iceland|c50ba5cadd4e",
+   "country": "IS",
+   "questions": [
+    "stage",
+    "dock"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "General Inspectorate of Romanian Police|eb4d9b2eda74",
+   "country": "RO",
+   "questions": [
+    "stage",
+    "money"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Calabria Region|77c32928c05f",
+   "country": "IT",
+   "questions": [
+    "people"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "State Police|a0853eaafd3b",
+   "country": "LV",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "ID Vilnius|179c70caea8a",
+   "country": "LT",
+   "questions": [
+    "stage",
+    "dock",
+    "money"
+   ],
+   "expected": 5,
+   "mustNot": 0
+  },
+  {
+   "id": "Safety Region Midden- en West-Brabant|5d5c813e53a6",
+   "country": "NL",
+   "questions": [
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Kristiansandsregionen brann og redning IKS|e401eb476a75",
+   "country": "NO",
+   "questions": [
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Police zone Lesse et Lhomme (5313)|26e4d7720a78",
+   "country": "BE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "National Police Chiefs' Council|ecb7e7574161",
+   "country": "GB",
+   "questions": [
+    "people"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "İzmir Metropolitan Municipality|3cd30cce655d",
+   "country": "TR",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Tatra Volunteer Mountain Rescue|efd64ade9e2c",
+   "country": "PL",
+   "questions": [
+    "dock",
+    "stage",
+    "date"
+   ],
+   "expected": 11,
+   "mustNot": 0
+  },
+  {
+   "id": "Malta Police Force|733beb12b270",
+   "country": "MT",
+   "questions": [
+    "stage",
+    "money"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Swedish Defence Materiel Administration|d9e4856ada45",
+   "country": "SE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Kymenlaakson hyvinvointialue|809c04f54493",
+   "country": "FI",
+   "questions": [
+    "stage",
+    "people"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "München Fire Department (Berufsfeuerwehr)|7e224ff4e20e",
+   "country": "DE",
+   "questions": [
+    "stage",
+    "date",
+    "dock"
+   ],
+   "expected": 5,
+   "mustNot": 0
+  },
+  {
+   "id": "Estonian Rescue Board|e721a3d65003",
+   "country": "EE",
+   "questions": [
+    "stage",
+    "money"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Mossos d'Esquadra (Catalan police)|160aa97fbb46",
+   "country": "ES",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Bern Cantonal Police|f833d4f6ff46",
+   "country": "CH",
+   "questions": [
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Calabria Region|026660098ed0",
+   "country": "IT",
+   "questions": [
+    "people"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Paris Fire Brigade|71dcecc673ce",
+   "country": "FR",
+   "questions": [
+    "dock",
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Cyprus Police|536aa0a303a3",
+   "country": "CY",
+   "questions": [
+    "stage",
+    "money",
+    "date"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Bohemian Switzerland National Park Administration|76a7b27716f1",
+   "country": "CZ",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Police Commissioner for Northeast Iceland|a28ab476c74d",
+   "country": "IS",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Police Department under the Ministry of the Interior|3e3b9b5c4b61",
+   "country": "LT",
+   "questions": [
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Prehospital Services North Denmark Region|93e6235940cc",
+   "country": "DK",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Police zone Geraardsbergen/Lierde (5428)|67df0024323b",
+   "country": "BE",
+   "questions": [
+    "stage",
+    "people"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Fire and Rescue Corps|3ecc1d30c51f",
+   "country": "SK",
+   "questions": [
+    "dock"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Kosovo Police|46918a3e7365",
+   "country": "XK",
+   "questions": [
+    "stage",
+    "money",
+    "date"
+   ],
+   "expected": 5,
+   "mustNot": 0
+  },
+  {
+   "id": "National Police Chiefs' Council|0778e83177fd",
+   "country": "GB",
+   "questions": [
+    "people"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Croatian Mountain Rescue Service|aecb09a1be7a",
+   "country": "HR",
+   "questions": [
+    "dock",
+    "stage"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Ministry of Interior of Montenegro|53bddb9d5bfb",
+   "country": "ME",
+   "questions": [
+    "stage",
+    "money"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Swedish Sea Rescue Society|c22f67a65122",
+   "country": "SE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Norwegian Police Service|4b5145273684",
+   "country": "NO",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Hamburg Police|2a1e2f37a771",
+   "country": "DE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Tatra Volunteer Mountain Rescue|cd2ae015829e",
+   "country": "PL",
+   "questions": [
+    "people",
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Hellenic Fire Service|723a45be391d",
+   "country": "GR",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Dublin Fire Brigade|fe185206629e",
+   "country": "IE",
+   "questions": [
+    "stage",
+    "dock"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Hungarian Riot Police|bed9a5f9cc13",
+   "country": "HU",
+   "questions": [
+    "money"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Port Authority of Barcelona|efccb7d00352",
+   "country": "ES",
+   "questions": [
+    "dock",
+    "stage"
+   ],
+   "expected": 5,
+   "mustNot": 0
+  },
+  {
+   "id": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)|5f5227cb5f88",
+   "country": "NL",
+   "questions": [
+    "stage",
+    "people"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Ministry of Interior of Bulgaria|b4a4134312ae",
+   "country": "BG",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "General Police Inspectorate|f9e564335fe9",
+   "country": "MD",
+   "questions": [
+    "stage",
+    "money"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Bern Cantonal Police|7b3a49e0eb04",
+   "country": "CH",
+   "questions": [
+    "stage",
+    "people"
+   ],
+   "expected": 4,
+   "mustNot": 0
+  },
+  {
+   "id": "Federal Civil Protection Administration|b3fccf27236e",
+   "country": "BA",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "National Republican Guard|ad550c3df872",
+   "country": "PT",
+   "questions": [
+    "dock",
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "General Inspectorate of Romanian Police|b538c5ae13a1",
+   "country": "RO",
+   "questions": [
+    "money"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Calabria Region|92cd39f9d047",
+   "country": "IT",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Ostrobothnia Police Department|a7971e2420a3",
+   "country": "FI",
+   "questions": [
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Police Commissioner for Northeast Iceland|7bf2ce162b7f",
+   "country": "IS",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Police zone Bilzen-Hoeselt-Riemst (5381)|f02150e02893",
+   "country": "BE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "British Transport Police|2f5bd4fcf3d9",
+   "country": "GB",
+   "questions": [
+    "stage",
+    "people",
+    "dock"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Port of Koper|d33bacc872da",
+   "country": "SI",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Directorate of Defence|d99f15cd3b69",
+   "country": "LU",
+   "questions": [
+    "stage",
+    "money",
+    "date"
+   ],
+   "expected": 5,
+   "mustNot": 0
+  },
+  {
+   "id": "München Fire Department (Berufsfeuerwehr)|b68900be3a86",
+   "country": "DE",
+   "questions": [
+    "stage",
+    "date",
+    "dock"
+   ],
+   "expected": 5,
+   "mustNot": 0
+  },
+  {
+   "id": "Notodden brannvesen|d9c53ca9f8b3",
+   "country": "NO",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Police Region Väst|366cec9cccfa",
+   "country": "SE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)|aafd6c630f61",
+   "country": "NL",
+   "questions": [
+    "stage",
+    "people"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Cyprus Police|30b34795f7e8",
+   "country": "CY",
+   "questions": [
+    "money"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Tatra Volunteer Mountain Rescue|ca1bf750544c",
+   "country": "PL",
+   "questions": [
+    "dock",
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Sant Josep de sa Talaia Town Council|13f9b71bd583",
+   "country": "ES",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "St. Gallen Cantonal Police|13f6a2f45246",
+   "country": "CH",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Calabria Region|a3cf5cb1e323",
+   "country": "IT",
+   "questions": [
+    "people"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "State Fire and Rescue Service|da463895a897",
+   "country": "LV",
+   "questions": [
+    "stage",
+    "money"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Police zone Dendermonde (5443)|8bf23506a3d6",
+   "country": "BE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Hampshire Constabulary|4b265c14202e",
+   "country": "GB",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Wiesbaden Fire Department (Berufsfeuerwehr)|ed7db226bd9d",
+   "country": "DE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Norwegian Police Service|17d3639a73c7",
+   "country": "NO",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Safety Region Twente|4ee178436816",
+   "country": "NL",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Swedish Defence Materiel Administration|cb5f7d55fc35",
+   "country": "SE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Port Authority of Barcelona|de75f27805db",
+   "country": "ES",
+   "questions": [
+    "dock",
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "St. Gallen Cantonal Police|aa788b410433",
+   "country": "CH",
+   "questions": [
+    "stage",
+    "people"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Monaco Public Security Department|99b94994ed88",
+   "country": "MC",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Hungarian National Police Headquarters|ad9a67f3ae86",
+   "country": "HU",
+   "questions": [
+    "stage",
+    "money"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Tatra Volunteer Mountain Rescue|85a60e88cabc",
+   "country": "PL",
+   "questions": [
+    "people"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Federal Ministry of the Interior|66c53377291c",
+   "country": "AT",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 3,
+   "mustNot": 0
+  },
+  {
+   "id": "Paris Fire Brigade|e5f3636863da",
+   "country": "FR",
+   "questions": [
+    "dock"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Police and Border Guard Board|b56b16855fbe",
+   "country": "EE",
+   "questions": [
+    "money",
+    "stage"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Calabria Region|75527c4eb2ed",
+   "country": "IT",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Police zone Du Tournaisis (5316)|bdf777b1125b",
+   "country": "BE",
+   "questions": [
+    "stage"
+   ],
+   "expected": 1,
+   "mustNot": 0
+  },
+  {
+   "id": "Hampshire Constabulary|2ddb3d9f53ad",
+   "country": "GB",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Kristiansandsregionen brann og redning IKS|151a15c70673",
+   "country": "NO",
+   "questions": [
+    "stage",
+    "date"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  },
+  {
+   "id": "Duisburg Fire Department (Berufsfeuerwehr)|130ccb0007ca",
+   "country": "DE",
+   "questions": [
+    "stage",
+    "people"
+   ],
+   "expected": 2,
+   "mustNot": 0
+  }
+ ]
+}

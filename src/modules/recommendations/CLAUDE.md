@@ -35,3 +35,9 @@
 
 ## Scheduled (18 Nov 2026, remediation plan Phase 2, S-local-66)
 - `runDetectChangesJob` now runs in the radar worker's `changes` lane: right after each `account_scoring` run that is newer than its last success, else every `rule_version 'radar'.jobCadenceHours.detectChanges` (24) h; its switch `detect_changes` is read before `job_begin`. Before this nothing called `POST /api/jobs/detect-changes` (last run 10 Nov). First lane run on dev 18 Nov 2026: 6,211 changes, 25 notifications.
+
+## S-local-77 (19 Nov 2026): when it happened, not when we saved it (remediation plan Phase 5 items 3 and 4)
+- **Account priority:** `server/priority-inputs.ts` `accountPriorities(db, params, now)` is the one computation for Priority accounts and the `detect_changes` job: 9.12 parts from `v_lead_standing` (`readLeadStandings`), newest buying signal by `latestSignalOn` (rules/priority.ts: a fact's `detail.happenedOn` = stated event date, else first proof page's publish date; a tender notice's `publishedOn`; a waiver's `issuedOn`). **AI suggestions pending review never count**; undated rows and dates after today never count (`daysSince` returns null for the future). Every source is read in full pages (no 10,000 / 1,000 row cut); signal lines are read only for the rows shown.
+- **Signal priority (9.15):** `v_signal_live` dates `gainedAt` (new dock, expansion) by the happened date, never `claim.created_at`; `openedOn` = the notice's `published_on` only (the drawer's Published shows Not stated otherwise); every window ends today. TS twin `signalPriority` (`withinDays`), parity `tests/db/s-local-35-36-signals.test.ts` (adds a DJI dock accepted today but dated two years ago: not Priority).
+- `v_account_timeline_live`: a fact's `occurred_at` is the happened date (save day only as a display fallback), so the Buying signals list and Signals sort by it.
+- Not changed: Stage moved up still uses `account_change.at` (the day the derived Dock stage changed).

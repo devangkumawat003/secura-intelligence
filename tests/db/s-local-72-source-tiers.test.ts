@@ -82,7 +82,7 @@ describe.skipIf(!runDbTests)("S-local-72 source tiers and copies", { timeout: 12
 
   it("the live rule_version params are the TS defaults", async () => {
     const rv = expectData(await svc.from("rule_version").select("version, params").eq("rule", "source_tiers").is("valid_to", null).single(), "source_tiers");
-    expect(rv.version).toBe(3);
+    expect(rv.version).toBe(4); // S-local-81: v4 = v3 + weakHosts []
     expect(rv.params).toEqual(DEFAULT_SOURCE_TIER_PARAMS);
   });
 

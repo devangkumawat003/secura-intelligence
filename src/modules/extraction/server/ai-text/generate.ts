@@ -149,7 +149,7 @@ export async function writeAiText(db: Db, step: AiTextStep, key: string, opts: W
 
   const prompt = await livePrompt(db, step);
   const model = modelFor(provider.config, step, prompt.model);
-  if (!model) return { status: "off", message: "No model is set (AI_MODEL_AGENT).", costUsd: 0 };
+  if (!model) return { status: "off", message: "AI is not set up for this step. An admin sets it in Settings \u203a AI features.", costUsd: 0 };
   const runId = await beginRun(db, { step, promptVersionId: prompt.id, model, accountId: input.accountId, trigger: opts.trigger, goal: `${step}:${key}`.slice(0, 200) });
   try {
     const { res, validated } = await callTextModel(provider.config, model, prompt.body, input);

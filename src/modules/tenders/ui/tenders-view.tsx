@@ -48,6 +48,12 @@ function AwardedSuppliers({ page }: { page: TendersPage }) {
           { key: "countries", header: T.countries, cell: (r) => r.countries.join(", ") || "—" },
           { key: "tech", header: T.technologies, cell: (r) => r.dockVendors.join(", ") || "—" },
         ]}
+        howToRead={[
+          { term: T.supplier, text: "A company named as the winner on a contract award notice from the last 12 months, before the filters above. The 20 with the most awards are shown." },
+          { term: T.awards, text: "How many awarded tenders name this supplier, most first; a notice and its updates count once." },
+          { term: T.countries, text: "The countries of those tenders." },
+          { term: T.technologies, text: "Dock makers named in the words of those notices; a dash when none is named." },
+        ]}
       />
     </SectionCard>
   );
@@ -90,6 +96,23 @@ function OtherFinds({ others }: { others: OtherTenderFind[] }) {
 }
 
 export function TendersView({ page, filters }: { page: TendersPage; filters: TenderFilters }) {
+  // One tender opened by its link (`?record=`, owner 18 Nov 2026): just that tender, with a way back to the list.
+  if (filters.record) {
+    return (
+      <div className={k.stack} style={{ gap: "var(--s4)", minWidth: 0 }}>
+        <Link href="/tenders">{W.allTenders}</Link>
+        {page.rows.length === 0 ? (
+          <EmptyState title={W.recordGone} />
+        ) : (
+          <div style={{ maxWidth: 720 }}>
+            {page.rows.map((r) => (
+              <TenderCard key={r.id} r={r} canBid={page.canBid} />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div className={k.stack} style={{ gap: "var(--s5)", minWidth: 0 }}>
       <TendersFilters page={page} filters={filters} />

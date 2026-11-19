@@ -1,5 +1,6 @@
 import "server-only";
 import type { Json } from "@/shared/db/types";
+import { selectAll } from "@/shared/paging";
 import { escapeLike, matchPerson, type PersonCandidate } from "../rules/person-match";
 import { checkQuote } from "../rules/quote-check";
 import type { Db } from "./db";
@@ -62,17 +63,12 @@ export async function loadPersonCandidates(db: Db, accountId: string): Promise<{
       candidates.push({ personId: e.person_id, fullName: p.full_name, nativeName: p.native_name, personCountry: p.country_code, link, jobCountry });
     }
   };
-  const here = await db.from("employment").select("person_id, person(full_name, native_name, country_code, merged_into_id)").eq("account_id", accountId).limit(2000);
-  if (here.error) throw new Error(`people at the account: ${here.error.message}`);
-  add(here.data, "this_account");
+  const here = await selectAll((from, to) => db.from("employment").select("person_id, person(full_name, native_name, country_code, merged_into_id)").eq("account_id", accountId).order("id").range(from, to), { what: "people at the account", cap: 50_000 });
+  add(here, "this_account");
   for (let i = 0; i < linkedIds.length; i += 100) {
-    const linked = await db
-      .from("employment")
-      .select("person_id, person(full_name, native_name, country_code, merged_into_id), account(country_code)")
-      .in("account_id", linkedIds.slice(i, i + 100))
-      .limit(2000);
-    if (linked.error) throw new Error(`people at linked accounts: ${linked.error.message}`);
-    add(linked.data, "linked_account");
+    const chunk = linkedIds.slice(i, i + 100);
+    const linked = await selectAll((from, to) => db.from("employment").select("person_id, person(full_name, native_name, country_code, merged_into_id), account(country_code)").in("account_id", chunk).order("id").range(from, to), { what: "people at linked accounts", cap: 50_000 });
+    add(linked, "linked_account");
   }
   return { country: acc?.country_code ?? null, candidates };
 }

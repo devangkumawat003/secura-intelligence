@@ -64,7 +64,7 @@ export const TIER_WORDS = {
 export const PUBLISHER_CHOICES = [
   { value: "agency", label: "The agency itself", hint: "Its own website, press release or official document.", tier: "primary", isPrimaryPublisher: true },
   { value: "press", label: "News or trade press", hint: "A newspaper, trade magazine or a DJI partner case study.", tier: "strong", isPrimaryPublisher: false },
-  { value: "weak", label: "Blog, vendor or forum", hint: "Anything less reliable. Useful as a lead, never proof on its own.", tier: "weak", isPrimaryPublisher: false },
+  { value: "weak", label: "Blog, vendor or forum", hint: "Anything less reliable. Useful as a lead; counts like a news article.", tier: "strong", isPrimaryPublisher: false }, // S-local-81: saved as Strong
 ] as const;
 export type PublisherChoice = (typeof PUBLISHER_CHOICES)[number]["value"];
 
@@ -104,9 +104,17 @@ export const FACT_STATUS_WORDS = {
   archived: "Set aside",
 } as const;
 
-/** A similarity score (0–1) as people read it. */
+/**
+ * A name-similarity score (0–1) in match-review words (Informatica / Talend match review; thresholds from
+ * CLAUDE.md › Matching: 0.6 or more a candidate, 0.4–0.6 review). The raw score never shows (design.md §7).
+ */
+export function matchStrength(score: number): string {
+  return score >= 0.6 ? "Strong match" : score >= 0.4 ? "Possible match" : "Weak match";
+}
+
+/** The same words in lower case for a sentence, e.g. "(strong match)". */
 export function alikePercent(score: number): string {
-  return `${Math.round(Math.max(0, Math.min(1, score)) * 100)}% alike`;
+  return matchStrength(score).toLowerCase();
 }
 
 /**
@@ -187,7 +195,7 @@ export const PROFILE_ITEM_WORDS = {
   "kundali.statement": "Said in public",
   "kundali.past_work": "Past work",
   "kundali.team": "Team",
-  "kundali.network_path": "Who knows them",
+  "kundali.network_path": "Warm introductions", // § 2b
   appearance: "Events",
   membership: "Communities",
 } as const;
@@ -214,6 +222,9 @@ export const CAPTURE_WORDS = {
   file: "Uploaded file",
   team_note: "Our team's note",
   crm: "Argus CRM",
+  // Decision 24: a photo or a video's key frames read from a saved page (Zotero item types Image / Video).
+  image: "Image",
+  video: "Video",
 } as const;
 
 /**
@@ -221,10 +232,20 @@ export const CAPTURE_WORDS = {
  * e.g. "Our team's note"; null for a real web address (show a link).
  */
 export function internalSourceLabel(url: string | null | undefined): string | null {
-  const m = /^secura:\/\/([a-z_]+)\//.exec(url ?? "");
+  const m = /^secura:\/\/([a-z_-]+)\//.exec(url ?? "");
   if (!m) return null;
-  return CAPTURE_WORDS[m[1] as keyof typeof CAPTURE_WORDS] ?? "Saved text";
+  const kind = (m[1] ?? "").replace(/-/g, "_");
+  return CAPTURE_WORDS[kind as keyof typeof CAPTURE_WORDS] ?? CRM_RECORD_CAPTURE_WORDS[kind as keyof typeof CRM_RECORD_CAPTURE_WORDS] ?? "Saved text";
 }
+
+/**
+ * S-local-82 (owner decision 19 Nov 2026): FlytForce calls and notes, `secura://crm-call|crm-note/<record id>`.
+ * Standard CRM activity types (Salesforce Activity "Call"; HubSpot activity types Call and Note).
+ */
+export const CRM_RECORD_CAPTURE_WORDS = {
+  crm_call: "Call",
+  crm_note: "Note",
+} as const;
 
 /**
  * Account score (owner decision 25, rule 9.7 v2): Fit and Intent, 0–100 each (HubSpot "Fit" and 6sense / Demandbase
@@ -239,6 +260,35 @@ export const ACCOUNT_TIER_WORDS = {
   1: { label: "Tier 1", hint: "High Fit and high Intent. Can become a lead." },
   2: { label: "Tier 2", hint: "High Fit or high Intent. Can become a lead." },
   3: { label: "Tier 3", hint: "Neither yet. Not a lead; cannot be qualified." },
+} as const;
+
+/**
+ * The account Overview's Score card (remediation plan Phase 5 item 2). "Score", "Fit" and "Intent": HubSpot (Lead
+ * score, Fit), 6sense / Demandbase (Fit and Intent). "Re-check score" and "Set by hand" are this app's existing words
+ * (Settings › Scoring, the precedence ladder in CLAUDE.md). "Reason" and "Save": standard form words.
+ */
+export const SCORE_CARD_WORDS = {
+  title: "Score",
+  of100: (n: number) => `${n} / 100`,
+  notScored: "Not scored yet",
+  lastScored: (day: string) => `Last scored ${day}`,
+  cutoff: (n: number) => `Tier 1 when Fit and Intent are both ${n} or more, Tier 2 when one of them is, Tier 3 when neither is.`,
+  noReasons: "No reasons recorded yet. Re-check score works them out from the accepted facts.",
+  noSignals: "No buying signal yet.",
+  recheck: "Re-check score",
+  setByHand: "Set by hand",
+  setByLine: (by: string | null, day: string | null) => `Set by hand${by ? ` by ${by}` : ""}${day ? ` on ${day}` : ""}`,
+  computed: (tier: number | null) => (tier ? `Computed: Tier ${tier}` : "Computed: not scored yet"),
+  modalTitle: "Set tier by hand",
+  modalBody: "A tier set by hand stays until a person changes it. Scoring keeps working out Fit and Intent but never changes this tier.",
+  tierLabel: "Tier",
+  computedOption: (tier: number | null) => (tier ? `Computed tier (Tier ${tier})` : "Computed tier"),
+  reasonLabel: "Reason",
+  save: "Save",
+  reasonNeeded: "Give a reason of at least 3 characters.",
+  notAllowed: "Only an approver or admin can set the tier by hand.",
+  setDone: (tier: number) => `Tier set by hand to Tier ${tier}.`,
+  resetDone: "Tier is back to the computed tier.",
 } as const;
 
 /** Blocking (owner decision 6). */
@@ -888,8 +938,8 @@ export const AI_FEATURE_WORDS = {
   signal_summary: { label: "Signal summary", hint: "Adds one cited line to each signal." },
   contact_summary: { label: "Contact summary", hint: "The contact's Summary, from accepted facts." },
   country_summary: { label: "Country summary", hint: "The country Summary and Procurement summary, from accepted country facts." },
-  event_why_go: { label: "Why go", hint: "Why an edition is worth attending, from who presented or exhibited." },
-  personal_fields: { label: "Opening line and Why now", hint: "Drafts per campaign contact; a person approves before the contact is Ready." },
+  event_why_go: { label: "Event summary", hint: "Why an edition is worth attending, from who presented or exhibited." },
+  personal_fields: { label: "Opening line and Trigger event", hint: "Drafts per campaign contact; a person approves before the contact is Ready." },
   vision: { label: "Image and video analysis", hint: "Reads the photos and video frames on saved pages and describes any dock, drone or control screen it sees." },
 } as const;
 
@@ -955,7 +1005,7 @@ export const AI_MONITORING_WORDS = {
     irrelevant: "Not relevant",
     duplicate: "Already known",
   }, // same words as the review screen's reject reasons (PRD FR-SIG-8 codes)
-  factTypes: { dock: "Docks", stage: "Stage", money: "Money", people: "Who leads", date: "When" }, // same words as the review screen's questions
+  factTypes: { dock: "Docks", stage: "Stage", money: "Money", people: "Champion", date: "Date" }, // same words as the review screen's questions
   noSource: "No source in the catalogue (pasted or found by a feed)",
 } as const;
 
@@ -975,7 +1025,7 @@ export const PRIORITY_WORDS = {
     reverify: "Verify contact", // CRM data hygiene
     verify_vendor: "Verify dock vendor", // CRM data hygiene ("Verify …"), vendor = the dock's Unknown vendor
     find_dock: "Research: Find dock evidence", // research goal
-    find_champion: "Research: Find who leads", // research goal
+    find_champion: "Research: Find champion", // research goal; MEDDIC Champion
     score: "Set the agency type to score", // Scoring card
   },
   noNextAction: "—",
@@ -1148,8 +1198,8 @@ export const V7_CONTACT_WORDS = {
     drone_advocate: "Spoke for drones, no say in buying.",
     not_relevant: "Not a target.",
   },
-  proposedByAi: "Proposed by AI",
-  proposedByAiInline: "proposed by AI",
+  proposedByAi: "AI suggestion", // § 2b
+  proposedByAiInline: "AI suggestion",
   setByHand: (who: string | null, day: string | null) => `Set by hand${who ? ` by ${who}` : ""}${day ? ` on ${day}` : ""}`,
   former: "Former",
   email: { verified: "Verified", unverified: "Unverified", not_found: "Not found" },
@@ -1157,7 +1207,7 @@ export const V7_CONTACT_WORDS = {
   noEventKnown: "No event known",
   quickViews: { tier12: "At Tier 1–2 accounts", champions: "Champions", decisionMakers: "Decision makers", all: "All" },
   filters: { country: "Country", account: "Account", status: "Status", search: "Search", searchPlaceholder: "Name or town" },
-  columns: { name: "Name", title: "Title", account: "Account", status: "Status", email: "Email", roleLastConfirmed: "Role last confirmed", whereToMeet: "Where to meet" },
+  columns: { name: "Name", title: "Title", account: "Account", status: "Status", email: "Email", roleLastConfirmed: "Role last confirmed", whereToMeet: "Next event" },
   sortNote: "sorted by status, select rows to add to a campaign or export",
   howToRead:
     "A person sets the status; AI only proposes it. Email shows Verified when a work email has been checked, Unverified when one is found but not checked, and Not found when none is found.",
@@ -1171,15 +1221,15 @@ export const V7_CONTACT_WORDS = {
   confirmStatus: "Confirm status",
   block: "Block",
   tabs: { overview: "Overview", activity: "Activity", history: "History" },
-  keyFields: { status: "Status", email: "Email", roleLastConfirmed: "Role last confirmed", whereToMeet: "Where to meet" },
+  keyFields: { status: "Status", email: "Email", roleLastConfirmed: "Role last confirmed", whereToMeet: "Next event" },
   noEvent: "No event",
   noneKnown: "None known",
   sections: { summary: "Summary", facts: "Facts", nextStep: "Next step", jobs: "Employment history", events: "Events", account: "Account", otherAccounts: "Other accounts", colleagues: "Colleagues", activity: "Activity", history: "History" },
   current: "Current",
   colleaguesAt: (account: string) => `Colleagues at ${account}`,
-  warmPath: "Warm path",
+  warmPath: "Warm introduction", // § 2b
   activityAbout: "Everything recorded about this person, newest first: accepted facts, event appearances and warm paths from our CRM.",
-  askAgent: "Ask agent to find",
+  askAgent: "Ask Researcher", // the chat's name (owner decision 12)
   noFacts: "No facts about this person yet.",
   noJobs: "No job recorded.",
   noEvents: "No event appearances recorded.",
@@ -1221,21 +1271,21 @@ export const V7_EVENT_WORDS = {
     edition: "Edition",
     date: "Date",
     place: "Place",
-    whyGo: "Why go",
+    whyGo: "Summary",
     goNoGo: "Go/No-Go",
     series: "Series",
     cadence: "Cadence",
     editions: "Editions",
-    lastTime: "Our accounts last time",
+    lastTime: "Target accounts attending", // ABM
     champions: "Champions",
     leads: "Leads",
     customers: "Customers",
     status: "Status",
-    agenciesThere: "Agencies there",
+    agenciesThere: "Accounts attending", // Cvent / HubSpot Marketing Events
     contact: "Contact",
     account: "Account",
     roleAtEvent: "Role at the event",
-    whatShowed: "What they showed",
+    whatShowed: "Quote",
     dock: "Dock",
     when: "When",
     owner: "Owner",
@@ -1263,7 +1313,7 @@ export const V7_EVENT_WORDS = {
   kfEditions: "Editions",
   kfEditionsNote: "In our records",
   kfNextEdition: "Next edition",
-  kfAgenciesLastTime: "Agencies last time",
+  kfAgenciesLastTime: "Accounts attending",
   presentedIn: (label: string) => `Presented in ${label}`,
   kfReturning: "Repeat attendees", // event marketing (Cvent, Bizzabo); QA 11 Nov 2026
   kfReturningNote: "Across editions",
@@ -1284,16 +1334,16 @@ export const V7_EVENT_WORDS = {
   decide: "Decide Go/No-Go",
   tabs: { overview: "Overview", programme: "Programme", exhibitors: "Exhibitors", attendees: "Attendees", meetings: "Meetings", outcome: "Outcome" },
   kfWithDock: "With a dock",
-  kfContactsExpected: "Our contacts expected",
+  kfContactsExpected: "Contacts attending",
   programmeNotPublished: "Programme not published",
   fromProgramme: "From the programme",
   kfCallForSpeakers: "Call for speakers closes",
   notFoundShort: "Not found",
   callForSpeakersNote: "Last day to propose a talk. Ask the organiser",
   noneFound: "None found",
-  whyGo: "Why go",
-  participation: "Our participation",
-  howTakePart: "How will we take part?",
+  whyGo: "Summary",
+  participation: "Participation",
+  howTakePart: "Participation type", // event marketing
   participationHelp: "After you choose, you set who is responsible and the budget. Results (accounts met, meetings, deals moved) are logged on the Outcome tab after the event.",
   undecided: "Undecided",
   ownerLabel: "Owner",
@@ -1323,7 +1373,7 @@ export const V7_EVENT_WORDS = {
   addAttendees: "Add attendees",
   noAttendees: "No attendees known yet",
   noAttendeesText: "Attendees come from the programme, a registration list or the team. Our contacts and target accounts are flagged when they appear.",
-  targetExpected: "Target accounts expected",
+  targetExpected: "Target accounts attending", // § 2b Events
   noneKnownYet: "None known yet",
   views: { all: "All", champions: "Champions", leads: "Leads", customers: "Customers" },
   flags: { champion: "Champion", lead: "Lead", customer: "Customer", target: "Target account" },
@@ -1333,7 +1383,7 @@ export const V7_EVENT_WORDS = {
   addMeeting: "Add meeting",
   noMeetings: "No meetings planned",
   noMeetingsText: "The team adds meetings before or during the event. Each one links to the contact and shows on the account Activity.",
-  whoToMeet: "Who to meet",
+  whoToMeet: "Target accounts", // ABM
   exhibitedLastTime: "Exhibited last time",
   markHeld: "Mark held",
   cancel: "Cancel meeting",
@@ -1461,28 +1511,27 @@ export const V7_ACCOUNT_WORDS = {
   tabs: { overview: "Overview", contacts: "Contacts", activity: "Activity", procurement: "Procurement", sources: "Sources", history: "History" },
   sections: {
     summary: "Summary",
-    whoToContact: "Who to contact",
-    whyNow: "Why reach out now",
-    whatToSay: "What to say",
+    whoToContact: "Primary contact", // Salesforce / HubSpot contact roles
+    whyNow: "Trigger event", // trigger-event selling; the brief's "trigger" (rule 9.10)
+    whatToSay: "Talking points", // sales enablement
     openQuestions: "Open questions", // field contract (secura-intelligence-ui)
-    whereToMeet: "Where to meet",
+    whereToMeet: "Next event",
     dockStage: "Dock stage",
-    gaps: "Gaps to verify",
+    gaps: "Missing data",
     contacts: "Contacts",
     related: "Related accounts",
     procurement: "Procurement",
-    stillToFind: "Still to find",
+    stillToFind: "Missing data",
     activity: "Activity",
-    otherLevels: "Same list, other levels",
     purchaseHistory: "Purchase history",
     openTenders: "Open tenders",
     missingData: "Missing data",
-    researchedWith: "Researched with",
+    researchedWith: "Data sources", // Airbyte / Fivetran; Settings › Data sources
     savedPages: "Saved pages",
     byKind: "Source type",
-    history: "History",
+    history: "Audit log", // Salesforce / GitHub "Audit log"
   },
-  askAgent: "Ask agent to find",
+  askAgent: "Ask Researcher", // the chat's name (owner decision 12)
   noEvent: "No event known",
   noEmailYet: "No email or phone yet",
   // Activity
@@ -1512,7 +1561,7 @@ export const V7_ACCOUNT_WORDS = {
   fromAll: (n: number) => `All ${n} saved ${n === 1 ? "page" : "pages"}`,
   noSources: "No saved pages for this account yet.",
   // History
-  historyColumns: { when: "When", what: "What changed", from: "From", to: "To", source: "Source", by: "By" },
+  historyColumns: { when: "When", what: "Field", from: "From", to: "To", source: "Source", by: "By" },
   historyEmptyTitle: "No changes recorded yet",
   historyEmpty:
     "History starts when the nightly change job runs. Until then, the facts and their dates are on Activity. A value set by hand will show here as Set by hand, with who and when.",
@@ -1544,17 +1593,17 @@ export const V7_SIGNAL_WORDS = {
   description: (n: number) =>
     `${n.toLocaleString("en-GB")} ${n === 1 ? "signal" : "signals"} in the last 15 months, newest first. Accepted facts and official records raise a signal; a record not yet matched or reviewed says Pending review.`,
   export: "Export",
-  quickViews: { all: "All", priority: "Priority", money: "Money", bids: "Bids", new_dock: "New dock", competitor: "Competitor", waiver: "Waivers (permissions)", check_needed: "Check needed" },
+  quickViews: { all: "All", priority: "Priority", money: "Money", bids: "Bids", new_dock: "New dock", competitor: "Competitor", waiver: "Waivers (permissions)", check_needed: "Sources disagree" },
   filters: { type: "Type", country: "Country", agencyType: "Agency type", reviewState: "Review state", search: "Search", searchPlaceholder: "Name or town" },
   reviewStates: { reviewed: "Reviewed", pending_review: "Pending review" },
-  columns: { date: "Date", type: "Type", account: "Account", what: "What changed", evidence: "Evidence" },
+  columns: { date: "Date", type: "Type", account: "Account", what: "Description", evidence: "Evidence" },
   typeHelp:
-    "Set by a rule: Money (tenders), New dock, Competitor, Waiver (a permission to fly, such as a council camera-drone permission), Check needed, Stage moved, People, Event",
-  types: { money: "Money", new_dock: "New dock", competitor: "Competitor", waiver: "Waiver", check_needed: "Check needed", stage_moved: "Stage moved", expansion: "Expansion", people: "People", event: "Event" },
+    "Set by a rule: Money (tenders), New dock, Competitor, Waiver (a permission to fly, such as a council camera-drone permission), Sources disagree, Stage change, Job change, Event",
+  types: { money: "Money", new_dock: "New dock", competitor: "Competitor", waiver: "Waiver", check_needed: "Sources disagree", stage_moved: "Stage change", expansion: "Expansion", people: "Job change", event: "Event" },
   notMatched: "(not matched)",
   pendingReview: "Pending review",
   priority: "Priority",
-  actThisWeek: "Priority: act this week",
+  actThisWeek: "Priority", // Salesforce / HubSpot Priority
   foot: (n: number) => `${n.toLocaleString("en-GB")} ${n === 1 ? "signal" : "signals"} · newest first, not dated last`,
   howToRead: "Each row is one change in an accepted fact. The evidence line is written by code; the quote and the AI reason open in the side panel.",
   empty: "No signals match these filters.",
@@ -1596,8 +1645,8 @@ export const V7_SIGNAL_WORDS = {
     waiver_issued: "Champion or waiver change",
     waiver_expiring: "Champion or waiver change",
   },
-  whyItMatters: "Why it matters",
-  reviewRecord: "Open in the review list",
+  whyItMatters: "Insight", // Salesforce Einstein Account Insights
+  reviewRecord: "Open in Review queue",
   openFullRecord: "Open full record",
   matchReview: "Match review",
   notFound: "This signal is no longer in the list.",
@@ -1668,7 +1717,7 @@ export const V7_LEAD_WORDS = {
   // S-local-69: lift a person's disqualification ("Undo", the same word as Auto-accept's Undo, decision 23).
   undo: "Undo",
   breadcrumbBoard: "Board",
-  quickViews: { mql: "MQL", one_step_away: "One step away", candidate: "Candidates", disqualified: "Disqualified" },
+  quickViews: { mql: "MQL", one_step_away: "1 criterion missing", candidate: "Would qualify", disqualified: "Disqualified" }, // § 2b Qualification
   columns: { account: "Account", tier: "Tier", evidence: "Evidence", missing: "Missing", next: "Next step", owner: "Owner" },
   help: {
     missing: "Which part of an MQL is still missing: a Verified DJI dock of its own, an approachable champion, or Tier 1 or 2.",
@@ -1689,7 +1738,7 @@ export const V7_LEAD_WORDS = {
     approachable_champion: "needs a champion",
     tier: "needs Tier 1 or 2",
   },
-  tier: (tier: number | null, score: number | null) => (tier === null ? "Not scored" : `Tier ${tier}${score !== null ? ` · ${score}` : ""}`),
+  tier: (tier: number | null) => (tier === null ? "Not scored" : `Tier ${tier}`),
   tierShort: (tier: number | null) => (tier === null ? "Not scored" : `Tier ${tier}`),
   withSales: (crm: string) => `With sales: open deal in ${crm}. Shown here for reference; sales owns the next step.`,
   // Table cell (owner, 18 Nov 2026: the full sentence wrapped to three lines); the sentence stays as its tooltip. "Open deal" is the Salesforce term.
@@ -1701,13 +1750,13 @@ export const V7_LEAD_WORDS = {
   noOwner: "No owner",
   sortNote: "sorted by tier, then score",
   howToRead:
-    "An approachable champion is a Champion or Decision maker with a verified work email, a role confirmed in the last 12 months, and not on the opt-out list. Only the owner qualifies an MQL, with a reason.",
+    "An approachable contact is a Champion or Decision maker whose role was confirmed in the last 12 months and who is not on the suppression list. An opted-out email still blocks. Only the owner qualifies an MQL, with a reason.",
   summary: (mql: number, oneStep: number, candidates: number) =>
     mql > 0
-      ? `${mql} MQL. ${oneStep} one step away, ${candidates} candidate${candidates === 1 ? "" : "s"}.`
-      : `No MQL yet. ${oneStep} one step away, ${candidates} candidate${candidates === 1 ? "" : "s"}.`,
+      ? `${mql} MQL. ${oneStep} with 1 criterion missing, ${candidates} would qualify.`
+      : `No MQL yet. ${oneStep} with 1 criterion missing, ${candidates} would qualify.`,
   empty: "No rows match these filters.",
-  emptyAll: "No account is a candidate or one step away yet.",
+  emptyAll: "No account would qualify or has 1 criterion missing yet.",
   filters: { country: "Country", owner: "Owner", tier: "Tier", search: "Search", searchPlaceholder: "Account name" },
   tierOptions: { "1": "Tier 1", "2": "Tier 2" },
   board: {
@@ -1743,6 +1792,10 @@ export const V7_LEAD_WORDS = {
     submit: "Qualify",
     cancel: "Cancel",
     noCandidates: "No account meets every part yet.",
+    search: "Search",
+    searchPlaceholder: "Account or contact name",
+    shown: (shown: number, total: number) => (shown === total ? `${total} to choose from` : `${shown} of ${total} shown`),
+    noMatch: "No account or contact matches the search.",
     disqualifyTitle: "Disqualify",
     reason: "Reason",
     reasonNote: "Note",
@@ -1773,7 +1826,7 @@ export const ACCOUNT_LEAD_WORDS = {
   headline: {
     mql: (day: string, by: string | null) => `MQL since ${day}${by ? `, qualified by ${by}` : ""}.`,
     candidate: "Meets every criterion. Ready to qualify.",
-    oneStep: (part: string) => `One step away: ${part}.`,
+    oneStep: (part: string) => `1 criterion missing: ${part}.`,
     notYet: (n: number) => `No MQL yet: ${n} ${n === 1 ? "criterion" : "criteria"} not met.`,
     tierFirst: "No MQL yet: only Tier 1 or Tier 2 accounts can be an MQL.",
     disqualified: (reason: string, day: string | null) => `Disqualified: ${reason}${day ? `, ${day}` : ""}.`,
@@ -1818,9 +1871,9 @@ export const V7_DASHBOARD_WORDS = {
   kpi: {
     mql: "MQLs",
     mqlNote: "Accounts ready to hand to sales",
-    oneStep: "One step from qualified",
+    oneStep: "1 criterion missing", // § 2b Qualification
     priority: "Priority signals",
-    priorityNote: "New facts to act on this week",
+    priorityNote: "Reviewed, newest first",
     tenders: "Open dock tenders",
     tendersNote: "Public tenders with no winner yet",
   },
@@ -1833,10 +1886,10 @@ export const V7_DASHBOARD_WORDS = {
     tier: "Tier 1 or 2",
   },
   priorityTitle: "Priority",
-  prioritySub: (n: number) => `${n} ${n === 1 ? "signal" : "signals"} to act on this week`,
+  prioritySub: (n: number) => `${n} ${n === 1 ? "signal" : "signals"}, newest first`,
   allSignals: "All signals",
-  whatHappened: "What happened",
-  whyItMatters: "Why it matters",
+  whatHappened: "Description", // Salesforce Activity "Description"
+  whyItMatters: "Insight", // Salesforce Einstein Account Insights
   source: "Source",
   openTender: "Open tender",
   noPriority: "No Priority signal this week.",
@@ -1844,11 +1897,11 @@ export const V7_DASHBOARD_WORDS = {
   allMarkets: "All markets",
   countryCols: { country: "Country", priority: "Priority", accounts: "Accounts", dji: "Accounts with known DJI Docks", tenders: "Open tenders" },
   noCountry: "No country with a dock yet.",
-  oneStepTitle: "Leads one step away",
+  oneStepTitle: "Leads: 1 criterion missing",
   missing: (part: string) => `missing ${part}`,
   allLeads: "All leads",
-  noOneStep: "No account is one step away yet.",
-  waitingTitle: "Waiting for you",
+  noOneStep: "No account has 1 criterion missing yet.",
+  waitingTitle: "Review queue",
   waiting: {
     suggestions: (n: number) => (n === 1 ? "AI suggestion" : "AI suggestions"),
     names: (n: number) => (n === 1 ? "name to match" : "names to match"),

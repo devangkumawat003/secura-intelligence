@@ -3,6 +3,8 @@ import { z } from "zod";
 import { createAdminClient } from "@/shared/supabase/admin";
 import { postSlackAlert } from "@/shared/slack";
 import { AI_FEATURE_WORDS } from "@/shared/ui/words";
+import { beginJob } from "@/shared/jobs";
+import { selectAll } from "@/shared/paging";
 import { decidePauses, type DecisionRow, type PauseScope } from "../rules/auto-pause";
 import { undoRatePause } from "../rules/auto-accept";
 import type { Db } from "./db";
@@ -58,25 +60,25 @@ async function loadDecisions(db: Db, sinceIso: string): Promise<DecisionRow[]> {
 
 const stepLabel = (key: string) => ((AI_RUN_STEPS as readonly string[]).includes(key) ? AI_FEATURE_WORDS[key as AiStep].label : key);
 
+/** job_begin through beginJob (heartbeat, closed when the worker stops; remediation plan Phase 6). */
 async function begin(db: Db, job: string) {
-  const res = await db.rpc("job_begin", { p_job: job });
-  const claim = res.data?.[0];
-  if (res.error || !claim) throw new Error(`Could not start ${job}: ${res.error?.message ?? "no claim"}`);
-  return claim;
+  const begun = await beginJob(db, job);
+  if (begun.outcome === "failed") throw new Error(begun.message);
+  return begun;
 }
 
 /** Undo rate of reviewed Auto-accept batches over the window; above `pauseAboveUndoRate` → switch auto_accept off, alert, Slack. */
-async function checkUndoRate(db: Db, budget: { pauseAfterDays: number; pauseMinDecisions: number }, now: Date, runId: string): Promise<string | null> {
-  const { data: rule } = await db.from("rule_version").select("params").eq("rule", "ai_budget").eq("program", "dfr").is("valid_to", null).order("version", { ascending: false }).limit(1).maybeSingle();
-  const limit = z.object({ pauseAboveUndoRate: z.number().min(0).max(1) }).safeParse(rule?.params ?? {});
-  if (!limit.success) return null;
+async function checkUndoRate(db: Db, budget: { pauseAfterDays: number; pauseMinDecisions: number; pauseAboveUndoRate?: number }, now: Date, runId: string): Promise<string | null> {
+  // One ai_budget loader (remediation plan Phase 6): the limit comes with the budget; a row without it = no check.
+  if (budget.pauseAboveUndoRate === undefined) return null;
+  const limit = { data: { pauseAboveUndoRate: budget.pauseAboveUndoRate } };
   const since = new Date(now.getTime() - budget.pauseAfterDays * 86_400_000).toISOString();
   const [batches, master] = await Promise.all([
-    db.from("auto_accept_batch").select("review_state, reviewed_at").neq("review_state", "pending").gte("reviewed_at", since).limit(10_000),
+    selectAll((from, to) => db.from("auto_accept_batch").select("review_state, reviewed_at").neq("review_state", "pending").gte("reviewed_at", since).order("id").range(from, to), { what: "auto-accept batches", cap: 200_000 }),
     db.from("job_switch").select("enabled").eq("job", "auto_accept").maybeSingle(),
   ]);
-  if (batches.error) throw new Error(`auto-accept batches: ${batches.error.message}`);
-  const rows = (batches.data ?? []).flatMap((b) => (b.reviewed_at && (b.review_state === "kept" || b.review_state === "undone") ? [{ reviewedAt: b.reviewed_at, state: b.review_state as "kept" | "undone" }] : []));
+  if (master.error) throw new Error(`job_switch auto_accept: ${master.error.message}`);
+  const rows = batches.flatMap((b) => (b.reviewed_at && (b.review_state === "kept" || b.review_state === "undone") ? [{ reviewedAt: b.reviewed_at, state: b.review_state as "kept" | "undone" }] : []));
   const d = undoRatePause(rows, { ...budget, pauseAboveUndoRate: limit.data.pauseAboveUndoRate }, now, master.data?.enabled === false);
   if (!d.pause) return null;
   const sw = await db.rpc("set_job_switch", { p_job: "auto_accept", p_enabled: false, p_reason: `Paused automatically: ${d.why} (owner decision 23)` });
@@ -90,8 +92,8 @@ export async function runAiQualityJob(now = new Date()): Promise<QualityJobResul
   const db = createAdminClient();
   const claim = await begin(db, AI_QUALITY_JOB);
   if (claim.outcome === "already_running") return { outcome: "already_running", message: "The AI quality check is already running.", paused: [] };
-  if (claim.outcome === "disabled" || !claim.run_id) return { outcome: "disabled", message: "The AI quality check is switched off.", paused: [] };
-  const runId = claim.run_id;
+  if (claim.outcome !== "started") return { outcome: "disabled", message: "The AI quality check is switched off.", paused: [] };
+  const runId = claim.runId;
   try {
     const budget = await loadAiBudget(db);
     const since = new Date(now.getTime() - budget.pauseAfterDays * 86_400_000).toISOString();
@@ -119,11 +121,11 @@ export async function runAiQualityJob(now = new Date()): Promise<QualityJobResul
     // Owner decision 23 (S-local-51): Auto-accept pauses itself when people undo too much.
     const undo = await checkUndoRate(db, budget, now, runId);
     if (undo) paused.push(undo);
-    await db.rpc("job_finish", { p_run_id: runId, p_status: "succeeded", p_rows_in: decisions.length, p_rows_out: paused.length, p_error: paused.length ? paused.join(" | ") : undefined });
+    await claim.finish("succeeded", { rowsIn: decisions.length, rowsOut: paused.length, note: paused.length ? paused.join(" | ") : undefined });
     return { outcome: "succeeded", message: paused.length ? `Paused ${paused.length}: ${paused.join("; ")}` : `Checked ${decisions.length} decisions: nothing to pause.`, paused };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    await db.rpc("job_finish", { p_run_id: runId, p_status: "failed", p_error: message });
+    await claim.finish("failed", { note: message });
     return { outcome: "failed", message, paused: [] };
   }
 }
@@ -134,14 +136,14 @@ export async function runDriftJob(): Promise<QualityJobResult> {
   const db = createAdminClient();
   const claim = await begin(db, AI_DRIFT_JOB);
   if (claim.outcome === "already_running") return { outcome: "already_running", message: "The drift check is already running.", paused: [] };
-  if (claim.outcome === "disabled" || !claim.run_id) return { outcome: "disabled", message: "The drift check is switched off.", paused: [] };
-  const runId = claim.run_id;
-  const finish = (status: "succeeded" | "failed", out: number, error?: string) => db.rpc("job_finish", { p_run_id: runId, p_status: status, p_rows_in: 1, p_rows_out: out, p_error: error });
+  if (claim.outcome !== "started") return { outcome: "disabled", message: "The drift check is switched off.", paused: [] };
+  const runId = claim.runId;
+  const finish = (status: "succeeded" | "failed", out: number, error?: string) => claim.finish(status, { rowsIn: 1, rowsOut: out, note: error });
   try {
     const [budget, usage, live] = await Promise.all([loadAiBudget(db), loadAiUsage(db), loadPromptVersion(db, "reader", null)]);
     if (!live?.eval_score) {
-      await finish("succeeded", 0, "skipped: the live reader prompt has no recorded score (run npm run eval)");
-      return { outcome: "skipped", message: "The live reader prompt has no recorded score yet: run npm run eval once.", paused: [] };
+      await finish("succeeded", 0, "skipped: the live reader prompt is not evaluated yet");
+      return { outcome: "skipped", message: "Not evaluated yet.", paused: [] };
     }
     if (usage.monthUsd >= budget.monthlyUsd) {
       await finish("succeeded", 0, "skipped: monthly AI budget used");

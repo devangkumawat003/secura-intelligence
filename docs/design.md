@@ -16,7 +16,7 @@
 | Canvas / ground / surface | `#ECECEA` (frame and sidebar) / `#FBFBFA` (content panel) / `#FFFFFF` (cards) |
 | Ink / muted | `#1A1D21` / `#5E646E` |
 | Hairline / fill | `#E6E6E3` / `#F1F1EE` |
-| Act (amber) | `#B45309` — only Priority ("act this week") and the one primary button per screen |
+| Act (amber) | `#B45309` — only Priority and the one primary button per screen |
 | AI | `#3B5BA9` — the AI mark and AI-written text |
 | Brand | `--brand #1E3A5F` (Secura navy) — brand mark, active tab |
 | Object colours (17 Nov 2026) | `--c-<object>` ink + `--c-<object>-soft` tint for dashboard, signals, ask, leads, accounts, contacts, events, markets, outreach, review, settings. Used on the object's sidebar icon, card icon tile, KPI number and wash, charts and `Tag tone` |
@@ -43,6 +43,16 @@
 - **Record pages:** header → status line → 4 key fields → tabs (Overview first, History last) → right rail.
 - **Evidence words:** Verified / Likely / Single weak source / Sources disagree, plus "Set by hand by X on date".
 - **AI text:** always marked AI, cites accepted facts, shows "Not written yet" when absent; numbers and rows never come from AI.
+- **Standard labels only (owner, 19 Nov 2026; remediation plan Phase 5 item 6; table `docs/research/logs/remediation-2026-11-19/label-replacements.md`).** Every label names its product or practice. Approved replacements, never bring the old words back:
+  - Account Overview: **Primary contact**, **Trigger event**, **Talking points**, **Next event**, **Missing data** (were Who to contact, Why reach out now, What to say, Where to meet, Gaps to verify / Still to find). Sources tab: **Data sources** (Researched with). History tab: **Field history** and **Audit log** (Computed changes, History), column **Field** (What changed).
+  - Leads / Dashboard: **1 criterion missing**, **Would qualify** (One step away, Candidates), **Insight** (Why it matters), **Description** (What happened / What changed), **Review queue** (Waiting for you), **Priority** (Priority: act this week), **Research: Find champion**.
+  - Signals types: **Sources disagree** (Check needed), **Stage change** (Stage moved), **Job change** (People).
+  - Events: **Event summary** / **Summary** (Why go), **Accounts attending** (Agencies there, Agencies last time), **Target accounts attending** (Our accounts last time, Target accounts expected), **Contacts attending**, **Quote** (What they showed), **Participation**, **Participation type** (How will we take part?), **Target accounts** (Who to meet).
+  - Contacts and people: **Next event**, **Warm introduction(s)** (Way in, Warm path, Who knows them), **AI suggestion** (Proposed by AI); review question **Champion** and **Date** (Who leads, When); **Verification**, **Flagged by verification**, **Found by verification** (Second reader / Second reviewer).
+  - Markets: **Approvers** (Who decides), **Next step** / **Implications** (What it means for us), **Eligible buyers** (Who can buy), **Suppliers** (Holders), **Brands** (What the sources say); "Also used" has no heading.
+  - Outreach: **Trigger event** (the Why now variable; key `why_now` unchanged), **Audience** (Fits), **Version used** (Campaigns get). Settings › Add source: **Keywords**, column **Type** (Lane).
+  - Technical text: name matches read **Strong match / Possible match / Weak match** (`matchStrength`, never a %), History values go through `accounts/rules/history-words.ts`, no bare score under a tier, no env var names, shell commands, ids or JSON on screen (JSON only under "Technical details"). Forms ask for a name or a web address, never an id.
+  - Kept on purpose (owner, 19 Nov 2026): the 30 Oct form questions ("Who published this?", "What is this?" …), the Leads board columns, and "Money".
 
 **Components (V7-1 first set):** Button, Pill, Tabs, PageHeader, StatusLine, KeyFields, Section, RightRail, Breadcrumb, QuickViews, FilterBar, DataTable, Drawer, Modal, ChoiceModal, Toast, EvidenceLine, Timeline, QuoteBlock, AiText. Added when first needed: Stepper (V7-8), KanbanBoard (V7-4), TileMap + StackedBar (V7-5, per the dataviz skill), TreeTable (V7-7). Card UI (12 Nov 2026): Card, CardGrid, StatCard, ChangeChip, CountBadge, BarChart, BarList.
 
@@ -294,7 +304,7 @@ Use `useDoneItems` + `DoneCard` from `src/shared/ui/done-card.tsx` for every car
 - Levels: Agency head · Command staff · Unit lead · Operator · Civilian staff (`LEVEL_WORDS`); source "From the country's rank list" / "Guessed from the job title" / "Set by hand".
 - Champion statuses: Possible champion · In touch · Champion · No longer a champion (`CHAMPION_STATUS_WORDS`). The per-person view of accepted facts is the **Champion profile**.
 - Buying roles use **sales names** (owner, 30 Oct 2026, MEDDICC-style): Internal advocate · Coach · Influencer · Economic buyer · End user (`BUYING_ROLE_WORDS`). Every Buying role field (card line, selects, table header, filter) has a **?** (`FieldHelp` in `src/shared/ui/field-help.tsx`, hover/focus/click) listing all five with their meaning (`BUYING_ROLE_HELP`). "Internal advocate" is the PRD's "Champion" buying role, renamed so it never clashes with the Champion status. Reuse `FieldHelp` / `LabelWithHelp` for any field whose choices need explaining.
-- Warm paths (P6c): **Warm path available** (a person can introduce us), **Nearby customer** (a peer agency to mention, nobody to introduce), the card is **Ways in**, buttons **Use as way in** / **Not useful**.
+- Warm paths (P6c): **Warm path available** (a person can introduce us), **Nearby customer** (a peer agency to mention, nobody to introduce), the card is **Ways in**, buttons **Use as way in** / **Not useful**. (History: "Way in" / "Ways in" are retired; the word is **Warm introduction**, 19 Nov 2026, § 0.)
 
 ### 7.1c Sources that are not web pages (30 Oct 2026)
 - "Add a page" asks **What are you adding?** A web page · Pasted text · Our team's note. Add event asks **Where is the event from?** Already saved · A web page · Pasted text · Our team saw it.

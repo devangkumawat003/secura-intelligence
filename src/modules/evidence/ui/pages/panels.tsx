@@ -40,12 +40,14 @@ async function WorkspaceSection({ page, sp }: { page: SavedPage; sp: SearchParam
     resolveFocus(page.id, snapshot.text, sp),
     getPageTranslation(page.id),
   ]);
+  // Field names in screen words (the review screen's FIELD_LABELS), never the stored key (remediation plan Phase 5 item 6).
+  const SUGGESTION_FIELD: Record<string, string> = { vendor: "Maker", model: "Model", count: "How many", site: "Where", stage: "Stage", role: "Role", proofType: "How the page shows it", championRole: "Part in the program", date: "Date", "tender.title": "Tender", "tender.reference": "Tender reference", "tender.deadline": "Tender deadline", "tender.portal": "Tender portal", "tender.estimatedValue": "Tender value", "grant.programme": "Grant", "grant.amount": "Grant amount" };
   // Facts (claims module): "A fact" in the "What is this?" toolbar; proof quotes underlined; AI suggestions tinted (P10c).
   const proof = evidenceHighlights(quote.evidence);
   const proofRanges = new Set(proof.map((q) => `${q.start}:${q.end}`));
   const suggestionRanges = ai.suggestions
     .filter((s) => s.start !== null && s.end !== null && s.status === "proposed" && !proofRanges.has(`${s.start}:${s.end}`))
-    .map((s) => ({ id: `s-${s.id}`, start: s.start as number, end: s.end as number, stance: "suggestion" as const, title: `AI suggestion: ${s.field} = ${s.value}` }));
+    .map((s) => ({ id: `s-${s.id}`, start: s.start as number, end: s.end as number, stance: "suggestion" as const, title: `AI suggestion: ${SUGGESTION_FIELD[s.field] ?? "Value"}: ${s.value}` }));
   return (
     <QuoteWorkbench itemId={page.id} context={{ accounts: quote.accounts, people: quote.people, claims: quote.claims }}>
       <PageWorkspaceWithAi

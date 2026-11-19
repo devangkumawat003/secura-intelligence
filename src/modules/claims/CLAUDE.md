@@ -51,7 +51,7 @@
 
 ## Dock vendor (3 Nov 2026, S-local-26)
 - `rules/dock-vendor.ts` (client-safe, tested): `DOCK_VENDOR_UNKNOWN` ("Unknown"), `isUnknownDockVendor`, `KNOWN_DOCK_VENDORS`, `vendorMentions(text)` (each vendor a page names with the sentence that names it). `factSentence` says "… has a dock (vendor unknown)." / "… has 4 docks at Affligem (vendor unknown).".
-- `findUndatedTwins` for docks also matches the vendor (`sameDockVendor`, tested): a DJI dock fact never takes the proof of a dock with another or an unknown vendor.
+- `findUndatedTwins` for docks also matches the vendor (now `sameDock`, rule 9.4 v4 below).
 - `addProofToFact({ claimId, proof, origin })` (`server/write/from-proof.ts`, `/server`): a second proof on a fact just created (same `add_evidence`; 23505 is fine).
 
 ## Owner decision 25 (17 Nov 2026)
@@ -62,6 +62,12 @@
 - **Rule** `rules/fact-join.ts` (pure, `fact-join.test.ts`): `sameFactValue(type, existing, value)` (docks: maker via `dockVendorKey` ("DJI Enterprise" = "DJI"), model when both name one, site exactly (none = none), count when both give one; tender reference, else title; grant programme; initiative title; waiver reference; role title), `undatedJoinDecision` (no stated date on the fact, same value, a proof page seen within `undatedJoinMonths`), `datedTwinWindow` (null for a year-only date), `datedTwinMatches` (a year-only fact never takes a proof; docks: maker, model, site). `sameDockVendor` / `sameDockSite` / `datedTwinWindow` moved here from `server/write/steps.ts`; `sameDockSite` is now strict (an empty site no longer matches a named one).
 - **Write path** `server/write/steps.ts`: `findUndatedTwins(supabase, draft, proofItemId)` (undated facts only, up to 200 read, filtered by the rule with the proof pages' days); `findDatedTwin` reads every fact in the month (was 10). Params `loadFactJoinParams` ← `rule_version 'claim_key'` (default 12 months). Callers: `createFactFromProofWith` (joins) and `createClaimFromQuote` (suggests).
 - `scripts/dev/combine-twins.mts` still uses the v2 keys (year windows, loose sites); update it before the Phase 3 clean-up uses it.
+
+## Rule 9.4 v4 (19 Nov 2026, owner, S-local-78): the same dock
+- `rules/fact-join.ts`: `sameDock(a, b, { params, agencyNames })` replaces the v3 dock test in `sameFactValue` / `datedTwinMatches`: `dockModelKey` (dock products from `@/shared/dock-models` only; an aircraft or a bare "DJI Dock" = no model; "Dock1" = "dji dock 1"), maker via `effectiveVendor` (a dock model names the maker of an Unknown; no maker given = any; Unknown vs named only with the same model and place), `dockSiteRelation` ("same" by word containment or initials, "none" for empty / generic / the agency's name, "different"), count ignored. `strongDockMatch` (same place or same dock model) skips the window; `undatedJoinsDated("dock_deployment")`: an undated dock proof joins a dated dock fact. Params `parseFactJoinParams` ← `rule_version 'claim_key'` v2 (`undatedJoinMonths`, `siteStopWords`, `genericSiteWords`; `DEFAULT_FACT_JOIN_PARAMS`, parity `tests/db/s-local-67-fact-join.test.ts`).
+- Write path: `findUndatedTwins` reads dated dock facts too and passes the account's `canonical_name`; `findDatedTwin` passes it for docks.
+- Planner (`scripts/dev/phase3-cleanup-plan.ts`): `accountNames` input; a group's value gathers its pages' fields; the fact's own dock group stays; merge keys no longer include the maker (`datedTwinMatches` decides).
+- Tests: every example of the owner's review in `fact-join.test.ts` (same → join, different → apart).
 
 ## Remediation plan Phase 2 (19 Nov 2026)
 - `claimDbMessage` never appends the raw message any more: 23514 → plain words, P0001 / P0002 / 22023 shown only when they read as a sentence (`looksRaw`), else `plainError` with "<fallback>. Try again." (tested). `plainDbError` (read) falls back to `plainError`. Catch blocks in `from-proof.ts` and the quote searches use `plainCaught`.
@@ -74,3 +80,8 @@
 - RPCs `cleanup_split_claim`, `cleanup_merge_claims`, `cleanup_archive_evidence` (→ table `claim_evidence_archive`, owned here), `cleanup_archive_claim`, `cleanup_set_dock_vendor`, `cleanup_set_claim_date`, `cleanup_recompute_labels`: dry run by default; the write needs an approver/admin and a reason; a person's decision (`cleanup_held`) refuses with hint `held`.
 - Planner and runner: `scripts/dev/phase3-cleanup-plan.ts` (pure, reuses `fact-join`, `proof-quote`, `dock-vendor`, `computeConfidence`, extraction `parseStatedDate`, accounts `readAnswerDate`) and `scripts/dev/phase3-cleanup.mts` (`npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/dev/phase3-cleanup.mts`; `--apply <step> --reason …` with `CLEANUP_CONFIRM=yes`). Dry-run numbers: `docs/schema-changes.md` › S-local-74.
 - **Verify:** `npx vitest run tests/scripts/phase3-cleanup-plan.test.ts`; `RUN_DB_TESTS=1 npx vitest run tests/db/s-local-74-fact-cleanup.test.ts`.
+
+## Trial words (19 Nov 2026, remediation plan Phase 7)
+- `rules/stage.ts`: `DEFAULT_TRIAL_PHRASES` (trial, test, exercise, demonstration words in every language we read; an entry ending in "*" matches the word's start, "erprob*"), `TRIAL_FALSE_FRIENDS` (stand trial, tested positive, exercise its powers, ejercicio 2025 …, blanked first), `trialPhrases`, `stageCapForWords(stage, words)` → `{ stage: intent | pilot, why: future | trial, phrases }` or null: Deployed / Expanded on future words → Intent, on trial words → Pilot; other stages never move. `stageForWords` uses it (so it can now return "pilot"). Bare "pilot", "piloted" ("remotely piloted aircraft") and the like are left out on purpose (list comment).
+- Used by the AI answer check (extraction `checkAnswerSet`) and the review screen's accept path (accounts `draftFromGroup`, 19 Nov 2026), so both agree. The person-entered fact form is unchanged (it still refuses future words only).
+

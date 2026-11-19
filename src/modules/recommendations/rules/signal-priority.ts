@@ -3,15 +3,17 @@
  * the `priority_rule` / `priority` columns of `public.v_signal` (parity test
  * tests/db/s-local-35-36-signals.test.ts). A signal is Priority only when it
  * has been reviewed and one of these fired:
- *  - new_verified_dji_dock  an account gains a Verified DJI dock fact (accepted within `recentDays`)
- *  - dock_tender_open       a tender mentioning drones or docks opened within `recentDays`
+ *  - new_verified_dji_dock  a Verified DJI dock fact that happened within `recentDays` (S-local-77: its stated
+ *                           event date, else its first proof page's publish date; never the day it was accepted)
+ *  - dock_tender_open       a tender mentioning drones or docks published within `recentDays` (its own publish date)
  *  - dock_tender_closing    …or its deadline is `tenderDays` away or less
  *  - stage_moved_up         the Dock stage moved up to Pilot, Procurement or Deployed (within `recentDays`; S-local-45)
  *  - expansion_at_dji_dock  a plan, tender or pilot for more after the Dock stage went live, at an account with a
- *                           Verified DJI dock fact (the fact accepted within `recentDays`; S-local-45)
+ *                           Verified DJI dock fact (the fact happened within `recentDays`; S-local-45, S-local-77)
  *  - contact_joined / contact_left  a Champion or Decision maker joined or left (within `recentDays`)
  *  - waiver_issued / waiver_expiring  a waiver issued within, or expiring within, `waiverDays`
- * Pending review rows are never Priority. At most `cap` Priority signals show per person.
+ * Every window ends today: a date after today is never recent (S-local-77). Pending review rows are never
+ * Priority. At most `cap` Priority signals show per person.
  * Windows live in `rule_version 'signal_priority'`.
  */
 export const SIGNAL_TYPES = ["money", "new_dock", "competitor", "waiver", "check_needed", "stage_moved", "expansion", "people", "event"] as const;
@@ -41,10 +43,12 @@ export type SignalPriorityInput = {
   claimType?: string | null;
   confidence?: string | null;
   vendorDji?: boolean | null;
+  /** When the fact happened (yyyy-mm-dd): stated event date, else first proof page's publish date; null = undated. */
   gainedAt?: string | null;
   /** Tender notices. */
   lifecycle?: string | null;
   mentionsDrones?: boolean | null;
+  /** The notice's own publish date (no first-seen fallback). */
   openedOn?: string | null;
   deadlineAt?: string | null;
   /** Stage moves. */
@@ -76,20 +80,21 @@ const ms = (v: string | null | undefined): number | null => {
   return Number.isFinite(t) ? t : null;
 };
 
+/** A yyyy-mm-dd day within [today - days, today]. */
+const withinDays = (v: string | null, now: Date, days: number): boolean => v !== null && v >= day(now, -days) && v <= day(now, 0);
+
 export function signalPriority(i: SignalPriorityInput, p: SignalPriorityParams, now: Date): SignalPriorityRule | null {
   if (!i.reviewed) return null;
   const nowMs = now.getTime();
   const recentFrom = nowMs - p.recentDays * DAY_MS;
   switch (i.type) {
     case "new_dock": {
-      const gained = ms(i.gainedAt);
-      if (i.claimType === "dock_deployment" && i.confidence === "verified" && i.vendorDji && gained !== null && gained >= recentFrom) return "new_verified_dji_dock";
+      if (i.claimType === "dock_deployment" && i.confidence === "verified" && i.vendorDji && withinDays(dateOnly(i.gainedAt), now, p.recentDays)) return "new_verified_dji_dock";
       return null;
     }
     case "money": {
       if (!i.mentionsDrones || i.lifecycle === undefined) return null;
-      const opened = dateOnly(i.openedOn);
-      if (i.lifecycle === "open" && opened !== null && opened >= day(now, -p.recentDays)) return "dock_tender_open";
+      if (i.lifecycle === "open" && withinDays(dateOnly(i.openedOn), now, p.recentDays)) return "dock_tender_open";
       const deadline = ms(i.deadlineAt);
       if ((i.lifecycle === "early" || i.lifecycle === "open") && deadline !== null && deadline >= nowMs && deadline <= nowMs + p.tenderDays * DAY_MS) return "dock_tender_closing";
       return null;
@@ -97,23 +102,20 @@ export function signalPriority(i: SignalPriorityInput, p: SignalPriorityParams, 
     case "stage_moved": {
       const at = ms(i.changedAt);
       const to = i.stageTo ?? null;
-      if (to && ["pilot", "procurement", "deployed"].includes(to) && stageRank(to) > stageRank(i.stageFrom) && at !== null && at >= recentFrom) return "stage_moved_up";
+      if (to && ["pilot", "procurement", "deployed"].includes(to) && stageRank(to) > stageRank(i.stageFrom) && at !== null && at >= recentFrom && at <= nowMs) return "stage_moved_up";
       return null;
     }
     case "expansion": {
-      const gained = ms(i.gainedAt);
-      if (i.djiDockVerified && gained !== null && gained >= recentFrom) return "expansion_at_dji_dock";
+      if (i.djiDockVerified && withinDays(dateOnly(i.gainedAt), now, p.recentDays)) return "expansion_at_dji_dock";
       return null;
     }
     case "people": {
-      const on = dateOnly(i.movedOn);
-      if (on === null || on < day(now, -p.recentDays) || on > day(now, 0)) return null;
+      if (!withinDays(dateOnly(i.movedOn), now, p.recentDays)) return null;
       return i.movement === "joined" ? "contact_joined" : i.movement === "left" ? "contact_left" : null;
     }
     case "waiver": {
       if (i.claimType) return null; // a waiver fact (not a record) is never Priority
-      const issued = dateOnly(i.issuedOn);
-      if (issued !== null && issued >= day(now, -p.waiverDays)) return "waiver_issued";
+      if (withinDays(dateOnly(i.issuedOn), now, p.waiverDays)) return "waiver_issued";
       const expires = dateOnly(i.expiresOn);
       if (expires !== null && expires >= day(now, 0) && expires <= day(now, p.waiverDays)) return "waiver_expiring";
       return null;

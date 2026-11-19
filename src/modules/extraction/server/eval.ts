@@ -2,7 +2,7 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { passesGate, scoreCase, summarise, type EvalScore, type ScoredRow } from "../evals/score";
+import { SCORER_VERSION, goldAgencyMatches, passesGate, scoreCase, summarise, type EvalScore, type ScoredRow, type ScorerVersion } from "../evals/score";
 import { answerSetUrls, checkAnswerSet } from "../rules/answer-check";
 import { ANSWER_QUESTIONS, answerSetSchema } from "../rules/answer-schema";
 import { KUNDLI_JSON_SCHEMA, kundliOutputSchema, kundliSystemPrompt, kundliUserMessage } from "../rules/kundli-doc";
@@ -23,16 +23,21 @@ import { chatJson, type AiProviderConfig, type AiStep } from "./provider";
  */
 export const GOLD_DIR = path.join(process.cwd(), "src", "modules", "extraction", "evals", "gold");
 
+const goldRowSchema = z.object({ question: z.enum(ANSWER_QUESTIONS), field: z.string(), value: z.union([z.string(), z.number()]), words: z.string(), person: z.string().nullable().optional() });
+
 export const goldCaseSchema = z.object({
   id: z.string(),
   url: z.url(),
   page: z.string(),
-  agency: z.object({ name: z.string(), country: z.string() }),
+  /** `aliases`: the agency's other names, for scorer 2's own-agency filter (`goldAgencyMatches`). */
+  agency: z.object({ name: z.string(), country: z.string(), aliases: z.array(z.string()).optional() }),
   people: z.array(z.string()),
-  expected: z.array(
-    z.object({ question: z.enum(ANSWER_QUESTIONS), field: z.string(), value: z.union([z.string(), z.number()]), words: z.string(), person: z.string().nullable().optional() }),
-  ),
+  expected: z.array(goldRowSchema),
+  /** Rows a person rejected on this page (cases from review decisions): proposing one again is counted. */
+  mustNot: z.array(goldRowSchema).optional(),
   audited: z.string().optional(),
+  /** Where the case came from: "audit" (the 31 Oct owner audit) or "decisions" (review decisions, 19 Nov 2026). */
+  source: z.string().optional(),
 });
 export type GoldCase = z.infer<typeof goldCaseSchema>;
 export const goldSchema = z.object({ version: z.number(), note: z.string().optional(), cases: z.array(goldCaseSchema) });
@@ -48,10 +53,22 @@ export function goldPageText(c: GoldCase): string {
 
 type Log = (line: string) => void;
 
-export async function evalReader(config: AiProviderConfig, model: string, body: string, log: Log = () => {}): Promise<EvalScore> {
+export type EvalReaderOptions = {
+  /** Scorer version (default the current one, `SCORER_VERSION`). */
+  scorer?: ScorerVersion;
+  /** Pages read at the same time (default 1). */
+  concurrency?: number;
+  /** Only the first N cases (a quick check; never recorded). */
+  limit?: number;
+};
+
+export async function evalReader(config: AiProviderConfig, model: string, body: string, log: Log = () => {}, opts: EvalReaderOptions = {}): Promise<EvalScore> {
   const gold = loadGold();
-  const scores = [];
-  for (const c of gold.cases) {
+  const scorer = opts.scorer ?? SCORER_VERSION;
+  const cases = opts.limit ? gold.cases.slice(0, opts.limit) : gold.cases;
+  let failedCases = 0;
+  const scoreOne = async (c: GoldCase) => {
+    const lines: string[] = [];
     const text = goldPageText(c);
     // Exactly what production sends from reader v3 on: the page only (owner, 4 Nov 2026). Before, the eval named the
     // gold agency, which production never did, so scores read better than real use.
@@ -59,8 +76,21 @@ export async function evalReader(config: AiProviderConfig, model: string, body: 
     let proposed: ScoredRow[] = [];
     const statuses: string[] = [];
     try {
-      const out = await chatJson(config, { model, system: body, user, schemaName: "reader_output", schema: READER_JSON_SCHEMA, maxTokens: 6000 }, (raw) => readerOutputSchema.parse(raw));
+      // A dropped connection ("fetch failed", "terminated") is retried, up to 3 tries per page with a pause; a page that
+      // still fails is counted in failedCases and the run is not recorded.
+      let out: Awaited<ReturnType<typeof chatJson<ReturnType<typeof readerOutputSchema.parse>>>> | null = null;
+      for (let attempt = 1; !out; attempt++) {
+        try {
+          out = await chatJson(config, { model, system: body, user, schemaName: "reader_output", schema: READER_JSON_SCHEMA, maxTokens: 6000 }, (raw) => readerOutputSchema.parse(raw));
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : String(err);
+          if (attempt >= 3 || !/fetch failed|terminated|timeout|aborted|ECONNRESET|socket/i.test(msg)) throw err;
+          await new Promise((r) => setTimeout(r, 15_000 * attempt));
+        }
+      }
       for (const agency of out.json.agencies) {
+        // Scorer 2: only the case's own agency counts (other agencies on the page are neither right nor wrong here).
+        if (scorer >= 2 && !goldAgencyMatches(agency, c.agency)) continue;
         const set = readerAgencyToAnswerSet(agency, c.url, c.agency.country);
         const check = checkAnswerSet(answerSetSchema.parse(set), (url) => (answerSetUrls(set).includes(url) ? text : null));
         // Only rows that pass the grounding checks would ever be proposed; score those.
@@ -72,17 +102,27 @@ export async function evalReader(config: AiProviderConfig, model: string, body: 
         }
       }
     } catch (err) {
-      log(`  ! ${c.id}: ${err instanceof Error ? err.message : String(err)}`);
+      lines.push(`  ! ${c.id}: ${err instanceof Error ? err.message : String(err)}`);
+      failedCases++;
       proposed = [];
     }
-    const s = scoreCase(c.id, c.expected.map((e) => ({ ...e, person: e.person ?? null })), proposed, text);
-    scores.push(s);
-    log(`  ${c.id}: expected ${s.expected}, proposed ${s.proposed}, matched ${s.matched}, quotes ${s.quotesFound}/${s.proposed}, overstated ${s.overstated}, invented dates ${s.inventedDates}`);
-    for (const m of s.missed) log(`     missed  ${m.question}.${m.field}=${String(m.value)}`);
-    for (const e of s.extra) log(`     extra   ${e.question}.${e.field}=${String(e.value)}`);
-    for (const st of statuses) log(`     status  ${st}`);
-  }
-  return summarise(scores);
+    const row = (e: GoldCase["expected"][number]) => ({ ...e, person: e.person ?? null });
+    const s = scoreCase(c.id, c.expected.map(row), proposed, text, { scorer, mustNot: (c.mustNot ?? []).map(row) });
+    lines.push(`  ${c.id}: expected ${s.expected}, proposed ${s.proposed}, matched ${s.matched}, quotes ${s.quotesFound}/${s.proposed}, overstated ${s.overstated}, invented dates ${s.inventedDates}${scorer >= 2 ? `, rejected again ${s.rejectedProposed}` : ""}`);
+    for (const m of s.missed) lines.push(`     missed  ${m.question}.${m.field}=${String(m.value)}`);
+    for (const e of s.extra) lines.push(`     extra   ${e.question}.${e.field}=${String(e.value)} | ${e.words.slice(0, 100)}`);
+    for (const st of statuses) lines.push(`     status  ${st}`);
+    for (const l of lines) log(l);
+    return s;
+  };
+  // A few pages at a time, results kept in test-set order.
+  const scores = new Array<Awaited<ReturnType<typeof scoreOne>>>(cases.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.max(1, Math.min(opts.concurrency ?? 1, cases.length)) }, async () => {
+    for (let i = next++; i < cases.length; i = next++) scores[i] = await scoreOne(cases[i] as GoldCase);
+  });
+  await Promise.all(workers);
+  return { ...summarise(scores, { scorer, goldVersion: gold.version }), failedCases };
 }
 
 /** A gold page hash (12 hex) as the uuid-shaped id the Kundli citation format needs. */
@@ -113,14 +153,41 @@ export async function evalKundli(config: AiProviderConfig, model: string, body: 
 }
 
 /** The reader score as stored on prompt_version.eval_score (without the per-case detail). */
-export const storedReaderScore = (s: EvalScore) => ({ precision: s.precision, recall: s.recall, quotesFound: s.quotesFound, overstated: s.overstated, inventedDates: s.inventedDates, cases: s.cases });
+export const storedReaderScore = (s: EvalScore) => ({
+  precision: s.precision,
+  recall: s.recall,
+  quotesFound: s.quotesFound,
+  overstated: s.overstated,
+  inventedDates: s.inventedDates,
+  rejectedProposed: s.rejectedProposed,
+  cases: s.cases,
+  scorer: s.scorer,
+  goldVersion: s.goldVersion ?? 1,
+});
 
-const storedReader = z.object({ precision: z.number(), recall: z.number(), quotesFound: z.number().catch(1), overstated: z.number().catch(0), inventedDates: z.number().catch(0), cases: z.number().catch(0) });
+const storedReader = z.object({
+  precision: z.number(),
+  recall: z.number(),
+  quotesFound: z.number().catch(1),
+  overstated: z.number().catch(0),
+  inventedDates: z.number().catch(0),
+  rejectedProposed: z.number().catch(0),
+  cases: z.number().catch(0),
+  // A score stored before 19 Nov 2026 has no scorer or test-set version: version 1 of both.
+  scorer: z.union([z.literal(1), z.literal(2)]).catch(1),
+  goldVersion: z.number().catch(1),
+});
 
-/** The gate against a stored score (drift check and the script's --gate). */
+/** A stored reader score, parsed (null when it is not one). */
+export const parseStoredReaderScore = (stored: unknown) => {
+  const s = storedReader.safeParse(stored);
+  return s.success ? s.data : null;
+};
+
+/** The gate against a stored score (drift check and the script's --gate). Scores from another scorer or test set never compare. */
 export function readerGate(candidate: EvalScore, stored: unknown): { ok: boolean; why: string[] } {
-  const live = storedReader.safeParse(stored);
-  return passesGate(candidate, live.success ? { ...live.data, byCase: [] } : null);
+  const live = parseStoredReaderScore(stored);
+  return passesGate(candidate, live ? { ...live, byCase: [] } : null);
 }
 
 export async function loadPromptVersion(db: Db, step: AiStep, id: string | null) {

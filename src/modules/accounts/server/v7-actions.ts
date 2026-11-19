@@ -79,7 +79,7 @@ export async function addAccountAction(formData: FormData): Promise<Result> {
       text,
       capturedFrom: "Accounts › Add account",
       title: `Team note: ${name}`,
-      tier: "weak",
+      tier: "primary", // S-local-81: a signed team note is Primary
       isPrimaryPublisher: false,
     });
     if (!saved.ok) return { ok: false, error: saved.message };

@@ -3,7 +3,7 @@ import { DEFAULT_FACT_JOIN_PARAMS } from "@/modules/claims/rules/fact-join";
 import { anonClient, expectData, runDbTests, serviceClient, signInAs, type Db } from "./helpers";
 
 /**
- * S-local-67 (remediation plan Phase 3 item 1): rule_version 'claim_key' v1 holds the undated-join window the TS
+ * S-local-67 (remediation plan Phase 3 item 1): rule_version 'claim_key' (v2 since S-local-78: + the dock site words) holds the params the TS
  * rule uses (parity with DEFAULT_FACT_JOIN_PARAMS), and rekey_ai_answer_groups is a dry-run-first, permissioned RPC.
  * The one real run happened in the migration (6,942 open rows on dev, 19 Nov 2026); a dry run now finds none left.
  */
@@ -15,7 +15,7 @@ describe.skipIf(!runDbTests)("S-local-67 fact join rule and group re-key", { tim
     member = await signInAs("member");
   }, 30_000);
 
-  it("rule_version 'claim_key' v1 matches the TS defaults", async () => {
+  it("rule_version 'claim_key' (v2, S-local-78) matches the TS defaults", async () => {
     const row = expectData(
       await svc.from("rule_version").select("params").eq("rule", "claim_key").eq("program", "dfr").is("valid_to", null).order("version", { ascending: false }).limit(1).single(),
       "claim_key rule",

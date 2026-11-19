@@ -117,6 +117,11 @@ function ContactsTable({ contacts, path, sp }: { contacts: AudienceContacts; pat
         { key: "sending", header: "Sending", cell: (r) => (r.state === "ready" ? <span className={s.ok}>Ready</span> : SENDING_WORD[r.state]) },
       ]}
       empty={<EmptyState title="Nobody named at these accounts yet.">Find a champion on an account&apos;s Contacts tab; named people appear here.</EmptyState>}
+      howToRead={[
+        { term: "Contact", text: "A person with a current job at one of the audience's accounts, 50 to a page." },
+        { term: "Account", text: "The agency the contact works at." },
+        { term: "Sending", text: "Ready, or why the contact would be left out, checked in this order: opted out, no valid work email, then an EU or EEA contact before GDPR sign-off is recorded." },
+      ]}
       foot={
         <>
           <span>
@@ -140,7 +145,7 @@ async function PersonalLinesSection({ campaignId, editable }: { campaignId: stri
     r.personalStatus === "approved" ? (text ? <span>{text}</span> : <Muted>—</Muted>) : <AiText as="span" text={aiOn ? text : null} />;
   const waiting = rows.filter((r) => r.personalStatus !== "approved").length;
   return (
-    <Section title="Contacts" icon={<Icon name="contacts" size={16} />} description={waiting ? `${plural(waiting, "contact needs", "contacts need")} approval of the Opening line and Why now.` : undefined}>
+    <Section title="Contacts" icon={<Icon name="contacts" size={16} />} description={waiting ? `${plural(waiting, "contact needs", "contacts need")} approval of the Opening line and Trigger event.` : undefined}>
       <DataTable<CampaignContactLines>
         caption="Contacts"
         rows={rows.slice(0, 200)}
@@ -149,7 +154,7 @@ async function PersonalLinesSection({ campaignId, editable }: { campaignId: stri
           { key: "name", header: "Contact", cell: (r) => <Link href={`/contacts/${r.personId}`}>{r.name}</Link> },
           { key: "account", header: "Account", cell: (r) => <Link href={`/accounts/${r.accountId}`}>{r.accountName}</Link> },
           { key: "opening", header: "Opening line", cell: (r) => line(r, r.openingLine) },
-          { key: "why", header: "Why now", cell: (r) => line(r, r.whyNow) },
+          { key: "why", header: "Trigger event", cell: (r) => line(r, r.whyNow) },
           { key: "sending", header: "Sending", cell: (r) => (r.state === "ready" ? <span className={s.ok}>Ready</span> : SENDING_WORD[r.state]) },
           {
             key: "actions",
@@ -164,6 +169,14 @@ async function PersonalLinesSection({ campaignId, editable }: { campaignId: stri
           },
         ]}
         empty={<EmptyState title="Nobody saved on this campaign yet.">Pick the audience in step 1; its named contacts are saved here.</EmptyState>}
+        howToRead={[
+          { term: "Contact", text: "A contact saved on this campaign; the first 200 are shown." },
+          { term: "Account", text: "The agency the contact works at." },
+          { term: "Opening line", text: "The first line of the email for this contact. An AI draft shows the AI mark and waits for a person; approved lines are plain text." },
+          { term: "Trigger event", text: "The event that makes this a good time to write to the contact, with the same rules as the Opening line." },
+          { term: "Sending", text: "Ready, or why not yet: opted out, no valid work email, an EU or EEA contact before GDPR sign-off, or lines still pending approval." },
+          { term: "Actions", text: "Approve, edit or reject the two lines, or have the AI write them now. Only while the campaign is a draft or ready." },
+        ]}
       />
     </Section>
   );
@@ -360,6 +373,10 @@ export async function CampaignWizardPanel({ step, searchParams }: { step: number
             columns={[
               { key: "check", header: "Check", cell: (r) => r.label },
               { key: "status", header: "Status", cell: (r) => <span className={r.passed ? s.ok : s.bad}>{r.status}</span> },
+            ]}
+            howToRead={[
+              { term: "Check", text: "What must be true before this campaign can launch." },
+              { term: "Status", text: "Where each check stands; Launch stays off until every check passes. The email check passes with at least one contact who has a verified work email, and GDPR sign-off is not needed when no contact is in the EU or EEA." },
             ]}
           />
           {eu.length > 0 && !gdpr ? (

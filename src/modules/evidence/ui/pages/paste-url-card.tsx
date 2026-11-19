@@ -25,7 +25,7 @@ const KIND_HELP: Record<AddKind, string> = {
   web: "A web page or plain-text page. We keep a copy of its text so it never changes.",
   pasted_text: "Text from an event app, PDF, brochure or email. Saved with where it came from.",
   file: "A PDF or Word file, up to 15 MB. We keep the original and read its text. Scans and photos can't be read yet.",
-  team_note: "What you or a colleague saw or heard. Saved with your name; it never proves a fact on its own, an approver can confirm it.",
+  team_note: "What you or a colleague saw or heard. Saved with your name; it counts like the agency's own page, so one note is enough to verify a fact.",
 };
 
 function FieldError({ text }: { text?: string }) {
@@ -35,7 +35,7 @@ function FieldError({ text }: { text?: string }) {
 /**
  * "Add a page" at the top of To do: a web address, pasted text, a file (PDF
  * or Word) or our team's note (S-local-11), and ONE question, "Who published this?" (→ tier + agency's
- * own page; a team note is always a weak source). After saving, the next step
+ * own page; a team note is Primary, S-local-81). After saving, the next step
  * is said in words: open it and highlight what matters.
  */
 export function PasteUrlCard() {

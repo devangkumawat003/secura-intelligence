@@ -149,6 +149,37 @@ describe.skipIf(!runDbTests)("merge_account v2", () => {
     );
   }, 60_000);
 
+  it("S-local-84: moves the loser's lead and Kundli documents; a clashing Kundli version stays on the loser", async () => {
+    const winner = await newAccount(member);
+    const loser = await newAccount(member);
+    // A disqualified lead on the loser (any account can be disqualified, S-local-69).
+    const dq = await approver.rpc("disqualify_account", { p_account_id: loser, p_reason: "other", p_note: "merge test" });
+    expect(dq.error).toBeNull();
+    // Kundli v1 on both (clash), v2 only on the loser (moves).
+    const docs = expectData(
+      await svc.from("kundli_doc").insert([
+        { account_id: winner, version: 1, body_md: "w1" },
+        { account_id: loser, version: 1, body_md: "l1" },
+        { account_id: loser, version: 2, body_md: "l2" },
+      ]).select("id, account_id, version"),
+      "kundli docs",
+    ) as { id: string; account_id: string; version: number }[];
+    try {
+      expect((await approver.rpc("merge_account", { p_loser: loser, p_winner: winner, p_reason: "dup (S-local-84)" })).error).toBeNull();
+      const leads = expectData(await svc.from("lead").select("account_id").in("account_id", [winner, loser]), "leads") as { account_id: string }[];
+      expect(leads.map((l) => l.account_id)).toEqual([winner]);
+      const after = expectData(await svc.from("kundli_doc").select("id, account_id, version").in("id", docs.map((d) => d.id)), "docs after") as { id: string; account_id: string; version: number }[];
+      const where = new Map(after.map((d) => [`${d.version}:${d.id === docs[1]?.id ? "l" : d.id === docs[0]?.id ? "w" : "l2"}`, d.account_id]));
+      expect(where.get("1:w")).toBe(winner);
+      expect(where.get("1:l")).toBe(loser);
+      expect(where.get("2:l2")).toBe(winner);
+    } finally {
+      // Test rows the cleanup does not know (they point at the test accounts).
+      await svc.from("kundli_doc").delete().in("id", docs.map((d) => d.id));
+      await svc.from("lead").delete().in("account_id", [winner, loser]);
+    }
+  }, 60_000);
+
   it("moves the loser's profile when the winner has none", async () => {
     const winner = await newAccount(member);
     const loser = await newAccount(member);

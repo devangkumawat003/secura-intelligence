@@ -21,7 +21,10 @@ import { getAccountTenders } from "@/modules/tenders/server";
 import { getAccountBriefText, WriteNowButton } from "@/modules/extraction/server";
 import { requireUser } from "@/shared/auth/session";
 import { SectionErrorBoundary } from "@/shared/ui/section-error";
+import { TimeoutNotice } from "@/shared/ui/timeout-notice";
+import { readOrTimeout, TIMED_OUT } from "@/shared/db-errors";
 import { AddedAutomaticallyCard } from "./auto-accept-panels";
+import { AccountScoreCard } from "./score-card";
 import { AccountPendingEventsCard } from "@/modules/events/server";
 import { AccountLeadQualificationCard } from "@/modules/leads/server";
 import { Icon } from "@/shared/shell/icons";
@@ -80,12 +83,14 @@ import {
   TENDER_WORDS,
   TIER_WORDS,
   AUTO_ACCEPT_WORDS,
+  SCORE_CARD_WORDS,
   V7_CONTACT_WORDS as CONTACT_WORDS,
   V7_ACCOUNT_WORDS as W,
 } from "@/shared/ui/words";
 import { AGENCY_TYPES } from "../rules/agency-type";
 import { FRESHNESS_WORDS, freshnessBand, newestDate } from "../rules/freshness";
-import { AGENCY_TYPE_LABELS } from "../ui/labels";
+import { historyFieldWord } from "../rules/history-words";
+import { AGENCY_TYPE_LABELS, relationshipLabel } from "../ui/labels";
 import { KundliMarkdown, splitKundli } from "../ui/kundli-markdown";
 import kundliStyles from "../ui/kundli.module.css";
 import {
@@ -200,11 +205,9 @@ function columns(
       key: "tier",
       header: W.columns.tier,
       cell: (r) =>
+        // No bare score under the tier: since decision 25 there are two scores (Fit, Intent) on the Score card.
         r.tier ? (
-          <Stack gap={1}>
-            <span style={{ whiteSpace: "nowrap" }}>Tier {r.tier}</span>
-            {r.score !== null ? <Small>{r.score}</Small> : null}
-          </Stack>
+          <span style={{ whiteSpace: "nowrap" }}>Tier {r.tier}</span>
         ) : (
           <Muted>{W.notScored}</Muted>
         ),
@@ -276,15 +279,25 @@ export async function AccountsListV7Panel({
   const raw: SP = { ...searchParams, pageSize: String(lp.pageSize) };
   if (scope) raw.country = scope;
   const params = parseAccountListParams(raw);
-  const [list, counts, owners, countries, canRun, views] = await Promise.all([
-    listAccounts(params),
-    accountViewCounts(scope),
-    ownerOptions(),
-    listScopeCountries(),
-    canGenerateKundli(),
-    listSavedViews("accounts"),
-  ]);
-  const extras = await accountRowExtras(list.rows);
+  // Remediation plan Phase 5: a read that takes too long shows "This took too long. Try again." with Retry.
+  const loaded = await readOrTimeout(
+    Promise.all([
+      listAccounts(params),
+      accountViewCounts(scope),
+      ownerOptions(),
+      listScopeCountries(),
+      canGenerateKundli(),
+      listSavedViews("accounts"),
+    ]).then(async (r) => [r, await accountRowExtras(r[0].rows)] as const),
+  );
+  if (loaded === TIMED_OUT)
+    return (
+      <>
+        <PageHeader title={W.title} />
+        <TimeoutNotice label="accounts" />
+      </>
+    );
+  const [[list, counts, owners, countries, canRun, views], extras] = loaded;
   const active =
     params.view ?? (lp.get("view") === "all" || !lp.get("view") ? "all" : "");
   const qv = (view: keyof typeof W.quickViews) => ({
@@ -908,7 +921,8 @@ export async function AccountRecordPanel({
     {
       label: W.keyFields.tier,
       value: a.tier ? `Tier ${a.tier}` : W.notScored,
-      note: a.score !== null ? W.score(a.score) : undefined,
+      // The Score card below says who set it, when and why.
+      note: a.fitOverride !== null ? SCORE_CARD_WORDS.setByHand : undefined,
     },
     {
       label: "Lead",
@@ -1047,7 +1061,7 @@ type TabProps = {
 
 /** Rail line for a dated link: program links (S-local-44) say which program and how sure. */
 function linkLine(l: RelationshipView): string {
-  if (l.relType !== "program_member") return l.relType.replace(/_/g, " ");
+  if (l.relType !== "program_member") return relationshipLabel(l.relType, l.direction);
   const proof = l.proof ? `${l.proof.title ?? "Initiative"}, ${CONFIDENCE_WORDS[l.proof.label].label}` : null;
   return [l.direction === "out" ? PROGRAM_WORDS.memberLine : PROGRAM_WORDS.memberLine.toLowerCase(), proof].filter(Boolean).join(": ");
 }
@@ -1157,7 +1171,7 @@ function timelineText(r: {
 }): { text: string; href: string | null } {
   const label =
     (PRIORITY_WORDS.kind as Record<string, string>)[r.kind] ??
-    r.kind.replace(/_/g, " ");
+    "Other";
   const href = r.sourceItemId ? `/pages/${r.sourceItemId}` : null;
   if (r.origin === "ai_suggestion") {
     const n =
@@ -1402,6 +1416,12 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
           <AccountLeadQualificationCard accountId={a.id} accountName={a.name} tier={a.tier} />
         </Suspense>
       </SectionErrorBoundary>
+      {/* Remediation plan Phase 5 item 2: Fit, Intent and the reasons next to the tier, Re-check score, Set by hand. */}
+      <SectionErrorBoundary label="the score">
+        <Suspense fallback={null}>
+          <AccountScoreCard accountId={a.id} canWrite={canWrite} />
+        </Suspense>
+      </SectionErrorBoundary>
       <CardGrid cols={2}>
         <Card
           title={W.sections.dockStage}
@@ -1522,7 +1542,7 @@ async function ContactsTab({
       "A champion: someone who spoke for drones in public and can influence buying.",
     );
   if (!people.some((c) => c.status === "decision_maker"))
-    toFind.push("Who decides on drone and dock purchases.");
+    toFind.push("A decision maker: someone who can influence drone and dock purchases.");
   const noEmail = people.filter(
     (c) =>
       c.emailState === "not_found" &&
@@ -1668,7 +1688,6 @@ async function ActivityTab({
         )}
         <div style={{ padding: "var(--s3) var(--s5)", borderTop: "1px solid var(--hairline)" }}>
           <Small>
-            {`${W.sections.otherLevels}: `}
             {a.countryCode && country ? (
               <>
                 <Link href={`/countries/${a.countryCode}`}>{`${country} activity`}</Link>
@@ -1836,10 +1855,16 @@ function kindLabel(k: string): string {
   if (k === "pasted_text") return "Pasted text";
   if (k === "file") return "File";
   if (k === "crm") return "CRM";
+  if (k === "crm_call") return "Call";
+  if (k === "crm_note") return "Note";
+  if (k === "image") return "Image";
+  if (k === "video") return "Video";
   return (TIER_WORDS as Record<string, { label: string }>)[k]?.label ?? k;
 }
 
 function pageKind(r: SavedPageRow): string {
+  // S-local-82: a FlytForce call or note shows its CRM activity type ("Call transcript", "Meeting notes", "Call", "Note").
+  if ((r.captureKind === "crm_call" || r.captureKind === "crm_note") && r.capturedFrom) return r.capturedFrom.replace(/^FlytForce · /, "");
   return kindLabel(r.captureKind === "web" || !r.captureKind ? r.tier : r.captureKind);
 }
 
@@ -1991,8 +2016,8 @@ const HAND_SET_FIELDS = new Set([
 ]);
 
 function whatChanged(h: HistoryRow): string {
-  const field = h.field ? h.field.replace(/_/g, " ") : "record";
-  return `${TABLE_WORD[h.table] ?? h.table.replace(/_/g, " ")}: ${field}`;
+  const table = TABLE_WORD[h.table] ?? historyFieldWord(h.table);
+  return h.field ? `${table}: ${historyFieldWord(h.field)}` : table;
 }
 
 const CHANGE_FIELD: Record<AccountChangeRow["field"], string> = {
@@ -2006,10 +2031,10 @@ const CHANGE_FIELD: Record<AccountChangeRow["field"], string> = {
 function ComputedChanges({ rows }: { rows: AccountChangeRow[] }) {
   return (
     <DataTable
-      caption="Computed changes"
+      caption="Field history"
       title={
         <>
-          Computed changes <Small>Values the app computes from accepted facts, as checked each night.</Small>
+          Field history <Small>Values the app computes from accepted facts, as checked each night.</Small>
         </>
       }
       icon={<Icon name="accounts" size={16} />}
@@ -2039,7 +2064,7 @@ function ComputedChanges({ rows }: { rows: AccountChangeRow[] }) {
           cell: (r) => r.toValue ?? <Muted>None</Muted>,
         },
       ]}
-      empty={<EmptyState title="No computed changes yet." />}
+      empty={<EmptyState title="No field history yet." />}
       howToRead={[
         { term: W.historyColumns.when, text: "The day the change was found, newest first." },
         { term: W.historyColumns.what, text: "Which computed value changed: Tier, Dock stage, DJI dock evidence or Priority." },
@@ -2099,13 +2124,13 @@ async function HistoryTab({ a }: { a: AccountCore }) {
         ) : h.source === "ai_agent" ? (
           "AI"
         ) : (
-          h.source
+          "Integration" // HubSpot property source (webhook)
         ),
     },
     {
       key: "by",
       header: W.historyColumns.by,
-      cell: (h) => h.by ?? <Muted>Code</Muted>,
+      cell: (h) => h.by ?? <Muted>Automation</Muted>, // Salesforce "Automated Process"
     },
   ];
   return (
@@ -2134,8 +2159,8 @@ async function HistoryTab({ a }: { a: AccountCore }) {
             { term: W.historyColumns.what, text: "The record and the field that changed. A value a person set shows Set by hand, which automation then leaves alone; a reason shows when one was given." },
             { term: W.historyColumns.from, text: "The value before the change." },
             { term: W.historyColumns.to, text: "The value after the change." },
-            { term: W.historyColumns.source, text: "Saved page when the change came from a page (it links to it), else By hand, Job or AI." },
-            { term: W.historyColumns.by, text: "The person who made the change; Code when no person did." },
+            { term: W.historyColumns.source, text: "Saved page when the change came from a page (it links to it), else By hand, Job, AI or Integration." },
+            { term: W.historyColumns.by, text: "The person who made the change; Automation when no person did." },
           ]}
         />
       ) : (

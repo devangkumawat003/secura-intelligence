@@ -4,17 +4,19 @@ import { cache } from "react";
 import { z } from "zod";
 import { CLAIM_TYPES, DFR_STAGES, DOCK_VENDOR_UNKNOWN, factSentence } from "@/modules/claims";
 import type { LeadMissingPart } from "@/modules/leads";
-import { getLeadsPage } from "@/modules/leads/server";
+import { leadsWithBrief } from "@/modules/leads/server";
 import { requireUser } from "@/shared/auth/session";
+import { loadRuleParams } from "@/shared/rule-params";
 import { createClient } from "@/shared/supabase/server";
 import { PRIORITY_WORDS as W } from "@/shared/ui/words";
 import { nextBestAction, type NextActionKind } from "../rules/next-action";
-import { DEFAULT_PRIORITY_PARAMS, priorityFor, priorityRank, RECENCY_KINDS, type PriorityLevel, type PriorityParams } from "../rules/priority";
+import { DEFAULT_PRIORITY_PARAMS, priorityParamsSchema, priorityRank, type PriorityLevel, type PriorityParams } from "../rules/priority";
+import { accountPriorities } from "./priority-inputs";
 
 /**
  * Priority accounts, Buying signals and Stale records (owner decision 14).
  * Reads only: v_account_timeline, v_dfr_account_profile, v_stale_records,
- * v_tender_list, and the Leads page standings (rule 9.12, leads module).
+ * v_tender_list, and the 9.12 standings (v_lead_standing, leads module).
  * Nothing here writes; every action is an existing screen a person opens.
  */
 type Supabase = Awaited<ReturnType<typeof createClient>>;
@@ -85,27 +87,46 @@ export function signalLine(r: TimelineRow, accountName: string): SignalLine {
 }
 
 async function loadPriorityParams(supabase: Supabase): Promise<PriorityParams> {
-  const now = new Date().toISOString();
-  const { data } = await supabase.from("rule_version").select("params").eq("rule", "priority").eq("program", "dfr").lte("valid_from", now).or(`valid_to.is.null,valid_to.gt.${now}`).order("version", { ascending: false }).limit(1).maybeSingle();
-  const p = z.object({ highSignalDays: z.number().int().positive(), mediumSignalDays: z.number().int().positive() }).safeParse(data?.params);
-  return p.success ? p.data : DEFAULT_PRIORITY_PARAMS;
+  return (await loadRuleParams(supabase, "priority", priorityParamsSchema, { defaults: DEFAULT_PRIORITY_PARAMS })).params;
 }
 
-async function pagedTimeline(supabase: Supabase, sinceIso: string): Promise<TimelineRow[]> {
-  const out: TimelineRow[] = [];
-  for (let from = 0; from < 10_000; from += 1000) {
-    const { data, error } = await supabase.from("v_account_timeline").select(TIMELINE_COLUMNS).gte("occurred_at", sinceIso).order("occurred_at", { ascending: false }).range(from, from + 999);
-    if (error) throw new Error(`Could not load buying signals: ${error.message}`);
-    out.push(...z.array(timelineRow).parse(data ?? []));
-    if ((data ?? []).length < 1000) break;
+const profileRow = z.object({ account_id: z.uuid(), canonical_name: z.string(), country_code: z.string().nullable(), tier: z.number().int().nullable(), open_answers: z.number().int().nullable() });
+const PROFILE_COLUMNS = "account_id, canonical_name, country_code, tier, open_answers";
+
+/** v_dfr_account_profile rows for many accounts, 150 ids a request. */
+async function profilesOf(supabase: Supabase, ids: string[]): Promise<Map<string, z.infer<typeof profileRow>>> {
+  const out = new Map<string, z.infer<typeof profileRow>>();
+  for (let i = 0; i < ids.length; i += 150) {
+    const part = ids.slice(i, i + 150);
+    const rows = await selectAll((from, to) => supabase.from("v_dfr_account_profile").select(PROFILE_COLUMNS).in("account_id", part).order("account_id").range(from, to), { what: "priority accounts" });
+    for (const p of z.array(profileRow).parse(rows)) out.set(p.account_id, p);
   }
   return out;
 }
 
-const profileRow = z.object({ account_id: z.uuid(), canonical_name: z.string(), country_code: z.string().nullable(), tier: z.number().int().nullable(), dji_dock_proven: z.boolean().nullable(), candidate_count: z.number().int().nullable(), open_answers: z.number().int().nullable() });
-const PROFILE_COLUMNS = "account_id, canonical_name, country_code, tier, dji_dock_proven, candidate_count, open_answers";
+/** The newest few timeline rows (not stale records) of each shown account, for its signal lines. */
+async function recentLines(supabase: Supabase, ids: string[], sinceIso: string, perAccount: number): Promise<Map<string, TimelineRow[]>> {
+  const out = new Map<string, TimelineRow[]>();
+  for (let i = 0; i < ids.length; i += 50) {
+    const part = ids.slice(i, i + 50);
+    const rows = await selectAll(
+      (from, to) => supabase.from("v_account_timeline").select(TIMELINE_COLUMNS).in("account_id", part).neq("origin", "stale").gte("occurred_at", sinceIso).order("occurred_at", { ascending: false }).order("ref_id").range(from, to),
+      { what: "buying signals", cap: 100_000 },
+    );
+    for (const r of z.array(timelineRow).parse(rows)) {
+      const list = out.get(r.account_id) ?? [];
+      if (list.length < perAccount) list.push(r);
+      out.set(r.account_id, list);
+    }
+  }
+  return out;
+}
 
-/** Inbox › Priority accounts: High and Medium, newest signal first within a level. */
+/**
+ * Inbox › Priority accounts: High and Medium, newest signal first within a level. Levels come from
+ * `accountPriorities` (the same as the detect_changes job): 9.12 parts from v_lead_standing, the newest buying
+ * signal by when it happened. Every source is read in full pages (no silent 1,000 or 10,000 row cut).
+ */
 export const getPriorityAccounts = cache(async (limit = 25): Promise<PriorityAccountsView> => {
   await requireUser();
   const supabase = await createClient();
@@ -113,87 +134,79 @@ export const getPriorityAccounts = cache(async (limit = 25): Promise<PriorityAcc
   const params = await loadPriorityParams(supabase);
   const since = new Date(now.getTime() - params.mediumSignalDays * 86_400_000).toISOString();
 
-  const [timeline, tierProfiles, leadsPage, stale, tenders] = await Promise.all([
-    pagedTimeline(supabase, since),
-    selectAll((from, to) => supabase.from("v_dfr_account_profile").select(PROFILE_COLUMNS).in("tier", [1, 2]).order("account_id").range(from, to), { what: "Tier 1–2 accounts" }).then((data) => ({ data, error: null })),
-    getLeadsPage(),
-    supabase.from("v_stale_records").select("account_id, kind, person_id").eq("kind", "contact_role").limit(1000),
-    supabase.from("v_tender_list").select("account_id, bid_stage, triage_status, word_sort").eq("lifecycle", "open").not("account_id", "is", null).limit(1000),
+  const [levels, stale, tenders, unknownDocks] = await Promise.all([
+    accountPriorities(supabase, params, now),
+    selectAll((from, to) => supabase.from("v_stale_records").select("account_id, kind, person_id").eq("kind", "contact_role").order("account_id").order("person_id").range(from, to), { what: "stale records" }),
+    selectAll((from, to) => supabase.from("v_tender_list").select("id, account_id, bid_stage, triage_status, word_sort").eq("lifecycle", "open").not("account_id", "is", null).order("id").range(from, to), { what: "open tenders" }),
+    // Docks whose vendor is Unknown (owner, 3 Nov 2026): "Verify dock vendor" instead of "Find dock evidence".
+    selectAll(
+      (from, to) =>
+        supabase
+          .from("claim")
+          .select("id, subject_account_id")
+          .eq("claim_type", "dock_deployment")
+          .neq("status", "archived")
+          .neq("confidence", "sources_disagree")
+          .ilike("value->>vendor", DOCK_VENDOR_UNKNOWN)
+          .not("subject_account_id", "is", null)
+          .order("id")
+          .range(from, to),
+      { what: "docks of unknown vendor" },
+    ),
   ]);
-  for (const r of [tierProfiles, stale, tenders]) if (r.error) throw new Error(`Could not load priority accounts: ${r.error.message}`);
-
-  const profiles = new Map(z.array(profileRow).parse(tierProfiles.data ?? []).map((p) => [p.account_id, p]));
-  const signalIds = [...new Set(timeline.map((t) => t.account_id))].filter((id) => !profiles.has(id));
-  for (let i = 0; i < signalIds.length; i += 200) {
-    const { data, error } = await supabase.from("v_dfr_account_profile").select(PROFILE_COLUMNS).in("account_id", signalIds.slice(i, i + 200));
-    if (error) throw new Error(`Could not load priority accounts: ${error.message}`);
-    for (const p of z.array(profileRow).parse(data ?? [])) profiles.set(p.account_id, p);
-  }
-
-  // Docks whose vendor is Unknown (owner, 3 Nov 2026): "Verify dock vendor" instead of "Find dock evidence".
-  const { data: unknownDocks, error: dockError } = await supabase
-    .from("claim")
-    .select("subject_account_id")
-    .eq("claim_type", "dock_deployment")
-    .neq("status", "archived")
-    .neq("confidence", "sources_disagree")
-    .ilike("value->>vendor", DOCK_VENDOR_UNKNOWN)
-    .not("subject_account_id", "is", null)
-    .limit(1000);
-  if (dockError) throw new Error(`Could not load priority accounts: ${dockError.message}`);
-  const unknownVendor = new Set((unknownDocks ?? []).flatMap((r) => (r.subject_account_id ? [r.subject_account_id] : [])));
-
-  const standing = new Map([...leadsPage.candidates, ...leadsPage.almost].map((c) => [c.accountId, c]));
-  const openLead = new Map(leadsPage.leads.filter((l) => l.status !== "disqualified").map((l) => [l.accountId, l]));
+  const unknownVendor = new Set(unknownDocks.flatMap((r) => (r.subject_account_id ? [r.subject_account_id] : [])));
   const staleContact = new Map<string, string>();
-  for (const s of stale.data ?? []) if (s.account_id && s.person_id && !staleContact.has(s.account_id)) staleContact.set(s.account_id, s.person_id);
+  for (const s of stale) if (s.account_id && s.person_id && !staleContact.has(s.account_id)) staleContact.set(s.account_id, s.person_id);
   const undecided = new Map<string, number>();
-  for (const t of tenders.data ?? []) {
+  for (const t of tenders) {
     if (!t.account_id || (t.bid_stage && t.bid_stage !== "undecided") || t.triage_status === "dismissed" || t.word_sort === "noise") continue;
     undecided.set(t.account_id, (undecided.get(t.account_id) ?? 0) + 1);
   }
-  const byAccount = new Map<string, TimelineRow[]>();
-  for (const t of timeline) byAccount.set(t.account_id, [...(byAccount.get(t.account_id) ?? []), t]);
 
-  const rows: PriorityAccountRow[] = [];
-  for (const p of profiles.values()) {
-    const own = byAccount.get(p.account_id) ?? [];
-    const recency = own.filter((t) => (RECENCY_KINDS as readonly string[]).includes(t.kind));
-    const latest = recency[0]?.occurred_at ?? null;
-    const lead = openLead.get(p.account_id) ?? null;
-    const st = standing.get(p.account_id);
-    // 9.12 criteria: the Leads page's standing when it has one, else what the profile shows.
-    const missing: LeadMissingPart[] = st
-      ? [...st.missing]
-      : [...(p.dji_dock_proven ? [] : (["confirmed_dji_dock"] as const)), "approachable_champion", ...(p.tier === 1 || p.tier === 2 ? [] : (["tier"] as const))];
-    const priority = lead ? "high" : priorityFor({ tier: p.tier, missing: lead ? [] : missing, latestSignalAt: latest }, params, now);
+  const above = [...levels.values()].filter((p) => p.level !== "low");
+  // Low among the accounts that could rank (a 9.12 standing or a recent signal), as before.
+  const lowHidden = levels.size - above.length;
+  const profiles = await profilesOf(supabase, above.map((p) => p.accountId));
+  const ranked = above
+    .flatMap((p) => {
+      const prof = profiles.get(p.accountId);
+      return prof ? [{ p, prof }] : [];
+    })
+    .sort((a, b) => priorityRank(a.p.level) - priorityRank(b.p.level) || (b.p.latestSignalOn ?? "").localeCompare(a.p.latestSignalOn ?? "") || a.prof.canonical_name.localeCompare(b.prof.canonical_name));
+  const shown = ranked.slice(0, Math.min(Math.max(1, limit), 100));
+
+  const ids = shown.map((x) => x.p.accountId);
+  const openLeadIds = shown.flatMap((x) => (x.p.standing?.openLeadId ? [x.p.standing.openLeadId] : []));
+  const [lines, withBrief] = await Promise.all([recentLines(supabase, ids, since, 3), leadsWithBrief(supabase, openLeadIds)]);
+
+  const rows: PriorityAccountRow[] = shown.map(({ p, prof }) => {
+    const leadId = p.standing?.openLeadId ?? null;
+    const tier = p.standing?.tier ?? prof.tier;
     const next = nextBestAction({
-      accountId: p.account_id,
-      tier: p.tier,
-      missing: lead ? [] : missing,
-      openLeadId: lead?.id ?? null,
-      openLeadHasBrief: !!lead?.brief,
-      undecidedTenders: undecided.get(p.account_id) ?? 0,
-      pendingSuggestions: p.open_answers ?? 0,
-      staleContactPersonId: staleContact.get(p.account_id) ?? null,
-      unknownVendorDock: unknownVendor.has(p.account_id),
+      accountId: p.accountId,
+      tier,
+      missing: p.missing,
+      openLeadId: leadId,
+      openLeadHasBrief: leadId ? withBrief.has(leadId) : false,
+      undecidedTenders: undecided.get(p.accountId) ?? 0,
+      pendingSuggestions: prof.open_answers ?? 0,
+      staleContactPersonId: staleContact.get(p.accountId) ?? null,
+      unknownVendorDock: unknownVendor.has(p.accountId),
     });
-    rows.push({
-      accountId: p.account_id,
-      name: p.canonical_name,
-      countryCode: p.country_code,
-      tier: p.tier,
-      priority,
-      missing: lead ? [] : missing,
-      qualified: !!lead,
-      signals: own.filter((t) => t.origin !== "stale").slice(0, 3).map((t) => signalLine(t, p.canonical_name)),
-      latestSignalOn: latest ? fmt(latest) : null,
+    return {
+      accountId: p.accountId,
+      name: prof.canonical_name,
+      countryCode: prof.country_code,
+      tier,
+      priority: p.level,
+      missing: p.missing,
+      qualified: leadId !== null,
+      signals: (lines.get(p.accountId) ?? []).map((t) => signalLine(t, prof.canonical_name)),
+      latestSignalOn: p.latestSignalOn ? fmt(p.latestSignalOn) : null,
       next: next ? { ...next, label: W.actions[next.kind] } : null,
-    });
-  }
-  rows.sort((a, b) => priorityRank(a.priority) - priorityRank(b.priority) || (b.latestSignalOn ? 1 : 0) - (a.latestSignalOn ? 1 : 0) || a.name.localeCompare(b.name));
-  const shown = rows.filter((r) => r.priority !== "low");
-  return { rows: shown.slice(0, Math.min(Math.max(1, limit), 100)), lowHidden: rows.length - shown.length, params };
+    };
+  });
+  return { rows, lowHidden: Math.max(0, lowHidden), params };
 });
 
 /** Account page › Buying signals: newest first (all origins, stale records included). */

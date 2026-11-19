@@ -233,30 +233,42 @@ function orderBy<Q extends { order: (column: string, opts?: { ascending?: boolea
 
 /** FR-UNIV-3: the DFR universe, filtered, paged (≤ 100 per page). */
 /** Everything the list filters need that takes a query to know (aliases, hidden CRMs, ready / qualified ids). */
-type FilterContext = { q: string; aliasIds: string[]; hidden: CrmSystem[]; readyIds: string[]; qualifiedIds: string[]; vendorUnknownIds: string[]; dockIds: string[] };
+type FilterContext = { q: string; aliasIds: string[]; hidden: CrmSystem[]; readyIds: string[]; qualifiedIds: string[]; vendorUnknownIds: string[] };
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 const NO_ID = "00000000-0000-0000-0000-000000000000";
 
 async function filterContext(supabase: Supabase, params: AccountListParams): Promise<FilterContext> {
   const q = sanitizeSearch(params.q);
-  // Alias match: accounts whose any alias contains the search text.
-  let aliasIds: string[] = [];
-  if (q) {
-    const { data, error } = await supabase.from("account_alias").select("account_id").ilike("alias", `%${q}%`).limit(200);
-    if (error) throw new Error(`Could not search aliases: ${error.message}`);
-    aliasIds = [...new Set(z.array(z.object({ account_id: z.uuid() })).parse(data).map((r) => r.account_id))];
-  }
-  // S-local-15: agencies in a CRM hidden by default stay out unless asked (Show, or a CRM filter).
-  const hidden = params.showCrm || params.crm || params.view === "flytforce" ? [] : await hiddenCrmSystems();
-  // S-local-18: "Ready to qualify" is the Leads page's own list (rule 9.12 exactly); "Qualified" the open qualified leads.
-  const readyIds = params.view === "ready" ? (await getLeadsPage()).candidates.map((c) => c.accountId) : [];
-  const qualifiedIds =
-    params.has === "qualified" ? ((await supabase.from("lead").select("account_id").eq("status", "qualified").limit(1000)).data ?? []).map((l) => l.account_id) : [];
-  // Owner, 3 Nov 2026: accounts with a dock whose vendor is Unknown (to verify the vendor).
-  const vendorUnknownIds = params.view === "vendor_unknown" ? await vendorUnknownAccountIds(supabase) : [];
-  // V7 "With a dock": the account's own live dock facts (S-local-30: a parent's dock never counts).
-  const dockIds = params.view === "dock" ? await dockAccountIds(supabase) : [];
-  return { q, aliasIds, hidden, readyIds, qualifiedIds, vendorUnknownIds, dockIds };
+  // Remediation plan Phase 5: the reads below are independent, so they run together (each was its own round trip).
+  const [aliasIds, hidden, readyIds, qualifiedIds, vendorUnknownIds] = await Promise.all([
+    // Alias match: accounts whose any alias contains the search text.
+    q
+      ? supabase
+          .from("account_alias")
+          .select("account_id")
+          .ilike("alias", `%${q}%`)
+          .limit(200)
+          .then(({ data, error }) => {
+            if (error) throw new Error(`Could not search aliases: ${error.message}`);
+            return [...new Set(z.array(z.object({ account_id: z.uuid() })).parse(data).map((r) => r.account_id))];
+          })
+      : Promise.resolve([] as string[]),
+    // S-local-15: agencies in a CRM hidden by default stay out unless asked (Show, or a CRM filter).
+    params.showCrm || params.crm || params.view === "flytforce" ? Promise.resolve([] as CrmSystem[]) : hiddenCrmSystems(),
+    // S-local-18: "Ready to qualify" is the Leads page's own list (rule 9.12 exactly); "Qualified" the open qualified leads.
+    params.view === "ready" ? getLeadsPage().then((p) => p.candidates.map((c) => c.accountId)) : Promise.resolve([] as string[]),
+    params.has === "qualified"
+      ? supabase
+          .from("lead")
+          .select("account_id")
+          .eq("status", "qualified")
+          .limit(1000)
+          .then(({ data }) => (data ?? []).map((l) => l.account_id))
+      : Promise.resolve([] as string[]),
+    // Owner, 3 Nov 2026: accounts with a dock whose vendor is Unknown (to verify the vendor).
+    params.view === "vendor_unknown" ? vendorUnknownAccountIds(supabase) : Promise.resolve([] as string[]),
+  ]);
+  return { q, aliasIds, hidden, readyIds, qualifiedIds, vendorUnknownIds };
 }
 
 /**
@@ -345,7 +357,8 @@ function applyListFilters<T extends Filterable<T>>(query: T, params: AccountList
   else if (params.view === "not_researched") qy = qy.eq("claim_count", 0);
   else if (params.view === "ready") qy = qy.in("account_id", ctx.readyIds.length ? ctx.readyIds : [NO_ID]);
   else if (params.view === "vendor_unknown") qy = qy.in("account_id", ctx.vendorUnknownIds.length ? ctx.vendorUnknownIds : [NO_ID]);
-  else if (params.view === "dock") qy = qy.in("account_id", ctx.dockIds.length ? ctx.dockIds : [NO_ID]);
+  // V7 "With a dock" (S-local-79): the precomputed list's has_dock (own live dock facts, S-local-30), not an id list.
+  else if (params.view === "dock") qy = qy.eq("has_dock", true);
   else if (params.view === "flytforce") qy = qy.contains("crm_systems", ["flytforce"]);
   else if (params.view === "tier1") qy = qy.eq("tier", 1);
   else if (params.view === "tier2") qy = qy.eq("tier", 2);
@@ -439,7 +452,10 @@ export async function listAccounts(params: AccountListParams): Promise<AccountLi
   };
 
   let page = params.page;
-  let result = await run(page);
+  // The count with hidden CRMs included runs beside the page (remediation plan Phase 5: one round trip, not two).
+  const countHidden = !grouped && ctx.hidden.length > 0;
+  const [first, all] = await Promise.all([run(page), countHidden ? run(null, false) : Promise.resolve(null)]);
+  let result = first;
   // PGRST103: page past the end (e.g. after filters shrank the list) → first page.
   if (result.error?.code === "PGRST103" && page > 1) {
     page = 1;
@@ -447,8 +463,7 @@ export async function listAccounts(params: AccountListParams): Promise<AccountLi
   }
   if (result.error) throw new Error(`Could not load accounts: ${result.error.message}`);
   let hiddenCount = 0;
-  if (!grouped && ctx.hidden.length > 0) {
-    const all = await run(null, false);
+  if (all) {
     if (all.error) throw new Error(`Could not count hidden accounts: ${all.error.message}`);
     hiddenCount = Math.max(0, (all.count ?? 0) - (result.count ?? 0));
   }
@@ -1221,21 +1236,19 @@ export async function getAccountOverview(opts: { showBlocked: boolean; showCrm: 
 export async function accountViewCounts(country: string | null): Promise<Record<"dock" | "flytforce" | "tier1" | "tier2" | "all", number | null>> {
   await requireUser();
   const supabase = await createClient();
-  const views = ["dock", "flytforce", "tier1", "tier2", "all"] as const;
-  const counts = await Promise.all(
-    views.map(async (view) => {
-      const params = parseAccountListParams({ view, ...(country ? { country } : {}) });
-      const ctx = await filterContext(supabase, params);
-      const { count, error } = await applyListFilters(supabase.from("v_dfr_account_profile").select("account_id", { count: "exact", head: true }), params, ctx);
-      // A count is decoration: on a slow database the chip shows without its number.
-      if (error) {
-        console.error(`accounts: could not count the ${view} view`, error.message);
-        return null;
-      }
-      return count ?? 0;
-    }),
-  );
-  return Object.fromEntries(views.map((v, i) => [v, counts[i] ?? null])) as Record<(typeof views)[number], number | null>;
+  const none = { dock: null, flytforce: null, tier1: null, tier2: null, all: null };
+  // S-local-79: one read of the precomputed list, same filters as the list (partner kinds out, Never out, hidden CRMs
+  // out except in the In FlytForce view).
+  const hidden = await hiddenCrmSystems();
+  const { data, error } = await supabase
+    .rpc("account_view_counts", { p_country: country ?? undefined, p_exclude_kinds: [...PARTNER_ACCOUNT_KINDS], p_hidden_crm: hidden })
+    .maybeSingle();
+  // A count is decoration: on a slow database the chips show without their numbers.
+  if (error || !data) {
+    if (error) console.error("accounts: could not count the quick views", error.message);
+    return none;
+  }
+  return { dock: data.dock, flytforce: data.flytforce, tier1: data.tier1, tier2: data.tier2, all: data.all_accounts };
 }
 
 // --- Program link form (S-local-44) -------------------------------------------
@@ -1258,7 +1271,7 @@ export const getProgramFormOptions = cache(
       selectAll<{ canonical_name: string }>((from, to) => {
         let q = supabase.from("account").select("canonical_name").is("merged_into_id", null).neq("id", accountId);
         q = self?.country_code ? q.or(`country_code.eq.${self.country_code},kind.eq.parent_body`) : q.eq("kind", "parent_body");
-        return q.order("canonical_name").range(from, to);
+        return q.order("canonical_name").order("id").range(from, to);
       }),
     ]);
     if (facts.error) throw new Error(`Could not load the initiative facts: ${facts.error.message}`);

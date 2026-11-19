@@ -80,7 +80,7 @@ export const V8_JOBS_WORDS = {
       schedule: "Every new page",
     },
     verifier: {
-      name: "Second reviewer",
+      name: "Verification",
       about: "Checks each suggestion against its page.",
       reads: "AI suggestions",
       produces: "Flags on doubtful suggestions",

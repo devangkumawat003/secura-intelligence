@@ -22,7 +22,7 @@
 import { writeFileSync } from "node:fs";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { parseProofQuoteParams, type ClaimType, type Confidence, type DatePrecision, type SourceTier, type Stance } from "@/modules/claims";
-import { DEFAULT_FACT_JOIN_PARAMS, dockVendorKey } from "@/modules/claims/rules/fact-join";
+import { dockVendorKey, parseFactJoinParams } from "@/modules/claims/rules/fact-join";
 import {
   SPLIT_REASONS,
   planCleanup,
@@ -145,12 +145,13 @@ async function load(): Promise<Loaded> {
     if (data) pageText.set(pid, await data.text());
   }
 
-  const fj = (await liveParams("claim_key")) as { undatedJoinMonths?: number } | null;
+  const fj = await liveParams("claim_key");
   const conf = (await liveParams("confidence")) as { strongOriginsToConfirm?: number } | null;
   return {
     claims, evidence, answers, pages, pageText, usedBy,
+    accountNames: new Map(accRows.map((a) => [a.id, a.name])),
     params: {
-      factJoin: { undatedJoinMonths: fj?.undatedJoinMonths ?? DEFAULT_FACT_JOIN_PARAMS.undatedJoinMonths },
+      factJoin: parseFactJoinParams(fj),
       proofQuote: parseProofQuoteParams(await liveParams("proof_quote")),
       confidence: { strongOriginsToConfirm: conf?.strongOriginsToConfirm ?? 2 },
     },

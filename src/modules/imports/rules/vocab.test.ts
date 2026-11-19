@@ -12,8 +12,8 @@ describe("import words", () => {
   it.each([
     ["domain", 1, "same website"],
     ["name", 1, "same name"],
-    ["similar", 0.916, "92% alike"],
-    [null, 0.45, "45% alike"],
+    ["similar", 0.916, "strong match"],
+    [null, 0.45, "possible match"],
     [null, null, ""],
   ] as const)("match %s %s", (kind, score, expected) => expect(matchWords(kind, score)).toBe(expected));
 });

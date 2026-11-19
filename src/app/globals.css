@@ -41,6 +41,49 @@ a:hover {
   text-decoration-color: var(--ink);
 }
 
+/*
+ * Links to another page (owner, 18 Nov 2026): no underline; a small up-right arrow icon after the text instead,
+ * drawn with a mask so it takes the link's own colour. The underline comes back on hover. Applies to plain links
+ * (TextLink and unstyled <a>); buttons, tabs, chips and nav items carry their own class and are left alone.
+ * Replaces the older design rule "no arrows appended to link text".
+ */
+a:not([class]) {
+  text-decoration: none;
+}
+a:not([class])::after {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.22em;
+  vertical-align: 0.02em;
+  background-color: currentColor;
+  opacity: 0.5;
+  -webkit-mask: var(--link-arrow) no-repeat center / contain;
+  mask: var(--link-arrow) no-repeat center / contain;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+a:not([class]):hover {
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+}
+a:not([class]):hover::after {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+/* Breadcrumbs are a path, not a jump to elsewhere: no arrow. */
+nav[aria-label="Breadcrumb"] a::after {
+  content: none;
+}
+:root {
+  --link-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7'/%3E%3Cpath d='M8 7h9v9'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+  a:not([class])::after {
+    transition: none;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;

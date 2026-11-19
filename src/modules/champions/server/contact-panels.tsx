@@ -46,7 +46,7 @@ import {
   type Tone,
 } from "@/shared/kit";
 import { countryName, getScopeCountry, listScopeCountries } from "@/shared/shell/scope";
-import { APPEARANCE_ROLE_WORDS, V7_CONTACT_WORDS as W } from "@/shared/ui/words";
+import { APPEARANCE_ROLE_WORDS, CHAMPION_STATUS_WORDS, V7_CONTACT_WORDS as W } from "@/shared/ui/words";
 import {
   contactStatusLine,
   contactStatusWord,
@@ -612,19 +612,30 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
     <>
       {header}
       {statusLine}
-      {keyFields ? <Card>{keyFields}</Card> : null}
+      {keyFields}
       {tabs}
       {body}
     </>
   );
 }
 
+/** Audit fields in screen words (remediation plan Phase 5 item 6): never a raw field name or code. */
+const HISTORY_FIELD: Record<string, string> = {
+  title: "Title",
+  email: "Email",
+  seniority_level: "Level",
+  owner_user_id: "Owner",
+  last_verified_at: "Role last confirmed",
+  program_role: "Part in the drone program",
+  buying_role: "Buying role",
+};
+
 function historyText(field: string | null, to: unknown): string {
   const value = typeof to === "string" ? to : null;
   if (field === "contact_status" && value) return `Status set to ${contactStatusWord(value as never)}`;
   if (field === "end_date") return "Job ended";
   if (field === "created") return "Contact added";
-  if (field === "status" && value) return `Status ${value}`;
-  if (field) return `${field.replace(/_/g, " ")} changed`;
+  if (field === "status" && value) return `Status set to ${(CHAMPION_STATUS_WORDS as Record<string, { label: string }>)[value]?.label ?? "a new value"}`;
+  if (field) return `${HISTORY_FIELD[field] ?? "Record"} changed`;
   return "Record changed";
 }

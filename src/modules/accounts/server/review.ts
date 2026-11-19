@@ -18,6 +18,7 @@ import {
   reviewQuestionSchema,
   showValue,
   verifierVerdictSchema,
+  VERIFIER_REASON_CODES,
   withAnswersAccepted,
   REVIEW_QUESTIONS,
   type AnswerGroup,
@@ -64,6 +65,7 @@ export const answerRowSchema = z.object({
   origin: answerOriginSchema,
   verifier_verdict: verifierVerdictSchema.nullable(),
   verifier_note: z.string().nullable(),
+  verifier_reason: z.enum(VERIFIER_REASON_CODES).nullable().optional(),
   created_at: z.string(),
   source_item: z
     .object({
@@ -78,7 +80,7 @@ export const answerRowSchema = z.object({
 });
 
 export const ANSWER_COLUMNS =
-  "id, account_id, person_id, question, field, value, words, words_en, source_item_id, quote_start, quote_end, group_key, origin, verifier_verdict, verifier_note, created_at, source_item(url, title, tier, publish_date, fetched_at, language)";
+  "id, account_id, person_id, question, field, value, words, words_en, source_item_id, quote_start, quote_end, group_key, origin, verifier_verdict, verifier_note, verifier_reason, created_at, source_item(url, title, tier, publish_date, fetched_at, language)";
 
 export function toAnswer(r: Omit<z.infer<typeof answerRowSchema>, "account_id">): ReviewAnswer {
   const si = r.source_item;
@@ -95,6 +97,7 @@ export function toAnswer(r: Omit<z.infer<typeof answerRowSchema>, "account_id">)
     origin: r.origin,
     verdict: r.verifier_verdict,
     verifierNote: r.verifier_note,
+    verifierReason: r.verifier_reason ?? null,
     createdAt: r.created_at,
     page: si
       ? {
@@ -181,6 +184,7 @@ function answerView(a: ReviewAnswer): ReviewAnswerView {
     wordsEnglish: a.wordsEnglish ?? null,
     verdict: a.verdict,
     verifierNote: a.verifierNote,
+    verifierReason: a.verifierReason ?? null,
     origin: a.origin,
   };
 }
@@ -399,6 +403,27 @@ const queueRowSchema = z.object({
  * Agencies with open answers, ranked: answers that can make a lead (docks,
  * stage) first, then flagged answers, then the oldest. Paged (≤ 50 per page).
  */
+/**
+ * The account to review after this one: the Review queue's first other account in the same order ("most"), in the
+ * Scope country (null = all). Null when no other account has AI suggestions pending review.
+ */
+export async function nextReviewAccount(currentId: string, country: string | null): Promise<{ accountId: string; name: string } | null> {
+  await requireUser();
+  const supabase = await createClient();
+  let q = supabase.from("v_review_queue").select("account_id, canonical_name").neq("account_id", currentId);
+  if (country && /^[A-Z]{2}$/.test(country)) q = q.eq("country_code", country);
+  const { data, error } = await q
+    .order("open_answers", { ascending: false })
+    .order("lead_answers", { ascending: false })
+    .order("flagged_answers", { ascending: false })
+    .order("oldest_at", { ascending: true })
+    .order("account_id")
+    .limit(1);
+  if (error) throw new Error(`Could not find the next account to review: ${error.message}`);
+  const r = z.array(z.object({ account_id: z.uuid(), canonical_name: z.string() })).parse(data ?? [])[0];
+  return r ? { accountId: r.account_id, name: r.canonical_name } : null;
+}
+
 export async function listReviewQueue({
   page = 1,
   country = null,

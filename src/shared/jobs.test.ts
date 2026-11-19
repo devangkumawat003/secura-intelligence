@@ -7,6 +7,8 @@ function fakeDb(begin: { data: { run_id: string | null; outcome: string }[] | nu
   const calls: Call[] = [];
   const db = {
     rpc: async (fn: string, args: Record<string, unknown>) => {
+      // Heartbeats (S-local-83) are checked in jobs-stop.test.ts; here only begin / finish.
+      if (fn === "job_heartbeat") return { data: true, error: null };
       calls.push({ fn, args });
       if (fn === "job_begin") return begin;
       return { data: null, error: finishError ? { message: finishError } : null };

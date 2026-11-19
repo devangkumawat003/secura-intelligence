@@ -108,7 +108,7 @@ export function DecideButtons({ id, country, kind = "fact", ruleFact, coversPoli
   );
 }
 
-const PAGE_HINT = "The saved page's id or its Pages link. Save the page first with Add page.";
+const PAGE_HINT = "The page's web address. Save the page first with Add page.";
 const QUOTE_HINT = "Copy the words exactly from the saved page. They are checked against it.";
 
 export function AddFactButton({ country, section }: { country: string; section: CountryFactSection }) {
@@ -128,10 +128,10 @@ export function AddFactButton({ country, section }: { country: string; section: 
               <Field label="Fact" hint="For a money band, the procedure.">
                 <TextArea name="fact" required rows={3} />
               </Field>
-              <Field label="What it means for us">
+              <Field label="Implications">
                 <TextArea name="meansForUs" rows={2} />
               </Field>
-              <Field label="Who decides" hint="Money bands only.">
+              <Field label="Approvers" hint="Money bands only.">
                 <Input name="whoDecides" />
               </Field>
               <Field label="Rules on Chinese drones" hint="For a rule that can limit DJI docks.">
@@ -169,7 +169,7 @@ export function AddFrameworkButton({ country }: { country: string }) {
               <Field label="Framework">
                 <Input name="name" required />
               </Field>
-              <Field label="Who can buy">
+              <Field label="Eligible buyers">
                 <Input name="whoCanBuy" />
               </Field>
               <Field label="Value">
@@ -178,7 +178,7 @@ export function AddFrameworkButton({ country }: { country: string }) {
               <Field label="Term">
                 <Input name="term" />
               </Field>
-              <Field label="Holders">
+              <Field label="Suppliers">
                 <Input name="holders" />
               </Field>
               <Field label="Saved page" hint={PAGE_HINT}>

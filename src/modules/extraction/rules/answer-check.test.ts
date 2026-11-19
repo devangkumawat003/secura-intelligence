@@ -1,6 +1,8 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { ANSWER_FILE_MAX_SETS, answerFileSchema, answerSetJsonSchema, answerSetSchema, type AnswerSet } from "./answer-schema";
-import { answerSetUrls, checkAnswerSet } from "./answer-check";
+import { answerSetUrls, checkAnswerSet, sentenceAround } from "./answer-check";
 
 const PAGE = "https://rcmp.ca/en/alberta/news/2026/10/4357682";
 const TEXT =
@@ -243,5 +245,139 @@ describe("checkAnswerSet: form labels are never proof (remediation plan Phase 3 
       expect(r.ok).toEqual([]);
       expect(r.rejected[0]?.reason).toBe(reason);
     } else expect(r.rejected).toEqual([]);
+  });
+});
+
+describe("checkAnswerSet: remediation plan Phase 7 (19 Nov 2026), dates and stages fixed in code", () => {
+  const stageRow = { question: "stage" as const, field: "stage", value: "deployed", words: "the DFR program deploys drones to calls for service", sourceUrl: PAGE };
+
+  it("a date with no group is refused as a date without a fact (the indexOf bug kept it)", () => {
+    const r = checkAnswerSet(withRows([stageRow, { question: "date", field: "date", value: "2026-06-18", words: "Launched on June 18, 2026", sourceUrl: PAGE }]), pages);
+    expect(r.ok.map((o) => o.question)).toEqual(["stage"]);
+    expect(r.rejected.map((x) => x.reason)).toEqual(["date_without_fact"]);
+  });
+
+  it("a date in its fact's group is kept", () => {
+    const r = checkAnswerSet(withRows([{ ...stageRow, group: "s1" }, { question: "date", field: "date", value: "2026-06-18", words: "Launched on June 18, 2026", sourceUrl: PAGE, group: "s1" }]), pages);
+    expect(r.rejected).toEqual([]);
+    expect(r.ok.map((o) => o.question)).toEqual(["stage", "date"]);
+  });
+
+  const TR = "https://kadikoy.bel.tr/haber/1";
+  const TR_TEXT = "Kadıköy Belediyesi 14 Nisan 2026'da DJI Dock 3 kurdu. Dron 14 Nisan'da ilk uçuşunu yaptı. Program 2026 yılında başladı.";
+  const PL = "https://policja.pl/news/1";
+  const PL_TEXT = "Policja uruchomiła 14 kwietnia 2026 r. stację dokującą DJI Dock 3.";
+  const multi = (url: string) => (url === PAGE ? TEXT : url === TR ? TR_TEXT : url === PL ? PL_TEXT : null);
+  const dated = (url: string, value: string, words: string) =>
+    checkAnswerSet(withRows([{ ...stageRow, sourceUrl: PAGE, group: "g" }, { question: "date", field: "date", value, words, sourceUrl: url, group: "g" }]), multi);
+
+  it.each([
+    ["Turkish day", TR, "2026-04-14", "14 Nisan 2026'da DJI Dock 3 kurdu", true],
+    ["Turkish, less exact than the words", TR, "2026-04", "14 Nisan 2026'da DJI Dock 3 kurdu", true],
+    ["Turkish, a different day", TR, "2026-04-15", "14 Nisan 2026'da DJI Dock 3 kurdu", false],
+    ["Turkish, no year in the words (the page's year is not used)", TR, "2026-04-14", "Dron 14 Nisan'da ilk uçuşunu yaptı", false],
+    ["Turkish, a year only: no day from it", TR, "2026-04-14", "Program 2026 yılında başladı", false],
+    ["Polish genitive", PL, "2026-04-14", "uruchomiła 14 kwietnia 2026 r. stację dokującą", true],
+    ["English with no year", PAGE, "2026-06-18", "Launched on June 18", false],
+  ])("%s", (_c, url, value, words, kept) => {
+    const r = dated(url, value, words);
+    expect(r.ok.some((o) => o.question === "date")).toBe(kept);
+    if (!kept) expect(r.rejected.map((x) => x.reason)).toContain("date_not_stated");
+  });
+
+  it("a date whose words are only a date (a dateline or heading) is refused", () => {
+    const text = `${TEXT}\nOctober 19, 2026\n`;
+    const r = checkAnswerSet(withRows([{ ...stageRow, group: "g" }, { question: "date", field: "date", value: "2026-10-19", words: "October 19, 2026", sourceUrl: PAGE, group: "g" }]), (u) => (u === PAGE ? text : null));
+    expect(r.ok.some((o) => o.question === "date")).toBe(false);
+    expect(r.rejected[0]).toMatchObject({ reason: "date_not_stated", detail: expect.stringContaining("bare_date") });
+  });
+
+  it("a refused date says why (logged in ai_run.dropped by the reader)", () => {
+    const r = dated(TR, "2026-04-14", "Dron 14 Nisan'da ilk uçuşunu yaptı");
+    expect(r.rejected[0]).toMatchObject({ reason: "date_not_stated", detail: expect.stringContaining("no_year") });
+  });
+
+  const HAM = "https://polizei.hamburg/drohnen";
+  const HAM_TEXT =
+    "Die Polizei Hamburg setzt Drohnen ein. Ab 2027 sollen zwei DJI Docks auf Wachen eingesetzt werden. " +
+    "Das Drohnendock ist Teil eines Pilotprojekts, das die Hamburger Polizei derzeit erprobt. " +
+    "In der Testphase fliegen zwei DJI Dock 2 vom Dach der Wache.";
+  const ham = (url: string) => (url === HAM ? HAM_TEXT : null);
+
+  it("future words in the quote's sentence cap a dock-grouped stage at Intent, before the dock-count rule", () => {
+    const words = "zwei DJI Docks auf Wachen eingesetzt";
+    const r = checkAnswerSet(
+      withRows([
+        { question: "dock", field: "vendor", value: "DJI", words, sourceUrl: HAM, group: "d1" },
+        { question: "stage", field: "stage", value: "deployed", words, sourceUrl: HAM, group: "d1" },
+      ]),
+      ham,
+    );
+    expect(r.ok.find((o) => o.question === "stage")?.value).toBe("intent");
+    expect(r.retagged[0]).toMatchObject({ from: "deployed", to: "intent", why: "future", phrases: expect.arrayContaining(["sollen"]) });
+    // An Intent group states no installed docks: the dock-count rule adds no count.
+    expect(r.ok.some((o) => o.field === "count")).toBe(false);
+  });
+
+  it("trial words cap a dock-grouped stage at Pilot (never Deployed or Expanded)", () => {
+    const words = "Das Drohnendock ist Teil eines Pilotprojekts, das die Hamburger Polizei derzeit erprobt.";
+    for (const from of ["deployed", "expanded"]) {
+      const r = checkAnswerSet(
+        withRows([
+          { question: "dock", field: "vendor", value: "Unknown", words, sourceUrl: HAM, group: "d1" },
+          { question: "stage", field: "stage", value: from, words, sourceUrl: HAM, group: "d1" },
+        ]),
+        ham,
+      );
+      expect(r.ok.find((o) => o.question === "stage")?.value).toBe("pilot");
+      expect(r.retagged[0]).toMatchObject({ from, to: "pilot", why: "trial" });
+    }
+  });
+
+  it("an ungrouped stage and a second reader's missed row are capped the same way", () => {
+    const words = "fliegen zwei DJI Dock 2 vom Dach der Wache";
+    const alone = checkAnswerSet(withRows([{ question: "stage", field: "stage", value: "deployed", words, sourceUrl: HAM }]), ham);
+    const missed = checkAnswerSet(withRows([{ question: "stage", field: "stage", value: "expanded", words, sourceUrl: HAM, group: "missed-stage" }]), ham);
+    expect(alone.ok.map((o) => o.value)).toEqual(["pilot"]);
+    expect(missed.ok.map((o) => o.value)).toEqual(["pilot"]);
+  });
+
+  it("a Pilot, Procurement or Ended stage is never moved; a plain Deployed stays", () => {
+    for (const v of ["pilot", "procurement", "ended"]) {
+      const r = checkAnswerSet(withRows([{ question: "stage", field: "stage", value: v, words: "Ab 2027 sollen zwei DJI Docks auf Wachen eingesetzt werden.", sourceUrl: HAM }]), ham);
+      expect(r.ok.map((o) => o.value)).toEqual([v]);
+    }
+    const plain = checkAnswerSet(withRows([{ question: "stage", field: "stage", value: "deployed", words: "Die Polizei Hamburg setzt Drohnen ein.", sourceUrl: HAM }]), ham);
+    expect(plain.ok.map((o) => o.value)).toEqual(["deployed"]);
+    expect(plain.retagged).toEqual([]);
+  });
+});
+
+describe("checkAnswerSet: Polizei Hamburg in the gold set (the main overstatement case)", () => {
+  const gold = (id: string) => fs.readFileSync(path.join(__dirname, "..", "evals", "gold", "pages", `${id}.txt`), "utf8");
+  const HAM_PAGE = "https://example.org/hamburg";
+  it.each([
+    ["the dock pilot (erprobt)", "6b4a4779b4af", "Es ist Teil eines Pilotprojekts, das die Hamburger Polizei derzeit erprobt.", "pilot"],
+    ["test flights", "6b4a4779b4af", "Von hier aus starten die Testflüge.", "pilot"],
+    ["the planned network (werden … geparkt)", "2d99fb1023e3", "Diese werden stadtweit auf Dächern von Polizeiwachen geparkt", "intent"],
+    ["the senate's plan (soll)", "2d99fb1023e3", "Auf jedem Polizeidach soll in Hamburg eine Drohne stehen", "intent"],
+    ["a live demonstration (werden … eingesetzt)", "7f99d511da2f", "Live-Demonstrationen zeigten, wie Drohnen im Alltag eingesetzt werden", "intent"],
+  ])("%s → %s", (_c, id, words, stage) => {
+    const text = gold(id);
+    const r = checkAnswerSet(withRows([{ question: "stage", field: "stage", value: "deployed", words, sourceUrl: HAM_PAGE }]), (u) => (u === HAM_PAGE ? text : null));
+    expect(r.rejected).toEqual([]);
+    expect(r.ok.map((o) => o.value)).toEqual([stage]);
+  });
+});
+
+describe("sentenceAround", () => {
+  const t = "Erster Satz. Am 18. Juni 2026 sollen z. B. Drohnen fliegen. Dritter Satz.";
+  it("reaches the sentence ends, not a full stop after a digit or a single letter", () => {
+    const s = t.indexOf("Drohnen");
+    expect(sentenceAround(t, s, s + "Drohnen".length)).toBe("Am 18. Juni 2026 sollen z. B. Drohnen fliegen.");
+  });
+  it("a quote that ends its sentence reaches no further", () => {
+    const q = "Erster Satz.";
+    expect(sentenceAround(t, 0, q.length)).toBe("Erster Satz.");
   });
 });

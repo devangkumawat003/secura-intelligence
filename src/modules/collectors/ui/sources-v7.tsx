@@ -262,7 +262,7 @@ export async function AddSourceView({ searchParams }: { searchParams: SP }) {
                     />
                   </Field>
                   <Field label={F.account} hint={F.accountPlaceholder}>
-                    <Input name="accountId" pattern="[0-9a-fA-F-]{36}" />
+                    <Input name="account" maxLength={300} />
                   </Field>
                 </div>
                 <Field label={F.agencyTypes}>

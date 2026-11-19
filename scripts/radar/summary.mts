@@ -48,9 +48,9 @@ const feeds = await selectAll<{ id: string; lane: string; kind: string; name: st
 { what: "feeds", cap: 200_000 });
 const feedById = new Map(feeds.map((f) => [f.id, f]));
 const runs = await selectAll<{ status: string; stop_reason: string | null; feed_id: string | null }>((from, to) =>
-  db.from("job_run").select("status, stop_reason, feed_id").not("feed_id", "is", null).gte("started_at", since).range(from, to),
+  db.from("job_run").select("status, stop_reason, feed_id").not("feed_id", "is", null).gte("started_at", since).order("id").range(from, to),
 );
-const readRows = await selectAll((from, to) => db.from("ai_run").select("status, goal, params").eq("step", "reader").gte("started_at", since).range(from, to));
+const readRows = await selectAll((from, to) => db.from("ai_run").select("status, goal, params").eq("step", "reader").gte("started_at", since).order("id").range(from, to));
 const reads = readRows.map((r) => ({ status: r.status, goal: r.goal, reason: r.params && typeof r.params === "object" && !Array.isArray(r.params) && typeof r.params.reason === "string" ? r.params.reason : null }));
 const proposed = await counted("research_answer", db.from("research_answer").select("id", head).gte("created_at", since));
 const waiting = await counted("research_answer", db.from("research_answer").select("id", head).eq("status", "proposed"));

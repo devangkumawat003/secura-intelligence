@@ -90,55 +90,165 @@ export function foldForMatch(text: string): string {
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // ---------------------------------------------------------------------------
-// Month names (EN, PT, ES, FR, DE, NL, NO/DA, SV, IT), folded
+// Month names, folded with the same fold as the words (case, Latin and Greek accents)
 // ---------------------------------------------------------------------------
 
+/**
+ * Month names per month, in every language we read (19 Nov 2026, remediation plan Phase 7: "14 Nisan 2026" was read
+ * only as 2026). Nominative plus the forms dates use: genitive ("14 kwietnia 2026", "14. travnja 2026", "14
+ * Απριλίου 2026"), locative / inessive ("w kwietniu 2026", "huhtikuussa 2026", "2026 áprilisában"). Written as on the
+ * page; folded when the table is built. Short abbreviations only where they are not everyday words.
+ */
 const MONTH_WORDS: Record<number, readonly string[]> = {
-  1: ["january", "jan", "janeiro", "enero", "ene", "janvier", "janv", "januar", "janner", "januari", "gennaio", "gen"],
-  2: ["february", "feb", "fevereiro", "fev", "febrero", "fevrier", "fevr", "februar", "februari", "febbraio"],
-  3: ["march", "mar", "marco", "marzo", "mars", "marz", "maerz", "maart", "mrt", "marts"],
-  4: ["april", "apr", "abril", "abr", "avril", "avr", "aprile"],
-  5: ["may", "maio", "mai", "mayo", "mei", "maj", "maggio", "mag"],
-  6: ["june", "jun", "junho", "junio", "juin", "juni", "giugno", "giu"],
-  7: ["july", "jul", "julho", "julio", "juillet", "juil", "juli", "luglio", "lug"],
-  8: ["august", "aug", "agosto", "ago", "aout", "augustus", "augusti"],
-  9: ["september", "sep", "sept", "setembro", "set.", "septiembre", "setiembre", "septembre", "settembre"],
-  10: ["october", "oct", "outubro", "out.", "octubre", "octobre", "oktober", "okt", "ottobre", "ott"],
-  11: ["november", "nov", "novembro", "noviembre", "novembre"],
-  12: ["december", "dec", "dezembro", "dez", "diciembre", "dic", "decembre", "dezember", "desember", "des", "dicembre"],
+  1: [
+    "january", "jan", "janeiro", "enero", "ene", "janvier", "janv", "januar", "jänner", "januari", "gennaio", "gen",
+    "ocak", "styczeń", "stycznia", "styczniu", "leden", "ledna", "lednu", "január", "januára", "januári", "januárban",
+    "ianuarie", "siječanj", "siječnja", "siječnju", "januarja", "januara", "януари", "јануар", "јануара", "січень", "січня",
+    "ιανουάριος", "ιανουαρίου", "tammikuu", "tammikuuta", "tammikuussa", "jaanuar", "jaanuaril", "jaanuaris", "janvāris",
+    "janvārī", "janvāra", "sausis", "sausio", "sausį",
+  ],
+  2: [
+    "february", "feb", "fevereiro", "fev", "febrero", "février", "févr", "februar", "februari", "febbraio",
+    "şubat", "luty", "lutego", "lutym", "únor", "února", "únoru", "február", "februára", "februári", "febr", "februárban",
+    "februarie", "veljača", "veljače", "veljači", "februarja", "februara", "фебруари", "февруари", "фебруар", "фебруара",
+    "лютий", "лютого", "φεβρουάριος", "φεβρουαρίου", "helmikuu", "helmikuuta", "helmikuussa", "veebruar", "veebruaril",
+    "veebruaris", "februāris", "februārī", "februāra", "vasaris", "vasario", "vasarį",
+  ],
+  3: [
+    "march", "mar", "março", "marzo", "mars", "märz", "maerz", "maart", "mrt", "marts",
+    "mart", "marzec", "marca", "marcu", "březen", "března", "březnu", "marec", "marci", "március", "márciusban",
+    "martie", "ožujak", "ožujka", "ožujku", "marta", "март", "марта", "березень", "березня", "μάρτιος", "μαρτίου",
+    "maaliskuu", "maaliskuuta", "maaliskuussa", "märts", "märtsil", "märtsis", "martā", "kovas", "kovo", "kovą",
+  ],
+  4: [
+    "april", "apr", "abril", "abr", "avril", "avr", "aprile",
+    "nisan", "kwiecień", "kwietnia", "kwietniu", "duben", "dubna", "dubnu", "apríl", "apríla", "apríli", "április",
+    "ápr", "áprilisban", "áprilisában", "aprilie", "travanj", "travnja", "travnju", "aprila", "април", "априла", "квітень",
+    "квітня", "απρίλιος", "απριλίου", "huhtikuu", "huhtikuuta", "huhtikuussa", "aprill", "aprillil", "aprillis",
+    "aprīlis", "aprīlī", "aprīļa", "balandis", "balandžio", "balandį",
+  ],
+  5: [
+    "may", "maio", "mai", "mayo", "mei", "maj", "maggio", "mag",
+    "mayıs", "maja", "maju", "květen", "května", "květnu", "máj", "mája", "máji", "május", "májusban",
+    "svibanj", "svibnja", "svibnju", "май", "мај", "маја", "травень", "травня", "μάιος", "μαΐου", "toukokuu",
+    "toukokuuta", "toukokuussa", "maijs", "maijā", "maija", "gegužė", "gegužės", "gegužę",
+  ],
+  6: [
+    "june", "jun", "junho", "junio", "juin", "juni", "giugno", "giu",
+    "haziran", "czerwiec", "czerwca", "czerwcu", "červen", "června", "červnu", "jún", "júna", "júni", "június",
+    "júniusban", "iunie", "lipanj", "lipnja", "lipnju", "junij", "junija", "juna", "юни", "јун", "јуна",
+    "червень", "червня", "ιούνιος", "ιουνίου", "kesäkuu", "kesäkuuta", "kesäkuussa", "juuni", "juunil", "juunis",
+    "jūnijs", "jūnijā", "jūnija", "birželis", "birželio", "birželį",
+  ],
+  7: [
+    "july", "jul", "julho", "julio", "juillet", "juil", "juli", "luglio", "lug",
+    "temmuz", "lipiec", "lipca", "lipcu", "červenec", "července", "červenci", "júl", "júla", "júli", "július",
+    "júliusban", "iulie", "srpanj", "srpnja", "srpnju", "julij", "julija", "jula", "юли", "јул", "јула",
+    "липень", "липня", "ιούλιος", "ιουλίου", "heinäkuu", "heinäkuuta", "heinäkuussa", "juuli", "juulil", "juulis",
+    "jūlijs", "jūlijā", "jūlija", "liepa", "liepos", "liepą",
+  ],
+  8: [
+    "august", "aug", "agosto", "ago", "août", "augustus", "augusti",
+    "ağustos", "sierpień", "sierpnia", "sierpniu", "srpen", "srpna", "srpnu", "augusta", "auguste", "augusztus",
+    "augusztusban", "kolovoz", "kolovoza", "kolovozu", "avgust", "avgusta", "август", "августа", "серпень", "серпня",
+    "αύγουστος", "αυγούστου", "elokuu", "elokuuta", "elokuussa", "augustil", "augustis", "augusts", "augustā",
+    "rugpjūtis", "rugpjūčio", "rugpjūtį",
+  ],
+  9: [
+    "september", "sep", "sept", "setembro", "set.", "septiembre", "setiembre", "septembre", "settembre",
+    "eylül", "wrzesień", "września", "wrześniu", "září", "septembra", "septembri", "szeptember", "szept",
+    "szeptemberben", "septembrie", "rujan", "rujna", "rujnu", "septembar", "септември", "септембар", "септембра",
+    "вересень", "вересня", "σεπτέμβριος", "σεπτεμβρίου", "syyskuu", "syyskuuta", "syyskuussa", "septembril",
+    "septembris", "septembrī", "rugsėjis", "rugsėjo", "rugsėjį",
+  ],
+  10: [
+    "october", "oct", "outubro", "out.", "octubre", "octobre", "oktober", "okt", "ottobre", "ott",
+    "ekim", "październik", "października", "październiku", "říjen", "října", "říjnu", "október", "októbra", "októbri",
+    "októberben", "octombrie", "oktobra", "oktobar", "октомври", "октобар", "октобра", "жовтень", "жовтня",
+    "οκτώβριος", "οκτωβρίου", "lokakuu", "lokakuuta", "lokakuussa", "oktoober", "oktoobril", "oktoobris", "oktobris",
+    "oktobrī", "spalis", "spalio", "spalį",
+  ],
+  11: [
+    "november", "nov", "novembro", "noviembre", "novembre",
+    "kasım", "listopadzie", "novembra", "novembri", "novemberben", "noiembrie", "studeni", "studenoga", "studenog",
+    "studenom", "novembar", "ноември", "новембар", "новембра", "листопад", "листопада", "νοέμβριος", "νοεμβρίου",
+    "marraskuu", "marraskuuta", "marraskuussa", "novembril", "novembris", "novembrī", "lapkritis", "lapkričio", "lapkritį",
+  ],
+  12: [
+    "december", "dec", "dezembro", "dez", "diciembre", "dic", "décembre", "dezember", "desember", "des", "dicembre",
+    "aralık", "grudzień", "grudnia", "grudniu", "prosinec", "prosince", "prosinci", "decembra", "decembri",
+    "decemberben", "decembrie", "prosinac", "prosinca", "prosincu", "decembar", "декември", "децембар", "децембра",
+    "грудень", "грудня", "δεκέμβριος", "δεκεμβρίου", "joulukuu", "joulukuuta", "joulukuussa", "detsember", "detsembril",
+    "detsembris", "decembris", "decembrī", "gruodis", "gruodžio", "gruodį",
+  ],
 };
 
+/**
+ * Month words that name different months in different languages: "listopad" is November in Polish and Czech and
+ * October in Croatian (and "listopada" / "listopadu" follow both). Their dates are read with their year only.
+ */
+const AMBIGUOUS_MONTH_WORDS = ["listopad", "listopada", "listopadu"];
+
+/** Folds a table word exactly as `fold` folds the words. */
+const foldWord = (w: string) => fold(w.normalize("NFKC")).s;
+
 const MONTH_OF = new Map<string, number>();
-for (const [m, words] of Object.entries(MONTH_WORDS)) for (const w of words) MONTH_OF.set(w, Number(m));
+for (const [m, words] of Object.entries(MONTH_WORDS)) for (const w of words) MONTH_OF.set(foldWord(w), Number(m));
+for (const w of AMBIGUOUS_MONTH_WORDS) MONTH_OF.set(foldWord(w), -1);
 
 /** Longest first so "september" wins over "sep". "set." / "out." need their dot (English words). */
 const MONTH_ALT = [...MONTH_OF.keys()]
   .sort((a, b) => b.length - a.length)
   .map(escapeRe)
   .join("|");
-const MONTH = `(?<![a-z])(${MONTH_ALT})(?![a-z])\\.?`;
+const MONTH = `(?<!\\p{L})(${MONTH_ALT})(?!\\p{L})\\.?`;
+/** The month number of a folded month word; -1 for a word that names different months (`AMBIGUOUS_MONTH_WORDS`). */
 const monthOf = (word: string) => MONTH_OF.get(word) ?? MONTH_OF.get(`${word}.`) ?? 0;
 
 const ORDINAL = "(?:st|nd|rd|th|er|e|o)?\\.?";
 const OF = "(?:(?:of|de|del|di|du|the)\\s+)?";
 
-type Pattern = { re: RegExp; read: (m: RegExpExecArray) => { y: number; mo: number; d: number | null } | "ambiguous" | null; precision: StatedDatePrecision | null };
+type Read = { y: number; mo: number; d: number | null };
+type Pattern = {
+  re: RegExp;
+  read: (m: RegExpExecArray) => Read | "ambiguous" | null;
+  precision: StatedDatePrecision | null;
+  /** The capture group of a month name that must be written in lower case on the page (Hungarian, Latvian, Lithuanian). */
+  lowerMonthGroup?: number;
+};
 
 const num = (s: string | undefined) => Number(s ?? "NaN");
 
+/** Year-first dates mark the year: "2026." (hu, lv, hr), "2026 m." (lt), "2026. gada" (lv). */
+const YEAR_MARK = "(?:\\.\\s*gada|\\s+gada|\\s*m\\.|\\.)";
+
 /** Most specific first: a span taken by an earlier pattern is not read again. */
 const PATTERNS: Pattern[] = [
-  // 18 June 2026 · 18. Juni 2026 · 18 de junho de 2026 · 1er mai 2026
+  // 18 June 2026 · 18. Juni 2026 · 18 de junho de 2026 · 1er mai 2026 · 14 Nisan 2026 · 14 kwietnia 2026 · 14 Απριλίου 2026
   {
-    re: new RegExp(`(?<!\\d)(\\d{1,2})${ORDINAL}\\s*${OF}${MONTH}(?:\\s*,\\s*|\\s+)${OF}(\\d{4})(?!\\d)`, "g"),
+    re: new RegExp(`(?<!\\d)(\\d{1,2})${ORDINAL}\\s*${OF}${MONTH}(?:\\s*,\\s*|\\s+)${OF}(\\d{4})(?!\\d)`, "gu"),
     read: (m) => ({ d: num(m[1]), mo: monthOf(m[2] ?? ""), y: num(m[3]) }),
     precision: "day",
   },
   // June 18, 2026 · August 14th 2026
   {
-    re: new RegExp(`${MONTH}\\s+(\\d{1,2})${ORDINAL},?\\s+(\\d{4})(?!\\d)`, "g"),
+    re: new RegExp(`${MONTH}\\s+(\\d{1,2})${ORDINAL},?\\s+(\\d{4})(?!\\d)`, "gu"),
     read: (m) => ({ mo: monthOf(m[1] ?? ""), d: num(m[2]), y: num(m[3]) }),
     precision: "day",
+  },
+  // 2026. április 14. (hu) · 2026 m. balandžio 14 d. (lt)
+  {
+    re: new RegExp(`(?<!\\d)(\\d{4})${YEAR_MARK}\\s*${MONTH}\\s+(\\d{1,2})(?:\\.|-?\\p{L}{1,3}\\.?)?(?!\\d)`, "gud"),
+    read: (m) => ({ y: num(m[1]), mo: monthOf(m[2] ?? ""), d: num(m[3]) }),
+    precision: "day",
+    lowerMonthGroup: 2,
+  },
+  // 2026. gada 14. aprīlī (lv)
+  {
+    re: new RegExp(`(?<!\\d)(\\d{4})\\.?\\s*gada\\s+(\\d{1,2})\\.\\s*${MONTH}`, "gud"),
+    read: (m) => ({ y: num(m[1]), d: num(m[2]), mo: monthOf(m[3] ?? "") }),
+    precision: "day",
+    lowerMonthGroup: 3,
   },
   // 2026-06-18
   {
@@ -170,11 +280,18 @@ const PATTERNS: Pattern[] = [
     },
     precision: "month",
   },
-  // May 2026 · May of 2024 · beginning in May 2026 · im Juni 2024 · i mars 2025 · maio de 2024
+  // May 2026 · May of 2024 · beginning in May 2026 · im Juni 2024 · i mars 2025 · maio de 2024 · w kwietniu 2026
   {
-    re: new RegExp(`${MONTH}(?:\\s*,\\s*|\\s+)${OF}(\\d{4})(?!\\d)`, "g"),
+    re: new RegExp(`${MONTH}(?:\\s*,\\s*|\\s+)${OF}(\\d{4})(?!\\d)`, "gu"),
     read: (m) => ({ mo: monthOf(m[1] ?? ""), y: num(m[2]), d: null }),
     precision: "month",
+  },
+  // 2026. áprilisában (hu) · 2026 m. balandį (lt) · 2026. gada aprīlī (lv); a year with no mark ("2026 may") is not read
+  {
+    re: new RegExp(`(?<!\\d)(\\d{4})${YEAR_MARK}\\s*${MONTH}`, "gud"),
+    read: (m) => ({ y: num(m[1]), mo: monthOf(m[2] ?? ""), d: null }),
+    precision: "month",
+    lowerMonthGroup: 2,
   },
   // 2026 · sommeren 2020 · summer 2024 · Q3 2025 · early 2025
   {
@@ -195,12 +312,15 @@ function realDate(y: number, mo: number, d: number): boolean {
 
 type Candidate = { start: number; end: number; result: StatedDate | "ambiguous" | "invalid" };
 
-const MONTH_ONLY = new RegExp(MONTH);
+const MONTH_ONLY = new RegExp(MONTH, "u");
 const DAY_ONLY = /(?<![\d])\d{1,2}(?:st|nd|rd|th|\.)(?!\d)/;
 
 /**
  * The date the words state, read ONLY from those words. Month names in EN,
- * PT, ES, FR, DE, NL, NO/DA, SV and IT; dd.mm.yyyy, dd/mm/yyyy, ISO; US
+ * PT, ES, FR, DE, NL, NO/DA, SV, IT, TR, PL, CS, SK, HU, RO, HR, SL, SR, BG,
+ * UK, EL, FI, ET, LV and LT (`MONTH_WORDS`; "listopad" reads as its year
+ * only); year-first dates with a year mark ("2026. április 14.", "2026 m.
+ * balandžio 14 d."); dd.mm.yyyy, dd/mm/yyyy, ISO; US
  * mm/dd only when the day is over 12. No year, relative words or a day/month
  * order that reads both ways → `{ none: reason }`. When the words hold
  * several dates, the first one wins.
@@ -216,14 +336,24 @@ export function parseStatedDate(words: string): StatedDateResult {
       const start = m.index;
       const end = start + m[0].length;
       if (taken.some((c) => start < c.end && end > c.start)) continue;
+      // A year-first month name must be lower case on the page: "2026. április 14." is a date, "by 2026. April saw…"
+      // (a sentence ending in a year) is not.
+      if (p.lowerMonthGroup !== undefined) {
+        const at = m.indices?.[p.lowerMonthGroup]?.[0];
+        const first = at === undefined ? undefined : original.slice(f.starts[at] ?? 0, f.ends[at] ?? 0);
+        if (!first || first !== first.toLowerCase()) continue;
+      }
       const read = p.read(m as RegExpExecArray);
       if (read === null) continue;
       if (read === "ambiguous") {
         taken.push({ start, end, result: "ambiguous" });
         continue;
       }
+      // A month word that names different months in different languages ("listopad"): only its year is stated.
+      const precision: StatedDatePrecision | null = read.mo === -1 ? "year" : p.precision;
+      const mo = read.mo === -1 ? 1 : read.mo;
       const d = read.d ?? 1;
-      if (!realDate(read.y, read.mo, d) || !p.precision) {
+      if (!realDate(read.y, mo, precision === "year" ? 1 : d) || !precision) {
         taken.push({ start, end, result: "invalid" });
         continue;
       }
@@ -233,8 +363,8 @@ export function parseStatedDate(words: string): StatedDateResult {
         start,
         end,
         result: {
-          eventDate: `${read.y}-${pad(p.precision === "year" ? 1 : read.mo)}-${pad(p.precision === "day" ? d : 1)}`,
-          precision: p.precision,
+          eventDate: `${read.y}-${pad(precision === "year" ? 1 : mo)}-${pad(precision === "day" ? d : 1)}`,
+          precision,
           matched: original.slice(s, e).trim(),
         },
       });
@@ -287,6 +417,43 @@ export function statedDateMatches(words: string, eventDate: string, precision: S
   if ("none" in parsed) return false;
   if (PRECISION_RANK[precision] > PRECISION_RANK[parsed.precision]) return false;
   return dateAtPrecision(parsed.eventDate, precision) === eventDate.slice(0, 10);
+}
+
+/**
+ * Words that may stand next to a date in a dateline or a heading without saying what happened ("Published 3 May
+ * 2026", "Updated: 14.04.2026", "Monday, October 19, 2026"): publish / update words, weekdays, small linking words.
+ */
+const DATELINE_WORDS = new Set(
+  [
+    "published", "updated", "posted", "date", "dated", "last", "modified", "created", "the", "of", "on", "at", "and",
+    "am", "pm", "um", "uhr", "kl", "klokken", "kello", "saat", "godz",
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "mon", "tue", "wed", "thu", "fri", "sat", "sun",
+    "veröffentlicht", "aktualisiert", "stand", "datum", "vom", "den", "der", "montag", "dienstag", "mittwoch", "donnerstag",
+    "freitag", "samstag", "sonntag", "publié", "publie", "mis", "jour", "le", "du", "publicado", "actualizado", "el", "del",
+    "pubblicato", "aggiornato", "il", "gepubliceerd", "bijgewerkt", "op", "publisert", "oppdatert", "publiceret",
+    "opdateret", "publicerad", "uppdaterad", "yayınlanma", "tarihi", "güncelleme", "opublikowano", "aktualizacja",
+    "zveřejněno", "aktualizováno", "publikované", "közzétéve", "frissítve", "publicat", "objavljeno", "ažurirano",
+    "публикувано", "опубліковано", "δημοσιεύτηκε", "julkaistu", "päivitetty", "avaldatud", "publicēts",
+    "paskelbta",
+  ].map((w) => foldForMatch(w)),
+);
+
+/**
+ * True when the words are only a date (a dateline, a heading or the page's date: "October 19, 2026", "Published 3 May
+ * 2026"): they state no event, so they never date a fact (remediation plan Phase 7: no date from the page's date).
+ */
+export function isBareDate(words: string): boolean {
+  const parsed = parseStatedDate(words);
+  if ("none" in parsed) return false;
+  // A press-release dateline: the date and a place, joined by a dash ("May 8, 2026 - Red Deer, Alberta").
+  const marked = words.normalize("NFKC").replace(parsed.matched, "\u0000").trim();
+  const PLACE = "(?:\\p{Lu}[\\p{L}'’.-]*[\\s,]*)+";
+  if (new RegExp(`^\\u0000\\s*[–—-]\\s*${PLACE}$`, "u").test(marked) || new RegExp(`^${PLACE}[–—-]\\s*\\u0000[\\s.]*$`, "u").test(marked)) return true;
+  const rest = foldForMatch(words.normalize("NFKC").replace(parsed.matched, " "));
+  return rest
+    .split(" ")
+    .filter((t) => t && !/^\d+$/.test(t) && !/^\d{1,2}(?:st|nd|rd|th|er|e|o)$/.test(t))
+    .every((t) => DATELINE_WORDS.has(t) || t.length < 2);
 }
 
 // ---------------------------------------------------------------------------

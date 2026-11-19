@@ -5,9 +5,9 @@ import { AiText, BarChart, BarList, Card, CardGrid, DataTable, EmptyState, LinkB
 import { Icon, type NavIcon } from "@/shared/shell/icons";
 import type { SignalDetail } from "@/modules/recommendations/server";
 import { countryName, getScopeCountry } from "@/shared/shell/scope";
-import { listAccountsWithPendingBatches } from "@/modules/accounts/server";
+import { reviewCountSentence } from "@/shared/review-counts";
 import { AUTO_ACCEPT_WORDS as AW, V7_DASHBOARD_WORDS as W, V7_EVENT_WORDS as EW, V7_LEAD_WORDS as LW, V7_SIGNAL_WORDS as SW } from "@/shared/ui/words";
-import { dashboardHeadline, oneStepNote, waitingLine } from "../rules/headline";
+import { dashboardHeadline, oneStepNote } from "../rules/headline";
 import {
   getCountryWidget,
   getDashboardAsOf,
@@ -17,10 +17,12 @@ import {
   getOneStepWidget,
   getPriorityWidget,
   getSignalsWeekly,
-  getWaitingCounts,
+  getWaitingWidget,
 } from "../server/queries";
 import s from "./dashboard.module.css";
 import { WidgetErrorBoundary } from "./widget-error";
+import { readOrTimeout, TIMED_OUT } from "@/shared/db-errors";
+import { TimeoutNotice } from "@/shared/ui/timeout-notice";
 
 /**
  * V7-9 Dashboard (board V7_Dashboard). Server Components; each widget sits in
@@ -69,7 +71,8 @@ async function AsOf() {
 
 async function Kpis() {
   const scope = await getScopeCountry();
-  const k = await getDashboardKpis(scope);
+  const k = await readOrTimeout(getDashboardKpis(scope));
+  if (k === TIMED_OUT) return <TimeoutNotice label="the key figures" />;
   const items = [
     { label: W.kpi.mql, value: k.mql, note: W.kpi.mqlNote, href: "/leads?view=mql", icon: "leads" as const },
     { label: W.kpi.oneStep, value: k.oneStep, note: oneStepNote(k.parts, k.oneStep), href: "/leads?view=one_step_away", icon: "contacts" as const },
@@ -92,7 +95,9 @@ async function Kpis() {
 
 async function PrioritySignals() {
   const scope = await getScopeCountry();
-  const { total, rows } = await getPriorityWidget(scope);
+  const pr = await readOrTimeout(getPriorityWidget(scope));
+  if (pr === TIMED_OUT) return <TimeoutNotice label="the Priority signals" />;
+  const { total, rows } = pr;
   const columns: Column<SignalDetail>[] = [
     {
       key: "account",
@@ -154,7 +159,7 @@ async function PrioritySignals() {
         howToRead={[
           { term: W.cols.account, text: "The account the signal is about, with its country. Only reviewed Priority signals are listed, the first 5; All signals shows the rest." },
           { term: W.cols.type, text: "The kind of signal, such as a new dock, money or a contact move." },
-          { term: W.whatHappened, text: "What happened, an AI line on why it matters when one is written, then the evidence word and the day it happened." },
+          { term: W.whatHappened, text: "The signal, the AI-written insight when one is written, then the evidence word and the day it happened." },
           { term: W.cols.action, text: "The next step for that account. A money signal opens its tender; a signal with no account goes to Match review." },
         ]}
       />
@@ -166,7 +171,8 @@ async function PrioritySignals() {
 
 async function SignalsWeekly() {
   const scope = await getScopeCountry();
-  const weeks = await getSignalsWeekly(scope);
+  const weeks = await readOrTimeout(getSignalsWeekly(scope));
+  if (weeks === TIMED_OUT) return <TimeoutNotice label="the signals by week" />;
   const total = weeks.reduce((a, w) => a + w.count, 0);
   const data = weeks.map((w) => ({ label: formatDay(w.weekStart).replace(/ \d{4}$/, ""), value: w.count }));
   return (
@@ -181,7 +187,8 @@ async function SignalsWeekly() {
 
 async function ByCountry() {
   const scope = await getScopeCountry();
-  const rows = await getCountryWidget(scope);
+  const rows = await readOrTimeout(getCountryWidget(scope));
+  if (rows === TIMED_OUT) return <TimeoutNotice label="the countries" />;
   const bars = rows
     .map((r) => ({ key: r.code, label: r.name, href: `/countries/${r.code}`, value: r.djiVerified + r.djiNotVerified }))
     .filter((r) => r.value > 0)
@@ -210,7 +217,9 @@ function RailSection({ title, icon, count, children, link }: { title: string; ic
 
 async function OneStep() {
   const scope = await getScopeCountry();
-  const { total, rows } = await getOneStepWidget(scope);
+  const os = await readOrTimeout(getOneStepWidget(scope));
+  if (os === TIMED_OUT) return <TimeoutNotice label="the leads with 1 criterion missing" />;
+  const { total, rows } = os;
   return (
     <RailSection title={W.oneStepTitle} icon="leads" count={total} link={{ href: "/leads?view=one_step_away", label: W.allLeads }}>
       {rows.length === 0 ? <Small>{W.noOneStep}</Small> : null}
@@ -224,27 +233,31 @@ async function OneStep() {
   );
 }
 
-/** "Pending review" (board V8_Dashboard): accounts with items added automatically (owner decision 23), then the Review queue counts. */
+/**
+ * "Pending review" (board V8_Dashboard): accounts with items added automatically (owner decision 23), then what is
+ * pending review in the Scope country, in the same units and numbers as the Review queue tabs (S-local-80).
+ */
 async function Waiting() {
   const scope = await getScopeCountry();
-  const [c, pending] = await Promise.all([getWaitingCounts(scope), listAccountsWithPendingBatches()]);
-  const rows = pending.filter((p) => !scope || p.countryCode === scope).sort((a, b) => b.items - a.items || a.accountName.localeCompare(b.accountName));
+  const wr = await readOrTimeout(getWaitingWidget(scope));
+  if (wr === TIMED_OUT) return <TimeoutNotice label="the review counts" />;
+  const { counts, auto } = wr;
   return (
-    <Card title={AW.pendingReview} icon={<Icon name="review" size={16} />} action={<Small>{n(rows.length)}</Small>}>
+    <Card title={AW.pendingReview} icon={<Icon name="review" size={16} />} action={<Small>{n(auto.total)}</Small>}>
       <div className={s.railBody}>
-        {rows.length === 0 ? <Small>{AW.dashboard.empty}</Small> : null}
-        {rows.slice(0, 5).map((r) => (
+        {auto.rows.length === 0 ? <Small>{AW.dashboard.empty}</Small> : null}
+        {auto.rows.map((r) => (
           <div key={r.accountId} className={s.railItem}>
             <Link href={`/accounts/${r.accountId}`}>{r.accountName}</Link>
             <Small>{AW.dashboard.items(r.items)}</Small>
           </div>
         ))}
-        {rows.length > 0 ? <Small>{AW.dashboard.note}</Small> : null}
+        {auto.rows.length > 0 ? <Small>{AW.dashboard.note}</Small> : null}
       </div>
       <Stack gap={1}>
-        <TextLink href="/pending-review">{AW.dashboard.all}</TextLink>
+        <TextLink href="/review?tab=auto">{AW.dashboard.all}</TextLink>
         <TextLink href="/review">{W.openReview}</TextLink>
-        <Small>{waitingLine(c)}</Small>
+        <Small>{counts.ok ? reviewCountSentence(counts.tabs) : counts.message}</Small>
       </Stack>
     </Card>
   );
@@ -252,7 +265,9 @@ async function Waiting() {
 
 async function Editions() {
   const scope = await getScopeCountry();
-  const { rows, total } = await getEditionsWidget(scope);
+  const ed = await readOrTimeout(getEditionsWidget(scope));
+  if (ed === TIMED_OUT) return <TimeoutNotice label="the upcoming editions" />;
+  const { rows, total } = ed;
   return (
     <RailSection title={W.editionsTitle} icon="events" count={total} link={{ href: "/events", label: W.allEvents }}>
       {rows.length === 0 ? <Small>{EW.noUpcoming}</Small> : null}
@@ -272,7 +287,8 @@ async function Editions() {
 
 async function Kundlis() {
   const scope = await getScopeCountry();
-  const k = await getKundliWidget(scope);
+  const k = await readOrTimeout(getKundliWidget(scope));
+  if (k === TIMED_OUT) return <TimeoutNotice label="the Kundlis" />;
   const generated = k.ready + k.changedTotal;
   const head = generated === 0 ? W.kundliNone : `${[W.kundliReady(k.ready), k.changedTotal ? W.kundliChanged(k.changedTotal) : null].filter(Boolean).join(", ")}.`;
   return (
@@ -320,7 +336,7 @@ export function DashboardPanel() {
         <PrioritySignals />
       </Widget>
       <CardGrid cols={4}>
-        <Widget label="the leads one step away">
+        <Widget label="the leads with 1 criterion missing">
           <OneStep />
         </Widget>
         <Widget label="the review counts">

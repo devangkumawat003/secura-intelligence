@@ -171,7 +171,7 @@ export async function acceptWithPersonAction(input: z.input<typeof acceptWithPer
     const { accountId, answerIds, edits, person } = parsed.data;
     const group = await loadGroup(accountId, answerIds);
     if (typeof group === "string") return { ok: false, message: group };
-    if (group.question !== "people") return { ok: false, message: "Only a Who leads suggestion takes a person." };
+    if (group.question !== "people") return { ok: false, message: "Only a Champion suggestion takes a person." };
     const role = typeof edits.role === "string" ? edits.role : typeof group.fields.role === "string" ? group.fields.role : null;
     const who = await personFor(accountId, group, person, role);
     if (!who.ok) return who;

@@ -61,7 +61,7 @@ export function FactRows({ facts, canDecide, country, extra }: { facts: CountryF
               {f.ruleLevel ? `${RULE_LEVEL_WORDS[f.ruleLevel].label}. ` : ""}
               {f.fact}
             </span>
-            {f.whoDecides ? <Small>Who decides: {f.whoDecides}</Small> : null}
+            {f.whoDecides ? <Small>Approvers: {f.whoDecides}</Small> : null}
             {f.meansForUs ? <Small>{f.meansForUs}</Small> : null}
             <SourceLine quote={f.quote} page={f.page} country={country} />
             {f.status === "proposed" ? (

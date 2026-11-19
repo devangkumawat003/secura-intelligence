@@ -1,7 +1,7 @@
 /**
  * Apollo-found buying-committee people into the app (owner, 3 Nov 2026: "chiefs and drone roles first"; names and titles
  * only, no contact details). Mentions before records:
- *   1. the list is saved once as a pasted-text source "Apollo.io people search …" (tier weak: vendor data never proves a fact);
+ *   1. the list is saved once as a pasted-text source "Apollo.io people search …" (asked Weak; since S-local-81 the DB saves pasted text Strong);
  *   2. each name is marked on that text (add_mention, exact position in our own text);
  *   3. an existing person with the same name at the same agency (or the same name with no job) is linked; otherwise
  *      create_person from the mention + add_employment with Apollo's title, NOT verified (a public page must confirm it).

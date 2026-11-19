@@ -227,7 +227,9 @@ export async function saveRendered(
  * taken as English and skipped.
  */
 export async function backfillRegisterExtras(opts: { limit: number }, db: Db = jobDb()): Promise<{ checked: number; scored: number; translated: number; costUsd: number }> {
-  const { data: recs } = await db.from("register_record").select("source_item_id, title").limit(2000);
+  // At most 1,000 records a run (PostgREST's cap; `.limit(2000)` returned 1,000 anyway). Newest first.
+  const { data: recs, error: recsError } = await db.from("register_record").select("source_item_id, title").order("source_item_id", { ascending: false }).limit(1000);
+  if (recsError) throw new Error(`register records: ${recsError.message}`);
   const ids = (recs ?? []).map((r) => r.source_item_id);
   const [triage, trans] = await Promise.all([
     ids.length ? db.from("page_triage").select("source_item_id, judge_score").in("source_item_id", ids) : Promise.resolve({ data: [] as { source_item_id: string; judge_score: number | null }[] }),

@@ -102,7 +102,7 @@ export async function runResearch(
   if (usage0.monthUsd >= budget.monthlyUsd) return none("skipped", `This month's AI budget is used up (${usage0.monthUsd.toFixed(2)} of ${budget.monthlyUsd} USD).`);
   const prompt = await livePrompt(db, "research");
   const model = modelFor(provider.config, "research", prompt.model);
-  if (!model) return none("skipped", "No model is set for the research assistant (AI_MODEL_AGENT).");
+  if (!model) return none("skipped", "AI is not set up for this step. An admin sets it in Settings \u203a AI features.");
   const runId = await beginRun(db, { step: "research", promptVersionId: prompt.id, model, accountId: input.accountId, trigger: input.trigger });
   const system = `${prompt.body}\n\n## Playbook\n${playbookText(input.playbook)}`;
   const tools = availableTools({ newsOn: input.newsOn, firecrawlOn: input.firecrawlOn ?? false });

@@ -5,7 +5,7 @@ import { listAppUsers } from "@/modules/admin/server";
 import { CONFIDENCE_LABELS, DFR_STAGES, factSentence, factWhen } from "@/modules/claims";
 import { APPROACHABLE_CONTACT_STATUSES, CONTACT_STATUSES } from "@/modules/champions";
 import { requireUser } from "@/shared/auth/session";
-import { selectAll } from "@/shared/paging";
+import { inChunks as sharedInChunks, selectAll } from "@/shared/paging";
 import { createClient } from "@/shared/supabase/server";
 import { checkApproachable, currentJob } from "../rules/approachable";
 import { DEFAULT_LEAD_PARAMS, leadCandidate, type DockClaimInput, type LeadParams } from "../rules/qualification";
@@ -86,11 +86,7 @@ const dockSentence = (d: z.infer<typeof dockRow>, accountName: string) =>
  * An `in` filter over many ids, 150 at a time: thousands of uuids in one request address are refused (owner
  * decision 25 made ~2,900 accounts Tier 1–2).
  */
-async function inChunks<T>(ids: string[], read: (part: string[]) => Promise<T[]>): Promise<T[]> {
-  const out: T[] = [];
-  for (let i = 0; i < ids.length; i += 150) out.push(...(await read(ids.slice(i, i + 150))));
-  return out;
-}
+const inChunks = <T>(ids: string[], read: (part: string[]) => Promise<T[]>): Promise<T[]> => sharedInChunks(ids, read, { size: 150, parallel: 1 });
 
 /**
  * The live params of rule 9.12 (`rule_version 'lead'`, S-local-64) and the job check (`'recheck'.employmentMonths`),
@@ -122,10 +118,11 @@ async function loadLeadParams(supabase: Supabase): Promise<LeadParams> {
 const utcDate = (iso: string | null) => (iso ? new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso) : null);
 
 async function loadStandings(supabase: Supabase, onlyAccountId?: string): Promise<{ candidates: LeadCandidateView[]; almost: LeadCandidateView[] }> {
-  // NFR-12: every Tier 1/2 agency, page by page (PostgREST stops each request at 1000 rows).
+  // NFR-12: every Tier 1/2 agency, page by page (PostgREST stops each request at 1000 rows). One agency is checked
+  // whatever its tier (S-local-77: a Tier 3 account with a DJI dock and a contact is one step away, missing the tier).
   const profiles = await selectAll((from, to) => {
-    const q = supabase.from("v_dfr_account_profile").select("account_id, canonical_name, country_code, parent_account_id, tier, dock_stage").in("tier", [1, 2]);
-    return (onlyAccountId ? q.eq("account_id", onlyAccountId) : q).order("account_id").range(from, to);
+    const q = supabase.from("v_dfr_account_profile").select("account_id, canonical_name, country_code, parent_account_id, tier, dock_stage");
+    return (onlyAccountId ? q.eq("account_id", onlyAccountId) : q.in("tier", [1, 2])).order("account_id").range(from, to);
   }, { what: "agencies" });
   const accounts = z.array(profileRow).parse(profiles);
   if (accounts.length === 0) return { candidates: [], almost: [] };
@@ -135,7 +132,7 @@ async function loadStandings(supabase: Supabase, onlyAccountId?: string): Promis
   const [docks, champions, suppression, openLeads, params] = await Promise.all([
     inChunks(subjectIds, (part) => selectAll((from, to) => supabase.from("claim").select("id, subject_account_id, confidence, confidence_override, value, event_date, date_precision, stage").eq("claim_type", "dock_deployment").neq("status", "archived").in("subject_account_id", part).order("id").range(from, to), { what: "dock facts" })),
     inChunks(ids, (part) => selectAll((from, to) => supabase.from("champion").select("id, agency_account_id, person_id, contact_status, employment_id, person(full_name, merged_into_id)").in("agency_account_id", part).order("id").range(from, to), { what: "champions" })),
-    selectAll((from, to) => supabase.from("v_suppression_effective").select("account_id, email").range(from, to), { what: "suppression rows" }),
+    selectAll((from, to) => supabase.from("v_suppression_effective").select("account_id, email").order("account_id").order("suppression_id").range(from, to), { what: "suppression rows" }),
     selectAll((from, to) => {
       const q = supabase.from("lead").select("account_id").neq("status", "disqualified");
       return (onlyAccountId ? q.eq("account_id", onlyAccountId) : q).order("account_id").range(from, to);

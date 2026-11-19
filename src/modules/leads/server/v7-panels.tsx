@@ -31,7 +31,7 @@ import { LEAD_WORDS, PRIORITY_WORDS, V7_LEAD_WORDS as W } from "@/shared/ui/word
 import { LEAD_STATES, type BoardColumnKey, type LeadState } from "../rules/board-column";
 import type { LeadMissingPart } from "../rules/qualification";
 import { DisqualifyButton, QualifyButton, UndoDisqualifyButton, type QualifyChoice } from "../ui/v7-lead-actions";
-import { LEAD_SORT_KEYS, canQualifyLeads, getLeadBoard, listLeads, type LeadBoardRow, type LeadListRow, type LeadSortKey } from "./board";
+import { LEAD_SORT_KEYS, canQualifyLeads, getLeadBoard, listLeadIds, listLeads, type LeadBoardRow, type LeadListRow, type LeadSortKey } from "./board";
 import { getLeadsPage } from "./queries";
 
 type SP = Record<string, string | string[] | undefined>;
@@ -118,11 +118,8 @@ function columns(canQualify: boolean, auto: Map<string, PendingAutoQualified>): 
       key: "tier",
       header: W.columns.tier,
       cell: (r) => (
-        // Tier on its own line, the score under it (no "Tier 1 · 100" chain).
-        <span style={{ display: "flex", flexDirection: "column", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
-          <span>{W.tierShort(r.tier)}</span>
-          {r.tier !== null && r.score !== null ? <Small>{W.score(r.score)}</Small> : null}
-        </span>
+        // Tier only: since decision 25 there are two scores (Fit, Intent), shown on the account's Score card.
+        <span style={{ whiteSpace: "nowrap" }}>{W.tierShort(r.tier)}</span>
       ),
     },
     { key: "evidence", header: W.columns.evidence, sortable: false, cell: (r) => <EvidenceLine value={r.evidence} /> },
@@ -158,12 +155,8 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
     listScopeCountries(),
     canQualifyLeads(),
   ]);
-  const candidateIds = new Set<string>();
-  if (canQualify && list.counts.candidate > 0) {
-    // Candidates of the whole scope (not only this page) can be qualified.
-    const all = await listLeads({ scopeCountry: scope, view: "candidate", country: "", owner: "", tier: "", q: "", offset: 0, limit: 200 });
-    for (const r of all.rows) candidateIds.add(r.accountId);
-  }
+  // Candidates of the whole scope (every one, not only this page or the first 200) can be qualified.
+  const candidateIds = new Set(canQualify && list.counts.candidate > 0 ? await listLeadIds(scope, "candidate") : []);
   const [choices, auto] = await Promise.all([
     canQualify ? qualifyChoices(candidateIds) : Promise.resolve([]),
     // MQLs the Auto-accept job qualified and nobody kept or undid yet (owner decision 23, board V8_Leads).

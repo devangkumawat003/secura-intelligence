@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   addEvidence,
+  addItem,
   cleanupRun,
   created,
   expectData,
@@ -20,10 +21,11 @@ import {
 
 /**
  * S-local-11: sources that are not web pages (pasted text, files, team notes).
- * Internal addresses, same text twice = same item, team notes always Weak and
- * signed, the event path (mention → series → edition → appearance) from a
- * pasted text, and a team-note fact that an approver sets Proven by hand,
- * after which create_champion works.
+ * Internal addresses, same text twice = same item, team notes Primary and
+ * signed (S-local-81, owner 19 Nov 2026; were always Weak), the event path
+ * (mention → series → edition → appearance) from a pasted text, a team-note
+ * fact that is Verified on its own, and a Weak-only fact that an approver sets
+ * Verified by hand, after which create_champion works.
  */
 
 const hashOf = (text: string) => createHash("sha256").update(text, "utf8").digest("hex");
@@ -98,13 +100,13 @@ describe.skipIf(!runDbTests)("S-local-11: non-web sources", () => {
     expect(error?.code).toBe("22023");
   });
 
-  it("a team note is always Weak, never the agency's own page, and signed by its author", async () => {
-    const row = await addText(member, "team_note", `Met her at booth ${token()}`, "primary");
+  it("a team note is Primary (S-local-81), never the agency's own page, and signed by its author", async () => {
+    const row = await addText(member, "team_note", `Met her at booth ${token()}`, "weak");
     const item = expectData(
       await member.from("source_item").select("tier, is_primary_publisher, written_by").eq("id", row.item_id).single(),
       "read note",
     );
-    expect(item).toEqual({ tier: "weak", is_primary_publisher: false, written_by: await userIdOf("member") });
+    expect(item).toEqual({ tier: "primary", is_primary_publisher: false, written_by: await userIdOf("member") });
   });
 
   it("a team note needs a signed-in author (the service key cannot write one)", async () => {
@@ -181,7 +183,7 @@ describe.skipIf(!runDbTests)("S-local-11: non-web sources", () => {
     expect(profile).toContainEqual({ item_kind: "appearance", item_id: appearance });
   });
 
-  it("a fact backed only by a team note stays Not proven until an approver sets it Proven; then a champion can be created", async () => {
+  it("a fact backed only by a signed team note is Verified (S-local-81); a champion can be created from it", async () => {
     const account = await newAccount(member);
     const person = await newPerson(member);
     const note = await addText(member, "team_note", `Captain leads the drone unit; met at booth ${token()}`);
@@ -192,6 +194,26 @@ describe.skipIf(!runDbTests)("S-local-11: non-web sources", () => {
       p_value: { roleTitle: "Drone unit lead", proofType: "speaking" },
     });
     await addEvidence(member, claim, note.item_id, "supports", "Captain leads the drone unit");
+    expect((await readClaim(member, claim)).confidence).toBe("verified");
+    const champion = expectData(
+      await member.rpc("create_champion", { p_person_id: person, p_agency_account_id: account, p_evidence_claim_id: claim }),
+      "create_champion",
+    );
+    mine.champions.add(champion);
+    expect(champion).toMatch(/^[0-9a-f-]{36}$/);
+  });
+
+  it("a fact backed only by a Weak source stays Single weak source until an approver sets it Verified (S-local-11 override kept)", async () => {
+    const account = await newAccount(member);
+    const person = await newPerson(member);
+    const weak = await addItem(member, `s11/weak-host/${token()}`, "weak"); // a host the owner listed as Weak
+    const claim = await newClaim(member, {
+      p_claim_type: "person_role",
+      p_subject_account_id: account,
+      p_subject_person_id: person,
+      p_value: { roleTitle: "Drone unit lead", proofType: "speaking" },
+    });
+    await addEvidence(member, claim, weak.item_id, "supports", "Captain leads the drone unit");
     expect((await readClaim(member, claim)).confidence).toBe("single_weak_source");
 
     const refused = await member.rpc("create_champion", { p_person_id: person, p_agency_account_id: account, p_evidence_claim_id: claim });

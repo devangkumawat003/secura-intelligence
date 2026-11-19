@@ -22,6 +22,7 @@
  */
 import { computeConfidence, dockWordsIn, type Confidence, type DfrStage, type SourceTier } from "@/modules/claims";
 import { DEFAULT_SIGNAL_PRIORITY_PARAMS, signalPriority, type SignalPriorityParams, type SignalPriorityRule } from "@/modules/recommendations";
+import { productOf } from "@/shared/dock-models";
 import { foldName } from "@/shared/name-fold";
 import { draftFromGroup, normalizeStage, proofWords, readAnswerDate, type AnswerGroup, type FieldValue, type ReviewQuestion, type VerifierVerdict } from "./answers";
 
@@ -209,12 +210,13 @@ function leadOrder(a: AnswerGroup, b: AnswerGroup): number {
 
 /**
  * A dock fact counts as a dock for priority only like auto-accept's `looksLikeDock` (extraction): its words name a
- * dock, drone-in-a-box or dock-only aircraft, and any model it gives does too. "DJI M30" or "Mavic" alone is a drone.
+ * dock or drone-in-a-box (never an aircraft alone: owner, 19 Nov 2026), and any model it gives is a dock or a
+ * dock-only aircraft. "DJI M30", "Mavic" or "Matrice 3TD" alone is a drone.
  */
 function namesADock(groups: readonly AnswerGroup[], model: unknown): boolean {
   if (dockWordsIn(groups.map((g) => proofWords(g.answers)).join(" ")).length === 0) return false;
   const m = typeof model === "string" ? model.trim() : "";
-  return !m || dockWordsIn(m).length > 0;
+  return !m || dockWordsIn(m).length > 0 || productOf(m)?.kind === "dji_dock_aircraft";
 }
 
 /** When the fact happened, for the 9.15 recency windows: its stated month, else the newest page date. Never "now". */

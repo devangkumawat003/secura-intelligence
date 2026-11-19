@@ -26,13 +26,19 @@ describe.skipIf(!runDbTests)("V7-3 signals, watch and notifications", { timeout:
   const changeIds: string[] = [];
   let accountId = "";
   let djiDock = "";
+  let oldDock = "";
 
   beforeAll(async () => {
     [member, approver] = await Promise.all([signInAs("member"), signInAs("approver")]);
     accountId = await newAccount(member, { name: `Signal agency ${token()}`, country: CC });
     djiDock = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: accountId, p_value: { vendor: "DJI", model: "Dock 3", count: 1 } });
-    const page = await addItem(member, `v7-3/dock/${token()}`, "primary");
+    // S-local-77: a dock is "new" by when it happened (event date, else the proof page's publish date), never the save day.
+    const page = await addItem(member, `v7-3/dock/${token()}`, "primary", undefined, new Date().toISOString().slice(0, 10));
     await addEvidence(member, djiDock, page.item_id, "supports", "The agency operates one DJI Dock 3.");
+    // Accepted today, but the page says it happened two years ago: not a new dock.
+    oldDock = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: accountId, p_value: { vendor: "DJI", model: "Dock 2", count: 2, site: "North station" } });
+    const oldPage = await addItem(member, `v7-3/old-dock/${token()}`, "primary", undefined, new Date(Date.now() - 730 * 86_400_000).toISOString().slice(0, 10));
+    await addEvidence(member, oldDock, oldPage.item_id, "supports", "Two DJI Dock 2 units cover the north station.");
     const rival = await newClaim(member, { p_claim_type: "dock_deployment", p_subject_account_id: accountId, p_value: { vendor: "Skydio", model: "Dock for X10", count: 1 } });
     const page2 = await addItem(member, `v7-3/rival/${token()}`, "primary");
     await addEvidence(member, rival, page2.item_id, "supports", "A Skydio dock is on the roof.");
@@ -75,6 +81,7 @@ describe.skipIf(!runDbTests)("V7-3 signals, watch and notifications", { timeout:
     const rows = expectData(await member.from("v_signal_live").select("signal_key, signal_type, reviewed, priority, priority_rule, detail").eq("account_id", accountId), "v_signal") as ViewRow[];
     const by = new Map(rows.map((r) => [r.signal_key, r]));
     expect(by.get(`claim:${djiDock}`)).toMatchObject({ signal_type: "new_dock", priority: true, priority_rule: "new_verified_dji_dock" });
+    expect(by.get(`claim:${oldDock}`)).toMatchObject({ signal_type: "new_dock", priority: false, priority_rule: null });
     const competitor = rows.find((r) => r.signal_type === "competitor");
     expect(competitor?.priority).toBe(false);
     expect(by.get(`change:${changeIds[0]}`)).toMatchObject({ signal_type: "stage_moved", priority: true, priority_rule: "stage_moved_up" });

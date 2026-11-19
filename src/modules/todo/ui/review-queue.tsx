@@ -1,7 +1,7 @@
 import "server-only";
 import Link from "next/link";
 import { AGENCY_TYPES, AGENCY_TYPE_LABELS } from "@/modules/accounts";
-import { listReviewQueue } from "@/modules/accounts/server";
+import { AddedAutomaticallyTable, listReviewQueue } from "@/modules/accounts/server";
 import { listAppUsers } from "@/modules/admin/server";
 import { listCameBack } from "@/modules/blocking/server";
 import { listUnreadableBySource, retryUnreadablePagesAction } from "@/modules/collectors/server";
@@ -11,6 +11,7 @@ import {
   DataTable,
   Drawer,
   EmptyState,
+  Banner,
   Field,
   Input,
   LinkButton,
@@ -27,17 +28,19 @@ import {
   type Column,
 } from "@/shared/kit";
 import { countryName, getScopeCountry } from "@/shared/shell/scope";
-import { BLOCK_TARGET_WORDS } from "@/shared/ui/words";
+import { BLOCK_TARGET_WORDS, matchStrength } from "@/shared/ui/words";
 import { V7_REVIEW_WORDS as W } from "@/shared/ui/words-v7-admin";
 import { EVENT_REVIEW_WORDS as EW } from "@/shared/ui/words-v8-events";
-import { countPendingEventRows, listEditionsWithPendingRows, type EditionPendingCount } from "@/modules/events/server";
+import { listEditionsWithPendingRows, type EditionPendingCount } from "@/modules/events/server";
 import { countDataCheckIssues, DataQualityTable } from "@/modules/checks/server";
 import { DATA_CHECK_WORDS as DW } from "@/shared/ui/words-checks";
-import { getPendingName, getReviewTabCounts, listAddedByHand, listMatchCountries, type MatchCountryRow, type AddedByHandRow } from "../server/review-queue";
+import { getReviewCounts, type ReviewCounts, type ReviewTabKey } from "@/shared/review-counts";
+import { REVIEW_COUNT_WORDS as RW } from "@/shared/ui/words-review-counts";
+import { firstPendingNameKey, getPendingName, listAddedByHand, listMatchCountries, type MatchCountryRow, type AddedByHandRow } from "../server/review-queue";
 import { createNameFormAction, decideCameBackFormAction, dismissNameFormAction, linkNameFormAction } from "../server/review-actions";
 
 type SP = Record<string, string | string[] | undefined>;
-const TABS = ["suggestions", "match", "errors", "came-back", "by-hand", "events", "checks"] as const;
+const TABS = ["suggestions", "auto", "match", "errors", "came-back", "events", "by-hand", "checks"] as const;
 type Tab = (typeof TABS)[number];
 const NO_COUNTRY = "none";
 
@@ -45,49 +48,63 @@ const tabHref = (t: Tab) => (t === "suggestions" ? "/review" : `/review?tab=${t}
 const cname = (c: string | null | undefined) => (c ? countryName(c) : W.unknownCountry);
 const KIND_WORDS: Record<string, string> = { web: "Web page", pasted_text: "Pasted text", file: "File", team_note: "Team note" };
 
-/** `/review` (boards V7_Review, V7_ReviewMatch, V7_ReviewErrors, V7_ReviewCameBack). Render inside <Suspense>. */
+/**
+ * `/review` (boards V7_Review, V7_ReviewMatch, V7_ReviewErrors, V7_ReviewCameBack). Render inside <Suspense>.
+ * Every pending-review tab's number comes from `getReviewCounts(scope)` (S-local-80), the same call as the sidebar
+ * badge, the bell and the Dashboard, and each list below reads with the same Scope filter, so the numbers agree.
+ * A count that could not be read shows a banner and no number, never 0.
+ */
 export async function ReviewQueueView({ searchParams }: { searchParams: SP }) {
   const lp = listParams("/review", searchParams);
   const tab: Tab = (TABS as readonly string[]).includes(lp.get("tab")) ? (lp.get("tab") as Tab) : "suggestions";
   const scope = await getScopeCountry();
-  const [counts, errors, eventRows, checkIssues] = await Promise.all([getReviewTabCounts(scope), listUnreadableBySource(scope), countPendingEventRows(), countDataCheckIssues()]);
+  const [counts, checkIssues] = await Promise.all([getReviewCounts(scope), countDataCheckIssues()]);
+  const c = (k: ReviewTabKey) => (counts.ok ? counts.tabs[k] : undefined);
 
   const views = [
-    { label: W.tabs.suggestions, href: tabHref("suggestions"), count: counts.suggestions, active: tab === "suggestions" },
-    { label: W.tabs.match, href: tabHref("match"), count: counts.match, active: tab === "match" },
-    { label: W.tabs.errors, href: tabHref("errors"), count: errors.total, active: tab === "errors" },
-    { label: W.tabs.cameBack, href: tabHref("came-back"), count: counts.cameBack, active: tab === "came-back" },
-    { label: W.tabs.byHand, href: tabHref("by-hand"), count: counts.byHand, active: tab === "by-hand" },
+    { label: W.tabs.suggestions, href: tabHref("suggestions"), count: c("suggestions"), active: tab === "suggestions" },
+    { label: RW.tabs.auto, href: tabHref("auto"), count: c("auto"), active: tab === "auto" },
+    { label: W.tabs.match, href: tabHref("match"), count: c("match"), active: tab === "match" },
+    { label: W.tabs.errors, href: tabHref("errors"), count: c("errors"), active: tab === "errors" },
+    { label: W.tabs.cameBack, href: tabHref("came-back"), count: c("cameBack"), active: tab === "came-back" },
     // S-local-63: event rows research added, pending review.
-    { label: EW.queue.tab, href: tabHref("events"), count: eventRows, active: tab === "events" },
-    // S-local-65: nightly data checks that found something (count = checks, not rows).
+    { label: EW.queue.tab, href: tabHref("events"), count: c("events"), active: tab === "events" },
+    // A list of what people added, not a queue: no count.
+    { label: W.tabs.byHand, href: tabHref("by-hand"), active: tab === "by-hand" },
+    // S-local-65: nightly data checks that found something (count = checks, all countries; not part of the badge).
     { label: DW.tab, href: tabHref("checks"), count: checkIssues, active: tab === "checks" },
   ];
+  const ctx: Ctx = { lp, scope, views, counts };
 
-  if (tab === "match") return <MatchTab lp={lp} scope={scope} views={views} />;
-  if (tab === "errors") return <ErrorsTab lp={lp} views={views} sources={errors.sources} total={errors.total} />;
-  if (tab === "came-back") return <CameBackTab views={views} />;
-  if (tab === "by-hand") return <ByHandTab lp={lp} views={views} />;
-  if (tab === "events") return <EventsTab lp={lp} views={views} />;
-  if (tab === "checks") return <ChecksTab lp={lp} views={views} />;
-  return <SuggestionsTab lp={lp} scope={scope} views={views} />;
+  if (tab === "auto") return <AutoTab ctx={ctx} />;
+  if (tab === "match") return <MatchTab ctx={ctx} />;
+  if (tab === "errors") return <ErrorsTab ctx={ctx} />;
+  if (tab === "came-back") return <CameBackTab ctx={ctx} />;
+  if (tab === "by-hand") return <ByHandTab ctx={ctx} />;
+  if (tab === "events") return <EventsTab ctx={ctx} />;
+  if (tab === "checks") return <ChecksTab ctx={ctx} />;
+  return <SuggestionsTab ctx={ctx} />;
 }
 
 type Views = Parameters<typeof QuickViews>[0]["items"];
 type LP = ReturnType<typeof listParams>;
+type Ctx = { lp: LP; scope: string | null; views: Views; counts: ReviewCounts };
 
-function Header({ intro, actions, views }: { intro: string; actions?: React.ReactNode; views: Views }) {
+function Header({ intro, actions, ctx }: { intro: string; actions?: React.ReactNode; ctx: Ctx }) {
   return (
     <>
       <PageHeader title={W.title} description={intro} actions={actions} />
-      <QuickViews items={views} />
+      <QuickViews items={ctx.views} />
+      {ctx.counts.ok ? null : <Banner title={RW.couldNotCountShort}>{ctx.counts.message}</Banner>}
+      {ctx.scope ? <Small>{RW.scopeNote(countryName(ctx.scope))}</Small> : null}
     </>
   );
 }
 
 /* ---------------- AI suggestions ---------------- */
 
-async function SuggestionsTab({ lp, scope, views }: { lp: LP; scope: string | null; views: Views }) {
+async function SuggestionsTab({ ctx }: { ctx: Ctx }) {
+  const { lp, scope, counts } = ctx;
   const q = await listReviewQueue({ page: lp.page, country: scope, sort: "most" });
   const first = q.rows[0];
   const columns: Column<(typeof q.rows)[number]>[] = [
@@ -101,13 +118,13 @@ async function SuggestionsTab({ lp, scope, views }: { lp: LP; scope: string | nu
       ),
     },
     { key: "country", header: W.cols.country, cell: (r) => r.countryName || W.unknownCountry },
-    { key: "pending", header: W.cols.pending, align: "right", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.openAnswers.toLocaleString("en-GB")}</span> },
+    { key: "pending", header: W.tabs.suggestions, align: "right", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.openAnswers.toLocaleString("en-GB")}</span> },
   ];
   return (
     <Stack gap={5}>
       <Header
-        intro={W.intro}
-        views={views}
+        intro={counts.ok ? `${W.intro} ${RW.suggestionsLine(counts.tabs.suggestions, counts.suggestions)}` : W.intro}
+        ctx={ctx}
         actions={
           <>
             <LinkButton href="/add-page">{W.addPage}</LinkButton>
@@ -125,9 +142,9 @@ async function SuggestionsTab({ lp, scope, views }: { lp: LP; scope: string | nu
         empty={<EmptyState title={W.emptySuggestions} />}
         foot={<Pager page={q.page} pageSize={q.pageSize} total={q.total} hrefFor={(p) => lp.href({ page: p })} sortNote={W.sortMost.toLowerCase()} />}
         howToRead={[
-          { term: W.cols.account, text: "An account with AI suggestions pending review, the most first. Click it to review that account; each suggestion shows its quote on the saved page." },
+          { term: W.cols.account, text: "An account with AI suggestions pending review, the most first. The tab's number counts these accounts. Click it to review that account; each suggestion shows its quote on the saved page." },
           { term: W.cols.country, text: "The account's country." },
-          { term: W.cols.pending, text: "AI suggestions on that account that no one has accepted or rejected yet. Accepting a suggestion is the only way a fact reaches any other screen." },
+          { term: W.tabs.suggestions, text: "AI suggestions on that account that no one has accepted or rejected yet (contact status suggestions are confirmed on the contact). The account's review page joins the same suggestions into facts: \"6 facts from 23 AI suggestions\"." },
         ]}
       />
     </Stack>
@@ -138,12 +155,22 @@ async function SuggestionsTab({ lp, scope, views }: { lp: LP; scope: string | nu
 
 const matchHref = (lp: LP, country: string, key: string) => lp.href({ match: key, mc: country || NO_COUNTRY });
 
-async function MatchTab({ lp, scope, views }: { lp: LP; scope: string | null; views: Views }) {
+async function MatchTab({ ctx }: { ctx: Ctx }) {
+  const { lp, scope } = ctx;
   const countries = await listMatchCountries(scope);
   const matchKey = lp.get("match");
   const mcParam = lp.get("mc");
   const mc = mcParam === NO_COUNTRY ? "" : mcParam;
-  const detail = matchKey ? await getPendingName(matchKey, mc) : null;
+  let detail = matchKey ? await getPendingName(matchKey, mc) : null;
+  // Next after each decision: Link, Create and Dismiss keep ?match=<key>; once that name is no longer waiting, the
+  // drawer opens the next name in the same country (or offers the next country) instead of "No names waiting".
+  let decided = false;
+  if (matchKey && !detail) {
+    decided = true;
+    const nextKey = await firstPendingNameKey(mc);
+    if (nextKey) detail = await getPendingName(nextKey, mc);
+  }
+  const nextCountry = countries.find((c) => c.country !== mc) ?? null;
   const first = countries[0];
   const shown = countries.slice(lp.offset, lp.offset + lp.pageSize);
   const columns: Column<MatchCountryRow>[] = [
@@ -156,7 +183,7 @@ async function MatchTab({ lp, scope, views }: { lp: LP; scope: string | null; vi
     <Stack gap={5}>
       <Header
         intro={W.introMatch}
-        views={views}
+        ctx={ctx}
         actions={
           <LinkButton href={first ? matchHref(lp, first.country, first.firstKey) : "/review?tab=match"} variant="primary" disabled={!first}>
             {W.startMatching}
@@ -177,17 +204,21 @@ async function MatchTab({ lp, scope, views }: { lp: LP; scope: string | null; vi
           { term: W.startMatching, text: "Opens the names one by one. Strong matches are suggested; a person always links, creates or dismisses." },
         ]}
       />
-      {matchKey ? <MatchDrawer lp={lp} detail={detail} /> : null}
+      {matchKey ? <MatchDrawer lp={lp} detail={detail} decided={decided} nextCountry={nextCountry} /> : null}
     </Stack>
   );
 }
 
-function MatchDrawer({ lp, detail }: { lp: LP; detail: Awaited<ReturnType<typeof getPendingName>> }) {
+function MatchDrawer({ lp, detail, decided, nextCountry }: { lp: LP; detail: Awaited<ReturnType<typeof getPendingName>>; decided: boolean; nextCountry: MatchCountryRow | null }) {
   const close = lp.href({ match: null, mc: null });
   if (!detail) {
     return (
-      <Drawer title={W.tabs.match} closeHref={close}>
-        <EmptyState title={W.emptyMatch} />
+      <Drawer
+        title={W.tabs.match}
+        closeHref={close}
+        footer={nextCountry ? <LinkButton href={matchHref(lp, nextCountry.country, nextCountry.firstKey)} variant="primary">{RW.match.nextCountry(cname(nextCountry.country))}</LinkButton> : null}
+      >
+        <EmptyState title={decided ? RW.match.lastInCountry : W.emptyMatch} />
       </Drawer>
     );
   }
@@ -224,7 +255,7 @@ function MatchDrawer({ lp, detail }: { lp: LP; detail: Awaited<ReturnType<typeof
                   <Small>
                     {" "}
                     {c.alias ? `“${c.alias}” · ` : ""}
-                    {W.match.similarity} {Math.round(c.score * 100)}%
+                    {matchStrength(c.score)}
                   </Small>
                 </span>
                 <Button type="submit">{W.match.link}</Button>
@@ -272,7 +303,9 @@ function MatchDrawer({ lp, detail }: { lp: LP; detail: Awaited<ReturnType<typeof
 
 type Sources = Awaited<ReturnType<typeof listUnreadableBySource>>["sources"];
 
-function ErrorsTab({ lp, views, sources, total }: { lp: LP; views: Views; sources: Sources; total: number }) {
+async function ErrorsTab({ ctx }: { ctx: Ctx }) {
+  const { lp } = ctx;
+  const { sources, total } = await listUnreadableBySource(ctx.scope);
   const key = (s: Sources[number]) => s.feedId ?? "none";
   const open = lp.get("source");
   const openSource = open ? sources.find((s) => key(s) === open) : undefined;
@@ -304,7 +337,7 @@ function ErrorsTab({ lp, views, sources, total }: { lp: LP; views: Views; source
   ];
   return (
     <Stack gap={5}>
-      <Header intro={W.introErrors} views={views} actions={retryForm(allIds, W.retryAll, "secondary")} />
+      <Header intro={W.introErrors} ctx={ctx} actions={retryForm(allIds, W.retryAll, "secondary")} />
       <DataTable
         columns={columns}
         rows={shown}
@@ -313,8 +346,8 @@ function ErrorsTab({ lp, views, sources, total }: { lp: LP; views: Views; source
         empty={<EmptyState title={W.emptyErrors} />}
         foot={<Pager page={lp.page} pageSize={lp.pageSize} total={sources.length} hrefFor={(p) => lp.href({ page: p })} sortNote={W.unreadableTotal(total)} />}
         howToRead={[
-          { term: W.cols.source, text: "The source that found the pages; Added by hand when no source found them. Click it to see each page and why it could not be read." },
-          { term: W.cols.country, text: "The source's country." },
+          { term: W.cols.source, text: "The first source that found the pages; Added by hand when no source found them. Click it to see each page and why it could not be read." },
+          { term: W.cols.country, text: "The source's country. The tab's number counts the unreadable pages; with a country chosen, pages no source found are counted only under All countries." },
           { term: W.cols.unreadable, text: "Pages from that source the app could not read: blocked, empty or only an image. When a site blocks the fetch, the app tries Firecrawl and then the Internet Archive copy first." },
           { term: W.retry, text: "Tries those pages again; anything still unreadable can be added by hand as pasted text or a file." },
         ]}
@@ -340,10 +373,11 @@ function ErrorsTab({ lp, views, sources, total }: { lp: LP; views: Views; source
 
 /* ---------------- Data quality (S-local-65) ---------------- */
 
-function ChecksTab({ lp, views }: { lp: LP; views: Views }) {
+function ChecksTab({ ctx }: { ctx: Ctx }) {
+  const { lp } = ctx;
   return (
     <Stack gap={5}>
-      <Header intro={DW.intro} views={views} />
+      <Header intro={DW.intro} ctx={ctx} />
       <DataQualityTable openKey={lp.get("check") || null} hrefFor={(key) => lp.href({ check: key })} />
     </Stack>
   );
@@ -351,12 +385,12 @@ function ChecksTab({ lp, views }: { lp: LP; views: Views }) {
 
 /* ---------------- Came back ---------------- */
 
-async function CameBackTab({ views }: { views: Views }) {
-  const cards = await listCameBack(100);
+async function CameBackTab({ ctx }: { ctx: Ctx }) {
+  const cards = await listCameBack(100, ctx.scope);
   if (cards.length === 0) {
     return (
       <Stack gap={5}>
-        <Header intro={W.introCameBack} views={views} />
+        <Header intro={W.introCameBack} ctx={ctx} />
         <EmptyState title={W.cameBackEmpty} action={<TextLink href="/blocked">{W.openBlocked}</TextLink>}>
           {W.cameBackEmptyBody}
         </EmptyState>
@@ -410,7 +444,7 @@ async function CameBackTab({ views }: { views: Views }) {
   ];
   return (
     <Stack gap={5}>
-      <Header intro={W.introCameBack} views={views} actions={<LinkButton href="/blocked">{W.openBlocked}</LinkButton>} />
+      <Header intro={W.introCameBack} ctx={ctx} actions={<LinkButton href="/blocked">{W.openBlocked}</LinkButton>} />
       <DataTable
         columns={columns}
         rows={cards}
@@ -429,7 +463,8 @@ async function CameBackTab({ views }: { views: Views }) {
 
 /* ---------------- Added by hand ---------------- */
 
-async function ByHandTab({ lp, views }: { lp: LP; views: Views }) {
+async function ByHandTab({ ctx }: { ctx: Ctx }) {
+  const { lp } = ctx;
   const [list, users] = await Promise.all([listAddedByHand(lp.offset, lp.pageSize), listAppUsers()]);
   const who = (id: string | null) => (id ? (users.find((u) => u.id === id)?.display_name ?? users.find((u) => u.id === id)?.email ?? "") : "");
   const columns: Column<AddedByHandRow>[] = [
@@ -449,7 +484,7 @@ async function ByHandTab({ lp, views }: { lp: LP; views: Views }) {
   ];
   return (
     <Stack gap={5}>
-      <Header intro={W.introByHand} views={views} actions={<LinkButton href="/add-page" variant="primary">{W.addPage}</LinkButton>} />
+      <Header intro={W.introByHand} ctx={ctx} actions={<LinkButton href="/add-page" variant="primary">{W.addPage}</LinkButton>} />
       <DataTable
         columns={columns}
         rows={list.rows}
@@ -470,8 +505,9 @@ async function ByHandTab({ lp, views }: { lp: LP; views: Views }) {
 
 /* ---------------- Events (S-local-63) ---------------- */
 
-async function EventsTab({ lp, views }: { lp: LP; views: Views }) {
-  const list = await listEditionsWithPendingRows();
+async function EventsTab({ ctx }: { ctx: Ctx }) {
+  const { lp } = ctx;
+  const list = await listEditionsWithPendingRows(ctx.scope);
   const shown = list.rows.slice(lp.offset, lp.offset + lp.pageSize);
   const columns: Column<EditionPendingCount>[] = [
     { key: "event", header: EW.queue.cols.event, cell: (r) => <TextLink href={`/events/${r.editionId}`}>{r.title}</TextLink> },
@@ -479,7 +515,7 @@ async function EventsTab({ lp, views }: { lp: LP; views: Views }) {
   ];
   return (
     <Stack gap={5}>
-      <Header intro={EW.queue.intro} views={views} />
+      <Header intro={EW.queue.intro} ctx={ctx} />
       <DataTable
         columns={columns}
         rows={shown}
@@ -492,6 +528,18 @@ async function EventsTab({ lp, views }: { lp: LP; views: Views }) {
           { term: EW.queue.cols.pending, text: "Speakers, attendees and exhibitors on that event pending review, each with its page and words. The most first." },
         ]}
       />
+    </Stack>
+  );
+}
+
+/* ---------------- Added automatically (owner decision 23, S-local-80) ---------------- */
+
+function AutoTab({ ctx }: { ctx: Ctx }) {
+  const { lp } = ctx;
+  return (
+    <Stack gap={5}>
+      <Header intro={RW.auto.intro} ctx={ctx} />
+      <AddedAutomaticallyTable scope={ctx.scope} page={lp.page} pageSize={lp.pageSize} offset={lp.offset} hrefFor={(p) => lp.href({ page: p })} />
     </Stack>
   );
 }

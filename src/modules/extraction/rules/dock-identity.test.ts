@@ -13,7 +13,12 @@ describe("dock-identity: a dock fact must be about a dock", () => {
     ["normal day: DJI Dock 3 named, maker + model + count + site all kept",
       [r("vendor", "DJI", "two DJI Dock 3 units"), r("model", "DJI Dock 3", "two DJI Dock 3 units"), r("count", 2, "two DJI Dock 3 units"), r("site", "Noord", "on the roof of the Noord station")], ["kept", "kept", "kept", "kept"]],
     ["DJI Dock 4 is a dock", [r("vendor", "DJI", "the zone installed a DJI Dock 4"), r("model", "DJI Dock 4", "the zone installed a DJI Dock 4")], ["kept", "kept"]],
-    ["Matrice 5TD alone names a Dock 4 aircraft", [r("vendor", "DJI", "flies a DJI Matrice 5TD"), r("model", "Matrice 5TD", "flies a DJI Matrice 5TD")], ["kept", "kept"]],
+    // Owner, 19 Nov 2026: "don't treat dock aircraft as docks".
+    ["an aircraft alone is not a dock: Matrice 5TD", [r("vendor", "DJI", "flies a DJI Matrice 5TD"), r("model", "Matrice 5TD", "flies a DJI Matrice 5TD")], ["refused", "refused"]],
+    ["an aircraft alone is not a dock: M3TD count", [r("count", 2, "two Matrice 3TD drones were bought")], ["refused"]],
+    ["an aircraft alone is not a dock: M4TD (also sold without a dock)", [r("vendor", "DJI", "the police bought DJI Matrice 4TD aircraft")], ["refused"]],
+    ["aircraft + dock word → a dock, maker DJI, aircraft as the model", [r("vendor", "DJI", "the Matrice 3TD flies from a docking station on the roof"), r("model", "Matrice 3TD", "the Matrice 3TD flies from a docking station on the roof")], ["kept", "kept"]],
+    ["aircraft + drone-in-a-box (Dutch) → a dock", [r("vendor", "DJI", "een drone-in-a-box met de DJI M4TD")], ["kept"]],
     ["drone-in-a-box words with no maker: kept", [r("vendor", "Unknown", "three drone-in-a-box stations"), r("count", 3, "three drone-in-a-box stations")], ["kept", "kept"]],
     ["drone count given as a dock count (466 such)", [r("count", 2, "The zone has bought two drones.")], ["refused"]],
     ["hand-flown DJI drone given as the dock model (305 such)", [r("vendor", "DJI", "the team flies a DJI Mavic 3T"), r("model", "Mavic 3T", "the team flies a DJI Mavic 3T")], ["refused", "refused"]],

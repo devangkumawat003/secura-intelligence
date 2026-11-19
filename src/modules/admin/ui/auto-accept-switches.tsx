@@ -18,10 +18,15 @@ async function undoRate(db: Awaited<ReturnType<typeof createClient>>): Promise<{
   const p = z.object({ pauseAboveUndoRate: z.number().min(0).max(1), pauseAfterDays: z.number().int().positive() }).safeParse(rule?.params ?? {});
   if (!p.success) return null;
   const since = new Date(Date.now() - p.data.pauseAfterDays * 86_400_000).toISOString();
-  const { data, error } = await db.from("auto_accept_batch").select("review_state").neq("review_state", "pending").gte("reviewed_at", since).limit(10_000);
-  if (error) return null;
-  const reviewed = data.filter((b) => b.review_state === "kept" || b.review_state === "undone").length;
-  const undone = data.filter((b) => b.review_state === "undone").length;
+  // Two counts (was one `.limit(10_000)` read, which PostgREST cut at 1,000 rows).
+  const head = { count: "exact" as const, head: true };
+  const [all, und] = await Promise.all([
+    db.from("auto_accept_batch").select("id", head).in("review_state", ["kept", "undone"]).gte("reviewed_at", since),
+    db.from("auto_accept_batch").select("id", head).eq("review_state", "undone").gte("reviewed_at", since),
+  ]);
+  if (all.error || und.error) return null;
+  const reviewed = all.count ?? 0;
+  const undone = und.count ?? 0;
   return { pct: reviewed ? `${Math.round((undone / reviewed) * 100)}%` : null, days: p.data.pauseAfterDays, limit: `${Math.round(p.data.pauseAboveUndoRate * 100)}%` };
 }
 

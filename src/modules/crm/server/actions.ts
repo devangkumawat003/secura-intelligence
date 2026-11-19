@@ -19,7 +19,7 @@ type DbError = { code?: string | null; message?: string | null; hint?: string | 
 
 function plain(error: DbError, fallback: string): string {
   if (error.code === "42501") return "You don't have permission to do this.";
-  if (error.hint === "no_profile") return "Set the agency type first, then the way in can be filled.";
+  if (error.hint === "no_profile") return "Set the agency type first, then the warm introduction can be filled.";
   if (error.hint === "reason_needed") return "Say why it is not useful (at least 3 characters).";
   if (error.code === "P0002") return "It was not found. Reload the page.";
   return fallback;
@@ -55,14 +55,14 @@ export async function applyWarmPathAction(input: z.input<typeof useSchema>): Pro
   try {
     await requireUser();
     const parsed = useSchema.safeParse(input);
-    if (!parsed.success) return { ok: false, message: "The way in can be at most 500 characters." };
+    if (!parsed.success) return { ok: false, message: "The warm introduction can be at most 500 characters." };
     const supabase = await createClient();
     const { error } = await supabase.rpc("use_warm_path", { p_path_id: parsed.data.pathId, p_path_in: parsed.data.pathIn ?? undefined });
-    if (error) return { ok: false, message: plain(error, "Could not use this way in. Try again.") };
+    if (error) return { ok: false, message: plain(error, "Could not use this warm introduction. Try again.") };
     revalidate();
-    return { ok: true, message: "Used as the way in." };
+    return { ok: true, message: "Used as the warm introduction." };
   } catch (err) {
-    return failed(err, "use this way in");
+    return failed(err, "use this warm introduction");
   }
 }
 

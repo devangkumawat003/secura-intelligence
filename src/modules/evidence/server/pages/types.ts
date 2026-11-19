@@ -72,7 +72,7 @@ export type SavedPage = {
   /** Pages that copy, translate or summarise this one (it is their root). */
   copies: PageRef[];
   /** Not a web page (S-local-11): where the text came from and who wrote a team note. */
-  capture: { kind: "pasted_text" | "file" | "team_note"; from: string | null; writtenBy: string | null } | null;
+  capture: { kind: "pasted_text" | "file" | "team_note" | "crm_call" | "crm_note"; from: string | null; writtenBy: string | null } | null;
 };
 
 export type SnapshotResult =

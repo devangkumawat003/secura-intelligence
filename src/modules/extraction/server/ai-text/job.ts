@@ -1,4 +1,5 @@
 import "server-only";
+import { jobsStopping, runAsJob } from "@/shared/jobs";
 import { createAdminClient } from "@/shared/supabase/admin";
 import type { AiTextStep } from "../../rules/ai-text";
 import type { Db } from "../db";
@@ -65,68 +66,69 @@ export async function runAiTextJob(opts: { trigger: "job" | "ui"; maxCalls?: num
   const provider = aiProviderConfig();
   if (!provider.config) return { outcome: "off", message: provider.reason };
   const db = createAdminClient();
-  const begin = await db.rpc("job_begin", { p_job: AI_TEXT_JOB });
-  const claim = begin.data?.[0];
-  if (begin.error || !claim) return { outcome: "failed", message: `Could not start: ${begin.error?.message ?? "no claim"}`, written: 0, checked: 0, costUsd: 0, failures: [] };
-  if (claim.outcome === "already_running") return { outcome: "already_running", message: "An AI text run is already going." };
-  if (claim.outcome === "disabled" || !claim.run_id) return { outcome: "disabled", message: "The AI text job is switched off." };
-  const runId = claim.run_id;
-  const finish = (status: "succeeded" | "failed", rowsIn: number, rowsOut: number, error?: string) => db.rpc("job_finish", { p_run_id: runId, p_status: status, p_rows_in: rowsIn, p_rows_out: rowsOut, p_error: error });
-
-  let written = 0;
-  let checked = 0;
-  let calls = 0;
-  let costUsd = 0;
-  const failures: string[] = [];
-  try {
-    const [budget, usage] = await Promise.all([loadAiBudget(db), loadAiUsage(db)]);
-    if (usage.monthUsd >= budget.monthlyUsd) {
-      await finish("succeeded", 0, 0, `stopped: budget (this month ${usage.monthUsd.toFixed(2)} USD of ${budget.monthlyUsd})`);
-      return { outcome: "paused", message: `This month's AI budget is used up (${usage.monthUsd.toFixed(2)} of ${budget.monthlyUsd} USD).` };
-    }
-    const all = await db.from("ai_switch").select("enabled").eq("scope", "all").eq("key", "").maybeSingle();
-    if (all.data && !all.data.enabled) {
-      await finish("succeeded", 0, 0, "paused: all AI is switched off");
-      return { outcome: "paused", message: "All AI is switched off in Settings › AI agent." };
-    }
-    const maxCalls = Math.min(opts.maxCalls ?? budget.pagesPerJob, budget.pagesPerJob);
-    let monthUsd = usage.monthUsd;
-    for (const step of ORDER) {
-      if (calls >= maxCalls) break;
-      const on = await db.rpc("ai_enabled", { p_step: step });
-      if (!on.data) continue;
-      let keys: string[];
-      try {
-        keys = await candidates(db, step);
-      } catch (err) {
-        failures.push(`${step}: ${err instanceof Error ? err.message : String(err)}`);
-        continue;
+  const config = provider.config;
+  // Remediation plan Phase 6: through withJob (heartbeat, closed when the worker stops).
+  return runAsJob<AiTextJobResult>(
+    db,
+    AI_TEXT_JOB,
+    async () => {
+      let written = 0;
+      let checked = 0;
+      let calls = 0;
+      let costUsd = 0;
+      const failures: string[] = [];
+      const [budget, usage] = await Promise.all([loadAiBudget(db), loadAiUsage(db)]);
+      if (usage.monthUsd >= budget.monthlyUsd) {
+        return { result: { outcome: "paused", message: `This month's AI budget is used up (${usage.monthUsd.toFixed(2)} of ${budget.monthlyUsd} USD).` }, rowsIn: 0, rowsOut: 0, note: `stopped: budget (this month ${usage.monthUsd.toFixed(2)} USD of ${budget.monthlyUsd})` };
       }
-      for (const key of keys) {
-        if (calls >= maxCalls || monthUsd >= budget.monthlyUsd) break;
-        checked++;
+      const all = await db.from("ai_switch").select("enabled").eq("scope", "all").eq("key", "").maybeSingle();
+      if (all.error) throw new Error(`ai_switch: ${all.error.message}`);
+      if (all.data && !all.data.enabled) return { result: { outcome: "paused", message: "All AI is switched off in Settings › AI agent." }, rowsIn: 0, rowsOut: 0, note: "paused: all AI is switched off" };
+      const maxCalls = Math.min(opts.maxCalls ?? budget.pagesPerJob, budget.pagesPerJob);
+      let monthUsd = usage.monthUsd;
+      for (const step of ORDER) {
+        if (calls >= maxCalls || jobsStopping.aborted) break;
+        const on = await db.rpc("ai_enabled", { p_step: step });
+        if (on.error) throw new Error(`ai_enabled ${step}: ${on.error.message}`);
+        if (!on.data) continue;
+        let keys: string[];
         try {
-          const r = await writeAiText(db, step, key, { trigger: "job", config: provider.config, checkBudget: false });
-          if (r.status === "written") {
-            calls++;
-            written++;
-            costUsd += r.costUsd;
-            monthUsd += r.costUsd;
-          } else if (r.status === "failed") {
-            calls++;
-            failures.push(`${step} ${key}: ${r.message}`);
-          } else if (r.status === "off" || r.status === "budget") break;
+          keys = await candidates(db, step);
         } catch (err) {
-          failures.push(`${step} ${key}: ${err instanceof Error ? err.message : String(err)}`);
+          failures.push(`${step}: ${err instanceof Error ? err.message : String(err)}`);
+          continue;
+        }
+        for (const key of keys) {
+          if (calls >= maxCalls || monthUsd >= budget.monthlyUsd || jobsStopping.aborted) break;
+          checked++;
+          try {
+            const r = await writeAiText(db, step, key, { trigger: "job", config, checkBudget: false });
+            if (r.status === "written") {
+              calls++;
+              written++;
+              costUsd += r.costUsd;
+              monthUsd += r.costUsd;
+            } else if (r.status === "failed") {
+              calls++;
+              failures.push(`${step} ${key}: ${r.message}`);
+            } else if (r.status === "off" || r.status === "budget") break;
+          } catch (err) {
+            failures.push(`${step} ${key}: ${err instanceof Error ? err.message : String(err)}`);
+          }
         }
       }
-    }
-    const status = failures.length > 0 && written === 0 && calls > 0 ? "failed" : "succeeded";
-    await finish(status, checked, written, failures.length ? failures.slice(0, 5).join(" | ") : undefined);
-    return { outcome: status, message: `Checked ${checked}, wrote ${written} AI text${written === 1 ? "" : "s"}, ${costUsd.toFixed(3)} USD.`, written, checked, costUsd, failures };
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    await finish("failed", checked, written, message);
-    return { outcome: "failed", message: `The AI text job failed: ${message}`, written, checked, costUsd, failures: [message] };
-  }
+      const status = failures.length > 0 && written === 0 && calls > 0 ? "failed" : "succeeded";
+      return {
+        result: { outcome: status, message: `Checked ${checked}, wrote ${written} AI text${written === 1 ? "" : "s"}, ${costUsd.toFixed(3)} USD.`, written, checked, costUsd, failures },
+        rowsIn: checked,
+        rowsOut: written,
+        note: failures.length ? failures.slice(0, 5).join(" | ") : undefined,
+        failed: status === "failed",
+      };
+    },
+    {
+      skipped: (o) => (o === "already_running" ? { outcome: "already_running", message: "An AI text run is already going." } : { outcome: "disabled", message: "The AI text job is switched off." }),
+      failed: (message, runId) => ({ outcome: "failed", message: runId ? `The AI text job failed: ${message}` : message, written: 0, checked: 0, costUsd: 0, failures: [message] }),
+    },
+  );
 }

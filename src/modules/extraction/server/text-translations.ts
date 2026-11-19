@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { beginJob, jobsStopping } from "@/shared/jobs";
 import { createAdminClient } from "@/shared/supabase/admin";
 import { createClient } from "@/shared/supabase/server";
 import { normalizeForKey, worthTranslating } from "../rules/text-key";
@@ -82,11 +83,13 @@ async function candidates(db: Db): Promise<string[]> {
     seen.add(k);
     out.push(t);
   };
+  // At most 1,000 candidates per read (PostgREST's cap: the `.limit(5000)` / `(3000)` / `(8000)` before returned 1,000
+  // anyway); a run translates at most 400 texts, and the next run reads the next candidates.
   const reads = await Promise.all([
-    db.from("employment").select("title").not("title", "is", null).is("end_date", null).limit(5000),
-    db.from("country_fact").select("quote").neq("status", "rejected").limit(1000),
-    db.from("claim_evidence").select("quote").is("quote_translation", null).limit(3000),
-    db.from("research_answer").select("words").eq("status", "proposed").is("words_en", null).limit(8000),
+    db.from("employment").select("title").not("title", "is", null).is("end_date", null).order("id").limit(1000),
+    db.from("country_fact").select("quote").neq("status", "rejected").order("id").limit(1000),
+    db.from("claim_evidence").select("quote").is("quote_translation", null).order("id").limit(1000),
+    db.from("research_answer").select("words").eq("status", "proposed").is("words_en", null).order("id").limit(1000),
   ]);
   for (const r of reads) if (r.error) throw new Error(`text candidates: ${r.error.message}`);
   for (const r of reads[0].data ?? []) add(r.title);
@@ -113,21 +116,20 @@ export async function runTextTranslateJob(opts: { trigger: "job" | "ui"; maxText
   const db = createAdminClient();
   const ready = await translateReady(db);
   if (!ready.ok) return { outcome: "off", message: ready.message };
-  const begin = await db.rpc("job_begin", { p_job: TEXT_TRANSLATE_JOB });
-  const claim = begin.data?.[0];
-  if (begin.error || !claim) return { outcome: "failed", message: `Could not start: ${begin.error?.message ?? "no claim"}`, saved: 0, batches: 0, costUsd: 0 };
+  // Remediation plan Phase 6: beginJob (heartbeat, closed when the worker stops, S-local-83).
+  const claim = await beginJob(db, TEXT_TRANSLATE_JOB);
+  if (claim.outcome === "failed") return { outcome: "failed", message: claim.message.replace(`Could not start ${TEXT_TRANSLATE_JOB}: `, "Could not start: "), saved: 0, batches: 0, costUsd: 0 };
   if (claim.outcome === "already_running") return { outcome: "already_running", message: "A translation run is already going." };
-  if (claim.outcome === "disabled" || !claim.run_id) return { outcome: "disabled", message: "The translation job is switched off." };
-  const jobRunId = claim.run_id;
+  if (claim.outcome !== "started") return { outcome: "disabled", message: "The translation job is switched off." };
   let saved = 0;
   let batches = 0;
   let costUsd = 0;
   try {
     const prompt = await livePrompt(db, "translate");
     const model = modelFor(ready.config, "reader", prompt.model);
-    if (!model) throw new Error("No model is set (AI_MODEL_READER).");
+    if (!model) throw new Error("AI is not set up for this step. An admin sets it in Settings \u203a AI features.");
     const texts = (await candidates(db)).slice(0, opts.maxTexts ?? PER_RUN);
-    for (let i = 0; i < texts.length; i += BATCH) {
+    for (let i = 0; i < texts.length && !jobsStopping.aborted; i += BATCH) {
       const batch = texts.slice(i, i + BATCH);
       const runId = await beginRun(db, { step: "translate", promptVersionId: prompt.id, model, trigger: opts.trigger, goal: "text translations (S-local-70)" });
       try {
@@ -166,11 +168,11 @@ export async function runTextTranslateJob(opts: { trigger: "job" | "ui"; maxText
       }
     }
     const message = texts.length === 0 ? "Nothing left to translate." : `Translated ${saved} texts in ${batches} batches (${costUsd.toFixed(2)} USD).`;
-    await db.rpc("job_finish", { p_run_id: jobRunId, p_status: "succeeded", p_rows_in: texts.length, p_rows_out: saved, p_error: undefined });
+    await claim.finish("succeeded", { rowsIn: texts.length, rowsOut: saved });
     return { outcome: "succeeded", message, saved, batches, costUsd };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    await db.rpc("job_finish", { p_run_id: jobRunId, p_status: "failed", p_rows_in: 0, p_rows_out: saved, p_error: message });
+    await claim.finish("failed", { rowsIn: 0, rowsOut: saved, note: message });
     return { outcome: "failed", message, saved, batches, costUsd };
   }
 }

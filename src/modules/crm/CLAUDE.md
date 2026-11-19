@@ -44,3 +44,12 @@ Account page masthead chip + **Ways in** card (accounts `panels.tsx`); person pa
 
 ## V7-11a (10 Nov 2026)
 - Deleted unused Blade UI: `WaysInCard`/`WaysInPanel`, `IntroducersView`/`IntroducersPanel`, `WayInChip`, `CrmChips`. `HiddenCrmLine` and Settings › Integrations (`CrmSyncSettingsView`) are in the kit.
+
+## S-local-82 (19 Nov 2026, owner decision): FlytForce calls and notes as sources (Primary since S-local-85)
+S-local-85 (owner, 19 Nov 2026): "one FlytForce record is enough, it makes a fact verified": the items are **Primary** (never the agency's own page). Items saved Strong before were re-tiered by `correct_crm_record_tiers` (`scripts/dev/crm-records-primary.mts`).
+Exception to "CRM data never goes into an AI prompt": the words of FlytForce **calls, meetings and deal notes** (never emails) are saved as sources (Primary, S-local-85) and the page reader reads them, for agency facts and job roles only. CRM status, deal stage, suppression and warm-path data still never reach a prompt.
+- **Allowed imports** add `@/modules/evidence/server` (`saveCrmRecordSource`, `crmRecordHash`; loaded with a dynamic import in `server/crm-records.ts`, no cycle at module load).
+- **Table owned:** `crm_record_item` (which record a saved item is, and the account hint = the account its company is linked to). RPC `save_crm_record` (service role only).
+- `rules/crm-records.ts` (pure, `crm-records.test.ts`): the FlytForce shapes (`get_account_meetings`, `list_notes`), kinds `call` / `note` and types (`CRM_RECORD_TYPES`, words `CRM_RECORD_TYPE_WORDS`: Call transcript, Meeting notes, Call, Note); **emails dropped** (`isEmailRecord`), machine-made "Auto-created from …" notes dropped, a "[Signal]" summary within a day of a saved call dropped (`companyRecords`), `scrubContactDetails` / `hasContactDetails`, `crmRecordText`, `crmRecordAddress`, `dealNeedsFetch` (cursor), `recordNeedsSave`.
+- `server/crm-records.ts` › `runCrmRecordsSync({ trigger, companyIds?, full?, db? })`: job `crm_calls` (`withJob`: switch, lock, job_run; note starts "all agencies" for a full run, the only kind of run that is a cursor). Companies linked to **agency** accounts (not gone); `list_deals` once; per company `get_account_meetings` and `list_notes` for deals with activity since the cursor; ~200 ms between calls; never `get_account_emails`. The suppress policy is for leads only and never stops reading.
+- Radar lane `crmcalls` (24 h, after the job's last success); dev `scripts/dev/crm-calls.mts [--company <id> …] [--full]`.

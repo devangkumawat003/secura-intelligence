@@ -12,7 +12,9 @@ AGENTS=~/Library/LaunchAgents
 LOGS=~/Library/Logs/secura
 TEMPLATE=$REPO/scripts/radar/launchd/agent.plist.template
 # changes, aitext, aiquality, aidrift: the scheduled jobs (remediation plan Phase 2, S-local-66).
-LANES=${RADAR_LANES:-news,web,registers,reading,indexing,scoring,crm,changes,aitext,aiquality,aidrift,checks}
+# accepting: Auto-accept (decision 23; its own auto_accept switches still decide what it does).
+# translating: English for non-English texts (S-local-70).
+LANES=${RADAR_LANES:-news,web,registers,reading,accepting,indexing,scoring,crm,changes,aitext,aiquality,aidrift,checks,translating,crmcalls}
 uid=$(id -u)
 
 names=(com.secura.ai-proxy com.secura.radar com.secura.radar-summary com.secura.radar-check)

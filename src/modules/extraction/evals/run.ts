@@ -6,6 +6,11 @@
  *   npm run eval                              (the live reader prompt)
  *   npm run eval -- --prompt <id>             (a draft reader version)
  *   npm run eval:gate -- --prompt <id>        (exit 1 unless it beats the live one)
+ *   npm run eval -- [--scorer 1|2] [--concurrency N] [--limit N]
+ *       scorer 2 (default since 19 Nov 2026): only the case's own agency, dock-scope overstatement, coarser dates
+ *       match (evals/score.ts). The score records `scorer` and `goldVersion`; the live version's score is replaced
+ *       only when it was made by another scorer or test set (re-baselining, so the gate compares like with like).
+ *       --limit N scores the first N pages only and records nothing.
  *   npm run eval -- --step kundli [--prompt <id>]
  *       one trial Kundli per test-set agency, scored by the automatic checks
  *       (every fact line cited, quotes found, nothing deployed from future
@@ -16,7 +21,8 @@
  *       the AI text steps on their gold sets (evals/<step>/cases.json, built from real accepted facts with
  *       scripts/dev/eval-text-build.ts): 100% citations valid, 0 uncited sentences, limits kept, no invented refs.
  */
-import { evalKundli, evalReader, loadPromptVersion, loadGold, readerGate, storedReaderScore } from "../server/eval";
+import { evalKundli, evalReader, loadPromptVersion, loadGold, parseStoredReaderScore, readerGate, storedReaderScore } from "../server/eval";
+import { SCORER_VERSION, sameScale, type ScorerVersion } from "./score";
 import { loadEnv, serviceClient } from "../../../../scripts/seed/lib";
 
 async function main() {
@@ -69,14 +75,33 @@ async function main() {
     return;
   }
 
-  const total = await evalReader(provider.config, model, candidate.body, (l) => console.log(l));
+  const scorerArg = Number(arg("--scorer") ?? SCORER_VERSION);
+  if (scorerArg !== 1 && scorerArg !== 2) throw new Error("--scorer is 1 or 2");
+  const scorer = scorerArg as ScorerVersion;
+  const concurrency = Math.max(1, Number(arg("--concurrency") ?? 1) || 1);
+  const limit = arg("--limit") ? Number(arg("--limit")) : undefined;
+  const total = await evalReader(provider.config, model, candidate.body, (l) => console.log(l), { scorer, concurrency, limit });
   const summary = storedReaderScore(total);
   console.log("\nScore:", summary);
-  if (candidate.status === "live" && candidate.eval_score) {
-    // The live version's recorded score is the gate's baseline: never overwrite it. Compare instead (the drift check).
-    const g = readerGate(total, candidate.eval_score);
-    console.log("Recorded score (baseline, kept):", candidate.eval_score);
-    console.log(g.ok ? "Same or better than recorded." : `Lower than recorded: ${g.why.join("; ")}`);
+  const failed = (total.failedCases ?? 0) > 0;
+  if (limit) {
+    console.log(`Only ${limit} pages scored: nothing recorded.`);
+  } else if (failed) {
+    console.log(`Not recorded: ${total.failedCases} page${total.failedCases === 1 ? "" : "s"} failed (the model call did not finish). Run it again.`);
+  } else if (candidate.status === "live" && candidate.eval_score) {
+    const stored = parseStoredReaderScore(candidate.eval_score);
+    if (stored && sameScale(stored, summary)) {
+      // The live version's recorded score is the gate's baseline: never overwrite it on the same scale. Compare
+      // instead (the drift check).
+      const g = readerGate(total, candidate.eval_score);
+      console.log("Recorded score (baseline, kept):", candidate.eval_score);
+      console.log(g.ok ? "Same or better than recorded." : `Lower than recorded: ${g.why.join("; ")}`);
+    } else {
+      // Another scorer or test set: the old baseline no longer compares with new candidates. Re-baseline, keeping
+      // the old score inside the new one.
+      const rec = await db.rpc("record_prompt_eval", { p_id: candidate.id, p_score: { ...summary, previous: candidate.eval_score } });
+      console.log(rec.error ? `could not record the score: ${rec.error.message}` : `Re-baselined ${candidate.label} (scorer ${summary.scorer}, test set ${summary.goldVersion}); the old score is kept as "previous".`);
+    }
   } else {
     const rec = await db.rpc("record_prompt_eval", { p_id: candidate.id, p_score: summary });
     console.log(rec.error ? `could not record the score: ${rec.error.message}` : `Recorded on ${candidate.label}.`);

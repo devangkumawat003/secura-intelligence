@@ -163,6 +163,20 @@ export async function addItem(
   /** The page's publish date (`YYYY-MM-DD`); S-local-64 needs a dated proof for a lead's dock. */
   publishDate?: string,
 ): Promise<{ item_id: string; created: boolean }> {
+  if (tier === "weak") {
+    // S-local-81: add_source_item never stores Weak any more (only a host the owner lists in weakHosts). Tests that
+    // need a Weak origin (rules 9.1 / 9.2 parity, rows saved before v4) insert one the way such a row looks.
+    const row = expectData(
+      await serviceClient()
+        .from("source_item")
+        .insert({ url: testUrl(path), normalized_url: testUrl(path), content_hash: fakeHash(hashSeed), tier: "weak", publish_date: publishDate })
+        .select("id")
+        .single(),
+      `insert weak item ${path}`,
+    );
+    created.items.add(row.id);
+    return { item_id: row.id, created: true };
+  }
   const rows = expectData(
     await db.rpc("add_source_item", {
       p_url: testUrl(path),

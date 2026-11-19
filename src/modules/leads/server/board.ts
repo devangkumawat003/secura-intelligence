@@ -112,7 +112,6 @@ function toRow(r: BoardRowDb, owners: Map<string, string>): LeadBoardRow {
   };
 }
 
-/** Quick view counts (MQL / One step away / Candidates / Disqualified) within the scope country. */
 /**
  * Accounts with an open FlytForce deal or a live FlytForce customer (owner, 18 Nov 2026): sales owns them, so the
  * Leads table, its counts and the board leave them out. Reads `crm_link` read-only (as `account-qualification.ts`).
@@ -129,7 +128,8 @@ const withSalesIds = cache(async (): Promise<Set<string>> => {
 /** PostgREST `not in` list for the with-sales ids (uuids only, so no quoting needed). */
 const notInList = (ids: Set<string>) => `(${[...ids].join(",")})`;
 
-async function stateCounts(scopeCountry: string | null): Promise<Record<LeadState, number>> {
+/** Quick view counts (MQL / One step away / Candidates / Disqualified) over every row of the scope (paged). */
+async function stateCounts(scopeCountry: string | null): Promise<{ counts: Record<LeadState, number> }> {
   const withSales = await withSalesIds();
   const supabase = await createClient();
   const rows = await selectAll(
@@ -140,13 +140,29 @@ async function stateCounts(scopeCountry: string | null): Promise<Record<LeadStat
     },
     { what: "lead states" },
   );
-  const out: Record<LeadState, number> = { mql: 0, one_step_away: 0, candidate: 0, disqualified: 0 };
+  const counts: Record<LeadState, number> = { mql: 0, one_step_away: 0, candidate: 0, disqualified: 0 };
   for (const r of rows) {
     if (r.account_id && withSales.has(r.account_id)) continue;
     const s = z.enum(LEAD_STATES).safeParse(r.lead_state);
-    if (s.success) out[s.data] += 1;
+    if (s.success) counts[s.data] += 1;
   }
-  return out;
+  return { counts };
+}
+
+/** Every account id in one lead state within the scope (paged; the Qualify modal's candidates). */
+export async function listLeadIds(scopeCountry: string | null, state: LeadState): Promise<string[]> {
+  await requireUser();
+  const withSales = await withSalesIds();
+  const supabase = await createClient();
+  const rows = await selectAll(
+    (from, to) => {
+      let q = supabase.from("v_lead_board").select("account_id").eq("lead_state", state).order("account_id").range(from, to);
+      if (scopeCountry) q = q.eq("country_code", scopeCountry);
+      return q;
+    },
+    { what: "lead accounts" },
+  );
+  return rows.flatMap((r) => (r.account_id && !withSales.has(r.account_id) ? [r.account_id] : []));
 }
 
 /** `/leads` list: one page of rows, the quick view counts and the filter options. */
@@ -176,7 +192,7 @@ export async function listLeads(f: LeadListFilters): Promise<{
           .order("tier", { ascending: asc, nullsFirst: false })
           .order("score", { ascending: !asc, nullsFirst: false })
           .order("account_name");
-  const [res, counts, owners] = await Promise.all([
+  const [res, { counts }, owners] = await Promise.all([
     ordered.range(f.offset, f.offset + f.limit - 1),
     stateCounts(f.scopeCountry),
     ownerNames(),
@@ -186,6 +202,39 @@ export async function listLeads(f: LeadListFilters): Promise<{
   const rows = await withExtras(base);
   const ownerOptions = [...owners.entries()].map(([value, label]) => ({ value, label })).sort((a, b) => a.label.localeCompare(b.label));
   return { rows, total: res.count ?? rows.length, counts, ownerOptions };
+}
+
+/**
+ * Dashboard (remediation plan Phase 5): the quick view counts and the One step away rows in one read of
+ * `v_lead_board` (a small set), in parallel with the with-sales ids. Same rows and counts as `listLeads`, without
+ * the per-row Evidence and Next step columns the Dashboard does not show.
+ */
+export async function getLeadSummary(scopeCountry: string | null): Promise<{ counts: Record<LeadState, number>; oneStep: LeadBoardRow[] }> {
+  await requireUser();
+  const supabase = await createClient();
+  const [withSales, raw, owners] = await Promise.all([
+    withSalesIds(),
+    selectAll(
+      (from, to) => {
+        let q = supabase.from("v_lead_board").select(COLUMNS).order("account_id").range(from, to);
+        if (scopeCountry) q = q.eq("country_code", scopeCountry);
+        return q;
+      },
+      { what: "lead states" },
+    ),
+    ownerNames(),
+  ]);
+  const rows = z
+    .array(boardRow)
+    .parse(raw)
+    .filter((r) => !withSales.has(r.account_id))
+    .map((r) => toRow(r, owners));
+  const counts: Record<LeadState, number> = { mql: 0, one_step_away: 0, candidate: 0, disqualified: 0 };
+  for (const r of rows) counts[r.leadState] += 1;
+  const oneStep = rows
+    .filter((r) => r.leadState === "one_step_away")
+    .sort((a, b) => (a.tier ?? 9) - (b.tier ?? 9) || (b.score ?? -1) - (a.score ?? -1) || a.name.localeCompare(b.name));
+  return { counts, oneStep };
 }
 
 const dockClaim = z.object({

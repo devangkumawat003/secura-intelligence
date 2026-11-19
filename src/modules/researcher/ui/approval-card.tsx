@@ -4,7 +4,11 @@ import { useState } from "react";
 import { Button, kitStyles as k } from "@/shared/kit";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
 import { PLAYBOOK_WORDS } from "@/modules/extraction";
-import { BID_WORDS } from "@/shared/ui/words";
+import { AI_MONITORING_WORDS, BID_WORDS, LEAD_WORDS } from "@/shared/ui/words";
+
+/** A reason code in screen words (the review screen's reject reasons, the Leads disqualify reasons); never the code. */
+const reasonWord = (code: string): string =>
+  (AI_MONITORING_WORDS.reasons as Record<string, string>)[code] ?? (LEAD_WORDS.disqualify as Record<string, string>)[code] ?? "Other";
 import s from "./researcher.module.css";
 import { WRITE_TOOL_INPUTS, WRITE_TOOL_TITLES, type WriteToolName, type WriteToolOutput } from "../rules/write-tools";
 
@@ -36,7 +40,7 @@ export function proposalLines(tool: WriteToolName, raw: unknown): string[] {
     }
     case "reject_suggestions": {
       const i = WRITE_TOOL_INPUTS.reject_suggestions.parse(parsed.data);
-      return [`${i.accountName}: ${i.summary}`, `Reason: ${i.reason.replace(/_/g, " ")}${i.note ? ` (${i.note})` : ""}`];
+      return [`${i.accountName}: ${i.summary}`, `Reason: ${reasonWord(i.reason)}${i.note ? ` (${i.note})` : ""}`];
     }
     case "start_discovery": {
       const i = WRITE_TOOL_INPUTS.start_discovery.parse(parsed.data);
@@ -52,7 +56,7 @@ export function proposalLines(tool: WriteToolName, raw: unknown): string[] {
     }
     case "disqualify_lead": {
       const i = WRITE_TOOL_INPUTS.disqualify_lead.parse(parsed.data);
-      return [`${i.accountName}: ${i.reason.replace(/_/g, " ")}${i.note ? ` (${i.note})` : ""}`];
+      return [`${i.accountName}: ${reasonWord(i.reason)}${i.note ? ` (${i.note})` : ""}`];
     }
     case "create_brief":
       return [`Champion Brief for ${WRITE_TOOL_INPUTS.create_brief.parse(parsed.data).accountName}, pre-filled from accepted facts.`];

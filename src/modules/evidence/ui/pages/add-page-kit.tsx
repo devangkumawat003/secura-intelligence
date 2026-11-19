@@ -18,7 +18,7 @@ const FORM_ID = "add-page-form";
  * `/add-page` (board V7_AddPage): one article, document or note by hand, on the
  * same save action as before (savePage: web address, pasted text, file, team
  * note; S-local-11). "Who published this?" sets the source tier; a team note is
- * always weak. After saving, a link to the saved page.
+ * Primary (S-local-81). After saving, a link to the saved page.
  */
 export function AddPageKit({ signedBy }: { signedBy: string }) {
   const [kind, setKind] = useState<Kind>("web");

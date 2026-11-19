@@ -1,4 +1,5 @@
-import type { AgencyType } from "./agency-type";
+import { z } from "zod";
+import { AGENCY_TYPES, type AgencyType } from "./agency-type";
 
 /**
  * Account score: Fit + Intent (owner decision 25, 17 Nov 2026; replaces SCUBA, rule 9.7 v2). The marketing pattern
@@ -106,6 +107,28 @@ export const DEFAULT_SCORING_PARAMS: ScoringParams = {
   olderFactor: 0.1,
   tierCutoff: 60,
 };
+
+const points = z.number().finite();
+const factor = z.number().finite().min(0).max(1);
+const byKeys = <K extends string>(keys: readonly K[], value: z.ZodType<number>) => z.object(Object.fromEntries(keys.map((k) => [k, value])) as Record<K, z.ZodType<number>>);
+const CONFIDENCES = ["verified", "likely", "single_weak_source", "sources_disagree"] as const;
+
+/**
+ * `rule_version 'scoring'` params, every field required: `loadRuleParams` deep-merges the row over
+ * `DEFAULT_SCORING_PARAMS` first, so a row that changes one weight keeps the others, and a row with a wrong type
+ * throws. (Remediation plan Phase 6: the shallow merge before made a row with half of `signalPoints` score NaN.)
+ */
+export const scoringParamsSchema = z.object({
+  segmentPoints: byKeys(AGENCY_TYPES, points),
+  levelPoints: byKeys(["national", "regional", "local", "unit"] as const, points),
+  countryPoints: byKeys(["high", "medium", "low"] as const, points),
+  programmePoints: byKeys(CONFIDENCES, points),
+  signalPoints: byKeys(["djiDock", "unknownDock", "otherDock", "dockTender", "droneTender", "pilotOrProcurement", "expanded", "intent", "deployed", "grant", "waiver", "contact"] as const, points),
+  confidenceFactor: byKeys(CONFIDENCES, factor),
+  recency: z.array(z.object({ withinMonths: z.number().int().positive(), factor })).min(1),
+  olderFactor: factor,
+  tierCutoff: z.number().min(0).max(100),
+}) satisfies z.ZodType<ScoringParams>;
 
 /** National, regional or local from the agency type (a person's size band wins). */
 export const LEVEL_OF_TYPE: Record<AgencyType, ScoreLevel> = {

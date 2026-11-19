@@ -94,7 +94,9 @@ describe("looksLikeDock (dry run 18 Nov 2026: drones proposed as DJI docks)", ()
   it.each<[string, string, string | null, boolean]>([
     ["Dock 2 named, model Dock 2", "The police installed a DJI Dock 2 on the roof.", "Dock 2", true],
     ["drone-in-a-box, no model", "A drone-in-a-box system will fly from the station.", null, true],
-    ["dock-only aircraft M4TD", "Twee Matrice 4TD drones met docking station.", "M4TD", true],
+    ["dock-only aircraft M4TD as the model, docking station in the words", "Twee Matrice 4TD drones met docking station.", "M4TD", true],
+    ["an aircraft alone is not a dock (owner, 19 Nov 2026)", "De zone kocht twee Matrice 4TD drones.", "M4TD", false],
+    ["Matrice 3TD alone, no model", "The force now flies a Matrice 3TD.", null, false],
     ["Air 3S with no dock words", "The unit bought a DJI Air 3S for training.", "Air3S", false],
     ["Mavic 3T with no dock words", "Les pompiers utilisent le DJI Mavic entreprise 3T.", "DJI Mavic entreprise 3T", false],
     ["Matrice 300 with no dock words", "A DJI Matrice 300 RTK was used in the search.", "DJI Matrice 300", false],

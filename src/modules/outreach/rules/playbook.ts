@@ -12,7 +12,7 @@ export const VARIABLES = [
   { key: "last_name", label: "Last name" },
   { key: "account", label: "Account" },
   { key: "opening_line", label: "Opening line" },
-  { key: "why_now", label: "Why now" },
+  { key: "why_now", label: "Trigger event" }, // trigger-event selling
 ] as const;
 export type VariableKey = (typeof VARIABLES)[number]["key"];
 const VARIABLE_KEYS = new Set<string>(VARIABLES.map((v) => v.key));

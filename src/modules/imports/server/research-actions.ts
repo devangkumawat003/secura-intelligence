@@ -37,7 +37,7 @@ type Supabase = Awaited<ReturnType<typeof createClient>>;
 const TIER: Record<PagePublisher, { tier: "primary" | "strong" | "weak"; isPrimaryPublisher: boolean }> = {
   agency: { tier: "primary", isPrimaryPublisher: true },
   press: { tier: "strong", isPrimaryPublisher: false },
-  weak: { tier: "weak", isPrimaryPublisher: false },
+  weak: { tier: "strong", isPrimaryPublisher: false }, // S-local-81: nothing is saved Weak (the DB floors it too)
 };
 
 const fileSchema = z.object({

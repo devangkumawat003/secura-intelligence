@@ -11,10 +11,14 @@ import { z } from "zod";
  * - "Vendor and service-provider pages" (a DJI partner case study naming the agency) → `vendorTier` (Strong since v3,
  *   owner 19 Nov 2026): they count like news, never Primary, whatever was asked.
  * - Every other public page keeps the tier its save path asked for (a register feed Primary, a news search Strong,
- *   a person's "Who published this?" choice).
- * A Wayback Machine copy is judged by the address it archived. Non-web kinds (pasted text, file, CRM) keep the
- * requested tier; a team note is always Weak; an image takes its page's tier (both in add_source_item).
- * Params live in `rule_version 'source_tiers'` (v3); the defaults below mirror the seed (parity test).
+ *   a person's "Who published this?" choice), but never below Strong.
+ * v4 (S-local-81, owner decision 19 Nov 2026, replaces owner decision 9): nothing is Weak by default. A requested
+ * Weak becomes Strong (`floor`); a page is Weak only on a host the owner lists in `weakHosts` (empty today), checked
+ * first. A team note is Primary (signed by its author: one note alone verifies a fact). Pasted text and files are
+ * floored like web pages. CRM carrier items stay Weak (they never prove a fact). An image takes its page's tier
+ * (add_source_item; here it keeps the requested tier, which is its page's).
+ * A Wayback Machine copy is judged by the address it archived.
+ * Params live in `rule_version 'source_tiers'` (v4); the defaults below mirror the seed (parity test).
  * Mirrored in SQL by `source_tier_decision()` (tests/db/s-local-72-source-tiers.test.ts).
  */
 
@@ -23,6 +27,8 @@ export type SourceTierName = (typeof SOURCE_TIERS)[number];
 
 export const sourceTierParamsSchema = z.object({
   rank: z.object({ primary: z.number(), strong: z.number(), weak: z.number() }),
+  /** Hosts (and their sub-domains) the owner has listed as Weak (S-local-81). The only way a page is Weak. */
+  weakHosts: z.array(z.string()),
   /** Tier for a vendor, reseller or service-provider page. */
   vendorTier: z.enum(SOURCE_TIERS),
   /** Hosts (and their sub-domains) of drone makers, resellers and service providers. */
@@ -40,6 +46,7 @@ export type SourceTierParams = z.infer<typeof sourceTierParamsSchema>;
 
 export const DEFAULT_SOURCE_TIER_PARAMS: SourceTierParams = {
   rank: { primary: 3, strong: 2, weak: 1 },
+  weakHosts: [],
   vendorTier: "strong",
   vendorHosts: [
     "dji.com", "dji.de", "dji.nl", "skydio.com", "flocksafety.com", "brincdrones.com", "axon.com", "parrot.com",
@@ -87,11 +94,11 @@ const matchesAny = (host: string, domains: Iterable<string>) => {
   return hostSuffixes(host).some((s) => set.has(s));
 };
 
-export type SourceTierReason = "vendor" | "own_site" | "requested";
+export type SourceTierReason = "weak_host" | "vendor" | "own_site" | "team_note" | "crm_record" | "crm" | "floor" | "requested";
 
 export type SourceTierInput = {
   url: string;
-  /** `web` and `video` are judged by their address; every other kind keeps the requested tier here. */
+  /** `web` and `video` are judged by their address; team notes, CRM and images by their kind; the rest by the floor. */
   captureKind: string;
   requested: SourceTierName;
   /** Domains of the accounts whose kind is in `ownDomainKinds` (lower case). */
@@ -101,14 +108,21 @@ export type SourceTierInput = {
 
 export function decideSourceTier(input: SourceTierInput): { tier: SourceTierName; reason: SourceTierReason } {
   const params = input.params ?? DEFAULT_SOURCE_TIER_PARAMS;
-  if (input.captureKind !== "web" && input.captureKind !== "video") return { tier: input.requested, reason: "requested" };
-  const host = sourceHost(input.url);
-  if (!host) return { tier: input.requested, reason: "requested" };
-  if (matchesAny(host, params.vendorHosts)) return { tier: params.vendorTier, reason: "vendor" };
-  const notOwn = new Set(params.notOwnDomains.map((d) => d.toLowerCase()));
-  const own = [...input.agencyDomains].filter((d) => !notOwn.has(d.toLowerCase()));
-  if (matchesAny(host, own)) return { tier: "primary", reason: "own_site" };
-  return { tier: input.requested, reason: "requested" };
+  const kind = input.captureKind;
+  if (kind === "team_note") return { tier: "primary", reason: "team_note" };
+  // S-local-85 (owner, 19 Nov 2026): one FlytForce call or note is enough to make a fact Verified.
+  if (kind === "crm_call" || kind === "crm_note") return { tier: "primary", reason: "crm_record" };
+  if (kind === "crm") return { tier: "weak", reason: "crm" };
+  if (kind === "image") return { tier: input.requested, reason: "requested" };
+  const host = kind === "web" || kind === "video" ? sourceHost(input.url) : null;
+  if (host) {
+    if (matchesAny(host, params.weakHosts)) return { tier: "weak", reason: "weak_host" };
+    if (matchesAny(host, params.vendorHosts)) return { tier: params.vendorTier, reason: "vendor" };
+    const notOwn = new Set(params.notOwnDomains.map((d) => d.toLowerCase()));
+    const own = [...input.agencyDomains].filter((d) => !notOwn.has(d.toLowerCase()));
+    if (matchesAny(host, own)) return { tier: "primary", reason: "own_site" };
+  }
+  return input.requested === "weak" ? { tier: "strong", reason: "floor" } : { tier: input.requested, reason: "requested" };
 }
 
 /**

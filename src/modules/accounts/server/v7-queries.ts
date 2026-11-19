@@ -7,8 +7,11 @@ import { listAppUsers } from "@/modules/admin/server";
 import { nextBestAction } from "@/modules/recommendations";
 import type { LeadMissingPart } from "@/modules/leads";
 import { requireUser } from "@/shared/auth/session";
+import { selectAll, selectIn } from "@/shared/paging";
+import { loadRuleParams } from "@/shared/rule-params";
 import { createClient } from "@/shared/supabase/server";
 import { PRIORITY_WORDS } from "@/shared/ui/words";
+import { historyValue } from "../rules/history-words";
 import { DEFAULT_FRESHNESS_PARAMS, freshnessBand, freshnessParamsSchema, newestDate, type FreshnessBand, type FreshnessParams } from "../rules/freshness";
 import type { AccountListRow } from "./types";
 
@@ -24,19 +27,8 @@ const CONF_RANK: Record<Confidence, number> = { verified: 3, likely: 2, single_w
 /** Rule 9.5 cut-offs from `rule_version 'freshness'` (defaults when missing). */
 export const loadFreshnessParams = cache(async (): Promise<FreshnessParams> => {
   const supabase = await createClient();
-  const now = new Date().toISOString();
-  const { data } = await supabase
-    .from("rule_version")
-    .select("params")
-    .eq("rule", "freshness")
-    .eq("program", "dfr")
-    .lte("valid_from", now)
-    .or(`valid_to.is.null,valid_to.gt.${now}`)
-    .order("version", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  const p = freshnessParamsSchema.safeParse(data?.params);
-  return p.success ? p.data : DEFAULT_FRESHNESS_PARAMS;
+  // A bad row throws (remediation plan Phase 6); it used to show the default bands in silence.
+  return (await loadRuleParams(supabase, "freshness", freshnessParamsSchema, { defaults: DEFAULT_FRESHNESS_PARAMS })).params;
 });
 
 export type EvidenceCell = { value: Confidence; setByHand: boolean } | null;
@@ -95,22 +87,29 @@ export async function accountRowExtras(rows: AccountListRow[]): Promise<Map<stri
   if (rows.length === 0) return out;
   const supabase = await createClient();
   const ids = rows.map((r) => r.id);
-  const [claimsRes, contactsRes, kundliRes, leadsRes, tendersRes, params] = await Promise.all([
-    supabase.from("claim").select("id, subject_account_id, claim_type, confidence, confidence_override, value").in("subject_account_id", ids).neq("status", "archived").limit(5000),
-    supabase
-      .from("v_contact_list")
-      .select("account_id, person_id, full_name, contact_status, email_state, is_former")
-      .in("account_id", ids)
-      .eq("is_former", false)
-      .or("contact_status.is.null,contact_status.neq.not_relevant")
-      .limit(2000),
+  // Facts and contacts paged (remediation plan Phase 6: `.limit(5000)` / `.limit(2000)` were cut at 1,000 rows).
+  const [claimRows, contactRows, kundliRes, leadsRes, tendersRes, params] = await Promise.all([
+    selectIn(ids, (chunk, from, to) => supabase.from("claim").select("id, subject_account_id, claim_type, confidence, confidence_override, value").in("subject_account_id", chunk).neq("status", "archived").order("id").range(from, to), { what: "the account columns' facts", cap: 100_000 }),
+    selectIn(ids, (chunk, from, to) =>
+      supabase
+        .from("v_contact_list")
+        .select("account_id, person_id, full_name, contact_status, email_state, is_former")
+        .in("account_id", chunk)
+        .eq("is_former", false)
+        .or("contact_status.is.null,contact_status.neq.not_relevant")
+        .order("account_id")
+        .order("person_id")
+        .range(from, to),
+      { what: "the account columns' contacts", cap: 100_000 },
+    ),
     supabase.from("kundli_doc").select("account_id, version").in("account_id", ids).limit(1000),
     supabase.from("lead").select("id, account_id, status, brief_id").in("account_id", ids).neq("status", "disqualified").limit(1000),
     supabase.from("v_tender_list").select("id, account_id, bid_stage, triage_status, word_sort").eq("lifecycle", "open").in("account_id", ids).limit(1000),
     loadFreshnessParams(),
   ]);
-  for (const r of [claimsRes, contactsRes, kundliRes, leadsRes, tendersRes]) if (r.error) throw new Error(`Could not load the account columns: ${r.error.message}`);
-  const claims = z.array(claimRow).parse(claimsRes.data ?? []);
+  for (const r of [kundliRes, leadsRes, tendersRes]) if (r.error) throw new Error(`Could not load the account columns: ${r.error.message}`);
+  const contactsRes = { data: contactRows };
+  const claims = z.array(claimRow).parse(claimRows);
   const dates = await knownDates(
     supabase,
     claims.map((c) => c.id),
@@ -269,7 +268,7 @@ export async function getTimelineRows(accountId: string): Promise<TimelineEntryR
   }));
 }
 
-export type SavedPageRow = { id: string; title: string | null; url: string; publisher: string | null; tier: string; captureKind: string; publishDate: string | null; savedAt: string; facts: number };
+export type SavedPageRow = { id: string; title: string | null; url: string; publisher: string | null; tier: string; captureKind: string; publishDate: string | null; savedAt: string; facts: number; capturedFrom?: string | null };
 
 /**
  * Saved pages for one account: pages that prove its facts, plus pages whose
@@ -280,22 +279,25 @@ export type SavedPageRow = { id: string; title: string | null; url: string; publ
 export async function getAccountSources(accountId: string, offset: number, limit: number): Promise<{ rows: SavedPageRow[]; total: number; byKind: Record<string, number> }> {
   await requireUser();
   const supabase = await createClient();
-  const [claimsRes, mentionsRes] = await Promise.all([
+  const [claimsRes, mentionsRes, crmRes] = await Promise.all([
     supabase.from("claim").select("id, claim_evidence(source_item_id)").eq("subject_account_id", accountId).neq("status", "archived").limit(1000),
-    supabase.from("mention").select("source_item_id").eq("resolved_account_id", accountId).not("source_item_id", "is", null).limit(2000),
+    selectAll((from, to) => supabase.from("mention").select("source_item_id").eq("resolved_account_id", accountId).not("source_item_id", "is", null).order("id").range(from, to), { what: "the matched names", cap: 50_000 }).then((data) => ({ data })),
+    // S-local-82: FlytForce calls and notes saved for this account (the account its CRM company is linked to).
+    supabase.from("crm_record_item").select("source_item_id").eq("account_id", accountId).order("recorded_at", { ascending: false }).limit(1000),
   ]);
   if (claimsRes.error) throw new Error(`Could not load the facts' pages: ${claimsRes.error.message}`);
-  if (mentionsRes.error) throw new Error(`Could not load the matched names: ${mentionsRes.error.message}`);
+  // mentionsRes: selectAll throws on its own error ("Could not load the matched names: …").
+  if (crmRes.error) throw new Error(`Could not load the CRM calls and notes: ${crmRes.error.message}`);
   const facts = new Map<string, Set<string>>();
   for (const c of claimsRes.data ?? []) for (const e of c.claim_evidence ?? []) facts.set(e.source_item_id, (facts.get(e.source_item_id) ?? new Set()).add(c.id));
-  const ids = [...new Set([...facts.keys(), ...(mentionsRes.data ?? []).flatMap((m) => (m.source_item_id ? [m.source_item_id] : []))])];
+  const ids = [...new Set([...facts.keys(), ...(mentionsRes.data ?? []).flatMap((m) => (m.source_item_id ? [m.source_item_id] : [])), ...(crmRes.data ?? []).map((c) => c.source_item_id)])];
   if (ids.length === 0) return { rows: [], total: 0, byKind: {} };
   const items: SavedPageRow[] = [];
   for (let i = 0; i < ids.length; i += 150) {
-    const { data, error } = await supabase.from("source_item").select("id, title, url, publisher, tier, capture_kind, publish_date, fetched_at").in("id", ids.slice(i, i + 150));
+    const { data, error } = await supabase.from("source_item").select("id, title, url, publisher, tier, capture_kind, captured_from, publish_date, fetched_at").in("id", ids.slice(i, i + 150));
     if (error) throw new Error(`Could not load saved pages: ${error.message}`);
     for (const s of data ?? [])
-      items.push({ id: s.id, title: s.title, url: s.url, publisher: s.publisher, tier: s.tier, captureKind: s.capture_kind, publishDate: s.publish_date, savedAt: s.fetched_at, facts: facts.get(s.id)?.size ?? 0 });
+      items.push({ id: s.id, title: s.title, url: s.url, publisher: s.publisher, tier: s.tier, captureKind: s.capture_kind, publishDate: s.publish_date, savedAt: s.fetched_at, facts: facts.get(s.id)?.size ?? 0, capturedFrom: s.captured_from });
   }
   const sortKey = (r: SavedPageRow) => r.publishDate ?? r.savedAt.slice(0, 10);
   items.sort((a, b) => sortKey(b).localeCompare(sortKey(a)) || b.savedAt.localeCompare(a.savedAt));
@@ -324,25 +326,8 @@ export async function getResearchFeeds(accountId: string, countryCode: string | 
 
 export type HistoryRow = { id: string; at: string; table: string; field: string | null; from: string; to: string; reason: string | null; by: string | null; source: string; sourceItemId: string | null };
 
-/** A jsonb audit value as plain text; user ids become names. */
-function plainValue(v: unknown, names: Map<string, string>): string {
-  if (v === null || v === undefined) return "—";
-  if (typeof v === "string") return names.get(v) ?? v;
-  if (typeof v === "number" || typeof v === "boolean") return String(v);
-  if (Array.isArray(v)) return v.map((x) => plainValue(x, names)).join(", ") || "—";
-  if (typeof v === "object") {
-    let entries = Object.entries(v as Record<string, unknown>);
-    // A whole record (created or archived): keep the few fields a person reads, never ids.
-    if (entries.length > 3) {
-      const keep = ["claim_type", "type", "stage", "confidence", "status", "contact_status", "canonical_name", "full_name", "title"];
-      entries = entries.filter(([k, x]) => keep.includes(k) && x !== null && x !== "");
-      if (entries.length === 0) return "Record";
-    }
-    if (entries.length === 1) return plainValue(entries[0]?.[1], names);
-    return entries.map(([k, x]) => `${k.replace(/_/g, " ")}: ${plainValue(x, names)}`).join("; ").slice(0, 200) || "—";
-  }
-  return "—";
-}
+/** A jsonb audit value in screen words (`historyValue`, remediation plan Phase 5 item 6); user ids become names. */
+const plainValue = historyValue;
 
 /**
  * `audit_log` for the account, its facts and its contacts (RLS: approver and
@@ -423,7 +408,6 @@ export const getCountryPlaces = cache(async (countryCode: string | null): Promis
   if (!countryCode) return [];
   await requireUser();
   const supabase = await createClient();
-  const { data, error } = await supabase.from("account").select("region").eq("country_code", countryCode).is("merged_into_id", null).not("region", "is", null).limit(5000);
-  if (error) throw new Error(`Could not load the country's places: ${error.message}`);
-  return [...new Set((data ?? []).flatMap((r) => (r.region ? [r.region] : [])))];
+  const data = await selectAll((from, to) => supabase.from("account").select("region").eq("country_code", countryCode).is("merged_into_id", null).not("region", "is", null).order("id").range(from, to), { what: "the country's places", cap: 50_000 });
+  return [...new Set(data.flatMap((r) => (r.region ? [r.region] : [])))];
 });

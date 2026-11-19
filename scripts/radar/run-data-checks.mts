@@ -7,22 +7,21 @@
  */
 import { jobDb } from "@/modules/collectors/server/db";
 import { DATA_CHECKS_JOB, runDataChecksJob } from "@/modules/checks/server";
+import { withJob } from "@/shared/jobs";
 
 const db = jobDb();
-const begin = await db.rpc("job_begin", { p_job: DATA_CHECKS_JOB, p_stale_minutes: 60 });
-const row = begin.data?.[0];
-if (row?.outcome !== "started" || !row.run_id) {
-  console.log(`not started (${row?.outcome ?? begin.error?.message ?? "no run"})`);
-  process.exit(row?.outcome === "disabled" ? 0 : 1);
+// withJob (remediation plan Phase 6): the lock, the switch, the heartbeat and job_finish on every path.
+const r = await withJob(db, DATA_CHECKS_JOB, () => runDataChecksJob(db), {
+  staleMinutes: 60,
+  summary: (v) => {
+    const found = Object.values(v.counts).reduce<number>((n, c) => n + (c ?? 0), 0);
+    return { rowsIn: v.checked, rowsOut: found, failed: v.failed > 0 && v.failed === v.checked, note: `${v.checked} checks, ${v.failed} failed${v.failures.length ? ` (${v.failures.join(" | ")})` : ""}` };
+  },
+});
+if (!("value" in r) || !r.value) {
+  console.log(`not started or failed (${r.outcome}: ${r.message})`);
+  process.exit(r.outcome === "disabled" ? 0 : 1);
 }
-try {
-  const r = await runDataChecksJob(db);
-  for (const [key, n] of Object.entries(r.counts)) console.log(`${key.padEnd(26)} ${n === null ? "FAILED" : n}`);
-  const found = Object.values(r.counts).reduce<number>((n, c) => n + (c ?? 0), 0);
-  await db.rpc("job_finish", { p_run_id: row.run_id, p_status: r.failed > 0 && r.failed === r.checked ? "failed" : "succeeded", p_rows_in: r.checked, p_rows_out: found, p_error: `${r.checked} checks, ${r.failed} failed${r.failures.length ? ` (${r.failures.join(" | ")})` : ""}` });
-  console.log(`${r.checked} checks, ${found} rows found, ${r.failed} failed`);
-} catch (err) {
-  const msg = err instanceof Error ? err.message : String(err);
-  await db.rpc("job_finish", { p_run_id: row.run_id, p_status: "failed", p_error: msg });
-  throw err;
-}
+for (const [key, n] of Object.entries(r.value.counts)) console.log(`${key.padEnd(26)} ${n === null ? "FAILED" : n}`);
+const found = Object.values(r.value.counts).reduce<number>((n, c) => n + (c ?? 0), 0);
+console.log(`${r.value.checked} checks, ${found} rows found, ${r.value.failed} failed`);

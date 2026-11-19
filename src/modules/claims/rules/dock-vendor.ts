@@ -1,4 +1,4 @@
-import { productOf, productsIn, provesDock, type DockProduct } from "@/shared/dock-models";
+import { namesDockMaker, productOf, productsIn, type DockProduct } from "@/shared/dock-models";
 import { foldName } from "@/shared/name-fold";
 
 /**
@@ -111,15 +111,18 @@ function sentencesOf(text: string): TextSpan[] {
   });
 }
 
-/** Dock products (docks and dock-only aircraft) made by `vendor` that `words` name. */
+/**
+ * Dock products (docks and dock-only aircraft) made by `vendor` that `words` name. For the MAKER only: an aircraft
+ * says whose dock it is, never that there is a dock (owner, 19 Nov 2026; the dock itself is checked in extraction).
+ */
 function makersDockProducts(words: string, vendor: string): DockProduct[] {
   const v = foldPlain(vendor);
-  return productsIn(words).filter((p) => provesDock(p) && foldPlain(p.maker) === v);
+  return productsIn(words).filter((p) => namesDockMaker(p) && foldPlain(p.maker) === v);
 }
 
 /** True when a named product and the fact's model are the same dock (a dock and the aircraft that flies from it count). */
 function sameDockProduct(p: DockProduct, model: DockProduct | null): boolean {
-  if (!model || !provesDock(model)) return true;
+  if (!model || !namesDockMaker(model)) return true;
   return p.name === model.name || p.dock === model.name || model.dock === p.name || (!!p.dock && p.dock === model.dock);
 }
 

@@ -1,569 +1,4263 @@
 {
- "version": 1,
- "note": "Gold set (P10a): pages of the six audited agencies with their audited answers. A case lists only what its page states; a reader that proposes more is scored on precision, less on recall.",
- "cases": [
-  {
-   "id": "NSW Police Force – POLAIR Remote (Moree)|5857ee1f272d",
-   "url": "https://aaus.org.au/page-18718",
-   "page": "pages/5857ee1f272d.txt",
-   "agency": {
-    "name": "NSW Police Force – POLAIR Remote (Moree)",
-    "country": "AU"
-   },
-   "people": [
-    "Chris Nicholson"
-   ],
-   "expected": [
+  "version": 2,
+  "note": "Gold set (P10a): pages of the six audited agencies with their audited answers. A case lists only what its page states; a reader that proposes more is scored on precision, less on recall. Version 2 (19 Nov 2026): + 103 pages from review decisions (source \"decisions\"; accepted rows = expected, rejected = mustNot), balanced across countries and questions by scripts/dev/eval-build-from-decisions.mts.",
+  "cases": [
     {
-     "question": "people",
-     "field": "role",
-     "value": "Commander of the Aviation Command",
-     "words": "Superintendent Chris Nicholson has been in the NSW Police Force for over 30 years and is currently the Commander of the Aviation Command, otherwise known as POLAIR.",
-     "person": "Chris Nicholson"
+      "id": "NSW Police Force – POLAIR Remote (Moree)|5857ee1f272d",
+      "url": "https://aaus.org.au/page-18718",
+      "page": "pages/5857ee1f272d.txt",
+      "agency": {
+        "name": "NSW Police Force – POLAIR Remote (Moree)",
+        "country": "AU",
+        "aliases": [
+          "NSW Police Force",
+          "NSW Police",
+          "New South Wales Police Force",
+          "New South Wales Police",
+          "PolAir",
+          "PolAir-Remote"
+        ]
+      },
+      "people": [
+        "Chris Nicholson"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Commander of the Aviation Command",
+          "words": "Superintendent Chris Nicholson has been in the NSW Police Force for over 30 years and is currently the Commander of the Aviation Command, otherwise known as POLAIR.",
+          "person": "Chris Nicholson"
+        },
+        {
+          "question": "people",
+          "field": "championRole",
+          "value": "running",
+          "words": "Superintendent Chris Nicholson has been in the NSW Police Force for over 30 years and is currently the Commander of the Aviation Command, otherwise known as POLAIR.",
+          "person": "Chris Nicholson"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
     },
     {
-     "question": "people",
-     "field": "championRole",
-     "value": "running",
-     "words": "Superintendent Chris Nicholson has been in the NSW Police Force for over 30 years and is currently the Commander of the Aviation Command, otherwise known as POLAIR.",
-     "person": "Chris Nicholson"
+      "id": "NSW Police Force – POLAIR Remote (Moree)|383443ee716f",
+      "url": "https://aaus.org.au/page-18720",
+      "page": "pages/383443ee716f.txt",
+      "agency": {
+        "name": "NSW Police Force – POLAIR Remote (Moree)",
+        "country": "AU",
+        "aliases": [
+          "NSW Police Force",
+          "NSW Police",
+          "New South Wales Police Force",
+          "New South Wales Police",
+          "PolAir",
+          "PolAir-Remote"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "speaking",
+          "words": "1405 “POLAIR – Remote” – policing in a regional community Superintendent Chris Nicholson (NSW Police Force)",
+          "person": "Chris Nicholson"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "NSW Police Force – POLAIR Remote (Moree)|df03c6b66ab9",
+      "url": "https://moreeonlinenews.com.au/2026/02/21/de-vries-moree-police-drones-improve-staff-morale-and-increase-efficiency",
+      "page": "pages/df03c6b66ab9.txt",
+      "agency": {
+        "name": "NSW Police Force – POLAIR Remote (Moree)",
+        "country": "AU",
+        "aliases": [
+          "NSW Police Force",
+          "NSW Police",
+          "New South Wales Police Force",
+          "New South Wales Police",
+          "PolAir",
+          "PolAir-Remote"
+        ]
+      },
+      "people": [
+        "Dwayne De Vries"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "MOREE Police Inspector Dwayne De Vries said the installation of the PolAir-Remote drone trial – officially launched in Moree on Thursday – has improve staff morale and increased efficiency.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Moree Police Inspector",
+          "words": "NSW Police Superintendent Chris Nicholson (left) with Moree Police Inspector Dwayne De Vries on the Moree Police Station rooftop with one of the drones used in the PolAir-Remote trial",
+          "person": "Dwayne De Vries"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "MOREE Police Inspector Dwayne De Vries said the installation of the PolAir-Remote drone trial – officially launched in Moree on Thursday – has improve staff morale and increased efficiency.",
+          "person": "Dwayne De Vries"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Politiet (Norwegian Police Service)|491f72d066b4",
+      "url": "https://www.dronemag.no/politidronen-rykker-ut-for-politibilen-na-skal-politiet-vurdere-oppdraget-fra-luften-pa-to-minutter",
+      "page": "pages/491f72d066b4.txt",
+      "agency": {
+        "name": "Politiet (Norwegian Police Service)",
+        "country": "NO",
+        "aliases": [
+          "Politiet",
+          "Norwegian Police Service",
+          "Norwegian Police",
+          "Norsk politi",
+          "the Norwegian Police"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "expanded",
+          "words": "Vi går nå fra å ha vært i ett politidistrikt, altså rundt Oslo, og sånn cirka en gang i uka, ofte litt sjeldnere, til at vi nå dekker en del områder i fire politidistrikt 40 timer i uka.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "Foreløpig er det likevel DJI Dock 3 som er den konkrete plattformen i den utrullingen politiet nå er i gang med.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "Dock 3",
+          "words": "Foreløpig er det likevel DJI Dock 3 som er den konkrete plattformen i den utrullingen politiet nå er i gang med.",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": "inntil 300 millioner kroner",
+          "words": "I april skrev Dronemagasinet at politiet har inngått dronekontrakter med en ramme på inntil 300 millioner kroner, med varighet på 2 + 2 år.",
+          "person": null
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Politiet (Norwegian Police Service)|4be21266c383",
+      "url": "https://www.dronemag.no/politiet-vil-ha-to-minutters-drone-respons-i-byer/",
+      "page": "pages/4be21266c383.txt",
+      "agency": {
+        "name": "Politiet (Norwegian Police Service)",
+        "country": "NO",
+        "aliases": [
+          "Politiet",
+          "Norwegian Police Service",
+          "Norwegian Police",
+          "Norsk politi",
+          "the Norwegian Police"
+        ]
+      },
+      "people": [
+        "Jørgen Lunde Rogne"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "expanded",
+          "words": "Nå tar norsk politi et nytt steg når DFR-konseptet skaleres opp i tre politidistrikter.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "leder for Politiets droneprogram",
+          "words": "Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram, på den nordiske dronekonferansen UNC 2026 i Oslo.",
+          "person": "Jørgen Lunde Rogne"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "speaking",
+          "words": "Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram, på den nordiske dronekonferansen UNC 2026 i Oslo.",
+          "person": "Jørgen Lunde Rogne"
+        },
+        {
+          "question": "people",
+          "field": "championRole",
+          "value": "running",
+          "words": "Vi tester nå en modell med ett nasjonalt kommandosenter for droner. Det er et stort organisatorisk skifte. Dette handler ikke lenger primært om luftfart eller teknologi, men om politifag, ledelse og kommandostrukturer, sier Rogne.",
+          "person": "Jørgen Lunde Rogne"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Polizei Hamburg|2d99fb1023e3",
+      "url": "https://taz.de/Drohnenueberwachung-der-Polizei-in-Hamburg-Neue-Augen-in-der-Luft/!6207282",
+      "page": "pages/2d99fb1023e3.txt",
+      "agency": {
+        "name": "Polizei Hamburg",
+        "country": "DE",
+        "aliases": [
+          "Hamburg Police",
+          "Hamburgs Polizei",
+          "Hamburger Polizei",
+          "Polizei Hamburg"
+        ]
+      },
+      "people": [
+        "Falk Schnabel"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "„Ziel ist es, ein flächendeckendes Drohnennetz über Hamburg zu spannen“, sagte der Polizeichef dem Hamburger Abendblatt. Diese werden stadtweit auf Dächern von Polizeiwachen geparkt und per Fernbedienung von der Polizei-Einsatzzentrale in Hamburg-Alsterdorf gesteuert.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Polizeipräsident",
+          "words": "Was das bedeutet, hat nun Polizeipräsident Falk Schnabel bekanntgegeben.",
+          "person": "Falk Schnabel"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "Was das bedeutet, hat nun Polizeipräsident Falk Schnabel bekanntgegeben.",
+          "person": "Falk Schnabel"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Polizei Hamburg|7f99d511da2f",
+      "url": "https://www.polizei.hamburg/droneport-connect-2026-1194454",
+      "page": "pages/7f99d511da2f.txt",
+      "agency": {
+        "name": "Polizei Hamburg",
+        "country": "DE",
+        "aliases": [
+          "Hamburg Police",
+          "Hamburgs Polizei",
+          "Hamburger Polizei",
+          "Polizei Hamburg"
+        ]
+      },
+      "people": [],
+      "expected": [],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Polizei Hamburg|6b4a4779b4af",
+      "url": "https://www.welt.de/regionales/hamburg/article6a1014c8af9f246e56410b28/innovation-wie-ein-autonomes-drohnenkonzept-die-polizeiarbeit-in-hamburg-revolutionieren-soll.html",
+      "page": "pages/6b4a4779b4af.txt",
+      "agency": {
+        "name": "Polizei Hamburg",
+        "country": "DE",
+        "aliases": [
+          "Hamburg Police",
+          "Hamburgs Polizei",
+          "Hamburger Polizei",
+          "Polizei Hamburg"
+        ]
+      },
+      "people": [
+        "Sebastian Krause"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Es ist Teil eines Pilotprojekts, das die Hamburger Polizei derzeit erprobt.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "Das System, das die Hamburger Polizei testet, stammt von DJI aus China, dem weltweit bekanntesten Hersteller ziviler Kameradrohnen. Am Anhänger steht „Dock 3“, im Inneren liegt eine Drohne der Matrice-Baureihe.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "Dock 3",
+          "words": "Das System, das die Hamburger Polizei testet, stammt von DJI aus China, dem weltweit bekanntesten Hersteller ziviler Kameradrohnen. Am Anhänger steht „Dock 3“, im Inneren liegt eine Drohne der Matrice-Baureihe.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "count",
+          "value": 2,
+          "words": "Zwei Drohnendocks haben die Polizisten auf den Aludeckel eines Pkw-Anhängers geschraubt.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "leitet die Grundsatzabteilung der Hamburger Schutzpolizei",
+          "words": "„Der Einsatz von Drohnen ist für uns eigentlich schon Alltag“, sagt Sebastian Krause. Der 43-Jährige leitet die Grundsatzabteilung der Hamburger Schutzpolizei.",
+          "person": "Sebastian Krause"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "„Der Einsatz von Drohnen ist für uns eigentlich schon Alltag“, sagt Sebastian Krause. Der 43-Jährige leitet die Grundsatzabteilung der Hamburger Schutzpolizei.",
+          "person": "Sebastian Krause"
+        },
+        {
+          "question": "people",
+          "field": "championRole",
+          "value": "running",
+          "words": "„Der Einsatz von Drohnen ist für uns eigentlich schon Alltag“, sagt Sebastian Krause. Der 43-Jährige leitet die Grundsatzabteilung der Hamburger Schutzpolizei. Ihr ist auch das Luftkompetenzzentrum zugeordnet, in dem die Polizei ihre Drohnenprojekte bündelt.",
+          "person": "Sebastian Krause"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Alberta RCMP (K Division)|5690e20e4709",
+      "url": "https://rcmp.ca/en/alberta/news/2026/05/4353215",
+      "page": "pages/5690e20e4709.txt",
+      "agency": {
+        "name": "Alberta RCMP (K Division)",
+        "country": "CA",
+        "aliases": [
+          "Alberta RCMP",
+          "RCMP in Alberta",
+          "K Division",
+          "K Division RCMP",
+          "RCMP K Division",
+          "Red Deer RCMP",
+          "Red Deer Royal Canadian Mounted Police",
+          "Royal Canadian Mounted Police",
+          "RCMP",
+          "Alberta Royal Canadian Mounted Police"
+        ]
+      },
+      "people": [
+        "Jay Jestings"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "This endeavour dates back to May of 2024 when the Red Deer RCMP was part of a DFR pilot program held by K Division RCMP Air Services",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2024-05",
+          "words": "This endeavour dates back to May of 2024",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "S/Sgt.",
+          "words": "says S/Sgt. Jay Jestings, Red Deer RCMP",
+          "person": "Jay Jestings"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "says S/Sgt. Jay Jestings, Red Deer RCMP",
+          "person": "Jay Jestings"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Alberta RCMP (K Division)|89c29cecc454",
+      "url": "https://rcmp.ca/en/alberta/news/2026/10/4357682",
+      "page": "pages/89c29cecc454.txt",
+      "agency": {
+        "name": "Alberta RCMP (K Division)",
+        "country": "CA",
+        "aliases": [
+          "Alberta RCMP",
+          "RCMP in Alberta",
+          "K Division",
+          "K Division RCMP",
+          "RCMP K Division",
+          "Red Deer RCMP",
+          "Red Deer Royal Canadian Mounted Police",
+          "Royal Canadian Mounted Police",
+          "RCMP",
+          "Alberta Royal Canadian Mounted Police"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Launched on June 18, 2026, the DFR program deploys drones to calls for service with responding personnel",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2026-06-18",
+          "words": "Launched on June 18, 2026",
+          "person": null
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Alberta RCMP (K Division)|98ddece01585",
+      "url": "https://rcmp.ca/en/gazette/alberta-rcmp-expanding-use-drones-respond-calls-service",
+      "page": "pages/98ddece01585.txt",
+      "agency": {
+        "name": "Alberta RCMP (K Division)",
+        "country": "CA",
+        "aliases": [
+          "Alberta RCMP",
+          "RCMP in Alberta",
+          "K Division",
+          "K Division RCMP",
+          "RCMP K Division",
+          "Red Deer RCMP",
+          "Red Deer Royal Canadian Mounted Police",
+          "Royal Canadian Mounted Police",
+          "RCMP",
+          "Alberta Royal Canadian Mounted Police"
+        ]
+      },
+      "people": [
+        "Paul Bruce"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "RCMP tested the drones—referred to as Remotely Piloted Aircraft Systems (RPAS)— in the communities of Lac La Biche, Red Deer, and Stoney Nakoda First Nation.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "the manager for the drone program at the RCMP's Air Services Branch",
+          "words": "says Paul Bruce, the manager for the drone program at the RCMP's Air Services Branch",
+          "person": "Paul Bruce"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "says Paul Bruce, the manager for the drone program at the RCMP's Air Services Branch",
+          "person": "Paul Bruce"
+        },
+        {
+          "question": "people",
+          "field": "championRole",
+          "value": "running",
+          "words": "says Paul Bruce, the manager for the drone program at the RCMP's Air Services Branch",
+          "person": "Paul Bruce"
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "in charge of Air Services in Alberta",
+          "words": "according to Inspector Corey Blize, who is in charge of Air Services in Alberta",
+          "person": "Corey Blize"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "according to Inspector Corey Blize, who is in charge of Air Services in Alberta",
+          "person": "Corey Blize"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Alberta RCMP (K Division)|1a5a9ab38dca",
+      "url": "https://www.canadianinstitute.com/rtcc-west/agenda",
+      "page": "pages/1a5a9ab38dca.txt",
+      "agency": {
+        "name": "Alberta RCMP (K Division)",
+        "country": "CA",
+        "aliases": [
+          "Alberta RCMP",
+          "RCMP in Alberta",
+          "K Division",
+          "K Division RCMP",
+          "RCMP K Division",
+          "Red Deer RCMP",
+          "Red Deer Royal Canadian Mounted Police",
+          "Royal Canadian Mounted Police",
+          "RCMP",
+          "Alberta Royal Canadian Mounted Police"
+        ]
+      },
+      "people": [
+        "Corey Blize"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Inspector",
+          "words": "Inspector Corey BlizeOfficer in Charge, K Air ServicesAlberta RCMP",
+          "person": "Corey Blize"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "speaking",
+          "words": "Inspector Corey BlizeOfficer in Charge, K Air ServicesAlberta RCMP",
+          "person": "Corey Blize"
+        },
+        {
+          "question": "people",
+          "field": "championRole",
+          "value": "running",
+          "words": "Inspector Corey BlizeOfficer in Charge, K Air ServicesAlberta RCMP",
+          "person": "Corey Blize"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "York Regional Police|4e4056778003",
+      "url": "https://blueline.ca/events/oacp-blue-line-expo-2026",
+      "page": "pages/4e4056778003.txt",
+      "agency": {
+        "name": "York Regional Police",
+        "country": "CA",
+        "aliases": [
+          "York Regional Police",
+          "YRP"
+        ]
+      },
+      "people": [
+        "Jim MacSween"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Chief",
+          "words": "Chief Jim MacSween, York Regional Police",
+          "person": "Jim MacSween"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "speaking",
+          "words": "Chief Jim MacSween, York Regional Police",
+          "person": "Jim MacSween"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "York Regional Police|77ddbbd21fe3",
+      "url": "https://canadianinstitute.com/rtcc/agenda",
+      "page": "pages/77ddbbd21fe3.txt",
+      "agency": {
+        "name": "York Regional Police",
+        "country": "CA",
+        "aliases": [
+          "York Regional Police",
+          "YRP"
+        ]
+      },
+      "people": [
+        "Jason Hayes"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "S/Sgt.",
+          "words": "S/Sgt. Jason HayesReal Time Operations CentreYork Regional Police",
+          "person": "Jason Hayes"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "speaking",
+          "words": "S/Sgt. Jason HayesReal Time Operations CentreYork Regional Police",
+          "person": "Jason Hayes"
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "York Regional Police|cbddb07e96c7",
+      "url": "https://www.yrp.ca/explore/our-work/drone-first-responder",
+      "page": "pages/cbddb07e96c7.txt",
+      "agency": {
+        "name": "York Regional Police",
+        "country": "CA",
+        "aliases": [
+          "York Regional Police",
+          "YRP"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "York Regional Police is launching a Drone First Responder pilot program.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2026-05",
+          "words": "During the pilot project, beginning in May 2026, drones will be deployed in select locations in Newmarket, Markham and Vaughan.",
+          "person": null
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Medicine Hat Police Service|1a5a9ab38dca",
+      "url": "https://www.canadianinstitute.com/rtcc-west/agenda",
+      "page": "pages/1a5a9ab38dca.txt",
+      "agency": {
+        "name": "Medicine Hat Police Service",
+        "country": "CA",
+        "aliases": [
+          "Medicine Hat Police Service",
+          "MHPS",
+          "Medicine Hat Police"
+        ]
+      },
+      "people": [
+        "Raj Saini"
+      ],
+      "expected": [],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Medicine Hat Police Service|5e3fe2f402e5",
+      "url": "https://www.mhps.ca/posts/post/71293",
+      "page": "pages/5e3fe2f402e5.txt",
+      "agency": {
+        "name": "Medicine Hat Police Service",
+        "country": "CA",
+        "aliases": [
+          "Medicine Hat Police Service",
+          "MHPS",
+          "Medicine Hat Police"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "The Medicine Hat Police Service, in partnership with Skydio, a drone technology provider, is conducting a three-day remotely operated drone pilot program to evaluate the operational feasibility of using drones piloted from police headquarters to support police response.",
+          "person": null
+        }
+      ],
+      "audited": "31 Oct 2026, independent reader",
+      "source": "audit"
+    },
+    {
+      "id": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)|8a3ff7d46f1e",
+      "url": "https://www.dutchdronedelta.nl/waar-mag-een-drone-in-a-box-staan/",
+      "page": "pages/8a3ff7d46f1e.txt",
+      "agency": {
+        "name": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+        "country": "NL",
+        "aliases": [
+          "Rijkswaterstaat"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "Daar werkt Rijkswaterstaat samen met de Provincie Noord-Holland en het Nationale Databank Wegverkeer met een DJI Dock 2, onder meer voor incidentmanagement op weg en water.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DJI Dock 2",
+          "words": "Daar werkt Rijkswaterstaat samen met de Provincie Noord-Holland en het Nationale Databank Wegverkeer met een DJI Dock 2, onder meer voor incidentmanagement op weg en water.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Kooy Sluis in Den Helder",
+          "words": "Getoetst aan de praktijk in Den Helder\n\nDe checklist is niet alleen theoretisch opgesteld, maar getoetst aan een concrete praktijkcasus: de Kooy Sluis in Den Helder. Daar werkt Rijkswaterstaat samen met de Provincie Noord-Holland en het Nationale Databank Wegverkeer met een DJI Dock 2, onder meer",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Norwegian Coastal Administration|e85edd112b9d",
+      "url": "https://www.doffin.no/notices/2021-385750",
+      "page": "pages/e85edd112b9d.txt",
+      "agency": {
+        "name": "Norwegian Coastal Administration",
+        "country": "NO",
+        "aliases": [
+          "Kystverket"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Kunngjøringstype: ANNOUNCEMENT_OF_COMPETITION",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Serviceavtale - RPAS",
+          "words": "Title: Serviceavtale - RPAS",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "2021-385750",
+          "words": "Procedure identifier: 2021-385750",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.deadline",
+          "value": "2021-12-08",
+          "words": "Deadline for receipt of tenders: 08.12.2021 12:00:00+02:00",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.portal",
+          "value": "https://permalink.mercell.com/166337577.aspx",
+          "words": "Address for submission: https://permalink.mercell.com/166337577.aspx",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": "7 500 000 NOK",
+          "words": "Estimated value excluding VAT: 7 500 000 NOK",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Ministry of Interior of the Slovak Republic|ee827e40a434",
+      "url": "https://www.minv.sk/?tlacove-spravy&sprava=drony-budu-mat-klucovu-ulohu-pri-ochrane-hranic-a-kritickej-infrastruktury-ministerstvo-vnutra-planuje-ich-rozsirenie",
+      "page": "pages/ee827e40a434.txt",
+      "agency": {
+        "name": "Ministry of Interior of the Slovak Republic",
+        "country": "SK",
+        "aliases": [
+          "Ministerstvo vnútra Slovenskej republiky"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Ministerstvo vnútra plánuje rozšíriť využívanie bezpilotných prostriedkov (dronov) pri ochrane štátu",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Gard Fire and Rescue Service|e5774e7f2a01",
+      "url": "https://france3-regions.franceinfo.fr/occitanie/gard/nimes/feux-de-forets-le-drone-de-levage-nouvelle-arme-lourde-des-pompiers-contre-les-incendies-3379003.html",
+      "page": "pages/e5774e7f2a01.txt",
+      "agency": {
+        "name": "Gard Fire and Rescue Service",
+        "country": "FR",
+        "aliases": [
+          "Service départemental d'incendie et de secours du Gard",
+          "SDIS 30",
+          "Service d’incendie et de secours du Gard"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Nous avons pu mettre en œuvre ce drone de levage, pour la première fois de façon opérationnelle",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2026-06-21",
+          "words": "lors du premier gros incendie de l'été, qui s'est déclaré à Nant, près de Millau, dimanche 21 juin 2026",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Les pompiers du Gard envisagent d'acquérir un second drone de levage en 2027",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Devon & Cornwall Police|63d7b4d41959",
+      "url": "https://www.heliguy.com/drone-as-first-responder-for-public-safety/",
+      "page": "pages/63d7b4d41959.txt",
+      "agency": {
+        "name": "Devon & Cornwall Police",
+        "country": "GB",
+        "aliases": [
+          "Devon and Cornwall Police"
+        ]
+      },
+      "people": [
+        "Chris Linzey"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Police Sergeant",
+          "words": "Police Sergeant Chris Linzey, Devon and Cornwall Police",
+          "person": "Chris Linzey"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "München Fire Department (Berufsfeuerwehr)|2e6208dd98d3",
+      "url": "https://www.unser-wuermtal.de/nachrichten/artikel/drohnen-fuer-die-gefahrenabwehr.html",
+      "page": "pages/2e6208dd98d3.txt",
+      "agency": {
+        "name": "München Fire Department (Berufsfeuerwehr)",
+        "country": "DE",
+        "aliases": [
+          "Berufsfeuerwehr München",
+          "Branddirektion München",
+          "Feuerwehr\nMünchen",
+          "Feuerwehr München"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Seit Dezember 2025 läuft ein Pilotprojekt bei der Berufsfeuerwehr München mit einem neuen Drohnensystem",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2025-12",
+          "words": "Seit Dezember 2025 läuft ein Pilotprojekt bei der Berufsfeuerwehr München mit einem neuen Drohnensystem",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Schwabing",
+          "words": "Die Drohnen stehen in speziellen Dockingstationen der Feuerwachen in Schwabing und Ramersdorf",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Ramersdorf",
+          "words": "Die Drohnen stehen in speziellen Dockingstationen der Feuerwachen in Schwabing und Ramersdorf",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Swedish Coast Guard|1ed2cbf982b9",
+      "url": "https://ted.europa.eu/en/notice/-/detail/565703-2026",
+      "page": "pages/1ed2cbf982b9.txt",
+      "agency": {
+        "name": "Swedish Coast Guard",
+        "country": "SE",
+        "aliases": [
+          "Kustbevakningen"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Upphandlingen avser leda fram till ett ramavtal med en leverantör för att säkerställa effektiv och pålitlig tillgång till modern och framtidssäkrad UAS-förmåga.",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.deadline",
+          "value": "2026-09-14",
+          "words": "Deadline for tenders: 2026-09-14",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": "8000000 SEK",
+          "words": "Estimated value: 8000000 SEK",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Ramavtal UAS",
+          "words": "Title: Ramavtal UAS",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police zone Lokeren (5434)|bacfa4b262a4",
+      "url": "https://web.archive.org/web/20230810160501/https://www.hln.be/lokeren/politie-schakelt-eerste-keer-dronedetectiesysteem-in-tijdens-feesten~a61f82c6/",
+      "page": "pages/bacfa4b262a4.txt",
+      "agency": {
+        "name": "Police zone Lokeren (5434)",
+        "country": "BE",
+        "aliases": [
+          "Lokale Politie Lokeren",
+          "het politiekorps van Lokeren",
+          "Police District Lokeren",
+          "politiezone Lokeren"
+        ]
+      },
+      "people": [
+        "Dirk De Paepe"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "korpschef",
+          "words": "korpschef Dirk De Paepe",
+          "person": "Dirk De Paepe"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "“Dankzij het systeem kunnen we niet enkel drones, maar ook de piloten die het toestel besturen, lokaliseren”, zegt korpschef Dirk De Paepe.",
+          "person": "Dirk De Paepe"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Bodzanowice Volunteer Fire Brigade|f2494ef2153a",
+      "url": "https://strazacki.pl/technika/nowe-samochody-dla-jednostek-osp-w-gminie-olesno/",
+      "page": "pages/f2494ef2153a.txt",
+      "agency": {
+        "name": "Bodzanowice Volunteer Fire Brigade",
+        "country": "PL",
+        "aliases": [
+          "Ochotnicza Straż Pożarna w Bodzanowicach",
+          "OSP Bodzanowice"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "do OSP Bodzanowice dotarły również dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DJI Dock 3",
+          "words": "do OSP Bodzanowice dotarły również dwa bezzałogowe statki powietrzne DJI Enterprise Matrice 4TD wraz ze stacją dokującą DJI Dock 3.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "National Emergency and Civil Protection Authority|85df8bd3cf4f",
+      "url": "https://ted.europa.eu/en/notice/-/detail/581911-2026",
+      "page": "pages/85df8bd3cf4f.txt",
+      "agency": {
+        "name": "National Emergency and Civil Protection Authority",
+        "country": "PT",
+        "aliases": [
+          "Autoridade Nacional de Emergência e Proteção Civil"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Awarded to: Hanner & Hanniel, Lda",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2026-08-07",
+          "words": "Contract concluded: 2026-08-07",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Aquisição de plataformas aéreas não tripuladas (drones), para a Força Especial de Proteção Civil, no âmbito do PRR",
+          "words": "Title: Aquisição de plataformas aéreas não tripuladas (drones), para a Força Especial de Proteção Civil, no âmbito do PRR",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "581911-2026",
+          "words": "TED notice 581911-2026 (can-standard)",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Finnish Border Guard|a59d89c3b93f",
+      "url": "https://kainuunliitto.fi/eu-rahoituksella-hankittu-alykas-teknologia-tehostaa-rajavalvontaa/",
+      "page": "pages/a59d89c3b93f.txt",
+      "agency": {
+        "name": "Finnish Border Guard",
+        "country": "FI",
+        "aliases": [
+          "Rajavartiolaitos"
+        ]
+      },
+      "people": [
+        "Mika Kiiskinen"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Rajojenvalvontatekniikka-hanke on jo hankkinut ensimmäiset uudet droonit.",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "grant.programme",
+          "value": "BMVI",
+          "words": "Tuki myönnettiin EU:n sisäasioiden EUSA-rahaston rajaturvallisuuden ja viisumipolitiikan rahoitustukiväline BMVI:stä",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Rajavartiolaitoksen rajojenvalvontatekniikkasektorin johtaja",
+          "words": "Rajavartiolaitoksen rajojenvalvontatekniikkasektorin johtaja Mika Kiiskinen kertoo, että käytännössä uusi teknologia tarkoittaa välineitä ja järjestelmiä, jotka tehostavat valvontaa, parantavat tilannekuvaa ja nopeuttavat viranomaisten kykyä reagoida.",
+          "person": "Mika Kiiskinen"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "”Olemme onnistuneet kilpailutuksessa ja saaneet sellaista teknologiaa, joka palvelee kenttätoimintaamme”, Kiiskinen sanoo.",
+          "person": "Mika Kiiskinen"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Civil Guard|33f9fdc4114e",
+      "url": "https://enterprise-insights.dji.com/public-safety-case-studies",
+      "page": "pages/33f9fdc4114e.txt",
+      "agency": {
+        "name": "Civil Guard",
+        "country": "ES",
+        "aliases": [
+          "Guardia Civil",
+          "Dirección General de la Guardia Civil"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "Spain's Guardia Civil used DJI Dock 3 and the Matrice 4D Series for motorsport event security, with project support from MCR Pro.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DJI Dock 3",
+          "words": "Spain's Guardia Civil used DJI Dock 3 and the Matrice 4D Series for motorsport event security, with project support from MCR Pro.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "St. Gallen Cantonal Police|082ac65bc66b",
+      "url": "https://www.radiocentral.ch/news/schweiz/st-galler-kantonsraete-hinterfragen-rechtsgrundlage-fuer-drohnen-165797501",
+      "page": "pages/082ac65bc66b.txt",
+      "agency": {
+        "name": "St. Gallen Cantonal Police",
+        "country": "CH",
+        "aliases": [
+          "Kantonspolizei St.Gallen",
+          "Kantonspolizei St. Gallen",
+          "Kapo St. Gallen",
+          "polizia cantonale di San Gallo",
+          "St. Galler Kantonspolizei"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "St. Gallen ist neben dem Thurgau erst der zweite Kanton, der für Geschwindigkeitskontrollen auf Drohnen setzt.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "North Jutland Emergency Services|141889e66d18",
+      "url": "https://www.avisen.dk/underjordisk-brand-i-nordjylland-er-saa-godt-som-slu_509041.aspx",
+      "page": "pages/141889e66d18.txt",
+      "agency": {
+        "name": "North Jutland Emergency Services",
+        "country": "DK",
+        "aliases": [
+          "Nordjyllands Beredskab"
+        ]
+      },
+      "people": [
+        "Per Vedsted"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Så har vi en drone, der styres af én mand derude.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "beredskabschef",
+          "words": "Per Vedsted, beredskabschef ved Nordjyllands Beredskab.",
+          "person": "Per Vedsted"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "Det siger Per Vedsted, beredskabschef ved Nordjyllands Beredskab.",
+          "person": "Per Vedsted"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Grand Ducal Police|7b337034ef5d",
+      "url": "https://police.public.lu/fr/votre-police/services-et-unites/supa.html",
+      "page": "pages/7b337034ef5d.txt",
+      "agency": {
+        "name": "Grand Ducal Police",
+        "country": "LU",
+        "aliases": [
+          "Police grand-ducale",
+          "Police luxembourgeoise"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Les drones complètent depuis 2024 ces capacités pour des missions ciblées ou nécessitant une observation prolongée.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2024",
+          "words": "Les drones complètent depuis 2024 ces capacités pour des missions ciblées ou nécessitant une observation prolongée.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Bohemian Switzerland National Park Administration|7e8410780de1",
+      "url": "https://pr.denik.cz/doporucujeme/drony-dji-pomahaji-chranit-prirodu-hlidkuji-nad-ceskym-svycarskem/",
+      "page": "pages/7e8410780de1.txt",
+      "agency": {
+        "name": "Bohemian Switzerland National Park Administration",
+        "country": "CZ",
+        "aliases": [
+          "Správa Národního parku České Švýcarsko",
+          "Národní park České Švýcarsko"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "V současnosti v parku operují tři specializované drony",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "Velký krok vpřed přinesla technologie DJI Dock – plně autonomní stanice",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DJI Dock",
+          "words": "Velký krok vpřed přinesla technologie DJI Dock – plně autonomní stanice",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Moldsilva Agency|c68fe9949ddc",
+      "url": "https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1786103671162?tab=contract-notice",
+      "page": "pages/c68fe9949ddc.txt",
+      "agency": {
+        "name": "Moldsilva Agency",
+        "country": "MD",
+        "aliases": [
+          "Agenția „Moldsilva”"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Achiziționarea aeronave fără pilot (drone) agricole și de inspectare",
+          "words": "Achiziționarea aeronave fără pilot (drone) agricole și de inspectare",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": "2 500 000.00 MDL",
+          "words": "Valoarea totală estimată fără TVA\n\n2 500 000.00\nMDL",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.deadline",
+          "value": "2026-09-17",
+          "words": "Termen limită pentru primirea ofertelor sau a cererilor de participare\n\n17.09.2026 / 10:00",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.portal",
+          "value": "mtender.gov.md",
+          "words": "Documentele de achiziţii publice sunt disponibile pentru acces direct, nerestricţionat, complet si gratuit la:(URL):\n\nmtender.gov.md/tenders/ocds-b3wdp1-MD-1786103671162",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Andorra Fire Service|5c406d9b403a",
+      "url": "https://elperiodic.ad/societat/primera-sancio-per-vols-irregulars-de-drons/",
+      "page": "pages/5c406d9b403a.txt",
+      "agency": {
+        "name": "Andorra Fire Service",
+        "country": "AD",
+        "aliases": [
+          "Cos de Bombers"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "La presència dels drons «ens ajuda» a l’hora de realitzar les sortides, com «visualitzar indicis» o poder tenir facilitats per trobar gent perduda o en allaus",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Croatian Mountain Rescue Service|0ecdde75e1e7",
+      "url": "https://www.telegram.hr/politika-kriminal/hgss-uz-pomoc-bespilotne-letjelice-nakon-samo-dva-sata-pronasao-nestalu-osobu-objavili-su-snimku/",
+      "page": "pages/0ecdde75e1e7.txt",
+      "agency": {
+        "name": "Croatian Mountain Rescue Service",
+        "country": "HR",
+        "aliases": [
+          "Hrvatska gorska služba spašavanja",
+          "Hrvatska gorska služba spašavanja (HGSS)"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "HGSS piše kako su im dronovi jedni od bitnijih operativnih resursa, a posjeduju više od 60 bespilotnih letjelica kojima upravljaju 40 licenciranih pilota bespilotnih sustava.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Austrian Mountain Rescue|02ccf0b23d43",
+      "url": "https://www.prnewswire.com/de/pressemitteilungen/dji-drohnentechnologie-verandert-die-moglichkeiten-der-osterreichischen-bergrettung-302458951.html",
+      "page": "pages/02ccf0b23d43.txt",
+      "agency": {
+        "name": "Austrian Mountain Rescue",
+        "country": "AT",
+        "aliases": [
+          "Österreichischer Bergrettungsdienst"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "2019 haben wir Drohnen in unsere Einsätze integriert",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2019",
+          "words": "2019 haben wir Drohnen in unsere Einsätze integriert",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Irish Coast Guard|287f38df8a9d",
+      "url": "https://clareherald.com/news/aviation/doolin-coast-guard-unit-drone-team-goes-live-89530/",
+      "page": "pages/287f38df8a9d.txt",
+      "agency": {
+        "name": "Irish Coast Guard",
+        "country": "IE",
+        "aliases": []
+      },
+      "people": [
+        "Derek Flanagan"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "The Irish Coast Guard confirmed today that three newly established UAS (unmanned aerial system) teams have entered service in Doolin Co Clare, Cleggan Co Galway and Ballyglass in Mayo.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Acting operations manager with the Irish Coast Guard",
+          "words": "Acting operations manager with the Irish Coast Guard, Derek Flanagan said:",
+          "person": "Derek Flanagan"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "Acting operations manager with the Irish Coast Guard, Derek Flanagan said: “The drones have a number of functions which will greatly enhance search operations as well as the safely of search team members.",
+          "person": "Derek Flanagan"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police Commissioner for Northeast Iceland|c50ba5cadd4e",
+      "url": "https://www.visir.is/g/20252777730d/hyggst-gera-til-raun-med-log-reglu-drona-i-heradi",
+      "page": "pages/c50ba5cadd4e.txt",
+      "agency": {
+        "name": "Police Commissioner for Northeast Iceland",
+        "country": "IS",
+        "aliases": [
+          "Lögreglustjórinn á Norðurlandi eystra",
+          "Lögreglan á Norðurlandi eystra"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "hyggst ráðast tilraunaverkefni til tveggja ára",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Lögreglan á Norðurlandi eystra hefur þegar pantað sex dróna ásamt nauðsynlegum búnaði",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DJI Dock 3",
+          "words": "Um sé að ræða dróna af gerðinni DJI Dock 3",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "General Inspectorate of Romanian Police|eb4d9b2eda74",
+      "url": "https://hotnews.ro/fanatik-ro-politia-romna-planuieste-sa-i-urmareasca-pe-contrabandistii-de-tigari-cu-drone-cum-a-ratat-o-achizitie-de-sisteme-de-supraveghere-video-aeriana-59021",
+      "page": "pages/eb4d9b2eda74.txt",
+      "agency": {
+        "name": "General Inspectorate of Romanian Police",
+        "country": "RO",
+        "aliases": [
+          "Inspectoratul General al Poliției Române",
+          "Poliţia Română"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "o invitație de participare la o licitație în urma căreia urma să se atribuie contractul „Sisteme video”",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Sisteme video",
+          "words": "contractul „Sisteme video”",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": "902.577 lei",
+          "words": "Valoarea totală estimată a contractului, conform datelor consultate de FANATIK pe platforma achizițiilor publice, e-licitatie.ro, era de 902.577 lei",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.portal",
+          "value": "e-licitatie.ro",
+          "words": "platforma achizițiilor publice, e-licitatie.ro",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Calabria Region|77c32928c05f",
+      "url": "https://www.regione.calabria.it/wp-content/uploads/2024/12/Decreto-n.18486.pdf",
+      "page": "pages/77c32928c05f.txt",
+      "agency": {
+        "name": "Calabria Region",
+        "country": "IT",
+        "aliases": [
+          "Regione Calabria"
+        ]
+      },
+      "people": [
+        "Raffaele Mangiardi"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Dirigente del Settore “Difesa del Suolo, Tutela del Territorio, Prevenzione Calamità”",
+          "words": "all’Ing. Raffaele Mangiardi, l’incarico di Dirigente del Settore “Difesa del Suolo, Tutela del\nTerritorio, Prevenzione Calamità”",
+          "person": "Raffaele Mangiardi"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "State Police|a0853eaafd3b",
+      "url": "https://ted.europa.eu/en/notice/-/detail/578785-2025",
+      "page": "pages/a0853eaafd3b.txt",
+      "agency": {
+        "name": "State Police",
+        "country": "LV",
+        "aliases": [
+          "Valsts policija"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Awarded to: Sabiedrība ar ierobežotu atbildību \"A-GEO\"",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2025-08-25",
+          "words": "Contract concluded: 2025-08-25",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "ID Vilnius|179c70caea8a",
+      "url": "https://ted.europa.eu/en/notice/-/detail/855103-2025",
+      "page": "pages/179c70caea8a.txt",
+      "agency": {
+        "name": "ID Vilnius",
+        "country": "LT",
+        "aliases": [
+          "UAB \"ID Vilnius\""
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "UAB „ID Vilnius“ planuoja įgyvendinti pilotinį projektą, kurio metu numato įsigyti fiksuotą 12 bepiločių orlaivių (BO) bazinių stočių su BO ir valdymo sistemos nuomą, įskaitant palaikymą ir jų įrengimą.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "count",
+          "value": 12,
+          "words": "fiksuotą 12 bepiločių orlaivių (BO) bazinių stočių",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą",
+          "words": "Title: Bepiločių orlaivių (dronų) bazinių stočių su bepiločiais orlaiviais ir valdymo sistema nuoma, įskaitant palaikymą ir įrengimą",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "855103-2025",
+          "words": "TED notice 855103-2025 (cn-standard)",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.portal",
+          "value": "https://ted.europa.eu/en/notice/-/detail/855103-2025",
+          "words": "Source: https://ted.europa.eu/en/notice/-/detail/855103-2025",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Safety Region Midden- en West-Brabant|5d5c813e53a6",
+      "url": "https://www.omroepbrabant.nl/nieuws/2698731/succes-brabantse-brandweerdrone-zorgt-nu-voor-landelijk-netwerk-collegas-stonden-versteld",
+      "page": "pages/5d5c813e53a6.txt",
+      "agency": {
+        "name": "Safety Region Midden- en West-Brabant",
+        "country": "NL",
+        "aliases": [
+          "Veiligheidsregio Midden- en West-Brabant"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "De proef met onder meer de drone van de brandweer Midden- en West-Brabant is succesvol gebleken.",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Het korps Midden- en West-Brabant deed de afgelopen jaren ervaring op met de drone. Recent nog bij de natuurbrand in de Deurnese Peel.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Kristiansandsregionen brann og redning IKS|e401eb476a75",
+      "url": "https://www.nrk.no/sorlandet/droner-kan-bli-forsteinnsats-for-brann--og-redning-1.17263124",
+      "page": "pages/e401eb476a75.txt",
+      "agency": {
+        "name": "Kristiansandsregionen brann og redning IKS",
+        "country": "NO",
+        "aliases": [
+          "Kristiansand brann og redning",
+          "Kristiansand brannvesen",
+          "Kristiansandregionen Brann og redning",
+          "Kristiansandsregionen brann og redning"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "KBR har lenge jobbet med å prøve ut fjernstyrte droner på utrykninger",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "I Kristiansand har KBR allerede en stasjonær drone som står plassert på taket.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police zone Lesse et Lhomme (5313)|26e4d7720a78",
+      "url": "https://www.lavenir.net/regions/namur/rochefort/2026/01/19/rochefort-houyet-la-police-lesse-et-lhomme-sequipera-dun-drone-et-de-bodycams-en-2026-C34FZNTKERBW7B4JPFU26ZWBEU/",
+      "page": "pages/26e4d7720a78.txt",
+      "agency": {
+        "name": "Police zone Lesse et Lhomme (5313)",
+        "country": "BE",
+        "aliases": [
+          "Police Locale Lesse et Lhomme",
+          "Lesse et Lhomme police zone",
+          "politiezone Lesse et Lhomme",
+          "Zone de Police 5313 Lesse et Lhomme",
+          "zone de police Lesse et Lhomme"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "la zone s'équipera d'un drone dans les prochains mois.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "National Police Chiefs' Council|ecb7e7574161",
+      "url": "https://policeprofessional.com/news/first-responder-drone-technology-trialled-at-isle-of-wight-festival/",
+      "page": "pages/ecb7e7574161.txt",
+      "agency": {
+        "name": "National Police Chiefs' Council",
+        "country": "GB",
+        "aliases": [
+          "National Police Chiefs’ Council (NPCC)",
+          "NPCC",
+          "NPCC Drones Programme"
+        ]
+      },
+      "people": [
+        "Chris Stagg"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Pilot and NPCC project lead",
+          "words": "Pilot and NPCC project lead Chris Stagg led the experienced team running the trial",
+          "person": "Chris Stagg"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "İzmir Metropolitan Municipality|3cd30cce655d",
+      "url": "https://www.ilan.gov.tr/ilan/2255722/ihale-duyurulari-mal-alim-ihaleleri-insansiz-hava-araci-ve-ekipmanlari-alinacaktir",
+      "page": "pages/3cd30cce655d.txt",
+      "agency": {
+        "name": "İzmir Metropolitan Municipality",
+        "country": "TR",
+        "aliases": [
+          "İzmir Büyükşehir Belediyesi",
+          "İZMİR BÜYÜKŞEHİR BELEDİYE BAŞKANLIĞI"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "mal alımı 4734 sayılı Kamu İhale Kanununun 19 uncu maddesine göre açık ihale usulü ile ihale edilecektir.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2026-11-13",
+          "words": "2.1. Tarih ve Saati | : | 13.11.2026 - 11:00",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Tatra Volunteer Mountain Rescue|efd64ade9e2c",
+      "url": "https://topr.pl/testy-dji-dock3-i-dock4-w-topr/",
+      "page": "pages/efd64ade9e2c.txt",
+      "agency": {
+        "name": "Tatra Volunteer Mountain Rescue",
+        "country": "PL",
+        "aliases": [
+          "Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+          "Tatrzańskie Ochotnicze Pogotowie Ratunkowe (TOPR)",
+          "TOPR"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DOCK3",
+          "words": "systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "count",
+          "value": 3,
+          "words": "systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DOCK4",
+          "words": "systemu trzech stacji dokujących DJI DOCK3, oraz jednej DJI DOCK4 w Tatrach",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "schronisko nad Morskim Okiem",
+          "words": "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "schronisko 5 Stawów Polskich",
+          "words": "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Centrala TOPR",
+          "words": "System działał nieprzerwanie przez 6 miesięcy w oparciu o lokalizacje: schronisko nad Morskim Okiem, schronisko 5 Stawów Polskich i Centrala TOPR",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "System działał nieprzerwanie przez 6 miesięcy",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Już od połowy 2021 roku TOPR korzysta z bezzałogowych statków powietrznych (BSP).",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2021",
+          "words": "Już od połowy 2021 roku TOPR korzysta z bezzałogowych statków powietrznych (BSP).",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Być może już w przyszłym roku takie stacje dokujące znajdą się również w innych lokalizacjach tatrzańskich.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Malta Police Force|733beb12b270",
+      "url": "https://www.etenders.gov.mt/epps/cft/prepareViewCfTWS.do?resourceId=12244624",
+      "page": "pages/733beb12b270.txt",
+      "agency": {
+        "name": "Malta Police Force",
+        "country": "MT",
+        "aliases": []
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "CT3021/2025 - Procurement Of Two Tethered Unmanned Aircraft System (UAS) Including One Surveillance Van for The Malta Police Force",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "CT3021/2025 - Procurement Of Two Tethered Unmanned Aircraft System (UAS) Including One Surveillance Van for The Malta Police Force",
+          "words": "Title:CT3021/2025 - Procurement Of Two Tethered Unmanned Aircraft System (UAS) Including One Surveillance Van for The Malta Police Force",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "CT3021/2025",
+          "words": "CfT: **CT3021/2025 - Procurement Of Two Tethered Unmanned Aircraft System (UAS) Including One Surveillance Van for The Malta Police Force**",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": "730,000",
+          "words": "Estimated Contract Value (EUR):\n\n730,000",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Swedish Defence Materiel Administration|d9e4856ada45",
+      "url": "https://nordicdefencesector.com/en/article/dronare-levereras-till-hemvarnet",
+      "page": "pages/d9e4856ada45.txt",
+      "agency": {
+        "name": "Swedish Defence Materiel Administration",
+        "country": "SE",
+        "aliases": [
+          "Försvarets materielverk"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "The Swedish Defence Materiel Administration has procured RPAS (drones) for the Home Guard on behalf of the Swedish Armed Forces.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Kymenlaakson hyvinvointialue|809c04f54493",
+      "url": "https://kymenhva.fi/uutiset/hyvinvointi-slush-tarjoili-monipuolisen-kattauksen-hyvinvointialueella-tehtavaa-kehittamistyota/",
+      "page": "pages/809c04f54493.txt",
+      "agency": {
+        "name": "Kymenlaakson hyvinvointialue",
+        "country": "FI",
+        "aliases": []
+      },
+      "people": [
+        "Teemu Veneskari"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Pelastustoimen pisteellä huomiota herättivät muun muassa pelastuslaitoksella käytössä olevat digitaaliset ratkaisut, kuten drone ja kauko-ohjattavat laitteet.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "kehittämispäällikkö",
+          "words": "kehittämispäällikkö Teemu Veneskari kertoo.",
+          "person": "Teemu Veneskari"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "– Keskustelimme muun muassa siitä, miten pelastuslaitoksen suorituskykyä tulee jokaisena vuoden päivänä ylläpitää, jotta asiakkaamme saavat parasta mahdollista palvelua, kehittämispäällikkö Teemu Veneskari kertoo.",
+          "person": "Teemu Veneskari"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "München Fire Department (Berufsfeuerwehr)|7e224ff4e20e",
+      "url": "https://ru.muenchen.de/2026/22/Erfolgreicher-Einsatz-der-automatisierten-Drohnen-122654",
+      "page": "pages/7e224ff4e20e.txt",
+      "agency": {
+        "name": "München Fire Department (Berufsfeuerwehr)",
+        "country": "DE",
+        "aliases": [
+          "Berufsfeuerwehr München",
+          "Branddirektion München",
+          "Feuerwehr\nMünchen",
+          "Feuerwehr München"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Seit Anfang Dezember 2025 setzt die Feuerwehr München ein automatisiertes Drohnensystem ein, um im Rahmen eines Pilotprojekts gemeinsam mit dem Unternehmen Skyflow das Potenzial zur Verbesserung der Einsatzführung und Gefahrenabwehr zu evaluieren.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2025-12",
+          "words": "Seit Anfang Dezember 2025 setzt die Feuerwehr München ein automatisiertes Drohnensystem ein",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "count",
+          "value": 2,
+          "words": "An zwei Drohnenstandorten, auf der Feuerwache 4 - Schwabing und der Feuerwache 5 - Ramersdorf, stehen die automatisierten Drohnen in Dockingstationen bereit.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Feuerwache 4 - Schwabing",
+          "words": "An zwei Drohnenstandorten, auf der Feuerwache 4 - Schwabing und der Feuerwache 5 - Ramersdorf, stehen die automatisierten Drohnen in Dockingstationen bereit.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Feuerwache 5 - Ramersdorf",
+          "words": "An zwei Drohnenstandorten, auf der Feuerwache 4 - Schwabing und der Feuerwache 5 - Ramersdorf, stehen die automatisierten Drohnen in Dockingstationen bereit.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Estonian Rescue Board|e721a3d65003",
+      "url": "https://ted.europa.eu/en/notice/-/detail/665805-2025",
+      "page": "pages/e721a3d65003.txt",
+      "agency": {
+        "name": "Estonian Rescue Board",
+        "country": "EE",
+        "aliases": [
+          "Päästeamet"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Riigihanke objektiks on mehitamata õhusõidukite ehk droonide (edaspidi üldiselt ka droon või kaup) vajaduspõhine ostmine koos nende tarnimisega hankija asukohta (Pritsu, Vardja küla, Kose vald, Harjumaa) riigihanke alusdokumentides sätestatud tingimustel ja korras.",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Mehitamata õhusõidukite ostmine (kordus)",
+          "words": "Title: Mehitamata õhusõidukite ostmine (kordus)",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "665805-2025",
+          "words": "TED notice 665805-2025 (cn-standard)",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Mossos d'Esquadra (Catalan police)|160aa97fbb46",
+      "url": "https://www.gironafm.cat/news/la-unitat-aeria-dels-mossos-de-girona-fa-un-centenar-dactuacions-cada-any-la-majoria-entrades-i-escorcolls-amb-drons/",
+      "page": "pages/160aa97fbb46.txt",
+      "agency": {
+        "name": "Mossos d'Esquadra (Catalan police)",
+        "country": "ES",
+        "aliases": [
+          "Policia de la Generalitat - Mossos d'Esquadra",
+          "Mossos d'Esquadra"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Des del mes de juny la Regió Policial de Girona ja disposa d'un equip específic de drons.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Bern Cantonal Police|f833d4f6ff46",
+      "url": "https://www.srf.ch/news/schweiz/polizeiarbeit-aus-der-luft-drohnenfluege-der-polizei-nehmen-massiv-zu-das-steckt-dahinter",
+      "page": "pages/f833d4f6ff46.txt",
+      "agency": {
+        "name": "Bern Cantonal Police",
+        "country": "CH",
+        "aliases": [
+          "Kantonspolizei Bern",
+          "Kapo BE",
+          "Kapo Bern"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "expanded",
+          "words": "Bei der Berner Kantonspolizei etwa hat sich die Anzahl der Drohneneinsätze innert eines Jahres verdreifacht – von 256 Flügen im Jahr 2023 auf 852 Einsätze im Jahr 2024.",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Auch darum hat die Kapo Bern 60 neue Drohnen beschafft. Sie ersetzen 45 ältere Drohnen und fliegen teilweise schon.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Calabria Region|026660098ed0",
+      "url": "https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=545270&documentiID=466439",
+      "page": "pages/026660098ed0.txt",
+      "agency": {
+        "name": "Calabria Region",
+        "country": "IT",
+        "aliases": [
+          "Regione Calabria"
+        ]
+      },
+      "people": [
+        "Raffaele Mangiardi"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Dirigente del Settore “Difesa del Suolo, Tutela del Territorio, Prevenzione Calamità”",
+          "words": "all’Ing. Raffaele Mangiardi, l’incarico di Dirigente del Settore “Difesa del Suolo, Tutela del\nTerritorio, Prevenzione Calamità”",
+          "person": "Raffaele Mangiardi"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Paris Fire Brigade|71dcecc673ce",
+      "url": "https://www.defense.gouv.fr/terre/actualites/bspp-experimente-drones-sauvetage-seine",
+      "page": "pages/71dcecc673ce.txt",
+      "agency": {
+        "name": "Paris Fire Brigade",
+        "country": "FR",
+        "aliases": [
+          "Brigade de sapeurs-pompiers de Paris"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "Azur Drones",
+          "words": "Cette solution innovante a été réalisée par la société française Azur Drones, leader européen du drone sans pilote.",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "La brigade de sapeurs-pompiers de Paris a expérimenté, le 30 novembre 2022, le largage d’une bouée de sauvetage par le drone Skeyetech",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Cyprus Police|536aa0a303a3",
+      "url": "secura://pasted_text/536aa0a303a3f68a17df30232cc222a8d3ca357a3ef8437e8a8685555746be44",
+      "page": "pages/536aa0a303a3.txt",
+      "agency": {
+        "name": "Cyprus Police",
+        "country": "CY",
+        "aliases": [
+          "Αστυνομία Κύπρου"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Δ.Ο 51/2026 Η ΠΡΟΜΗΘΕΙΑ ΤΕΣΣΑΡΩΝ (4) ΜΗ ΕΠΑΝΔΡΩΜΕΝΩΝ ΑΕΡΟΣΚΑΦΩΝ (Μ.Ε.Α) ΚΑΙ ΕΝΟΣ (1) ΣΥΣΤΗΜΑΤΟΣ ΣΤΑΘΜΟΥ ΒΑΣΗΣ Μ.Ε.Α",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "Δ.Ο 51/2026",
+          "words": "Δ.Ο 51/2026 Η ΠΡΟΜΗΘΕΙΑ ΤΕΣΣΑΡΩΝ (4) ΜΗ ΕΠΑΝΔΡΩΜΕΝΩΝ ΑΕΡΟΣΚΑΦΩΝ (Μ.Ε.Α) ΚΑΙ ΕΝΟΣ (1) ΣΥΣΤΗΜΑΤΟΣ ΣΤΑΘΜΟΥ ΒΑΣΗΣ Μ.Ε.Α",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": 43000,
+          "words": "43000",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2026-09-29",
+          "words": "29-09-2026 12:16:02",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Bohemian Switzerland National Park Administration|76a7b27716f1",
+      "url": "https://www.seznamzpravy.cz/clanek/domaci-zivot-v-cesku-drony-prinesly-klicovou-stopu-pozar-v-ceskem-svycarsku-vzplal-podezrele-rychle-305447?noredirect=1",
+      "page": "pages/76a7b27716f1.txt",
+      "agency": {
+        "name": "Bohemian Switzerland National Park Administration",
+        "country": "CZ",
+        "aliases": [
+          "Správa Národního parku České Švýcarsko",
+          "Národní park České Švýcarsko"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Operátoři, kterých je mezi zaměstnanci národního parku několik, pak bezpilotní letouny mohou ovládat odkudkoli, kde je internetové připojení.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police Commissioner for Northeast Iceland|a28ab476c74d",
+      "url": "https://www.ruv.is/frettir/innlent/2026-05-23-dronar-sinna-loggaeslu-i-hrisey-og-grimsey-476233",
+      "page": "pages/a28ab476c74d.txt",
+      "agency": {
+        "name": "Police Commissioner for Northeast Iceland",
+        "country": "IS",
+        "aliases": [
+          "Lögreglustjórinn á Norðurlandi eystra",
+          "Lögreglan á Norðurlandi eystra"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Tveir löggæsludrónar verða teknir í notkun í Hrísey og Grímsey á næstu vikum.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police Department under the Ministry of the Interior|3e3b9b5c4b61",
+      "url": "https://www.lrt.lt/naujienos/lietuvoje/2/2848269/sostineje-bandomasis-projektas-policija-i-dali-ivykiu-reaguos-dronais",
+      "page": "pages/3e3b9b5c4b61.txt",
+      "agency": {
+        "name": "Police Department under the Ministry of the Interior",
+        "country": "LT",
+        "aliases": [
+          "Policijos departamentas prie Lietuvos Respublikos vidaus reikalų ministerijos"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Šiuo metu Vilniuje startavo pilotinis projektas",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "planuojama šį projektą plėsti",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Prehospital Services North Denmark Region|93e6235940cc",
+      "url": "https://www.beredskabsinfo.dk/praehospital/slut-med-nordjysk-hjertestarter-drone/",
+      "page": "pages/93e6235940cc.txt",
+      "agency": {
+        "name": "Prehospital Services North Denmark Region",
+        "country": "DK",
+        "aliases": [
+          "Den Præhospitale Virksomhed"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "ended",
+          "words": "Med forsøgsordningen afsluttet, kan vi også begynde at kigge ind i de fremtidige perspektiver i forhold til brug af droner.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police zone Geraardsbergen/Lierde (5428)|67df0024323b",
+      "url": "https://www.editiepajot.com/regios/43/articles/89189",
+      "page": "pages/67df0024323b.txt",
+      "agency": {
+        "name": "Police zone Geraardsbergen/Lierde (5428)",
+        "country": "BE",
+        "aliases": [
+          "Lokale Politie Geraardsbergen/Lierde",
+          "lokale politiezone Geraardsbergen/Lierde",
+          "politie Geraardsbergen/Lierde",
+          "Politiezone Geraardsbergen/Lierde",
+          "PZ Geraardsbergen/Lierde"
+        ]
+      },
+      "people": [
+        "Patrice De Mets"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Politiezone Geraardsbergen/Lierde zet sinds kort drones in ter ondersteuning van het operationeel politiewerk.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "korpschef",
+          "words": "“Drones zijn vandaag een enorme meerwaarde binnen modern politiewerk,” zegt korpschef\n\nPatrice De Mets.",
+          "person": "Patrice De Mets"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "“Drones zijn vandaag een enorme meerwaarde binnen modern politiewerk,” zegt korpschef\n\nPatrice De Mets.",
+          "person": "Patrice De Mets"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Fire and Rescue Corps|3ecc1d30c51f",
+      "url": "https://www.djitelink.cz/telink-spolecne-se-slovenskymi-hasici-testoval-jak-vyuzit-drony-v-horskem-prostredi-p26356/",
+      "page": "pages/3ecc1d30c51f.txt",
+      "agency": {
+        "name": "Fire and Rescue Corps",
+        "country": "SK",
+        "aliases": [
+          "Hasičský a záchranný zbor"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DJI Dock 2",
+          "words": "Pomocí DJI Dock 2 se na dálku kontrolovalo fiktivní požářiště a intenzita požáru.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Kosovo Police|46918a3e7365",
+      "url": "https://e-prokurimi.rks-gov.net/SPIN_PROD/application/ipn/DocumentManagement/DokumentPodaciFrm.aspx?id=2028936",
+      "page": "pages/46918a3e7365.txt",
+      "agency": {
+        "name": "Kosovo Police",
+        "country": "XK",
+        "aliases": [
+          "Policia e Kosovës",
+          "Kosovska policija"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "B08 Njoftim për dhënie të kontratës",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "FURNIZIM ME DRONA EMERGJENT EKSTREM",
+          "words": "| Emërtimi | FURNIZIM ME DRONA EMERGJENT EKSTREM |",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "2022/214-22-8309-1-2-5/B08-0019202",
+          "words": "| Kodi/Numri | 2022/214-22-8309-1-2-5/B08-0019202 |",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": "19997",
+          "words": "| Vlera e parashikuar | 19,997.00 |",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2022-08-19",
+          "words": "| Data e njoftimit | 19.08.2022 |",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "National Police Chiefs' Council|0778e83177fd",
+      "url": "https://emergencyservicestimes.com/2026/01/28/coventry-deploys-bvlos-drones-funded-by-npcc/",
+      "page": "pages/0778e83177fd.txt",
+      "agency": {
+        "name": "National Police Chiefs' Council",
+        "country": "GB",
+        "aliases": [
+          "National Police Chiefs’ Council (NPCC)",
+          "NPCC",
+          "NPCC Drones Programme"
+        ]
+      },
+      "people": [
+        "Taryn Evans"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Superintendent",
+          "words": "Superintendent Taryn Evans, NPCC lead for Drone as First Responder",
+          "person": "Taryn Evans"
+        },
+        {
+          "question": "people",
+          "field": "championRole",
+          "value": "running",
+          "words": "Superintendent Taryn Evans, NPCC lead for Drone as First Responder",
+          "person": "Taryn Evans"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Croatian Mountain Rescue Service|aecb09a1be7a",
+      "url": "https://hgss.hr/hgss-i-dji-dugogodisnja-suradnja-u-razvoju-novih-tehnologija-spasavanja/",
+      "page": "pages/aecb09a1be7a.txt",
+      "agency": {
+        "name": "Croatian Mountain Rescue Service",
+        "country": "HR",
+        "aliases": [
+          "Hrvatska gorska služba spašavanja",
+          "Hrvatska gorska služba spašavanja (HGSS)"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "testiranju prototipa sustava DJI Dock 4 i bespilotne letjelice Matrice 5TD",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DJI Dock 4",
+          "words": "testiranju prototipa sustava DJI Dock 4 i bespilotne letjelice Matrice 5TD",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "sudjelovanje HGSS-a u testiranju prototipa sustava DJI Dock 4",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Njihova uporaba započela je još 2013. godine, a 2018. formalno je ustrojen Odjel bespilotnih sustava.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Ministry of Interior of Montenegro|53bddb9d5bfb",
+      "url": "https://www.nabavke.com/javne-nabavke-tenderi-crna-gora/nabavka-dronova/ministarstvo-unutrasnjih-poslova/podgorica/2959243",
+      "page": "pages/53bddb9d5bfb.txt",
+      "agency": {
+        "name": "Ministry of Interior of Montenegro",
+        "country": "ME",
+        "aliases": [
+          "Ministarstvo unutrašnjih poslova"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Vrsta postupka: Otvoreni postupak",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Nabavka dronova",
+          "words": "Opis predmeta javne nabavke\n\nNabavka dronova",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": "41320 EUR",
+          "words": "Procijenjena vrijednost nabavke: 41320 EUR",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Swedish Sea Rescue Society|c22f67a65122",
+      "url": "https://www.uasnorway.no/unc2025/",
+      "page": "pages/c22f67a65122.txt",
+      "agency": {
+        "name": "Swedish Sea Rescue Society",
+        "country": "SE",
+        "aliases": [
+          "Sjöräddningssällskapet"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "S has pioneered the use of drones to enhance situational awareness and efficiency in rescue missions. By",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Norwegian Police Service|4b5145273684",
+      "url": "https://www.politiforum.no/droner-jorgen-lunde-ronge/norsk-svensk-samarbeid-om-dronekjop---na-skal-politiet-utdanne-opptil-hundre-dronepiloter/212293",
+      "page": "pages/4b5145273684.txt",
+      "agency": {
+        "name": "Norwegian Police Service",
+        "country": "NO",
+        "aliases": [
+          "Politiet"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Denne uken ble det kunngjort en anskaffelseskonkurranse om en rammeavtale til en verdi av 160 millioner kroner.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Hamburg Police|2a1e2f37a771",
+      "url": "https://www.pressreader.com/germany/bergedorfer-zeitung/20260820/281672556782687",
+      "page": "pages/2a1e2f37a771.txt",
+      "agency": {
+        "name": "Hamburg Police",
+        "country": "DE",
+        "aliases": [
+          "Polizei Hamburg"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Ziel ist es, ein flä­chen­decken­des Droh­nen­netz über Ham­burg zu span­nen, indem wir auf Dächern aus­ge­wähl­ter Poli­zei­kom­mis­sa­riate Droh­nen sta­tio­nie­ren",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Tatra Volunteer Mountain Rescue|cd2ae015829e",
+      "url": "https://enterprise.innpro.pl/DJI-FlyCart-30-i-TOPR-transport-na-najwyzszy-szczyt-Polski-blog-pol-1740383708.html",
+      "page": "pages/cd2ae015829e.txt",
+      "agency": {
+        "name": "Tatra Volunteer Mountain Rescue",
+        "country": "PL",
+        "aliases": [
+          "Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+          "Tatrzańskie Ochotnicze Pogotowie Ratunkowe (TOPR)",
+          "TOPR"
+        ]
+      },
+      "people": [
+        "Marcin Józefowicz"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "zawodowy ratownik TOPR i szef sekcji Cyber-Tech",
+          "words": "Marcin Józefowicz, zawodowy ratownik TOPR i szef sekcji Cyber-Tech:",
+          "person": "Marcin Józefowicz"
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "expanded",
+          "words": "Po pozytywnych doświadczeniach TOPR sukcesywnie włączał kolejne drony do swojej floty, między innymi DJI Mini 2 oraz DJI Matrice 30T.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Hellenic Fire Service|723a45be391d",
+      "url": "https://www.capital.gr/epikairotita/3992612/pano-apo-100-drones-sti-diathesi-purosbestikis-kai-politikis-prostasias-gia-tin-antipuriki-periodo/",
+      "page": "pages/723a45be391d.txt",
+      "agency": {
+        "name": "Hellenic Fire Service",
+        "country": "GR",
+        "aliases": [
+          "Πυροσβεστικό Σώμα"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Τα μη επανδρωμένα εναέρια οχήματα (UAV- Drones) θα επιχειρούν σε 24ωρη βάση παρέχοντας συνεχή εικόνα της περιοχής που επιτηρούν κι έχουν εγκατασταθεί και στις 13 Περιφέρειες της χώρας.",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "expanded",
+          "words": "το 2024, αποτέλεσε την πρώτη χρονιά ευρείας επιχειρησιακής εφαρμογής τους, με τον αριθμό τους να ανέρχεται σε 40 ενώ το 2025 αυξήθηκαν σε 80.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2024",
+          "words": "το 2024, αποτέλεσε την πρώτη χρονιά ευρείας επιχειρησιακής εφαρμογής τους, με τον αριθμό τους να ανέρχεται σε 40",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Dublin Fire Brigade|fe185206629e",
+      "url": "https://www.geoaerospace.com/case-studies/dublin-fire-brigade",
+      "page": "pages/fe185206629e.txt",
+      "agency": {
+        "name": "Dublin Fire Brigade",
+        "country": "IE",
+        "aliases": []
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Dublin Fire Brigade participated in the trial alongside Dublin City Council.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "DJI Dock 2",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "Dock 2",
+          "words": "DJI Dock 2",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Dublin docklands",
+          "words": "DFB operator launches the DJI M3TD from a Dock 2 stationed in the Dublin docklands — no crew on site needed.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Hungarian Riot Police|bed9a5f9cc13",
+      "url": "https://ted.europa.eu/en/notice/-/detail/604372-2026",
+      "page": "pages/bed9a5f9cc13.txt",
+      "agency": {
+        "name": "Hungarian Riot Police",
+        "country": "HU",
+        "aliases": [
+          "Készenléti Rendőrség"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Pilóta nélküli légijárművek beszerzése (migráció)",
+          "words": "Title: Pilóta nélküli légijárművek beszerzése (migráció)",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Port Authority of Barcelona|efccb7d00352",
+      "url": "https://www.diariodelpuerto.com/maritimo/el-port-de-barcelona-incorpora-un-nido-de-drones-para-reforzar-la-seguridad-LN24925248",
+      "page": "pages/efccb7d00352.txt",
+      "agency": {
+        "name": "Port Authority of Barcelona",
+        "country": "ES",
+        "aliases": [
+          "Autoritat Portuària de Barcelona",
+          "Port de Barcelona",
+          "Puerto de Barcelona"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "DJI",
+          "words": "El nuevo dispositivo, un DJI Dock 3",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DJI Dock 3",
+          "words": "El nuevo dispositivo, un DJI Dock 3",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "recinto portuario",
+          "words": "Este sistema se ha instalado en una ubicación que abarca todo el recinto portuario.",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Port de Barcelona ha incorporado un “nido” de drones a su red de protección portuaria",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "El sistema DJI Dock 3 se ha incorporado al Port de Barcelona como parte de una colaboración con la empresa INSTOP, que ha facilitado su despliegue con el objetivo de llevar a cabo pruebas operativas",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)|5f5227cb5f88",
+      "url": "https://www.dronewatch.nl/2021/03/24/tussenstand-drone2go-veel-bereikt-maar-ook-nog-veel-te-doen/",
+      "page": "pages/5f5227cb5f88.txt",
+      "agency": {
+        "name": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+        "country": "NL",
+        "aliases": [
+          "Rijkswaterstaat"
+        ]
+      },
+      "people": [
+        "Ariea Vermeulen"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Het doel is dat Politie, Brandweer, NVWA, ILT Aerosensing en Rijkswaterstaat vanuit de meldkamer automatisch inspecties kunnen laten uitvoeren of drones naar calamiteiten kunnen sturen",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "coördinator drones bij Rijkswaterstaat",
+          "words": "aldus Ariea Vermeulen, coördinator drones bij Rijkswaterstaat.",
+          "person": "Ariea Vermeulen"
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "aldus Ariea Vermeulen, coördinator drones bij Rijkswaterstaat.",
+          "person": "Ariea Vermeulen"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Ministry of Interior of Bulgaria|b4a4134312ae",
+      "url": "https://ted.europa.eu/en/notice/-/detail/5308-2026",
+      "page": "pages/b4a4134312ae.txt",
+      "agency": {
+        "name": "Ministry of Interior of Bulgaria",
+        "country": "BG",
+        "aliases": [
+          "Министерство на вътрешните работи"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Awarded to: ТЕЛЕЛИНК ИНФРА СЪРВИСИС ЕАД",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2025-12-19",
+          "words": "Contract concluded: 2025-12-19",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "General Police Inspectorate|f9e564335fe9",
+      "url": "https://mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747?tab=contract-notice",
+      "page": "pages/f9e564335fe9.txt",
+      "agency": {
+        "name": "General Police Inspectorate",
+        "country": "MD",
+        "aliases": [
+          "Inspectoratul General al Poliției"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Solicitare сlarificări\n\n06 Nov 2022\n\nDepunerea ofertelor\n\n09 Nov 2022\n\nPerioada de licitaree\n\n10 Nov 2022\n\nCalificarea ofertanților",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Aparat de zbor fără pilot (dronă)",
+          "words": "Titlu\n\nAparat de zbor fără pilot (dronă)",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.portal",
+          "value": "mtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747",
+          "words": "Documentele de achiziţii publice sunt disponibile pentru acces direct, nerestricţionat, complet si gratuit la:(URL):\n\nmtender.gov.md/tenders/ocds-b3wdp1-MD-1667307566747",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Bern Cantonal Police|7b3a49e0eb04",
+      "url": "https://www.nau.ch/news/schweiz/schweizer-polizeien-setzen-immer-ofter-auf-drohnenfluge-67050970",
+      "page": "pages/7b3a49e0eb04.txt",
+      "agency": {
+        "name": "Bern Cantonal Police",
+        "country": "CH",
+        "aliases": [
+          "Kantonspolizei Bern",
+          "Kapo BE",
+          "Kapo Bern"
+        ]
+      },
+      "people": [
+        "Gian Petschen"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Die Kantonspolizei Bern hat beispielsweise ihre Drohneneinsätze innerhalb eines Jahres verdreifacht",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "proofType",
+          "value": "quoted",
+          "words": "Polizeisprecher Gian Petschen sagt zu SRF: «An vorderster Front erleben die Einsatzkräfte, wie wirkungsvoll Drohnen in der Polizeiarbeit sein können.",
+          "person": "Gian Petschen"
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Polizeisprecher",
+          "words": "Polizeisprecher Gian Petschen",
+          "person": "Gian Petschen"
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "expanded",
+          "words": "Die Kapo Bern hat kürzlich 60 neue Drohnen erworben, um ältere Modelle zu ersetzen und ihre Flotte zu erweitern.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Federal Civil Protection Administration|b3fccf27236e",
+      "url": "https://www.klix.ba/vijesti/bih/od-1-000-do-50-000-km-zenicka-policija-jedina-u-fbih-koristi-dronove-u-svojim-akcijama/170904018",
+      "page": "pages/b3fccf27236e.txt",
+      "agency": {
+        "name": "Federal Civil Protection Administration",
+        "country": "BA",
+        "aliases": [
+          "Federalna uprava civilne zaštite"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Federalna uprava civilne zaštite dronove je po prvi put koristila u majskim poplavama 2014. godine.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2014",
+          "words": "Federalna uprava civilne zaštite dronove je po prvi put koristila u majskim poplavama 2014. godine.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "National Republican Guard|ad550c3df872",
+      "url": "https://www.youtube.com/watch?v=2iUuNBZTc8c",
+      "page": "pages/ad550c3df872.txt",
+      "agency": {
+        "name": "National Republican Guard",
+        "country": "PT",
+        "aliases": [
+          "Guarda Nacional Republicana",
+          "GNR"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "Dock 2",
+          "words": "Next-Gen Patrol: Transforming Security with the Dock 2 Solutions",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "we are employing as you\nsaw uh DJ do to for security patrols\naround the perimeter of our unit both\nday and night",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "General Inspectorate of Romanian Police|b538c5ae13a1",
+      "url": "https://www.mediafax.ro/social/politia-romana-cumpara-drone-pentru-supraveghere-aeriana-22563193",
+      "page": "pages/b538c5ae13a1.txt",
+      "agency": {
+        "name": "General Inspectorate of Romanian Police",
+        "country": "RO",
+        "aliases": [
+          "Inspectoratul General al Poliției Române",
+          "Poliţia Română"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Sisteme de supraveghere video aeriană",
+          "words": "achiziţionarea unor Sisteme de supraveghere video aeriană",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Calabria Region|92cd39f9d047",
+      "url": "https://quicosenza.it/news/incendi-boschivi-calabria-droni/",
+      "page": "pages/92cd39f9d047.txt",
+      "agency": {
+        "name": "Calabria Region",
+        "country": "IT",
+        "aliases": [
+          "Regione Calabria"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "stazioni di decollo, atterraggio e ricarica per droni che voleranno in modo automatico e autonomo",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Ostrobothnia Police Department|a7971e2420a3",
+      "url": "https://yle.fi/a/74-20044217",
+      "page": "pages/a7971e2420a3.txt",
+      "agency": {
+        "name": "Ostrobothnia Police Department",
+        "country": "FI",
+        "aliases": [
+          "Pohjanmaan poliisilaitos"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Kauko-ohjattavaa kaveria lennätetään Pohjanmaan alueella jo päivittäin, muun muassa onnettomuustilanteissa ja etsinnöissä.",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "expanded",
+          "words": "Pohjalaismaakunnissa drooneja on lennätetty nyt pari kolme vuotta, ja käyttö on laajentunut koko ajan.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police Commissioner for Northeast Iceland|7bf2ce162b7f",
+      "url": "https://fundagatt.nordurthing.is/onemeetingportal/meetingsearch/displaydocument.aspx?itemid=4ftlPl3FGkEVlH4dqiz1w&meetingid=PfIbsPkGFkGDnemXl1Uf3w1&filename=Br%C3%A9f%20til%20sveitarstj%C3%B3ra%20-%20dr%C3%B3naverkefni.pdf&cc=Document",
+      "page": "pages/7bf2ce162b7f.txt",
+      "agency": {
+        "name": "Police Commissioner for Northeast Iceland",
+        "country": "IS",
+        "aliases": [
+          "Lögreglustjórinn á Norðurlandi eystra",
+          "Lögreglan á Norðurlandi eystra"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Lagt er upp með að hefja verkefnið nú í september og hefur verið lögð fram pöntun á sex\nflugdrónum ásamt dokkum",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police zone Bilzen-Hoeselt-Riemst (5381)|f02150e02893",
+      "url": "https://www.vrt.be/vrtnws/nl/2025/09/07/privacycommissie-van-politie-geeft-pz-bilzen-hoeselt-riemst-geli/",
+      "page": "pages/f02150e02893.txt",
+      "agency": {
+        "name": "Police zone Bilzen-Hoeselt-Riemst (5381)",
+        "country": "BE",
+        "aliases": [
+          "Lokale Politie Bilzen-Hoeselt-Riemst",
+          "lokale politiezone Bilzen-Hoeselt-Riemst",
+          "Politie Bilzen",
+          "politiezone Bilzen-Hoeselt-Riemst"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "De lokale politiezone Bilzen-Hoeselt-Riemst mocht een drone inzetten voor een verkeerscontrole in een fietsstraat.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "British Transport Police|2f5bd4fcf3d9",
+      "url": "https://iprosurv.com/british-transport-police-pioneers-remote-drone-in-a-box-technology-to-enhance-rail-safety/",
+      "page": "pages/2f5bd4fcf3d9.txt",
+      "agency": {
+        "name": "British Transport Police",
+        "country": "GB",
+        "aliases": []
+      },
+      "people": [
+        "Lucy D'Orsi"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "The British Transport Police (BTP) has become the first police force in the UK to operationalise a remote ‘drone in a box’ capability",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Chief Constable",
+          "words": "Chief Constable Lucy D’Orsi highlighted the transformative potential of this technology:",
+          "person": "Lucy D'Orsi"
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Leeds",
+          "words": "at a pilot site in Leeds",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Port of Koper|d33bacc872da",
+      "url": "https://ted.europa.eu/en/notice/-/detail/736414-2025",
+      "page": "pages/d33bacc872da.txt",
+      "agency": {
+        "name": "Port of Koper",
+        "country": "SI",
+        "aliases": [
+          "Luka Koper, d.d.",
+          "Luka Koper",
+          "LUKA KOPER, pristaniški in logistični sistem, delniška družba"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Contract concluded: 2025-11-03",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2025-11-03",
+          "words": "Contract concluded: 2025-11-03",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Directorate of Defence|d99f15cd3b69",
+      "url": "https://ted.europa.eu/fr/notice/396278-2023/pdf",
+      "page": "pages/d99f15cd3b69.txt",
+      "agency": {
+        "name": "Directorate of Defence",
+        "country": "LU",
+        "aliases": [
+          "Direction de la défense",
+          "MAEE-Direction de la Défense"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Un marché/lot est attribué: oui",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Fourniture de douze drones Micro UAS pour les besoins de l’Armée luxembourgeoise",
+          "words": "Fourniture de douze drones Micro UAS pour les besoins de l’Armée luxembourgeoise",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "2300533",
+          "words": "Numéro de référence: 2300533",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": 218124,
+          "words": "Valeur totale du marché/du lot: 218 124,00 EUR",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2023-06-19",
+          "words": "Date de conclusion du marché\n19/06/2023",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "München Fire Department (Berufsfeuerwehr)|b68900be3a86",
+      "url": "https://www.feuerwehrmagazin.de/nachrichten/feuerwehr-muenchen-startet-pilotbetrieb-mit-automatisierten-drohnen-140332",
+      "page": "pages/b68900be3a86.txt",
+      "agency": {
+        "name": "München Fire Department (Berufsfeuerwehr)",
+        "country": "DE",
+        "aliases": [
+          "Berufsfeuerwehr München",
+          "Branddirektion München",
+          "Feuerwehr\nMünchen",
+          "Feuerwehr München"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Ab dem 3. Dezember 2025 erprobt die Feuerwehr München ein automatisiertes Drohnensystem im Stadtgebiet.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2025-12-03",
+          "words": "Ab dem 3. Dezember 2025 erprobt die Feuerwehr München ein automatisiertes Drohnensystem im Stadtgebiet.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "count",
+          "value": 2,
+          "words": "Zwei Dockingstationen, an der Feuerwache 4 in Schwabing und an der Feuerwache 5 in Ramersdorf, versorgen die automatisierten Systeme.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Feuerwache 4 in Schwabing",
+          "words": "Zwei Dockingstationen, an der Feuerwache 4 in Schwabing und an der Feuerwache 5 in Ramersdorf, versorgen die automatisierten Systeme.",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "site",
+          "value": "Feuerwache 5 in Ramersdorf",
+          "words": "Zwei Dockingstationen, an der Feuerwache 4 in Schwabing und an der Feuerwache 5 in Ramersdorf, versorgen die automatisierten Systeme.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Notodden brannvesen|d9c53ca9f8b3",
+      "url": "https://www.notodden.kommune.no/artikkel/ny-drone-styrker-beredskapen-i-telemark",
+      "page": "pages/d9c53ca9f8b3.txt",
+      "agency": {
+        "name": "Notodden brannvesen",
+        "country": "NO",
+        "aliases": [
+          "Notodden brann- og feiervesen"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Dronen vil bli brukt i ulike beredskapssituasjoner og vil bidra til å styrke sikkerheten for innbyggerne i hele Telemark.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police Region Väst|366cec9cccfa",
+      "url": "https://www.gp.se/krim/polisens-nya-vapen-i-goteborg-dronare-med-blaljus.c65f8454-6c7f-492d-8003-477edaa42259",
+      "page": "pages/366cec9cccfa.txt",
+      "agency": {
+        "name": "Police Region Väst",
+        "country": "SE",
+        "aliases": [
+          "Polisregion Väst"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Drönare med blåljus, fallskärm och mörkerkamera ska kunna rycka ut på några minuter.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)|aafd6c630f61",
+      "url": "https://open.rijkswaterstaat.nl/publish/pages/222736/jaarplan_2026_smart_patrol.pdf",
+      "page": "pages/aafd6c630f61.txt",
+      "agency": {
+        "name": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+        "country": "NL",
+        "aliases": [
+          "Rijkswaterstaat"
+        ]
+      },
+      "people": [
+        "Ariea Vermeulen"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Dit jaar ronden we onze praktijkproef in Noord-Holland af. Op\nandere locaties blijven we doorgaan met testen in de praktijk.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Trekker",
+          "words": "Trekker: Ariea Vermeulen",
+          "person": "Ariea Vermeulen"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Cyprus Police|30b34795f7e8",
+      "url": "https://www.eprocurement.gov.cy/epps/cft/prepareViewCfTWS.do?resourceId=9040942",
+      "page": "pages/30b34795f7e8.txt",
+      "agency": {
+        "name": "Cyprus Police",
+        "country": "CY",
+        "aliases": [
+          "Αστυνομία Κύπρου"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Δ.Ο 51/2026 Η ΠΡΟΜΗΘΕΙΑ ΤΕΣΣΑΡΩΝ (4) ΜΗ ΕΠΑΝΔΡΩΜΕΝΩΝ ΑΕΡΟΣΚΑΦΩΝ (Μ.Ε.Α) ΚΑΙ ΕΝΟΣ (1) ΣΥΣΤΗΜΑΤΟΣ ΣΤΑΘΜΟΥ ΒΑΣΗΣ Μ.Ε.Α",
+          "words": "Τίτλος:Δ.Ο 51/2026 Η ΠΡΟΜΗΘΕΙΑ ΤΕΣΣΑΡΩΝ (4) ΜΗ ΕΠΑΝΔΡΩΜΕΝΩΝ ΑΕΡΟΣΚΑΦΩΝ (Μ.Ε.Α) ΚΑΙ ΕΝΟΣ (1) ΣΥΣΤΗΜΑΤΟΣ ΣΤΑΘΜΟΥ ΒΑΣΗΣ Μ.Ε.Α",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "Δ.Ο 51/2026",
+          "words": "Μοναδικός Αριθμός Διαγωνισμού:\n\nΔ.Ο 51/2026",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.estimatedValue",
+          "value": 43000,
+          "words": "Εκτιμώμενη Αξία (EUR):\n\n43.000",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Tatra Volunteer Mountain Rescue|ca1bf750544c",
+      "url": "https://ironsky.pl/wdrozenie-dji-dock-topr-sar/",
+      "page": "pages/ca1bf750544c.txt",
+      "agency": {
+        "name": "Tatra Volunteer Mountain Rescue",
+        "country": "PL",
+        "aliases": [
+          "Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+          "Tatrzańskie Ochotnicze Pogotowie Ratunkowe (TOPR)",
+          "TOPR"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "DJI Dock 3",
+          "words": "kompletny system DJI Dock 3 z dronem Matrice 4TD",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Wdrożenie systemu DJI Dock 3 zmieniło definicję zwrotu z inwestycji (ROI) w działaniach TOPR.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Sant Josep de sa Talaia Town Council|13f9b71bd583",
+      "url": "https://ib3.org/els-drons-de-sant-josep-controlen-que-els-assentaments-que-shan-desallotjat-no-es-tornin-a-habitar",
+      "page": "pages/13f9b71bd583.txt",
+      "agency": {
+        "name": "Sant Josep de sa Talaia Town Council",
+        "country": "ES",
+        "aliases": [
+          "Ajuntament de Sant Josep de sa Talaia",
+          "Ayuntamiento de Sant Josep",
+          "Ayuntamiento de Sant Josep de sa Talaia"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Fa un mes i mig que es va posar en marxa un nou sistema de drons pioner a Europa",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "St. Gallen Cantonal Police|13f6a2f45246",
+      "url": "https://www.inside-it.ch/drohnen-der-st-galler-kantonspolizei-in-der-kritik-20261020",
+      "page": "pages/13f6a2f45246.txt",
+      "agency": {
+        "name": "St. Gallen Cantonal Police",
+        "country": "CH",
+        "aliases": [
+          "Kantonspolizei St.Gallen",
+          "Kantonspolizei St. Gallen",
+          "Kapo St. Gallen",
+          "polizia cantonale di San Gallo",
+          "St. Galler Kantonspolizei"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Die Kantonspolizei St. Gallen nutzt neu Drohnen für Verkehrskontrollen.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Calabria Region|a3cf5cb1e323",
+      "url": "https://burc.regione.calabria.it/visualizzatore-ws/download?attachedID=552710&documentiID=472387",
+      "page": "pages/a3cf5cb1e323.txt",
+      "agency": {
+        "name": "Calabria Region",
+        "country": "IT",
+        "aliases": [
+          "Regione Calabria"
+        ]
+      },
+      "people": [
+        "Raffaele Mangiardi"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Dirigente del Settore “Difesa del Suolo, Tutela del Territorio, Prevenzione Calamità”",
+          "words": "all’Ing.\nRaffaele Mangiardi, l’incarico di Dirigente del Settore “Difesa del Suolo, Tutela del Territorio,\nPrevenzione Calamità”",
+          "person": "Raffaele Mangiardi"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "State Fire and Rescue Service|da463895a897",
+      "url": "https://www.vugd.gov.lv/lv/jaunums/ugunsdzeseji-glabeji-turpmak-izsaukumos-vares-izmantot-dronus",
+      "page": "pages/da463895a897.txt",
+      "agency": {
+        "name": "State Fire and Rescue Service",
+        "country": "LV",
+        "aliases": [
+          "Valsts ugunsdzēsības un glābšanas dienests"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "2019.gada septembrī Valsts ugunsdzēsības un glābšanas dienests (VUGD) ir saņēmis pirmos 11 bezpilota gaisa kuģus jeb dronus un tuvākajā laikā tiks uzsākta to izmantošana izsaukumos.",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "grant.programme",
+          "value": "Interreg V-A Latvijas - Lietuvas pārrobežu sadarbības programma",
+          "words": "Interreg V-A Latvijas - Lietuvas pārrobežu sadarbības programmas projekta “Jauno tehnoloģiju ieviešana pierobežas ārkārtas situāciju apkarošanā” (EMERG_TECH, LLI-267)",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "grant.amount",
+          "value": "322 833.00 EUR",
+          "words": "kopējā VUGD budžeta daļa projektā ir 322 833.00 EUR",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police zone Dendermonde (5443)|8bf23506a3d6",
+      "url": "https://www.deklaptand.be/politie-dendermonde-start-met-flitscontroles-via-drones/",
+      "page": "pages/8bf23506a3d6.txt",
+      "agency": {
+        "name": "Police zone Dendermonde (5443)",
+        "country": "BE",
+        "aliases": [
+          "Lokale Politie Dendermonde",
+          "politie van Dendermonde"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "De politie van Dendermonde start deze week met een proefproject waarbij het drones inzet om automobilisten die te snel rijden te flitsen.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Hampshire Constabulary|4b265c14202e",
+      "url": "https://news.npcc.police.uk/releases/drones-provide-vital-support-at-victorious-festival",
+      "page": "pages/4b265c14202e.txt",
+      "agency": {
+        "name": "Hampshire Constabulary",
+        "country": "GB",
+        "aliases": [
+          "Hampshire & Isle of Wight Constabulary",
+          "Hampshire and Isle of Wight Constabulary"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "August saw the latest trial in drone as first responder (DFR) technology with a team from Hampshire & Isle of Wight Constabulary and Thames Valley Police Joint Operations Unit demonstrating its capabilities against challenging weather conditions at the Victorious Music Festival in Portsmouth.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Wiesbaden Fire Department (Berufsfeuerwehr)|ed7db226bd9d",
+      "url": "https://www.ffh.de/nachrichten/top-meldungen/471679-feuerwehrdrohnen-pilotprojekt-in-wiesbaden-lob-von-poseck.html",
+      "page": "pages/ed7db226bd9d.txt",
+      "agency": {
+        "name": "Wiesbaden Fire Department (Berufsfeuerwehr)",
+        "country": "DE",
+        "aliases": [
+          "Berufsfeuerwehr Wiesbaden",
+          "Feuerwehr Wiesbaden"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Das Pilotprojekt ist zunächst auf ein Jahr angesetzt.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Norwegian Police Service|17d3639a73c7",
+      "url": "https://www.politiforum.no/droner-jorgen-lunde-ronge/hobbybutikk-fra-grimstad-skal-levere-droner-til-politiet/221360",
+      "page": "pages/17d3639a73c7.txt",
+      "agency": {
+        "name": "Norwegian Police Service",
+        "country": "NO",
+        "aliases": [
+          "Politiet"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Anskaffelsen ble offentliggjort i mai i år.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Safety Region Twente|4ee178436816",
+      "url": "https://www.1twente.nl/artikel/2001093/landelijke-primeur-voor-glanerbrugse-brandweer-inzet-autonoom-vliegende-drone",
+      "page": "pages/4ee178436816.txt",
+      "agency": {
+        "name": "Safety Region Twente",
+        "country": "NL",
+        "aliases": [
+          "Veiligheidsregio Twente"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "De brandweer Twente gaat autonoom vliegende drones inzetten om branden te bestrijden.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Swedish Defence Materiel Administration|cb5f7d55fc35",
+      "url": "https://nordicdefencesector.com/no/article/dronare-levereras-till-hemvarnet",
+      "page": "pages/cb5f7d55fc35.txt",
+      "agency": {
+        "name": "Swedish Defence Materiel Administration",
+        "country": "SE",
+        "aliases": [
+          "Försvarets materielverk"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Forsvarets Materielverk (FMV) har på oppdrag fra Försvarsmakten (Svenske Forsvaret) anskaffet RPAS (droner) til Hemvärnet (Svenske Heimevernet).",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Port Authority of Barcelona|de75f27805db",
+      "url": "https://www.youtube.com/watch?v=J_ik-2XGKOM",
+      "page": "pages/de75f27805db.txt",
+      "agency": {
+        "name": "Port Authority of Barcelona",
+        "country": "ES",
+        "aliases": [
+          "Autoritat Portuària de Barcelona",
+          "Port de Barcelona",
+          "Puerto de Barcelona"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "Dock 3",
+          "words": "del Dock 3",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "El hecho de disponer el sistema\npermanentemente preparado para operar,\nintegrado en nuestra sala de policía\nportuaria y capaz de desplegarse en\nmenos de 30 segundos",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "St. Gallen Cantonal Police|aa788b410433",
+      "url": "https://www.streetlife.ch/artikel/so-funktioniert-die-raserjagd-mit-drohnen",
+      "page": "pages/aa788b410433.txt",
+      "agency": {
+        "name": "St. Gallen Cantonal Police",
+        "country": "CH",
+        "aliases": [
+          "Kantonspolizei St.Gallen",
+          "Kantonspolizei St. Gallen",
+          "Kapo St. Gallen",
+          "polizia cantonale di San Gallo",
+          "St. Galler Kantonspolizei"
+        ]
+      },
+      "people": [
+        "Philipp Sennhauser"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "hat die Kantonspolizei St. Gallen dieses Jahr verschiedentlich Verkehrskontrollen mit einer Drohne durchgeführt.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Leiter der Verkehrspolizei",
+          "words": "hält der Leiter der Verkehrspolizei, Philipp Sennhauser, fest.",
+          "person": "Philipp Sennhauser"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Monaco Public Security Department|99b94994ed88",
+      "url": "https://lobservateurdemonaco.com/infos/la-police-monegasque-utilise-des-drones-a-monaco/",
+      "page": "pages/99b94994ed88.txt",
+      "agency": {
+        "name": "Monaco Public Security Department",
+        "country": "MC",
+        "aliases": [
+          "Direction de la Sûreté Publique",
+          "police monégasque"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Opérationnelle depuis 2020, une unité drone et lutte anti-drone a été créée en Principauté.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2020",
+          "words": "Opérationnelle depuis 2020, une unité drone et lutte anti-drone a été créée en Principauté.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Hungarian National Police Headquarters|ad9a67f3ae86",
+      "url": "https://ted.europa.eu/en/notice/-/detail/129773-2026",
+      "page": "pages/ad9a67f3ae86.txt",
+      "agency": {
+        "name": "Hungarian National Police Headquarters",
+        "country": "HU",
+        "aliases": [
+          "Országos Rendőr-főkapitányság"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Korszerű mobil hőképfelderítő rendszerek beszerzése 14 Mobil drónplatform",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Korszerű mobil hőképfelderítő rendszerek",
+          "words": "Title: Korszerű mobil hőképfelderítő rendszerek",
+          "person": null
+        },
+        {
+          "question": "money",
+          "field": "tender.reference",
+          "value": "129773-2026",
+          "words": "TED notice 129773-2026 (cn-standard)",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Tatra Volunteer Mountain Rescue|85a60e88cabc",
+      "url": "https://podcasts.apple.com/us/podcast/przyspiesza-dzia%C5%82ania-ratownicze-jak-drony-pomagaj%C4%85/id1584128141?i=1000797790715",
+      "page": "pages/85a60e88cabc.txt",
+      "agency": {
+        "name": "Tatra Volunteer Mountain Rescue",
+        "country": "PL",
+        "aliases": [
+          "Tatrzańskie Ochotnicze Pogotowie Ratunkowe",
+          "Tatrzańskie Ochotnicze Pogotowie Ratunkowe (TOPR)",
+          "TOPR"
+        ]
+      },
+      "people": [
+        "Marcin Józefowicz"
+      ],
+      "expected": [
+        {
+          "question": "people",
+          "field": "role",
+          "value": "szef sekcji cybertech",
+          "words": "ratownik TOPR Marcin Józefowicz, szef sekcji cybertech",
+          "person": "Marcin Józefowicz"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Federal Ministry of the Interior|66c53377291c",
+      "url": "https://www.salzburg24.at/news/oesterreich/polizei-hat-76-drohnen-art-218477",
+      "page": "pages/66c53377291c.txt",
+      "agency": {
+        "name": "Federal Ministry of the Interior",
+        "country": "AT",
+        "aliases": [
+          "Bundesministerium für Inneres"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "Bis Mitte August 2019 wurden die Fluggeräte österreichweit insgesamt 375 Mal eingesetzt",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2019-08",
+          "words": "Bis Mitte August 2019 wurden die Fluggeräte österreichweit insgesamt 375 Mal eingesetzt",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Diese wurden im Rahmen eines Pilotprojekts um insgesamt 280.000 Euro angeschafft",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Paris Fire Brigade|e5f3636863da",
+      "url": "https://www.opex360.com/2022/11/30/premiere-mondiale-la-brigade-de-sapeurs-pompiers-de-paris-deploie-des-drones-autonomes-en-zone-urbaine/",
+      "page": "pages/e5f3636863da.txt",
+      "agency": {
+        "name": "Paris Fire Brigade",
+        "country": "FR",
+        "aliases": [
+          "Brigade de sapeurs-pompiers de Paris"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "dock",
+          "field": "vendor",
+          "value": "Azur Drones",
+          "words": "en se dotant de drones autonomes Skeyetech auprès du constructeur Azur Drones",
+          "person": null
+        },
+        {
+          "question": "dock",
+          "field": "model",
+          "value": "Skeyetech",
+          "words": "en se dotant de drones autonomes Skeyetech auprès du constructeur Azur Drones",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police and Border Guard Board|b56b16855fbe",
+      "url": "https://ted.europa.eu/en/notice/-/detail/572880-2026",
+      "page": "pages/b56b16855fbe.txt",
+      "agency": {
+        "name": "Police and Border Guard Board",
+        "country": "EE",
+        "aliases": [
+          "Politsei- ja Piirivalveamet"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "money",
+          "field": "tender.title",
+          "value": "Kaheksa drooni ostmine (vette maanduv ja veest õhku tõusev)",
+          "words": "Title: Kaheksa drooni ostmine (vette maanduv ja veest õhku tõusev)",
+          "person": null
+        },
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "procurement",
+          "words": "Procedure: Kaheksa drooni ostmine (vette maanduv ja veest õhku tõusev) / Kõrvaldamise alused ja kvalifitseerimistingimused: Vaata hanke alusdokumentidest",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Calabria Region|75527c4eb2ed",
+      "url": "https://www.corrieredellacalabria.it/2026/05/07/lotta-agli-incendi-la-costante-evoluzione-del-modello-tolleranza-zero/",
+      "page": "pages/75527c4eb2ed.txt",
+      "agency": {
+        "name": "Calabria Region",
+        "country": "IT",
+        "aliases": [
+          "Regione Calabria"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "expanded",
+          "words": "Siamo partiti con appena cinque droni gestiti da un servizio esterno e oggi abbiamo strutturato un sistema regionale",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Police zone Du Tournaisis (5316)|bdf777b1125b",
+      "url": "https://www.dhnet.be/regions/tournai-ath-mouscron/2023/07/07/so-whappy-festival-a-rongy-deux-drones-pour-faciliter-le-travail-de-la-police-XLHAMLB5C5FJVOOQFM65HMGGNA/",
+      "page": "pages/bdf777b1125b.txt",
+      "agency": {
+        "name": "Police zone Du Tournaisis (5316)",
+        "country": "BE",
+        "aliases": [
+          "Police Locale Du Tournaisis",
+          "zone de police du Tournaisis"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "Grâce à cet accord, nous pouvons déployer deux drones sur les trois jours du festival",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Hampshire Constabulary|2ddb3d9f53ad",
+      "url": "https://news.npcc.police.uk/releases/innovative-police-drone-technology-trialled-at-isle-of-wight-festival",
+      "page": "pages/2ddb3d9f53ad.txt",
+      "agency": {
+        "name": "Hampshire Constabulary",
+        "country": "GB",
+        "aliases": [
+          "Hampshire & Isle of Wight Constabulary",
+          "Hampshire and Isle of Wight Constabulary"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "pilot",
+          "words": "In one of the first UK trials of Drone as First Responder (DFR), Hampshire and Isle of Wight Constabulary and Thames Valley Police trialled the innovative technology as part of policing the 2024 Isle of Wight Festival.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2024",
+          "words": "as part of policing the 2024 Isle of Wight Festival",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Kristiansandsregionen brann og redning IKS|151a15c70673",
+      "url": "https://www.kbr.no/aktueltsak/ny-dronesatsing-i-kbr",
+      "page": "pages/151a15c70673.txt",
+      "agency": {
+        "name": "Kristiansandsregionen brann og redning IKS",
+        "country": "NO",
+        "aliases": [
+          "Kristiansand brann og redning",
+          "Kristiansand brannvesen",
+          "Kristiansandregionen Brann og redning",
+          "Kristiansandsregionen brann og redning"
+        ]
+      },
+      "people": [],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "deployed",
+          "words": "I juni 2023 tok beredskapsavdelingen i Kristiansandsregionen brann og redning (KBR) i bruk droner i sitt daglige arbeid.",
+          "person": null
+        },
+        {
+          "question": "date",
+          "field": "date",
+          "value": "2023-06",
+          "words": "I juni 2023 tok beredskapsavdelingen i Kristiansandsregionen brann og redning (KBR) i bruk droner i sitt daglige arbeid.",
+          "person": null
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
+    },
+    {
+      "id": "Duisburg Fire Department (Berufsfeuerwehr)|130ccb0007ca",
+      "url": "https://www.dlr.de/de/aktuelles/nachrichten/2022/02/20220610_dlr-und-feuerwehr-erproben-lageaufklaerung-in-echtzeit",
+      "page": "pages/130ccb0007ca.txt",
+      "agency": {
+        "name": "Duisburg Fire Department (Berufsfeuerwehr)",
+        "country": "DE",
+        "aliases": [
+          "Berufsfeuerwehr Duisburg"
+        ]
+      },
+      "people": [
+        "Oliver Tittmann"
+      ],
+      "expected": [
+        {
+          "question": "stage",
+          "field": "stage",
+          "value": "intent",
+          "words": "Noch in diesem Jahr gehen wir hierfür den entscheidenden Schritt weiter und werden das System als Beta-Tester für einen längeren Zeitraum in Einsätzen erproben.",
+          "person": null
+        },
+        {
+          "question": "people",
+          "field": "role",
+          "value": "Amtsleiter der Berufsfeuerwehr Duisburg",
+          "words": "so Oliver Tittmann, Amtsleiter der Berufsfeuerwehr Duisburg.",
+          "person": "Oliver Tittmann"
+        }
+      ],
+      "audited": "2026-11-19, from review decisions 1–13 Nov 2026 (reviewer p3-test-approver; owner to spot-check)",
+      "source": "decisions"
     }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "NSW Police Force – POLAIR Remote (Moree)|383443ee716f",
-   "url": "https://aaus.org.au/page-18720",
-   "page": "pages/383443ee716f.txt",
-   "agency": {
-    "name": "NSW Police Force – POLAIR Remote (Moree)",
-    "country": "AU"
-   },
-   "people": [],
-   "expected": [
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "speaking",
-     "words": "1405 “POLAIR – Remote” – policing in a regional community Superintendent Chris Nicholson (NSW Police Force)",
-     "person": "Chris Nicholson"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "NSW Police Force – POLAIR Remote (Moree)|df03c6b66ab9",
-   "url": "https://moreeonlinenews.com.au/2026/02/21/de-vries-moree-police-drones-improve-staff-morale-and-increase-efficiency",
-   "page": "pages/df03c6b66ab9.txt",
-   "agency": {
-    "name": "NSW Police Force – POLAIR Remote (Moree)",
-    "country": "AU"
-   },
-   "people": [
-    "Dwayne De Vries"
-   ],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "pilot",
-     "words": "MOREE Police Inspector Dwayne De Vries said the installation of the PolAir-Remote drone trial – officially launched in Moree on Thursday – has improve staff morale and increased efficiency.",
-     "person": null
-    },
-    {
-     "question": "people",
-     "field": "role",
-     "value": "Moree Police Inspector",
-     "words": "NSW Police Superintendent Chris Nicholson (left) with Moree Police Inspector Dwayne De Vries on the Moree Police Station rooftop with one of the drones used in the PolAir-Remote trial",
-     "person": "Dwayne De Vries"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "quoted",
-     "words": "MOREE Police Inspector Dwayne De Vries said the installation of the PolAir-Remote drone trial – officially launched in Moree on Thursday – has improve staff morale and increased efficiency.",
-     "person": "Dwayne De Vries"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Politiet (Norwegian Police Service)|491f72d066b4",
-   "url": "https://www.dronemag.no/politidronen-rykker-ut-for-politibilen-na-skal-politiet-vurdere-oppdraget-fra-luften-pa-to-minutter",
-   "page": "pages/491f72d066b4.txt",
-   "agency": {
-    "name": "Politiet (Norwegian Police Service)",
-    "country": "NO"
-   },
-   "people": [],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "expanded",
-     "words": "Vi går nå fra å ha vært i ett politidistrikt, altså rundt Oslo, og sånn cirka en gang i uka, ofte litt sjeldnere, til at vi nå dekker en del områder i fire politidistrikt 40 timer i uka.",
-     "person": null
-    },
-    {
-     "question": "dock",
-     "field": "vendor",
-     "value": "DJI",
-     "words": "Foreløpig er det likevel DJI Dock 3 som er den konkrete plattformen i den utrullingen politiet nå er i gang med.",
-     "person": null
-    },
-    {
-     "question": "dock",
-     "field": "model",
-     "value": "Dock 3",
-     "words": "Foreløpig er det likevel DJI Dock 3 som er den konkrete plattformen i den utrullingen politiet nå er i gang med.",
-     "person": null
-    },
-    {
-     "question": "money",
-     "field": "tender.estimatedValue",
-     "value": "inntil 300 millioner kroner",
-     "words": "I april skrev Dronemagasinet at politiet har inngått dronekontrakter med en ramme på inntil 300 millioner kroner, med varighet på 2 + 2 år.",
-     "person": null
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Politiet (Norwegian Police Service)|4be21266c383",
-   "url": "https://www.dronemag.no/politiet-vil-ha-to-minutters-drone-respons-i-byer/",
-   "page": "pages/4be21266c383.txt",
-   "agency": {
-    "name": "Politiet (Norwegian Police Service)",
-    "country": "NO"
-   },
-   "people": [
-    "Jørgen Lunde Rogne"
-   ],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "expanded",
-     "words": "Nå tar norsk politi et nytt steg når DFR-konseptet skaleres opp i tre politidistrikter.",
-     "person": null
-    },
-    {
-     "question": "people",
-     "field": "role",
-     "value": "leder for Politiets droneprogram",
-     "words": "Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram, på den nordiske dronekonferansen UNC 2026 i Oslo.",
-     "person": "Jørgen Lunde Rogne"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "speaking",
-     "words": "Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram, på den nordiske dronekonferansen UNC 2026 i Oslo.",
-     "person": "Jørgen Lunde Rogne"
-    },
-    {
-     "question": "people",
-     "field": "championRole",
-     "value": "running",
-     "words": "Vi tester nå en modell med ett nasjonalt kommandosenter for droner. Det er et stort organisatorisk skifte. Dette handler ikke lenger primært om luftfart eller teknologi, men om politifag, ledelse og kommandostrukturer, sier Rogne.",
-     "person": "Jørgen Lunde Rogne"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Polizei Hamburg|2d99fb1023e3",
-   "url": "https://taz.de/Drohnenueberwachung-der-Polizei-in-Hamburg-Neue-Augen-in-der-Luft/!6207282",
-   "page": "pages/2d99fb1023e3.txt",
-   "agency": {
-    "name": "Polizei Hamburg",
-    "country": "DE"
-   },
-   "people": [
-    "Falk Schnabel"
-   ],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "intent",
-     "words": "„Ziel ist es, ein flächendeckendes Drohnennetz über Hamburg zu spannen“, sagte der Polizeichef dem Hamburger Abendblatt. Diese werden stadtweit auf Dächern von Polizeiwachen geparkt und per Fernbedienung von der Polizei-Einsatzzentrale in Hamburg-Alsterdorf gesteuert.",
-     "person": null
-    },
-    {
-     "question": "people",
-     "field": "role",
-     "value": "Polizeipräsident",
-     "words": "Was das bedeutet, hat nun Polizeipräsident Falk Schnabel bekanntgegeben.",
-     "person": "Falk Schnabel"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "quoted",
-     "words": "Was das bedeutet, hat nun Polizeipräsident Falk Schnabel bekanntgegeben.",
-     "person": "Falk Schnabel"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Polizei Hamburg|7f99d511da2f",
-   "url": "https://www.polizei.hamburg/droneport-connect-2026-1194454",
-   "page": "pages/7f99d511da2f.txt",
-   "agency": {
-    "name": "Polizei Hamburg",
-    "country": "DE"
-   },
-   "people": [],
-   "expected": [],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Polizei Hamburg|6b4a4779b4af",
-   "url": "https://www.welt.de/regionales/hamburg/article6a1014c8af9f246e56410b28/innovation-wie-ein-autonomes-drohnenkonzept-die-polizeiarbeit-in-hamburg-revolutionieren-soll.html",
-   "page": "pages/6b4a4779b4af.txt",
-   "agency": {
-    "name": "Polizei Hamburg",
-    "country": "DE"
-   },
-   "people": [
-    "Sebastian Krause"
-   ],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "pilot",
-     "words": "Es ist Teil eines Pilotprojekts, das die Hamburger Polizei derzeit erprobt.",
-     "person": null
-    },
-    {
-     "question": "dock",
-     "field": "vendor",
-     "value": "DJI",
-     "words": "Das System, das die Hamburger Polizei testet, stammt von DJI aus China, dem weltweit bekanntesten Hersteller ziviler Kameradrohnen. Am Anhänger steht „Dock 3“, im Inneren liegt eine Drohne der Matrice-Baureihe.",
-     "person": null
-    },
-    {
-     "question": "dock",
-     "field": "model",
-     "value": "Dock 3",
-     "words": "Das System, das die Hamburger Polizei testet, stammt von DJI aus China, dem weltweit bekanntesten Hersteller ziviler Kameradrohnen. Am Anhänger steht „Dock 3“, im Inneren liegt eine Drohne der Matrice-Baureihe.",
-     "person": null
-    },
-    {
-     "question": "dock",
-     "field": "count",
-     "value": 2,
-     "words": "Zwei Drohnendocks haben die Polizisten auf den Aludeckel eines Pkw-Anhängers geschraubt.",
-     "person": null
-    },
-    {
-     "question": "people",
-     "field": "role",
-     "value": "leitet die Grundsatzabteilung der Hamburger Schutzpolizei",
-     "words": "„Der Einsatz von Drohnen ist für uns eigentlich schon Alltag“, sagt Sebastian Krause. Der 43-Jährige leitet die Grundsatzabteilung der Hamburger Schutzpolizei.",
-     "person": "Sebastian Krause"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "quoted",
-     "words": "„Der Einsatz von Drohnen ist für uns eigentlich schon Alltag“, sagt Sebastian Krause. Der 43-Jährige leitet die Grundsatzabteilung der Hamburger Schutzpolizei.",
-     "person": "Sebastian Krause"
-    },
-    {
-     "question": "people",
-     "field": "championRole",
-     "value": "running",
-     "words": "„Der Einsatz von Drohnen ist für uns eigentlich schon Alltag“, sagt Sebastian Krause. Der 43-Jährige leitet die Grundsatzabteilung der Hamburger Schutzpolizei. Ihr ist auch das Luftkompetenzzentrum zugeordnet, in dem die Polizei ihre Drohnenprojekte bündelt.",
-     "person": "Sebastian Krause"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Alberta RCMP (K Division)|5690e20e4709",
-   "url": "https://rcmp.ca/en/alberta/news/2026/05/4353215",
-   "page": "pages/5690e20e4709.txt",
-   "agency": {
-    "name": "Alberta RCMP (K Division)",
-    "country": "CA"
-   },
-   "people": [
-    "Jay Jestings"
-   ],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "pilot",
-     "words": "This endeavour dates back to May of 2024 when the Red Deer RCMP was part of a DFR pilot program held by K Division RCMP Air Services",
-     "person": null
-    },
-    {
-     "question": "date",
-     "field": "date",
-     "value": "2024-05",
-     "words": "This endeavour dates back to May of 2024",
-     "person": null
-    },
-    {
-     "question": "people",
-     "field": "role",
-     "value": "S/Sgt.",
-     "words": "says S/Sgt. Jay Jestings, Red Deer RCMP",
-     "person": "Jay Jestings"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "quoted",
-     "words": "says S/Sgt. Jay Jestings, Red Deer RCMP",
-     "person": "Jay Jestings"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Alberta RCMP (K Division)|89c29cecc454",
-   "url": "https://rcmp.ca/en/alberta/news/2026/10/4357682",
-   "page": "pages/89c29cecc454.txt",
-   "agency": {
-    "name": "Alberta RCMP (K Division)",
-    "country": "CA"
-   },
-   "people": [],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "deployed",
-     "words": "Launched on June 18, 2026, the DFR program deploys drones to calls for service with responding personnel",
-     "person": null
-    },
-    {
-     "question": "date",
-     "field": "date",
-     "value": "2026-06-18",
-     "words": "Launched on June 18, 2026",
-     "person": null
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Alberta RCMP (K Division)|98ddece01585",
-   "url": "https://rcmp.ca/en/gazette/alberta-rcmp-expanding-use-drones-respond-calls-service",
-   "page": "pages/98ddece01585.txt",
-   "agency": {
-    "name": "Alberta RCMP (K Division)",
-    "country": "CA"
-   },
-   "people": [
-    "Paul Bruce"
-   ],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "pilot",
-     "words": "RCMP tested the drones—referred to as Remotely Piloted Aircraft Systems (RPAS)— in the communities of Lac La Biche, Red Deer, and Stoney Nakoda First Nation.",
-     "person": null
-    },
-    {
-     "question": "people",
-     "field": "role",
-     "value": "the manager for the drone program at the RCMP's Air Services Branch",
-     "words": "says Paul Bruce, the manager for the drone program at the RCMP's Air Services Branch",
-     "person": "Paul Bruce"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "quoted",
-     "words": "says Paul Bruce, the manager for the drone program at the RCMP's Air Services Branch",
-     "person": "Paul Bruce"
-    },
-    {
-     "question": "people",
-     "field": "championRole",
-     "value": "running",
-     "words": "says Paul Bruce, the manager for the drone program at the RCMP's Air Services Branch",
-     "person": "Paul Bruce"
-    },
-    {
-     "question": "people",
-     "field": "role",
-     "value": "in charge of Air Services in Alberta",
-     "words": "according to Inspector Corey Blize, who is in charge of Air Services in Alberta",
-     "person": "Corey Blize"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "quoted",
-     "words": "according to Inspector Corey Blize, who is in charge of Air Services in Alberta",
-     "person": "Corey Blize"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Alberta RCMP (K Division)|1a5a9ab38dca",
-   "url": "https://www.canadianinstitute.com/rtcc-west/agenda",
-   "page": "pages/1a5a9ab38dca.txt",
-   "agency": {
-    "name": "Alberta RCMP (K Division)",
-    "country": "CA"
-   },
-   "people": [
-    "Corey Blize"
-   ],
-   "expected": [
-    {
-     "question": "people",
-     "field": "role",
-     "value": "Inspector",
-     "words": "Inspector Corey BlizeOfficer in Charge, K Air ServicesAlberta RCMP",
-     "person": "Corey Blize"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "speaking",
-     "words": "Inspector Corey BlizeOfficer in Charge, K Air ServicesAlberta RCMP",
-     "person": "Corey Blize"
-    },
-    {
-     "question": "people",
-     "field": "championRole",
-     "value": "running",
-     "words": "Inspector Corey BlizeOfficer in Charge, K Air ServicesAlberta RCMP",
-     "person": "Corey Blize"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "York Regional Police|4e4056778003",
-   "url": "https://blueline.ca/events/oacp-blue-line-expo-2026",
-   "page": "pages/4e4056778003.txt",
-   "agency": {
-    "name": "York Regional Police",
-    "country": "CA"
-   },
-   "people": [
-    "Jim MacSween"
-   ],
-   "expected": [
-    {
-     "question": "people",
-     "field": "role",
-     "value": "Chief",
-     "words": "Chief Jim MacSween, York Regional Police",
-     "person": "Jim MacSween"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "speaking",
-     "words": "Chief Jim MacSween, York Regional Police",
-     "person": "Jim MacSween"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "York Regional Police|77ddbbd21fe3",
-   "url": "https://canadianinstitute.com/rtcc/agenda",
-   "page": "pages/77ddbbd21fe3.txt",
-   "agency": {
-    "name": "York Regional Police",
-    "country": "CA"
-   },
-   "people": [
-    "Jason Hayes"
-   ],
-   "expected": [
-    {
-     "question": "people",
-     "field": "role",
-     "value": "S/Sgt.",
-     "words": "S/Sgt. Jason HayesReal Time Operations CentreYork Regional Police",
-     "person": "Jason Hayes"
-    },
-    {
-     "question": "people",
-     "field": "proofType",
-     "value": "speaking",
-     "words": "S/Sgt. Jason HayesReal Time Operations CentreYork Regional Police",
-     "person": "Jason Hayes"
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "York Regional Police|cbddb07e96c7",
-   "url": "https://www.yrp.ca/explore/our-work/drone-first-responder",
-   "page": "pages/cbddb07e96c7.txt",
-   "agency": {
-    "name": "York Regional Police",
-    "country": "CA"
-   },
-   "people": [],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "intent",
-     "words": "York Regional Police is launching a Drone First Responder pilot program.",
-     "person": null
-    },
-    {
-     "question": "date",
-     "field": "date",
-     "value": "2026-05",
-     "words": "During the pilot project, beginning in May 2026, drones will be deployed in select locations in Newmarket, Markham and Vaughan.",
-     "person": null
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Medicine Hat Police Service|1a5a9ab38dca",
-   "url": "https://www.canadianinstitute.com/rtcc-west/agenda",
-   "page": "pages/1a5a9ab38dca.txt",
-   "agency": {
-    "name": "Medicine Hat Police Service",
-    "country": "CA"
-   },
-   "people": [
-    "Raj Saini"
-   ],
-   "expected": [],
-   "audited": "31 Oct 2026, independent reader"
-  },
-  {
-   "id": "Medicine Hat Police Service|5e3fe2f402e5",
-   "url": "https://www.mhps.ca/posts/post/71293",
-   "page": "pages/5e3fe2f402e5.txt",
-   "agency": {
-    "name": "Medicine Hat Police Service",
-    "country": "CA"
-   },
-   "people": [],
-   "expected": [
-    {
-     "question": "stage",
-     "field": "stage",
-     "value": "pilot",
-     "words": "The Medicine Hat Police Service, in partnership with Skydio, a drone technology provider, is conducting a three-day remotely operated drone pilot program to evaluate the operational feasibility of using drones piloted from police headquarters to support police response.",
-     "person": null
-    }
-   ],
-   "audited": "31 Oct 2026, independent reader"
-  }
- ]
+  ]
 }

@@ -40,7 +40,7 @@ type Item = { id: string; url: string; title: string | null; source_id: string |
 type Ctx = { db: Db; config: AiProviderConfig; trigger: "job" | "ui"; item: Item; params: MediaParams; prompt: LivePrompt; model: string; perRunUsd: number };
 type Tally = { costUsd: number; visionCalls: number; imagesKept: number; videosRead: number; hashes: Set<string> };
 
-const tierOf = (t: string): "primary" | "strong" | "weak" => (t === "primary" || t === "strong" || t === "weak" ? t : "weak");
+const tierOf = (t: string): "primary" | "strong" | "weak" => (t === "primary" || t === "strong" || t === "weak" ? t : "strong");
 
 async function mark(db: Db, row: PageMediaRow, status: "read" | "skipped" | "failed", reason: string | null, mediaItemId: string | null = null) {
   try {

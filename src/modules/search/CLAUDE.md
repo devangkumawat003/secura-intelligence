@@ -20,3 +20,5 @@
 
 **Verify:** `npx vitest run src/modules/search`; `RUN_DB_TESTS=1 npx vitest run tests/db/s-local-50-search-skills.test.ts`; `npm run index -- --stats`.
 - **Default kinds (owner, 18 Nov 2026):** a run with no `kinds` covers `DEFAULT_INDEX_KINDS` (every kind but `page`); saved pages are indexed only when named (`npm run index -- --kind page`). Page chunks already stored stay searchable.
+
+- **S-local-82 (19 Nov 2026):** CRM items of every kind (`crm`, `crm_call`, `crm_note`) are never indexed: pages are filtered by kind, a fact's quotes from them are left out, suggestions read from them are not indexed (`crmItemIds`). The Researcher's `get_page` / `read_saved` and its page context refuse CRM records.

@@ -37,4 +37,4 @@ export {
   type TransitionResult,
 } from "./rules/progress";
 export type * from "./server/types";
-export { BOARD_COLUMNS, LEAD_STATES, boardColumn, leadState, type BoardColumnKey, type BoardInput, type LeadState } from "./rules/board-column";
+export { BOARD_COLUMNS, LEAD_STATES, NOT_LISTED_MISSING, boardColumn, countOneStepParts, leadState, type BoardColumnKey, type BoardInput, type LeadState, type OneStepParts } from "./rules/board-column";

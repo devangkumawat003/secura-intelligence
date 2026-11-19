@@ -8,6 +8,7 @@ import { aiGroupKey, aiGroupOwner } from "../rules/group-key";
 import { NOT_AGENCY_WORDS, notAgencyKind } from "../rules/not-agency";
 import { escapeLike } from "../rules/person-match";
 import { checkQuote } from "../rules/quote-check";
+import { isCrmCaptureKind, limitCrmAnswers } from "../rules/crm-scope";
 import {
   READER_IMAGES_FROM_VERSION,
   READER_JSON_SCHEMA,
@@ -54,6 +55,7 @@ const itemRow = z.object({
   snapshot_path: z.string().nullable(),
   source_id: z.uuid().nullable(),
   language: z.string().nullable(),
+  capture_kind: z.string().nullable().default(null),
 });
 
 const MAX_PAGE_CHARS = 60_000;
@@ -67,7 +69,7 @@ const PAGE_ONLY_FROM_VERSION = 3;
 async function universeHint(db: Db): Promise<string> {
   const [{ data }, { data: aliases }] = await Promise.all([
     db.from("account").select("id, canonical_name, native_name, country_code").is("merged_into_id", null).order("canonical_name").limit(400),
-    db.from("account_alias").select("account_id, alias").in("alias_type", ["native", "as_written", "abbreviation", "translation"]).limit(1500),
+    db.from("account_alias").select("account_id, alias").in("alias_type", ["native", "as_written", "abbreviation", "translation"]).order("id").limit(1000),
   ]);
   const byAccount = new Map<string, Set<string>>();
   for (const a of aliases ?? []) {
@@ -91,6 +93,14 @@ async function heldAccountNamed(db: Db, names: string[]): Promise<boolean> {
   return false;
 }
 
+/** The country of the account a saved CRM record belongs to (S-local-82), or null. */
+async function crmRecordCountry(db: Db, itemId: string): Promise<string | null> {
+  const { data, error } = await db.from("crm_record_item").select("account:account_id(country_code)").eq("source_item_id", itemId).limit(1).maybeSingle();
+  if (error) throw new Error(`crm_record_item: ${error.message}`);
+  const code = (data?.account as { country_code: string | null } | null)?.country_code ?? null;
+  return code && /^[A-Z]{2}$/.test(code) ? code : null;
+}
+
 export async function readPage(db: Db, itemId: string, opts: { config: AiProviderConfig; trigger: "job" | "ui" | "eval" }): Promise<ReadPageResult> {
   const empty = (status: ReadPageResult["status"], message: string, runId: string | null = null): ReadPageResult => ({
     runId,
@@ -103,7 +113,7 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
     tokensOut: 0,
     costUsd: 0,
   });
-  const { data: itemData, error: itemError } = await db.from("source_item").select("id, url, title, snapshot_path, source_id, language").eq("id", itemId).maybeSingle();
+  const { data: itemData, error: itemError } = await db.from("source_item").select("id, url, title, snapshot_path, source_id, language, capture_kind").eq("id", itemId).maybeSingle();
   if (itemError || !itemData) return empty("failed", "The page was not found.");
   const item = itemRow.parse(itemData);
 
@@ -116,7 +126,7 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
 
   const prompt = await livePrompt(db, "reader");
   const model = modelFor(opts.config, "reader", prompt.model);
-  if (!model) throw new AiOffError("No reader model is set (AI_MODEL_READER).");
+  if (!model) throw new AiOffError("AI is not set up for this step. An admin sets it in Settings \u203a AI features.");
 
   const runId = await beginRun(db, { step: "reader", promptVersionId: prompt.id, model, sourceItemId: item.id, trigger: opts.trigger });
   const dropped: DroppedRow[] = [];
@@ -141,7 +151,10 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
     const proofParams = await loadProofQuoteParams(db);
     // The page's country: its website ending (politiet.no → NO), else a region in its language tag (pt-PT → PT), else unknown.
     const langRegion = /^[a-z]{2,3}-([A-Za-z]{2})$/.exec(item.language ?? "")?.[1]?.toUpperCase() ?? null;
-    const fallbackCountry = countryFromUrl(item.url) ?? langRegion ?? "ZZ";
+    // A FlytForce call or note (S-local-82) has no website: its country is the country of the account its CRM company
+    // is linked to (crm_record_item), never anything else from the CRM.
+    const crmCountry = isCrmCaptureKind(item.capture_kind) ? await crmRecordCountry(db, item.id) : null;
+    const fallbackCountry = countryFromUrl(item.url) ?? crmCountry ?? langRegion ?? "ZZ";
     for (const agency of out.json.agencies) {
       let set;
       try {
@@ -156,7 +169,10 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
       // An image proves only a dock's maker and model; its rows form their own fact.
       const limited = limitImageAnswers(checked.ok, imageUrls);
       for (const d of limited.dropped) dropped.push({ question: d.row.question, field: d.row.field, value: String(d.row.value), reason: IMAGE_DROP_WORDS[d.reason], detail: d.row.sourceUrl });
-      const check = { ...checked, ok: limited.ok };
+      // FlytForce calls and notes (owner, 19 Nov 2026): agency facts and job roles only; the rest is logged as refused.
+      const scoped = limitCrmAnswers(limited.ok, item.capture_kind);
+      for (const d of scoped.dropped) dropped.push({ question: d.row.question, field: d.row.field, value: String(d.row.value), reason: d.reason, detail: null });
+      const check = { ...checked, ok: scoped.ok };
       const sourceItemOf = (row: CheckedAnswer) => itemOfUrl.get(row.sourceUrl)?.id ?? item.id;
 
       // A service provider, vendor or security company named as an agency is never suggested as a new agency (Dock
@@ -172,7 +188,7 @@ export async function readPage(db: Db, itemId: string, opts: { config: AiProvide
       // Mark the NAME as the page spells it (so aliases match and the same agency groups), not the sentence around it;
       // the sentence is the fallback when the name itself is not on the page.
       const nameHit = checkQuote({ pageText: text, quote: set.account.name });
-      const link = await markName(db, item.id, nameHit.found ? set.account.name : set.account.nameWords, "account", text, agency.country ?? countryFromUrl(set.account.website) ?? countryFromUrl(item.url), {
+      const link = await markName(db, item.id, nameHit.found ? set.account.name : set.account.nameWords, "account", text, agency.country ?? countryFromUrl(set.account.website) ?? countryFromUrl(item.url) ?? crmCountry, {
         source: "ai",
         ...(set.account.nameEnglish ? { nameEnglish: set.account.nameEnglish } : {}),
         ...(set.account.website ? { domain: set.account.website } : {}),

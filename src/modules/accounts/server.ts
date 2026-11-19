@@ -75,7 +75,7 @@ export {
   getPendingAutoAccept,
   getPendingAutoQualified,
   listAccountsWithPendingBatches,
-  listPendingReview,
+  listAutoAcceptAccounts,
   type PendingAutoQualified,
   type PendingReviewRow,
   AUTO_ACCEPT_ITEM_KINDS,
@@ -94,5 +94,5 @@ export {
   undoAutoAcceptItemAction,
   type AutoAcceptActionResult,
 } from "./server/auto-accept-actions";
-export { AddedAutomaticallyCard, PendingReviewPanel } from "./server/auto-accept-panels";
+export { AddedAutomaticallyCard, AddedAutomaticallyTable } from "./server/auto-accept-panels";
 export { AutoQualifiedLine } from "./ui/auto-accept";

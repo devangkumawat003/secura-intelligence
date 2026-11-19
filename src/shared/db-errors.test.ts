@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ERROR_WORDS, plainCaught, plainError, plainErrorText } from "./db-errors";
+import { ERROR_WORDS, TIMED_OUT, isTimeout, plainCaught, plainError, plainErrorText, readOrTimeout } from "./db-errors";
 
 describe("plainError", () => {
   it.each([
@@ -30,5 +30,22 @@ describe("plainError", () => {
     expect(plainErrorText(null, "Nope.")).toBe("Nope.");
     expect(plainCaught(new Error("The page is too short to read"))).toBe("The page is too short to read.");
     expect(plainCaught(42, "Nope.")).toBe("Nope.");
+  });
+});
+
+describe("timeouts (remediation plan Phase 5)", () => {
+  it.each([
+    [new Error("Could not load accounts: canceling statement due to statement timeout"), true],
+    [{ code: "57014", message: "x" }, true],
+    [new Error("Could not load accounts: permission denied for table claim"), false],
+    [null, false],
+  ])("isTimeout(%o) = %s", (err, expected) => {
+    expect(isTimeout(err)).toBe(expected);
+  });
+
+  it("readOrTimeout returns the value, the marker on a timeout, and rethrows anything else", async () => {
+    await expect(readOrTimeout(Promise.resolve(3))).resolves.toBe(3);
+    await expect(readOrTimeout(Promise.reject(new Error("canceling statement due to statement timeout")))).resolves.toBe(TIMED_OUT);
+    await expect(readOrTimeout(Promise.reject(new Error("boom")))).rejects.toThrow("boom");
   });
 });

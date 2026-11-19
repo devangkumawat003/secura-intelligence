@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { currentStage, dockStage, futureIntentPhrases, stageWordingViolation, stageForWords, type StageClaimInput } from "./stage";
+import { currentStage, dockStage, futureIntentPhrases, stageCapForWords, stageWordingViolation, stageForWords, trialPhrases, type StageClaimInput } from "./stage";
 
 const claim = (
   id: string,
@@ -146,5 +146,61 @@ describe("9.3 / 9.13 stage words: future intent never sets Deployed", () => {
     expect(stageForWords("expanded", "Plans to add two more docks: the city plans to add them.")).toBe("intent");
     expect(stageForWords("deployed", "The force uses docks.")).toBe("deployed");
     expect(stageForWords("pilot", "The force will test docks.")).toBe("pilot");
+  });
+});
+
+describe("trial words cap the stage at Pilot (remediation plan Phase 7, 19 Nov 2026)", () => {
+  it.each([
+    ["de", "Es ist Teil eines Pilotprojekts, das die Hamburger Polizei derzeit erprobt."],
+    ["de", "In der Testphase fliegen zwei Drohnen."],
+    ["de", "Von hier aus starten die Testflüge."],
+    ["de", "Bei einer Großübung der Feuerwehr"],
+    ["en", "the PolAir-Remote drone trial"],
+    ["en", "RCMP tested the drones in Red Deer"],
+    ["en", "a joint exercise with the fire service"],
+    ["en", "a live demonstration of the dock"],
+    ["fr", "une phase d'expérimentation à Lille"],
+    ["es", "un proyecto piloto en Madrid"],
+    ["pt", "o projeto-piloto da PSP"],
+    ["it", "la sperimentazione dei droni"],
+    ["nl", "een proefproject met drones"],
+    ["no", "Vi tester nå en modell med ett nasjonalt kommandosenter"],
+    ["sv", "ett försök med drönare"],
+    ["fi", "drooni-kokeilu alkoi"],
+    ["pl", "pilotażowy program policji"],
+    ["cs", "zkušební provoz dronů"],
+    ["hu", "a próbaüzem során"],
+    ["ro", "un proiect pilot al poliției"],
+    ["hr", "pilotni projekt policije"],
+    ["bg", "тестов полет на дрона"],
+    ["el", "πιλοτικό πρόγραμμα της αστυνομίας"],
+    ["tr", "deneme uçuşu yapıldı"],
+    ["lt", "bandomasis projektas"],
+  ])("%s: %s → pilot", (_lang, words) => {
+    expect(stageCapForWords("deployed", words)).toMatchObject({ stage: "pilot", why: "trial" });
+    expect(stageForWords("expanded", words)).toBe("pilot");
+    expect(trialPhrases(words).length).toBeGreaterThan(0);
+  });
+
+  it.each([
+    ["a drone pilot", "Drone pilots fly every day from the station"],
+    ["remotely piloted aircraft", "Remotely Piloted Aircraft Systems have been used since 2020"],
+    ["a court trial", "The suspect will stand trial; the force uses drones daily"],
+    ["exercising a power", "The force exercises its powers with drones in daily use"],
+    ["a test result", "An officer tested positive"],
+    ["testimony", "Testimony from officers about the drones"],
+    ["a budget year (es)", "el ejercicio 2025 de la policía"],
+    ["a pilot's (cs)", "pilotní průkaz pro drony"],
+    ["shows (pl)", "pokazuje drony w akcji"],
+    ["in practice (hu)", "a gyakorlatban a drónok"],
+  ])("false friend: %s → no trial", (_c, words) => {
+    expect(trialPhrases(words)).toEqual([]);
+  });
+
+  it("future words win over trial words (Intent below Pilot); other stages are never capped", () => {
+    expect(stageCapForWords("deployed", "Die Polizei will die Drohnen ab 2027 im Testbetrieb erproben")).toMatchObject({ stage: "intent", why: "future" });
+    expect(stageCapForWords("pilot", "a trial that will start in May")).toBeNull();
+    expect(stageCapForWords("procurement", "tender for a trial")).toBeNull();
+    expect(stageCapForWords("deployed", "The DFR program deploys drones to calls")).toBeNull();
   });
 });

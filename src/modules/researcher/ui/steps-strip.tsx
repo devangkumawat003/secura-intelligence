@@ -37,7 +37,8 @@ const WORDS: Record<string, { running: string; done: string }> = {
   read_page: { running: "Reading the page with AI", done: "read pages with AI" },
   translate_page: { running: "Translating the page", done: "translated pages" },
 };
-const words = (tool: string) => WORDS[tool] ?? { running: tool.replace(/_/g, " "), done: tool.replace(/_/g, " ") };
+// A tool with no words yet never shows its code name (remediation plan Phase 5 item 6).
+const words = (tool: string) => WORDS[tool] ?? { running: "Working", done: "worked" };
 
 const asOutput = (o: unknown): ToolOutput | null => (o && typeof o === "object" && "summary" in o ? (o as ToolOutput) : null);
 const isRunning = (s: ToolStep) => s.state === "input-streaming" || s.state === "input-available";

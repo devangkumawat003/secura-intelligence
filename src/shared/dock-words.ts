@@ -38,6 +38,12 @@ export const DOCK_WORDS = {
     "drone launch site",
     "Automated Deployment System",
     "take-off and landing boxes",
+    // Mined from saved pages about our accounts, 19 Nov 2026 (owner: "build that list more based on the saved pages").
+    "drones in boxes",
+    "return to their boxes",
+    "automated charging station",
+    "autonomous charging station",
+
   ],
   no: [
     "dronestasjon",
@@ -52,6 +58,10 @@ export const DOCK_WORDS = {
     "drone-i-boks",
     "drone i boks",
     "docking-stasjon",
+    // Mined from saved pages about our accounts, 19 Nov 2026 (owner: "build that list more based on the saved pages").
+    "værbeskyttet boks",
+    "drone-stasjon",
+
   ],
   da: [
     "dronestation",
@@ -107,6 +117,10 @@ export const DOCK_WORDS = {
     "dockingstation",
     "drone-in-the-box",
     "DIBS",
+    // Mined from saved pages about our accounts, 19 Nov 2026 (owner: "build that list more based on the saved pages").
+    "drone in de box",
+    "weersbestendige box",
+
   ],
   fr: [
     "drone-in-a-box",
@@ -121,6 +135,9 @@ export const DOCK_WORDS = {
     "drone de surveillance automatisé",
     "boîtier climatisé",
     "réseau suisse de drones",
+    // Mined from saved pages about our accounts, 19 Nov 2026 (owner: "build that list more based on the saved pages").
+    "station de décollage",
+
   ],
   es: [
     "estación de drones",
@@ -134,6 +151,9 @@ export const DOCK_WORDS = {
     "drones autónomos",
     "patrullas aéreas",
     "dron-in-the-box",
+    // Mined from saved pages about our accounts, 19 Nov 2026 (owner: "build that list more based on the saved pages").
+    "estaciones autónomas",
+
   ],
   ca: ["niu de drons", "drone-in-the-box"],
   pt: [
@@ -154,6 +174,11 @@ export const DOCK_WORDS = {
     "hub per droni",
     "droni in a box",
     "rete di droni",
+    // Mined from saved pages about our accounts, 19 Nov 2026 (owner: "build that list more based on the saved pages").
+    "hub autonomi",
+    "stazione automatizzata",
+    "stazioni automatizzate",
+
   ],
   pl: [
     "stacja dronów",
@@ -178,6 +203,9 @@ export const DOCK_WORDS = {
     "laskeutumis- ja latausasema",
     "ensipartio",
     "DIB",
+    // Mined from saved pages about our accounts, 19 Nov 2026 (owner: "build that list more based on the saved pages").
+    "drooni-laatikko",
+
   ],
   cs: [
     "dokovací stanice",
@@ -186,6 +214,13 @@ export const DOCK_WORDS = {
     "dronu v boxu",
     "hangár",
     "Docku 3",
+    // Mined from saved pages about our accounts, 19 Nov 2026 (owner: "build that list more based on the saved pages").
+    "dokovacích stanic",
+    "dockované drony",
+    "dockovaný dron",
+    "dockovaným dronům",
+    "dockovanými drony",
+
   ],
   sk: ["dron v boxe", "dronom v boxe"],
   sl: [
@@ -211,6 +246,9 @@ export const DOCK_WORDS = {
     "fyrsta viðbragð",
     "drónaviðbragð",
     "fyrstir á vettvang",
+    // Mined from saved pages about our accounts, 19 Nov 2026 (owner: "build that list more based on the saved pages").
+    "drónadokka",
+
   ],
   et: [
     "pesadroon",
@@ -265,3 +303,17 @@ export const DOCK_WORDS = {
   ],
   uk: ["Станція DJI Dock", "дрон-у-коробці", "докінг-станції"],
 } as const satisfies Record<string, readonly string[]>;
+
+/**
+ * Phrases that contain a dock word but are not a drone dock (dock-word study on saved pages, 19 Nov 2026): the Port of
+ * Antwerp-Bruges "DronePortal" (a drone traffic platform, caught by "Droneport"), a laptop or USB docking station.
+ * Blanked out before the dock words are matched (extraction `mentionsDock`, claims stage scope).
+ */
+export const DOCK_FALSE_FRIENDS: readonly RegExp[] = [
+  /droneportal/giu,
+  /(?:laptop|notebook|usb(?:[\s-]?c)?|thunderbolt)[\s-]+dock(?:ing)?(?:[\s-]?station)?/giu,
+];
+
+/** `text` with every false friend blanked out (same length, so offsets stay). */
+export const withoutDockFalseFriends = (text: string): string =>
+  DOCK_FALSE_FRIENDS.reduce((t, re) => t.replace(re, (m) => " ".repeat(m.length)), text);

@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { AiMark, Button, Field, Modal, Small, TextArea, kitStyles as s, useToast } from "@/shared/kit";
 import { plainCaught } from "@/shared/db-errors";
 import { AUTO_ACCEPT_WORDS as W } from "@/shared/ui/words";
+import { REVIEW_COUNT_WORDS } from "@/shared/ui/words-review-counts";
 import {
   keepAllAutoAcceptAction,
   keepAutoAcceptItemAction,
@@ -19,6 +20,8 @@ import type { AutoAcceptItemKind } from "../server/auto-accept-queries";
  * V8_Leads). Each calls one server action, toasts its message and refreshes so a decided item disappears.
  * Undo asks for a reason in a modal; a person's Keep or Undo is final.
  */
+
+const KW = REVIEW_COUNT_WORDS.auto;
 
 type ItemRef = { accountId: string; batchId: string; kind: AutoAcceptItemKind; refId: string };
 
@@ -52,13 +55,26 @@ export function KeepItemButton({ item, label }: { item: ItemRef; label: string }
   );
 }
 
-/** Keep all: every pending batch of the account. */
+/** Keep all: every pending batch of the account. Final, so it asks first (remediation plan Phase 5 item 5). */
 export function KeepAllButton({ accountId, accountName, variant = "secondary" }: { accountId: string; accountName: string; variant?: "secondary" | "text" }) {
+  return (
+    <Modal trigger={W.keepAll} triggerVariant={variant} triggerTitle={`${W.keepAll}: ${accountName}`} title={KW.keepAllTitle} description={KW.keepAllBody(accountName)}>
+      {(close) => <KeepAllConfirm accountId={accountId} close={close} />}
+    </Modal>
+  );
+}
+
+function KeepAllConfirm({ accountId, close }: { accountId: string; close: () => void }) {
   const { pending, run } = useRun();
   return (
-    <Button variant={variant} onClick={() => run(() => keepAllAutoAcceptAction({ accountId }))} disabled={pending} aria-label={`${W.keepAll}: ${accountName}`}>
-      {W.keepAll}
-    </Button>
+    <div className={s.row}>
+      <button type="button" className={s.btn} disabled={pending} aria-busy={pending} onClick={() => run(() => keepAllAutoAcceptAction({ accountId }), close)} autoFocus>
+        {KW.keepAllConfirm}
+      </button>
+      <button type="button" className={s.textBtn} onClick={close} disabled={pending}>
+        {KW.cancel}
+      </button>
+    </div>
   );
 }
 

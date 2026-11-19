@@ -6,13 +6,14 @@ import {
   boilerplateMatch,
   dockMakerSentence,
   futureIntentPhrases,
+  stageCapForWords,
   wordsNameMakersDock,
   type ProofQuoteParams,
   type TextSpan,
 } from "@/modules/claims";
 import { normaliseDockCounts, type DockCountChange } from "./dock-counts";
 import { describesInstalledDrone, dockGroupKey, dockGroupsNamingADock, dockRowProblem } from "./dock-identity";
-import { foldForMatch, parseStatedDate, statedDateMatches, valueInWords, type StatedDatePrecision } from "./grounding";
+import { NO_DATE_WORDS, foldForMatch, isBareDate, parseStatedDate, statedDateMatches, valueInWords, type StatedDatePrecision } from "./grounding";
 import { checkQuote } from "./quote-check";
 import { isUnknownVendorAnswer, mentionsDock } from "./dock-words";
 import {
@@ -78,8 +79,11 @@ export type AnswerCheckResult = {
   missingPages: string[];
   /** Dock counts the dock-count rule set before the checks (`normaliseDockCounts`). */
   dockCounts: DockCountChange[];
-  /** Deployed / Expanded answers whose words say the future, kept as Intent (owner decision 25). */
-  retagged: { row: AnswerRow; from: string; phrases: string[] }[];
+  /**
+   * Deployed / Expanded answers capped by their words (with the page sentence they sit in): future words → kept as
+   * Intent (owner decision 25), trial / test / exercise / demonstration words → kept as Pilot (remediation plan Phase 7).
+   */
+  retagged: { row: AnswerRow; from: string; to: "intent" | "pilot"; why: "future" | "trial"; phrases: string[] }[];
   /**
    * Dock makers the words did not state and the page names only in sentences about something else (an advert,
    * another agency): kept as "Unknown" (owner, 11 Nov 2026; remediation plan Phase 3 item 2).
@@ -95,6 +99,46 @@ export const FUTURE_WORDS = { test: (words: string): boolean => futureIntentPhra
 
 const datePrecision = (v: string): StatedDatePrecision | null => (/^\d{4}$/.test(v) ? "year" : /^\d{4}-\d{2}$/.test(v) ? "month" : /^\d{4}-\d{2}-\d{2}$/.test(v) ? "day" : null);
 const dateIso = (v: string) => (v.length === 4 ? `${v}-01-01` : v.length === 7 ? `${v}-01` : v);
+
+/** Characters a stage quote's sentence may reach on each side (a cap for pages with no full stops). */
+const SENTENCE_REACH = 400;
+
+/**
+ * The sentence (or sentences) of `text` that hold [start, end): from just after the last sentence end before the words
+ * to the first one after them. A full stop after a digit ("18. Juni") or a single letter ("z. B.") is not a sentence
+ * end. Used to judge a stage by the whole sentence its words were cut from ("Ab 2027 sollen Drohnen eingesetzt
+ * werden": the quote "Drohnen eingesetzt" is still a plan).
+ */
+export function sentenceAround(text: string, start: number, end: number): string {
+  const isEnd = (i: number) => {
+    const c = text[i];
+    if (c === "\n" || c === "!" || c === "?") return true;
+    if (c !== ".") return false;
+    const next = text[i + 1];
+    if (next !== undefined && !/\s/.test(next)) return false;
+    const before = text.slice(Math.max(0, i - 2), i);
+    return !/\d$/.test(before) && !/(?:^|[^\p{L}])\p{L}$/u.test(before);
+  };
+  let a = start;
+  while (a > 0 && start - a < SENTENCE_REACH && !isEnd(a - 1)) a--;
+  // From the quote's last character: a quote that ends its sentence ("… erprobt.") reaches no further.
+  let b = Math.max(start, end - 1);
+  while (b < text.length && b - end < SENTENCE_REACH && !isEnd(b)) b++;
+  return text.slice(a, Math.min(text.length, b + 1)).trim();
+}
+
+/**
+ * The cap on a stage answer: its words and the page sentence they sit in (`sentenceAround`). Every stage answer goes
+ * through this, however it is grouped (with a dock group, alone, a second reader's missed row), before the dock-count
+ * rule reads the group's stage.
+ */
+function stageCap(row: AnswerRow, pageText: (url: string) => string | null) {
+  if (row.question !== "stage") return null;
+  const text = pageText(row.sourceUrl);
+  const hit = text === null ? null : checkQuote({ pageText: text, quote: row.words });
+  const words = text !== null && hit?.found ? `${row.words}\n${sentenceAround(text, hit.start, hit.end)}` : row.words;
+  return stageCapForWords(String(row.value), words);
+}
 
 const nameIn = (words: string, name: string) => {
   const w = foldForMatch(words);
@@ -127,14 +171,29 @@ export function checkAnswerSet(
   pageText: (url: string) => string | null,
   params: ProofQuoteParams = DEFAULT_PROOF_QUOTE_PARAMS,
 ): AnswerCheckResult {
-  // The dock-count rule first (an explicit dock count wins; dock-based drones = docks); every row it writes still
-  // goes through the checks below, so its value must be inside words that are on the page.
-  const { set, changes: dockCounts } = normaliseDockCounts(input);
+  // Stage words first (rule 9.3, 9.13): a Deployed / Expanded on future words is Intent, on trial words Pilot, for every
+  // stage answer however it is grouped, so the dock-count rule below already sees the capped stage.
+  const caps = new Map<number, { from: string; to: "intent" | "pilot"; why: "future" | "trial"; phrases: string[] }>();
+  const capped: AnswerSet = {
+    ...input,
+    answers: input.answers.map((r, i) => {
+      const cap = stageCap(r, pageText);
+      if (!cap) return r;
+      caps.set(i, { from: String(r.value), to: cap.stage, why: cap.why, phrases: cap.phrases });
+      return { ...r, value: cap.stage };
+    }),
+  };
+  // The dock-count rule next (an explicit dock count wins; dock-based drones = docks); every row it writes still
+  // goes through the checks below, so its value must be inside words that are on the page. It keeps every row at its
+  // index and adds new count rows at the end.
+  const { set, changes: dockCounts } = normaliseDockCounts(capped);
   const ok: CheckedAnswer[] = [];
   const rejected: RejectedAnswer[] = [];
   const missing = new Set<string>();
   const people = new Set(set.people.map((p) => p.name));
   const groups = new Map<string, Set<AnswerQuestion>>();
+  /** The group of each kept row (a row with no group is its own fact, `row-<n>`). */
+  const groupOfOk = new Map<CheckedAnswer, string>();
   const retagged: AnswerCheckResult["retagged"] = [];
   const makerUnknown: AnswerCheckResult["makerUnknown"] = [];
   // Owner, 18 Nov 2026: a dock fact must be about a dock. Decided per group (maker, model, count and site of one fact).
@@ -197,17 +256,14 @@ export function checkAnswerSet(
         if (problem) return reject("not_a_dock", problem.detail);
         break;
       }
-      case "stage":
+      case "stage": {
         if (!(ANSWER_STAGES as readonly string[]).includes(v)) return reject("bad_choice", `stage must be one of ${ANSWER_STAGES.join(", ")}`);
-        if (v === "deployed" || v === "expanded") {
-          // Owner decision 25: "will deploy" is a plan, so the fact is kept as Intent instead of being thrown away.
-          const phrases = futureIntentPhrases(row.words);
-          if (phrases.length > 0) {
-            retagged.push({ row: given, from: v, phrases });
-            row = { ...row, value: "intent" };
-          }
-        }
+        // Capped before the dock-count rule (above): "will deploy" is a plan (Intent, owner decision 25), "erprobt" /
+        // "Testphase" / "trial" a Pilot (Phase 7). The fact is kept at the stage its words carry, never thrown away.
+        const cap = caps.get(i);
+        if (cap) retagged.push({ row: { ...given, value: cap.from }, from: cap.from, to: cap.to, why: cap.why, phrases: cap.phrases });
         break;
+      }
       case "money":
         if (row.field === "tender.deadline") {
           const p = datePrecision(v);
@@ -224,11 +280,16 @@ export function checkAnswerSet(
         if (row.field === "contact_status" && !(ANSWER_CONTACT_STATUSES as readonly string[]).includes(v)) return reject("bad_choice", `contact_status must be one of ${ANSWER_CONTACT_STATUSES.join(", ")}`);
         break;
       case "date": {
+        // Strict (remediation plan Phase 7): the date's OWN words must state it with its year, at the value's precision
+        // or finer ("14 Nisan 2026" → 2026-04-14, 2026-04 or 2026). Never a year from the page's date, never "on 14
+        // April" plus the page's year. Refusals are logged with the run (ai_run.dropped) with the reason below.
         const p = datePrecision(v);
         if (!p) return reject("bad_choice", 'a date is "YYYY-MM-DD", "YYYY-MM" or "YYYY"');
         const stated = parseStatedDate(row.words);
-        if ("none" in stated) return reject("date_not_stated", stated.none);
-        if (!statedDateMatches(row.words, dateIso(v), p)) return reject("date_not_stated", `the words state ${stated.eventDate} (${stated.precision})`);
+        if ("none" in stated) return reject("date_not_stated", `${stated.none}: ${NO_DATE_WORDS[stated.none]}`);
+        if (!statedDateMatches(row.words, dateIso(v), p)) return reject("date_not_stated", `the words state ${stated.matched} (${stated.eventDate}, ${stated.precision}), not ${v}`);
+        // Words that are only a date ("October 19, 2026": a dateline, a heading, the page's date) say nothing happened.
+        if (isBareDate(row.words)) return reject("date_not_stated", "bare_date: the words are only a date (a dateline or heading), not words that date the fact");
         break;
       }
     }
@@ -236,15 +297,18 @@ export function checkAnswerSet(
     const qs = groups.get(g) ?? new Set<AnswerQuestion>();
     qs.add(row.question);
     groups.set(g, qs);
-    ok.push({ ...row, start: hit.start, end: hit.end, quote: text.slice(hit.start, hit.end) });
+    const kept: CheckedAnswer = { ...row, start: hit.start, end: hit.end, quote: text.slice(hit.start, hit.end) };
+    groupOfOk.set(kept, g);
+    ok.push(kept);
   });
 
-  // A date needs a fact in its group.
+  // A date needs a fact in its group. A date with no group is its own group, so it never has one. (Before 19 Nov 2026
+  // the ungrouped key was looked up with `indexOf` on a copied row, which is always -1, so ungrouped dates were kept.)
   const orphanGroups = new Set([...groups].filter(([, qs]) => qs.has("date") && qs.size === 1).map(([g]) => g));
   if (orphanGroups.size > 0) {
     for (let i = ok.length - 1; i >= 0; i--) {
       const row = ok[i];
-      if (row && row.question === "date" && orphanGroups.has(row.group ?? `row-${set.answers.indexOf(row) + 1}`)) {
+      if (row && row.question === "date" && orphanGroups.has(groupOfOk.get(row) ?? "")) {
         rejected.push({ row, reason: "date_without_fact" });
         ok.splice(i, 1);
       }

@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { selectIn } from "@/shared/paging";
 import type { AgencyIdentity } from "../rules/verifier-input";
 import type { Db } from "./db";
 
@@ -18,7 +19,10 @@ export async function agencyIdentities(db: Db, accountIds: readonly string[]): P
     .parse(accounts ?? []);
   const parentIds = [...new Set(rows.map((r) => r.parent_account_id).filter((p): p is string => !!p))];
   const [aliases, profiles, parents] = await Promise.all([
-    db.from("account_alias").select("account_id, alias").in("account_id", ids).limit(2000),
+    selectIn(ids, (chunk, from, to) => db.from("account_alias").select("account_id, alias").in("account_id", chunk).order("id").range(from, to), { what: "the agencies' other names" }).then(
+      (data) => ({ data, error: null }),
+      (e: unknown) => ({ data: null, error: { message: e instanceof Error ? e.message : String(e) } }),
+    ),
     db.from("account_dfr_profile").select("account_id, agency_type").in("account_id", ids),
     parentIds.length ? db.from("account").select("id, canonical_name").in("id", parentIds) : Promise.resolve({ data: [], error: null }),
   ]);

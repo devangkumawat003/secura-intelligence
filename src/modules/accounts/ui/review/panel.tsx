@@ -12,13 +12,16 @@ import { isPseudoFactId, REVIEW_QUESTIONS, type ReviewQuestion } from "../../rul
 import { AddedAutomaticallyCard } from "../../server/auto-accept-panels";
 import { getPendingAutoAccept } from "../../server/auto-accept-queries";
 import { getAccountFactGroups, type FactGroupView } from "../../server/fact-groups";
-import { getAgencyReview } from "../../server/review";
+import { getAgencyReview, nextReviewAccount } from "../../server/review";
+import { getScopeCountry } from "@/shared/shell/scope";
+import { REVIEW_COUNT_WORDS } from "@/shared/ui/words-review-counts";
 import type { AgencyReviewView, ScoreSnapshot } from "../../server/review-types";
 import { FactReview } from "./fact-review";
 import { FACT_REVIEW_WORDS as F, GAP_LABELS, REVIEW_LABELS } from "./labels";
 import { ResearchStatusButtons } from "./review-kit";
 
 const W = V7_REVIEW_WORDS.account;
+const N = REVIEW_COUNT_WORDS.account;
 type SearchParams = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? null;
 
@@ -41,7 +44,8 @@ export async function AgencyReviewPanel({ params, searchParams }: { params: Prom
   if (lookup.status === "not_found") notFound();
   if (lookup.status === "merged") redirect(`/accounts/${lookup.winnerId}/review`);
   const review = lookup.review;
-  const [facts, batches] = await Promise.all([getAccountFactGroups(id), getPendingAutoAccept(id)]);
+  const scope = await getScopeCountry();
+  const [facts, batches, next] = await Promise.all([getAccountFactGroups(id), getPendingAutoAccept(id), nextReviewAccount(id, scope)]);
   const groups = facts?.groups ?? [];
   const autoCount = batches.reduce((n, b) => n + b.items.filter((i) => i.reviewState === "pending").length, 0);
 
@@ -75,9 +79,24 @@ export async function AgencyReviewPanel({ params, searchParams }: { params: Prom
           <>
             <ResearchStatusButtons accountId={id} status={review.account.researchStatus} />
             <LinkButton href={`/accounts/${id}`}>{W.open}</LinkButton>
+            {/* Next after each decision (remediation plan Phase 5 item 5): the queue's next account in the same scope. */}
+            {next ? <LinkButton href={`/accounts/${next.accountId}/review`}>{N.nextAccount}</LinkButton> : null}
           </>
         }
       />
+      {groups.length === 0 && autoCount === 0 ? (
+        <Card>
+          <EmptyState
+            title={N.allDone}
+            action={
+              <span className={s.row} style={{ gap: "var(--s3)" }}>
+                {next ? <LinkButton href={`/accounts/${next.accountId}/review`} variant="primary">{N.nextAccountNamed(next.name)}</LinkButton> : null}
+                <LinkButton href="/review" variant={next ? "text" : "primary"}>{N.backToQueue}</LinkButton>
+              </span>
+            }
+          />
+        </Card>
+      ) : null}
       <QuickViews
         items={[
           { label: F.views.pending, href: href("pending"), count: groups.length, active: view === "pending" },
@@ -103,7 +122,7 @@ export async function AgencyReviewPanel({ params, searchParams }: { params: Prom
               { name: "second", label: F.filters.second, options: [{ value: "disagrees", label: W.disagrees }] },
             ]}
           />
-          <FactReview accountId={id} groups={shown} />
+          {groups.length === 0 && autoCount === 0 ? null : <FactReview accountId={id} groups={shown} />}
         </>
       ) : null}
       {view !== "pending" ? (

@@ -121,37 +121,27 @@ export type UnreadableSource = {
   pages: Array<{ itemId: string; title: string; url: string; reason: string; updatedAt: string }>;
 };
 
-/** Unreadable pages waiting (page_triage readable = false, to_read), grouped by the source that found them, most first. */
+/**
+ * Unreadable pages waiting (page_triage readable = false, to_read), grouped by the first source that found them,
+ * most first. Reads `v_unreadable_page` (S-local-80) filtered by the source's country, so the total equals the
+ * Review queue's Processing errors count for the same scope.
+ */
 export async function listUnreadableBySource(scope: string | null): Promise<{ sources: UnreadableSource[]; total: number }> {
   await requireUser();
   const supabase = await createClient();
-  const triage = await selectAll(
-    (from, to) =>
-      supabase
-        .from("page_triage")
-        .select("source_item_id, readable_note, updated_at, source_item(title, url)")
-        .eq("readable", false)
-        .eq("status", "to_read")
-        .order("updated_at", { ascending: false })
-        .range(from, to),
+  const rows = await selectAll(
+    (from, to) => {
+      let q = supabase.from("v_unreadable_page").select("source_item_id, readable_note, updated_at, title, url, feed_id, feed_name, country");
+      if (scope) q = q.eq("country", scope);
+      return q.order("updated_at", { ascending: false }).order("source_item_id").range(from, to);
+    },
     { what: "processing errors", cap: 5000 },
   );
-  const ids = triage.map((t) => t.source_item_id);
-  const hits: Array<{ source_item_id: string; feed_id: string; feed: { name: string; country: string | null } | null }> = [];
-  for (let i = 0; i < ids.length; i += 200) {
-    const { data, error } = await supabase.from("feed_hit").select("source_item_id, feed_id, feed(name, country)").in("source_item_id", ids.slice(i, i + 200));
-    if (error) throw new Error(`Could not load the sources of the processing errors: ${error.message}`);
-    hits.push(...((data ?? []) as typeof hits));
-  }
   const groups = new Map<string, UnreadableSource>();
-  for (const t of triage) {
-    const hit = hits.find((h) => h.source_item_id === t.source_item_id);
-    const country = hit?.feed?.country ?? null;
-    if (scope && country !== scope) continue;
-    const key = hit?.feed_id ?? "none";
-    const g = groups.get(key) ?? { feedId: hit?.feed_id ?? null, name: hit?.feed?.name ?? "", country, pages: [] };
-    const si = t.source_item as { title: string | null; url: string } | null;
-    g.pages.push({ itemId: t.source_item_id, title: si?.title ?? si?.url ?? "page", url: si?.url ?? "", reason: t.readable_note ?? "The page did not save properly.", updatedAt: t.updated_at });
+  for (const t of rows) {
+    const key = t.feed_id ?? "none";
+    const g = groups.get(key) ?? { feedId: t.feed_id ?? null, name: t.feed_name ?? "", country: t.country ?? null, pages: [] };
+    g.pages.push({ itemId: t.source_item_id ?? "", title: t.title ?? t.url ?? "page", url: t.url ?? "", reason: t.readable_note ?? "The page did not save properly.", updatedAt: t.updated_at ?? "" });
     groups.set(key, g);
   }
   const sources = [...groups.values()].sort((a, b) => b.pages.length - a.pages.length || a.name.localeCompare(b.name));

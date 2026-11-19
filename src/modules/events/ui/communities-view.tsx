@@ -14,6 +14,14 @@ export function CommunitiesView({ communities }: { communities: CommunityReachRo
         rows={communities}
         rowKey={(r) => r.communityId}
         empty={<p className={k.muted}>{W.emptyCommunities}</p>}
+        howToRead={[
+          { term: W.columns.community, text: "The community; opens its own website when one is saved. Every count covers current members only; the account counts go through each member's current job." },
+          { term: `${W.columns.champions} (${W.columns.tier1})`, text: "Members whose contact status is Champion; the number in brackets is how many of them work at Tier 1 accounts. The table is sorted by Tier 1 champions, then champions, MQLs and target accounts." },
+          { term: W.columns.leads, text: "Accounts with an open MQL that have a member here." },
+          { term: W.columns.customers, text: "Live customers in the CRM that have a member here." },
+          { term: W.columns.targetAccounts, text: "Tier 1 and Tier 2 accounts that have a member here." },
+          { term: W.columns.members, text: "Current members, each counted once." },
+        ]}
         columns={[
           {
             key: "name",

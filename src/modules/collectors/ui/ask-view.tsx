@@ -57,7 +57,7 @@ export function AskView({ runs, firecrawlOn, aiOn }: { runs: ResearchRunRow[]; f
         about="Say what you want in plain words: a region, a country, a city or one account. You see the plan first; nothing runs until you press Run. The researcher finds and saves pages; the AI reads them; you approve what it found in the Inbox."
       >
         <Stack gap={4}>
-          {!aiOn && <Banner>The AI provider is off, so the researcher cannot run. Start it (npm run ai:proxy locally) or set the API key.</Banner>}
+          {!aiOn && <Banner>The AI provider is off, so the researcher cannot run. Ask an admin to set it up in Settings › AI features.</Banner>}
           {!firecrawlOn && <Banner>Firecrawl is not set up (FIRECRAWL_API_KEY), so the researcher has no web search. Only the tender register and known pages are available.</Banner>}
           <label className={k.field}>
             <span className={k.small}>What should I research?</span>

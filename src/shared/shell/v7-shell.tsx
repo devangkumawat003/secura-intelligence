@@ -3,6 +3,8 @@ import { Suspense, type ReactNode } from "react";
 import { unstable_rethrow } from "next/navigation";
 import { requireUser } from "@/shared/auth/session";
 import { getNavCounts } from "@/shared/nav-counts";
+import { getReviewCounts, reviewBadge, reviewCountLines } from "@/shared/review-counts";
+import { REVIEW_COUNT_WORDS as RW } from "@/shared/ui/words-review-counts";
 import { AssistantPanelProvider } from "@/shared/ui/assistant-panel";
 import { Popover, ToastProvider, formatDay, kitStyles } from "@/shared/kit";
 import { V7_SIGNAL_WORDS } from "@/shared/ui/words";
@@ -93,10 +95,9 @@ async function Scope() {
 }
 
 async function FooterWithCounts() {
-  const c = await getNavCounts();
-  // Accounts waiting for a person: AI suggestions, things that came back, and items added automatically (decision 23).
-  const review = c.inbox + c.cameBack + c.accountsPendingAuto;
-  return <SidebarFooterNav counts={{ "/review": review }} />;
+  // S-local-80: the sum of the Review queue tabs for the Scope country (each tab in its own unit); "!" when it could not be counted.
+  const c = await getReviewCounts(await getScopeCountry());
+  return <SidebarFooterNav counts={{ "/review": reviewBadge(c) }} />;
 }
 
 async function UserBlock() {
@@ -122,24 +123,30 @@ async function UserBlock() {
  */
 async function Notifications() {
   const W = V7_SIGNAL_WORDS.bell;
-  const [c, own] = await Promise.all([
+  const scope = await getScopeCountry();
+  const [c, review, own] = await Promise.all([
     getNavCounts(),
+    getReviewCounts(scope),
     getUnreadNotifications(10).catch((err: unknown) => {
       unstable_rethrow(err);
       console.error("Notifications could not load", err);
       return { items: [], unread: 0 };
     }),
   ]);
-  const items: Array<{ href: string; title: string; note: string }> = own.items.map((n) => ({
+  // The nightly backlog notification is replaced by the live Review queue lines below (S-local-80), so the bell
+  // never shows a second, older review number.
+  const shown = own.items.filter((n) => n.kind !== "review_backlog");
+  const items: Array<{ href: string; title: string; note: string }> = shown.map((n) => ({
     href: n.ref,
     title: n.title,
-    note: n.kind === "review_backlog" ? W.reviewQueue : n.kind === "account_change" ? `${W.accounts}, ${formatDay(n.createdAt)}` : `${W.signals}, ${formatDay(n.createdAt)}`,
+    note: n.kind === "account_change" ? `${W.accounts}, ${formatDay(n.createdAt)}` : `${W.signals}, ${formatDay(n.createdAt)}`,
   }));
-  // The live review count, unless today's backlog line already says it.
-  if (c.inbox > 0 && !own.items.some((n) => n.kind === "review_backlog")) items.push({ href: "/review", title: W.reviewLine(c.inbox), note: W.reviewQueue });
-  if (c.cameBack > 0) items.push({ href: "/review?tab=came-back", title: W.cameBack(c.cameBack), note: W.reviewQueue });
+  // What is pending review, one line per tab in its own unit: the same numbers as the badge and the tabs.
+  if (review.ok) for (const l of reviewCountLines(review.tabs)) items.push({ href: l.href, title: l.text, note: W.reviewQueue });
+  else items.push({ href: "/review", title: RW.couldNotCount, note: W.reviewQueue });
   if (c.tenders > 0) items.push({ href: "/signals?view=money", title: W.tendersClosing(c.tenders), note: W.signals });
-  const total = own.unread + items.length - own.items.length;
+  const backlogUnread = own.items.length - shown.length;
+  const total = own.unread - backlogUnread + items.length - shown.length;
   return (
     <Popover
       label="Notifications"

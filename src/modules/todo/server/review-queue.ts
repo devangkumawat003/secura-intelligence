@@ -3,7 +3,6 @@ import { z } from "zod";
 import { requireUser } from "@/shared/auth/session";
 import { selectAll } from "@/shared/paging";
 import { createClient } from "@/shared/supabase/server";
-import { getNavCounts } from "@/shared/nav-counts";
 
 /**
  * V7 Review queue reads (V7-7, boards V7_Review*). Composes reads over other
@@ -11,22 +10,10 @@ import { getNavCounts } from "@/shared/nav-counts";
  * view has one (null = all countries).
  */
 
-export type ReviewTabCounts = { suggestions: number; match: number; cameBack: number; byHand: number };
-
-/** Tab counts: AI suggestions = open suggestions, Match review = names waiting, Came back, Added by hand. */
-export async function getReviewTabCounts(scope: string | null): Promise<ReviewTabCounts> {
-  await requireUser();
-  const supabase = await createClient();
-  const nav = await getNavCounts();
-  const [suggestions, match, byHand] = await Promise.all([
-    scope
-      ? selectAll((f, t) => supabase.from("v_review_queue").select("open_answers").eq("country_code", scope).range(f, t), { what: "suggestions" }).then((rows) => rows.reduce((n, r) => n + (r.open_answers ?? 0), 0))
-      : Promise.resolve(nav.review),
-    (scope ? supabase.from("v_pending_names").select("name_key", { count: "exact", head: true }).eq("country", scope) : supabase.from("v_pending_names").select("name_key", { count: "exact", head: true })).then((r) => r.count ?? 0),
-    addedByHandQuery(supabase, true).then((r) => r.count ?? 0),
-  ]);
-  return { suggestions, match, cameBack: nav.cameBack, byHand };
-}
+/**
+ * Tab counts come from `getReviewCounts(scope)` (`@/shared/review-counts`, S-local-80): the same call as the
+ * sidebar badge, the bell and the Dashboard. Added by hand is a list, not a queue, so it has no count.
+ */
 
 // ---------------------------------------------------------------------------
 // Match review: names per country, one name in the drawer
@@ -55,6 +42,15 @@ export async function listMatchCountries(scope: string | null): Promise<MatchCou
     by.set(c, g);
   }
   return [...by.values()].sort((a, b) => b.names - a.names || a.country.localeCompare(b.country));
+}
+
+/** The first name waiting in a country, in Match review order (parked suggestions first, then by name). "" = no country. */
+export async function firstPendingNameKey(country: string): Promise<string | null> {
+  await requireUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("v_pending_names").select("name_key").eq("country", country).order("parked", { ascending: false }).order("name_key").limit(1);
+  if (error) throw new Error(`Could not load the next name: ${error.message}`);
+  return data?.[0]?.name_key ?? null;
 }
 
 export type MatchCandidate = { accountId: string; name: string; alias: string | null; score: number };

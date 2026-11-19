@@ -70,3 +70,13 @@
 - Actions `disqualifyAccountAction`, `undoDisqualifyAction` (`server/actions.ts`); form wrappers `disqualifyLeadFormAction` (posts `accountId` or `leadId`) and `undoDisqualifyFormAction`. `DisqualifyButton` takes `leadId` or `accountId`; `UndoDisqualifyButton` (hidden for reason `undone`).
 - The account's Lead qualification card shows Disqualify to approvers/admins on any account without an open MQL, and Undo when it is disqualified by a person; the Leads list shows Disqualify on non-MQL rows and Undo on Disqualified rows. `loadLeads` skips undone rows; `LeadView.championId` / `championName` can be null.
 - Test: `tests/db/s-local-69-disqualify-account.test.ts`.
+
+## S-local-77 (19 Nov 2026): one lead standing, Tier 3 one step away (remediation plan Phase 5 item 3)
+- View `v_lead_standing` (migration `20261119160000_s_local_77_lead_standing_happened_dates.sql`): v_lead_board's body for every account with any 9.12 part (Tier 1/2, a lead row, a Verified DJI dock of its own, a Champion / Decision maker); `lead_state` null when two or more parts are missing; an account not listed misses all three (`NOT_LISTED_MISSING`). `v_lead_board` = its rows with a state (columns unchanged).
+- **One step away = exactly one part missing, any tier** (`leadState`): a Tier 3 or unscored account with a live Verified DJI dock and an approachable contact shows with missing `tier`. Dev on 19 Nov 2026 had none (every Verified DJI dock account is Tier 1/2).
+- `server/standing.ts` (exported from `server.ts`): `readLeadStandings(db, ids?)` (person's or job client; all rows four pages at a time, or chunks of ids), `missingOf`, `leadsWithBrief`. Recommendations (Priority accounts, the Signals next step, `detect_changes`) read the parts only from here; the old `dji_dock_proven` / `candidate_count` shortcut is gone.
+- `listLeadIds(scope, state)`: every account in a state (the Qualify modal no longer stops at 200); the modal has a Search box when it lists more than five choices (`V7_LEAD_WORDS.modal.search*`). `countOneStepParts` (rules, tested). `getAccountLead` checks one account whatever its tier (the Lead qualification card no longer says Not checked for Tier 3).
+- Tests: `rules/board-column.test.ts`; DB `tests/db/s-local-34-lead-board.test.ts` (Tier 3, unscored, Tier 3 dock only, nothing; v_lead_standing parts).
+
+## Remediation plan Phase 5 item 1 (19 Nov 2026)
+- `getLeadSummary(scope)` (`server/board.ts`, exported from `server.ts`): the quick-view counts and the One step away rows (`LeadBoardRow`, tier then score) from one read of `v_lead_board`, in parallel with the with-sales ids. Same rows and counts as `listLeads`, without Evidence / Next step. Used by the Dashboard.

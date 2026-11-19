@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import { factSentence, type ClaimType } from "@/modules/claims";
 import { requireUser } from "@/shared/auth/session";
+import { inChunks as sharedInChunks, selectIn } from "@/shared/paging";
 import { createClient } from "@/shared/supabase/server";
 import { AUTO_ACCEPT_WORDS, V7_CONTACT_WORDS } from "@/shared/ui/words";
 
@@ -74,11 +75,7 @@ const toSource = (p: Page | undefined): AutoAcceptItem["source"] =>
 
 const ids = (rows: ItemRow[], kind: AutoAcceptItemKind) => [...new Set(rows.filter((r) => r.kind === kind).map((r) => r.ref_id))];
 
-async function inChunks<T>(values: string[], load: (chunk: string[]) => Promise<T[]>): Promise<T[]> {
-  const out: T[] = [];
-  for (let i = 0; i < values.length; i += 100) out.push(...(await load(values.slice(i, i + 100))));
-  return out;
-}
+const inChunks = <T>(values: string[], load: (chunk: string[]) => Promise<T[]>): Promise<T[]> => sharedInChunks(values, load, { size: 100, parallel: 1 });
 
 /** Descriptions and sources for item rows (one read per kind). */
 async function describe(db: Db, rows: ItemRow[]): Promise<AutoAcceptItem[]> {
@@ -269,31 +266,53 @@ export async function listAccountsWithPendingBatches(): Promise<AccountWithPendi
   return [...byAccount.values()];
 }
 
-export type PendingReviewRow = AccountWithPendingBatches & {
-  /** The newest pending batch's time (the Added column). */
+export type PendingReviewRow = {
+  accountId: string;
+  accountName: string;
+  countryCode: string | null;
+  /** Pending items (not yet kept or undone one by one): the same number the account's Added automatically card shows. */
+  items: number;
+  /** The newest pending item's time (the Added column). */
   newestAt: string;
   /** The kinds of pending items, in display order. */
   kinds: AutoAcceptItemKind[];
 };
 
-/** The Pending review page (board V8_PendingReview): accounts with pending batches, the kinds they hold, most items first. */
-export async function listPendingReview(scopeCountry: string | null = null): Promise<PendingReviewRow[]> {
-  const accounts = (await listAccountsWithPendingBatches()).filter((a) => !scopeCountry || a.countryCode === scopeCountry);
-  if (accounts.length === 0) return [];
+/**
+ * Review queue › Added automatically (S-local-80): accounts with pending Auto-accept batches in the Scope country,
+ * paged (`v_auto_accept_account`; most items first). The total is the tab's count (accounts).
+ */
+export async function listAutoAcceptAccounts({ scope, offset, pageSize }: { scope: string | null; offset: number; pageSize: number }): Promise<{ rows: PendingReviewRow[]; total: number }> {
+  await requireUser();
   const db = await createClient();
-  const rows = await inChunks(accounts.map((a) => a.accountId), async (chunk) => {
-    const res = await db.from("v_auto_accept_item").select("account_id, kind, accepted_at").in("account_id", chunk).eq("review_state", "pending").limit(10_000);
-    if (res.error) throw new Error(`Could not load what was added automatically: ${res.error.message}`);
-    return z.array(z.object({ account_id: z.uuid(), kind: z.enum(AUTO_ACCEPT_ITEM_KINDS), accepted_at: z.string().nullable() })).parse(res.data);
-  });
-  return accounts
-    .map((a): PendingReviewRow => {
-      const mine = rows.filter((r) => r.account_id === a.accountId);
-      const kinds = [...new Set(mine.map((r) => r.kind))].sort((x, y) => KIND_ORDER[x] - KIND_ORDER[y]);
-      const newestAt = mine.reduce((m, r) => ((r.accepted_at ?? "") > m ? (r.accepted_at ?? m) : m), a.oldestAt);
-      return { ...a, newestAt, kinds };
-    })
-    .sort((x, y) => y.items - x.items || x.accountName.localeCompare(y.accountName));
+  let q = db.from("v_auto_accept_account").select("account_id, canonical_name, country_code, items, newest_at", { count: "exact" });
+  if (scope) q = q.eq("country_code", scope);
+  const { data, error, count } = await q.order("items", { ascending: false }).order("canonical_name").order("account_id").range(offset, offset + pageSize - 1);
+  if (error && error.code !== "PGRST103") throw new Error(`Could not list accounts with items added automatically: ${error.message}`);
+  const accounts = error
+    ? []
+    : z.array(z.object({ account_id: z.uuid(), canonical_name: z.string(), country_code: z.string().nullable(), items: z.coerce.number().int(), newest_at: z.string() })).parse(data ?? []);
+  if (accounts.length === 0) return { rows: [], total: count ?? 0 };
+  // Paged (was one `.limit(10_000)` read, cut at 1,000 rows by PostgREST); (batch, kind, ref) is one item.
+  const rows = await selectIn(accounts.map((a) => a.account_id), (chunk, from, to) =>
+    db.from("v_auto_accept_item").select("account_id, kind, accepted_at").in("account_id", chunk).eq("review_state", "pending").order("batch_id").order("kind").order("ref_id").range(from, to),
+    { what: "what was added automatically", cap: 100_000 },
+  );
+  const items = z.array(z.object({ account_id: z.uuid(), kind: z.enum(AUTO_ACCEPT_ITEM_KINDS), accepted_at: z.string().nullable() })).parse(rows);
+  return {
+    total: count ?? accounts.length,
+    rows: accounts.map((a): PendingReviewRow => {
+      const mine = items.filter((r) => r.account_id === a.account_id);
+      return {
+        accountId: a.account_id,
+        accountName: a.canonical_name,
+        countryCode: a.country_code,
+        items: mine.length,
+        newestAt: mine.reduce((m, r) => ((r.accepted_at ?? "") > m ? (r.accepted_at ?? m) : m), a.newest_at),
+        kinds: [...new Set(mine.map((r) => r.kind))].sort((x, y) => KIND_ORDER[x] - KIND_ORDER[y]),
+      };
+    }),
+  };
 }
 
 export type PendingAutoQualified = { leadId: string; batchId: string; accountId: string; acceptedAt: string | null };

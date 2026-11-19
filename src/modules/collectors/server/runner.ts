@@ -1,5 +1,7 @@
 import "server-only";
 import { z } from "zod";
+import { loadRuleParams } from "@/shared/rule-params";
+import { trackRun, type TrackedRun } from "@/shared/jobs";
 import { nextBackoffState, type BackoffRun, type BackoffState } from "../rules/backoff";
 import { isNewsCapped, mergeNewsItems, NEWS_MAX_SLICES, newsWindowQueries, parseFeedItems } from "../rules/google-news";
 import { lookbackDays, NEWS_OVERLAP_DAYS, nextReadFrom, planNewsItems, queryCoverage, readFromFor, REGISTER_OVERLAP_DAYS, webRecency, type NewsPlan, type QueryCoverage } from "../rules/cursor";
@@ -89,6 +91,17 @@ const PAGE_GAP_MS = 700;
 export type RunFeedOptions = { maxQueries?: number | null; webResults?: number; autoRead?: boolean; newsItemsPerQuery?: number; firstRunDays?: number };
 
 export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jobDb(), opts: RunFeedOptions = {}): Promise<FeedRunResult> {
+  // Remediation plan Phase 6 (S-local-83): the started run beats its heartbeat and is closed if the worker stops; the
+  // tracker always ends here, whatever the run does.
+  const tracker: { run: TrackedRun | null } = { run: null };
+  try {
+    return await runFeedTracked(feedId, trigger, db, opts, tracker);
+  } finally {
+    tracker.run?.done();
+  }
+}
+
+async function runFeedTracked(feedId: string, trigger: "job" | "ui", db: Db, opts: RunFeedOptions, tracker: { run: TrackedRun | null }): Promise<FeedRunResult> {
   const base = { feedId, found: 0, saved: 0, known: 0, refused: 0, unreadable: 0, noise: 0, proposals: 0, failures: [] as string[], stopReason: null as StopReason | null, costUsd: 0, alert: null as string | null };
   const begin = await db.rpc("feed_run_begin", { p_feed_id: feedId });
   const claim = begin.data?.[0];
@@ -98,6 +111,7 @@ export async function runFeed(feedId: string, trigger: "job" | "ui", db: Db = jo
   if (claim.outcome === "cooldown") return { ...base, outcome: "cooldown", status: "skipped", message: "Cooling down after a block; the run was skipped.", stopReason: "cooldown" };
   const runId = claim.run_id;
   if (!runId) return { ...base, outcome: "failed", status: "failed", message: "Could not start: no run id." };
+  tracker.run = trackRun(db, runId, `feed:${feedId}`, (reason) => db.rpc("feed_run_finish", { p_run_id: runId, p_status: "failed", p_error: reason, p_stop_reason: "error" }));
 
   const { data: fr, error: fe } = await db.from("feed").select("id, kind, lane, name, account_id, source_url, language, country, budget_run, budget_month, strikes, cooldown_until, failing_since, last_alert_at, last_reasons, last_run_at, read_from, adapter, authority, config, trust").eq("id", feedId).single();
   if (fe || !fr) {
@@ -504,10 +518,7 @@ function isGoogleBlock(err: unknown): boolean {
 
 /** The live `operator_classes` words (who counts as a public-safety operator), else the seeded defaults. */
 async function operatorClasses(db: Db): Promise<OperatorClasses> {
-  const now = new Date().toISOString();
-  const { data: rule } = await db.from("rule_version").select("params").eq("rule", "operator_classes").eq("program", "dfr").lte("valid_from", now).or(`valid_to.is.null,valid_to.gt.${now}`).order("version", { ascending: false }).limit(1).maybeSingle();
-  const classes = operatorClassesSchema.safeParse(rule?.params);
-  return classes.success ? classes.data : DEFAULT_OPERATOR_CLASSES;
+  return (await loadRuleParams(db, "operator_classes", operatorClassesSchema, { defaults: DEFAULT_OPERATOR_CLASSES })).params;
 }
 
 /** The feed's live searches in template order; the radar runs only the first `max` (its priority band). */

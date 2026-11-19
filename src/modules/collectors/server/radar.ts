@@ -1,7 +1,8 @@
 import "server-only";
 import { withJob } from "@/shared/jobs";
 import { selectAll } from "@/shared/paging";
-import { DEFAULT_RADAR_PARAMS, dueOrder, inTrialFollowUp, isDue, newsWatchRuns, parseRadarParams, radarBand, watchCadenceDays, watchQueryLimit, type RadarBand, type RadarParams } from "../rules/radar";
+import { loadRuleParams } from "@/shared/rule-params";
+import { DEFAULT_RADAR_PARAMS, dueOrder, inTrialFollowUp, isDue, newsWatchRuns, radarBand, radarParamsSchema, watchCadenceDays, watchQueryLimit, type RadarBand, type RadarParams } from "../rules/radar";
 import { jobDb, type Db } from "./db";
 import { configureGap, isPaused, waitMs } from "./limiter";
 import { runFeed, type FeedRunResult } from "./runner";
@@ -38,9 +39,8 @@ export type DueFeed = {
 };
 
 export async function loadRadarParams(db: Db = jobDb()): Promise<RadarParams> {
-  const now = new Date().toISOString();
-  const { data } = await db.from("rule_version").select("params").eq("rule", "radar").eq("program", "dfr").lte("valid_from", now).or(`valid_to.is.null,valid_to.gt.${now}`).order("version", { ascending: false }).limit(1).maybeSingle();
-  return data ? parseRadarParams(data.params) : DEFAULT_RADAR_PARAMS;
+  // Remediation plan Phase 6: a bad row throws (RuleParamsError) instead of silently running on the defaults.
+  return (await loadRuleParams(db, "radar", radarParamsSchema, { defaults: DEFAULT_RADAR_PARAMS })).params;
 }
 
 /** The shared pace for this process, from the rule. */

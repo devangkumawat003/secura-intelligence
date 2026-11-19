@@ -1,11 +1,14 @@
 import "server-only";
 import { z } from "zod";
+import { jobsStopping, withJob } from "@/shared/jobs";
 import { createAdminClient } from "@/shared/supabase/admin";
+import { loadRuleParams } from "@/shared/rule-params";
 import type { Db } from "./db";
 import { aiProviderConfig, AiOffError } from "./provider";
 import { readPage, type ReadPageResult } from "./reader";
 import { beginRun, finishRun } from "./runs";
 import { verifyPage } from "./verifier";
+import { aiBudgetSchema, type AiBudget } from "../rules/ai-budget";
 import { preReadDecision, preReadParamsSchema, titleKey, type PreReadPage, type PreReadParams, type ReadTitle } from "../rules/pre-read";
 
 /**
@@ -20,32 +23,11 @@ import { preReadDecision, preReadParamsSchema, titleKey, type PreReadPage, type 
  */
 export const AI_EXTRACT_JOB = "ai_extract";
 
-export const aiBudgetSchema = z.object({
-  perRunUsd: z.number().nonnegative().default(0.5),
-  monthlyUsd: z.number().nonnegative().default(50),
-  /** Unused since owner decision 19 (11 Nov 2026): older rule versions still carry it. */
-  maxOpenProposals: z.number().int().positive().optional(),
-  pauseBelowAcceptance: z.number().min(0).max(1).default(0.7),
-  pauseAfterDays: z.number().int().positive().default(14),
-  pauseMinDecisions: z.number().int().positive().default(10),
-  pagesPerJob: z.number().int().positive().max(200).default(20),
-});
-export type AiBudget = z.infer<typeof aiBudgetSchema>;
+export { aiBudgetSchema, type AiBudget } from "../rules/ai-budget";
 
+/** The live `ai_budget` row over the defaults; a bad row throws (remediation plan Phase 6; it fell back in silence). */
 export async function loadAiBudget(db: Db): Promise<AiBudget> {
-  const now = new Date().toISOString();
-  const { data } = await db
-    .from("rule_version")
-    .select("params")
-    .eq("rule", "ai_budget")
-    .eq("program", "dfr")
-    .lte("valid_from", now)
-    .or(`valid_to.is.null,valid_to.gt.${now}`)
-    .order("version", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  const parsed = aiBudgetSchema.safeParse(data?.params ?? {});
-  return parsed.success ? parsed.data : aiBudgetSchema.parse({});
+  return (await loadRuleParams(db, "ai_budget", aiBudgetSchema, { defaults: aiBudgetSchema.parse({}) })).params;
 }
 
 const usageSchema = z.object({ monthUsd: z.coerce.number(), openProposals: z.coerce.number(), runsToday: z.coerce.number(), acceptance30d: z.coerce.number().nullable() });
@@ -64,120 +46,119 @@ export type ExtractJobResult =
 export async function runExtractJob(opts: { trigger: "job" | "ui"; limit?: number }): Promise<ExtractJobResult> {
   const provider = aiProviderConfig();
   if (!provider.config) return { outcome: "off", message: provider.reason };
+  const config = provider.config;
   const db = createAdminClient();
 
-  const begin = await db.rpc("job_begin", { p_job: AI_EXTRACT_JOB });
-  const claim = begin.data?.[0];
-  if (begin.error || !claim) return { outcome: "failed", message: `Could not start: ${begin.error?.message ?? "no claim"}`, pages: 0, proposals: 0, verified: 0, costUsd: 0, failures: [] };
-  if (claim.outcome === "already_running") return { outcome: "already_running", message: "An AI reading run is already going." };
-  if (claim.outcome === "disabled" || !claim.run_id) return { outcome: "disabled", message: "The AI reading job is switched off." };
-  const runId = claim.run_id;
-  const finish = (status: "succeeded" | "failed", rowsIn: number, rowsOut: number, error?: string) =>
-    db.rpc("job_finish", { p_run_id: runId, p_status: status, p_rows_in: rowsIn, p_rows_out: rowsOut, p_error: error });
+  // Remediation plan Phase 6: through withJob, so the run beats its heartbeat and is closed when the worker stops
+  // (S-local-83); before, a restart left an 'ai_extract' run 'running' that blocked reading for 60 minutes.
+  const r = await withJob(db, AI_EXTRACT_JOB, () => readQueue(db, config, opts), {
+    summary: (v) => ({ rowsIn: v.rowsIn, rowsOut: v.rowsOut, note: v.note, failed: v.result.outcome === "failed" }),
+  });
+  if (r.outcome === "disabled") return { outcome: "disabled", message: "The AI reading job is switched off." };
+  if (r.outcome === "already_running") return { outcome: "already_running", message: "An AI reading run is already going." };
+  if (r.outcome === "succeeded") return r.value.result;
+  if ("value" in r && r.value) return r.value.result;
+  const message = r.runId ? `The AI reading job failed: ${r.message}` : r.message.replace(`Could not start ${AI_EXTRACT_JOB}: `, "Could not start: ");
+  return { outcome: "failed", message, pages: 0, proposals: 0, verified: 0, costUsd: 0, failures: [r.message] };
+}
 
-  try {
-    const [budget, usage, allOn] = await Promise.all([loadAiBudget(db), loadAiUsage(db), db.rpc("ai_enabled", { p_step: "reader" })]);
-    if (!allOn.data) {
-      await finish("succeeded", 0, 0, "paused: the page reader is switched off");
-      return { outcome: "paused", message: "The page reader is switched off in Settings › AI." };
-    }
-    if (usage.monthUsd >= budget.monthlyUsd) {
-      await finish("succeeded", 0, 0, `stopped: budget (this month ${usage.monthUsd.toFixed(2)} USD of ${budget.monthlyUsd})`);
-      return { outcome: "paused", message: `This month's AI budget is used up (${usage.monthUsd.toFixed(2)} of ${budget.monthlyUsd} USD).` };
-    }
+type QueueRead = { result: ExtractJobResult; rowsIn: number; rowsOut: number; note?: string };
 
-    // Owner decision 25 (S-local-54): half the job reads the newest pages, so new radar finds do not wait behind the
-    // backlog; the other half reads the oldest, so the backlog still clears.
-    const take = Math.min(opts.limit ?? budget.pagesPerJob, budget.pagesPerJob);
-    const newestN = Math.ceil(take / 2);
-    const [newest, oldest] = await Promise.all([
-      db.from("v_ai_reader_queue").select("source_item_id, title, fetched_at").order("fetched_at", { ascending: false }).limit(newestN),
-      db.from("v_ai_reader_queue").select("source_item_id, title, fetched_at").order("fetched_at", { ascending: true }).limit(take - newestN),
-    ]);
-    const error = newest.error ?? oldest.error;
-    if (error) throw new Error(`queue: ${error.message}`);
-    const seenIds = new Set<string>();
-    const queued = [...(newest.data ?? []), ...(oldest.data ?? [])].filter((r): r is typeof r & { source_item_id: string } => {
-      if (!r.source_item_id || seenIds.has(r.source_item_id)) return false;
-      seenIds.add(r.source_item_id);
-      return true;
-    });
-    // Pre-read check (owner, 18 Nov 2026; rule_version 'pre_read', S-local-52): no AI read for noise, a headline
-    // already read, or delivery-only stories. Off until the rule row exists; a skip is an ai_run 'skipped'.
-    const preRead = await loadPreReadParams(db);
-    const skipped = preRead ? await preReadSkips(db, queued, preRead, opts.trigger) : new Map<string, string>();
-    const pages = queued.map((r) => r.source_item_id).filter((id) => !skipped.has(id));
-
-    let proposals = 0;
-    let verified = 0;
-    let costUsd = 0;
-    const failures: string[] = [];
-    for (const itemId of pages) {
-      // ---- Media step (S-local-53, owner 18 Nov 2026): the page's images and videos are read first, so the reader can
-      // cite them. Off (returns at once, costs nothing) until the `vision` switch row exists and is on; never throws.
-      // Loaded on demand: media-step.ts imports @/modules/evidence/server, which would otherwise close an import cycle.
-      costUsd += (await (await import("./media-step")).readPageMedia(db, itemId, { config: provider.config, trigger: opts.trigger })).costUsd;
-      // ---- end of the media step
-      let read: ReadPageResult;
-      try {
-        read = await readPage(db, itemId, { config: provider.config, trigger: opts.trigger });
-      } catch (err) {
-        if (err instanceof AiOffError) break;
-        failures.push(`${itemId}: ${err instanceof Error ? err.message : String(err)}`);
-        continue;
-      }
-      costUsd += read.costUsd;
-      proposals += read.proposals;
-      if (read.status === "failed") failures.push(`${itemId}: ${read.message}`);
-      if (read.costUsd > budget.perRunUsd) failures.push(`${itemId}: the reading cost ${read.costUsd.toFixed(3)} USD, over the per-run budget of ${budget.perRunUsd}`);
-      if (read.status === "succeeded" && read.proposals > 0) {
-        try {
-          const v = await verifyPage(db, itemId, { config: provider.config, trigger: opts.trigger });
-          costUsd += v.costUsd;
-          proposals += v.missedProposed;
-          if (v.status === "succeeded") verified++;
-          else if (v.status === "failed") failures.push(`${itemId} (second reader): ${v.message}`);
-        } catch (err) {
-          if (!(err instanceof AiOffError)) failures.push(`${itemId} (second reader): ${err instanceof Error ? err.message : String(err)}`);
-        }
-      }
-    }
-    const status = failures.length > 0 && failures.length === pages.length && pages.length > 0 ? "failed" : "succeeded";
-    const skipNote = skipped.size ? `${skipped.size} skipped before reading (${skipSummary(skipped)})` : null;
-    await finish(status, pages.length, proposals, [failures.length ? failures.slice(0, 5).join(" | ") : null, skipNote].filter(Boolean).join(" · ") || undefined);
+/** One reading job's work (inside withJob): switches, budget, queue, pre-read check, then reader + second reader per page. */
+async function readQueue(db: Db, config: NonNullable<ReturnType<typeof aiProviderConfig>["config"]>, opts: { trigger: "job" | "ui"; limit?: number }): Promise<QueueRead> {
+  const [budget, usage, allOn] = await Promise.all([loadAiBudget(db), loadAiUsage(db), db.rpc("ai_enabled", { p_step: "reader" })]);
+  if (allOn.error) throw new Error(`ai_enabled: ${allOn.error.message}`);
+  if (!allOn.data) return { result: { outcome: "paused", message: "The page reader is switched off in Settings › AI." }, rowsIn: 0, rowsOut: 0, note: "paused: the page reader is switched off" };
+  if (usage.monthUsd >= budget.monthlyUsd) {
     return {
+      result: { outcome: "paused", message: `This month's AI budget is used up (${usage.monthUsd.toFixed(2)} of ${budget.monthlyUsd} USD).` },
+      rowsIn: 0,
+      rowsOut: 0,
+      note: `stopped: budget (this month ${usage.monthUsd.toFixed(2)} USD of ${budget.monthlyUsd})`,
+    };
+  }
+
+  // Owner decision 25 (S-local-54): half the job reads the newest pages, so new radar finds do not wait behind the
+  // backlog; the other half reads the oldest, so the backlog still clears.
+  const take = Math.min(opts.limit ?? budget.pagesPerJob, budget.pagesPerJob);
+  const newestN = Math.ceil(take / 2);
+  const [newest, oldest] = await Promise.all([
+    db.from("v_ai_reader_queue").select("source_item_id, title, fetched_at").order("fetched_at", { ascending: false }).limit(newestN),
+    db.from("v_ai_reader_queue").select("source_item_id, title, fetched_at").order("fetched_at", { ascending: true }).limit(take - newestN),
+  ]);
+  const error = newest.error ?? oldest.error;
+  if (error) throw new Error(`queue: ${error.message}`);
+  const seenIds = new Set<string>();
+  const queued = [...(newest.data ?? []), ...(oldest.data ?? [])].filter((r): r is typeof r & { source_item_id: string } => {
+    if (!r.source_item_id || seenIds.has(r.source_item_id)) return false;
+    seenIds.add(r.source_item_id);
+    return true;
+  });
+  // Pre-read check (owner, 18 Nov 2026; rule_version 'pre_read', S-local-52): no AI read for noise, a headline
+  // already read, or delivery-only stories. Off until the rule row exists; a skip is an ai_run 'skipped'.
+  const preRead = await loadPreReadParams(db);
+  const skipped = preRead ? await preReadSkips(db, queued, preRead, opts.trigger) : new Map<string, string>();
+  const pages = queued.map((r) => r.source_item_id).filter((id) => !skipped.has(id));
+
+  let proposals = 0;
+  let verified = 0;
+  let costUsd = 0;
+  const failures: string[] = [];
+  for (const itemId of pages) {
+    // The worker is stopping (SIGTERM): leave the rest of the queue for the next run; the run is closed already.
+    if (jobsStopping.aborted) break;
+    // ---- Media step (S-local-53, owner 18 Nov 2026): the page's images and videos are read first, so the reader can
+    // cite them. Off (returns at once, costs nothing) until the `vision` switch row exists and is on; never throws.
+    // Loaded on demand: media-step.ts imports @/modules/evidence/server, which would otherwise close an import cycle.
+    costUsd += (await (await import("./media-step")).readPageMedia(db, itemId, { config, trigger: opts.trigger })).costUsd;
+    // ---- end of the media step
+    let read: ReadPageResult;
+    try {
+      read = await readPage(db, itemId, { config, trigger: opts.trigger });
+    } catch (err) {
+      if (err instanceof AiOffError) break;
+      failures.push(`${itemId}: ${err instanceof Error ? err.message : String(err)}`);
+      continue;
+    }
+    costUsd += read.costUsd;
+    proposals += read.proposals;
+    if (read.status === "failed") failures.push(`${itemId}: ${read.message}`);
+    if (read.costUsd > budget.perRunUsd) failures.push(`${itemId}: the reading cost ${read.costUsd.toFixed(3)} USD, over the per-run budget of ${budget.perRunUsd}`);
+    if (read.status === "succeeded" && read.proposals > 0) {
+      try {
+        const v = await verifyPage(db, itemId, { config, trigger: opts.trigger });
+        costUsd += v.costUsd;
+        proposals += v.missedProposed;
+        if (v.status === "succeeded") verified++;
+        else if (v.status === "failed") failures.push(`${itemId} (verification): ${v.message}`);
+      } catch (err) {
+        if (!(err instanceof AiOffError)) failures.push(`${itemId} (verification): ${err instanceof Error ? err.message : String(err)}`);
+      }
+    }
+  }
+  const status = failures.length > 0 && failures.length === pages.length && pages.length > 0 ? "failed" : "succeeded";
+  const skipNote = skipped.size ? `${skipped.size} skipped before reading (${skipSummary(skipped)})` : null;
+  return {
+    result: {
       outcome: status,
-      message: `Read ${pages.length} page${pages.length === 1 ? "" : "s"}: ${proposals} proposal${proposals === 1 ? "" : "s"}, ${verified} checked by the second reader, ${costUsd.toFixed(3)} USD.${skipNote ? ` ${skipNote[0]?.toUpperCase()}${skipNote.slice(1)}.` : ""}`,
+      message: `Read ${pages.length} page${pages.length === 1 ? "" : "s"}: ${proposals} proposal${proposals === 1 ? "" : "s"}, ${verified} checked by verification, ${costUsd.toFixed(3)} USD.${skipNote ? ` ${skipNote[0]?.toUpperCase()}${skipNote.slice(1)}.` : ""}`,
       pages: pages.length,
       proposals,
       verified,
       costUsd,
       failures,
-    };
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    await finish("failed", 0, 0, message);
-    return { outcome: "failed", message: `The AI reading job failed: ${message}`, pages: 0, proposals: 0, verified: 0, costUsd: 0, failures: [message] };
-  }
+    },
+    rowsIn: pages.length,
+    rowsOut: proposals,
+    note: [failures.length ? failures.slice(0, 5).join(" | ") : null, skipNote].filter(Boolean).join(" · ") || undefined,
+  };
 }
 
 // ---- Pre-read check (rules/pre-read.ts) --------------------------------------------------------------------------
 
+/** No live row = no check (S-local-52). A bad row throws (remediation plan Phase 6): it used to switch the check off in silence. */
 export async function loadPreReadParams(db: Db): Promise<PreReadParams | null> {
-  const now = new Date().toISOString();
-  const { data } = await db
-    .from("rule_version")
-    .select("params")
-    .eq("rule", "pre_read")
-    .eq("program", "dfr")
-    .lte("valid_from", now)
-    .or(`valid_to.is.null,valid_to.gt.${now}`)
-    .order("version", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (!data) return null;
-  const parsed = preReadParamsSchema.safeParse(data.params ?? {});
-  return parsed.success ? parsed.data : null;
+  return (await loadRuleParams(db, "pre_read", preReadParamsSchema, { defaults: preReadParamsSchema.parse({}), missing: "null" }))?.params ?? null;
 }
 
 const SKIP_WORDS: Record<"noise" | "same_title" | "delivery", string> = { noise: "noise", same_title: "copy already read", delivery: "drone delivery only" };

@@ -2,6 +2,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/shared/db/types";
+import { beginJob } from "@/shared/jobs";
 import { createAdminClient } from "@/shared/supabase/admin";
 import { readSnapshot } from "@/modules/extraction/server";
 import { accountText, chunkText, cleanText, claimText, countryFactText, eventText, personText, suggestionText, tenderText, type Built } from "../rules/chunk-text";
@@ -63,7 +64,7 @@ async function accountsById(db: Db, ids: string[]): Promise<Map<string, { name: 
 // ---------------------------------------------------------------------------
 async function loadPages(db: Db, cur: { at: string; id: string } | null, p: SearchParams, opts: IndexOptions): Promise<Loaded> {
   const { data, error } = await after(
-    db.from("source_item").select("id, created_at, title, url, publisher, language, publish_date, snapshot_path, capture_kind, tier").neq("capture_kind", "crm"),
+    db.from("source_item").select("id, created_at, title, url, publisher, language, publish_date, snapshot_path, capture_kind, tier").not("capture_kind", "in", `(${CRM_KINDS.join(",")})`),
     "created_at",
     cur,
   )
@@ -160,7 +161,9 @@ async function loadClaims(db: Db, cur: { at: string; id: string } | null): Promi
   const ids = rows.map((r) => r.id);
   const { data: ev } = ids.length ? await db.from("claim_evidence").select("claim_id, quote, source_item_id").in("claim_id", ids).limit(1000) : { data: [] };
   const quotes = new Map<string, { quote: string; item: string | null }[]>();
-  for (const e of ev ?? []) quotes.set(e.claim_id, [...(quotes.get(e.claim_id) ?? []), { quote: e.quote, item: e.source_item_id }]);
+  // CRM calls and notes (S-local-82) never reach the Researcher (owner decisions 8, 12): their quotes are left out.
+  const crmItems = await crmItemIds(db, (ev ?? []).map((e) => e.source_item_id));
+  for (const e of ev ?? []) if (!crmItems.has(e.source_item_id)) quotes.set(e.claim_id, [...(quotes.get(e.claim_id) ?? []), { quote: e.quote, item: e.source_item_id }]);
   const accounts = await accountsById(db, rows.map((r) => r.subject_account_id).filter((x): x is string => !!x));
   const personIds = rows.map((r) => r.subject_person_id).filter((x): x is string => !!x);
   const { data: people } = personIds.length ? await db.from("person").select("id, full_name").in("id", personIds) : { data: [] };
@@ -256,12 +259,28 @@ async function loadKundlis(db: Db, cur: { at: string; id: string } | null, p: Se
   return { entities, last: last ? { at: last.created_at, id: last.id } : null };
 }
 
+/** Source items that are CRM records (carriers, calls, notes): never indexed, nor their quotes. */
+const CRM_KINDS = ["crm", "crm_call", "crm_note"] as const;
+async function crmItemIds(db: Db, ids: (string | null)[]): Promise<Set<string>> {
+  const unique = [...new Set(ids.filter((x): x is string => !!x))];
+  const out = new Set<string>();
+  for (let i = 0; i < unique.length; i += 200) {
+    const { data, error } = await db.from("source_item").select("id").in("id", unique.slice(i, i + 200)).in("capture_kind", [...CRM_KINDS]);
+    if (error) throw new Error(`CRM items: ${error.message}`);
+    for (const r of data ?? []) out.add(r.id);
+  }
+  return out;
+}
+
 async function loadSuggestions(db: Db, cur: { at: string; id: string } | null): Promise<Loaded> {
   const { data, error } = await after(db.from("research_answer").select("id, updated_at, status, question, field, value, words, words_en, account_id, person_id, source_item_id"), "updated_at", cur).order("updated_at").order("id").limit(BATCH);
   if (error) throw new Error(`suggestions: ${error.message}`);
   const rows = data ?? [];
   const accounts = await accountsById(db, rows.map((r) => r.account_id).filter((x): x is string => !!x));
+  const crmItems = await crmItemIds(db, rows.map((r) => r.source_item_id));
   const entities = rows.map((r) => {
+    // A suggestion read from a CRM call or note (S-local-82) is never indexed (owner decisions 8, 12).
+    if (r.source_item_id && crmItems.has(r.source_item_id)) return { id: r.id, at: r.updated_at, chunks: [] as Chunk[] };
     // Only open suggestions are indexed: an accepted one became a fact (indexed as a claim), a rejected one is gone.
     if (r.status !== "proposed") return { id: r.id, at: r.updated_at, chunks: [] as Chunk[] };
     const acc = r.account_id ? accounts.get(r.account_id) : undefined;
@@ -301,12 +320,11 @@ export async function loadSearchParams(db: Db): Promise<SearchParams> {
 
 export async function runSearchIndex(opts: IndexOptions = {}, db: Db = createAdminClient()): Promise<IndexResult> {
   const log = opts.log ?? (() => undefined);
-  const begin = await db.rpc("job_begin", { p_job: SEARCH_INDEX_JOB, p_stale_minutes: 120 });
-  const claim = begin.data?.[0];
-  if (begin.error || !claim) return { outcome: "failed", indexed: 0, skipped: 0, chunks: 0, unembedded: 0, message: `Could not start: ${begin.error?.message ?? "no claim"}` };
+  // Remediation plan Phase 6: beginJob (heartbeat, closed when the worker stops, S-local-83).
+  const claim = await beginJob(db, SEARCH_INDEX_JOB, { staleMinutes: 120 });
+  if (claim.outcome === "failed") return { outcome: "failed", indexed: 0, skipped: 0, chunks: 0, unembedded: 0, message: claim.message.replace(`Could not start ${SEARCH_INDEX_JOB}: `, "Could not start: ") };
   if (claim.outcome === "already_running") return { outcome: "already_running", indexed: 0, skipped: 0, chunks: 0, unembedded: 0, message: "Indexing is already running." };
-  if (claim.outcome === "disabled") return { outcome: "disabled", indexed: 0, skipped: 0, chunks: 0, unembedded: 0, message: "The search index switch is off." };
-  const runId = claim.run_id;
+  if (claim.outcome !== "started") return { outcome: "disabled", indexed: 0, skipped: 0, chunks: 0, unembedded: 0, message: "The search index switch is off." };
   const totals = { indexed: 0, skipped: 0, chunks: 0, unembedded: 0 };
   try {
     const params = await loadSearchParams(db);
@@ -332,11 +350,11 @@ export async function runSearchIndex(opts: IndexOptions = {}, db: Db = createAdm
       totals.unembedded += r.unembedded;
     }
     const message = `indexed ${totals.indexed} (${totals.chunks} chunks), unchanged ${totals.skipped}${totals.unembedded ? `, ${totals.unembedded} chunks waiting for embeddings` : ""}${embed ? "" : " · no embedder set (full-text only)"}`;
-    if (runId) await db.rpc("job_finish", { p_run_id: runId, p_status: "succeeded", p_rows_in: totals.indexed + totals.skipped, p_rows_out: totals.chunks, p_error: message });
+    await claim.finish("succeeded", { rowsIn: totals.indexed + totals.skipped, rowsOut: totals.chunks, note: message });
     return { outcome: "succeeded", ...totals, message };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    if (runId) await db.rpc("job_finish", { p_run_id: runId, p_status: "failed", p_error: message });
+    await claim.finish("failed", { note: message });
     return { outcome: "failed", ...totals, message };
   }
 }

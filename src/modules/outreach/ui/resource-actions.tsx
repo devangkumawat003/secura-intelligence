@@ -28,7 +28,7 @@ export function ResourceUpload({ resource }: { resource: { id: string; name: str
                   <Field label="Kind">
                     <Select name="kind" options={RESOURCE_KINDS.map((k) => ({ value: k, label: RESOURCE_KIND_WORD[k] }))} defaultValue="report" />
                   </Field>
-                  <Field label="Campaigns get">
+                  <Field label="Version used">
                     <Select name="campaigns_get" options={CAMPAIGNS_GET.map((k) => ({ value: k, label: CAMPAIGNS_GET_WORD[k] }))} defaultValue="latest" />
                   </Field>
                 </>

@@ -3,9 +3,11 @@ import { cache } from "react";
 import { z } from "zod";
 import { CLAIM_TYPES, DFR_STAGES, factSentence } from "@/modules/claims";
 import { listHiddenCrmAccountIds } from "@/modules/crm/server";
-import { getAccountLead } from "@/modules/leads/server";
+import { leadsWithBrief, missingOf, readLeadStandings } from "@/modules/leads/server";
+import { selectAll } from "@/shared/paging";
 import { getSignalSummaries } from "@/modules/extraction/server";
 import { requireUser } from "@/shared/auth/session";
+import { loadRuleParams } from "@/shared/rule-params";
 import { createClient } from "@/shared/supabase/server";
 import { EVIDENCE_WORD, type EvidenceValue } from "@/shared/kit";
 import { PRIORITY_WORDS, V7_SIGNAL_WORDS as W } from "@/shared/ui/words";
@@ -88,21 +90,8 @@ const num = (v: unknown): number | null => (typeof v === "number" && Number.isFi
 /** Rule 9.15 params, read once per request (React cache). */
 const loadParams = cache(async (): Promise<SignalPriorityParams> => {
   const supabase = await createClient();
-  const now = new Date().toISOString();
-  const { data } = await supabase
-    .from("rule_version")
-    .select("params")
-    .eq("rule", "signal_priority")
-    .eq("program", "dfr")
-    .lte("valid_from", now)
-    .or(`valid_to.is.null,valid_to.gt.${now}`)
-    .order("version", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  const p = z
-    .object({ recentDays: z.number().int().positive(), tenderDays: z.number().int().positive(), waiverDays: z.number().int().positive(), cap: z.number().int().positive() })
-    .safeParse(data?.params);
-  return p.success ? p.data : DEFAULT_SIGNAL_PRIORITY_PARAMS;
+  const schema = z.object({ recentDays: z.number().int().positive(), tenderDays: z.number().int().positive(), waiverDays: z.number().int().positive(), cap: z.number().int().positive() });
+  return (await loadRuleParams(supabase, "signal_priority", schema, { defaults: DEFAULT_SIGNAL_PRIORITY_PARAMS })).params;
 });
 
 function whatChanged(r: SignalRow): string {
@@ -178,7 +167,7 @@ function toItem(r: SignalRow): SignalListItem {
 }
 
 /**
- * Signals in the window (≤ 1,000 rows a request), newest first, scoped to a country.
+ * Signals in the window (every page, ≤ 1,000 rows a request), newest first, scoped to a country.
  * `priorityOnly` reads just the Priority rows: enough for rule 9.15's cap (capPriority looks at
  * Priority rows only), so the Dashboard does not page through the whole window.
  */
@@ -187,16 +176,18 @@ const loadRows = cache(async (scopeCountry: string | null, priorityOnly: boolean
   const since = new Date();
   since.setUTCMonth(since.getUTCMonth() - WINDOW_MONTHS);
   const until = new Date(Date.now() + 86_400_000).toISOString();
-  const out: SignalRow[] = [];
-  for (let from = 0; from < 20_000; from += 1000) {
-    let q = supabase.from("v_signal").select(COLUMNS).gte("occurred_at", since.toISOString()).lte("occurred_at", until);
-    if (scopeCountry) q = q.eq("country_code", scopeCountry);
-    if (priorityOnly) q = q.eq("priority", true);
-    const { data, error } = await q.order("occurred_at", { ascending: false }).order("signal_key").range(from, from + 999);
-    if (error) throw new Error(`Signals could not be loaded: ${error.message}`);
-    out.push(...z.array(signalRow).parse(data ?? []));
-    if ((data ?? []).length < 1000) break;
-  }
+  // Every page of the window (before: a silent stop at 20,000 rows); selectAll fails loudly past its cap.
+  const out = z.array(signalRow).parse(
+    await selectAll(
+      (from, to) => {
+        let q = supabase.from("v_signal").select(COLUMNS).gte("occurred_at", since.toISOString()).lte("occurred_at", until);
+        if (scopeCountry) q = q.eq("country_code", scopeCountry);
+        if (priorityOnly) q = q.eq("priority", true);
+        return q.order("occurred_at", { ascending: false }).order("signal_key").range(from, to);
+      },
+      { what: "signals", cap: 200_000 },
+    ),
+  );
   // S-local-15 (QA 11 Nov 2026): agencies in a CRM hidden by default (FlytForce) are left out here too,
   // as on the Accounts list; before, they stayed on Signals and the Dashboard.
   const hidden = new Set(await listHiddenCrmAccountIds());
@@ -406,38 +397,41 @@ async function buildDetails(supabase: Supabase, rows: SignalRow[], priorityShown
   });
 }
 
-/** Next best action for several accounts: one query per source for all of them, not per account. */
+/**
+ * Next best action for several accounts: one query per source for all of them, not per account. The 9.12 parts
+ * come from v_lead_standing (S-local-77), the same as the Leads list and Priority accounts.
+ */
 async function nextForMany(supabase: Supabase, accountIds: string[]): Promise<Map<string, { label: string; href: string } | null>> {
   const out = new Map<string, { label: string; href: string } | null>();
   if (accountIds.length === 0) return out;
-  const [prof, leads, tenders, stale, unknownDock] = await Promise.all([
-    supabase.from("v_dfr_account_profile").select("account_id, tier, dji_dock_proven, open_answers").in("account_id", accountIds),
-    Promise.all(accountIds.map(async (id) => [id, await getAccountLead(id)] as const)), // one cached leads page per request
-    supabase.from("v_tender_list").select("account_id").in("account_id", accountIds).eq("lifecycle", "open").or("bid_stage.is.null,bid_stage.eq.undecided").neq("word_sort", "noise").limit(1000),
-    supabase.from("v_stale_records").select("account_id, person_id").in("account_id", accountIds).eq("kind", "contact_role").limit(1000),
-    supabase.from("claim").select("subject_account_id").in("subject_account_id", accountIds).eq("claim_type", "dock_deployment").neq("status", "archived").ilike("value->>vendor", "Unknown").limit(1000),
+  const ids = [...new Set(accountIds)];
+  const chunks = Array.from({ length: Math.ceil(ids.length / 150) }, (_, i) => ids.slice(i * 150, i * 150 + 150));
+  const each = async <T,>(read: (part: string[]) => Promise<T[]>) => (await Promise.all(chunks.map(read))).flat();
+  const [prof, standings, tenders, stale, unknownDock] = await Promise.all([
+    each((part) => selectAll((from, to) => supabase.from("v_dfr_account_profile").select("account_id, tier, open_answers").in("account_id", part).order("account_id").range(from, to), { what: "accounts" })),
+    readLeadStandings(supabase, ids),
+    each((part) => selectAll((from, to) => supabase.from("v_tender_list").select("id, account_id").in("account_id", part).eq("lifecycle", "open").or("bid_stage.is.null,bid_stage.eq.undecided").neq("word_sort", "noise").order("id").range(from, to), { what: "open tenders" })),
+    each((part) => selectAll((from, to) => supabase.from("v_stale_records").select("account_id, person_id").in("account_id", part).eq("kind", "contact_role").order("account_id").order("person_id").range(from, to), { what: "stale records" })),
+    each((part) => selectAll((from, to) => supabase.from("claim").select("id, subject_account_id").in("subject_account_id", part).eq("claim_type", "dock_deployment").neq("status", "archived").ilike("value->>vendor", "Unknown").order("id").range(from, to), { what: "docks of unknown vendor" })),
   ]);
-  const profiles = new Map((prof.data ?? []).map((p) => [p.account_id as string, p]));
-  const leadBy = new Map(leads);
+  const withBrief = await leadsWithBrief(supabase, [...standings.values()].flatMap((s) => (s.openLeadId ? [s.openLeadId] : [])));
+  const profiles = new Map(prof.map((p) => [p.account_id as string, p]));
   const tenderCount = new Map<string, number>();
-  for (const t of tenders.data ?? []) if (t.account_id) tenderCount.set(t.account_id, (tenderCount.get(t.account_id) ?? 0) + 1);
+  for (const t of tenders) if (t.account_id) tenderCount.set(t.account_id, (tenderCount.get(t.account_id) ?? 0) + 1);
   const staleBy = new Map<string, string>();
-  for (const x of stale.data ?? []) if (x.account_id && x.person_id && !staleBy.has(x.account_id)) staleBy.set(x.account_id, x.person_id);
-  const unknown = new Set((unknownDock.data ?? []).map((c) => c.subject_account_id));
+  for (const x of stale) if (x.account_id && x.person_id && !staleBy.has(x.account_id)) staleBy.set(x.account_id, x.person_id);
+  const unknown = new Set(unknownDock.map((c) => c.subject_account_id));
 
-  for (const accountId of accountIds) {
+  for (const accountId of ids) {
     const p = profiles.get(accountId);
-    const leadInfo = leadBy.get(accountId);
-    const lead = leadInfo?.lead && leadInfo.lead.status !== "disqualified" ? leadInfo.lead : null;
-    const missing = leadInfo?.standing
-      ? [...leadInfo.standing.missing]
-      : [...(p?.dji_dock_proven ? [] : (["confirmed_dji_dock"] as const)), "approachable_champion" as const, ...(p?.tier === 1 || p?.tier === 2 ? [] : (["tier"] as const))];
+    const st = standings.get(accountId);
+    const leadId = st?.openLeadId ?? null;
     const next = nextBestAction({
       accountId,
-      tier: p?.tier ?? null,
-      missing: lead ? [] : missing,
-      openLeadId: lead?.id ?? null,
-      openLeadHasBrief: !!lead?.brief,
+      tier: st?.tier ?? p?.tier ?? null,
+      missing: leadId ? [] : missingOf(standings, accountId),
+      openLeadId: leadId,
+      openLeadHasBrief: leadId ? withBrief.has(leadId) : false,
       undecidedTenders: tenderCount.get(accountId) ?? 0,
       pendingSuggestions: p?.open_answers ?? 0,
       staleContactPersonId: staleBy.get(accountId) ?? null,

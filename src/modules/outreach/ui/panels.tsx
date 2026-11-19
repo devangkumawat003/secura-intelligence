@@ -84,7 +84,12 @@ export async function CampaignsPanel({ searchParams }: { searchParams: SP }) {
             {list.total > lp.pageSize ? <Pager page={lp.page} pageSize={lp.pageSize} total={list.total} hrefFor={(p) => lp.href({ page: p })} /> : null}
           </>
         }
-        howToRead="Status: Draft, Ready, Running, Paused, Stopped. The last column holds the one action for that status."
+        howToRead={[
+          { term: "Campaign", text: "The campaign's name. The newest campaign is at the top." },
+          { term: "Audience", text: "The saved view or the one account the campaign goes to, with how many accounts that is today." },
+          { term: "Playbook", text: "The playbook the campaign sends. Click it to open the emails and talking points." },
+          { term: "Status", text: "Draft, Ready, Running, Paused or Stopped. The last column holds the one action for that status: Finish setup for a draft, Review and launch when ready." },
+        ]}
       />
     </>
   );
@@ -115,7 +120,13 @@ export async function PlaybooksPanel() {
               Marketing writes each playbook: the emails, the waits between them and the talking points for calls.
             </EmptyState>
           }
-          howToRead="A playbook is a reusable email sequence with talking points for calls. Emails are written by marketing; the app never writes or sends them on its own."
+          howToRead={[
+            { term: "Playbook", text: "A reusable email sequence with talking points for calls. Emails are written by marketing; the app never writes or sends them on its own." },
+            { term: "Emails", text: "How many emails and over how many days, from the latest saved version. Talking points only means it has no emails." },
+            { term: "Fits", text: "The saved view of accounts it is written for, or the note on who it fits; a dash means none was given." },
+            { term: "Used by", text: "How many campaigns send this playbook." },
+            { term: "Version", text: "The latest saved version and whether the playbook is a draft or ready. Not saved means no version yet." },
+          ]}
         />
       </Section>
     </>
@@ -166,10 +177,18 @@ function resourceColumns() {
         ),
     },
     { key: "used", header: "Used by", cell: (r: ResourceRow) => (r.usedBy === 0 ? "0" : `${r.usedBy} ${r.usedBy === 1 ? "playbook" : "playbooks"}`) },
-    { key: "get", header: "Campaigns get", cell: (r: ResourceRow) => CAMPAIGNS_GET_WORD[r.campaignsGet] },
+    { key: "get", header: "Version used", cell: (r: ResourceRow) => CAMPAIGNS_GET_WORD[r.campaignsGet] },
     { key: "upload", header: "", cell: (r: ResourceRow) => <ResourceUpload resource={{ id: r.id, name: r.name }} /> },
   ];
 }
+
+const RESOURCE_HOW_TO_READ = [
+  { term: "Resource", text: "The resource's name. Click it to download the latest version." },
+  { term: "Kind", text: "Report, Battlecard or Case study, with the file type." },
+  { term: "Version", text: "The latest version and the day it was uploaded. Earlier versions stay in the history, listed under it when there is more than one." },
+  { term: "Used by", text: "How many playbooks attach this resource." },
+  { term: "Version used", text: "Always the latest: after a new version is uploaded, campaigns use it from their next email. Not sent to contacts: campaigns do not send it." },
+];
 
 export async function ResourcesPanel() {
   const rows = await listResources();
@@ -186,7 +205,7 @@ export async function ResourcesPanel() {
           rowKey={(r) => r.id}
           columns={resourceColumns()}
           empty={<EmptyState title="No resources yet.">Upload a report or a battlecard; playbooks can then attach it.</EmptyState>}
-          howToRead={`Upload a new version and campaigns set to "Always the latest" use it from their next email. Earlier versions stay in the history.`}
+          howToRead={RESOURCE_HOW_TO_READ}
         />
       </Section>
       <Section title="Case studies" icon={<Icon name="outreach" size={16} />}>
@@ -196,7 +215,7 @@ export async function ResourcesPanel() {
             <Muted>A case study needs a customer who agreed to be named. Add one when a reference is confirmed.</Muted>
           </Stack>
         ) : (
-          <DataTable caption="Case studies" rows={studies} rowKey={(r) => r.id} columns={resourceColumns()} />
+          <DataTable caption="Case studies" rows={studies} rowKey={(r) => r.id} columns={resourceColumns()} howToRead={RESOURCE_HOW_TO_READ} />
         )}
       </Section>
     </>

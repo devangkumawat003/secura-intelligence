@@ -15,6 +15,7 @@ export {
   syncNowAction,
 } from "./server/actions";
 export { runAllCrmSyncs, runCrmSync, type CrmSyncCounts, type CrmSyncResult } from "./server/sync";
+export { CRM_CALLS_JOB, runCrmRecordsSync, type CrmRecordsCounts, type CrmRecordsResult } from "./server/crm-records";
 export { computeAllWarmPaths, loadWarmPathRule, refreshAllWarmPaths, type RefreshWarmPathsResult } from "./server/warm-paths";
 export { argusSource, fixtureSource, type CrmSource } from "./server/argus-client";
 export { flytforceSource } from "./server/flytforce-client";

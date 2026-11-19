@@ -43,13 +43,47 @@ describe("decideSourceTier (rule 9.1 v2, S-local-72)", () => {
     { name: "vendor is never Primary, even when asked", url: "https://www.heliguy.com/blogs/x", requested: "primary", tier: "strong", reason: "vendor" },
     { name: "news site keeps the requested tier", url: "https://www.vrt.be/vrtnws/nl/x", requested: "strong", tier: "strong", reason: "requested" },
     { name: "register feed keeps Primary", url: "https://ted.europa.eu/en/notice/x", requested: "primary", tier: "primary", reason: "requested" },
-    { name: "a person's Weak choice stays Weak", url: "https://blog.example.com/x", requested: "weak", tier: "weak", reason: "requested" },
+    { name: "a requested Weak is floored to Strong (S-local-81)", url: "https://blog.example.com/x", requested: "weak", tier: "strong", reason: "floor" },
+    { name: "news saved as Weak by a research script is Strong", url: "https://www.bbc.co.uk/news/x", requested: "weak", tier: "strong", reason: "floor" },
     { name: "agency's site even when Weak was asked", url: "https://politie.be/x", requested: "weak", tier: "primary", reason: "own_site" },
     { name: "a video keeps its requested tier on YouTube", url: "https://youtube.com/watch?v=abc", kind: "video", requested: "strong", tier: "strong", reason: "requested" },
     { name: "pasted text is not judged by address", url: "secura://pasted_text/abc", kind: "pasted_text", requested: "primary", tier: "primary", reason: "requested" },
+    { name: "pasted text asked Weak is Strong", url: "secura://pasted_text/abc", kind: "pasted_text", requested: "weak", tier: "strong", reason: "floor" },
+    { name: "a file asked Weak is Strong", url: "secura://file/abc", kind: "file", requested: "weak", tier: "strong", reason: "floor" },
+    { name: "a team note is Primary, whatever was asked", url: "secura://team_note/abc", kind: "team_note", requested: "weak", tier: "primary", reason: "team_note" },
+    { name: "a team note asked Strong is still Primary", url: "secura://team_note/abc", kind: "team_note", requested: "strong", tier: "primary", reason: "team_note" },
+    { name: "a CRM carrier stays Weak (never proof)", url: "secura://crm/abc", kind: "crm", requested: "strong", tier: "weak", reason: "crm" },
+    { name: "a FlytForce call is Primary, whatever was asked (S-local-85)", url: "secura://crm-call/abc", kind: "crm_call", requested: "strong", tier: "primary", reason: "crm_record" },
+    { name: "a FlytForce note asked Weak is still Primary (S-local-85)", url: "secura://crm-note/abc", kind: "crm_note", requested: "weak", tier: "primary", reason: "crm_record" },
+    { name: "an image keeps its page's tier", url: "https://example.org/a.jpg", kind: "image", requested: "weak", tier: "weak", reason: "requested" },
+    { name: "a video asked Weak is Strong", url: "https://youtube.com/watch?v=abc", kind: "video", requested: "weak", tier: "strong", reason: "floor" },
   ];
   it.each(rows)("$name", ({ url, kind, requested, tier, reason }) => {
     expect(decideSourceTier({ url, captureKind: kind ?? "web", requested, agencyDomains: agencies })).toEqual({ tier, reason });
+  });
+
+  describe("weakHosts: Weak only by the owner's explicit choice (S-local-81)", () => {
+    const params = { ...DEFAULT_SOURCE_TIER_PARAMS, weakHosts: ["content-farm.example", "dji.com", "politie.be"] };
+    const decide = (url: string, requested: SourceTierName, kind = "web") =>
+      decideSourceTier({ url, captureKind: kind, requested, agencyDomains: agencies, params });
+    it("a listed host is Weak, even when Strong or Primary was asked", () => {
+      expect(decide("https://www.content-farm.example/x", "primary")).toEqual({ tier: "weak", reason: "weak_host" });
+      expect(decide("https://news.content-farm.example/x", "strong")).toEqual({ tier: "weak", reason: "weak_host" });
+    });
+    it("the weak list wins over the vendor list and the agency's own site", () => {
+      expect(decide("https://enterprise.dji.com/x", "strong")).toEqual({ tier: "weak", reason: "weak_host" });
+      expect(decide("https://politie.be/x", "strong")).toEqual({ tier: "weak", reason: "weak_host" });
+    });
+    it("the weak list never touches pasted text or team notes", () => {
+      expect(decide("secura://pasted_text/abc", "weak", "pasted_text")).toEqual({ tier: "strong", reason: "floor" });
+      expect(decide("secura://team_note/abc", "weak", "team_note")).toEqual({ tier: "primary", reason: "team_note" });
+    });
+    it("with the default (empty) list nothing web is ever Weak", () => {
+      for (const url of ["https://blog.example.com/x", "https://forum.example.org/t/1", "https://www.content-farm.example/x"]) {
+        expect(decideSourceTier({ url, captureKind: "web", requested: "weak", agencyDomains: agencies }).tier).toBe("strong");
+      }
+      expect(DEFAULT_SOURCE_TIER_PARAMS.weakHosts).toEqual([]);
+    });
   });
 
   it("vendor beats an agency domain on the same host", () => {

@@ -167,6 +167,16 @@ describe("owner decision 25: future words make the stage Intent", () => {
     expect(r?.ok).toBe(true);
     if (r?.ok) expect(r.draft.stage).toBe("intent");
   });
+
+  it("remediation plan Phase 7: deployed on trial words becomes Pilot, the same cap as the AI check", () => {
+    const [g] = groupAnswers([ans({ question: "stage", field: "stage", value: "deployed", words: "Es ist Teil eines Pilotprojekts, das die Hamburger Polizei derzeit erprobt." })]);
+    const r = g ? draftFromGroup(g) : null;
+    expect(r?.ok).toBe(true);
+    if (r?.ok) expect(r.draft.stage).toBe("pilot");
+    const [plain] = groupAnswers([ans({ question: "stage", field: "stage", value: "deployed", words: "Remotely piloted aircraft are used every day." })]);
+    const p = plain ? draftFromGroup(plain) : null;
+    if (p?.ok) expect(p.draft.stage).toBe("deployed");
+  });
 });
 
 describe("draftFromGroup", () => {

@@ -3,7 +3,7 @@
  *
  *   npm run radar                                   all lanes, all countries, until Ctrl-C
  *   npm run radar -- --country BE                    one country
- *   npm run radar -- --lanes news,reading            some lanes (news · web · registers · reading · accepting · indexing · scoring · crm · checks · changes · aitext · aiquality · aidrift)
+ *   npm run radar -- --lanes news,reading            some lanes (news · web · registers · reading · accepting · indexing · scoring · crm · crmcalls · checks · changes · aitext · aiquality · aidrift)
  *   npm run radar -- --once --lanes news --limit 5   run the first 5 due feeds of each lane once, then stop
  *   npm run radar -- --no-upkeep                     skip creating / refreshing watches at start
  *   npm run radar -- --upkeep-now                    run upkeep at start even if it ran in the last 24 h
@@ -16,6 +16,8 @@
  *   accepting  Auto-accept (owner decision 23, S-local-51): checked AI suggestions, names and MQLs accepted as the
  *              Auto-accept user every 10 minutes (runAutoAcceptJob; its switches and job lock apply), Keep / Undo per account
  *   indexing   the Researcher's search index (owner decision 22): new facts, accounts, contacts… every 10 minutes (saved pages only on request, owner 18 Nov 2026)
+ *   crmcalls   FlytForce calls, meetings and deal notes (never emails) saved as Primary sources once a day, job
+ *              "crm_calls" (owner decision 19 Nov 2026, S-local-82); the reading lane then reads them like pages
  *   checks     the nightly data checks (S-local-65): once per 24 h, job "data_checks"; results in the Review queue › Data quality
  *   changes    detect_changes (stage-move signals, account History, notifications, stored priority): right after each
  *              account_scoring run, else every `jobCadenceHours.detectChanges` (24) h
@@ -39,18 +41,18 @@ import { TED_COUNTRIES } from "@/modules/collectors/rules/geography";
 import { runAutoAcceptJob, runExtractJob } from "@/modules/extraction/server";
 import { runSearchIndex } from "@/modules/search/server";
 import { scoreAllAccountsJob } from "@/modules/accounts/server";
-import { listCrmSystems, runCrmSync } from "@/modules/crm/server";
+import { CRM_CALLS_JOB, listCrmSystems, runCrmRecordsSync, runCrmSync } from "@/modules/crm/server";
 import { jobFor } from "@/modules/crm";
 import { DATA_CHECKS_JOB, runDataChecksJob } from "@/modules/checks/server";
 import type { RadarParams } from "@/modules/collectors/rules/radar";
 import { postSlackAlert } from "@/shared/slack";
-import { jobsSwitchedOff, lastSucceededAt, withJob } from "@/shared/jobs";
+import { activeRunIds, finishActiveRuns, jobsSwitchedOff, lastSucceededAt, withJob } from "@/shared/jobs";
 import { scheduledJobDue } from "@/modules/collectors/rules/radar";
 import { DETECT_CHANGES_JOB, runDetectChangesJob } from "@/modules/recommendations/server";
 import { AI_DRIFT_JOB, AI_QUALITY_JOB, AI_TEXT_JOB, TEXT_TRANSLATE_JOB, runAiQualityJob, runAiTextJob, runDriftJob, runTextTranslateJob } from "@/modules/extraction/server";
 
-type Lane = RadarLane | "reading" | "accepting" | "indexing" | "scoring" | "crm" | "checks" | "changes" | "aitext" | "aiquality" | "aidrift" | "translating";
-const ALL_LANES: Lane[] = ["news", "web", "registers", "reading", "accepting", "indexing", "scoring", "crm", "checks", "changes", "aitext", "aiquality", "aidrift", "translating"];
+type Lane = RadarLane | "reading" | "accepting" | "indexing" | "scoring" | "crm" | "crmcalls" | "checks" | "changes" | "aitext" | "aiquality" | "aidrift" | "translating";
+const ALL_LANES: Lane[] = ["news", "web", "registers", "reading", "accepting", "indexing", "scoring", "crm", "crmcalls", "checks", "changes", "aitext", "aiquality", "aidrift", "translating"];
 
 function flag(name: string): string | null {
   const i = process.argv.indexOf(`--${name}`);
@@ -77,7 +79,7 @@ const db = jobDb();
 let stopping = false;
 const stats = Object.fromEntries(ALL_LANES.map((l) => [l, { runs: 0, saved: 0, failed: 0 }])) as Record<Lane, { runs: number; saved: number; failed: number }>;
 /** What each lane's "saved" count means in the heartbeat and the last line. */
-const SAVED_WORD: Partial<Record<Lane, string>> = { reading: "pages read", accepting: "accepted", indexing: "indexed", scoring: "scored", crm: "CRM records", checks: "issues found", changes: "changes + notifications", aitext: "texts written", aiquality: "paused", aidrift: "drift alerts", translating: "texts translated" };
+const SAVED_WORD: Partial<Record<Lane, string>> = { reading: "pages read", accepting: "accepted", indexing: "indexed", scoring: "scored", crm: "CRM records", crmcalls: "calls and notes saved", checks: "issues found", changes: "changes + notifications", aitext: "texts written", aiquality: "paused", aidrift: "drift alerts", translating: "texts translated" };
 
 const stamp = () => new Date().toISOString().slice(11, 19);
 const log = (lane: string, msg: string) => console.log(`${stamp()} ${lane.padEnd(9)} ${msg}`);
@@ -168,7 +170,17 @@ async function feedLane(lane: RadarLane): Promise<void> {
     if (queue.length === 0 || Date.now() - builtAt > LIST_TTL_MS) {
       if (once && builtAt) break;
       // The first build is shared by the lanes; later ones are fresh, so feeds just run are no longer due.
-      const all = await dueLists(builtAt > 0);
+      let all: Record<RadarLane, DueFeed[]>;
+      try {
+        all = await dueLists(builtAt > 0);
+      } catch (err) {
+        // Remediation plan Phase 6: a bad 'radar' rule row now throws instead of running on the defaults in silence.
+        lists = null;
+        await alert("due-lists", `the ${lane} lane could not build its due list: ${err instanceof Error ? err.message : String(err)}`);
+        if (once) break;
+        await nap(EMPTY_MS);
+        continue;
+      }
       const off = await switchesOff();
       const due = all[lane];
       queue = due.filter((f) => runnable(f, off)).slice(0, once && limit ? limit : undefined);
@@ -424,6 +436,24 @@ async function crmLane(): Promise<void> {
 }
 
 /**
+ * Owner decision 19 Nov 2026 (S-local-82): FlytForce calls, meetings and deal notes of companies linked to agencies,
+ * read-only, once a day under the 'crm_calls' job (its own switch, on by default). Emails are never read.
+ */
+const crmCallsLane = () =>
+  scheduledLane({
+    lane: "crmcalls",
+    job: CRM_CALLS_JOB,
+    cadenceHours: async () => 24,
+    starting: "saving FlytForce calls and notes…",
+    run: async () => {
+      const r = await runCrmRecordsSync({ trigger: "job", db });
+      if (r.outcome === "off") return { outcome: "skipped", message: r.message, count: 0 };
+      const c = "counts" in r ? r.counts : undefined;
+      return { outcome: r.outcome, message: r.message, count: c?.saved ?? 0, failedCount: c?.failed };
+    },
+  });
+
+/**
  * Remediation plan Phase 2 (S-local-65): the 20 data checks run once a day under the 'data_checks' job lock. Each
  * check stores what it found on its data_check row (Review queue › Data quality).
  */
@@ -580,10 +610,34 @@ async function heartbeatLoop(): Promise<void> {
   }
 }
 
-process.on("SIGINT", () => {
-  if (stopping) process.exit(1);
+// Remediation plan Phase 6 (S-local-83): launchd restarts the worker with SIGTERM. Before, the runs in flight stayed
+// 'running' (an ai_extract row blocked reading for 60 minutes after each restart). Now the worker closes every run it
+// has open (withJob / beginJob / feed runs), aborts the work in flight (`jobsStopping`) and exits within seconds.
+// job_begin also fails a run whose heartbeat stopped (a kill -9, a crash), so no restart blocks a lane.
+let closing = false;
+async function stopNow(why: string, code = 0): Promise<void> {
+  if (closing) return;
+  closing = true;
   stopping = true;
-  console.log(`\n${stamp()} stopping after the current runs (Ctrl-C again to quit now)…`);
+  const open = activeRunIds();
+  log("radar", `${why}: closing ${open.length} open run${open.length === 1 ? "" : "s"}${open.length ? ` (${open.map((r) => r.job).join(", ")})` : ""} and stopping`);
+  const n = await finishActiveRuns(`stopped: the radar worker ${why}; the next run picks the work up`);
+  log("radar", `${n} run${n === 1 ? "" : "s"} closed`);
+  process.exit(code);
+}
+process.on("SIGTERM", () => void stopNow("got SIGTERM (restart or stop)"));
+process.on("SIGINT", () => {
+  if (stopping) return void stopNow("got Ctrl-C twice");
+  stopping = true;
+  console.log(`\n${stamp()} stopping after the current runs (Ctrl-C again to close the open runs and quit now)…`);
+});
+process.on("uncaughtException", (err) => {
+  console.error(err);
+  void stopNow(`crashed (${err instanceof Error ? err.message : String(err)})`, 1);
+});
+process.on("unhandledRejection", (err) => {
+  console.error(err);
+  void stopNow(`crashed (${err instanceof Error ? err.message : String(err)})`, 1);
 });
 
 log("radar", `lanes ${lanes.join(", ")}${country ? ` · ${country}` : " · all countries"}${once ? " · once" : ""}`);
@@ -591,7 +645,7 @@ if (!(await switchesOff()).has("radar")) await radarHeartbeat({ runs: 0, saved: 
 else log("radar", "the radar job is switched off: every lane waits until it is switched back on");
 if (upkeepOn) await (upkeepNow ? upkeep() : upkeepIfDue()).catch((e) => log("upkeep", e instanceof Error ? e.message : String(e)));
 const work: Promise<void>[] = lanes.map((l) =>
-  l === "reading" ? readingLane() : l === "accepting" ? acceptingLane() : l === "indexing" ? indexingLane() : l === "scoring" ? scoringLane() : l === "crm" ? crmLane() : l === "checks" ? checksLane() : l === "changes" ? changesLane() : l === "aitext" ? aiTextLane() : l === "aiquality" ? aiQualityLane() : l === "aidrift" ? aiDriftLane() : l === "translating" ? translatingLane() : feedLane(l),
+  l === "reading" ? readingLane() : l === "accepting" ? acceptingLane() : l === "indexing" ? indexingLane() : l === "scoring" ? scoringLane() : l === "crm" ? crmLane() : l === "crmcalls" ? crmCallsLane() : l === "checks" ? checksLane() : l === "changes" ? changesLane() : l === "aitext" ? aiTextLane() : l === "aiquality" ? aiQualityLane() : l === "aidrift" ? aiDriftLane() : l === "translating" ? translatingLane() : feedLane(l),
 );
 if (!once) {
   work.push(heartbeatLoop());
