@@ -1,0 +1,8 @@
+# Never upload secrets: Vercel gets its env vars from the project settings.
+.env*
+!.env.example
+# Research docs and logs (112 MB) are not part of the app.
+docs
+.next
+node_modules
+coverage

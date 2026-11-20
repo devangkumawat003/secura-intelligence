@@ -1,0 +1,84 @@
+{
+ "events": [
+  {
+   "key": "aic26",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "North America/Europe Airport Issues Conference",
+   "year": 2026,
+   "city": "Prague",
+   "country": "CZ",
+   "start": "2026-10-04",
+   "end": "2026-10-06"
+  },
+  {
+   "key": "icar26",
+   "item": "17049963-ac90-4498-bb56-176928f88ce1",
+   "name": "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)",
+   "join": true,
+   "year": 2026,
+   "city": "Innsbruck",
+   "country": "AT",
+   "start": "2026-10-06",
+   "end": "2026-10-10"
+  }
+ ],
+ "people": [
+  {
+   "key": "sober",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "Viktor Šober",
+   "fullName": "Viktor Šober",
+   "country": "HR",
+   "verified": true,
+   "account": "Dubrovnik Airport",
+   "title": "CEO",
+   "titleWords": "CEO"
+  },
+  {
+   "key": "rakovac",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Marko Rakovac",
+   "fullName": "Marko Rakovac",
+   "country": "HR",
+   "verified": true,
+   "account": "Croatian Mountain Rescue Service",
+   "title": "HGSS"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "rakovac",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "From Ad Hoc Response to Modular Capacity: How Three Disasters Shaped HGSS into a UCPM-Ready Organisation",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Marko Rakovac/HGSS"
+  },
+  {
+   "person": "sober",
+   "event": "aic26",
+   "role": "speaker",
+   "topic": "Session 3: Passenger Experience and Borders",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "words": "Viktor Šober CEO Dubrovnik Airport"
+  }
+ ],
+ "presences": [
+  {
+   "event": "icar26",
+   "account": "Croatian Mountain Rescue Service",
+   "country": "HR",
+   "role": "presenter",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Dinko Novosel, Giuseppe Conti, Denes Akos Nagy, Bülent Genc/HGSS/ECRA"
+  },
+  {
+   "event": "aic26",
+   "account": "Dubrovnik Airport",
+   "country": "HR",
+   "role": "sponsor",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "words": "Sponsored by Dubrovnik Airport SESSION 10"
+  }
+ ]
+}

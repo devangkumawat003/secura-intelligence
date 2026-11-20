@@ -1,0 +1,158 @@
+{
+ "events": [
+  {
+   "key": "aic26",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "North America/Europe Airport Issues Conference",
+   "year": 2026,
+   "city": "Prague",
+   "country": "CZ",
+   "start": "2026-10-04",
+   "end": "2026-10-06"
+  },
+  {
+   "key": "icar26",
+   "item": "17049963-ac90-4498-bb56-176928f88ce1",
+   "name": "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)",
+   "join": true,
+   "year": 2026,
+   "city": "Innsbruck",
+   "country": "AT",
+   "start": "2026-10-06",
+   "end": "2026-10-10"
+  }
+ ],
+ "people": [
+  {
+   "key": "humme",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "Patrick H. Humme",
+   "fullName": "Patrick H. Humme",
+   "country": "AT",
+   "verified": true,
+   "account": "Vienna Airport",
+   "title": "IT Security and Information Security Officer",
+   "titleWords": "IT-Security & Information Security Officer"
+  },
+  {
+   "key": "gurdet",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Martin Gurdet",
+   "fullName": "Martin Gurdet",
+   "country": "AT",
+   "verified": true,
+   "account": "Austrian Mountain Rescue",
+   "title": "ÖBRD"
+  },
+  {
+   "key": "huber",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Tobias Huber",
+   "fullName": "Tobias Huber",
+   "country": "AT",
+   "verified": true,
+   "account": "Austrian Mountain Rescue",
+   "title": "ÖBRD"
+  },
+  {
+   "key": "riepl",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Christian Riepl",
+   "fullName": "Christian Riepl",
+   "country": "AT",
+   "verified": true,
+   "account": "Austrian Mountain Rescue",
+   "title": "ÖBRD"
+  },
+  {
+   "key": "hirsch",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Reinhard Hirschmuggel",
+   "fullName": "Reinhard Hirschmuggel",
+   "country": "AT",
+   "verified": true,
+   "account": "Austrian Mountain Rescue",
+   "title": "Head of the Doghandlers",
+   "titleWords": "Head of the Doghandlers"
+  },
+  {
+   "key": "drexel",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Klaus Drexel",
+   "fullName": "Klaus Drexel",
+   "country": "AT",
+   "verified": true,
+   "account": "Austrian Mountain Rescue",
+   "title": "ÖBRD"
+  },
+  {
+   "key": "egger",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Alexander Egger",
+   "fullName": "Alexander Egger",
+   "country": "AT",
+   "verified": true,
+   "account": "Austrian Mountain Rescue",
+   "title": "ÖBRD"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "gurdet",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Preparing Austria's Mountain Rescue Service for Crisis and Disaster Response",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Preparing Austria's Mountain Rescue Service for Crisis and Disaster Response 10:30 Martin Gurdet/ÖBRD"
+  },
+  {
+   "person": "huber",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "ALPINLOG, digital incident documentation platform",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Documentation Platform Documentation Platform Tobias Huber/ÖBRD"
+  },
+  {
+   "person": "riepl",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Rendl avalanche, St. Anton am Arlberg, Feb 20 2026",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Christian Riepl/ÖBRD"
+  },
+  {
+   "person": "hirsch",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "The Austria team introduces itself; Avalanche accident Zinkenschlucht",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Reinhard Hirschmuggel, Head of the Doghandlers/"
+  },
+  {
+   "person": "drexel",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Cable car incident Karren",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Klaus Drexel/ÖBRD"
+  },
+  {
+   "person": "egger",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Paramedic administered intranasal esketamine in alpine rescue",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Alexander Egger/ÖBRD"
+  },
+  {
+   "person": "humme",
+   "event": "aic26",
+   "role": "speaker",
+   "topic": "Session 2: Hybrid Threats and Aviation Security (incl. drone and UAS threats)",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "words": "Patrick H. Humme, MSc IT-Security & Information Security Officer Vienna Airport"
+  }
+ ],
+ "presences": []
+}

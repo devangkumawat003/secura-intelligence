@@ -3,6 +3,7 @@ import { z } from "zod";
 import { segmentOfAgencyType } from "@/modules/markets";
 import { accountGaps, inputHash, inputLines, withRefs, type AiTextStep, type TextFact } from "../../rules/ai-text";
 import type { Db } from "../db";
+import { getEnglish } from "../text-translations";
 import { accountFacts, factsById, personFacts, type AcceptedFact } from "./facts";
 
 /**
@@ -256,6 +257,16 @@ export async function countryInput(db: Db, cc: string, opts: { includeProposed?:
 
 /* ---------------- event_why_go ---------------- */
 
+/** "Event: <English name> <edition> (original name: …)" (owner, 19 Nov 2026: English event names always; S-local-70 cache). */
+async function eventLine(db: Db, seriesName: string | null, label: string | null): Promise<string> {
+  const name = seriesName ?? "Event";
+  const en = seriesName ? ((await getEnglish([seriesName], db)).get(seriesName) ?? seriesName) : name;
+  const rawLabel = (label ?? "").trim();
+  const shownLabel = en !== name && rawLabel.toLowerCase().includes(name.toLowerCase()) ? rawLabel.replace(name, "").trim() : rawLabel;
+  const shown = shownLabel && !shownLabel.toLowerCase().includes(en.toLowerCase()) ? `${en} ${shownLabel}` : shownLabel || en;
+  return `Event: ${shown}${en !== name ? ` (original name: ${[name, rawLabel.replace(name, "").trim()].filter(Boolean).join(" ")})` : ""}`;
+}
+
 export async function editionInput(db: Db, editionId: string): Promise<TextInput | null> {
   const { data: ed, error } = await db
     .from("event_edition")
@@ -294,7 +305,7 @@ export async function editionInput(db: Db, editionId: string): Promise<TextInput
   ];
   const inputs = withRefs(items);
   const context = [
-    `Event: ${series.event_series?.name ?? "Event"} ${ed.edition_label ?? ed.year ?? ""}`.trim(),
+    await eventLine(db, series.event_series?.name ?? null, ed.edition_label ?? (ed.year ? String(ed.year) : null)),
     `Date: ${ed.start_date ?? "not known"} (${ed.status})`,
     `Place: ${[ed.city, country(ed.country_code)].filter(Boolean).join(", ")}`,
   ];
@@ -305,6 +316,150 @@ export async function editionInput(db: Db, editionId: string): Promise<TextInput
     inputs,
     user: message(context, inputs),
     hash: inputHash({ v: 1, presence: (presence.data ?? []).map((p) => `${p.id}:${p.created_at}`), appearance: (appearance.data ?? []).map((a) => `${a.id}:${a.updated_at}`), date: ed.start_date }),
+    extra: {},
+  };
+}
+
+/* ---------------- event_synopsis (S-local-91) ---------------- */
+
+const SEGMENT_WORDS: Record<string, string> = { dfr: "DFR (drone first responder, public safety)", ssp: "SSP (security service providers)" };
+const dayRange = (start: string | null, end: string | null) => (start ? (end && end !== start ? `${start} to ${end}` : start) : null);
+
+/**
+ * The event page Synopsis: what the event is, how many editions the app holds, the partners and our accounts
+ * attending, and any drone talk. Citable: the edition itself (its dates, place and the editions known), each
+ * partner at it, each presence and each appearance (not undone). Our priority level is shown by the page itself
+ * (events `rules/priority.ts`); the model only gets the counts behind it as context.
+ */
+export async function eventSynopsisInput(db: Db, editionId: string): Promise<TextInput | null> {
+  const { data: ed, error } = await db
+    .from("event_edition")
+    .select("id, series_id, edition_label, year, start_date, end_date, city, country_code, venue, status, updated_at, event_series:series_id(name, segments, cadence, event_type)")
+    .eq("id", editionId)
+    .maybeSingle();
+  if (error) throw new Error(`edition: ${error.message}`);
+  if (!ed) return null;
+  const series = z
+    .object({ event_series: z.object({ name: z.string(), segments: z.array(z.string()).nullable(), cadence: z.string().nullable(), event_type: z.string().nullable() }).nullable() })
+    .catch({ event_series: null })
+    .parse(ed).event_series;
+
+  const [siblings, presence, appearance, partners, accounts] = await Promise.all([
+    db.from("event_edition").select("id, year, start_date").eq("series_id", ed.series_id).limit(200),
+    db.from("event_presence").select("id, account_id, role, words, created_at").eq("edition_id", editionId).neq("review_status", "undone").limit(60),
+    db.from("event_appearance").select("id, person_id, role, topic, updated_at").eq("edition_id", editionId).neq("review_status", "undone").limit(60),
+    db.from("v_event_partners").select("partner_id, partner_name, is_priority, via, role, person_name, review_status").eq("edition_id", editionId).limit(200),
+    db.from("v_event_accounts").select("account_id, account_name").eq("edition_id", editionId).limit(500),
+  ]);
+  for (const [name, r] of [["editions", siblings], ["presence", presence], ["appearance", appearance], ["partners", partners], ["accounts", accounts]] as const) {
+    if (r.error) throw new Error(`${name}: ${r.error.message}`);
+  }
+
+  const personIds = [...new Set((appearance.data ?? []).map((a) => a.person_id))];
+  const acctIds = [...new Set((presence.data ?? []).map((p) => p.account_id))];
+  // At most 150 ids per request (lint: in-list-chunked); one edition's programme rarely needs a second chunk.
+  type Res<T> = { data: T[] | null; error: { message: string } | null };
+  const people: Res<{ id: string; full_name: string }> = { data: [], error: null };
+  const jobs: Res<{ person_id: string; title: string | null; account_id: string; end_date: string | null; account: unknown }> = { data: [], error: null };
+  const accts: Res<{ account_id: string | null; canonical_name: string | null; country_code: string | null; agency_type: string | null; dock_stage: string | null }> = { data: [], error: null };
+  for (let i = 0; i < personIds.length; i += 150) {
+    const [pp, jj] = await Promise.all([
+      db.from("person").select("id, full_name").in("id", personIds.slice(i, i + 150)),
+      db.from("employment").select("person_id, title, account_id, end_date, account:account_id(canonical_name)").in("person_id", personIds.slice(i, i + 150)).is("end_date", null),
+    ]);
+    if (pp.error) people.error = pp.error;
+    if (jj.error) jobs.error = jj.error;
+    people.data?.push(...(pp.data ?? []));
+    jobs.data?.push(...(jj.data ?? []));
+  }
+  for (let i = 0; i < acctIds.length; i += 150) {
+    const aa = await db.from("v_dfr_account_profile").select("account_id, canonical_name, country_code, agency_type, dock_stage").in("account_id", acctIds.slice(i, i + 150));
+    if (aa.error) accts.error = aa.error;
+    accts.data?.push(...(aa.data ?? []));
+  }
+  const person = new Map((people.data ?? []).map((p) => [p.id, p.full_name]));
+  const job = new Map<string, { title: string | null; account: string | null }>();
+  for (const j of jobs.data ?? []) {
+    if (job.has(j.person_id)) continue;
+    const name = z.object({ canonical_name: z.string() }).nullable().catch(null).parse(j.account)?.canonical_name ?? null;
+    job.set(j.person_id, { title: j.title, account: name });
+  }
+  const acct = new Map((accts.data ?? []).map((a) => [a.account_id ?? "", a]));
+
+  // Partners: one line each (a partner may attend through several rows).
+  const partnerRows = (partners.data ?? []).filter((p) => p.review_status !== "undone" && p.partner_id);
+  const byPartner = new Map<string, { name: string; priority: boolean; how: string[] }>();
+  for (const p of partnerRows) {
+    const id = p.partner_id ?? "";
+    const cur = byPartner.get(id) ?? { name: p.partner_name ?? "A partner", priority: p.is_priority === true, how: [] };
+    const how = p.via === "person" && p.person_name ? `through ${p.person_name} (${p.role})` : `as ${p.role}`;
+    if (!cur.how.includes(how)) cur.how.push(how);
+    byPartner.set(id, cur);
+  }
+
+  const editions = (siblings.data ?? []).map((s) => s.year ?? (s.start_date ? Number(s.start_date.slice(0, 4)) : null)).filter((y): y is number => typeof y === "number");
+  const years = [...new Set(editions)].sort((a, b) => a - b);
+  const title = (await eventLine(db, series?.name ?? null, ed.edition_label ?? (ed.year ? String(ed.year) : null))).replace(/^Event: /, "");
+  const place = [ed.venue, ed.city, country(ed.country_code)].filter(Boolean).join(", ");
+  // S-local-106: the tags shown (set by hand, else from the accounts present), not only a hand setting.
+  const { data: segRow, error: segErr } = await db.from("v_event_series_segments").select("segments").eq("series_id", ed.series_id).maybeSingle();
+  if (segErr) throw new Error(`event segments: ${segErr.message}`);
+  const shownSegments = z.array(z.string()).parse(segRow?.segments ?? []);
+  const segs = shownSegments.map((s) => SEGMENT_WORDS[s] ?? s);
+
+  const items: Array<Omit<TextFact, "ref">> = [
+    {
+      id: ed.id,
+      text: `${title}${series?.event_type ? ` (${words(series.event_type)})` : ""} runs ${dayRange(ed.start_date, ed.end_date) ?? "on dates not known yet"}${place ? ` at ${place}` : ""}. The app holds ${(siblings.data ?? []).length} edition${(siblings.data ?? []).length === 1 ? "" : "s"} of this series${years.length ? ` (${years.join(", ")})` : ""}${series?.cadence ? `; cadence ${words(series.cadence)}` : ""}.`,
+      knownDate: ed.start_date,
+      kind: "fact",
+    },
+    ...[...byPartner.entries()].map(([id, p]) => ({
+      id,
+      text: `${p.name}, ${p.priority ? "one of our priority partners" : "a partner of ours"}, attends this edition ${p.how.slice(0, 3).join(", ")}.`,
+      knownDate: ed.start_date,
+      kind: "fact" as const,
+    })),
+    ...(presence.data ?? []).map((p) => {
+      const a = acct.get(p.account_id);
+      const about = a ? `${a.canonical_name} (${country(a.country_code)}, ${words(a.agency_type) ?? "agency"}${a.dock_stage ? `, dock stage ${a.dock_stage}` : ""})` : "An account";
+      return { id: p.id, text: `${about} was a ${p.role} at this edition. Words: "${p.words.replace(/\s+/g, " ").slice(0, 200)}"`, knownDate: ed.start_date, kind: "fact" as const };
+    }),
+    ...(appearance.data ?? []).map((a) => {
+      const j = job.get(a.person_id);
+      const who = `${person.get(a.person_id) ?? "A person"}${j?.title ? `, ${j.title}` : ""}${j?.account ? ` at ${j.account}` : ""}`;
+      return { id: a.id, text: `${who} was a ${a.role}${a.topic ? ` on "${a.topic}"` : ""}.`, knownDate: ed.start_date, kind: "fact" as const };
+    }),
+  ];
+  const inputs = withRefs(items);
+  const ourAccounts = [...new Set((accounts.data ?? []).map((a) => a.account_name).filter(Boolean))];
+  const priorityPartners = [...byPartner.values()].filter((p) => p.priority).map((p) => p.name);
+  const otherPartners = [...byPartner.values()].filter((p) => !p.priority).map((p) => p.name);
+  const context = [
+    `Event: ${title}`,
+    `Date: ${dayRange(ed.start_date, ed.end_date) ?? "not known"} (${ed.status})`,
+    `Place: ${place || "not known"}`,
+    `Segment: ${segs.length ? segs.join(" and ") : "not set"}`,
+    `Priority partners attending: ${priorityPartners.length ? priorityPartners.join(", ") : "none found"}`,
+    `Other partners attending: ${otherPartners.length ? otherPartners.join(", ") : "none found"}`,
+    `Our accounts attending: ${ourAccounts.length}${ourAccounts.length ? ` (${ourAccounts.slice(0, 12).join(", ")}${ourAccounts.length > 12 ? ", …" : ""})` : ""}`,
+  ];
+  return {
+    step: "event_synopsis",
+    key: editionId,
+    accountId: null,
+    inputs,
+    user: message(context, inputs),
+    hash: inputHash({
+      v: 1,
+      edition: `${ed.updated_at}:${ed.start_date}:${ed.end_date}:${ed.venue}`,
+      series: [series?.name, ...shownSegments],
+      editions: (siblings.data ?? []).map((s) => s.id).sort(),
+      partners: [...byPartner.entries()].map(([id, p]) => `${id}:${p.priority}:${p.how.join("|")}`).sort(),
+      presence: (presence.data ?? []).map((p) => `${p.id}:${p.created_at}`),
+      appearance: (appearance.data ?? []).map((a) => `${a.id}:${a.updated_at}`),
+      accounts: ourAccounts.length,
+    }),
     extra: {},
   };
 }

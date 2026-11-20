@@ -82,8 +82,11 @@ export async function setEditionDetailsAction(fd: FormData): Promise<ActionResul
     });
     if (error) return { ok: false, error: plainEventsError(error, "Could not save the details. Try again.") };
     const segments = EVENT_SEGMENTS.filter((s) => fd.get(`segment_${s}`) === "on");
+    // S-local-106: the boxes open on the shown tags (from the accounts unless set by hand). Only a change is written,
+    // so saving the details never turns the accounts' tags into hand-set ones.
+    const shown = EVENT_SEGMENTS.filter((s) => str(fd, "segmentsShown").split(",").includes(s));
     const seriesId = str(fd, "seriesId");
-    if (z.uuid().safeParse(seriesId).success) {
+    if (z.uuid().safeParse(seriesId).success && segments.join(",") !== shown.join(",")) {
       const r = await supabase.rpc("set_series_segments", { p_series_id: seriesId, p_segments: segments });
       if (r.error) return { ok: false, error: plainEventsError(r.error, "Saved the details, but not the segment. Try again.") };
     }
@@ -95,17 +98,19 @@ export async function setEditionDetailsAction(fd: FormData): Promise<ActionResul
 
 /* ---------------- Segment (DFR / SSP) toggles on a card ---------------- */
 
-const segmentsSchema = z.object({ seriesId: z.uuid(), segments: z.array(z.enum(EVENT_SEGMENTS)).max(2) });
+/** S-local-106: `segments: null` = Reset (back to the accounts present); an array = set by hand. */
+const segmentsSchema = z.object({ seriesId: z.uuid(), segments: z.array(z.enum(EVENT_SEGMENTS)).max(2).nullable() });
 
-export async function setSeriesSegmentsAction(input: { seriesId: string; segments: string[] }): Promise<ActionResult> {
+export async function setSeriesSegmentsAction(input: { seriesId: string; segments: string[] | null }): Promise<ActionResult> {
   try {
     await requireUser();
     const parsed = segmentsSchema.safeParse(input);
     if (!parsed.success) return { ok: false, error: "Choose DFR, SSP or both." };
     const supabase = await createClient();
-    const { error } = await supabase.rpc("set_series_segments", { p_series_id: parsed.data.seriesId, p_segments: parsed.data.segments });
+    const { seriesId, segments } = parsed.data;
+    const { error } = segments === null ? await supabase.rpc("reset_series_segments", { p_series_id: seriesId }) : await supabase.rpc("set_series_segments", { p_series_id: seriesId, p_segments: segments });
     if (error) return { ok: false, error: plainEventsError(error, "Could not save the segment. Try again.") };
-    return done(W.segmentsSaved);
+    return done(parsed.data.segments === null ? W.segmentsReset : W.segmentsSaved);
   } catch (err) {
     return failed(err, "save the segment");
   }

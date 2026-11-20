@@ -1,0 +1,28 @@
+# p6 progress (packet 6: TR UA US + no country)
+- Summit mzzkcqcpks: skipped. Test data: series and 2027 edition created 19 Nov 2026 10:10 by a UI user with no page, name has a random suffix. Flag to owner for db:remove-test-data.
+- Breadth pass (steps 1-3) done for all 24 real series by 15:00; files built next. Per series:
+- AAAE Annual Conference: last 2026 May 3-5 Los Angeles (6dfd9921, to add); next 2027 in app; 1 drone item (Exhibitor Solutions Theater, D-Fend). partial: no attendee figure.
+- ACA Winter Conference: last 2026 Feb 5-8 Long Beach (9dba057b program book, to add); next 2027 in app; 1 drone session (counter-drone expert forum). done.
+- AUVSI Xponential: last 2026 May 11-14 Detroit (7048a049, to add) with 4 figures; next 2027 Miami in app; 2026 drone sessions from full programme (5393e7aa); 2027 programme not published. done.
+- FETC: last 2026 Jan 11-14 Orlando (ea155f9a, to add) with figures; next 2027 in app; 0 drone sessions (student drone show is not a session). done.
+- GAMEIS: last 2026 Jul 7-10 Savannah (6e34b247 vendor page, to add); next 2027 in app; agenda not read (K-12 IT). partial.
+- GeoWeek: 2026 and 2027 in app; 1 drone session 2026 (DOT Case Studies, c618efb5); 2027 programme not published. done.
+- GSX: last 2026 Atlanta, next 2027 Orlando in app; 5 drone sessions 2026 (mapyourshow API); 2027 not published. done.
+- ICAR Congress: last 2026 Innsbruck in app; next 2027 19-24 Oct Romania (84bb08d7, to add); 3 drone talks 2026 (5b5d5b75). done.
+- IACP: last 2026 Oct 24-27, city in app is Denver, page says Orlando (c6ffb414): fix; next 2027 in app; 6 drone sessions 2026 (program PDF 37a02ea6). done.
+- IPMI: last 2026 Jun 14-17 Milwaukee (c5a04afe, to add); next 2027 in app; agenda not read. partial.
+- ISC West: last 2026, next 2027 in app; 2026 session pages now 404 (no Wayback copy): sessions NOT read. partial.
+- NACCU: last 2026 Apr 19-22 Covington (23bc5447, to add); next 2027 in app. agenda not read (campus card). partial.
+- National Intercollegiate Athletics Safety and Security Forum: no earlier edition found (2027 is announced as new, 6491b7a4); next 2027 in app. done.
+- National Sports Safety and Security Conference (NCS4): last 2026 Jun 23-25 Palm Desert (33064a5e, to add), close to 600 participants; next 2027 in app; agenda on cvent, not read. partial.
+- NRF Protect: last 2026 Jun 8-10 Grapevine (5f1423ab, to add); next 2027 in app; recap has no drone session. done.
+- RILA: last 2026 Apr 19-22 Phoenix (051245f0 vendor page, to add); next 2027 in app; agenda page shows no sessions. partial.
+- TACUPA: last 2025 Dec 1-3 Fredericksburg (99a30945 sponsor page, to add); next 2026 Nov 30-Dec 2 in app. agenda PDF not read. partial.
+- World Game Protection Conference: last 2026 Mar 3-5 Las Vegas (9d6ff6ba trade press, to add); next 2027 in app; 0 drone sessions in 2027 lineup. done.
+- Aerial Cities: last 2026 Nov 4-5 Fuerteventura in app; next not announced; 2 sessions with drone words (708e6e16). done.
+- Combined Naval Event: last 2026 May 19-21 Farnborough (190faac6, to add) with more than 2,700 attendees; next 2027 in app; agenda loads by script: not read. partial.
+- Counter UAS Homeland Security Europe: last 2026 in app; next 2027 Sep 22-23 London (d1c29081, to add); 2026 session titles not on any saved page. partial.
+- TR fire academy workshop: 2026 Jul 27-30 Kocaeli (2a142159), dates to set; one-off; no drone topic. done.
+- UA drone strategy exercise: 2026, two days, page gives no dates; one-off. done.
+- UA Технології захисту/ПожТех: 2026 May 26-28 (b197beb8) to set; next 2027 May 25-27 Kyiv (c2cba6e7, to add). done.
+- Second pass (steps 4-6) done: partners Genetec x2, Milestone x1, Avigilon, Volatus, uAvionix, Hexagon, Hextronics, Hollyway, Starling loaded; new account presence Ordu Metropolitan Municipality (Tier 3) at the TR workshop; p6-sessions.json written (60). Packet 6 complete except the 9 unread agendas in p6-findings.md.

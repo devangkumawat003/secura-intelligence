@@ -1,0 +1,122 @@
+{
+ "events": [
+  {
+   "key": "aic26",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "North America/Europe Airport Issues Conference",
+   "year": 2026,
+   "city": "Prague",
+   "country": "CZ",
+   "start": "2026-10-04",
+   "end": "2026-10-06"
+  },
+  {
+   "key": "icar26",
+   "item": "17049963-ac90-4498-bb56-176928f88ce1",
+   "name": "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)",
+   "join": true,
+   "year": 2026,
+   "city": "Innsbruck",
+   "country": "AT",
+   "start": "2026-10-06",
+   "end": "2026-10-10"
+  }
+ ],
+ "people": [
+  {
+   "key": "lasak",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "Radomir Lasak",
+   "fullName": "Radomir Lasak",
+   "country": "CZ",
+   "verified": true,
+   "account": "Prague Airport",
+   "title": "CEO",
+   "titleWords": "CEO"
+  },
+  {
+   "key": "kucera",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "Martin Kučera",
+   "fullName": "Martin Kučera",
+   "country": "CZ",
+   "verified": true,
+   "account": "Prague Airport",
+   "title": "Board member, Aviation Operations and Safety",
+   "titleWords": "Board member, Aviation Operations and Safety"
+  },
+  {
+   "key": "hykys",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "Soňa Hykyšová",
+   "fullName": "Soňa Hykyšová",
+   "country": "CZ",
+   "verified": true,
+   "account": "Prague Airport",
+   "title": "Director of Environment, Sustainability and ESG",
+   "titleWords": "Director of Environment, Sustainability, and ESG"
+  },
+  {
+   "key": "hepnar",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Jan Hepnar",
+   "fullName": "Jan Hepnar",
+   "country": "CZ",
+   "verified": true,
+   "account": "Mountain Rescue Service of the Czech Republic",
+   "title": "HSCR"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "hepnar",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Integration of Geodata and Technologies",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Jan Hepnar/HSCR"
+  },
+  {
+   "person": "lasak",
+   "event": "aic26",
+   "role": "speaker",
+   "topic": "Opening",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "words": "Radomir Lasak CEO Prague Airport"
+  },
+  {
+   "person": "kucera",
+   "event": "aic26",
+   "role": "speaker",
+   "topic": "Session 6: The Intelligent Airport Ecosystem",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "words": "Martin Kučera Board member, Aviation Operations and Safety, Prague Airport"
+  },
+  {
+   "person": "hykys",
+   "event": "aic26",
+   "role": "speaker",
+   "topic": "Session 10: Sustainability Pathways",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "words": "Soňa Hykyšová Director of Environment, Sustainability, and ESG, Prague Airport"
+  }
+ ],
+ "presences": [
+  {
+   "event": "aic26",
+   "account": "Prague Airport",
+   "country": "CZ",
+   "role": "organiser",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "words": "October 4-6, 2026, and hosted by Prague Airport."
+  },
+  {
+   "event": "aic26",
+   "account": "Prague Airport",
+   "country": "CZ",
+   "role": "sponsor",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "words": "ponsored by the Greater Orlando Aviation Authority & Prague Airport"
+  }
+ ]
+}

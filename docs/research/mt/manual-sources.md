@@ -27,3 +27,14 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 10 | IDPC guidance on drones | Not saved | Privacy rules for police drones |
 | 11 | ICAO State Plan for Aviation Safety in Malta 2026 (icao.int) | Seen in search, not saved | National drone policy |
 | 12 | Local Government Procurement Regulations, S.L. 363.186 | Not saved | Local Council bands |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 13 | Facebook and Instagram posts of the Malta Police Force (Public Service Expo 2025, Police Week 2024 and 2026, US-Malta Law Enforcement Working Group talks) and of Civil Protection Malta (Public Service Expo 2025 demonstration days) | Facebook and Instagram | Named police and CPD officers on the stands and in the drills |
+| 14 | Armed Forces of Malta Facebook posts (Conference for Defence Attachés, 11 to 13 Dec 2025; 5+5 Cyber Commanders meeting; Malta International Airshow 2025) | Facebook and Instagram | AFM officers and their roles |
+| 15 | CDPPS 2026 "List of participants" and "Programme" PDFs (coe.int) | Links on the page, not opened | Every Maltese and other delegate at the Valletta conference |
+| 16 | Maltese Emergency Nurses' Association conference, 26 Nov 2025 (LinkedIn post naming Mater Dei Hospital speakers) | LinkedIn | Mater Dei Hospital emergency department speakers |
+| 17 | Heart Smart Malta 2026 full programme (resus.org.mt) | The saved page lists no names [`117fa32f`] | Mater Dei Hospital speakers |
+| 18 | Malta Show 2026 opening speakers (maritime.world) | Search snippet named Brigadier Clinton J O'Neill, Commander Armed Forces of Malta; our saved copy has "Speaker To be confirmed" [`49013e2f`] | Whether the AFM Commander spoke |

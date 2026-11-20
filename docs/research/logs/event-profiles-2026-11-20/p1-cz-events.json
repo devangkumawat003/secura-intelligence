@@ -1,0 +1,90 @@
+{
+ "events": [
+  {
+   "key": "dc26",
+   "item": "e19dc8d2-b26d-41d7-a4cb-abbd35607295",
+   "name": "DroneCon",
+   "year": 2026,
+   "city": "Praha",
+   "country": "CZ"
+  },
+  {
+   "key": "de25",
+   "item": "34d0da76-0103-442b-9e38-2eef88310fc4",
+   "name": "Dronedge 2025",
+   "year": 2025,
+   "country": "CZ"
+  },
+  {
+   "key": "de26",
+   "item": "ebdfac9e-3609-4aaa-8f5d-c363158edcfd",
+   "name": "Dronedge 2026",
+   "year": 2026,
+   "country": "CZ"
+  },
+  {
+   "key": "bdum26",
+   "item": "dcb9311d-8cce-4026-8fa8-3a1cf927126d",
+   "name": "25. Brněnské dny urgentní medicíny",
+   "join": true,
+   "year": 2026,
+   "city": "Mikulov",
+   "country": "CZ",
+   "start": "2026-04-15",
+   "end": "2026-04-17"
+  }
+ ],
+ "people": [
+  {
+   "key": "kucera",
+   "item": "201b138d-7237-428a-82c3-c82ed8ec0b46",
+   "name": "Martin Kučera",
+   "fullName": "Martin Kučera",
+   "country": "CZ",
+   "account": "Prague Airport",
+   "titleWords": "člen představenstva Letiště Praha, zodpovědný za letecký provoz a bezpečnost",
+   "title": "člen představenstva, zodpovědný za letecký provoz a bezpečnost",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "kucera",
+   "event": "dc26",
+   "role": "panellist",
+   "topic": "Panel 2: Bezpečnost a obrana bez kompromisů (Drony v akci)",
+   "item": "201b138d-7237-428a-82c3-c82ed8ec0b46",
+   "words": "Martin Kučera člen představenstva Letiště Praha, zodpovědný za letecký provoz a bezpečnost"
+  }
+ ],
+ "presences": [
+  {
+   "event": "de25",
+   "account": "Prague Airport",
+   "role": "presenter",
+   "item": "34d0da76-0103-442b-9e38-2eef88310fc4",
+   "words": "11:55 – Letiště Praha – využití dronů na LP"
+  },
+  {
+   "event": "de25",
+   "account": "Moravské Budějovice",
+   "role": "presenter",
+   "item": "34d0da76-0103-442b-9e38-2eef88310fc4",
+   "words": "11:45 – Fly in Diamonds (Moravské Budějovice)"
+  },
+  {
+   "event": "de26",
+   "account": "Moravské Budějovice",
+   "role": "presenter",
+   "item": "ebdfac9e-3609-4aaa-8f5d-c363158edcfd",
+   "words": "Moravské Budějovice"
+  },
+  {
+   "event": "de26",
+   "account": "Ústí nad Labem",
+   "role": "presenter",
+   "item": "ebdfac9e-3609-4aaa-8f5d-c363158edcfd",
+   "words": "Ústí nad Labem"
+  }
+ ]
+}

@@ -1,0 +1,523 @@
+{
+ "precision": 0.25,
+ "recall": 0.413,
+ "quotesFound": 1,
+ "overstated": 3,
+ "inventedDates": 2,
+ "cases": 17,
+ "byCase": [
+  {
+   "id": "NSW Police Force – POLAIR Remote (Moree)|5857ee1f272d",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": []
+  },
+  {
+   "id": "NSW Police Force – POLAIR Remote (Moree)|383443ee716f",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "FRV BVLOS Trial Wayne Rigg AFSM (FRV)",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Superintendent",
+     "words": "Superintendent Chris Nicholson (NSW Police Force)",
+     "person": "Chris Nicholson"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "speaking",
+     "words": "Surf Life Saving NSW: Insights into UAV Adoption, Capability Building, and Social Acceptance in Public Safety\nOliver Heys (Surf Life Saving NSW)",
+     "person": "Oliver Heys"
+    }
+   ]
+  },
+  {
+   "id": "NSW Police Force – POLAIR Remote (Moree)|df03c6b66ab9",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Inspector",
+     "words": "Moree Police Inspector Dwayne De Vries",
+     "person": "Dwayne De Vries"
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Superintendent",
+     "words": "Superintendent Chris Nicholson",
+     "person": "Chris Nicholson"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "“The drones are in self-contained, weatherproof self-charging ports – effectively, a one-stop home,” Supt Nicholson said.",
+     "person": "Chris Nicholson"
+    }
+   ]
+  },
+  {
+   "id": "Politiet (Norwegian Police Service)|491f72d066b4",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "Politiets bruk av DFR, drone som første respons fra dronestasjoner eller -bokser plassert på sentrale steder og fjernstyrt fra beredskapssenteret, har pågått lenge, men i liten skala.",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "procurement",
+     "words": "I april skrev Dronemagasinet at politiet har inngått dronekontrakter med en ramme på inntil 300 millioner kroner, med varighet på 2 + 2 år.",
+     "person": null
+    },
+    {
+     "question": "money",
+     "field": "tender.estimatedValue",
+     "value": "300 millioner kroner",
+     "words": "politiet har inngått dronekontrakter med en ramme på inntil 300 millioner kroner",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "operativ leder",
+     "words": "Det bekrefter operativ leder Jørgen Lunde Ronge i politiets dronetjeneste overfor Dronemagasinet.",
+     "person": "Jørgen Lunde Ronge"
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Dronestasjonene politiet nå kjøper inn er DJIs Dock 3.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "Dronestasjonene politiet nå kjøper inn er DJIs Dock 3.",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "Politiet har nå syv DFR dronestasjoner bare i Oslo Politidistrikt i tillegg til tre andre distrikter.",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "I tillegg til Oslo er det plassert ut DFR-stasjoner i Øst politidistrikt, tre i Bergen i Vest politidistrikt og i Finnmark.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Dronestasjonene politiet nå kjøper inn er DJIs Dock 3.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "Dronestasjonene politiet nå kjøper inn er DJIs Dock 3.",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "I tillegg til Oslo er det plassert ut DFR-stasjoner i Øst politidistrikt, tre i Bergen i Vest politidistrikt og i Finnmark.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Dronestasjonene politiet nå kjøper inn er DJIs Dock 3.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "Dronestasjonene politiet nå kjøper inn er DJIs Dock 3.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Bergen",
+     "words": "tre i Bergen i Vest politidistrikt",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "I tillegg til Oslo er det plassert ut DFR-stasjoner i Øst politidistrikt, tre i Bergen i Vest politidistrikt og i Finnmark.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Dronestasjonene politiet nå kjøper inn er DJIs Dock 3.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "Dronestasjonene politiet nå kjøper inn er DJIs Dock 3.",
+     "person": null
+    }
+   ]
+  },
+  {
+   "id": "Politiet (Norwegian Police Service)|4be21266c383",
+   "overstated": 0,
+   "inventedDates": 1,
+   "extra": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "Politiet flyr nå ut Drone As First Responder (DFR) fem norske byer.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Unknown",
+     "words": "DFR bygger på forhåndsplasserte droner i såkalte «drone-i-boks»-løsninger.",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "– Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram, på den nordiske dronekonferansen UNC 2026 i Oslo.",
+     "person": "Jørgen Lunde Rogne"
+    },
+    {
+     "question": "date",
+     "field": "date",
+     "value": "2026",
+     "words": "på den nordiske dronekonferansen UNC 2026 i Oslo.",
+     "person": "Jørgen Lunde Rogne"
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "Vi tester nå en modell med ett nasjonalt kommandosenter for droner.",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "Dronen hadde rykket ut fra taket av politistasjonen i Sandvika og lå i 200 fots høyde (ca. 60 meter) under forfølgelsen.",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "intent",
+     "words": "Neste steg er utrulling i tre distrikter, men med fem byområder som operative noder – blant annet rundt Oslo, Bergen og deler av Øst politidistrikt.",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "Oppskaleringen bygger videre på pilotprosjektet i Oslo politidistrikt.",
+     "person": null
+    }
+   ]
+  },
+  {
+   "id": "Polizei Hamburg|2d99fb1023e3",
+   "overstated": 1,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "Eingesetzt wurde eine Polizeidrohne zum Beispiel vergangenen Silvester im Stadtteil Steilshoop",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Sprecher",
+     "words": "Die Drohnen seien mit Folie beklebt und für Beobachtende als Polizeidrohnen erkennbar, schreibt ihr Sprecher Christian Schreiber.",
+     "person": "Christian Schreiber"
+    }
+   ]
+  },
+  {
+   "id": "Polizei Hamburg|7f99d511da2f",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": []
+  },
+  {
+   "id": "Polizei Hamburg|6b4a4779b4af",
+   "overstated": 1,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Parkplatz des Stage Theaters im Hafen",
+     "words": "Zum Hafengeburtstag steht die Drohneneinheit auf dem Parkplatz des Stage Theaters im Hafen.",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "Seit 2021 nutzt sie Drohnen, besonderen Schub gab insbesondere die Fußball-Europameisterschaft vor zwei Jahren, mit fünf Spielen auch in Hamburg.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "DJI",
+     "words": "Das System, das die Hamburger Polizei testet, stammt von DJI aus China, dem weltweit bekanntesten Hersteller ziviler Kameradrohnen.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "model",
+     "value": "Dock 3",
+     "words": "Am Anhänger steht „Dock 3“, im Inneren liegt eine Drohne der Matrice-Baureihe.",
+     "person": null
+    }
+   ]
+  },
+  {
+   "id": "Alberta RCMP (K Division)|5690e20e4709",
+   "overstated": 1,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "intent",
+     "words": "In the coming months, community members in Red Deer may notice drones flying more frequently overhead, as Red Deer RCMP implement a Drone as First Responder (DFR) program to enhance public safety.",
+     "person": null
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "RPAS technology has been used by the Red Deer RCMP since 2020 for a variety of needs including search and rescue, missing persons and major crime investigations, suspect apprehension, and emergency response team calls.",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Supt.",
+     "words": "Supt. Glassford, Red Deer RCMP Officer-In-Charge, observed the benefits of DFR first-hand during the 2024 pilot program.",
+     "person": "Glassford"
+    }
+   ]
+  },
+  {
+   "id": "Alberta RCMP (K Division)|89c29cecc454",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Superintendent",
+     "words": "said Superintendent Holly Galssford, Officer in Charge of Red Deer RCMP.",
+     "person": "Holly Galssford"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "\"The Drone as First Responder program has already demonstrated how technology can strengthen emergency response and improve public safety,\" said Superintendent Holly Galssford, Officer in Charge of Red Deer RCMP.",
+     "person": "Holly Galssford"
+    },
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "deployed",
+     "words": "DFR is also used to support Red Deer Emergency Services (RDES). In recent weeks, DFR has assisted RDES with responses to two fires in forested areas",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "Acting Fire Chief",
+     "words": "said Acting Fire Chief Curtis Schaefer.",
+     "person": "Curtis Schaefer"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "“The Drone as a First Responder program provides RDES with earlier situational awareness as we respond to an unfolding emergency,” said Acting Fire Chief Curtis Schaefer.",
+     "person": "Curtis Schaefer"
+    }
+   ]
+  },
+  {
+   "id": "Alberta RCMP (K Division)|98ddece01585",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "dock",
+     "field": "vendor",
+     "value": "Unknown",
+     "words": "RCMP \"nested\" each drone inside a drone box on a building rooftop within each patrol area.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Lac La Biche",
+     "words": "RCMP tested the drones—referred to as Remotely Piloted Aircraft Systems (RPAS)— in the communities of Lac La Biche, Red Deer, and Stoney Nakoda First Nation.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Red Deer",
+     "words": "RCMP tested the drones—referred to as Remotely Piloted Aircraft Systems (RPAS)— in the communities of Lac La Biche, Red Deer, and Stoney Nakoda First Nation.",
+     "person": null
+    },
+    {
+     "question": "dock",
+     "field": "site",
+     "value": "Stoney Nakoda First Nation",
+     "words": "RCMP tested the drones—referred to as Remotely Piloted Aircraft Systems (RPAS)— in the communities of Lac La Biche, Red Deer, and Stoney Nakoda First Nation.",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "the chief pilot for multiple sites during the testing, and on the steering committee for the project",
+     "words": "Constable Anthony Setlack was the chief pilot for multiple sites during the testing, and on the steering committee for the project.",
+     "person": "Constable Anthony Setlack"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "\"I could see his hands, I could see they were empty, I could see no weapons. I could see—in his body movements—his demeanor. And so, I was able to report that back to the officers that were responding,\" says Setlack.",
+     "person": "Constable Anthony Setlack"
+    },
+    {
+     "question": "people",
+     "field": "role",
+     "value": "in charge of Air Services in Alberta",
+     "words": "according to Inspector Corey Blize, who is in charge of Air Services in Alberta.",
+     "person": "Inspector Corey Blize"
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "quoted",
+     "words": "\"We do not record unless there's an operational necessity for evidence purposes,\" says Blize.",
+     "person": "Inspector Corey Blize"
+    }
+   ]
+  },
+  {
+   "id": "Alberta RCMP (K Division)|1a5a9ab38dca",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "Analyzing the K Division Drone as a First Responder Trials",
+     "person": null
+    },
+    {
+     "question": "people",
+     "field": "proofType",
+     "value": "speaking",
+     "words": "Insp. Chris SmileyReal Time Operations CentreRCMP K Division",
+     "person": "Chris Smiley"
+    }
+   ]
+  },
+  {
+   "id": "York Regional Police|4e4056778003",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": []
+  },
+  {
+   "id": "York Regional Police|77ddbbd21fe3",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": []
+  },
+  {
+   "id": "York Regional Police|cbddb07e96c7",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": []
+  },
+  {
+   "id": "Medicine Hat Police Service|1a5a9ab38dca",
+   "overstated": 0,
+   "inventedDates": 0,
+   "extra": [
+    {
+     "question": "stage",
+     "field": "stage",
+     "value": "pilot",
+     "words": "Analyzing the K Division Drone as a First Responder Trials",
+     "person": null
+    }
+   ]
+  },
+  {
+   "id": "Medicine Hat Police Service|5e3fe2f402e5",
+   "overstated": 0,
+   "inventedDates": 1,
+   "extra": [
+    {
+     "question": "date",
+     "field": "date",
+     "value": "2026-08-14",
+     "words": "At the conclusion of the pilot on August 14, 2026, MHPS will review the findings and assess whether remotely operated drone technology could responsibly support future police operations.",
+     "person": null
+    }
+   ]
+  }
+ ]
+}

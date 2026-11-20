@@ -792,3 +792,178 @@ HOLD Avigilon Alta (Dispatch (CAD); listed 2×): similar existing account "Avigi
 HOLD FlytBase Flex (Secura add-ons; listed 2×): similar existing account "FlytBase" [1ea7c904-109c-4928-b3a6-cfe32e2b091a] score 0.75
 HOLD System Sensor (Fire and smoke; listed 1×): similar existing account "Sensorem" [8b28febf-3b5f-444c-b7e3-e9e5dda7a0ac] score 0.47
 HOLD uAvionix Iris (Detect and avoid; listed 1×): similar existing account "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2] score 0.64
+
+==== Technology partners under the owner's rule (18 Nov 2026): software integrations + hardware makers (Drones, Docks, Ground robots) ====
+# Owner: "websites partner page and the software integrations page those are our partners also from the hardware page on website only the drones, docks, ground robots count as partners".
+# Software = integrations labels (saved text 80747be7) with category Live streaming, Dispatch (CAD), Alarms, UTMs, Detect and avoid, Flight safety, Flight logs, Data processing.
+# Hardware = Drones, Docks and Robots ("Ground Robots" on screen) lists of https://secura.flytbase.com/supported-hardware, from the page's embedded Next.js data, saved as pasted text.
+# npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/partners-from-site-lists.mts
+
+HARDWARE PAGE fetched (not saved, dry run) https://secura.flytbase.com/supported-hardware
+  list "Drones": DJI · Matrice 4D / 4TD | DJI · Matrice 3D / 3DT | DJI · Mavic 2 Pro / Zoom | DJI · Mavic 2 Enterprise | DJI · Mavic 3E / 3T | DJI · Mavic 3M | DJI · Matrice 300 RTK | DJI · Matrice 350 RTK | DJI · Matrice 30 / 30T
+  list "Docks": DJI · DJI Dock 4 | DJI · DJI Dock 3 | DJI · DJI Dock 2 | DJI · DJI Dock | Heisha · Heisha D50 | Heisha · Heisha D80 | Heisha · Heisha D135 | Hextronics · Hextronics Atlas | Hextronics · Hextronics Universal | Hollyway · Hollyway dock | Starling · Starling dock
+  list "Robots": Unitree · Unitree Go2 | Unitree · Unitree H1
+
+SOFTWARE 45 names on the saved integrations labels · HARDWARE 6 makers in the three lists · 23 companies count
+LEAVE OUT SoundThinking (integrations: Gunshot detection): not a software category
+LEAVE OUT Hochiki (integrations: Fire and smoke): not a software category
+LEAVE OUT Omnilert (integrations: Gunshot detection): not a software category
+LEAVE OUT Southwest Microwave (integrations: Gate and fence): not a software category
+LEAVE OUT Hanwha (integrations: CCTV cameras): not a software category
+LEAVE OUT Honeywell (integrations: Motion sensors): not a software category
+LEAVE OUT DJI (integrations: Drones): not a software category
+LEAVE OUT Bosch (integrations: CCTV cameras): not a software category
+LEAVE OUT LiveView Tech (integrations: CCTV cameras): not a software category
+LEAVE OUT WCCTV (integrations: CCTV cameras): not a software category
+LEAVE OUT Xtralis (integrations: Fire and smoke): not a software category
+LEAVE OUT AVSS (integrations: Flight safety): the hardware page lists it under "Payloads" (AVSS PRS for M300; AVSS PRS for M350; AVSS PRS for M3D), not a drone, dock or robot
+LEAVE OUT FlytBase Flex (integrations: Secura add-ons): not a software category
+LEAVE OUT Hikvision (integrations: CCTV cameras): not a software category
+LEAVE OUT Senstar (integrations: Acoustic sensing): not a software category
+LEAVE OUT Unitree (integrations: Robots): not a software category
+LEAVE OUT Ouster (integrations: Motion sensors): not a software category
+LEAVE OUT Hextronics (integrations: Docks): not a software category
+LEAVE OUT Axis (integrations: CCTV cameras): not a software category
+LEAVE OUT Det-Tronics (integrations: Motion sensors): not a software category
+LEAVE OUT Notifier (integrations: Fire and smoke): not a software category
+LEAVE OUT ZeroEyes (integrations: Gunshot detection): not a software category
+LEAVE OUT Pelco (integrations: CCTV cameras): not a software category
+LEAVE OUT System Sensor (integrations: Fire and smoke): not a software category
+LEAVE OUT Optex (integrations: Motion sensors): not a software category
+LEAVE OUT TAKEX (integrations: Gate and fence): not a software category
+LEAVE OUT Siemens (integrations: Fire and smoke): not a software category
+LEAVE OUT Silixa (integrations: Acoustic sensing): not a software category
+
+LINK uAvionix (integrations, Detect and avoid) → existing account "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2] (same name)
+  notes: "Secura integrations page: Detect and avoid" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Aloft (integrations, UTMs) → existing account "Aloft" [621c4bfd-b803-4224-9ad7-8ec869bb1ba0] (same name)
+  notes: "Secura integrations page: UTMs" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK ASTRID (integrations, Dispatch (CAD)) → existing account "ASTRID" [d3394029-065c-45d2-bee3-b035c6e9b25b] (same name)
+  notes: "Secura integrations page: Dispatch (CAD)" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK SafeSky (integrations, Detect and avoid) → existing account "SafeSky" [add38fa1-d69c-4ef0-a432-ce4844615c62] (same name)
+  notes: "Secura integrations page: Detect and avoid" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Avigilon (integrations, Live streaming) → existing account "Avigilon" [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4] (same name)
+  notes: "Secura integrations page: Live streaming" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Dedrone (integrations, Alarms) → existing account "Dedrone" [18a82cf4-b3b0-4ece-a0c6-df63f1967622] (same name)
+  notes: "Secura integrations page: Alarms" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Involi (integrations, Detect and avoid) → existing account "Involi" [59e8676c-9243-47ac-9a36-37987a758abd] (same name)
+  notes: "Secura integrations page: Detect and avoid" · page 80747be7-7cf4-48fe-a819-176f7200c677
+HOLD Avigilon Alta (integrations, Dispatch (CAD)): similar existing account "Avigilon" [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4] score 0.69
+ALREADY Milestone (integrations, Live streaming): "Milestone Systems" is on the Partners list (Secura integrations page: Live streaming); unchanged
+LINK Genetec (integrations, Alarms) → existing account "Genetec" [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5] (same name)
+  notes: "Secura integrations page: Alarms" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Senhive (integrations, Detect and avoid) → existing account "Senhive" [a9bb7245-c163-437d-88c8-8783bba2e5a0] (same name)
+  notes: "Secura integrations page: Detect and avoid" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Hexagon (integrations, Dispatch (CAD)) → existing account "Hexagon" [943bf911-a360-429b-8c52-c5b23ca6386d] (same name)
+  notes: "Secura integrations page: Dispatch (CAD)" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Dronavia (integrations, Flight safety) → existing account "Dronavia" [afa7a3d8-9ac0-40e3-82a5-06c48f1d056f] (same name)
+  notes: "Secura integrations page: Flight safety" · page 80747be7-7cf4-48fe-a819-176f7200c677
+HOLD uAvionix Iris (integrations, Detect and avoid): similar existing account "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2] score 0.64
+LINK Skeydrone (integrations, UTMs) → existing account "Skeydrone" [74a29f40-70b6-4d31-a6a6-be37f6c1b8f0] (same name)
+  notes: "Secura integrations page: UTMs" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Airdata (integrations, Flight logs) → existing account "Airdata" [fab9b11a-b1e9-4836-bc2a-cf12e11654ea] (same name)
+  notes: "Secura integrations page: Flight logs" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK DataFromSky (integrations, Data processing) → existing account "DataFromSky" [3e0060be-84a4-49bc-9471-069d1898bcc8] (same name)
+  notes: "Secura integrations page: Data processing" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK DJI (hardware, Drones + Docks (Matrice 4D / 4TD, Matrice 3D / 3DT, Mavic 2 Pro / Zoom, Mavic 2 Enterprise, Mavic 3E / 3T, Mavic 3M, Matrice 300 RTK, Matrice 350 RTK, Matrice 30 / 30T, DJI Dock 4, DJI Dock 3, DJI Dock 2, DJI Dock)) → existing account "DJI" [09ce7228-7697-48b5-b90c-e183cec47e09] (same name)
+  notes: "Secura supported hardware: Drones, Docks" · page (hardware text, saved on --write)
+CREATE Heisha (hardware, Docks (Heisha D50, Heisha D80, Heisha D135)): no account scores 0.4 or more (best "Police zone Heist (5362)" 0.33) → new vendor account "Heisha"
+LINK Hextronics (hardware, Docks (Hextronics Atlas, Hextronics Universal)) → existing account "Hextronics" [32eb60ce-2a4c-40b6-8f7e-ff0499df6f55] (same name)
+  notes: "Secura supported hardware: Docks" · page (hardware text, saved on --write)
+CREATE Hollyway (hardware, Docks (Hollyway dock)): no account scores 0.4 or more (best "Hollola" 0.31) → new vendor account "Hollyway"
+CREATE Starling (hardware, Docks (Starling dock)): no account scores 0.4 or more (best "HMP & YOI Stirling" 0.30) → new vendor account "Starling"
+LINK Unitree (hardware, Robots (Unitree Go2, Unitree H1)) → existing account "Unitree" [9616e968-5a57-4fb0-9a3a-e2c5e53d4813] (same name)
+  notes: "Secura supported hardware: Ground robots" · page (hardware text, saved on --write)
+
+DRY RUN SUMMARY: 23 companies count · already partners 1 · linked to an existing account 17 · would create 3 · held 2 · partner rows not written (dry run) · skipped/failed 0 · partner rows now 155
+
+HELD FOR THE OWNER (0.4 or more, never linked automatically):
+HOLD Avigilon Alta (integrations, Dispatch (CAD)): similar existing account "Avigilon" [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4] score 0.69
+HOLD uAvionix Iris (integrations, Detect and avoid): similar existing account "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2] score 0.64
+
+# … --write
+
+HARDWARE PAGE saved as pasted text [8975cdc1-1a1d-4e6c-820f-9c5615aeba12] from https://secura.flytbase.com/supported-hardware · 605 chars
+  list "Drones": DJI · Matrice 4D / 4TD | DJI · Matrice 3D / 3DT | DJI · Mavic 2 Pro / Zoom | DJI · Mavic 2 Enterprise | DJI · Mavic 3E / 3T | DJI · Mavic 3M | DJI · Matrice 300 RTK | DJI · Matrice 350 RTK | DJI · Matrice 30 / 30T
+  list "Docks": DJI · DJI Dock 4 | DJI · DJI Dock 3 | DJI · DJI Dock 2 | DJI · DJI Dock | Heisha · Heisha D50 | Heisha · Heisha D80 | Heisha · Heisha D135 | Hextronics · Hextronics Atlas | Hextronics · Hextronics Universal | Hollyway · Hollyway dock | Starling · Starling dock
+  list "Robots": Unitree · Unitree Go2 | Unitree · Unitree H1
+
+SOFTWARE 45 names on the saved integrations labels · HARDWARE 6 makers in the three lists · 23 companies count
+LEAVE OUT SoundThinking (integrations: Gunshot detection): not a software category
+LEAVE OUT Hochiki (integrations: Fire and smoke): not a software category
+LEAVE OUT Omnilert (integrations: Gunshot detection): not a software category
+LEAVE OUT Southwest Microwave (integrations: Gate and fence): not a software category
+LEAVE OUT Hanwha (integrations: CCTV cameras): not a software category
+LEAVE OUT Honeywell (integrations: Motion sensors): not a software category
+LEAVE OUT DJI (integrations: Drones): not a software category
+LEAVE OUT Bosch (integrations: CCTV cameras): not a software category
+LEAVE OUT LiveView Tech (integrations: CCTV cameras): not a software category
+LEAVE OUT WCCTV (integrations: CCTV cameras): not a software category
+LEAVE OUT Xtralis (integrations: Fire and smoke): not a software category
+LEAVE OUT AVSS (integrations: Flight safety): the hardware page lists it under "Payloads" (AVSS PRS for M300; AVSS PRS for M350; AVSS PRS for M3D), not a drone, dock or robot
+LEAVE OUT FlytBase Flex (integrations: Secura add-ons): not a software category
+LEAVE OUT Hikvision (integrations: CCTV cameras): not a software category
+LEAVE OUT Senstar (integrations: Acoustic sensing): not a software category
+LEAVE OUT Unitree (integrations: Robots): not a software category
+LEAVE OUT Ouster (integrations: Motion sensors): not a software category
+LEAVE OUT Hextronics (integrations: Docks): not a software category
+LEAVE OUT Axis (integrations: CCTV cameras): not a software category
+LEAVE OUT Det-Tronics (integrations: Motion sensors): not a software category
+LEAVE OUT Notifier (integrations: Fire and smoke): not a software category
+LEAVE OUT ZeroEyes (integrations: Gunshot detection): not a software category
+LEAVE OUT Pelco (integrations: CCTV cameras): not a software category
+LEAVE OUT System Sensor (integrations: Fire and smoke): not a software category
+LEAVE OUT Optex (integrations: Motion sensors): not a software category
+LEAVE OUT TAKEX (integrations: Gate and fence): not a software category
+LEAVE OUT Siemens (integrations: Fire and smoke): not a software category
+LEAVE OUT Silixa (integrations: Acoustic sensing): not a software category
+
+LINK uAvionix (integrations, Detect and avoid) → existing account "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2] (same name)
+  notes: "Secura integrations page: Detect and avoid" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Aloft (integrations, UTMs) → existing account "Aloft" [621c4bfd-b803-4224-9ad7-8ec869bb1ba0] (same name)
+  notes: "Secura integrations page: UTMs" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK ASTRID (integrations, Dispatch (CAD)) → existing account "ASTRID" [d3394029-065c-45d2-bee3-b035c6e9b25b] (same name)
+  notes: "Secura integrations page: Dispatch (CAD)" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK SafeSky (integrations, Detect and avoid) → existing account "SafeSky" [add38fa1-d69c-4ef0-a432-ce4844615c62] (same name)
+  notes: "Secura integrations page: Detect and avoid" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Avigilon (integrations, Live streaming) → existing account "Avigilon" [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4] (same name)
+  notes: "Secura integrations page: Live streaming" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Dedrone (integrations, Alarms) → existing account "Dedrone" [18a82cf4-b3b0-4ece-a0c6-df63f1967622] (same name)
+  notes: "Secura integrations page: Alarms" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Involi (integrations, Detect and avoid) → existing account "Involi" [59e8676c-9243-47ac-9a36-37987a758abd] (same name)
+  notes: "Secura integrations page: Detect and avoid" · page 80747be7-7cf4-48fe-a819-176f7200c677
+HOLD Avigilon Alta (integrations, Dispatch (CAD)): similar existing account "Avigilon" [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4] score 0.69
+ALREADY Milestone (integrations, Live streaming): "Milestone Systems" is on the Partners list (Secura integrations page: Live streaming); unchanged
+LINK Genetec (integrations, Alarms) → existing account "Genetec" [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5] (same name)
+  notes: "Secura integrations page: Alarms" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Senhive (integrations, Detect and avoid) → existing account "Senhive" [a9bb7245-c163-437d-88c8-8783bba2e5a0] (same name)
+  notes: "Secura integrations page: Detect and avoid" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Hexagon (integrations, Dispatch (CAD)) → existing account "Hexagon" [943bf911-a360-429b-8c52-c5b23ca6386d] (same name)
+  notes: "Secura integrations page: Dispatch (CAD)" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Dronavia (integrations, Flight safety) → existing account "Dronavia" [afa7a3d8-9ac0-40e3-82a5-06c48f1d056f] (same name)
+  notes: "Secura integrations page: Flight safety" · page 80747be7-7cf4-48fe-a819-176f7200c677
+HOLD uAvionix Iris (integrations, Detect and avoid): similar existing account "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2] score 0.64
+LINK Skeydrone (integrations, UTMs) → existing account "Skeydrone" [74a29f40-70b6-4d31-a6a6-be37f6c1b8f0] (same name)
+  notes: "Secura integrations page: UTMs" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK Airdata (integrations, Flight logs) → existing account "Airdata" [fab9b11a-b1e9-4836-bc2a-cf12e11654ea] (same name)
+  notes: "Secura integrations page: Flight logs" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK DataFromSky (integrations, Data processing) → existing account "DataFromSky" [3e0060be-84a4-49bc-9471-069d1898bcc8] (same name)
+  notes: "Secura integrations page: Data processing" · page 80747be7-7cf4-48fe-a819-176f7200c677
+LINK DJI (hardware, Drones + Docks (Matrice 4D / 4TD, Matrice 3D / 3DT, Mavic 2 Pro / Zoom, Mavic 2 Enterprise, Mavic 3E / 3T, Mavic 3M, Matrice 300 RTK, Matrice 350 RTK, Matrice 30 / 30T, DJI Dock 4, DJI Dock 3, DJI Dock 2, DJI Dock)) → existing account "DJI" [09ce7228-7697-48b5-b90c-e183cec47e09] (same name)
+  notes: "Secura supported hardware: Drones, Docks" · page 8975cdc1-1a1d-4e6c-820f-9c5615aeba12
+CREATE Heisha (hardware, Docks (Heisha D50, Heisha D80, Heisha D135)) → "Heisha" [231354a3-9f68-4ad1-af40-92105de446a1] from mention 266bcb39-67dd-4848-bee7-20694f6e9018
+  notes: "Secura supported hardware: Docks" · page 8975cdc1-1a1d-4e6c-820f-9c5615aeba12
+LINK Hextronics (hardware, Docks (Hextronics Atlas, Hextronics Universal)) → existing account "Hextronics" [32eb60ce-2a4c-40b6-8f7e-ff0499df6f55] (same name)
+  notes: "Secura supported hardware: Docks" · page 8975cdc1-1a1d-4e6c-820f-9c5615aeba12
+CREATE Hollyway (hardware, Docks (Hollyway dock)) → "Hollyway" [d3e36a14-6b45-436f-bc43-fd02d308453f] from mention 79cdc8c1-6d16-4f96-a633-11dd8f235352
+  notes: "Secura supported hardware: Docks" · page 8975cdc1-1a1d-4e6c-820f-9c5615aeba12
+CREATE Starling (hardware, Docks (Starling dock)) → "Starling" [a786b43c-4e58-4a01-83d7-84a793085438] from mention d22a619e-4bc1-4dc5-a54b-f57f83569382
+  notes: "Secura supported hardware: Docks" · page 8975cdc1-1a1d-4e6c-820f-9c5615aeba12
+LINK Unitree (hardware, Robots (Unitree Go2, Unitree H1)) → existing account "Unitree" [9616e968-5a57-4fb0-9a3a-e2c5e53d4813] (same name)
+  notes: "Secura supported hardware: Ground robots" · page 8975cdc1-1a1d-4e6c-820f-9c5615aeba12
+
+WRITE SUMMARY: 23 companies count · already partners 1 · linked to an existing account 17 · created 3 · held 2 · partner rows written 20 · skipped/failed 0 · partner rows now 175
+
+HELD FOR THE OWNER (0.4 or more, never linked automatically):
+HOLD Avigilon Alta (integrations, Dispatch (CAD)): similar existing account "Avigilon" [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4] score 0.69
+HOLD uAvionix Iris (integrations, Detect and avoid): similar existing account "uAvionix" [a47e1332-a5bc-49ac-9396-e8501bbd4eb2] score 0.64

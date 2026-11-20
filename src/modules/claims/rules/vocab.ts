@@ -41,6 +41,11 @@ export const CLAIM_TYPES = [
   "appearance",
   "membership",
   "waiver",
+  // S-local-102: a company's revenue (private security universe floor). Not a signal.
+  "company_revenue",
+  // S-local-109: what a company offers and whom it serves (ABM profile of a private security company). Not signals.
+  "service_offered",
+  "client_served",
   "kundali.statement",
   "kundali.past_work",
   "kundali.team",
@@ -50,3 +55,53 @@ export type ClaimType = (typeof CLAIM_TYPES)[number];
 
 /** Claim types the UI calls "signals" (glossary). */
 export const SIGNAL_CLAIM_TYPES: readonly ClaimType[] = ["stage", "tender", "grant", "initiative"];
+
+/** S-local-109: the services a private security company offers (closed list; owner, 20 Nov 2026). */
+export const SERVICES = [
+  "static_guarding",
+  "mobile_patrol",
+  "alarm_response",
+  "remote_video_monitoring",
+  "alarm_receiving_centre",
+  "cctv_installation",
+  "access_control",
+  "intruder_alarms",
+  "fire_systems",
+  "event_security",
+  "close_protection",
+  "aviation_security",
+  "cash_services",
+  "k9",
+  "consulting",
+  "cyber_security",
+  "facility_services",
+  "drones",
+  "docked_drones",
+  "autonomous_drones",
+  "ground_robots",
+  "counter_drone",
+] as const;
+export type Service = (typeof SERVICES)[number];
+/** The three drone services the owner asks about on every SSP account. */
+export const DRONE_SERVICES: readonly Service[] = ["drones", "docked_drones", "autonomous_drones"];
+
+/** S-local-109: sectors of a company's customers (closed list). */
+export const CLIENT_SECTORS = [
+  "port",
+  "airport",
+  "logistics",
+  "data_centre",
+  "manufacturing",
+  "energy",
+  "utilities",
+  "retail",
+  "construction",
+  "real_estate",
+  "healthcare",
+  "education",
+  "government",
+  "transport",
+  "events",
+  "other",
+] as const;
+export type ClientSector = (typeof CLIENT_SECTORS)[number];

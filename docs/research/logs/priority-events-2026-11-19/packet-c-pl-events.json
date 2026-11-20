@@ -1,0 +1,101 @@
+{
+ "events": [
+  {
+   "key": "icar25",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "ICAR Congress",
+   "year": 2025,
+   "city": "Jackson Hole",
+   "country": "US",
+   "start": "2025-10-07",
+   "end": "2025-10-12"
+  },
+  {
+   "key": "icar26",
+   "item": "17049963-ac90-4498-bb56-176928f88ce1",
+   "name": "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)",
+   "join": true,
+   "year": 2026,
+   "city": "Innsbruck",
+   "country": "AT",
+   "start": "2026-10-06",
+   "end": "2026-10-10"
+  }
+ ],
+ "people": [
+  {
+   "key": "gorka",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "Andrzej Gorka",
+   "fullName": "Andrzej Gorka",
+   "country": "PL",
+   "verified": false,
+   "account": "Tatra Volunteer Mountain Rescue",
+   "title": "TOPR"
+  },
+  {
+   "key": "kroh",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "Pawel Kroh",
+   "fullName": "Pawel Kroh",
+   "country": "PL",
+   "verified": false,
+   "account": "Volunteer Mountain Rescue Service (GOPR)",
+   "title": "GOPR"
+  },
+  {
+   "key": "zmarz",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "Rafal Zmarz",
+   "fullName": "Rafal Zmarz",
+   "country": "PL",
+   "verified": false,
+   "account": "Volunteer Mountain Rescue Service (GOPR)",
+   "title": "GOPR"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "gorka",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "Accidents and Incidents in Helicopter Rescues",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Accidents and Incidents in Helicopter Rescues Renaud Guillermet; AirCom Vice President; Jason Stanley/Eric Gagnon; King City WA (USA) Clayton Horney; Colorado National Guard (USA) Andrzej Gorka; TOPR"
+  },
+  {
+   "person": "kroh",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "Mountain biking accidents in the Polish Carpathians",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Mountain biking accidents in the Polish Carpathians - old activity, but a new rescue challenge Pawel Kroh / GOPR"
+  },
+  {
+   "person": "zmarz",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "Mountain biking accidents in the Polish Carpathians",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Mountain biking accidents in the Polish Carpathians - old activity, but a new rescue challenge Rafal Zmarz / GOPR"
+  }
+ ],
+ "presences": [
+  {
+   "event": "icar26",
+   "account": "Tatra Volunteer Mountain Rescue",
+   "country": "PL",
+   "role": "presenter",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "08:50 — Current & Planned Drone Fleet Capacity 08:50 — Current & Planned Drone Fleet 08:50 — Current & Planned Drone Fleet TOPR"
+  },
+  {
+   "event": "icar26",
+   "account": "Volunteer Mountain Rescue Service (GOPR)",
+   "country": "PL",
+   "role": "presenter",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "P. Czermak/GOPR"
+  }
+ ]
+}

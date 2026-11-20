@@ -27,3 +27,13 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 9 | Data protection commissioner (dataprotection.gov.cy) | Not reached | Rules for police drone video |
 | 10 | DJI Cyprus Facebook post of 30 Apr 2026 (drone ban lifted) | Social media | Date the March 2026 civil drone ban ended |
 | 11 | Job ads (police, fire service) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 12 | Cyprus Civil Defence Facebook post on the European Civil Protection Forum, 3 to 6 Nov 2026 | Facebook | Which Civil Defence officers went to Brussels and whether they presented |
+| 13 | Cyprus Police and Fire Service Facebook posts (UAV demonstration at the police and public event in Limassol; the Fire Service "Υπερσύγχρονα drones" video) | Facebook | Named drone officers and where the drones were shown |
+| 14 | BATTLEFIELD ReDEFiNED 2026 speaker list (battlefieldredefined.com; b2match agenda) | The saved b2match agenda shows times and sessions without speaker names [`a6a197ad`]; the event site now shows the 2028 teaser | National Guard, Police and Fire Service speakers |
+| 15 | DBDC conference "Cyprus National Guard Digital Transformation in the Age of Artificial Intelligence War" 2025 programme (dbdcgroup.com) | Not saved; the Ministry of Defence press release names no speakers [`cc10ff82`] | Ministry of Defence, National Guard, Police and Fire Service speakers on UAV and counter-drone |
+| 16 | USPE European Police Sport Conference 2026 in Larnaca (Instagram) and the Europol mapping report press conference (26 Jun 2026, Facebook and Instagram) | Social media | Cyprus Police officers by name and role |

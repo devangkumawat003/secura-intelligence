@@ -1,0 +1,2907 @@
+{
+  "country": "BE",
+  "builtAt": "2026-11-20",
+  "companies": [
+    {
+      "name": "G4S Secure Solutions NV",
+      "website": "https://www.g4s.com/nl-be",
+      "services": [
+        {
+          "service": "static_guarding",
+          "quote": "G4S zet gescreende en opgeleide bewakingsagenten in die uw locatie beveiligen volgens duidelijke afspraken.",
+          "url": "https://www.g4s.com/nl-be/our-solutions/static-guarding"
+        },
+        {
+          "service": "mobile_patrol",
+          "quote": "Bij proactieve mobiele bewaking komt er een mobiele agent controles uitvoeren bij uw bedrijf of infrastructuur.",
+          "url": "https://www.g4s.com/nl-be/our-solutions/technology/integration-camera-and-guarding"
+        },
+        {
+          "service": "alarm_response",
+          "quote": "G4S kan monitoring koppelen aan mobiele bewaking, zodat een bewakingsagent ter plaatse gaat, de situatie controleert en de verdere stappen opvolgt.",
+          "url": "https://www.g4s.com/nl-be/our-solutions/monitoring"
+        },
+        {
+          "service": "event_security",
+          "quote": "Dit jaar zorgde G4S voor de veiligheid van maar liefst 50 evenementen in open lucht, incl. verschillend met drones.",
+          "url": "https://www.g4s.com/nl-be/media/newsroom/2024/08/27/drone---event-security"
+        },
+        {
+          "service": "drones",
+          "quote": "Hoewel alles vlot verliep, speelde onze drone een essentiële rol in de beveiliging van de evenementen.",
+          "url": "https://www.g4s.com/nl-be/media/newsroom/2024/08/27/drone---event-security"
+        },
+        {
+          "service": "docked_drones",
+          "quote": "La station d’accueil assure le décollage, la collecte de données, l’atterrissage contrôlé et la recharge rapide. Pas besoin de pilote sur place.",
+          "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box"
+        },
+        {
+          "service": "autonomous_drones",
+          "quote": "Découvrez comment la technologie autonome Drone-in-a-Box (DiaB) associée à la détection active de drone protège votre site 24/7 depuis les airs.",
+          "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box"
+        },
+        {
+          "service": "counter_drone",
+          "quote": "Nos systèmes de détection de drones assurent une défense de votre espace aérien à plusieurs niveaux.",
+          "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box"
+        },
+        {
+          "service": "docked_drones",
+          "quote": "Drone in a box is installed at the plant and can fly automated to the location needed.",
+          "url": "https://www.youtube.com/watch?v=_r42wKHVBXM"
+        }
+      ],
+      "drone": {
+        "offered": "yes",
+        "quote": "Hoewel alles vlot verliep, speelde onze drone een essentiële rol in de beveiliging van de evenementen.",
+        "url": "https://www.g4s.com/nl-be/media/newsroom/2024/08/27/drone---event-security"
+      },
+      "dockedDrone": {
+        "offered": "yes",
+        "quote": "La station d’accueil assure le décollage, la collecte de données, l’atterrissage contrôlé et la recharge rapide. Pas besoin de pilote sur place.",
+        "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box",
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "yes",
+        "quote": "Découvrez comment la technologie autonome Drone-in-a-Box (DiaB) associée à la détection active de drone protège votre site 24/7 depuis les airs.",
+        "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box"
+      },
+      "clients": [
+        {
+          "name": "Volvo Cars (Ghent plant)",
+          "sector": "manufacturing",
+          "quote": "the Volvo case uh where we're working together is the first case uh we started.",
+          "url": "https://www.youtube.com/watch?v=_r42wKHVBXM",
+          "date": "2026-10"
+        },
+        {
+          "name": "Commission européenne (DG HR), Brussels buildings",
+          "sector": "government",
+          "quote": "Buyer: Commission européenne, DG HR - Human Resources and Security (BEL), Bruxelles Published: 2026-10-08 Awarded to: G4S Secure Solutions SA",
+          "url": "https://ted.europa.eu/en/notice/-/detail/693510-2026",
+          "date": "2026-10"
+        },
+        {
+          "name": "Sibelga",
+          "sector": "utilities",
+          "quote": "Buyer: Sibelga (BEL), Bruxelles Published: 2026-09-24 Estimated value: 8000000 EUR Awarded to: Seris SECURITY; SECURITAS; PROTECTION UNIT; G4S SECURE SOLUTIONS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/659468-2026",
+          "date": "2026-09"
+        },
+        {
+          "name": "Infrabel (datacenter Alpha Cloud)",
+          "sector": "data_centre",
+          "quote": "Buyer: Infrabel sa (BEL), Sint-Gillis Published: 2026-09-15 Awarded to: Protection Unit; G4S Secure Solutions",
+          "url": "https://ted.europa.eu/en/notice/-/detail/634973-2026",
+          "date": "2026-09"
+        },
+        {
+          "name": "Régie des Bâtiments / Regie der Gebouwen",
+          "sector": "government",
+          "quote": "Buyer: Régie des Bâtiments (BEL), Saint-Gilles Published: 2026-09-08 Awarded to: PROTECTION UNIT; G4S SECURE SOLUTIONS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/617622-2026",
+          "date": "2026-09"
+        },
+        {
+          "name": "Tibi (intercommunale déchets)",
+          "sector": "utilities",
+          "quote": "Buyer: Tibi - Société coopérative - Intercommunale - Entreprise publique de Gestion intégrée des Déchets (BEL), Couillet Published: 2026-07-24 Awarded to: G4S SECURE SOLUTIONS SA",
+          "url": "https://ted.europa.eu/en/notice/-/detail/513370-2026",
+          "date": "2026-07"
+        },
+        {
+          "name": "Stad Hasselt",
+          "sector": "government",
+          "quote": "Buyer: Stad Hasselt (BEL), Hasselt Published: 2026-04-21 Estimated value: 2905541.97 EUR Awarded to: G4S SECURE SOLUTIONS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/271951-2026",
+          "date": "2026-04"
+        },
+        {
+          "name": "European Economic and Social Committee / Committee of the Regions",
+          "sector": "government",
+          "quote": "Buyer: European Economic and Social Committee Committee of the Regions of the European Union (BEL), Brussels Brussels Published: 2026-01-26 Estimated value: 33500000 EUR Awarded to: G4S Secure Solutions SA",
+          "url": "https://ted.europa.eu/en/notice/-/detail/55931-2026",
+          "date": "2026-01"
+        },
+        {
+          "name": "IOK (Intercommunale Ontwikkelingsorganisatie voor de Kempen)",
+          "sector": "government",
+          "quote": "Buyer: Intercommunale Ontwikkelingsorganisatie voor de Kempen (BEL), Geel Published: 2025-12-31 Awarded to: G4S SECURE SOLUTIONS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/870323-2025",
+          "date": "2025-12"
+        },
+        {
+          "name": "Port of Antwerp-Bruges (CCR)",
+          "sector": "port",
+          "quote": "Buyer: Haven van Antwerpen-Brugge, NV van publiek recht (BEL), Antwerpen Published: 2024-10-28 Awarded to: G4S Secure Solutions NV",
+          "url": "https://ted.europa.eu/en/notice/-/detail/653872-2024",
+          "date": "2024-10"
+        }
+      ],
+      "droneClients": [
+        {
+          "name": "Volvo Cars (Ghent plant)",
+          "sector": "manufacturing",
+          "quote": "what we are doing at the site of Volvo Cars in Belgium.",
+          "url": "https://www.youtube.com/watch?v=_r42wKHVBXM",
+          "date": "2026-10"
+        },
+        {
+          "name": "Waregem Koerse",
+          "sector": "events",
+          "quote": "De laatste op de planning? Waregem Koerse, het oudste eendaagse sportevenement van ons land, verwelkomde ruim 35.000 toeschouwers.",
+          "url": "https://www.g4s.com/nl-be/media/newsroom/2024/08/27/drone---event-security",
+          "date": "2024-08"
+        }
+      ],
+      "software": [],
+      "sourcesChecked": [
+        "https://nestgen.org/library/watch/_r42wKHVBXM/",
+        "https://ted.europa.eu/en/notice/-/detail/145180-2026",
+        "https://ted.europa.eu/en/notice/-/detail/271951-2026",
+        "https://ted.europa.eu/en/notice/-/detail/317731-2025",
+        "https://ted.europa.eu/en/notice/-/detail/361457-2026",
+        "https://ted.europa.eu/en/notice/-/detail/437499-2025",
+        "https://ted.europa.eu/en/notice/-/detail/458250-2024",
+        "https://ted.europa.eu/en/notice/-/detail/46945-2025",
+        "https://ted.europa.eu/en/notice/-/detail/513370-2026",
+        "https://ted.europa.eu/en/notice/-/detail/55931-2026",
+        "https://ted.europa.eu/en/notice/-/detail/617622-2026",
+        "https://ted.europa.eu/en/notice/-/detail/634973-2026",
+        "https://ted.europa.eu/en/notice/-/detail/653872-2024",
+        "https://ted.europa.eu/en/notice/-/detail/659468-2026",
+        "https://ted.europa.eu/en/notice/-/detail/693510-2026",
+        "https://ted.europa.eu/en/notice/-/detail/821683-2025",
+        "https://ted.europa.eu/en/notice/-/detail/870323-2025",
+        "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box",
+        "https://www.g4s.com/nl-be",
+        "https://www.g4s.com/nl-be/media",
+        "https://www.g4s.com/nl-be/media/newsroom/2017/01/13/brussels-airport",
+        "https://www.g4s.com/nl-be/media/newsroom/2017/11/16/secure-truck-parking",
+        "https://www.g4s.com/nl-be/media/newsroom/2019/08/28/drones",
+        "https://www.g4s.com/nl-be/media/newsroom/2020/12/17/integrated-security",
+        "https://www.g4s.com/nl-be/media/newsroom/2024/04/24/persbericht-aviation",
+        "https://www.g4s.com/nl-be/media/newsroom/2024/06/10/g4s-aviation",
+        "https://www.g4s.com/nl-be/media/newsroom/2024/08/27/drone---event-security",
+        "https://www.g4s.com/nl-be/media/newsroom/2026/05/21/students-aviation",
+        "https://www.g4s.com/nl-be/media/our-clients",
+        "https://www.g4s.com/nl-be/our-clients",
+        "https://www.g4s.com/nl-be/our-clients/business",
+        "https://www.g4s.com/nl-be/our-solutions",
+        "https://www.g4s.com/nl-be/our-solutions/aviation-security",
+        "https://www.g4s.com/nl-be/our-solutions/event-security",
+        "https://www.g4s.com/nl-be/our-solutions/monitoring",
+        "https://www.g4s.com/nl-be/our-solutions/monitoring/alarm-monitoring",
+        "https://www.g4s.com/nl-be/our-solutions/monitoring/controlroom",
+        "https://www.g4s.com/nl-be/our-solutions/monitoring/monitoring-and-intervention",
+        "https://www.g4s.com/nl-be/our-solutions/static-guarding",
+        "https://www.g4s.com/nl-be/our-solutions/static-guarding/maritime-security",
+        "https://www.g4s.com/nl-be/our-solutions/technology",
+        "https://www.g4s.com/nl-be/our-solutions/technology/drone-in-a-box",
+        "https://www.g4s.com/nl-be/our-solutions/technology/integration-camera-and-guarding",
+        "https://www.youtube.com/watch?v=_r42wKHVBXM"
+      ],
+      "notes": "g4s.com answers a bot check (HTTP 247) to plain fetches; all G4S pages were read through Firecrawl. The Drone-in-a-Box page is G4S Belgium's (fr-be; the nl-be version did not render) and does not name the legal company or the dock maker; it is linked under 'Beveiligingstechnologie' and says the drones integrate with the customer's VMS and SOC, so it is recorded on both G4S Secure Solutions NV and G4S Security Systems NV. Event drones (2024): 'verschillend met drones' among 50 outdoor events. Clients are TED award notices naming 'G4S Secure Solutions' (rendered from TED's own fields as the app's TED collector does; the TED web page answers a bot check). Also won: Nationale Bank van België (2025-01), RSZ/ONSS (2025-07), Vlaamse Overheid (2025-12) — not listed to keep 10. NestGen session (YouTube, uploaded 2026-10-29) 'How G4S Is Modernizing Security Operations Using Docked Drones with DroneDivision': G4S Security Systems Belgium's head of solutions describes a drone-in-a-box at Volvo Cars Ghent, flown from DroneDivision's control centre (two flights a week, technical perimeter checks and car counts) under a 2025 guarding tender with 35 G4S guards on site; 'G4S is a security company but don't have drone pilots', so DroneDivision (partner) owns and flies the drones. No dock maker named in the transcript. Quotes from that video come from its transcript (the app saves a video's captions as its text)."
+    },
+    {
+      "name": "Protection Unit SRL",
+      "website": "https://www.protectionunit.com/",
+      "services": [
+        {
+          "service": "static_guarding",
+          "quote": "Le gardiennage statique est une méthode de prévention qui vous garantit de réduire les vols à l’étalage et limite les accès non autorisés sur votre site.",
+          "url": "https://www.protectionunit.com/fr/2-gardiennage-statique/"
+        },
+        {
+          "service": "mobile_patrol",
+          "quote": "L’une des missions courantes de l’agent de gardiennage mobile est d’effectuer régulièrement des rondes de prévention (dans le magasin, dans l’entrepôt ou dans la copropriété de notre client)",
+          "url": "https://www.protectionunit.com/fr/1-agent-de-gardiennage-mobile/"
+        },
+        {
+          "service": "remote_video_monitoring",
+          "quote": "Cette prévention n’étant pas toujours suffisante, la télésurveillance permet aussi d’être très réactif en cas de problème puisque le téléopérateur peut avertir immédiatement les autorités lorsqu’un incident survient.",
+          "url": "https://www.protectionunit.com/fr/1-telesurveillance/"
+        },
+        {
+          "service": "aviation_security",
+          "quote": "Protection UNIT a remporté le marché qui concerne tant la sûreté du site (contrôles d’accès, filtrages et patrouilles) que la sécurisation du fret effectuée par des chiens détecteurs d’explosifs.",
+          "url": "https://www.protectionunit.com/fr/la-surete-de-liege-airport-confiee-a-protection-unit-2/"
+        },
+        {
+          "service": "k9",
+          "quote": "Pour les 5 prochaines années, Protection UNIT mobilisera des duos cynophiles pour les missions EDD (Explosive Detection Dogs).",
+          "url": "https://www.protectionunit.com/fr/protection-unit-remporte-le-contrat-edd-a-charleroi-airport/"
+        },
+        {
+          "service": "cyber_security",
+          "quote": "Protection UNIT lance sa Cyber UNIT sur le marché Belge.",
+          "url": "https://www.protectionunit.com/fr/category/news/"
+        },
+        {
+          "service": "drones",
+          "quote": "Nos solutions de prévention, de contrôle et de surveillance humaine peuvent encore gagner en efficacité avec notre large gamme de drones.",
+          "url": "https://www.protectionunit.com/fr/gardiennage/drones/"
+        }
+      ],
+      "drone": {
+        "offered": "yes",
+        "quote": "Il peut également être utilisé pour des vols de surveillance, des levées de doute et des rondes programmées le tout avec une émission zéro carbone.",
+        "url": "https://www.protectionunit.com/fr/gardiennage/drones/"
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Infrabel (datacenter Alpha Cloud)",
+          "sector": "data_centre",
+          "quote": "Buyer: Infrabel sa (BEL), Sint-Gillis Published: 2026-09-15 Awarded to: Protection Unit",
+          "url": "https://ted.europa.eu/en/notice/-/detail/634973-2026",
+          "date": "2026-09"
+        },
+        {
+          "name": "Sibelga",
+          "sector": "utilities",
+          "quote": "Buyer: Sibelga (BEL), Bruxelles Published: 2026-09-24 Estimated value: 8000000 EUR Awarded to: Seris SECURITY; SECURITAS; PROTECTION UNIT",
+          "url": "https://ted.europa.eu/en/notice/-/detail/659468-2026",
+          "date": "2026-09"
+        },
+        {
+          "name": "Ville de Bruxelles",
+          "sector": "government",
+          "quote": "Buyer: Bruxelles (BEL), Brussel Published: 2026-09-04 Awarded to: PROTECTION UNIT",
+          "url": "https://ted.europa.eu/en/notice/-/detail/610424-2026",
+          "date": "2026-09"
+        },
+        {
+          "name": "Université de Namur",
+          "sector": "education",
+          "quote": "Buyer: Université de Namur (BEL), Namur Published: 2026-08-03 Awarded to: PROTECTION UNIT",
+          "url": "https://ted.europa.eu/en/notice/-/detail/535780-2026",
+          "date": "2026-08"
+        },
+        {
+          "name": "Gassco (Zeebrugge)",
+          "sector": "energy",
+          "quote": "Buyer: Gassco AS (BEL), Zeebrugge Published: 2026-06-01 Estimated value: 2850000.00 EUR Awarded to: PROTECTION UNIT",
+          "url": "https://ted.europa.eu/en/notice/-/detail/372097-2026",
+          "date": "2026-06"
+        },
+        {
+          "name": "Université de Liège",
+          "sector": "education",
+          "quote": "Buyer: Université de Liège (BEL), Liège Published: 2026-05-26 Awarded to: SECURITAS sa; PROTECTION UNIT srl",
+          "url": "https://ted.europa.eu/en/notice/-/detail/355261-2026",
+          "date": "2026-05"
+        },
+        {
+          "name": "Brussels South Charleroi Airport Security",
+          "sector": "airport",
+          "quote": "Buyer: Brussels South Charleroi Airport Security (BEL), Gosselies Published: 2026-03-03 Awarded to: G4S AVIATION SECURITY; PROTECTION UNIT",
+          "url": "https://ted.europa.eu/en/notice/-/detail/145180-2026",
+          "date": "2026-03"
+        },
+        {
+          "name": "Square Brussels Convention Centre",
+          "sector": "events",
+          "quote": "Nous sommes fiers et honorés d’annoncer que le SQUARE BRUSSELS CONVENTION CENTRE a renouvelé sa confiance à Protection UNIT pour deux années consécutives.",
+          "url": "https://www.protectionunit.com/fr/square-brussels-convention-centre-renews-renouvelle-son-contrat-avec-protection-unit/",
+          "date": "2024-02"
+        },
+        {
+          "name": "Hôpital Universitaire de Bruxelles (HUB)",
+          "sector": "healthcare",
+          "quote": "La société Protection UNIT vient de signer le prolongement de son contrat portant sur la sécurité de l’Hôpital Universitaire de Bruxelles (HUB) pour une durée de 4 ans.",
+          "url": "https://www.protectionunit.com/fr/protection-unit-conforte-sa-place-de-reference-dans-le-secteur-hospitalier/",
+          "date": "2023-12"
+        },
+        {
+          "name": "Liège Airport",
+          "sector": "airport",
+          "quote": "C’est officiel, Protection UNIT est le nouvel opérateur pour les services de surveillance et de contrôle de l’aéroport de Liège.",
+          "url": "https://www.protectionunit.com/fr/la-surete-de-liege-airport-confiee-a-protection-unit-2/",
+          "date": "2020-02"
+        }
+      ],
+      "droneClients": [
+        {
+          "name": "Police de Knokke (Zoute Grand Prix)",
+          "sector": "government",
+          "quote": "Le week-end du 5 au 7 octobre, la police de Knokke a sollicité l’aide de notre département Sky UNIT et de son drone Security system, et ce à l’occasion de la 8èmeédition du prestigieux Zoute Grand Prix.",
+          "url": "https://www.protectionunit.com/fr/la-police-de-knokke-fait-appel-a-sky-unit-pour-le-zoute-grand-prix/",
+          "date": "2018-10"
+        }
+      ],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/145180-2026",
+        "https://ted.europa.eu/en/notice/-/detail/355261-2026",
+        "https://ted.europa.eu/en/notice/-/detail/372097-2026",
+        "https://ted.europa.eu/en/notice/-/detail/508839-2026",
+        "https://ted.europa.eu/en/notice/-/detail/535780-2026",
+        "https://ted.europa.eu/en/notice/-/detail/610424-2026",
+        "https://ted.europa.eu/en/notice/-/detail/634973-2026",
+        "https://ted.europa.eu/en/notice/-/detail/659468-2026",
+        "https://ted.europa.eu/en/notice/-/detail/805066-2026",
+        "https://www.protectionunit.com/en/guarding/drones/",
+        "https://www.protectionunit.com/espace-securise",
+        "https://www.protectionunit.com/fr/",
+        "https://www.protectionunit.com/fr/1-agent-de-gardiennage-mobile/",
+        "https://www.protectionunit.com/fr/1-agent-de-gardiennage/",
+        "https://www.protectionunit.com/fr/1-formations-agent-de-securite/",
+        "https://www.protectionunit.com/fr/1-gardiennage-statique/",
+        "https://www.protectionunit.com/fr/1-gardiennage-virtuel/",
+        "https://www.protectionunit.com/fr/1-telesurveillance/",
+        "https://www.protectionunit.com/fr/2-agent-de-gardiennage-mobile/",
+        "https://www.protectionunit.com/fr/2-agent-de-gardiennage/",
+        "https://www.protectionunit.com/fr/2-formations-agent-de-securite/",
+        "https://www.protectionunit.com/fr/2-gardiennage-statique/",
+        "https://www.protectionunit.com/fr/2-gardiennage-virtuel/",
+        "https://www.protectionunit.com/fr/2-telesurveillance/",
+        "https://www.protectionunit.com/fr/3-agent-de-gardiennage-mobile/",
+        "https://www.protectionunit.com/fr/3-agent-de-gardiennage/",
+        "https://www.protectionunit.com/fr/3-gardiennage-statique/",
+        "https://www.protectionunit.com/fr/3-gardiennage-virtuel/",
+        "https://www.protectionunit.com/fr/3-telesurveillance/",
+        "https://www.protectionunit.com/fr/4-agent-de-gardiennage-mobile/",
+        "https://www.protectionunit.com/fr/4-agent-de-gardiennage/",
+        "https://www.protectionunit.com/fr/4-formations-agent-de-securite/",
+        "https://www.protectionunit.com/fr/4-gardiennage-statique/",
+        "https://www.protectionunit.com/fr/4-gardiennage-virtuel/",
+        "https://www.protectionunit.com/fr/4-telesurveillance/",
+        "https://www.protectionunit.com/fr/actualite/",
+        "https://www.protectionunit.com/fr/category/news/",
+        "https://www.protectionunit.com/fr/client-xperience-by-protection-unit-liege-airport/",
+        "https://www.protectionunit.com/fr/de-nouveaux-clients-dans-la-logistique-pour-protection-unit/",
+        "https://www.protectionunit.com/fr/events-pu/",
+        "https://www.protectionunit.com/fr/formations-gardiennage/",
+        "https://www.protectionunit.com/fr/gardiennage",
+        "https://www.protectionunit.com/fr/gardiennage/",
+        "https://www.protectionunit.com/fr/gardiennage/drones/",
+        "https://www.protectionunit.com/fr/jobs-3/",
+        "https://www.protectionunit.com/fr/jobs/",
+        "https://www.protectionunit.com/fr/la-federation-wallonie-bruxelles-un-client-satisfait/",
+        "https://www.protectionunit.com/fr/la-police-de-knokke-fait-appel-a-sky-unit-pour-le-zoute-grand-prix/",
+        "https://www.protectionunit.com/fr/la-surete-de-liege-airport-confiee-a-protection-unit-2/",
+        "https://www.protectionunit.com/fr/liege-airport-le-formidable-travail-de-nos-agents-aeroportuaires/",
+        "https://www.protectionunit.com/fr/protection-unit-conforte-sa-place-de-reference-dans-le-secteur-hospitalier/",
+        "https://www.protectionunit.com/fr/protection-unit-partenaire-de-drone-days-2020/",
+        "https://www.protectionunit.com/fr/protection-unit-prend-ses-quartiers-a-drone-port/",
+        "https://www.protectionunit.com/fr/protection-unit-remporte-le-contrat-edd-a-charleroi-airport/",
+        "https://www.protectionunit.com/fr/protection-unit-se-dote-dun-nouveau-drone-revolutionnaire/",
+        "https://www.protectionunit.com/fr/services/",
+        "https://www.protectionunit.com/fr/square-brussels-convention-centre-renews-renouvelle-son-contrat-avec-protection-unit/",
+        "https://www.protectionunit.com/fr/telesurveillance/",
+        "https://www.protectionunit.com/fr/une-premiere-en-europe-pour-le-departement-drones-de-protection-unit/",
+        "https://www.protectionunit.com/nl/bewaking/drones/"
+      ],
+      "notes": "Drone department Sky UNIT / Drones UNIT. Wording is 'automatische rondes' (nl) / 'automatic patrols' (en) / 'rondes programmées' (fr), and a tethered drone ('drone filaire', 2019): no 'autonome', dock or drone-in-a-box words, so autonomous and docked are not_found. 'Une première en Europe' news (2022-02-28, drone night mission for 'une société publique de renom') only loaded its footer; the client is not named on the news list. Liège Airport article lists 'drones et solutions anti-drones' among its bid points. Site shared with Protection Unit Events and Protection Unit Flanders. Older clients on its own news pages, left out to keep the 10 newest: H. Essers and Eddie Stobart (logistics, Genk, 2018-09), Fédération Wallonie-Bruxelles (2020-01), Cliniques Universitaires Saint-Luc, CHU de Liège and other hospitals (listed 2023-12), Lycée Français and ULB (renewals, undated). Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Verisure NV",
+      "website": "https://www.verisure.be/",
+      "services": [
+        {
+          "service": "alarm_receiving_centre",
+          "quote": "Bescherming tegen inbraak, brand en noodsituaties met bewaking 24/7 via een bemande meldkamer op afstand.",
+          "url": "https://www.verisure.be/nl/alarm-bedrijf"
+        },
+        {
+          "service": "intruder_alarms",
+          "quote": "Draadloos alarmsysteem met 24/7 bewaking door gecertificeerde agenten, met directe verbinding naar politie, brandweer en ambulance.",
+          "url": "https://www.verisure.be/nl/alarmsysteem-woning"
+        },
+        {
+          "service": "remote_video_monitoring",
+          "quote": "Met Verisure® Active Defence, de nieuwe outdoor video detector die verbonden is met onze alarmcentrale, worden uw tuin, koer of terras een beschermd gebied.",
+          "url": "https://www.verisure.be/nl"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://www.verisure.be/fr/guide-securite/voitures-connectees-et-autonomes-nous-devenons-plus-intelligents-sur-la-route-aussi",
+        "https://www.verisure.be/nl",
+        "https://www.verisure.be/nl/Persoonlijkdatabeheer",
+        "https://www.verisure.be/nl/alarm-appartementen",
+        "https://www.verisure.be/nl/alarm-bedrijf",
+        "https://www.verisure.be/nl/alarm-dieren",
+        "https://www.verisure.be/nl/alarm-familie-tieners",
+        "https://www.verisure.be/nl/alarm-op-maat-funnel",
+        "https://www.verisure.be/nl/alarm-senioren",
+        "https://www.verisure.be/nl/alarmsysteem-woning",
+        "https://www.verisure.be/nl/bescherming-inbraak-brand-noodgevallen",
+        "https://www.verisure.be/nl/beveiliging-nieuw-huis",
+        "https://www.verisure.be/nl/bpostklant",
+        "https://www.verisure.be/nl/innovaties2027",
+        "https://www.verisure.be/nl/klantenzone",
+        "https://www.verisure.be/nl/klantenzone/contact",
+        "https://www.verisure.be/nl/klantenzone/deurbel",
+        "https://www.verisure.be/nl/klantenzone/facturen",
+        "https://www.verisure.be/nl/klantenzone/functies",
+        "https://www.verisure.be/nl/klantenzone/guardian",
+        "https://www.verisure.be/nl/klantenzone/home-sos",
+        "https://www.verisure.be/nl/klantenzone/my-pages",
+        "https://www.verisure.be/nl/klantenzone/producten",
+        "https://www.verisure.be/nl/klantenzone/smartdot",
+        "https://www.verisure.be/nl/klantenzone/startag",
+        "https://www.verisure.be/nl/klantenzone/voicebox",
+        "https://www.verisure.be/nl/klantenzone/voicepad",
+        "https://www.verisure.be/nl/klantenzone/wi-fi",
+        "https://www.verisure.be/nl/klantenzone/zoom",
+        "https://www.verisure.be/nl/lp/alarm-dieren",
+        "https://www.verisure.be/nl/lp/alarm-senioren",
+        "https://www.verisure.be/nl/lp/personas-social",
+        "https://www.verisure.be/nl/lp/social-general",
+        "https://www.verisure.be/nl/nieuw-alarm",
+        "https://www.verisure.be/nl/nieuws-over-de-arlo-geconnecteerde-deurbel",
+        "https://www.verisure.be/nl/over-ons",
+        "https://www.verisure.be/nl/over-ons/hoofdzetel",
+        "https://www.verisure.be/nl/pers",
+        "https://www.verisure.be/nl/securitas-direct",
+        "https://www.verisure.be/nl/zoveel-meer-dan-een-alarm"
+      ],
+      "notes": "Home and small-business monitored alarms only; no drone, dock or autonomous words in 40 verisure.be pages read (the 'autonomes' hit is a guide about self-driving cars). No named business clients. Site shared with Verisure Security BV."
+    },
+    {
+      "name": "G4S Aviation Security NV",
+      "website": "https://www.g4s.com/nl-be",
+      "services": [
+        {
+          "service": "aviation_security",
+          "quote": "G4S verzorgt de beveiliging van de luchthavens van Brussel en Charleroi.",
+          "url": "https://www.g4s.com/nl-be/media/newsroom/2024/06/10/g4s-aviation"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Brussels South Charleroi Airport Security",
+          "sector": "airport",
+          "quote": "Buyer: Brussels South Charleroi Airport Security (BEL), Gosselies Published: 2026-03-03 Awarded to: G4S AVIATION SECURITY",
+          "url": "https://ted.europa.eu/en/notice/-/detail/145180-2026",
+          "date": "2026-03"
+        },
+        {
+          "name": "Brussels Airport",
+          "sector": "airport",
+          "quote": "Op Brussels Airport zorgt G4S voor de controle van passagiers, hun bagage, personeel en goederen",
+          "url": "https://www.g4s.com/nl-be/media/newsroom/2024/06/10/g4s-aviation",
+          "date": "2024-06"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/145180-2026",
+        "https://www.g4s.com/nl-be/media/newsroom/2017/01/13/brussels-airport",
+        "https://www.g4s.com/nl-be/media/newsroom/2024/04/24/persbericht-aviation",
+        "https://www.g4s.com/nl-be/media/newsroom/2024/06/10/g4s-aviation",
+        "https://www.g4s.com/nl-be/media/newsroom/2026/05/21/students-aviation"
+      ],
+      "notes": "The G4S aviation news says 'G4S' (not the legal company); airport work is placed on G4S Aviation Security NV by activity. TED 145180-2026 (Charleroi airport civil-aviation security) names 'G4S AVIATION SECURITY' as winner. Brussels Airport: about 1,000 G4S guards at Zaventem (press release 2024-04-24). No drone words on the aviation pages. g4s.com read through Firecrawl (bot check). Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "SERIS Security NV",
+      "website": "https://www.seris.be/",
+      "services": [
+        {
+          "service": "static_guarding",
+          "quote": "De constante aanwezigheid van onze bewakingsagenten creëert niet alleen een sterk afschrikkend effect, maar ondersteunt ook actief de naleving van interne veiligheidsprocedures binnen uw organisatie.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/statische-bewaking"
+        },
+        {
+          "service": "access_control",
+          "quote": "Daarnaast kunnen onze agenten flexibel worden ingezet voor onder andere toegangscontrole en ontvangstprocedures, volledig afgestemd op uw specifieke noden.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/statische-bewaking"
+        },
+        {
+          "service": "mobile_patrol",
+          "quote": "Met onze mobiele bewaking biedt SERIS een flexibele en efficiënte oplossing om de bewaking van uw gebouw en terreinen te waarborgen.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/mobiele-bewaking"
+        },
+        {
+          "service": "alarm_response",
+          "quote": "Bij een melding stuurt onze erkende meldkamer direct een agent ter plaatse om de situatie te beoordelen en passende actie te ondernemen.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/mobiele-bewaking"
+        },
+        {
+          "service": "alarm_receiving_centre",
+          "quote": "Onze erkende alarmcentrale is 24/7 bemand door vergunde operatoren die onmiddellijk reageren op noodsituaties, inbraakmeldingen, brandalarmen en andere incidenten.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/monitoring"
+        },
+        {
+          "service": "drones",
+          "quote": "Onze drones worden bediend door gecertificeerde en ervaren piloten, die volledig getraind zijn in zowel drone-operaties als beveiligingsprotocollen.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/drones"
+        }
+      ],
+      "drone": {
+        "offered": "yes",
+        "quote": "Perimeterbewaking: een drone kan snel en grondig grote terreinen monitoren, ongeacht de omvang of toegankelijkheid.",
+        "url": "https://www.seris.be/nl/diensten-oplossingen/drones"
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Sibelga",
+          "sector": "utilities",
+          "quote": "Buyer: Sibelga (BEL), Bruxelles Published: 2026-09-24 Estimated value: 8000000 EUR Awarded to: Seris SECURITY",
+          "url": "https://ted.europa.eu/en/notice/-/detail/659468-2026",
+          "date": "2026-09"
+        },
+        {
+          "name": "Vlaamse Overheid",
+          "sector": "government",
+          "quote": "Buyer: Vlaamse Overheid (BEL), Brussel Published: 2025-12-11 Awarded to: G4S SECURE SOLUTIONS; Seris SECURITY",
+          "url": "https://ted.europa.eu/en/notice/-/detail/821683-2025",
+          "date": "2025-12"
+        },
+        {
+          "name": "FOD Binnenlandse Zaken / SPF Intérieur",
+          "sector": "government",
+          "quote": "Buyer: SPF Intérieur (BEL), Brussel Published: 2025-11-14 Awarded to: SERIS Security",
+          "url": "https://ted.europa.eu/en/notice/-/detail/756805-2025",
+          "date": "2025-11"
+        },
+        {
+          "name": "Ministerie van Defensie",
+          "sector": "government",
+          "quote": "Buyer: Ministère de la Défense (BEL), Evere Published: 2025-04-25 Awarded to: SERIS Security",
+          "url": "https://ted.europa.eu/en/notice/-/detail/269403-2025",
+          "date": "2025-04"
+        },
+        {
+          "name": "Rijksdienst voor Jaarlijkse Vakantie (RJV/ONVA)",
+          "sector": "government",
+          "quote": "Buyer: Office National des Vacances Annuelles (BEL), Brussel Published: 2024-06-10 Awarded to: Seris SECURITY",
+          "url": "https://ted.europa.eu/en/notice/-/detail/342132-2024",
+          "date": "2024-06"
+        },
+        {
+          "name": "Nationale Loterij",
+          "sector": "other",
+          "quote": "Buyer: Loterie Nationale S.A. de droit public (BEL), Etterbeek Published: 2024-02-05 Awarded to: Seris Security SA",
+          "url": "https://ted.europa.eu/en/notice/-/detail/75493-2024",
+          "date": "2024-02"
+        },
+        {
+          "name": "Vrije Universiteit Brussel (VUB) and UZ Brussel",
+          "sector": "education",
+          "quote": "Buyer: Vrije Universiteit Brussel (BEL), Brussel Published: 2023-12-08 Awarded to: SERIS SECURITY NV",
+          "url": "https://ted.europa.eu/en/notice/-/detail/746623-2023",
+          "date": "2023-12"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://seris-group.com/en/s-drones-people-and-technology-go-hand-hand",
+        "https://ted.europa.eu/en/notice/-/detail/269403-2025",
+        "https://ted.europa.eu/en/notice/-/detail/342132-2024",
+        "https://ted.europa.eu/en/notice/-/detail/659468-2026",
+        "https://ted.europa.eu/en/notice/-/detail/746623-2023",
+        "https://ted.europa.eu/en/notice/-/detail/75493-2024",
+        "https://ted.europa.eu/en/notice/-/detail/756805-2025",
+        "https://ted.europa.eu/en/notice/-/detail/821683-2025",
+        "https://www.seris.be/nl",
+        "https://www.seris.be/nl/about",
+        "https://www.seris.be/nl/about/amarante",
+        "https://www.seris.be/nl/about/esg",
+        "https://www.seris.be/nl/about/seris-group",
+        "https://www.seris.be/nl/about/seris-waarden",
+        "https://www.seris.be/nl/diensten-oplossingen",
+        "https://www.seris.be/nl/diensten-oplossingen/academy",
+        "https://www.seris.be/nl/diensten-oplossingen/drones",
+        "https://www.seris.be/nl/diensten-oplossingen/iaas",
+        "https://www.seris.be/nl/diensten-oplossingen/logistics",
+        "https://www.seris.be/nl/diensten-oplossingen/mobiele-bewaking",
+        "https://www.seris.be/nl/diensten-oplossingen/monitoring",
+        "https://www.seris.be/nl/diensten-oplossingen/statische-bewaking",
+        "https://www.seris.be/nl/diensten-oplossingen/technology",
+        "https://www.seris.be/nl/industrieen",
+        "https://www.seris.be/nl/industrieen/banking",
+        "https://www.seris.be/nl/industrieen/healthcare",
+        "https://www.seris.be/nl/industrieen/high-risk",
+        "https://www.seris.be/nl/industrieen/industrial",
+        "https://www.seris.be/nl/industrieen/logistics",
+        "https://www.seris.be/nl/industrieen/maritime",
+        "https://www.seris.be/nl/industrieen/pharma",
+        "https://www.seris.be/nl/industrieen/public",
+        "https://www.seris.be/nl/industrieen/retail",
+        "https://www.seris.be/nl/jobs",
+        "https://www.seris.be/nl/nieuws",
+        "https://www.seris.be/nl/nieuws/nieuwe-koninklijk-besluit-brengt-verschillende-wijzigingen-aan-de-opleidingsvereisten",
+        "https://www.seris.be/nl/nieuws/wat-verandert-er-door-het-nieuwe-strafwetboek-voor-de-private-veiligheidssector",
+        "https://www.seris.be/nl/nieuws/wijziging-van-kb-over-uitoefening-van-bewakingsactiviteiten-met-honden",
+        "https://www.seris.be/nl/total-security-concept"
+      ],
+      "notes": "Drone service is piloted (\"bediend door gecertificeerde en ervaren piloten\"); no dock or autonomous wording on seris.be or the group's S-Drones article (2022-05-06, https://seris-group.com/en/s-drones-people-and-technology-go-hand-hand). No named clients on seris.be (sector pages only: maritime, pharma, healthcare, retail, industrial, logistics, banking, public). seris.be has no sitemap.xml; pages found from the homepage links. Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Chubb Somati Systems NV",
+      "website": "https://somatisystems.com",
+      "services": [
+        {
+          "service": "fire_systems",
+          "quote": "Leveraging its expertise, Chubb Somati Systems provides practical and reliable solutions, ranging from fire detection and suppression systems to electronic security, including anti-intrusion measures and CCTV applications.",
+          "url": "https://bdia.be/partners/chubb-somati-systems-nv/"
+        },
+        {
+          "service": "intruder_alarms",
+          "quote": "Leveraging its expertise, Chubb Somati Systems provides practical and reliable solutions, ranging from fire detection and suppression systems to electronic security, including anti-intrusion measures and CCTV applications.",
+          "url": "https://bdia.be/partners/chubb-somati-systems-nv/"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Met een camerasysteem voor uw bedrijf of instelling kunt u meer dan beelden bekijken en opnemen.",
+          "url": "https://chubbsomatisystems.be/nl/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Associatie KU Leuven",
+          "sector": "education",
+          "quote": "Buyer: Associatie KU Leuven (BEL), Leuven Published: 2026-05-26 Awarded to: CHUBB SOMATI SYSTEMS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/356502-2026",
+          "date": "2026-05"
+        },
+        {
+          "name": "Commune d'Ixelles / Gemeente Elsene",
+          "sector": "government",
+          "quote": "Buyer: Commune d'Ixelles - Gemeente Elsene (BEL), Elsene Published: 2026-03-16 Awarded to: Etablissements Vanlofveld; CHUBB SOMATI SYSTEMS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/181194-2026",
+          "date": "2026-03"
+        },
+        {
+          "name": "Associatie KU Leuven (fire detection framework)",
+          "sector": "education",
+          "quote": "Buyer: Associatie KU Leuven - Bio-Incubator - Instituut voor Tropische Geneeskunde - Centrum voor Levende Talen (BEL), Leuven Published: 2025-05-26 Awarded to: Alertis NV; Chubb Somati Systems",
+          "url": "https://ted.europa.eu/en/notice/-/detail/339154-2025",
+          "date": "2025-05"
+        },
+        {
+          "name": "Noord Natie Terminals",
+          "sector": "port",
+          "quote": "Uitbreiding Noord Natie Terminals met een volledig brandveiligheidsconcept.",
+          "url": "https://chubbsomatisystems.be/nl/",
+          "date": "2025-03"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://bdia.be/partners/chubb-somati-systems-nv/",
+        "https://chubbsomatisystems.be/nl/",
+        "https://somatisystems.com",
+        "https://ted.europa.eu/en/notice/-/detail/181194-2026",
+        "https://ted.europa.eu/en/notice/-/detail/339154-2025",
+        "https://ted.europa.eu/en/notice/-/detail/356502-2026"
+      ],
+      "notes": "somatisystems.com and chubb.be sit behind a Cloudflare check for plain fetches; the current site is chubbsomatisystems.be (read through Firecrawl) and the BDIA partner page. Since 1 July 2025 Chubb Security Systems bv is merged into this company ('Vanaf 1 juli 2025 vormen Chubb Somati Systems nv en Chubb Security Systems bv samen één organisatie onder de naam Chubb Somati Systems nv.'). Customer-story pages ('Klantverhalen') were not reachable as separate pages. No drone words. Nike Kwaadmechelen news (sprinkler fire) does not say Chubb installed it, so not used. Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "SERIS Technology NV",
+      "website": "https://www.seris.be/",
+      "services": [
+        {
+          "service": "cctv_installation",
+          "quote": "Dankzij deze innovatieve technologieën voor videobewaking, toegangscontrole en brand- en inbraakdetectie, bieden we complete beveiligingsoplossingen aan die zowel de veiligheid als de efficiëntie verhogen binnen uw organisatie.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/technology"
+        },
+        {
+          "service": "access_control",
+          "quote": "Dankzij deze innovatieve technologieën voor videobewaking, toegangscontrole en brand- en inbraakdetectie, bieden we complete beveiligingsoplossingen aan die zowel de veiligheid als de efficiëntie verhogen binnen uw organisatie.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/technology"
+        },
+        {
+          "service": "intruder_alarms",
+          "quote": "Dankzij deze innovatieve technologieën voor videobewaking, toegangscontrole en brand- en inbraakdetectie, bieden we complete beveiligingsoplossingen aan die zowel de veiligheid als de efficiëntie verhogen binnen uw organisatie.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/technology"
+        },
+        {
+          "service": "fire_systems",
+          "quote": "Dankzij deze innovatieve technologieën voor videobewaking, toegangscontrole en brand- en inbraakdetectie, bieden we complete beveiligingsoplossingen aan die zowel de veiligheid als de efficiëntie verhogen binnen uw organisatie.",
+          "url": "https://www.seris.be/nl/diensten-oplossingen/technology"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Infrabel",
+          "sector": "transport",
+          "quote": "Buyer: Infrabel sa (BEL), Saint-Gilles Published: 2026-01-19 Awarded to: SERIS TECHNOLOGY",
+          "url": "https://ted.europa.eu/en/notice/-/detail/34852-2026",
+          "date": "2026-01"
+        },
+        {
+          "name": "Institut National des Radioéléments (IRE)",
+          "sector": "healthcare",
+          "quote": "Buyer: Institut National des radioéléments (BEL), Fleurus Published: 2025-12-10 Awarded to: SERIS TECHNOLOGY",
+          "url": "https://ted.europa.eu/en/notice/-/detail/819676-2025",
+          "date": "2025-12"
+        },
+        {
+          "name": "Infrabel",
+          "sector": "transport",
+          "quote": "Buyer: Infrabel sa (BEL), Sint-Gillis Published: 2025-06-20 Awarded to: SERIS TECHNOLOGY",
+          "url": "https://ted.europa.eu/en/notice/-/detail/400780-2025",
+          "date": "2025-06"
+        },
+        {
+          "name": "Nationale Bank van België",
+          "sector": "government",
+          "quote": "Buyer: Banque nationale de Belgique (BEL), Brussel Published: 2023-10-27 Estimated value: 1900000 EUR Awarded to: Seris Technology",
+          "url": "https://ted.europa.eu/en/notice/-/detail/657725-2023",
+          "date": "2023-10"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://seris-group.com/en/s-drones-people-and-technology-go-hand-hand",
+        "https://ted.europa.eu/en/notice/-/detail/34852-2026",
+        "https://ted.europa.eu/en/notice/-/detail/400780-2025",
+        "https://ted.europa.eu/en/notice/-/detail/600080-2025",
+        "https://ted.europa.eu/en/notice/-/detail/657725-2023",
+        "https://ted.europa.eu/en/notice/-/detail/819676-2025",
+        "https://www.seris.be/nl",
+        "https://www.seris.be/nl/about",
+        "https://www.seris.be/nl/about/amarante",
+        "https://www.seris.be/nl/about/esg",
+        "https://www.seris.be/nl/about/seris-group",
+        "https://www.seris.be/nl/about/seris-waarden",
+        "https://www.seris.be/nl/diensten-oplossingen",
+        "https://www.seris.be/nl/diensten-oplossingen/academy",
+        "https://www.seris.be/nl/diensten-oplossingen/drones",
+        "https://www.seris.be/nl/diensten-oplossingen/iaas",
+        "https://www.seris.be/nl/diensten-oplossingen/logistics",
+        "https://www.seris.be/nl/diensten-oplossingen/mobiele-bewaking",
+        "https://www.seris.be/nl/diensten-oplossingen/monitoring",
+        "https://www.seris.be/nl/diensten-oplossingen/statische-bewaking",
+        "https://www.seris.be/nl/diensten-oplossingen/technology",
+        "https://www.seris.be/nl/industrieen",
+        "https://www.seris.be/nl/industrieen/banking",
+        "https://www.seris.be/nl/industrieen/healthcare",
+        "https://www.seris.be/nl/industrieen/high-risk",
+        "https://www.seris.be/nl/industrieen/industrial",
+        "https://www.seris.be/nl/industrieen/logistics",
+        "https://www.seris.be/nl/industrieen/maritime",
+        "https://www.seris.be/nl/industrieen/pharma",
+        "https://www.seris.be/nl/industrieen/public",
+        "https://www.seris.be/nl/industrieen/retail",
+        "https://www.seris.be/nl/jobs",
+        "https://www.seris.be/nl/nieuws",
+        "https://www.seris.be/nl/nieuws/nieuwe-koninklijk-besluit-brengt-verschillende-wijzigingen-aan-de-opleidingsvereisten",
+        "https://www.seris.be/nl/nieuws/wat-verandert-er-door-het-nieuwe-strafwetboek-voor-de-private-veiligheidssector",
+        "https://www.seris.be/nl/nieuws/wijziging-van-kb-over-uitoefening-van-bewakingsactiviteiten-met-honden",
+        "https://www.seris.be/nl/total-security-concept"
+      ],
+      "notes": "Shares seris.be with SERIS Security NV; the site does not split services by legal company, so only the Technology page is used here. The SERIS drone service (seris.be/nl/diensten-oplossingen/drones) is placed on SERIS Security NV; the homepage lists drones among technologies (\"camerabewaking, toegangscontrole, detectiesystemen (inbraak en brand), drones\") without naming the company that runs them. No named clients found. Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Securitas Transport Aviation Security NV",
+      "website": "https://www.securitas.be/",
+      "services": [
+        {
+          "service": "aviation_security",
+          "quote": "Wij leveren screening, toegangscontrole en monitoring voor passagiersprocessen, cargo-operaties en luchtvrachtfaciliteiten.",
+          "url": "https://www.securitas.be/beveiligingsoplossingen/per-sector/luchtvaart/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Brussels Airport Company",
+          "sector": "airport",
+          "quote": "Buyer: Brussels Airport Company nv (BEL), Zaventem Published: 2026-10-16 Awarded to: EQUANS Services; SECURITAS TRANSPORT AVIATION SECURITY",
+          "url": "https://ted.europa.eu/en/notice/-/detail/717564-2026",
+          "date": "2026-10"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/717564-2026",
+        "https://www.securitas.be/",
+        "https://www.securitas.be/beveiligingsoplossingen/per-sector/luchtvaart/",
+        "https://www.securitas.be/over-securitas/"
+      ],
+      "notes": "securitas.be is shared by all Belgian Securitas companies; only the aviation sector page is used here. The Brussels Airport Company award (TED 717564-2026, helpdesk Infrastructure & Facilities, shared with EQUANS Services) is quoted from TED's own notice fields as rendered by the app's TED collector (scripts/research/ted-save.mts); the TED web page itself answers a bot check (HTTP 202). No drone wording for aviation."
+    },
+    {
+      "name": "Verisure Security BV",
+      "website": "https://www.verisure.be/",
+      "services": [
+        {
+          "service": "intruder_alarms",
+          "quote": "Installatie doorgaans binnen 24 uur, zonder ingrijpende werken, door een adviseur van Verisure.",
+          "url": "https://www.verisure.be/nl/alarm-bedrijf"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://www.verisure.be/nl",
+        "https://www.verisure.be/nl/alarm-bedrijf",
+        "https://www.verisure.be/nl/alarmsysteem-woning"
+      ],
+      "notes": "Alarm-system licence holder of the Verisure group in Belgium; shares verisure.be with Verisure NV, which does not split activities by legal company. No drone words; no named clients."
+    },
+    {
+      "name": "Securitas Technology BV",
+      "website": "https://www.securitas.be/",
+      "services": [
+        {
+          "service": "intruder_alarms",
+          "quote": "Met de inbraakbeveiliging van Securitas beschermt u uw gebouwen, eigendommen en medewerkers met een slimme combinatie van technologie en menselijke opvolging.",
+          "url": "https://www.securitas.be/securitaspro/"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Onze oplossingen voor videobewaking helpen u om uw bedrijf, medewerkers en eigendommen te beschermen met continue visuele controle en snelle interventie bij incidenten.",
+          "url": "https://www.securitas.be/securitaspro/"
+        },
+        {
+          "service": "fire_systems",
+          "quote": "Brandveiligheidsadvies",
+          "url": "https://www.securitas.be/producten-en-diensten/fire-safety-diensten/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Université de Liège",
+          "sector": "education",
+          "quote": "Buyer: Université de Liège (BEL), Liège Published: 2024-02-08 Awarded to: VLV sa; CHARLIER NUMELEC sa; Ets GIUSTI sprl; Securitas Technology srl",
+          "url": "https://ted.europa.eu/en/notice/-/detail/82712-2024",
+          "date": "2024-02"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/497756-2025",
+        "https://ted.europa.eu/en/notice/-/detail/82712-2024",
+        "https://www.securitas.be/producten-en-diensten/fire-safety-diensten/",
+        "https://www.securitas.be/producten-en-diensten/technologie/",
+        "https://www.securitas.be/securitaspro/"
+      ],
+      "notes": "Shared securitas.be site; product pages are SecuritasPro (intrusion, video, SOC). The ULiège notice (82712-2024) is for maintenance of intrusion alarm systems, one of four awardees; TED text rendered as the app's TED collector does (the TED page answers a bot check). Aquafin access-control award (497756-2025) names only 'SECURITAS', so it is not placed on this company. Securitas Technology's group report on drones (Dronewatch, 2026-10-09) is about the group's outlook report, not a Belgian service."
+    },
+    {
+      "name": "G4S Security Systems NV",
+      "website": "https://www.g4s.com/nl-be",
+      "services": [
+        {
+          "service": "intruder_alarms",
+          "quote": "Met de elektronische beveiligingssystemen van G4S beschikt u over de modernste technologie om risico’s snel en accuraat te detecteren.",
+          "url": "https://www.g4s.com/nl-be/our-solutions/technology"
+        },
+        {
+          "service": "fire_systems",
+          "quote": "Brand wordt snel en accuraat gedetecteerd in uw bedrijf.",
+          "url": "https://www.g4s.com/nl-be/our-solutions/technology"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Zorgt voor een compleet overzicht van uw terrein of pand, toegangscontrole, detectie van verdachte personen en het verzamelen van bruikbaar bewijsmateriaal.",
+          "url": "https://www.g4s.com/nl-be/our-solutions/technology"
+        },
+        {
+          "service": "docked_drones",
+          "quote": "La station d’accueil assure le décollage, la collecte de données, l’atterrissage contrôlé et la recharge rapide. Pas besoin de pilote sur place.",
+          "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box"
+        },
+        {
+          "service": "autonomous_drones",
+          "quote": "Découvrez comment la technologie autonome Drone-in-a-Box (DiaB) associée à la détection active de drone protège votre site 24/7 depuis les airs.",
+          "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box"
+        },
+        {
+          "service": "counter_drone",
+          "quote": "Nos systèmes de détection de drones assurent une défense de votre espace aérien à plusieurs niveaux.",
+          "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box"
+        },
+        {
+          "service": "docked_drones",
+          "quote": "Drone in a box is installed at the plant and can fly automated to the location needed.",
+          "url": "https://www.youtube.com/watch?v=_r42wKHVBXM"
+        }
+      ],
+      "drone": {
+        "offered": "yes",
+        "quote": "Découvrez comment la technologie autonome Drone-in-a-Box (DiaB) associée à la détection active de drone protège votre site 24/7 depuis les airs.",
+        "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box"
+      },
+      "dockedDrone": {
+        "offered": "yes",
+        "quote": "La station d’accueil assure le décollage, la collecte de données, l’atterrissage contrôlé et la recharge rapide. Pas besoin de pilote sur place.",
+        "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box",
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "yes",
+        "quote": "Découvrez comment la technologie autonome Drone-in-a-Box (DiaB) associée à la détection active de drone protège votre site 24/7 depuis les airs.",
+        "url": "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box"
+      },
+      "clients": [
+        {
+          "name": "skeyes",
+          "sector": "airport",
+          "quote": "Buyer: skeyes (BEL), Steenokkerzeel Published: 2026-05-27 Awarded to: G4S SECURITY SYSTEMS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/361457-2026",
+          "date": "2026-05"
+        },
+        {
+          "name": "Stad Brugge (security centre platform)",
+          "sector": "government",
+          "quote": "Buyer: Brugge (BEL), Brugge Published: 2025-05-16 Estimated value: 831537.15 EUR Awarded to: G4S SECURITY SYSTEMS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/317731-2025",
+          "date": "2025-05"
+        }
+      ],
+      "droneClients": [
+        {
+          "name": "Volvo Cars (Ghent plant)",
+          "sector": "manufacturing",
+          "quote": "what we are doing at the site of Volvo Cars in Belgium.",
+          "url": "https://www.youtube.com/watch?v=_r42wKHVBXM",
+          "date": "2026-10"
+        }
+      ],
+      "software": [],
+      "sourcesChecked": [
+        "https://nestgen.org/library/watch/_r42wKHVBXM/",
+        "https://ted.europa.eu/en/notice/-/detail/317731-2025",
+        "https://ted.europa.eu/en/notice/-/detail/361457-2026",
+        "https://www.g4s.com/fr-be/our-solutions/technology/drone-in-a-box",
+        "https://www.g4s.com/nl-be/our-solutions",
+        "https://www.g4s.com/nl-be/our-solutions/technology",
+        "https://www.g4s.com/nl-be/our-solutions/technology/drone-in-a-box",
+        "https://www.youtube.com/watch?v=_r42wKHVBXM"
+      ],
+      "notes": "Drone-in-a-Box is a G4S Belgium 'Beveiligingstechnologie' page (fr-be; the nl-be twin did not render) that names no legal company and no dock maker; recorded here and on G4S Secure Solutions NV. It offers automated patrols ('Patrouilles automatisées'), alarm verification, and drone detection. Clients from TED notices naming 'G4S SECURITY SYSTEMS' (maintenance of security equipment). g4s.com read through Firecrawl (bot check). NestGen session (YouTube, uploaded 2026-10-29) 'How G4S Is Modernizing Security Operations Using Docked Drones with DroneDivision': G4S Security Systems Belgium's head of solutions describes a drone-in-a-box at Volvo Cars Ghent, flown from DroneDivision's control centre (two flights a week, technical perimeter checks and car counts) under a 2025 guarding tender with 35 G4S guards on site; 'G4S is a security company but don't have drone pilots', so DroneDivision (partner) owns and flies the drones. No dock maker named in the transcript. Quotes from that video come from its transcript (the app saves a video's captions as its text). Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Maat Security",
+      "website": "https://www.maatsecurity.be/",
+      "services": [
+        {
+          "service": "static_guarding",
+          "quote": "Onze bewakingsagenten zijn met hun communicatieve vaardigheden getraind om klanten, leveranciers, chauffeurs, dokwerkers, personeel, etc. op een vriendelijke wijze te ontvangen.",
+          "url": "https://www.maatsecurity.be/sectoren/haven/"
+        },
+        {
+          "service": "mobile_patrol",
+          "quote": "Onze mobiele bewakingsagenten zijn getraind om nauwgezet preventieve controlerondes uit te voeren om brand of inbraak te voorkomen",
+          "url": "https://www.maatsecurity.be/sectoren/mobiele/"
+        },
+        {
+          "service": "event_security",
+          "quote": "Ons team van professioneel opgeleide beveiligingsagenten heeft ruime ervaring in crowd management, proactieve beveiliging en hospitality, en staat altijd klaar om een vlekkeloze uitvoering van uw evenement te garanderen.",
+          "url": "https://www.maatsecurity.be/sectoren/evenementenbewaking/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Bobbejaanland",
+          "sector": "events",
+          "quote": "Extra griezel en gruwel tijdens de Halloweennocturnes te Bobbejaandland, maar onze bewakingsagenten stonden volledig paraat om ervoor te zorgen dat de griezelpret ook dit jaar veilig verliep.",
+          "url": "https://www.maatsecurity.be/actueel/maat-zorgt-voor-veilige-griezelpret-met-halloween/",
+          "date": "2025-10"
+        },
+        {
+          "name": "Delhaize (distribution centres Zellik and Ninove)",
+          "sector": "retail",
+          "quote": "Sinds 1 maart 2024 heeft MAAT Security de eer om de bewaking te garanderen op de grote logistieke vestigingen van Delhaize.",
+          "url": "https://www.maatsecurity.be/actueel/maat-security-verwelkomt-45-nieuwe-agenten-door-overname/",
+          "date": "2024-03"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://www.maatsecurity.be/",
+        "https://www.maatsecurity.be/actueel/bobbejaanland-zet-beleving-bezoekers-centraal-in-veiligheidsbeleid/",
+        "https://www.maatsecurity.be/actueel/duurzaamheidsrapport/",
+        "https://www.maatsecurity.be/actueel/kwaliteit-maat-security-weerspiegeld-in-kwaliteitscertificaat-iso-90012015/",
+        "https://www.maatsecurity.be/actueel/maat-organiseert-een-jobdag-retailbewaking-petrochemie-havenbewaking/",
+        "https://www.maatsecurity.be/actueel/maat-security-bereidt-zich-voor-op-verdere-groei/",
+        "https://www.maatsecurity.be/actueel/maat-security-overgenomen-door-sicuritalia/",
+        "https://www.maatsecurity.be/actueel/maat-security-verwelkomt-45-nieuwe-agenten-door-overname/",
+        "https://www.maatsecurity.be/actueel/maat-security-zet-kwaliteit-nog-steeds-op-nummer-een/",
+        "https://www.maatsecurity.be/actueel/maat-volop-in-de-eventwereld/",
+        "https://www.maatsecurity.be/actueel/maat-zorgt-voor-veilige-griezelpret-met-halloween/",
+        "https://www.maatsecurity.be/actueel/maatbeveiliging-bestaat-10-jaar/",
+        "https://www.maatsecurity.be/actueel/veiligheid-en-gezondheid-als-basis-bij-maat-security/",
+        "https://www.maatsecurity.be/fr/actualites/maat-security-privilegie-toujours-la-qualite/",
+        "https://www.maatsecurity.be/fr/actualites/maat-security-repris-par-sicuritalia/",
+        "https://www.maatsecurity.be/fr/actualites/maat-security-se-prepare-pour-la-croissance-future/",
+        "https://www.maatsecurity.be/fr/la-securite-tout-en-etant-convivial/",
+        "https://www.maatsecurity.be/fr/secteurs/commerces/",
+        "https://www.maatsecurity.be/fr/secteurs/domaine-public/",
+        "https://www.maatsecurity.be/fr/secteurs/etablissements-de-soin/",
+        "https://www.maatsecurity.be/fr/secteurs/evenements/",
+        "https://www.maatsecurity.be/fr/secteurs/logistique/",
+        "https://www.maatsecurity.be/fr/secteurs/loisirs/",
+        "https://www.maatsecurity.be/fr/secteurs/mobile/",
+        "https://www.maatsecurity.be/fr/secteurs/ports/",
+        "https://www.maatsecurity.be/fr/solutions/",
+        "https://www.maatsecurity.be/fr/solutions/lapplication-maat/",
+        "https://www.maatsecurity.be/fr/solutions/maat-academy/",
+        "https://www.maatsecurity.be/hospitality-driven-security/",
+        "https://www.maatsecurity.be/maat-events/",
+        "https://www.maatsecurity.be/oplossingen/",
+        "https://www.maatsecurity.be/oplossingen/city-patrol/",
+        "https://www.maatsecurity.be/oplossingen/maat-academy/",
+        "https://www.maatsecurity.be/sectoren/",
+        "https://www.maatsecurity.be/sectoren/evenementenbewaking/",
+        "https://www.maatsecurity.be/sectoren/haven/",
+        "https://www.maatsecurity.be/sectoren/logistiek/",
+        "https://www.maatsecurity.be/sectoren/mobiele/",
+        "https://www.maatsecurity.be/sectoren/publiek/",
+        "https://www.maatsecurity.be/sectoren/retail/",
+        "https://www.maatsecurity.be/sectoren/vrije-tijd/",
+        "https://www.maatsecurity.be/sectoren/zorg/"
+      ],
+      "notes": "No drone, dock or autonomous words on maatsecurity.be. Part of MAAT Group (BE, NL, DE), owned by Sicuritalia since Feb 2023. Bobbejaanland first chose MAAT in 2017 ('kiest voor MAAT Security als securitypartner', 2017-02-03). Sector pages (retail, port, petrochemicals) name no clients. MAAT Events is a sister company."
+    },
+    {
+      "name": "TND Security",
+      "website": "https://www.tnd-group.eu/",
+      "services": [
+        {
+          "service": "static_guarding",
+          "quote": "Of het nu gaat om bedrijven, evenementen, diplomatieke sites of andere — TND Security zorgt voor professionele beveiliging die past bij jouw situatie.",
+          "url": "https://www.tnd-group.eu/tnd-security"
+        },
+        {
+          "service": "mobile_patrol",
+          "quote": "Sleep more soundly thanks to the mobile solution.",
+          "url": "https://www.tnd-group.eu/en/tnd-security/diensten"
+        },
+        {
+          "service": "k9",
+          "quote": "Surveillance with dog",
+          "url": "https://www.tnd-group.eu/en/tnd-security/diensten"
+        },
+        {
+          "service": "close_protection",
+          "quote": "Close protection",
+          "url": "https://www.tnd-group.eu/en/tnd-security/diensten"
+        },
+        {
+          "service": "event_security",
+          "quote": "This year, TND Security also ensured a safe edition of the Pukkelpop festival.",
+          "url": "https://www.tnd-group.eu/en/nieuws/veiligheid-op-pukkelpop-mee-verzekerd-door-tnd-security"
+        },
+        {
+          "service": "alarm_receiving_centre",
+          "quote": "Bij TND DSOC nemen we met vertrouwen en discretie de taken van een meldkamer / alarmcentrale voor onze rekening.",
+          "url": "https://www.tnd-group.eu/tnd-dsoc/diensten"
+        },
+        {
+          "service": "remote_video_monitoring",
+          "quote": "Camerameldingen en verificaties",
+          "url": "https://www.tnd-group.eu/tnd-dsoc/diensten"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Camerasystemen, branddetectie- en inbraakalarmsystemen, toegangscontrolesystemen, voice evacuation systemen en zoveel meer.",
+          "url": "https://www.tnd-group.eu/tnd-technology"
+        },
+        {
+          "service": "drones",
+          "quote": "De groep combineert bewaking op locatie met mobiele interventies, technologie, drones, meldkameractiviteiten en hospitality.",
+          "url": "https://www.tnd-group.eu/en/nieuws/samenwerking-tussen-tnd-group-en-mundo-security-is-beklonken"
+        }
+      ],
+      "drone": {
+        "offered": "yes",
+        "quote": "De groep combineert bewaking op locatie met mobiele interventies, technologie, drones, meldkameractiviteiten en hospitality.",
+        "url": "https://www.tnd-group.eu/en/nieuws/samenwerking-tussen-tnd-group-en-mundo-security-is-beklonken"
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Pukkelpop",
+          "sector": "events",
+          "quote": "This year, TND Security also ensured a safe edition of the Pukkelpop festival. With more than 80 security agents on site, the team provided a discreet yet efficient approach.",
+          "url": "https://www.tnd-group.eu/en/nieuws/veiligheid-op-pukkelpop-mee-verzekerd-door-tnd-security",
+          "date": "2025-06"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://www.tnd-group.eu/",
+        "https://www.tnd-group.eu/en/nieuws/samenwerking-tussen-tnd-group-en-mundo-security-is-beklonken",
+        "https://www.tnd-group.eu/en/nieuws/veiligheid-op-pukkelpop-mee-verzekerd-door-tnd-security",
+        "https://www.tnd-group.eu/en/nieuws/welke-diensten-biedt-uw-beveiligingsbedrijf-aan",
+        "https://www.tnd-group.eu/en/tnd-dsoc/diensten",
+        "https://www.tnd-group.eu/en/tnd-dsoc/testimonials",
+        "https://www.tnd-group.eu/en/tnd-security/diensten",
+        "https://www.tnd-group.eu/fr/nieuws",
+        "https://www.tnd-group.eu/fr/over-ons",
+        "https://www.tnd-group.eu/fr/tnd-dsoc",
+        "https://www.tnd-group.eu/fr/tnd-dsoc/contact",
+        "https://www.tnd-group.eu/fr/tnd-dsoc/diensten",
+        "https://www.tnd-group.eu/fr/tnd-dsoc/kwaliteit",
+        "https://www.tnd-group.eu/fr/tnd-dsoc/nieuws",
+        "https://www.tnd-group.eu/fr/tnd-dsoc/vacatures",
+        "https://www.tnd-group.eu/fr/tnd-security",
+        "https://www.tnd-group.eu/fr/tnd-technology",
+        "https://www.tnd-group.eu/fr/vacatures",
+        "https://www.tnd-group.eu/kumbaja/diensten",
+        "https://www.tnd-group.eu/kumbaja/nieuws",
+        "https://www.tnd-group.eu/kumbaja/vacatures",
+        "https://www.tnd-group.eu/nieuws",
+        "https://www.tnd-group.eu/nieuws/h-l",
+        "https://www.tnd-group.eu/nieuws/k-a",
+        "https://www.tnd-group.eu/nieuws/m-v",
+        "https://www.tnd-group.eu/over-ons",
+        "https://www.tnd-group.eu/over-ons/verzekering",
+        "https://www.tnd-group.eu/tnd-dsoc",
+        "https://www.tnd-group.eu/tnd-dsoc/contact",
+        "https://www.tnd-group.eu/tnd-dsoc/diensten",
+        "https://www.tnd-group.eu/tnd-dsoc/kwaliteit",
+        "https://www.tnd-group.eu/tnd-dsoc/nieuws",
+        "https://www.tnd-group.eu/tnd-dsoc/nieuws/h-l",
+        "https://www.tnd-group.eu/tnd-dsoc/nieuws/k-a",
+        "https://www.tnd-group.eu/tnd-dsoc/nieuws/m-v",
+        "https://www.tnd-group.eu/tnd-dsoc/vacatures",
+        "https://www.tnd-group.eu/tnd-security",
+        "https://www.tnd-group.eu/tnd-security/contact",
+        "https://www.tnd-group.eu/tnd-security/nieuws",
+        "https://www.tnd-group.eu/tnd-technology",
+        "https://www.tnd-group.eu/tnd-technology/nieuws",
+        "https://www.tnd-group.eu/vacatures"
+      ],
+      "notes": "Drones named only as one of the TND group's activities in the Mundo Security takeover news; no drone service page, no dock or autonomous words. 'TND DSOC' is a meldkamer / alarm centre (the DSOC pages describe alarm handling, not drones). Services for TND Technology (camera, fire, intrusion, access control) are on the shared group site. Site partly needs Firecrawl (JavaScript); testimonials pages name no firms."
+    },
+    {
+      "name": "High Security",
+      "website": "https://highsecurity.be/",
+      "services": [
+        {
+          "service": "static_guarding",
+          "quote": "Nos agents de garde spécialisés assurent la protection et la surveillance proactive de vos bureaux, contrôlant les accès et intervenant rapidement pour garantir un environnement sécurisé.",
+          "url": "https://highsecurity.be/gardiennage/"
+        },
+        {
+          "service": "event_security",
+          "quote": "Nos équipes spécialisées garantissent la sécurité de vos concerts, conférences et festivals grâce à une planification experte et une présence discrète mais efficace",
+          "url": "https://highsecurity.be/gardiennage/"
+        },
+        {
+          "service": "k9",
+          "quote": "Nos binômes homme/chien, formés dans notre centre spécialisé, détectent et dissuadent les menaces potentielles",
+          "url": "https://highsecurity.be/gardiennage/"
+        },
+        {
+          "service": "mobile_patrol",
+          "quote": "Nos patrouilles mobiles assurent une surveillance flexible avec des rondes régulières et aléatoires.",
+          "url": "https://highsecurity.be/patrouille-mobile/"
+        },
+        {
+          "service": "alarm_response",
+          "quote": "En cas d’alarme, nos équipes d’intervention se mobilisent immédiatement pour évaluer la situation et prendre les mesures nécessaires dans les plus brefs délais.",
+          "url": "https://highsecurity.be/interventions-apres-alarme/"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Nos solutions High Systems incluent des systèmes de surveillance avancés, des contrôles d’accès électroniques et des dispositifs de protection physique",
+          "url": "https://highsecurity.be/technologie-csm/"
+        },
+        {
+          "service": "cyber_security",
+          "quote": "En partenariat avec CSM, nous développons des stratégies de défense sur mesure pour prévenir, détecter et répondre aux cyberattaques",
+          "url": "https://highsecurity.be/technologie-csm/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "SPF Intérieur / FOD Binnenlandse Zaken",
+          "sector": "government",
+          "quote": "Buyer: SPF Intérieur (BEL), Bruxelles Published: 2024-12-31 Awarded to: High Security",
+          "url": "https://ted.europa.eu/en/notice/-/detail/799959-2024",
+          "date": "2024-12"
+        },
+        {
+          "name": "Régie des Bâtiments (Networks NØR, Brussels)",
+          "sector": "government",
+          "quote": "Buyer: Régie des Bâtiments (BEL), Saint-Gilles Published: 2024-11-25 Awarded to: HIGH SECURITY",
+          "url": "https://ted.europa.eu/en/notice/-/detail/717222-2024",
+          "date": "2024-11"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://highsecurity.be/",
+        "https://highsecurity.be/actualites",
+        "https://highsecurity.be/actualites/",
+        "https://highsecurity.be/blog/2022/08/11/trends-high-security-acteur-qui-monte-securite/",
+        "https://highsecurity.be/blog/2022/10/15/high-security-the-gate-fondation-sporting-charleroi/",
+        "https://highsecurity.be/blog/2023/07/24/sudinfo-dour-2023-societes-de-gardiennage/",
+        "https://highsecurity.be/blog/2024/02/02/nouvelle-alliance/",
+        "https://highsecurity.be/blog/2026/10/30/certification-iso-9001-high-security/",
+        "https://highsecurity.be/chantiers-sites-industriels/",
+        "https://highsecurity.be/cybersecurite/",
+        "https://highsecurity.be/gardiennage-mobile/",
+        "https://highsecurity.be/gardiennage/",
+        "https://highsecurity.be/interventions-apres-alarme/",
+        "https://highsecurity.be/nl/alarmopvolging/",
+        "https://highsecurity.be/nl/bescherming-van-personen/",
+        "https://highsecurity.be/nl/bewakingscamera-bedrijf-belgische-wet/",
+        "https://highsecurity.be/nl/bewakingsonderneming-belgie-5-criteria/",
+        "https://highsecurity.be/nl/bouwplaatsen-en-industriele-sites/",
+        "https://highsecurity.be/nl/coronavirus-belgie-bewakingssector/",
+        "https://highsecurity.be/nl/cybersecurity/",
+        "https://highsecurity.be/nl/evenementenbeveiliging/",
+        "https://highsecurity.be/nl/evenementenbewaking-belgie-wat-de-wet-voorschrijft/",
+        "https://highsecurity.be/nl/gazelles-waals-brabant-2020-high-security/",
+        "https://highsecurity.be/nl/high-security-the-gate-sporting-charleroi-inzameling/",
+        "https://highsecurity.be/nl/interventie-na-alarm-belgische-wetgeving/",
+        "https://highsecurity.be/nl/iso-9001-certificering-high-security/",
+        "https://highsecurity.be/nl/k9-hondengeleider/",
+        "https://highsecurity.be/nl/mobiele-bewaking/",
+        "https://highsecurity.be/nl/mobiele-patrouille/",
+        "https://highsecurity.be/nl/nieuwe-alliantie-cyber-security-management/",
+        "https://highsecurity.be/nl/nieuws/",
+        "https://highsecurity.be/nl/opleiding-bewakingsagent-belgie/",
+        "https://highsecurity.be/nl/overheidsdiensten-en-ambassades/",
+        "https://highsecurity.be/nl/statische-bewaking/",
+        "https://highsecurity.be/nl/sudinfo-dour-2023-bewakingsondernemingen/",
+        "https://highsecurity.be/nl/technologie/",
+        "https://highsecurity.be/nl/trends-high-security-opkomende-speler-beveiliging/",
+        "https://highsecurity.be/nl/uitzonderlijke-situatie-creatieve-oplossingen/",
+        "https://highsecurity.be/nl/werfbewaking-belgie-toegangen-materialen/",
+        "https://highsecurity.be/patrouille-mobile/",
+        "https://highsecurity.be/qui-sommes-nous/",
+        "https://highsecurity.be/securisation-evenements/",
+        "https://highsecurity.be/technologie-csm/",
+        "https://ted.europa.eu/en/notice/-/detail/717222-2024",
+        "https://ted.europa.eu/en/notice/-/detail/799959-2024"
+      ],
+      "notes": "No drone, dock or autonomous words on highsecurity.be (the 2026 blog posts and service pages were read; the site answered our plain fetch, earlier notes said HTTP 403). Cyber security is with partner CSM. Dour 2023 press item quotes the firm's boss but does not name High Security as the festival's contractor, so it is not used. Group brands: High Systems, High Services, High Drive. Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Alertis",
+      "website": "https://www.alertis.be/",
+      "services": [
+        {
+          "service": "fire_systems",
+          "quote": "Als marktleider in branddetectie heeft Alertis een onevenaarbare expertise opgebouwd en dit binnen de diverse domeinen van branddetectie",
+          "url": "https://www.alertis.be/en/"
+        },
+        {
+          "service": "intruder_alarms",
+          "quote": "Alertis offers high-end products for intrusion detection.",
+          "url": "https://www.alertis.be/en/"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Algorithms analyze your camera footage in real time and alert you to various incidents",
+          "url": "https://www.alertis.be/en/"
+        },
+        {
+          "service": "access_control",
+          "quote": "the scope of its activities gradually expanded to include intrusion detection, access control, video surveillance, and integrated security.",
+          "url": "https://www.alertis.be/en/about-us"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Stad Gent",
+          "sector": "government",
+          "quote": "Buyer: Stad Gent (BEL), Gent Published: 2025-07-02 Awarded to: ALERTIS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/428092-2025",
+          "date": "2025-07"
+        },
+        {
+          "name": "Stad Brugge",
+          "sector": "government",
+          "quote": "Buyer: stad Brugge (BEL), Brugge Published: 2025-07-02 Awarded to: Alertis",
+          "url": "https://ted.europa.eu/en/notice/-/detail/426466-2025",
+          "date": "2025-07"
+        },
+        {
+          "name": "Associatie KU Leuven",
+          "sector": "education",
+          "quote": "Buyer: Associatie KU Leuven - Bio-Incubator - Instituut voor Tropische Geneeskunde - Centrum voor Levende Talen (BEL), Leuven Published: 2025-05-26 Awarded to: Alertis NV",
+          "url": "https://ted.europa.eu/en/notice/-/detail/339154-2025",
+          "date": "2025-05"
+        },
+        {
+          "name": "Stad Hasselt",
+          "sector": "government",
+          "quote": "Buyer: Stad Hasselt (BEL), Hasselt Published: 2024-06-11 Awarded to: Alertis nv",
+          "url": "https://ted.europa.eu/en/notice/-/detail/345127-2024",
+          "date": "2024-06"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/339154-2025",
+        "https://ted.europa.eu/en/notice/-/detail/345127-2024",
+        "https://ted.europa.eu/en/notice/-/detail/426466-2025",
+        "https://ted.europa.eu/en/notice/-/detail/428092-2025",
+        "https://www.alertis.be/",
+        "https://www.alertis.be/en/",
+        "https://www.alertis.be/en/about-us",
+        "https://www.alertis.be/en/oplossingen/fire-detection-1",
+        "https://www.alertis.be/fr/"
+      ],
+      "notes": "Fire, intrusion, gas, video and access-control integrator (Alertis Holding). alertis.be first failed on our discovery fetch, then read (EN pages; NL home via Firecrawl). No drone words; no named references on the site. Clients from TED award notices only. Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "The Belgian",
+      "website": "https://www.thebelgian.be/",
+      "services": [
+        {
+          "service": "fire_systems",
+          "quote": "Vroegtijdige detectie en snelle alarmering die levens en gebouwen beschermt.",
+          "url": "https://www.thebelgian.be/"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Haarscherpe beelden en intelligente analyse voor maximale veiligheid.",
+          "url": "https://www.thebelgian.be/"
+        },
+        {
+          "service": "intruder_alarms",
+          "quote": "Betrouwbare systemen die inbraak detecteren en schade voorkomen.",
+          "url": "https://www.thebelgian.be/"
+        },
+        {
+          "service": "access_control",
+          "quote": "Zoek je een betrouwbare partner voor branddetectie, toegangscontrole, camera of geïntegreerde beveiliging?",
+          "url": "https://www.thebelgian.be/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "FOD Buitenlandse Zaken",
+          "sector": "government",
+          "quote": "Buyer: SPF Affaires Etrangères (BEL), Brussel Published: 2026-09-03 Awarded to: European Security Concept; Salto Systems; KGS Fire & Security Belgium; THE BELGIAN",
+          "url": "https://ted.europa.eu/en/notice/-/detail/608791-2026",
+          "date": "2026-09"
+        },
+        {
+          "name": "NMBS",
+          "sector": "transport",
+          "quote": "Buyer: SNCB (BEL), Saint-Gilles Published: 2026-04-28 Awarded to: SIEMENS NV; The Belgian",
+          "url": "https://ted.europa.eu/en/notice/-/detail/289225-2026",
+          "date": "2026-04"
+        },
+        {
+          "name": "Instituut voor Tropische Geneeskunde",
+          "sector": "healthcare",
+          "quote": "Buyer: Instituut voor Tropische Geneeskunde Instituut voor Tropische Geneeskunde (BEL), Antwerpen Antwerpen Published: 2025-12-17 Awarded to: MVH Security BV; The Belgian",
+          "url": "https://ted.europa.eu/en/notice/-/detail/840559-2025",
+          "date": "2025-12"
+        },
+        {
+          "name": "Zorgbedrijf Antwerpen",
+          "sector": "healthcare",
+          "quote": "Buyer: ZORGBEDRIJF ANTWERPEN, Welzijnsvereniging (BEL), Antwerpen Published: 2025-12-11 Awarded to: The Belgian",
+          "url": "https://ted.europa.eu/en/notice/-/detail/821868-2025",
+          "date": "2025-12"
+        },
+        {
+          "name": "Stad Brugge",
+          "sector": "government",
+          "quote": "Buyer: Brugge (BEL), Brugge Published: 2024-05-27 Awarded to: The Belgian",
+          "url": "https://ted.europa.eu/en/notice/-/detail/310503-2024",
+          "date": "2024-05"
+        },
+        {
+          "name": "AZ Alma",
+          "sector": "healthcare",
+          "quote": "The Belgian nv is verantwoordelijk voor het hele branddetectiesysteem.",
+          "url": "https://www.thebelgian.be/referentie-az-alma",
+          "date": "2018"
+        },
+        {
+          "name": "Havenhuis (Port of Antwerp-Bruges headquarters)",
+          "sector": "port",
+          "quote": "Havenhuis - Branddetectie, Gebouwbeheersysteem, Parkeerbeheer",
+          "url": "https://www.thebelgian.be/port-of-antwerp-havenhuis",
+          "date": null
+        },
+        {
+          "name": "Lokale Politie Antwerpen",
+          "sector": "government",
+          "quote": "Lokale Politie Antwerpen Branddetectie, Camerabewaking, Gebouwbeheersysteem, Inbraakbeveiliging",
+          "url": "https://www.thebelgian.be/referenties",
+          "date": null
+        },
+        {
+          "name": "Hangar 26",
+          "sector": "real_estate",
+          "quote": "Hangar 26 Branddetectie, Camerabewaking, Gebouwbeheersysteem, Inbraakbeveiliging, Parkeerbeheer, Toegangscontrole, Videofonie",
+          "url": "https://www.thebelgian.be/referenties",
+          "date": null
+        },
+        {
+          "name": "Coca-Cola hoofdkantoor",
+          "sector": "manufacturing",
+          "quote": "Coca-Cola hoofdkantoor Branddetectie",
+          "url": "https://www.thebelgian.be/referenties-pagina-2",
+          "date": null
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/289225-2026",
+        "https://ted.europa.eu/en/notice/-/detail/310503-2024",
+        "https://ted.europa.eu/en/notice/-/detail/608791-2026",
+        "https://ted.europa.eu/en/notice/-/detail/821868-2025",
+        "https://ted.europa.eu/en/notice/-/detail/840559-2025",
+        "https://www.thebelgian.be/",
+        "https://www.thebelgian.be/brandbestrijding",
+        "https://www.thebelgian.be/brandbestrijding-co2",
+        "https://www.thebelgian.be/branddetectie",
+        "https://www.thebelgian.be/camerabewaking",
+        "https://www.thebelgian.be/cctv-anpr",
+        "https://www.thebelgian.be/cctv-bullet",
+        "https://www.thebelgian.be/cctv-dome",
+        "https://www.thebelgian.be/cctv-fouten",
+        "https://www.thebelgian.be/cctv-koortsscanner",
+        "https://www.thebelgian.be/cctv-nvr",
+        "https://www.thebelgian.be/cctv-ptz",
+        "https://www.thebelgian.be/cctv-vca",
+        "https://www.thebelgian.be/cctv-vms",
+        "https://www.thebelgian.be/cctv-werf",
+        "https://www.thebelgian.be/events",
+        "https://www.thebelgian.be/inbraakbeveiliging",
+        "https://www.thebelgian.be/industrie",
+        "https://www.thebelgian.be/interventies",
+        "https://www.thebelgian.be/jobs",
+        "https://www.thebelgian.be/jobs-installatie",
+        "https://www.thebelgian.be/jobs-nieuw",
+        "https://www.thebelgian.be/logistiek",
+        "https://www.thebelgian.be/nieuwe-camerawet",
+        "https://www.thebelgian.be/nieuws",
+        "https://www.thebelgian.be/nieuws-2",
+        "https://www.thebelgian.be/nieuws-3",
+        "https://www.thebelgian.be/over-ons",
+        "https://www.thebelgian.be/perimeterbewaking",
+        "https://www.thebelgian.be/port-of-antwerp-havenhuis",
+        "https://www.thebelgian.be/project-az-delta",
+        "https://www.thebelgian.be/referentie-az-alma",
+        "https://www.thebelgian.be/referenties",
+        "https://www.thebelgian.be/referenties-pagina-2",
+        "https://www.thebelgian.be/referenties-pagina-3",
+        "https://www.thebelgian.be/thefirebeam",
+        "https://www.thebelgian.be/toegangscontrole",
+        "https://www.thebelgian.be/verplichting-autonome-rookmelders",
+        "https://www.thebelgian.be/wetgeving-brand",
+        "https://www.thebelgian.be/wetgeving-cctv",
+        "https://www.thebelgian.be/zorgsector"
+      ],
+      "notes": "Fire, camera, intrusion, access control and intercom installer (family firm since 1958, part of Sekofer). No drone, dock or autonomous drone words ('autonome rookmelders' are smoke detectors). Reference pages are undated lists; AZ Alma's system was inspected in early 2018 ('De keuring gebeurde begin 2018'). Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Relaitron",
+      "website": "https://www.relaitron.be/",
+      "services": [
+        {
+          "service": "cctv_installation",
+          "quote": "Onderhoud en plaatsing van cctv installatie met speed dome camera's - milestone",
+          "url": "https://www.relaitron.be/nl/onze-referenties/pioneer"
+        },
+        {
+          "service": "access_control",
+          "quote": "Toegangscontrole van het gebouw en de parkings",
+          "url": "https://www.relaitron.be/nl/onze-referenties/colonel-bourg-115"
+        },
+        {
+          "service": "intruder_alarms",
+          "quote": "Binnendringing in het gebouw en in de perimeter",
+          "url": "https://www.relaitron.be/nl/onze-referenties/colonel-bourg-115"
+        },
+        {
+          "service": "fire_systems",
+          "quote": "Onderhoud van branddetectie-installaties en alarmwaarschuwingsnetwerken",
+          "url": "https://www.relaitron.be/nl/onze-referenties/provincie-henegouwen"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Service public de Wallonie",
+          "sector": "government",
+          "quote": "Buyer: Service public de wallonie (BEL), Charleroi Published: 2026-10-26 Awarded to: MADONIA ELEC; RELAITRON",
+          "url": "https://ted.europa.eu/en/notice/-/detail/740741-2026",
+          "date": "2026-10"
+        },
+        {
+          "name": "Brussels Hoofdstedelijk Gewest",
+          "sector": "government",
+          "quote": "Buyer: Région de Bruxelles-Capitale (BEL), Ministerie van het Brussels Hoofdstedelijk Gewest Published: 2026-05-28 Awarded to: Relaitron",
+          "url": "https://ted.europa.eu/en/notice/-/detail/365702-2026",
+          "date": "2026-05"
+        },
+        {
+          "name": "VDAB",
+          "sector": "government",
+          "quote": "Buyer: Vlaamse Dienst voor Arbeidsbemiddeling en Beroepsopleiding - Extern Verzelfstandigd Agentschap (BEL), Sint-Joost-ten-Node Published: 2026-01-07 Awarded to: RELAITRON NV",
+          "url": "https://ted.europa.eu/en/notice/-/detail/6305-2026",
+          "date": "2026-01"
+        },
+        {
+          "name": "Thuispunt Gent",
+          "sector": "real_estate",
+          "quote": "Buyer: Thuispunt Gent bv (BEL), Gent Published: 2025-12-08 Awarded to: RELAITRON",
+          "url": "https://ted.europa.eu/en/notice/-/detail/811848-2025",
+          "date": "2025-12"
+        },
+        {
+          "name": "Ville de Charleroi",
+          "sector": "government",
+          "quote": "Buyer: Ville de Charleroi (BEL), Charleroi Published: 2024-06-26 Awarded to: Relaitron",
+          "url": "https://ted.europa.eu/en/notice/-/detail/379174-2024",
+          "date": "2024-06"
+        },
+        {
+          "name": "Woonmaatschappij Rivierenland",
+          "sector": "real_estate",
+          "quote": "Buyer: Woonmaatschappij Rivierenland Bv (BEL), Mechelen Published: 2024-05-23 Awarded to: Relaitron",
+          "url": "https://ted.europa.eu/en/notice/-/detail/304545-2024",
+          "date": "2024-05"
+        },
+        {
+          "name": "Direction des voies hydrauliques (Ronquières)",
+          "sector": "government",
+          "quote": "Klant: Richting van de stemmen Hydroliques (Ronquières) (onderhoud)",
+          "url": "https://www.relaitron.be/nl/onze-referenties/richting-stemmen-hydroliques",
+          "date": "2013"
+        },
+        {
+          "name": "Gemeente Ukkel",
+          "sector": "government",
+          "quote": "Klant: Gemeentelijk bestuur van Ukkel (onderhoud)",
+          "url": "https://www.relaitron.be/nl/onze-referenties/gemeentelijk-bestuur-ukkel",
+          "date": "2012"
+        },
+        {
+          "name": "Provincie Henegouwen",
+          "sector": "government",
+          "quote": "Klant: Provincie Henegouwen",
+          "url": "https://www.relaitron.be/nl/onze-referenties/provincie-henegouwen",
+          "date": "2012"
+        },
+        {
+          "name": "Infrabel",
+          "sector": "transport",
+          "quote": "Infrabel Business case listing",
+          "url": "https://www.relaitron.be/nl/onze-referenties/infrabel",
+          "date": "2011-04"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/304545-2024",
+        "https://ted.europa.eu/en/notice/-/detail/365702-2026",
+        "https://ted.europa.eu/en/notice/-/detail/379174-2024",
+        "https://ted.europa.eu/en/notice/-/detail/6305-2026",
+        "https://ted.europa.eu/en/notice/-/detail/740741-2026",
+        "https://ted.europa.eu/en/notice/-/detail/811848-2025",
+        "https://www.relaitron.be/fr",
+        "https://www.relaitron.be/nl/camerabewaking",
+        "https://www.relaitron.be/nl/control-room-monitoring-et-data-transfer",
+        "https://www.relaitron.be/nl/home-page-nl/brand-en-gasdetectiesystemen",
+        "https://www.relaitron.be/nl/inbraakdetectie-en-monitoring",
+        "https://www.relaitron.be/nl/jobs",
+        "https://www.relaitron.be/nl/newsroom/realisaties-referenties",
+        "https://www.relaitron.be/nl/newsroom/reglementaire-evolutie",
+        "https://www.relaitron.be/nl/onze-referenties",
+        "https://www.relaitron.be/nl/onze-referenties/athora-belgium-generali",
+        "https://www.relaitron.be/nl/onze-referenties/colonel-bourg-115",
+        "https://www.relaitron.be/nl/onze-referenties/concertgebouw-brugge",
+        "https://www.relaitron.be/nl/onze-referenties/creche-coole",
+        "https://www.relaitron.be/nl/onze-referenties/gemeentelijk-bestuur-ukkel",
+        "https://www.relaitron.be/nl/onze-referenties/infrabel",
+        "https://www.relaitron.be/nl/onze-referenties/pioneer",
+        "https://www.relaitron.be/nl/onze-referenties/provincie-henegouwen",
+        "https://www.relaitron.be/nl/onze-referenties/richting-stemmen-hydroliques",
+        "https://www.relaitron.be/nl/onze-referenties/zetes",
+        "https://www.relaitron.be/nl/over-ons/geschiedenis",
+        "https://www.relaitron.be/nl/toegangscontrole-voor-een-doeltreffende-veiligheid"
+      ],
+      "notes": "Electronic security integrator (Veolia group). No drone, dock or autonomous words. Reference dates are contract starts stated on each page (Infrabel 'april 2011', Ukkel 2012, Henegouwen 2012, Ronquières 2013-2016, Crèche Coole Q3 2010, Colonel Bourg Q1 2009); several pages were read through Firecrawl. Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Securitas Alert Services NV",
+      "website": "https://www.securitas.be/",
+      "services": [
+        {
+          "service": "alarm_receiving_centre",
+          "quote": "Het Securitas Operations Center werkt met een team van gecertificeerde operatoren die 24/7 paraat staan.",
+          "url": "https://www.securitas.be/securitaspro/"
+        },
+        {
+          "service": "remote_video_monitoring",
+          "quote": "Onze Remote Access dienst biedt een efficiënte oplossing.",
+          "url": "https://www.securitas.be/producten-en-diensten/bewaking-op-afstand/"
+        },
+        {
+          "service": "alarm_response",
+          "quote": "Grâce à une technologie de pointe et à l'expertise de nos opérateurs, chaque alarme déclenche une réaction immédiate.",
+          "url": "https://www.securitas.be/fr-be/services-et-produits/"
+        },
+        {
+          "service": "drones",
+          "quote": "Het SOC dient als cockpit van de hele beveiligingsoperatie, waar alle data nauwkeurig geanalyseerd wordt en de aansturing van Unmanned Surface Vehicles (USV's) en Unmanned Aerial Vehicles (UAV's) gecoördineerd wordt.",
+          "url": "https://www.securitas.be/nieuws-inzichten/newsroom/5g-seacurity-innovatieve-bescherming-van-windmolenparken-op-zee/"
+        }
+      ],
+      "drone": {
+        "offered": "yes",
+        "quote": "Het vermogen om offshore te kunnen vliegen met drones (UAV’s) en vanop afstand autonome vaartuigen aan te sturen, is een belangrijke stap vooruit",
+        "url": "https://www.securitas.be/nieuws-inzichten/newsroom/5g-seacurity-innovatieve-bescherming-van-windmolenparken-op-zee/"
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [],
+      "droneClients": [
+        {
+          "name": "Nobelwind (offshore wind farm, 5G-Seacurity project)",
+          "sector": "energy",
+          "quote": "Centraal in het project staat de implementatie van een 5G-netwerk op de Nobelwind-site, een upgrade van het huidige LTE-netwerk.",
+          "url": "https://www.securitas.be/nieuws-inzichten/newsroom/5g-seacurity-innovatieve-bescherming-van-windmolenparken-op-zee/",
+          "date": "2024-05"
+        }
+      ],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/10493-2024",
+        "https://ted.europa.eu/en/notice/-/detail/355261-2026",
+        "https://ted.europa.eu/en/notice/-/detail/36209-2026",
+        "https://ted.europa.eu/en/notice/-/detail/418685-2024",
+        "https://ted.europa.eu/en/notice/-/detail/497756-2025",
+        "https://ted.europa.eu/en/notice/-/detail/605619-2025",
+        "https://ted.europa.eu/en/notice/-/detail/650184-2024",
+        "https://ted.europa.eu/en/notice/-/detail/659468-2026",
+        "https://ted.europa.eu/en/notice/-/detail/694712-2026",
+        "https://ted.europa.eu/en/notice/-/detail/717564-2026",
+        "https://ted.europa.eu/en/notice/-/detail/792897-2026",
+        "https://ted.europa.eu/en/notice/-/detail/796084-2024",
+        "https://ted.europa.eu/en/notice/-/detail/82712-2024",
+        "https://ted.europa.eu/en/notice/-/detail/827273-2025",
+        "https://trends.knack.be/ai-en-tech/technieuws/drones-bewaken-straks-grote-evenementen-en-gevaarlijke-zones-in-belgie/",
+        "https://www.dronewatch.nl/2026/10/09/securitas-ziet-groeiende-rol-voor-drone-detectie-en-surveillancedrones/",
+        "https://www.securitas.be/",
+        "https://www.securitas.be/algemene-voorwaarden-monitoring/",
+        "https://www.securitas.be/beveiligingsoplossingen/",
+        "https://www.securitas.be/beveiligingsoplossingen/mysecuritas/",
+        "https://www.securitas.be/beveiligingsoplossingen/per-organisatie/",
+        "https://www.securitas.be/beveiligingsoplossingen/per-sector/",
+        "https://www.securitas.be/beveiligingsoplossingen/per-sector/haven/",
+        "https://www.securitas.be/beveiligingsoplossingen/per-sector/luchtvaart/",
+        "https://www.securitas.be/beveiligingsoplossingen/prijzen/",
+        "https://www.securitas.be/beveiligingsoplossingen/waarom-securitas/",
+        "https://www.securitas.be/fr-be/a-propos-de-securitas/",
+        "https://www.securitas.be/fr-be/actualites/",
+        "https://www.securitas.be/fr-be/actualites/newsroom/",
+        "https://www.securitas.be/fr-be/demande-securitashome/",
+        "https://www.securitas.be/fr-be/demandez-une-offre-securitashome/",
+        "https://www.securitas.be/fr-be/jobs-et-formation/",
+        "https://www.securitas.be/fr-be/services-et-produits/",
+        "https://www.securitas.be/fr-be/spot-a-client/",
+        "https://www.securitas.be/jobs-opleidingen/",
+        "https://www.securitas.be/jobs-opleidingen/student/",
+        "https://www.securitas.be/jobs-opleidingen/vacatures/",
+        "https://www.securitas.be/jobs-opleidingen/werken-bij-securitas/",
+        "https://www.securitas.be/k9/",
+        "https://www.securitas.be/marketo-test-form/newsletter-form-page/",
+        "https://www.securitas.be/marketo-test-form/securitashome-form-page/",
+        "https://www.securitas.be/nieuws-inzichten/",
+        "https://www.securitas.be/nieuws-inzichten/newsroom/",
+        "https://www.securitas.be/nieuws-inzichten/newsroom/5g-seacurity-innovatieve-bescherming-van-windmolenparken-op-zee/",
+        "https://www.securitas.be/offerte-aanvragen-securitas-home/",
+        "https://www.securitas.be/over-securitas/",
+        "https://www.securitas.be/over-securitas/duurzaamheid/",
+        "https://www.securitas.be/over-securitas/pers/",
+        "https://www.securitas.be/producten-en-diensten/",
+        "https://www.securitas.be/producten-en-diensten/bewaking-op-afstand/",
+        "https://www.securitas.be/producten-en-diensten/fire-safety-diensten/",
+        "https://www.securitas.be/producten-en-diensten/mobiele-beveiligingsdiensten/",
+        "https://www.securitas.be/producten-en-diensten/on-site-bewakingsdiensten/",
+        "https://www.securitas.be/producten-en-diensten/risicobeheer-en-advies/",
+        "https://www.securitas.be/producten-en-diensten/technologie/",
+        "https://www.securitas.be/securitashome-aanvraag/",
+        "https://www.securitas.be/securitaspro/",
+        "https://www.securitas.be/spot-a-client/"
+      ],
+      "notes": "Drones only in the 5G-Seacurity research project (news 2024-05-31): the SOC coordinates UAVs and USVs remotely over 5G at the Nobelwind offshore site. 'autonome' there describes vessels ('autonome vaartuigen'), not the drones, so autonomous is not_found; no dock words. Nobelwind is the project site, not stated as a paying client. Shared securitas.be site with the other Securitas companies; the SOC is placed here as the alarm-centre company. Telesurveillance award by Toit & moi (TED 418685-2024) names only 'SECURITAS', so it is not placed here."
+    },
+    {
+      "name": "VLV SA",
+      "website": "https://www.vlvsa.be/",
+      "services": [
+        {
+          "service": "fire_systems",
+          "quote": "Un système de détection incendie a pour objectif de déceler et de signaler le plus tôt possible les prémices d’un sinistre pour en limiter l’impact.",
+          "url": "https://www.vlvsa.be/fr/solution/detection-incendie/"
+        },
+        {
+          "service": "intruder_alarms",
+          "quote": "Les systèmes de détection d’intrusion ont pour but de repérer la présence éventuelle d’un intrus et d’alerter le client.",
+          "url": "https://www.vlvsa.be/fr/solution/inbraakdetectie/"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Un système de vidéosurveillance est généralement constitué de caméras capables de filmer un périmètre défini en temps réel.",
+          "url": "https://www.vlvsa.be/fr/solution/cameras-ccrtv/"
+        },
+        {
+          "service": "access_control",
+          "quote": "Souvent complémentaire avec l’anti-intrusion, le contrôle d’accès regroupe les solutions techniques sécurisant l’accès physique à un bâtiment ou un site.",
+          "url": "https://www.vlvsa.be/fr/solution/controle-dacces/"
+        },
+        {
+          "service": "remote_video_monitoring",
+          "quote": "Vos installations surveillées 24/7 avec notre service de télésurveillance",
+          "url": "https://www.vlvsa.be/fr/solution/monitoring/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Koninklijk Belgisch Instituut voor Natuurwetenschappen",
+          "sector": "government",
+          "quote": "Buyer: Institut royal des Sciences naturelles de Belgique (BEL), Bruxelles Published: 2026-11-05 Awarded to: Etablissements Vanlofveld",
+          "url": "https://ted.europa.eu/en/notice/-/detail/770904-2026",
+          "date": "2026-11"
+        },
+        {
+          "name": "Immobilière Sociale Toit & moi",
+          "sector": "real_estate",
+          "quote": "Buyer: Immobilière Sociale Toit & moi srl (BEL), Ghlin Published: 2026-10-13 Awarded to: ALARMES COQUELET; Etablissements Vanlofveld",
+          "url": "https://ted.europa.eu/en/notice/-/detail/706232-2026",
+          "date": "2026-10"
+        },
+        {
+          "name": "Tibi (intercommunale déchets)",
+          "sector": "utilities",
+          "quote": "Buyer: Tibi - Société coopérative - Intercommunale - Entreprise publique de Gestion intégrée des Déchets (BEL), Couillet Published: 2026-07-24 Awarded to: G4S SECURE SOLUTIONS SA; PROTECTION UNIT SRL; EQUANS SA; ETABLISSEMENT VANLOFVELD SA",
+          "url": "https://ted.europa.eu/en/notice/-/detail/513370-2026",
+          "date": "2026-07"
+        },
+        {
+          "name": "Commune d'Ixelles / Gemeente Elsene",
+          "sector": "government",
+          "quote": "Buyer: Commune d'Ixelles - Gemeente Elsene (BEL), Elsene Published: 2026-03-16 Awarded to: Etablissements Vanlofveld",
+          "url": "https://ted.europa.eu/en/notice/-/detail/181194-2026",
+          "date": "2026-03"
+        },
+        {
+          "name": "Province de Liège",
+          "sector": "government",
+          "quote": "Buyer: Province de Liège (BEL), Liège Published: 2025-03-17 Awarded to: SA Ets. VLV",
+          "url": "https://ted.europa.eu/en/notice/-/detail/171828-2025",
+          "date": "2025-03"
+        },
+        {
+          "name": "Province du Brabant wallon",
+          "sector": "government",
+          "quote": "Buyer: Province du Brabant wallon (BEL), Wavre Published: 2025-01-20 Awarded to: Dumay-Mior; VLV SA",
+          "url": "https://ted.europa.eu/en/notice/-/detail/37083-2025",
+          "date": "2025-01"
+        },
+        {
+          "name": "Université de Liège",
+          "sector": "education",
+          "quote": "Buyer: Université de Liège (BEL), Liège Published: 2024-02-08 Awarded to: VLV sa",
+          "url": "https://ted.europa.eu/en/notice/-/detail/82712-2024",
+          "date": "2024-02"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/171828-2025",
+        "https://ted.europa.eu/en/notice/-/detail/181194-2026",
+        "https://ted.europa.eu/en/notice/-/detail/22171-2026",
+        "https://ted.europa.eu/en/notice/-/detail/37083-2025",
+        "https://ted.europa.eu/en/notice/-/detail/513370-2026",
+        "https://ted.europa.eu/en/notice/-/detail/649555-2024",
+        "https://ted.europa.eu/en/notice/-/detail/706232-2026",
+        "https://ted.europa.eu/en/notice/-/detail/762570-2023",
+        "https://ted.europa.eu/en/notice/-/detail/770904-2026",
+        "https://ted.europa.eu/en/notice/-/detail/82712-2024",
+        "https://www.vlvsa.be/",
+        "https://www.vlvsa.be/fr/offer-nos-offres-demploi/",
+        "https://www.vlvsa.be/fr/offer/nos-offres-demploi/",
+        "https://www.vlvsa.be/fr/offer/technicien-maintenance-incendie-h-f-x/",
+        "https://www.vlvsa.be/fr/references/",
+        "https://www.vlvsa.be/fr/service/analyse-controle/",
+        "https://www.vlvsa.be/fr/service/assistance-telephonique/",
+        "https://www.vlvsa.be/fr/service/etudes-projets/",
+        "https://www.vlvsa.be/fr/service/formation/",
+        "https://www.vlvsa.be/fr/service/maintenance/",
+        "https://www.vlvsa.be/fr/service/reconditionnement/",
+        "https://www.vlvsa.be/fr/service/renovation-migration/",
+        "https://www.vlvsa.be/fr/service/support-teamviewer/",
+        "https://www.vlvsa.be/fr/services/",
+        "https://www.vlvsa.be/fr/societe/",
+        "https://www.vlvsa.be/fr/solution/cameras-ccrtv/",
+        "https://www.vlvsa.be/fr/solution/controle-dacces/",
+        "https://www.vlvsa.be/fr/solution/detection-incendie/",
+        "https://www.vlvsa.be/fr/solution/inbraakdetectie/",
+        "https://www.vlvsa.be/fr/solution/monitoring/",
+        "https://www.vlvsa.be/fr/solution/parlophonie/",
+        "https://www.vlvsa.be/fr/solution/sonorisation-de-securite/"
+      ],
+      "notes": "Fire and intrusion systems integrator (Etablissements Vanlofveld). The references page shows only sector names (no client names). No drone words ('serrures autonomes' are locks). Both clients come from TED award notices (maintenance contracts), rendered from TED's own fields as the app's TED collector does."
+    },
+    {
+      "name": "Chubb Security Systems",
+      "website": "https://chubb.be",
+      "services": [
+        {
+          "service": "fire_systems",
+          "quote": "Leveraging its expertise, Chubb Somati Systems provides practical and reliable solutions, ranging from fire detection and suppression systems to electronic security, including anti-intrusion measures and CCTV applications.",
+          "url": "https://bdia.be/partners/chubb-somati-systems-nv/"
+        },
+        {
+          "service": "intruder_alarms",
+          "quote": "Leveraging its expertise, Chubb Somati Systems provides practical and reliable solutions, ranging from fire detection and suppression systems to electronic security, including anti-intrusion measures and CCTV applications.",
+          "url": "https://bdia.be/partners/chubb-somati-systems-nv/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Nationale Loterij",
+          "sector": "other",
+          "quote": "Buyer: Loterie Nationale S.A. de droit public (BEL), Etterbeek Published: 2024-10-04 Awarded to: Chubb Security Systems",
+          "url": "https://ted.europa.eu/en/notice/-/detail/599452-2024",
+          "date": "2024-10"
+        },
+        {
+          "name": "Federaal Parlement (Forum building)",
+          "sector": "government",
+          "quote": "Buyer: Parlement fédéral (BEL), Kamer van Volksvertegenwoordigers Published: 2024-05-31 Awarded to: Chubb Security Systems",
+          "url": "https://ted.europa.eu/en/notice/-/detail/323159-2024",
+          "date": "2024-05"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://bdia.be/partners/chubb-somati-systems-nv/",
+        "https://chubb.be",
+        "https://chubbsomatisystems.be/nl/",
+        "https://ted.europa.eu/en/notice/-/detail/323159-2024",
+        "https://ted.europa.eu/en/notice/-/detail/599452-2024"
+      ],
+      "notes": "Merged into Chubb Somati Systems nv from 1 July 2025 ('Vanaf 1 juli 2025 vormen Chubb Somati Systems nv en Chubb Security Systems bv samen één organisatie onder de naam Chubb Somati Systems nv.', https://chubbsomatisystems.be/nl/); chubb.be leads to the merged company's site, so services are the merged company's. No drone words. Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Protection Unit Events",
+      "website": "https://www.protectionunit.com/",
+      "services": [
+        {
+          "service": "event_security",
+          "quote": "La gestion de la sécurité dans les grands événements, c’est une des activités-phares de Protection UNIT avec les Ardentes, Tomorrowland, le Grand Prix de Francorchamps, ...",
+          "url": "https://www.protectionunit.com/fr/category/news/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "visit.brussels",
+          "sector": "events",
+          "quote": "Buyer: visit.brussels (BEL), Bruxelles Published: 2026-07-23 Awarded to: PROTECTION UNIT EVENTS",
+          "url": "https://ted.europa.eu/en/notice/-/detail/508839-2026",
+          "date": "2026-07"
+        },
+        {
+          "name": "Square Brussels Convention Centre (events)",
+          "sector": "events",
+          "quote": "Merci également à notre équipe Event qui sécurise les nombreux événements, principalement institutionnels mais aussi B2B et corporate, organisés sur le site.",
+          "url": "https://www.protectionunit.com/fr/square-brussels-convention-centre-renews-renouvelle-son-contrat-avec-protection-unit/",
+          "date": "2024-02"
+        },
+        {
+          "name": "Les Francofolies d'Esch-sur-Alzette",
+          "sector": "events",
+          "quote": "C’est donc avec un plaisir non dissimulé que nous ajoutons désormais à la liste de nos clients le festival « Les Francofolies » d’Esch-sur-Alzette pour cette édition 2024...",
+          "url": "https://www.protectionunit.com/fr/category/news/",
+          "date": "2024"
+        },
+        {
+          "name": "Les Ardentes",
+          "sector": "events",
+          "quote": "C’est confirmé : les 11, 12, 13 et 14 juillet prochains, Protection UNIT assurera une nouvelle fois la sécurité du festival Les Ardentes où sont attendus plus de 200.000 festivaliers !",
+          "url": "https://www.protectionunit.com/fr/category/news/",
+          "date": null
+        },
+        {
+          "name": "Les Francofolies de Spa",
+          "sector": "events",
+          "quote": "Ce week-end, nos agents ont assuré la sécurité du site des Francofolies de Spa pendant les 4 jours du festival.",
+          "url": "https://www.protectionunit.com/fr/category/news/",
+          "date": null
+        },
+        {
+          "name": "Tomorrowland",
+          "sector": "events",
+          "quote": "La gestion de la sécurité dans les grands événements, c’est une des activités-phares de Protection UNIT avec les Ardentes, Tomorrowland, le Grand Prix de Francorchamps, ...",
+          "url": "https://www.protectionunit.com/fr/category/news/",
+          "date": null
+        },
+        {
+          "name": "Grand Prix de Francorchamps",
+          "sector": "events",
+          "quote": "La gestion de la sécurité dans les grands événements, c’est une des activités-phares de Protection UNIT avec les Ardentes, Tomorrowland, le Grand Prix de Francorchamps, ...",
+          "url": "https://www.protectionunit.com/fr/category/news/",
+          "date": null
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/508839-2026",
+        "https://www.protectionunit.com/fr/category/news/",
+        "https://www.protectionunit.com/fr/events-pu/",
+        "https://www.protectionunit.com/fr/gardiennage/drones/",
+        "https://www.protectionunit.com/fr/services/",
+        "https://www.protectionunit.com/fr/square-brussels-convention-centre-renews-renouvelle-son-contrat-avec-protection-unit/"
+      ],
+      "notes": "Shares protectionunit.com with Protection Unit SRL; the news items say 'Protection UNIT' and do not name the legal company, so event clients are placed here by activity (Protection UNIT Events holds the event licence per the site footer). Drone service sits with Protection Unit SRL (Sky UNIT); its drone page offers 'Contrôle de foule et surveillance d’événements' but no event company is named. Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "De Maerteleire NV",
+      "website": "https://www.demaerteleire.be/",
+      "services": [
+        {
+          "service": "intruder_alarms",
+          "quote": "Alarmsystemen reageren direct op verdachte bewegingen met een sirene of melding, zodat snel ingrijpen mogelijk is.",
+          "url": "https://demaerteleire.be/expertises/beveiligingstechniek"
+        },
+        {
+          "service": "access_control",
+          "quote": "Toegangscontrole bepaalt wie toegang krijgt tot bepaalde ruimtes, via bijvoorbeeld badges of pincodes, en kan geïntegreerd worden met CCTV-installaties",
+          "url": "https://demaerteleire.be/expertises/beveiligingstechniek"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Camerabewaking houdt continu toezicht op strategische plekken zoals ingangen, parkeerplaatsen en magazijnen, en versterkt zo de algehele veiligheid.",
+          "url": "https://demaerteleire.be/expertises/beveiligingstechniek"
+        },
+        {
+          "service": "fire_systems",
+          "quote": "Wij leveren, installeren én onderhouden geavanceerde branddetectie- en beveiligingssystemen die voldoen aan de hoogste normen.",
+          "url": "https://demaerteleire.be/expertises/brandbeveiliging"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Stad Gent",
+          "sector": "government",
+          "quote": "Buyer: Stad Gent (BEL), Gent Published: 2024-03-29 Awarded to: De Maerteleire nv",
+          "url": "https://ted.europa.eu/en/notice/-/detail/188436-2024",
+          "date": "2024-03"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://demaerteleire.be/expertises/24-7-service",
+        "https://demaerteleire.be/expertises/beveiligingstechniek",
+        "https://demaerteleire.be/expertises/brandbeveiliging",
+        "https://demaerteleire.be/over-ons",
+        "https://demaerteleire.be/vacatures",
+        "https://demaerteleire.be/vacatures/coördinator-technische-projecten",
+        "https://demaerteleire.be/vacatures/elektricien",
+        "https://demaerteleire.be/vacatures/elektricien-middenspanning",
+        "https://demaerteleire.be/vacatures/financieel-projectbeheerder",
+        "https://demaerteleire.be/vacatures/stage",
+        "https://demaerteleire.be/vacatures/technisch-tekenaar",
+        "https://demaerteleire.be/vacatures/werfleider-elektriciteit",
+        "https://ted.europa.eu/en/notice/-/detail/188436-2024",
+        "https://www.demaerteleire.be/"
+      ],
+      "notes": "Electrical contractor with a security-systems branch (turnover covers both). No drone words; no named clients on the pages read (homepage text did not render, 113 characters). Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Oktopus NV",
+      "website": "https://oktopus.be/",
+      "services": [
+        {
+          "service": "remote_video_monitoring",
+          "quote": "OKTOPUS WAAKT OVER UW VEILIGHEID",
+          "url": "https://oktopus.be/"
+        },
+        {
+          "service": "alarm_receiving_centre",
+          "quote": "Diensten 24u/24 operationeel",
+          "url": "https://oktopus.be/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Ministère de la Communauté française",
+          "sector": "government",
+          "quote": "Buyer: Ministère de la Communauté française (BEL), Molenbeek-Saint-Jean Published: 2025-11-17 Awarded to: HIGH SECURITY; OKTOPUS SA",
+          "url": "https://ted.europa.eu/en/notice/-/detail/758363-2025",
+          "date": "2025-11"
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://oktopus.be/",
+        "https://oktopus.be/?lang=fr",
+        "https://oktopus.be/?page_id=2",
+        "https://ted.europa.eu/en/notice/-/detail/758363-2025"
+      ],
+      "notes": "Site is a thin WordPress shell (title 'OKTOPUS – REMOTE MONITORING'; one page is a German template text). It says 'TELEBEWAKING' for persons, buildings and vehicle location. No drone words, no clients. Parent per filing: Johnson Controls. Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "Alloson",
+      "website": "https://www.alloson.be/",
+      "services": [
+        {
+          "service": "access_control",
+          "quote": "Fibre optics - Access Control - Video Conference Room - Fire Detection",
+          "url": "https://www.alloson.be/fr/references"
+        },
+        {
+          "service": "fire_systems",
+          "quote": "Fire detection and extinguishing (Argonite)",
+          "url": "https://www.alloson.be/fr/references"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "Bristol Myers Squibb Waterloo",
+          "sector": "manufacturing",
+          "quote": "BRISTOL MEYERS SQUIBB WATERLOO IBM Cabling System type ACS - 200 users - No break - Generator set",
+          "url": "https://www.alloson.be/fr/references",
+          "date": null
+        },
+        {
+          "name": "Commerzbank Brussels",
+          "sector": "other",
+          "quote": "COMMERZBANK Brussels Computer structured cabling AT& T UTP (650 connections) Electricity, telephony, parlophony, security, lighting Fire detection and extinguishing (Argonite)",
+          "url": "https://www.alloson.be/fr/references",
+          "date": null
+        },
+        {
+          "name": "Belgacom Proximus",
+          "sector": "utilities",
+          "quote": "BELGACOM PROXlMUS Computer structured cabling Nexans ACS FTP - 2000 users Fiber optics backbone Electricity, telephony, parlophony, security, lighting, technical floor",
+          "url": "https://www.alloson.be/fr/references",
+          "date": null
+        },
+        {
+          "name": "Bankcard Company",
+          "sector": "other",
+          "quote": "BANKCARD COMPANY Computer structured cabling Alcatel FTP - 2000 users Electricity, telephony, parlophony, security",
+          "url": "https://www.alloson.be/fr/references",
+          "date": null
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://www.alloson.be/",
+        "https://www.alloson.be/fr/references",
+        "https://www.alloson.be/nl/referenties",
+        "https://www.alloson.be/nl/referenties-26"
+      ],
+      "notes": "Special-techniques installer (telephony, cabling, electricity) with some security work; the reference list is old and undated (names like Belgacom, AT&T-AUCS), mostly cabling, so only references that name security, access control or fire detection are kept. Below the €10M floor. No drone words. Site has no service pages beyond the history text."
+    },
+    {
+      "name": "Torann NV",
+      "website": "https://www.torann.be/",
+      "services": [
+        {
+          "service": "static_guarding",
+          "quote": "De preventieve on-site bewaking van Torann verzorgt de algemene veiligheid en voorkomt incidenten op jouw terrein.",
+          "url": "https://www.torann.be/nl/statische-bewaking"
+        },
+        {
+          "service": "access_control",
+          "quote": "Toegangscontrole, perimeterbewaking of de correcte opvolging van procedures? Je hoeft er niet meer naar om te kijken.",
+          "url": "https://www.torann.be/nl/haven"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Slimme technologie zoals live monitoring en digitale ondersteuning brengt elke beweging op jouw site in kaart, zoals ook CCTV, access control, intrusion, fire detection, drone security & management systems.",
+          "url": "https://www.torann.be/nl/technologie"
+        },
+        {
+          "service": "drones",
+          "quote": "Slimme technologie zoals live monitoring en digitale ondersteuning brengt elke beweging op jouw site in kaart, zoals ook CCTV, access control, intrusion, fire detection, drone security & management systems.",
+          "url": "https://www.torann.be/nl/technologie"
+        }
+      ],
+      "drone": {
+        "offered": "yes",
+        "quote": "Slimme technologie zoals live monitoring en digitale ondersteuning brengt elke beweging op jouw site in kaart, zoals ook CCTV, access control, intrusion, fire detection, drone security & management systems.",
+        "url": "https://www.torann.be/nl/technologie"
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [
+        {
+          "name": "AZ Jan Portaels",
+          "sector": "healthcare",
+          "quote": "Buyer: AZ Jan Portaels vzw (BEL), Vilvoorde Published: 2026-01-08 Estimated value: 3112651.39 EUR Awarded to: TORANN",
+          "url": "https://ted.europa.eu/en/notice/-/detail/10236-2026",
+          "date": "2026-01"
+        },
+        {
+          "name": "FOD Binnenlandse Zaken / SPF Intérieur",
+          "sector": "government",
+          "quote": "Buyer: SPF Intérieur (BEL), Brussel Published: 2025-11-14 Awarded to: SERIS Security; TORANN",
+          "url": "https://ted.europa.eu/en/notice/-/detail/756805-2025",
+          "date": "2025-11"
+        },
+        {
+          "name": "Oleon",
+          "sector": "manufacturing",
+          "quote": "De onthaalmedewerker bij Oleon combineert gastvrijheid met strikte toegangscontrole.",
+          "url": "https://www.torann.be/nl/industrie-0",
+          "date": null
+        }
+      ],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://ted.europa.eu/en/notice/-/detail/10236-2026",
+        "https://ted.europa.eu/en/notice/-/detail/756805-2025",
+        "https://torann.be/nl/cases",
+        "https://torann.be/nl/french-security-days",
+        "https://torann.be/nl/haven",
+        "https://torann.be/nl/haven-0",
+        "https://torann.be/nl/industrie",
+        "https://torann.be/nl/industrie-0",
+        "https://torann.be/nl/jobs",
+        "https://torann.be/nl/mobiele-bewaking",
+        "https://torann.be/nl/nieuws",
+        "https://torann.be/nl/over-ons",
+        "https://torann.be/nl/statische-bewaking",
+        "https://torann.be/nl/technologie",
+        "https://torann.be/nl/werfbewaking",
+        "https://www.torann.be/nl",
+        "https://www.torann.be/nl/cases",
+        "https://www.torann.be/nl/french-security-days",
+        "https://www.torann.be/nl/haven",
+        "https://www.torann.be/nl/haven-0",
+        "https://www.torann.be/nl/industrie",
+        "https://www.torann.be/nl/industrie-0",
+        "https://www.torann.be/nl/jobs",
+        "https://www.torann.be/nl/mobiele-bewaking",
+        "https://www.torann.be/nl/nieuws",
+        "https://www.torann.be/nl/over-ons",
+        "https://www.torann.be/nl/statische-bewaking",
+        "https://www.torann.be/nl/technologie",
+        "https://www.torann.be/nl/werfbewaking"
+      ],
+      "notes": "Drone offer is through partners: the technology page starts 'Samen met onze technologiepartners bieden we jou een total-solution approach'; no own fleet, dock or autonomous words. Mobile guarding page has no service description beyond slogans. The port case (haven-0) names no client. Renamed from Trigion NV; part of the Torann group (France). Clients marked with a ted.europa.eu address come from TED award notices; the quote is the notice's own fields as the app's TED collector renders them (scripts/research/ted-save.mts), because the TED web page answers a bot check (HTTP 202)."
+    },
+    {
+      "name": "G4S Secure Monitoring NV",
+      "website": "https://www.g4s.com/nl-be",
+      "services": [
+        {
+          "service": "alarm_receiving_centre",
+          "quote": "Uw alarmsysteem wordt gekoppeld aan de G4S-alarmcentrale.",
+          "url": "https://www.g4s.com/nl-be/our-solutions/monitoring"
+        },
+        {
+          "service": "remote_video_monitoring",
+          "quote": "Met videomonitoring krijgt de alarmcentrale sneller zicht op wat er gebeurt.",
+          "url": "https://www.g4s.com/nl-be/our-solutions/monitoring"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://www.g4s.com/nl-be/our-clients/business",
+        "https://www.g4s.com/nl-be/our-solutions/monitoring",
+        "https://www.g4s.com/nl-be/our-solutions/monitoring/alarm-monitoring",
+        "https://www.g4s.com/nl-be/our-solutions/monitoring/controlroom"
+      ],
+      "notes": "The alarm centre's contact address is on the g4ssecuremonitoring.be domain (Klantenzone page), so the 'G4S Security Operations Center' pages are placed here. The Drone-in-a-Box page says its drones integrate with the customer's SOC but does not say G4S's own alarm centre flies them, so drone fields stay not_found here. No TED award names this company. Below the €10M floor."
+    },
+    {
+      "name": "Security Masters",
+      "website": "https://securitymasters.be/",
+      "services": [
+        {
+          "service": "static_guarding",
+          "quote": "Dit houdt in een constante bewaking van goederen, gebouwen, haventerminals, industriële sites, schepen, enz. en dit op één duidelijk omschreven site.",
+          "url": "https://securitymasters.be/diensten.php"
+        },
+        {
+          "service": "access_control",
+          "quote": "Toegangscontrole en uitgangscontrole",
+          "url": "https://securitymasters.be/diensten.php"
+        },
+        {
+          "service": "mobile_patrol",
+          "quote": "Mobiele bewaking",
+          "url": "https://securitymasters.be/diensten.php"
+        },
+        {
+          "service": "k9",
+          "quote": "Bewaking met hond",
+          "url": "https://securitymasters.be/diensten.php"
+        },
+        {
+          "service": "aviation_security",
+          "quote": "Security Masters specialiseert zich in industriële en transport-gerelateerde bewaking, meer specifiek de bewaking van havens, luchthavens, spoorinstallaties alsook industriële, chemische en petrochemische bedrijven in gans België.",
+          "url": "https://securitymasters.be/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://securitymasters.be/",
+        "https://securitymasters.be/bewakingsagent.php",
+        "https://securitymasters.be/diensten.php",
+        "https://securitymasters.be/vacatures.php"
+      ],
+      "notes": "Port, industrial and transport guarding (was Flanders Port Security; Multi Masters Group since 2018, now Samsic per filing). Also guarding from boats with a partner ('Bewaking op het water'). No drone words; no named clients on its four pages."
+    },
+    {
+      "name": "Fichet Security Solutions Belgium",
+      "website": "https://fichetgroup.com/be-nl",
+      "services": [
+        {
+          "service": "access_control",
+          "quote": "onze toegangscontroleoplossing, is gekwalificeerd door ANSSI",
+          "url": "https://fichetgroup.com/be-nl"
+        },
+        {
+          "service": "cash_services",
+          "quote": "Begin 2026 zette een internationale site met zeer hoge bezoekersaantallen een modulaire beveiligde ruimte CR4 van Fichet Group in om het ATM-punt te beveiligen, aangevuld met brandkasten en CR3-deuren.",
+          "url": "https://fichetgroup.com/be-nl"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://fichetgroup.com/be-nl",
+        "https://ted.europa.eu/en/notice/-/detail/366375-2026",
+        "https://ted.europa.eu/en/notice/-/detail/482852-2024",
+        "https://ted.europa.eu/en/notice/-/detail/608791-2026"
+      ],
+      "notes": "Website not given in the load file; the Belgian page of the group is fichetgroup.com/be-nl. Fichet Group designs, makes and installs safes, vault rooms, secure doors and access control ('Al meer dan 200 jaar ontwerpt, produceert, installeert en onderhoudt Fichet Group robuuste hoogbeveiligingsoplossingen'); 'cash_services' here means vault/ATM protection, not cash in transit. Client cases on the page are anonymous. TED awards in Belgium went to 'Fichet Security Solutions France' (FOD Buitenlandse Zaken, 608791-2026) and 'FICHET TECHNOLOGIES' (EEAS), not to the Belgian company, so they are not used. No drone words."
+    },
+    {
+      "name": "Alarme Incendie Vol Securitec SA",
+      "website": "https://www.aivsecuritec.be/",
+      "services": [
+        {
+          "service": "intruder_alarms",
+          "quote": "AIV Securitec installe des systèmes d’alarme certifiés, filaires ou sans fil.",
+          "url": "https://www.aivsecuritec.be/"
+        },
+        {
+          "service": "remote_video_monitoring",
+          "quote": "Votre alarme est suivie en temps réel : détection, levée de doute, alertes et intervention coordonnée pour protéger maison ou entreprise, de jour comme de nuit, partout en Wallonie et Bruxelles.",
+          "url": "https://www.aivsecuritec.be/telesurveillance"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "Systèmes d’alarme agrées et caméras de surveillance",
+          "url": "https://www.aivsecuritec.be/"
+        },
+        {
+          "service": "fire_systems",
+          "quote": "Il existe aujourd’hui de nombreux systèmes pour éviter le pire : alarme incendie, détection de gaz et outils d’alerte rapide pour protéger votre logement, vos biens et vos proches.",
+          "url": "https://www.aivsecuritec.be/actualite"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://www.aivsecuritec.be/",
+        "https://www.aivsecuritec.be/actualite",
+        "https://www.aivsecuritec.be/alarme-exterieure",
+        "https://www.aivsecuritec.be/alarme-fumigene",
+        "https://www.aivsecuritec.be/alarme-incendie",
+        "https://www.aivsecuritec.be/bientot-des-cameras-thermiques-dans-nos-villes",
+        "https://www.aivsecuritec.be/comment-securiser-une-entreprise-ou-un-local",
+        "https://www.aivsecuritec.be/comment-surveiller-son-logement-contre-les-incendies",
+        "https://www.aivsecuritec.be/contacter-aiv-securitec",
+        "https://www.aivsecuritec.be/differentes-utilisations-alarmes-sans-fil-filaire",
+        "https://www.aivsecuritec.be/informations-importantes-a-propos-du-coronavirus",
+        "https://www.aivsecuritec.be/jobs",
+        "https://www.aivsecuritec.be/les-alarmes-anti-effraction-et-anti-intrusion",
+        "https://www.aivsecuritec.be/premunir-accidents-domestiques-alarmes",
+        "https://www.aivsecuritec.be/systeme-alarme",
+        "https://www.aivsecuritec.be/telesurveillance",
+        "https://www.aivsecuritec.be/video-surveillance",
+        "https://www.aivsecuritec.be/videophonie"
+      ],
+      "notes": "Mostly home and small-business alarms and cameras in Wallonia and Brussels ('35.000 clients'). No drone words; no named clients; no TED awards found."
+    },
+    {
+      "name": "PortEyes NV",
+      "website": "https://porteyes.be",
+      "services": [
+        {
+          "service": "remote_video_monitoring",
+          "quote": "De telebewakingscentrale van PortEyes in Mechelen is gespecialiseerd in sitebewaking.",
+          "url": "https://porteyes.be/24-7-alarmcentrale/"
+        },
+        {
+          "service": "alarm_receiving_centre",
+          "quote": "De telebewakingscentrale van PortEyes functioneert overeenkomstig de Europese norm EN 50518 (vereisten voor monitoring en alarmontvangstcentrales)",
+          "url": "https://porteyes.be/24-7-alarmcentrale/"
+        },
+        {
+          "service": "cctv_installation",
+          "quote": "PortEyes biedt oplossingen voor de beveiliging van uw gebouwen, bouwplaatsen en evenementen met hoogwaardige systemen voor telebewaking.",
+          "url": "https://porteyes.be/over-ons/"
+        },
+        {
+          "service": "event_security",
+          "quote": "De Event Watch-oplossing werd speciaal ontwikkeld om uw evenement in goede banen te leiden.",
+          "url": "https://porteyes.be/bewaking-met-mobiele-systeem/event-watch/"
+        }
+      ],
+      "drone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null
+      },
+      "clients": [],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "http://porteyes.be/bewaking-met-mobiele-systeem/",
+        "https://porteyes.be",
+        "https://porteyes.be/2018/04/25/denk-er-tijdig-aan-om-je-werf-te-beveiligen/",
+        "https://porteyes.be/24-7-alarmcentrale/",
+        "https://porteyes.be/bewaking-met-mobiele-systeem/",
+        "https://porteyes.be/bewaking-met-mobiele-systeem/event-watch/",
+        "https://porteyes.be/bewaking-met-mobiele-systeem/flex/",
+        "https://porteyes.be/bewaking-met-mobiele-systeem/green-light/",
+        "https://porteyes.be/bewaking-met-mobiele-systeem/omniwatch/",
+        "https://porteyes.be/bewaking-met-mobiele-systeem/thermisch/",
+        "https://porteyes.be/bewaking-met-mobiele-systeem/thermosolar/",
+        "https://porteyes.be/bewaking-met-mobiele-systeem/webwatch/",
+        "https://porteyes.be/bewaking-met-vaste-systeem/",
+        "https://porteyes.be/bewaking-met-vaste-systemen/",
+        "https://porteyes.be/fr/2018/06/08/les-conges-du-batiments-approchent-a-grand-pas-pensez-a-temps-a-securiser-votre-chantier/",
+        "https://porteyes.be/fr/news/",
+        "https://porteyes.be/fr/nos-solutions-fixes/",
+        "https://porteyes.be/fr/nos-solutions-mobiles/",
+        "https://porteyes.be/fr/nos-solutions-mobiles/event-watch/",
+        "https://porteyes.be/fr/nos-solutions-mobiles/flex/",
+        "https://porteyes.be/fr/nos-solutions-mobiles/green-light/",
+        "https://porteyes.be/fr/nos-solutions-mobiles/omniwatch/",
+        "https://porteyes.be/fr/nos-solutions-mobiles/thermique/",
+        "https://porteyes.be/fr/nos-solutions-mobiles/thermosolaire/",
+        "https://porteyes.be/fr/nos-solutions-mobiles/webwatch/",
+        "https://porteyes.be/fr/nos-solutions/",
+        "https://porteyes.be/fr/notre-centre-de-telesurveillance/",
+        "https://porteyes.be/fr/qui-sommes-nous/",
+        "https://porteyes.be/news/",
+        "https://porteyes.be/onze-oplossingen/",
+        "https://porteyes.be/over-ons/"
+      ],
+      "notes": "Remote monitoring with fixed and mobile camera towers (OmniWatch, Thermosolar, EventWatch...). 'autonome' on its pages describes self-powered camera units, not drones. No named clients; news page is empty. Site pages date from 2018. Parent per filing: Bouygues."
+    },
+    {
+      "name": "Active Drone Security Solutions",
+      "website": "https://www.dronesecurity.expert/",
+      "services": [
+        {
+          "service": "counter_drone",
+          "quote": "iDRONE-CONTROL: The Ultimate RF-Based Drone Detection Software!",
+          "url": "https://www.dronesecurity.expert/"
+        },
+        {
+          "service": "drones",
+          "quote": "\"Drone as a Guard\": An innovative security solution that leverages drone technology for surveillance and protection.",
+          "url": "https://www.dronesecurity.expert/"
+        },
+        {
+          "service": "autonomous_drones",
+          "quote": "These autonomous drones are equipped with advanced sensors, cameras, and AI algorithms to patrol designated areas, detect intrusions, and respond to security breaches in real-time.",
+          "url": "https://www.dronesecurity.expert/"
+        }
+      ],
+      "drone": {
+        "offered": "yes",
+        "quote": "\"Drone as a Guard\": An innovative security solution that leverages drone technology for surveillance and protection.",
+        "url": "https://www.dronesecurity.expert/"
+      },
+      "dockedDrone": {
+        "offered": "not_found",
+        "quote": null,
+        "url": null,
+        "vendor": null,
+        "model": null
+      },
+      "autonomousDrone": {
+        "offered": "yes",
+        "quote": "These autonomous drones are equipped with advanced sensors, cameras, and AI algorithms to patrol designated areas, detect intrusions, and respond to security breaches in real-time.",
+        "url": "https://www.dronesecurity.expert/"
+      },
+      "clients": [],
+      "droneClients": [],
+      "software": [],
+      "sourcesChecked": [
+        "https://www.dronesecurity.expert/"
+      ],
+      "notes": "One-page site (Firecrawl render). Mainly counter-drone products (iDRONE-DETECT, iDRONE-CONTROL, iDRONE-STOP jammer); 'Drone as a Guard' (DaaG) is offered as a product/solution, and the page does not say whether the firm flies it as a service. No dock words. 'Case Studies' section lists sectors (police, prisons, events, power, seaports, VIP), no named clients. KBO not found."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "events": [
+  {
+   "key": "iacp24",
+   "item": "cc58dc5c-d5b1-42b7-88ce-55ee5f2236b6",
+   "name": "International Association of Chiefs of Police (IACP)",
+   "join": true,
+   "year": 2024,
+   "city": "Boston",
+   "country": "US"
+  },
+  {
+   "key": "iacp25",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "name": "IACP",
+   "join": true,
+   "year": 2025,
+   "city": "Denver",
+   "country": "US"
+  }
+ ],
+ "people": [
+  {
+   "key": "cowman",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "name": "Cowman, Daniel",
+   "fullName": "Daniel Cowman",
+   "country": "IE",
+   "verified": false,
+   "account": "An Garda Síochána",
+   "title": "Detective Sergeant",
+   "titleWords": "Detective Sergeant"
+  },
+  {
+   "key": "coxon",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "name": "Coxon, Shawna",
+   "fullName": "Shawna Coxon",
+   "country": "IE",
+   "verified": false,
+   "account": "An Garda Síochána",
+   "title": "Deputy Commissioner",
+   "titleWords": "Deputy Commissioner"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "cowman",
+   "event": "iacp25",
+   "role": "speaker",
+   "topic": "IACP 2025 speaker",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "words": "Cowman, Daniel Detective Sergeant An Garda Síochána"
+  },
+  {
+   "person": "coxon",
+   "event": "iacp25",
+   "role": "speaker",
+   "topic": "IACP 2025 speaker",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "words": "Coxon, Shawna Deputy Commissioner An Garda Siochana"
+  },
+  {
+   "person": "coxon",
+   "event": "iacp24",
+   "role": "speaker",
+   "topic": "IACP 2024 speaker",
+   "item": "cc58dc5c-d5b1-42b7-88ce-55ee5f2236b6",
+   "words": "Coxon, Shawna Deputy Commissioner, Strategy Governance & Performance An Garda Síochána"
+  }
+ ],
+ "presences": []
+}

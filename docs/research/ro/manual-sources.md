@@ -41,3 +41,4 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 23 | SIGSEC 2026 speakers (tntexpo.ro, 17 Nov 2026, Police Academy) | Not published when checked [`75742d16`] | MAI, IGSU, police and gendarmerie speakers; re-check after the event |
 | 24 | Scribd: "Conferinta Stiintifica Internationala 2025" (gendarmerie) | Scribd (login for full text) | Speakers from the gendarmerie inspectorates |
 | 25 | newstrategycenter.ro Unmanned Systems Forum 2024 and 2025 | Saved, but the forum name is only in the page title [`80102944`, `aa3ca2f7`, `ccb96e38`, `ada6fd8e`] | A page with "Unmanned Systems Forum" in its text, so Raed Arafat (2025) and Teodor Incicaș (2024) can be loaded |
+| 26 | Facebook: Romexpo post "Welcome home, BSDA 2028!" | Facebook (login wall); bsda.ro does not name the 2028 dates yet | The official BSDA 2028 dates (listings say 17-19 May 2028) (event profiles packet 5, 20 Nov 2026) |

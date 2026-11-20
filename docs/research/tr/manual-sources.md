@@ -31,3 +31,18 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 13 | Social posts (Instagram, Facebook, X) on Konya GÖKMEN, İzmir İtfaiyesi, Burdur AFAD, Elazığ AFAD | Not collected | Makes and dealers named in posts; find an official page instead |
 | 14 | Kocaeli Büyükşehir 2025 faaliyet raporu (PDF) | Not saved | Fire service drones and stations |
 | 15 | Job ads | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 16 | icisleri.gov.tr news on IDEF 2025 and SAHA 2026 stands (Jandarma, Emniyet, Sahil Güvenlik) | Cookie notice only [`a89bad42`, `89935633`] | Which units and commanders ran the stands; names of visitors |
+| 17 | jandarma.gov.tr SAHA EXPO 2024 page | Wayback copy holds the cookie notice only [`1ef6fb0c`, `f96e6177`] | Jandarma stand at SAHA EXPO 2024 |
+| 18 | sg.gov.tr Coast Guard Global Summit (CGGS) and TEKNOFEST Mavi Vatan pages | Cookie notice only [`7f615122`, `3e4b4a06`, `a09a43bf`] | Speakers and delegations at CGGS |
+| 19 | afad.gov.tr drone search contest pages (2025 and 2026) and the KBRN congress | Certificate error, Firecrawl gave an unusable reply | Team results by province, speakers |
+| 20 | kirsehir.gov.tr "Dron ile Arazide Kayıp Arama Yarışması" | Cookie notice only [`f8a97ab3`] | Kırşehir AFAD team at the contest |
+| 21 | jsga.edu.tr panel "İnsansız Deniz Araçlarının Deniz Emniyeti ve Güvenliği Açısından Önemi" | Cookie notice only [`ed52fa3c`] | Coast guard speakers |
+| 22 | Instagram, Facebook and X posts: İstanbul Emniyet at IDEF 2025, Jandarma at SAHA 2024 and 2026, İBB İtfaiye at ISAF, NADMEX 2026 speakers | Not collected | Names and titles; find an official page instead |
+| 23 | LinkedIn post by Feridun Bayram on the ISAF 2025 Yangın Konferansı | Not collected | The ISAF 2025 speaker list (the isaffuari.com programme page now shows 2026 only) |
+| 24 | INTPOLSEC Uluslararası Güvenlik Kongresi programmes (2024, 2025, 2026) | Pages show menus only [`2590d696`, `0c02e3e7`] | Police speakers in the PDF programmes |
+| 25 | NADMEX 2026 summit programme and Expert Talks (nadmex.com/zirve-2026, nadmex.com/expert-talks-2026) | Programme loads by script; saved text has the menu only [`b9b1b928`, `7abfc4e5`] | AFAD, İtfaiye and police speakers at NADMEX 2026 (2 to 4 December 2026) (packet-a, 20 Nov 2026) |

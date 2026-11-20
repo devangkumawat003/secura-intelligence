@@ -1,0 +1,12 @@
+WRITE
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+FOUND event bsda26: Black Sea Defense and Aerospace 2026 [a4df6389-c79c-4fca-aa91-c6b360f3fb90] · from "BSDA 2026"
+  ADDED presence Genetec as exhibitor (booth B1529) · page a1892df7: "Genetec * B1529" (pending review)
+FOUND event smo26: Celostátní odborná konference ředitelů a zástupců městské a obecní policie 2026 [1bcba098-19d9-4b5c-a1e1-bc0c40fa22d8] · from "Celostátní odborná konference ředitelů a zástupců městské a obecní policie 2026"
+  CREATE person David Prachař → [b5f6e74a-1399-406e-b9d2-cd5da5488185] @ Genetec as "Account Executive, East and Central Europe, CZ/SK/HU" · page a85ffbff
+    ADDED appearance David Prachař as speaker (pending review) · "**Budoucnost práce se záznamy kamerových systémů** \| Ing. David Prach"
+ADDED event aic26: North America/Europe Airport Issues Conference 2026 [886c0b3f-a68e-4aad-aa45-779579de38bb] · from "North America/Europe Airport Issues Conference"
+  CREATE person Aksam Aboasali → [e7b81622-ba9b-4b7f-b269-9c7eb3388d42] @ Genetec as "civil aviation expert" · page 04c96e45
+    ADDED appearance Aksam Aboasali as panellist (pending review) · "V rámci moderované debaty zde vystoupili Aksam Aboasali, expert přes c"
+
+WRITE SUMMARY: 3 editions in the file · loaded 3 (new series 1, joined an existing series 2: Black Sea Defense and Aerospace; Celostátní odborná konference ředitelů a zástupců městské a obecní policie) · presences exhibitor 1 · people 2 new, 0 linked · appearances speaker 1, panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

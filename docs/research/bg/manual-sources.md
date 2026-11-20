@@ -41,3 +41,4 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 5 | coe.int CDPPS 2024 "List of participants" and speakers' CVs (PDF links on `b366a611`) | Not opened in this pass | Other ГДИН staff at CDPPS 2024 |
 | 6 | Inter Drone Expo exhibitor list 2025 and 2026 | Company names are images or script; the saved copy holds addresses only (`face1231`) | Competitor and DJI dealer stands |
 | 7 | Седмица на пожарната безопасност 2025 regional PDF programmes (on `059cfe9b`) | 28 PDFs, not opened | Regional РДПБЗН open days; not conference speakers |
+| 8 | Bulgarian Security Summit 2026 full programme (bulgariansecuritysummit.com/agenda/, run.events widget) | Session list loads in the run.events event app widget; only the highlights are page text | Session titles and speakers, any drone or counter-drone session (event audit p1, 20 Nov 2026) |

@@ -1,4 +1,5 @@
 import "server-only";
+import type { Segment } from "@/shared/segment";
 import { cache } from "react";
 import { z } from "zod";
 import { listAppUsers } from "@/modules/admin/server";
@@ -81,6 +82,8 @@ export type LeadListFilters = {
   limit: number;
   /** Column sort from the table header (`?sort=` / `?dir=`); default Tier ascending (Tier 1 first, then score). */
   sort?: { key: LeadSortKey; dir: "asc" | "desc" };
+  /** S-local-107: dfr | ssp, null = All (owner, 20 Nov 2026). */
+  segment?: Segment | null;
 };
 
 /** Leads table columns that sort in the database (the rest are worked out per page and cannot sort the whole list). */
@@ -129,22 +132,17 @@ const withSalesIds = cache(async (): Promise<Set<string>> => {
 const notInList = (ids: Set<string>) => `(${[...ids].join(",")})`;
 
 /** Quick view counts (MQL / One step away / Candidates / Disqualified) over every row of the scope (paged). */
-async function stateCounts(scopeCountry: string | null): Promise<{ counts: Record<LeadState, number> }> {
+async function stateCounts(scopeCountry: string | null, segment: Segment | null = null): Promise<{ counts: Record<LeadState, number> }> {
   const withSales = await withSalesIds();
   const supabase = await createClient();
-  const rows = await selectAll(
-    (from, to) => {
-      let q = supabase.from("v_lead_board").select("account_id, lead_state").order("account_id").range(from, to);
-      if (scopeCountry) q = q.eq("country_code", scopeCountry);
-      return q;
-    },
-    { what: "lead states" },
-  );
+  // S-local-95: one grouped read (lead_state_counts) instead of every v_lead_board row; each page of that view
+  // re-ran the whole view. The accounts sales owns are still decided here (withSalesAccountIds) and passed in.
+  const { data, error } = await supabase.rpc("lead_state_counts", { p_country: scopeCountry ?? undefined, p_exclude: [...withSales], p_segment: segment ?? undefined });
+  if (error) throw new Error(`Could not count the leads: ${error.message}`);
   const counts: Record<LeadState, number> = { mql: 0, one_step_away: 0, candidate: 0, disqualified: 0 };
-  for (const r of rows) {
-    if (r.account_id && withSales.has(r.account_id)) continue;
+  for (const r of z.array(z.object({ lead_state: z.string().nullable(), n: z.coerce.number().int().min(0) })).parse(data ?? [])) {
     const s = z.enum(LEAD_STATES).safeParse(r.lead_state);
-    if (s.success) counts[s.data] += 1;
+    if (s.success) counts[s.data] += r.n;
   }
   return { counts };
 }
@@ -179,6 +177,7 @@ export async function listLeads(f: LeadListFilters): Promise<{
   if (withSales.size) q = q.not("account_id", "in", notInList(withSales));
   const country = f.scopeCountry ?? (/^[A-Z]{2}$/.test(f.country) ? f.country : null);
   if (country) q = q.eq("country_code", country);
+  if (f.segment) q = q.eq("segment", f.segment);
   if (f.view === "open") q = q.neq("lead_state", "disqualified");
   else if (f.view !== "all") q = q.eq("lead_state", f.view);
   if (z.uuid().safeParse(f.owner).success) q = q.eq("owner_user_id", f.owner);
@@ -194,7 +193,7 @@ export async function listLeads(f: LeadListFilters): Promise<{
           .order("account_name");
   const [res, { counts }, owners] = await Promise.all([
     ordered.range(f.offset, f.offset + f.limit - 1),
-    stateCounts(f.scopeCountry),
+    stateCounts(f.scopeCountry, f.segment ?? null),
     ownerNames(),
   ]);
   if (res.error) throw new Error(`Could not load the leads: ${res.error.message}`);
@@ -209,30 +208,29 @@ export async function listLeads(f: LeadListFilters): Promise<{
  * `v_lead_board` (a small set), in parallel with the with-sales ids. Same rows and counts as `listLeads`, without
  * the per-row Evidence and Next step columns the Dashboard does not show.
  */
-export async function getLeadSummary(scopeCountry: string | null): Promise<{ counts: Record<LeadState, number>; oneStep: LeadBoardRow[] }> {
+export async function getLeadSummary(scopeCountry: string | null, segment: Segment | null = null): Promise<{ counts: Record<LeadState, number>; oneStep: LeadBoardRow[] }> {
   await requireUser();
   const supabase = await createClient();
-  const [withSales, raw, owners] = await Promise.all([
-    withSalesIds(),
+  // S-local-95: the counts from one grouped read and only the One step away rows (before: every v_lead_board row).
+  const [{ counts }, raw, owners, withSales] = await Promise.all([
+    stateCounts(scopeCountry, segment),
     selectAll(
       (from, to) => {
-        let q = supabase.from("v_lead_board").select(COLUMNS).order("account_id").range(from, to);
+        let q = supabase.from("v_lead_board").select(COLUMNS).eq("lead_state", "one_step_away").order("account_id").range(from, to);
         if (scopeCountry) q = q.eq("country_code", scopeCountry);
+        if (segment) q = q.eq("segment", segment);
         return q;
       },
-      { what: "lead states" },
+      { what: "leads one step away" },
     ),
     ownerNames(),
+    withSalesIds(),
   ]);
-  const rows = z
+  const oneStep = z
     .array(boardRow)
     .parse(raw)
     .filter((r) => !withSales.has(r.account_id))
-    .map((r) => toRow(r, owners));
-  const counts: Record<LeadState, number> = { mql: 0, one_step_away: 0, candidate: 0, disqualified: 0 };
-  for (const r of rows) counts[r.leadState] += 1;
-  const oneStep = rows
-    .filter((r) => r.leadState === "one_step_away")
+    .map((r) => toRow(r, owners))
     .sort((a, b) => (a.tier ?? 9) - (b.tier ?? 9) || (b.score ?? -1) - (a.score ?? -1) || a.name.localeCompare(b.name));
   return { counts, oneStep };
 }
@@ -292,7 +290,7 @@ async function withExtras(rows: LeadBoardRow[]): Promise<LeadListRow[]> {
 }
 
 /** `/leads?view=board`: every row in the scope, grouped by board column, with the next event edition each account attends. */
-export async function getLeadBoard(scopeCountry: string | null): Promise<{
+export async function getLeadBoard(scopeCountry: string | null, segment: Segment | null = null): Promise<{
   columns: Record<BoardColumnKey, Array<LeadBoardRow & { event: string | null }>>;
 }> {
   await requireUser();
@@ -302,6 +300,7 @@ export async function getLeadBoard(scopeCountry: string | null): Promise<{
       (from, to) => {
         let q = supabase.from("v_lead_board").select(COLUMNS).order("tier", { ascending: true, nullsFirst: false }).order("score", { ascending: false, nullsFirst: false }).order("account_id").range(from, to);
         if (scopeCountry) q = q.eq("country_code", scopeCountry);
+        if (segment) q = q.eq("segment", segment);
         return q;
       },
       { what: "board rows" },

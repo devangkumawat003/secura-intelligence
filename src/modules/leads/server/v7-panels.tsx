@@ -1,4 +1,5 @@
 import "server-only";
+import { parseSegment } from "@/shared/segment";
 import Link from "next/link";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
 import { AutoQualifiedLine, getPendingAutoQualified, type PendingAutoQualified } from "@/modules/accounts/server";
@@ -16,6 +17,7 @@ import {
   PageHeader,
   Pager,
   QuickViews,
+  SegmentTabs,
   Small,
   Stack,
   Tabs,
@@ -44,8 +46,11 @@ const crmWord = (s: "argus" | "flytforce") => W.crm[s];
 
 function ViewToggle({ board, lp }: { board: boolean; lp: ReturnType<typeof listParams> }) {
   const list = lp.href({ view: lp.get("view") === "board" ? null : lp.get("view") || null });
-  const boardHref = "/leads?view=board";
-  return <Tabs label={W.viewToggle.label} items={[{ label: W.viewToggle.list, href: board ? "/leads" : list }, { label: W.viewToggle.board, href: boardHref }]} active={board ? boardHref : list} />;
+  // S-local-107: the DFR / SSP tab stays when switching between List and Board.
+  const seg = lp.get("seg");
+  const boardHref = seg ? `/leads?view=board&seg=${encodeURIComponent(seg)}` : "/leads?view=board";
+  const listHref = seg ? `/leads?seg=${encodeURIComponent(seg)}` : "/leads";
+  return <Tabs label={W.viewToggle.label} items={[{ label: W.viewToggle.list, href: board ? listHref : list }, { label: W.viewToggle.board, href: boardHref }]} active={board ? boardHref : list} />;
 }
 
 /** The Qualify modal's choices: candidates in scope, each with its dock fact and approachable contacts. */
@@ -140,6 +145,7 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
   // Legacy `?show=all` (P7 Leads page) keeps its meaning: every row, disqualified included.
   const view = isState(v) ? v : lp.get("show") === "all" ? "all" : "open";
   const sort = parseSort(lp, LEAD_SORT_KEYS, { key: "tier", dir: "asc" });
+  const segment = parseSegment(lp.get("seg"));
   const [list, countries, canQualify] = await Promise.all([
     listLeads({
       scopeCountry: scope,
@@ -151,6 +157,7 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
       offset: lp.offset,
       limit: lp.pageSize,
       sort: { key: sort.key as LeadSortKey, dir: sort.dir }, // parseSort only returns LEAD_SORT_KEYS
+      segment,
     }),
     listScopeCountries(),
     canQualifyLeads(),
@@ -175,12 +182,13 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
           </>
         }
       />
+      <SegmentTabs lp={lp} segment={segment} />
       <QuickViews
         items={LEAD_STATES.map((s) => ({ label: W.quickViews[s], href: lp.href({ view: view === s ? null : s, show: null }), count: list.counts[s], active: view === s }))}
       />
       <p style={{ margin: 0 }}>{W.summary(list.counts.mql, list.counts.one_step_away, list.counts.candidate)}</p>
       <FilterBar
-        keep={["view", "show"]}
+        keep={["view", "show", "seg"]}
         selects={[
           ...(scope ? [] : [{ name: "country", label: W.filters.country, options: countries.map((c) => ({ value: c.code, label: c.name })) }]),
           { name: "tier", label: W.filters.tier, options: Object.entries(W.tierOptions).map(([value, label]) => ({ value, label })) },
@@ -193,7 +201,7 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
         rowKey={(r) => r.accountId}
         columns={columns(canQualify, auto)}
         sort={tableSort(lp, sort)}
-        empty={filtered ? <EmptyState title={W.empty} action={<ClearFiltersButton keep={["view", "show"]} />} /> : <EmptyState title={W.emptyAll} />}
+        empty={filtered ? <EmptyState title={W.empty} action={<ClearFiltersButton keep={["view", "show", "seg"]} />} /> : <EmptyState title={W.emptyAll} />}
         foot={
           <Pager
             page={lp.page}
@@ -240,7 +248,8 @@ function BoardCard({ c }: { c: Card }) {
 
 async function LeadsBoard({ lp }: { lp: ReturnType<typeof listParams> }) {
   const scope = await getScopeCountry();
-  const { columns } = await getLeadBoard(scope);
+  const segment = parseSegment(lp.get("seg"));
+  const { columns } = await getLeadBoard(scope, segment);
   const cols: BoardColumn<Card>[] = ON_BOARD.map((k) => {
     const items: Card[] = columns[k].slice(0, BOARD_SHOWN);
     if (columns[k].length > BOARD_SHOWN) items.push({ ...(columns[k][BOARD_SHOWN] as Card), accountId: `more-${k}`, more: columns[k].length - BOARD_SHOWN });
@@ -254,6 +263,7 @@ async function LeadsBoard({ lp }: { lp: ReturnType<typeof listParams> }) {
   return (
     <Stack gap={4}>
       <PageHeader title={W.title} description={W.boardDescription} actions={<ViewToggle board lp={lp} />} />
+      <SegmentTabs lp={lp} segment={segment} />
       <KanbanBoard columns={cols} card={(c) => <BoardCard c={c} />} itemKey={(c) => c.accountId} emptyText="" minColumnWidth={168} />
       <Small>
         {columns.not_now.length > 0 ? (

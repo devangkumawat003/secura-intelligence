@@ -1,0 +1,18 @@
+WRITE
+partner ASTRID → account [d3394029-065c-45d2-bee3-b035c6e9b25b]
+FOUND event infopol26: Infopol Xpo 2026 [fd07c43f-2a70-46e7-82e9-1d71246b02ba] · dates 2026-04-28→2026-04-30 · from "Infopol / XPO 112"
+  ADDED presence ASTRID as exhibitor (booth Hall 2, stand 238) · page 0b1126a7: "ASTRID se réjouit de vous accueillir à Kortrijk XPO (Hall 2, stand 238)"
+ADDED event ccw25: Critical Communications World 2025 [7607351f-1690-4e6e-8a5e-f87d41a49fac] · dates 2025-06-17→2025-06-19 · from "Critical Communications World"
+  ADDED presence ASTRID as organiser · page 9837e0a1: "The event is organised in collaboration with TCCA (The Critical Communications A"
+  CREATE person Salvator Vella → [7f2d92c1-0863-409d-8bfa-df59ddc6deee] @ ASTRID as "CEO" · page 9837e0a1
+    ADDED appearance Salvator Vella as speaker
+ADDED event userdays25: ASTRID User Days 2025 [ac47077b-8ba2-42b6-a6ad-17f7d209ae96] · dates 2025-06-17→2025-06-19 · from "ASTRID User Days"
+  ADDED presence ASTRID as organiser · page 53711145: "ASTRID organisera ses User Days sur le même site"
+  CREATE person Daniël Haché → [0d28f9b0-20cd-477d-8073-6f4de48914e6] @ ASTRID as "Directeur général adjoint" · page 53711145
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event userdays27: ASTRID User Days 2027 [327eb6e1-eda6-4269-917b-b2cabdfa2ce5] · dates 2027-10-13→2027-10-14 · from "ASTRID User Days"
+  ADDED presence ASTRID as organiser · page c3821d43: "The ASTRID User Days will return on Wednesday 13 and Thursday 14 October 2027 at"
+  LINK person Daniel Haché → [0d28f9b0-20cd-477d-8073-6f4de48914e6] (already at ASTRID)
+    contact only (page role "spokesperson" is not an appearance)
+
+WRITE SUMMARY: 4 editions in the file · loaded 4 (new series 3, joined an existing series 1: Infopol Xpo) · presences exhibitor 1, organiser 3 · people 2 new, 1 linked · appearances speaker 1 · contact only 2 · held 0 · skipped/failed 0 · left out 0

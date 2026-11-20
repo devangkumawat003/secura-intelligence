@@ -1,0 +1,27 @@
+## DRY RUN
+DRY RUN
+event it26: "Intertraffic" 2026 Amsterdam (no dates on the page)
+person Huib Kling: EXISTS → link @ Rijkswaterstaat (Directorate-General for Public Works and Water Management) as "RPAS System Manager" · not verified (page older or undated)
+person Ron Kolkman: EXISTS → link @ Rijkswaterstaat (Directorate-General for Public Works and Water Management) as "Chief Information Officer (CIO), Hoofd ingenieur Directeur" · not verified (page older or undated)
+person Martin Guit: new @ Rijkswaterstaat (Directorate-General for Public Works and Water Management) as "Principal Counselor Mobility" · not verified (page older or undated)
+person Jan van der Poel: EXISTS → link @ Safety Region Amsterdam-Amstelland as "Information management advisor" · not verified (page older or undated)
+appearance kling @ it26 as speaker: NL Drone Dag: Drone2Go: de nieuwe Standaard voor verkeer en veiligheid · "Huib Kling RPAS System Manager Rijkswaterstaat NL Drone Dag - Breakout"
+appearance kolkman @ it26 as speaker: Focus NL plenary opening: Werken aan toekomstbestendige mobiliteit in Nederland · "Ron Kolkman CIO at Rijkswaterstaat and Hoofd ingenieur Directeur Rijks"
+appearance guit @ it26 as speaker: Focus NL break-out 1: Duurzame stedelijke mobiliteit · "Martin Guit Principal Counselor Mobility Rijkswaterstaat Rijkswatersta"
+appearance vdpoel @ it26 as speaker: NL Drone Dag: Drones in de praktijk: van idee naar professionele operatie · "Jan van der Poel Veiligheidsregio Amsterdam-Amstelland"
+presence Netherlands Police @ it26 as presenter: "SESSIE C – Inzet drones door overheidsinstanties: Drone2Go als gedeeld"
+presence Netherlands Coastguard @ it26 as presenter: "SESSIE C – Inzet drones door overheidsinstanties: Drone2Go als gedeeld"
+
+## WRITE
+WRITE
+FOUND event 2026
+LINKED Huib Kling (existing contact) · already works @ Rijkswaterstaat (Directorate-General for Public Works and Water Management)
+LINKED Ron Kolkman (existing contact) · already works @ Rijkswaterstaat (Directorate-General for Public Works and Water Management)
+ADDED Martin Guit @ Rijkswaterstaat (Directorate-General for Public Works and Water Management) as "Principal Counselor Mobility"
+LINKED Jan van der Poel (existing contact) · already works @ Safety Region Amsterdam-Amstelland
+ADDED appearance kling @ it26 as speaker (pending review)
+ADDED appearance kolkman @ it26 as speaker (pending review)
+ADDED appearance guit @ it26 as speaker (pending review)
+ADDED appearance vdpoel @ it26 as speaker (pending review)
+ADDED presence Netherlands Police @ it26 as presenter (pending review)
+ADDED presence Netherlands Coastguard @ it26 as presenter (pending review)

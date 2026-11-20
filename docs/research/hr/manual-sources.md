@@ -30,3 +30,15 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 12 | dnevnik.hr police drone story (13 Oct 2026) | Only the first lines kept [`ed7d65a8`] | Osijek police drone details |
 | 13 | Dealers: dronovishop.hr, comel.hr, canosa.com.hr, OneDrone | Seen in search only; smartlab.hr answers `403` to curl (saved through the app) | Public-sector references, dock prices |
 | 14 | Job ads (MUP, JVP) | Not searched | Drone pilot posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 15 | HVZ 16th jesenski stručni skup 2026: "PROGRAM" and "POPIS TEMA I PREDAVAČA" PDFs linked from hvz.gov.hr | Not opened (links only on the page [`cf350e1a`]) | Lecturers on drones and new technologies, with their units |
+| 16 | dku.hr conference programme (DKU 2025 and 2026) | Bot check page ("imunify-bot-check") [`a4ebdff5`] | Speakers from MUP, civil protection, cities |
+| 17 | Adria Security Summit speakers and agenda (adriasecuritysummit.com) | Year tabs load by script; agenda shows names without agencies [`a1d420bf`, `48f46fcb`] | Croatian police, fire or city speakers in 2025 and 2026 |
+| 18 | DroneDays 2024 speaker pages (dronedays.fer.hr) | Programme lists names only [`699d382d`] | Agencies of Dejan Markač, Željko Riha, Robert Manenica and the other speakers; the emergency services panel |
+| 19 | Osijek Drone Expo 2026 programme (Facebook post) and osijek-drone-expo.com | Programme on Facebook only; site shows the cookie notice [`7cc4aead`] | The 13 lecturers and panellists |
+| 20 | vz-pgz.hr XX. konferencija 2026 proceedings (PDF) and conference page | PDF not saved; page shows the cookie notice [`ad15aeee`] | Fire officers presenting on drones |
+| 21 | Facebook posts by JVP Grada Zagreba, VZ Grada Zagreba and DVD units on Interschutz 2026 and drone events | Not collected | Names of fire officers in delegations |

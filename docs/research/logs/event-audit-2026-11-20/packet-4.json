@@ -1,0 +1,1466 @@
+[
+ {
+  "id": "fa237c5b-a76a-4480-ad96-67c93c89b3f6",
+  "name": "Eurosatory",
+  "group": "recurring",
+  "country": "FR",
+  "website": "https://www.eurosatory.com/en/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "biennial",
+  "years": [
+   2024,
+   2026,
+   2028
+  ],
+  "flags": [
+   "cadence_mismatch(annual vs biennial)",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "be31556d-dc96-4e99-a013-ea40a1460717",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-06-15",
+   "end": "2026-06-19",
+   "status": "past",
+   "city": "Villepinte",
+   "url": null,
+   "website": "https://www.eurosatory.com/en/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 5,
+   "tier12": [
+    "National Gendarmerie",
+    "National Police",
+    "Paris Fire Brigade"
+   ],
+   "sessions": 0,
+   "figures": [
+    "attendees:59972(reported)*",
+    "countries:65(reported)",
+    "exhibitors:2100(reported)",
+    "sessions:150(reported)*"
+   ]
+  }
+ },
+ {
+  "id": "93c92862-3a5c-4cb4-8e45-c59afd604c57",
+  "name": "JOURNÉES DRONES",
+  "group": "recurring",
+  "country": "FR",
+  "website": "https://www.aerospace-valley.com/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2025,
+   2026
+  ],
+  "flags": [
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "6c9cc6f8-5617-4310-b499-77c07d63a891",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-09",
+   "end": "2026-09-10",
+   "status": "past",
+   "city": "Cahors",
+   "url": "https://www.aerospace-valley.com/agenda/journees-drones-aerospace-valley-edition-2026",
+   "website": "https://www.aerospace-valley.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": [
+    "attendees:200(expected)"
+   ]
+  }
+ },
+ {
+  "id": "c728bdeb-dbfd-45f5-988e-689657eb7d05",
+  "name": "Milipol",
+  "group": "window",
+  "country": "FR",
+  "website": "https://www.milipol.com/en",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "biennial",
+  "years": [
+   2025,
+   2027
+  ],
+  "flags": [
+   "cadence_mismatch(annual vs biennial)"
+  ],
+  "next": {
+   "id": "3cb69595-4110-4b90-977a-0d0a93ebad13",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-11-16",
+   "end": "2027-11-19",
+   "status": "confirmed",
+   "city": "Villepinte",
+   "url": null,
+   "website": "https://www.milipol.com/en",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "b2fe8b6c-256f-48a3-be9c-636f2f6b0763",
+   "label": "2025",
+   "year": 2025,
+   "start": "2025-11-18",
+   "end": "2025-11-21",
+   "status": "past",
+   "city": "Villepinte",
+   "url": null,
+   "website": "https://www.milipol.com/fr-FR",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 8,
+   "tier12": [
+    "National Gendarmerie",
+    "Ministry of the Interior",
+    "National Police",
+    "Paris Police Prefecture",
+    "Gendarmerie Air Forces Command",
+    "National Police"
+   ],
+   "sessions": 0,
+   "figures": [
+    "attendees:32000(reported)",
+    "countries:160(reported)",
+    "exhibitors:1171(reported)"
+   ]
+  }
+ },
+ {
+  "id": "8b66b000-9e30-4ced-9dff-543a5eab256e",
+  "name": "Salon des maires",
+  "group": "window",
+  "country": "FR",
+  "website": "https://www.salondesmaires.com/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2024,
+   2025,
+   2026
+  ],
+  "flags": [],
+  "next": {
+   "id": "30fe2afa-3266-4f88-aaa6-4f67d8380d1e",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-11-24",
+   "end": "2026-11-26",
+   "status": "confirmed",
+   "city": "Paris",
+   "url": null,
+   "website": "https://www.salondesmaires.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 4,
+   "tier12": [
+    "Ministry of the Interior",
+    "National Police",
+    "National Gendarmerie"
+   ],
+   "sessions": 0,
+   "figures": []
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "04a6524b-dea7-4e4c-9faa-1003c1a2a85a",
+   "label": "2025",
+   "year": 2025,
+   "start": "2025-11-18",
+   "end": "2025-11-20",
+   "status": "past",
+   "city": "Paris",
+   "url": null,
+   "website": "https://www.salondesmaires.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 4,
+   "tier12": [
+    "National Gendarmerie",
+    "Ministry of the Interior",
+    "National Police"
+   ],
+   "sessions": 0,
+   "figures": [
+    "attendees:65672(reported)",
+    "exhibitors:1380(typical)"
+   ]
+  }
+ },
+ {
+  "id": "b9267636-1f2e-4c8b-8756-09557ec9f127",
+  "name": "congrès national des sapeurs-pompiers",
+  "group": "window",
+  "country": "FR",
+  "website": "https://mondialsp2027.pompiers.fr/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2024,
+   2025,
+   2026,
+   2027
+  ],
+  "flags": [],
+  "next": {
+   "id": "1cc2b93b-f181-4156-a23c-b0b762434de5",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-10-13",
+   "end": "2027-10-16",
+   "status": "confirmed",
+   "city": "Bordeaux",
+   "url": "https://mondialsp2027.pompiers.fr/",
+   "website": "https://mondialsp2027.pompiers.fr/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "c7b1d131-f0de-48a1-a960-8c1a2fc4e572",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-30",
+   "end": "2026-10-03",
+   "status": "past",
+   "city": "La Roche-sur-Foron",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 1,
+   "tier12": [
+    "Ministry of the Interior"
+   ],
+   "sessions": 0,
+   "figures": [
+    "exhibitors:350(expected)*"
+   ]
+  }
+ },
+ {
+  "id": "04042c05-4a24-4427-8921-6c1dd46e3780",
+  "name": "CIN Leadership Forum",
+  "group": "recurring",
+  "country": "GB",
+  "website": null,
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "unknown",
+  "years": [
+   2026
+  ],
+  "flags": [
+   "no_website",
+   "cadence_unproven",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "c05bb262-5de1-4a21-a61b-53cbe54dcf9b",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-10-07",
+   "end": "2026-10-08",
+   "status": "past",
+   "city": "London",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [
+    "Milestone Systems"
+   ],
+   "priorityPartners": [
+    "Milestone Systems"
+   ],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "18b73d70-12c8-4ff4-83fa-8b4acb02923d",
+  "name": "Emergency Robotics Summit",
+  "group": "recurring",
+  "country": "GB",
+  "website": null,
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2025,
+   2026
+  ],
+  "flags": [
+   "no_website",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "6bf9f825-378e-4bdf-8cc0-7e751201161e",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-04-29",
+   "end": "2026-04-30",
+   "status": "past",
+   "city": "Bury",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [
+    "Heliguy"
+   ],
+   "priorityPartners": [],
+   "accounts": 1,
+   "tier12": [
+    "London Fire Brigade"
+   ],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "7ce40c5f-4bba-410f-907c-d6888cee9f9b",
+  "name": "MILESTONE XPERIENCE DAYS United Kingdom",
+  "group": "recurring",
+  "country": "GB",
+  "website": null,
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2024,
+   2025
+  ],
+  "flags": [
+   "no_website",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "6fc62fe0-0e08-4131-92aa-7336e7bd3825",
+   "label": "2025",
+   "year": 2025,
+   "start": "2025-06-03",
+   "end": "2025-06-04",
+   "status": "past",
+   "city": "Sutton Coldfield",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [
+    "Milestone Systems"
+   ],
+   "priorityPartners": [
+    "Milestone Systems"
+   ],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "ad9c4f3e-5fa9-4605-b369-8b501aae3a78",
+  "name": "AI in Critical Infrastructure",
+  "group": "window",
+  "country": "GB",
+  "website": null,
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "unknown",
+  "years": [
+   2026
+  ],
+  "flags": [
+   "no_website",
+   "cadence_unproven"
+  ],
+  "next": {
+   "id": "352688d3-b580-4d29-a543-5c0271682480",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-11-24",
+   "end": "2026-11-24",
+   "status": "confirmed",
+   "city": "London",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [
+    "Milestone Systems"
+   ],
+   "priorityPartners": [
+    "Milestone Systems"
+   ],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": [
+    "attendees:150(expected)*"
+   ]
+  },
+  "laterInWindow": [],
+  "last": null
+ },
+ {
+  "id": "bc32e73c-2d11-47e6-a9cf-60016494f854",
+  "name": "BAPCO",
+  "group": "window",
+  "country": "GB",
+  "website": "https://www.bapco-show.co.uk/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2026,
+   2027
+  ],
+  "flags": [],
+  "next": {
+   "id": "7ea1026a-cc71-4ff8-9b20-d31482945bf5",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-03-23",
+   "end": "2027-03-24",
+   "status": "confirmed",
+   "city": "Liverpool",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "e3fa8f8e-e9c1-4e51-a3a1-251df3a794c6",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-03-25",
+   "end": "2026-03-26",
+   "status": "past",
+   "city": "Coventry",
+   "url": "https://www.bapco-show.co.uk/2026-conference-programme",
+   "website": "https://www.bapco-show.co.uk/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [
+    "Hexagon"
+   ],
+   "priorityPartners": [],
+   "accounts": 12,
+   "tier12": [
+    "Thames Valley Police",
+    "Dorset & Wiltshire Fire and Rescue Service",
+    "Maritime and Coastguard Agency",
+    "Home Office",
+    "Merseyside Police",
+    "National Police Chiefs' Council",
+    "Scottish Ambulance Service"
+   ],
+   "sessions": 2,
+   "figures": [
+    "exhibitors:90(expected)",
+    "sessions:60(expected)"
+   ]
+  }
+ },
+ {
+  "id": "79aee76f-7be0-43fd-88a4-16dd8ab045a4",
+  "name": "Counter UAS Homeland Security Europe",
+  "group": "window",
+  "country": "GB",
+  "website": null,
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "irregular",
+  "years": [
+   2024,
+   2026,
+   2027
+  ],
+  "flags": [
+   "no_website",
+   "cadence_mismatch(annual vs irregular)"
+  ],
+  "next": {
+   "id": "f3a50d28-da5b-4dfe-a24e-5c4ee8422dba",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-09-22",
+   "end": "2027-09-23",
+   "status": "confirmed",
+   "city": "London",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "8746196e-0b60-45ba-b7b4-c24175e39c0c",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-23",
+   "end": "2026-09-24",
+   "status": "past",
+   "city": "London",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 5,
+   "tier12": [
+    "National Police Chiefs' Council",
+    "Metropolitan Police Service"
+   ],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "3fc49b35-eb44-4e84-9fea-952f3d6ed9f2",
+  "name": "DroneX",
+  "group": "window",
+  "country": "GB",
+  "website": "https://dronexpo.co.uk/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2026,
+   2027
+  ],
+  "flags": [],
+  "next": {
+   "id": "b321135a-6e1d-413e-8f01-fd403e5d887d",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-09-28",
+   "end": "2027-09-29",
+   "status": "confirmed",
+   "city": "London",
+   "url": null,
+   "website": "https://dronexpo.co.uk/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "ce50e35c-b8c5-4233-ab35-44b75fee41db",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-29",
+   "end": "2026-09-30",
+   "status": "past",
+   "city": "London",
+   "url": null,
+   "website": "https://dronexpo.co.uk/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [
+    "DJI"
+   ],
+   "priorityPartners": [],
+   "accounts": 3,
+   "tier12": [
+    "Metropolitan Police Service",
+    "National Police Chiefs' Council"
+   ],
+   "sessions": 0,
+   "figures": [
+    "attendees:4000(expected)",
+    "exhibitors:300(expected)"
+   ]
+  }
+ },
+ {
+  "id": "7e147f10-1186-4893-99bf-b86bf5162d3f",
+  "name": "Emergency Services Show",
+  "group": "window",
+  "country": "GB",
+  "website": "https://www.emergencyuk.com/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2024,
+   2025,
+   2026,
+   2027
+  ],
+  "flags": [],
+  "next": {
+   "id": "639e40c6-0f0e-47ce-9be8-7e4156759335",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-10-06",
+   "end": "2027-10-07",
+   "status": "confirmed",
+   "city": "Birmingham",
+   "url": null,
+   "website": "https://www.emergencyuk.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": [
+    "attendees:12000(typical)",
+    "exhibitors:490(typical)",
+    "sessions:90(typical)"
+   ]
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "cc7c0490-07e2-4463-8a16-dbc9a5c16b8e",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-16",
+   "end": "2026-09-17",
+   "status": "past",
+   "city": "Birmingham",
+   "url": null,
+   "website": "https://www.emergencyuk.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [
+    "DJI"
+   ],
+   "priorityPartners": [],
+   "accounts": 31,
+   "tier12": [
+    "Cheshire Fire and Rescue Service",
+    "London Ambulance Service NHS Trust",
+    "London Fire Brigade",
+    "Police Scotland",
+    "Northumbria Police",
+    "Merseyside Fire & Rescue Service",
+    "Maritime and Coastguard Agency",
+    "West Yorkshire Police",
+    "Lancashire Constabulary",
+    "Metropolitan Police Service",
+    "National Police Air Service",
+    "National Police Chiefs' Council",
+    "Norfolk Fire and Rescue Service",
+    "Staffordshire Police",
+    "Greater Manchester Police",
+    "Lancashire Fire and Rescue Service",
+    "Royal National Lifeboat Institution",
+    "Tyne and Wear Fire and Rescue Service",
+    "Scottish Fire and Rescue Service"
+   ],
+   "sessions": 3,
+   "figures": [
+    "attendees:10792(reported)",
+    "exhibitors:351(reported)"
+   ]
+  }
+ },
+ {
+  "id": "7fbd2ba8-c6d3-4730-aa8c-d4b791ddb91d",
+  "name": "International Security Expo",
+  "group": "window",
+  "country": "GB",
+  "website": "https://www.internationalsecurityexpo.com/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2026,
+   2027
+  ],
+  "flags": [],
+  "next": {
+   "id": "57ee4812-9fa8-4edb-8f1e-1b68396bef6b",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-11-24",
+   "end": "2027-11-25",
+   "status": "confirmed",
+   "city": "London",
+   "url": null,
+   "website": "https://www.internationalsecurityexpo.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": [
+    "attendees:10000(expected)"
+   ]
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "20169cdc-714a-4165-b166-52189ecdd244",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-29",
+   "end": "2026-09-30",
+   "status": "past",
+   "city": "London",
+   "url": "https://www.internationalsecurityexpo.com/",
+   "website": "https://www.internationalsecurityexpo.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [
+    "Hexagon"
+   ],
+   "priorityPartners": [],
+   "accounts": 12,
+   "tier12": [
+    "Home Office",
+    "London Fire Brigade",
+    "Civil Nuclear Constabulary",
+    "Metropolitan Police Service",
+    "National Police Chiefs' Council",
+    "British Transport Police"
+   ],
+   "sessions": 0,
+   "figures": [
+    "attendees:17000(expected)",
+    "countries:100(expected)",
+    "exhibitors:300(expected)"
+   ]
+  }
+ },
+ {
+  "id": "2f288819-fcd0-4cb9-aec3-e2f9d6910646",
+  "name": "The Emergency Tech Show",
+  "group": "window",
+  "country": "GB",
+  "website": "https://www.emergencytechshow.com/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2024,
+   2025,
+   2026,
+   2027
+  ],
+  "flags": [],
+  "next": {
+   "id": "cfc775cf-d6be-4f14-99a9-3cbbb294c5e2",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-10-06",
+   "end": "2027-10-07",
+   "status": "confirmed",
+   "city": "Birmingham",
+   "url": null,
+   "website": "https://www.emergencytechshow.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": [
+    "attendees:8000(typical)",
+    "exhibitors:150(typical)",
+    "speakers:40(typical)"
+   ]
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "2c17122c-1f3b-4789-93f5-3d1219a9982c",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-16",
+   "end": "2026-09-17",
+   "status": "past",
+   "city": "Birmingham",
+   "url": null,
+   "website": "https://www.emergencytechshow.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 30,
+   "tier12": [
+    "Leicestershire Police",
+    "Avon Fire & Rescue Service",
+    "West Midlands Police",
+    "North Wales Police",
+    "Metropolitan Police Service",
+    "National Police Chiefs' Council",
+    "Nottinghamshire Police",
+    "Greater Manchester Fire and Rescue Service",
+    "Greater Manchester Police",
+    "Gloucestershire Constabulary",
+    "Home Office",
+    "Thames Valley Police",
+    "Kent Police",
+    "South Wales Police",
+    "British Transport Police",
+    "Humberside Fire and Rescue Service",
+    "North Yorkshire Police",
+    "Humberside Police",
+    "Police Scotland",
+    "Norfolk Fire and Rescue Service",
+    "Lancashire Constabulary",
+    "Wiltshire Police",
+    "Merseyside Fire & Rescue Service",
+    "Northamptonshire Fire and Rescue Service",
+    "Dyfed-Powys Police",
+    "Hampshire Constabulary",
+    "Merseyside Police"
+   ],
+   "sessions": 1,
+   "figures": [
+    "attendees:5785(reported)",
+    "exhibitors:132(reported)"
+   ]
+  }
+ },
+ {
+  "id": "e3bb3962-286f-44f4-9942-fb757e4004d6",
+  "name": "Διεθνής Έκθεση Θεσσαλονίκης",
+  "group": "recurring",
+  "country": "GR",
+  "website": "https://www.thessalonikifair.gr/el",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2025,
+   2026
+  ],
+  "flags": [
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "731e8fef-e352-4421-994d-692f9cb9304b",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-05",
+   "end": "2026-09-13",
+   "status": "past",
+   "city": "Θεσσαλονίκη",
+   "url": null,
+   "website": "https://www.thessalonikifair.gr/el",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 2,
+   "tier12": [
+    "Hellenic Police"
+   ],
+   "sessions": 0,
+   "figures": [
+    "attendees:200000(reported)"
+   ]
+  }
+ },
+ {
+  "id": "fbc0e324-be6e-4026-93d0-41b2d17bf400",
+  "name": "ΕΤΗΣΙΟ ΤΑΚΤΙΚΟ ΣΥΝΕΔΡΙΟ Κ.Ε.Δ.Ε.",
+  "group": "recurring",
+  "country": "GR",
+  "website": "https://kede.gr/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2025,
+   2026
+  ],
+  "flags": [
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "aee18ec6-9585-4201-9b06-6ee324f728ac",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-11-05",
+   "end": "2026-11-07",
+   "status": "past",
+   "city": "Καλαμάτα",
+   "url": null,
+   "website": "https://kede.gr/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 31,
+   "tier12": [
+    "Ministry of Climate Crisis and Civil Protection",
+    "Hellenic Fire Service"
+   ],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "005f94e8-9377-4d40-b4d9-fb4ffe5d4b39",
+  "name": "Athens Defence Summit",
+  "group": "window",
+  "country": "GR",
+  "website": "https://athensdefencesummit.org/agenda/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2026,
+   2027
+  ],
+  "flags": [],
+  "next": {
+   "id": "bb07e876-dd04-4178-bc3f-0f01657f9339",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-03-16",
+   "end": "2027-03-17",
+   "status": "confirmed",
+   "city": "Athens",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "941077f5-8961-483d-83d0-f57b3c1fac9d",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-05-20",
+   "end": "2026-05-21",
+   "status": "past",
+   "city": "Athens",
+   "url": "https://www.grland.com/de/aktuelles/athens-defence-summit-0526/",
+   "website": "https://athensdefencesummit.org/agenda/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 4,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "b3fee758-5e3e-4515-a9e1-38802605f6bf",
+  "name": "DEFEA",
+  "group": "window",
+  "country": "GR",
+  "website": "https://defea.gr/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "biennial",
+  "years": [
+   2025,
+   2027
+  ],
+  "flags": [
+   "cadence_mismatch(annual vs biennial)"
+  ],
+  "next": {
+   "id": "0eb3afbc-5765-4ccd-81cc-c2cfa375aeb4",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-05-18",
+   "end": "2027-05-20",
+   "status": "confirmed",
+   "city": "Αθήνα",
+   "url": null,
+   "website": "https://defea.gr/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": []
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "e373338e-fc69-4b69-aa37-061793c4ae65",
+   "label": "2025",
+   "year": 2025,
+   "start": "2025-05-06",
+   "end": "2025-05-08",
+   "status": "past",
+   "city": "Αθήνα",
+   "url": null,
+   "website": "https://defea.gr/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 1,
+   "tier12": [
+    "Hellenic Police"
+   ],
+   "sessions": 0,
+   "figures": [
+    "attendees:30137(reported)",
+    "countries:92(reported)",
+    "exhibitors:436(reported)"
+   ]
+  }
+ },
+ {
+  "id": "e9e44600-668a-4fdc-9199-ab6da46b2b6c",
+  "name": "Adria Security Summit",
+  "group": "recurring",
+  "country": "HR",
+  "website": "https://adriasecuritysummit.com/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2024,
+   2025,
+   2026
+  ],
+  "flags": [
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "accc6ac1-d35a-4a88-a8c4-75b5e5567509",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-10-07",
+   "end": "2026-10-08",
+   "status": "past",
+   "city": "Zagreb",
+   "url": null,
+   "website": "https://adriasecuritysummit.com/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 3,
+   "tier12": [
+    "City of Zagreb",
+    "Civil Protection Directorate"
+   ],
+   "sessions": 0,
+   "figures": [
+    "attendees:3000(expected)",
+    "countries:50(expected)",
+    "exhibitors:160(expected)",
+    "sessions:60(expected)"
+   ]
+  }
+ },
+ {
+  "id": "2d063bff-a5e5-4a31-8353-94dcba8698aa",
+  "name": "Bespilotni zrakoplovi (UAS) u sustavu vatrogastva",
+  "group": "recurring",
+  "country": "HR",
+  "website": null,
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "biennial",
+  "years": [
+   2024,
+   2026
+  ],
+  "flags": [
+   "no_website",
+   "cadence_mismatch(annual vs biennial)",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "db9a9e8f-43d2-4e51-9bf2-ed49f9269cbb",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-11-03",
+   "end": "2026-11-03",
+   "status": "past",
+   "city": null,
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 3,
+   "tier12": [
+    "Croatian Firefighting Association",
+    "Osijek Public Fire Brigade"
+   ],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "d8b435e5-6be3-445e-8499-930534ee737f",
+  "name": "Razvoj operativnih sposobnosti za velike nesreće i katastrofe",
+  "group": "recurring",
+  "country": "HR",
+  "website": "https://civilna-zastita.gov.hr/vijesti/odrzana-prva-konferencija-projekta-razvoj-operativnih-sposobnosti-za-velike-nesrece-i-katastrofe/9390",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "unknown",
+  "years": [
+   2026
+  ],
+  "flags": [
+   "cadence_unproven",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "3d5dcd2f-479b-4380-a670-4c65224051e1",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-05-21",
+   "end": "2026-05-21",
+   "status": "past",
+   "city": "Jastrebarsko",
+   "url": null,
+   "website": "https://civilna-zastita.gov.hr/vijesti/odrzana-prva-konferencija-projekta-razvoj-operativnih-sposobnosti-za-velike-nesrece-i-katastrofe/9390",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 4,
+   "tier12": [
+    "Croatian Mountain Rescue Service",
+    "Croatian Firefighting Association",
+    "Civil Protection Directorate"
+   ],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "a8ac0015-0943-47f7-adf0-9b7862c5f3ca",
+  "name": "Sigurnost cestovnog prometa – digitalizacija prometnog sustava i nova pravila EU za vozače",
+  "group": "recurring",
+  "country": "HR",
+  "website": null,
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "unknown",
+  "years": [
+   2026
+  ],
+  "flags": [
+   "no_website",
+   "cadence_unproven",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "0ad86414-b533-401e-8b8d-7d3ed2365cdf",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-02-17",
+   "end": "2026-02-17",
+   "status": "past",
+   "city": "Zagreb",
+   "url": "https://www.hzinfra.hr/sigurnost-cestovnog-prometa-2026/",
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 1,
+   "tier12": [],
+   "sessions": 1,
+   "figures": []
+  }
+ },
+ {
+  "id": "2dabfc48-2bc3-4191-94c6-2e25cafc13f2",
+  "name": "Vatrodojava i zaštita od požara",
+  "group": "recurring",
+  "country": "HR",
+  "website": "https://zastita.info/hr/novosti/sutra-u-westinu-konferencija-%E2%80%9Evatrodojava-i-zastita-od-pozara-2026%E2%80%9C-nikad,41372.html",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "unknown",
+  "years": [
+   2026
+  ],
+  "flags": [
+   "cadence_unproven",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "d9abdaa7-c7b3-43ef-97f4-db5a42820096",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-29",
+   "end": "2026-09-29",
+   "status": "past",
+   "city": "Zagreb",
+   "url": null,
+   "website": "https://zastita.info/hr/novosti/sutra-u-westinu-konferencija-%E2%80%9Evatrodojava-i-zastita-od-pozara-2026%E2%80%9C-nikad,41372.html",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 3,
+   "tier12": [
+    "Civil Protection Directorate",
+    "Ministry of the Interior",
+    "Croatian Firefighting Association"
+   ],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "7ed953c9-7ac7-4a2a-b2d8-b28f2a42330a",
+  "name": "jesenski stručni skup Hrvatske vatrogasne zajednice",
+  "group": "recurring",
+  "country": "HR",
+  "website": "https://hvz.gov.hr/vijesti/16-medjunarodni-jesenski-strucni-skup-hrvatske-vatrogasne-zajednice-22-do-24-listopada-2026/6011",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2025,
+   2026
+  ],
+  "flags": [
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "bd4e5d9f-b2ae-4016-8d23-d59c92ab3445",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-10-22",
+   "end": "2026-10-24",
+   "status": "past",
+   "city": "Vučevica",
+   "url": null,
+   "website": "https://hvz.gov.hr/vijesti/16-medjunarodni-jesenski-strucni-skup-hrvatske-vatrogasne-zajednice-22-do-24-listopada-2026/6011",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 8,
+   "tier12": [
+    "Croatian Firefighting Association",
+    "Civil Protection Directorate"
+   ],
+   "sessions": 2,
+   "figures": []
+  }
+ },
+ {
+  "id": "975c9065-a54a-4512-98dc-ed26404ca579",
+  "name": "Civilna zaštita i sigurnost gradova",
+  "group": "window",
+  "country": "HR",
+  "website": "https://zastita.info/hr/konferencije/sigg-2026/o-konferenciji/",
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2025,
+   2026,
+   2027
+  ],
+  "flags": [],
+  "next": {
+   "id": "0b64df15-0cc3-4c58-ba65-215615fbb59b",
+   "label": "2027",
+   "year": 2027,
+   "start": "2027-03-18",
+   "end": "2027-03-19",
+   "status": "confirmed",
+   "city": "Vodice",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 0,
+   "tier12": [],
+   "sessions": 0,
+   "figures": [
+    "attendees:150(typical)*"
+   ]
+  },
+  "laterInWindow": [],
+  "last": {
+   "id": "4d60ff1b-5936-4875-a928-84973dbc7f16",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-03-19",
+   "end": "2026-03-20",
+   "status": "past",
+   "city": "Split",
+   "url": null,
+   "website": "https://zastita.info/hr/konferencije/sigg-2026/o-konferenciji/",
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 16,
+   "tier12": [
+    "Croatian Firefighting Association",
+    "Civil Protection Directorate",
+    "City of Zagreb",
+    "Croatian Mountain Rescue Service",
+    "Ministry of the Interior"
+   ],
+   "sessions": 0,
+   "figures": [
+    "attendees:150(expected)"
+   ]
+  }
+ },
+ {
+  "id": "5a1aacea-f764-460e-86ff-a6d531ce99ee",
+  "name": "Belügyi Drón Kupa",
+  "group": "recurring",
+  "country": "HU",
+  "website": null,
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2025,
+   2026
+  ],
+  "flags": [
+   "no_website",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "675ae23e-4803-4878-9ce9-8218b2e12f04",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-09-15",
+   "end": "2026-09-16",
+   "status": "past",
+   "city": "Remeteszőlős",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 18,
+   "tier12": [
+    "National Directorate General for Disaster Management",
+    "National Tax and Customs Administration",
+    "Hungarian Riot Police"
+   ],
+   "sessions": 0,
+   "figures": []
+  }
+ },
+ {
+  "id": "2b4839b8-0ec6-4961-8086-36e6728bcc7e",
+  "name": "Nemzetközi Tudományos Konferencia a Katasztrófák Csökkentésének Világnapja alkalmából",
+  "group": "recurring",
+  "country": "HU",
+  "website": null,
+  "cadenceInApp": "annual",
+  "cadenceFromYears": "annual",
+  "years": [
+   2025,
+   2026
+  ],
+  "flags": [
+   "no_website",
+   "next_edition_not_in_app"
+  ],
+  "next": null,
+  "laterInWindow": [],
+  "last": {
+   "id": "9d08d5f8-ab69-4ef4-8395-40e2a5c048dd",
+   "label": "2026",
+   "year": 2026,
+   "start": "2026-11-06",
+   "end": "2026-11-06",
+   "status": "past",
+   "city": "Budapest",
+   "url": null,
+   "website": null,
+   "cfs": null,
+   "cfsDeadline": null,
+   "partners": [],
+   "priorityPartners": [],
+   "accounts": 2,
+   "tier12": [
+    "National Directorate General for Disaster Management"
+   ],
+   "sessions": 0,
+   "figures": []
+  }
+ }
+]

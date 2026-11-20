@@ -20,6 +20,7 @@ type Ev = { key: string; item: string; name: string; join?: boolean; year?: numb
 type Pe = { key: string; item: string; name: string; fullName: string; country?: string; account?: string; titleWords?: string; title?: string; verified: boolean };
 type Ap = { person: string; event: string; role: "speaker" | "panellist" | "attendee" | "exhibitor" | "organiser"; topic?: string; item?: string; words?: string }; // item + words: S-local-63
 type Pr = { event: string; account: string; country?: string; role: "exhibitor" | "presenter" | "delegation" | "sponsor" | "organiser"; item: string; words: string }; // organiser: S-local-58
+const SPEAKER_ROLES = new Set<string>(["speaker", "panellist"]);
 const [file = "", ...flags] = process.argv.slice(2);
 const WRITE = flags.includes("--write");
 const data: { events: Ev[]; people: Pe[]; appearances: Ap[]; presences: Pr[] } = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -173,7 +174,8 @@ for (const a of data.appearances) {
   if (!WRITE) { report.push(`appearance ${a.person} @ ${a.event} as ${a.role}${a.topic ? `: ${a.topic}` : ""} · "${proof.words.slice(0, 70)}"${how}`); continue; }
   const pid = persons.get(a.person), eid = editions.get(a.event);
   if (!pid || !eid) { report.push(`SKIP appearance ${a.person} @ ${a.event}: ${!pid ? "person" : "event"} missing`); continue; }
-  const { error } = await db.rpc("add_appearance", { p_person_id: pid, p_edition_id: eid, p_role: a.role, p_topic: a.topic, p_source_item_id: proof.item, p_words: proof.words, p_review_status: "pending" });
+  const { error } = await db.rpc("add_appearance", { p_person_id: pid, p_edition_id: eid, p_role: a.role, p_topic: a.topic, p_source_item_id: proof.item, p_words: proof.words, // Owner, 19 Nov 2026: scraped speaker lists are accepted as they load, no Keep step.
+    p_review_status: SPEAKER_ROLES.has(a.role) ? "kept" : "pending" });
   report.push(error ? `FAIL appearance ${a.person} @ ${a.event}: ${error.message}` : `ADDED appearance ${a.person} @ ${a.event} as ${a.role} (pending review)${how}`);
 }
 

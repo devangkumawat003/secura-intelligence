@@ -1,0 +1,76 @@
+
+> secura-intelligence@0.1.0 eval
+> tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs src/modules/extraction/evals/run.ts --prompt *** --concurrency 2
+
+Eval: reader-v6 on 120 test-set pages with gpt-6-luna
+  NSW Police Force – POLAIR Remote (Moree)|383443ee716f: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.proofType=speaking
+  NSW Police Force – POLAIR Remote (Moree)|5857ee1f272d: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Commander of the Aviation Command
+     missed  people.championRole=running
+  NSW Police Force – POLAIR Remote (Moree)|df03c6b66ab9: expected 3, proposed 8, matched 2, quotes 8/8, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Moree Police Inspector
+     extra   stage.stage=pilot | “Throughout the early testing period, the capability assisted with a range of incidents including br
+     extra   people.role=NSW Police Commissioner | NSW Police Commissioner Mal Lanyon was in Moree on Thursday
+     extra   people.proofType=quoted | “It is about looking at what a community needs, and about what capacity our police officers need to 
+     extra   people.role=Superintendent | NSW Police Superintendent Chris Nicholson (left)
+     extra   people.proofType=quoted | “The drones are in self-contained, weatherproof self-charging ports – effectively, a one-stop home,”
+     extra   people.role=Assistant Commissioner | NSW Police Assistant Commissioner Andrew Holland
+  Politiet (Norwegian Police Service)|491f72d066b4: expected 4, proposed 6, matched 2, quotes 6/6, overstated 0, invented dates 1, rejected again 0
+     missed  stage.stage=expanded
+     missed  money.tender.estimatedValue=inntil 300 millioner kroner
+     extra   stage.stage=deployed | I tillegg til Oslo er det plassert ut DFR-stasjoner i Øst politidistrikt, tre i Bergen i Vest politi
+     extra   stage.stage=intent | men frem til 2028 skal prosjektet bygges videre ut.
+     extra   date.date=2028 | men frem til 2028 skal prosjektet bygges videre ut.
+     extra   people.role=operativ leder | Det bekrefter operativ leder Jørgen Lunde Ronge i politiets dronetjeneste overfor Dronemagasinet.
+  Politiet (Norwegian Police Service)|4be21266c383: expected 4, proposed 7, matched 3, quotes 7/7, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=expanded
+     extra   stage.stage=deployed | Politiet flyr nå ut Drone As First Responder (DFR) fem norske byer.
+     extra   stage.stage=intent | Neste steg er utrulling i tre distrikter, men med fem byområder som operative noder – blant annet ru
+     extra   stage.stage=pilot | Oppskaleringen bygger videre på pilotprosjektet i Oslo politidistrikt.
+     extra   dock.vendor=Unknown | DFR bygger på forhåndsplasserte droner i såkalte «drone-i-boks»-løsninger.
+  ! Polizei Hamburg|7f99d511da2f: AI: HTTP 500 {"error":{"message":"terminated"}}
+  Polizei Hamburg|7f99d511da2f: expected 0, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+  ! Polizei Hamburg|2d99fb1023e3: AI: HTTP 500 {"error":{"message":"terminated"}}
+  Polizei Hamburg|2d99fb1023e3: expected 3, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=intent
+     missed  people.role=Polizeipräsident
+     missed  people.proofType=quoted
+  Alberta RCMP (K Division)|5690e20e4709: expected 4, proposed 3, matched 1, quotes 3/3, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=pilot
+     missed  date.date=2024-05
+     missed  people.role=S/Sgt.
+     extra   stage.stage=intent | As we move forward with an official launch in the coming months, Red Deer RCMP and the City of Red D
+     extra   people.proofType=quoted | Supt. Glassford, Red Deer RCMP Officer-In-Charge, observed the benefits of DFR first-hand during the
+  Polizei Hamburg|6b4a4779b4af: expected 7, proposed 6, matched 4, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     missed  dock.count=2
+     missed  people.role=leitet die Grundsatzabteilung der Hamburger Schutzpolizei
+     missed  people.championRole=running
+     extra   dock.site=Parkplatz des Stage Theaters im Hafen | Zum Hafengeburtstag steht die Drohneneinheit auf dem Parkplatz des Stage Theaters im Hafen.
+     extra   stage.stage=deployed | Seit 2021 nutzt sie Drohnen, besonderen Schub gab insbesondere die Fußball-Europameisterschaft vor z
+  Alberta RCMP (K Division)|89c29cecc454: expected 2, proposed 4, matched 2, quotes 4/4, overstated 0, invented dates 0, rejected again 0
+     extra   people.role=Officer in Charge of Red Deer RCMP | said Superintendent Holly Galssford, Officer in Charge of Red Deer RCMP
+     extra   people.proofType=quoted | "The Drone as First Responder program has already demonstrated how technology can strengthen emergen
+  ! Alberta RCMP (K Division)|1a5a9ab38dca: AI: HTTP 500 {"error":{"message":"fetch failed"}}
+  Alberta RCMP (K Division)|1a5a9ab38dca: expected 3, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Inspector
+     missed  people.proofType=speaking
+     missed  people.championRole=running
+  York Regional Police|4e4056778003: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Chief
+     missed  people.proofType=speaking
+  ! Alberta RCMP (K Division)|98ddece01585: AI: HTTP 500 {"error":{"message":"terminated"}}
+  Alberta RCMP (K Division)|98ddece01585: expected 6, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=pilot
+     missed  people.role=the manager for the drone program at the RCMP's Air Services Branch
+     missed  people.proofType=quoted
+     missed  people.championRole=running
+     missed  people.role=in charge of Air Services in Alberta
+     missed  people.proofType=quoted
+  York Regional Police|77ddbbd21fe3: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=S/Sgt.
+     missed  people.proofType=speaking
+  York Regional Police|cbddb07e96c7: expected 2, proposed 2, matched 2, quotes 2/2, overstated 0, invented dates 0, rejected again 0
+  Medicine Hat Police Service|1a5a9ab38dca: expected 0, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+  Medicine Hat Police Service|5e3fe2f402e5: expected 1, proposed 2, matched 1, quotes 2/2, overstated 0, invented dates 1, rejected again 0
+     extra   date.date=2026-08-14 | At the conclusion of the pilot on August 14, 2026, MHPS will review the findings

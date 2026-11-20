@@ -4,18 +4,30 @@
 .headline {
   font-size: var(--fs-headline);
   line-height: var(--lh-headline);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: var(--tracking-headline);
+  text-wrap: balance;
 }
 .section {
   font-size: var(--fs-section);
   line-height: var(--lh-section);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: var(--tracking-section);
 }
 .h3 {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-weight: 600;
+}
+/* Mono capitals (Style Guide "label"): table headers, group labels, small field labels. */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--muted);
 }
 .small {
   font-size: var(--fs-small);
@@ -41,49 +53,60 @@
 }
 
 /* ---------- buttons ---------- */
+/* Buttons (Style Guide: Button): square, JetBrains Mono capitals, 1px border. */
 .btn,
 .primary,
 .textBtn {
-  font-family: inherit;
-  font-size: var(--fs-body);
+  font-family: var(--font-mono);
+  font-size: var(--fs-button);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
   text-decoration: none;
   box-sizing: border-box;
+  transition:
+    background var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui),
+    gap var(--dur-ui) var(--ease-ui);
 }
+/* Secondary: a line, no fill; the border turns ink on hover. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--s2);
   min-height: var(--control);
-  padding: 0 var(--s4);
-  border-radius: 10px;
-  border: 1px solid var(--hairline);
-  background: var(--surface);
+  padding: 0 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-control);
+  background: transparent;
   color: var(--ink);
-  font-weight: 500;
-  box-shadow: 0 1px 1px rgba(26, 29, 33, 0.03);
 }
 .btn:hover {
-  background: var(--fill);
+  border-color: var(--ink);
 }
+/* Primary: lime fill, night label. One per screen. */
 .primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--s2);
   min-height: var(--control);
-  padding: 0 var(--s4);
-  border-radius: 10px;
-  border: 0;
+  padding: 0 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--act);
   background: var(--act);
   color: var(--act-ink);
-  font-weight: 600;
 }
 .primary:hover {
-  filter: brightness(0.94);
+  background: var(--act-hover);
+  border-color: var(--act-hover);
 }
+/* Text button (Style Guide: TextLink): mono capitals, no box. */
 .textBtn {
   display: inline-flex;
   align-items: center;
@@ -93,11 +116,12 @@
   padding: 0;
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--faint);
-  text-underline-offset: 3px;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 .textBtn:hover {
-  text-decoration-color: var(--ink);
+  text-decoration-color: var(--lime-strong);
 }
 /* A text button that is a link to another page: the arrow, not the underline (owner, 18 Nov 2026; see globals.css). */
 a.textBtn {
@@ -116,7 +140,7 @@ a.textBtn::after {
 }
 a.textBtn:hover {
   text-decoration: underline;
-  text-decoration-color: var(--faint);
+  text-decoration-color: var(--lime-strong);
 }
 a.textBtn:hover::after {
   opacity: 1;
@@ -137,11 +161,13 @@ a.textBtn:hover::after {
 
 /* ---------- pills (AI mark, Priority, role tag only) ---------- */
 .ai {
-  font-size: 11px;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
   color: var(--ai);
   margin-right: 6px;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--tracking-tag);
+  text-transform: uppercase;
 }
 .aiText {
   color: var(--muted);
@@ -153,7 +179,7 @@ a.textBtn:hover::after {
   font-size: var(--fs-small);
   line-height: var(--lh-small);
   font-weight: 600;
-  color: var(--act);
+  color: var(--prio);
   white-space: nowrap;
 }
 .prio::before {
@@ -161,16 +187,22 @@ a.textBtn:hover::after {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--act);
+  background: var(--prio-dot);
   display: inline-block;
 }
+/* Tag (Style Guide: Tag): 4px corners, mono capitals. */
 .tag {
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 18px;
   font-weight: 500;
+  letter-spacing: var(--tracking-tag);
+  text-transform: uppercase;
   color: var(--ink);
   background: var(--fill);
-  border-radius: 4px;
+  border-radius: var(--radius-tag);
   padding: 1px 6px;
   white-space: nowrap;
 }
@@ -230,7 +262,8 @@ a.textBtn:hover::after {
 .keyValue {
   font-size: var(--fs-section);
   line-height: var(--lh-section);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: var(--tracking-section);
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 720px) {
@@ -260,9 +293,12 @@ a.textBtn:hover::after {
   padding-bottom: 0;
 }
 .detailLabel {
-  font-size: var(--fs-small);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   line-height: var(--lh-body);
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
   color: var(--muted);
 }
 .detailValue {
@@ -311,7 +347,7 @@ a.textBtn:hover::after {
 }
 .fieldValue {
   margin: 0;
-  font-weight: 600;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 @media (max-width: 1100px) {
@@ -357,10 +393,10 @@ a.textBtn:hover::after {
   display: flex;
   flex-direction: column;
   gap: var(--s3);
-  padding: var(--s4);
+  padding: 20px 22px 22px;
   background: var(--surface);
   border: 1px solid var(--hairline);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card);
   min-width: 0;
 }
 .railCard > h3,
@@ -398,16 +434,14 @@ a.textBtn:hover::after {
 }
 
 /* ---------- tabs: the same segmented control as quick views (owner, 17 Nov 2026) ---------- */
+/* Tabs: a row of joined square boxes (the website's form chips, Style Guide: corners are square for controls).
+   Each tab is a clickable box with a line; the current one is filled night with paper text. */
 .tabs {
   display: inline-flex;
   flex-wrap: wrap;
   align-self: flex-start;
   max-width: 100%;
-  gap: 2px;
-  padding: 3px;
   margin-bottom: var(--s5);
-  border-radius: 12px;
-  background: var(--fill);
 }
 .tab {
   display: inline-flex;
@@ -415,19 +449,40 @@ a.textBtn:hover::after {
   gap: 6px;
   min-height: var(--control);
   padding: 0 var(--s4);
-  border-radius: 10px;
+  border: 1px solid var(--line-control);
+  background: var(--surface);
   text-decoration: none;
-  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-button);
+  font-weight: 500;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--ink-body);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+.tab + .tab {
+  margin-left: -1px; /* joined boxes share one line */
 }
 .tab:hover {
-  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  position: relative;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 .tab[aria-current="page"] {
-  background: var(--surface);
-  font-weight: 600;
-  box-shadow: var(--shadow-active);
+  position: relative;
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--paper);
+}
+.tab[aria-current="page"] .num {
+  color: inherit;
+  opacity: 0.7;
 }
 .tab .num {
   color: var(--muted);
@@ -435,34 +490,50 @@ a.textBtn:hover::after {
 }
 
 /* ---------- quick views and filters ---------- */
+/* Quick views: the same joined square boxes as tabs; the selected one is filled night (dark green), never lime. */
 .quickViews {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 2px;
-  padding: 3px;
+  align-self: flex-start;
+  max-width: 100%;
   margin-bottom: var(--s4);
-  border-radius: 12px;
-  background: var(--fill);
 }
 .qv {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: var(--control);
   padding: 0 var(--s4);
-  border-radius: 10px;
-  border: 0;
-  font-size: var(--fs-body);
-  background: transparent;
-  color: var(--ink);
+  border: 1px solid var(--line-control);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: var(--fs-button);
+  font-weight: 500;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--ink-body);
   text-decoration: none;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background var(--dur-ui) var(--ease-ui),
+    border-color var(--dur-ui) var(--ease-ui),
+    color var(--dur-ui) var(--ease-ui);
+}
+.qv + .qv {
+  margin-left: -1px; /* joined boxes share one line */
+}
+.qv:hover {
+  position: relative;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 .qv[aria-current="true"] {
-  background: var(--surface);
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: var(--shadow-active);
+  position: relative;
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--paper);
 }
 .filterBar {
   display: flex;
@@ -479,14 +550,23 @@ a.textBtn:hover::after {
 }
 .control {
   min-height: var(--control);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--line-control);
   border-radius: var(--radius);
   background: var(--surface);
   font-family: inherit;
   font-size: var(--fs-body);
   color: var(--ink);
-  padding: 0 10px;
+  padding: 0 var(--s3);
   max-width: 100%;
+  transition: border-color var(--dur-ui) var(--ease-ui);
+}
+.control:hover {
+  border-color: var(--ink);
+}
+.control:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 /* Dropdowns (owner, 18 Nov 2026: the browser's arrow sat on the right edge). Our own chevron, drawn from two
    gradients so it takes the --muted token, with room reserved on the right so text never runs under it. */
@@ -532,9 +612,12 @@ textarea.control {
 .table th {
   padding: 12px var(--cell-x);
   border-bottom: 1px solid var(--hairline);
-  font-size: var(--fs-small);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   line-height: var(--lh-small);
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
   color: var(--muted);
   text-align: left;
   /* Headers may wrap (owner, 18 Nov 2026): long headers no longer force wide number columns and squeeze text ones. */
@@ -586,12 +669,12 @@ textarea.control {
   color: var(--ink);
 }
 .sortBtn:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 .sortBtn[data-on="yes"] {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 .sortMark {
   flex: none;
@@ -609,7 +692,7 @@ textarea.control {
 
 /* Row hover, so the eye can follow a row across wide tables. */
 .table tbody tr:hover td {
-  background: var(--ground);
+  background: var(--paper-250);
 }
 .cb {
   display: inline-flex;
@@ -653,8 +736,8 @@ textarea.control {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-  box-shadow: 0 8px 24px rgba(26, 29, 33, 0.1);
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-pop);
   font-size: var(--fs-small);
   line-height: var(--lh-small);
   font-weight: 400;
@@ -664,7 +747,7 @@ textarea.control {
   white-space: normal;
 }
 .help:focus-visible span {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .help span {
@@ -703,13 +786,16 @@ textarea.control {
   flex-wrap: wrap;
   padding: var(--s2) var(--s4);
   margin-top: var(--s3);
-  border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--surface);
+  border-radius: var(--radius-tile);
+  background: var(--night);
+  color: var(--paper);
 }
 .bulkBar .textBtn {
-  color: var(--surface);
-  text-decoration-color: var(--muted);
+  color: var(--lime-200);
+}
+.bulkBar .textBtn:hover {
+  color: var(--lime);
+  text-decoration-color: var(--lime);
 }
 details.howTo summary,
 details.disclose summary {
@@ -756,7 +842,7 @@ details.disclose summary {
   text-decoration: underline;
 }
 .howTo > summary:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .howToList {
@@ -794,7 +880,7 @@ details.disclose summary {
 .drawerScrim {
   position: fixed;
   inset: 0;
-  background: rgba(26, 29, 33, 0.24);
+  background: var(--scrim);
   z-index: 40;
 }
 .drawer {
@@ -836,14 +922,15 @@ details.disclose summary {
 }
 .modal {
   border: 1px solid var(--hairline);
-  border-radius: 12px;
+  border-radius: var(--radius-media);
+  box-shadow: var(--shadow-pop);
   padding: 0;
   width: min(560px, calc(100vw - 32px));
   background: var(--surface);
   color: var(--ink);
 }
 .modal::backdrop {
-  background: rgba(26, 29, 33, 0.32);
+  background: var(--scrim);
 }
 .modalBody {
   display: flex;
@@ -869,6 +956,7 @@ details.disclose summary {
 }
 .choice:has(input:checked) {
   border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 .toastRegion {
   position: fixed;
@@ -884,9 +972,9 @@ details.disclose summary {
 }
 .toast {
   pointer-events: auto;
-  background: var(--ink);
-  color: var(--surface);
-  border-radius: var(--radius);
+  background: var(--night);
+  color: var(--paper);
+  border-radius: var(--radius-tile);
   padding: var(--s3) var(--s4);
   min-height: var(--control);
   display: flex;
@@ -938,7 +1026,7 @@ details.disclose summary {
   height: 10px;
   border-radius: 50%;
   background: var(--surface);
-  border: 2px solid var(--muted);
+  border: 2px solid var(--lime-strong);
 }
 .timelineDate {
   color: var(--muted);
@@ -972,7 +1060,7 @@ details.disclose summary {
 .quote {
   margin: 0;
   padding: 0 0 0 var(--s4);
-  border-left: 2px solid var(--hairline);
+  border-left: 2px solid var(--lime);
   display: flex;
   flex-direction: column;
   gap: var(--s2);
@@ -999,7 +1087,12 @@ details.disclose summary {
 }
 .step[aria-current="step"] {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
+}
+.step[aria-current="step"] .stepNum {
+  background: var(--night);
+  border-color: var(--night);
+  color: var(--paper);
 }
 .stepNum {
   width: 24px;
@@ -1009,12 +1102,13 @@ details.disclose summary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-small);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
 }
 .step[data-done="true"] .stepNum {
-  background: var(--ink);
-  color: var(--surface);
-  border-color: var(--ink);
+  background: var(--night);
+  color: var(--lime);
+  border-color: var(--night);
 }
 .board {
   display: grid;
@@ -1042,7 +1136,7 @@ details.disclose summary {
   border: 1px solid var(--hairline);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
-  padding: var(--s4) var(--s5);
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
   gap: var(--s3);
@@ -1051,7 +1145,7 @@ details.disclose summary {
 .bar {
   display: flex;
   height: 12px;
-  border-radius: 6px;
+  border-radius: 2px;
   overflow: hidden;
   background: var(--fill);
 }
@@ -1078,6 +1172,7 @@ details.disclose summary {
   align-items: flex-start;
   padding: var(--s3) var(--s4);
   border: 1px solid var(--hairline);
+  border-left: 2px solid var(--lime);
   border-radius: var(--radius);
   background: var(--surface);
   margin-bottom: var(--s5);
@@ -1139,11 +1234,11 @@ details.disclose summary {
   min-height: 72px;
   box-sizing: border-box;
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-tile);
   text-decoration: none;
   font-size: var(--fs-small);
   line-height: 16px;
-  font-weight: 600;
+  font-weight: 500;
   overflow-wrap: anywhere;
   hyphens: auto;
   background: var(--surface);
@@ -1151,7 +1246,7 @@ details.disclose summary {
   border: 1px solid var(--hairline);
 }
 .tile:focus-visible {
-  outline: 2px solid var(--act);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .tile[data-tone="high"] {
@@ -1194,9 +1289,10 @@ details.disclose summary {
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  font-size: var(--fs-body);
+  font-size: 16px;
   line-height: var(--lh-body);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 .cardFlush {
@@ -1205,7 +1301,7 @@ details.disclose summary {
   overflow: hidden;
 }
 .cardFlush > .cardHead {
-  padding: var(--s4) var(--s5);
+  padding: var(--s4) 22px;
 }
 .cardFlush .table th,
 .cardFlush .table td {
@@ -1221,7 +1317,7 @@ details.disclose summary {
   padding-right: var(--s5);
 }
 .cardFlush .table th {
-  background: var(--ground);
+  background: var(--paper-250);
   border-top: 1px solid var(--hairline);
 }
 .cardFlush .table tr:last-child td {
@@ -1254,7 +1350,7 @@ details.disclose summary {
   padding-right: var(--s5);
 }
 .tableCard .table th {
-  background: var(--ground);
+  background: var(--paper-250);
 }
 .tableCard > .cardHead + .tableWrap .table th {
   border-top: 1px solid var(--hairline);
@@ -1316,7 +1412,7 @@ details.disclose summary {
   justify-content: center;
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: 7px;
   background: var(--tone-soft, var(--fill));
   color: var(--tone, var(--ink));
   flex: 0 0 auto;
@@ -1326,17 +1422,17 @@ details.disclose summary {
   color: var(--ink);
 }
 a.stat:hover {
-  border-color: var(--faint);
+  border-color: var(--line-control);
 }
 a.stat:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .statValue {
   font-size: var(--fs-display);
   line-height: var(--lh-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: var(--tracking-stat);
   font-variant-numeric: tabular-nums;
 }
 .statFoot {
@@ -1350,10 +1446,10 @@ a.stat:focus-visible {
   align-items: center;
   gap: 2px;
   padding: 1px 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-tag);
   font-size: var(--fs-small);
   line-height: var(--lh-small);
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1376,9 +1472,10 @@ a.stat:focus-visible {
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  border-radius: 7px;
-  font-size: var(--fs-small);
-  font-weight: 600;
+  border-radius: var(--radius-tag);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   background: var(--fill);
   color: var(--ink);
@@ -1398,8 +1495,8 @@ a.stat:focus-visible {
   overflow: visible;
 }
 .chart text {
-  font-family: var(--font);
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   fill: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1422,15 +1519,15 @@ a.stat:focus-visible {
 }
 .barTrack {
   height: 10px;
-  border-radius: 5px;
+  border-radius: 2px;
   background: var(--fill);
   overflow: hidden;
 }
 .barFill {
   display: block;
   height: 100%;
-  border-radius: 5px;
-  background: var(--tone, var(--brand));
+  border-radius: 2px;
+  background: var(--tone, var(--lime-strong));
 }
 
 /* ---------- object colours (owner, 17 Nov 2026) ----------
@@ -1515,7 +1612,7 @@ a.stat:focus-visible {
   --tone-soft: var(--c-settings-soft);
 }
 .stat:has(.iconTile) {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--tone-soft, var(--fill)) 70%, var(--surface)) 0, var(--surface) 72%);
+  background: var(--surface);
 }
 .stat:has(.iconTile) .statValue {
   color: var(--tone, var(--ink));
@@ -1599,8 +1696,8 @@ a.stat:focus-visible {
   min-width: 0;
 }
 .sectionBlock:has(> .tableCard, > div > .tableCard) > :not(.tableCard):not(div:has(> .tableCard)) {
-  padding-left: var(--s5);
-  padding-right: var(--s5);
+  padding-left: 22px;
+  padding-right: 22px;
 }
 .sectionBlock:has(> .tableCard, > div > .tableCard) > .sectionHead {
   padding-top: var(--s4);
@@ -1608,9 +1705,10 @@ a.stat:focus-visible {
   align-items: center;
 }
 .sectionBlock:has(> .tableCard, > div > .tableCard) > .sectionHead h2 {
-  font-size: var(--fs-body);
+  font-size: 16px;
   line-height: var(--lh-body);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 .sectionBlock:has(> .tableCard, > div > .tableCard) > p {
@@ -1661,11 +1759,11 @@ a.stat:focus-visible {
   height: 18px;
   border-radius: 50%;
   background: var(--surface);
-  box-shadow: 0 1px 2px rgba(26, 29, 33, 0.2);
+  box-shadow: 0 0 0 1px var(--hairline);
   transition: transform 120ms ease;
 }
 .switch[aria-checked="true"] .switchTrack {
-  background: var(--ok);
+  background: var(--lime-strong);
 }
 .switch[aria-checked="true"] .switchKnob {
   transform: translateX(16px);
@@ -1674,7 +1772,7 @@ a.stat:focus-visible {
   outline: none;
 }
 .switch:focus-visible .switchTrack {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 .switchWord {
@@ -1704,4 +1802,113 @@ a.stat:focus-visible {
 }
 .factList > article:first-child {
   padding-top: 0 !important;
+}
+
+/* ---------- navigation feedback (nav-pending.tsx; owner, 19 Nov 2026) ---------- */
+/* A thin lime bar above the content (a current-state mark) and a slight dim of the old content while the next view
+   loads. Both start after 150 ms so fast loads don't flicker; nothing moves or resizes. */
+.navPendingBar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 2px;
+  margin-bottom: -2px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-ui) var(--ease-ui);
+}
+.navPendingBar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: var(--act);
+  transform: translateX(-100%);
+}
+.navPendingBar[data-pending="true"] {
+  opacity: 1;
+  transition-delay: 150ms;
+}
+.navPendingBar[data-pending="true"]::after {
+  animation: navPendingSlide 1.1s var(--ease-ui) infinite;
+}
+@keyframes navPendingSlide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.navPendingRegion {
+  transition: opacity var(--dur-ui) var(--ease-ui);
+}
+.navPendingRegion[data-pending="true"] {
+  opacity: 0.6;
+  transition-delay: 150ms;
+}
+.linkPending {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+a:has(> .linkPending[data-pending="true"]) {
+  cursor: progress;
+  animation: linkPendingPulse 1s var(--ease-ui) infinite;
+}
+@keyframes linkPendingPulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ---------- page skeleton (route loading.tsx files) ---------- */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding-top: var(--s2);
+}
+.skeletonLine {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--fill);
+}
+.skeletonTitle {
+  height: 32px;
+  width: min(360px, 60%);
+  border-radius: 4px;
+  background: var(--fill);
+}
+.skeletonCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s4);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.skeleton .skeletonLine,
+.skeleton .skeletonTitle {
+  animation: skeletonFade 1.4s var(--ease-ui) infinite;
+}
+@keyframes skeletonFade {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navPendingBar[data-pending="true"]::after {
+    animation: none;
+    transform: none;
+    width: 100%;
+  }
+  a:has(> .linkPending[data-pending="true"]),
+  .skeleton .skeletonLine,
+  .skeleton .skeletonTitle {
+    animation: none;
+  }
 }

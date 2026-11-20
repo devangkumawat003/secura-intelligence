@@ -1,0 +1,113 @@
+{
+ "events": [
+  {
+   "key": "iacp24",
+   "item": "cc58dc5c-d5b1-42b7-88ce-55ee5f2236b6",
+   "name": "International Association of Chiefs of Police (IACP)",
+   "join": true,
+   "year": 2024,
+   "city": "Boston",
+   "country": "US"
+  },
+  {
+   "key": "iacp25",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "name": "IACP",
+   "join": true,
+   "year": 2025,
+   "city": "Denver",
+   "country": "US"
+  },
+  {
+   "key": "icar25",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "ICAR Congress",
+   "year": 2025,
+   "city": "Jackson Hole",
+   "country": "US",
+   "start": "2025-10-07",
+   "end": "2025-10-12"
+  }
+ ],
+ "people": [
+  {
+   "key": "deshayes",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "name": "DeShayes, Christophe",
+   "fullName": "Christophe DeShayes",
+   "country": "FR",
+   "verified": false,
+   "account": "Ministry of the Interior",
+   "title": "Colonel (French Gendarmerie), Deputy National Security Coordinator for the Olympic Games",
+   "titleWords": "Deputy National Security Coordinator for the Olympic Games"
+  },
+  {
+   "key": "auvet",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "Frederic Auvet",
+   "fullName": "Frederic Auvet",
+   "country": "FR",
+   "verified": false,
+   "account": "National Gendarmerie",
+   "title": "Major, PGHM",
+   "titleWords": "Major"
+  },
+  {
+   "key": "host",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "Bertrand Host",
+   "fullName": "Bertrand Host",
+   "country": "FR",
+   "verified": false,
+   "account": "National Gendarmerie",
+   "title": "Colonel, PGHM",
+   "titleWords": "Col."
+  },
+  {
+   "key": "brun",
+   "item": "cc58dc5c-d5b1-42b7-88ce-55ee5f2236b6",
+   "name": "Brun, Olivier",
+   "fullName": "Olivier Brun",
+   "country": "FR",
+   "verified": false,
+   "account": "National Police",
+   "title": "Commissaire Général, Advisor for the Olympic Games",
+   "titleWords": "Commissaire Général, Advisor for the Olympic Games"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "deshayes",
+   "event": "iacp25",
+   "role": "speaker",
+   "topic": "IACP 2025 speaker",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "words": "DeShayes, Christophe Colonel (French Gendarmerie), Deputy National Security Coordinator for the Olympic Games Ministry of the Interior, France"
+  },
+  {
+   "person": "brun",
+   "event": "iacp24",
+   "role": "speaker",
+   "topic": "IACP 2024 speaker",
+   "item": "cc58dc5c-d5b1-42b7-88ce-55ee5f2236b6",
+   "words": "Brun, Olivier Commissaire Général, Advisor for the Olympic Games French National Police"
+  },
+  {
+   "person": "auvet",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "The Use of Radio Networks in the Mont Blanc Massif",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "The Use of Radio Networks in the Mont Blanc Massif Major Frederic AuvetUCTM/PGHM"
+  },
+  {
+   "person": "host",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "Ultra Trail du Haut-Fiffre turns into nightmare",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Ultra Trail du Haut-Fiffre turns into nightmare Col. Bertrand Host/PGHM"
+  }
+ ],
+ "presences": []
+}

@@ -27,3 +27,14 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 10 | Parliaments (PSBiH, NSRS, PFBiH) questions on drones | Not searched | Fleets, budgets, any line on DJI |
 | 11 | Brčko police, SIPA, GSS BiH, ambulance, airports | Not reached | Drone users |
 | 12 | Job ads | Not searched | Drone pilot posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why not fetched | What it would give |
+| --- | --- | --- | --- |
+| E1 | dkpt.ba/aktuelnosti/?id=7700 (women police leadership conference, Sarajevo, 22 April 2026) | Timed out (SSL error) | Named police officers from our agencies as speakers or attendees |
+| E2 | dkpt.ba/aktuelnosti/?id=7687 (DKPT delegation at the 21st annual conference of chiefs, 8 to 10 April 2026) | Timed out (SSL error) | Delegation names and the event name |
+| E3 | dkpt.gov.ba page on the first conference "Sigurnost historijskih gradova" (Karić opened it) | Error page saved [`232ee52a`] | Date, speakers |
+| E4 | federalna.ba second FBiH platform conference [`c13b0080`] | The page states no date | The year; Brašnjić and panel speakers |
+| E5 | udruzenjemps.ba gallery page [`d9ceb5ad`] | Text holds no names (photo gallery) | Photo captions |
+| E6 | X and Instagram posts of the Sarajevo Security Conference and Adria Security Summit | Social media, not collected | Agency staff in photos |

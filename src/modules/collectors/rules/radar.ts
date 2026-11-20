@@ -47,8 +47,15 @@ export const radarParamsSchema = z.object({
    * prompt re-runs the test set, PRD 15.2, monthly: it costs a model call per gold page).
    */
   jobCadenceHours: z
-    .object({ detectChanges: z.number().min(1), aiText: z.number().min(1), aiQuality: z.number().min(1), aiDrift: z.number().min(1) })
-    .default({ detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720 }),
+    .object({
+      detectChanges: z.number().min(1),
+      aiText: z.number().min(1),
+      aiQuality: z.number().min(1),
+      aiDrift: z.number().min(1),
+      /** S-local-98 (owner, 19 Nov 2026): the events radar, weekly. Its own default so older rows still parse. */
+      eventsRadar: z.number().min(1).default(168),
+    })
+    .default({ detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720, eventsRadar: 168 }),
 });
 export type RadarParams = z.infer<typeof radarParamsSchema>;
 
@@ -63,7 +70,7 @@ export const DEFAULT_RADAR_PARAMS: RadarParams = {
   firstRunDays: 365,
   newsWatchBands: ["priority", "tier3", "other"],
   trialFollowUp: { afterMonths: 3, windowDays: 30, cadenceDays: 1 },
-  jobCadenceHours: { detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720 },
+  jobCadenceHours: { detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720, eventsRadar: 168 },
 };
 
 /**

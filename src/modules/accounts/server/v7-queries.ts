@@ -7,7 +7,7 @@ import { listAppUsers } from "@/modules/admin/server";
 import { nextBestAction } from "@/modules/recommendations";
 import type { LeadMissingPart } from "@/modules/leads";
 import { requireUser } from "@/shared/auth/session";
-import { selectAll, selectIn } from "@/shared/paging";
+import { inChunks, selectAll, selectIn } from "@/shared/paging";
 import { loadRuleParams } from "@/shared/rule-params";
 import { createClient } from "@/shared/supabase/server";
 import { PRIORITY_WORDS } from "@/shared/ui/words";
@@ -88,8 +88,10 @@ export async function accountRowExtras(rows: AccountListRow[]): Promise<Map<stri
   const supabase = await createClient();
   const ids = rows.map((r) => r.id);
   // Facts and contacts paged (remediation plan Phase 6: `.limit(5000)` / `.limit(2000)` were cut at 1,000 rows).
-  const [claimRows, contactRows, kundliRes, leadsRes, tendersRes, params] = await Promise.all([
-    selectIn(ids, (chunk, from, to) => supabase.from("claim").select("id, subject_account_id, claim_type, confidence, confidence_override, value").in("subject_account_id", chunk).neq("status", "archived").order("id").range(from, to), { what: "the account columns' facts", cap: 100_000 }),
+  // S-local-95: the facts' known dates are read as soon as the facts arrive, alongside the other reads (were after all).
+  const claimsRead = selectIn(ids, (chunk, from, to) => supabase.from("claim").select("id, subject_account_id, claim_type, confidence, confidence_override, value").in("subject_account_id", chunk).neq("status", "archived").order("id").range(from, to), { what: "the account columns' facts", cap: 100_000 }).then((rows) => z.array(claimRow).parse(rows));
+  const [claims, contactRows, kundliRes, leadsRes, tendersRes, params, dates] = await Promise.all([
+    claimsRead,
     selectIn(ids, (chunk, from, to) =>
       supabase
         .from("v_contact_list")
@@ -106,14 +108,10 @@ export async function accountRowExtras(rows: AccountListRow[]): Promise<Map<stri
     supabase.from("lead").select("id, account_id, status, brief_id").in("account_id", ids).neq("status", "disqualified").limit(1000),
     supabase.from("v_tender_list").select("id, account_id, bid_stage, triage_status, word_sort").eq("lifecycle", "open").in("account_id", ids).limit(1000),
     loadFreshnessParams(),
+    claimsRead.then((c) => knownDates(supabase, c.map((x) => x.id))),
   ]);
   for (const r of [kundliRes, leadsRes, tendersRes]) if (r.error) throw new Error(`Could not load the account columns: ${r.error.message}`);
   const contactsRes = { data: contactRows };
-  const claims = z.array(claimRow).parse(claimRows);
-  const dates = await knownDates(
-    supabase,
-    claims.map((c) => c.id),
-  );
   const now = new Date();
   for (const row of rows) {
     const own = claims.filter((c) => c.subject_account_id === row.id);
@@ -203,13 +201,16 @@ export type KundliStatus = {
 };
 
 /** Dashboard (V7-9): Kundli status within the scope country (RLS applies). */
-export async function getKundliStatus(scopeCountry: string | null): Promise<KundliStatus> {
+export async function getKundliStatus(scopeCountry: string | null, segment: "dfr" | "ssp" | null = null): Promise<KundliStatus> {
   await requireUser();
   const supabase = await createClient();
-  let docsQ = supabase.from("kundli_doc").select("account_id, created_at, account!inner(canonical_name, country_code)").order("created_at", { ascending: false }).limit(1000);
+  let docsQ = supabase.from("kundli_doc").select("account_id, created_at, account!inner(canonical_name, country_code, segment)").order("created_at", { ascending: false }).limit(1000);
   if (scopeCountry) docsQ = docsQ.eq("account.country_code", scopeCountry);
+  // S-local-107: the Dashboard's DFR / SSP tab.
+  if (segment) docsQ = docsQ.eq("account.segment", segment);
   let profQ = supabase.from("v_dfr_account_profile").select("account_id").in("tier", [1, 2]).eq("dji_dock_proven", true).limit(1000);
   if (scopeCountry) profQ = profQ.eq("country_code", scopeCountry);
+  if (segment) profQ = profQ.eq("segment", segment);
   const [docs, prof] = await Promise.all([docsQ, profQ]);
   if (docs.error) throw new Error(`Could not load the Kundlis: ${docs.error.message}`);
   if (prof.error) throw new Error(`Could not load the Tier 1–2 accounts: ${prof.error.message}`);
@@ -292,13 +293,13 @@ export async function getAccountSources(accountId: string, offset: number, limit
   for (const c of claimsRes.data ?? []) for (const e of c.claim_evidence ?? []) facts.set(e.source_item_id, (facts.get(e.source_item_id) ?? new Set()).add(c.id));
   const ids = [...new Set([...facts.keys(), ...(mentionsRes.data ?? []).flatMap((m) => (m.source_item_id ? [m.source_item_id] : [])), ...(crmRes.data ?? []).map((c) => c.source_item_id)])];
   if (ids.length === 0) return { rows: [], total: 0, byKind: {} };
-  const items: SavedPageRow[] = [];
-  for (let i = 0; i < ids.length; i += 150) {
-    const { data, error } = await supabase.from("source_item").select("id, title, url, publisher, tier, capture_kind, captured_from, publish_date, fetched_at").in("id", ids.slice(i, i + 150));
+  // S-local-95: 150 pages a request, four chunks at a time (was one after another). One row per id.
+  const pageRows = await inChunks(ids, async (part) => {
+    const { data, error } = await supabase.from("source_item").select("id, title, url, publisher, tier, capture_kind, captured_from, publish_date, fetched_at").in("id", part);
     if (error) throw new Error(`Could not load saved pages: ${error.message}`);
-    for (const s of data ?? [])
-      items.push({ id: s.id, title: s.title, url: s.url, publisher: s.publisher, tier: s.tier, captureKind: s.capture_kind, publishDate: s.publish_date, savedAt: s.fetched_at, facts: facts.get(s.id)?.size ?? 0, capturedFrom: s.captured_from });
-  }
+    return data ?? [];
+  });
+  const items: SavedPageRow[] = pageRows.map((s) => ({ id: s.id, title: s.title, url: s.url, publisher: s.publisher, tier: s.tier, captureKind: s.capture_kind, publishDate: s.publish_date, savedAt: s.fetched_at, facts: facts.get(s.id)?.size ?? 0, capturedFrom: s.captured_from }));
   const sortKey = (r: SavedPageRow) => r.publishDate ?? r.savedAt.slice(0, 10);
   items.sort((a, b) => sortKey(b).localeCompare(sortKey(a)) || b.savedAt.localeCompare(a.savedAt));
   const rows = items.slice(offset, offset + limit);

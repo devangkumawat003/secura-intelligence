@@ -1,0 +1,60 @@
+SKIP batch-1-details.json website "https://nestgen.org/summit/2024/": our own event (FlytBase / NestGen)
+SKIP batch-1-details.json website "https://nestgen.org/summit/2025/": our own event (FlytBase / NestGen)
+SKIP batch-1-details.json website "https://nestgen.org/summit/2026/": our own event (FlytBase / NestGen)
+LINK organiser "Order of Malta Ireland" → account bec06bc9-a167-4b3d-97ba-6e3f83f6a873
+LINK organiser "TPI" → account 5c8e508f-35f6-4043-8b3f-969333ace330
+ADDED edition MSPO 2027
+SKIP edition "Romanian Security Summit" 2027: That name isn't in the saved text. Copy it exactly as the source writes it.
+ADDED edition Future Minerals Forum 2026
+ADDED edition Future Minerals Forum 2027
+SKIP batch-1-details.json start_date "2026-11-18": date_not_in_words (page https://www.rrfb.se/konferens/): "18–19 november hålls 2026 års RRB-konferens i Visby."
+SKIP batch-1-details.json end_date "2026-11-19": date_not_in_words (page https://www.rrfb.se/konferens/): "18–19 november hålls 2026 års RRB-konferens i Visby."
+ADDED edition DRONTEX 2026
+ADDED edition XPONENTIAL 2027
+ADDED edition GSX 2027
+ADDED edition IACP 2027
+SKIP batch-1-details.json start_date "2026-11-16": date_not_in_words (page https://apco.ca/): "11/16/2026 » 11/19/2026 2026 - APCO Canada Annual Conference (Halifax, NS)"
+SKIP batch-1-details.json end_date "2026-11-19": date_not_in_words (page https://apco.ca/): "11/16/2026 » 11/19/2026 2026 - APCO Canada Annual Conference (Halifax, NS)"
+SKIP batch-1-details.json start_date "2027-11-15": date_not_in_words (page https://apco.ca/): "11/15/2027 » 11/19/2027 2027 - APCO Canada Annual Conference (Vancouver, BC)"
+SKIP batch-1-details.json end_date "2027-11-19": date_not_in_words (page https://apco.ca/): "11/15/2027 » 11/19/2027 2027 - APCO Canada Annual Conference (Vancouver, BC)"
+ADDED edition Tulimeri 2027
+ADDED edition Harjumaa VI Omavalitsuspäev 2026
+LINK organiser "State Emergency Service of Ukraine" → account 51e8e24c-3a01-4dc3-b4ae-50df8425c1dc
+LINK organiser "UVT" → account 5e692436-00b6-4530-8b24-65cb647c43d5
+LINK organiser "Ibn Firnas Drone Center" → account 3ce0736e-6663-4827-91cf-4245e5c7bc22
+ADDED edition SEDEXPO 2027
+ADDED edition Turvallisuus Expo 2027
+ADDED edition Combined Naval Event (CNE) 2027
+SKIP edition "Salon des maires et des collectivités locales" 2026: the page's name joined another series (Salon des maires et des collectivités locales 2026)
+SKIP edition "Congresul Primarilor" 2027: the page's name joined another series (Congresul Primarilor 2027)
+ADDED edition DRONETECX 2026
+ADDED edition Fachkongress Forschung für den Bevölkerungsschutz 2027
+SKIP batch-3-details.json start_date "2026-09-19": date_not_in_words (page https://fbinaa-tirana2026.com/): "Dates: Saturday September 19 to Wednesday September 23, 2026"
+LINK organiser "Cyprus Police" → account 3e2ebfca-8db6-42af-b647-83e64628b5e9
+DATES 2027: set 2027-08-31–2027-09-03
+DATES 2026: set 2026-01-13–2026-01-15
+DATES 2027: set 2027-01-12–2027-01-14
+DATES 2026: set 2026-02-04
+DATES 2026: set 2026-10-14–2026-10-15
+DATES 2027: set 2027-05-17–2027-05-20
+DATES 2026: set 2026-06-22–2026-06-24
+DATES 2027: set 2027-09-20–2027-09-22
+DATES 2027: set 2027-10-09–2027-10-12
+DATES 2026: set 2026-04-22–2026-04-23
+DATES 2026: set 2026-06-19
+DATES 2027: set 2027-01-22–2027-01-23
+DATES 2026: set 2026-10-30
+DATES edition 00895172-bc9f-4494-a22a-3385946cf2f3: end date 2027-04-14 without a start date, not set
+DATES edition ae2be6ba-be22-4807-b24b-1e2850fc1b1d: end date 2026-09-30 without a start date, not set
+DATES 2027: set 2027-04-07–2027-04-09
+DATES 2027: set 2027-10-06–2027-10-07
+DATES 2027: set 2027-05-25–2027-05-27
+DATES 2026: set 2026-09-16–2026-09-18
+DATES 2026: set 2026-05-12–2026-05-14
+DATES 2027: set 2027-01-27–2027-01-29
+DATES edition fcbbf700-ca23-4b9a-b32b-a8834087c9d8: end date 2026-09-23 without a start date, not set
+DATES 2026: set 2026-09-19–2026-09-20
+
+Dates: 20 editions dated · 0 differ from the app's date (left as is)
+
+848 details · 833 pass the checks · 6 organisers linked to an account · 15 skipped · 833 written Pending review

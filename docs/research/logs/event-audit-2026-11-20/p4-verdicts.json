@@ -1,0 +1,2247 @@
+{
+ "series": [
+  {
+   "id": "fa237c5b-a76a-4480-ad96-67c93c89b3f6",
+   "name": "Eurosatory",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "8e6d35b6-1d46-4f60-baef-ee460f853a89",
+    "datesChecked": "not_on_page",
+    "note": "biennial, no edition in 2027; the app holds a 2028 edition (dde7fb62, 19 to 23 June 2028) outside the window, not re-checked on the official site"
+   },
+   "website": {
+    "value": "https://www.eurosatory.com/en/",
+    "item": "8e6d35b6-1d46-4f60-baef-ee460f853a89",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "words",
+    "item": "81768e24-ea22-456d-af75-00c161d929e5"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "81768e24-ea22-456d-af75-00c161d929e5",
+    "note": "pages checked: 8e6d35b6, 81768e24"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Directorate General for Civil Security and Crisis Management",
+     "GIGN (Gendarmerie Intervention Group)",
+     "National Gendarmerie",
+     "National Police",
+     "Paris Fire Brigade"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "National Gendarmerie",
+      "National Police",
+      "Paris Fire Brigade"
+     ]
+    }
+   },
+   "audience": "companies, governments, the military, private institutions and organizations, and supranational organizations (defence and security and crisis management professionals)",
+   "audienceItem": "81768e24-ea22-456d-af75-00c161d929e5",
+   "problems": [
+    "series cadence in app is annual; the organiser says every two years"
+   ]
+  },
+  {
+   "id": "93c92862-3a5c-4cb4-8e45-c59afd604c57",
+   "name": "JOURNÉES DRONES",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "8c620108-ff0e-476b-a283-4828df93dd98",
+    "datesChecked": "not_on_page",
+    "note": "Aerospace Valley events calendar lists no 2027 Drones Days; last edition 9 to 10 Sep 2026 Cahors matches 048246e1"
+   },
+   "website": {
+    "value": "https://www.aerospace-valley.com/en/agenda/drones-days-aerospace-valley-edition-2026",
+    "item": "65812f6f-284e-446b-9f9f-0b56910ca73e",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "048246e1-e113-4c8f-b19d-3a656fad7d34"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "048246e1-e113-4c8f-b19d-3a656fad7d34",
+    "note": "pages checked: 048246e1, 65812f6f, 8c620108"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 3
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "the main players in the drone ecosystem",
+   "audienceItem": "048246e1-e113-4c8f-b19d-3a656fad7d34",
+   "problems": [
+    "series website in app is the cluster home page (aerospace-valley.com), not the event page; event page added as a detail"
+   ]
+  },
+  {
+   "id": "c728bdeb-dbfd-45f5-988e-689657eb7d05",
+   "name": "Milipol",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "3cb69595-4110-4b90-977a-0d0a93ebad13",
+    "year": 2027,
+    "start": "2027-11-16",
+    "end": "2027-11-19",
+    "city": "Villepinte",
+    "item": "09b55660-4be8-4b16-a0a0-06ac3bbcf69c",
+    "datesChecked": "match",
+    "note": "page: from 16 to 19 November 2027"
+   },
+   "website": {
+    "value": "https://www.milipol.com/en",
+    "item": "09b55660-4be8-4b16-a0a0-06ac3bbcf69c",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "words",
+    "item": "09b55660-4be8-4b16-a0a0-06ac3bbcf69c"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "09b55660-4be8-4b16-a0a0-06ac3bbcf69c",
+    "note": "pages checked: 09b55660, d92d2f9b"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Directorate General for Civil Security and Crisis Management",
+     "GIGN (Gendarmerie Intervention Group)",
+     "Gendarmerie Air Forces Command",
+     "Ministry of the Interior",
+     "National Gendarmerie",
+     "National Police",
+     "National Police",
+     "Paris Police Prefecture"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Gendarmerie Air Forces Command",
+      "Ministry of the Interior",
+      "National Gendarmerie",
+      "National Police",
+      "Paris Police Prefecture"
+     ]
+    }
+   },
+   "audience": "all players from the homeland security and safety industry (163 official delegations in 2025)",
+   "audienceItem": "09b55660-4be8-4b16-a0a0-06ac3bbcf69c",
+   "problems": [
+    "series cadence in app is annual; the organiser says every two years",
+    "2025 tier12 list holds two accounts named National Police (FR 1327d99f and ES b49b7bc8); check the ES row is a Spanish delegate, not a mismatch"
+   ]
+  },
+  {
+   "id": "8b66b000-9e30-4ced-9dff-543a5eab256e",
+   "name": "Salon des maires",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "30fe2afa-3266-4f88-aaa6-4f67d8380d1e",
+    "year": 2026,
+    "start": "2026-11-24",
+    "end": "2026-11-26",
+    "city": "Paris",
+    "item": "02d699de-31f4-43ef-b4f6-83889bc8101a",
+    "datesChecked": "match",
+    "note": "page: Du 24 au 26 novembre 2026, Pavillon 7, Paris Expo Porte de Versailles; no 2027 date yet"
+   },
+   "website": {
+    "value": "https://www.salondesmaires.com/",
+    "item": "02d699de-31f4-43ef-b4f6-83889bc8101a",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "02d699de-31f4-43ef-b4f6-83889bc8101a",
+    "note": "pages checked: 02d699de, 9c633fb6"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [
+     "Directorate General for Civil Security and Crisis Management",
+     "Ministry of the Interior",
+     "National Gendarmerie",
+     "National Police"
+    ],
+    "last": [
+     "Directorate General for Civil Security and Crisis Management",
+     "Ministry of the Interior",
+     "National Gendarmerie",
+     "National Police"
+    ],
+    "tier12": {
+     "next": [
+      "Ministry of the Interior",
+      "National Police",
+      "National Gendarmerie"
+     ],
+     "last": [
+      "Ministry of the Interior",
+      "National Gendarmerie",
+      "National Police"
+     ]
+    }
+   },
+   "audience": "maires, élus, cadres territoriaux, acheteurs publics et décideurs techniques",
+   "audienceItem": "02d699de-31f4-43ef-b4f6-83889bc8101a",
+   "problems": [
+    "2024 edition 34e64113 is status expected with no dates although it was held (30th edition was 2025, so 2024 was the 29th)"
+   ]
+  },
+  {
+   "id": "b9267636-1f2e-4c8b-8756-09557ec9f127",
+   "name": "congrès national des sapeurs-pompiers",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "1cc2b93b-f181-4156-a23c-b0b762434de5",
+    "year": 2027,
+    "start": "2027-10-13",
+    "end": "2027-10-16",
+    "city": "Bordeaux",
+    "item": "9493b09a-67ae-4ff2-963c-020e70d83478",
+    "datesChecked": "match",
+    "note": "page: Du 13 au 16 octobre 2027 au Parc des Expositions de Bordeaux Lac (Mondial Secours et Protection 2027)"
+   },
+   "website": {
+    "value": "https://mondialsp2027.pompiers.fr/",
+    "item": "9493b09a-67ae-4ff2-963c-020e70d83478",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "9493b09a-67ae-4ff2-963c-020e70d83478"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "9493b09a-67ae-4ff2-963c-020e70d83478",
+    "note": "pages checked: 9493b09a, 916955ad"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Ministry of the Interior"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Ministry of the Interior"
+     ]
+    }
+   },
+   "audience": "Élus et professionnels du secours (sapeurs-pompiers), plus a trade fair and a public village",
+   "audienceItem": "9493b09a-67ae-4ff2-963c-020e70d83478",
+   "problems": [
+    "2026 edition c7b1d131 had no website; added https://mondialsp2026.pompiers.fr/en/ as a detail",
+    "since 2026 the congress is branded Mondial Secours et Protection (132nd congress in 2026, 133rd in 2027)"
+   ]
+  },
+  {
+   "id": "04042c05-4a24-4427-8921-6c1dd46e3780",
+   "name": "CIN Leadership Forum",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "5f269ef1-75c4-4f2c-b459-2ed9916b67a3",
+    "datesChecked": "not_on_page",
+    "note": "no 2027 forum found; Cities Today Institute runs several regional CIN forums a year in different cities (Miami, Dublin, San Diego, London in 2026); London 7 to 8 Oct 2026 checked on 5f269ef1"
+   },
+   "website": {
+    "value": "https://institute.cities-today.com/expressions-of-interest-cin-leadership-forum-london-2026",
+    "item": "7740c424-1fdd-4331-b008-15711cdb835a",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "irregular",
+    "basis": "words",
+    "item": "5f269ef1-75c4-4f2c-b459-2ed9916b67a3"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "7740c424-1fdd-4331-b008-15711cdb835a",
+    "note": "invite only; agenda built from interviews with the cities"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "Chief Digital/Information Officers, Smart City Managers and Directors of Innovation from local governments; a maximum of 20 European members; invite only, select industry partners",
+   "audienceItem": "7740c424-1fdd-4331-b008-15711cdb835a",
+   "problems": [
+    "invite-only city leaders forum, not a public-safety event; low fit"
+   ]
+  },
+  {
+   "id": "18b73d70-12c8-4ff4-83fa-8b4acb02923d",
+   "name": "Emergency Robotics Summit",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "96497e9e-7322-4b38-a162-fb1854d1b7d7",
+    "datesChecked": "not_on_page",
+    "note": "ukerro.org still shows UKERRO 26; no 2027 date"
+   },
+   "website": {
+    "value": "https://www.ukerro.org/",
+    "item": "96497e9e-7322-4b38-a162-fb1854d1b7d7",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "ec5bf8a4-b7fc-4de1-8de8-41316afefed7"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "96497e9e-7322-4b38-a162-fb1854d1b7d7",
+    "note": "pages checked: 96497e9e, ec5bf8a4"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Heliguy"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "London Fire Brigade"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "London Fire Brigade"
+     ]
+    }
+   },
+   "audience": "professionals from fire and rescue, law enforcement, search and rescue, local authorities, and emergency response services",
+   "audienceItem": "ec5bf8a4-b7fc-4de1-8de8-41316afefed7",
+   "problems": []
+  },
+  {
+   "id": "7ce40c5f-4bba-410f-907c-d6888cee9f9b",
+   "name": "MILESTONE XPERIENCE DAYS United Kingdom",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "4156582f-753a-4cba-a60d-815fd98abd64",
+    "datesChecked": "not_on_page",
+    "note": "no UK XPerience Day found for 2026 or 2027 (Milestone pages for 2024 and 2025 only)"
+   },
+   "website": {
+    "value": "https://www.milestonesys.com/company-news/events/events-and-webinars/milestone-xperience-days-uk-2025",
+    "item": "4156582f-753a-4cba-a60d-815fd98abd64",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "762147f9-3cd4-4391-8ff2-9ed6b9b77e23"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "4156582f-753a-4cba-a60d-815fd98abd64",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "Channel Partners, Distributors, A&Es and End Customers; technology partners cannot attend unless they are a sponsor",
+   "audienceItem": "4156582f-753a-4cba-a60d-815fd98abd64",
+   "problems": [
+    "Milestone's page: Unless you are a sponsor, we regret Technology Partners cannot attend. Secura would need a sponsorship"
+   ]
+  },
+  {
+   "id": "ad9c4f3e-5fa9-4605-b369-8b501aae3a78",
+   "name": "AI in Critical Infrastructure",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "352688d3-b580-4d29-a543-5c0271682480",
+    "year": 2026,
+    "start": "2026-11-24",
+    "end": "2026-11-24",
+    "city": "London",
+    "item": "c5019cb6-a6f0-48e9-a651-fab8481392e3",
+    "datesChecked": "match",
+    "note": "page: 240 Blackfriars, London, on 24 November 2026"
+   },
+   "website": {
+    "value": "https://aiincriticalinfrastructure.co.uk/",
+    "item": "a8a74f47-b7f4-4b46-a85a-68290bd83365",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "unknown",
+    "basis": "editions",
+    "item": "",
+    "note": "one edition found; no cadence words"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "c5019cb6-a6f0-48e9-a651-fab8481392e3",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [
+     "Milestone Systems"
+    ],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [
+     "Milestone Systems"
+    ],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "150+ senior leaders responsible for AI, technology, data, innovation, operations and infrastructure resilience across energy, water and digital infrastructure",
+   "audienceItem": "c5019cb6-a6f0-48e9-a651-fab8481392e3",
+   "problems": [
+    "organiser site (LTW365, from the creators of London Tech Week) had not been on the edition; added as a detail",
+    "energy and utilities AI event, not public safety; low fit"
+   ]
+  },
+  {
+   "id": "bc32e73c-2d11-47e6-a9cf-60016494f854",
+   "name": "BAPCO",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "7ea1026a-cc71-4ff8-9b20-d31482945bf5",
+    "year": 2027,
+    "start": "2027-03-23",
+    "end": "2027-03-24",
+    "city": "Liverpool",
+    "item": "17f0fb7c-ffdc-4222-afd7-3fc24a338e9a",
+    "datesChecked": "match",
+    "note": "page: Liverpool on 23–24 March 2027"
+   },
+   "website": {
+    "value": "https://www.bapco-show.co.uk/",
+    "item": "17f0fb7c-ffdc-4222-afd7-3fc24a338e9a",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "17f0fb7c-ffdc-4222-afd7-3fc24a338e9a"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "17f0fb7c-ffdc-4222-afd7-3fc24a338e9a",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 2
+    },
+    "topics": [
+     "drones",
+     "dfr"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Hexagon"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Cumbria Constabulary",
+     "Dorset & Wiltshire Fire and Rescue Service",
+     "East of England Ambulance Service NHS Trust",
+     "Home Office",
+     "Maritime and Coastguard Agency",
+     "Merseyside Police",
+     "National Police Chiefs' Council",
+     "North West Ambulance Service NHS Trust",
+     "Scottish Ambulance Service",
+     "South Central Ambulance Service NHS Foundation Trust",
+     "Thames Valley Police",
+     "Warwickshire Police"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Dorset & Wiltshire Fire and Rescue Service",
+      "Home Office",
+      "Maritime and Coastguard Agency",
+      "Merseyside Police",
+      "National Police Chiefs' Council",
+      "Scottish Ambulance Service",
+      "Thames Valley Police"
+     ]
+    }
+   },
+   "audience": "emergency services, government and industry (public safety communications: policing, fire, ambulance)",
+   "audienceItem": "17f0fb7c-ffdc-4222-afd7-3fc24a338e9a",
+   "problems": [
+    "2027 edition had no website; added as a detail"
+   ]
+  },
+  {
+   "id": "79aee76f-7be0-43fd-88a4-16dd8ab045a4",
+   "name": "Counter UAS Homeland Security Europe",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "f3a50d28-da5b-4dfe-a24e-5c4ee8422dba",
+    "year": 2027,
+    "start": "2027-09-22",
+    "end": "2027-09-23",
+    "city": "London",
+    "item": "ed83fca4-a5fc-48e9-8107-42a316c756c1",
+    "datesChecked": "not_on_page",
+    "note": "the saved text of the official page has no dates; listings give 22 to 23 Sep 2027; not re-checked on a saved page"
+   },
+   "website": {
+    "value": "https://www.smgconferences.com/defence/uk/conference/counter-uas-homeland-security-eu",
+    "item": "ed83fca4-a5fc-48e9-8107-42a316c756c1",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "79fdb365-05cc-4545-b85a-21c2ca02a2eb"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "ed83fca4-a5fc-48e9-8107-42a316c756c1",
+    "note": "sponsorship contact only"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": [
+     "counter_drone"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Estonian Academy of Security Sciences",
+     "HM Prison and Probation Service",
+     "Metropolitan Police Service",
+     "Ministry of the Interior of Estonia",
+     "National Police Chiefs' Council"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Metropolitan Police Service",
+      "National Police Chiefs' Council"
+     ]
+    }
+   },
+   "audience": "key stakeholders spanning military, government, and industry; frontline law enforcement and government organisations",
+   "audienceItem": "ed83fca4-a5fc-48e9-8107-42a316c756c1",
+   "problems": [
+    "2025 edition (3rd annual, 29 to 30 Sep 2025, London) is missing from the app, which is why the years read as irregular",
+    "cadence words come from cuashub.com (a C-UAS listing site quoting the organiser), not the organiser's own page"
+   ]
+  },
+  {
+   "id": "3fc49b35-eb44-4e84-9fea-952f3d6ed9f2",
+   "name": "DroneX",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "b321135a-6e1d-413e-8f01-fd403e5d887d",
+    "year": 2027,
+    "start": "2027-09-28",
+    "end": "2027-09-29",
+    "city": "London",
+    "item": "614caa6e-f743-42ee-8add-41f4f4065e35",
+    "datesChecked": "match",
+    "note": "page: takes place on 28 - 29 September 2027 at Excel London (the same sentence says DroneX 2026, an error on the organiser's page)"
+   },
+   "website": {
+    "value": "https://dronexpo.co.uk/",
+    "item": "614caa6e-f743-42ee-8add-41f4f4065e35",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "614caa6e-f743-42ee-8add-41f4f4065e35"
+   },
+   "cfs": {
+    "status": "found",
+    "url": "https://dronexpo.co.uk/fqs",
+    "deadline": null,
+    "item": "614caa6e-f743-42ee-8add-41f4f4065e35",
+    "note": "speaker applications by application via the Conference section or enquiries@uncrewedtechexpo.com; no deadline"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "DJI"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Metropolitan Police Service",
+     "National Police Chiefs' Council",
+     "Somerset Council"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Metropolitan Police Service",
+      "National Police Chiefs' Council"
+     ]
+    }
+   },
+   "audience": "commercial, defence, emergency services, and future tech sectors (uncrewed tech ecosystem)",
+   "audienceItem": "614caa6e-f743-42ee-8add-41f4f4065e35",
+   "problems": [
+    "2025 edition (30 Sep to 1 Oct 2025) is not in the app",
+    "2026 session schedule only in the DroneX app (logged to gb manual sources)"
+   ]
+  },
+  {
+   "id": "7e147f10-1186-4893-99bf-b86bf5162d3f",
+   "name": "Emergency Services Show",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "639e40c6-0f0e-47ce-9be8-7e4156759335",
+    "year": 2027,
+    "start": "2027-10-06",
+    "end": "2027-10-07",
+    "city": "Birmingham",
+    "item": "2aa1c95f-887d-4314-bfc0-e8796a7f0c50",
+    "datesChecked": "match",
+    "note": "page: REGISTER YOUR INTEREST FOR 2027, from 6-7 October"
+   },
+   "website": {
+    "value": "https://www.emergencyuk.com/",
+    "item": "2656b050-08dd-481a-ae75-4f3add7edc29",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "2aa1c95f-887d-4314-bfc0-e8796a7f0c50"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "2aa1c95f-887d-4314-bfc0-e8796a7f0c50",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 3
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "DJI"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Cambridgeshire Fire and Rescue Service",
+     "Cheshire Fire and Rescue Service",
+     "East Midlands Ambulance Service NHS Trust",
+     "East of England Ambulance Service NHS Trust",
+     "Greater Manchester Police",
+     "Hertfordshire Fire and Rescue Service",
+     "Lancashire Constabulary",
+     "Lancashire Fire and Rescue Service",
+     "Leicestershire Fire and Rescue Service",
+     "London Ambulance Service NHS Trust",
+     "London Fire Brigade",
+     "Maritime and Coastguard Agency",
+     "Merseyside Fire & Rescue Service",
+     "Metropolitan Police Service",
+     "Mountain Rescue England and Wales",
+     "National Police Air Service",
+     "National Police Chiefs' Council",
+     "Norfolk Fire and Rescue Service",
+     "North East Ambulance Service NHS Foundation Trust",
+     "North West Ambulance Service NHS Trust",
+     "Northumbria Police",
+     "Police Scotland",
+     "Royal National Lifeboat Institution",
+     "Scottish Fire and Rescue Service",
+     "Staffordshire Police",
+     "Surrey Fire and Rescue Service",
+     "Tyne and Wear Fire and Rescue Service",
+     "Welsh Ambulance Services University NHS Trust",
+     "West Yorkshire Fire and Rescue Service",
+     "West Yorkshire Police",
+     "Yorkshire Ambulance Service NHS Trust"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Cheshire Fire and Rescue Service",
+      "Greater Manchester Police",
+      "Lancashire Constabulary",
+      "Lancashire Fire and Rescue Service",
+      "London Ambulance Service NHS Trust",
+      "London Fire Brigade",
+      "Maritime and Coastguard Agency",
+      "Merseyside Fire & Rescue Service",
+      "Metropolitan Police Service",
+      "National Police Air Service",
+      "National Police Chiefs' Council",
+      "Norfolk Fire and Rescue Service",
+      "Northumbria Police",
+      "Police Scotland",
+      "Royal National Lifeboat Institution",
+      "Scottish Fire and Rescue Service",
+      "Staffordshire Police",
+      "Tyne and Wear Fire and Rescue Service",
+      "West Yorkshire Police"
+     ]
+    }
+   },
+   "audience": "police, fire and rescue, ambulance, resilience and the wider emergency response community",
+   "audienceItem": "2656b050-08dd-481a-ae75-4f3add7edc29",
+   "problems": [
+    "2024 edition b5f58e5a is status expected with no dates although it was held"
+   ]
+  },
+  {
+   "id": "7fbd2ba8-c6d3-4730-aa8c-d4b791ddb91d",
+   "name": "International Security Expo",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "57ee4812-9fa8-4edb-8f1e-1b68396bef6b",
+    "year": 2027,
+    "start": "2027-11-24",
+    "end": "2027-11-25",
+    "city": "London",
+    "item": "0adf4278-2dfe-492c-b614-f8ee4f97ca3a",
+    "datesChecked": "match",
+    "note": "page: On 24-25 November 2027 at Olympia, London (moved from September to November)"
+   },
+   "website": {
+    "value": "https://www.internationalsecurityexpo.com/",
+    "item": "0adf4278-2dfe-492c-b614-f8ee4f97ca3a",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "0adf4278-2dfe-492c-b614-f8ee4f97ca3a"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "0adf4278-2dfe-492c-b614-f8ee4f97ca3a",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Hexagon"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Border Force",
+     "British Transport Police",
+     "City of London Police",
+     "Civil Nuclear Constabulary",
+     "HM Prison and Probation Service",
+     "Home Office",
+     "London Borough of Hounslow",
+     "London Borough of Redbridge",
+     "London Fire Brigade",
+     "Metropolitan Police Service",
+     "National Police Chiefs' Council",
+     "North East Lincolnshire Council"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "British Transport Police",
+      "Civil Nuclear Constabulary",
+      "Home Office",
+      "London Fire Brigade",
+      "Metropolitan Police Service",
+      "National Police Chiefs' Council"
+     ]
+    }
+   },
+   "audience": "professionals responsible for the security and resilience of businesses, people and critical national infrastructure, countering terrorism, and those leading on homeland and international security",
+   "audienceItem": "0adf4278-2dfe-492c-b614-f8ee4f97ca3a",
+   "problems": []
+  },
+  {
+   "id": "2f288819-fcd0-4cb9-aec3-e2f9d6910646",
+   "name": "The Emergency Tech Show",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "cfc775cf-d6be-4f14-99a9-3cbbb294c5e2",
+    "year": 2027,
+    "start": "2027-10-06",
+    "end": "2027-10-07",
+    "city": "Birmingham",
+    "item": "c5d3e03c-3ce3-41d5-8aba-e38765353cd8",
+    "datesChecked": "match",
+    "note": "page (title 2027): from 6-7 October at the NEC Birmingham"
+   },
+   "website": {
+    "value": "https://www.emergencytechshow.com/",
+    "item": "c5d3e03c-3ce3-41d5-8aba-e38765353cd8",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "c5d3e03c-3ce3-41d5-8aba-e38765353cd8"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "c5d3e03c-3ce3-41d5-8aba-e38765353cd8",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones",
+     "dfr"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Avon Fire & Rescue Service",
+     "British Transport Police",
+     "Dyfed-Powys Police",
+     "Gloucestershire Constabulary",
+     "Greater Manchester Fire and Rescue Service",
+     "Greater Manchester Police",
+     "Hampshire Constabulary",
+     "Hertfordshire Constabulary",
+     "Home Office",
+     "Humberside Fire and Rescue Service",
+     "Humberside Police",
+     "Kent Police",
+     "Lancashire Constabulary",
+     "Leicestershire Police",
+     "Merseyside Fire & Rescue Service",
+     "Merseyside Police",
+     "Metropolitan Police Service",
+     "National Police Chiefs' Council",
+     "Norfolk Fire and Rescue Service",
+     "North Wales Police",
+     "North Yorkshire Police",
+     "Northamptonshire Fire and Rescue Service",
+     "Nottinghamshire Police",
+     "Police Scotland",
+     "South Wales Police",
+     "Thames Valley Police",
+     "West Midlands Police",
+     "West Yorkshire Fire and Rescue Service",
+     "Wiltshire Police",
+     "Worcestershire County Council"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Avon Fire & Rescue Service",
+      "British Transport Police",
+      "Dyfed-Powys Police",
+      "Gloucestershire Constabulary",
+      "Greater Manchester Fire and Rescue Service",
+      "Greater Manchester Police",
+      "Hampshire Constabulary",
+      "Home Office",
+      "Humberside Fire and Rescue Service",
+      "Humberside Police",
+      "Kent Police",
+      "Lancashire Constabulary",
+      "Leicestershire Police",
+      "Merseyside Fire & Rescue Service",
+      "Merseyside Police",
+      "Metropolitan Police Service",
+      "National Police Chiefs' Council",
+      "Norfolk Fire and Rescue Service",
+      "North Wales Police",
+      "North Yorkshire Police",
+      "Northamptonshire Fire and Rescue Service",
+      "Nottinghamshire Police",
+      "Police Scotland",
+      "South Wales Police",
+      "Thames Valley Police",
+      "West Midlands Police",
+      "Wiltshire Police"
+     ]
+    }
+   },
+   "audience": "police, fire and rescue, ambulance, resilience and local authority leaders",
+   "audienceItem": "c5d3e03c-3ce3-41d5-8aba-e38765353cd8",
+   "problems": [
+    "2024 edition b2073348 is status expected with no dates although it was held",
+    "co-located with the Emergency Services Show (same dates, NEC)"
+   ]
+  },
+  {
+   "id": "e3bb3962-286f-44f4-9942-fb757e4004d6",
+   "name": "Διεθνής Έκθεση Θεσσαλονίκης",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "72c9edba-8487-48fc-a8db-6bda5cc30a27",
+    "datesChecked": "not_on_page",
+    "note": "official sites (thessalonikifair.gr, helexpo.gr) give no 2027 dates; a Larnaca chamber listing says 91st edition 4 to 12 Sep 2027 (not official, not saved)"
+   },
+   "website": {
+    "value": "https://www.thessalonikifair.gr/el",
+    "item": "72c9edba-8487-48fc-a8db-6bda5cc30a27",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "a2ea1c23-9ac5-43c1-a037-9da358e76b71"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "72c9edba-8487-48fc-a8db-6bda5cc30a27",
+    "note": "general trade fair, no call for speakers"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Hellenic Police",
+     "Hellenic Police Unmanned Aircraft Service"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Hellenic Police"
+     ]
+    }
+   },
+   "audience": "businesses, professionals and bodies through to families and young people (general international trade fair)",
+   "audienceItem": "72c9edba-8487-48fc-a8db-6bda5cc30a27",
+   "problems": [
+    "2025 edition a0634992 is status expected with no dates although the 89th fair was held",
+    "general consumer and trade fair; low fit except the Hellenic Police stand"
+   ]
+  },
+  {
+   "id": "fbc0e324-be6e-4026-93d0-41b2d17bf400",
+   "name": "ΕΤΗΣΙΟ ΤΑΚΤΙΚΟ ΣΥΝΕΔΡΙΟ Κ.Ε.Δ.Ε.",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "f8f29389-6ddc-476f-bf36-b2d0ea151ebb",
+    "datesChecked": "not_on_page",
+    "note": "KEDE congress list shows editions to 2026 (Kalamata 5 to 7 Nov 2026, matches); no 2027 host city yet"
+   },
+   "website": {
+    "value": "https://kede.gr/",
+    "item": "f8f29389-6ddc-476f-bf36-b2d0ea151ebb",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "f8f29389-6ddc-476f-bf36-b2d0ea151ebb"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "f8f29389-6ddc-476f-bf36-b2d0ea151ebb",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Hellenic Fire Service",
+     "Ministry of Citizen Protection",
+     "Ministry of Climate Crisis and Civil Protection",
+     "Municipality of Abelokipon - Menemenis",
+     "Municipality of Agias",
+     "Municipality of Agriniou",
+     "Municipality of Anogeion",
+     "Municipality of Archanon - Asterousion",
+     "Municipality of Athinaion",
+     "Municipality of Chanion",
+     "Municipality of Chiou",
+     "Municipality of Ellinikou - Argyroupolis",
+     "Municipality of Kalamarias",
+     "Municipality of Kalamatas",
+     "Municipality of Kamenon Vourlon",
+     "Municipality of Karystou",
+     "Municipality of Kifisias",
+     "Municipality of Kythiron",
+     "Municipality of Lagkada",
+     "Municipality of Larisaion",
+     "Municipality of Oraiokastrou",
+     "Municipality of Paianias",
+     "Municipality of Pangaiou",
+     "Municipality of Papagou - Cholargou",
+     "Municipality of Patreon",
+     "Municipality of Rethymnis",
+     "Municipality of Sikyonion",
+     "Municipality of Thermou",
+     "Municipality of Varis - Voulas - Vouliagmenis",
+     "Region of Peloponnese",
+     "Region of the South Aegean"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Hellenic Fire Service",
+      "Ministry of Climate Crisis and Civil Protection"
+     ]
+    }
+   },
+   "audience": "",
+   "audienceItem": "",
+   "problems": [
+    "2026 website detail d434aef8 holds the programme .doc file (kede.gr/wp-content/uploads/2026/10/programma_ethsio2026.doc), not a website",
+    "congress of the union of Greek municipalities (members); no audience sentence saved"
+   ]
+  },
+  {
+   "id": "005f94e8-9377-4d40-b4d9-fb4ffe5d4b39",
+   "name": "Athens Defence Summit",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "bb07e876-dd04-4178-bc3f-0f01657f9339",
+    "year": 2027,
+    "start": "2027-03-16",
+    "end": "2027-03-17",
+    "city": "Athens",
+    "item": "5baa698a-b6f0-4349-87e3-10ad16f8fd3e",
+    "datesChecked": "match",
+    "note": "page: Hotel Grande Bretagne | 16-17 March 2027"
+   },
+   "website": {
+    "value": "https://athensdefencesummit.org/",
+    "item": "5baa698a-b6f0-4349-87e3-10ad16f8fd3e",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "91632e2c-d053-45c9-8c50-0b63e53d4656"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "5baa698a-b6f0-4349-87e3-10ad16f8fd3e",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Ministry of Citizen Protection",
+     "Ministry of National Defence",
+     "Municipality of Athinaion",
+     "Region of Attica"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "those responsible for alignment between policy and capability, technology and doctrine, industry and sovereignty (defence)",
+   "audienceItem": "5baa698a-b6f0-4349-87e3-10ad16f8fd3e",
+   "problems": [
+    "2026 edition url is a grland.com page, not the organiser's site",
+    "2027 edition had no website; added athensdefencesummit.org"
+   ]
+  },
+  {
+   "id": "b3fee758-5e3e-4515-a9e1-38802605f6bf",
+   "name": "DEFEA",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "0eb3afbc-5765-4ccd-81cc-c2cfa375aeb4",
+    "year": 2027,
+    "start": "2027-05-18",
+    "end": "2027-05-20",
+    "city": "Αθήνα",
+    "item": "dd2cc7c0-8307-45dc-ae10-dbcd55572221",
+    "datesChecked": "match",
+    "note": "page: 18 - 20 May 2027, Metropolitan Expo"
+   },
+   "website": {
+    "value": "https://defea.gr/",
+    "item": "dd2cc7c0-8307-45dc-ae10-dbcd55572221",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "7e21a064-779e-4312-a199-75ee2e3c647e"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "dd2cc7c0-8307-45dc-ae10-dbcd55572221",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Hellenic Police"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Hellenic Police"
+     ]
+    }
+   },
+   "audience": "international companies presenting land, naval, aerospace, national and cyber security defence systems; 106 official delegations",
+   "audienceItem": "dd2cc7c0-8307-45dc-ae10-dbcd55572221",
+   "problems": [
+    "series cadence in app is annual; editions are 2025 and 2027 (biennial)"
+   ]
+  },
+  {
+   "id": "e9e44600-668a-4fdc-9199-ab6da46b2b6c",
+   "name": "Adria Security Summit",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "9fd03554-9e9b-49a0-a52a-e25dd3a4cdde",
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "3a33bc87-6235-4d74-88ae-1923b51b18f8",
+    "datesChecked": "added",
+    "note": "page: Adria Security Summit 2027, Dates coming soon, Venue to be announced, The 12th edition"
+   },
+   "website": {
+    "value": "https://adriasecuritysummit.com/",
+    "item": "3a33bc87-6235-4d74-88ae-1923b51b18f8",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "3a33bc87-6235-4d74-88ae-1923b51b18f8"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "ce6ace13-6d28-4c0c-bd62-9268e3e200a4",
+    "note": "keynote and panel slots come with the Diamond and Platinum sponsor packages (ce6ace13); no call for speakers"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok",
+    "note": "Milestone XProtect won the 2026 a&s Adria Award for Software (3a33bc87); an award is not proof Milestone attended, so not loaded"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "City of Zagreb",
+     "Civil Protection Directorate",
+     "Police Directorate"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "City of Zagreb",
+      "Civil Protection Directorate"
+     ]
+    }
+   },
+   "audience": "manufacturers, distributors, integrators and end users of security, cyber, IoT and smart technologies in Southeast Europe",
+   "audienceItem": "3a33bc87-6235-4d74-88ae-1923b51b18f8",
+   "problems": [
+    "the new 2027 edition 9fd03554 got city Zagreb from the loader although the page says Venue to be announced and the file gave no city; the city should be cleared",
+    "2025 edition 586bb171 (Skopje) is status expected with no dates; the 10th edition was held 8 to 9 Oct 2025 per press (not saved)"
+   ]
+  },
+  {
+   "id": "2d063bff-a5e5-4a31-8353-94dcba8698aa",
+   "name": "Bespilotni zrakoplovi (UAS) u sustavu vatrogastva",
+   "verdict": "closed",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "4ca5f9c7-6dc1-4ecf-a57a-349c6369f5cc",
+    "datesChecked": "not_on_page",
+    "note": "HVZ workshop; 2nd edition 3 Nov 2026"
+   },
+   "website": {
+    "value": "",
+    "item": "",
+    "status": "none_found"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "4ca5f9c7-6dc1-4ecf-a57a-349c6369f5cc"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "4ca5f9c7-6dc1-4ecf-a57a-349c6369f5cc",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Croatian Firefighting Association",
+     "Osijek Public Fire Brigade",
+     "Zagreb Public Fire Brigade"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Croatian Firefighting Association",
+      "Osijek Public Fire Brigade"
+     ]
+    }
+   },
+   "audience": "Radionica je bila namijenjena koordinatorima UAS operacija u vatrogastvu, pilotima bespilotnih letjelica te ostalim zainteresiranim pripadnicima vatrogasnih organizacija.",
+   "audienceItem": "4ca5f9c7-6dc1-4ecf-a57a-349c6369f5cc",
+   "problems": [
+    "workshop for fire service UAS coordinators and pilots only; industry took part only as invited speakers (zrakoplovna industrija); a speaking slot through HVZ is the only way in",
+    "cadence from two editions only (2024, 2026); app says annual"
+   ]
+  },
+  {
+   "id": "d8b435e5-6be3-445e-8499-930534ee737f",
+   "name": "Razvoj operativnih sposobnosti za velike nesreće i katastrofe",
+   "verdict": "one_off",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "75dcd692-0681-4273-93ea-1bc7b6b41b22",
+    "datesChecked": "not_on_page",
+    "note": "first conference of an EU-funded project (Konkurentnost i kohezija 2021-2027); a project meeting, not a recurring event"
+   },
+   "website": {
+    "value": "https://civilna-zastita.gov.hr/vijesti/odrzana-prva-konferencija-projekta-razvoj-operativnih-sposobnosti-za-velike-nesrece-i-katastrofe/9390",
+    "item": "75dcd692-0681-4273-93ea-1bc7b6b41b22",
+    "status": "wrong_in_app"
+   },
+   "cadence": {
+    "value": "one_off",
+    "basis": "words",
+    "item": "75dcd692-0681-4273-93ea-1bc7b6b41b22"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "75dcd692-0681-4273-93ea-1bc7b6b41b22",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Civil Protection Directorate",
+     "Croatian Firefighting Association",
+     "Croatian Institute of Emergency Medicine",
+     "Croatian Mountain Rescue Service"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Civil Protection Directorate",
+      "Croatian Firefighting Association",
+      "Croatian Mountain Rescue Service"
+     ]
+    }
+   },
+   "audience": "predstavnike operativnih snaga, hitnih službi i partnerskih institucija uključenih u sustav civilne zaštite",
+   "audienceItem": "75dcd692-0681-4273-93ea-1bc7b6b41b22",
+   "problems": [
+    "website in app is a news item about the conference, not an event site"
+   ]
+  },
+  {
+   "id": "a8ac0015-0943-47f7-adf0-9b7862c5f3ca",
+   "name": "Sigurnost cestovnog prometa – digitalizacija prometnog sustava i nova pravila EU za vozače",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "ca6de23a-2ef2-4fa2-a6d1-3cb2cf4d8ad8",
+    "datesChecked": "not_on_page",
+    "note": "only the 2026 recap (HZ Infrastruktura) saved; no 2027 announcement found"
+   },
+   "website": {
+    "value": "",
+    "item": "",
+    "status": "none_found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "ca6de23a-2ef2-4fa2-a6d1-3cb2cf4d8ad8"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "ca6de23a-2ef2-4fa2-a6d1-3cb2cf4d8ad8",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Police Directorate"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "predstavnike državnih institucija, prometne struke, akademske zajednice i tehnološkog sektora",
+   "audienceItem": "ca6de23a-2ef2-4fa2-a6d1-3cb2cf4d8ad8",
+   "problems": [
+    "session row Stanje sigurnosti na cestama (page ca6de23a) is a recap heading; drones appear only in one sentence of the discussion, so it is not a drone session",
+    "road safety conference run by Jutarnji list (8th in 2026); annual read from the ordinal and the year in the title; low fit"
+   ]
+  },
+  {
+   "id": "2dabfc48-2bc3-4191-94c6-2e25cafc13f2",
+   "name": "Vatrodojava i zaštita od požara",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "6b524dbc-4e2a-4ce0-9c23-f3bd9d9ed9e3",
+    "datesChecked": "not_on_page",
+    "note": "zastita.info conference list has no 2027 Vatrodojava date; 2026 edition 29 Sep 2026 Westin Zagreb matches 05f72824"
+   },
+   "website": {
+    "value": "https://zastita.info/hr/konferencije/vatrodojava-2026/o-konferenciji/",
+    "item": "05f72824-e2ea-4162-845b-4964ab6a1589",
+    "status": "wrong_in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "05f72824-e2ea-4162-845b-4964ab6a1589"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "05f72824-e2ea-4162-845b-4964ab6a1589",
+    "note": ""
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Civil Protection Directorate",
+     "Croatian Firefighting Association",
+     "Ministry of the Interior"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Civil Protection Directorate",
+      "Croatian Firefighting Association",
+      "Ministry of the Interior"
+     ]
+    }
+   },
+   "audience": "vatrogasci, predstavnici HVZ-a, MUP-a i sektora civilne zaštite, projektanti i instalateri sustava zaštite od požara",
+   "audienceItem": "05f72824-e2ea-4162-845b-4964ab6a1589",
+   "problems": [
+    "website in app is a zastita.info news item (sutra-u-westinu...), not the event page; event page added as a detail"
+   ]
+  },
+  {
+   "id": "7ed953c9-7ac7-4a2a-b2d8-b28f2a42330a",
+   "name": "jesenski stručni skup Hrvatske vatrogasne zajednice",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "cf350e1a-befd-4898-8ed2-7da8fa74a5de",
+    "datesChecked": "not_on_page",
+    "note": "16th edition 22 to 24 Oct 2026 Vučevica matches; no 17th edition announced yet"
+   },
+   "website": {
+    "value": "https://hvz.gov.hr/vijesti/16-medjunarodni-jesenski-strucni-skup-hrvatske-vatrogasne-zajednice-22-do-24-listopada-2026/6011",
+    "item": "cf350e1a-befd-4898-8ed2-7da8fa74a5de",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "cf350e1a-befd-4898-8ed2-7da8fa74a5de"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "cf350e1a-befd-4898-8ed2-7da8fa74a5de",
+    "note": "exhibitors (manufacturers and suppliers) apply through a separate form"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 3
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Canton 10",
+     "City of Kaštela",
+     "Civil Protection Directorate",
+     "Croatian Firefighting Association",
+     "Croatian Institute of Emergency Medicine",
+     "Herzegovina-Neretva Canton",
+     "Split-Dalmatia County",
+     "West Herzegovina Canton"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Civil Protection Directorate",
+      "Croatian Firefighting Association"
+     ]
+    }
+   },
+   "audience": "firefighters (attendance counts toward firefighters' training); exhibitors are manufacturers and suppliers of fire equipment",
+   "audienceItem": "cf350e1a-befd-4898-8ed2-7da8fa74a5de",
+   "problems": [
+    "one more drone lecture on the 2026 list not in the app: Nove tehnologije u zaštiti od požara - UAV, računalni vid i umjetna inteligencija u vatrogasnim intervencijama (added to p4-sessions.json)"
+   ]
+  },
+  {
+   "id": "975c9065-a54a-4512-98dc-ed26404ca579",
+   "name": "Civilna zaštita i sigurnost gradova",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "0b64df15-0cc3-4c58-ba65-215615fbb59b",
+    "year": 2027,
+    "start": "2027-03-18",
+    "end": "2027-03-19",
+    "city": "Vodice",
+    "item": "c40f0ab4-0f02-42bd-8a73-e6d163eec0a3",
+    "datesChecked": "match",
+    "note": "page: 18. i 19. 3. 2027., hotel Olympia Sky, Vodice"
+   },
+   "website": {
+    "value": "https://zastita.info/hr/konferencije/sigg-2027/o-konferenciji/",
+    "item": "c40f0ab4-0f02-42bd-8a73-e6d163eec0a3",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "c40f0ab4-0f02-42bd-8a73-e6d163eec0a3"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "c40f0ab4-0f02-42bd-8a73-e6d163eec0a3",
+    "note": "contact for programme cooperation only (Nataša Gajski Kovačić); no call for speakers"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "City of Dubrovnik",
+     "City of Karlovac",
+     "City of Našice",
+     "City of Solin",
+     "City of Split",
+     "City of Varaždin",
+     "City of Zagreb",
+     "Civil Protection Directorate",
+     "Croatian Firefighting Association",
+     "Croatian Mountain Rescue Service",
+     "Dubrovnik-Neretva County",
+     "Koprivnica-Križevci County",
+     "Ministry of the Interior",
+     "Split-Dalmatia County",
+     "Varaždin County",
+     "Vukovar-Syrmia County"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "City of Zagreb",
+      "Civil Protection Directorate",
+      "Croatian Firefighting Association",
+      "Croatian Mountain Rescue Service",
+      "Ministry of the Interior"
+     ]
+    }
+   },
+   "audience": "stručnjaci, predstavnici državnih i lokalnih institucija, operativnih službi, sigurnosnog sektora, gospodarstva i organizacija civilnog društva",
+   "audienceItem": "c40f0ab4-0f02-42bd-8a73-e6d163eec0a3",
+   "problems": [
+    "2027 edition had no website; added the SIGG 2027 page and venue hotel Olympia Sky"
+   ]
+  },
+  {
+   "id": "5a1aacea-f764-460e-86ff-a6d531ce99ee",
+   "name": "Belügyi Drón Kupa",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "9980de8c-7ac8-4785-8445-a1e917674781",
+    "datesChecked": "not_on_page",
+    "note": "III. cup 15 to 16 Sep 2026 Remeteszőlős matches 35bfe8f0; no IV. cup announced"
+   },
+   "website": {
+    "value": "",
+    "item": "",
+    "status": "none_found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "a9d0b3c7-9261-41c5-8882-c8044309a8ab"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "a9d0b3c7-9261-41c5-8882-c8044309a8ab",
+    "note": "technology showcase is by invitation (A részvétel meghívásos alapon történik)"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Baranya County Police Headquarters",
+     "Budapest Police Headquarters",
+     "Bács-Kiskun County Police Headquarters",
+     "Békés County Police Headquarters",
+     "Counter Terrorism Centre (TEK)",
+     "Fejér County Police Headquarters",
+     "Győr-Moson-Sopron County Police Headquarters",
+     "Hajdú-Bihar County Police Headquarters",
+     "Hungarian Prison Service Headquarters",
+     "Hungarian Riot Police",
+     "Ministry of the Interior",
+     "National Directorate General for Disaster Management",
+     "National Protective Service",
+     "National Tax and Customs Administration",
+     "Pest County Police Headquarters",
+     "Somogy County Police Headquarters",
+     "Szabolcs-Szatmár-Bereg County Police Headquarters",
+     "Tolna County Police Headquarters"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Hungarian Riot Police",
+      "National Directorate General for Disaster Management",
+      "National Tax and Customs Administration"
+     ]
+    }
+   },
+   "audience": "az ágazat szakmai (rendészet, egészségügy, köznevelés) felhasználói and technology developers and suppliers; 28 teams of interior ministry bodies in 2026",
+   "audienceItem": "a9d0b3c7-9261-41c5-8882-c8044309a8ab",
+   "problems": [
+    "2025 edition 6432f9ae has 2025-09-17 to 2025-09-17; the 2025 page (a9d0b3c7) says Időpont: 2025.09.16-17. (qualifier 16, final 17)",
+    "drone competition for interior ministry teams; companies only through the invitation-only technology showcase (Cloudia runs it)"
+   ]
+  },
+  {
+   "id": "2b4839b8-0ec6-4961-8086-36e6728bcc7e",
+   "name": "Nemzetközi Tudományos Konferencia a Katasztrófák Csökkentésének Világnapja alkalmából",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "bbf9f60b-ee2a-426a-9930-05a14ce7e021",
+    "datesChecked": "not_on_page",
+    "note": "2026 edition 6 Nov 2026 Budapest matches; 2025 was 25 Nov 2025 (72da307b), 2024 on 25 Nov (30d5b193); no 2027 page yet"
+   },
+   "website": {
+    "value": "https://kvi.uni-nke.hu/kutatas-es-tudomanyos-elet/konferenciak/2026/nemzetkozi-tudomanyos-konferencia-a-katasztrofak-csokkentesenek-vilagnapja-alkalmabol-2026-november-06",
+    "item": "bbf9f60b-ee2a-426a-9930-05a14ce7e021",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "bbf9f60b-ee2a-426a-9930-05a14ce7e021"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "bbf9f60b-ee2a-426a-9930-05a14ce7e021",
+    "note": "no 2027 call yet; the 2026 call for presenters closed 23 Oct 2026 (loaded as cfs_url and cfs_deadline on the 2026 edition)"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "National Directorate General for Disaster Management",
+     "Vas County Disaster Management Directorate"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "National Directorate General for Disaster Management"
+     ]
+    }
+   },
+   "audience": "members of the organising disaster management, civil protection and law enforcement science bodies, plus researchers and doctoral students",
+   "audienceItem": "bbf9f60b-ee2a-426a-9930-05a14ce7e021",
+   "problems": []
+  }
+ ]
+}

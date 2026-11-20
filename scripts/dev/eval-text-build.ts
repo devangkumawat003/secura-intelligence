@@ -65,6 +65,14 @@ async function main() {
     note = "Dev has no accepted country facts yet (10 Nov 2026): these cases use the proposed ones. The app reads accepted facts only.";
     const { data } = await db.from("country_fact").select("country").limit(1000);
     for (const cc of [...new Set((data ?? []).map((r) => r.country))]) if (built.length < n) push(cc, await inputs.countryInput(db, cc, { includeProposed: true }));
+  } else if (step === "event_synopsis") {
+    // S-local-91: upcoming editions with a programme first (the event pages people open), then any edition with rows.
+    const today = new Date().toISOString().slice(0, 10);
+    const { data: up } = await db.from("event_edition").select("id, edition_label").gte("end_date", today).order("start_date", { ascending: true }).limit(60);
+    const [p, a] = await Promise.all([db.from("event_presence").select("edition_id").limit(500), db.from("event_appearance").select("edition_id").limit(500)]);
+    const withRows = new Set([...(p.data ?? []), ...(a.data ?? [])].map((r) => r.edition_id));
+    const order = [...(up ?? []).map((r) => r.id).filter((id) => withRows.has(id)), ...(up ?? []).map((r) => r.id), ...withRows];
+    for (const id of [...new Set(order)]) if (built.length < n) push(id, await inputs.eventSynopsisInput(db, id));
   } else if (step === "event_why_go") {
     const [p, a] = await Promise.all([db.from("event_presence").select("edition_id").limit(500), db.from("event_appearance").select("edition_id").limit(500)]);
     for (const id of [...new Set([...(p.data ?? []), ...(a.data ?? [])].map((r) => r.edition_id))]) if (built.length < n) push(id, await inputs.editionInput(db, id));

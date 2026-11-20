@@ -1,0 +1,92 @@
+{
+ "events": [
+  {
+   "key": "icar25",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "ICAR Congress",
+   "year": 2025,
+   "city": "Jackson Hole",
+   "country": "US",
+   "start": "2025-10-07",
+   "end": "2025-10-12"
+  },
+  {
+   "key": "icar26",
+   "item": "17049963-ac90-4498-bb56-176928f88ce1",
+   "name": "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)",
+   "join": true,
+   "year": 2026,
+   "city": "Innsbruck",
+   "country": "AT",
+   "start": "2026-10-06",
+   "end": "2026-10-10"
+  }
+ ],
+ "people": [
+  {
+   "key": "jacob",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Matthias Jacob",
+   "fullName": "Matthias Jacob",
+   "country": "DE",
+   "verified": true,
+   "account": "Bavarian Mountain Rescue",
+   "title": "BWB"
+  },
+  {
+   "key": "lischke",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Volker Lischke",
+   "fullName": "Volker Lischke",
+   "country": "DE",
+   "verified": true,
+   "account": "German Red Cross",
+   "title": "DRK"
+  },
+  {
+   "key": "windh",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Gerd Windhausen",
+   "fullName": "Gerd Windhausen",
+   "country": "DE",
+   "verified": true,
+   "account": "German Red Cross",
+   "title": "DRK"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "lischke",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "Occupational medical examinations of mountain rescue team members",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Occupational Medical Examinations of mountain rescue team members? (Volker Lischke, DRK)"
+  },
+  {
+   "person": "jacob",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Airway Management in Mountain Rescue Recommendation",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Matthias Jacob/BWB"
+  },
+  {
+   "person": "lischke",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Lessons learned from the Ahr Valley flood 2021",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Volker Lischke & Gerd Windhausen/DRK"
+  },
+  {
+   "person": "windh",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Lessons learned from the Ahr Valley flood 2021",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Volker Lischke & Gerd Windhausen/DRK"
+  }
+ ],
+ "presences": []
+}

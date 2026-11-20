@@ -13,11 +13,15 @@ export {
 } from "./rules/fit-intent";
 export {
   AGENCY_TYPES,
+  PRIVATE_SECURITY_TYPES,
+  isPrivateSecurityType,
+  type PrivateSecurityType,
   suggestAgencyType,
   suggestAgencyTypes,
   type AgencyType,
   type AgencyTypeSuggestion,
 } from "./rules/agency-type";
+export { TRACKED_ACCOUNT_KINDS, isTrackedAccountKind, type TrackedAccountKind } from "@/shared/tracked-kinds";
 export { canWriteField, pickSurvivor, type FieldCandidate } from "./rules/survivorship";
 export {
   checkSuppression,

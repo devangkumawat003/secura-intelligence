@@ -1,0 +1,143 @@
+{
+ "events": [
+  {
+   "key": "icar25",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "ICAR Congress",
+   "year": 2025,
+   "city": "Jackson Hole",
+   "country": "US",
+   "start": "2025-10-07",
+   "end": "2025-10-12"
+  },
+  {
+   "key": "icar26",
+   "item": "17049963-ac90-4498-bb56-176928f88ce1",
+   "name": "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)",
+   "join": true,
+   "year": 2026,
+   "city": "Innsbruck",
+   "country": "AT",
+   "start": "2026-10-06",
+   "end": "2026-10-10"
+  }
+ ],
+ "people": [
+  {
+   "key": "langenes",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Sondre Langenes",
+   "fullName": "Sondre Langenes",
+   "country": "NO",
+   "verified": true,
+   "account": "Red Cross Rescue Corps",
+   "title": "Norwegian Red Cross"
+  },
+  {
+   "key": "hoggen",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "J.P. Hoggen",
+   "fullName": "J.P. Hoggen",
+   "country": "NO",
+   "verified": true,
+   "account": "Red Cross Rescue Corps",
+   "title": "Norwegian Red Cross"
+  },
+  {
+   "key": "fieler",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Julia Fieler",
+   "fullName": "Julia Fieler",
+   "country": "NO",
+   "verified": true,
+   "account": "Red Cross Rescue Corps",
+   "title": "Norwegian Red Cross"
+  },
+  {
+   "key": "nevoy",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Kjetil Nevøy",
+   "fullName": "Kjetil Nevøy",
+   "country": "NO",
+   "verified": true,
+   "account": "Red Cross Rescue Corps",
+   "title": "Norwegian Red Cross"
+  },
+  {
+   "key": "seim",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Elin Seim",
+   "fullName": "Elin Seim",
+   "country": "NO",
+   "verified": true,
+   "account": "Red Cross Rescue Corps",
+   "title": "Norwegian Red Cross"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "langenes",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Session at ICAR 2026",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Sondre Langenes/NRK"
+  },
+  {
+   "person": "hoggen",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Norwegian Red Cross Avalanche Card",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Norwegian Red Cross Avalanche Card J.P. Hoggen/NRK"
+  },
+  {
+   "person": "fieler",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Session at ICAR 2026",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Julia Fieler/NRK"
+  },
+  {
+   "person": "nevoy",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "United in Rescue: Prepared for Crisis",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Kjetil Nevøy/NRK, Elin Seim/NRK"
+  },
+  {
+   "person": "seim",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "United in Rescue: Prepared for Crisis",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Kjetil Nevøy/NRK, Elin Seim/NRK"
+  },
+  {
+   "person": "nevoy",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "Joint national avalanche guideline in Norway",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Strengthening Avalanche Response: The Advantages of a Joint National Guideline in Norway, Kjetil Åsland Nevey+, Norwegian Red Cross"
+  }
+ ],
+ "presences": [
+  {
+   "event": "icar25",
+   "account": "Red Cross Rescue Corps",
+   "role": "presenter",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Integration of Drones in Norwegian SAR Operations Bernt Inge Hansen, Ivar Windju Norwegian Red Cross, Norwegian Peoples Aid"
+  },
+  {
+   "event": "icar25",
+   "account": "Red Cross Rescue Corps",
+   "role": "presenter",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Efficiency Saves Lives: Unifying Norwegian SAR with a Common Digital Platform Indisciplinary Presentation from Norwegian Red Cross"
+  }
+ ]
+}

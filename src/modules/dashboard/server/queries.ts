@@ -1,4 +1,5 @@
 import "server-only";
+import type { Segment } from "@/shared/segment";
 import { cache } from "react";
 import { getKundliStatus, listAutoAcceptAccounts, type KundliStatus, type PendingReviewRow } from "@/modules/accounts/server";
 import { getUpcomingEditionsWithReach } from "@/modules/events/server";
@@ -8,21 +9,22 @@ import { getCountryMarket, type CountryMarketRow } from "@/modules/markets/serve
 import { getPrioritySignals, getSignalsByWeek, type SignalDetail } from "@/modules/recommendations/server";
 import { requireUser } from "@/shared/auth/session";
 import { getReviewCounts, type ReviewCounts } from "@/shared/review-counts";
-import { createClient } from "@/shared/supabase/server";
 import type { OneStepParts } from "../rules/headline";
 
 /**
  * V7-9 Dashboard reads. Each widget reads through the owning module's server
  * entry; React `cache` shares one read per request between the KPI strip and
  * the widgets. Only reviewed data counts (rule: Pending review never counts in
- * a KPI). Every read takes the scope country (null = all countries).
+ * a KPI). Every read takes the scope country (null = all countries) and, since
+ * S-local-107, the DFR / SSP tab (`segment`, null = All; owner, 20 Nov 2026).
+ * The Pending review card stays All: the Review queue has no DFR / SSP tab yet.
  */
 
 const LIMIT = 5;
 
 /** Leads in the scope: MQL and one-step counts plus the one-step rows (one read of the lead board). */
-const oneStep = cache(async (scope: string | null) => {
-  const r = await getLeadSummary(scope);
+const oneStep = cache(async (scope: string | null, segment: Segment | null) => {
+  const r = await getLeadSummary(scope, segment);
   const parts: OneStepParts = {};
   for (const row of r.oneStep) {
     const p = row.missing[0] as LeadMissingPart | undefined;
@@ -32,11 +34,11 @@ const oneStep = cache(async (scope: string | null) => {
 });
 
 /** Reviewed Priority signals (rule 9.15 cap applied), newest first, with the AI line and next best action for the first five. */
-const prioritySignals = cache(async (scope: string | null) => getPrioritySignals(scope, LIMIT));
+const prioritySignals = cache(async (scope: string | null, segment: Segment | null) => getPrioritySignals(scope, LIMIT, segment));
 
 /** Countries in scope (one row when a country is chosen). */
-const countries = cache(async (scope: string | null): Promise<CountryMarketRow[]> => {
-  const all = await getCountryMarket();
+const countries = cache(async (scope: string | null, segment: Segment | null): Promise<CountryMarketRow[]> => {
+  const all = await getCountryMarket(segment);
   return scope ? all.filter((c) => c.code === scope) : all;
 });
 
@@ -48,9 +50,9 @@ export type DashboardKpis = {
   openDockTenders: number;
 };
 
-export async function getDashboardKpis(scope: string | null): Promise<DashboardKpis> {
+export async function getDashboardKpis(scope: string | null, segment: Segment | null = null): Promise<DashboardKpis> {
   await requireUser();
-  const [leads, signals, rows] = await Promise.all([oneStep(scope), prioritySignals(scope), countries(scope)]);
+  const [leads, signals, rows] = await Promise.all([oneStep(scope, segment), prioritySignals(scope, segment), countries(scope, segment)]);
   return {
     mql: leads.mql,
     oneStep: leads.oneStep,
@@ -61,21 +63,21 @@ export async function getDashboardKpis(scope: string | null): Promise<DashboardK
 }
 
 /** Up to five reviewed Priority signals with the AI line and the next best action. */
-export async function getPriorityWidget(scope: string | null): Promise<{ total: number; rows: SignalDetail[] }> {
+export async function getPriorityWidget(scope: string | null, segment: Segment | null = null): Promise<{ total: number; rows: SignalDetail[] }> {
   await requireUser();
-  return prioritySignals(scope);
+  return prioritySignals(scope, segment);
 }
 
 /** Top five countries with a dock, in the Markets order (Priority, then accounts with a dock). */
-export async function getCountryWidget(scope: string | null): Promise<CountryMarketRow[]> {
+export async function getCountryWidget(scope: string | null, segment: Segment | null = null): Promise<CountryMarketRow[]> {
   await requireUser();
-  const rows = await countries(scope);
+  const rows = await countries(scope, segment);
   return rows.filter((r) => r.bucket !== "no_dock").slice(0, LIMIT);
 }
 
-export async function getOneStepWidget(scope: string | null): Promise<{ total: number; rows: LeadBoardRow[] }> {
+export async function getOneStepWidget(scope: string | null, segment: Segment | null = null): Promise<{ total: number; rows: LeadBoardRow[] }> {
   await requireUser();
-  const r = await oneStep(scope);
+  const r = await oneStep(scope, segment);
   return { total: r.oneStep, rows: r.rows.slice(0, LIMIT) };
 }
 
@@ -90,26 +92,15 @@ export async function getWaitingWidget(scope: string | null): Promise<{ counts: 
   return { counts, auto };
 }
 
-export async function getEditionsWidget(scope: string | null) {
-  return getUpcomingEditionsWithReach(scope, LIMIT);
+export async function getEditionsWidget(scope: string | null, segment: Segment | null = null) {
+  return getUpcomingEditionsWithReach(scope, LIMIT, segment);
 }
 
-export async function getKundliWidget(scope: string | null): Promise<KundliStatus> {
-  return getKundliStatus(scope);
-}
-
-/** The line under the title: newest accepted fact and the last nightly scoring run (tiers are written by job account_scoring, not detect_changes). */
-export async function getDashboardAsOf(): Promise<{ factsUpTo: string | null; tiersUpdated: string | null }> {
-  await requireUser();
-  const supabase = await createClient();
-  const [fact, job] = await Promise.all([
-    supabase.from("claim").select("created_at").neq("status", "archived").order("created_at", { ascending: false }).limit(1).maybeSingle(),
-    supabase.from("job_run").select("finished_at").eq("job", "account_scoring").eq("status", "succeeded").not("finished_at", "is", null).order("finished_at", { ascending: false }).limit(1).maybeSingle(),
-  ]);
-  return { factsUpTo: fact.data?.created_at ?? null, tiersUpdated: job.data?.finished_at ?? null };
+export async function getKundliWidget(scope: string | null, segment: Segment | null = null): Promise<KundliStatus> {
+  return getKundliStatus(scope, segment);
 }
 
 /** Reviewed signals per week for the chart (last 12 weeks, scope country). */
-export async function getSignalsWeekly(scope: string | null) {
-  return getSignalsByWeek(scope, 12);
+export async function getSignalsWeekly(scope: string | null, segment: Segment | null = null) {
+  return getSignalsByWeek(scope, 12, segment);
 }

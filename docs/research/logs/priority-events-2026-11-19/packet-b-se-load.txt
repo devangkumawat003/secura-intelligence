@@ -1,0 +1,27 @@
+## DRY RUN
+DRY RUN
+event ems25: "European EMS Congress" 2025 Stockholm 2025-06-02→2025-06-04
+event sd26: "SäkerhetsDagen 2026" 2026  (no dates on the page)
+event tfm26: "Totalförsvarsmässan 2026" 2026 Stockholm (no dates on the page)
+person Patrik Söderberg: new @ Region Stockholm as "Chief medical officer prehospital care" · not verified (page older or undated)
+person Carola Söderberg: new @ SOS Alarm as "Quality Improvement Specialist" · not verified (page older or undated)
+person Petra Lundh: EXISTS → link @ Swedish Police Authority as "Rikspolischef" · verified now
+appearance psoderberg @ ems25 as speaker: congress faculty member · "Patrik Söderberg Title: MD, Chief medical officer prehospital care Reg" (words around the name on the person's page)
+appearance csoderberg @ ems25 as speaker: congress faculty member · "Carola Söderberg Title: Registered Nurse with a bachelor’s degree in n" (words around the name on the person's page)
+appearance lundh @ sd26 as speaker: Inre säkerhet – lägesbild och vägen framåt · "Rikspolischef Petra Lundh ger en aktuell lägesbild över brottsligheten"
+presence Region Stockholm @ ems25 as organiser: "the 2025 event was a collaboration between EMS Europe and Region Stock"
+presence Swedish Armed Forces @ tfm26 as exhibitor: "Försvarsmakten är klar som deltagare på Totalförsvarsmässan 2026 och b"
+
+## WRITE
+WRITE
+FOUND event 2025 · dates 2025-06-02→2025-06-04
+FOUND event 2026
+FOUND event 2026
+ADDED Patrik Söderberg @ Region Stockholm as "Chief medical officer prehospital care"
+ADDED Carola Söderberg @ SOS Alarm as "Quality Improvement Specialist"
+LINKED Petra Lundh (existing contact) · already works @ Swedish Police Authority
+ADDED appearance psoderberg @ ems25 as speaker (pending review) (words around the name on the person's page)
+ADDED appearance csoderberg @ ems25 as speaker (pending review) (words around the name on the person's page)
+ADDED appearance lundh @ sd26 as speaker (pending review)
+ADDED presence Region Stockholm @ ems25 as organiser (pending review)
+ADDED presence Swedish Armed Forces @ tfm26 as exhibitor (pending review)

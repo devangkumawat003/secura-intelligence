@@ -1,0 +1,184 @@
+### nl dry
+DRY RUN
+event bwe27: "Brandweerevent 2027" 2027 Leeuwarden 2027-11-03→2027-11-04
+event nldd24: "NL Drone Dag 2024" 2024 Amsterdam 2024-04-18→2024-04-18
+### no dry
+DRY RUN
+event bvk27: "Brannvesenkonferansen 2027" 2027  (no dates on the page)
+event rk25: "Redningskonferansen 2025" 2025  2025-09-01→2025-09-02
+### pl dry
+DRY RUN
+event sawo26: "Międzynarodowe Targi Ochrony Pracy, Pożarnictwa i Ratownictwa SAWO" 2026 Poznań 2026-04-14→2026-04-16
+event is24d25: "InfoSecurity24Day" 2025 Warszawa (no dates on the page)
+person Grzegorz Cap: new @ State Fire Service Headquarters as "Director of the Logistics Office" · verified now
+appearance cap @ sawo26 as attendee: opening of SAWO 2026 · "st. bryg. Grzegorz Cap - Dyrektor Biura Logistyki Komendy Głównej PSP"
+presence Poznań Regional State Fire Service HQ @ sawo26 as exhibitor: "Państwowa Straż Pożarna ma również swoje stanowisko, zorganizowane prz"
+### pl dry 2
+DRY RUN
+event sawo26: "SAWO" 2026 Poznań 2026-04-14→2026-04-16
+event is24d25: "InfoSecurity24Day" 2025 Warszawa (no dates on the page)
+person Grzegorz Cap: new @ State Fire Service Headquarters as "Director of the Logistics Office" · verified now
+appearance cap @ sawo26 as attendee: opening of SAWO 2026 · "st. bryg. Grzegorz Cap - Dyrektor Biura Logistyki Komendy Głównej PSP"
+presence Poznań Regional State Fire Service HQ @ sawo26 as exhibitor: "Państwowa Straż Pożarna ma również swoje stanowisko, zorganizowane prz"
+### pl dry 3
+DRY RUN
+event sawo26: "SAWO" 2026 Poznań 2026-04-14→2026-04-16
+event is24d25: "InfoSecurity24Day" 2025 Warszawa (no dates on the page)
+person Grzegorz Cap: new @ State Fire Service Headquarters as "Director of the Logistics Office" · verified now
+appearance cap @ sawo26 as attendee: opening of SAWO 2026 · "Podczas inauguracji wydarzenia na Międzynarodowych Targach Poznańskich"
+presence Poznań Regional State Fire Service HQ @ sawo26 as exhibitor: "Państwowa Straż Pożarna ma również swoje stanowisko, zorganizowane prz"
+### nl WRITE
+WRITE
+ADDED event Brandweerevent 2027 · dates 2027-11-03→2027-11-04
+ADDED event NL Drone Dag 2024 · dates 2024-04-18→2024-04-18
+### no WRITE
+WRITE
+ADDED event Brannvesenkonferansen 2027
+ADDED event Redningskonferansen 2025 · dates 2025-09-01→2025-09-02
+### pl WRITE
+WRITE
+ADDED event SAWO 2026 · dates 2026-04-14→2026-04-16
+ADDED event InfoSecurity24Day 2025
+ADDED Grzegorz Cap @ State Fire Service Headquarters as "Director of the Logistics Office" (verified now)
+ADDED appearance cap @ sawo26 as attendee (pending review)
+ADDED presence Poznań Regional State Fire Service HQ @ sawo26 as exhibitor (pending review)
+### details dry
+SKIP p6-details.json website "https://www.intertraffic.com/amsterdam/nl-dronedag": other_site (page https://www.dronecouncil.nl/): "Bekijk het volledige programma via: https://www.intertraffic.com/amsterdam/nl-dronedag"
+
+Dates: 0 editions would be dated · 0 differ from the app's date (left as is)
+
+11 details · 10 pass the checks · 0 organisers linked to an account · 1 skipped · dry run (add --write)
+### dates dry
+DRY RUN
+would set Drone2Go Sensordag 2025 [6eaac7d7 2025-09-30→2025-09-30] (was no dates) · page 5e97e094: "Op 30 september 2025 werd de Drone2Go Sensordag gehouden bij het NIPV (Nederlands Instituut Publieke Veiligheid) te Arnhem."
+DRY RUN SUMMARY: 1 rows · would set 1 · skipped 0
+### details dry 2
+
+
+Dates: 0 editions would be dated · 0 differ from the app's date (left as is)
+
+11 details · 11 pass the checks · 0 organisers linked to an account · 0 skipped · dry run (add --write)
+### details WRITE
+
+
+Dates: 0 editions dated · 0 differ from the app's date (left as is)
+
+11 details · 11 pass the checks · 0 organisers linked to an account · 0 skipped · 11 written Pending review
+### dates WRITE
+WRITE
+SET Drone2Go Sensordag 2025 [6eaac7d7 2025-09-30→2025-09-30] (was no dates) · page 5e97e094
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+### figures dry
+
+
+4 figures · 4 pass the checks · 0 skipped · dry run (add --write)
+### figures WRITE
+
+
+4 figures · 4 pass the checks · 0 skipped · 4 written Pending review
+WRITE
+ADDED session Droner som trussel eller mulighet 2026 · drones,counter_drone · [p6-sessions.json] "Droneforsvar i Ukraina" · page 0ca25f4d
+  ADDED speaker Lars Peder Haga (Forsvarets Høgskole / Luftkrigsskolen)
+ADDED session Droner som trussel eller mulighet 2026 · drones,security_drones · [p6-sessions.json] "Droner og kritisk infrastruktur" · page 0ca25f4d
+  ADDED speaker Espen Blomlie (Statnett)
+ADDED session Droner som trussel eller mulighet 2026 · drones,public_safety_drones · [p6-sessions.json] "Droneberedskap i brann og redning" · page 0ca25f4d
+  ADDED speaker Sverre Hogstad (Trøndelag brann- og redningstjeneste) · account linked · person linked
+ADDED session Droner som trussel eller mulighet 2026 · drones,counter_drone · [p6-sessions.json] "Droner og luftfart" · page 0ca25f4d
+  ADDED speaker Nikola Tufekcic (Avinor) · account linked · person linked
+ADDED session Droner som trussel eller mulighet 2026 · drones,security_drones · [p6-sessions.json] "Droner og fysisk sikring" · page 0ca25f4d
+  ADDED speaker Jonas Rudshaug (Nasjonalt kompetansesenter for sikring av bygg (NKSB), Forsvarsbygg)
+ADDED session Droner som trussel eller mulighet 2026 · drones · [p6-sessions.json] "Droner og sikkerhet til sjøs" · page 0ca25f4d
+  ADDED speaker Vedran Simic (NTNU)
+ADDED session Droner som trussel eller mulighet 2026 · drones,public_safety_drones · [p6-sessions.json] "Droner i søk og redningsarbeid" · page 0ca25f4d
+  ADDED speaker Marte Ramsvik Halvorsen (NTNU)
+ADDED session Droner som trussel eller mulighet 2026 · drones · [p6-sessions.json] "AI-drevne droner" · page 0ca25f4d
+  ADDED speaker Konstantinos Alexis (NTNU)
+ADDED session Droner som trussel eller mulighet 2026 · drones · [p6-sessions.json] "Droners roller som sammensatte trusler" · page 0ca25f4d
+  ADDED speaker Cecilie Hellestveit (NTNU)
+ADDED session NL Drone Dag 2026 · drones,public_safety_drones · [p6-sessions.json] "SESSIE C – Inzet drones door overheidsinstanties: Drone2Go als gedeeld" · page 0c7be994
+ADDED session NL Drone Dag 2026 · drones,docked_drones · [p6-sessions.json] "SESSIE D - Dutch Drone Delta, Wanneer is een drone-operatie klaar voor" · page 0c7be994
+ADDED session Drone2Go Sensordag 2025 · drones · [p6-sessions.json] "Drone Magnetic sensor technology for land- and sea subsurface detectio" · page 7366ad86
+  ADDED speaker Arne Døssing Andreasen (UMag Solutions)
+WRITE SUMMARY: 12 sessions in the files · added 12 sessions, 10 speakers (2 with our account, 2 linked to a person) · skipped 0 sessions, 0 speakers
+WRITE
+SET cadence Brandweerevent → annual (words)
+SET cadence Drone2Go Sensordag → annual (editions)
+SET cadence European Police Chiefs Convention → annual (words)
+SET cadence Intertraffic → biennial (words)
+SET cadence MILESTONE TECHNOLOGY DAY BENELUX → annual (editions)
+SET cadence NL Drone Dag → irregular (editions)
+SET cadence eRIC → biennial (words)
+SET cadence congres crisisbeheersing → annual (editions)
+SET cadence BRANNVESENKONFERANSEN → annual (editions)
+SET cadence EIT Urban Mobility North Summit → annual (editions)
+SET cadence Fagforbundets årlige brannkonferanse → annual (words)
+SET cadence Redningskonferansen → annual (editions)
+SET cadence Unmanned Nordic Conference → annual (editions)
+SET cadence Bezpieczeństwo Nowych Technologii → irregular (editions)
+SET cadence InfoSecurity24 Day → annual (words)
+SET cadence Kongres Obrony Cywilnej → annual (editions)
+SET cadence MILESTONE TECHNOLOGY DAY POLAND → annual (editions)
+SET cadence POLSECURE → biennial (editions)
+SET cadence SAWO → biennial (editions)
+SET cadence BALTEXPO → biennial (editions)
+SET cadence Defence24 Days → annual (editions)
+SET cadence EXPO-GAS → biennial (editions)
+SET cadence Kongres Bezpieczeństwo Polski → annual (editions)
+SET cadence MSPO → annual (editions)
+SET cadence Portugal Smart Cities Summit → annual (editions)
+SET cadence SEGUREX → annual (editions)
+SET cadence Air Rescue Forum → one_off (editions)
+SET cadence Azyl EXPO → one_off (editions)
+SET cadence Droner som trussel eller mulighet → one_off (editions)
+SET programme Brandweerevent 2026: not published
+SET programme Brandweerevent 2027: not published
+SET programme Drone2Go Sensordag 2025: published, 1 drone sessions
+SKIP programme [p6-agenda.json] Drone2Go Sensordag 2026: 0 editions of 2026 in the app
+SET programme European Police Chiefs Convention 2026: not published
+SKIP programme [p6-agenda.json] European Police Chiefs Convention 2027: 0 editions of 2027 in the app
+SKIP programme [p6-agenda.json] Intertraffic 2026: published but not read: not checked
+SET programme Intertraffic 2028: not published
+SKIP programme [p6-agenda.json] MILESTONE TECHNOLOGY DAY BENELUX 2026: researcher found 1 drone sessions, the app holds none (load the sessions first, or they have no titles)
+SKIP programme [p6-agenda.json] MILESTONE TECHNOLOGY DAY BENELUX 2027: 0 editions of 2027 in the app
+SET programme NL Drone Dag 2026: published, 2 drone sessions
+SKIP programme [p6-agenda.json] NL Drone Dag 2027: 0 editions of 2027 in the app
+SKIP programme [p6-agenda.json] eRIC 2026: published but not read: not checked
+SET programme eRIC 2028: not published
+SET programme congres crisisbeheersing 2026: published, 0 drone sessions
+SET programme congres crisisbeheersing 2027: not published
+SET programme BRANNVESENKONFERANSEN 2026: published, 0 drone sessions
+SET programme BRANNVESENKONFERANSEN 2027: not published
+SET programme Droner som trussel eller mulighet 2026: published, 9 drone sessions
+SET programme EIT Urban Mobility North Summit 2026: published, 0 drone sessions
+SET programme Fagforbundets årlige brannkonferanse 2026: published, 0 drone sessions
+SKIP programme [p6-agenda.json] Fagforbundets årlige brannkonferanse 2027: 0 editions of 2027 in the app
+SET programme Redningskonferansen 2026: published, 0 drone sessions
+SKIP programme [p6-agenda.json] Redningskonferansen 2027: 0 editions of 2027 in the app
+SKIP programme [p6-agenda.json] Unmanned Nordic Conference 2026: published but not read: not checked
+SET programme Unmanned Nordic Conference 2027: not published
+SET programme Air Rescue Forum 2026: not published
+SET programme Azyl EXPO 2026: not published
+SET programme Bezpieczeństwo Nowych Technologii 2026: not published
+SET programme Bezpieczeństwo Nowych Technologii 2026: published, 0 drone sessions
+SET programme InfoSecurity24 Day 2026: published, 0 drone sessions
+SKIP programme [p6-agenda.json] InfoSecurity24 Day 2027: 0 editions of 2027 in the app
+SET programme Kongres Obrony Cywilnej 2026: not published
+SET programme MILESTONE TECHNOLOGY DAY POLAND 2026: published, 0 drone sessions
+SKIP programme [p6-agenda.json] MILESTONE TECHNOLOGY DAY POLAND 2027: 0 editions of 2027 in the app
+SET programme POLSECURE 2026: not published
+SET programme SAWO 2026: not published
+SKIP programme [p6-agenda.json] BALTEXPO 2025: published but not read: not checked
+SET programme BALTEXPO 2027: not published
+SKIP programme [p6-agenda.json] Defence24 Days 2026: published but not read: not checked
+SET programme Defence24 Days 2027: not published
+SET programme EXPO-GAS 2027: not published
+SET programme Kongres Bezpieczeństwo Polski 2026: published, 4 drone sessions
+SET programme Kongres Bezpieczeństwo Polski 2027: not published
+SET programme MSPO 2026: not published
+SET programme MSPO 2027: not published
+SET programme FALEX 2026: not published
+SET programme Portugal Smart Cities Summit 2026: not published
+SET programme Portugal Smart Cities Summit 2027: not published
+SET programme SEGUREX 2026: published, 0 drone sessions
+SET programme SEGUREX 2027: not published
+WRITE SUMMARY: 29 cadence rows, 51 programme rows · set 29 cadence, 37 programme · skipped 14 · count differences 0

@@ -22,3 +22,10 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 6 | Landtag answer on air rescue (landtag.li, id 14839, without `&v=2`) | Saved copy holds another PDF's text [`cc3c7617`]; the correct copy is `226db75b` | None; use `226db75b` |
 | 7 | Utilities procurement law (ÖAWSG) and its thresholds | Not saved | Thresholds for any utility buyer |
 | 8 | Local press (Liechtensteiner Vaterland, Volksblatt) | Not searched | Drone news; set up a Google News saved search |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 9 | Landespolizei, Feuerwehr Vaduz and Rotes Kreuz Facebook and Instagram posts on the Sicherheitstag Liechtenstein 2026 and on LIHGA 2026 | Social media | Named officers on the stands and in the demonstrations |
+| 10 | Liechtensteiner Vaterland articles on the Cybersecurity-Konferenz 2025 and the VSKC Jahrestagung 2025 | Paywall (abo) | Further names; whether any Landespolizei person spoke at the Cybersecurity-Konferenz |

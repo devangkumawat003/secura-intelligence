@@ -106,7 +106,7 @@ describe("scheduledJobDue (remediation plan Phase 2)", () => {
   ];
   it.each(rows)("%s", (_n, last, hours, after, due) => expect(scheduledJobDue(last, hours, now, after)).toBe(due));
   it("defaults: detect_changes daily, ai_text every 6 h, ai_quality daily, ai_drift every 30 days", () =>
-    expect(parseRadarParams({ ...DEFAULT_RADAR_PARAMS, jobCadenceHours: undefined }).jobCadenceHours).toEqual({ detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720 }));
+    expect(parseRadarParams({ ...DEFAULT_RADAR_PARAMS, jobCadenceHours: undefined }).jobCadenceHours).toEqual({ detectChanges: 24, aiText: 6, aiQuality: 24, aiDrift: 720, eventsRadar: 168 }));
 });
 
 describe("upkeepMayEnable (Phase 4 item 2: switch on the research agent's watches; a person's switch-off is final)", () => {

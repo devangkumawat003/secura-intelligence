@@ -1,0 +1,19 @@
+DRY RUN
+event fiep26: "Commissione “Affari Internazionali” dell’Associazione Internazionale delle Gendarmerie e delle Forze di Polizia a Statuto Militare (FIEP)" 2026 San Marino 2026-05-04→2026-05-07
+event prev26: "La cultura della prevenzione e della riduzione del rischio" 2026 San Marino 2026-10-14→2026-10-14
+person Maurizio Faraone: new @ San Marino Gendarmerie as "Comandante" · verified now
+person Fabrizio Marcucci: new @ Civil Protection as "Referente prevenzione incendi" · verified now
+appearance faraone @ fiep26 as attendee: Host commander, interviewed at the meeting · "Le interviste a Luca Beccari (segretario agli Esteri) Maurizio Faraone"
+appearance marcucci @ prev26 as organiser: Programme: territorial safety and fire prevention · "Siamo partiti proprio dal discorso della cultura, nel senso che l'info"
+presence San Marino Gendarmerie @ fiep26 as organiser: "L’organizzazione dell’iniziativa è affidata al Corpo della Gendarmeria"
+presence Civil Protection @ prev26 as organiser: "Promosso dalle Segreterie di Stato Interni e Territorio, insieme alla "
+=====
+WRITE
+ADDED event Commissione “Affari Internazionali” dell’Associazione Internazionale delle Gendarmerie e delle Forze di Polizia a Statuto Militare (FIEP) 2026 · dates 2026-05-04→2026-05-07
+ADDED event La cultura della prevenzione e della riduzione del rischio 2026 · dates 2026-10-14→2026-10-14
+ADDED Maurizio Faraone @ San Marino Gendarmerie as "Comandante" (verified now)
+ADDED Fabrizio Marcucci @ Civil Protection as "Referente prevenzione incendi" (verified now)
+ADDED appearance faraone @ fiep26 as attendee (pending review)
+ADDED appearance marcucci @ prev26 as organiser (pending review)
+ADDED presence San Marino Gendarmerie @ fiep26 as organiser (pending review)
+ADDED presence Civil Protection @ prev26 as organiser (pending review)

@@ -24,3 +24,19 @@ series deleted [{"id":"4937d1f7-f513-4bef-8717-57bb57299020","name":"i"}]
 FlytBase staff appearances deleted: 9 
 FlytBase partner row deleted: [{"id":"3ac9ddbf-5415-4f20-a776-f9fb6affc8e5"}] 
 FlytBase rows left in v_event_accounts: 0
+technology partners: 41 to remove: 40 with event presences: 0
+ASTRID, AVSS, Airdata, Aloft, Avigilon, Axis, Bosch, DJI, DataFromSky, Dedrone, Det-Tronics, Dronavia, Genetec, Hanwha, Hexagon, Hextronics, Hikvision, Hochiki, Honeywell, Involi, LiveView Tech, Notifier, Omnilert, Optex, Ouster, Pelco, SafeSky, Senhive, Senstar, Siemens, Silixa, Skeydrone, SoundThinking, Southwest Microwave, TAKEX, Unitree, WCCTV, Xtralis, ZeroEyes, uAvionix
+partner rows deleted: 40 
+
+# 2026-11-19T08:26:28.515Z owner "yes": remove the 7 empty series the edition loaders made by name matching (and their emptied editions)
+deleted series 753557f4-150e-4a13-8902-4d17a69ce155 "WMRC"
+deleted series dc88937a-517b-4eda-a0db-08c32856bad1 "Salon des maires et des collectivités locales"
+deleted series 70a25ff5-b948-4363-bddf-909c45ecda4f "Congresul Primarilor"
+deleted series db786f08-28d6-4f66-be31-177ca8bdad70 "LIMA"
+deleted edition 775b6ab8-f6e8-4e2e-8a3b-5d7ef94baff7 (Intertraffic Amsterdam 2028)
+deleted series 30c34632-3e57-410c-af2f-9c821c170270 "Intertraffic Amsterdam"
+deleted series a6826a1c-e8c7-4560-bce9-1a63df3a24bc "Future Forces Exhibition & Forum"
+deleted duplicate appearance 98a465bf-f7b0-4a19-9103-730fa1acaca8 (person 02e1cb89-9311-41c9-be81-01ba4bda59c9, speaker)
+deleted edition f513dcd0-f2a4-4c2a-9b59-a5ea2fac8d34 (NADMEX 2024)
+deleted series c2d5249d-a9eb-4a8a-beab-d0b5f55bb458 "NADMEX"
+2026-11-20 owner-approved (chat: "Yes, delete it"): deleted test series 'Summit mzzkcqcpks' and its 2027 edition 01831507-188d-4dc6-97ee-ce1714bb53e0 (created 19 Nov 2026 10:10 by a UI user, no page, no linked rows).

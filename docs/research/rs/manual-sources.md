@@ -30,3 +30,13 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 12 | Euronews and ozon.rs dates | The Euronews page date (2 Oct 2026) may be the save date, not the story date [`c8f0971b`] | The MUP's own release on traffic drones |
 | 13 | mup.gov.rs press releases on drones (e.g. the Pirot traffic release) | Long session addresses; not saved | Official wording on drone use |
 | 14 | Job ads | Not searched | Drone pilot posts in the MUP or towns |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why not fetched | What it would give |
+| --- | --- | --- | --- |
+| 15 | SKGO "Dnevni red - Mreza za upravljanje rizikom.pdf" (9th meeting, 11 June 2026) on `cf8d37ef` | PDF link not opened | Speakers from the Sector for Emergency Management and municipalities |
+| 16 | mup.rs page "Konferencija Globalnog foruma o saradnji u oblasti javne bezbednosti Lianjungang 2026" | Save failed (session address) | The 2026 MUP delegation |
+| 17 | Facebook and Instagram: Agrodron "Dronovi u zaštiti bilja" conference, MUP Srbije, Adria Security Summit | Social media, not collected | Photo captions naming agency staff |
+| 18 | AEPC annual conference in Belgrade (mup.gov.rs `1a167acf`) | The page states no date | The year of Dačić's attendance (search snippet says 23.09.2025) |
+| 19 | mzp.rs (Mreža žena u policiji) 4th conference page, 2025 | Not opened | Named MUP officers as speakers |

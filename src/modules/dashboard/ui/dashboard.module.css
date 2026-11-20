@@ -28,16 +28,11 @@
 .railBody > .railItem:last-child {
   border-bottom: 0;
 }
-.headlineLine {
-  margin: calc(-1 * var(--s4)) 0 var(--s2);
-  font-size: var(--fs-section);
-  line-height: var(--lh-section);
-}
 .kpis {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border: 1px solid var(--hairline);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   overflow: hidden;
 }
@@ -108,7 +103,7 @@
 }
 .priority {
   border: 1px solid var(--hairline);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   overflow: hidden;
 }
@@ -130,7 +125,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--act);
+  background: var(--prio-dot);
 }
 .signal {
   display: grid;

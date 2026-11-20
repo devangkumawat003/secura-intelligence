@@ -1,0 +1,21 @@
+{
+  "events": [
+    {"key":"po27","item":"7114cb04-1416-49c5-be02-bdefcdd9f8bf","name":"Požární ochrana","year":2027,"country":"CZ","start":"2027-09-01","end":"2027-09-02","join":true},
+    {"key":"ck27","item":"dd26a2b0-6b9e-4745-b31d-3000ae124dbf","name":"Červený kohout","year":2027,"city":"České Budějovice","country":"CZ","start":"2027-03-16","end":"2027-03-17","join":true},
+    {"key":"ck26","item":"31f485e3-d102-4df4-8493-dc1a3073066d","name":"Červený kohout","year":2026,"country":"CZ","join":true},
+    {"key":"ai27","item":"257076a9-8119-490e-aff0-dd7eb1d7f7ae","name":"North America/Europe Airport Issues Conference","year":2027,"city":"Vienna","country":"AT","start":"2027-10-10","end":"2027-10-14","join":true},
+    {"key":"ai26","item":"04c96e45-5042-4b28-870b-6c86d388810b","name":"North America/Europe Airport Issues Conference","year":2026,"country":"CZ","join":true},
+    {"key":"sdd27","item":"9aff1ae5-1377-45ee-a501-daf83b578e09","name":"Security and Defence Day","year":2027,"country":"CZ","join":true}
+  ],
+  "people": [
+    {"key":"ebm","item":"14b721ac-662c-468e-a31a-851063523628","name":"Susanne Ebm","fullName":"Susanne Ebm","country":"AT","account":"Vienna Airport","titleWords":"Senior Vice President, IT","title":"Senior Vice President, IT","verified":true}
+  ],
+  "appearances": [
+    {"person":"ebm","event":"ai26","role":"speaker","topic":"Hybrid Threats & Aviation Security (drone and UAS threats)","item":"14b721ac-662c-468e-a31a-851063523628","words":"Susanne Ebm\nSenior Vice President, IT\nVienna Airport"}
+  ],
+  "presences": [
+    {"event":"ck26","account":"South Bohemian Region Fire Rescue Service","role":"presenter","item":"31f485e3-d102-4df4-8493-dc1a3073066d","words":"HZS Jihočeského kraje – využití dronů při zásahu"},
+    {"event":"sdd27","account":"Police of the Czech Republic","role":"presenter","item":"9aff1ae5-1377-45ee-a501-daf83b578e09","words":"key partner organizations:\n\nPolice of the Czech Republic"},
+    {"event":"sdd27","account":"Fire Rescue Service of the Czech Republic","role":"presenter","item":"9aff1ae5-1377-45ee-a501-daf83b578e09","words":"Prague Municipal Police\n\nFire Rescue Service of the Czech Republic"}
+  ]
+}

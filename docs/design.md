@@ -8,6 +8,8 @@
 
 **Where it lives:** `src/shared/kit/` — React 19 server-friendly components, CSS Modules, one token file. `"use client"` only for small interactive leaves (filters, modal, drawer, toast). Gallery at `/settings/kit` (dev only).
 
+> **Owner decision 26 (19 Nov 2026): the Secura design system from the Secura website replaces the values below.** Paper `#F5F4EE` ground and sidebar with a hairline between them, white 6px cards with `#DCDBD1` lines and no shadows, ink `#0E1A13`, lime `#A3E635` primary button (night label), lime-deep `#3F6212` for Priority text and focus, Instrument Sans + JetBrains Mono capitals (buttons, tabs, table headers, labels, tags), square buttons and controls, tabs and quick views as joined square boxes (selected one filled night dark green, never lime), object colours from the website's pin palette, forest-to-lime series ramp. No background grid. Values: `src/shared/kit/tokens.css`; rules: the `secura-intelligence-ui` skill. The table below is the V7 history.
+
 | Token | Value |
 | --- | --- |
 | Font | Public Sans (`next/font/google`), weights 400 / 500 / 600; tabular numbers in tables and counts |
@@ -195,6 +197,7 @@ There is one icon family: **Blade icons only**. Don't add another library, and d
 - **Record page:** Breadcrumb → header with key badges (stage, confidence, tier) → Tabs (Overview, Evidence, People, Activity, Audit) → side panel for next action and owner.
 - **Review page:** SplitReviewLayout + keyboard shortcuts + sticky bulk bar.
 - **Forms:** server action + `useActionState`; Blade validation states for field errors; primary button `isLoading` while pending; Toast on success; Alert for page-level failure.
+- **Loading and navigation feedback (owner, 19 Nov 2026: "the data comes but the UI doesn't feel stuck").** Every section folder and record folder has a `loading.tsx` that renders the kit `PageSkeleton` (list or record), so a move to another page shows its frame at once (prefetched in production). A tab, quick view, pager or filter keeps the route, so no `loading.tsx` runs: every link in the kit's Tabs, QuickViews, Pager, Breadcrumb and the sidebar carries `<LinkPending />` (`useLinkStatus`), and client controls that navigate in a transition call `useReportPending(isPending)`. While anything is pending the shell shows a 2px lime bar above the content and dims the old content to 0.6 (both after 150 ms; static under reduced motion). New navigating links in kit components: add `<LinkPending />` inside the `<Link>`. Sections inside a page still stream in their own `<Suspense>`.
 
 ## 6. Organisation reference: Dock Radar (Voyager)
 

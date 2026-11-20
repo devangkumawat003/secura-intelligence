@@ -110,7 +110,7 @@ a.signalLink:hover .title {
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  border-radius: 11px;
+  border-radius: var(--radius-card);
   background: var(--c-review-soft);
   color: var(--c-review);
   font-size: 12px;

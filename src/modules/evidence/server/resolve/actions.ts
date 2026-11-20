@@ -4,6 +4,7 @@ import { refresh, revalidatePath } from "next/cache";
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { refreshEmploymentLevels } from "@/modules/people/server";
+import { isTrackedAccountKind } from "@/shared/tracked-kinds";
 import { ACCOUNT_KINDS, AGENCY_TYPES } from "@/modules/accounts";
 import { requireUser } from "@/shared/auth/session";
 import { createClient } from "@/shared/supabase/server";
@@ -127,7 +128,7 @@ export async function createOrganisationAction(input: CreateOrganisationInput): 
     return { ok: false, message: plainDbError(error) };
   }
 
-  if (d.agencyType && (d.kind === "agency" || d.kind === "parent_body")) {
+  if (d.agencyType && isTrackedAccountKind(d.kind)) {
     const { error: profileError } = await supabase.rpc("set_dfr_profile", {
       p_account_id: accountId,
       p_agency_type: d.agencyType,

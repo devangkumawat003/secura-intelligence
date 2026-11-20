@@ -58,10 +58,15 @@ export const getAccountBriefText = cache(async (accountId: string): Promise<Acco
 /** "Why it matters" per signal key (Signals drawer, Dashboard Priority rows). */
 export async function getSignalSummaries(keys: string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
-  if (keys.length === 0 || !(await stepOn("signal_summary"))) return out;
+  if (keys.length === 0) return out;
   const db = await createClient();
-  const { data, error } = await db.from("signal_summary").select("signal_key, text, cited_claim_ids").in("signal_key", keys.slice(0, 200));
-  if (error) return out;
+  // S-local-95: the switch check and the read run together (were one after another on the Dashboard's Priority
+  // widget and the Signals list); with the step off the rows are simply not used.
+  const [on, { data, error }] = await Promise.all([
+    stepOn("signal_summary"),
+    db.from("signal_summary").select("signal_key, text, cited_claim_ids").in("signal_key", keys.slice(0, 200)),
+  ]);
+  if (!on || error) return out;
   const all = [...new Set((data ?? []).flatMap((r) => r.cited_claim_ids))];
   const live = await liveClaimIds(db, all);
   for (const r of data ?? []) if (r.text && r.cited_claim_ids.every((id) => live.has(id))) out.set(r.signal_key, r.text);
@@ -104,6 +109,18 @@ export async function getEventWhyGo(editionIds: string[]): Promise<Map<string, s
   const { data, error } = await db.from("event_why_go").select("edition_id, text").in("edition_id", editionIds.slice(0, 200));
   if (error) return out;
   for (const r of data ?? []) if (r.text) out.set(r.edition_id, r.text);
+  return out;
+}
+
+/** The event page Synopsis per edition (S-local-91): text and when it was written. Empty when the step is off or nothing is cached. */
+export type EventSynopsisText = { text: string; builtAt: string };
+export async function getEventSynopses(editionIds: string[]): Promise<Map<string, EventSynopsisText>> {
+  const out = new Map<string, EventSynopsisText>();
+  if (editionIds.length === 0 || !(await stepOn("event_synopsis"))) return out;
+  const db = await createClient();
+  const { data, error } = await db.from("event_synopsis").select("edition_id, text, built_at").in("edition_id", editionIds.slice(0, 200));
+  if (error) return out;
+  for (const r of data ?? []) if (r.text) out.set(r.edition_id, { text: r.text, builtAt: r.built_at });
   return out;
 }
 

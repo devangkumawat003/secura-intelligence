@@ -1,0 +1,43 @@
+{
+ "figures": [
+  {
+   "event": {
+    "series": "2f288819-fcd0-4cb9-aec3-e2f9d6910646",
+    "year": 2027,
+    "name": "The Emergency Tech Show"
+   },
+   "item": "795011da-4c25-4a32-aba5-0d6acf6a1fe0",
+   "metric": "attendees",
+   "value": 8000,
+   "bound": "at_least",
+   "basis": "typical",
+   "words": "8.000+ Visitors"
+  },
+  {
+   "event": {
+    "series": "2f288819-fcd0-4cb9-aec3-e2f9d6910646",
+    "year": 2027,
+    "name": "The Emergency Tech Show"
+   },
+   "item": "795011da-4c25-4a32-aba5-0d6acf6a1fe0",
+   "metric": "exhibitors",
+   "value": 150,
+   "bound": "at_least",
+   "basis": "typical",
+   "words": "150+ Exhibitors"
+  },
+  {
+   "event": {
+    "series": "2f288819-fcd0-4cb9-aec3-e2f9d6910646",
+    "year": 2027,
+    "name": "The Emergency Tech Show"
+   },
+   "item": "795011da-4c25-4a32-aba5-0d6acf6a1fe0",
+   "metric": "speakers",
+   "value": 40,
+   "bound": "at_least",
+   "basis": "typical",
+   "words": "40+ Speakers"
+  }
+ ]
+}

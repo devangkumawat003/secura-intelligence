@@ -29,3 +29,14 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 11 | tek.gov.hu, kef.gov.hu, dku.hu | No answer to curl | TEK drones; central purchasing lists |
 | 12 | Katonai Rendészeti Központ, state forestry companies, HUNOR and other rescue groups | Not reached | Account lists and drone use |
 | 13 | Job ads (karrier pages of the police and BM OKF) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 14 | katasztrofavedelem.hu "Sikeres bemutatkozás az I. Belügyi Drón Kupán" (7 Oct 2024) | Saved [`c17b3ed9`], but the cup is named only in the accusative ("Belügyi Drón Kupát"), so the 2024 edition could not be loaded | Load the 2024 edition by hand: Vaskó László tű. alezredes (Szabolcs-Szatmár Vármegyei Katasztrófavédelmi Igazgatóság) was best drone pilot; BM OKF teams placed 3rd and 5th of 15 |
+| 15 | katasztrofavedelem.hu "Szakmai konferencia az erdőtüzek megelőzéséről" (Sopron, 5 Nov 2025) | Saved [`2c144164`]; the event name is only in the address, not in the text | Speakers Lakatár Gábor (Vas VMKI), Sallai Péter (Győr-Moson-Sopron VMKI igazgató), Barta-Vámos László (BM OKF) |
+| 16 | NKE drone conference "Unmanned Aircraft Systems and the Evolving Regulatory Environment" (12 Sept 2025) summary page (en.ejkk.uni-nke.hu) | Not saved; the programme PDF [`bf3e4ee9`] names no police speaker | The Készenléti Rendőrség aircraft shown at the demonstration |
+| 17 | Belügyi Drón Kupa team rosters of the police HQs (police.hu, vármegyei pages) and the BDK recap video | Not found on a fetchable page | Names of the police drone pilots, e.g. the winning Békés Vármegyei Rendőr-főkapitányság team (2026) |
+| 18 | X/Twitter account HU_Disaster_Man and Facebook pages of BM OKF and the vármegyei directorates | Social media | Named officers at Interschutz 2026 and drone events |
+| 19 | TMKE XVII Tűzvédelmi Konferencia 2026 and Szilvay Kornél 2025 programmes | Saved [`35b0f1ee`, `4837ccd1`, `5350d50f`], but the saved text holds no agency speakers | Disaster management speakers, if any |

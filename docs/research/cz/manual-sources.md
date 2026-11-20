@@ -32,3 +32,17 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 14 | ISF, BMVI and UCPM project lists for Czech police and HZS | Not searched | EU-funded drone or dock projects |
 | 15 | Job ads (police, HZS, city police drone pilots) | Not searched | Drone pilot and drone coordinator posts |
 | 16 | Facebook and YouTube posts (Městská policie Most, Havířov, Pardubice; DJI Telink "ochrana kritické infrastruktury pomocí dji dock 2") | Social media, not fetched | Further city police drones; a DJI Dock 2 critical infrastructure video |
+
+## Events research (18 Nov 2026)
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 1 | tesin.cz "II. mezinárodní konference městských policií" programme page (ds-1658) | Our fetch and Firecrawl timed out, no Wayback copy | Speakers and city police directors at Český Těšín 2025 |
+| 2 | dronecon.cz/?page_id=950 (DroneCon page) | Timed out | Earlier DroneCon programme and speakers |
+| 3 | FT Technologies programme of the X. Mezinárodní konference obecních policií, Olomouc, 25 to 27 Mar 2026 (Facebook photo; fttech.org) | Facebook; fttech.org not tried | City police directors and Policie ČR speakers; the 2027 edition is set for 17 to 19 Mar 2027 |
+| 4 | Facebook posts of HZS ČR, ZÚ HZS ČR, HZS MSK, Celní správa and the FFF page | Social media | Named officers at IDET, PYROS, ISET 2025 and FFF 2025 |
+| 5 | LinkedIn post of FBMI ČVUT on the workshop "Drony ve službách IZS" | LinkedIn (NFR-6) | Names of the police, HZS and ZZS presenters |
+| 6 | Programme PDFs of Ochrana obyvatelstva 2025 and 2026 and Požární ochrana 2026 on spbi.cz | Linked from the conference page, not opened | Full speaker lists with agencies |
+| 7 | Prague Resilience Summit and the April 2026 conference of capital-city EMS in Prague (irozhlas, Praha FB video) | The saved article names no speakers | ZZS hl. m. Prahy speakers |
+| 8 | Brněnské dny urgentní medicíny and Dostálovy dny programmes | Saved pages are holding pages | ZZS speakers by region |
+| 9 | Future Forces Forum 2024 and 2025 official guest lists | Only the 2026 list was saved | Earlier Czech guests |
+| 10 | Magnus Regio recap of the 2026 Celostátní konference městské a obecní policie (magnusregio.cz/reportaze/…) | Site answers HTTP 403, no Wayback copy | Speakers and partners at the 2026 edition |

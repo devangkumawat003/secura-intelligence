@@ -1,0 +1,34 @@
+{
+ "events": [
+  {"key":"iacp24","item":"6bb0449e-9ac9-4d00-9d02-110903a434bb","name":"IACP","year":2024,"city":"Boston","country":"US","start":"2024-10-18","end":"2024-10-23"},
+  {"key":"epcc25","item":"6d5831b0-ed39-43e4-9325-970cdfef3845","name":"Annual Convention of Police Chiefs","year":2025,"city":"Hagë","country":"NL","start":"2025-09-23","end":"2025-09-24"},
+  {"key":"idec25","item":"a1493193-8992-4758-a669-ca918fd2dd34","name":"IDEC","year":2025,"city":"Nashville","country":"US","start":"2025-08-26","end":"2025-08-28"},
+  {"key":"niaia25","item":"e7c2ce74-1799-4eef-a3e8-e5e926d06a54","name":"NIAIA","year":2025,"city":"Luisvil","country":"US"},
+  {"key":"swirpo25","item":"9464fad0-513f-4415-a645-135e119622dc","name":"SWIRPO","year":2025,"city":"Bogota","country":"CO","start":"2025-04-06","end":"2025-04-11"},
+  {"key":"awkp26","item":"7cf1b708-5019-4739-88cf-55a35a4cf2d7","name":"roundtable on gender equality","year":2026,"city":"Prishtinë","country":"XK"},
+  {"key":"wco26","item":"48f7e6b8-72a7-4acb-9a6b-9e3a2a815a1b","name":"Këshillit të Organizatës Botërore të Doganave","year":2026,"city":"Bruksel","country":"BE","start":"2026-06-25","end":"2026-06-27"}
+ ],
+ "people": [
+  {"key":"hoxha","item":"6bb0449e-9ac9-4d00-9d02-110903a434bb","name":"Gazmend Hoxha","fullName":"Gazmend Hoxha","country":"XK","account":"Kosovo Police","titleWords":"Drejtori i Përgjithshëm i PK-së, Kolonel Gazmend Hoxha","title":"Drejtori i Përgjithshëm i PK-së","verified":false},
+  {"key":"elsh","item":"6bb0449e-9ac9-4d00-9d02-110903a434bb","name":"Veton Elshani","fullName":"Veton Elshani","country":"XK","account":"Kosovo Police","titleWords":"Nënkolonel Veton Elshani","title":"Nënkolonel","verified":false},
+  {"key":"shab","item":"6bb0449e-9ac9-4d00-9d02-110903a434bb","name":"Bajram Shabani","fullName":"Bajram Shabani","country":"XK","account":"Kosovo Police","titleWords":"Kapiten Bajram Shabani","title":"Kapiten","verified":false},
+  {"key":"hoti","item":"6d5831b0-ed39-43e4-9325-970cdfef3845","name":"Fehmi Hoti","fullName":"Fehmi Hoti","country":"XK","account":"Kosovo Police","titleWords":"zëvendësdrejtori i përgjithshëm i Policisë së Kosovës","title":"zëvendësdrejtori i përgjithshëm i Policisë së Kosovës","verified":false},
+  {"key":"murs","item":"a1493193-8992-4758-a669-ca918fd2dd34","name":"Reshat Murseli","fullName":"Reshat Murseli","country":"XK","account":"Kosovo Police","titleWords":"Drejtor i Drejtorisë për Hetimin e Trafikimit të Narkotikëve","title":"Drejtor i Drejtorisë për Hetimin e Trafikimit të Narkotikëve","verified":false},
+  {"key":"llug","item":"48f7e6b8-72a7-4acb-9a6b-9e3a2a815a1b","name":"Agron Llugaliu","fullName":"Agron Llugaliu","country":"XK","account":"Kosovo Customs","titleWords":"Drejtori i Përgjithshëm i Doganës së Kosovës","title":"Drejtori i Përgjithshëm i Doganës së Kosovës","verified":true}
+ ],
+ "appearances": [
+  {"person":"hoxha","event":"iacp24","role":"attendee","topic":"IACP annual conference with his staff"},
+  {"person":"elsh","event":"iacp24","role":"attendee","topic":"with the Director General"},
+  {"person":"shab","event":"iacp24","role":"attendee","topic":"with the Director General"},
+  {"person":"hoti","event":"epcc25","role":"attendee","topic":"led the Kosovo Police delegation"},
+  {"person":"hoti","event":"niaia25","role":"attendee","topic":"Kosovo delegation with the Police Inspectorate"},
+  {"person":"murs","event":"idec25","role":"attendee","topic":"39th International Drug Enforcement Conference"},
+  {"person":"hoxha","event":"swirpo25","role":"speaker","topic":"speech on police results and human rights"},
+  {"person":"llug","event":"wco26","role":"attendee","topic":"WCO Council 147th and 148th sessions"}
+ ],
+ "presences": [
+  {"event":"iacp24","account":"Kosovo Police","role":"delegation","item":"6bb0449e-9ac9-4d00-9d02-110903a434bb","words":"eprorë të tjerë nga Policia e Kosovës morën pjesë"},
+  {"event":"epcc25","account":"Kosovo Police","role":"delegation","item":"6d5831b0-ed39-43e4-9325-970cdfef3845","words":"Një delegacion i lartë i Policisë së Kosovës"},
+  {"event":"awkp26","account":"Kosovo Police","role":"presenter","item":"7cf1b708-5019-4739-88cf-55a35a4cf2d7","words":"Representatives of the Kosovo Police presented ongoing efforts"}
+ ]
+}

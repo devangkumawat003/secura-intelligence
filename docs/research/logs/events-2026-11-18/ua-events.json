@@ -1,0 +1,575 @@
+{
+ "events": [
+  {
+   "key": "rob25",
+   "item": "41acc598-c634-4426-83db-0aa3b92ec059",
+   "name": "Роботизовані технології та БпЛА в системі реагування на надзвичайні ситуації",
+   "year": 2025,
+   "country": "UA"
+  },
+  {
+   "key": "kbg25",
+   "item": "11ff2fc6-aa4a-4915-9616-c4477aaedabd",
+   "name": "Країна безпечних громад",
+   "year": 2025,
+   "city": "Lviv",
+   "start": "2025-10-06",
+   "end": "2025-10-06",
+   "country": "UA"
+  },
+  {
+   "key": "bg25",
+   "item": "36f26173-95d5-440c-a14f-3c2c0fbb5653",
+   "name": "Безпечна громада",
+   "year": 2025,
+   "city": "Dnipro",
+   "start": "2025-06-26",
+   "end": "2025-06-26",
+   "country": "UA"
+  },
+  {
+   "key": "pt25",
+   "item": "a4512cbf-d85c-41db-9123-24010cd31f87",
+   "name": "Технології захисту/ПожТех",
+   "year": 2025,
+   "city": "Kyiv",
+   "start": "2025-05-27",
+   "end": "2025-05-29",
+   "country": "UA"
+  },
+  {
+   "key": "pt26",
+   "item": "11bfed46-78aa-47f8-b4d7-8b656a65b419",
+   "name": "Технології захисту/ПожТех",
+   "year": 2026,
+   "city": "Kyiv",
+   "country": "UA"
+  },
+  {
+   "key": "ecs25",
+   "item": "1124a5ca-076b-4fa4-9b01-fe6214467b51",
+   "name": "Europe Civil Security",
+   "year": 2025,
+   "city": "Warsaw",
+   "country": "PL",
+   "start": "2025-05-21",
+   "end": "2025-05-22"
+  },
+  {
+   "key": "iacp25",
+   "item": "83b33564-a5ee-47ef-a139-2e2eab6c92f3",
+   "name": "IACP",
+   "year": 2025,
+   "city": "Denver",
+   "country": "US"
+  },
+  {
+   "key": "dpsu26",
+   "item": "cb596879-0bff-4d81-ac20-7d7d78e249d1",
+   "name": "Міжнародна конференція з посилення транскордонного співробітництва у сфері інтегрованого управління державним кордоном",
+   "year": 2026,
+   "start": "2026-10-14",
+   "end": "2026-10-15",
+   "country": "UA"
+  },
+  {
+   "key": "ish26",
+   "item": "37667b0d-c76c-456c-b39d-0d0b5c81875c",
+   "name": "INTERSCHUTZ",
+   "year": 2026,
+   "city": "Hannover",
+   "country": "DE"
+  },
+  {
+   "key": "rv26",
+   "item": "95037030-1b6b-413e-b93c-97871301445d",
+   "name": "Стратегія комплексного використання безпілотних систем при ліквідації наслідків обстрілів та техногенних катастроф",
+   "year": 2026,
+   "country": "UA"
+  },
+  {
+   "key": "cpw26",
+   "item": "e10e639d-6532-499c-9088-6a69ee0b5580",
+   "name": "Цивільний захист в умовах війни",
+   "year": 2026,
+   "city": "Lviv",
+   "start": "2026-04-15",
+   "end": "2026-04-15",
+   "country": "UA"
+  }
+ ],
+ "people": [
+  {
+   "key": "getalo",
+   "item": "41acc598-c634-4426-83db-0aa3b92ec059",
+   "name": "Ігор Гетало",
+   "fullName": "Ігор Гетало",
+   "country": "UA",
+   "account": "State Emergency Service of Ukraine",
+   "titleWords": "начальник Управління організації роботи та використання безпілотних систем і робототехніки",
+   "title": "начальник Управління організації роботи та використання безпілотних систем і робототехніки",
+   "verified": false
+  },
+  {
+   "key": "vyhiv",
+   "item": "36f26173-95d5-440c-a14f-3c2c0fbb5653",
+   "name": "Іван Вигівський",
+   "fullName": "Іван Вигівський",
+   "country": "UA",
+   "account": "National Police of Ukraine",
+   "titleWords": "Голова Національної поліції України",
+   "title": "Голова Національної поліції України",
+   "verified": false
+  },
+  {
+   "key": "fatsev",
+   "item": "11ff2fc6-aa4a-4915-9616-c4477aaedabd",
+   "name": "Олександр Фацевич",
+   "fullName": "Олександр Фацевич",
+   "country": "UA",
+   "account": "National Police of Ukraine",
+   "titleWords": "заступник Голови Нацполіції",
+   "title": "заступник Голови Нацполіції",
+   "verified": false
+  },
+  {
+   "key": "kondr",
+   "item": "11ff2fc6-aa4a-4915-9616-c4477aaedabd",
+   "name": "Олександр Кондратенко",
+   "fullName": "Олександр Кондратенко",
+   "country": "UA",
+   "account": "State Emergency Service of Ukraine",
+   "titleWords": "заступник Директора департаменту цивільного захисту та превентивної діяльності ДСНС України",
+   "title": "заступник Директора департаменту цивільного захисту та превентивної діяльності ДСНС України",
+   "verified": false
+  },
+  {
+   "key": "danyk",
+   "item": "36f26173-95d5-440c-a14f-3c2c0fbb5653",
+   "name": "Андрій Даник",
+   "fullName": "Андрій Даник",
+   "country": "UA",
+   "account": "State Emergency Service of Ukraine",
+   "titleWords": "Голова ДСНС України",
+   "title": "Голова ДСНС України",
+   "verified": false
+  },
+  {
+   "key": "lysak",
+   "item": "36f26173-95d5-440c-a14f-3c2c0fbb5653",
+   "name": "Сергій Лисак",
+   "fullName": "Сергій Лисак",
+   "country": "UA",
+   "account": "Dnipropetrovsk Oblast State Administration",
+   "titleWords": "Голова Дніпропетровської обласної військової адміністрації",
+   "title": "Голова Дніпропетровської обласної військової адміністрації",
+   "verified": false
+  },
+  {
+   "key": "melnyk",
+   "item": "a4512cbf-d85c-41db-9123-24010cd31f87",
+   "name": "МЕЛЬНИК ІГОР",
+   "fullName": "Ігор Мельник",
+   "country": "UA",
+   "account": "State Emergency Service of Ukraine",
+   "titleWords": "Начальник УЗ ОРС ЦЗ ДСНС",
+   "title": "Начальник УЗ ОРС ЦЗ ДСНС",
+   "verified": false
+  },
+  {
+   "key": "prymush",
+   "item": "1124a5ca-076b-4fa4-9b01-fe6214467b51",
+   "name": "Роман Примуш",
+   "fullName": "Роман Примуш",
+   "country": "UA",
+   "account": "State Emergency Service of Ukraine",
+   "titleWords": "Заступник голови ДСНС з питань цифрового розвитку",
+   "title": "Заступник Голови ДСНС з питань цифрового розвитку",
+   "verified": false
+  },
+  {
+   "key": "vitov",
+   "item": "1124a5ca-076b-4fa4-9b01-fe6214467b51",
+   "name": "Віктор Вітовецький",
+   "fullName": "Віктор Вітовецький",
+   "country": "UA",
+   "account": "State Emergency Service of Ukraine",
+   "titleWords": "Директор Департаменту організації заходів цивільного захисту ДСНС",
+   "title": "Директор Департаменту організації заходів цивільного захисту ДСНС",
+   "verified": false
+  },
+  {
+   "key": "nebyt",
+   "item": "83b33564-a5ee-47ef-a139-2e2eab6c92f3",
+   "name": "Андрій Нєбитов",
+   "fullName": "Андрій Нєбитов",
+   "country": "UA",
+   "account": "National Police of Ukraine",
+   "titleWords": "начальник кримінальної поліції",
+   "title": "заступник Голови Національної поліції України, начальник кримінальної поліції",
+   "verified": false
+  },
+  {
+   "key": "parkh",
+   "item": "83b33564-a5ee-47ef-a139-2e2eab6c92f3",
+   "name": "Юрій Пархоменко",
+   "fullName": "Юрій Пархоменко",
+   "country": "UA",
+   "account": "Main Directorate of the National Police in Vinnytsia Oblast",
+   "titleWords": "начальник Головного управління Національної поліції України у Вінницькій області",
+   "title": "начальник Головного управління Національної поліції України у Вінницькій області",
+   "verified": false
+  },
+  {
+   "key": "hirdv",
+   "item": "83b33564-a5ee-47ef-a139-2e2eab6c92f3",
+   "name": "Юлія Гірдвіліс",
+   "fullName": "Юлія Гірдвіліс",
+   "country": "UA",
+   "account": "National Police of Ukraine",
+   "titleWords": "начальник Департаменту комунікації",
+   "title": "начальник Департаменту комунікації",
+   "verified": false
+  },
+  {
+   "key": "biloshy",
+   "item": "83b33564-a5ee-47ef-a139-2e2eab6c92f3",
+   "name": "Олексій Білошицький",
+   "fullName": "Олексій Білошицький",
+   "country": "UA",
+   "account": "Patrol Police Department",
+   "titleWords": "перший заступник начальника Департаменту патрульної поліції",
+   "title": "перший заступник начальника Департаменту патрульної поліції",
+   "verified": false
+  },
+  {
+   "key": "oksent",
+   "item": "83b33564-a5ee-47ef-a139-2e2eab6c92f3",
+   "name": "Роман Оксентюк",
+   "fullName": "Роман Оксентюк",
+   "country": "UA",
+   "account": "Patrol Police Department",
+   "titleWords": "начальник управління патрульної поліції у Хмельницькій області",
+   "title": "начальник управління патрульної поліції у Хмельницькій області",
+   "verified": false
+  },
+  {
+   "key": "pryshch",
+   "item": "83b33564-a5ee-47ef-a139-2e2eab6c92f3",
+   "name": "Микола Прищепа",
+   "fullName": "Микола Прищепа",
+   "country": "UA",
+   "account": "Patrol Police Department",
+   "titleWords": "начальник управління патрульної поліції у Рівненській області",
+   "title": "начальник управління патрульної поліції у Рівненській області",
+   "verified": false
+  },
+  {
+   "key": "vikht",
+   "item": "cb596879-0bff-4d81-ac20-7d7d78e249d1",
+   "name": "Андрій ВІХТЮК",
+   "fullName": "Андрій Віхтюк",
+   "country": "UA",
+   "account": "State Border Guard Service of Ukraine",
+   "titleWords": "директор Департаменту організації роботи, планування та контролю Адміністрації Держприкордонслужби",
+   "title": "директор Департаменту організації роботи, планування та контролю Адміністрації Держприкордонслужби",
+   "verified": true
+  },
+  {
+   "key": "mihrin",
+   "item": "95037030-1b6b-413e-b93c-97871301445d",
+   "name": "Олексій Мігрін",
+   "fullName": "Олексій Мігрін",
+   "country": "UA",
+   "account": "State Emergency Service of Ukraine",
+   "titleWords": "заступники Голови ДСНС України",
+   "title": "заступник Голови ДСНС України",
+   "verified": true
+  },
+  {
+   "key": "onanko",
+   "item": "e10e639d-6532-499c-9088-6a69ee0b5580",
+   "name": "Владислав ОНАНКО",
+   "fullName": "Владислав Онанко",
+   "country": "UA",
+   "account": "Main Directorate of the State Emergency Service in Donetsk Oblast",
+   "titleWords": "Головного управління ДСНС України у Донецькій",
+   "title": "заступник начальника управління, начальник відділу планування, організації та моніторингу заходів цивільного захисту управління цивільного захисту та превентивної діяльності Головного управління ДСНС України у Донецькій області",
+   "verified": true
+  },
+  {
+   "key": "sychov",
+   "item": "e10e639d-6532-499c-9088-6a69ee0b5580",
+   "name": "Олександр СИЧОВ",
+   "fullName": "Олександр Сичов",
+   "country": "UA",
+   "account": "Main Directorate of the State Emergency Service in Zaporizhzhia Oblast",
+   "titleWords": "Начальник ОКЦ Головного управління ДСНС України у Запорізькій області",
+   "title": "Начальник ОКЦ Головного управління ДСНС України у Запорізькій області",
+   "verified": true
+  },
+  {
+   "key": "dukhn",
+   "item": "e10e639d-6532-499c-9088-6a69ee0b5580",
+   "name": "Ганна ДУХНОВСЬКА",
+   "fullName": "Ганна Духновська",
+   "country": "UA",
+   "account": "Executive Committee of Zaporizhzhia City Council",
+   "titleWords": "Запорізької міської ради",
+   "title": "Заступник начальника управління з питань попередження надзвичайних ситуацій та цивільного захисту населення Запорізької міської ради",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "getalo",
+   "event": "rob25",
+   "role": "speaker",
+   "topic": "drones and robots in emergency response"
+  },
+  {
+   "person": "vyhiv",
+   "event": "kbg25",
+   "role": "panellist",
+   "topic": "security sector in wartime (first panel)"
+  },
+  {
+   "person": "fatsev",
+   "event": "kbg25",
+   "role": "speaker",
+   "topic": "community policing"
+  },
+  {
+   "person": "kondr",
+   "event": "kbg25",
+   "role": "speaker",
+   "topic": "civil protection in communities"
+  },
+  {
+   "person": "vyhiv",
+   "event": "bg25",
+   "role": "speaker",
+   "topic": "community police officer project"
+  },
+  {
+   "person": "danyk",
+   "event": "bg25",
+   "role": "speaker",
+   "topic": "community rescue officer project"
+  },
+  {
+   "person": "lysak",
+   "event": "bg25",
+   "role": "attendee",
+   "topic": "took part in the forum"
+  },
+  {
+   "person": "danyk",
+   "event": "pt25",
+   "role": "attendee",
+   "topic": "listed among the officials on the exhibition report"
+  },
+  {
+   "person": "melnyk",
+   "event": "pt25",
+   "role": "attendee",
+   "topic": "listed among the officials on the exhibition report"
+  },
+  {
+   "person": "danyk",
+   "event": "ecs25",
+   "role": "speaker",
+   "topic": "opening"
+  },
+  {
+   "person": "prymush",
+   "event": "ecs25",
+   "role": "speaker",
+   "topic": "community civil protection officer"
+  },
+  {
+   "person": "vitov",
+   "event": "ecs25",
+   "role": "speaker",
+   "topic": "shelters and civil protection infrastructure"
+  },
+  {
+   "person": "nebyt",
+   "event": "iacp25",
+   "role": "attendee",
+   "topic": "head of the National Police delegation"
+  },
+  {
+   "person": "parkh",
+   "event": "iacp25",
+   "role": "attendee",
+   "topic": "delegation"
+  },
+  {
+   "person": "hirdv",
+   "event": "iacp25",
+   "role": "attendee",
+   "topic": "delegation"
+  },
+  {
+   "person": "biloshy",
+   "event": "iacp25",
+   "role": "attendee",
+   "topic": "delegation"
+  },
+  {
+   "person": "oksent",
+   "event": "iacp25",
+   "role": "attendee",
+   "topic": "delegation"
+  },
+  {
+   "person": "pryshch",
+   "event": "iacp25",
+   "role": "attendee",
+   "topic": "delegation"
+  },
+  {
+   "person": "vikht",
+   "event": "dpsu26",
+   "role": "speaker",
+   "topic": "border security cooperation"
+  },
+  {
+   "person": "mihrin",
+   "event": "rv26",
+   "role": "attendee",
+   "topic": "visited the drone exercise"
+  },
+  {
+   "person": "prymush",
+   "event": "rv26",
+   "role": "attendee",
+   "topic": "visited the drone exercise"
+  },
+  {
+   "person": "prymush",
+   "event": "cpw26",
+   "role": "speaker",
+   "topic": "opening greeting; scientific committee"
+  },
+  {
+   "person": "onanko",
+   "event": "cpw26",
+   "role": "speaker",
+   "topic": "evacuation with the Feniks groups"
+  },
+  {
+   "person": "sychov",
+   "event": "cpw26",
+   "role": "speaker",
+   "topic": "emergency response in frontline areas"
+  },
+  {
+   "person": "dukhn",
+   "event": "cpw26",
+   "role": "speaker",
+   "topic": "emergency response in Zaporizhzhia under fire"
+  }
+ ],
+ "presences": [
+  {
+   "event": "rob25",
+   "account": "State Emergency Service of Ukraine",
+   "role": "delegation",
+   "item": "41acc598-c634-4426-83db-0aa3b92ec059",
+   "words": "представників ДСНС"
+  },
+  {
+   "event": "kbg25",
+   "account": "National Police of Ukraine",
+   "role": "organiser",
+   "item": "11ff2fc6-aa4a-4915-9616-c4477aaedabd",
+   "words": "Захід організовано спільно Академією Фольке Бернадотта, Національною поліцією України"
+  },
+  {
+   "event": "bg25",
+   "account": "State Emergency Service of Ukraine",
+   "role": "delegation",
+   "item": "36f26173-95d5-440c-a14f-3c2c0fbb5653",
+   "words": "Захід об’єднав представників МВС, ДСНС, Національної поліції"
+  },
+  {
+   "event": "bg25",
+   "account": "National Police of Ukraine",
+   "role": "delegation",
+   "item": "36f26173-95d5-440c-a14f-3c2c0fbb5653",
+   "words": "Захід об’єднав представників МВС, ДСНС, Національної поліції"
+  },
+  {
+   "event": "pt25",
+   "account": "State Emergency Service of Ukraine",
+   "role": "sponsor",
+   "item": "a4512cbf-d85c-41db-9123-24010cd31f87",
+   "words": "за підтримки ДСНС України"
+  },
+  {
+   "event": "pt26",
+   "account": "State Emergency Service of Ukraine",
+   "role": "delegation",
+   "item": "11bfed46-78aa-47f8-b4d7-8b656a65b419",
+   "words": "Ознайомитися з інноваціями завітало й керівництво ДСНС України"
+  },
+  {
+   "event": "ecs25",
+   "account": "State Emergency Service of Ukraine",
+   "role": "organiser",
+   "item": "1124a5ca-076b-4fa4-9b01-fe6214467b51",
+   "words": "Подія, організована Державною службою України з надзвичайних ситуацій (ДСНС)"
+  },
+  {
+   "event": "iacp25",
+   "account": "National Police of Ukraine",
+   "role": "delegation",
+   "item": "83b33564-a5ee-47ef-a139-2e2eab6c92f3",
+   "words": "Делегація Національної поліції України взяла участь"
+  },
+  {
+   "event": "dpsu26",
+   "account": "State Border Guard Service of Ukraine",
+   "role": "delegation",
+   "item": "cb596879-0bff-4d81-ac20-7d7d78e249d1",
+   "words": "представників прикордонних і митних органів України"
+  },
+  {
+   "event": "dpsu26",
+   "account": "State Customs Service of Ukraine",
+   "role": "delegation",
+   "item": "cb596879-0bff-4d81-ac20-7d7d78e249d1",
+   "words": "представників прикордонних і митних органів України"
+  },
+  {
+   "event": "ish26",
+   "account": "State Emergency Service of Ukraine",
+   "role": "delegation",
+   "item": "37667b0d-c76c-456c-b39d-0d0b5c81875c",
+   "words": "Делегація Державної служби України з надзвичайних ситуацій (ДСНС) бере участь у міжнародній виставці INTERSCHUTZ"
+  },
+  {
+   "event": "rv26",
+   "account": "State Emergency Service of Ukraine",
+   "role": "organiser",
+   "item": "95037030-1b6b-413e-b93c-97871301445d",
+   "words": "міжнародні навчання з використання безпілотних систем ДСНС"
+  },
+  {
+   "event": "cpw26",
+   "account": "State Emergency Service of Ukraine",
+   "role": "organiser",
+   "item": "e10e639d-6532-499c-9088-6a69ee0b5580",
+   "words": "ДЕРЖАВНА СЛУЖБА УКРАЇНИ З НАДЗВИЧАЙНИХ СИТУАЦІЙ"
+  },
+  {
+   "event": "cpw26",
+   "account": "Main Directorate of the State Emergency Service in Lviv Oblast",
+   "role": "sponsor",
+   "item": "e10e639d-6532-499c-9088-6a69ee0b5580",
+   "words": "ГУ ДСНС УКРАЇНИ"
+  }
+ ]
+}

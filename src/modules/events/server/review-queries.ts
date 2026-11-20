@@ -4,7 +4,7 @@ import { requireUser } from "@/shared/auth/session";
 import { createClient } from "@/shared/supabase/server";
 import { editionTitle } from "../rules/format";
 import { APPEARANCE_ROLES, PRESENCE_ROLES } from "../rules/vocab";
-import { check, readAll } from "./v7-queries";
+import { check, englishNames, readAll } from "./v7-queries";
 
 // S-local-63: event rows written by research and not yet kept or undone ("Pending review").
 
@@ -50,8 +50,12 @@ async function editionTitles(supabase: Supabase, ids: string[]): Promise<Map<str
   const want = [...new Set(ids)];
   for (let i = 0; i < want.length; i += 100) {
     const r = check(await supabase.from("event_edition").select("id, edition_label, series:series_id(name)").in("id", want.slice(i, i + 100)), "events");
-    for (const e of z.array(z.object({ id: z.uuid(), edition_label: z.string(), series: z.object({ name: z.string() }).nullable() })).parse(r.data ?? []))
-      out.set(e.id, editionTitle(e.series?.name ?? "", e.edition_label));
+    const rows = z.array(z.object({ id: z.uuid(), edition_label: z.string(), series: z.object({ name: z.string() }).nullable() })).parse(r.data ?? []);
+    const english = await englishNames(rows.map((e) => e.series?.name ?? ""));
+    for (const e of rows) {
+      const original = e.series?.name ?? "";
+      out.set(e.id, editionTitle(english.get(original) ?? original, e.edition_label, original));
+    }
   }
   return out;
 }

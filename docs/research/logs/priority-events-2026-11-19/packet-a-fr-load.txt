@@ -1,0 +1,55 @@
+## DRY RUN
+DRY RUN
+event mil25: "MILIPOL" 2025  (no dates on the page)
+event milf26: "Milipol Forum" 2026 Issy-les-Moulineaux 2026-11-17→2026-11-17
+event smcl26: "Salon des maires" 2026  (no dates on the page)
+event smcl25: "Salon des maires" 2025  (no dates on the page)
+event cn26: "Congrès national des sapeurs-pompiers" 2026  2026-09-30→2026-10-03
+event cn25: "congrès national des sapeurs-pompiers" 2025  (no dates on the page)
+person Stéphane Lacour: new @ National Police as "Deputy for public order, Zonal Directorate of the National Police, Auvergne-Rhône-Alpes" · not verified (page older or undated)
+person Denis Mottier: new @ National Gendarmerie as "Colonel, commander of the Val-d'Oise departmental gendarmerie group" · not verified (page older or undated)
+person Laurent Nuñez: new @ Ministry of the Interior as "Minister of the Interior" · verified now
+appearance lacour @ milf26 as panellist: Round table: La sécurité des territoires: enjeux et innovations · "11h30 : Table-ronde "La sécurité des territoires: enjeux et innovation"
+appearance mottier @ milf26 as panellist: Round table: La sécurité des territoires: enjeux et innovations · "11h30 : Table-ronde "La sécurité des territoires: enjeux et innovation"
+appearance nunez @ cn26 as speaker: closing speech, Mondial Secours et Protection 2026 · "Pour clôturer cet événement, le ministre de l’Intérieur Laurent Nuñez "
+presence Ministry of the Interior @ mil25 as exhibitor: "le ministère de l'Intérieur est présent au salon MILIPOL (Hall 5A - Em"
+presence National Police @ mil25 as exhibitor: "Le stand du ministère de l’Intérieur - Hall 5A, emplacement 5A R155, r"
+presence Paris Police Prefecture @ mil25 as exhibitor: "Le stand du ministère de l’Intérieur - Hall 5A, emplacement 5A R155, r"
+presence Directorate General for Civil Security and Crisis Management @ mil25 as exhibitor: "Le stand du ministère de l’Intérieur - Hall 5A, emplacement 5A R155, r"
+presence National Police @ smcl26 as exhibitor: "Cette année, les entités suivantes seront présentes sur le stand : - l"
+presence National Gendarmerie @ smcl26 as exhibitor: "Cette année, les entités suivantes seront présentes sur le stand : - l"
+presence Directorate General for Civil Security and Crisis Management @ smcl26 as exhibitor: "Cette année, les entités suivantes seront présentes sur le stand : - l"
+presence Ministry of the Interior @ smcl25 as exhibitor: "le ministère de l'Intérieur a accueilli les visiteurs à l'emplacement "
+presence National Police @ smcl25 as exhibitor: "Plusieurs acteurs étaient présents sur ce thème : - la Police national"
+presence Directorate General for Civil Security and Crisis Management @ smcl25 as exhibitor: "Sur cet aspect : - la direction générale de la Sécurité civile et de l"
+presence Directorate General for Civil Security and Crisis Management @ cn25 as exhibitor: "La DGSCGC sera présente du 8 au 10 octobre 2025 sur le site emblématiq"
+DRY RUN
+event cn26: "Congrès national des sapeurs-pompiers" 2026 La Roche-sur-Foron 2026-09-30→2026-10-03
+
+## WRITE
+WRITE
+FOUND event 2025
+ADDED event Milipol Forum 2026 · dates 2026-11-17→2026-11-17
+FOUND event 2026
+FOUND event 2025
+ADDED event Congrès national des sapeurs-pompiers 2026 · dates 2026-09-30→2026-10-03
+FOUND event 2025
+ADDED Stéphane Lacour @ National Police as "Deputy for public order, Zonal Directorate of the National Police, Auvergne-Rhône-Alpes"
+ADDED Denis Mottier @ National Gendarmerie as "Colonel, commander of the Val-d'Oise departmental gendarmerie group"
+ADDED Laurent Nuñez @ Ministry of the Interior as "Minister of the Interior" (verified now)
+ADDED appearance lacour @ milf26 as panellist (pending review)
+ADDED appearance mottier @ milf26 as panellist (pending review)
+ADDED appearance nunez @ cn26 as speaker (pending review)
+ADDED presence Ministry of the Interior @ mil25 as exhibitor (pending review)
+ADDED presence National Police @ mil25 as exhibitor (pending review)
+ADDED presence Paris Police Prefecture @ mil25 as exhibitor (pending review)
+ADDED presence Directorate General for Civil Security and Crisis Management @ mil25 as exhibitor (pending review)
+ADDED presence National Police @ smcl26 as exhibitor (pending review)
+ADDED presence National Gendarmerie @ smcl26 as exhibitor (pending review)
+ADDED presence Directorate General for Civil Security and Crisis Management @ smcl26 as exhibitor (pending review)
+ADDED presence Ministry of the Interior @ smcl25 as exhibitor (pending review)
+ADDED presence National Police @ smcl25 as exhibitor (pending review)
+ADDED presence Directorate General for Civil Security and Crisis Management @ smcl25 as exhibitor (pending review)
+ADDED presence Directorate General for Civil Security and Crisis Management @ cn25 as exhibitor (pending review)
+WRITE
+FOUND event 2026 · dates 2026-09-30→2026-10-03

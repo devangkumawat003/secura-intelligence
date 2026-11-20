@@ -1,0 +1,12 @@
+DRY RUN
+partner Aloft → account [621c4bfd-b803-4224-9ad7-8ec869bb1ba0]
+event xpo24: "AUVSI Xponential" 2024 San Diego, US 2024-04-22→2024-04-25 · page c036de69 · own new series "AUVSI Xponential"
+  presence Aloft as exhibitor (booth 3637 (New York Pavillion)) · page c036de69: "We’ll be exhibiting at the New York Pavillion (Booth 3637)"
+  person Jon Hegranes: NEW contact @ Aloft as "Founder and CEO" · appears as panellist: Elevating AAM Integration: The Vital Role of UTM Solutions · page c036de69
+event cuav24: "Commercial UAV Expo" 2024 US (no dates) · page d2af267f · joins series "Commercial UAV Expo" (named in the file)
+  presence Aloft as presenter · page d2af267f: "At the Commercial UAV Expo this Wednesday, Aloft will introduce its latest advan"
+event xpo25: "AUVSI Xponential 2025" 2025 Houston, US (no dates) · page 756b8526 · joins series "AUVSI Xponential" (named in the file)
+  presence Aloft as exhibitor · page 756b8526: "can experience the integrated solution at both the Aloft and uAvionix booths"
+  person Jon Hegranes: EXISTS at Aloft (created earlier this run, xpo24) → link · contact only (page role "spokesperson" is not an appearance) · page 756b8526
+
+DRY RUN SUMMARY: 3 editions in the file · would load 3 (new series 2, joined an existing series 1: Commercial UAV Expo) · presences exhibitor 2, presenter 1 · people 1 new, 1 linked · appearances panellist 1 · contact only 1 · held 0 · skipped/failed 0 · left out 0

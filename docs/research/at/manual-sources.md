@@ -38,3 +38,17 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 20 | Graz, Tirol and Salzburg fire drones; Berufsfeuerwehr Graz | Not searched | More fire drone users; any dock pilot |
 | 21 | Airports (Wien, Graz, Linz, Salzburg, Innsbruck, Klagenfurt), Danube ports, Österreichische Bundesforste | Not reached | Utilities accounts and drone use |
 | 22 | Job ads (karriere.gv.at, police and fire association pages) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 23 | Fachtagung Katastrophenforschung 2025 programme (dcna.at "Erster Programmentwurf", conftool.org) | The programme is an image or a ConfTool page; the saved copy has no names [`1a4696bc`] | Police, Red Cross, mountain rescue and fire drone speakers at FKF25 in Wels |
+| 24 | ICAR 2026 programme PDF (alpine-rescue.org "Program Innsbruck 2026", version 06.10.2026) | Attachment only; the saved page has the version line [`0c0eadf4`] | ÖBRD and Land mountain rescue speakers, drone sessions |
+| 25 | World Border Security Congress 2026 speakers (world-border-congress.com/speakers-2026) | Our copy keeps the titles and drops the names [`0bfe1402`] | Names of the Bundeskriminalamt (Criminal Intelligence Service) speakers |
+| 26 | FEUERwehrOBJEKTIV Fachtagung 2025 programme (feuerwehrobjektiv.com, "das PROGRAMM im Detail") | The saved copy has the share buttons only [`40de58a0`] | Full speaker list of the 12 April 2025 Klosterneuburg day |
+| 27 | Netzwerk Symposium BergRETTUNG 2025 speakers (bergrettung.at, YouTube embed) | Names sit in a video behind the cookie wall [`3cc90146`] | Which ÖBFV, ÖRK, BMI and Bundesheer people spoke |
+| 28 | Sicherheitstag agenda (sicherheitstag.com/agenda) | The page mixes 2025 and 2026 speakers with no year per name [`25109ed0`] | Whether Manuel Kosch (BMI, DSN) spoke in 2025 or 2026 |
+| 29 | DroneVation & Defence 2026 videos and podcast (YouTube keynote by Bernhard Treibenreif, militaeraktuell.podigee.io) | Video and audio | Exact talk titles of the BMI and Bundesheer speakers |
+| 30 | Facebook and Instagram posts: RETTER Messe 2025 programme highlight, NÖ Landesfeuerwehrverband trip to INTERSCHUTZ 2026, Polizei Vorarlberg Blaulichttage 2025 | Facebook and Instagram | Named fire and police people at these events |
+| 31 | RETTER Messe 2025 Fachprogramm and Ausstellerliste (rettermesse.at) | No speaker names or exhibitor list online after the fair | Names of ÖBFV, Landesfeuerwehrverband, Rotes Kreuz and Bergrettung speakers (packet-b, 19 Nov 2026) |

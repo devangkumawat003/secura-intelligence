@@ -41,3 +41,8 @@
 - `v_event_accounts.pending`, `v_event_reach.pending` (accounts known only from pending rows).
 - Screens: edition Overview "Pending review" card (each row: who, role, words + Source link, Keep, Undo with a reason; Keep all for approvers and admins); "Pending review" marker in Accounts attending, Speakers, Exhibitors, Programme and Attendees; account record "Events" card (only when rows are pending); contact Events; partner page Events; Review queue › Events (editions with pending rows, most first).
 - Acceptance: `tests/db/s-local-63-event-proof.test.ts`; `rules/proof.test.ts` (`wordsAroundName`).
+
+## S-local-106 (20 Nov 2026): DFR / SSP tags from the accounts present
+- A series is tagged **DFR** when a public-safety account (kind agency / parent_body, not a private security type) is at any of its editions, **SSP** when a private security company (kind enterprise, or a private security type) is; no such account → no tag. "At" = `v_event_accounts` (current employers of speakers and attendees, exhibitors; partners and undone rows out, pending rows in).
+- A person's setting wins (`event_series.segments` not null, an empty array included) and shows "Set by hand by X on date"; **Reset** (`reset_series_segments`) returns to the accounts. Both audited.
+- One definition: `rules/segments.ts` (TS) and `v_event_series_segments` (SQL); acceptance `rules/segments.test.ts`, `tests/db/s-local-106-event-segments.test.ts`.

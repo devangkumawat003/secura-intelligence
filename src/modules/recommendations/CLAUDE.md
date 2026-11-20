@@ -41,3 +41,7 @@
 - **Signal priority (9.15):** `v_signal_live` dates `gainedAt` (new dock, expansion) by the happened date, never `claim.created_at`; `openedOn` = the notice's `published_on` only (the drawer's Published shows Not stated otherwise); every window ends today. TS twin `signalPriority` (`withinDays`), parity `tests/db/s-local-35-36-signals.test.ts` (adds a DJI dock accepted today but dated two years ago: not Priority).
 - `v_account_timeline_live`: a fact's `occurred_at` is the happened date (save day only as a display fallback), so the Buying signals list and Signals sort by it.
 - Not changed: Stage moved up still uses `account_change.at` (the day the derived Dock stage changed).
+
+## S-local-95 (19 Nov 2026): page speed
+- `loadRows` reads the hidden-CRM ids at the same time as the signal pages (was after them). Filtering, rule 9.15 `capPriority` and counts stay in TS.
+- Dashboard chart: `getSignalsByWeek` reads RPC `signals_by_day(p_country, p_since, p_hidden_crm)` (reviewed signals per UTC day, hidden-CRM agencies left out) and buckets the weeks here, instead of reading the whole 15-month window.

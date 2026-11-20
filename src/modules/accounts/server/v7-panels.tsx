@@ -25,6 +25,7 @@ import { TimeoutNotice } from "@/shared/ui/timeout-notice";
 import { readOrTimeout, TIMED_OUT } from "@/shared/db-errors";
 import { AddedAutomaticallyCard } from "./auto-accept-panels";
 import { AccountScoreCard } from "./score-card";
+import { CompanyProfileCard } from "./company-profile-card";
 import { AccountPendingEventsCard } from "@/modules/events/server";
 import { AccountLeadQualificationCard } from "@/modules/leads/server";
 import { Icon } from "@/shared/shell/icons";
@@ -48,6 +49,7 @@ import {
   Pager,
   PlainList,
   QuickViews,
+  SegmentTabs,
   QuoteBlock,
   Row,
   RowCheckbox,
@@ -280,15 +282,13 @@ export async function AccountsListV7Panel({
   if (scope) raw.country = scope;
   const params = parseAccountListParams(raw);
   // Remediation plan Phase 5: a read that takes too long shows "This took too long. Try again." with Retry.
+  // S-local-95: the row extras start as soon as the page of accounts is in, not after the five other reads.
+  const listRead = listAccounts(params);
   const loaded = await readOrTimeout(
     Promise.all([
-      listAccounts(params),
-      accountViewCounts(scope),
-      ownerOptions(),
-      listScopeCountries(),
-      canGenerateKundli(),
-      listSavedViews("accounts"),
-    ]).then(async (r) => [r, await accountRowExtras(r[0].rows)] as const),
+      Promise.all([listRead, accountViewCounts(scope, params.seg), ownerOptions(), listScopeCountries(), canGenerateKundli(), listSavedViews("accounts")]),
+      listRead.then((l) => accountRowExtras(l.rows)),
+    ] as const),
   );
   if (loaded === TIMED_OUT)
     return (
@@ -341,6 +341,7 @@ export async function AccountsListV7Panel({
           </>
         }
       />
+      <SegmentTabs lp={lp} segment={params.seg} />
       <QuickViews
         items={[
           qv("dock"),
@@ -351,7 +352,7 @@ export async function AccountsListV7Panel({
         ]}
       />
       <FilterBar
-        keep={["view"]}
+        keep={["view", "seg"]}
         selects={[
           ...(scope
             ? []
@@ -403,7 +404,7 @@ export async function AccountsListV7Panel({
             <EmptyState
               title={W.empty}
               action={
-                filtered ? <ClearFiltersButton keep={["view"]} /> : undefined
+                filtered ? <ClearFiltersButton keep={["view", "seg"]} /> : undefined
               }
             />
           }
@@ -1410,6 +1411,12 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
           />
         </div>
       </Card>
+      {/* S-local-109 (owner, 20 Nov 2026): SSP accounts only: revenue, services, drone services, customers, competitors. */}
+      <SectionErrorBoundary label="the company profile">
+        <Suspense fallback={null}>
+          <CompanyProfileCard accountId={a.id} />
+        </Suspense>
+      </SectionErrorBoundary>
       {/* Remediation plan Phase 1 item 4: why the account is or isn't an MQL, with Qualify / Disqualify. */}
       <SectionErrorBoundary label="lead qualification">
         <Suspense fallback={null}>

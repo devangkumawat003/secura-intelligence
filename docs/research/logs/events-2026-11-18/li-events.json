@@ -1,0 +1,132 @@
+{
+ "events": [
+  {
+   "key": "vskc25",
+   "item": "cdc44eb2-e7df-4e7d-ab2a-16a3c5acfd65",
+   "name": "Jahrestagung der Vereinigung der Schweizerischen Kriminalpolizeichefs (VSKC)",
+   "year": 2025,
+   "city": "Ruggell",
+   "country": "LI",
+   "start": "2025-11-13",
+   "end": "2025-11-13"
+  },
+  {
+   "key": "lihga26",
+   "item": "3ca5a071-06a2-4952-83cd-f1729f64341d",
+   "name": "LIHGA",
+   "year": 2026,
+   "city": "Schaan",
+   "country": "LI"
+  },
+  {
+   "key": "stli26",
+   "item": "e078f931-0d5c-492e-8f04-84848a807ab9",
+   "name": "Sicherheitstag Liechtenstein",
+   "year": 2026,
+   "city": "Triesen",
+   "country": "LI",
+   "start": "2026-09-26",
+   "end": "2026-09-26"
+  }
+ ],
+ "people": [
+  {
+   "key": "hoch",
+   "item": "cdc44eb2-e7df-4e7d-ab2a-16a3c5acfd65",
+   "name": "Jules Hoch",
+   "fullName": "Jules Hoch",
+   "country": "LI",
+   "account": "National Police of Liechtenstein",
+   "titleWords": "Polizeichef",
+   "title": "Polizeichef",
+   "verified": true
+  },
+  {
+   "key": "schaedler",
+   "item": "cdc44eb2-e7df-4e7d-ab2a-16a3c5acfd65",
+   "name": "Andreas Schädler",
+   "fullName": "Andreas Schädler",
+   "country": "LI",
+   "account": "National Police of Liechtenstein",
+   "titleWords": "Chef Kriminalpolizei der Landespolizei",
+   "title": "Chef Kriminalpolizei",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "hoch",
+   "event": "vskc25",
+   "role": "speaker",
+   "topic": "Welcome",
+   "item": "cdc44eb2-e7df-4e7d-ab2a-16a3c5acfd65",
+   "words": "Nach der Begrüssung durch VSKC-Präsidentin Andrea Jug-Höhener und Polizeichef Jules Hoch"
+  },
+  {
+   "person": "schaedler",
+   "event": "vskc25",
+   "role": "speaker",
+   "topic": "Overview of Liechtenstein and the Landespolizei",
+   "item": "cdc44eb2-e7df-4e7d-ab2a-16a3c5acfd65",
+   "words": "gab Andreas Schädler, Chef Kriminalpolizei der Landespolizei, einen Überblick über das Fürstentum Liechtenstein und die Landespolizei"
+  }
+ ],
+ "presences": [
+  {
+   "event": "vskc25",
+   "account": "National Police of Liechtenstein",
+   "country": "LI",
+   "role": "organiser",
+   "item": "cdc44eb2-e7df-4e7d-ab2a-16a3c5acfd65",
+   "words": "Ausgerichtet wurde die Tagung von der Landespolizei Liechtenstein"
+  },
+  {
+   "event": "lihga26",
+   "account": "National Police of Liechtenstein",
+   "country": "LI",
+   "role": "exhibitor",
+   "item": "3ca5a071-06a2-4952-83cd-f1729f64341d",
+   "words": "bespielt einen Stand in der Halle 1"
+  },
+  {
+   "event": "stli26",
+   "account": "National Police of Liechtenstein",
+   "country": "LI",
+   "role": "presenter",
+   "item": "f4bcc703-b55a-4d1c-b1eb-9ada27fbf3ef",
+   "words": "Gemeinsame Vorführung von Landespolizei, Rettungsdienst und Feuerwehr beim Sicherheitstag"
+  },
+  {
+   "event": "stli26",
+   "account": "Liechtenstein Mountain Rescue",
+   "country": "LI",
+   "role": "presenter",
+   "item": "e078f931-0d5c-492e-8f04-84848a807ab9",
+   "words": "Die Bergrettung Liechtenstein zeigt um 16.45 Uhr einen Ausschnitt aus ihrer umfangreichen Tätigkeit"
+  },
+  {
+   "event": "stli26",
+   "account": "Liechtenstein Water Rescue",
+   "country": "LI",
+   "role": "presenter",
+   "item": "e078f931-0d5c-492e-8f04-84848a807ab9",
+   "words": "gemeinsame Vorführung des Grosstierrettungsdienstes und der Wasserrettung"
+  },
+  {
+   "event": "stli26",
+   "account": "Liechtenstein Rescue Dogs",
+   "country": "LI",
+   "role": "exhibitor",
+   "item": "8bd8e13e-667f-470b-8b55-9b40153a4a80",
+   "words": "Auch wir waren mit einem eigenen Stand vor Ort"
+  },
+  {
+   "event": "stli26",
+   "account": "Liechtenstein Red Cross",
+   "country": "LI",
+   "role": "exhibitor",
+   "item": "7bf1e1ed-9173-44e9-88a0-d8023a6644ed",
+   "words": "gemeinsam mit der Landespolizei Fürstentum Liechtenstein und dem Rettungsdienst des Roten Kreuzes Liechtenstein eine sogenannte Wagenburg"
+  }
+ ]
+}

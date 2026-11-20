@@ -12,6 +12,12 @@ function latestCheck(constraint: string): string[] {
     const sql = readFileSync(join(dir, f), "utf8");
     const re = new RegExp(`add constraint ${constraint} check \\(step in \\(([^)]*)\\)\\)`, "g");
     for (const m of sql.matchAll(re)) found = [...(m[1] ?? "").matchAll(/'([^']+)'/g)].map((x) => x[1] ?? "");
+    // S-local-91 adds steps with a helper that keeps the old list: extend_check(..., '<constraint>', 'step', array['x', ...]).
+    const ext = new RegExp(`extend_check\\([^;]*'${constraint}',\\s*'step',\\s*array\\[([^\\]]*)\\]`, "g");
+    for (const m of sql.matchAll(ext)) {
+      const add = [...(m[1] ?? "").matchAll(/'([^']+)'/g)].map((x) => x[1] ?? "");
+      found = [...new Set([...(found ?? []), ...add])];
+    }
   }
   if (!found) throw new Error(`no CHECK ${constraint} in migrations`);
   return found;

@@ -1,11 +1,13 @@
 import "server-only";
-import { selectAll } from "@/shared/paging";
+import { inChunks, selectAll } from "@/shared/paging";
 import { cache } from "react";
 import { z } from "zod";
 import { requireUser } from "@/shared/auth/session";
 import { createClient } from "@/shared/supabase/server";
+import { getEnglish } from "@/modules/extraction/server";
 import { APPEARANCE_ROLES, EDITION_STATUSES, EVENT_SEGMENTS, EVENT_TYPES, MEETING_STATUSES, PARTICIPATION_DECISIONS, PARTICIPATION_KINDS, PRESENCE_ROLES, REVIEW_STATUSES, SERIES_CADENCES } from "../rules/vocab";
 import { editionDate, editionTitle } from "../rules/format";
+import { effectiveSegments } from "../rules/segments";
 import { isUpcomingEdition, latestPast, nextUpcoming, previousEdition, returningContacts, bySoonest, byNewest, type EditionLike } from "../rules/v7";
 
 /**
@@ -84,9 +86,14 @@ export const seriesSchema = z.object({
   usual_country_code: z.string().nullable(),
   website: z.string().nullable(),
   organiser_account_id: z.uuid().nullable(),
-  segments: z.array(z.enum(EVENT_SEGMENTS)).catch([]),
+  /** S-local-106: set by hand, or null = follow the accounts present. */
+  segments: z.array(z.enum(EVENT_SEGMENTS)).nullable(),
+  closed_to_companies: z.boolean(),
+  closed_source_item_id: z.uuid().nullable(),
+  closed_words: z.string().nullable(),
 });
-export const SERIES_COLUMNS = "id, name, cadence, event_type, usual_city, usual_country_code, website, organiser_account_id, segments";
+export const SERIES_COLUMNS =
+  "id, name, cadence, event_type, usual_city, usual_country_code, website, organiser_account_id, segments, closed_to_companies, closed_source_item_id, closed_words";
 export type V7Series = {
   id: string;
   name: string;
@@ -96,10 +103,38 @@ export type V7Series = {
   usualCountry: string | null;
   website: string | null;
   organiserAccountId: string | null;
-  /** S-local-60: DFR and/or SSP, set by a person. */
+  /** S-local-60 / S-local-106: DFR and/or SSP shown: set by hand, else from the accounts present at any edition. */
   segments: Array<(typeof EVENT_SEGMENTS)[number]>;
+  /** S-local-106: the value a person set (an empty array = no tag), or null = follow the accounts. */
+  segmentsHand: Array<(typeof EVENT_SEGMENTS)[number]> | null;
+  /** S-local-106: the segments the accounts present give (agency → DFR, private security company → SSP). */
+  segmentsFromAccounts: Array<(typeof EVENT_SEGMENTS)[number]>;
+  /** The name as saved when `name` shows its English (S-local-70 cache; owner 19 Nov 2026); null when the name is English. */
+  nameOriginal: string | null;
+  /** S-local-94: no private company can attend (set by a person with the page and words); hidden from the Events lists. */
+  closedToCompanies: boolean;
+  closedProof: { sourceItemId: string; words: string } | null;
 };
-export const toSeries = (r: z.infer<typeof seriesSchema>): V7Series => ({ id: r.id, name: r.name, cadence: r.cadence, eventType: r.event_type, usualCity: r.usual_city, usualCountry: r.usual_country_code, website: r.website, organiserAccountId: r.organiser_account_id, segments: r.segments });
+export const toSeries = (r: z.infer<typeof seriesSchema>): V7Series => ({ id: r.id, name: r.name, cadence: r.cadence, eventType: r.event_type, usualCity: r.usual_city, usualCountry: r.usual_country_code, website: r.website, organiserAccountId: r.organiser_account_id, segments: r.segments ?? [], segmentsHand: r.segments, segmentsFromAccounts: [], nameOriginal: null, closedToCompanies: r.closed_to_companies, closedProof: r.closed_to_companies && r.closed_source_item_id ? { sourceItemId: r.closed_source_item_id, words: r.closed_words ?? "" } : null });
+
+/**
+ * Event names in English first (owner, 18 and 19 Nov 2026: "english names i prefer"): `name` becomes the English from
+ * the S-local-70 cache and the saved name moves to `nameOriginal`. Names already English, or with no English yet, stay.
+ * The series row itself is never renamed.
+ */
+export async function englishSeries<T extends { name: string; nameOriginal: string | null }>(rows: T[], db?: Supabase): Promise<T[]> {
+  const english = await getEnglish(rows.map((r) => r.name), db as never);
+  return rows.map((r) => {
+    const en = english.get(r.name);
+    return en && en !== r.name ? { ...r, name: en, nameOriginal: r.name } : r;
+  });
+}
+
+/** English for event names read through a join (review lists, partner pages): name → English, or the name itself. */
+export async function englishNames(names: ReadonlyArray<string>): Promise<Map<string, string>> {
+  const english = await getEnglish(names);
+  return new Map(names.map((n) => [n, english.get(n) ?? n]));
+}
 
 export const participationSchema = z.object({
   edition_id: z.uuid(),
@@ -160,13 +195,64 @@ export async function readAll<T>(page: (from: number, to: number) => PromiseLike
   return z.array(schema).parse(await selectAll(page, { cap: 10_000, what }));
 }
 
+const seriesSegmentsSchema = z.object({ series_id: z.uuid(), from_accounts: z.array(z.enum(EVENT_SEGMENTS)), segments: z.array(z.enum(EVENT_SEGMENTS)) });
+
+/**
+ * S-local-106 (owner, 20 Nov 2026): the shown DFR / SSP tags. From `v_event_series_segments` (the accounts present at
+ * any edition; set by hand wins; TS twin `rules/segments.ts`). `ids` limits the read; without it every series is read.
+ */
+export type SeriesSegmentsMap = Map<string, Array<(typeof EVENT_SEGMENTS)[number]>>;
+
+/** S-local-106: the segments the accounts present give, per series (`ids` limits the read; without it every series). */
+export async function readSeriesSegments(db: Supabase, ids?: string[]): Promise<SeriesSegmentsMap> {
+  const found = ids
+    ? await inChunks(ids, (chunk) => readAll((f, t) => db.from("v_event_series_segments").select("series_id, from_accounts, segments").in("series_id", chunk).order("series_id").range(f, t), seriesSegmentsSchema, "event segments"), { size: 200 })
+    : await readAll((f, t) => db.from("v_event_series_segments").select("series_id, from_accounts, segments").order("series_id").range(f, t), seriesSegmentsSchema, "event segments");
+  return new Map(found.map((r) => [r.series_id, r.from_accounts]));
+}
+
+type SegmentFields = Pick<V7Series, "id" | "segments" | "segmentsHand" | "segmentsFromAccounts">;
+/** Sets the shown segments: set by hand wins, else the accounts' (rules/segments.ts). */
+export function applySegments<T extends SegmentFields>(rows: T[], fromAccounts: SeriesSegmentsMap): T[] {
+  return rows.map((r) => {
+    const auto = fromAccounts.get(r.id) ?? [];
+    return { ...r, segmentsFromAccounts: auto, segments: effectiveSegments(r.segmentsHand, auto) };
+  });
+}
+
+/**
+ * S-local-106 (owner, 20 Nov 2026): the shown DFR / SSP tags, from `v_event_series_segments` (the accounts present at
+ * any edition; set by hand wins; TS twin `rules/segments.ts`).
+ */
+export async function withSegments<T extends SegmentFields>(rows: T[], db: Supabase, ids?: string[]): Promise<T[]> {
+  if (rows.length === 0) return rows;
+  return applySegments(rows, await readSeriesSegments(db, ids));
+}
+
+/**
+ * S-local-106: who last set the series' DFR / SSP tags by hand, and when ("Set by hand by X on date", precedence
+ * ladder 6). Older rows (S-local-60) have no field name, so the latest audit row carrying `segments` is read.
+ */
+export async function segmentsSetBy(seriesId: string): Promise<{ by: string | null; at: string | null }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("audit_log")
+    .select("at, actor_user_id, new_value")
+    .eq("entity_table", "event_series")
+    .eq("entity_id", seriesId)
+    .not("new_value->segments", "is", null)
+    .order("at", { ascending: false })
+    .limit(1);
+  if (error) throw new Error(`Could not load who set the segment: ${error.message}`);
+  const row = data?.[0];
+  if (!row) return { by: null, at: null };
+  const names = await userNames(supabase, [row.actor_user_id]);
+  return { by: row.actor_user_id ? (names.get(row.actor_user_id) ?? null) : null, at: row.at };
+}
+
 export async function accountsAt(supabase: Supabase, editionIds: string[]): Promise<AccountAt[]> {
-  const out: AccountAt[] = [];
-  for (let i = 0; i < editionIds.length; i += 100) {
-    const chunk = editionIds.slice(i, i + 100);
-    out.push(...(await readAll((from, to) => supabase.from("v_event_accounts").select(ACCOUNT_AT_COLUMNS).in("edition_id", chunk).order("account_id").range(from, to), accountAtSchema, "event accounts")));
-  }
-  return out;
+  // S-local-95: 100 editions a request, four chunks at a time (was one after another).
+  return inChunks(editionIds, (chunk) => readAll((from, to) => supabase.from("v_event_accounts").select(ACCOUNT_AT_COLUMNS).in("edition_id", chunk).order("account_id").range(from, to), accountAtSchema, "event accounts"), { size: 100 });
 }
 
 async function userNames(supabase: Supabase, ids: Array<string | null>): Promise<Map<string, string>> {
@@ -218,16 +304,23 @@ export type SeriesListRow = V7Series & {
   customers: number;
 };
 
-/** Series, editions and Go/No-Go rows, read once per request (the Events list and the Dashboard widget share them). */
-const eventsBase = cache(async () => {
+/** Series, editions and Go/No-Go rows as saved (names not yet in English), read once per request. */
+const eventsRaw = cache(async () => {
   const supabase = await createClient();
   const [seriesRows, editionRows, participation] = await Promise.all([
     readAll((f, t) => supabase.from("event_series").select(SERIES_COLUMNS).order("name").range(f, t), seriesSchema, "events"),
     readAll((f, t) => supabase.from("event_edition").select(EDITION_COLUMNS).order("id").range(f, t), editionSchema, "editions"),
     readAll((f, t) => supabase.from("event_participation").select("edition_id, decision, kind").order("edition_id").range(f, t), participationSchema.pick({ edition_id: true, decision: true, kind: true }), "Go/No-Go"),
   ]);
-  const series = seriesRows.map(toSeries);
-  const editions = editionRows.map(toEdition);
+  return { series: await withSegments(seriesRows.map(toSeries), supabase), editions: editionRows.map(toEdition), participation };
+});
+
+/** Series (English names), editions and Go/No-Go rows, read once per request (the Events list and the Dashboard widget share them). */
+const eventsBase = cache(async () => {
+  const raw = await eventsRaw();
+  const series = await englishSeries(raw.series);
+  const editions = raw.editions;
+  const participation = raw.participation;
   const part = new Map(participation.map((p) => [p.edition_id, p]));
   const seriesById = new Map(series.map((s) => [s.id, s]));
   const bySeries = new Map<string, V7Edition[]>();
@@ -236,7 +329,7 @@ const eventsBase = cache(async () => {
 });
 
 /** Upcoming editions in scope, soonest first (no attendance reads). */
-function upcomingOf(base: Awaited<ReturnType<typeof eventsBase>>, scope: string | null, now: string): UpcomingRow[] {
+function upcomingOf(base: Pick<Awaited<ReturnType<typeof eventsBase>>, "editions" | "part" | "seriesById">, scope: string | null, now: string): UpcomingRow[] {
   const { editions, part, seriesById } = base;
   const inScope = (e: V7Edition) => !scope || (e.countryCode ?? seriesById.get(e.seriesId)?.usualCountry ?? null) === scope;
   return editions
@@ -245,7 +338,7 @@ function upcomingOf(base: Awaited<ReturnType<typeof eventsBase>>, scope: string 
     .map((e) => {
       const s = seriesById.get(e.seriesId);
       const p = part.get(e.id);
-      return { ...e, seriesName: s?.name ?? "", title: editionTitle(s?.name ?? "", e.label), decision: p?.decision ?? null, kind: p?.kind ?? null };
+      return { ...e, seriesName: s?.name ?? "", title: editionTitle(s?.name ?? "", e.label, s?.nameOriginal), decision: p?.decision ?? null, kind: p?.kind ?? null };
     });
 }
 
@@ -290,14 +383,37 @@ export async function getEventsList(scope: string | null): Promise<{ upcoming: U
 export async function getUpcomingEditionsWithReach(
   scope: string | null,
   limit = 5,
+  segment: (typeof EVENT_SEGMENTS)[number] | null = null,
 ): Promise<{ rows: Array<UpcomingRow & { champions: number; leads: number }>; total: number }> {
   await requireUser();
   // Dashboard (remediation plan Phase 5): only the upcoming editions, not the series list's attendance reads.
-  const upcoming = upcomingOf(await eventsBase(), scope, today());
-  const shown = upcoming.slice(0, Math.max(0, limit));
-  if (shown.length === 0) return { rows: [], total: upcoming.length };
+  // S-local-95: which editions show depends on dates and country only, so pick them from the saved rows, then read
+  // their attendance and put only their series names into English, at the same time (before: every series name was
+  // looked up in English first, ~0.5 s on the Dashboard's slowest widget, for 5 editions shown).
+  const now = today();
+  const raw = await eventsRaw();
+  const rawSeries = new Map(raw.series.map((x) => [x.id, x]));
+  const part = new Map(raw.participation.map((p) => [p.edition_id, p]));
   const supabase = await createClient();
-  const at = await accountsAt(supabase, shown.map((e) => e.id));
+  let all = upcomingOf({ editions: raw.editions, part, seriesById: rawSeries }, scope, now);
+  // S-local-107 (owner, 20 Nov 2026): the Dashboard's DFR / SSP tab keeps the series with that shown tag (S-local-106).
+  if (segment) {
+    const tagged = await readAll(
+      (f, t) => supabase.from("v_event_series_segments").select("series_id").contains("segments", [segment]).order("series_id").range(f, t),
+      z.object({ series_id: z.uuid() }),
+      "event segments",
+    );
+    const ids = new Set(tagged.map((r) => r.series_id));
+    all = all.filter((e) => ids.has(e.seriesId));
+  }
+  const picked = all.slice(0, Math.max(0, limit));
+  if (picked.length === 0) return { rows: [], total: all.length };
+  const pickedSeries = [...new Set(picked.map((e) => e.seriesId))].flatMap((id) => {
+    const x = rawSeries.get(id);
+    return x ? [x] : [];
+  });
+  const [english, at] = await Promise.all([englishSeries(pickedSeries), accountsAt(supabase, picked.map((e) => e.id))]);
+  const shown = upcomingOf({ editions: picked, part, seriesById: new Map(english.map((x) => [x.id, x])) }, scope, now);
   const rows = shown.map((e) => {
     const here = at.filter((a) => a.edition_id === e.id);
     return {
@@ -306,7 +422,7 @@ export async function getUpcomingEditionsWithReach(
       leads: new Set(here.filter((a) => a.has_open_lead).map((a) => a.account_id)).size,
     };
   });
-  return { rows, total: upcoming.length };
+  return { rows, total: all.length };
 }
 
 /* ----------------------------------------------------------------------------
@@ -329,7 +445,7 @@ export async function getSeriesRecord(seriesId: string): Promise<SeriesRecord | 
   const supabase = await createClient();
   const s = check(await supabase.from("event_series").select(SERIES_COLUMNS).eq("id", seriesId).maybeSingle(), "the event");
   if (!s.data) return null;
-  const series = toSeries(seriesSchema.parse(s.data));
+  const [series] = (await englishSeries(await withSegments([toSeries(seriesSchema.parse(s.data))], supabase, [seriesId]))) as [V7Series];
   const eds = check(await supabase.from("event_edition").select(EDITION_COLUMNS).eq("series_id", seriesId).limit(500), "editions");
   const editions = z.array(editionSchema).parse(eds.data ?? []).map(toEdition);
   const ids = editions.map((e) => e.id);
@@ -405,7 +521,7 @@ export const getEditionHeader = cache(async (editionId: string): Promise<Edition
   ]);
   for (const r of [s, siblings, p, apps]) check(r, "the edition");
   const organiserName = (org.data as { organiser: { canonical_name: string } | null } | null)?.organiser?.canonical_name ?? null;
-  const series = toSeries(seriesSchema.parse(s.data));
+  const [series] = (await englishSeries(await withSegments([toSeries(seriesSchema.parse(s.data))], supabase, [edition.seriesId]))) as [V7Series];
   const previous = previousEdition(z.array(editionSchema).parse(siblings.data ?? []).map(toEdition), edition);
   const pRow = p.data ? participationSchema.parse(p.data) : null;
   const names = await userNames(supabase, [pRow?.owner_user_id ?? null, pRow?.decided_by ?? null]);
@@ -422,7 +538,7 @@ export const getEditionHeader = cache(async (editionId: string): Promise<Edition
   return {
     edition,
     series,
-    title: editionTitle(series.name, edition.label),
+    title: editionTitle(series.name, edition.label, series.nameOriginal),
     previous,
     participation: pRow
       ? {

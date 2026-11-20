@@ -1,0 +1,208 @@
+##### cz
+DRY RUN
+event po27: "Požární ochrana" 2027  2027-09-01→2027-09-02
+event ck27: "Červený kohout" 2027 České Budějovice 2027-03-16→2027-03-17
+event ck26: "Červený kohout" 2026  (no dates on the page)
+event ai27: "North America/Europe Airport Issues Conference" 2027 Vienna 2027-10-10→2027-10-14
+event ai26: "North America/Europe Airport Issues Conference" 2026  (no dates on the page)
+event sdd27: "Security and Defence Day" 2027  (no dates on the page)
+person Susanne Ebm: new @ Vienna Airport as "Senior Vice President, IT" · verified now
+appearance ebm @ ai26 as speaker: Hybrid Threats & Aviation Security (drone and UAS threats) · "Susanne Ebm
+Senior Vice President, IT
+Vienna Airport"
+presence South Bohemian Region Fire Rescue Service @ ck26 as presenter: "HZS Jihočeského kraje – využití dronů při zásahu"
+presence Police of the Czech Republic @ sdd27 as presenter: "key partner organizations:
+
+Police of the Czech Republic"
+presence Fire Rescue Service of the Czech Republic @ sdd27 as presenter: "Prague Municipal Police
+
+Fire Rescue Service of the Czech Republic"
+##### ch
+DRY RUN
+event is27: "Conférence iSSUE" 2027 Genève (no dates on the page)
+person Vincent Rodès: new @ Police zone Police de Liège (5277) as "undefined" · verified now
+person Frédéric Jaques: EXISTS → link @ Geneva Fire and Rescue Service (Groupement SIS) as "undefined" · verified now
+appearance rodes @ is27 as panellist: Faire système face à l'évolution des risques · "Vincent Rodès — Police de Liège"
+appearance jaques @ is27 as panellist: Faire système face à l'évolution des risques · "Frédéric Jaques — SIS Genève"
+##### de
+DRY RUN
+event inc27: "InCabin.Sensing Europe" 2027 Berlin 2027-06-24→2027-06-25
+event av27: "Autonomous Vehicle Tech Expo" 2027 Stuttgart 2027-06-02→2027-06-03
+##### ch dry
+DRY RUN
+event is27: "Conférence iSSUE" 2027 Genève (no dates on the page)
+presence Police zone Police de Liège (5277) @ is27 as presenter: "Vincent Rodès — Police de Liège"
+presence Geneva Fire and Rescue Service (Groupement SIS) @ is27 as presenter: "Frédéric Jaques — SIS Genève"
+##### cz WRITE
+WRITE
+ADDED event Požární ochrana 2027 · dates 2027-09-01→2027-09-02
+ADDED event Červený kohout 2027 · dates 2027-03-16→2027-03-17
+FOUND event 2026
+ADDED event North America/Europe Airport Issues Conference 2027 · dates 2027-10-10→2027-10-14
+FOUND event 2026
+FOUND event 2027
+ADDED Susanne Ebm @ Vienna Airport as "Senior Vice President, IT" (verified now)
+ADDED appearance ebm @ ai26 as speaker (pending review)
+ADDED presence South Bohemian Region Fire Rescue Service @ ck26 as presenter (pending review)
+ADDED presence Police of the Czech Republic @ sdd27 as presenter (pending review)
+ADDED presence Fire Rescue Service of the Czech Republic @ sdd27 as presenter (pending review)
+##### ch WRITE
+WRITE
+FOUND event 2027
+ADDED presence Police zone Police de Liège (5277) @ is27 as presenter (pending review)
+ADDED presence Geneva Fire and Rescue Service (Groupement SIS) @ is27 as presenter (pending review)
+##### de WRITE
+WRITE
+ADDED event InCabin.Sensing Europe 2027 · dates 2027-06-24→2027-06-25
+ADDED event Autonomous Vehicle Tech Expo 2027 · dates 2027-06-02→2027-06-03
+##### details WRITE
+
+
+Dates: 0 editions dated · 0 differ from the app's date (left as is)
+
+15 details · 15 pass the checks · 0 organisers linked to an account · 0 skipped · 15 written Pending review
+##### partner securiton dry
+DRY RUN
+partner Securiton → account [730533f9-e71a-4511-9057-734a069755e2]
+event aerod25: "AERO Drones" 2025 Friedrichshafen, DE (no dates) · page 3370ddd9 · joins series "AERODRONES" (named in the file)
+  presence Securiton as exhibitor · page 3370ddd9: "Among the exhibitors who have already confirmed their participation in AERO Dron"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: AERODRONES) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### partner genetec dry
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event ai26: "North America/Europe Airport Issues Conference" 2026 CZ (no dates) · page 04c96e45 · joins "North America/Europe Airport Issues Conference"
+  presence Genetec as sponsor · page 14b721ac: "Sponsored by Genetec"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: North America/Europe Airport Issues Conference) · presences sponsor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### partner securiton WRITE
+FOUND event aerod25: AERODRONES 2025 [c22cbbf7-bccb-4f1a-9337-a87fe1388bc4] · from "AERO Drones"
+  ADDED presence Securiton as exhibitor · page 3370ddd9: "Among the exhibitors who have already confirmed their participation in AERO Dron" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: AERODRONES) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### partner genetec WRITE
+FOUND event ai26: 2026 [886c0b3f-a68e-4aad-aa45-779579de38bb] · from "North America/Europe Airport Issues Conference"
+  ADDED presence Genetec as sponsor · page 14b721ac: "Sponsored by Genetec" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: North America/Europe Airport Issues Conference) · presences sponsor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### cz-2 dry
+DRY RUN
+event ai26: "North America/Europe Airport Issues Conference" 2026  (no dates on the page)
+person Patrick Humme: new @ Vienna Airport as "IT Security & Information Security Officer" · verified now
+appearance humme @ ai26 as panellist: Hybrid Threats & Aviation Security: Protecting Airports in a New Risk Environment · "IT Security & Information Security Officer vídeňského letiště Patrick "
+##### cz-2 WRITE
+WRITE
+FOUND event 2026
+ADDED Patrick Humme @ Vienna Airport as "IT Security & Information Security Officer" (verified now)
+ADDED appearance humme @ ai26 as panellist (pending review)
+WRITE
+ADDED session North America/Europe Airport Issues Conference 2026 · security_drones,counter_drone · [p2-sessions.json] "SESSION 2 — Hybrid Threats & Aviation Security: Protecting Airports in" · page 14b721ac
+  ADDED moderator Jeanne Olivier (AAAE)
+  ADDED panellist Aksam Aboasali (Genetec) · account linked · person linked
+  ADDED panellist Patrick Humme (Vienna Airport) · account linked · person linked
+  ADDED panellist Amy Olsen (Transportation Security Administration (TSA))
+  ADDED panellist Byron Amos (City of Atlanta)
+  ADDED panellist Václav Řehoř (URC Systems)
+ADDED session Security Essen 2026 · drones,public_safety_drones,drone_autonomy · [p2-sessions.json] "Reconnaissance, Detection, Rescue: Drones and Autonomous Systems in Ci" · page bf43fc02
+  ADDED panellist Thilo Vogt (Droniq) · account linked · person linked
+ADDED session EUDEX 2026 · drones · [p2-sessions.json] "Presentation at the European Drone Conference" · page bf43fc02
+SKIP session [p2-sessions.json] "Praktické ukázky firem: HZS Jihočeského kraje – využití dronů při zása": title not on page 31f485e3
+ADDED session Enforce Tac 2027 · drone_autonomy · [p2-sessions.json] "Swarming Autonomy for Truly Scalable (COTS) Unmanned Systems" · page 69305d4a
+  ADDED speaker Marc Lange (2 Ventures)
+ADDED session Enforce Tac 2027 · drone_autonomy · [p2-sessions.json] "Only in the Garage: Over-the-air Updates for Unmanned Vehicle Fleets" · page 69305d4a
+  ADDED speaker Josef Holzmayr (Northern.tech Inc)
+ADDED session AERODRONES 2025 · drones · [p2-sessions.json] "AERO Drones Stage" · page 3370ddd9
+SKIP session [p2-sessions.json] "Civil Protection and Emergency Response": title not on page 649da3a7
+WRITE SUMMARY: 8 sessions in the files · added 6 sessions, 9 speakers (3 with our account, 3 linked to a person) · skipped 2 sessions, 0 speakers
+WRITE
+SET cadence Fachtagung Bedrohungsmanagement → annual (editions)
+SET cadence Conférence iSSUE → annual (words)
+SET cadence SPIK → annual (words)
+SET cadence Celostátní odborná konference ředitelů a zástupců městské a obecní policie → annual (editions)
+SET cadence Dronedge → annual (words)
+SET cadence Future Forces Forum → biennial (words)
+SET cadence North America/Europe Airport Issues Conference → annual (editions)
+SKIP cadence [p2-cadence.json] Požární ochrana: words not on page 7114cb04: "XXXV. ročník mezinárodní konference Požární ochrana 2026 / 1. - 2. září 2027 Požární ochrana XXXVI. ročník mezinárodní konference"
+SET cadence kongres krizového řízení → annual (editions)
+SET cadence Červený kohout → annual (words)
+SET cadence Brněnské dny urgentní medicíny → annual (editions)
+SKIP cadence [p2-cadence.json] DroneCon: words not on page e19dc8d2: "Magazín EURO přináší 4. ročník (2027)"
+SET cadence IDET → biennial (words)
+SET cadence Ochrana obyvatelstva → annual (editions)
+SET cadence Security and Defence Day → annual (editions)
+SET cadence 13. Bundesfachkongress → annual (editions)
+SET cadence AERODRONES → annual (words)
+SET cadence Autonomous Vehicle Tech Expo → annual (words)
+SET cadence EUDEX → biennial (editions)
+SKIP cadence [p2-cadence.json] Forum Taktische Medizin im Polizeidienst: words not on page 4daf91ae: "„2. Forum Taktische Medizin im Polizeidienst” 01. März 2027"
+SET cadence GPEC → biennial (words)
+SKIP cadence [p2-cadence.json] GTC Berlin: words not on page 40dde7ee: "GTC Berlin AI Conference - 20-22 October 2026"
+SET cadence ILA Berlin → biennial (words)
+SET cadence INTERSCHUTZ → irregular (editions)
+SKIP cadence [p2-cadence.json] InCabin.Sensing Europe: words not on page acf8122e: "June 24 - 25, 2027 | Titanic Chaussee Berlin"
+SET cadence MILESTONE XPERIENCE DAYS DACH → annual (editions)
+SET cadence Security Essen → biennial (editions)
+SET cadence Enforce Tac → annual (editions)
+SET cadence European Police Congress → annual (editions)
+SET cadence Fachkongress für Forschung im Bevölkerungsschutz → biennial (editions)
+SKIP cadence [p2-cadence.json] HUSUM WIND: words not on page 2657cd95: "HUSUM WIND 2027 (14.–17. September 2027)"
+SET cadence Perimeter Protection → biennial (words)
+SET cadence XPONENTIAL Europe → annual (editions)
+SKIP programme [p2-agenda.json] Fachtagung Bedrohungsmanagement 2027: 0 editions of 2027 in the app
+SET programme Fachtagung Bedrohungsmanagement 2026: published, 0 drone sessions
+SET programme Conférence iSSUE 2027: published, 0 drone sessions
+SET programme Conférence iSSUE 2026: not published
+SET programme SPIK 2027: not published
+SET programme SPIK 2026: published, 2 drone sessions
+SKIP programme [p2-agenda.json] Celostátní odborná konference ředitelů a zástupců městské a obecní policie 2027: 0 editions of 2027 in the app
+SET programme Celostátní odborná konference ředitelů a zástupců městské a obecní policie 2026: published, 0 drone sessions
+SKIP programme [p2-agenda.json] Dronedge 2027: 0 editions of 2027 in the app
+SET programme Dronedge 2026: published, 3 drone sessions
+SKIP programme [p2-agenda.json] Future Forces Forum 2026: published programme without its page
+SET programme North America/Europe Airport Issues Conference 2027: not published
+SET programme North America/Europe Airport Issues Conference 2026: published, 1 drone sessions
+SET programme Požární ochrana 2027: not published
+SET programme Požární ochrana 2026: published, 0 drone sessions
+SKIP programme [p2-agenda.json] kongres krizového řízení 2027: 0 editions of 2027 in the app
+SET programme kongres krizového řízení 2026: published, 0 drone sessions
+SET programme Červený kohout 2027: not published
+SKIP programme [p2-agenda.json] Červený kohout 2026: researcher found 1 drone sessions, the app holds none (load the sessions first, or they have no titles)
+SET programme Brněnské dny urgentní medicíny 2027: not published
+SET programme Brněnské dny urgentní medicíny 2026: not published
+SET programme DroneCon 2027: not published
+SKIP programme [p2-agenda.json] DroneCon 2026: published programme without its page
+SET programme IDET 2027: not published
+SET programme IDET 2025: not published
+SET programme Ochrana obyvatelstva 2027: not published
+SKIP programme [p2-agenda.json] Ochrana obyvatelstva 2026: published programme without its page
+SET programme Security and Defence Day 2027: published, 0 drone sessions
+SET programme Security and Defence Day 2026: published, 0 drone sessions
+SKIP programme [p2-agenda.json] 13. Bundesfachkongress 2027: 0 editions of 2027 in the app
+SET programme 13. Bundesfachkongress 2026: not published
+SKIP programme [p2-agenda.json] AERODRONES 2027: 0 editions of 2027 in the app
+SET programme AERODRONES 2025: published, 1 drone sessions
+SET programme Autonomous Vehicle Tech Expo 2027: published, 0 drone sessions
+SET programme Autonomous Vehicle Tech Expo 2026: not published
+SET programme EUDEX 2026: published, 1 drone sessions
+SKIP programme [p2-agenda.json] Forum Taktische Medizin im Polizeidienst 2027: 0 editions of 2027 in the app
+SET programme GPEC 2026: not published
+SET programme GTC Berlin 2026: not published
+SET programme ILA Berlin 2026: not published
+SKIP programme [p2-agenda.json] INTERSCHUTZ 2026: published programme without its page
+SET programme InCabin.Sensing Europe 2027: not published
+SET programme InCabin.Sensing Europe 2026: not published
+SET programme MILESTONE XPERIENCE DAYS DACH 2025: not published
+SET programme Security Essen 2026: published, 1 drone sessions
+SET programme Enforce Tac 2027: published, 2 drone sessions
+SKIP programme [p2-agenda.json] Enforce Tac 2026: published programme without its page
+SET programme European Police Congress 2027: not published
+SET programme European Police Congress 2026: published, 1 drone sessions
+SKIP programme [p2-agenda.json] Fachkongress für Forschung im Bevölkerungsschutz 2027: published programme without its page
+SET programme Fachkongress für Forschung im Bevölkerungsschutz 2025: not published
+SET programme HUSUM WIND 2027: not published
+SET programme HUSUM WIND 2025: not published
+SET programme Perimeter Protection 2027: not published
+SET programme Perimeter Protection 2025: not published
+SKIP programme [p2-agenda.json] XPONENTIAL Europe 2027: researcher found 1 drone sessions, the app holds none (load the sessions first, or they have no titles)
+SET programme XPONENTIAL Europe 2026: not published
+WRITE SUMMARY: 33 cadence rows, 57 programme rows · set 27 cadence, 42 programme · skipped 21 · count differences 0

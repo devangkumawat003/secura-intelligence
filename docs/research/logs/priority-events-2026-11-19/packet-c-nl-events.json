@@ -1,0 +1,102 @@
+{
+ "events": [
+  {
+   "key": "aic26",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "North America/Europe Airport Issues Conference",
+   "year": 2026,
+   "city": "Prague",
+   "country": "CZ",
+   "start": "2026-10-04",
+   "end": "2026-10-06"
+  },
+  {
+   "key": "iacp24",
+   "item": "cc58dc5c-d5b1-42b7-88ce-55ee5f2236b6",
+   "name": "International Association of Chiefs of Police (IACP)",
+   "join": true,
+   "year": 2024,
+   "city": "Boston",
+   "country": "US"
+  },
+  {
+   "key": "iacp25",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "name": "IACP",
+   "join": true,
+   "year": 2025,
+   "city": "Denver",
+   "country": "US"
+  }
+ ],
+ "people": [
+  {
+   "key": "stroop",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "name": "Marcel Stroop",
+   "fullName": "Marcel Stroop",
+   "country": "NL",
+   "verified": true,
+   "account": "Royal Schiphol Group",
+   "title": "Director of Go-To-Market and Partnership Aviation Solution",
+   "titleWords": "Director of Go-To-Market & Partnership Aviation Solution"
+  },
+  {
+   "key": "peeck",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "name": "Peeck, Valérie H.",
+   "fullName": "Valérie H. Peeck",
+   "country": "NL",
+   "verified": false,
+   "account": "Netherlands Police",
+   "title": "Researcher, Advisor, Co-Chair SEBP-NL",
+   "titleWords": "Researcher/Advisor/Co-Chair SEBP-NL"
+  },
+  {
+   "key": "wijsman",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "name": "Wijsman, Oscar",
+   "fullName": "Oscar Wijsman",
+   "country": "NL",
+   "verified": false,
+   "account": "Netherlands Police",
+   "title": "International Lead AI and Data Science",
+   "titleWords": "International Lead AI and Data Science"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "peeck",
+   "event": "iacp25",
+   "role": "speaker",
+   "topic": "IACP 2025 speaker",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "words": "Peeck, Valérie H. Researcher/Advisor/Co-Chair SEBP-NL National Police of the Netherlands"
+  },
+  {
+   "person": "wijsman",
+   "event": "iacp25",
+   "role": "speaker",
+   "topic": "IACP 2025 speaker",
+   "item": "06a16a7a-5322-4fcb-8e89-de7e27682972",
+   "words": "Wijsman, Oscar International Lead AI and Data Science National Police of the Netherlands"
+  },
+  {
+   "person": "wijsman",
+   "event": "iacp24",
+   "role": "speaker",
+   "topic": "IACP 2024 speaker",
+   "item": "cc58dc5c-d5b1-42b7-88ce-55ee5f2236b6",
+   "words": "Wijsman, Oscar International Lead AI and Data Science National Police of the Netherlands"
+  },
+  {
+   "person": "stroop",
+   "event": "aic26",
+   "role": "speaker",
+   "topic": "Session 3: Passenger Experience and Borders",
+   "item": "c7dd6f7b-ffdd-475c-bd47-eca1fb47370c",
+   "words": "Marcel Stroop Director of Go-To-Market & Partnership Aviation Solution Royal Schiphol Group"
+  }
+ ],
+ "presences": []
+}

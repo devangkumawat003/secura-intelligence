@@ -1,0 +1,276 @@
+# Tech partners: loader output (18 Nov 2026). Dry runs first, then writes. Order: genetec avigilon astrid aloft uavionix dji skeydrone dedrone datafromsky hexagon senhive.
+
+===== genetec: dry run (genetec-events.json)
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event iscw24: "ISC West" 2024 US (no dates) · page 080d44e9 · joins series "ISC West" (named in the file)
+  presence Genetec as exhibitor (booth 13062) · page 080d44e9: "Be sure to swing by our booth #13062 to get a first peek"
+  person Phil Malencsik: NEW contact @ Genetec as "Account Executive, Public Sector" · appears as panellist: moderator: RTCCs: What is real time and how can it impact operations? · page 080d44e9
+event iscw25: "ISC West 2025" 2025 US (no dates) · page f1378d6b · joins series "ISC West" (named in the file)
+  presence Genetec as exhibitor (booth 13062) · page f1378d6b: "En ISC West 2025, en el stand #13062"
+  person Jason de Souza: NEW contact @ Genetec as "director general para Latinoamérica" · contact only (page role "spokesperson" is not an appearance) · page f1378d6b
+event iscw27: "ISC West" 2027 Las Vegas, US 2027-04-07→2027-04-09 · page 73856f65 · joins series "ISC West" (named in the file)
+  presence Genetec as exhibitor (booth 13062) · page 73856f65: "Las Vegas, Nevada, Booth #13062"
+event iacp25: "IACP 2025" 2025 US (no dates) · page cce00d7a · joins series "International Association of Chiefs of Police (IACP) Conference" (named in the file)
+  presence Genetec as exhibitor (booth 1085) · page cce00d7a: "Genetec's offerings firsthand at booth #1085"
+  person Phil Malencsik: EXISTS at Genetec (created earlier this run, iscw24) → link · contact only (page role "spokesperson" is not an appearance) · page cce00d7a
+event intersec26: "Intersec 2026" 2026 Dubai, AE 2026-01-12→2026-01-14 · page 7982bc7f · joins series "Intersec" (named in the file)
+  presence Genetec as exhibitor (booth Sheikh Saeed Hall, S1-D18) · page 7982bc7f: "visit Genetec at Intersec 2026 in Sheikh Saeed Hall, stand S1-D18"
+  person Firas Jadalla: NEW contact @ Genetec as "Regional Director, Middle East, Turkey and Africa" · contact only (page role "spokesperson" is not an appearance) · page 7982bc7f
+event apcocan26: "APCO Canada" 2026 Halifax, CA 2026-11-16→2026-11-19 · page 73856f65 · own new series "APCO Canada"
+  presence Genetec as exhibitor (booth 601) · page 73856f65: "Halifax, Nova Scotia, Booth #601"
+event essen26: "security essen" 2026 Essen, DE (no dates) · page b7cedfc8 · joins series "Security Essen" (named in the file)
+  presence Genetec as exhibitor (booth Hall 8, Stand 8C13) · page b7cedfc8: "Exhibitor list 2026 / Genetec / Genetec / Hall 8 / Stand 8C13"
+
+DRY RUN SUMMARY: 7 editions in the file · would load 7 (new series 1, joined an existing series 6: ISC West; International Association of Chiefs of Police (IACP) Conference; Intersec; Security Essen) · presences exhibitor 7 · people 3 new, 1 linked · appearances panellist 1 · contact only 3 · held 0 · skipped/failed 0 · left out 0
+
+===== genetec: write
+WRITE
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+ADDED event iscw24: ISC West 2024 [949c25be-3d80-4c95-a934-120d0ffd4e27] · from "ISC West"
+  ADDED presence Genetec as exhibitor (booth 13062) · page 080d44e9: "Be sure to swing by our booth #13062 to get a first peek"
+  CREATE person Phil Malencsik → [69eb37b3-e7ac-4b01-93fc-ca6a0fc64574] @ Genetec as "Account Executive, Public Sector" · page 080d44e9
+    ADDED appearance Phil Malencsik as panellist
+FOUND event iscw25: ISC West 2025 [3a127484-15d1-4407-a78c-43d436b8fd9c] · from "ISC West 2025"
+  ADDED presence Genetec as exhibitor (booth 13062) · page f1378d6b: "En ISC West 2025, en el stand #13062"
+  CREATE person Jason de Souza → [b73f74f7-4992-4b6b-97bc-9664d1d71fbe] @ Genetec as "director general para Latinoamérica" · page f1378d6b
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event iscw27: ISC West 2027 [18f53e44-06a5-463d-9348-8d0c6c99cd11] · dates 2027-04-07→2027-04-09 · from "ISC West"
+  ADDED presence Genetec as exhibitor (booth 13062) · page 73856f65: "Las Vegas, Nevada, Booth #13062"
+FOUND event iacp25: International Association of Chiefs of Police (IACP) Conference 2025 [890970a4-3d46-44e1-9c2a-4a3d5cc0287d] · from "IACP 2025"
+  ADDED presence Genetec as exhibitor (booth 1085) · page cce00d7a: "Genetec's offerings firsthand at booth #1085"
+  LINK person Phil Malencsik → [69eb37b3-e7ac-4b01-93fc-ca6a0fc64574] (already at Genetec)
+    contact only (page role "spokesperson" is not an appearance)
+FOUND event intersec26: Intersec 2026 [217e0832-4d18-4aa9-a223-6c8f76036289] · dates 2026-01-12→2026-01-14 · from "Intersec 2026"
+  ADDED presence Genetec as exhibitor (booth Sheikh Saeed Hall, S1-D18) · page 7982bc7f: "visit Genetec at Intersec 2026 in Sheikh Saeed Hall, stand S1-D18"
+  CREATE person Firas Jadalla → [6afdc658-45ef-4ea2-9fdb-105e4d3dc3b9] @ Genetec as "Regional Director, Middle East, Turkey and Africa" · page 7982bc7f
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event apcocan26: APCO Canada 2026 [eb997479-e0d5-44b6-98b1-e0a5ad393c97] · dates 2026-11-16→2026-11-19 · from "APCO Canada"
+  ADDED presence Genetec as exhibitor (booth 601) · page 73856f65: "Halifax, Nova Scotia, Booth #601"
+FOUND event essen26: Security Essen 2026 [76ff4a65-2165-4eb8-8a08-55870d2479a9] · from "security essen"
+  ADDED presence Genetec as exhibitor (booth Hall 8, Stand 8C13) · page b7cedfc8: "Exhibitor list 2026 / Genetec / Genetec / Hall 8 / Stand 8C13"
+
+WRITE SUMMARY: 7 editions in the file · loaded 7 (new series 1, joined an existing series 6: ISC West; International Association of Chiefs of Police (IACP) Conference; Intersec; Security Essen) · presences exhibitor 7 · people 3 new, 1 linked · appearances panellist 1 · contact only 3 · held 0 · skipped/failed 0 · left out 0
+
+===== avigilon: dry run (avigilon-events.json)
+DRY RUN
+partner Avigilon → account [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4]
+event iscw26: "ISC West 2026" 2026 US (no dates) · page 4a6d701f · joins series "ISC West" (named in the file)
+  presence Avigilon as exhibitor (booth 14059 (Motorola Solutions booth)) · page 4a6d701f: "Avigilon will be exhibiting at ISC West at Motorola Solutions’ booth #14059"
+  person John Kim: NEW contact @ Avigilon as "Senior Director of Product and Design" · contact only (page role "spokesperson" is not an appearance) · page 4a6d701f
+event intersec26: "Intersec 2026" 2026 Dubai, AE 2026-01-12→2026-01-14 · page 55323017 · joins series "Intersec" (named in the file)
+  presence Avigilon as exhibitor (booth SA-C11 (Motorola Solutions stand)) · page 55323017: "Intersec attendees are invited to visit Avigilon at Motorola Solutions’ stand SA"
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: ISC West; Intersec) · presences exhibitor 2 · people 1 new, 0 linked · appearances 0 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+
+===== avigilon: write
+WRITE
+partner Avigilon → account [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4]
+FOUND event iscw26: ISC West 2026 [8a354c9c-f6a4-4c59-af33-73892f13b14e] · from "ISC West 2026"
+  ADDED presence Avigilon as exhibitor (booth 14059 (Motorola Solutions booth)) · page 4a6d701f: "Avigilon will be exhibiting at ISC West at Motorola Solutions’ booth #14059"
+  CREATE person John Kim → [fc631ee6-56b8-4838-87e2-3b517ec7743f] @ Avigilon as "Senior Director of Product and Design" · page 4a6d701f
+    contact only (page role "spokesperson" is not an appearance)
+FOUND event intersec26: Intersec 2026 [217e0832-4d18-4aa9-a223-6c8f76036289] · dates 2026-01-12→2026-01-14 · from "Intersec 2026"
+  ADDED presence Avigilon as exhibitor (booth SA-C11 (Motorola Solutions stand)) · page 55323017: "Intersec attendees are invited to visit Avigilon at Motorola Solutions’ stand SA"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: ISC West; Intersec) · presences exhibitor 2 · people 1 new, 0 linked · appearances 0 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+
+===== astrid: dry run (astrid-events.json)
+DRY RUN
+partner ASTRID → account [d3394029-065c-45d2-bee3-b035c6e9b25b]
+event infopol26: "Infopol / XPO 112" 2026 Kortrijk, BE 2026-04-28→2026-04-30 · page 0b1126a7 · joins series "Infopol Xpo" (named in the file)
+  presence ASTRID as exhibitor (booth Hall 2, stand 238) · page 0b1126a7: "ASTRID se réjouit de vous accueillir à Kortrijk XPO (Hall 2, stand 238)"
+event ccw25: "Critical Communications World" 2025 Brussels, BE 2025-06-17→2025-06-19 · page 9837e0a1 · own new series "Critical Communications World"
+  presence ASTRID as organiser · page 9837e0a1: "The event is organised in collaboration with TCCA (The Critical Communications A"
+  person Salvator Vella: NEW contact @ ASTRID as "CEO" · appears as speaker: plenary opening session · page 9837e0a1
+event userdays25: "ASTRID User Days" 2025 Bruxelles, BE 2025-06-17→2025-06-19 · page 53711145 · own new series "ASTRID User Days"
+  presence ASTRID as organiser · page 53711145: "ASTRID organisera ses User Days sur le même site"
+  person Daniël Haché: NEW contact @ ASTRID as "Directeur général adjoint" · contact only (page role "spokesperson" is not an appearance) · page 53711145
+event userdays27: "ASTRID User Days" 2027 Leuven, BE 2027-10-13→2027-10-14 · page c3821d43 · joins series "ASTRID User Days" (named in the file)
+  presence ASTRID as organiser · page c3821d43: "The ASTRID User Days will return on Wednesday 13 and Thursday 14 October 2027 at"
+  person Daniel Haché: EXISTS at ASTRID (created earlier this run, userdays25) → link · contact only (page role "spokesperson" is not an appearance) · page c3821d43
+
+DRY RUN SUMMARY: 4 editions in the file · would load 4 (new series 3, joined an existing series 1: Infopol Xpo) · presences exhibitor 1, organiser 3 · people 2 new, 1 linked · appearances speaker 1 · contact only 2 · held 0 · skipped/failed 0 · left out 0
+
+===== astrid: write
+WRITE
+partner ASTRID → account [d3394029-065c-45d2-bee3-b035c6e9b25b]
+FOUND event infopol26: Infopol Xpo 2026 [fd07c43f-2a70-46e7-82e9-1d71246b02ba] · dates 2026-04-28→2026-04-30 · from "Infopol / XPO 112"
+  ADDED presence ASTRID as exhibitor (booth Hall 2, stand 238) · page 0b1126a7: "ASTRID se réjouit de vous accueillir à Kortrijk XPO (Hall 2, stand 238)"
+ADDED event ccw25: Critical Communications World 2025 [7607351f-1690-4e6e-8a5e-f87d41a49fac] · dates 2025-06-17→2025-06-19 · from "Critical Communications World"
+  ADDED presence ASTRID as organiser · page 9837e0a1: "The event is organised in collaboration with TCCA (The Critical Communications A"
+  CREATE person Salvator Vella → [7f2d92c1-0863-409d-8bfa-df59ddc6deee] @ ASTRID as "CEO" · page 9837e0a1
+    ADDED appearance Salvator Vella as speaker
+ADDED event userdays25: ASTRID User Days 2025 [ac47077b-8ba2-42b6-a6ad-17f7d209ae96] · dates 2025-06-17→2025-06-19 · from "ASTRID User Days"
+  ADDED presence ASTRID as organiser · page 53711145: "ASTRID organisera ses User Days sur le même site"
+  CREATE person Daniël Haché → [0d28f9b0-20cd-477d-8073-6f4de48914e6] @ ASTRID as "Directeur général adjoint" · page 53711145
+    contact only (page role "spokesperson" is not an appearance)
+ADDED event userdays27: ASTRID User Days 2027 [327eb6e1-eda6-4269-917b-b2cabdfa2ce5] · dates 2027-10-13→2027-10-14 · from "ASTRID User Days"
+  ADDED presence ASTRID as organiser · page c3821d43: "The ASTRID User Days will return on Wednesday 13 and Thursday 14 October 2027 at"
+  LINK person Daniel Haché → [0d28f9b0-20cd-477d-8073-6f4de48914e6] (already at ASTRID)
+    contact only (page role "spokesperson" is not an appearance)
+
+WRITE SUMMARY: 4 editions in the file · loaded 4 (new series 3, joined an existing series 1: Infopol Xpo) · presences exhibitor 1, organiser 3 · people 2 new, 1 linked · appearances speaker 1 · contact only 2 · held 0 · skipped/failed 0 · left out 0
+
+===== aloft: dry run (aloft-events.json)
+DRY RUN
+partner Aloft → account [621c4bfd-b803-4224-9ad7-8ec869bb1ba0]
+event xpo24: "AUVSI Xponential" 2024 San Diego, US 2024-04-22→2024-04-25 · page c036de69 · own new series "AUVSI Xponential"
+  presence Aloft as exhibitor (booth 3637 (New York Pavillion)) · page c036de69: "We’ll be exhibiting at the New York Pavillion (Booth 3637)"
+  person Jon Hegranes: NEW contact @ Aloft as "Founder and CEO" · appears as panellist: Elevating AAM Integration: The Vital Role of UTM Solutions · page c036de69
+event cuav24: "Commercial UAV Expo" 2024 US (no dates) · page d2af267f · joins series "Commercial UAV Expo" (named in the file)
+  presence Aloft as presenter · page d2af267f: "At the Commercial UAV Expo this Wednesday, Aloft will introduce its latest advan"
+event xpo25: "AUVSI Xponential 2025" 2025 Houston, US (no dates) · page 756b8526 · joins series "AUVSI Xponential" (named in the file)
+  presence Aloft as exhibitor · page 756b8526: "can experience the integrated solution at both the Aloft and uAvionix booths"
+  person Jon Hegranes: EXISTS at Aloft (created earlier this run, xpo24) → link · contact only (page role "spokesperson" is not an appearance) · page 756b8526
+
+DRY RUN SUMMARY: 3 editions in the file · would load 3 (new series 2, joined an existing series 1: Commercial UAV Expo) · presences exhibitor 2, presenter 1 · people 1 new, 1 linked · appearances panellist 1 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+
+===== aloft: write
+WRITE
+partner Aloft → account [621c4bfd-b803-4224-9ad7-8ec869bb1ba0]
+ADDED event xpo24: AUVSI Xponential 2024 [818bd729-c147-4619-95c2-6d5490c9c7d2] · dates 2024-04-22→2024-04-25 · from "AUVSI Xponential"
+  ADDED presence Aloft as exhibitor (booth 3637 (New York Pavillion)) · page c036de69: "We’ll be exhibiting at the New York Pavillion (Booth 3637)"
+  CREATE person Jon Hegranes → [d38d9043-2d28-4d89-9716-e5d70664f200] @ Aloft as "Founder and CEO" · page c036de69
+    ADDED appearance Jon Hegranes as panellist
+ADDED event cuav24: Commercial UAV Expo 2024 [7d9fff1d-7441-46b0-ba99-853ce248bc27] · from "Commercial UAV Expo"
+  ADDED presence Aloft as presenter · page d2af267f: "At the Commercial UAV Expo this Wednesday, Aloft will introduce its latest advan"
+ADDED event xpo25: AUVSI Xponential 2025 [b9dee2e7-137d-4dea-983c-56b4e526acae] · from "AUVSI Xponential 2025"
+  ADDED presence Aloft as exhibitor · page 756b8526: "can experience the integrated solution at both the Aloft and uAvionix booths"
+  LINK person Jon Hegranes → [d38d9043-2d28-4d89-9716-e5d70664f200] (already at Aloft)
+    contact only (page role "spokesperson" is not an appearance)
+
+WRITE SUMMARY: 3 editions in the file · loaded 3 (new series 2, joined an existing series 1: Commercial UAV Expo) · presences exhibitor 2, presenter 1 · people 1 new, 1 linked · appearances panellist 1 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+
+===== uavionix: dry run (uavionix-events.json)
+DRY RUN
+partner uAvionix → account [a47e1332-a5bc-49ac-9396-e8501bbd4eb2]
+SKIP event xpo25: joinSeries "AUVSI Xponential" is not a series in the app or earlier in this file
+
+DRY RUN SUMMARY: 1 editions in the file · would load 0 (new series 0, joined an existing series 0) · presences 0 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+
+===== uavionix: write
+WRITE
+partner uAvionix → account [a47e1332-a5bc-49ac-9396-e8501bbd4eb2]
+FOUND event xpo25: AUVSI Xponential 2025 [b9dee2e7-137d-4dea-983c-56b4e526acae] · dates 2025-05-19→2025-05-22 · from "AUVSI XPONENTIAL 2025"
+  ADDED presence uAvionix as exhibitor (booth 3033) · page 39b70940: "AUVSI Xponential in Houston, Booth #3033"
+  CREATE person Cyriel Kronenburg → [9a6daf68-582d-4c44-b5cb-a877246170e9] @ uAvionix as "VP of UAS and Aviation Networks" · page 756b8526
+    contact only (page role "spokesperson" is not an appearance)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 1 new, 0 linked · appearances 0 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+
+===== dji: dry run (dji-events.json)
+DRY RUN
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+event cuav26: "Commercial UAV Expo" 2026 Las Vegas, US (no dates) · page b8beacec · joins series "Commercial UAV Expo" (named in the file)
+  presence DJI as exhibitor (booth 903) · page b8beacec: "DJI Enterprise has filled Booth 903 at Commercial UAV Expo in Las Vegas"
+event cuav26s: "Commercial UAV Expo" 2026 Las Vegas, US (no dates) · page b8beacec · joins series "Commercial UAV Expo" (named in the file)
+  presence DJI as sponsor · page b8beacec: "DJI is a Silver sponsor of the show"
+event securex26: "Securex 2026" 2026 Poznań, PL 2026-04-14→2026-04-16 · page 83c664ee · own new series "Securex"
+  presence DJI as exhibitor (booth Pavilion 8A, Booth 25) · page 83c664ee: "Poznań International Fair, Pavilion 8A, Booth 25"
+event firesafety26: "FireSafety & Security EVENT 2026" 2026 Den Bosch, NL 2026-04-15→2026-04-16 · page 83c664ee · joins series "FireSafety & Security Event" (named in the file)
+  presence DJI as exhibitor (booth Hall 6, Booth J.45) · page 83c664ee: "Rabanthallen, Den Bosch,Booth J.45,Hall 6"
+
+DRY RUN SUMMARY: 4 editions in the file · would load 4 (new series 1, joined an existing series 3: Commercial UAV Expo; FireSafety & Security Event) · presences exhibitor 3, sponsor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== dji: write
+WRITE
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+FOUND event cuav26: Commercial UAV Expo 2026 [78e1b02f-d808-4d9b-a4ae-51c037474f45] · from "Commercial UAV Expo"
+  ADDED presence DJI as exhibitor (booth 903) · page b8beacec: "DJI Enterprise has filled Booth 903 at Commercial UAV Expo in Las Vegas"
+FOUND event cuav26s: Commercial UAV Expo 2026 [78e1b02f-d808-4d9b-a4ae-51c037474f45] · from "Commercial UAV Expo"
+  ADDED presence DJI as sponsor · page b8beacec: "DJI is a Silver sponsor of the show"
+ADDED event securex26: Securex 2026 [0313c70a-de6e-4957-bc5a-39be990508c8] · dates 2026-04-14→2026-04-16 · from "Securex 2026"
+  ADDED presence DJI as exhibitor (booth Pavilion 8A, Booth 25) · page 83c664ee: "Poznań International Fair, Pavilion 8A, Booth 25"
+FOUND event firesafety26: FireSafety & Security Event 2026 [fe7c9520-ecfc-4793-af35-d61693d207bd] · dates 2026-04-15→2026-04-16 · from "FireSafety & Security EVENT 2026"
+  ADDED presence DJI as exhibitor (booth Hall 6, Booth J.45) · page 83c664ee: "Rabanthallen, Den Bosch,Booth J.45,Hall 6"
+
+WRITE SUMMARY: 4 editions in the file · loaded 4 (new series 1, joined an existing series 3: Commercial UAV Expo; FireSafety & Security Event) · presences exhibitor 3, sponsor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== skeydrone: dry run (skeydrone-events.json)
+DRY RUN
+partner Skeydrone → account [74a29f40-70b6-4d31-a6a6-be37f6c1b8f0]
+event dronevision25: "Dronevision" 2025 BE (no dates) · page 3bb55819 · joins series "Dronevision" (named in the file)
+  person Jean-Pierre De Muyt: NEW contact @ Skeydrone as "Head of Regulatory Affairs" · appears as speaker: Les défis de la gestion du trafic non habité; La voie vers un tout nouveau cadre réglementaire : l’U-space · page 5038aa71
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Dronevision) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== skeydrone: write
+WRITE
+partner Skeydrone → account [74a29f40-70b6-4d31-a6a6-be37f6c1b8f0]
+FOUND event dronevision25: Dronevision 2025 [db860c40-0baa-434c-b3fd-8377125eb179] · from "Dronevision"
+  CREATE person Jean-Pierre De Muyt → [96de2911-bd4a-4eca-87fc-af1f0c697b9a] @ Skeydrone as "Head of Regulatory Affairs" · page 5038aa71
+    ADDED appearance Jean-Pierre De Muyt as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Dronevision) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== dedrone: dry run (dedrone-events.json)
+DRY RUN
+partner Dedrone → account [18a82cf4-b3b0-4ece-a0c6-df63f1967622]
+event dronehorizon26: "DroneHorizon" 2026 Antwerp, BE 2026-09-15→2026-09-15 · page 5a38a685 · joins series "DroneHorizon" (named in the file)
+  person Jürgen Wirtgen: NEW contact @ Dedrone as "Regional Director" · appears as speaker · page ea89374d
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: DroneHorizon) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== dedrone: write
+WRITE
+partner Dedrone → account [18a82cf4-b3b0-4ece-a0c6-df63f1967622]
+FOUND event dronehorizon26: DroneHorizon 2026 [fa4d631c-eee4-4c15-96d5-0dfb0b18e624] · dates 2026-09-15→2026-09-15 · from "DroneHorizon"
+  CREATE person Jürgen Wirtgen → [0a294204-9cbc-4e0a-8eec-b957d52b73a9] @ Dedrone as "Regional Director" · page ea89374d
+    ADDED appearance Jürgen Wirtgen as speaker
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: DroneHorizon) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== datafromsky: dry run (datafromsky-events.json)
+DRY RUN
+partner DataFromSky → account [3e0060be-84a4-49bc-9471-069d1898bcc8]
+event intertraffic24: "Intertraffic Amsterdam" 2024 Amsterdam, NL (no dates) · page ed5d109a · joins series "Intertraffic" (named in the file)
+  presence DataFromSky as exhibitor (booth Hall 1, 01.511) · page ed5d109a: "Join us on our stand No. 01.511 in Hall 1"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Intertraffic) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== datafromsky: write
+WRITE
+partner DataFromSky → account [3e0060be-84a4-49bc-9471-069d1898bcc8]
+ADDED event intertraffic24: Intertraffic 2024 [0bfb874d-bd78-4748-b0a5-9585671f4e46] · from "Intertraffic Amsterdam"
+  ADDED presence DataFromSky as exhibitor (booth Hall 1, 01.511) · page ed5d109a: "Join us on our stand No. 01.511 in Hall 1"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Intertraffic) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== hexagon: dry run (hexagon-events.json)
+DRY RUN
+partner Hexagon → account [943bf911-a360-429b-8c52-c5b23ca6386d]
+event iacp25: "IACP 2025" 2025 US (no dates) · page 1e5fd520 · joins series "International Association of Chiefs of Police (IACP) Conference" (named in the file)
+  presence Hexagon as exhibitor · page 1e5fd520: "Hexagon and Leica Geosystems"
+event bapco26: "BAPCO 2026" 2026 GB (no dates) · page a7f42b13 · own new series "BAPCO"
+  presence Hexagon as exhibitor (booth F15) · page a7f42b13: "Visit stand F15."
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 1, joined an existing series 1: International Association of Chiefs of Police (IACP) Conference) · presences exhibitor 2 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== hexagon: write
+WRITE
+partner Hexagon → account [943bf911-a360-429b-8c52-c5b23ca6386d]
+FOUND event iacp25: International Association of Chiefs of Police (IACP) Conference 2025 [890970a4-3d46-44e1-9c2a-4a3d5cc0287d] · from "IACP 2025"
+  ADDED presence Hexagon as exhibitor · page 1e5fd520: "Hexagon and Leica Geosystems"
+ADDED event bapco26: BAPCO 2026 [e3fa8f8e-e9c1-4e51-a3a1-251df3a794c6] · from "BAPCO 2026"
+  ADDED presence Hexagon as exhibitor (booth F15) · page a7f42b13: "Visit stand F15."
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 1, joined an existing series 1: International Association of Chiefs of Police (IACP) Conference) · presences exhibitor 2 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== senhive: dry run (senhive-events.json)
+DRY RUN
+partner Senhive → account [a9bb7245-c163-437d-88c8-8783bba2e5a0]
+event bedex27: "Bedex" 2027 Brussels, BE 2027-04-12→2027-04-14 · page 4dec073d · joins series "BEDEX" (named in the file)
+  presence Senhive as exhibitor · page 4dec073d: "Exhibitor at Bedex: SENHIVE"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: BEDEX) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+===== senhive: write
+WRITE
+partner Senhive → account [a9bb7245-c163-437d-88c8-8783bba2e5a0]
+ADDED event bedex27: BEDEX 2027 [00895172-bc9f-4494-a22a-3385946cf2f3] · dates 2027-04-12→2027-04-14 · from "Bedex"
+  ADDED presence Senhive as exhibitor · page 4dec073d: "Exhibitor at Bedex: SENHIVE"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: BEDEX) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+Note: the first uAvionix dry run skipped xpo25 because the series "AUVSI Xponential" did not exist yet; it was created by the Aloft write, and the uAvionix write then joined it.

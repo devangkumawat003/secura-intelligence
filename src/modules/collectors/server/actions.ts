@@ -21,6 +21,7 @@ import { isPlaybook } from "@/modules/extraction/server";
 import { linkPendingNameAction } from "@/modules/evidence/server";
 import type { CollectorActionResult } from "./types";
 import { ensureAccountWatches, ensureRegisterFeeds, keywordOverride, templateQueriesFor } from "./watches";
+import { TRACKED_ACCOUNT_KINDS } from "@/shared/tracked-kinds";
 
 // Server Actions of the collectors module (P9b). Feed setup and switches need
 // collector.manage (approver/admin): the RPCs check it; the "run now" actions
@@ -164,7 +165,7 @@ export async function createWatchesAction(): Promise<CollectorActionResult> {
     if (!(await manager())) return { ok: false, message: "Only an approver or admin can create feeds." };
     const w = await ensureAccountWatches();
     const supabase = await createClient();
-    const countries = await selectAll((from, to) => supabase.from("account").select("country_code").is("merged_into_id", null).in("kind", ["agency", "parent_body"]).not("country_code", "is", null).order("id").range(from, to), { what: "accounts" });
+    const countries = await selectAll((from, to) => supabase.from("account").select("country_code").is("merged_into_id", null).in("kind", TRACKED_ACCOUNT_KINDS).not("country_code", "is", null).order("id").range(from, to), { what: "accounts" });
     const wanted = [...new Set(countries.map((c) => c.country_code).filter((c): c is string => !!c))];
     const registers = await ensureRegisterFeeds(wanted);
     revalidate();

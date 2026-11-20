@@ -1,0 +1,18 @@
+SKIP batch-1-figures.json countries 60 (at_least, reported): not_in_words: "Meer dan zestig landen kwamen van 7- 9 september bijeen in Londen voor het World Fire Cong"
+SKIP batch-1-figures.json attendees 20000 (exact, expected): not_in_words: "Pričakovati je množico 20 tisoč obiskovalcev in prisotnost najpomembnejših odločevalcev."
+SKIP batch-1-figures.json speakers 59 (exact, reported): our own event (FlytBase / NestGen)
+SKIP batch-1-figures.json sessions 32 (exact, reported): our own event (FlytBase / NestGen)
+SKIP batch-1-figures.json speakers 66 (exact, reported): our own event (FlytBase / NestGen)
+SKIP batch-1-figures.json sessions 34 (exact, reported): our own event (FlytBase / NestGen)
+SKIP batch-1-figures.json speakers 62 (exact, reported): our own event (FlytBase / NestGen)
+SKIP batch-1-figures.json sessions 48 (exact, reported): our own event (FlytBase / NestGen)
+SKIP batch-1-figures.json speakers 40 (at_least, reported): our own event (FlytBase / NestGen)
+SKIP batch-1-figures.json sessions 25 (at_least, reported): our own event (FlytBase / NestGen)
+SKIP batch-1-figures.json speakers 49 (exact, reported): our own event (FlytBase / NestGen)
+SKIP batch-1-figures.json attendees 100 (about, expected): not_in_words: "Es preveu l’assistència d’un centenar de participants"
+SKIP batch-1-figures.json attendees 200 (about, reported): not_in_words: "Do ústeckého Domu kultury dorazilo téměř dvě stě účastníků."
+SKIP edition "Highways" 2026: That name isn't in the saved text. Copy it exactly as the source writes it.
+ADDED edition European Police Chiefs Convention 2026
+SKIP edition "WMRC 2023" 2023: the page's name joined another series (WMRC 2023)
+
+350 figures · 333 pass the checks · 17 skipped · 333 written Pending review

@@ -64,6 +64,7 @@
 | `contact_summary` | `contact_summary.text` | ≤ 2 sentences, the person's professional facts only |
 | `country_summary` | `country_summary.fields`: summary, procurement | cites accepted `country_fact` ids only |
 | `event_why_go` | `event_why_go.text` | cites `event_presence` / `event_appearance` ids |
+| `event_synopsis` | `event_synopsis.text` | cites the edition, partner, `event_presence` / `event_appearance` ids (S-local-91) |
 | `personal_fields` | `campaign_contact.opening_line`, `why_now` | proposed by AI, **approved by a person** before the contact is Ready |
 | reader v4 | `research_answer` field `contact_status` | gated on the reader gold set; confirmed on the Contact record |
 

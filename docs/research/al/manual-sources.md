@@ -30,3 +30,13 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 12 | Data protection commissioner (idp.al) | Not reached | Camera and drone privacy rules for the police |
 | 13 | Customs (dogana.gov.al), coast guard, ambulance (QKUM), ports | Not reached | Drone use outside the police |
 | 14 | Job ads | Not searched | Drone pilot posts at the police, AKMC or municipalities |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why not fetched | What it would give |
+| --- | --- | --- | --- |
+| E1 | facebook.com/akmc.gov.al (AKMC posts and videos, incl. the Director General's video address) | Social media, not collected | AKMC staff named at conferences and exercises |
+| E2 | abcnews.al "Recalling UNSCR 1325 & 2242" conference (Ilir Proda spoke) [`ab9d589c`] | Saved, but the page states no date | Date of the conference; not loaded |
+| E3 | Tirana Fire Safety 2026 programme (speakers list) | No programme page found; only the Ministry of Defence news item | Fire service and AKMC speakers |
+| E4 | dogana.gov.al English item "Western Balkans and EU customs leaders" [`f4725a53`] | Saved copy holds only the site name | Customs directors named at the meeting |
+| E5 | linkedin.com/posts/eu4fast (EU4FAST post: "On 31 March 2026, EU4FAST organised a Management-Level Conference in Tirana" on Police Cooperation Centres) | LinkedIn, not collected | The conference date; the saved Border Police BiH page (`187b12f5`) gives only its own press date |

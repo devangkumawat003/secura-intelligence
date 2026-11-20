@@ -1,0 +1,93 @@
+
+> secura-intelligence@0.1.0 eval
+> tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs src/modules/extraction/evals/run.ts --concurrency 2
+
+Eval: reader-v1 on 120 test-set pages with gpt-6-luna
+  NSW Police Force – POLAIR Remote (Moree)|383443ee716f: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.proofType=speaking
+  NSW Police Force – POLAIR Remote (Moree)|5857ee1f272d: expected 2, proposed 1, matched 0, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Commander of the Aviation Command
+     missed  people.championRole=running
+     extra   people.role=Superintendent, Commander, Aviation Command | Chris Nicholson
+
+Superintendent, Commander, Aviation Command
+  NSW Police Force – POLAIR Remote (Moree)|df03c6b66ab9: expected 3, proposed 8, matched 2, quotes 8/8, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Moree Police Inspector
+     extra   people.role=Inspector | MOREE Police Inspector Dwayne De Vries said the installation of the PolAir-Remote drone trial – offi
+     extra   people.role=Superintendent | Superintendent Nicholson said at the meeting, two drones will be housed on the roof of Moree Police 
+     extra   people.proofType=quoted | Superintendent Nicholson said at the meeting, two drones will be housed on the roof of Moree Police 
+     extra   people.role=NSW Police Commissioner | NSW Police Commissioner Mal Lanyon was in Moree on Thursday with Minister for Police and Counter-ter
+     extra   people.proofType=quoted | “It is about looking at what a community needs, and about what capacity our police officers need to 
+     extra   people.role=NSW Police Assistant Commissioner | In January, NSW Police Assistant Commissioner Andrew Holland and Superintendent Chris Nicholson from
+  Politiet (Norwegian Police Service)|491f72d066b4: expected 4, proposed 9, matched 2, quotes 9/9, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=expanded
+     missed  money.tender.estimatedValue=inntil 300 millioner kroner
+     extra   stage.stage=intent | Nå er testingen flyttet over i en langt mer operativ fase, med flere geografiske områder, større for
+     extra   stage.stage=deployed | Politiet har nå syv DFR dronestasjoner bare i Oslo Politidistrikt i tillegg til tre andre distrikter
+     extra   dock.count=2 | bekrefter Ronge at det vil være to dronebokser på hver stasjon.
+     extra   stage.stage=intent | men frem til 2028 skal prosjektet bygges videre ut.
+     extra   people.role=operativ leder | Det bekrefter operativ leder Jørgen Lunde Ronge i politiets dronetjeneste overfor Dronemagasinet.
+     extra   people.proofType=quoted | sier Ronge til Dronemagasinet.
+     extra   people.championRole=running | Operativ leder Jørgen Lunde Ronge i politiets dronetjeneste
+  Politiet (Norwegian Police Service)|4be21266c383: expected 4, proposed 6, matched 2, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     missed  people.proofType=speaking
+     missed  people.championRole=running
+     extra   stage.stage=pilot | Politiets droneprogram har gått fra test til operativ virkelighet.
+     extra   stage.stage=pilot | Vi tester nå en modell med ett nasjonalt kommandosenter for droner.
+     extra   stage.stage=expanded | Neste steg er utrulling i tre distrikter, men med fem byområder som operative noder – blant annet ru
+     extra   people.proofType=quoted | – Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram,
+  ! Polizei Hamburg|2d99fb1023e3: AI: HTTP 500 {"error":{"message":"terminated"}}
+  Polizei Hamburg|2d99fb1023e3: expected 3, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=intent
+     missed  people.role=Polizeipräsident
+     missed  people.proofType=quoted
+  ! Polizei Hamburg|7f99d511da2f: AI: HTTP 500 {"error":{"message":"terminated"}}
+  Polizei Hamburg|7f99d511da2f: expected 0, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+  Alberta RCMP (K Division)|5690e20e4709: expected 4, proposed 9, matched 2, quotes 9/9, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=S/Sgt.
+     missed  people.proofType=quoted
+     extra   stage.stage=intent | Red Deer RCMP implement a Drone as First Responder (DFR) program to enhance public safety.
+     extra   people.role=S/Sgt. | S/Sgt. Jay Jestings, Red Deer RCMP.
+     extra   people.proofType=quoted | “This endeavour dates back to May of 2024 when the Red Deer RCMP was part of a DFR pilot program hel
+     extra   people.championRole=running | S/Sgt. Jay Jestings, Red Deer RCMP. “Since then, there has been a lot of work in the background tryi
+     extra   people.role=Red Deer RCMP Officer-In-Charge | Supt. Glassford, Red Deer RCMP Officer-In-Charge, observed the benefits of DFR first-hand during the
+     extra   people.proofType=quoted | Supt. Glassford, Red Deer RCMP Officer-In-Charge, observed the benefits of DFR first-hand during the
+     extra   people.championRole=running | Supt. Glassford, Red Deer RCMP Officer-In-Charge, observed the benefits of DFR first-hand during the
+  Alberta RCMP (K Division)|89c29cecc454: expected 2, proposed 6, matched 1, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     missed  date.date=2026-06-18
+     extra   people.role=Superintendent | said Superintendent Holly Galssford, Officer in Charge of Red Deer RCMP
+     extra   people.proofType=quoted | "The Drone as First Responder program has already demonstrated how technology can strengthen emergen
+     extra   people.championRole=running | Superintendent Holly Galssford, Officer in Charge of Red Deer RCMP
+     extra   people.role=Acting Fire Chief | said Acting Fire Chief Curtis Schaefer.
+     extra   people.proofType=quoted | “The Drone as a First Responder program provides RDES with earlier situational awareness as we respo
+  Polizei Hamburg|6b4a4779b4af: expected 7, proposed 9, matched 6, quotes 9/9, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=leitet die Grundsatzabteilung der Hamburger Schutzpolizei
+     extra   dock.site=Parkplatz des Stage Theaters im Hafen | Zum Hafengeburtstag steht die Drohneneinheit auf dem Parkplatz des Stage Theaters im Hafen.
+     extra   stage.stage=deployed | Seit 2021 nutzt sie Drohnen, besonderen Schub gab insbesondere die Fußball-Europameisterschaft vor z
+     extra   stage.stage=pilot | Parallel baut die Polizei Hamburg ihre technischen Fähigkeiten aus und kooperiert dabei mit dem Rüst
+  ! Alberta RCMP (K Division)|1a5a9ab38dca: AI: HTTP 500 {"error":{"message":"terminated"}}
+  Alberta RCMP (K Division)|1a5a9ab38dca: expected 3, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Inspector
+     missed  people.proofType=speaking
+     missed  people.championRole=running
+  ! Alberta RCMP (K Division)|98ddece01585: AI: HTTP 500 {"error":{"message":"terminated"}}
+  Alberta RCMP (K Division)|98ddece01585: expected 6, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=pilot
+     missed  people.role=the manager for the drone program at the RCMP's Air Services Branch
+     missed  people.proofType=quoted
+     missed  people.championRole=running
+     missed  people.role=in charge of Air Services in Alberta
+     missed  people.proofType=quoted
+  York Regional Police|4e4056778003: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Chief
+     missed  people.proofType=speaking
+  York Regional Police|cbddb07e96c7: expected 2, proposed 2, matched 1, quotes 2/2, overstated 0, invented dates 0, rejected again 0
+     missed  date.date=2026-05
+     extra   stage.stage=pilot | The pilot also included a town hall consultation with community stakeholders, advocacy and advisory 
+  York Regional Police|77ddbbd21fe3: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=S/Sgt.
+     missed  people.proofType=speaking
+  Medicine Hat Police Service|1a5a9ab38dca: expected 0, proposed 1, matched 0, quotes 1/1, overstated 0, invented dates 0, rejected again 0
+     extra   people.proofType=speaking | Leveraging Drones as First Responders: Key Implementation and Operational Strategies
+
+Inspector Core

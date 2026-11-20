@@ -27,3 +27,14 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 9 | URSIKS, Vojaška policija, FURS, NMP, Fraport Slovenija | Not reached | Drone use in prisons, military police, customs, EMS, Ljubljana airport |
 | 10 | onedrone.com DJI Dock 3 webinar | Page saved with no text [`0e1e6177`] | Dock references and customers |
 | 11 | Job ads (gov.si careers, police) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 1 | Programme PDF of Dnevi varstvoslovja 2025 and the DV2026 book of abstracts (fvv.um.si) | Linked as "Prenesi (PDF)"; the abstracts PDF was not opened | Police, ministry and Financial Administration authors with their units |
+| 2 | Full programme of SOBRA 2025 (sejem-sobra.si) and the GZS seminar annex (gasilec.net "PRILOGA") | Not opened | Police, URSZR and GZS speakers at the SOBRA round tables |
+| 3 | Programme of the 9. Dnevi nacionalne varnosti on varensvet.si | Not opened | Police and URSZR speakers in the online sections |
+| 4 | Facebook posts of URSZR, GZS, Gasilska enota Nova Gorica (Interschutz 2026 exchange), PU Koper (new police drone) | Social media | Named officers and drone pilots at events |
+| 5 | SZUM Urgentna medicina 2025 and 2026 books (szum.si) | The saved first pages list authors without units | Speakers from Zdravstveno reševalni center Koroške and other EMS units |
+| 6 | Konferenca o letalski varnosti 2026 (CAA, Zreče) programme | The saved article (rtvslo) has only case forms of the name | Letalska policijska enota and URSZR drone speakers |
+| 7 | Bled Strategic Forum 2025 and 2026 panel lists (bledstrategicforum.org) | Not opened | Ministry of Defence and Interior speakers |

@@ -1,0 +1,27 @@
+# Packet 1 progress (20 Nov 2026)
+
+- Intersec: done (dates 2026 and 2027 set from pages). Missing: drone sessions of the 2026 agenda (no agenda page with drone words found; the Counter Drone Workshop page is dated 2023).
+- World Police Summit: done (2026 dates, 10 drone sessions, exhibitors figure). 2027 not announced by the organiser.
+- Konferenciji menadžerskog nivoa (PCC, Tirana): partial. Event date only on LinkedIn (manual source AL E5). One-off.
+- Reagimi ndaj zjarreve masivë në pyje: done (2025 dates). One-off planning conference, no next edition.
+- Tirana Fire Safety: done (2026 dates, attendees and speakers figures). 2027 not announced. No drone sessions.
+- Österreichische Städtetag: done (2025 dates; 2026 Leoben and 2027 Salzburg editions added with dates; figures). No drone sessions.
+- RETTER Messe: done (2025 and 2027 dates, 2027 figures, 17 drone sessions of the Fachtagung). Speakers per talk not on any saved page.
+- Ceremonija primopredaje opreme za obuku pilota dronova: partial. One-off ceremony; the page says only "u četvrtak", no date.
+- Konferencija o upravljanju rizicima od klizišta: done (2025 dates). One-off.
+- SiZco: partial. 2026 dates not found on a saved page; 2027 not announced.
+- ASTRID User Days: done (2025 and 2027 dates). 2025 programme with drone sessions not found; 2027 programme not published.
+- BEDEX: done (2026 and 2027 dates, 1 drone session 2026).
+- Conférence nationale des Chefs de corps: done (2025 date). 2026 not announced.
+- Dronevision: done (2025 and 2026 dates, 18 drone sessions, Citymesh speaker 2025). 2027 not announced.
+- Infopol Xpo: done (2026 and 2028 dates, 2 drone sessions, 6 partner exhibitors incl. Genetec, VLAS presence).
+- Drone Expo Summit: done (2026 dates, 9 panels). 2027 not announced.
+- Future Cities Bulgaria: done (2026 date). No drone sessions. 2027 not announced.
+- APCO Canada: partial (2026 and 2027 dates). Agenda on Swoogo is not readable as text.
+- Canasa Central / East / West: partial (2027 dates set; East 2026 added with attendees figure). Central 2026 (21-22 Oct) and West 2026 (3 June) not added: no figure to carry the new edition.
+- Conférence iSSUE: done (2026 edition added with dates; 2027 dates). No drone sessions.
+- SPIK: done (2026 dates, 2027 edition added, 2 drone sessions 2026 + 1 in 2025, Securiton and Hexagon speakers).
+- Brněnské dny urgentní medicíny: done (2026 edition added with dates, 2027 dates). No drone sessions checked in the medical programme.
+- Celostátní konference městské policie: done (2025 and 2026 dates). No drone sessions. 2027 not announced.
+- DroneCon: done (2026 and 2027 dates, 4 panels, Prague Airport panellist).
+- Dronedge: done (2025 and 2026 dates, 3 drone sessions 2026, presences Prague Airport, Moravské Budějovice, Ústí nad Labem). 2027 not announced.

@@ -88,6 +88,11 @@ export const DEFAULT_SCORING_PARAMS: ScoringParams = {
     ...segment(25, ["emergency_management", "port_authority", "airport_operator", "campus_public_safety"]),
     ...segment(20, ["corrections", "customs", "military_police", "ministry_of_defence"]),
     ...segment(15, ["municipality", "regional_government", "environment_agency", "forestry"]),
+    // S-local-102 (owner decision 27): private security firms.
+    ...segment(35, ["security_guarding", "security_monitoring", "drone_security_operator"]),
+    ...segment(25, ["security_integrator", "aviation_security"]),
+    ...segment(20, ["fire_and_security"]),
+    ...segment(15, ["close_protection"]),
   } as Record<AgencyType, number>,
   levelPoints: { national: 20, regional: 14, local: 8, unit: 4 },
   countryPoints: { high: 20, medium: 12, low: 5 },
@@ -162,6 +167,14 @@ export const LEVEL_OF_TYPE: Record<AgencyType, ScoreLevel> = {
   police_local: "local",
   municipality: "local",
   campus_public_safety: "local",
+  // S-local-102: a country operating company works across its country (a person's size band wins).
+  security_guarding: "national",
+  security_monitoring: "national",
+  security_integrator: "national",
+  drone_security_operator: "national",
+  aviation_security: "national",
+  close_protection: "national",
+  fire_and_security: "national",
 };
 
 const LEVEL_WORDS: Record<ScoreLevel, string> = { national: "national", regional: "regional", local: "local", unit: "a unit" };

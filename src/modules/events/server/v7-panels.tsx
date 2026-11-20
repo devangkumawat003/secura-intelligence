@@ -1,9 +1,7 @@
 import "server-only";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import {
-  AiText,
   DataTable,
   EmptyState,
   H3,
@@ -20,34 +18,28 @@ import {
   Stack,
   StatusLine,
   Tabs,
-  Tag,
   TextLink,
   formatDay,
   kitStyles,
-  Card,
   listParams,
   type Column,
 } from "@/shared/kit";
 import { countryName } from "@/shared/shell/scope";
-import { getEventWhyGo, WriteNowButton } from "@/modules/extraction/server";
-import { requireUser } from "@/shared/auth/session";
 import { getEditionPartners } from "@/modules/partners/server";
 import { Icon } from "@/shared/shell/icons";
-import { EVENT_WORDS, PARTNER_WORDS, V7_EVENT_WORDS as W, V7_LEAD_WORDS } from "@/shared/ui/words";
+import { EVENT_WORDS, V7_EVENT_WORDS as W } from "@/shared/ui/words";
 import { EVENTS_V8_WORDS as W8 } from "@/shared/ui/words-v8-events";
-import { ACCOUNT_FILTERS, cfsState, dateRange, daysUntil, keepAccount, parseAccountFilter } from "../rules/v8";
-import { AttendingSelect, EditDetailsButton } from "../ui/v8-controls";
+import { dateRange } from "../rules/v8";
+import { AttendingSelect } from "../ui/v8-controls";
 import st from "../ui/events-v8.module.css";
-import { getEditionExtras } from "./v8-queries";
-import { EditionPendingCard } from "./review-panels";
 import { PendingReviewMark } from "../ui/event-proof";
 import { PartnerChips, SegmentTags } from "./v8-panels";
+import { EditionPageV9 } from "./v9-edition";
 import { editionTitle } from "../rules/format";
 import { goNoGoText, money, outcomeState } from "../rules/v7";
 import { AddAttendeesButton, AddEditionButton, AddMeetingButton, DecideGoNoGoButton, MeetingStatusButtons } from "../ui/v7-forms";
 import {
   getDockVendors,
-  accountCountries,
   getEditionExhibitors,
   getEditionHeader,
   getEditionMeetings,
@@ -112,7 +104,7 @@ export async function SeriesRecordPanel({ params }: { params: Promise<{ id: stri
     return goNoGo(e.participation?.decision, e.participation?.kind);
   };
   const cols: Column<SeriesEditionRow>[] = [
-    { key: "edition", header: W.col.edition, cell: (e) => <TextLink href={`/events/${e.id}`}>{editionTitle(series.name, e.label)}</TextLink> },
+    { key: "edition", header: W.col.edition, cell: (e) => <TextLink href={`/events/${e.id}`}>{editionTitle(series.name, e.label, series.nameOriginal)}</TextLink> },
     { key: "date", header: W.col.date, cell: (e) => (e.dateText ? <Num>{e.dateText}</Num> : W.notFound) },
     { key: "status", header: W.col.status, cell: (e) => W.editionStatus[e.status] },
     { key: "there", header: W.col.agenciesThere, cell: (e) => (e.agenciesThere > 0 ? <><Num>{e.agenciesThere}</Num> {W.presented}</> : <Muted>{e.past ? "0" : W.notPublished}</Muted>) },
@@ -189,12 +181,16 @@ export async function SeriesRecordPanel({ params }: { params: Promise<{ id: stri
 
 export type EditionTab = "overview" | "programme" | "exhibitors" | "attendees" | "meetings" | "outcome";
 const TAB_PATH: Record<EditionTab, string> = { overview: "", programme: "/programme", exhibitors: "/exhibitors", attendees: "/attendees", meetings: "/meetings", outcome: "/outcome" };
+/** Owner, 19 Nov 2026: Programme, Meetings and Outcome are switched off on the event page for now; their links open Overview. */
+const HIDDEN_TABS = new Set<EditionTab>(["programme", "meetings", "outcome"]);
+const SHOWN_TABS = (Object.keys(TAB_PATH) as EditionTab[]).filter((t) => !HIDDEN_TABS.has(t));
 
 export async function EditionRecordPanel({ params, tab, searchParams }: { params: Promise<{ id: string }>; tab: EditionTab; searchParams?: Promise<SearchParams> }) {
   const { id } = await params;
   const header = await getEditionHeader(id);
   if (!header) notFound();
   if ("seriesId" in header) redirect(`/events/series/${header.seriesId}`);
+  if (HIDDEN_TABS.has(tab)) redirect(`/events/${header.edition.id}`);
   const sp = searchParams ? await searchParams : {};
   const owners = header.canEdit ? await listOwnerOptions() : [];
   const { edition, series, participation: p } = header;
@@ -209,11 +205,19 @@ export async function EditionRecordPanel({ params, tab, searchParams }: { params
       <TextLink href={`/events/series/${series.id}`}>{W.seriesLink(series.name)}</TextLink>
     );
   const website = edition.url ?? series.website;
+  const editionTabs = (
+    <Tabs
+      label="Edition"
+      active={`${base}${TAB_PATH[tab]}`}
+      items={SHOWN_TABS.map((t) => ({ label: W.tabs[t], href: `${base}${TAB_PATH[t]}` }))}
+    />
+  );
+  // S-local-91: the Overview tab is the event page from board V15_EventPage.
+  if (tab === "overview") return <EditionPageV9 header={header} tabs={editionTabs} />;
   const partners = await getEditionPartners(edition.id);
 
   const body =
-    tab === "overview" ? await overviewTab(header, partners, sp)
-    : tab === "programme" ? await programmeTab(header)
+    tab === "programme" ? await programmeTab(header)
     : tab === "exhibitors" ? await exhibitorsTab(header)
     : tab === "attendees" ? await attendeesTab(header, sp)
     : tab === "meetings" ? await meetingsTab(header, owners)
@@ -261,7 +265,7 @@ export async function EditionRecordPanel({ params, tab, searchParams }: { params
       <Tabs
         label="Edition"
         active={`${base}${TAB_PATH[tab]}`}
-        items={(Object.keys(TAB_PATH) as EditionTab[]).map((t) => ({ label: W.tabs[t], href: `${base}${TAB_PATH[t]}` }))}
+        items={SHOWN_TABS.map((t) => ({ label: W.tabs[t], href: `${base}${TAB_PATH[t]}` }))}
       />
       {body}
     </>
@@ -274,302 +278,6 @@ async function exhibitorsOrPrevious(h: EditionHeader): Promise<{ rows: Exhibitor
   if (own.length > 0 || !h.previous) return { rows: own, label: h.edition.label, fromPrevious: false };
   return { rows: await getEditionExhibitors(h.previous.id), label: h.previous.label, fromPrevious: true };
 }
-
-type PartnerRows = Awaited<ReturnType<typeof getEditionPartners>>;
-
-function Pair({ label, value }: { label: string; value: ReactNode | null }) {
-  return (
-    <div className={st.pair}>
-      <Small>{label}</Small>
-      <span className={st.pairValue} data-empty={value === null ? "yes" : undefined}>
-        {value ?? W.notFound}
-      </span>
-    </div>
-  );
-}
-
-/** Overview (boards V10_EventPage / V10_EventPageISC): Details, call for speakers, overview, our accounts,
- * editions of the series; the side column starts at the top with Partners attending, then Speakers. */
-async function overviewTab(h: EditionHeader, partners: PartnerRows, sp: SearchParams) {
-  const p = h.participation;
-  const e = h.edition;
-  const now = new Date().toISOString().slice(0, 10);
-  const [ex, whyGo, user, extras, people] = await Promise.all([
-    exhibitorsOrPrevious(h),
-    getEventWhyGo([e.id]),
-    requireUser(),
-    getEditionExtras(e.id, h.series.id),
-    getEditionPeople(e.id),
-  ]);
-  const canWrite = user.tokenRole === "approver" || user.tokenRole === "admin";
-  const speakers = people.filter((x) => x.role === "speaker" || x.role === "panellist");
-  const rows: Array<[string, ReactNode]> = [
-    [W.col.goNoGo, goNoGo(p?.decision, p?.kind)],
-    [W.howTakePart, p?.kind ? W.kind[p.kind] : W.undecided],
-    [W.ownerLabel, p?.ownerName ?? <Muted>{W.notSet}</Muted>],
-    [W.budgetLabel, money(p?.budget ?? null, p?.currency ?? null) ?? <Muted>{W.notSet}</Muted>],
-  ];
-  if (p?.note) rows.push([W.noteLabel, p.note]);
-
-  const until = e.startDate ? daysUntil(e.startDate, now) : null;
-  const website = e.url ?? h.series.website;
-  const details = (
-    <Card
-      title={W8.details}
-      icon={<Icon name="events" size={16} />}
-      action={
-        h.canEdit ? (
-          <EditDetailsButton
-            editionId={e.id}
-            seriesId={h.series.id}
-            current={{ venue: e.venue, organiserEmail: e.organiserEmail, cfsDeadline: e.cfsDeadline, cfsUrl: e.cfsUrl, segments: h.series.segments }}
-          />
-        ) : undefined
-      }
-    >
-      <div className={st.detailGrid}>
-        <Pair
-          label={W8.dates}
-          value={
-            e.startDate ? (
-              <>
-                <Num>{dateRange(e.startDate, e.endDate)}</Num>
-                {until !== null && until >= 0 ? <Small> {W8.inDays(until)}</Small> : null}
-              </>
-            ) : (e.dateText ?? null)
-          }
-        />
-        <Pair label={W8.venue} value={e.venue} />
-        <Pair label={W8.city} value={place(e.city, e.countryCode) || null} />
-        <Pair label={W8.eventType} value={h.series.eventType ? W.eventType[h.series.eventType] : null} />
-        <Pair label={W8.organiser} value={h.organiserName && h.series.organiserAccountId ? <TextLink href={`/accounts/${h.series.organiserAccountId}`}>{h.organiserName}</TextLink> : null} />
-        <Pair label={W8.organiserEmail} value={e.organiserEmail ? <TextLink href={`mailto:${e.organiserEmail}`} external>{e.organiserEmail}</TextLink> : null} />
-        <Pair label={W8.website} value={website ? <TextLink href={website} external>{website.replace(/^https?:\/\//, "").replace(/\/$/, "")}</TextLink> : null} />
-        <Pair label={W8.status} value={W.editionStatus[e.status]} />
-        <Pair label={W8.segmentLabel} value={h.series.segments.length ? <SegmentTags segments={h.series.segments} /> : <Muted>{W8.segmentNotSet}</Muted>} />
-      </div>
-    </Card>
-  );
-
-  const cs = cfsState(e.cfsDeadline, e.cfsUrl, now);
-  const cfs = (
-    <section className={st.cfs} aria-label={W8.cfs}>
-      <div className={st.cfsText}>
-        <b>
-          {W8.cfs}:{" "}
-          {cs === "open" && e.cfsDeadline ? W8.cfsOpen(formatDay(e.cfsDeadline))
-          : cs === "closed" && e.cfsDeadline ? W8.cfsClosed(formatDay(e.cfsDeadline))
-          : cs === "open_no_date" ? W8.cfsNoDate
-          : W8.cfsNotFound}
-        </b>
-        {cs === "not_found" ? <Small>{W8.cfsNotFoundText}</Small> : null}
-      </div>
-      {e.cfsUrl ? (
-        <a className={kitStyles.btn} href={e.cfsUrl} target="_blank" rel="noreferrer noopener">
-          {cs === "closed" ? W8.openSpeakerPage : W8.applyToSpeak} ↗
-        </a>
-      ) : null}
-    </section>
-  );
-
-  const accountFilter = parseAccountFilter(sp.accounts);
-  const shownAccounts = extras.accounts.filter((r) => keepAccount(accountFilter, r));
-  const countryOf = await accountCountries(shownAccounts.map((r) => r.accountId));
-  const accountsHref = (f: string) => (f === "all" ? `/events/${e.id}` : `/events/${e.id}?accounts=${f}`);
-  const accountsTable = (
-    <DataTable
-      title={W8.accountsTitle}
-      icon={<Icon name="accounts" size={16} />}
-      caption={W8.accountsTitle}
-      howToRead={[
-        { term: W.col.account, text: "Every account in the app at this edition, through a contact (speaker, panellist) or as a company (exhibitor, sponsor, delegation). Pending review means it is known here only from rows nobody has kept yet. Partners are listed on the right." },
-        { term: W8.flagsCol, text: "Customer: a live customer in Argus or FlytForce. Open deal: an open deal in FlytForce or Argus. MQL: a Marketing Qualified Lead. Champion: one of its contacts is a Champion. Tier 1 or 2: a target account. With none of these, the cell shows its tier. The table lists customers first, then open deals, MQLs, champions and target accounts." },
-        { term: W8.role, text: "How the account's people or the account itself are listed at the edition." },
-        { term: W.col.contact, text: "How many of the account's people are listed at the edition." },
-      ]}
-      action={
-        <QuickViews
-          items={ACCOUNT_FILTERS.map((f) => ({
-            label: W8.accountsFilter[f],
-            href: accountsHref(f),
-            count: extras.accounts.filter((r) => keepAccount(f, r)).length,
-            active: f === accountFilter,
-          }))}
-        />
-      }
-      rows={shownAccounts}
-      rowKey={(r) => r.accountId}
-      columns={[
-        {
-          key: "account",
-          header: W.col.account,
-          cell: (r) => (
-            <Stack gap={1}>
-              <TextLink href={`/accounts/${r.accountId}`}>{r.name}</TextLink>
-              {countryOf.get(r.accountId) ? <Small>{countryName(countryOf.get(r.accountId) ?? "")}</Small> : null}
-              {r.pending ? <PendingReviewMark /> : null}
-            </Stack>
-          ),
-        },
-        {
-          key: "status",
-          header: W8.flagsCol,
-          help: W8.flagsHelp,
-          cell: (r) => (
-            <span className={st.tags}>
-              {r.isCustomer ? <Tag tone="leads">{W8.accountFlags.customer}</Tag> : null}
-              {r.hasOpenDeal ? <Tag tone="outreach">{W8.accountFlags.openDeal}</Tag> : null}
-              {r.isMql ? <Tag tone="leads">{W8.accountFlags.mql}</Tag> : null}
-              {r.hasChampion ? <Tag tone="contacts">{W8.accountFlags.champion}</Tag> : null}
-              {r.tier === 1 || r.tier === 2 ? <Tag tone="accounts">{W8.accountFlags.tier(r.tier)}</Tag> : null}
-              {/* Never a blank cell (owner, 18 Nov 2026: "what is status here?"): with no tag, say the tier. */}
-              {!r.isCustomer && !r.hasOpenDeal && !r.isMql && !r.hasChampion && r.tier !== 1 && r.tier !== 2 ? (
-                <Muted>{r.tier ? W8.accountFlags.tier(r.tier) : V7_LEAD_WORDS.tierShort(null)}</Muted>
-              ) : null}
-            </span>
-          ),
-        },
-        { key: "role", header: W8.role, cell: (r) => r.roles.map((x) => (EVENT_WORDS.appearanceRoles as Record<string, string>)[x] ?? (EVENT_WORDS.presenceRoles as Record<string, string>)[x] ?? x).join(", ") },
-        { key: "people", header: W.col.contact, align: "right", cell: (r) => <Num>{r.people}</Num> },
-      ]}
-      empty={<EmptyState title={accountFilter === "all" ? W8.noAccounts : W8.noAccountsFiltered} />}
-    />
-  );
-
-  const editionsTable = (
-    <DataTable
-      title={W8.editionsOf(h.series.name)}
-      icon={<Icon name="events" size={16} />}
-      caption={W8.editionsOf(h.series.name)}
-      action={<TextLink href={`/events/series/${h.series.id}`}>{W8.openSeries}</TextLink>}
-      rows={extras.editions}
-      rowKey={(r) => r.id}
-      columns={[
-        { key: "edition", header: W.col.edition, cell: (r) => (r.current ? <b>{r.label}</b> : <TextLink href={`/events/${r.id}`}>{r.label}</TextLink>) },
-        { key: "date", header: W.col.date, cell: (r) => (r.dateText ? <Num>{r.dateText}</Num> : <Muted>{W.notFound}</Muted>) },
-        { key: "speakers", header: W8.speakersTitle, align: "right", cell: (r) => <Num>{r.speakers}</Num> },
-        { key: "accounts", header: W8.seriesCol.accounts, align: "right", cell: (r) => <Num>{r.accounts}</Num> },
-        { key: "attending", header: W8.attending, cell: (r) => W8.attendingChoice[r.decision] },
-      ]}
-      howToRead={[
-        { term: W.col.edition, text: "Every edition of the series, newest first; this edition is in bold." },
-        { term: W.col.date, text: "The day the edition starts, or only its month or year when that is all that is known; Not found yet when nothing is." },
-        { term: W8.speakersTitle, text: "Speakers and panellists listed at the edition, each counted once." },
-        { term: W8.seriesCol.accounts, text: "Accounts in the app at the edition, through their people or listed as a company, each counted once." },
-        { term: W8.attending, text: "Whether we attend: Yes, Maybe, No, or Not set." },
-      ]}
-    />
-  );
-
-  const partnersCard = (
-    <Card title={W8.partnersAttending} icon={<Icon name="accounts" size={16} />} action={<TextLink href="/partners">{W8.openPartners}</TextLink>}>
-      {partners.length === 0 ? (
-        <Muted>{W8.noPartnerLong}</Muted>
-      ) : (
-        <div className={st.sideList}>
-          {partners.map((x) => (
-            // Owner, 18 Nov 2026: one clear row per partner: name and type on one line, its role and people under it.
-            <div key={x.partnerId} className={st.partnerRow}>
-              <div className={st.partnerRowHead}>
-                <Link href={`/partners/${x.partnerId}`} className={st.partnerName}>
-                  {x.name}
-                </Link>
-                <span className={st.partnerType}>{PARTNER_WORDS.types[x.type]}</span>
-              </div>
-              {x.roles.length ? <Small>{x.roles.map((r) => (EVENT_WORDS.presenceRoles as Record<string, string>)[r] ?? r).join(", ")}</Small> : null}
-              {x.people.map((pp) => (
-                <Small key={pp.personId}>
-                  <TextLink href={`/contacts/${pp.personId}`}>{pp.name}</TextLink>
-                  {`, ${(EVENT_WORDS.appearanceRoles as Record<string, string>)[pp.role] ?? pp.role}`}
-                </Small>
-              ))}
-            </div>
-          ))}
-        </div>
-      )}
-    </Card>
-  );
-
-  const speakersCard = (
-    <Card
-      title={
-        <>
-          {W8.speakersTitle} <Small>{speakers.length}</Small>
-        </>
-      }
-      icon={<Icon name="contacts" size={16} />}
-    >
-      {speakers.length === 0 ? (
-        <Muted>{W8.noSpeakers}</Muted>
-      ) : (
-        <div className={st.sideList}>
-          {speakers.slice(0, 8).map((x) => (
-            <div key={x.appearanceId} className={st.sideItem}>
-              <TextLink href={`/people/${x.personId}`}>{x.personName}</TextLink>
-              {x.accountName ? <Small>{x.accountName}</Small> : null}
-              {x.topic ? <span className={st.topic}>{x.topic}</span> : null}
-              {x.pending ? <PendingReviewMark /> : null}
-            </div>
-          ))}
-          {speakers.length > 8 ? <TextLink href={`/events/${e.id}/programme`}>{W8.allSpeakers(speakers.length)}</TextLink> : null}
-        </div>
-      )}
-    </Card>
-  );
-
-  return (
-    <div className={st.editionGrid}>
-      <div className={st.col}>
-        {details}
-        <EditionPendingCard editionId={e.id} editionTitle={h.title} />
-        {cfs}
-        <Section title={W8.overview} id="why-go" action={canWrite ? <WriteNowButton step="event_why_go" itemKey={e.id} /> : undefined}>
-          <AiText text={whyGo.get(e.id) ?? null} />
-        </Section>
-        <Section title={W.participation} id="participation">
-          <dl style={{ display: "grid", gridTemplateColumns: "minmax(0, 220px) minmax(0, 1fr)", gap: "var(--s2) var(--s4)", margin: 0 }}>
-            {rows.map(([k, v]) => (
-              <div key={k} style={{ display: "contents" }}>
-                <dt>
-                  <Muted>{k}</Muted>
-                </dt>
-                <dd style={{ margin: 0 }}>{v}</dd>
-              </div>
-            ))}
-          </dl>
-          {p?.decidedByName && p.decidedAt ? <Small>{W.decidedBy(p.decidedByName, formatDay(p.decidedAt))}</Small> : null}
-          <Small>{W.participationHelp}</Small>
-        </Section>
-        {accountsTable}
-        {editionsTable}
-      </div>
-      <aside className={st.col} aria-label={W8.partnersAttending}>
-        {partnersCard}
-        {speakersCard}
-        <Card
-          title={
-            <>
-              {W.exhibitorsIn(ex.label)} <Small>{ex.rows.length}</Small>
-            </>
-          }
-          icon={<Icon name="accounts" size={16} />}
-        >
-          <div className={st.sideList}>
-            {ex.rows.length === 0 ? <Muted>{W.noneKnownYet}</Muted> : null}
-            {ex.rows.slice(0, 6).map((r) => (
-              <div key={r.id} className={st.sideItem}>
-                <TextLink href={`/accounts/${r.accountId}`}>{r.accountName}</TextLink>
-                {r.pending ? <PendingReviewMark /> : null}
-              </div>
-            ))}
-            {ex.rows.length ? <TextLink href={`/events/${e.id}/exhibitors`}>{W.seeExhibitors}</TextLink> : null}
-          </div>
-        </Card>
-      </aside>
-    </div>
-  );
-}
-
 const PROGRAMME_ROLES = new Set(["speaker", "panellist", "organiser"]);
 
 async function programmeTab(h: EditionHeader) {

@@ -1,3 +1,4 @@
+import { SEGMENTS, type Segment } from "@/shared/segment";
 import { unstable_rethrow } from "next/navigation";
 import { selectAll } from "@/shared/paging";
 import "server-only";
@@ -95,6 +96,8 @@ const listParamsSchema = z.object({
   page: z.preprocess(first, z.coerce.number().int().min(1).max(10_000).catch(1)).default(1),
   pageSize: z.preprocess(first, z.coerce.number().int().min(1).max(MAX_PAGE_SIZE).catch(MAX_PAGE_SIZE)).default(MAX_PAGE_SIZE),
   showBlocked: z.preprocess((v) => first(v) === "1", z.boolean()).default(false),
+  /** S-local-107: All | DFR | SSP tabs (`?seg=`; owner, 20 Nov 2026). Not a filter chip: a tab, like Events. */
+  seg: optionalEnum(SEGMENTS),
 });
 
 /**
@@ -329,6 +332,7 @@ function applyListFilters<T extends Filterable<T>>(query: T, params: AccountList
     qy = qy.or(ors.join(","));
   }
   if (params.country) qy = qy.eq("country_code", params.country);
+  if (params.seg) qy = qy.eq("segment", params.seg);
   if (params.owner === "none") qy = qy.is("owner_user_id", null);
   else if (params.owner) qy = qy.eq("owner_user_id", params.owner);
   if (params.ids) qy = qy.in("account_id", params.ids);
@@ -454,22 +458,24 @@ export async function listAccounts(params: AccountListParams): Promise<AccountLi
   let page = params.page;
   // The count with hidden CRMs included runs beside the page (remediation plan Phase 5: one round trip, not two).
   const countHidden = !grouped && ctx.hidden.length > 0;
-  const [first, all] = await Promise.all([run(page), countHidden ? run(null, false) : Promise.resolve(null)]);
-  let result = first;
+  // S-local-95: the hidden count (only for the "N hidden" line) no longer holds up the rows: the owners and dock vendors
+  // below start as soon as the page is in, and the count is awaited beside them (it took ~1 s, the page ~0.6 s).
+  const allRead = countHidden ? run(null, false) : Promise.resolve(null);
+  let result = await run(page);
   // PGRST103: page past the end (e.g. after filters shrank the list) → first page.
   if (result.error?.code === "PGRST103" && page > 1) {
     page = 1;
     result = await run(page);
   }
   if (result.error) throw new Error(`Could not load accounts: ${result.error.message}`);
+
+  const rows = z.array(profileRowSchema).parse(result.data);
+  const [owners, vendors, all] = await Promise.all([ownerNames(), dockVendorsByAccount(supabase, rows.map((r) => r.account_id)), allRead]);
   let hiddenCount = 0;
   if (all) {
     if (all.error) throw new Error(`Could not count hidden accounts: ${all.error.message}`);
     hiddenCount = Math.max(0, (all.count ?? 0) - (result.count ?? 0));
   }
-
-  const rows = z.array(profileRowSchema).parse(result.data);
-  const [owners, vendors] = await Promise.all([ownerNames(), dockVendorsByAccount(supabase, rows.map((r) => r.account_id))]);
   const now = new Date();
   return {
     rows: rows.map((r) =>
@@ -1233,7 +1239,7 @@ export async function getAccountOverview(opts: { showBlocked: boolean; showCrm: 
  * Tier 1 · Tier 2 · All), for the scope country only, so a count never
  * depends on the other filters. One `head` count query per view.
  */
-export async function accountViewCounts(country: string | null): Promise<Record<"dock" | "flytforce" | "tier1" | "tier2" | "all", number | null>> {
+export async function accountViewCounts(country: string | null, segment: Segment | null = null): Promise<Record<"dock" | "flytforce" | "tier1" | "tier2" | "all", number | null>> {
   await requireUser();
   const supabase = await createClient();
   const none = { dock: null, flytforce: null, tier1: null, tier2: null, all: null };
@@ -1241,7 +1247,7 @@ export async function accountViewCounts(country: string | null): Promise<Record<
   // out except in the In FlytForce view).
   const hidden = await hiddenCrmSystems();
   const { data, error } = await supabase
-    .rpc("account_view_counts", { p_country: country ?? undefined, p_exclude_kinds: [...PARTNER_ACCOUNT_KINDS], p_hidden_crm: hidden })
+    .rpc("account_view_counts", { p_country: country ?? undefined, p_exclude_kinds: [...PARTNER_ACCOUNT_KINDS], p_hidden_crm: hidden, p_segment: segment ?? undefined })
     .maybeSingle();
   // A count is decoration: on a slow database the chips show without their numbers.
   if (error || !data) {

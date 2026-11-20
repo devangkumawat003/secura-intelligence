@@ -1,0 +1,2269 @@
+{
+ "series": [
+  {
+   "id": "fa9a65ec-5c82-4ff4-b4c1-b56d8fe73804",
+   "name": "Milestone Developer Summit",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "3cf6678d-2859-4632-9853-b3fa780fd66f",
+    "datesChecked": "not_on_page",
+    "note": "Milestone's events page (looked at, nothing listed) and the 2026 Hafnia event page; no 2027 date"
+   },
+   "website": {
+    "value": "https://cloud.mail.milestonesys.com/developer-summit-2026?epslanguage=en",
+    "item": "98b02729-a980-4ac0-8f0b-1d52b16b6811",
+    "status": "wrong_in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "f020ddbe-2bb0-413b-975d-35a616eb5ca1"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 98b02729, 3cf6678d"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "innovators, developers, and technology partners in video technology",
+   "audienceItem": "02859ce0-1f54-47dd-92de-8505d6d4b90a",
+   "problems": [
+    "website in app is a 2025 press release (02859ce0); the 2026 event page 98b02729 was added as website",
+    "2025 edition e3b2f0e9 has no dates and status expected although it was held (Copenhagen, 10 to 11 Nov 2025 per listing sites; saved page 73954e4e gives no dates)",
+    "Milestone speaker rows at the 2026 edition carry proof from other pages: Sebastian Döllner (row ba8dcbd1, page e6b87794 = Milestone Technology Day Poland 2025), Barry Norton (row 17936724, page f5a091c7 = Technology Day Romania 2025), Andrew Burnett (row 16185561, page ffcbb54c = PR Newswire XProtect release of 13 Mar 2026, a quote, not a talk). All three are on the 2026 agenda 98b02729, so the rows are true but the proof page is wrong"
+   ]
+  },
+  {
+   "id": "491c701d-8f4f-4ce0-97db-e192ed45385a",
+   "name": "Beredskabskonferencen",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "388f2138-ce83-4c5f-b16f-d69a255b9bab",
+    "year": 2027,
+    "start": "2027-06-09",
+    "end": "2027-06-10",
+    "city": "Odense",
+    "item": "9eea2680-366e-4f59-9c2e-3940771cd81f",
+    "datesChecked": "match",
+    "note": "9eea2680 names Odense Congress Center; venue added"
+   },
+   "website": {
+    "value": "https://danskeberedskaber.dk/beredskabskonferencen/",
+    "item": "61351f79-0afb-4e99-98a3-0659a1013900",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "61351f79-0afb-4e99-98a3-0659a1013900"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 61351f79, 9eea2680, 2e7a170f (2026 programme notice)"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Danish Emergency Management Agency",
+     "East Jutland Fire Service",
+     "Frederiksborg Fire & Rescue",
+     "Vejle Fire Service",
+     "Greater Copenhagen Fire Department"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Danish Emergency Management Agency",
+      "East Jutland Fire Service",
+      "Frederiksborg Fire & Rescue",
+      "Greater Copenhagen Fire Department"
+     ]
+    }
+   },
+   "audience": "the Danish fire and rescue sector: 'en beredskabsudstilling med faglige oplæg'; 'både danske og udenlandske udstillere og deltagere'",
+   "audienceItem": "9eea2680-366e-4f59-9c2e-3940771cd81f",
+   "problems": [
+    "cadence_mismatch flag is an artefact: the 2025 edition is missing from the app; the organiser says 'Hvert år' (61351f79)",
+    "2024 edition 1f86c717 is in Aalborg while 9eea2680 says the conference has been in Odense Congress Center 'siden 2017'; check the 2024 source",
+    "organiser site also lists 2028 on 7 to 8 June (outside the window, not loaded)"
+   ]
+  },
+  {
+   "id": "8fe8740f-1d72-405c-8999-b578d93ca6d0",
+   "name": "International Drone Show",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "36d1c13b-a940-4bec-93c6-0310a663cf98",
+    "year": 2027,
+    "start": "2027-06-02",
+    "end": "2027-06-03",
+    "city": "Odense",
+    "item": "8396f1e8-4668-4913-9ce2-e40d8e666d0f",
+    "datesChecked": "match",
+    "note": "also 0748816b: 'on 2 - 3 June 2027 at HCA Airport in Odense'"
+   },
+   "website": {
+    "value": "https://internationaldroneshow.com/",
+    "item": "8396f1e8-4668-4913-9ce2-e40d8e666d0f",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "8396f1e8-4668-4913-9ce2-e40d8e666d0f"
+   },
+   "cfs": {
+    "status": "found",
+    "url": "https://internationaldroneshow.com/join-us-in-shaping-ids-2027/",
+    "deadline": null,
+    "item": "e2d45d72-6b9a-49b1-a806-f562a6bb24fd"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Danish Defence Acquisition and Logistics Organisation (DALO/FMI)",
+     "Royal Danish Navy"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Danish Defence Acquisition and Logistics Organisation (DALO/FMI)",
+      "Royal Danish Navy"
+     ]
+    }
+   },
+   "audience": "end users, operators, authorities, defence stakeholders, researchers and industry decision-makers",
+   "audienceItem": "7fba5843-49d5-4889-8c78-bca42d8a2bfa",
+   "problems": [
+    "2027 edition url in app is the 2026 recap article (06dae6a2), not a 2027 page",
+    "exhibitor lists (2026 and 2027) and the programme load by script: partners not checkable (manual sources DK)"
+   ]
+  },
+  {
+   "id": "a3d4e8e2-6c13-42d3-9de3-698f8d30151a",
+   "name": "Harjumaa Omavalitsuspäev",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "c320cbd7-1862-4aa2-910e-989fe555c37b",
+    "datesChecked": "not_on_page",
+    "note": "hol.ee news and elvl.ee pages list up to the VI edition (30 Oct 2026)"
+   },
+   "website": {
+    "value": "https://www.hol.ee/",
+    "item": "c320cbd7-1862-4aa2-910e-989fe555c37b",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "f94b78b5-c5d0-4b5e-9c26-3773ddd468cd"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: c320cbd7, f94b78b5"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "local governments, the state and researchers ('kohalike omavalitsuste, riigi, teadlaste')",
+   "audienceItem": "c320cbd7-1862-4aa2-910e-989fe555c37b",
+   "problems": [
+    "2025 edition 90c14b0d has no dates and status expected; 8ae05884 says 26.09.2025 in Anija mõis",
+    "2026 edition 828b4c0c has no city; c320cbd7 says Maardu",
+    "low fit: a county local-government day (2026 theme health promotion)"
+   ]
+  },
+  {
+   "id": "dde782c7-f7f3-499c-80e2-7ce781959100",
+   "name": "Kiirabi Kevadkonverents",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "e0cb584b-6b14-4ffd-8d86-99defeb2e560",
+    "datesChecked": "not_on_page",
+    "note": "konverentsid page and the 2026 announcement 993db9bd; 2026 (30th) edition added as last edition"
+   },
+   "website": {
+    "value": "https://kiirabiliit.ee/konverentsid/",
+    "item": "e0cb584b-6b14-4ffd-8d86-99defeb2e560",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "e0cb584b-6b14-4ffd-8d86-99defeb2e560"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: e0cb584b, 993db9bd"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "ambulance staff and health care specialists across Estonia ('kiirabitöötajad ja tervishoiuvaldkonna spetsialistid üle Eesti')",
+   "audienceItem": "e0cb584b-6b14-4ffd-8d86-99defeb2e560",
+   "problems": [
+    "2026 edition c20d0469 added; the app filled city Tartu from the series (the page names only Vanemuise kontserdimaja); no date on the saved page (29 May 2026 seen on anest.ee, not saved)",
+    "low fit: clinical EMS conference"
+   ]
+  },
+  {
+   "id": "87759b07-5622-405a-aede-8e21a7fb1905",
+   "name": "Piirideta Piirihaldus",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "53b9faca-04ba-4288-83e4-f675c4f9f307",
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "70474188-a6f0-4959-8b2e-5b97daca9458",
+    "datesChecked": "not_on_page",
+    "note": "'The next Borderless Border Management Conference is being planned for 2027'; no date or city"
+   },
+   "website": {
+    "value": "https://www.sisekaitse.ee/en/events/borderless-border-management-2026",
+    "item": "70474188-a6f0-4959-8b2e-5b97daca9458",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "70474188-a6f0-4959-8b2e-5b97daca9458"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 70474188, 703e2f23"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": [
+     "drone_autonomy"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Police and Border Guard Board",
+     "Estonian Academy of Security Sciences",
+     "Ministry of the Interior of Estonia"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Police and Border Guard Board"
+     ]
+    }
+   },
+   "audience": "authorities, European institutions, research organisations, universities, innovative SMEs and larger technology providers",
+   "audienceItem": "70474188-a6f0-4959-8b2e-5b97daca9458",
+   "problems": [
+    "new 2027 edition 53b9faca got city Narva from the series; the page gives no city for 2027",
+    "English name of the series: Borderless Border Management Conference (Estonian Academy of Security Sciences)"
+   ]
+  },
+  {
+   "id": "2a860e81-3488-4583-9a7d-fd83ac49f207",
+   "name": "Sisekaitseakadeemia Teadusfestival",
+   "verdict": "closed",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "6733ad3d-a20e-4da7-bf58-af339918edde",
+    "year": 2027,
+    "start": "2027-05-19",
+    "end": "2027-05-19",
+    "city": null,
+    "item": "57fc6a2b-49d4-431f-9bbd-57d0de8f5b93",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.sisekaitse.ee/syndmused/sisekaitseakadeemia-teadusfestival-2026/",
+    "item": "6418f408-4894-4ede-96a4-0c255a553e32",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "57fc6a2b-49d4-431f-9bbd-57d0de8f5b93"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 6418f408, 57fc6a2b"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Estonian Academy of Security Sciences"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "'toob kokku tudengid, õppejõud, teadlased ja partnerasutuste kolleegid' (the academy's students, staff, researchers and partner agencies; no companies)",
+   "audienceItem": "6418f408-4894-4ede-96a4-0c255a553e32",
+   "problems": [
+    "academy research festival (3-minute student talks); not a market for Secura"
+   ]
+  },
+  {
+   "id": "0dcdaeb3-02ca-4b99-a149-8a46de251821",
+   "name": "MILESTONE TECHNOLOGY DAY EGYPT",
+   "verdict": "one_off",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "0502d09c-a5b7-466a-a3da-295be5e9005f",
+    "datesChecked": "not_on_page",
+    "note": "only the 2025 Technology Day Egypt found; a partner page lists a 'Milestone Technology Workshop' in Cairo, Oct 2026 (not saved, other name)"
+   },
+   "website": {
+    "value": null,
+    "item": "",
+    "status": "none_found"
+   },
+   "cadence": {
+    "value": "one_off",
+    "basis": "editions",
+    "item": "0502d09c-a5b7-466a-a3da-295be5e9005f"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 0502d09c"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "industry peers and experts in video technology",
+   "audienceItem": "0502d09c-a5b7-466a-a3da-295be5e9005f",
+   "problems": [
+    "Milestone organiser row at 2025 holds (pasted text of Milestone's own page 0502d09c)",
+    "no repeat found: one-off on present evidence"
+   ]
+  },
+  {
+   "id": "3f730cdd-6fc6-4a37-833b-9c834b67c7de",
+   "name": "Congreso Nacional sobre Aeronáutica Policial y Gestión del Espacio Aéreo",
+   "verdict": "duplicate",
+   "duplicateOf": "SeguCITY",
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "a02cff03",
+    "datesChecked": "not_on_page",
+    "note": "1st edition held inside SeguCITY 2025; no 2nd edition found"
+   },
+   "website": {
+    "value": "https://unijepol.eu/wp-content/uploads/2025/05/Programa-SeguCITY-2025-06.pdf",
+    "item": "3171774b-a482-4559-94da-20fb523e1248",
+    "status": "wrong_in_app"
+   },
+   "cadence": {
+    "value": null,
+    "basis": null,
+    "item": null
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: search only"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Valladolid City Council",
+     "Madrid City Council",
+     "Civil Guard",
+     "Badajoz City Council",
+     "A Coruña City Council",
+     "Mossos d'Esquadra (Catalan police)",
+     "Palma City Council",
+     "València City Council",
+     "Benalmádena City Council",
+     "Getafe City Council",
+     "Gijón City Council"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Civil Guard",
+      "Mossos d'Esquadra (Catalan police)"
+     ]
+    }
+   },
+   "audience": "",
+   "audienceItem": "",
+   "problems": [
+    "the congress ran 'en el marco de SeguCITY' 2025 (segucitydigital, search result); count it under SeguCITY",
+    "website in app is a programme PDF on unijepol.eu, not an organiser site"
+   ]
+  },
+  {
+   "id": "60c8edc1-2e76-41f9-adcc-30d8669db3be",
+   "name": "III Congreso Andaluz de Drones en Operaciones Policiales",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "8a026c57-311d-4b15-8977-b631c3796725",
+    "datesChecked": "not_on_page",
+    "note": "uasandalucia.es 2025 page; no V CADOP 2026 found in search"
+   },
+   "website": {
+    "value": "https://www.uasandalucia.es/index.php/2025/",
+    "item": "8a026c57-311d-4b15-8977-b631c3796725",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "8a026c57-311d-4b15-8977-b631c3796725"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 8a026c57"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Isla Cristina City Council",
+     "San Juan de Aznalfarache City Council",
+     "Granada City Council",
+     "National Police"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "National Police"
+     ]
+    }
+   },
+   "audience": "police drone units (IV Congreso Andaluz de Drones en Operaciones Policiales)",
+   "audienceItem": "8a026c57-311d-4b15-8977-b631c3796725",
+   "problems": [
+    "website in app is a 2024 blog post (0f650e26); the association's 2025 page added",
+    "series named 'III Congreso…' though it holds the IV (2025) edition"
+   ]
+  },
+  {
+   "id": "36c27b64-9384-4ffd-ab51-d181f1266aaf",
+   "name": "IV Jornadas Técnicas de Seguridad y Gestión de Emergencias en el Ámbito Portuario",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "ace21a15-4f1f-4f4a-8188-72020fa5aa58",
+    "datesChecked": "not_on_page",
+    "note": "Port of Tarragona press release and diariodelpuerto; next edition not announced"
+   },
+   "website": {
+    "value": null,
+    "item": "",
+    "status": "none_found"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "8fc58c88-437a-45b0-baa2-990673899bd4"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: ace21a15, 8fc58c88"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Port Authority of Tarragona",
+     "Port Authority of Castellón",
+     "Port Authority of A Coruña",
+     "Port Authority of Vigo",
+     "Catalonia Fire and Rescue Directorate (Bombers de la Generalitat)",
+     "Spanish State Ports",
+     "Port Authority of Bilbao",
+     "Port Authority of the Balearic Islands",
+     "Port Authority of Almería",
+     "Spanish Maritime Safety and Rescue Agency (Salvamento Marítimo)",
+     "Port Authority of Barcelona",
+     "Port Authority of Bay of Algeciras",
+     "Port Authority of Valencia"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Port Authority of Barcelona"
+     ]
+    }
+   },
+   "audience": "'todos los actores que intervienen en la respuesta a crisis' in ports (port authorities, Salvamento Marítimo, Bombers, ERCC)",
+   "audienceItem": "ace21a15-4f1f-4f4a-8188-72020fa5aa58",
+   "problems": [
+    "no event website: only Port of Tarragona news pages",
+    "cadence from 2 editions (2024, 2026) only"
+   ]
+  },
+  {
+   "id": "3f584ec1-3856-4dd1-a0fe-0041d48471a9",
+   "name": "Interpol Drone Expert Summit",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+    "datesChecked": "not_on_page",
+    "note": "IXES2026 page; no 2027 edition announced"
+   },
+   "website": {
+    "value": "https://www.uasnorway.no/ixes2026/",
+    "item": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "9cd9af85-3edd-46a1-a981-1a8db95f36d1"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: aaf3ae7c, 9cd9af85"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 10
+    },
+    "topics": [
+     "counter_drone",
+     "dfr",
+     "docked_drones",
+     "drone_autonomy",
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "DJI"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Swedish Police Authority",
+     "Swedish Customs"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Swedish Police Authority"
+     ]
+    }
+   },
+   "audience": "law enforcement agencies, defense specialists, critical infrastructure operators, and technology innovators",
+   "audienceItem": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+   "problems": [
+    "2026 edition (INTERPOL Unmanned Expert Summit 2026, Mongstad, 10 to 11 Jun) was missing; added 12be43dd",
+    "series country ES but the event moves (Chula Vista 2023, Florence TX 2024, Ávila 2025, Mongstad 2026); 2023 edition missing",
+    "registration restricted ('Restrictions applies for attendees'); Axon (competitor) spoke in 2026"
+   ]
+  },
+  {
+   "id": "797c5ade-44b5-4b28-b86f-7870e0e2ec15",
+   "name": "Jornada sobre Nuevas Tecnologías aplicadas a Drones",
+   "verdict": "one_off",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "9065f95f-ded7-4a94-a96e-c2411419abe3",
+    "datesChecked": "not_on_page",
+    "note": "'la primera Jornada'; no second edition found"
+   },
+   "website": {
+    "value": "https://www.alcobendas.org/es/noticia/alcobendas-acoge-la-primera-jornada-sobre-nuevas-tecnologias-y-drones-para-las-fuerzas-y",
+    "item": "9065f95f-ded7-4a94-a96e-c2411419abe3",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "one_off",
+    "basis": "editions",
+    "item": "9065f95f-ded7-4a94-a96e-c2411419abe3"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 9065f95f"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "DJI"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Madrid 112 Security and Emergencies Agency (ASEM)",
+     "Alcobendas City Council"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "security and emergency forces (fuerzas de seguridad y emergencias)",
+   "audienceItem": "9065f95f-ded7-4a94-a96e-c2411419abe3",
+   "problems": [
+    "DJI presenter row d834bc6c still pending review"
+   ]
+  },
+  {
+   "id": "27b04e21-af07-4024-adf7-8bdc08b6722c",
+   "name": "LocalDrone",
+   "verdict": "one_off",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "3f2113d7-816f-4156-9690-17e90f35afbf",
+    "datesChecked": "not_on_page",
+    "note": "organiser's own past-events list shows one LocalDrone (10 June 2026)"
+   },
+   "website": {
+    "value": "https://www.aptie.es/localdrone/",
+    "item": "dc837e8a-e705-4858-b606-9377f11ecaf4",
+    "status": "wrong_in_app"
+   },
+   "cadence": {
+    "value": "one_off",
+    "basis": "editions",
+    "item": "3f2113d7-816f-4156-9690-17e90f35afbf"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: dc837e8a, 3f2113d7"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Wolf Avoinic"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Madrid 112 Security and Emergencies Agency (ASEM)",
+     "Civil Guard",
+     "Las Rozas de Madrid City Council",
+     "Benalmádena City Council",
+     "Madrid City Council",
+     "Alcobendas City Council",
+     "Valencia Provincial Fire Consortium",
+     "Community of Madrid",
+     "Fire Service of the Community of Madrid"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Civil Guard",
+      "Community of Madrid",
+      "Fire Service of the Community of Madrid"
+     ]
+    }
+   },
+   "audience": "'representantes de cuerpos de seguridad y servicios de emergencia, tanto de ámbito local como regional'",
+   "audienceItem": "dc837e8a-e705-4858-b606-9377f11ecaf4",
+   "problems": [
+    "website in app is a dronexpo.es news article; organiser page aptie.es/localdrone/ added",
+    "partner name in app spelled 'Wolf Avoinic', page says 'Wolf Avionic'"
+   ]
+  },
+  {
+   "id": "dc28f25f-1ae6-40e0-8f5e-02f8c74aa0a7",
+   "name": "Security Forum",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "fd25d4d6-07b9-42b5-807a-36fdf0d49be4",
+    "datesChecked": "not_on_page",
+    "note": "home page shows only 2026; a Barcelona convention calendar lists 'SECURITY FORUM 2027' without dates (not saved)"
+   },
+   "website": {
+    "value": "https://securityforum.es/",
+    "item": "fd25d4d6-07b9-42b5-807a-36fdf0d49be4",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": null,
+    "basis": null,
+    "item": null
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: fd25d4d6"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones",
+     "security_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Genetec"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Genetec"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Mossos d'Esquadra (Catalan police)",
+     "Civil Guard",
+     "Ertzaintza (Basque police)",
+     "National Police",
+     "Barcelona City Council"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Mossos d'Esquadra (Catalan police)",
+      "Civil Guard",
+      "Ertzaintza (Basque police)",
+      "National Police"
+     ]
+    }
+   },
+   "audience": "security sector professionals, installers and brands ('Conecta con instaladores, marcas y profesionales')",
+   "audienceItem": "fd25d4d6-07b9-42b5-807a-36fdf0d49be4",
+   "problems": [
+    "cadence not proven: 'Tras 12 años' only"
+   ]
+  },
+  {
+   "id": "f7235568-2232-412c-9d1a-da78bbbadbfd",
+   "name": "Tecnosec DRONExpo",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "97522340-e6d1-417d-94bd-7a2dda06780d",
+    "datesChecked": "not_on_page",
+    "note": "home page shows 2026 only"
+   },
+   "website": {
+    "value": "https://www.tecnosec.es/",
+    "item": "97522340-e6d1-417d-94bd-7a2dda06780d",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "48ab9be6-06ee-427f-b25f-4152ba9468ed"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 97522340, 1d0439bc"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": [
+     "counter_drone",
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Wolf Avoinic"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Madrid City Council",
+     "Civil Guard",
+     "Sant Josep de sa Talaia Town Council",
+     "National Police",
+     "Military Emergencies Unit",
+     "Customs Surveillance Service"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Civil Guard",
+      "Sant Josep de sa Talaia Town Council",
+      "National Police",
+      "Customs Surveillance Service"
+     ]
+    }
+   },
+   "audience": "'Organismos públicos, Fuerzas y Cuerpos de Seguridad, Líderes de la industria'",
+   "audienceItem": "97522340-e6d1-417d-94bd-7a2dda06780d",
+   "problems": [
+    "2026 edition c127f34e is dated 6 to 6 Nov 2026; the official page says '5 - 6 noviembre 2026' (start should be 2026-11-05; the start_date detail already says so)"
+   ]
+  },
+  {
+   "id": "c18ed632-5440-428f-881f-411381e54e4f",
+   "name": "UNVEX",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "5c47667e-374c-410a-8a03-7b66b752c2e4",
+    "datesChecked": "not_on_page",
+    "note": "home page describes the tenth edition (Sep 2026) in the past tense"
+   },
+   "website": {
+    "value": "https://unvex.es/",
+    "item": "5c47667e-374c-410a-8a03-7b66b752c2e4",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "68fda0fe-6356-4be3-a2d0-378656522b21"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 5c47667e"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 7
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Ministry of Defence",
+     "Region of Murcia",
+     "Autonomous Community of the Canary Islands",
+     "National Police",
+     "Military Emergencies Unit",
+     "Civil Guard",
+     "Ministry of the Interior",
+     "San Javier City Council"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Ministry of Defence",
+      "National Police",
+      "Civil Guard"
+     ]
+    }
+   },
+   "audience": "'toda la comunidad de sistemas no tripulados'",
+   "audienceItem": "5c47667e-374c-410a-8a03-7b66b752c2e4",
+   "problems": [
+    "cadence 'annual' in app is doubtful: 9th edition June 2024 Barcelona (68fda0fe), 10th Sep 2026; no 2025 edition; the 2024 edition is not in the app",
+    "next edition is likely after 2027"
+   ]
+  },
+  {
+   "id": "3fa064e1-e25c-44d1-8c4c-8e71aa888a39",
+   "name": "jornada sobre el uso de drones en el sistema portuario",
+   "verdict": "one_off",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "464f70ee-f5c5-4755-b56b-67a8bce532be",
+    "datesChecked": "not_on_page",
+    "note": "the jornadas fed a drone guide Puertos del Estado published in 2026; no second jornada found"
+   },
+   "website": {
+    "value": "https://www.puertos.es/comunicacion/puertos-del-estado-organiza-en-tarragona-la-primera-jornada-sobre-el-uso-de-drones-en-el-sistema-portuario-de-interes-general",
+    "item": "5e532e81-b160-4624-b12c-ef58572d27e9",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "one_off",
+    "basis": "editions",
+    "item": "5e532e81-b160-4624-b12c-ef58572d27e9"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 5e532e81, 464f70ee"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Port Authority of Gijón",
+     "Port Authority of Tarragona",
+     "Port Authority of Valencia",
+     "Port Authority of Vilagarcia de Arousa",
+     "Port Authority of A Coruña",
+     "Port Authority of Barcelona"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Port Authority of Barcelona"
+     ]
+    }
+   },
+   "audience": "port authorities (sistema portuario de interés general)",
+   "audienceItem": "5e532e81-b160-4624-b12c-ef58572d27e9",
+   "problems": []
+  },
+  {
+   "id": "4e648a40-a3f1-45da-8405-256e2314d794",
+   "name": "SCEWC",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "9bc6cb24-4276-4b35-be44-7f6ff16f7fec",
+    "year": 2027,
+    "start": "2027-11-02",
+    "end": "2027-11-04",
+    "city": null,
+    "item": "c1a3f6c8-46ee-45b1-bb10-62515787b6af",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.smartcityexpo.com/",
+    "item": "c1a3f6c8-46ee-45b1-bb10-62515787b6af",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "fe9bc8f6-d475-42c0-b551-70ea42554c7e"
+   },
+   "cfs": {
+    "status": "found",
+    "url": "https://www.smartcityexpo.com/call-for-speakers/",
+    "deadline": null,
+    "item": "2d2c8321-937c-48da-b8f2-a87ebf7822b8",
+    "note": "'While the Call for Speakers is not yet open'"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Mossos d'Esquadra (Catalan police)",
+     "Bilbao City Council",
+     "Port Authority of Barcelona"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Mossos d'Esquadra (Catalan police)",
+      "Port Authority of Barcelona"
+     ]
+    }
+   },
+   "audience": "'corporate leaders, public representatives, entrepreneurs, experts, and academics'",
+   "audienceItem": "fe9bc8f6-d475-42c0-b551-70ea42554c7e",
+   "problems": [
+    "2027 edition has no city (Barcelona)",
+    "Milestone 2026 row 71242973 holds but the page speaks of the 'Project Hafnia team' (Milestone's) on community.hafnia.milestonesys.com",
+    "Genetec 2025 row (27ddeec7, pending) is on Dell's and Axis's stands, not its own",
+    "Genetec's events page listed SCEWC 2026 (Hall 2, #131) in the search index, but the saved copy 73856f65 no longer shows it: Genetec 2026 not loaded"
+   ]
+  },
+  {
+   "id": "7f9da0a3-dd16-4fd1-9b9e-48244712fbb1",
+   "name": "SEDEXPO",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "5e9f5a81-90e5-4d4f-9a6a-17a29f97e660",
+    "year": 2027,
+    "start": "2027-04-07",
+    "end": "2027-04-09",
+    "city": "Silleda",
+    "item": "ce6eed3c-5d3b-46dc-a4d9-861a085859d4",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.sedexpo.com/",
+    "item": "ce6eed3c-5d3b-46dc-a4d9-861a085859d4",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "1f061da0-2bc3-45b0-9907-15aa53c192ef"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: ce6eed3c, d7586e49, 1f061da0"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Provincial Council of Cáceres",
+     "Civil Guard",
+     "Valencian Regional Government",
+     "Catalonia Fire and Rescue Directorate (Bombers de la Generalitat)",
+     "Provincial Council of Ourense",
+     "Customs Surveillance Service",
+     "Galician Emergency Agency (AXEGA)",
+     "Autonomous Community of Galicia",
+     "Pontevedra Provincial Fire and Rescue Consortium",
+     "Galicia 061 Emergency Medical Foundation"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Civil Guard",
+      "Customs Surveillance Service",
+      "Galician Emergency Agency (AXEGA)"
+     ]
+    }
+   },
+   "audience": "the security, defence and emergencies sectors ('tres sectores sinérgicos')",
+   "audienceItem": "ce6eed3c-5d3b-46dc-a4d9-861a085859d4",
+   "problems": [
+    "cadence 'annual' in app is wrong: 2023, 2025, 2027 (fourth edition 2027, 1f061da0) = biennial"
+   ]
+  },
+  {
+   "id": "74cbd95d-f9a2-4423-a06b-9fc0418655b9",
+   "name": "conferencia anual del FEPSU",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "a68a2044-80ee-4907-935a-526c46e09e4b",
+    "year": 2026,
+    "start": "2026-12-14",
+    "end": "2026-12-15",
+    "city": "Murcia",
+    "item": "26c39961-befb-4866-9aaf-68ba35586078",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://fepsu.es/conferencia2026/",
+    "item": "26c39961-befb-4866-9aaf-68ba35586078",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "26c39961-befb-4866-9aaf-68ba35586078"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 26c39961"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [
+     "Bilbao City Council",
+     "Gandia City Council",
+     "Barcelona City Council",
+     "Murcia City Council"
+    ],
+    "last": [
+     "Xàbia City Council",
+     "Bilbao City Council",
+     "Santa Coloma de Gramenet City Council",
+     "Ponferrada City Council",
+     "Barcelona City Council",
+     "Madrid City Council",
+     "Lloret de Mar City Council",
+     "Dénia City Council",
+     "Provincial Council of Barcelona",
+     "Government of Catalonia",
+     "Gandia City Council",
+     "Cerdanyola del Vallès City Council"
+    ],
+    "tier12": {
+     "next": [
+      "Murcia City Council"
+     ],
+     "last": []
+    }
+   },
+   "audience": "cities' local security and coexistence ('retos y problemáticas de seguridad y convivencia que afectan a nuestras ciudades')",
+   "audienceItem": "26c39961-befb-4866-9aaf-68ba35586078",
+   "problems": []
+  },
+  {
+   "id": "c224dd92-435b-44fc-8b14-a07a5ad088ad",
+   "name": "Drone Seminar in Mikkeli",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "757b5f39-b0ff-4dea-8a1a-bde25669e12e",
+    "year": 2027,
+    "start": "2027-05-19",
+    "end": "2027-05-20",
+    "city": "Mikkeli",
+    "item": "4894f466-0337-491c-912c-fe1021891403",
+    "datesChecked": "added",
+    "note": "'19.-20.5.2027 Mikkeli Finland'"
+   },
+   "website": {
+    "value": "https://www.droneseminar.org/",
+    "item": "ea7c3d1e-8a59-4865-9f3f-6cd0ee945170",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "4894f466-0337-491c-912c-fe1021891403"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 4894f466, ea7c3d1e"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 12
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Mikkeli",
+     "Finnish Border Guard",
+     "Finnish Defence Forces"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Finnish Border Guard",
+      "Finnish Defence Forces"
+     ]
+    }
+   },
+   "audience": "'top industry experts share their insights on safety, knowledge, and education' on drones",
+   "audienceItem": "4894f466-0337-491c-912c-fe1021891403",
+   "problems": [
+    "run by Miksei under a regional development project ('Keula kohti Mikkeliä'): future editions depend on that funding"
+   ]
+  },
+  {
+   "id": "75b50cce-2782-4ca2-b549-ac02361e5a2e",
+   "name": "Pelastuspalveluseminaari",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "1faeec1c-4921-4ed3-a6b4-d3916e2854fe",
+    "datesChecked": "not_on_page",
+    "note": "home page and Vapepa event page d44683e4 (34th seminar, Oct 2026)"
+   },
+   "website": {
+    "value": "https://www.pelastuspalveluseminaari.fi/",
+    "item": "1faeec1c-4921-4ed3-a6b4-d3916e2854fe",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "1faeec1c-4921-4ed3-a6b4-d3916e2854fe"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 1faeec1c, d44683e4"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 2
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Ministry of the Interior",
+     "Lapin hyvinvointialue",
+     "Voluntary Rescue Service (Vapepa)",
+     "Finnish Red Cross",
+     "Vantaan ja Keravan hyvinvointialue",
+     "Lapland Rescue Department",
+     "HUS Group (Helsinki University Hospital)",
+     "Lapland Police Department",
+     "Lapland Border Guard District",
+     "National Emergency Supply Agency"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Ministry of the Interior",
+      "Voluntary Rescue Service (Vapepa)",
+      "Lapland Rescue Department",
+      "Lapland Border Guard District",
+      "National Emergency Supply Agency"
+     ]
+    }
+   },
+   "audience": "'kokoaa yhteen viranomaiset, järjestöt ja asiantuntijat'",
+   "audienceItem": "d44683e4-941c-4267-89e5-1f19f51cb3f2",
+   "problems": []
+  },
+  {
+   "id": "00204785-aac9-4476-b462-7e2940d2e3ea",
+   "name": "Pelastustoimen ajankohtaispäivät",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "23488437-eb1b-41d1-b820-b129d73d3d69",
+    "datesChecked": "not_on_page",
+    "note": "Satakunta 2026 page and intermin events page; a Satakunta rescue post says 2027 is in South Karelia (Facebook, not saved)"
+   },
+   "website": {
+    "value": "https://pelastustoimi.fi/satakunta/ajankohtaispaivat-2026/tietoa-tapahtumasta",
+    "item": "23488437-eb1b-41d1-b820-b129d73d3d69",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "cc3b7daf-590c-410a-8d16-2572adb41b6c"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 23488437, cc3b7daf"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Finnish Defence Forces Logistics Command",
+     "North Ostrobothnia Rescue Department",
+     "Ministry of the Interior",
+     "South Karelia Rescue Department"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Ministry of the Interior",
+      "South Karelia Rescue Department"
+     ]
+    }
+   },
+   "audience": "the rescue services, organised by the Ministry of the Interior with a host rescue department",
+   "audienceItem": "23488437-eb1b-41d1-b820-b129d73d3d69",
+   "problems": [
+    "website moves each year with the host rescue department; the 2026 page is also set on the 2025 edition"
+   ]
+  },
+  {
+   "id": "331e8403-96ad-4e60-b3fa-4c045b293848",
+   "name": "Pelastustoimen tutkimuspäivät",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "1ca53c48-d8d5-4839-b35d-64f1f58378ba",
+    "datesChecked": "not_on_page",
+    "note": "index lists up to 2026"
+   },
+   "website": {
+    "value": "https://www.pelastusopisto.fi/tutkimus-ja-kehitys/pelastustoimen-tutkimuspaivat/",
+    "item": "1ca53c48-d8d5-4839-b35d-64f1f58378ba",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "1ca53c48-d8d5-4839-b35d-64f1f58378ba"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 1ca53c48"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Ministry of the Interior",
+     "Finnish National Rescue Association"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Ministry of the Interior"
+     ]
+    }
+   },
+   "audience": "'eri näkökulmia edustavia tutkijoita' (rescue services researchers)",
+   "audienceItem": "1ca53c48-d8d5-4839-b35d-64f1f58378ba",
+   "problems": [
+    "2024 and 2025 editions carry the 2026 theme-sessions page as website"
+   ]
+  },
+  {
+   "id": "b0387d0c-62fd-4853-886e-11a559b51681",
+   "name": "Ensihoidon johtaminen",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "60b45296-3ef5-4ae2-b5c2-5ea37d400287",
+    "year": 2026,
+    "start": "2026-12-01",
+    "end": "2026-12-01",
+    "city": "Espoo",
+    "item": "30029624-6085-454d-9300-34ab89301dc3",
+    "datesChecked": "match",
+    "note": "Wayback copy of the Professio page"
+   },
+   "website": {
+    "value": null,
+    "item": "",
+    "status": "none_found"
+   },
+   "cadence": {
+    "value": null,
+    "basis": null,
+    "item": null
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 30029624"
+   },
+   "agenda": {
+    "next": "published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [
+     "Lapin hyvinvointialue",
+     "Pirkanmaan hyvinvointialue",
+     "Police University College"
+    ],
+    "last": [],
+    "tier12": {
+     "next": [
+      "Police University College"
+     ],
+     "last": []
+    }
+   },
+   "audience": "leaders of emergency medical services in the wellbeing services counties (hyvinvointialueet)",
+   "audienceItem": "30029624-6085-454d-9300-34ab89301dc3",
+   "problems": [
+    "no website in app: the Professio page is saved only as a Wayback copy, so the website detail cannot pass the site check",
+    "cadence unknown: 2026 reads as the first edition"
+   ]
+  },
+  {
+   "id": "f62ea87f-8104-4ec8-a7e4-df4fb5290655",
+   "name": "Palopäällystöpäivät",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "a125a944-5323-41d1-a63b-1745b223b8b6",
+    "year": 2027,
+    "start": "2027-04-13",
+    "end": "2027-04-15",
+    "city": "Tampere",
+    "item": "fecbc583-6858-45e1-80c6-1ed634faed9e",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://sppl.fi/ppp/",
+    "item": "fecbc583-6858-45e1-80c6-1ed634faed9e",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "fecbc583-6858-45e1-80c6-1ed634faed9e"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: fecbc583"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Western Uusimaa Rescue Department",
+     "Police University College",
+     "Ministry of the Interior",
+     "Etelä-Savon hyvinvointialue",
+     "Helsinki",
+     "Pirkanmaa Rescue Department",
+     "Helsinki City Rescue Department",
+     "Southwest Finland Rescue Department",
+     "Central Finland Rescue Department",
+     "Helsinki Police Department",
+     "South Karelia Rescue Department",
+     "North Savo Rescue Department",
+     "Kymenlaakso Rescue Department",
+     "Satakunta Rescue Department"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Police University College",
+      "Ministry of the Interior",
+      "Pirkanmaa Rescue Department",
+      "Helsinki City Rescue Department",
+      "Southwest Finland Rescue Department",
+      "South Karelia Rescue Department"
+     ]
+    }
+   },
+   "audience": "'satoja varautumisen ja pelastus- ja turvallisuusalan ammattilaisia sekä näiden sidosryhmiä'",
+   "audienceItem": "fecbc583-6858-45e1-80c6-1ed634faed9e",
+   "problems": []
+  },
+  {
+   "id": "b2cb0c81-4cd5-4e30-90b5-c8935c035f74",
+   "name": "Tulimeri",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "8eb75161-7ecf-45c4-8462-364a86f11bae",
+    "year": 2027,
+    "start": "2027-01-22",
+    "end": "2027-01-23",
+    "city": "Turku",
+    "item": "6627a184-9664-44c6-b6ce-87bfb35f8238",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.lspel.fi/tulimeri/",
+    "item": "6627a184-9664-44c6-b6ce-87bfb35f8238",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "6627a184-9664-44c6-b6ce-87bfb35f8238"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 6627a184"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Pirkanmaa Rescue Department"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Pirkanmaa Rescue Department"
+     ]
+    }
+   },
+   "audience": "the rescue sector of western Finland (Länsi-Suomen Pelastusalan liitto)",
+   "audienceItem": "6627a184-9664-44c6-b6ce-87bfb35f8238",
+   "problems": [
+    "2026 edition 39399678 has no website detail"
+   ]
+  },
+  {
+   "id": "966a1660-48cc-40cf-a91e-30868efeb7bb",
+   "name": "Turvallisuus",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "68d3323a-2b15-4e7a-a3dc-e82ffaae2d30",
+    "year": 2027,
+    "start": "2027-10-06",
+    "end": "2027-10-07",
+    "city": "Helsinki",
+    "item": "8e68f006-e536-4225-a521-e2d03b5d4e2f",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://turvallisuus.messukeskus.com/en/",
+    "item": "8e68f006-e536-4225-a521-e2d03b5d4e2f",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "8e68f006-e536-4225-a521-e2d03b5d4e2f"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 8e68f006"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Pirkanmaa Rescue Department"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Pirkanmaa Rescue Department"
+     ]
+    }
+   },
+   "audience": "'professionals and authorities in the fire and rescue industry'",
+   "audienceItem": "8e68f006-e536-4225-a521-e2d03b5d4e2f",
+   "problems": [
+    "cadence 'annual' in app: editions 2025 and 2027 only = biennial (no 'every two years' words found)"
+   ]
+  },
+  {
+   "id": "0f58bb9f-a1a1-4739-bf86-2744db8df971",
+   "name": "Viranomaispäivät",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "e2a7b283-ce76-419d-b9c0-365eecdfa982",
+    "year": 2027,
+    "start": "2027-09-30",
+    "end": "2027-09-30",
+    "city": "Espoo",
+    "item": "b0c69ce5-5af7-48cf-b1ab-fd5e0a82099b",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://professio.fi/tuote/viranomaispaivat/",
+    "item": "98c650c4-c54b-44f6-9dcc-04c7bf7eb742",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "98c650c4-c54b-44f6-9dcc-04c7bf7eb742"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 98c650c4, b0c69ce5"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Criminal Sanctions Agency",
+     "Finnish Customs",
+     "FinnHEMS",
+     "Päijät-Häme Rescue Department"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "authorities in 'ensihoito, pelastus, poliisi, tulli, rajavartiolaitoksen, puolustusvoimien tai sosiaalihuollon' roles",
+   "audienceItem": "98c650c4-c54b-44f6-9dcc-04c7bf7eb742",
+   "problems": [
+    "organiser is Professio, a commercial seminar company (paid ticket 575 to 675 EUR)"
+   ]
+  }
+ ]
+}

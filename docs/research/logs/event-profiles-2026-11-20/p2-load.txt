@@ -1,0 +1,237 @@
+DRY RUN
+event oo26: "OCHRANA OBYVATELSTVA 2026" 2026 Ostrava 2026-02-04→2026-02-05
+SKIP event dsd27: "Defence and Security Day" not on page 9aff1ae5-1377-45ee-a501-daf83b578e09
+SKIP event fff26: "Future Forces Forum" not on page 3f4dadb4-d182-43c9-ab20-a9bcd411e66f
+person František Paulus: new @ Fire Rescue Service of the Czech Republic as "ředitel Institutu ochrany obyvatelstva Generálního ředitelství HZS ČR" · verified now
+appearance paulus @ oo26 as speaker: Koncepce ochrany obyvatelstva do roku 2030 · "kterou v Ostravě představil František Paulus, ředitel Institutu ochran"
+presence Fire Rescue Service of the Czech Republic @ oo26 as presenter: "kterou v Ostravě představil František Paulus, ředitel Institutu ochran"
+presence Fire Rescue Service of the Czech Republic @ fff26 as presenter: "Fire Rescue Service of the Czech Republic"
+presence Police of the Czech Republic @ fff26 as delegation: "Annual Police Conference – Hosted by the Police Presidium of the Czech"
+DRY RUN
+event oo26: "OCHRANA OBYVATELSTVA 2026" 2026 Ostrava 2026-02-04→2026-02-05
+event dsd27: "Security and Defence Day" 2027 Praha 2027-10-02→2027-10-03
+event fff26: "FUTURE FORCES FORUM" 2026  (no dates on the page)
+person František Paulus: new @ Fire Rescue Service of the Czech Republic as "ředitel Institutu ochrany obyvatelstva Generálního ředitelství HZS ČR" · verified now
+appearance paulus @ oo26 as speaker: Koncepce ochrany obyvatelstva do roku 2030 · "kterou v Ostravě představil František Paulus, ředitel Institutu ochran"
+presence Fire Rescue Service of the Czech Republic @ oo26 as presenter: "kterou v Ostravě představil František Paulus, ředitel Institutu ochran"
+presence Fire Rescue Service of the Czech Republic @ fff26 as presenter: "Fire Rescue Service of the Czech Republic"
+presence Police of the Czech Republic @ fff26 as delegation: "Annual Police Conference – Hosted by the Police Presidium of the Czech"
+WRITE
+ADDED event OCHRANA OBYVATELSTVA 2026 · dates 2026-02-04→2026-02-05
+ADDED event Security and Defence Day 2027 · dates 2027-10-02→2027-10-03
+FOUND event 2026
+ADDED František Paulus @ Fire Rescue Service of the Czech Republic as "ředitel Institutu ochrany obyvatelstva Generálního ředitelství HZS ČR" (verified now)
+ADDED appearance paulus @ oo26 as speaker (pending review)
+ADDED presence Fire Rescue Service of the Czech Republic @ oo26 as presenter (pending review)
+ADDED presence Fire Rescue Service of the Czech Republic @ fff26 as presenter (pending review)
+ADDED presence Police of the Czech Republic @ fff26 as delegation (pending review)
+DRY RUN
+would set IDET 2027 [36fe919e 2027-05-26→2027-05-28] (was no dates) · page 33bcd36d: "26.–28. 5. 2027"
+would set Konference Emergency 2026 [ce0f433b 2026-05-20→2026-05-21] (was no dates) · page 62eb5aef: "20. - 21. května 2026"
+would set Ochrana obyvatelstva 2027 [5607ab9f 2027-02-03→2027-02-04] (was no dates) · page f2f8066e: "3. - 4. únor 2027"
+would set Future Forces Forum 2028 [483424ce 2028-10-18→2028-10-20] (was 2028-10-18→2028-10-20) · page 3b5be53a: "18–20 OCTOBER 2028 · PRAGUE"
+DRY RUN SUMMARY: 4 rows · would set 4 · skipped 0
+/Users/flytbasemacbookm5-1/Git/secura-intelligence/node_modules/@supabase/auth-js/src/lib/fetch.ts:235
+    throw new AuthRetryableFetchError(_getErrorMessage(e), 0)
+          ^
+
+AuthRetryableFetchError: fetch failed
+    at _handleRequest (/Users/flytbasemacbookm5-1/Git/secura-intelligence/node_modules/@supabase/auth-js/src/lib/fetch.ts:235:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async _request (/Users/flytbasemacbookm5-1/Git/secura-intelligence/node_modules/@supabase/auth-js/src/lib/fetch.ts:200:16)
+    at async SupabaseAuthClient.signInWithPassword (/Users/flytbasemacbookm5-1/Git/secura-intelligence/node_modules/@supabase/auth-js/src/GoTrueClient.ts:1243:15)
+    at async <anonymous> (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-edition-figures.mts:32:28) {
+  __isAuthError: true,
+  status: 0,
+  code: undefined
+}
+
+Node.js v24.21.0
+
+
+4 figures · 4 pass the checks · 0 skipped · dry run (add --write)
+WRITE
+SET IDET 2027 [36fe919e 2027-05-26→2027-05-28] (was no dates) · page 33bcd36d
+SET Konference Emergency 2026 [ce0f433b 2026-05-20→2026-05-21] (was no dates) · page 62eb5aef
+SET Ochrana obyvatelstva 2027 [5607ab9f 2027-02-03→2027-02-04] (was no dates) · page f2f8066e
+SET Future Forces Forum 2028 [483424ce 2028-10-18→2028-10-20] (was 2028-10-18→2028-10-20) · page 3b5be53a
+WRITE SUMMARY: 4 rows · set 4 · skipped 0
+
+
+4 figures · 4 pass the checks · 0 skipped · 4 written Pending review
+DRY RUN
+event fkb25: "Fachkongress Forschung für den Bevölkerungsschutz" 2025 Bonn 2025-02-05→2025-02-07
+event is26: "INTERSCHUTZ" 2026  (no dates on the page)
+person Fritz Pickhardt: EXISTS → link @ Federal Agency for Technical Relief (THW) as "null" · verified now
+appearance pickhardt @ is26 as speaker: Information Over Imagery - Transforming UAV Training in Civil Defense · "**Fritz Pickhardt** Bundesanstalt Technisches Hilfswerk (THW)"
+presence Federal Agency for Technical Relief (THW) @ is26 as presenter: "**Fritz Pickhardt** Bundesanstalt Technisches Hilfswerk (THW)"
+DRY RUN
+would set HUSUM WIND 2025 [1114cd3b 2025-09-16→2025-09-19] (was no dates) · page b08414fe: "Vom 16. bis 19. September 2025"
+would set Perimeter Protection 2025 [fdbaaebd 2025-01-14→2025-01-16] (was no dates) · page 5df53110: "Vom 14. bis 16. Januar 2025 fand die 8. Perimeter Protection, die Fachmesse für Perimeterschutz, Zauntechnik und Gebäudesicherheit in Nürnberg statt"
+would set Fachkongress für Forschung im Bevölkerungsschutz 2027 [ce3f3126 2027-01-27→2027-01-29] (was 2027-01-27→2027-01-29) · page f6d5b737: "Der kommende Kongress wird vom 27. Januar bis 29. Januar 2027 im World Conference Center Bonn stattfinden."
+would set Perimeter Protection 2027 [6e2685d1 2027-01-19→2027-01-21] (was 2027-01-19→2027-01-21) · page 5df53110: "Die nächste Perimeter Protection findet vom 19. bis 21. Januar 2027 am Messezentrum Nürnberg statt."
+would set European Police Congress 2027 [44a6ad6b 2027-04-20→2027-04-21] (was 2027-04-20→2027-04-21) · page d39c8c1e: "zieht der Kongress am 20. und 21. April 2027 eine erste Zwischenbilanz"
+would set HUSUM WIND 2027 [24c9c5a5 2027-09-14→2027-09-17] (was 2027-09-14→2027-09-17) · page eaa88693: "Vom 14.–17. September 2027 zeigen rund 600 Aussteller"
+would set XPONENTIAL Europe 2027 [106f0a0c 2027-03-16→2027-03-18] (was 2027-03-16→2027-03-18) · page bc1b0ac5: "The next XPONENTIAL Europe will be held in Düsseldorf from 16 to 18 March 2027."
+would set INTERSCHUTZ 2030 [d53fc34f 2030-05-20→2030-05-25] (was 2030-05-20→2030-05-25) · page c3bfdc74: "20\. - 25. Mai 2030 \| Hannover"
+DRY RUN SUMMARY: 8 rows · would set 8 · skipped 0
+WRITE
+ADDED event Fachkongress Forschung für den Bevölkerungsschutz 2025 · dates 2025-02-05→2025-02-07
+FOUND event 2026
+LINKED Fritz Pickhardt (existing contact) · already works @ Federal Agency for Technical Relief (THW)
+ADDED appearance pickhardt @ is26 as speaker (pending review)
+ADDED presence Federal Agency for Technical Relief (THW) @ is26 as presenter (pending review)
+WRITE
+SET HUSUM WIND 2025 [1114cd3b 2025-09-16→2025-09-19] (was no dates) · page b08414fe
+SET Perimeter Protection 2025 [fdbaaebd 2025-01-14→2025-01-16] (was no dates) · page 5df53110
+SET Fachkongress für Forschung im Bevölkerungsschutz 2027 [ce3f3126 2027-01-27→2027-01-29] (was 2027-01-27→2027-01-29) · page f6d5b737
+SET Perimeter Protection 2027 [6e2685d1 2027-01-19→2027-01-21] (was 2027-01-19→2027-01-21) · page 5df53110
+SET European Police Congress 2027 [44a6ad6b 2027-04-20→2027-04-21] (was 2027-04-20→2027-04-21) · page d39c8c1e
+SET HUSUM WIND 2027 [24c9c5a5 2027-09-14→2027-09-17] (was 2027-09-14→2027-09-17) · page eaa88693
+SET XPONENTIAL Europe 2027 [106f0a0c 2027-03-16→2027-03-18] (was 2027-03-16→2027-03-18) · page bc1b0ac5
+SET INTERSCHUTZ 2030 [d53fc34f 2030-05-20→2030-05-25] (was 2030-05-20→2030-05-25) · page c3bfdc74
+WRITE SUMMARY: 8 rows · set 8 · skipped 0
+/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-edition-figures.mts:54
+  if (error) throw new Error(`editions of ${ev.series}: ${error.message}`);
+                   ^
+
+Error: editions of Fachkongress für Forschung im Bevölkerungsschutz: invalid input syntax for type uuid: "Fachkongress für Forschung im Bevölkerungsschutz"
+    at resolveEvent (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-edition-figures.mts:54:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-edition-figures.mts:96:45)
+
+Node.js v24.21.0
+
+
+5 figures · 5 pass the checks · 0 skipped · dry run (add --write)
+
+
+5 figures · 5 pass the checks · 0 skipped · 5 written Pending review
+DRY RUN
+event bk27: "Beredskabskonferencen" 2027  2027-06-09→2027-06-10
+DRY RUN
+would set International Drone Show 2027 [36d1c13b 2027-06-02→2027-06-03] (was 2027-06-02→2027-06-03) · page 06dae6a2: "Next year’s International Drone Show is already on the calendar and will take place on 2–3 June 2027."
+DRY RUN SUMMARY: 1 rows · would set 1 · skipped 0
+
+
+1 figures · 1 pass the checks · 0 skipped · dry run (add --write)
+WRITE
+ADDED event Beredskabskonferencen 2027 · dates 2027-06-09→2027-06-10
+WRITE
+SET International Drone Show 2027 [36d1c13b 2027-06-02→2027-06-03] (was 2027-06-02→2027-06-03) · page 06dae6a2
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+
+
+1 figures · 1 pass the checks · 0 skipped · 1 written Pending review
+DRY RUN
+event tf26: "Sisekaitseakadeemia teadusfestival" 2026  2026-05-13→2026-05-13
+event tf27: "Sisekaitseakadeemia teadusfestival" 2027  2027-05-19→2027-05-19
+person Kuno Tammearu: EXISTS → link @ Estonian Academy of Security Sciences as "rektor" · verified now
+person Reet Kasepalu: EXISTS → link @ Estonian Academy of Security Sciences as "teadur" · verified now
+person Riin Tamm: new @ Estonian Academy of Security Sciences as "teadusprorektor" · verified now
+appearance tammearu @ tf26 as speaker: avakõne · "Festivali külalisi tervitas sütitava avakõnega rektor Kuno Tammearu"
+appearance kasepalu @ tf26 as panellist: moderator: teadusfestival · "sujuvaks tervikuks moderaatorirollis teadur Reet Kasepalu"
+appearance tamm @ tf26 as organiser: teadusfestivali idee algataja ja peakorraldaja · "teadusfestivali idee algataja ja sündmuse üks peakorraldajaid, teadusp"
+
+
+1 figures · 1 pass the checks · 0 skipped · dry run (add --write)
+WRITE
+FOUND event 2026 · dates 2026-05-13→2026-05-13
+ADDED event Sisekaitseakadeemia teadusfestival 2027 · dates 2027-05-19→2027-05-19
+LINKED Kuno Tammearu (existing contact) · already works @ Estonian Academy of Security Sciences
+LINKED Reet Kasepalu (existing contact) · already works @ Estonian Academy of Security Sciences
+ADDED Riin Tamm @ Estonian Academy of Security Sciences as "teadusprorektor" (verified now)
+ADDED appearance tammearu @ tf26 as speaker (pending review)
+ADDED appearance kasepalu @ tf26 as panellist (pending review)
+ADDED appearance tamm @ tf26 as organiser (pending review)
+
+
+1 figures · 1 pass the checks · 0 skipped · 1 written Pending review
+DRY RUN
+would set Congreso de Profesionales de Seguridad COPROSEG 2026 [ecd45c7f 2026-05-22→2026-05-22] (was no dates) · page c3bb2f22: "La Universidad de Alicante acoge el próximo 22 de mayo el I Congreso de Profesionales de Seguridad COPROSEG 2026"
+SKIP 3811ba1e 2026-04-09→2026-04-09: edition not found
+would set jornada sobre el uso de drones en el sistema portuario 2025 [d21b7d1a 2025-11-12→2025-11-12] (was no dates) · page 5093d3fd: "12 de Noviembre de 2025"
+would set SEDEXPO 2025 [1327a484 2025-03-26→2025-03-28] (was no dates) · page 398ff67d: "se celebrará del 26 al 28 de marzo en la Feira Internacional de Galicia Abanca, en Silleda, Pontevedra"
+would set SEDEXPO 2027 [5e9f5a81 2027-04-07→2027-04-09] (was 2027-04-07→2027-04-09) · page ce6eed3c: "SILLEDA - GALICIA - ESPAÑA 7-9 de abril de 2027"
+would set conferencia anual del FEPSU 2026 [a68a2044 2026-12-14→2026-12-15] (was 2026-12-14→2026-12-15) · page 26c39961: "los próximos días 14 y 15 de diciembre en Murcia"
+would set IV Jornadas Técnicas de Seguridad y Gestión de Emergencias en el Ámbito Portuario 2026 [bb00d657 2026-10-14→2026-10-14] (was 2026-10-14→2026-10-14) · page dcd39ea5: "El Port de Tarragona acogerá el próximo 14 de octubre las IV Jornadas Técnicas de Seguridad y Gestión de Emergencias en el Ámbito Portuario"
+would set LocalDrone 2026 [a9ced23d 2026-06-10→2026-06-10] (was 2026-06-10→2026-06-10) · page 81cdd152: "**10 de junio de 2026.-**El HUB232 de Las Rozas acoge hoy la jornada"
+DRY RUN SUMMARY: 8 rows · would set 7 · skipped 1
+
+
+7 figures · 7 pass the checks · 0 skipped · dry run (add --write)
+WRITE
+SET Congreso de Profesionales de Seguridad COPROSEG 2026 [ecd45c7f 2026-05-22→2026-05-22] (was no dates) · page c3bb2f22
+SET Jornada sobre Nuevas Tecnologías aplicadas a Drones 2026 [3811ba1e 2026-04-09→2026-04-09] (was no dates) · page 815314e8
+SET jornada sobre el uso de drones en el sistema portuario 2025 [d21b7d1a 2025-11-12→2025-11-12] (was no dates) · page 5093d3fd
+SET SEDEXPO 2025 [1327a484 2025-03-26→2025-03-28] (was no dates) · page 398ff67d
+SET SEDEXPO 2027 [5e9f5a81 2027-04-07→2027-04-09] (was 2027-04-07→2027-04-09) · page ce6eed3c
+SET conferencia anual del FEPSU 2026 [a68a2044 2026-12-14→2026-12-15] (was 2026-12-14→2026-12-15) · page 26c39961
+SET IV Jornadas Técnicas de Seguridad y Gestión de Emergencias en el Ámbito Portuario 2026 [bb00d657 2026-10-14→2026-10-14] (was 2026-10-14→2026-10-14) · page dcd39ea5
+SET LocalDrone 2026 [a9ced23d 2026-06-10→2026-06-10] (was 2026-06-10→2026-06-10) · page 81cdd152
+WRITE SUMMARY: 8 rows · set 8 · skipped 0
+
+
+7 figures · 7 pass the checks · 0 skipped · 7 written Pending review
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event scewc25: "Smart City Expo World Congress" 2025 Barcelona, ES (no dates) · page 27ddeec7 · joins series "SCEWC" (named in the file)
+  presence Genetec as exhibitor (booth pavilion 2 – booth 131) · page 27ddeec7: "the manufacturer Genetec will participate with Dell (pavilion 2 – booth 131) y A"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: SCEWC) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+DRY RUN
+partner Securiton → account [730533f9-e71a-4511-9057-734a069755e2]
+SKIP event et26: "Enforce Tac" not on page 52df704b or its second pages
+
+DRY RUN SUMMARY: 1 editions in the file · would load 0 (new series 0, joined an existing series 0) · presences 0 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+DRY RUN
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+event alc26: "Jornada sobre Nuevas Tecnologías aplicadas a Drones" 2026 Alcobendas, ES (no dates) · page d834bc6c · joins series "Jornada sobre Nuevas Tecnologías aplicadas a Drones" (named in the file)
+  presence DJI as presenter · page d834bc6c: "contó con la colaboración de DJI Enterprise y MCR, su Master Distributor para Es"
+  person Eduardo Vales: NEW contact @ DJI as "Especialista en Seguridad Pública" · appears as speaker: capacidades tecnológicas, operación remota, gestión de flotas y coordinación de equipos · page d834bc6c
+  person Luis Felipe Aguirre: NEW contact @ DJI as "Especialista en Soluciones Geoespaciales y de Información Geográfica" · appears as speaker: capacidades tecnológicas, operación remota, gestión de flotas y coordinación de equipos · page d834bc6c
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Jornada sobre Nuevas Tecnologías aplicadas a Drones) · presences presenter 1 · people 2 new, 0 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+DRY RUN
+partner Securiton → account [730533f9-e71a-4511-9057-734a069755e2]
+event et26: "Enforce Tac" 2026 Nürnberg, DE (no dates) · page 48c81a61 · joins series "Enforce Tac" (named in the file)
+  presence Securiton as presenter · page 52df704b: "Im Mittelpunkt steht das Dome-Security-Konzept von Securiton"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Enforce Tac) · presences presenter 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+FOUND event scewc25: SCEWC 2025 [d73028eb-acbb-408b-95be-d0714af828f2] · from "Smart City Expo World Congress"
+  ADDED presence Genetec as exhibitor (booth pavilion 2 – booth 131) · page 27ddeec7: "the manufacturer Genetec will participate with Dell (pavilion 2 – booth 131) y A" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: SCEWC) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+partner Securiton → account [730533f9-e71a-4511-9057-734a069755e2]
+FOUND event et26: Enforce Tac 2026 [e4ab9bd8-592d-4c04-bc2c-8eb55fe0aadd] · from "Enforce Tac"
+  ADDED presence Securiton as presenter · page 52df704b: "Im Mittelpunkt steht das Dome-Security-Konzept von Securiton" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Enforce Tac) · presences presenter 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+FOUND event alc26: Jornada sobre Nuevas Tecnologías aplicadas a Drones 2026 [3811ba1e-d9a5-489a-a6ed-285a253702eb] · from "Jornada sobre Nuevas Tecnologías aplicadas a Drones"
+  ADDED presence DJI as presenter · page d834bc6c: "contó con la colaboración de DJI Enterprise y MCR, su Master Distributor para Es" (pending review)
+  CREATE person Eduardo Vales → [16147655-2e0e-4617-99ff-408e511400b4] @ DJI as "Especialista en Seguridad Pública" · page d834bc6c
+    ADDED appearance Eduardo Vales as speaker (pending review) · "Eduardo Vales, Especialista en Seguridad Pública y Luis Felipe Aguirre"
+  CREATE person Luis Felipe Aguirre → [afe944c2-b101-411d-bd86-5a7571fd778a] @ DJI as "Especialista en Soluciones Geoespaciales y de Información Geográfica" · page d834bc6c
+    ADDED appearance Luis Felipe Aguirre as speaker (pending review) · "Luis Felipe Aguirre, Especialista en Soluciones Geoespaciales y de Inf"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Jornada sobre Nuevas Tecnologías aplicadas a Drones) · presences presenter 1 · people 2 new, 0 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+DRY RUN
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+event is26: "INTERSCHUTZ" 2026 Hannover, DE (no dates) · page a61bd8d0 · joins series "INTERSCHUTZ" (named in the file)
+  presence DJI as exhibitor · page 815c065d: "Visit us for live demos & expert talks — see how drone workflows enhance emergen"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: INTERSCHUTZ) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+FOUND event is26: INTERSCHUTZ 2026 [58947f4a-9245-487a-af5d-a4027c83f6a1] · from "INTERSCHUTZ"
+  ADDED presence DJI as exhibitor · page 815c065d: "Visit us for live demos & expert talks — see how drone workflows enhance emergen" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: INTERSCHUTZ) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+SET SCEWC 2025 [d73028eb 2025-11-04→2025-11-06] (was no dates) · page 27ddeec7
+WRITE SUMMARY: 1 rows · set 1 · skipped 0

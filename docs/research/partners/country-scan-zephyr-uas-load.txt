@@ -1,0 +1,10 @@
+WRITE
+partner Zephyr UAS → account [5f421926-1ef3-42d2-95c4-6c2999ba9137]
+FOUND event drx24: Drontex 2024 [36c61169-9f0a-4385-ad9b-2617f0e3f816] · from "DRONTEX 2024"
+  CREATE person Štefan Dusza → [ef6f873d-de88-440d-81d7-d5aa2eee1d37] @ Zephyr UAS · page c6a09a51
+    ADDED appearance Štefan Dusza as speaker (pending review) · "Štefan Dusza zo ZEPHYR UAS na viacerých príkladoch predstavil výhody o"
+FOUND event drx25: Drontex 2025 [7beef0af-31c9-4c5a-95c7-1c6824deb82f] · from "DRONTEX 2025"
+  LINK person Štefan Dusza → [ef6f873d-de88-440d-81d7-d5aa2eee1d37] (already at Zephyr UAS)
+    ADDED appearance Štefan Dusza as speaker (pending review) · "Štefan Dusza (ZEPHYR UAS) sa vo svojej prezentácii zameral na integrác"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: Drontex) · presences 0 · people 1 new, 1 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0

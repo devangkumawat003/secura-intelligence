@@ -942,6 +942,7 @@ export const AI_FEATURE_WORDS = {
   contact_summary: { label: "Contact summary", hint: "The contact's Summary, from accepted facts." },
   country_summary: { label: "Country summary", hint: "The country Summary and Procurement summary, from accepted country facts." },
   event_why_go: { label: "Event summary", hint: "Why an edition is worth attending, from who presented or exhibited." },
+  event_synopsis: { label: "Event synopsis", hint: "The event page Synopsis: what the event is, partners and accounts attending, and any drone talks, from saved records." },
   personal_fields: { label: "Opening line and Trigger event", hint: "Drafts per campaign contact; a person approves before the contact is Ready." },
   vision: { label: "Image and video analysis", hint: "Reads the photos and video frames on saved pages and describes any dock, drone or control screen it sees." },
 } as const;
@@ -1868,9 +1869,6 @@ export const ACCOUNT_LEAD_WORDS = {
 /** V7 Dashboard (V7-9, board V7_Dashboard). Words copied from the board; numbers come from data. */
 export const V7_DASHBOARD_WORDS = {
   title: "Dashboard",
-  europe: "Europe",
-  factsUpTo: (day: string) => `facts accepted up to ${day}`,
-  tiersUpdated: (when: string) => `tiers and stages updated ${when}`,
   kpi: {
     mql: "MQLs",
     mqlNote: "Accounts ready to hand to sales",
@@ -2064,9 +2062,9 @@ export const AUTO_ACCEPT_WORDS = {
     rows: {
       auto_accept: { name: "Auto-accept (all)", about: "Switching this off stops every automatic accept. What was already added stays on its account with Undo." },
       auto_accept_facts: { name: "Facts", about: "Accepts suggested facts that passed the quote check and belong to an account." },
-      auto_accept_events: { name: "Speakers", about: "Turns kept speakers and panellists into facts: a drone talk proves drone work, a head title next to the name proves the job." },
       auto_accept_contacts: { name: "Contact status", about: "Accepts suggested contact status, emails with a source and job checks from a dated page." },
       auto_accept_names: { name: "Name matches", about: "Links a name only when exactly one account in the same country scores 0.6 or more." },
+      auto_accept_events: { name: "Speakers", about: "Turns kept speakers and panellists into facts: a drone talk proves drone work, a head title next to the name proves the job." },
       auto_qualify: { name: "MQL qualification", about: "Qualifies an MQL when the lead rule passes. Undo on the account reverses it." },
     },
   },
@@ -2079,6 +2077,11 @@ export const AUTO_ACCEPT_WORDS = {
  */
 export const PARTNER_WORDS = {
   title: "Partners",
+  // S-local-91: the owner's priority partner list (their events are High on Events).
+  priority: "Priority partner",
+  priorityHelp: "On the priority partner list: every event they attend is High priority on Events.",
+  priorityAdded: "Added to the priority partner list.",
+  priorityRemoved: "Removed from the priority partner list.",
   description: "Partners from the Secura partners page and our CRM, with the events they attend.",
   partner: "Partner",
   columns: { name: "Name", type: "Type", region: "Region", source: "Source", events: "Events", nextEvent: "Next event", edition: "Edition", role: "Role", people: "People", accounts: "Accounts", partner: "Partner" },
@@ -2105,4 +2108,73 @@ export const PARTNER_WORDS = {
   viaPerson: (role: string, name: string) => `${role}: ${name}`,
   websitePage: "Secura partners page",
   sortedNewest: "Newest edition first, undated last.",
+} as const;
+
+/**
+ * S-local-109 (owner, 20 Nov 2026): the account record's **About this company** card on SSP accounts (HubSpot's record
+ * card name). Field names from Salesforce / HubSpot: Annual revenue, Services, Customers, Competitors. A drone service
+ * nobody has found says "Not found yet", never "No": absence on the pages we read is not proof.
+ */
+export const COMPANY_PROFILE_WORDS = {
+  title: "About this company",
+  revenue: "Annual revenue",
+  revenueNone: "Not found yet",
+  basis: { filing: "filed accounts", annual_report: "annual report", ranking: "industry ranking, company-supplied" } as Record<string, string>,
+  services: "Services",
+  servicesNone: "Not found yet",
+  drone: "Drones",
+  dockedDrone: "Docked drones",
+  autonomousDrone: "Autonomous drones",
+  yes: "Yes",
+  notFound: "Not found yet",
+  customers: "Customers",
+  customersNone: "No named customers found yet",
+  droneFor: "drones",
+  competitors: "Competitors",
+  competitorsHelp: "Security companies in the same country that offer drones, docked drones or autonomous drones, or run a Verified dock.",
+  competitorsNone: "No competitor with drones or docks found in this country yet",
+  competitorWhy: { dock_deployment: "Verified dock", docked_drones: "Docked drones", autonomous_drones: "Autonomous drones", drones: "Drones" } as Record<string, string>,
+  proof: "Proof",
+  serviceLabels: {
+    static_guarding: "Static guarding",
+    mobile_patrol: "Mobile patrol",
+    alarm_response: "Alarm response",
+    remote_video_monitoring: "Remote video monitoring",
+    alarm_receiving_centre: "Alarm receiving centre",
+    cctv_installation: "CCTV installation",
+    access_control: "Access control",
+    intruder_alarms: "Intruder alarms",
+    fire_systems: "Fire systems",
+    event_security: "Event security",
+    close_protection: "Close protection",
+    aviation_security: "Aviation security",
+    cash_services: "Cash services",
+    k9: "K9",
+    consulting: "Consulting",
+    cyber_security: "Cyber security",
+    facility_services: "Facility services",
+    drones: "Drones",
+    docked_drones: "Docked drones",
+    autonomous_drones: "Autonomous drones",
+    ground_robots: "Ground robots",
+    counter_drone: "Counter-drone",
+  } as Record<string, string>,
+  sectorLabels: {
+    port: "Port",
+    airport: "Airport",
+    logistics: "Logistics",
+    data_centre: "Data centre",
+    manufacturing: "Manufacturing",
+    energy: "Energy",
+    utilities: "Utilities",
+    retail: "Retail",
+    construction: "Construction",
+    real_estate: "Real estate",
+    healthcare: "Healthcare",
+    education: "Education",
+    government: "Government",
+    transport: "Transport",
+    events: "Events",
+    other: "Other",
+  } as Record<string, string>,
 } as const;

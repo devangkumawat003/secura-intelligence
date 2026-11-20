@@ -16,10 +16,22 @@ export function editionDate(startDate: string | null, precision: string | null, 
   return year ? String(year) : null;
 }
 
-/** "Commercial UAV Expo 2026" — the series name plus the edition label unless the label already says it. */
-export function editionTitle(seriesName: string, editionLabel: string): string {
+/**
+ * "Commercial UAV Expo 2026" — the series name plus the edition label unless the label already says it.
+ * With `originalName` (the series name is shown in English, S-local-70; owner 19 Nov 2026), a label that repeats the
+ * original name has it swapped for the English: "Congrès national des sapeurs-pompiers 2025" → "National Firefighters
+ * Congress 2025".
+ */
+export function editionTitle(seriesName: string, editionLabel: string, originalName?: string | null): string {
   const label = editionLabel.trim();
   if (!label) return seriesName;
+  if (originalName && originalName !== seriesName) {
+    const at = label.toLowerCase().indexOf(originalName.trim().toLowerCase());
+    if (at >= 0) {
+      const rest = `${label.slice(0, at)} ${label.slice(at + originalName.trim().length)}`.replace(/\s+/g, " ").trim();
+      return rest ? `${seriesName} ${rest}` : seriesName;
+    }
+  }
   if (label.toLowerCase().includes(seriesName.trim().toLowerCase())) return label;
   return `${seriesName} ${label}`;
 }

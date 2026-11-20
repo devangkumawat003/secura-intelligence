@@ -9,6 +9,7 @@ import { PEOPLE_DONE_WORDS, PUBLISHER_CHOICES } from "@/shared/ui/words";
 import { editionDate, editionTitle, placeAndDate } from "../rules/format";
 import { APPEARANCE_ROLES, COMMUNITY_TYPES, COMMUNITY_TYPE_WORDS } from "../rules/vocab";
 import { plainEventsError } from "./errors";
+import { englishNames } from "./v7-queries";
 import type { CommunityOption, EditionOption, EventsActionResult } from "./types";
 
 // Server actions for events and communities on the person page (P6a). Each
@@ -61,7 +62,7 @@ export async function searchEditionsAction(input: z.input<typeof searchSchema>):
     .order("start_date", { ascending: false, nullsFirst: false })
     .limit(30);
   if (error) throw new Error("The search did not work. Try again.");
-  return z
+  const rows = z
     .array(
       z.object({
         id: z.uuid(),
@@ -73,10 +74,12 @@ export async function searchEditionsAction(input: z.input<typeof searchSchema>):
         event_series: z.object({ name: z.string() }),
       }),
     )
-    .parse(data)
+    .parse(data);
+  const en = await englishNames(rows.map((e) => e.event_series.name));
+  return rows
     .map((e) => ({
       id: e.id,
-      name: editionTitle(e.event_series.name, e.edition_label),
+      name: editionTitle(en.get(e.event_series.name) ?? e.event_series.name, e.edition_label, e.event_series.name),
       detail: placeAndDate(e.city, editionDate(e.start_date, e.date_precision, e.year)),
     }));
 }

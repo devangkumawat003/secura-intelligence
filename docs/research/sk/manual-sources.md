@@ -29,3 +29,17 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 11 | uavonic.com, noviny.sk | robots.txt call answered `403`; pages themselves saved | None |
 | 12 | Tatra national park drone tender (TED 711862-2026) | Seen in the TED search, not saved | Drone system for a nature body |
 | 13 | Job ads (minv.sk careers, HaZZ) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 14 | Facebook posts of Prezídium HaZZ on FIRECO 2025 (15th edition, Družba) | Facebook; the minv.sk copy names no speaker [`f224938f`] | HaZZ officers who spoke at FIRECO 2025, and whether FIRECO 2026 took place |
+| 15 | KR HaZZ Trenčín Facebook post on INCOBOZ 2025 | Facebook (the minv.sk copy was saved and loaded [`e00f4d9b`]) | Any other HaZZ speaker |
+| 16 | HaZZ Facebook post "Odborná konferencia v meste Turzovka" (24 Feb 2024) | Facebook | Speakers on the flood, forest fire and drone modules |
+| 17 | RKS2025 and RKS2026 programme and "Predstavujeme vystupujúcich" posts (fbi.uniza.sk/stranka/program-konferencie, Instagram, Facebook group) | Programme page not reached; speaker list only on Instagram and Facebook | HaZZ, police and civil protection speakers at RKS in Žilina |
+| 18 | Dni Ministerstva vnútra SR 2025 programme PDF (minv.sk) | PDF link not opened | Named units and officers on the stands |
+| 19 | ZMOS round table "Efektívna civilná ochrana a krízové riadenie" (zmos.sk download) | hCaptcha bot check [`5d3bc3ac`] | Speakers from towns and the interior ministry |
+| 20 | Záchranný Systém Slovensko Facebook posts on DRONTEX 2025 and 2026 | Facebook | Names of police or HaZZ officers who visited the stand |
+| 21 | 155.sk photo gallery "Konferencia 20 rokov s vami" | The saved copy holds the cookie notice only [`b124c492`] | Photo captions naming attendees |
+| 22 | DRONTEX 2026 session titles (drontex.eu agenda) | Most titles show "Coming soon" in the saved text; only descriptions are saved [`706632b9`] | Session titles and speakers for the C-UAS and public safety talks |

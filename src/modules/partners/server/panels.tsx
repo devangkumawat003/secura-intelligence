@@ -6,6 +6,7 @@ import { editionTitle } from "@/modules/events";
 import { EventRowProof, EventRowReview } from "@/modules/events/server";
 import { EVENT_REVIEW_WORDS } from "@/shared/ui/words-v8-events";
 import {
+  ActionForm,
   ClearFiltersButton,
   DataTable,
   EmptyState,
@@ -21,12 +22,14 @@ import {
   Small,
   Stack,
   StatusLine,
+  Switch,
   TextLink,
   type Column,
 } from "@/shared/kit";
 import { countryName } from "@/shared/shell/scope";
 import { EVENT_WORDS, PARTNER_WORDS as W, V7_EVENT_WORDS } from "@/shared/ui/words";
 import type { PartnerEdition } from "../rules/events";
+import { setPartnerPriorityAction } from "./actions";
 import { PARTNER_TYPES, type PartnerSource } from "../rules/vocab";
 import { getPartner, listPartners, type PartnerEditionView, type PartnerListRow } from "./queries";
 
@@ -41,7 +44,7 @@ function sourceText(source: PartnerSource, crmSystem: string | null): string {
   if (source === "crm") return crmWord(crmSystem);
   return `${W.sources.website}, ${crmWord(crmSystem)}`;
 }
-const editionName = (e: Pick<PartnerEdition, "seriesName" | "editionLabel">) => editionTitle(e.seriesName, e.editionLabel);
+const editionName = (e: Pick<PartnerEdition, "seriesName" | "seriesNameOriginal" | "editionLabel">) => editionTitle(e.seriesName, e.editionLabel, e.seriesNameOriginal);
 const editionWhen = (e: Pick<PartnerEdition, "startDate" | "year">) => (e.startDate ? formatDay(e.startDate) : e.year ? String(e.year) : EVENT_WORDS.noDate);
 
 /** `/partners` (S-local-58): every partner, filters in the URL, 50 a page. Render inside <Suspense>. */
@@ -174,7 +177,20 @@ export async function PartnerRecordPanel({ params }: { params: Promise<{ id: str
   ];
   return (
     <Stack gap={4}>
-      <PageHeader title={p.name} description={[W.types[p.type], p.countryCode ? countryName(p.countryCode) : null, p.region].filter(Boolean).join(", ")} />
+      <PageHeader
+        title={p.name}
+        description={[W.types[p.type], p.countryCode ? countryName(p.countryCode) : null, p.region].filter(Boolean).join(", ")}
+        actions={
+          <ActionForm action={setPartnerPriorityAction}>
+            <input type="hidden" name="partnerId" value={p.id} />
+            <input type="hidden" name="priority" value={p.isPriority ? "false" : "true"} />
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s2)" }} title={W.priorityHelp}>
+              <Small>{W.priority}</Small>
+              <Switch on={p.isPriority} label={W.priority} />
+            </span>
+          </ActionForm>
+        }
+      />
       <StatusLine items={[sourceText(p.source, p.crm?.system ?? null), p.crm?.status ? (CRM_STATUS_WORDS as Record<string, string>)[p.crm.status] ?? null : null]} />
       <KeyFields
         fields={[

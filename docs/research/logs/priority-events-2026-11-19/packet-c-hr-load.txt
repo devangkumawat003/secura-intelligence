@@ -1,0 +1,19 @@
+DRY RUN
+event aic26: "North America/Europe Airport Issues Conference" 2026 Prague 2026-10-04→2026-10-06
+event icar26: "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)" 2026 Innsbruck 2026-10-06→2026-10-10
+person Viktor Šober: new @ Dubrovnik Airport as "CEO" · verified now
+person Marko Rakovac: EXISTS → link @ Croatian Mountain Rescue Service as "HGSS" · verified now
+appearance rakovac @ icar26 as speaker: From Ad Hoc Response to Modular Capacity: How Three Disasters Shaped HGSS into a UCPM-Ready Organisation · "Marko Rakovac/HGSS"
+appearance sober @ aic26 as speaker: Session 3: Passenger Experience and Borders · "Viktor Šober CEO Dubrovnik Airport"
+presence Croatian Mountain Rescue Service @ icar26 as presenter: "Dinko Novosel, Giuseppe Conti, Denes Akos Nagy, Bülent Genc/HGSS/ECRA"
+presence Dubrovnik Airport @ aic26 as sponsor: "Sponsored by Dubrovnik Airport SESSION 10"
+
+WRITE
+FOUND event 2026 · dates 2026-10-04→2026-10-06
+FOUND event 2026 · dates 2026-10-06→2026-10-10
+ADDED Viktor Šober @ Dubrovnik Airport as "CEO" (verified now)
+LINKED Marko Rakovac (existing contact) · already works @ Croatian Mountain Rescue Service
+ADDED appearance rakovac @ icar26 as speaker (pending review)
+ADDED appearance sober @ aic26 as speaker (pending review)
+ADDED presence Croatian Mountain Rescue Service @ icar26 as presenter (pending review)
+ADDED presence Dubrovnik Airport @ aic26 as sponsor (pending review)

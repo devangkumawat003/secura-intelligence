@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { CHAMPION_ROLES, PROOF_TYPES } from "@/modules/champions";
 import { stageWordingViolation } from "./stage";
-import { DATE_PRECISIONS, DFR_STAGES, type ClaimType, type DatePrecision, type DfrStage } from "./vocab";
+import { CLIENT_SECTORS, DATE_PRECISIONS, DFR_STAGES, SERVICES, type ClaimType, type DatePrecision, type DfrStage } from "./vocab";
 
 /**
  * Claim-type registry (FR-SIG-1, FR-SIG-12; S-7/S-12 applied as app-side
@@ -58,6 +58,26 @@ export const CLAIM_VALUE_SCHEMAS = {
     roleTitle: z.string().trim().min(1, "Give the role as written.").max(200),
     proofType: z.enum(PROOF_TYPES),
     championRole: z.enum(CHAMPION_ROLES).optional(),
+  }),
+  // S-local-102: a company's revenue, as an official filing or its own annual report states it (universe floor).
+  company_revenue: z.object({
+    amount: z.number().positive("Give the revenue as a number.").max(1e12),
+    currency: z.string().trim().regex(/^[A-Z]{3}$/, "Use a currency code like EUR."),
+    fiscal_year: z.number().int().min(2000).max(2100),
+    scope: z.enum(["company", "group"]).default("company"),
+    // S-local-104 / S-local-107 load (owner, 20 Nov 2026): where the figure comes from. A published ranking is
+    // company-supplied and is shown as such; filing and annual report are the firm's own statements.
+    basis: z.enum(["filing", "annual_report", "ranking"]).optional(),
+  }),
+  // S-local-109: a service the company offers, in its own words ("docked_drones" only with dock words, "autonomous_drones"
+  // only with autonomous / automated / remote BVLOS words; a drone it only resells is not its service).
+  service_offered: z.object({ service: z.enum(SERVICES) }),
+  // S-local-109: a named organisation the company serves (case study, award, press release); `drone_service` when the
+  // words say the company flies drones or docks for it.
+  client_served: z.object({
+    client_name: z.string().trim().min(1, "Give the customer's name.").max(300),
+    sector: z.enum(CLIENT_SECTORS).default("other"),
+    drone_service: z.boolean().default(false),
   }),
   appearance: z.object({ summary: optionalText(300) }),
   membership: z.object({ summary: optionalText(300) }),
@@ -121,6 +141,30 @@ export const CLAIM_TYPE_SPECS: Record<ClaimType, ClaimTypeSpec> = {
     subject: "account",
     hasStage: false,
     isSignal: true,
+    availableFrom: "P9d",
+  },
+  company_revenue: {
+    label: "Revenue",
+    description: "A company's revenue for one fiscal year, as its official filing or its own annual report states it.",
+    subject: "account",
+    hasStage: false,
+    isSignal: false,
+    availableFrom: "P9d",
+  },
+  service_offered: {
+    label: "Service",
+    description: "A service the company offers, in its own words (guarding, remote monitoring, drones, docked drones …).",
+    subject: "account",
+    hasStage: false,
+    isSignal: false,
+    availableFrom: "P9d",
+  },
+  client_served: {
+    label: "Customer",
+    description: "A named organisation the company serves, from a case study, an award or a press release.",
+    subject: "account",
+    hasStage: false,
+    isSignal: false,
     availableFrom: "P9d",
   },
   dock_deployment: {

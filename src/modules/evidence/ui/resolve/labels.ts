@@ -34,6 +34,14 @@ export const AGENCY_TYPE_LABELS: Record<AgencyType, string> = {
   regional_government: "Regional government",
   environment_agency: "Environment agency",
   forestry: "Forestry",
+  // S-local-102: private security firms (words from NACE 80.10/80.20, EN 50518, EU 300/2008, UK SIA sectors).
+  security_guarding: "Guarding",
+  security_monitoring: "Remote monitoring / ARC",
+  security_integrator: "Security systems integrator",
+  drone_security_operator: "Drone security operator",
+  aviation_security: "Aviation security",
+  close_protection: "Close protection / event security",
+  fire_and_security: "Fire and security systems",
 };
 
 export const CADENCE_LABELS: Record<EventCadence, string> = {

@@ -1,0 +1,3150 @@
+{
+ "country": "SI",
+ "made": "2026-11-20T08:36:32.987Z",
+ "accounts": [
+  {
+   "id": "e6b81d0d-68d7-452b-a643-ae3d88c9e4a7",
+   "name": "Administration for Civil Protection and Disaster Relief",
+   "native": "Uprava Republike Slovenije za zaščito in reševanje",
+   "region": null,
+   "kind": "agency",
+   "type": "emergency_management",
+   "aliases": [
+    "Uprava Republike Slovenije za zaščito in reševanje"
+   ]
+  },
+  {
+   "id": "9d04ad06-f73e-40a7-b6fd-626d6ac04142",
+   "name": "Ajdovščina Fire and Rescue Centre",
+   "native": "Gasilsko reševalni center Ajdovščina",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilsko reševalni center Ajdovščina"
+   ]
+  },
+  {
+   "id": "ed698ecc-d6d7-4897-a63f-ae4e8ff750c2",
+   "name": "Carinthia Fire Institute",
+   "native": "Koroški gasilski zavod",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Koroški gasilski zavod"
+   ]
+  },
+  {
+   "id": "7d1099ba-4420-4669-856a-14c98e62c8c1",
+   "name": "Carinthia Health and Rescue Centre",
+   "native": "Zdravstveno reševalni center Koroške",
+   "region": null,
+   "kind": "agency",
+   "type": "ems",
+   "aliases": [
+    "Zdravstveno reševalni center Koroške"
+   ]
+  },
+  {
+   "id": "62e0ba3e-e873-4188-b425-3e5d498b5fd6",
+   "name": "Celje Police Directorate",
+   "native": "Policijska uprava Celje",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policijska uprava Celje"
+   ]
+  },
+  {
+   "id": "cac9c5a5-8369-4677-b588-2d86452309d8",
+   "name": "Celje Professional Fire Unit",
+   "native": "Poklicna gasilska enota Celje",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Poklicna gasilska enota Celje"
+   ]
+  },
+  {
+   "id": "eaf27c23-4896-4c07-82aa-0a8d5373de65",
+   "name": "City Municipality of Celje",
+   "native": "Mestna občina Celje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Celje"
+   ]
+  },
+  {
+   "id": "d9832f6e-66f5-4730-a9bd-c765348f35bb",
+   "name": "City Municipality of Koper",
+   "native": "Mestna občina Koper",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Koper"
+   ]
+  },
+  {
+   "id": "0ffd41fd-b733-4f51-a90f-2e69781fdf7c",
+   "name": "City Municipality of Kranj",
+   "native": "Mestna občina Kranj",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Kranj"
+   ]
+  },
+  {
+   "id": "5260594d-4657-499d-b596-d863fd875db2",
+   "name": "City Municipality of Krško",
+   "native": "Mestna občina Krško",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Krško"
+   ]
+  },
+  {
+   "id": "d4a82fcc-eb9e-46d1-a067-c11aba5b6068",
+   "name": "City Municipality of Ljubljana",
+   "native": "Mestna občina Ljubljana",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Ljubljana"
+   ]
+  },
+  {
+   "id": "719e6372-b95c-4671-abdd-6f6a101a61e9",
+   "name": "City Municipality of Maribor",
+   "native": "Mestna občina Maribor",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Maribor"
+   ]
+  },
+  {
+   "id": "a5ec2251-d120-4b59-855e-86a17d431cc4",
+   "name": "City Municipality of Murska Sobota",
+   "native": "Mestna občina Murska Sobota",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Murska Sobota"
+   ]
+  },
+  {
+   "id": "ab87746a-1211-4973-9c4e-d7061081fc65",
+   "name": "City Municipality of Nova Gorica",
+   "native": "Mestna občina Nova Gorica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Nova Gorica"
+   ]
+  },
+  {
+   "id": "6c479b2e-18a0-433e-ae8a-6b3c1a564a0a",
+   "name": "City Municipality of Novo mesto",
+   "native": "Mestna občina Novo mesto",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Novo mesto"
+   ]
+  },
+  {
+   "id": "a8fc5e0d-2b5d-4a08-b107-04ab2802ed11",
+   "name": "City Municipality of Ptuj",
+   "native": "Mestna občina Ptuj",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Ptuj"
+   ]
+  },
+  {
+   "id": "5a6a585a-8bce-4f14-b8c1-41e85458f9b8",
+   "name": "City Municipality of Slovenj Gradec",
+   "native": "Mestna občina Slovenj Gradec",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Slovenj Gradec"
+   ]
+  },
+  {
+   "id": "2b786428-80fa-4b42-a080-23ec3164d5f2",
+   "name": "City Municipality of Velenje",
+   "native": "Mestna občina Velenje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Mestna občina Velenje"
+   ]
+  },
+  {
+   "id": "ace87fa2-272b-4df7-847a-d34c717f4319",
+   "name": "Coastal Fire Association Koper",
+   "native": "Obalna gasilska zveza Koper",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Obalna gasilska zveza Koper"
+   ]
+  },
+  {
+   "id": "4747af3a-017f-4435-85ec-6c592182a00c",
+   "name": "Domžale Protection and Rescue Centre",
+   "native": "Center za zaščito in reševanje Domžale",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Center za zaščito in reševanje Domžale"
+   ]
+  },
+  {
+   "id": "249dd96b-4e9f-4bb0-9e04-d718e8029092",
+   "name": "Financial Administration of the Republic of Slovenia",
+   "native": "Finančna uprava Republike Slovenije",
+   "region": null,
+   "kind": "agency",
+   "type": "customs",
+   "aliases": [
+    "Finančna uprava Republike Slovenije"
+   ]
+  },
+  {
+   "id": "5598961a-1cf9-4924-a210-1f4ff692f5b9",
+   "name": "Fire Association Ajdovščina",
+   "native": "Gasilska zveza Ajdovščina",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Ajdovščina"
+   ]
+  },
+  {
+   "id": "db253e3d-34a0-44b1-87d5-add4cfedd7dc",
+   "name": "Fire Association Brežice",
+   "native": "Gasilska zveza Brežice",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Brežice"
+   ]
+  },
+  {
+   "id": "bc2b44ad-a836-4aa1-8758-daf8861b23e5",
+   "name": "Fire Association Celje",
+   "native": "Gasilska zveza Celje",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Celje"
+   ]
+  },
+  {
+   "id": "db48d636-11a5-4a5f-9ebc-6d81c58d2522",
+   "name": "Fire Association Črnomelj",
+   "native": "Gasilska zveza Črnomelj",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Črnomelj"
+   ]
+  },
+  {
+   "id": "c77bdfc3-6390-4533-96ab-006dc0f2abfb",
+   "name": "Fire Association Dravograd",
+   "native": "Gasilska zveza Dravograd",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Dravograd"
+   ]
+  },
+  {
+   "id": "682fbc16-ed6a-4c0a-9e58-421a5645ed19",
+   "name": "Fire Association Kranj",
+   "native": "Gasilska zveza Mestne občine Kranj",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Mestne občine Kranj"
+   ]
+  },
+  {
+   "id": "ba578b26-258b-4183-b025-3d3ee8129314",
+   "name": "Fire Association Krško",
+   "native": "Gasilska zveza Krško",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Krško"
+   ]
+  },
+  {
+   "id": "b79a68a3-54c9-4cc3-898f-0e884fa04db8",
+   "name": "Fire Association Laško",
+   "native": "Gasilska zveza Laško",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Laško"
+   ]
+  },
+  {
+   "id": "2c413061-4304-4df2-a10d-646270dc9f1f",
+   "name": "Fire Association Ljubljana",
+   "native": "Gasilska zveza Ljubljana",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Ljubljana"
+   ]
+  },
+  {
+   "id": "b1e56391-d8a9-4d8d-9335-0df1bb94a15b",
+   "name": "Fire Association Metlika",
+   "native": "Gasilska zveza Metlika",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Metlika"
+   ]
+  },
+  {
+   "id": "de56c431-a935-4d9b-bacd-5d5d9d35bd2b",
+   "name": "Fire Association Radovljica",
+   "native": "Gasilska zveza Radovljica",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Radovljica"
+   ]
+  },
+  {
+   "id": "eeca7c0b-c59a-46a9-a9a2-68b9f5d10b06",
+   "name": "Fire Association Šentjur",
+   "native": "Gasilska zveza Šentjur",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Šentjur"
+   ]
+  },
+  {
+   "id": "aa2755e6-39eb-45cb-ba5f-fd8b6c378e6a",
+   "name": "Fire Association Sevnica",
+   "native": "Gasilska zveza Sevnica",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Sevnica"
+   ]
+  },
+  {
+   "id": "56867122-5ecd-44bc-a164-397f81f4b331",
+   "name": "Firefighting Association of Slovenia",
+   "native": "Gasilska zveza Slovenije",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska zveza Slovenije"
+   ]
+  },
+  {
+   "id": "c51de30a-845f-4cce-8154-a1c2ff1e50c5",
+   "name": "Fraport Slovenia (Ljubljana Airport)",
+   "native": "Fraport Slovenija, upravljanje letališč, d.o.o.",
+   "region": null,
+   "kind": "agency",
+   "type": "airport_operator",
+   "aliases": [
+    "Fraport Slovenija, upravljanje letališč, d.o.o."
+   ]
+  },
+  {
+   "id": "73f3ec5a-94ef-410f-80a5-d611e2ed9786",
+   "name": "Goričko Landscape Park",
+   "native": "Javni zavod Krajinski park Goričko",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Javni zavod Krajinski park Goričko"
+   ]
+  },
+  {
+   "id": "0ba485c7-c2ec-4ad9-89dd-76949c5c27d1",
+   "name": "Institute of the Republic of Slovenia for Nature Conservation",
+   "native": "Zavod Republike Slovenije za varstvo narave",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Zavod Republike Slovenije za varstvo narave"
+   ]
+  },
+  {
+   "id": "dfbbafe3-96ed-4dea-9180-66a7595da016",
+   "name": "Jesenice Fire and Rescue Service",
+   "native": "Gasilsko reševalna služba Jesenice",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilsko reševalna služba Jesenice"
+   ]
+  },
+  {
+   "id": "1b255103-d76f-425d-ba32-39f96eab9ad3",
+   "name": "Kolpa Landscape Park",
+   "native": "Javni zavod Krajinski park Kolpa",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Javni zavod Krajinski park Kolpa"
+   ]
+  },
+  {
+   "id": "69de5b4a-9d64-4a6c-9958-8f5f2d00ab37",
+   "name": "Koper Fire Brigade",
+   "native": "Javni zavod Gasilska brigada Koper - Ente pubblico Vigili del fuoco Capodistria",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Javni zavod Gasilska brigada Koper - Ente pubblico Vigili del fuoco Capodistria"
+   ]
+  },
+  {
+   "id": "f060d92b-f83c-47cd-8db5-69cfc1074c3f",
+   "name": "Koper Police Directorate",
+   "native": "Policijska uprava Koper",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policijska uprava Koper"
+   ]
+  },
+  {
+   "id": "00ed0752-a7df-49d8-a996-a4ed688111ae",
+   "name": "Kranj Fire and Rescue Service",
+   "native": "Gasilsko reševalna služba Kranj",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilsko reševalna služba Kranj"
+   ]
+  },
+  {
+   "id": "78a6db43-1ca1-44b2-a646-e1a02f8300e2",
+   "name": "Kranj Police Directorate",
+   "native": "Policijska uprava Kranj",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policijska uprava Kranj"
+   ]
+  },
+  {
+   "id": "be7094ba-07fc-4391-9a22-3981ea5fc4fd",
+   "name": "Krško Professional Fire Unit",
+   "native": "Poklicna gasilska enota Krško",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Poklicna gasilska enota Krško"
+   ]
+  },
+  {
+   "id": "16560ffe-27eb-4305-8a83-c258adf3c484",
+   "name": "Ljubljana Fire Brigade",
+   "native": "Gasilska brigada Ljubljana",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilska brigada Ljubljana"
+   ]
+  },
+  {
+   "id": "d7a36923-d280-4cb1-b7f7-dab10166c29e",
+   "name": "Ljubljana Police Directorate",
+   "native": "Policijska uprava Ljubljana",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policijska uprava Ljubljana"
+   ]
+  },
+  {
+   "id": "bb399dea-5062-4ab6-a7e3-4df7ad637fba",
+   "name": "Ljubljansko barje Landscape Park",
+   "native": "Javni zavod Krajinski park Ljubljansko barje",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Javni zavod Krajinski park Ljubljansko barje"
+   ]
+  },
+  {
+   "id": "88374b66-a617-4161-b96e-a566b52a410d",
+   "name": "Maribor Fire Brigade",
+   "native": "Javni zavod Gasilska brigada Maribor",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Javni zavod Gasilska brigada Maribor"
+   ]
+  },
+  {
+   "id": "13e2e4ed-34bb-40ef-8b62-a09251dfd933",
+   "name": "Maribor Police Directorate",
+   "native": "Policijska uprava Maribor",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policijska uprava Maribor"
+   ]
+  },
+  {
+   "id": "dfef0bc6-c101-4aad-915c-c58fa900fdbe",
+   "name": "Ministry of Defence",
+   "native": "Ministrstvo za obrambo",
+   "region": null,
+   "kind": "agency",
+   "type": "ministry_of_defence",
+   "aliases": [
+    "Ministrstvo za obrambo"
+   ]
+  },
+  {
+   "id": "602f4c1e-27bb-4444-87f2-4e6111b9aa9c",
+   "name": "Ministry of the Interior",
+   "native": "Ministrstvo za notranje zadeve",
+   "region": null,
+   "kind": "agency",
+   "type": "ministry_of_interior",
+   "aliases": [
+    "Ministrstvo za notranje zadeve",
+    "Notranje ministrstvo"
+   ]
+  },
+  {
+   "id": "5b19a0d7-62e7-4f96-9ad5-c06430581e28",
+   "name": "Mountain Rescue Association of Slovenia",
+   "native": "Gorska reševalna zveza Slovenije",
+   "region": null,
+   "kind": "agency",
+   "type": "search_and_rescue",
+   "aliases": [
+    "Gorska reševalna zveza Slovenije"
+   ]
+  },
+  {
+   "id": "9b03c368-a32c-45bf-ab35-6144ba0bbb05",
+   "name": "Municipality of Ajdovščina",
+   "native": "Občina Ajdovščina",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ajdovščina"
+   ]
+  },
+  {
+   "id": "47f6109e-1328-4f9f-81fe-a092648e7797",
+   "name": "Municipality of Ankaran",
+   "native": "Občina Ankaran",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ankaran"
+   ]
+  },
+  {
+   "id": "edabeaf7-2d84-44ad-a57e-6c9d645fa6b1",
+   "name": "Municipality of Apače",
+   "native": "Občina Apače",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Apače"
+   ]
+  },
+  {
+   "id": "fad28146-85be-4612-bf91-972e230959e6",
+   "name": "Municipality of Beltinci",
+   "native": "Občina Beltinci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Beltinci"
+   ]
+  },
+  {
+   "id": "219d1593-d929-4240-bdfd-eb7676c41944",
+   "name": "Municipality of Benedikt",
+   "native": "Občina Benedikt",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Benedikt"
+   ]
+  },
+  {
+   "id": "ea1bb25b-072e-4417-b889-57af854bc7bb",
+   "name": "Municipality of Bistrica ob Sotli",
+   "native": "Občina Bistrica ob Sotli",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Bistrica ob Sotli"
+   ]
+  },
+  {
+   "id": "2e0655a3-9ea8-4ff7-afdc-cfa1dc7e1af8",
+   "name": "Municipality of Bled",
+   "native": "Občina Bled",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Bled"
+   ]
+  },
+  {
+   "id": "520e76b6-5430-4b10-a314-4f76e77a2afb",
+   "name": "Municipality of Bloke",
+   "native": "Občina Bloke",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Bloke"
+   ]
+  },
+  {
+   "id": "34d9cc1a-2d60-4102-b580-a311c643f972",
+   "name": "Municipality of Bohinj",
+   "native": "Občina Bohinj",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Bohinj"
+   ]
+  },
+  {
+   "id": "23b308ef-2371-4d07-a0c7-5c334d8b793c",
+   "name": "Municipality of Borovnica",
+   "native": "Občina Borovnica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Borovnica"
+   ]
+  },
+  {
+   "id": "603c4b55-2ff5-495a-86cc-93dea07913b6",
+   "name": "Municipality of Bovec",
+   "native": "Občina Bovec",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Bovec"
+   ]
+  },
+  {
+   "id": "4de33edc-9219-49e8-8fe8-42c4c1fca1d2",
+   "name": "Municipality of Braslovče",
+   "native": "Občina Braslovče",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Braslovče"
+   ]
+  },
+  {
+   "id": "95e86fa1-aa8b-422f-9939-8fc93033e9e8",
+   "name": "Municipality of Brda",
+   "native": "Občina Brda",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Brda"
+   ]
+  },
+  {
+   "id": "670495d8-dfe5-44f6-9fbf-71c2d0f8e5a1",
+   "name": "Municipality of Brežice",
+   "native": "Občina Brežice",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Brežice"
+   ]
+  },
+  {
+   "id": "64e4b381-2d29-43eb-b63a-77945d85e3cf",
+   "name": "Municipality of Brezovica",
+   "native": "Občina Brezovica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Brezovica"
+   ]
+  },
+  {
+   "id": "af494af5-805b-4765-aee6-1f1ae74f322b",
+   "name": "Municipality of Cankova",
+   "native": "Občina Cankova",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Cankova"
+   ]
+  },
+  {
+   "id": "fe291570-53d8-4da1-9666-a92910b0230e",
+   "name": "Municipality of Cerklje na Gorenjskem",
+   "native": "Občina Cerklje na Gorenjskem",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Cerklje na Gorenjskem"
+   ]
+  },
+  {
+   "id": "14aa3003-6ff4-4f7e-b055-7b069309746e",
+   "name": "Municipality of Cerknica",
+   "native": "Občina Cerknica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Cerknica"
+   ]
+  },
+  {
+   "id": "28cec108-c5d2-4ce2-951a-14a38d883bdc",
+   "name": "Municipality of Cerkno",
+   "native": "Občina Cerkno",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Cerkno"
+   ]
+  },
+  {
+   "id": "dfa22229-e221-4f7e-9931-7ab8adb548f6",
+   "name": "Municipality of Cerkvenjak",
+   "native": "Občina Cerkvenjak",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Cerkvenjak"
+   ]
+  },
+  {
+   "id": "3aff4b6e-8fe8-476a-bef5-bb3150a299e1",
+   "name": "Municipality of Cirkulane",
+   "native": "Občina Cirkulane",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Cirkulane"
+   ]
+  },
+  {
+   "id": "5f4f3074-3aa3-437e-8769-0eb0d8f7cdd9",
+   "name": "Municipality of Črenšovci",
+   "native": "Občina Črenšovci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Črenšovci"
+   ]
+  },
+  {
+   "id": "bde35561-f453-43fb-b75b-066bb4121e98",
+   "name": "Municipality of Črna na Koroškem",
+   "native": "Občina Črna na Koroškem",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Črna na Koroškem"
+   ]
+  },
+  {
+   "id": "9ac52515-a7fb-41df-bca9-5f37c8f0a4ad",
+   "name": "Municipality of Črnomelj",
+   "native": "Občina Črnomelj",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Črnomelj"
+   ]
+  },
+  {
+   "id": "ac0803fc-19b0-45e2-983d-ad9ae089cc96",
+   "name": "Municipality of Destrnik",
+   "native": "Občina Destrnik",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Destrnik"
+   ]
+  },
+  {
+   "id": "77625f06-bd9d-4122-b69f-32d0eeca7724",
+   "name": "Municipality of Divača",
+   "native": "Občina Divača",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Divača"
+   ]
+  },
+  {
+   "id": "b946d81c-2bde-49ed-971e-6fae358a0ded",
+   "name": "Municipality of Dobje",
+   "native": "Občina Dobje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Dobje"
+   ]
+  },
+  {
+   "id": "70667f50-a01e-45d7-899b-1b89b8dc0e3d",
+   "name": "Municipality of Dobrepolje",
+   "native": "Občina Dobrepolje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Dobrepolje"
+   ]
+  },
+  {
+   "id": "893fb784-ac65-4926-95f7-d272b53ee578",
+   "name": "Municipality of Dobrna",
+   "native": "Občina Dobrna",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Dobrna"
+   ]
+  },
+  {
+   "id": "50574c3b-f447-4925-b064-6dce9884d019",
+   "name": "Municipality of Dobrova-Polhov Gradec",
+   "native": "Občina Dobrova-Polhov Gradec",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Dobrova-Polhov Gradec"
+   ]
+  },
+  {
+   "id": "f928340a-0386-4680-9ddc-ab252e23b5fb",
+   "name": "Municipality of Dobrovnik",
+   "native": "Občina Dobrovnik",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Dobrovnik"
+   ]
+  },
+  {
+   "id": "9bf1dac5-89e2-48b4-a554-1edcce2a1a90",
+   "name": "Municipality of Dol pri Ljubljani",
+   "native": "Občina Dol pri Ljubljani",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Dol pri Ljubljani"
+   ]
+  },
+  {
+   "id": "10ba6a74-608a-4fd5-b42d-167728d3f3f7",
+   "name": "Municipality of Dolenjske Toplice",
+   "native": "Občina Dolenjske Toplice",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Dolenjske Toplice"
+   ]
+  },
+  {
+   "id": "87309f93-376b-464b-b062-ba75d7651716",
+   "name": "Municipality of Domžale",
+   "native": "Občina Domžale",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Domžale"
+   ]
+  },
+  {
+   "id": "639d0d5a-1f17-4195-a77a-090b8f8ecacd",
+   "name": "Municipality of Dornava",
+   "native": "Občina Dornava",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Dornava"
+   ]
+  },
+  {
+   "id": "3c679f7d-58d3-4abc-acc6-49126a70c10e",
+   "name": "Municipality of Dravograd",
+   "native": "Občina Dravograd",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Dravograd"
+   ]
+  },
+  {
+   "id": "9abd99b1-f520-4784-bbcc-4aa34573d9cf",
+   "name": "Municipality of Duplek",
+   "native": "Občina Duplek",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Duplek"
+   ]
+  },
+  {
+   "id": "561c84d2-2fa7-4ff3-a905-6688c22da941",
+   "name": "Municipality of Gorenja Vas-Poljane",
+   "native": "Občina Gorenja Vas-Poljane",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Gorenja Vas-Poljane"
+   ]
+  },
+  {
+   "id": "4ed371b7-90d6-4114-a7c5-83eed74648d5",
+   "name": "Municipality of Gorišnica",
+   "native": "Občina Gorišnica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Gorišnica"
+   ]
+  },
+  {
+   "id": "4b74bb46-5cfd-4ec5-9292-63fc437dc566",
+   "name": "Municipality of Gorje",
+   "native": "Občina Gorje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Gorje"
+   ]
+  },
+  {
+   "id": "0fca05f3-0889-4637-9e77-612b65a4d2fc",
+   "name": "Municipality of Gornja Radgona",
+   "native": "Občina Gornja Radgona",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Gornja Radgona"
+   ]
+  },
+  {
+   "id": "8df59fe8-dfbd-4de1-a17e-4ad23d56c055",
+   "name": "Municipality of Gornji Grad",
+   "native": "Občina Gornji Grad",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Gornji Grad"
+   ]
+  },
+  {
+   "id": "c14813a3-4a85-4e30-b1e7-85e888a37092",
+   "name": "Municipality of Gornji Petrovci",
+   "native": "Občina Gornji Petrovci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Gornji Petrovci"
+   ]
+  },
+  {
+   "id": "5d3bd972-35e7-45a7-831d-d98590c4d162",
+   "name": "Municipality of Grad",
+   "native": "Občina Grad",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Grad"
+   ]
+  },
+  {
+   "id": "1240fb82-24e5-43ae-8992-1baf11dabe27",
+   "name": "Municipality of Grosuplje",
+   "native": "Občina Grosuplje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Grosuplje"
+   ]
+  },
+  {
+   "id": "c78a5c9a-afdc-436f-ba50-543ffd888376",
+   "name": "Municipality of Hajdina",
+   "native": "Občina Hajdina",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Hajdina"
+   ]
+  },
+  {
+   "id": "c0f8bfdb-8067-475b-844e-78fb13d46da8",
+   "name": "Municipality of Hoče-Slivnica",
+   "native": "Občina Hoče - Slivnica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Hoče - Slivnica"
+   ]
+  },
+  {
+   "id": "65d13c26-e399-4b39-832d-7b50030c0734",
+   "name": "Municipality of Hodoš",
+   "native": "Občina Hodoš",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Hodoš"
+   ]
+  },
+  {
+   "id": "4576ea9d-eaed-45e0-ac60-0aac8c38d90e",
+   "name": "Municipality of Horjul",
+   "native": "Občina Horjul",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Horjul"
+   ]
+  },
+  {
+   "id": "0f9e77e7-0b23-415e-9952-4cb21aa04014",
+   "name": "Municipality of Hrastnik",
+   "native": "Občina Hrastnik",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Hrastnik"
+   ]
+  },
+  {
+   "id": "28f430f7-ca33-43d1-bb7f-7687074d14b1",
+   "name": "Municipality of Hrpelje-Kozina",
+   "native": "Občina Hrpelje - Kozina",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Hrpelje - Kozina"
+   ]
+  },
+  {
+   "id": "6de6b831-b96b-467c-be56-d8e01d470fd8",
+   "name": "Municipality of Idrija",
+   "native": "Občina Idrija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Idrija"
+   ]
+  },
+  {
+   "id": "b201b8a2-5ff2-40f9-bd71-ab9944ce04ed",
+   "name": "Municipality of Ig",
+   "native": "Občina Ig",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ig"
+   ]
+  },
+  {
+   "id": "b5eb1143-d741-4a93-ae5a-fceeac24a626",
+   "name": "Municipality of Ilirska Bistrica",
+   "native": "Občina Ilirska Bistrica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ilirska Bistrica"
+   ]
+  },
+  {
+   "id": "92b153a0-3746-4e4c-b32a-fb025232dd28",
+   "name": "Municipality of Ivančna Gorica",
+   "native": "Občina Ivančna Gorica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ivančna Gorica"
+   ]
+  },
+  {
+   "id": "e45301c7-036f-48ab-8daf-c71a2cecc253",
+   "name": "Municipality of Izola",
+   "native": "Občina Izola",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Izola"
+   ]
+  },
+  {
+   "id": "67d66659-c4f5-470d-9988-9b5c41ea4f91",
+   "name": "Municipality of Jesenice",
+   "native": "Občina Jesenice",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Jesenice"
+   ]
+  },
+  {
+   "id": "a442df36-064b-4031-8221-d6b3fa9860d6",
+   "name": "Municipality of Jezersko",
+   "native": "Občina Jezersko",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Jezersko"
+   ]
+  },
+  {
+   "id": "4ae37d2b-a039-4d89-82e1-c7ed6bdd4af8",
+   "name": "Municipality of Juršinci",
+   "native": "Občina Juršinci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Juršinci"
+   ]
+  },
+  {
+   "id": "5d8f9e4c-cd02-49d4-8717-9477da684414",
+   "name": "Municipality of Kamnik",
+   "native": "Občina Kamnik",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kamnik"
+   ]
+  },
+  {
+   "id": "30297691-32ba-4c20-9dfc-359375ef013d",
+   "name": "Municipality of Kanal ob Soči",
+   "native": "Občina Kanal ob Soči",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kanal ob Soči"
+   ]
+  },
+  {
+   "id": "abf65de1-01a4-4655-a1ec-46a53e6d19d7",
+   "name": "Municipality of Kidričevo",
+   "native": "Občina Kidričevo",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kidričevo"
+   ]
+  },
+  {
+   "id": "852b7404-afe8-4a5f-9bad-2eef5b3ba337",
+   "name": "Municipality of Kobarid",
+   "native": "Občina Kobarid",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kobarid"
+   ]
+  },
+  {
+   "id": "11f6d72f-4c5d-45a4-ab43-95b22f6a5288",
+   "name": "Municipality of Kobilje",
+   "native": "Občina Kobilje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kobilje"
+   ]
+  },
+  {
+   "id": "556e410b-bee0-4053-a4f9-f4b022fa2089",
+   "name": "Municipality of Kočevje",
+   "native": "Občina Kočevje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kočevje"
+   ]
+  },
+  {
+   "id": "25c7404f-fc11-4704-af91-14beec3c5908",
+   "name": "Municipality of Komen",
+   "native": "Občina Komen",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Komen"
+   ]
+  },
+  {
+   "id": "13508e2a-9439-4b2e-a073-b26e4c2bfe00",
+   "name": "Municipality of Komenda",
+   "native": "Občina Komenda",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Komenda"
+   ]
+  },
+  {
+   "id": "1446a1bd-5f8b-4a8f-9782-bf6bcbe82c05",
+   "name": "Municipality of Kostanjevica na Krki",
+   "native": "Občina Kostanjevica na Krki",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kostanjevica na Krki"
+   ]
+  },
+  {
+   "id": "8c055ca7-d0db-4c1d-b6d8-fc257ab31323",
+   "name": "Municipality of Kostel",
+   "native": "Občina Kostel",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kostel"
+   ]
+  },
+  {
+   "id": "7b8b39a0-8af5-45a0-a84d-bc3d643ea50d",
+   "name": "Municipality of Kozje",
+   "native": "Občina Kozje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kozje"
+   ]
+  },
+  {
+   "id": "b797a4cf-b537-43d8-8421-b18957243140",
+   "name": "Municipality of Kranjska Gora",
+   "native": "Občina Kranjska Gora",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kranjska Gora"
+   ]
+  },
+  {
+   "id": "29579a53-2c1a-460f-bc79-dd6e736e3bd3",
+   "name": "Municipality of Križevci",
+   "native": "Občina Križevci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Križevci"
+   ]
+  },
+  {
+   "id": "ba6228c2-ac84-4e70-a9b2-036a569f5613",
+   "name": "Municipality of Kungota",
+   "native": "Občina Kungota",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kungota"
+   ]
+  },
+  {
+   "id": "10d25ccd-7183-497a-8385-e666317bd007",
+   "name": "Municipality of Kuzma",
+   "native": "Občina Kuzma",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Kuzma"
+   ]
+  },
+  {
+   "id": "b0f51c9b-528c-4666-ab0a-04e1bdbf0682",
+   "name": "Municipality of Laško",
+   "native": "Občina Laško",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Laško"
+   ]
+  },
+  {
+   "id": "360244fc-b6a1-49eb-89f5-e4219ee74932",
+   "name": "Municipality of Lenart",
+   "native": "Občina Lenart",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Lenart"
+   ]
+  },
+  {
+   "id": "ba3c5976-a040-464d-90fc-5b893a3fac91",
+   "name": "Municipality of Lendava",
+   "native": "Občina Lendava",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Lendava"
+   ]
+  },
+  {
+   "id": "cfca81cb-45b5-40c3-b295-209b56130fdd",
+   "name": "Municipality of Litija",
+   "native": "Občina Litija",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Litija"
+   ]
+  },
+  {
+   "id": "7c4fd3d8-bb67-4dde-bc3c-ee0a9e9ff5be",
+   "name": "Municipality of Ljubno",
+   "native": "Občina Ljubno",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ljubno"
+   ]
+  },
+  {
+   "id": "69f8eff3-58ea-4696-b641-13554f2e5bd3",
+   "name": "Municipality of Ljutomer",
+   "native": "Občina Ljutomer",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ljutomer"
+   ]
+  },
+  {
+   "id": "428959ef-1370-4451-bce1-2bbff65cca6a",
+   "name": "Municipality of Log-Dragomer",
+   "native": "Občina Log - Dragomer",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Log - Dragomer"
+   ]
+  },
+  {
+   "id": "2d3ef58b-8254-4ac5-8b26-2b00ca666bc0",
+   "name": "Municipality of Logatec",
+   "native": "Občina Logatec",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Logatec"
+   ]
+  },
+  {
+   "id": "68552378-7894-443c-86e8-0df7013d9e5e",
+   "name": "Municipality of Loška dolina",
+   "native": "Občina Loška dolina",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Loška dolina"
+   ]
+  },
+  {
+   "id": "c3155844-9dea-4c95-8290-0487d51050cf",
+   "name": "Municipality of Loški Potok",
+   "native": "Občina Loški Potok",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Loški Potok"
+   ]
+  },
+  {
+   "id": "7fe8d636-38a8-4444-9cba-928dc02aa682",
+   "name": "Municipality of Lovrenc na Pohorju",
+   "native": "Občina Lovrenc na Pohorju",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Lovrenc na Pohorju"
+   ]
+  },
+  {
+   "id": "23bbfdb8-526a-4811-a88a-7f312ef45b40",
+   "name": "Municipality of Luče",
+   "native": "Občina Luče",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Luče"
+   ]
+  },
+  {
+   "id": "9cb709a1-7e27-4671-84a7-a8d105fb32a8",
+   "name": "Municipality of Lukovica",
+   "native": "Občina Lukovica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Lukovica"
+   ]
+  },
+  {
+   "id": "263f56f1-d85e-4917-9a77-380291bba738",
+   "name": "Municipality of Majšperk",
+   "native": "Občina Majšperk",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Majšperk"
+   ]
+  },
+  {
+   "id": "f94323fa-d225-492c-9642-a44fc8a796f1",
+   "name": "Municipality of Makole",
+   "native": "Občina Makole",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Makole"
+   ]
+  },
+  {
+   "id": "67bcf99c-c611-447e-8cca-24748fb1dcf6",
+   "name": "Municipality of Markovci",
+   "native": "Občina Markovci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Markovci"
+   ]
+  },
+  {
+   "id": "1997ef47-663c-494b-b10f-ef44f60ae635",
+   "name": "Municipality of Medvode",
+   "native": "Občina Medvode",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Medvode"
+   ]
+  },
+  {
+   "id": "00639941-34b9-416b-88f3-591cf30d7162",
+   "name": "Municipality of Mengeš",
+   "native": "Občina Mengeš",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Mengeš"
+   ]
+  },
+  {
+   "id": "39f005e0-2f69-4b5c-8d48-5ca78dafae19",
+   "name": "Municipality of Metlika",
+   "native": "Občina Metlika",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Metlika"
+   ]
+  },
+  {
+   "id": "d7116990-40c0-4fce-9c6d-981d9635370f",
+   "name": "Municipality of Mežica",
+   "native": "Občina Mežica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Mežica"
+   ]
+  },
+  {
+   "id": "e4fe39be-0678-4f21-bd8a-a90b7c416aa5",
+   "name": "Municipality of Miklavž na Dravskem polju",
+   "native": "Občina Miklavž na Dravskem polju",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Miklavž na Dravskem polju"
+   ]
+  },
+  {
+   "id": "7c4a19d8-961c-4fe6-8552-262cf9272584",
+   "name": "Municipality of Miren-Kostanjevica",
+   "native": "Občina Miren-Kostanjevica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Miren-Kostanjevica"
+   ]
+  },
+  {
+   "id": "0dad846f-9d02-498f-9f59-4dedc6bbaf32",
+   "name": "Municipality of Mirna",
+   "native": "Občina Mirna",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Mirna"
+   ]
+  },
+  {
+   "id": "6810e520-013f-49da-836f-5d797224ef14",
+   "name": "Municipality of Mirna Peč",
+   "native": "Občina Mirna Peč",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Mirna Peč"
+   ]
+  },
+  {
+   "id": "85f0c7f5-f24f-47aa-ba9a-8f10704bf6bc",
+   "name": "Municipality of Mislinja",
+   "native": "Občina Mislinja",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Mislinja"
+   ]
+  },
+  {
+   "id": "1188c0ae-2689-4fa0-a34b-388780285f57",
+   "name": "Municipality of Mokronog-Trebelno",
+   "native": "Občina Mokronog - Trebelno",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Mokronog - Trebelno"
+   ]
+  },
+  {
+   "id": "230c719c-0734-4de8-ab73-e01d9d1f8c74",
+   "name": "Municipality of Moravče",
+   "native": "Občina Moravče",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Moravče"
+   ]
+  },
+  {
+   "id": "d34356c2-5113-4c06-875b-9bf631eda9da",
+   "name": "Municipality of Moravske Toplice",
+   "native": "Občina Moravske Toplice",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Moravske Toplice"
+   ]
+  },
+  {
+   "id": "0bd97177-f190-489e-a340-4575f68fec52",
+   "name": "Municipality of Mozirje",
+   "native": "Občina Mozirje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Mozirje"
+   ]
+  },
+  {
+   "id": "2cd50c02-62f2-44b0-8d60-0e1e9e669757",
+   "name": "Municipality of Muta",
+   "native": "Občina Muta",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Muta"
+   ]
+  },
+  {
+   "id": "054e3a5f-16d3-41e2-b268-ada41d1e87d4",
+   "name": "Municipality of Naklo",
+   "native": "Občina Naklo",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Naklo"
+   ]
+  },
+  {
+   "id": "5767d144-5e71-4db3-8eff-67266153437d",
+   "name": "Municipality of Nazarje",
+   "native": "Občina Nazarje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Nazarje"
+   ]
+  },
+  {
+   "id": "516de5a5-4647-4cfb-879d-878bdf3c0424",
+   "name": "Municipality of Odranci",
+   "native": "Občina Odranci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Odranci"
+   ]
+  },
+  {
+   "id": "aa3a9051-ec3b-4c84-a485-bdcb5f224ba5",
+   "name": "Municipality of Oplotnica",
+   "native": "Občina Oplotnica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Oplotnica"
+   ]
+  },
+  {
+   "id": "65eeb530-2a09-4797-a6d1-fdfcc11d6176",
+   "name": "Municipality of Ormož",
+   "native": "Občina Ormož",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ormož"
+   ]
+  },
+  {
+   "id": "09c444df-f5ba-44d8-b304-3b19770ee925",
+   "name": "Municipality of Osilnica",
+   "native": "Občina Osilnica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Osilnica"
+   ]
+  },
+  {
+   "id": "f9930da0-dc03-4818-9870-f4165025890a",
+   "name": "Municipality of Pesnica",
+   "native": "Občina Pesnica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Pesnica"
+   ]
+  },
+  {
+   "id": "0481d4fd-fed2-4a0a-bed8-0c71fffee008",
+   "name": "Municipality of Piran",
+   "native": "Občina Piran",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Piran"
+   ]
+  },
+  {
+   "id": "96e08262-655f-4da6-94aa-62145dab09ff",
+   "name": "Municipality of Pivka",
+   "native": "Občina Pivka",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Pivka"
+   ]
+  },
+  {
+   "id": "1e1c61d6-3589-4192-bc4a-a4873ee7e124",
+   "name": "Municipality of Podčetrtek",
+   "native": "Občina Podčetrtek",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Podčetrtek"
+   ]
+  },
+  {
+   "id": "ccea3cc2-4ae7-4767-a459-43094eb975b5",
+   "name": "Municipality of Podlehnik",
+   "native": "Občina Podlehnik",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Podlehnik"
+   ]
+  },
+  {
+   "id": "b621c007-5ec7-4328-98be-7dae4ebdea65",
+   "name": "Municipality of Podvelka",
+   "native": "Občina Podvelka",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Podvelka"
+   ]
+  },
+  {
+   "id": "f48118de-d3b6-40ce-bb5c-e1de437aa7d0",
+   "name": "Municipality of Poljčane",
+   "native": "Občina Poljčane",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Poljčane"
+   ]
+  },
+  {
+   "id": "dc3fd14b-a4cb-4b40-a0b6-feb7c8654989",
+   "name": "Municipality of Polzela",
+   "native": "Občina Polzela",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Polzela"
+   ]
+  },
+  {
+   "id": "2c488108-78e4-48d3-b42a-fc9e29e31e33",
+   "name": "Municipality of Postojna",
+   "native": "Občina Postojna",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Postojna"
+   ]
+  },
+  {
+   "id": "ab4a3e68-3c78-43fe-97fe-079058635882",
+   "name": "Municipality of Prebold",
+   "native": "Občina Prebold",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Prebold"
+   ]
+  },
+  {
+   "id": "a28a2d24-e1fd-4cb8-94d9-b52cac7112dc",
+   "name": "Municipality of Preddvor",
+   "native": "Občina Preddvor",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Preddvor"
+   ]
+  },
+  {
+   "id": "0233654d-147d-4dac-9ea2-7dd739e8e08d",
+   "name": "Municipality of Prevalje",
+   "native": "Občina Prevalje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Prevalje"
+   ]
+  },
+  {
+   "id": "07c9e359-da62-4682-bef3-5ed8a7946307",
+   "name": "Municipality of Puconci",
+   "native": "Občina Puconci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Puconci"
+   ]
+  },
+  {
+   "id": "620fdd62-0d2e-4e5b-a88d-b510bfd7eeb8",
+   "name": "Municipality of Rače-Fram",
+   "native": "Občina Rače-Fram",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Rače-Fram"
+   ]
+  },
+  {
+   "id": "4fc071d4-5f9c-40d3-8602-32e9548f68d9",
+   "name": "Municipality of Radeče",
+   "native": "Občina Radeče",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Radeče"
+   ]
+  },
+  {
+   "id": "6b2c5bf5-4d0b-4a61-b863-542c9a8cd5c5",
+   "name": "Municipality of Radenci",
+   "native": "Občina Radenci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Radenci"
+   ]
+  },
+  {
+   "id": "122cd769-4090-4b57-9f46-73507f7ab8b3",
+   "name": "Municipality of Radlje ob Dravi",
+   "native": "Občina Radlje ob Dravi",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Radlje ob Dravi"
+   ]
+  },
+  {
+   "id": "c5eda2fc-df53-4018-803f-0842833607ff",
+   "name": "Municipality of Radovljica",
+   "native": "Občina Radovljica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Radovljica"
+   ]
+  },
+  {
+   "id": "6347c987-f344-423a-bf2b-24855598e2f6",
+   "name": "Municipality of Ravne na Koroškem",
+   "native": "Občina Ravne na Koroškem",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ravne na Koroškem"
+   ]
+  },
+  {
+   "id": "6f23fccf-c11a-43b1-8e7e-d718c8118bb9",
+   "name": "Municipality of Razkrižje",
+   "native": "Občina Razkrižje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Razkrižje"
+   ]
+  },
+  {
+   "id": "0d3cbeeb-5458-4963-9acd-d7533fcca61a",
+   "name": "Municipality of Rečica ob Savinji",
+   "native": "Občina Rečica ob Savinji",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Rečica ob Savinji"
+   ]
+  },
+  {
+   "id": "5be74b6c-c3a0-4da7-92b8-b8cf75fe4329",
+   "name": "Municipality of Renče-Vogrsko",
+   "native": "Občina Renče - Vogrsko",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Renče - Vogrsko"
+   ]
+  },
+  {
+   "id": "9abc39dd-00c3-4075-94e8-90609381d000",
+   "name": "Municipality of Ribnica",
+   "native": "Občina Ribnica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ribnica"
+   ]
+  },
+  {
+   "id": "23d98266-f28a-471e-91d4-a1c92c89b519",
+   "name": "Municipality of Ribnica na Pohorju",
+   "native": "Občina Ribnica na Pohorju",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ribnica na Pohorju"
+   ]
+  },
+  {
+   "id": "8d81d257-469d-41ca-9bd8-d336b623a759",
+   "name": "Municipality of Rogaška Slatina",
+   "native": "Občina Rogaška Slatina",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Rogaška Slatina"
+   ]
+  },
+  {
+   "id": "e38c9136-7f06-48e5-8be5-93b4902b78b9",
+   "name": "Municipality of Rogašovci",
+   "native": "Občina Rogašovci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Rogašovci"
+   ]
+  },
+  {
+   "id": "a9cffe37-9049-4a88-98e6-a33f80d29afe",
+   "name": "Municipality of Rogatec",
+   "native": "Občina Rogatec",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Rogatec"
+   ]
+  },
+  {
+   "id": "6068ae65-a0c8-491f-a5bc-93f0e9e2de20",
+   "name": "Municipality of Ruše",
+   "native": "Občina Ruše",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Ruše"
+   ]
+  },
+  {
+   "id": "da93953b-564d-4551-9687-3b53ba232d51",
+   "name": "Municipality of Šalovci",
+   "native": "Občina Šalovci",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šalovci"
+   ]
+  },
+  {
+   "id": "77d29e52-7fe3-4fb7-afe1-902626e1d84e",
+   "name": "Municipality of Selnica ob Dravi",
+   "native": "Občina Selnica ob Dravi",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Selnica ob Dravi"
+   ]
+  },
+  {
+   "id": "e0582f57-4848-4452-876e-1f93eb288356",
+   "name": "Municipality of Semič",
+   "native": "Občina Semič",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Semič"
+   ]
+  },
+  {
+   "id": "4d7831b3-ff8a-4345-979b-06527f6e74f3",
+   "name": "Municipality of Šempeter-Vrtojba",
+   "native": "Občina Šempeter - Vrtojba",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šempeter - Vrtojba"
+   ]
+  },
+  {
+   "id": "6031dab8-ed2c-42be-93db-2ae53ddb18f6",
+   "name": "Municipality of Šenčur",
+   "native": "Občina Šenčur",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šenčur"
+   ]
+  },
+  {
+   "id": "5b2f4232-9f64-462b-91cd-2c48440c9139",
+   "name": "Municipality of Šentilj",
+   "native": "Občina Šentilj",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šentilj"
+   ]
+  },
+  {
+   "id": "aabb4b1c-7b67-4bb3-a8e2-18b3e9a4eaba",
+   "name": "Municipality of Šentjernej",
+   "native": "Občina Šentjernej",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šentjernej"
+   ]
+  },
+  {
+   "id": "3a2d21c8-14c1-41a9-9bc0-0ceca3ac0b56",
+   "name": "Municipality of Šentjur",
+   "native": "Občina Šentjur",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šentjur"
+   ]
+  },
+  {
+   "id": "5b6b91d1-9ed4-44e2-9450-7c1f707318a4",
+   "name": "Municipality of Šentrupert",
+   "native": "Občina Šentrupert",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šentrupert"
+   ]
+  },
+  {
+   "id": "533fcf88-1c99-4381-a0dd-b58c5aa3a8b8",
+   "name": "Municipality of Sevnica",
+   "native": "Občina Sevnica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Sevnica"
+   ]
+  },
+  {
+   "id": "ac2cd9bd-88b4-4104-8698-1e33330404ad",
+   "name": "Municipality of Sežana",
+   "native": "Občina Sežana",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Sežana"
+   ]
+  },
+  {
+   "id": "4837c809-69b1-4f79-8dff-97bc2f4d2e5a",
+   "name": "Municipality of Škocjan",
+   "native": "Občina Škocjan",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Škocjan"
+   ]
+  },
+  {
+   "id": "ee34d1e1-0f72-4dce-b196-800e427f605c",
+   "name": "Municipality of Škofja Loka",
+   "native": "Občina Škofja Loka",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Škofja Loka"
+   ]
+  },
+  {
+   "id": "a438d0bd-6214-444e-a455-c4c2ec6131b0",
+   "name": "Municipality of Škofljica",
+   "native": "Občina Škofljica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Škofljica"
+   ]
+  },
+  {
+   "id": "55db5efd-9922-4386-bb52-523269cd53bc",
+   "name": "Municipality of Slovenska Bistrica",
+   "native": "Občina Slovenska Bistrica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Slovenska Bistrica"
+   ]
+  },
+  {
+   "id": "07295a91-22a2-4c21-b802-1e16722af2d5",
+   "name": "Municipality of Slovenske Konjice",
+   "native": "Občina Slovenske Konjice",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Slovenske Konjice"
+   ]
+  },
+  {
+   "id": "e798824a-dd90-4396-93d6-084342061dc0",
+   "name": "Municipality of Šmarje pri Jelšah",
+   "native": "Občina Šmarje pri Jelšah",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šmarje pri Jelšah"
+   ]
+  },
+  {
+   "id": "9d7e84f5-aed4-4c9a-9c50-a3feb1f3bc5d",
+   "name": "Municipality of Šmarješke Toplice",
+   "native": "Občina Šmarješke Toplice",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šmarješke Toplice"
+   ]
+  },
+  {
+   "id": "7ad37732-1b2e-49c4-86aa-649275b825fb",
+   "name": "Municipality of Šmartno ob Paki",
+   "native": "Občina Šmartno ob Paki",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šmartno ob Paki"
+   ]
+  },
+  {
+   "id": "5b8cb752-20e8-4cf4-9d45-4a0450ee2ecf",
+   "name": "Municipality of Šmartno pri Litiji",
+   "native": "Občina Šmartno pri Litiji",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šmartno pri Litiji"
+   ]
+  },
+  {
+   "id": "ea46b7f5-627f-48de-a18a-8d9e9ce548db",
+   "name": "Municipality of Sodražica",
+   "native": "Občina Sodražica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Sodražica"
+   ]
+  },
+  {
+   "id": "014b4421-5bae-4cff-94ee-d735345a9172",
+   "name": "Municipality of Solčava",
+   "native": "Občina Solčava",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Solčava"
+   ]
+  },
+  {
+   "id": "c35f8216-3057-4e98-a4c8-41a6f75ff82f",
+   "name": "Municipality of Šoštanj",
+   "native": "Občina Šoštanj",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Šoštanj"
+   ]
+  },
+  {
+   "id": "11290787-abba-4bfa-a51f-59e2cd28bfed",
+   "name": "Municipality of Središče ob Dravi",
+   "native": "Občina Središče ob Dravi",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Središče ob Dravi"
+   ]
+  },
+  {
+   "id": "2cb4c795-eba5-4c00-9066-89a007f60d18",
+   "name": "Municipality of Starše",
+   "native": "Občina Starše",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Starše"
+   ]
+  },
+  {
+   "id": "42cbeb66-8410-4a4a-b8b2-83b81fe3aca3",
+   "name": "Municipality of Štore",
+   "native": "Občina Štore",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Štore"
+   ]
+  },
+  {
+   "id": "41cfbc40-4883-46d7-b254-ffc4285f382c",
+   "name": "Municipality of Straža",
+   "native": "Občina Straža",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Straža"
+   ]
+  },
+  {
+   "id": "d7ec1e16-4436-497b-85e0-4397a4fce6b3",
+   "name": "Municipality of Sveta Ana",
+   "native": "Občina Sveta Ana",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Sveta Ana"
+   ]
+  },
+  {
+   "id": "1774d780-40f2-47f3-9ce5-01c7a87c581f",
+   "name": "Municipality of Sveta Trojica v Slovenskih goricah",
+   "native": "Občina Sveta Trojica v Slovenskih goricah",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Sveta Trojica v Slovenskih goricah"
+   ]
+  },
+  {
+   "id": "4c116303-01ac-4f19-93d0-15df6a387e66",
+   "name": "Municipality of Sveti Andraž v Slovenskih goricah",
+   "native": "Občina Sveti Andraž v Slovenskih goricah",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Sveti Andraž v Slovenskih goricah"
+   ]
+  },
+  {
+   "id": "ee2ad6ba-533a-494f-a5a3-c80829c11388",
+   "name": "Municipality of Sveti Jurij ob Ščavnici",
+   "native": "Občina Sveti Jurij ob Ščavnici",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Sveti Jurij ob Ščavnici"
+   ]
+  },
+  {
+   "id": "5a3f0342-7b97-4316-98db-45b56e7df5e8",
+   "name": "Municipality of Sveti Jurij v Slovenskih goricah",
+   "native": "Občina Sveti Jurij v Slovenskih goricah",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Sveti Jurij v Slovenskih goricah"
+   ]
+  },
+  {
+   "id": "9fa2bdf2-5863-4864-9f76-af7e82ed812d",
+   "name": "Municipality of Sveti Tomaž",
+   "native": "Občina Sveti Tomaž",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Sveti Tomaž"
+   ]
+  },
+  {
+   "id": "fbab8185-1c5e-4e5b-83fc-d24f0a7a39c4",
+   "name": "Municipality of Tabor",
+   "native": "Občina Tabor",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Tabor"
+   ]
+  },
+  {
+   "id": "01e593f5-c739-4071-ae67-0b3530c9a879",
+   "name": "Municipality of Tišina",
+   "native": "Občina Tišina",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Tišina"
+   ]
+  },
+  {
+   "id": "7330495c-77e7-472a-91fc-787c5951ce2b",
+   "name": "Municipality of Tolmin",
+   "native": "Občina Tolmin",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Tolmin"
+   ]
+  },
+  {
+   "id": "f60b34c9-3823-45e9-bbcb-6a97a345990e",
+   "name": "Municipality of Trbovlje",
+   "native": "Občina Trbovlje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Trbovlje"
+   ]
+  },
+  {
+   "id": "141cb860-254b-4c68-93ab-51057983b950",
+   "name": "Municipality of Trebnje",
+   "native": "Občina Trebnje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Trebnje"
+   ]
+  },
+  {
+   "id": "86710a5d-2626-4def-8909-95c8c12d269a",
+   "name": "Municipality of Trnovska vas",
+   "native": "Občina Trnovska vas",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Trnovska vas"
+   ]
+  },
+  {
+   "id": "fd9f9fd5-4ea2-4931-9cc6-0b8f1feb68a0",
+   "name": "Municipality of Tržič",
+   "native": "Občina Tržič",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Tržič"
+   ]
+  },
+  {
+   "id": "40b38f1a-c2bd-4152-91c1-9f9852205cb8",
+   "name": "Municipality of Trzin",
+   "native": "Občina Trzin",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Trzin"
+   ]
+  },
+  {
+   "id": "cd8ada4d-2015-45ed-a596-9596762204da",
+   "name": "Municipality of Turnišče",
+   "native": "Občina Turnišče",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Turnišče"
+   ]
+  },
+  {
+   "id": "42bd1861-e8a2-4764-b833-9850909f01ef",
+   "name": "Municipality of Velika Polana",
+   "native": "Občina Velika Polana",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Velika Polana"
+   ]
+  },
+  {
+   "id": "c83ef326-46d2-49b6-903b-55f2da2b2000",
+   "name": "Municipality of Velike Lašče",
+   "native": "Občina Velike Lašče",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Velike Lašče"
+   ]
+  },
+  {
+   "id": "1112d9e2-0f93-49ef-9120-119e8b2cb2a1",
+   "name": "Municipality of Veržej",
+   "native": "Občina Veržej",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Veržej"
+   ]
+  },
+  {
+   "id": "94741406-75c8-45ea-8c18-875912919abb",
+   "name": "Municipality of Videm",
+   "native": "Občina Videm",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Videm"
+   ]
+  },
+  {
+   "id": "6c1c6ef7-4cc8-411c-b357-8eb1851bb99b",
+   "name": "Municipality of Vipava",
+   "native": "Občina Vipava",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Vipava"
+   ]
+  },
+  {
+   "id": "e121541e-0649-41d6-9151-256049226f89",
+   "name": "Municipality of Vitanje",
+   "native": "Občina Vitanje",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Vitanje"
+   ]
+  },
+  {
+   "id": "332ad2ab-c047-4163-ad19-c0a76e51c9cd",
+   "name": "Municipality of Vodice",
+   "native": "Občina Vodice",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Vodice"
+   ]
+  },
+  {
+   "id": "0159fdbf-dab0-475e-931a-b8555810b94e",
+   "name": "Municipality of Vojnik",
+   "native": "Občina Vojnik",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Vojnik"
+   ]
+  },
+  {
+   "id": "f2a85c8f-a9ea-46d9-b83d-f802a09b9b4e",
+   "name": "Municipality of Vransko",
+   "native": "Občina Vransko",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Vransko"
+   ]
+  },
+  {
+   "id": "e88f7a1d-f770-47a0-9640-05ebf16a8c02",
+   "name": "Municipality of Vrhnika",
+   "native": "Občina Vrhnika",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Vrhnika"
+   ]
+  },
+  {
+   "id": "14d3eede-cf32-4fae-86cc-093ff5cd2629",
+   "name": "Municipality of Vuzenica",
+   "native": "Občina Vuzenica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Vuzenica"
+   ]
+  },
+  {
+   "id": "8be8621f-aaaa-43fb-ac39-137ea9f2d4ca",
+   "name": "Municipality of Zagorje ob Savi",
+   "native": "Občina Zagorje ob Savi",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Zagorje ob Savi"
+   ]
+  },
+  {
+   "id": "2e00a723-bc4a-40d8-9470-ef66eb40d88f",
+   "name": "Municipality of Žalec",
+   "native": "Občina Žalec",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Žalec"
+   ]
+  },
+  {
+   "id": "3df860f2-aea3-41ef-8a4a-a39d060f408f",
+   "name": "Municipality of Zavrč",
+   "native": "Občina Zavrč",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Zavrč"
+   ]
+  },
+  {
+   "id": "998bb6d3-24bb-4e1f-8558-d13ec127dc00",
+   "name": "Municipality of Železniki",
+   "native": "Občina Železniki",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Železniki"
+   ]
+  },
+  {
+   "id": "7e8601f1-7645-47f7-8efa-66d57fa37dab",
+   "name": "Municipality of Žetale",
+   "native": "Občina Žetale",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Žetale"
+   ]
+  },
+  {
+   "id": "5dc48338-67ab-48b1-892b-f06a44efad98",
+   "name": "Municipality of Žiri",
+   "native": "Občina Žiri",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Žiri"
+   ]
+  },
+  {
+   "id": "f3454ac2-1270-463e-9112-8e49cabc55da",
+   "name": "Municipality of Žirovnica",
+   "native": "Občina Žirovnica",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Žirovnica"
+   ]
+  },
+  {
+   "id": "5b6eb139-1373-48a0-b8b2-f346b53c2ea1",
+   "name": "Municipality of Zreče",
+   "native": "Občina Zreče",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Zreče"
+   ]
+  },
+  {
+   "id": "daa74fbb-ff85-4068-a3e0-c05731881906",
+   "name": "Municipality of Žužemberk",
+   "native": "Občina Žužemberk",
+   "region": null,
+   "kind": "agency",
+   "type": "municipality",
+   "aliases": [
+    "Občina Žužemberk"
+   ]
+  },
+  {
+   "id": "22d071af-1470-4b43-bb8a-a26191a54b9d",
+   "name": "Murska Sobota Police Directorate",
+   "native": "Policijska uprava Murska Sobota",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policijska uprava Murska Sobota"
+   ]
+  },
+  {
+   "id": "77aca429-0759-44ef-bf72-f10fdaf312dc",
+   "name": "Notranjska Regional Park",
+   "native": "Notranjski regijski park",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Notranjski regijski park"
+   ]
+  },
+  {
+   "id": "8aae547e-21c5-49f0-9321-9f26b1bfe3d9",
+   "name": "Nova Gorica Fire Unit",
+   "native": "Javni zavod za gasilsko in reševalno dejavnost - Gasilska enota Nova Gorica",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Javni zavod za gasilsko in reševalno dejavnost - Gasilska enota Nova Gorica"
+   ]
+  },
+  {
+   "id": "215be620-d2f2-4763-8c17-0eb0d970b129",
+   "name": "Nova Gorica Police Directorate",
+   "native": "Policijska uprava Nova Gorica",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policijska uprava Nova Gorica"
+   ]
+  },
+  {
+   "id": "7cfdaf43-3524-4f7f-8248-4c47f1ec8440",
+   "name": "Novo mesto Fire and Rescue Centre",
+   "native": "Gasilsko-reševalni center Novo mesto",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Gasilsko-reševalni center Novo mesto"
+   ]
+  },
+  {
+   "id": "18787355-ea28-4725-9e5c-9157fbdb6deb",
+   "name": "Novo mesto Police Directorate",
+   "native": "Policijska uprava Novo mesto",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policijska uprava Novo mesto"
+   ]
+  },
+  {
+   "id": "293347b2-e62e-4937-86f8-1adf4ca0322d",
+   "name": "Port of Koper",
+   "native": "Luka Koper, d.d.",
+   "region": null,
+   "kind": "agency",
+   "type": "port_authority",
+   "aliases": [
+    "Luka Koper, d.d.",
+    "Luka Koper",
+    "LUKA KOPER, pristaniški in logistični sistem, delniška družba"
+   ]
+  },
+  {
+   "id": "52bfb2f1-4e2b-41cf-a7c7-9116c6432726",
+   "name": "Portorož Airport",
+   "native": "Aerodrom Portorož, d.o.o.",
+   "region": null,
+   "kind": "agency",
+   "type": "airport_operator",
+   "aliases": [
+    "Aerodrom Portorož, d.o.o."
+   ]
+  },
+  {
+   "id": "f5408fac-73c5-4720-9885-9c02c9015327",
+   "name": "Prison Administration of the Republic of Slovenia",
+   "native": "Uprava Republike Slovenije za izvrševanje kazenskih sankcij",
+   "region": null,
+   "kind": "agency",
+   "type": "corrections",
+   "aliases": [
+    "Uprava Republike Slovenije za izvrševanje kazenskih sankcij"
+   ]
+  },
+  {
+   "id": "3f188bc0-cce9-498f-a7af-c345d3d6cb04",
+   "name": "Sežana Fire and Rescue Service",
+   "native": "Zavod za gasilno in reševalno službo Sežana",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Zavod za gasilno in reševalno službo Sežana"
+   ]
+  },
+  {
+   "id": "a186d8d0-d9d4-4b8e-912e-86eccc9ddcbd",
+   "name": "Slovenia Forest Service",
+   "native": "Zavod za gozdove Slovenije",
+   "region": null,
+   "kind": "agency",
+   "type": "forestry",
+   "aliases": [
+    "Zavod za gozdove Slovenije"
+   ]
+  },
+  {
+   "id": "ae0ad532-dd89-44eb-825a-11fbb6b0cd3e",
+   "name": "Slovenian Maritime Administration",
+   "native": "Uprava Republike Slovenije za pomorstvo",
+   "region": null,
+   "kind": "agency",
+   "type": "port_authority",
+   "aliases": [
+    "Uprava Republike Slovenije za pomorstvo"
+   ]
+  },
+  {
+   "id": "67846c65-353c-4747-be11-c93d85970743",
+   "name": "Slovenian Police",
+   "native": "Policija",
+   "region": null,
+   "kind": "agency",
+   "type": "police_national",
+   "aliases": [
+    "Policija",
+    "Slovenska policija"
+   ]
+  },
+  {
+   "id": "f8c3e2d4-2b8d-4b52-86f2-d6ecf3e6cce1",
+   "name": "Slovenian State Forests",
+   "native": "Slovenski državni gozdovi, d. o. o.",
+   "region": null,
+   "kind": "agency",
+   "type": "forestry",
+   "aliases": [
+    "Slovenski državni gozdovi, d. o. o."
+   ]
+  },
+  {
+   "id": "f917c167-c665-4153-8995-562e7236bb40",
+   "name": "Strunjan Landscape Park",
+   "native": "Javni zavod Krajinski park Strunjan",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Javni zavod Krajinski park Strunjan"
+   ]
+  },
+  {
+   "id": "a28a759e-22e9-45bc-a627-006d31b02fdf",
+   "name": "Triglav National Park",
+   "native": "Javni zavod Triglavski narodni park",
+   "region": null,
+   "kind": "agency",
+   "type": "environment_agency",
+   "aliases": [
+    "Javni zavod Triglavski narodni park"
+   ]
+  },
+  {
+   "id": "5719c942-5d26-4280-92cd-f9ff1a09ee63",
+   "name": "Velenje Professional Fire Unit",
+   "native": "Javni zavod Poklicna gasilska enota Velenje",
+   "region": null,
+   "kind": "agency",
+   "type": "fire",
+   "aliases": [
+    "Javni zavod Poklicna gasilska enota Velenje"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "person": "Rafael Viltužnik",
+   "title": "Policijska uprava Maribor",
+   "account": "Maribor Police Directorate",
+   "accountId": "13e2e4ed-34bb-40ef-8b62-a09251dfd933"
+  },
+  {
+   "person": "Klemen Repovš",
+   "title": "podpoveljnik GZS",
+   "account": "Firefighting Association of Slovenia",
+   "accountId": "56867122-5ecd-44bc-a164-397f81f4b331"
+  },
+  {
+   "person": "Janja Kramer Stajnko",
+   "title": "namestnica predsednika GZS",
+   "account": "Firefighting Association of Slovenia",
+   "accountId": "56867122-5ecd-44bc-a164-397f81f4b331"
+  },
+  {
+   "person": "Zvonko Glažar",
+   "title": "Gasilska zveza Slovenije, poveljnik",
+   "account": "Firefighting Association of Slovenia",
+   "accountId": "56867122-5ecd-44bc-a164-397f81f4b331"
+  },
+  {
+   "person": "Dušan Vižintin",
+   "title": "svetovalec za operativo na Gasilski zvezi Slovenije",
+   "account": "Firefighting Association of Slovenia",
+   "accountId": "56867122-5ecd-44bc-a164-397f81f4b331"
+  },
+  {
+   "person": "Janko Cerkvenik",
+   "title": "predsednik Gasilske zveze Slovenije",
+   "account": "Firefighting Association of Slovenia",
+   "accountId": "56867122-5ecd-44bc-a164-397f81f4b331"
+  },
+  {
+   "person": "Miha Kenda",
+   "title": "GRZS",
+   "account": "Mountain Rescue Association of Slovenia",
+   "accountId": "5b19a0d7-62e7-4f96-9ad5-c06430581e28"
+  },
+  {
+   "person": "Gregor Dolinar",
+   "title": "GRZS",
+   "account": "Mountain Rescue Association of Slovenia",
+   "accountId": "5b19a0d7-62e7-4f96-9ad5-c06430581e28"
+  },
+  {
+   "person": "Franc Kangler",
+   "title": "državni sekretar, Ministrstvo za notranje zadeve in javno upravo",
+   "account": "Ministry of the Interior",
+   "accountId": "602f4c1e-27bb-4444-87f2-4e6111b9aa9c"
+  },
+  {
+   "person": "Tina Heferle",
+   "title": "državna sekretarka na Ministrstvu za notranje zadeve",
+   "account": "Ministry of the Interior",
+   "accountId": "602f4c1e-27bb-4444-87f2-4e6111b9aa9c"
+  },
+  {
+   "person": "Srečko Vilar",
+   "title": "Mestna občina Maribor",
+   "account": "City Municipality of Maribor",
+   "accountId": "719e6372-b95c-4671-abdd-6f6a101a61e9"
+  },
+  {
+   "person": "Samo Turel",
+   "title": "župan Mestne občine Nova Gorica",
+   "account": "City Municipality of Nova Gorica",
+   "accountId": "ab87746a-1211-4973-9c4e-d7061081fc65"
+  },
+  {
+   "person": "Valentin Hajdinjak",
+   "title": "minister za obrambo, MORS",
+   "account": "Ministry of Defence",
+   "accountId": "dfef0bc6-c101-4aad-915c-c58fa900fdbe"
+  },
+  {
+   "person": "Erik Kopač",
+   "title": "državni sekretar, Ministrstvo za obrambo",
+   "account": "Ministry of Defence",
+   "accountId": "dfef0bc6-c101-4aad-915c-c58fa900fdbe"
+  },
+  {
+   "person": "Borut Sajovic",
+   "title": "minister za obrambo",
+   "account": "Ministry of Defence",
+   "accountId": "dfef0bc6-c101-4aad-915c-c58fa900fdbe"
+  },
+  {
+   "person": "Uroš Korošec",
+   "title": "vršilec dolžnosti generalnega direktorja, Direktorat za logistiko, MORS",
+   "account": "Ministry of Defence",
+   "accountId": "dfef0bc6-c101-4aad-915c-c58fa900fdbe"
+  },
+  {
+   "person": "Boštjan Močnik",
+   "title": "načelnik Generalštaba Slovenske vojske",
+   "account": "Ministry of Defence",
+   "accountId": "dfef0bc6-c101-4aad-915c-c58fa900fdbe"
+  },
+  {
+   "person": "Blaž Planinc",
+   "title": "Generalštab Slovenske vojske",
+   "account": "Ministry of Defence",
+   "accountId": "dfef0bc6-c101-4aad-915c-c58fa900fdbe"
+  },
+  {
+   "person": "Boštjan Pavlin",
+   "title": "državni sekretar na Ministrstvu za obrambo",
+   "account": "Ministry of Defence",
+   "accountId": "dfef0bc6-c101-4aad-915c-c58fa900fdbe"
+  },
+  {
+   "person": "Leon Behin",
+   "title": "generalni direktor URSZR",
+   "account": "Administration for Civil Protection and Disaster Relief",
+   "accountId": "e6b81d0d-68d7-452b-a643-ae3d88c9e4a7"
+  },
+  {
+   "person": "Srečko Šestan",
+   "title": "poveljnik Civilne zaščite Republike Slovenije",
+   "account": "Administration for Civil Protection and Disaster Relief",
+   "accountId": "e6b81d0d-68d7-452b-a643-ae3d88c9e4a7"
+  },
+  {
+   "person": "Martin Smodiš",
+   "title": "direktor Urada za regijsko delovanje na Upravi Republike Slovenije za zaščito in reševanje",
+   "account": "Administration for Civil Protection and Disaster Relief",
+   "accountId": "e6b81d0d-68d7-452b-a643-ae3d88c9e4a7"
+  },
+  {
+   "person": "Branko Sojer",
+   "title": "vodja Sektorja za operativo pri Upravi RS za zaščito in reševanje",
+   "account": "Administration for Civil Protection and Disaster Relief",
+   "accountId": "e6b81d0d-68d7-452b-a643-ae3d88c9e4a7"
+  },
+  {
+   "person": "Matej Pogačar",
+   "title": "policist, Policijska postaja Ljubljana Šiška",
+   "account": "Slovenian Police",
+   "accountId": "67846c65-353c-4747-be11-c93d85970743"
+  },
+  {
+   "person": "Zoran Remic",
+   "title": "direktor ZPKZ Dob pri Mirni",
+   "account": "Prison Administration of the Republic of Slovenia",
+   "accountId": "f5408fac-73c5-4720-9885-9c02c9015327"
+  },
+  {
+   "person": "Boris Podvršnik",
+   "title": "župan občine Zreče",
+   "account": "Municipality of Zreče",
+   "accountId": "5b6eb139-1373-48a0-b8b2-f346b53c2ea1"
+  },
+  {
+   "person": "Denis Perše",
+   "title": "generalni direktor URSIKS",
+   "account": "Prison Administration of the Republic of Slovenia",
+   "accountId": "f5408fac-73c5-4720-9885-9c02c9015327"
+  },
+  {
+   "person": "David Gracer",
+   "title": "višji kriminalistični inšpektor specialist",
+   "account": "Slovenian Police",
+   "accountId": "67846c65-353c-4747-be11-c93d85970743"
+  }
+ ]
+}

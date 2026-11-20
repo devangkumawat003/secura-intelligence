@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { HelpTipButton } from "./help-tip";
+import { LinkPending } from "./nav-pending";
 import s from "./kit.module.css";
 import type { SortDir, TableSort } from "./sort";
 
@@ -352,7 +353,14 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
         const last = i === items.length - 1;
         return (
           <span key={`${c.label}-${i}`} style={{ display: "inline-flex", gap: "var(--s2)" }}>
-            {c.href && !last ? <Link href={c.href}>{c.label}</Link> : <span aria-current={last ? "page" : undefined}>{c.label}</span>}
+            {c.href && !last ? (
+              <Link href={c.href}>
+                {c.label}
+                <LinkPending />
+              </Link>
+            ) : (
+              <span aria-current={last ? "page" : undefined}>{c.label}</span>
+            )}
             {!last ? <span aria-hidden="true">›</span> : null}
           </span>
         );
@@ -370,6 +378,7 @@ export function Tabs({ items, active, label = "Sections" }: { items: TabItem[]; 
         <Link key={t.href} href={t.href} className={s.tab} aria-current={t.href === active ? "page" : undefined} scroll={false}>
           {t.label}
           {t.count !== undefined ? <span className={s.num}>{t.count.toLocaleString("en-GB")}</span> : null}
+          <LinkPending />
         </Link>
       ))}
     </nav>
@@ -385,6 +394,7 @@ export function QuickViews({ items }: { items: QuickView[] }) {
         <Link key={q.label} href={q.href} className={s.qv} aria-current={q.active ? "true" : undefined} scroll={false}>
           {q.label}
           {q.count !== undefined && q.count !== null ? ` · ${q.count.toLocaleString("en-GB")}` : ""}
+          <LinkPending />
         </Link>
       ))}
     </div>
@@ -660,11 +670,13 @@ export function Pager({
         {page > 1 ? (
           <Link className={s.textBtn} href={hrefFor(page - 1)} scroll={false}>
             Previous page
+            <LinkPending />
           </Link>
         ) : null}
         {page < pages ? (
           <Link className={s.textBtn} href={hrefFor(page + 1)} scroll={false}>
             Next page
+            <LinkPending />
           </Link>
         ) : null}
       </span>
@@ -1077,7 +1089,7 @@ export function BarChart({ data, label, height = 200 }: { data: Array<{ label: s
           const x = pad.left + i * slot + (slot - barW) / 2;
           return (
             <g key={`${d.label}-${i}`}>
-              <rect x={x} y={pad.top + innerH - h} width={barW} height={Math.max(h, d.value > 0 ? 2 : 0)} rx={3} style={{ fill: i === data.length - 1 ? "var(--tone, var(--brand))" : "color-mix(in srgb, var(--tone, var(--brand)) 45%, var(--surface))" }}>
+              <rect x={x} y={pad.top + innerH - h} width={barW} height={Math.max(h, d.value > 0 ? 2 : 0)} rx={3} style={{ fill: i === data.length - 1 ? "var(--tone, var(--lime-strong))" : "color-mix(in srgb, var(--tone, var(--lime-strong)) 45%, var(--surface))" }}>
                 <title>{`${d.label}: ${d.value.toLocaleString("en-GB")}`}</title>
               </rect>
               {i % every === 0 || i === data.length - 1 ? (
@@ -1188,6 +1200,29 @@ export function TileMap({ tiles, layout = EUROPE_TILES, label }: { tiles: Tile[]
           );
         })}
       </ul>
+    </div>
+  );
+}
+
+/* ---------------- page skeleton (route loading.tsx) ---------------- */
+
+/**
+ * The page's frame while its data loads: title line, context line, then a card of rows (a list) or of fields
+ * (`record`). Shown at once on navigation (route `loading.tsx`); no words on screen, "Loading…" for screen readers.
+ */
+export function PageSkeleton({ rows = 8, variant = "list" }: { rows?: number; variant?: "list" | "record" }) {
+  const widths = ["92%", "78%", "86%", "64%", "88%", "72%", "81%", "69%", "90%", "75%"];
+  return (
+    <div className={s.skeleton} aria-busy="true">
+      <span className={s.visuallyHidden}>Loading…</span>
+      <div className={s.skeletonTitle} />
+      <div className={s.skeletonLine} style={{ width: "min(520px, 80%)" }} />
+      {variant === "record" ? <div className={s.skeletonLine} style={{ width: "min(680px, 90%)" }} /> : null}
+      <div className={s.skeletonCard}>
+        {Array.from({ length: rows }, (_, i) => (
+          <div key={i} className={s.skeletonLine} style={{ width: widths[i % widths.length] }} />
+        ))}
+      </div>
     </div>
   );
 }

@@ -29,3 +29,13 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 11 | Facebook posts (Влада, ДЗС, OneDrone, Дрон Клиника) | Social media, not fetched | Drone donations to fire units; dealer prices (a Matrice 4T at 73,000 denars seen in a search result) |
 | 12 | Customs (Царинска управа), prisons, army, ambulance, ports | Not reached | Drone use outside the police and fire units |
 | 13 | Job ads | Not searched | Drone pilot posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why not fetched | What it would give |
+| --- | --- | --- | --- |
+| E1 | agrotim.mk "Конференција за дигитализација на противпожарната заштита" | HTTP 403, no Wayback copy | Fire protection conference speakers (DZS, municipal fire units) |
+| E2 | test.mia.mk story on Тошковски at the opening of "Безбедност 2030" | Save failed (test subdomain) | Same event; the ohridpress copy is saved |
+| E3 | x.com/DZSnaRM and x.com/CrisisCenterMK | Social media, not collected | DZS and CUK staff at events, exercises and DPPI meetings |
+| E4 | mvr.gov.mk regional conference "Човечкиот фактор наспроти технологијата ..." [`e4450573`], CPEC Helsinki item [`2db83875`], INTERPOL Singapore item [`2e4588b4`], mod.gov.mk Munich Security Conference item [`d086f9e5`] | Saved, but the pages state no date or year | Dates; Janev and Misajlovski appearances (not loaded) |
+| E5 | pfd.mk (Prespa Forum Dialogue) | The domain now serves unrelated content [`26a65bf5`] | Speakers of the 2024 to 2026 editions |

@@ -1,0 +1,32 @@
+DRY RUN
+event icar25: "ICAR Congress" 2025 Jackson Hole 2025-10-07→2025-10-12
+event icar26: "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)" 2026 Innsbruck 2026-10-06→2026-10-10
+person Sondre Langenes: EXISTS → link @ Red Cross Rescue Corps as "Norwegian Red Cross" · verified now
+person J.P. Hoggen: new @ Red Cross Rescue Corps as "Norwegian Red Cross" · verified now
+person Julia Fieler: new @ Red Cross Rescue Corps as "Norwegian Red Cross" · verified now
+person Kjetil Nevøy: new @ Red Cross Rescue Corps as "Norwegian Red Cross" · verified now
+person Elin Seim: new @ Red Cross Rescue Corps as "Norwegian Red Cross" · verified now
+appearance langenes @ icar26 as speaker: Session at ICAR 2026 · "Sondre Langenes/NRK"
+appearance hoggen @ icar26 as speaker: Norwegian Red Cross Avalanche Card · "Norwegian Red Cross Avalanche Card J.P. Hoggen/NRK"
+appearance fieler @ icar26 as speaker: Session at ICAR 2026 · "Julia Fieler/NRK"
+appearance nevoy @ icar26 as speaker: United in Rescue: Prepared for Crisis · "Kjetil Nevøy/NRK, Elin Seim/NRK"
+appearance seim @ icar26 as speaker: United in Rescue: Prepared for Crisis · "Kjetil Nevøy/NRK, Elin Seim/NRK"
+appearance nevoy @ icar25 as speaker: Joint national avalanche guideline in Norway · "Strengthening Avalanche Response: The Advantages of a Joint National G"
+presence Red Cross Rescue Corps @ icar25 as presenter: "Integration of Drones in Norwegian SAR Operations Bernt Inge Hansen, I"
+presence Red Cross Rescue Corps @ icar25 as presenter: "Efficiency Saves Lives: Unifying Norwegian SAR with a Common Digital P"
+WRITE
+FOUND event 2025 · dates 2025-10-07→2025-10-12
+FOUND event 2026 · dates 2026-10-06→2026-10-10
+LINKED Sondre Langenes (existing contact) · already works @ Red Cross Rescue Corps
+ADDED J.P. Hoggen @ Red Cross Rescue Corps as "Norwegian Red Cross" (verified now)
+ADDED Julia Fieler @ Red Cross Rescue Corps as "Norwegian Red Cross" (verified now)
+ADDED Kjetil Nevøy @ Red Cross Rescue Corps as "Norwegian Red Cross" (verified now)
+ADDED Elin Seim @ Red Cross Rescue Corps as "Norwegian Red Cross" (verified now)
+ADDED appearance langenes @ icar26 as speaker (pending review)
+ADDED appearance hoggen @ icar26 as speaker (pending review)
+ADDED appearance fieler @ icar26 as speaker (pending review)
+ADDED appearance nevoy @ icar26 as speaker (pending review)
+ADDED appearance seim @ icar26 as speaker (pending review)
+ADDED appearance nevoy @ icar25 as speaker (pending review)
+ADDED presence Red Cross Rescue Corps @ icar25 as presenter (pending review)
+ADDED presence Red Cross Rescue Corps @ icar25 as presenter (pending review)

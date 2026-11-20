@@ -1,0 +1,7 @@
+DRY RUN
+CHECK event int52_25: "Konferencën e 52-të Rajonale Evropiane të INTERPOL-it" would join the existing series "Konferenca Rajonale Evropiane e INTERPOL-it" (score 0.78). Same event → add "join": true; different event → rename to the page's fuller name
+person Ilir Proda: EXISTS → link @ State Police as "Drejtori i Përgjithshëm i Policisë së Shtetit" · not verified (page older or undated)
+person Pëllumb Seferi: EXISTS → link @ State Police as "Drejtori i Departamentit për Marrëdhëniet Ndërkombëtare" · not verified (page older or undated)
+appearance proda @ int52_25 as attendee: represented the Albanian police
+appearance seferi @ int52_25 as attendee: represented the Albanian police
+presence State Police @ int52_25 as delegation: "Policia shqiptare përfaqësohet në këtë konferencë"

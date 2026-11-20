@@ -1,0 +1,301 @@
+<title>Events to Attend</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; summary findings first, then one card per event (synopsis, then the fields), method at the back. */
+:root {
+  --paper: #F5F4EE; --card: #FFFFFF; --ink: #0E1A13; --muted: #58615B; --faint: #8A918B; --line: #E1DFD6;
+  --lime: #A3E635; --lime-deep: #3F6212; --navy: #13294B; --soft: #EEF0E6; --warn: #8A5A00;
+  --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0F1512; --card: #161E19; --ink: #ECEEE6; --muted: #A7AEA8; --faint: #7D857F; --line: #2A332D;
+  --lime: #A3E635; --lime-deep: #BEF264; --navy: #9DB8E8; --soft: #1D2620; --warn: #E7B35A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #0F1512; --card: #161E19; --ink: #ECEEE6; --muted: #A7AEA8; --faint: #7D857F; --line: #2A332D;
+  --lime: #A3E635; --lime-deep: #BEF264; --navy: #9DB8E8; --soft: #1D2620; --warn: #E7B35A; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px }
+.mono { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase }
+.eyebrow { color: var(--muted) }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.08; margin: 6px 0 10px; text-wrap: balance; font-weight: 600; letter-spacing: -.01em }
+h2 { font-size: 22px; margin: 0; font-weight: 600; text-wrap: balance }
+h3 { font-size: 18px; margin: 0; font-weight: 600; text-wrap: balance; line-height: 1.3 }
+p { margin: 0 }
+.lede { color: var(--muted); max-width: 68ch }
+a { color: var(--navy); text-underline-offset: 2px }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px }
+section { display: grid; gap: 16px; min-width: 0 }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px }
+.finding { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; gap: 6px; align-content: start }
+.finding .num { font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1 }
+.finding .num small { font-size: 15px; color: var(--muted); font-weight: 500 }
+.finding .what { font-weight: 600 }
+.finding .so { color: var(--muted); font-size: 14px }
+.top { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden }
+.top ol { margin: 0; padding: 0; list-style: none }
+.top li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line); align-items: baseline }
+.top li:first-child { border-top: 0 }
+.top .rank { font-family: var(--mono); color: var(--faint); font-variant-numeric: tabular-nums }
+.top .why { color: var(--muted); font-size: 14px }
+.top .when { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end }
+.controls label { display: grid; gap: 4px; font-size: 12px; color: var(--muted) }
+.controls select, .controls input { font: 14px var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; min-height: 40px }
+.controls input[type="search"] { min-width: 0; width: 220px; max-width: 100% }
+.count { color: var(--muted); font-size: 14px }
+.list { display: grid; gap: 14px }
+.ev { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; gap: 14px; min-width: 0 }
+.ev-top { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center }
+.prio { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line) }
+.prio.high { background: var(--lime); color: #0E1A13; border-color: var(--lime) }
+.prio.medium { color: var(--lime-deep); border-color: currentColor }
+.prio.low { color: var(--muted) }
+.meta { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
+.orig { color: var(--faint); font-size: 13px; margin-top: 2px }
+.syn { max-width: 72ch }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 22px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line) }
+.fact { display: grid; gap: 4px; align-content: start; min-width: 0 }
+.fact dt { color: var(--muted) }
+.fact dd { margin: 0; overflow-wrap: anywhere }
+.note { color: var(--faint); font-size: 12.5px }
+.big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chip { font-size: 12.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft) }
+.chip.pp { border-color: var(--lime-deep); color: var(--lime-deep); font-weight: 600; background: transparent }
+.topic { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line) }
+.topic.on { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+.topic.off { color: var(--faint); text-decoration: line-through; text-decoration-thickness: 1px }
+.none { color: var(--faint) }
+details.ses { border-top: 1px solid var(--line); padding-top: 10px }
+details.ses summary { cursor: pointer; font-weight: 600; font-size: 14px }
+.ses ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 8px }
+.ses li { font-size: 14px }
+.ses .who { color: var(--muted); font-size: 13px }
+.method { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; gap: 10px; color: var(--muted); font-size: 14px }
+.method h3 { color: var(--ink); font-size: 15px }
+.method ul { margin: 0; padding-left: 18px; display: grid; gap: 6px }
+.empty { padding: 24px; text-align: center; color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 6px }
+@media (max-width: 560px) { .top li { grid-template-columns: 26px minmax(0, 1fr) } .top .when { grid-column: 2 } .ev { padding: 16px } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="mono eyebrow">Secura Intelligence · Events</div>
+    <h1>Events to Attend</h1>
+    <p class="lede" id="lede">Every upcoming public-safety and security event in the app, with who goes, what is on the agenda and why we should be there.</p>
+  </header>
+
+  <section aria-labelledby="h-summary">
+    <div class="sec-head"><h2 id="h-summary">Summary</h2><span class="mono eyebrow" id="asof"></span></div>
+    <div class="findings" id="findings"></div>
+  </section>
+
+  <section aria-labelledby="h-top">
+    <div class="sec-head"><h2 id="h-top">Recommended events</h2><span class="count">Strongest case first: Tier 1–2 accounts, Milestone or Genetec, drone sessions, scale</span></div>
+    <div class="top"><ol id="top"></ol></div>
+  </section>
+
+  <section aria-labelledby="h-all">
+    <div class="sec-head"><h2 id="h-all">All events</h2><span class="count" id="count"></span></div>
+    <div class="controls" role="search">
+      <label for="f-q">Search<input id="f-q" type="search" placeholder="Event, city, account or partner"></label>
+      <label for="f-prio">Priority<select id="f-prio"><option value="">All</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <label for="f-country">Country<select id="f-country"><option value="">All</option></select></label>
+      <label for="f-has">Show only<select id="f-has"><option value="">All events</option><option value="pp">Milestone or Genetec attending</option><option value="t12">Tier 1–2 accounts attending</option><option value="ses">Drone sessions on the agenda</option><option value="cfs">Call for speakers published</option></select></label>
+      <label for="f-sort">Sort by<select id="f-sort"><option value="case">Priority</option><option value="date">Date</option></select></label>
+    </div>
+    <div class="list" id="list"><div class="empty">Loading events…</div></div>
+  </section>
+
+  <section aria-labelledby="h-method">
+    <div class="sec-head"><h2 id="h-method">Method</h2></div>
+    <div class="method" id="method">
+      <h3>Where the data comes from</h3>
+      <ul>
+        <li>Every upcoming edition on the Events board in Secura Intelligence, read on <span id="m-date"></span>. Priority is the board's own rule: High for Milestone or Genetec in a country where we have Tier 1–2 accounts, 4 or more Tier 1–2 accounts, or 10,000+ attendees; Medium for any other partner, 1 to 3 Tier 1–2 accounts, or 1,000+ attendees.</li>
+        <li>Partners, accounts, speakers, agenda sessions, figures and dates each come from a saved page with the words that state them: the organiser's site first, then press releases, agency news, programme PDFs and trade press.</li>
+        <li>Where the upcoming edition has no partners, accounts or sessions found yet, the card shows the last edition's, marked with its year. That is evidence of who goes, not a booking.</li>
+        <li>Drone sessions are agenda items whose own title, track or description is about drones, DFR, docked drones, drone autonomy, drones in public safety or security, or counter-drone.</li>
+        <li>Cadence is marked proven when a saved page states it or lists the edition years; otherwise it is the app's default.</li>
+      </ul>
+      <h3>Known gaps</h3>
+      <ul>
+        <li>Most 2027 agendas and exhibitor lists are not published yet. The weekly events radar keeps checking.</li>
+        <li>Some agendas could not be read (script-only pages, bot checks, forms): ISC West, Milipol, Eurosatory, Enforce Tac, INTERSCHUTZ, DroneX, MSPO and Totalförsvarsmässan among them. They are logged for the team to paste in.</li>
+        <li>We hold no US agencies as accounts, so US events show partners and sessions but no accounts.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var TOPICS = [["drones", "Drones"], ["dfr", "DFR"], ["drone_autonomy", "Drone autonomy"], ["docked_drones", "Docked drones"]];
+  var EXTRA = { public_safety_drones: "Public safety", security_drones: "Security", counter_drone: "Counter-drone" };
+  var CAD = { annual: "Annual", biennial: "Every two years", irregular: "Irregular", one_off: "One-off" };
+  var COUNTRY = { AE: "United Arab Emirates", AL: "Albania", AT: "Austria", BA: "Bosnia and Herzegovina", BE: "Belgium", BG: "Bulgaria", CA: "Canada", CH: "Switzerland", CZ: "Czechia", DE: "Germany", DK: "Denmark", EE: "Estonia", ES: "Spain", FI: "Finland", FR: "France", GB: "United Kingdom", GR: "Greece", HR: "Croatia", HU: "Hungary", IE: "Ireland", IS: "Iceland", IT: "Italy", LT: "Lithuania", LU: "Luxembourg", LV: "Latvia", MD: "Moldova", ME: "Montenegro", MK: "North Macedonia", MT: "Malta", NL: "Netherlands", NO: "Norway", PL: "Poland", PT: "Portugal", QA: "Qatar", RO: "Romania", RS: "Serbia", SA: "Saudi Arabia", SE: "Sweden", SI: "Slovenia", SK: "Slovakia", TR: "Türkiye", UA: "Ukraine", US: "United States", AU: "Australia" };
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var $ = function (id) { return document.getElementById(id); };
+  var day = function (iso) { if (!iso) return ""; var d = iso.split("-"); return Number(d[2]) + " " + MONTHS[Number(d[1]) - 1] + " " + d[0]; };
+  var range = function (a, b) {
+    if (!a) return "";
+    if (!b || b === a) return day(a);
+    var x = a.split("-"), y = b.split("-");
+    if (x[0] === y[0] && x[1] === y[1]) return Number(x[2]) + "–" + Number(y[2]) + " " + MONTHS[Number(x[1]) - 1] + " " + x[0];
+    if (x[0] === y[0]) return Number(x[2]) + " " + MONTHS[Number(x[1]) - 1] + " to " + Number(y[2]) + " " + MONTHS[Number(y[1]) - 1] + " " + x[0];
+    return day(a) + " to " + day(b);
+  };
+  var country = function (cc) { return cc ? (COUNTRY[cc] || cc) : ""; };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } } };
+
+  // Which edition answers a field: the upcoming one if it has data, else the last one (with its year).
+  var pick = function (e, key) {
+    var n = e.n[key] || [], l = e.l ? (e.l[key] || []) : [];
+    if (n.length || !l.length) return { list: n, year: null };
+    return { list: l, year: e.l.y };
+  };
+  var tier12 = function (accs) { return accs.filter(function (a) { return a[1] === 1 || a[1] === 2; }); };
+  var priorityPartners = function (list) { return list.filter(function (p) { return p[1]; }).map(function (p) { return p[0]; }); };
+  var strength = function (e) {
+    var acc = pick(e, "a").list, ses = pick(e, "s").list, par = pick(e, "p").list;
+    var t = tier12(acc).length, pp = priorityPartners(par).length;
+    var scale = e.att || 0;
+    return { t12: t, pp: pp, ses: ses.length, scale: scale, score: t * 3 + pp * 4 + Math.min(ses.length, 10) + (scale >= 10000 ? 3 : scale >= 1000 ? 1 : 0) + par.length * 0.5 + acc.length * 0.2 };
+  };
+
+  var render = function (data) {
+    var events = data.events;
+    $("asof").textContent = "From the app, " + day(data.asOf);
+    $("m-date").textContent = day(data.asOf);
+    var starts = events.map(function (e) { return e.start; }).filter(Boolean).sort();
+    $("lede").textContent = events.length + " upcoming editions from " + day(starts[0]) + " to " + day(starts[starts.length - 1]) + ", with who goes, what is on the agenda and why we should be there.";
+    events.forEach(function (e) { e.st = strength(e); });
+
+    // Summary findings: one number, its base, and what to do with it.
+    var n = events.length;
+    var cnt = function (f) { return events.filter(f).length; };
+    var pp = cnt(function (e) { return e.st.pp > 0; });
+    var t12 = cnt(function (e) { return e.st.t12 > 0; });
+    var ses = cnt(function (e) { return e.st.ses > 0; });
+    var cfs = cnt(function (e) { return !!e.cfs; });
+    var high = cnt(function (e) { return e.prio === "high"; });
+    var cards = [
+      [high, "events are High priority", "These carry Milestone or Genetec in a target country, 4 or more Tier 1–2 accounts, or 10,000+ attendees. Start the Go/No-Go here."],
+      [t12, "have Tier 1–2 accounts attending", "This edition or the last one. Those are the rooms where our target accounts already show up."],
+      [pp, "have Milestone or Genetec attending", "Joint presence with a priority partner: shared stand, joint demo or a co-hosted session."],
+      [ses, "have drone sessions on the agenda", "Drones, DFR, docks or autonomy on stage. Speaking slots and audience fit are best here."],
+      [cfs, "have a call for speakers published", "The cheapest way into the room. Every other event: watch for the call."]
+    ];
+    $("findings").innerHTML = cards.map(function (c) {
+      return '<div class="finding"><div class="num">' + c[0] + ' <small>of ' + n + '</small></div><div class="what">' + esc(c[1]) + '</div><div class="so">' + esc(c[2]) + '</div></div>';
+    }).join("");
+
+    // Recommended: the ten strongest cases.
+    var ranked = events.slice().sort(function (a, b) { return b.st.score - a.st.score || (a.start || "9").localeCompare(b.start || "9"); });
+    $("top").innerHTML = ranked.slice(0, 10).map(function (e, i) {
+      var bits = [];
+      if (e.st.t12) bits.push(e.st.t12 + " Tier 1–2 " + (e.st.t12 === 1 ? "account" : "accounts"));
+      var pps = priorityPartners(pick(e, "p").list);
+      if (pps.length) bits.push(pps.join(" and "));
+      if (e.st.ses) bits.push(e.st.ses + " drone " + (e.st.ses === 1 ? "session" : "sessions"));
+      if (e.scale) bits.push(e.scale.t);
+      return '<li><span class="rank">' + (i + 1) + '</span><span><a href="#ev-' + esc(e.id) + '">' + esc(e.title) + '</a><div class="why">' + esc(bits.join(" · ")) + '</div></span><span class="when">' + esc(range(e.start, e.end) || (e.year ? e.year + ", dates not announced" : "")) + '</span></li>';
+    }).join("");
+
+    // Country filter options.
+    var ccs = {};
+    events.forEach(function (e) { if (e.cc) ccs[e.cc] = true; });
+    $("f-country").innerHTML = '<option value="">All</option>' + Object.keys(ccs).sort(function (a, b) { return country(a).localeCompare(country(b)); }).map(function (c) { return '<option value="' + c + '">' + esc(country(c)) + '</option>'; }).join("");
+
+    var ids = ["f-q", "f-prio", "f-country", "f-has", "f-sort"];
+    ids.forEach(function (id) { var v = store.get("evcase:" + id); if (v !== null && $(id)) $(id).value = v; });
+    var draw = function () {
+      var q = $("f-q").value.trim().toLowerCase(), pr = $("f-prio").value, cc = $("f-country").value, has = $("f-has").value, sort = $("f-sort").value;
+      ids.forEach(function (id) { store.set("evcase:" + id, $(id).value); });
+      var rank = { high: 0, medium: 1, low: 2 };
+      var shown = events.filter(function (e) {
+        if (pr && e.prio !== pr) return false;
+        if (cc && e.cc !== cc) return false;
+        if (has === "pp" && !e.st.pp) return false;
+        if (has === "t12" && !e.st.t12) return false;
+        if (has === "ses" && !e.st.ses) return false;
+        if (has === "cfs" && !e.cfs) return false;
+        if (q) {
+          var hay = [e.title, e.orig, e.city, country(e.cc)].concat(pick(e, "p").list.map(function (p) { return p[0]; }), pick(e, "a").list.map(function (a) { return a[0] + " " + country(a[3]); })).join(" ").toLowerCase();
+          if (!q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; })) return false;
+        }
+        return true;
+      }).sort(sort === "date"
+        ? function (a, b) { return (a.start || "9999").localeCompare(b.start || "9999"); }
+        : function (a, b) { return rank[a.prio] - rank[b.prio] || b.st.score - a.st.score || (a.start || "9").localeCompare(b.start || "9"); });
+      $("count").textContent = shown.length + " of " + n + " events";
+      $("list").innerHTML = shown.length ? shown.map(card).join("") : '<div class="empty">No events match. Clear the search or pick another filter.</div>';
+    };
+    ids.forEach(function (id) { $(id).addEventListener(id === "f-q" ? "input" : "change", draw); });
+    draw();
+  };
+
+  var from = function (year) { return year ? '<div class="note">' + year + " edition</div>" : ""; };
+  var card = function (e) {
+    var par = pick(e, "p"), acc = pick(e, "a"), ses = pick(e, "s");
+    var ppNow = priorityPartners(e.n.p), ppLast = e.l ? priorityPartners(e.l.p) : [];
+    var t = tier12(acc.list);
+    var topicsOn = {};
+    ses.list.forEach(function (s) { topicsOn.drones = true; s.tp.forEach(function (x) { topicsOn[x] = true; }); });
+    var extra = Object.keys(EXTRA).filter(function (k) { return topicsOn[k]; }).map(function (k) { return EXTRA[k]; });
+    var when = e.start ? range(e.start, e.end) : (e.year ? e.year + ", dates not announced" : "Dates not announced");
+    var where = [e.venue, e.city, country(e.cc)].filter(Boolean).join(", ");
+    var last = e.l ? (e.l.start ? range(e.l.start, e.l.end) : (e.l.y ? e.l.y + ", dates not found" : "")) : "";
+
+    var h = '<article class="ev" id="ev-' + esc(e.id) + '">';
+    h += '<div class="ev-top"><span class="prio ' + e.prio + '">' + e.prio + '</span><span class="meta">' + esc(when) + (where ? " · " + esc(where) : "") + "</span></div>";
+    h += "<div><h3>" + esc(e.title) + "</h3>" + (e.orig ? '<div class="orig">' + esc(e.orig) + "</div>" : "") + "</div>";
+    h += '<p class="syn">' + (e.syn ? esc(e.syn) : '<span class="none">Synopsis not written yet.</span>') + "</p>";
+    h += '<dl class="facts">';
+    // Priority partners
+    h += '<div class="fact"><dt class="mono">Priority partners</dt><dd>' + (ppNow.length ? '<div class="chips">' + ppNow.map(function (p) { return '<span class="chip pp">' + esc(p) + "</span>"; }).join("") + "</div>" : '<span class="none">None found yet</span>');
+    if (e.l) h += '<div class="note">' + (e.l.y || "Last") + " edition: " + (ppLast.length ? esc(ppLast.join(", ")) : "none found") + "</div>";
+    h += "</dd></div>";
+    // Partners attending
+    h += '<div class="fact"><dt class="mono">Partners attending</dt><dd>' + (par.list.length ? '<div class="chips">' + par.list.map(function (p) { return '<span class="chip' + (p[1] ? " pp" : "") + '" title="' + esc(p[2].join(", ")) + '">' + esc(p[0]) + "</span>"; }).join("") + "</div>" + from(par.year) : '<span class="none">None found yet</span>') + "</dd></div>";
+    // Accounts attending
+    h += '<div class="fact"><dt class="mono">Accounts attending</dt><dd>' + (acc.list.length ? '<span class="big">' + acc.list.length + "</span> in all" : '<span class="none">None found yet</span>') + from(acc.list.length ? acc.year : null) + "</dd></div>";
+    // Tier 1 / Tier 2
+    h += '<div class="fact"><dt class="mono">Tier 1–2 accounts</dt><dd>' + (t.length ? '<span class="big">' + t.length + "</span><div>" + t.map(function (a) { return esc(a[0]) + ' <span class="note">' + (a[3] ? esc(country(a[3])) + ", " : "") + "Tier " + a[1] + "</span>"; }).join("<br>") + "</div>" + from(acc.year) : '<span class="none">None found yet</span>') + "</dd></div>";
+    // Agenda
+    h += '<div class="fact"><dt class="mono">Agenda</dt><dd><div class="chips">' + TOPICS.map(function (tp) { var on = !!topicsOn[tp[0]]; return '<span class="topic ' + (on ? "on" : "off") + '" aria-label="' + tp[1] + (on ? ": yes" : ": no") + '">' + tp[1] + "</span>"; }).join("") + "</div>" + (extra.length ? '<div class="note">Also: ' + esc(extra.join(", ")) + "</div>" : "") + (ses.list.length ? from(ses.year) : '<div class="note">' + (e.agenda === "none" ? "No drone sessions found on the agenda" : "No drone sessions found yet") + "</div>") + "</dd></div>";
+    // Website, call for speakers, cadence, scale, last edition
+    h += '<div class="fact"><dt class="mono">Website</dt><dd>' + (e.web ? '<a href="' + esc(e.web) + '" target="_blank" rel="noopener noreferrer">' + esc(e.web.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a>" : '<span class="none">Not found yet</span>') + "</dd></div>";
+    h += '<div class="fact"><dt class="mono">Call for speakers</dt><dd>' + (e.cfs ? (e.cfs.url ? '<a href="' + esc(e.cfs.url) + '" target="_blank" rel="noopener noreferrer">Open the call</a>' : "Published") + (e.cfs.deadline ? '<div class="note">Closes ' + day(e.cfs.deadline) + "</div>" : "") : '<span class="none">Not announced</span>') + "</dd></div>";
+    h += '<div class="fact"><dt class="mono">Cadence</dt><dd>' + (e.cad ? esc(CAD[e.cad.v] || e.cad.v) + (e.cad.p ? "" : '<div class="note">Not proven by a page yet</div>') : '<span class="none">Not known</span>') + "</dd></div>";
+    h += '<div class="fact"><dt class="mono">Scale and footfall</dt><dd>' + (e.scale ? (e.scale.url ? '<a href="' + esc(e.scale.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.scale.t) + "</a>" : esc(e.scale.t)) + (e.scale.y ? '<div class="note">' + e.scale.y + " edition</div>" : "") : '<span class="none">Not found yet</span>') + "</dd></div>";
+    h += '<div class="fact"><dt class="mono">Last edition</dt><dd>' + (last ? esc(last) : '<span class="none">None in the app</span>') + "</dd></div>";
+    h += "</dl>";
+    if (ses.list.length) {
+      h += '<details class="ses"><summary>Drone sessions and key speakers (' + ses.list.length + (ses.year ? ", " + ses.year + " edition" : "") + ")</summary><ul>";
+      h += ses.list.map(function (s) {
+        var who = s.sp.map(function (p) { return esc(p[0]) + (p[2] || p[1] ? ", " + esc(p[2] || p[1]) : ""); });
+        return "<li>" + (s.pg ? '<a href="' + esc(s.pg) + '" target="_blank" rel="noopener noreferrer">' + esc(s.t) + "</a>" : esc(s.t)) + (s.tr ? ' <span class="note">' + esc(s.tr) + "</span>" : "") + (who.length ? '<div class="who">' + who.join("; ") + "</div>" : "") + "</li>";
+      }).join("");
+      h += "</ul></details>";
+    }
+    if (acc.list.length > t.length) {
+      h += '<details class="ses"><summary>All accounts attending (' + acc.list.length + (acc.year ? ", " + acc.year + " edition" : "") + ")</summary><ul>" + acc.list.map(function (a) { return "<li>" + esc(a[0]) + ' <span class="note">' + esc([a[3] ? country(a[3]) : "", a[1] ? "Tier " + a[1] : ""].filter(Boolean).join(", ")) + "</span>" + (a[2].length ? '<div class="who">' + esc(a[2].slice(0, 4).join("; ")) + "</div>" : "") + "</li>"; }).join("") + "</ul></details>";
+    }
+    return h + "</article>";
+  };
+
+  fetch("report.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render).catch(function () {
+    $("list").innerHTML = '<div class="empty">The event data did not load. Reload the page; if it keeps failing, ask for the report to be published again.</div>';
+  });
+})();
+</script>

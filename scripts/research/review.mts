@@ -18,6 +18,7 @@ const db = createClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process
 const { error: signErr } = await db.auth.signInWithPassword({ email: "p3-test-approver@flytbase.com", password });
 if (signErr) throw signErr;
 (globalThis as { __SEED_CLIENT__?: unknown }).__SEED_CLIENT__ = db;
+await import("@/modules/accounts/server");
 const { loadOpenAnswers } = await import("@/modules/accounts/server/review");
 const { groupAnswers } = await import("@/modules/accounts/rules/answers");
 const { acceptAnswerGroupAction } = await import("@/modules/accounts/server/review-actions");

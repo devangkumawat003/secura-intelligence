@@ -60,7 +60,8 @@ export const DEFAULT_SOURCE_TIER_PARAMS: SourceTierParams = {
     "facebook.com", "instagram.com", "linkedin.com", "youtube.com", "x.com", "twitter.com", "wikipedia.org",
     "google.com", "mynewsdesk.com", "presseportal.de", "web.archive.org",
   ],
-  ownDomainKinds: ["agency"],
+  // S-local-102: a private security company's own site speaks for it, like an agency's.
+  ownDomainKinds: ["agency", "enterprise"],
   copyMinBytes: 600,
   copyMaxUrls: 10,
 };

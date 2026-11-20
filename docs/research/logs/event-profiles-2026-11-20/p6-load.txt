@@ -1,0 +1,269 @@
+### dates dry
+DRY RUN
+would set International Association of Chiefs of Police (IACP) Conference 2026 [48f95922 2026-10-24→2026-10-27] (was 2026-10-24→2026-10-27) · page c6ffb414: "Saturday, October 24, 2026 to Tuesday, October 27, 2026 Orange County Convention Center (OCCC) 9800 International Drive Orlando, FL 32819"
+would set Технології захисту/ПожТех 2026 [9b40d652 2026-05-26→2026-05-28] (was no dates) · page b197beb8: "ТЕХНОЛОГІЇ ЗАХИСТУ / ПОЖТЕХ - 2026 26/05/2026 - 28/05/2026"
+would set Türkiye İtfaiye Eğitim Akademisi Kuruluş ve Gelecek Vizyonu Çalıştayı 2026 [73fc97ae 2026-07-27→2026-07-30] (was no dates) · page 2a142159: "Kocaeli Büyükşehir Belediyesinin ev sahipliğinde 27-30 Temmuz tarihlerinde düzenlenen"
+DRY RUN SUMMARY: 3 rows · would set 3 · skipped 0
+### us events dry
+DRY RUN
+event aaae26: "Annual AAAE Conference & Exposition" 2026 Los Angeles 2026-05-03→2026-05-05
+event aca26: "ACA Winter Conference" 2026 Long Beach 2026-02-05→2026-02-08
+event gameis26: "GAMEIS Conference" 2026 Savannah 2026-07-07→2026-07-10
+event ipmi26: "IPMI Conference & Expo" 2026 Milwaukee 2026-06-14→2026-06-17
+event naccu26: "NACCU 2026 Annual Conference" 2026 Covington 2026-04-19→2026-04-22
+event ncs426: "National Sports Safety and Security Conference and Exhibition" 2026 Palm Desert 2026-06-23→2026-06-25
+event nrf26: "NRF PROTECT" 2026 Grapevine 2026-06-08→2026-06-10
+event rila26: "RILA's Retail Asset Protection Conference" 2026 Phoenix 2026-04-19→2026-04-22
+event tacupa25: "TACUPA Annual Conference" 2025 Fredericksburg 2025-12-01→2025-12-03
+event wgpc26: "World Game Protection Conference" 2026 Las Vegas 2026-03-03→2026-03-05
+event xpo26: "XPONENTIAL" 2026 Detroit 2026-05-11→2026-05-14
+### other events dry
+DRY RUN
+event icar27: "ICAR-Congress" 2027  2027-10-19→2027-10-24
+event cne26: "Combined Naval Event" 2026  2026-05-19→2026-05-21
+event cuas27: "Counter UAS Homeland Security Europe" 2027 London 2027-09-22→2027-09-23
+event pozh27: "Технології захисту/ПожТех" 2027 Kyiv 2027-05-25→2027-05-27
+### dates WRITE
+WRITE
+SET International Association of Chiefs of Police (IACP) Conference 2026 [48f95922 2026-10-24→2026-10-27] (was 2026-10-24→2026-10-27) · page c6ffb414
+SET Технології захисту/ПожТех 2026 [9b40d652 2026-05-26→2026-05-28] (was no dates) · page b197beb8
+SET Türkiye İtfaiye Eğitim Akademisi Kuruluş ve Gelecek Vizyonu Çalıştayı 2026 [73fc97ae 2026-07-27→2026-07-30] (was no dates) · page 2a142159
+WRITE SUMMARY: 3 rows · set 3 · skipped 0
+### us events WRITE
+WRITE
+ADDED event Annual AAAE Conference & Exposition 2026 · dates 2026-05-03→2026-05-05
+ADDED event ACA Winter Conference 2026 · dates 2026-02-05→2026-02-08
+ADDED event GAMEIS Conference 2026 · dates 2026-07-07→2026-07-10
+ADDED event IPMI Conference & Expo 2026 · dates 2026-06-14→2026-06-17
+ADDED event NACCU Annual Conference 2026 · dates 2026-04-19→2026-04-22
+ADDED event National Sports Safety and Security Conference and Exhibition 2026 · dates 2026-06-23→2026-06-25
+ADDED event NRF PROTECT 2026 · dates 2026-06-08→2026-06-10
+ADDED event RILA's Retail Asset Protection Conference 2026 · dates 2026-04-19→2026-04-22
+ADDED event TACUPA Annual Conference 2025 · dates 2025-12-01→2025-12-03
+ADDED event World Game Protection Conference 2026 · dates 2026-03-03→2026-03-05
+ADDED event XPONENTIAL 2026 · dates 2026-05-11→2026-05-14
+### other events WRITE
+WRITE
+ADDED event ICAR-Congress 2027 · dates 2027-10-19→2027-10-24
+ADDED event Combined Naval Event 2026 · dates 2026-05-19→2026-05-21
+ADDED event Counter UAS Homeland Security Europe 2027 · dates 2027-09-22→2027-09-23
+ADDED event Технології захисту/ПожТех 2027 · dates 2027-05-25→2027-05-27
+### figures dry
+/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-edition-figures.mts:54
+  if (error) throw new Error(`editions of ${ev.series}: ${error.message}`);
+                   ^
+
+Error: editions of FETC Conference: invalid input syntax for type uuid: "FETC Conference"
+    at resolveEvent (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-edition-figures.mts:54:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-edition-figures.mts:96:45)
+
+Node.js v24.21.0
+### dates-2 dry
+DRY RUN
+would set ICAR Congress 2027 [4aae325f 2027-10-19→2027-10-24] (was 2027-10-19→2027-10-24) · page aa05250b: "Sinaia 2027 20 Oct 2026 October 2027 19th to 124th , in Romania"
+DRY RUN SUMMARY: 1 rows · would set 1 · skipped 0
+### figures dry 2
+new edition: "FETC 2026" 2026 from page ea155f9a-d33e-4669-ad6d-106d8a751584
+
+10 figures · 10 pass the checks · 0 skipped · dry run (add --write)
+### figures WRITE
+ADDED edition 2026 of series f9d74c66-a566-46fd-8418-0092fbd20e74 from page ea155f9a-d33e-4669-ad6d-106d8a751584
+
+10 figures · 10 pass the checks · 0 skipped · 10 written Pending review
+### dates-2 WRITE
+WRITE
+SET ICAR Congress 2027 [4aae325f 2027-10-19→2027-10-24] (was 2027-10-19→2027-10-24) · page aa05250b
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+### dates-3 dry
+DRY RUN
+would set FETC Conference 2026 [70e0f9f7 2026-01-11→2026-01-14] (was no dates) · page ea155f9a: "The 2026 Future of Education Technology Conference (FETC), held January 11–14 in Orlando"
+DRY RUN SUMMARY: 1 rows · would set 1 · skipped 0
+### dates-3 WRITE
+WRITE
+SET FETC Conference 2026 [70e0f9f7 2026-01-11→2026-01-14] (was no dates) · page ea155f9a
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+### partner uavionix dry
+DRY RUN
+partner uAvionix → account [a47e1332-a5bc-49ac-9396-e8501bbd4eb2]
+event xpo26: "XPONENTIAL" 2026 Detroit, US 2026-05-11→2026-05-14 · page b537d312 · joins series "AUVSI Xponential" (named in the file)
+  presence uAvionix as exhibitor (booth 41036) · page b537d312: "uAvionix Corporation 41036"
+  person Jon Damush: NEW contact @ uAvionix · appears as speaker: Beyond the FAA’s BVLOS NPRM: Key Concepts of Universal Aviation Safety · page 5393e7aa
+SKIP event ac26: "Aerial Cities" not on page 708e6e16 or its second pages
+
+DRY RUN SUMMARY: 2 editions in the file · would load 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+### partner volatus dry
+DRY RUN
+partner Volatus Aerospace → account [412293a0-5dec-4413-acbb-70c3d7570796]
+event xpo26: "XPONENTIAL" 2026 Detroit, US 2026-05-11→2026-05-14 · page b537d312 · joins series "AUVSI Xponential" (named in the file)
+  person Danielle Gagne: NEW contact @ Volatus Aerospace · appears as speaker: Making BVLOS Routine: Remote Ops & Cargo Lessons from Canada to Accelerate U.S. Deployment · page 5393e7aa
+  person Greg Colacitti: NEW contact @ Volatus Aerospace · appears as speaker: Making BVLOS Routine: Remote Ops & Cargo Lessons from Canada to Accelerate U.S. Deployment · page 5393e7aa
+event iacp26: "IACP" 2026 Orlando, US (no dates) · page 66113835 · joins series "International Association of Chiefs of Police (IACP) Conference" (named in the file)
+  presence Volatus Aerospace as exhibitor (booth 2550) · page 66113835: "IACP 2026 Conference & Exhibition | Exhibitor: Volatus Aerospace Inc. Booth: 255"
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: AUVSI Xponential; International Association of Chiefs of Police (IACP) Conference) · presences exhibitor 1 · people 2 new, 0 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner genetec dry
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event gsx26: "Global Security Exchange" 2026 Atlanta, US (no dates) · page b7ae62dd · joins series "GSX" (named in the file)
+  presence Genetec as exhibitor (booth 2532) · page b7ae62dd: "Global Security Exchange 2026 | Exhibitor: Genetec Booth: 2532"
+event iacp26: "IACP" 2026 Orlando, US (no dates) · page c615152b · joins series "International Association of Chiefs of Police (IACP) Conference" (named in the file)
+  presence Genetec as exhibitor (booth 2361) · page c615152b: "IACP 2026 Conference & Exhibition | Exhibitor: Genetec Booth: 2361"
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: GSX; International Association of Chiefs of Police (IACP) Conference) · presences exhibitor 2 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner avigilon dry
+DRY RUN
+partner Avigilon → account [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4]
+event gsx26: "Global Security Exchange" 2026 Atlanta, US (no dates) · page 771b3cfb · joins series "GSX" (named in the file)
+  presence Avigilon as exhibitor (booth 1405) · page 771b3cfb: "Global Security Exchange 2026 | Exhibitor: Avigilon, a Motorola Solutions Compan"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: GSX) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner hexagon dry
+DRY RUN
+partner Hexagon → account [943bf911-a360-429b-8c52-c5b23ca6386d]
+event xpo26: "XPONENTIAL" 2026 Detroit, US 2026-05-11→2026-05-14 · page b537d312 · joins series "AUVSI Xponential" (named in the file)
+  presence Hexagon as exhibitor (booth 28019) · page b537d312: "Hexagon 28019"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner hextronics dry
+DRY RUN
+partner Hextronics → account [32eb60ce-2a4c-40b6-8f7e-ff0499df6f55]
+event xpo26: "XPONENTIAL" 2026 Detroit, US 2026-05-11→2026-05-14 · page b537d312 · joins series "AUVSI Xponential" (named in the file)
+  presence Hextronics as exhibitor (booth 26013) · page b537d312: "Hextronics LLC 26013"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner hollyway dry
+DRY RUN
+partner Hollyway → account [d3e36a14-6b45-436f-bc43-fd02d308453f]
+event xpo26: "XPONENTIAL" 2026 Detroit, US 2026-05-11→2026-05-14 · page b537d312 · joins series "AUVSI Xponential" (named in the file)
+  presence Hollyway as exhibitor (booth 24010) · page b537d312: "Hollyway Group Pte. Ltd. 24010"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner starling dry
+DRY RUN
+partner Starling → account [a786b43c-4e58-4a01-83d7-84a793085438]
+event xpo26: "XPONENTIAL" 2026 Detroit, US 2026-05-11→2026-05-14 · page b537d312 · joins series "AUVSI Xponential" (named in the file)
+  presence Starling as exhibitor (booth 16000) · page b537d312: "Starling Inc 16000"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+DRY RUN
+partner uAvionix → account [a47e1332-a5bc-49ac-9396-e8501bbd4eb2]
+event xpo26: "XPONENTIAL" 2026 Detroit, US 2026-05-11→2026-05-14 · page b537d312 · joins series "AUVSI Xponential" (named in the file)
+  presence uAvionix as exhibitor (booth 41036) · page b537d312: "uAvionix Corporation 41036"
+  person Jon Damush: NEW contact @ uAvionix · appears as speaker: Beyond the FAA’s BVLOS NPRM: Key Concepts of Universal Aviation Safety · page 5393e7aa
+event ac26: "Aerial Cities" 2026 ES (no dates) · page daa25a2a · joins "Aerial Cities"
+  SKIP person Thomas Jimenez: appearance words not on the page
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: AUVSI Xponential; Aerial Cities) · presences exhibitor 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+DRY RUN
+partner uAvionix → account [a47e1332-a5bc-49ac-9396-e8501bbd4eb2]
+event xpo26: "XPONENTIAL" 2026 Detroit, US 2026-05-11→2026-05-14 · page b537d312 · joins series "AUVSI Xponential" (named in the file)
+  presence uAvionix as exhibitor (booth 41036) · page b537d312: "uAvionix Corporation 41036"
+  person Jon Damush: NEW contact @ uAvionix · appears as speaker: Beyond the FAA’s BVLOS NPRM: Key Concepts of Universal Aviation Safety · page 5393e7aa
+event ac26: "Aerial Cities" 2026 ES (no dates) · page daa25a2a · joins "Aerial Cities"
+  SKIP person Thomas Jimenez: appearance words not on the page
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: AUVSI Xponential; Aerial Cities) · presences exhibitor 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+DRY RUN
+partner uAvionix → account [a47e1332-a5bc-49ac-9396-e8501bbd4eb2]
+event xpo26: "XPONENTIAL" 2026 Detroit, US 2026-05-11→2026-05-14 · page b537d312 · joins series "AUVSI Xponential" (named in the file)
+  presence uAvionix as exhibitor (booth 41036) · page b537d312: "uAvionix Corporation 41036"
+  person Jon Damush: NEW contact @ uAvionix · appears as speaker: Beyond the FAA’s BVLOS NPRM: Key Concepts of Universal Aviation Safety · page 5393e7aa
+event ac26: "Aerial Cities" 2026 ES (no dates) · page daa25a2a · joins "Aerial Cities"
+  person Thomas Jimenez: NEW contact @ uAvionix as "VP of Uncrewed Aerial Systems" · appears as panellist: Airspace Integration Beyond Drones: U-space, ATM, SWIM and Highly Automated Operations · page cb9cdce5
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: AUVSI Xponential; Aerial Cities) · presences exhibitor 1 · people 2 new, 0 linked · appearances speaker 1, panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner uavionix WRITE
+WRITE
+partner uAvionix → account [a47e1332-a5bc-49ac-9396-e8501bbd4eb2]
+FOUND event xpo26: AUVSI Xponential 2026 [ddb1b724-4cd6-4848-afee-12b14bba5352] · dates 2026-05-11→2026-05-14 · from "XPONENTIAL"
+  ADDED presence uAvionix as exhibitor (booth 41036) · page b537d312: "uAvionix Corporation 41036" (pending review)
+  CREATE person Jon Damush → [f8e15310-fb3e-42b1-89b9-0ed9178ac84c] @ uAvionix · page 5393e7aa
+    ADDED appearance Jon Damush as speaker (pending review) · "Jon Damush, uAvionix Corporation"
+FOUND event ac26: 2026 [20e941ce-73b3-4b4a-924a-e9a460ac60e2] · from "Aerial Cities"
+  CREATE person Thomas Jimenez → [00c05c49-3399-4211-843c-bd7765efb80a] @ uAvionix as "VP of Uncrewed Aerial Systems" · page cb9cdce5
+    ADDED appearance Thomas Jimenez as panellist (pending review) · "Thomas Jimenez Daniel García-Monteavaro Dr. Hrishikesh Ballal Juan Jos"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: AUVSI Xponential; Aerial Cities) · presences exhibitor 1 · people 2 new, 0 linked · appearances speaker 1, panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner volatus WRITE
+WRITE
+partner Volatus Aerospace → account [412293a0-5dec-4413-acbb-70c3d7570796]
+FOUND event xpo26: AUVSI Xponential 2026 [ddb1b724-4cd6-4848-afee-12b14bba5352] · dates 2026-05-11→2026-05-14 · from "XPONENTIAL"
+  CREATE person Danielle Gagne → [fef9fc5f-219f-4066-a5a7-869bf401075a] @ Volatus Aerospace · page 5393e7aa
+    ADDED appearance Danielle Gagne as speaker (pending review) · "Danielle Gagne, Volatus Aerospace"
+  CREATE person Greg Colacitti → [ebfe5af9-94b0-443a-bda0-698464ca9265] @ Volatus Aerospace · page 5393e7aa
+    ADDED appearance Greg Colacitti as speaker (pending review) · "Greg Colacitti, Volatus Aerospace"
+FOUND event iacp26: International Association of Chiefs of Police (IACP) Conference 2026 [48f95922-997f-433f-af75-b7965c8df1c5] · from "IACP"
+  ADDED presence Volatus Aerospace as exhibitor (booth 2550) · page 66113835: "IACP 2026 Conference & Exhibition | Exhibitor: Volatus Aerospace Inc. Booth: 255" (pending review)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: AUVSI Xponential; International Association of Chiefs of Police (IACP) Conference) · presences exhibitor 1 · people 2 new, 0 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner genetec WRITE
+WRITE
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+FOUND event gsx26: GSX 2026 [8da1a068-7ca4-4558-baaa-0024e817164b] · from "Global Security Exchange"
+  ADDED presence Genetec as exhibitor (booth 2532) · page b7ae62dd: "Global Security Exchange 2026 | Exhibitor: Genetec Booth: 2532" (pending review)
+FOUND event iacp26: International Association of Chiefs of Police (IACP) Conference 2026 [48f95922-997f-433f-af75-b7965c8df1c5] · from "IACP"
+  ADDED presence Genetec as exhibitor (booth 2361) · page c615152b: "IACP 2026 Conference & Exhibition | Exhibitor: Genetec Booth: 2361" (pending review)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: GSX; International Association of Chiefs of Police (IACP) Conference) · presences exhibitor 2 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner avigilon WRITE
+WRITE
+partner Avigilon → account [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4]
+FOUND event gsx26: GSX 2026 [8da1a068-7ca4-4558-baaa-0024e817164b] · from "Global Security Exchange"
+  ADDED presence Avigilon as exhibitor (booth 1405) · page 771b3cfb: "Global Security Exchange 2026 | Exhibitor: Avigilon, a Motorola Solutions Compan" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: GSX) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner hexagon WRITE
+WRITE
+partner Hexagon → account [943bf911-a360-429b-8c52-c5b23ca6386d]
+FOUND event xpo26: AUVSI Xponential 2026 [ddb1b724-4cd6-4848-afee-12b14bba5352] · dates 2026-05-11→2026-05-14 · from "XPONENTIAL"
+  ADDED presence Hexagon as exhibitor (booth 28019) · page b537d312: "Hexagon 28019" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner hextronics WRITE
+WRITE
+partner Hextronics → account [32eb60ce-2a4c-40b6-8f7e-ff0499df6f55]
+FOUND event xpo26: AUVSI Xponential 2026 [ddb1b724-4cd6-4848-afee-12b14bba5352] · dates 2026-05-11→2026-05-14 · from "XPONENTIAL"
+  ADDED presence Hextronics as exhibitor (booth 26013) · page b537d312: "Hextronics LLC 26013" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner hollyway WRITE
+WRITE
+partner Hollyway → account [d3e36a14-6b45-436f-bc43-fd02d308453f]
+FOUND event xpo26: AUVSI Xponential 2026 [ddb1b724-4cd6-4848-afee-12b14bba5352] · dates 2026-05-11→2026-05-14 · from "XPONENTIAL"
+  ADDED presence Hollyway as exhibitor (booth 24010) · page b537d312: "Hollyway Group Pte. Ltd. 24010" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner starling WRITE
+WRITE
+partner Starling → account [a786b43c-4e58-4a01-83d7-84a793085438]
+FOUND event xpo26: AUVSI Xponential 2026 [ddb1b724-4cd6-4848-afee-12b14bba5352] · dates 2026-05-11→2026-05-14 · from "XPONENTIAL"
+  ADDED presence Starling as exhibitor (booth 16000) · page b537d312: "Starling Inc 16000" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### tr dry
+DRY RUN
+event tiea26: "Türkiye Eğitim Akademisi Kuruluş ve Gelecek Vizyonu Çalıştayı" 2026  2026-07-27→2026-07-30
+person Ali Güneş: new @ Ordu Metropolitan Municipality as "İtfaiye Daire Başkanlığı Arama Kurtarma ve Müdahale Şube Müdürü" · verified now
+appearance gunes @ tiea26 as attendee: Ordu İtfaiyesi took part in the workshop · "Organizasyona katılan Ordu Büyükşehir Belediyesi İtfaiye Daire Başkanl"
+presence Ordu Metropolitan Municipality @ tiea26 as delegation: "Gelecek Vizyonu Çalıştayı’na Ordu İtfaiyesi olarak katılım sağladık"
+### tr WRITE
+WRITE
+FOUND event 2026 · dates 2026-07-27→2026-07-30
+ADDED Ali Güneş @ Ordu Metropolitan Municipality as "İtfaiye Daire Başkanlığı Arama Kurtarma ve Müdahale Şube Müdürü" (verified now)
+ADDED appearance gunes @ tiea26 as attendee (pending review)
+ADDED presence Ordu Metropolitan Municipality @ tiea26 as delegation (pending review)
+### partner milestone dry
+DRY RUN
+partner Milestone Systems → account [475e953a-89be-4257-8883-2706ef89c5c3]
+event iacp26: "International Association of Chiefs of Police 2026 Annual Conference and Exposition" 2026 Orlando, US (no dates) · page a3e79bc4 · joins series "International Association of Chiefs of Police (IACP) Conference" (named in the file)
+  presence Milestone Systems as presenter · page a3e79bc4: "Milestone Systems will demonstrate the platform at the event in Orlando, Florida"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: International Association of Chiefs of Police (IACP) Conference) · presences presenter 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner milestone WRITE
+WRITE
+partner Milestone Systems → account [475e953a-89be-4257-8883-2706ef89c5c3]
+FOUND event iacp26: International Association of Chiefs of Police (IACP) Conference 2026 [48f95922-997f-433f-af75-b7965c8df1c5] · from "International Association of Chiefs of Police 2026 Annual Conference and Exposition"
+  ADDED presence Milestone Systems as presenter · page a3e79bc4: "Milestone Systems will demonstrate the platform at the event in Orlando, Florida" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: International Association of Chiefs of Police (IACP) Conference) · presences presenter 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0

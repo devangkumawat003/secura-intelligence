@@ -1,11 +1,13 @@
 import "server-only";
+import type { Segment } from "@/shared/segment";
 import { cache } from "react";
 import { z } from "zod";
 import { listAppUsers } from "@/modules/admin/server";
 import { CONFIDENCE_LABELS, factSentence, type ClaimType, CLAIM_TYPES } from "@/modules/claims";
 import { requireUser } from "@/shared/auth/session";
-import { selectAll } from "@/shared/paging";
 import { createClient } from "@/shared/supabase/server";
+import { editionTitle } from "@/modules/events";
+import { englishNames } from "@/modules/events/server";
 import { countContactViews, safeSearch, type ContactStatusFilter, type ContactView } from "../rules/contacts";
 import { CONTACT_EMAIL_STATES, CONTACT_STATUS_ORIGINS, CONTACT_STATUSES, type ContactEmailState, type ContactStatus, type ContactStatusOrigin } from "../rules/vocab";
 
@@ -19,6 +21,11 @@ const LIST_COLUMNS =
   "person_id, full_name, account_id, account_name, country_code, agency_type, tier, owner_user_id, champion_id, contact_status, contact_status_origin, contact_status_set_by, contact_status_set_at, ai_proposed_status, ai_answer_id, employment_id, title, title_native, role_last_confirmed, is_former, email_state, next_edition_id, next_event_name, next_event_date, next_series_id";
 
 const statusSchema = z.enum(CONTACT_STATUSES).nullable().catch(null);
+/** contact_list_summary() (S-local-95): quick-view groups and the Account filter options. */
+const summarySchema = z.object({
+  groups: z.array(z.object({ contact_status: statusSchema, tier: z.number().int().nullable(), n: z.coerce.number().int().min(0) })),
+  accounts: z.array(z.object({ id: z.uuid(), name: z.string() })),
+});
 const rowSchema = z.object({
   person_id: z.uuid(),
   full_name: z.string(),
@@ -102,6 +109,8 @@ export type ContactListQuery = {
   q: string;
   offset: number;
   limit: number;
+  /** S-local-107: dfr | ssp, null = All (owner, 20 Nov 2026). */
+  segment?: Segment | null;
 };
 
 export type ContactListResult = {
@@ -117,25 +126,9 @@ export async function listContacts(q: ContactListQuery): Promise<ContactListResu
   const supabase = await createClient();
   const country = q.scopeCountry ?? (/^[A-Z]{2}$/.test(q.country) ? q.country : null);
 
-  // Counts and Account options from a slim read of every contact in scope (≈1,100 rows, paged).
-  const slim = await selectAll(
-    (from, to) => {
-      let qy = supabase.from("v_contact_list").select("person_id, account_id, account_name, contact_status, tier");
-      if (country) qy = qy.eq("country_code", country);
-      return qy.order("person_id").order("account_id").range(from, to);
-    },
-    { what: "contacts" },
-  );
-  const slimRows = z
-    .array(z.object({ person_id: z.uuid(), account_id: z.uuid(), account_name: z.string(), contact_status: statusSchema, tier: z.number().int().nullable() }))
-    .parse(slim);
-  const counts = countContactViews(slimRows.map((r) => ({ contactStatus: r.contact_status, tier: r.tier })));
-  const accounts = new Map<string, string>();
-  for (const r of slimRows) accounts.set(r.account_id, r.account_name);
-  const accountOptions = [...accounts].map(([value, label]) => ({ value, label })).sort((a, b) => a.label.localeCompare(b.label));
-
   let page = supabase.from("v_contact_list").select(LIST_COLUMNS, { count: "exact" });
   if (country) page = page.eq("country_code", country);
+  if (q.segment) page = page.eq("segment", q.segment);
   if (q.view === "tier12") page = page.in("tier", [1, 2]);
   if (q.view === "champions") page = page.eq("contact_status", "champion");
   if (q.view === "decision_makers") page = page.eq("contact_status", "decision_maker");
@@ -144,11 +137,20 @@ export async function listContacts(q: ContactListQuery): Promise<ContactListResu
   else if (q.status) page = page.eq("contact_status", q.status);
   const text = safeSearch(q.q);
   if (text) page = page.or(`full_name.ilike.*${text}*,account_name.ilike.*${text}*,title.ilike.*${text}*`);
-  const { data, error, count } = await page
-    .order("contact_status", { ascending: true, nullsFirst: false })
-    .order("full_name")
-    .order("account_id")
-    .range(q.offset, q.offset + q.limit - 1);
+  // S-local-95: the quick-view counts and Account options come from one grouped read, in parallel with the page
+  // (before: every contact in scope, 1,000 rows a request one after another, then the page).
+  const [{ data, error, count }, summary] = await Promise.all([
+    page
+      .order("contact_status", { ascending: true, nullsFirst: false })
+      .order("full_name")
+      .order("account_id")
+      .range(q.offset, q.offset + q.limit - 1),
+    supabase.rpc("contact_list_summary", { p_country: country ?? undefined, p_segment: q.segment ?? undefined }),
+  ]);
+  if (summary.error) throw new Error(`Could not count contacts: ${summary.error.message}`);
+  const sum = summarySchema.parse(summary.data);
+  const counts = countContactViews(sum.groups.map((g) => ({ contactStatus: g.contact_status, tier: g.tier, n: g.n })));
+  const accountOptions = sum.accounts.map((a) => ({ value: a.id, label: a.name })).sort((a, b) => a.label.localeCompare(b.label));
   if (error) throw new Error(`Could not load contacts: ${error.message}`);
   return { rows: z.array(rowSchema).parse(data).map(toRow), total: count ?? 0, counts, accountOptions };
 }
@@ -342,7 +344,7 @@ export const getContactAppearances = cache(async (personId: string): Promise<Con
     .limit(100);
   if (error) throw new Error(`Could not load event appearances: ${error.message}`);
   const today = new Date().toISOString().slice(0, 10);
-  return z
+  const rows = z
     .array(
       z.object({
         id: z.uuid(),
@@ -361,12 +363,17 @@ export const getContactAppearances = cache(async (personId: string): Promise<Con
         }),
       }),
     )
-    .parse(data)
+    .parse(data);
+  // Owner, 19 Nov 2026: English event names always (events' S-local-70 cache).
+  const en = await englishNames(rows.map((a) => a.edition.series?.name ?? "").filter(Boolean));
+  return rows
     .map((a) => ({
       id: a.id,
       editionId: a.edition.id,
       seriesId: a.edition.series?.id ?? null,
-      eventName: [a.edition.series?.name ?? "", a.edition.edition_label ?? (a.edition.year ? String(a.edition.year) : "")].join(" ").trim(),
+      eventName: a.edition.series
+        ? editionTitle(en.get(a.edition.series.name) ?? a.edition.series.name, a.edition.edition_label ?? (a.edition.year ? String(a.edition.year) : ""), a.edition.series.name)
+        : (a.edition.edition_label ?? ""),
       role: a.role,
       topic: a.topic,
       date: a.edition.start_date,

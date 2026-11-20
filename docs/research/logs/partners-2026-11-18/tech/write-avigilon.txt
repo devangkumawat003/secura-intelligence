@@ -1,0 +1,10 @@
+WRITE
+partner Avigilon → account [b7dd4c63-e76f-49fa-ad43-9af7ab2b2ba4]
+FOUND event iscw26: ISC West 2026 [8a354c9c-f6a4-4c59-af33-73892f13b14e] · from "ISC West 2026"
+  ADDED presence Avigilon as exhibitor (booth 14059 (Motorola Solutions booth)) · page 4a6d701f: "Avigilon will be exhibiting at ISC West at Motorola Solutions’ booth #14059"
+  CREATE person John Kim → [fc631ee6-56b8-4838-87e2-3b517ec7743f] @ Avigilon as "Senior Director of Product and Design" · page 4a6d701f
+    contact only (page role "spokesperson" is not an appearance)
+FOUND event intersec26: Intersec 2026 [217e0832-4d18-4aa9-a223-6c8f76036289] · dates 2026-01-12→2026-01-14 · from "Intersec 2026"
+  ADDED presence Avigilon as exhibitor (booth SA-C11 (Motorola Solutions stand)) · page 55323017: "Intersec attendees are invited to visit Avigilon at Motorola Solutions’ stand SA"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: ISC West; Intersec) · presences exhibitor 2 · people 1 new, 0 linked · appearances 0 · contact only 1 · held 0 · skipped/failed 0 · left out 0

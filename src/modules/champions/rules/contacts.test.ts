@@ -54,6 +54,25 @@ describe("quick view counts", () => {
       ]),
     ).toEqual({ tier12: 2, champions: 1, decision_makers: 1, all: 4 });
   });
+
+  it("counts grouped rows by their n, the same as one row each (S-local-95)", () => {
+    const rows = [
+      { contactStatus: "champion" as const, tier: 1 },
+      { contactStatus: "champion" as const, tier: 1 },
+      { contactStatus: "decision_maker" as const, tier: 3 },
+      { contactStatus: null, tier: 2 },
+      { contactStatus: null, tier: 2 },
+      { contactStatus: null, tier: 2 },
+    ];
+    const grouped = [
+      { contactStatus: "champion" as const, tier: 1, n: 2 },
+      { contactStatus: "decision_maker" as const, tier: 3, n: 1 },
+      { contactStatus: null, tier: 2, n: 3 },
+    ];
+    expect(countContactViews(grouped)).toEqual(countContactViews(rows));
+    expect(countContactViews(grouped)).toEqual({ tier12: 5, champions: 2, decision_makers: 1, all: 6 });
+    expect(countContactViews([])).toEqual({ tier12: 0, champions: 0, decision_makers: 0, all: 0 });
+  });
 });
 
 describe("status line (board V7_Contact)", () => {

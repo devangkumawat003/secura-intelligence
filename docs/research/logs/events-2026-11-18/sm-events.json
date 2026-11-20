@@ -1,0 +1,84 @@
+{
+ "events": [
+  {
+   "key": "fiep26",
+   "item": "cbdb5d79-7bcb-4968-b7da-61d3e3b2da90",
+   "name": "Commissione “Affari Internazionali” dell’Associazione Internazionale delle Gendarmerie e delle Forze di Polizia a Statuto Militare (FIEP)",
+   "year": 2026,
+   "city": "San Marino",
+   "country": "SM",
+   "start": "2026-05-04",
+   "end": "2026-05-07"
+  },
+  {
+   "key": "prev26",
+   "item": "ae2623b3-76de-4d2d-a8a7-51390f385b81",
+   "name": "La cultura della prevenzione e della riduzione del rischio",
+   "year": 2026,
+   "city": "San Marino",
+   "country": "SM",
+   "start": "2026-10-14",
+   "end": "2026-10-14"
+  }
+ ],
+ "people": [
+  {
+   "key": "faraone",
+   "item": "42c2aad9-8383-44d9-b10d-5bd3d4fdd97e",
+   "name": "Maurizio Faraone",
+   "fullName": "Maurizio Faraone",
+   "country": "SM",
+   "account": "San Marino Gendarmerie",
+   "titleWords": "comandante Gendarmeria",
+   "title": "Comandante",
+   "verified": true
+  },
+  {
+   "key": "marcucci",
+   "item": "ae2623b3-76de-4d2d-a8a7-51390f385b81",
+   "name": "Fabrizio Marcucci",
+   "fullName": "Fabrizio Marcucci",
+   "country": "SM",
+   "account": "Civil Protection",
+   "titleWords": "Referente prevenzione incendi Protezione Civile",
+   "title": "Referente prevenzione incendi",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "faraone",
+   "event": "fiep26",
+   "role": "attendee",
+   "topic": "Host commander, interviewed at the meeting",
+   "item": "42c2aad9-8383-44d9-b10d-5bd3d4fdd97e",
+   "words": "Le interviste a Luca Beccari (segretario agli Esteri) Maurizio Faraone (comandante Gendarmeria)"
+  },
+  {
+   "person": "marcucci",
+   "event": "prev26",
+   "role": "organiser",
+   "topic": "Programme: territorial safety and fire prevention",
+   "item": "ae2623b3-76de-4d2d-a8a7-51390f385b81",
+   "words": "Siamo partiti proprio dal discorso della cultura, nel senso che l'informazione alla popolazione, non solamente gli addetti ai lavori, diventa fondamentale - afferma Fabrizio Marcucci, referente prevenzione incendi Protezione Civile"
+  }
+ ],
+ "presences": [
+  {
+   "event": "fiep26",
+   "account": "San Marino Gendarmerie",
+   "country": "SM",
+   "role": "organiser",
+   "item": "cbdb5d79-7bcb-4968-b7da-61d3e3b2da90",
+   "words": "L’organizzazione dell’iniziativa è affidata al Corpo della Gendarmeria"
+  },
+  {
+   "event": "prev26",
+   "account": "Civil Protection",
+   "country": "SM",
+   "role": "organiser",
+   "item": "ae2623b3-76de-4d2d-a8a7-51390f385b81",
+   "words": "Promosso dalle Segreterie di Stato Interni e Territorio, insieme alla Protezione Civile di San Marino"
+  }
+ ]
+}

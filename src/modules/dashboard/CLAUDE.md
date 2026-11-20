@@ -6,7 +6,7 @@
 
 **Allowed imports:** `@/shared/*`, the server entries above, `@/modules/leads` (types), `@/modules/markets` (Priority words).
 
-**Rules (pure, `rules/headline.ts`, tested):** `dashboardHeadline` (the sentence under the title), `oneStepNote` (KPI note), `spell` (0–10 in words).
+**Rules (pure, `rules/headline.ts`, tested):** `oneStepNote` (KPI note), `spell` (0–10 in words).
 
 **Never:** Pending review rows count in a KPI (Priority signals use `review = reviewed`; leads and countries are computed from accepted facts). Every widget shows ≤ 5 rows, links to its full list, honours the scope country, and sits in its own `<Suspense>` + `WidgetErrorBoundary`.
 

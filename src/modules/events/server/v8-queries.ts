@@ -15,6 +15,8 @@ import {
   participationSchema,
   readAll,
   SERIES_COLUMNS,
+  englishSeries,
+  withSegments,
   seriesSchema,
   toEdition,
   toSeries,
@@ -67,7 +69,7 @@ async function loadBase(supabase: Supabase): Promise<Base> {
   ]);
   const editions = editionRows.map(toEdition);
   return {
-    series: new Map(seriesRows.map((r) => [r.id, toSeries(r)])),
+    series: new Map((await englishSeries(await withSegments(seriesRows.map(toSeries), supabase))).map((s) => [s.id, s])),
     editions,
     decisions: new Map(part.map((p) => [p.edition_id, p.decision])),
     ordinals: editionOrdinals(editions),
@@ -84,7 +86,7 @@ function matches(base: Base, e: V7Edition, f: EventsFilters): boolean {
   if (f.segment && !s.segments.includes(f.segment)) return false;
   if (f.attending && (base.decisions.get(e.id) ?? "undecided") !== f.attending) return false;
   if (f.q) {
-    const hay = norm(`${s.name} ${e.label} ${e.city ?? ""} ${e.venue ?? ""}`);
+    const hay = norm(`${s.name} ${s.nameOriginal ?? ""} ${e.label} ${e.city ?? ""} ${e.venue ?? ""}`);
     if (!norm(f.q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w))) return false;
   }
   return true;
@@ -137,7 +139,7 @@ async function toCards(supabase: Supabase, base: Base, editions: V7Edition[], f:
       const s = base.series.get(e.seriesId) as V7Series;
       return {
         ...e,
-        title: editionTitle(s.name, e.label),
+        title: editionTitle(s.name, e.label, s.nameOriginal),
         seriesName: s.name,
         segments: s.segments,
         cadence: s.cadence,
@@ -203,7 +205,7 @@ export async function getEventsCalendar(f: EventsFilters, year: number, month: n
     .map((e) => {
       const s = base.series.get(e.seriesId) as V7Series;
       const start = e.startDate as string;
-      return { id: e.id, title: editionTitle(s.name, e.label), segments: s.segments, start, end: e.endDate ?? start, partners: (partners.get(e.id) ?? []).map((p) => p.name) };
+      return { id: e.id, title: editionTitle(s.name, e.label, s.nameOriginal), segments: s.segments, start, end: e.endDate ?? start, partners: (partners.get(e.id) ?? []).map((p) => p.name) };
     });
   return { year, month, monthCounts, weeks, bars };
 }
@@ -239,7 +241,7 @@ export async function getSeriesListV8(f: EventsFilters): Promise<SeriesRowV8[]> 
     if (f.segment && !s.segments.includes(f.segment)) continue;
     if (f.scope && s.usualCountry !== f.scope && !(bySeries.get(s.id) ?? []).some((e) => e.countryCode === f.scope)) continue;
     if (f.withPartners && r.partners === 0) continue;
-    if (f.q && !norm(`${s.name} ${s.usualCity ?? ""}`).includes(norm(f.q))) continue;
+    if (f.q && !norm(`${s.name} ${s.nameOriginal ?? ""} ${s.usualCity ?? ""}`).includes(norm(f.q))) continue;
     rows.push({ ...s, editions: r.editions, next: { start: r.next_start, year: r.next_year }, latest: { start: r.latest_start, year: r.latest_year }, people: r.people, accounts: r.accounts, partners: r.partners });
   }
   rows.sort((a, b) => b.editions - a.editions || b.people - a.people || a.name.localeCompare(b.name));

@@ -1,0 +1,16 @@
+{
+ "events": [
+  {"key":"int52_25","item":"709b3497-4f1e-4b5c-bd26-b23d24d839eb","name":"Konferencën e 52-të Rajonale Evropiane të INTERPOL-it","join":true,"year":2025,"city":"Athinë","country":"GR"}
+ ],
+ "people": [
+  {"key":"proda","item":"709b3497-4f1e-4b5c-bd26-b23d24d839eb","name":"Ilir Proda","fullName":"Ilir Proda","country":"AL","account":"State Police","titleWords":"Drejtori i Përgjithshëm i Policisë së Shtetit","title":"Drejtori i Përgjithshëm i Policisë së Shtetit","verified":false},
+  {"key":"seferi","item":"709b3497-4f1e-4b5c-bd26-b23d24d839eb","name":"Pellumb Seferi","fullName":"Pëllumb Seferi","country":"AL","account":"State Police","titleWords":"Drejtori i Departamentit për Marrëdhëniet Ndërkombëtare","title":"Drejtori i Departamentit për Marrëdhëniet Ndërkombëtare","verified":false}
+ ],
+ "appearances": [
+  {"person":"proda","event":"int52_25","role":"attendee","topic":"represented the Albanian police"},
+  {"person":"seferi","event":"int52_25","role":"attendee","topic":"represented the Albanian police"}
+ ],
+ "presences": [
+  {"event":"int52_25","account":"State Police","role":"delegation","item":"709b3497-4f1e-4b5c-bd26-b23d24d839eb","words":"Policia shqiptare përfaqësohet në këtë konferencë"}
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "figures": [
+  {
+   "event": {
+    "series": "7e147f10-1186-4893-99bf-b86bf5162d3f",
+    "year": 2027,
+    "name": "The Emergency Services Show"
+   },
+   "item": "31dfd9b0-90b8-44b0-97c6-f288835663c4",
+   "metric": "attendees",
+   "value": 12000,
+   "bound": "exact",
+   "basis": "typical",
+   "words": "12,000 ATTENDEES"
+  },
+  {
+   "event": {
+    "series": "7e147f10-1186-4893-99bf-b86bf5162d3f",
+    "year": 2027,
+    "name": "The Emergency Services Show"
+   },
+   "item": "31dfd9b0-90b8-44b0-97c6-f288835663c4",
+   "metric": "exhibitors",
+   "value": 490,
+   "bound": "at_least",
+   "basis": "typical",
+   "words": "490+ LEADING EXHIBITORS"
+  },
+  {
+   "event": {
+    "series": "7e147f10-1186-4893-99bf-b86bf5162d3f",
+    "year": 2027,
+    "name": "The Emergency Services Show"
+   },
+   "item": "31dfd9b0-90b8-44b0-97c6-f288835663c4",
+   "metric": "sessions",
+   "value": 90,
+   "bound": "at_least",
+   "basis": "typical",
+   "words": "90+ CONTENT SESSIONS"
+  },
+  {
+   "event": {
+    "series": "a1ae2077-95e0-4d79-ad09-c17e22350473",
+    "year": 2028,
+    "name": "Intertraffic Amsterdam 2028"
+   },
+   "item": "7db95372-d09a-4240-a576-f5faa3f52c9a",
+   "metric": "exhibitors",
+   "value": 900,
+   "bound": "at_least",
+   "basis": "typical",
+   "words": "900+ global exhibitors"
+  },
+  {
+   "event": {
+    "series": "a1ae2077-95e0-4d79-ad09-c17e22350473",
+    "year": 2028,
+    "name": "Intertraffic Amsterdam 2028"
+   },
+   "item": "7db95372-d09a-4240-a576-f5faa3f52c9a",
+   "metric": "sessions",
+   "value": 300,
+   "bound": "at_least",
+   "basis": "typical",
+   "words": "7 summit stages, 300+ knowledge sessions"
+  },
+  {
+   "event": {
+    "series": "a1ae2077-95e0-4d79-ad09-c17e22350473",
+    "year": 2028,
+    "name": "Intertraffic Amsterdam 2028"
+   },
+   "item": "7db95372-d09a-4240-a576-f5faa3f52c9a",
+   "metric": "attendees",
+   "value": 30000,
+   "bound": "at_least",
+   "basis": "typical",
+   "words": "30,000+ professionals from 145+ countries"
+  },
+  {
+   "event": {
+    "series": "a1ae2077-95e0-4d79-ad09-c17e22350473",
+    "year": 2028,
+    "name": "Intertraffic Amsterdam 2028"
+   },
+   "item": "7db95372-d09a-4240-a576-f5faa3f52c9a",
+   "metric": "countries",
+   "value": 145,
+   "bound": "at_least",
+   "basis": "typical",
+   "words": "30,000+ professionals from 145+ countries"
+  }
+ ]
+}

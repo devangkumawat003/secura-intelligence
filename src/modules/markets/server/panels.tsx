@@ -1,4 +1,5 @@
 import "server-only";
+import { parseSegment } from "@/shared/segment";
 import { notFound } from "next/navigation";
 import { AGENCY_TYPE_LABELS, type AgencyType } from "@/modules/accounts";
 import {
@@ -20,6 +21,7 @@ import {
   Pager,
   PlainList,
   QuickViews,
+  SegmentTabs,
   Row,
   Section,
   Small,
@@ -92,7 +94,8 @@ type View = (typeof VIEWS)[number] | "all" | "";
 export async function MarketsCountriesPanel({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const sp = await searchParams;
   const lp = listParams("/markets", sp);
-  const [market, scope] = await Promise.all([getCountryMarket(), getScopeCountry()]);
+  const segment = parseSegment(lp.get("seg"));
+  const [market, scope] = await Promise.all([getCountryMarket(segment), getScopeCountry()]);
   const all = inEurope(market);
   const scoped = scope ? all.filter((r) => r.code === scope) : all;
   const view = lp.get("view") as View;
@@ -144,6 +147,7 @@ export async function MarketsCountriesPanel({ searchParams }: { searchParams: Pr
         actions={<LinkButton href={exportHref} prefetch={false}>Export</LinkButton>}
       />
       <Tabs items={MARKET_TABS} active="/markets" label="Markets" />
+      <SegmentTabs lp={lp} segment={segment} />
       <QuickViews
         items={[
           { label: "All", href: lp.href({ view: "all" }), count: scoped.length, active: view === "all" },

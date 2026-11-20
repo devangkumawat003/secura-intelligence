@@ -1,0 +1,83 @@
+{
+ "figures": [
+  {
+   "edition": "b2fe8b6c-256f-48a3-be9c-636f2f6b0763",
+   "item": "09b55660-4be8-4b16-a0a0-06ac3bbcf69c",
+   "metric": "exhibitors",
+   "value": 1171,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "In 2025, the event gathered 1,171 exhibitors and over 32,000 visitors."
+  },
+  {
+   "edition": "b2fe8b6c-256f-48a3-be9c-636f2f6b0763",
+   "item": "09b55660-4be8-4b16-a0a0-06ac3bbcf69c",
+   "metric": "attendees",
+   "value": 32000,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "In 2025, the event gathered 1,171 exhibitors and over 32,000 visitors."
+  },
+  {
+   "edition": "76ec6dc0-0d78-44c4-bef4-57aa85b4c98d",
+   "item": "d51affcc-dac5-4e72-9ae5-1b0aadacc67b",
+   "metric": "attendees",
+   "value": 8000,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "8,000 visitors, 365 exhibitors from 28 countries"
+  },
+  {
+   "event": {
+    "series": "1f98464c-9624-4e4f-a2f4-09f6ad36e748",
+    "year": 2027,
+    "name": "HUSUM WIND"
+   },
+   "item": "2657cd95-be64-45e9-8cfc-c7978a46cc24",
+   "metric": "exhibitors",
+   "value": 600,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Vom 14.–17. September 2027 zeigen über 600 Aussteller"
+  },
+  {
+   "event": {
+    "series": "665b4735-43d6-42c8-a382-badef24da9f2",
+    "year": 2027,
+    "name": "Intersec Global"
+   },
+   "item": "b4056614-47fd-47ba-931f-18d0af8fe3ab",
+   "metric": "exhibitors",
+   "value": 1000,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Meet 1,000+ exhibitors"
+  },
+  {
+   "event": {
+    "series": "7fbd2ba8-c6d3-4730-aa8c-d4b791ddb91d",
+    "year": 2027,
+    "name": "International Security Expo"
+   },
+   "item": "0adf4278-2dfe-492c-b614-f8ee4f97ca3a",
+   "metric": "attendees",
+   "value": 10000,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "join over 10,000 professionals"
+  },
+  {
+   "event": {
+    "series": "0b36d937-f90a-4193-8cee-9e6a73192cc2",
+    "year": 2026,
+    "name": "Segurex"
+   },
+   "item": "ea68b7bc-ca5f-463e-8161-24e05e3af3c6",
+   "metric": "exhibitors",
+   "value": 70,
+   "bound": "about",
+   "basis": "reported",
+   "words": "o SEGUREX reuniu cerca de 70 empresas e entidades do sector"
+  }
+ ]
+}

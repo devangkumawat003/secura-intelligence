@@ -1,0 +1,33 @@
+// Re-score captured reader outputs with the code as it is now (after the fixes). usage: rescore.mts <run dir>... [--rows]
+import fs from "node:fs";
+import path from "node:path";
+const R = "/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/extraction";
+const { loadGold, goldPageText } = await import(`${R}/server/eval.ts`);
+const { answerSetUrls, checkAnswerSet } = await import(`${R}/rules/answer-check.ts`);
+const { answerSetSchema } = await import(`${R}/rules/answer-schema.ts`);
+const { readerAgencyToAnswerSet } = await import(`${R}/rules/reader-output.ts`);
+const { scoreCase, summarise } = await import(`${R}/evals/score.ts`);
+const args = process.argv.slice(2);
+const rows = args.includes("--rows");
+const gold = loadGold();
+for (const dir of args.filter((a) => !a.startsWith("--"))) {
+  if (gold.cases.some((_c, i) => !fs.existsSync(path.join(dir, `${i}.json`)))) { console.log(path.basename(dir), "incomplete"); continue; }
+  let retag = 0, trial = 0, dateRefused = 0, orphan = 0;
+  const scores = gold.cases.map((c, i) => {
+    const text = goldPageText(c);
+    const proposed = [];
+    for (const agency of JSON.parse(fs.readFileSync(path.join(dir, `${i}.json`), "utf8")).agencies) {
+      const set = readerAgencyToAnswerSet(agency, c.url, c.agency.country);
+      const check = checkAnswerSet(answerSetSchema.parse(set), (url) => (answerSetUrls(set).includes(url) ? text : null));
+      for (const t of check.retagged) { if (t.why === "trial") trial++; else retag++; }
+      for (const x of check.rejected) { if (x.reason === "date_not_stated") dateRefused++; if (x.reason === "date_without_fact") orphan++; }
+      for (const r of check.ok) if (r.field !== "contact_status") proposed.push({ question: r.question, field: r.field, value: r.value, words: r.words, person: r.person ?? null });
+    }
+    return scoreCase(c.id, c.expected.map((e) => ({ ...e, person: e.person ?? null })), proposed, text);
+  });
+  const s = summarise(scores);
+  const before = fs.existsSync(path.join(dir, "score-before.json")) ? JSON.parse(fs.readFileSync(path.join(dir, "score-before.json"), "utf8")) : null;
+  console.log(path.basename(dir), "BEFORE", before && JSON.stringify({ p: before.precision, r: before.recall, q: before.quotesFound, o: before.overstated, d: before.inventedDates }), "AFTER", JSON.stringify({ p: s.precision, r: s.recall, q: s.quotesFound, o: s.overstated, d: s.inventedDates }), `future→intent ${retag}, trial→pilot ${trial}, date_not_stated ${dateRefused}, date_without_fact ${orphan}`);
+  fs.writeFileSync(path.join(dir, "score-after.json"), JSON.stringify({ ...s, byCase: s.byCase.map((c) => ({ id: c.id, overstated: c.overstated, inventedDates: c.inventedDates, extra: c.extra })) }, null, 1));
+  if (rows) for (const c of s.byCase) for (const e of c.extra) if ((e.question === "stage" && ["deployed", "expanded"].includes(String(e.value))) || e.question === "date") console.log("   ", c.id.slice(-12), e.question, e.value, "|", e.words.slice(0, 120));
+}

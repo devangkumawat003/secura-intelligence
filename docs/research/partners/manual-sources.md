@@ -71,3 +71,12 @@ Sources we could not save as evidence (LinkedIn, Facebook, Instagram, pages behi
 | Hennies DRT | AI Expo Africa | DJI Enterprise products shown | Facebook post (henniesdrone) | Social post only. |
 | Hover UAV | RotorTech 2026 (Gold Coast, 6 to 8 May) | Jackie Dujmovic and Phillip Grieve to attend | LinkedIn company page | LinkedIn; attending only. |
 | Skyller | Thailand One Team Low Carbon Expo 2024 | Skyller with ARV, gas emission demo | skyller-website.vercel.app news page | HTTP 404 to our fetch, no Wayback copy. |
+
+## Batch tech (technology partners, 18 Nov 2026)
+
+| Partner | Event | What we saw | Where | Why not saved |
+| --- | --- | --- | --- | --- |
+| Dedrone | DSEI 2025 (London) | "Stop by the Dedrone by Axon booth S9-217 at DSEI" | LinkedIn post (dedrone) | LinkedIn. Dedrone's own DSEI page (`7de581e8`) only describes securing the venue. |
+| Hexagon | EENA 2025, APCO Canada 2025, IACP 2025 | "visit our team at stand 5" (EENA), "Visit booth 312" (APCO Canada), "We're at booth 553" (IACP) | LinkedIn posts (hexagon-sig) | LinkedIn. IACP 2025 is loaded from the exhibitor list (`1e5fd520`). |
+| DJI | Security Exhibition + Conference 2026 (Sydney), Intersec Dubai 2026 | "Visit us at Booth H46"; DJI Enterprise at Intersec Dubai 2026 | LinkedIn posts (dji) | LinkedIn. DJI's events page (`83c664ee`) lists both without a booth. |
+| DJI | Adria Security Summit 2026 (Zagreb) | "DJI Enterprise joins Adria Security Summit 2026 as a Gold Sponsor" | LinkedIn profile post | LinkedIn; not on the organiser's sponsor pages we found. |

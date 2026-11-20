@@ -26,8 +26,31 @@ export const AGENCY_TYPES = [
   "regional_government",
   "environment_agency",
   "forestry",
+  // S-local-102 (owner decision 27, 19 Nov 2026): private security firms are accounts too (kind `enterprise`).
+  "security_guarding",
+  "security_monitoring",
+  "security_integrator",
+  "drone_security_operator",
+  "aviation_security",
+  "close_protection",
+  "fire_and_security",
 ] as const;
 export type AgencyType = (typeof AGENCY_TYPES)[number];
+
+/** The private security types (S-local-102): only on a company account (kind `enterprise`), never on an agency. */
+export const PRIVATE_SECURITY_TYPES = [
+  "security_guarding",
+  "security_monitoring",
+  "security_integrator",
+  "drone_security_operator",
+  "aviation_security",
+  "close_protection",
+  "fire_and_security",
+] as const satisfies readonly AgencyType[];
+export type PrivateSecurityType = (typeof PRIVATE_SECURITY_TYPES)[number];
+export const isPrivateSecurityType = (t: string | null | undefined): t is PrivateSecurityType =>
+  !!t && (PRIVATE_SECURITY_TYPES as readonly string[]).includes(t);
+
 
 /**
  * Patterns are matched as whole words on lower-cased, accent-free names.
@@ -35,6 +58,8 @@ export type AgencyType = (typeof AGENCY_TYPES)[number];
  * national police beats local police).
  */
 const PATTERNS: ReadonlyArray<{ type: AgencyType; patterns: readonly string[] }> = [
+  // S-local-102: first, so "Fire & Security" (a systems firm) never reads as a fire service.
+  { type: "fire_and_security", patterns: ["fire security", "fire and security", "fire & security", "brandschutz und sicherheit", "fire protection and security"] },
   {
     type: "ministry_of_interior",
     patterns: [
@@ -138,6 +163,24 @@ const PATTERNS: ReadonlyArray<{ type: AgencyType; patterns: readonly string[] }>
   {
     type: "municipality",
     patterns: ["municipality", "kommune", "kommun", "gemeente", "commune de", "gemeinde", "stadt", "city of", "ville de", "comune di", "ayuntamiento"],
+  },
+  // S-local-102: private security firms. Last, so a public body's own words always win ("Ministry of Security").
+  { type: "drone_security_operator", patterns: ["drone security", "drone surveillance", "drohnensicherheit", "drone beveiliging", "dronebeveiliging"] },
+  { type: "aviation_security", patterns: ["aviation security", "airport security services", "luftsicherheit", "surete aeroportuaire", "seguridad aeroportuaria"] },
+  { type: "close_protection", patterns: ["close protection", "executive protection", "personenschutz", "protection rapprochee", "event security", "veranstaltungsschutz"] },
+  {
+    type: "security_monitoring",
+    patterns: ["alarm receiving centre", "alarm receiving center", "alarm monitoring", "remote monitoring", "telesurveillance", "notruf und serviceleitstelle", "meldkamer", "larmcentral", "alarmsentral", "vagtcentral"],
+  },
+  { type: "security_integrator", patterns: ["security systems", "sicherheitstechnik", "securite electronique", "beveiligingstechniek", "sakerhetsteknik", "sikkerhetsteknikk"] },
+  {
+    type: "security_guarding",
+    patterns: [
+      "securitas", "g4s", "prosegur", "trigion", "avarn", "allied universal", "garda world", "gardaworld", "kotter", "sicuritalia", "seris",
+      "private security", "security services", "bewachung", "sicherheitsdienst", "wachdienst", "vigilanza", "istituto di vigilanza", "seguridad privada",
+      "securite privee", "gardiennage", "beveiliging", "beveiligingsbedrijf", "bevakning", "vaktselskap", "vagtselskab", "vartiointi", "ochrona", "agencja ochrony",
+      "seguranca privada", "bezpecnostni agentura", "guarding",
+    ],
   },
 ];
 

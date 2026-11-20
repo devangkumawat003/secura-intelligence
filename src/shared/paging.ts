@@ -25,21 +25,36 @@ function builderUrl(q: unknown): URL | null {
   return url instanceof URL ? url : null;
 }
 
-export async function selectAll<T>(page: (from: number, to: number) => Page<T>, opts: { cap?: number; what?: string } = {}): Promise<T[]> {
+/**
+ * Page speed (S-local-95, 19 Nov 2026): the first page is read alone (most reads fit in it: one request), then the
+ * next pages `parallel` at a time (default 4) instead of one after another. Every request costs ~200 ms, so a
+ * 3,200-row read takes 2 round trips instead of 4. Pages are appended in order and the rules per page are unchanged:
+ * a short page ends the read (later pages of its wave are past the end and dropped), the cap still fails loudly.
+ */
+export async function selectAll<T>(
+  page: (from: number, to: number) => Page<T>,
+  opts: { cap?: number; what?: string; parallel?: number; large?: boolean } = {},
+): Promise<T[]> {
   const cap = opts.cap ?? 20_000;
+  const parallel = Math.max(1, opts.parallel ?? 4);
   const out: T[] = [];
-  for (let from = 0; ; from += MAX_ROWS) {
-    const q = page(from, from + MAX_ROWS - 1);
-    if (from === 0) {
-      const url = builderUrl(q);
-      if (url && !url.searchParams.get("order")) throw new Error(`selectAll ${opts.what ?? "query"}: order the query by a unique key (.order("id")), or pages can skip or repeat rows.`);
+  const first = page(0, MAX_ROWS - 1);
+  const url = builderUrl(first);
+  if (url && !url.searchParams.get("order")) throw new Error(`selectAll ${opts.what ?? "query"}: order the query by a unique key (.order("id")), or pages can skip or repeat rows.`);
+  // `large`: a read known to span several pages (e.g. the Signals window) starts with a whole wave, saving the trip
+  // that page 0 alone would cost. Pages past the end come back empty and are dropped.
+  const firstWave = opts.large ? parallel : 1;
+  let wave: Array<Page<T>> = [first, ...Array.from({ length: firstWave - 1 }, (_, i) => page((i + 1) * MAX_ROWS, (i + 2) * MAX_ROWS - 1))];
+  for (let next = firstWave; ; ) {
+    for (const { data, error } of await Promise.all(wave)) {
+      if (error) throw new Error(`Could not load ${opts.what ?? "the rows"}: ${error.message}`);
+      const rows = data ?? [];
+      out.push(...rows);
+      if (rows.length < MAX_ROWS) return out;
+      if (out.length >= cap) throw new Error(`More than ${cap} ${opts.what ?? "rows"}: narrow the query.`);
     }
-    const { data, error } = await q;
-    if (error) throw new Error(`Could not load ${opts.what ?? "the rows"}: ${error.message}`);
-    const rows = data ?? [];
-    out.push(...rows);
-    if (rows.length < MAX_ROWS) return out;
-    if (out.length >= cap) throw new Error(`More than ${cap} ${opts.what ?? "rows"}: narrow the query.`);
+    wave = Array.from({ length: parallel }, (_, i) => page((next + i) * MAX_ROWS, (next + i + 1) * MAX_ROWS - 1));
+    next += parallel;
   }
 }
 

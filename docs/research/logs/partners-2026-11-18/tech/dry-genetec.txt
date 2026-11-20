@@ -1,0 +1,22 @@
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event iscw24: "ISC West" 2024 US (no dates) · page 080d44e9 · joins series "ISC West" (named in the file)
+  presence Genetec as exhibitor (booth 13062) · page 080d44e9: "Be sure to swing by our booth #13062 to get a first peek"
+  person Phil Malencsik: NEW contact @ Genetec as "Account Executive, Public Sector" · appears as panellist: moderator: RTCCs: What is real time and how can it impact operations? · page 080d44e9
+event iscw25: "ISC West 2025" 2025 US (no dates) · page f1378d6b · joins series "ISC West" (named in the file)
+  presence Genetec as exhibitor (booth 13062) · page f1378d6b: "En ISC West 2025, en el stand #13062"
+  person Jason de Souza: NEW contact @ Genetec as "director general para Latinoamérica" · contact only (page role "spokesperson" is not an appearance) · page f1378d6b
+event iscw27: "ISC West" 2027 Las Vegas, US 2027-04-07→2027-04-09 · page 73856f65 · joins series "ISC West" (named in the file)
+  presence Genetec as exhibitor (booth 13062) · page 73856f65: "Las Vegas, Nevada, Booth #13062"
+event iacp25: "IACP 2025" 2025 US (no dates) · page cce00d7a · joins series "International Association of Chiefs of Police (IACP) Conference" (named in the file)
+  presence Genetec as exhibitor (booth 1085) · page cce00d7a: "Genetec's offerings firsthand at booth #1085"
+  person Phil Malencsik: EXISTS at Genetec (created earlier this run, iscw24) → link · contact only (page role "spokesperson" is not an appearance) · page cce00d7a
+event intersec26: "Intersec 2026" 2026 Dubai, AE 2026-01-12→2026-01-14 · page 7982bc7f · joins series "Intersec" (named in the file)
+  presence Genetec as exhibitor (booth Sheikh Saeed Hall, S1-D18) · page 7982bc7f: "visit Genetec at Intersec 2026 in Sheikh Saeed Hall, stand S1-D18"
+  person Firas Jadalla: NEW contact @ Genetec as "Regional Director, Middle East, Turkey and Africa" · contact only (page role "spokesperson" is not an appearance) · page 7982bc7f
+event apcocan26: "APCO Canada" 2026 Halifax, CA 2026-11-16→2026-11-19 · page 73856f65 · own new series "APCO Canada"
+  presence Genetec as exhibitor (booth 601) · page 73856f65: "Halifax, Nova Scotia, Booth #601"
+event essen26: "security essen" 2026 Essen, DE (no dates) · page b7cedfc8 · joins series "Security Essen" (named in the file)
+  presence Genetec as exhibitor (booth Hall 8, Stand 8C13) · page b7cedfc8: "Exhibitor list 2026 / Genetec / Genetec / Hall 8 / Stand 8C13"
+
+DRY RUN SUMMARY: 7 editions in the file · would load 7 (new series 1, joined an existing series 6: ISC West; International Association of Chiefs of Police (IACP) Conference; Intersec; Security Essen) · presences exhibitor 7 · people 3 new, 1 linked · appearances panellist 1 · contact only 3 · held 0 · skipped/failed 0 · left out 0

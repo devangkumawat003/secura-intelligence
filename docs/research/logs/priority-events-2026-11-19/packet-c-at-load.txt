@@ -1,0 +1,35 @@
+DRY RUN
+event aic26: "North America/Europe Airport Issues Conference" 2026 Prague 2026-10-04→2026-10-06
+event icar26: "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)" 2026 Innsbruck 2026-10-06→2026-10-10
+person Patrick H. Humme: new @ Vienna Airport as "IT Security and Information Security Officer" · verified now
+person Martin Gurdet: EXISTS → link @ Austrian Mountain Rescue as "ÖBRD" · verified now
+person Tobias Huber: new @ Austrian Mountain Rescue as "ÖBRD" · verified now
+person Christian Riepl: new @ Austrian Mountain Rescue as "ÖBRD" · verified now
+person Reinhard Hirschmuggel: new @ Austrian Mountain Rescue as "Head of the Doghandlers" · verified now
+person Klaus Drexel: new @ Austrian Mountain Rescue as "ÖBRD" · verified now
+person Alexander Egger: new @ Austrian Mountain Rescue as "ÖBRD" · verified now
+appearance gurdet @ icar26 as speaker: Preparing Austria's Mountain Rescue Service for Crisis and Disaster Response · "Preparing Austria's Mountain Rescue Service for Crisis and Disaster Re"
+appearance huber @ icar26 as speaker: ALPINLOG, digital incident documentation platform · "Documentation Platform Documentation Platform Tobias Huber/ÖBRD"
+appearance riepl @ icar26 as speaker: Rendl avalanche, St. Anton am Arlberg, Feb 20 2026 · "Christian Riepl/ÖBRD"
+appearance hirsch @ icar26 as speaker: The Austria team introduces itself; Avalanche accident Zinkenschlucht · "Reinhard Hirschmuggel, Head of the Doghandlers/"
+appearance drexel @ icar26 as speaker: Cable car incident Karren · "Klaus Drexel/ÖBRD"
+appearance egger @ icar26 as speaker: Paramedic administered intranasal esketamine in alpine rescue · "Alexander Egger/ÖBRD"
+appearance humme @ aic26 as speaker: Session 2: Hybrid Threats and Aviation Security (incl. drone and UAS threats) · "Patrick H. Humme, MSc IT-Security & Information Security Officer Vienn"
+
+WRITE
+FOUND event 2026 · dates 2026-10-04→2026-10-06
+FOUND event 2026 · dates 2026-10-06→2026-10-10
+ADDED Patrick H. Humme @ Vienna Airport as "IT Security and Information Security Officer" (verified now)
+LINKED Martin Gurdet (existing contact) · already works @ Austrian Mountain Rescue
+ADDED Tobias Huber @ Austrian Mountain Rescue as "ÖBRD" (verified now)
+ADDED Christian Riepl @ Austrian Mountain Rescue as "ÖBRD" (verified now)
+ADDED Reinhard Hirschmuggel @ Austrian Mountain Rescue as "Head of the Doghandlers" (verified now)
+ADDED Klaus Drexel @ Austrian Mountain Rescue as "ÖBRD" (verified now)
+ADDED Alexander Egger @ Austrian Mountain Rescue as "ÖBRD" (verified now)
+ADDED appearance gurdet @ icar26 as speaker (pending review)
+ADDED appearance huber @ icar26 as speaker (pending review)
+ADDED appearance riepl @ icar26 as speaker (pending review)
+ADDED appearance hirsch @ icar26 as speaker (pending review)
+ADDED appearance drexel @ icar26 as speaker (pending review)
+ADDED appearance egger @ icar26 as speaker (pending review)
+ADDED appearance humme @ aic26 as speaker (pending review)

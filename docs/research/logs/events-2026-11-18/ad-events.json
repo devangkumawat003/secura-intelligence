@@ -1,0 +1,66 @@
+{
+ "events": [
+  {
+   "key": "aepsp25",
+   "item": "f9e1d8e4-e1ff-4816-b782-890f236dbbb4",
+   "name": "Congrés de l'Associació Europea de Psicologia de Bombers",
+   "year": 2025,
+   "city": "Andorra la Vella",
+   "country": "AD",
+   "start": "2025-04-25",
+   "end": "2025-04-26"
+  }
+ ],
+ "people": [
+  {
+   "key": "pascual",
+   "item": "f9e1d8e4-e1ff-4816-b782-890f236dbbb4",
+   "name": "Pau Pascual",
+   "fullName": "Pau Pascual",
+   "country": "AD",
+   "account": "Andorra Fire Service",
+   "titleWords": "sotsoficial de Bombers, Pau Pascual, responsable de la secció psicològica del Departament de Prevenció i Extinció d’Incendis i Salvament",
+   "title": "Sotsoficial, responsable de la secció psicològica",
+   "verified": false
+  },
+  {
+   "key": "molne",
+   "item": "f9e1d8e4-e1ff-4816-b782-890f236dbbb4",
+   "name": "Ester Molné",
+   "fullName": "Ester Molné",
+   "country": "AD",
+   "account": "Ministry of Justice and Interior",
+   "titleWords": "ministra de Justícia i Interior",
+   "title": "Ministra de Justícia i Interior",
+   "verified": false
+  }
+ ],
+ "appearances": [
+  {
+   "person": "pascual",
+   "event": "aepsp25",
+   "role": "organiser",
+   "topic": "Organising committee (Andorran side)",
+   "item": "f9e1d8e4-e1ff-4816-b782-890f236dbbb4",
+   "words": "està integrat, per part andorrana, pel sotsoficial de Bombers, Pau Pascual"
+  },
+  {
+   "person": "molne",
+   "event": "aepsp25",
+   "role": "speaker",
+   "topic": "Opening",
+   "item": "f9e1d8e4-e1ff-4816-b782-890f236dbbb4",
+   "words": "la inauguració, a càrrec de la ministra de Justícia i Interior, Ester Molné"
+  }
+ ],
+ "presences": [
+  {
+   "event": "aepsp25",
+   "account": "Andorra Fire Service",
+   "country": "AD",
+   "role": "organiser",
+   "item": "f9e1d8e4-e1ff-4816-b782-890f236dbbb4",
+   "words": "organitzat conjuntament amb el Departament de Prevenció i Extinció d’Incendis i Salvament (DPEIS)"
+  }
+ ]
+}

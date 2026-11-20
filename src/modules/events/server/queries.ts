@@ -6,6 +6,7 @@ import { createClient } from "@/shared/supabase/server";
 import { editionDate, editionTitle, membershipPeriod, placeAndDate } from "../rules/format";
 import { APPEARANCE_ROLES, COMMUNITY_TYPES } from "../rules/vocab";
 import type { AppearanceView, MembershipView } from "./types";
+import { englishNames } from "./v7-queries";
 
 // Read-only queries for a person's events and communities (P6a). Each checks
 // the session first and Zod-parses what the database returns.
@@ -39,6 +40,8 @@ export const getPersonAppearances = cache(async (personId: string): Promise<Appe
     .limit(200);
   if (error) throw new Error("Could not load events. Try again.");
   const rows = z.array(appearanceRowSchema).parse(data);
+  // Owner, 19 Nov 2026: English event names always (S-local-70 cache); the label's original name is swapped too.
+  const en = await englishNames(rows.map((r) => r.event_edition.event_series.name));
   const sortKey = (r: z.infer<typeof appearanceRowSchema>) =>
     r.event_edition.start_date ?? (r.event_edition.year ? `${r.event_edition.year}` : "");
   return [...rows]
@@ -47,7 +50,7 @@ export const getPersonAppearances = cache(async (personId: string): Promise<Appe
       const ed = r.event_edition;
       return {
         id: r.id,
-        title: editionTitle(ed.event_series.name, ed.edition_label),
+        title: editionTitle(en.get(ed.event_series.name) ?? ed.event_series.name, ed.edition_label, ed.event_series.name),
         placeAndDate: placeAndDate(ed.city, editionDate(ed.start_date, ed.date_precision, ed.year)),
         role: r.role,
         topic: r.topic,

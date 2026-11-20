@@ -1,0 +1,633 @@
+{
+ "events": [
+  {
+   "key": "wps26",
+   "item": "cf760bec-ff2a-431c-807c-2f4906d7d6cd",
+   "name": "World Police Summit",
+   "year": 2026
+  },
+  {
+   "key": "psc26",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Portugal Smart Cities Summit",
+   "year": 2026
+  }
+ ],
+ "people": [
+  {
+   "key": "balves",
+   "item": "cf760bec-ff2a-431c-807c-2f4906d7d6cd",
+   "name": "Bruno Alves",
+   "fullName": "Bruno Alves",
+   "country": "PT",
+   "account": "Public Security Police",
+   "titleWords": "Commander, 4th Police Division, Lisbon Metropolitan Police Command",
+   "title": "Commander, 4th Police Division, Lisbon Metropolitan Police Command",
+   "verified": true
+  },
+  {
+   "key": "lribeiro",
+   "item": "cf760bec-ff2a-431c-807c-2f4906d7d6cd",
+   "name": "Luis Ribeiro",
+   "fullName": "Luis Ribeiro",
+   "country": "PT",
+   "account": "Judicial Police",
+   "titleWords": "Deputy Director - Anti Corruption National Unit",
+   "title": "Deputy Director - Anti Corruption National Unit",
+   "verified": true
+  },
+  {
+   "key": "pscandrsousa",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "André Sousa",
+   "fullName": "André Sousa",
+   "country": "PT",
+   "account": "Municipality of Batalha",
+   "titleWords": "Presidente da Câmara Municipal da Batalha",
+   "title": "Presidente da Câmara Municipal da Batalha",
+   "verified": true
+  },
+  {
+   "key": "psccarlosalves",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Carlos Alves",
+   "fullName": "Carlos Alves",
+   "country": "PT",
+   "account": "Municipality of Arruda dos Vinhos",
+   "titleWords": "Presidente da Câmara Municipal de Arruda dos Vinhos",
+   "title": "Presidente da Câmara Municipal de Arruda dos Vinhos",
+   "verified": true
+  },
+  {
+   "key": "psccliaaguiar",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Célia Aguiar",
+   "fullName": "Célia Aguiar",
+   "country": "PT",
+   "account": "Municipality of Lisbon",
+   "titleWords": "Câmara Municipal de Lisboa",
+   "title": "Câmara Municipal de Lisboa",
+   "verified": true
+  },
+  {
+   "key": "pscfilipedaniel",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Filipe Daniel",
+   "fullName": "Filipe Daniel",
+   "country": "PT",
+   "account": "Municipality of Óbidos",
+   "titleWords": "Presidente da Câmara Municipal de Óbidos",
+   "title": "Presidente da Câmara Municipal de Óbidos",
+   "verified": true
+  },
+  {
+   "key": "pscfilipesales",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Filipe Sales",
+   "fullName": "Filipe Sales",
+   "country": "PT",
+   "account": "Municipality of Peniche",
+   "titleWords": "Presidente da Câmara Municipal de Peniche",
+   "title": "Presidente da Câmara Municipal de Peniche",
+   "verified": true
+  },
+  {
+   "key": "pscfilomenapascoa",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Filomena Pascoal Sintra",
+   "fullName": "Filomena Pascoal Sintra",
+   "country": "PT",
+   "account": "Municipality of Castro Marim",
+   "titleWords": "Presidente da Câmara Municipal de Castro Marim",
+   "title": "Presidente da Câmara Municipal de Castro Marim",
+   "verified": true
+  },
+  {
+   "key": "pscgonalolopes",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Gonçalo Lopes",
+   "fullName": "Gonçalo Lopes",
+   "country": "PT",
+   "account": "Municipality of Leiria",
+   "titleWords": "Presidente da Câmara Municipal de Leira",
+   "title": "Presidente da Câmara Municipal de Leira",
+   "verified": true
+  },
+  {
+   "key": "pscgonaloreis",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Gonçalo Reis",
+   "fullName": "Gonçalo Reis",
+   "country": "PT",
+   "account": "Municipality of Lisbon",
+   "titleWords": "Vice-Presidente da Câmara Municipal de Lisboa",
+   "title": "Vice-Presidente da Câmara Municipal de Lisboa",
+   "verified": true
+  },
+  {
+   "key": "pschermniorodrigu",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Hermínio Rodrigues",
+   "fullName": "Hermínio Rodrigues",
+   "country": "PT",
+   "account": "Municipality of Alcobaça",
+   "titleWords": "Presidente da Câmara Municipal de Alcobaça",
+   "title": "Presidente da Câmara Municipal de Alcobaça",
+   "verified": true
+  },
+  {
+   "key": "pschugomoreiralus",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Hugo Moreira Luís",
+   "fullName": "Hugo Moreira Luís",
+   "country": "PT",
+   "account": "Municipality of Mafra",
+   "titleWords": "Presidente da Câmara Municipal de Mafra",
+   "title": "Presidente da Câmara Municipal de Mafra",
+   "verified": true
+  },
+  {
+   "key": "pscjooazevedo",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "João Azevedo",
+   "fullName": "João Azevedo",
+   "country": "PT",
+   "account": "Municipality of Viseu",
+   "titleWords": "Presidente da Câmara Municipal de Viseu",
+   "title": "Presidente da Câmara Municipal de Viseu",
+   "verified": true
+  },
+  {
+   "key": "pscjoonicolau",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "João Nicolau",
+   "fullName": "João Nicolau",
+   "country": "PT",
+   "account": "Municipality of Alenquer",
+   "titleWords": "Presidente da Câmara Municipal de Alenquer",
+   "title": "Presidente da Câmara Municipal de Alenquer",
+   "verified": true
+  },
+  {
+   "key": "pscjoooliveira",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "João Oliveira",
+   "fullName": "João Oliveira",
+   "country": "PT",
+   "account": "Municipality of São João da Madeira",
+   "titleWords": "Presidente da Câmara Municipal de São João da Madeira",
+   "title": "Presidente da Câmara Municipal de São João da Madeira",
+   "verified": true
+  },
+  {
+   "key": "pscjooteixeiralei",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "João Teixeira Leite",
+   "fullName": "João Teixeira Leite",
+   "country": "PT",
+   "account": "Intermunicipal Community of Lezíria do Tejo",
+   "titleWords": "Presidente da Comunidade Intermunicipal da Lezíria do Tejo",
+   "title": "Presidente da Comunidade Intermunicipal da Lezíria do Tejo",
+   "verified": true
+  },
+  {
+   "key": "psclusmiguelroque",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Luís Miguel Roque Tarouca Duarte Gavinhos",
+   "fullName": "Luís Miguel Roque Tarouca Duarte Gavinhos",
+   "country": "PT",
+   "account": "Municipality of Fundão",
+   "titleWords": "Presidente da Câmara Municipal do Fundão",
+   "title": "Presidente da Câmara Municipal do Fundão",
+   "verified": true
+  },
+  {
+   "key": "psclusnobre",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Luís Nobre",
+   "fullName": "Luís Nobre",
+   "country": "PT",
+   "account": "Municipality of Viana do Castelo",
+   "titleWords": "Presidente da Câmara Municipal de Viana do Castelo",
+   "title": "Presidente da Câmara Municipal de Viana do Castelo",
+   "verified": true
+  },
+  {
+   "key": "pscluspaulocosta",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Luís Paulo Costa",
+   "fullName": "Luís Paulo Costa",
+   "country": "PT",
+   "account": "Municipality of Arganil",
+   "titleWords": "Presidente da Câmara Municipal de Arganil",
+   "title": "Presidente da Câmara Municipal de Arganil",
+   "verified": true
+  },
+  {
+   "key": "pscmanueljorgeslu",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Manuel Jorge S. Luz Valamatos dos Reis",
+   "fullName": "Manuel Jorge S. Luz Valamatos dos Reis",
+   "country": "PT",
+   "account": "Intermunicipal Community of Médio Tejo",
+   "titleWords": "Presidente da Comunidade Intermunicipal do Médio Tejo",
+   "title": "Presidente da Comunidade Intermunicipal do Médio Tejo",
+   "verified": true
+  },
+  {
+   "key": "pscorlandocarvalh",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Orlando Carvalho",
+   "fullName": "Orlando Carvalho",
+   "country": "PT",
+   "account": "Municipality of Lourinhã",
+   "titleWords": "Presidente da Câmara Municipal da Lourinhã",
+   "title": "Presidente da Câmara Municipal da Lourinhã",
+   "verified": true
+  },
+  {
+   "key": "pscpaulosilva",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Paulo Silva",
+   "fullName": "Paulo Silva",
+   "country": "PT",
+   "account": "Municipality of Seixal",
+   "titleWords": "Presidente da Câmara Municipal do Seixal",
+   "title": "Presidente da Câmara Municipal do Seixal",
+   "verified": true
+  },
+  {
+   "key": "pscraquelloureno",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Raquel Lourenço",
+   "fullName": "Raquel Lourenço",
+   "country": "PT",
+   "account": "Municipality of Sobral de Monte Agraço",
+   "titleWords": "Presidente da Câmara Municipal de Sobral de Monte Agraço",
+   "title": "Presidente da Câmara Municipal de Sobral de Monte Agraço",
+   "verified": true
+  },
+  {
+   "key": "pscricardofernand",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Ricardo Fernandes",
+   "fullName": "Ricardo Fernandes",
+   "country": "PT",
+   "account": "Municipality of Bombarral",
+   "titleWords": "Presidente da Câmara Municipal do Bombarral",
+   "title": "Presidente da Câmara Municipal do Bombarral",
+   "verified": true
+  },
+  {
+   "key": "pscricardoleo",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Ricardo Leão",
+   "fullName": "Ricardo Leão",
+   "country": "PT",
+   "account": "Municipality of Loures",
+   "titleWords": "Presidente da Câmara Municipal de Loures",
+   "title": "Presidente da Câmara Municipal de Loures",
+   "verified": true
+  },
+  {
+   "key": "pscricardopinteus",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Ricardo Pinteus",
+   "fullName": "Ricardo Pinteus",
+   "country": "PT",
+   "account": "Municipality of Cadaval",
+   "titleWords": "Presidente da Câmara Municipal do Cadaval",
+   "title": "Presidente da Câmara Municipal do Cadaval",
+   "verified": true
+  },
+  {
+   "key": "pscrodrigopassos",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Rodrigo Passos",
+   "fullName": "Rodrigo Passos",
+   "country": "PT",
+   "account": "Municipality of Porto",
+   "titleWords": "Vereador da Câmara Municipal do Porto",
+   "title": "Vereador da Câmara Municipal do Porto",
+   "verified": true
+  },
+  {
+   "key": "pscruibraga",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Rui Braga",
+   "fullName": "Rui Braga",
+   "country": "PT",
+   "account": "Municipality of Barreiro",
+   "titleWords": "Vice-Presidente da Câmara Municipal do Barreiro",
+   "title": "Vice-Presidente da Câmara Municipal do Barreiro",
+   "verified": true
+  },
+  {
+   "key": "pscruidias",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Rui Dias",
+   "fullName": "Rui Dias",
+   "country": "PT",
+   "account": "Municipality of Ílhavo",
+   "titleWords": "Presidente da Câmara Municipal de Ílhavo",
+   "title": "Presidente da Câmara Municipal de Ílhavo",
+   "verified": true
+  },
+  {
+   "key": "pscsusanagonalves",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Susana Gonçalves",
+   "fullName": "Susana Gonçalves",
+   "country": "PT",
+   "account": "Municipality of Matosinhos",
+   "titleWords": "Diretora Municipal da Proteção Civil da Câmara Municipal de Matosinhos",
+   "title": "Diretora Municipal da Proteção Civil da Câmara Municipal de Matosinhos",
+   "verified": true
+  },
+  {
+   "key": "pscslviabreu",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Sílvia Breu",
+   "fullName": "Sílvia Breu",
+   "country": "PT",
+   "account": "Municipality of Oeiras",
+   "titleWords": "Vereadora da Câmara Municipal de Oeiras",
+   "title": "Vereadora da Câmara Municipal de Oeiras",
+   "verified": true
+  },
+  {
+   "key": "pscvascoanjos",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Vasco Anjos",
+   "fullName": "Vasco Anjos",
+   "country": "PT",
+   "account": "Municipality of Lisbon",
+   "titleWords": "Vereador da Câmara Municipal de Lisboa",
+   "title": "Vereador da Câmara Municipal de Lisboa",
+   "verified": true
+  },
+  {
+   "key": "pscvtormarques",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Vítor Marques",
+   "fullName": "Vítor Marques",
+   "country": "PT",
+   "account": "Municipality of Caldas da Rainha",
+   "titleWords": "Presidente da Câmara Municipal das Caldas da Rainha",
+   "title": "Presidente da Câmara Municipal das Caldas da Rainha",
+   "verified": true
+  },
+  {
+   "key": "pscvtortorresferr",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "name": "Vítor Torres Ferreira",
+   "fullName": "Vítor Torres Ferreira",
+   "country": "PT",
+   "account": "Municipality of Amadora",
+   "titleWords": "Presidente da Câmara Municipal da Amadora",
+   "title": "Presidente da Câmara Municipal da Amadora",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "balves",
+   "event": "wps26",
+   "role": "speaker",
+   "item": "cf760bec-ff2a-431c-807c-2f4906d7d6cd",
+   "words": "Bruno Alves Commander, 4th Police Division, Lisbon Metropolitan Police Command Portuguese Public Security Police (PSP)"
+  },
+  {
+   "person": "lribeiro",
+   "event": "wps26",
+   "role": "speaker",
+   "item": "cf760bec-ff2a-431c-807c-2f4906d7d6cd",
+   "words": "Luis Ribeiro Deputy Director - Anti Corruption National Unit Policia Judiciária"
+  },
+  {
+   "person": "pscandrsousa",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "André Sousa Presidente da Câmara Municipal da Batalha"
+  },
+  {
+   "person": "psccarlosalves",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Carlos Alves Presidente da Câmara Municipal de Arruda dos Vinhos"
+  },
+  {
+   "person": "psccliaaguiar",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Célia Aguiar Câmara Municipal de Lisboa"
+  },
+  {
+   "person": "pscfilipedaniel",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Filipe Daniel Presidente da Câmara Municipal de Óbidos"
+  },
+  {
+   "person": "pscfilipesales",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Filipe Sales Presidente da Câmara Municipal de Peniche"
+  },
+  {
+   "person": "pscfilomenapascoa",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Filomena Pascoal Sintra Presidente da Câmara Municipal de Castro Marim"
+  },
+  {
+   "person": "pscgonalolopes",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Gonçalo Lopes Presidente da Câmara Municipal de Leira"
+  },
+  {
+   "person": "pscgonaloreis",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Gonçalo Reis Vice-Presidente da Câmara Municipal de Lisboa"
+  },
+  {
+   "person": "pschermniorodrigu",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Hermínio Rodrigues Presidente da Câmara Municipal de Alcobaça"
+  },
+  {
+   "person": "pschugomoreiralus",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Hugo Moreira Luís Presidente da Câmara Municipal de Mafra"
+  },
+  {
+   "person": "pscjooazevedo",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "João Azevedo Presidente da Câmara Municipal de Viseu"
+  },
+  {
+   "person": "pscjoonicolau",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "João Nicolau Presidente da Câmara Municipal de Alenquer"
+  },
+  {
+   "person": "pscjoooliveira",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "João Oliveira Presidente da Câmara Municipal de São João da Madeira"
+  },
+  {
+   "person": "pscjooteixeiralei",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "João Teixeira Leite Presidente da Comunidade Intermunicipal da Lezíria do Tejo"
+  },
+  {
+   "person": "psclusmiguelroque",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Luís Miguel Roque Tarouca Duarte Gavinhos Presidente da Câmara Municipal do Fundão"
+  },
+  {
+   "person": "psclusnobre",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Luís Nobre Presidente da Câmara Municipal de Viana do Castelo"
+  },
+  {
+   "person": "pscluspaulocosta",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Luís Paulo Costa Presidente da Câmara Municipal de Arganil"
+  },
+  {
+   "person": "pscmanueljorgeslu",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Manuel Jorge S. Luz Valamatos dos Reis Presidente da Comunidade Intermunicipal do Médio Tejo"
+  },
+  {
+   "person": "pscorlandocarvalh",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Orlando Carvalho Presidente da Câmara Municipal da Lourinhã"
+  },
+  {
+   "person": "pscpaulosilva",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Paulo Silva Presidente da Câmara Municipal do Seixal"
+  },
+  {
+   "person": "pscraquelloureno",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Raquel Lourenço Presidente da Câmara Municipal de Sobral de Monte Agraço"
+  },
+  {
+   "person": "pscricardofernand",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Ricardo Fernandes Presidente da Câmara Municipal do Bombarral"
+  },
+  {
+   "person": "pscricardoleo",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Ricardo Leão Presidente da Câmara Municipal de Loures"
+  },
+  {
+   "person": "pscricardopinteus",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Ricardo Pinteus Presidente da Câmara Municipal do Cadaval"
+  },
+  {
+   "person": "pscrodrigopassos",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Rodrigo Passos Vereador da Câmara Municipal do Porto"
+  },
+  {
+   "person": "pscruibraga",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Rui Braga Vice-Presidente da Câmara Municipal do Barreiro"
+  },
+  {
+   "person": "pscruidias",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Rui Dias Presidente da Câmara Municipal de Ílhavo"
+  },
+  {
+   "person": "pscsusanagonalves",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Susana Gonçalves Diretora Municipal da Proteção Civil da Câmara Municipal de Matosinhos"
+  },
+  {
+   "person": "pscslviabreu",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Sílvia Breu Vereadora da Câmara Municipal de Oeiras"
+  },
+  {
+   "person": "pscvascoanjos",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Vasco Anjos Vereador da Câmara Municipal de Lisboa"
+  },
+  {
+   "person": "pscvtormarques",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Vítor Marques Presidente da Câmara Municipal das Caldas da Rainha"
+  },
+  {
+   "person": "pscvtortorresferr",
+   "event": "psc26",
+   "role": "speaker",
+   "item": "b713160f-84e4-43d9-828e-e29856188adb",
+   "words": "Vítor Torres Ferreira Presidente da Câmara Municipal da Amadora"
+  }
+ ],
+ "presences": []
+}

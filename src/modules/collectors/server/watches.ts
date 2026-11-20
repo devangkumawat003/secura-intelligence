@@ -7,6 +7,7 @@ import { languageForAgency } from "../rules/keywords";
 import { accountWatchQueries, countryNewsQueries, siteWatchQueries, type FeedQuery, type WatchInput } from "../rules/queries";
 import { REGISTER_BUDGET, WATCH_BUDGET, WATCH_CADENCE_DAYS } from "../rules/vocab";
 import { jobDb, type Db } from "./db";
+import { TRACKED_ACCOUNT_KINDS } from "@/shared/tracked-kinds";
 
 /**
  * Account watches: one news watch (Google News) and one web watch (Firecrawl) per agency, with template queries
@@ -74,7 +75,7 @@ async function ensureWatches(w: WatchKind, opts: { country?: string | null } = {
   // NFR-12: page by page (PostgREST stops each request at 1000 rows).
   const accounts = await selectAll(
     (from, to) => {
-      let q = db.from("account").select("id, canonical_name, native_name, country_code, domain").is("merged_into_id", null).in("kind", ["agency", "parent_body"]);
+      let q = db.from("account").select("id, canonical_name, native_name, country_code, domain").is("merged_into_id", null).in("kind", TRACKED_ACCOUNT_KINDS);
       if (opts.country) q = q.eq("country_code", opts.country.toUpperCase());
       return q.order("id").range(from, to);
     },
@@ -165,7 +166,7 @@ export async function ensureCountryNewsFeeds(opts: { country?: string | null } =
   const override = await keywordOverride(db);
   const accounts = await selectAll(
     (from, to) => {
-      let q = db.from("account").select("country_code, native_name").is("merged_into_id", null).in("kind", ["agency", "parent_body"]).not("country_code", "is", null);
+      let q = db.from("account").select("country_code, native_name").is("merged_into_id", null).in("kind", TRACKED_ACCOUNT_KINDS).not("country_code", "is", null);
       if (opts.country) q = q.eq("country_code", opts.country.toUpperCase());
       return q.order("id").range(from, to);
     },

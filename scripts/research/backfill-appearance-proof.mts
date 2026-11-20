@@ -137,7 +137,7 @@ if (WRITE) {
     const topic = p.kind === "two_pages" ? [p.app.topic, TWO_PAGE_NOTE].filter(Boolean).join(" ") : (p.app.topic ?? undefined);
     const { error } = await db.rpc("add_appearance", {
       p_person_id: p.app.person_id, p_edition_id: p.app.edition_id, p_role: p.app.role, p_topic: topic,
-      p_source_item_id: p.item, p_words: p.words, p_review_status: isResearch(p.app) ? "pending" : "kept",
+      p_source_item_id: p.item, p_words: p.words, p_review_status: isResearch(p.app) && !["speaker", "panellist"].includes(p.app.role) ? "pending" : "kept", // owner, 19 Nov 2026: speakers are kept
     });
     if (error) { failed++; lines.push(`  FAIL appearance ${p.app.id}: ${error.message}`); } else ok++;
   }

@@ -26,3 +26,15 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 9 | Ports (Rīga, Ventspils, Liepāja), Riga airport | Not reached | Civil dock users |
 | 10 | Job ads (VP, VUGD, cv.lv) | Not searched | Drone pilot posts |
 | 11 | Zemessardze drone fundraising (nra.lv, Nov 2026) | Seen in search results only; military | Out of scope unless the owner wants it |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 12 | Baltic Security & Safety Conference programme (balticsecurityconference.lv/programma, 2025, 2026, 2027) | The programme loads by script; the saved copy is empty [`bff6ff28`, `cda867bf`] | Speakers and stands of Valsts policija, VUGD, Rīgas pašvaldības policija and municipal police |
+| 13 | Baltic Security Conference "Meet the speaker" posts (Facebook page 61550659659564, Instagram @balticsecurity) and Rīgas pašvaldības policija's Facebook post of 20 March 2025 ("satiec mūs") | Facebook and Instagram, not collected | Names and agencies of 2025 and 2026 speakers; RPP stand in 2025 |
+| 14 | VUGD Facebook post on the VUGD visit to the Estonian Rescue Board, 11 to 12 Nov 2026 | Facebook, not collected | Names of the VUGD people and the topic (drones?) |
+| 15 | leta.lv "Ķīšezera pludmalē notiks dronu demonstrācija" (5G4LIVES, Sept 2025) | Timed out in our fetch and in Firecrawl; no Wayback copy | Riga Municipal Police and VUGD names at the 5G drone demonstration |
+| 16 | Drone Summit 2026 EXPO catalogue (dronesummit.lv) | PDF linked from the page, not opened [`289467f7`] | Any interior-sector exhibitor or visitor |
+| 17 | Valsts policija Flickr albums of the 2025 drone conference and the 2026 "Taktiskais pārspēks" contest | Photo captions not collected | Names of team members (VUGD, robežsardze, Muitas un nodokļu policija) |
+| 18 | Valsts policija Facebook and Valsts policijas koledža Facebook videos of the 2025 drone conference | Facebook, not collected | Speakers from Valsts policija and the college |

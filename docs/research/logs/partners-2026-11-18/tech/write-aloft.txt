@@ -1,0 +1,14 @@
+WRITE
+partner Aloft → account [621c4bfd-b803-4224-9ad7-8ec869bb1ba0]
+ADDED event xpo24: AUVSI Xponential 2024 [818bd729-c147-4619-95c2-6d5490c9c7d2] · dates 2024-04-22→2024-04-25 · from "AUVSI Xponential"
+  ADDED presence Aloft as exhibitor (booth 3637 (New York Pavillion)) · page c036de69: "We’ll be exhibiting at the New York Pavillion (Booth 3637)"
+  CREATE person Jon Hegranes → [d38d9043-2d28-4d89-9716-e5d70664f200] @ Aloft as "Founder and CEO" · page c036de69
+    ADDED appearance Jon Hegranes as panellist
+ADDED event cuav24: Commercial UAV Expo 2024 [7d9fff1d-7441-46b0-ba99-853ce248bc27] · from "Commercial UAV Expo"
+  ADDED presence Aloft as presenter · page d2af267f: "At the Commercial UAV Expo this Wednesday, Aloft will introduce its latest advan"
+ADDED event xpo25: AUVSI Xponential 2025 [b9dee2e7-137d-4dea-983c-56b4e526acae] · from "AUVSI Xponential 2025"
+  ADDED presence Aloft as exhibitor · page 756b8526: "can experience the integrated solution at both the Aloft and uAvionix booths"
+  LINK person Jon Hegranes → [d38d9043-2d28-4d89-9716-e5d70664f200] (already at Aloft)
+    contact only (page role "spokesperson" is not an appearance)
+
+WRITE SUMMARY: 3 editions in the file · loaded 3 (new series 2, joined an existing series 1: Commercial UAV Expo) · presences exhibitor 2, presenter 1 · people 1 new, 1 linked · appearances panellist 1 · contact only 1 · held 0 · skipped/failed 0 · left out 0

@@ -1,0 +1,15 @@
+DRY RUN
+partner ASTRID → account [d3394029-065c-45d2-bee3-b035c6e9b25b]
+event infopol26: "Infopol / XPO 112" 2026 Kortrijk, BE 2026-04-28→2026-04-30 · page 0b1126a7 · joins series "Infopol Xpo" (named in the file)
+  presence ASTRID as exhibitor (booth Hall 2, stand 238) · page 0b1126a7: "ASTRID se réjouit de vous accueillir à Kortrijk XPO (Hall 2, stand 238)"
+event ccw25: "Critical Communications World" 2025 Brussels, BE 2025-06-17→2025-06-19 · page 9837e0a1 · own new series "Critical Communications World"
+  presence ASTRID as organiser · page 9837e0a1: "The event is organised in collaboration with TCCA (The Critical Communications A"
+  person Salvator Vella: NEW contact @ ASTRID as "CEO" · appears as speaker: plenary opening session · page 9837e0a1
+event userdays25: "ASTRID User Days" 2025 Bruxelles, BE 2025-06-17→2025-06-19 · page 53711145 · own new series "ASTRID User Days"
+  presence ASTRID as organiser · page 53711145: "ASTRID organisera ses User Days sur le même site"
+  person Daniël Haché: NEW contact @ ASTRID as "Directeur général adjoint" · contact only (page role "spokesperson" is not an appearance) · page 53711145
+event userdays27: "ASTRID User Days" 2027 Leuven, BE 2027-10-13→2027-10-14 · page c3821d43 · joins series "ASTRID User Days" (named in the file)
+  presence ASTRID as organiser · page c3821d43: "The ASTRID User Days will return on Wednesday 13 and Thursday 14 October 2027 at"
+  person Daniel Haché: EXISTS at ASTRID (created earlier this run, userdays25) → link · contact only (page role "spokesperson" is not an appearance) · page c3821d43
+
+DRY RUN SUMMARY: 4 editions in the file · would load 4 (new series 3, joined an existing series 1: Infopol Xpo) · presences exhibitor 1, organiser 3 · people 2 new, 1 linked · appearances speaker 1 · contact only 2 · held 0 · skipped/failed 0 · left out 0

@@ -1,0 +1,30 @@
+# Packet 2 progress (CZ DE DK EE ES), 20 Nov 2026
+
+- Future Forces Forum (CZ): done steps 1-3. 2026 dates kept, 2028 dates re-proven (fff.global). Figures +3 (speakers, sessions, floor space). 16 drone sessions. Presences: HZS CR presenter, Police CR delegation. Partners: none found yet.
+- IDET (CZ): 2027 dates set (26-28 May 2027, bvv.cz). 2025 attendees 35,000+ added. Agenda: no drone session list published on the official site (only themes). Partners not checked.
+- Konference Emergency (CZ): 2026 dates set (20-21 May 2026). Medical conference; no drone session found. 2027 not announced.
+- Ochrana obyvatelstva (CZ): 2026 edition added (4-5 Feb 2026); 2027 dates set (3-4 Feb 2027). No drone session in the 2026 sections. Paulus (HZS CR) speaker added.
+- Security and Defence Day (CZ): 2027 edition added (2-3 Oct 2027, future-forces-forum.org). Public day; no drone session list with speakers.
+- Enforce Tac (DE): dates exist both editions (2026, 2027). 4 drone sessions 2026 (saved session pages carry no speaker names; titles from page headings). Securiton presenter (Dome-Security talk). 2027 session finder is JavaScript only.
+- European Police Congress (DE): 2027 dates re-proven (20-21 Apr 2027). 1 drone side event 2026 with 3 speakers. No attendee figure found. 2027 programme "coming soon".
+- Fachkongress Bevölkerungsschutz (DE): 2025 edition added (5-7 Feb 2025) with 800 attendees, 49 sessions; 2027 dates re-proven, 1,000 expected, 52 sessions; 4 drone talks in the 2027 preliminary programme.
+- HUSUM WIND (DE): 2025 dates set (16-19 Sep 2025); 2027 re-proven. Wind energy fair; no drone session checked.
+- INTERSCHUTZ (DE): 2030 dates re-proven. 2 drone sessions 2026 (THW Pickhardt, Bosch @Fire). Programme search is JavaScript; only one day page saved.
+- Perimeter Protection (DE): 2025 dates set (14-16 Jan 2025), 2027 re-proven, 45 forum talks 2025. Forum programme 2025 not saved (no drone talk titles found).
+- XPONENTIAL Europe (DE): 2027 dates re-proven (final report). Agenda for 2026 (European Drone Forum) not reachable (program page 404); no sessions recorded.
+- Beredskabskonferencen (DK): 2027 edition added (9-10 Jun 2027, danskeberedskaber.dk; city not on the page, loader kept Odense). 2026 programme saved: no drone talk.
+- International Drone Show (DK): 2027 dates re-proven; 2026 speakers 65 added. Programme pages are JavaScript; saved text holds one session (U-Space Berlin, speaker named by first name only). Gap: full 2026 agenda.
+- Sisekaitseakadeemia Teadusfestival (EE): 2026 dates set (13 May 2026), 86 attendees; 2027 edition added (19 May 2027). Poster festival; no drone session. 3 academy people (rector speaker, moderator, organiser).
+- FEPSU conferencia anual (ES): 2026 dates re-proven (14-15 Dec 2026, Murcia). Speakers announced (Murcia, Bilbao, Barcelona); no drone session in the announced list. 2025 recap not checked again.
+- COPROSEG (ES): 2026 dates set (22 May 2026). 1 drone talk (illicit drone use by organised crime). 2027 not announced.
+- Congreso Nacional Aeronáutica Policial (ES): 2025 only (5-6 Jun 2025 inside SeguCITY). 5 drone sessions with speakers. Next edition not announced.
+- CADOP (ES): 2025 IV edition dates exist; 1 drone talk recorded from UAS Andalucía speakers list. V edition 2026 not announced.
+- IV Jornadas portuarias Tarragona (ES): 2026 dates re-proven; 30+ experts expected; drone round table (no names). Next not announced.
+- jornada especializada nuevas tecnologías seguridad y emergencias (ES): not researched yet (no page found in first search).
+- jornada drones sistema portuario (ES): 2025 date set (12 Nov 2025, Ineco page). Ports' case studies session. Next not announced.
+- Jornada Nuevas Tecnologías aplicadas a Drones, Alcobendas (ES): 2026 date set (9 Apr 2026), 200+ attendees; DJI Enterprise speakers (partner DJI). Next not announced.
+- LocalDrone (ES): 2026 date re-proven, about 140 attendees; 3 drone sessions. 2027 not announced.
+- SCEWC (ES): 2026 expected figures (27,000+, 138 countries, 600+ speakers, 1,100+ exhibitors). Drone stage session "From Pilot to Practice: Drones, 5G and AI in Urban Public Safety" (5 Nov 2026) seen in search only; page not saved.
+- SEDEXPO (ES): 2025 dates set (26-28 Mar 2025, Silleda); 2027 re-proven with city Silleda. Agenda not checked.
+- SeguCITY (ES): 2025 only; next edition not announced (Unijepol pages show 2023 Albacete, 2025 Valladolid).
+- Second pass (20 Nov): partners loaded: Genetec SCEWC 2025 exhibitor, Securiton Enforce Tac 2026 presenter, DJI INTERSCHUTZ 2026 exhibitor + Alcobendas 2026 presenter (2 speakers). Milestone nothing new. Merged p2-dates/figures/sessions. Findings written. Open: SEDEXPO, PP, IDET agendas and exhibitor lists; FFF 2026 exhibitor list for partners; jornada especializada pages; script-loaded programmes (Enforce Tac, INTERSCHUTZ, IDS, European Drone Forum) logged to manual sources.

@@ -1,0 +1,92 @@
+{
+ "events": [
+  {
+   "key": "icar25",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "ICAR Congress",
+   "year": 2025,
+   "city": "Jackson Hole",
+   "country": "US",
+   "start": "2025-10-07",
+   "end": "2025-10-12"
+  },
+  {
+   "key": "icar26",
+   "item": "17049963-ac90-4498-bb56-176928f88ce1",
+   "name": "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)",
+   "join": true,
+   "year": 2026,
+   "city": "Innsbruck",
+   "country": "AT",
+   "start": "2026-10-06",
+   "end": "2026-10-10"
+  }
+ ],
+ "people": [
+  {
+   "key": "nordmann",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Erik Nordmann",
+   "fullName": "Erik Nordmann",
+   "country": "NO",
+   "verified": true,
+   "account": "Norwegian Air Ambulance Foundation",
+   "title": "NLA"
+  },
+  {
+   "key": "moller",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Stein F. Møller",
+   "fullName": "Stein Møller",
+   "country": "NO",
+   "verified": true,
+   "account": "Norwegian Air Ambulance Foundation",
+   "title": "NLA"
+  },
+  {
+   "key": "mydske",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "Sigurd Mydske",
+   "fullName": "Sigurd Mydske",
+   "country": "NO",
+   "verified": false,
+   "account": "Norwegian Air Ambulance Foundation",
+   "title": "Norwegian Air Ambulance Foundation"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "mydske",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "Can helicopters be used to rewarm patients?",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Can helicopters be used to rewarm patients? Sigurd Mydske, (The Norwegian Air Ambulance Foundation, Norway)"
+  },
+  {
+   "person": "moller",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "Case study: helmet development",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "CASE STUDY-Helmet development Stein Møller / Norsk Luftambulanse"
+  },
+  {
+   "person": "nordmann",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Challenges and possibilities concerning helicopter flight in icing conditions",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Erik Nordmann/NLA"
+  },
+  {
+   "person": "moller",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "United in Rescue, Prepared for Crisis: national cooperation",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Kjetil Nevøy/NRK, Elin Seim/NRK, Stein F. Møller/NLA, Dag Rune Vatle/RNAF-330sqn"
+  }
+ ],
+ "presences": []
+}

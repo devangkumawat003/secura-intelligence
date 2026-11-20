@@ -1,0 +1,180 @@
+## PL dry Fri Nov 20 14:12:15 IST 2026
+DRY RUN
+would set MSPO 2025 [afe46464 2025-09-02→2025-09-05] (was no dates) · page eaa8c124: "odbywało się w dniach 2-5 września 2025 roku w Targach Kielce"
+would set MSPO 2026 [5ac40fae 2026-09-08→2026-09-11] (was no dates) · page c2f9ac0b: "Międzynarodowy Salon Przemysłu Obronnego w 2026 roku odbędzie się w dniach 8–11 września"
+would set On Duty 2026 [715061f4 2026-05-22→2026-05-24] (was no dates) · page 84e4422b: "W dniach 22-24 maja 2026 odbędzie się jedna z największych w Polsce Konferencji Ratownictwa Wodnego"
+DRY RUN SUMMARY: 3 rows · would set 3 · skipped 0
+
+
+1 figures · 1 pass the checks · 0 skipped · dry run (add --write)
+DRY RUN
+event kbp27: "Kongres Bezpieczeństwo Polski" 2027 Rzeszów-Jasionka 2027-05-17→2027-05-18
+## PL write Fri Nov 20 14:12:30 IST 2026
+WRITE
+SET MSPO 2025 [afe46464 2025-09-02→2025-09-05] (was no dates) · page eaa8c124
+SET MSPO 2026 [5ac40fae 2026-09-08→2026-09-11] (was no dates) · page c2f9ac0b
+SET On Duty 2026 [715061f4 2026-05-22→2026-05-24] (was no dates) · page 84e4422b
+WRITE SUMMARY: 3 rows · set 3 · skipped 0
+
+
+1 figures · 1 pass the checks · 0 skipped · 1 written Pending review
+WRITE
+ADDED event Kongres Bezpieczeństwo Polski 2027 · dates 2027-05-17→2027-05-18
+## PT RO dry Fri Nov 20 14:18:28 IST 2026
+DRY RUN
+event seg27: "Segurex" 2027  2027-10-26→2027-10-28
+DRY RUN
+would set Congresul Primarilor și Administrației Locale din România 2027 [66cffb0c 2027-03-23→2027-03-23] (was 2027-03-23) · page 427e38b9: "23 Martie 2027 București"
+DRY RUN SUMMARY: 1 rows · would set 1 · skipped 0
+## PT RO write Fri Nov 20 14:18:43 IST 2026
+WRITE
+ADDED event Segurex 2027 · dates 2027-10-26→2027-10-28
+WRITE
+SET Congresul Primarilor și Administrației Locale din România 2027 [66cffb0c 2027-03-23→2027-03-23] (was 2027-03-23) · page 427e38b9
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+## SE dry Fri Nov 20 14:24:24 IST 2026
+DRY RUN
+would set Almedalen 2025 [b5c67018 2025-06-23→2025-06-27] (was no dates) · page b84027f7: "Almedalsveckan 2025 går av stapeln den 23–27 juni."
+would set FLISA 2026 [98e70e8d 2026-10-06→2026-10-08] (was no dates) · page 829be233: "6-8 oktober i Umeå"
+would set Totalförsvarskonferens 2026 [e099801a 2026-01-28→2026-01-28] (was no dates) · page ba319231: "Datum: 28 januari 2026 Tid: 09.00–16.00 Plats: Billingehus, Skövde"
+would set World Maritime Rescue Congress 2027 [8d0c9c4e 2027-05-30→2027-06-01] (was no dates) · page 1572bc4c: "When and where: 30 May to 1 June 2027, Gothenburg, Sweden"
+DRY RUN SUMMARY: 4 rows · would set 4 · skipped 0
+DRY RUN
+event riks27: "Rikskonferensen" 2027  2027-01-10→2027-01-12
+event fb25: "Forum Brandsäkerhet" 2025  2025-11-26→2025-11-27
+event ts25: "Trygg & Säker" 2025 Helsingborg 2025-11-26→2025-11-27
+## SE write Fri Nov 20 14:24:43 IST 2026
+WRITE
+SET Almedalen 2025 [b5c67018 2025-06-23→2025-06-27] (was no dates) · page b84027f7
+SET FLISA 2026 [98e70e8d 2026-10-06→2026-10-08] (was no dates) · page 829be233
+SET Totalförsvarskonferens 2026 [e099801a 2026-01-28→2026-01-28] (was no dates) · page ba319231
+SET World Maritime Rescue Congress 2027 [8d0c9c4e 2027-05-30→2027-06-01] (was no dates) · page 1572bc4c
+WRITE SUMMARY: 4 rows · set 4 · skipped 0
+WRITE
+ADDED event Rikskonferensen 2027 · dates 2027-01-10→2027-01-12
+ADDED event Forum Brandsäkerhet 2025 · dates 2025-11-26→2025-11-27
+ADDED event Trygg & Säker 2025 · dates 2025-11-26→2025-11-27
+## SK dry Fri Nov 20 14:26:47 IST 2026
+DRY RUN
+would set Odborná konferencia mestských a obecných polícií Slovenskej republiky 2025 [be109bdb 2025-10-02→2025-10-02] (was no dates) · page a3a1f8bb: "Vo štvrtok 2. októbra 2025 v Zrkadlovej sieni Primaciálneho paláca v Bratislave, Mestská polícia Bratislava zorganizovala 1. Odbornú konferenciu mestských a obecných polícií Slovenskej republiky"
+DRY RUN SUMMARY: 1 rows · would set 1 · skipped 0
+## SK write Fri Nov 20 14:26:58 IST 2026
+WRITE
+SET Odborná konferencia mestských a obecných polícií Slovenskej republiky 2025 [be109bdb 2025-10-02→2025-10-02] (was no dates) · page a3a1f8bb
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+## TR/SE2 dry Fri Nov 20 14:28:52 IST 2026
+DRY RUN
+would set ISAF International 2025 [ff1ac865 2025-10-08→2025-10-11] (was no dates) · page 8f20b20d: "The 29th edition of the ISAF International Exhibition was held from October 8 to 11, 2025, at the Istanbul Expo Center"
+would set NADMEX Afet Yönetimi Fuarı ve Zirvesi 2026 [c170c96d 2026-12-02→2026-12-04] (was 2026-12-02→2026-12-04) · page 5d7d8275: "2-4 ARALIK 2026 | İstanbul Fuar Merkezi, Hall 9-10"
+would set İHA Destekli Arama-Kurtarma Yarışması 2026 [59844995 2026-08-17→2026-08-19] (was no dates) · page eb3c1b15: "yarışma 3 gün boyunca devam edecek. Yarışmalar devam edecek Yarışmanın ikinci gün etabı 18 Ağustos Salı günü, final etabı ise 19 Ağustos Çarşamba günü gerçekleştirilecek."
+DRY RUN SUMMARY: 3 rows · would set 3 · skipped 0
+DRY RUN
+event dies25: "Drone International Expo Sweden" 2025 Kista, Stockholm 2025-03-26→2025-03-27
+## TR/SE2 write Fri Nov 20 14:29:09 IST 2026
+WRITE
+SET ISAF International 2025 [ff1ac865 2025-10-08→2025-10-11] (was no dates) · page 8f20b20d
+SET NADMEX Afet Yönetimi Fuarı ve Zirvesi 2026 [c170c96d 2026-12-02→2026-12-04] (was 2026-12-02→2026-12-04) · page 5d7d8275
+SET İHA Destekli Arama-Kurtarma Yarışması 2026 [59844995 2026-08-17→2026-08-19] (was no dates) · page eb3c1b15
+WRITE SUMMARY: 3 rows · set 3 · skipped 0
+WRITE
+ADDED event Drone International Expo Sweden 2025 · dates 2025-03-26→2025-03-27
+## SE people dry Fri Nov 20 14:33:05 IST 2026
+DRY RUN
+event alm26: "Almedalen" 2026  (no dates on the page)
+person Åke Holmgren: EXISTS → link @ Swedish Civil Defence Agency as "Avdelningschef Cybersäkerhet och Säkra Kommunikationer" · verified now
+person Henrik Palmblad-Wennergren: new @ Nacka Municipality as "Digitaliseringsdirektör" · verified now
+person Jonas Wikman: new @ Swedish Armed Forces as "Flygvapenchef" · verified now
+person Julia Brozin: new @ Gävle Municipality as "kommunalråd" · verified now
+person Mats Johannesson: new @ Swedavia as "VD" · verified now
+appearance holmgren @ alm26 as panellist: När 5G blir en del av försvaret – industrins svar på Europas växande drönarhot · "Åke Holmgren, chef för cybersäkerhet och samhällsviktig information, M"
+appearance palmblad @ alm26 as panellist: Hur kan data och nya insikter stärka civilsamhällets roll i Sveriges krisberedskap? · "Medverkande Henrik Palmblad-Wennergren, Digitaliseringsdirektör, Nacka"
+appearance wikman @ alm26 as panellist: Teknologiska innovationers betydelse för framtidens försvar · "Jonas Wikman, Flygvapenchef, Försvarsmakten"
+appearance brozin @ alm26 as panellist: Drönare – hot eller möjlighet? · "Julia Brozin, kommunalråd , Gävle kommun, C"
+appearance johannesson @ alm26 as panellist: Hur stärker vi tillgängligheten och beredskapen i svenskt luftrum? · "Mats Johannesson, VD, Swedavia"
+## SE people write Fri Nov 20 14:33:18 IST 2026
+WRITE
+FOUND event 2026
+LINKED Åke Holmgren (existing contact) · already works @ Swedish Civil Defence Agency
+ADDED Henrik Palmblad-Wennergren @ Nacka Municipality as "Digitaliseringsdirektör" (verified now)
+ADDED Jonas Wikman @ Swedish Armed Forces as "Flygvapenchef" (verified now)
+ADDED Julia Brozin @ Gävle Municipality as "kommunalråd" (verified now)
+ADDED Mats Johannesson @ Swedavia as "VD" (verified now)
+ADDED appearance holmgren @ alm26 as panellist (pending review)
+ADDED appearance palmblad @ alm26 as panellist (pending review)
+ADDED appearance wikman @ alm26 as panellist (pending review)
+ADDED appearance brozin @ alm26 as panellist (pending review)
+ADDED appearance johannesson @ alm26 as panellist (pending review)
+## partners dry Fri Nov 20 14:33:54 IST 2026
+DRY RUN
+partner NineTenths → account [df56173c-4d69-4b2c-955b-ae1f921e14df]
+event sx25: "SADEX" 2025 Riyadh, SA 2025-09-01→2025-09-03 · page 68e0b9ee · joins series "SADEX" (named in the file)
+  presence NineTenths as exhibitor · page 68e0b9ee: "WAKEB NineTenths"
+  person Saleh Almahmoud: NEW contact @ NineTenths as "Chairman of the Board" · appears as panellist: DRONE AS ONE OF THE PILLARS OF THE VISION 2030: ITS CRITICAL ROLE IN THE KINGDOM'S NATIONAL TRANSFORMATION'S STRATEGIES. · page 5347c16d
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: SADEX) · presences exhibitor 1 · people 1 new, 0 linked · appearances panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+DRY RUN
+partner FEDS Drone-powered Solutions → account [50597c6a-cbaa-4d95-8dcc-d10fdea3c51f]
+event sx25: "SADEX" 2025 SA (no dates) · page 5347c16d · joins series "SADEX" (named in the file)
+  person Rabih bou Rached: NEW contact @ FEDS Drone-powered Solutions as "Founder & Group CEO" · appears as panellist: DRONE AS ONE OF THE PILLARS OF THE VISION 2030: ITS CRITICAL ROLE IN THE KINGDOM'S NATIONAL TRANSFORMATION'S STRATEGIES. · page 5347c16d
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: SADEX) · presences 0 · people 1 new, 0 linked · appearances panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+DRY RUN
+partner Aeronex → account [fda4d7d4-7f85-41ca-afab-ef1d9dd09225]
+event sx25: "SADEX" 2025 SA (no dates) · page 68e0b9ee · joins series "SADEX" (named in the file)
+  presence Aeronex as exhibitor · page 68e0b9ee: "dji ENTERPRISE | AERONEX"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: SADEX) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+## partners write Fri Nov 20 14:34:18 IST 2026
+WRITE
+partner NineTenths → account [df56173c-4d69-4b2c-955b-ae1f921e14df]
+FOUND event sx25: SADEX 2025 [4a4d4ff9-8361-4e56-9370-8a2f400d4134] · dates 2025-09-01→2025-09-03 · from "SADEX"
+  ADDED presence NineTenths as exhibitor · page 68e0b9ee: "WAKEB NineTenths" (pending review)
+  CREATE person Saleh Almahmoud → [a2007223-28bb-480a-9d64-27e7e56ab597] @ NineTenths as "Chairman of the Board" · page 5347c16d
+    ADDED appearance Saleh Almahmoud as panellist (pending review) · "Mr. Saleh Almahmoud Chairman of the Board Nine Tenths"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: SADEX) · presences exhibitor 1 · people 1 new, 0 linked · appearances panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+partner FEDS Drone-powered Solutions → account [50597c6a-cbaa-4d95-8dcc-d10fdea3c51f]
+FOUND event sx25: SADEX 2025 [4a4d4ff9-8361-4e56-9370-8a2f400d4134] · from "SADEX"
+  CREATE person Rabih bou Rached → [cb032e34-fb34-403b-9a1b-4ad3f63a25b7] @ FEDS Drone-powered Solutions as "Founder & Group CEO" · page 5347c16d
+    ADDED appearance Rabih bou Rached as panellist (pending review) · "Mr. Rabih bou Rached Founder & Group CEO FEDS Drone-Power Solutions"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: SADEX) · presences 0 · people 1 new, 0 linked · appearances panellist 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+partner Aeronex → account [fda4d7d4-7f85-41ca-afab-ef1d9dd09225]
+FOUND event sx25: SADEX 2025 [4a4d4ff9-8361-4e56-9370-8a2f400d4134] · from "SADEX"
+  ADDED presence Aeronex as exhibitor · page 68e0b9ee: "dji ENTERPRISE | AERONEX" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: SADEX) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+## SE people 2 dry Fri Nov 20 14:35:54 IST 2026
+DRY RUN
+event fb26: "Forum Brandsäkerhet" 2026  (no dates on the page)
+person Roland Strandberg: new @ Region Jönköpings län as "brandskyddssamordnare" · not verified (page older or undated)
+person Sanel Basic: new @ Region Skåne as "Region Skåne" · not verified (page older or undated)
+appearance strandberg @ fb26 as speaker: Förvaring, laddning och hantering av batterier – Region Jönköpings län presenterar sin lösning · "Föreläsare: Roland Strandberg, brandskyddssamordnare, Region Jönköping"
+appearance basic @ fb26 as speaker: Brandskyddsarbete i praktiken · "Föreläsare: Johnny Falk, Ragnsells, Sanel Basic, Region Skåne"
+## SE people 2 write Fri Nov 20 14:36:04 IST 2026
+WRITE
+FOUND event 2026
+ADDED Roland Strandberg @ Region Jönköpings län as "brandskyddssamordnare"
+ADDED Sanel Basic @ Region Skåne as "Region Skåne"
+ADDED appearance strandberg @ fb26 as speaker (pending review)
+ADDED appearance basic @ fb26 as speaker (pending review)
+## SE people 3 dry Fri Nov 20 14:36:44 IST 2026
+DRY RUN
+event ts25: "Trygg & Säker" 2025  (no dates on the page)
+person Christian Orsing: EXISTS → link @ Helsingborg Municipality as "Kommunstyrelsens ordförande" · verified now
+person Christian Axelsson: EXISTS → link @ Swedish Coast Guard as "chef för Kustbevakningens underrättelsetjänst" · verified now
+person Laura Swaan Wrede: new @ Swedish Armed Forces as "rikshemvärnschef" · verified now
+appearance orsing @ ts25 as speaker: opening of the conference · "Konferensen öppnas av Kommunstyrelsens ordförande i Helsingborgs Stad "
+appearance axelsson @ ts25 as speaker: Trygg & Säker 2025 · "Medverkar gör också Jonas Trolle, generaldirektör vid BRÅ, Robert Kind"
+appearance swaan @ ts25 as speaker: Trygg & Säker 2025 · "Medverkar gör också Jonas Trolle, generaldirektör vid BRÅ, Robert Kind"
+## SE people 3 write Fri Nov 20 14:36:54 IST 2026
+WRITE
+FOUND event 2025
+LINKED Christian Orsing (existing contact) · already works @ Helsingborg Municipality
+LINKED Christian Axelsson (existing contact) · already works @ Swedish Coast Guard
+ADDED Laura Swaan Wrede @ Swedish Armed Forces as "rikshemvärnschef" (verified now)
+ADDED appearance orsing @ ts25 as speaker (pending review)
+ADDED appearance axelsson @ ts25 as speaker (pending review)
+ADDED appearance swaan @ ts25 as speaker (pending review)

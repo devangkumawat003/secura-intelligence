@@ -1,0 +1,59 @@
+// Capture raw reader outputs on the gold set (same call as evalReader), to re-score before / after code fixes.
+// usage: capture.mts <label> <promptId|live> <runs>
+import fs from "node:fs";
+import path from "node:path";
+const R = "/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/extraction";
+const { loadGold, goldPageText, loadPromptVersion } = await import(`${R}/server/eval.ts`);
+const { READER_JSON_SCHEMA, readerOutputSchema, readerUserMessage } = await import(`${R}/rules/reader-output.ts`);
+const { aiProviderConfig, modelFor, chatJson } = await import(`${R}/server/provider.ts`);
+const { answerSetUrls, checkAnswerSet } = await import(`${R}/rules/answer-check.ts`);
+const { answerSetSchema } = await import(`${R}/rules/answer-schema.ts`);
+const { readerAgencyToAnswerSet } = await import(`${R}/rules/reader-output.ts`);
+const { scoreCase, summarise } = await import(`${R}/evals/score.ts`);
+const { loadEnv, serviceClient } = await import("/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/seed/lib.ts");
+const [label, pid, runsArg] = process.argv.slice(2);
+const provider = aiProviderConfig();
+if (!provider.config) throw new Error(provider.reason);
+const db = serviceClient(loadEnv());
+const v = await loadPromptVersion(db, "reader", pid === "live" ? null : pid);
+const model = modelFor(provider.config, "reader", v.model);
+const gold = loadGold();
+const out = path.join(import.meta.dirname, "runs");
+for (let run = 1; run <= Number(runsArg); run++) {
+  const dir = path.join(out, `${label}-${run}`);
+  fs.mkdirSync(dir, { recursive: true });
+  let failed = 0;
+  for (const [i, c] of gold.cases.entries()) {
+    const file = path.join(dir, `${i}.json`);
+    if (fs.existsSync(file)) continue;
+    const text = goldPageText(c);
+    const user = readerUserMessage({ url: c.url, title: null, text });
+    for (let attempt = 1; attempt <= 4; attempt++) {
+      try {
+        const r = await chatJson(provider.config, { model, system: v.body, user, schemaName: "reader_output", schema: READER_JSON_SCHEMA, maxTokens: 6000 }, (raw) => readerOutputSchema.parse(raw));
+        fs.writeFileSync(file, JSON.stringify(r.json));
+        break;
+      } catch (err) {
+        console.log(`${label}-${run} case ${i} attempt ${attempt}: ${err instanceof Error ? err.message : String(err)}`);
+        if (attempt === 4) failed++;
+        await new Promise((s) => setTimeout(s, 20000));
+      }
+    }
+  }
+  // Score with the code loaded at start-up (the code before the fixes when started before editing).
+  const scores = gold.cases.map((c, i) => {
+    const text = goldPageText(c);
+    const f = path.join(dir, `${i}.json`);
+    const proposed = [];
+    if (fs.existsSync(f)) for (const agency of JSON.parse(fs.readFileSync(f, "utf8")).agencies) {
+      const set = readerAgencyToAnswerSet(agency, c.url, c.agency.country);
+      const check = checkAnswerSet(answerSetSchema.parse(set), (url) => (answerSetUrls(set).includes(url) ? text : null));
+      for (const r of check.ok) if (r.field !== "contact_status") proposed.push({ question: r.question, field: r.field, value: r.value, words: r.words, person: r.person ?? null });
+    }
+    return scoreCase(c.id, c.expected.map((e) => ({ ...e, person: e.person ?? null })), proposed, text);
+  });
+  const sum = summarise(scores);
+  fs.writeFileSync(path.join(dir, "score-before.json"), JSON.stringify({ ...sum, byCase: sum.byCase.map((c) => ({ id: c.id, overstated: c.overstated, inventedDates: c.inventedDates, extra: c.extra })) }, null, 1));
+  console.log(label, run, "BEFORE", JSON.stringify({ p: sum.precision, r: sum.recall, q: sum.quotesFound, o: sum.overstated, d: sum.inventedDates }));
+  console.log(`${label}-${run} done (${v.label}, ${model}), failed ${failed}`);
+}

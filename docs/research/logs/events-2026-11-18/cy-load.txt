@@ -1,0 +1,65 @@
+DRY RUN
+event fr26: "Euro-Mediterranean High Level Workshop on Fire Risks" 2026 Pafos 2026-05-06→2026-05-08
+event wp26: "Wildfire Preparedness – Empowering Population, Improve Resilience and Funding Opportunities" 2026 Lemesos 2026-01-26→2026-01-28
+event dg26: "Informal Meeting of the Directors General for Civil Protection of Union Civil Protection Mechanism (UCPM) Countries" 2026 Lefkosia 2026-04-14→2026-04-16
+event pc26: "Informal meeting of European Police Chiefs" 2026 Lefkosia 2026-05-07→2026-05-08
+event br26: "BATTLEFIELD ReDEFiNED" 2026 Nicosia 2026-02-26→2026-02-27
+event mq26: "Milipol Qatar" 2026 Doha 2026-10-20→2026-10-22
+event ucm25: "Γενική Συνέλευση της Ένωσης Δήμων Κύπρου" 2025 Strovolos 2025-11-10→2025-11-10
+person Constantinos Ioannou: new @ Ministry of Interior as "Minister of Interior" · verified now
+person Vasilis Palmas: new @ Ministry of Defence as "Minister of Defence" · verified now
+person Constantinos Fytiris: new @ Ministry of Justice and Public Order as "Minister of Justice and Public Order" · verified now
+person Emmanouil Theodorou: new @ Ministry of Defence as "Chief of the National Guard" · verified now
+person Neophytos Pachoulides: new @ Ministry of Defence as "Deputy Chief of the National Guard" · verified now
+person Panikos Stavrou: new @ Cyprus Police as "Deputy Chief of the Cyprus Police" · verified now
+person Konstantinos Giorkatzis: new @ Nicosia District Self-Government Organisation as "Πρόεδρος του ΕΟΑ Λευκωσίας" · verified now
+appearance ioannou @ fr26 as speaker: Welcome speech · "Speech by the Minister of Interior of the Republic of Cyprus, Mr Const"
+appearance palmas @ br26 as attendee · "Other notable attendees included the Minister of Defence, Vasilis Palm"
+appearance fytiris @ br26 as attendee · "the Minister of Justice and Public Order, Constantinos Fytiris"
+appearance theodorou @ br26 as attendee · "the Chief of the National Guard, Lieutenant General Emmanouil Theodoro"
+appearance pachoulides @ br26 as attendee · "the Deputy Chief of the National Guard, Major General Neophytos Pachou"
+appearance stavrou @ br26 as attendee · "and the Deputy Chief of the Cyprus Police, Panikos Stavrou"
+appearance fytiris @ mq26 as attendee: Official visit to the fair · "Τη 16η διεθνή έκθεση εσωτερικής ασφάλειας Milipol Qatar 2026 επισκέφθη"
+appearance giorkatzis @ ucm25 as speaker: Greeting on behalf of the District Self-Government Organisations · "ο Πρόεδρος του ΕΟΑ Λευκωσίας, κ. Κωνσταντίνος Γιωρκάτζης εκ μέρους όλω"
+presence Cyprus Civil Defence @ fr26 as organiser: "Cyprus Civil Defence-Ministry of Interior"
+presence Ministry of Interior @ fr26 as organiser: "Cyprus Civil Defence-Ministry of Interior"
+presence Ministry of Interior @ wp26 as organiser: "Organiser Ministry of Interior"
+presence Ministry of Interior @ dg26 as organiser: "Ministry of Interior, Cyprus Civil Defence"
+presence Cyprus Civil Defence @ dg26 as organiser: "Ministry of Interior, Cyprus Civil Defence"
+presence Cyprus Police @ pc26 as organiser: "Organiser Cyprus Police"
+presence Ministry of Justice and Public Order @ mq26 as delegation: "ο Υπουργός Δικαιοσύνης και Δημοσίας Τάξεως, Κώστας Φυτιρής, στο πλαίσι"
+presence Ministry of Interior @ ucm25 as presenter: "ο Υπουργός Εσωτερικών, στις δικές τους ομιλίες"
+presence Ministry of Justice and Public Order @ ucm25 as delegation: "των Υπουργών Εσωτερικών, Δικαιοσύνης και Δημόσιας Τάξης και Υγείας"
+=====
+WRITE
+ADDED event Euro-Mediterranean High Level Workshop on Fire Risks 2026 · dates 2026-05-06→2026-05-08
+ADDED event Wildfire Preparedness – Empowering Population, Improve Resilience and Funding Opportunities 2026 · dates 2026-01-26→2026-01-28
+ADDED event Informal Meeting of the Directors General for Civil Protection of Union Civil Protection Mechanism (UCPM) Countries 2026 · dates 2026-04-14→2026-04-16
+ADDED event Informal meeting of European Police Chiefs 2026 · dates 2026-05-07→2026-05-08
+ADDED event BATTLEFIELD ReDEFiNED 2026 · dates 2026-02-26→2026-02-27
+FOUND event 2026 · dates 2026-10-20→2026-10-22
+ADDED event Γενική Συνέλευση της Ένωσης Δήμων Κύπρου 2025 · dates 2025-11-10→2025-11-10
+ADDED Constantinos Ioannou @ Ministry of Interior as "Minister of Interior" (verified now)
+ADDED Vasilis Palmas @ Ministry of Defence as "Minister of Defence" (verified now)
+ADDED Constantinos Fytiris @ Ministry of Justice and Public Order as "Minister of Justice and Public Order" (verified now)
+ADDED Emmanouil Theodorou @ Ministry of Defence as "Chief of the National Guard" (verified now)
+ADDED Neophytos Pachoulides @ Ministry of Defence as "Deputy Chief of the National Guard" (verified now)
+ADDED Panikos Stavrou @ Cyprus Police as "Deputy Chief of the Cyprus Police" (verified now)
+ADDED Konstantinos Giorkatzis @ Nicosia District Self-Government Organisation as "Πρόεδρος του ΕΟΑ Λευκωσίας" (verified now)
+ADDED appearance ioannou @ fr26 as speaker (pending review)
+ADDED appearance palmas @ br26 as attendee (pending review)
+ADDED appearance fytiris @ br26 as attendee (pending review)
+ADDED appearance theodorou @ br26 as attendee (pending review)
+ADDED appearance pachoulides @ br26 as attendee (pending review)
+ADDED appearance stavrou @ br26 as attendee (pending review)
+ADDED appearance fytiris @ mq26 as attendee (pending review)
+ADDED appearance giorkatzis @ ucm25 as speaker (pending review)
+ADDED presence Cyprus Civil Defence @ fr26 as organiser (pending review)
+ADDED presence Ministry of Interior @ fr26 as organiser (pending review)
+ADDED presence Ministry of Interior @ wp26 as organiser (pending review)
+ADDED presence Ministry of Interior @ dg26 as organiser (pending review)
+ADDED presence Cyprus Civil Defence @ dg26 as organiser (pending review)
+ADDED presence Cyprus Police @ pc26 as organiser (pending review)
+ADDED presence Ministry of Justice and Public Order @ mq26 as delegation (pending review)
+ADDED presence Ministry of Interior @ ucm25 as presenter (pending review)
+ADDED presence Ministry of Justice and Public Order @ ucm25 as delegation (pending review)

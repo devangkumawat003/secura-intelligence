@@ -1,0 +1,465 @@
+{
+ "events": [
+  {
+   "key": "bapco26",
+   "item": "37afedae-e3b7-4e6e-9462-c06d689b0d21",
+   "name": "BAPCO",
+   "year": 2026,
+   "country": "GB"
+  },
+  {
+   "key": "ems25",
+   "item": "6cb81ad4-e5c8-407f-9c64-28581e105b37",
+   "name": "European EMS Congress",
+   "year": 2025,
+   "city": "Stockholm",
+   "country": "SE",
+   "start": "2025-06-02",
+   "end": "2025-06-04",
+   "join": true
+  },
+  {
+   "key": "ers25",
+   "item": "9070778c-8e73-40a2-8a90-b7e3abf3dea9",
+   "name": "Emergency Robotics Summit 2025",
+   "year": 2025,
+   "city": "Bury",
+   "country": "GB",
+   "start": "2025-04-26",
+   "end": "2025-04-27"
+  },
+  {
+   "key": "ers26",
+   "item": "319c4405-c741-40af-8c07-9be404a9e113",
+   "name": "Emergency Robotics Summit 2026",
+   "year": 2026,
+   "city": "Bury",
+   "country": "GB",
+   "start": "2026-04-29",
+   "end": "2026-04-30"
+  }
+ ],
+ "people": [
+  {
+   "key": "tye",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Andrew Tye",
+   "fullName": "Andrew Tye",
+   "country": "GB",
+   "account": "Thames Valley Police",
+   "titleWords": "GIS product Lead, Thames Valley Police & Hampshire and Isle of Wight Constabulary",
+   "title": "GIS product Lead",
+   "verified": true
+  },
+  {
+   "key": "willis",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Andrew Willis",
+   "fullName": "Andrew Willis",
+   "country": "GB",
+   "account": "Dorset & Wiltshire Fire and Rescue Service",
+   "titleWords": "Operational Communications Manager, Dorset & Wiltshire Fire & Rescue",
+   "title": "Operational Communications Manager",
+   "verified": true
+  },
+  {
+   "key": "philpott",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Chris Philpott",
+   "fullName": "Chris Philpott",
+   "country": "GB",
+   "account": "National Police Chiefs' Council",
+   "titleWords": "Assistant Chief Officer - Director of Resources & Enabling Services, NPCC",
+   "title": "Assistant Chief Officer, Director of Resources & Enabling Services",
+   "verified": true
+  },
+  {
+   "key": "cunningham",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Andy Cunningham",
+   "fullName": "Andy Cunningham",
+   "country": "GB",
+   "account": "National Police Chiefs' Council",
+   "titleWords": "NPCC/ESN - NEAT",
+   "title": "NPCC/ESN NEAT",
+   "verified": true
+  },
+  {
+   "key": "minty",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Dave Minty",
+   "fullName": "Dave Minty",
+   "country": "GB",
+   "account": "National Police Chiefs' Council",
+   "titleWords": "NPCC/ESN - NEAT",
+   "title": "NPCC/ESN NEAT",
+   "verified": true
+  },
+  {
+   "key": "clevett",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Heidi Clevett",
+   "fullName": "Heidi Clevett",
+   "country": "GB",
+   "account": "Maritime and Coastguard Agency",
+   "titleWords": "Head of Technical Infrastructure, HMCG",
+   "title": "Head of Technical Infrastructure",
+   "verified": true
+  },
+  {
+   "key": "black",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "John Black",
+   "fullName": "John Black",
+   "country": "GB",
+   "account": "Home Office",
+   "titleWords": "Programme Director, ESMCP – Home Office",
+   "title": "Programme Director, ESMCP",
+   "verified": true
+  },
+  {
+   "key": "grubb",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Kay Grubb",
+   "fullName": "Kay Grubb",
+   "country": "GB",
+   "account": "Home Office",
+   "titleWords": "Programme Director, Home Office",
+   "title": "Programme Director",
+   "verified": true
+  },
+  {
+   "key": "sutton",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Nick Sutton",
+   "fullName": "Nick Sutton",
+   "country": "GB",
+   "account": "Scottish Ambulance Service",
+   "titleWords": "Founder / Strategic Operations Manager, EmergencyLocate / Scottish Ambulance Service",
+   "title": "Strategic Operations Manager",
+   "verified": true
+  },
+  {
+   "key": "blaker",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Tony Blaker",
+   "fullName": "Tony Blaker",
+   "country": "GB",
+   "account": "Merseyside Police",
+   "titleWords": "QPM, Merseyside Police",
+   "title": "QPM",
+   "verified": true
+  },
+  {
+   "key": "russell",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Stephen Russell",
+   "fullName": "Stephen Russell",
+   "country": "GB",
+   "account": "Warwickshire Police",
+   "titleWords": "Director of Data, Strategy & Technology, Warwickshire Police",
+   "title": "Director of Data, Strategy & Technology",
+   "verified": true
+  },
+  {
+   "key": "stabler",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Jack Stabler",
+   "fullName": "Jack Stabler",
+   "country": "GB",
+   "account": "Cumbria Constabulary",
+   "titleWords": "Roads Policing Inspector, Cumbria Police",
+   "title": "Roads Policing Inspector",
+   "verified": true
+  },
+  {
+   "key": "skelton",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Lee Skelton",
+   "fullName": "Lee Skelton",
+   "country": "GB",
+   "account": "Cumbria Constabulary",
+   "titleWords": "Chief Inspector, Cumbria Police",
+   "title": "Chief Inspector",
+   "verified": true
+  },
+  {
+   "key": "farthing",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Brittany Farthing",
+   "fullName": "Brittany Farthing",
+   "country": "GB",
+   "account": "East of England Ambulance Service NHS Trust",
+   "titleWords": "Clinical Lead for Stroke Video Triage, East of England Ambulance Service",
+   "title": "Clinical Lead for Stroke Video Triage",
+   "verified": true
+  },
+  {
+   "key": "elvidge",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Phil Elvidge",
+   "fullName": "Phil Elvidge",
+   "country": "GB",
+   "account": "East of England Ambulance Service NHS Trust",
+   "titleWords": "ePCR Clinical Lead, East of England Ambulance Service",
+   "title": "ePCR Clinical Lead",
+   "verified": true
+  },
+  {
+   "key": "dwilliams",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "David Williams",
+   "fullName": "David Williams",
+   "country": "GB",
+   "account": "North West Ambulance Service NHS Trust",
+   "titleWords": "Resilience Manager, Northwest Ambulance Service",
+   "title": "Resilience Manager",
+   "verified": true
+  },
+  {
+   "key": "somerville",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "name": "Jason Somerville",
+   "fullName": "Jason Somerville",
+   "country": "GB",
+   "account": "South Central Ambulance Service NHS Foundation Trust",
+   "titleWords": "South Central Ambulance Service, AACE CIO Group",
+   "title": "AACE CIO Group",
+   "verified": true
+  },
+  {
+   "key": "ward",
+   "item": "92229109-2eb1-429e-8e63-33a39efa4c01",
+   "name": "James Ward",
+   "fullName": "James Ward",
+   "country": "GB",
+   "account": "Scottish Ambulance Service",
+   "titleWords": "Scottish Ambulance Service Medical Director",
+   "title": "Medical Director",
+   "verified": false
+  },
+  {
+   "key": "bywater",
+   "item": "92229109-2eb1-429e-8e63-33a39efa4c01",
+   "name": "Dave Bywater",
+   "fullName": "Dave Bywater",
+   "country": "GB",
+   "account": "Scottish Ambulance Service",
+   "titleWords": "Lead Consultant Paramedic",
+   "title": "Lead Consultant Paramedic",
+   "verified": false
+  },
+  {
+   "key": "gowens",
+   "item": "92229109-2eb1-429e-8e63-33a39efa4c01",
+   "name": "Paul Gowens",
+   "fullName": "Paul Gowens",
+   "country": "GB",
+   "account": "Scottish Ambulance Service",
+   "titleWords": "Associate Director, Research and Innovation Scottish Ambulance Service",
+   "title": "Associate Director, Research and Innovation",
+   "verified": false
+  },
+  {
+   "key": "greenhill",
+   "item": "92229109-2eb1-429e-8e63-33a39efa4c01",
+   "name": "Claire Greenhill",
+   "fullName": "Claire Greenhill",
+   "country": "GB",
+   "account": "Scottish Ambulance Service",
+   "titleWords": "Special Operations Manager",
+   "title": "Special Operations Manager",
+   "verified": false
+  },
+  {
+   "key": "newman",
+   "item": "319c4405-c741-40af-8c07-9be404a9e113",
+   "name": "Lee Newman",
+   "fullName": "Lee Newman",
+   "country": "GB",
+   "account": "London Fire Brigade",
+   "titleWords": "Station Officer at London Fire Brigade and Co-founder of UKERRO",
+   "title": "Station Officer",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "tye",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "Bringing maps inside: GIS for safer buildings everywhere",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Andrew Tye - name"
+  },
+  {
+   "person": "willis",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "session with Ericsson and Cumbria Police (Theatre B)",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Andrew Willis - name"
+  },
+  {
+   "person": "philpott",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "The Future of Public Contact",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Chris Philpott - name"
+  },
+  {
+   "person": "cunningham",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "NPCC/ESN NEAT",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Andy Cunningham - name"
+  },
+  {
+   "person": "minty",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "NPCC/ESN NEAT",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Dave Minty - name"
+  },
+  {
+   "person": "clevett",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "HM Coastguard technical infrastructure",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Heidi Clevett - name"
+  },
+  {
+   "person": "black",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "ESN programme update, a year on from the Mobile Services and User Services contracts",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - John Black - name"
+  },
+  {
+   "person": "grubb",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "Reforming Police Procurement - Police Efficiency and Collaboration Programme",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Kay Grubb - name"
+  },
+  {
+   "person": "sutton",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "Coordinates and Context: Responding to emergency calls",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Nick Sutton - name"
+  },
+  {
+   "person": "blaker",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "Collaborating with the private sector",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Tony Blaker - name"
+  },
+  {
+   "person": "russell",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "Scaling AI in Policing: From pilot to production across UK policing",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Stephen Russell - name"
+  },
+  {
+   "person": "stabler",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "Geospatial Intelligence in Public Safety",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Jack Stabler - name"
+  },
+  {
+   "person": "skelton",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "session with Ericsson and Dorset & Wiltshire Fire & Rescue",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Lee Skelton - name"
+  },
+  {
+   "person": "farthing",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "stroke video triage",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Brittany Farthing - name"
+  },
+  {
+   "person": "elvidge",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "ePCR",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Phil Elvidge - name"
+  },
+  {
+   "person": "dwilliams",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "resilience",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - David Williams - name"
+  },
+  {
+   "person": "somerville",
+   "event": "bapco26",
+   "role": "speaker",
+   "topic": "AACE CIO Group",
+   "item": "438160fe-6433-4ff0-867d-7f5b233787e3",
+   "words": "Speaker - Jason Somerville - name"
+  },
+  {
+   "person": "ward",
+   "event": "ems25",
+   "role": "speaker",
+   "topic": "congress faculty member"
+  },
+  {
+   "person": "bywater",
+   "event": "ems25",
+   "role": "speaker",
+   "topic": "congress faculty member"
+  },
+  {
+   "person": "gowens",
+   "event": "ems25",
+   "role": "speaker",
+   "topic": "congress faculty member"
+  },
+  {
+   "person": "greenhill",
+   "event": "ems25",
+   "role": "speaker",
+   "topic": "congress faculty member"
+  },
+  {
+   "person": "newman",
+   "event": "ers25",
+   "role": "organiser",
+   "topic": "one of the brains behind UKERRO, the summit organiser",
+   "item": "9070778c-8e73-40a2-8a90-b7e3abf3dea9",
+   "words": "Lee Newman, Drone Operator at London Fire Brigade and one of the brains behind UKERRO."
+  },
+  {
+   "person": "newman",
+   "event": "ers26",
+   "role": "organiser",
+   "topic": "co-founder of UKERRO, the summit organiser",
+   "item": "319c4405-c741-40af-8c07-9be404a9e113",
+   "words": "Lee Newman, a Station Officer at London Fire Brigade and Co-founder of UKERRO"
+  }
+ ],
+ "presences": []
+}

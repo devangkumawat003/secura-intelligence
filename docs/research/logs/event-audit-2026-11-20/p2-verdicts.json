@@ -1,0 +1,2513 @@
+{
+ "series": [
+  {
+   "id": "990a8f37-de64-4698-88e5-90ebe69e51e6",
+   "name": "Fachtagung Bedrohungsmanagement",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "d8157494-8687-46a0-92c1-39a0341b7d84",
+    "datesChecked": "not_on_page",
+    "note": "Pages checked: EIZ seminar list d8157494, EIZ 2026 page 44e7bec2, search for 2027"
+   },
+   "website": {
+    "value": "https://www.eiz.uzh.ch/product/fachtagung-bedrohungsmanagement-2026/",
+    "item": "44e7bec2-5866-4c58-b590-a7c8f8b3df05",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "a5953e8e-3c35-49bd-bd4f-cc2ba3e1c630"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "44e7bec2-5866-4c58-b590-a7c8f8b3df05"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Zurich Cantonal Police"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Zurich Cantonal Police"
+     ]
+    }
+   },
+   "audience": "Fachpersonen aus Sicherheit, Justiz, Verwaltung, Pädagogik, Gesundheit und Wissenschaft (threat management, Kanton Zürich)",
+   "audienceItem": "20bef457-047e-4764-bfd9-f096c9e385e6",
+   "problems": [
+    "2025 edition 0049b9cf is stored in Zürich; the EIZ page for the 9. Fachtagung gives THE HALL, Hoffnigstrasse 1, 8600 Dübendorf (date 30 Oct 2025 matches)",
+    "Website in the app is the 2026 product page, not a standing event page (EIZ has none)",
+    "Off-topic for drones: a violence-prevention conference with no exhibitors"
+   ]
+  },
+  {
+   "id": "a765794b-3112-43a2-8bdf-902fee2fa64e",
+   "name": "Conférence iSSUE",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "8d974e03-61c8-4125-b866-980ef641675f",
+    "year": 2027,
+    "start": "2027-03-03",
+    "end": "2027-03-04",
+    "city": "Genève",
+    "item": "f6dcab0c-8b27-4352-8692-d69eccedbdc6",
+    "datesChecked": "match",
+    "note": "Page: 'Rendez-vous les 3 et 4 mars 2027', Palexpo Genève"
+   },
+   "website": {
+    "value": "https://issue.ch/conference/",
+    "item": "f6dcab0c-8b27-4352-8692-d69eccedbdc6",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "f6dcab0c-8b27-4352-8692-d69eccedbdc6"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "f6dcab0c-8b27-4352-8692-d69eccedbdc6"
+   },
+   "agenda": {
+    "next": "published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [
+     "Geneva Fire and Rescue Service (Groupement SIS)",
+     "Police zone Police de Liège (5277)"
+    ],
+    "last": [],
+    "tier12": {
+     "next": [
+      "Police zone Police de Liège (5277)"
+     ],
+     "last": []
+    }
+   },
+   "audience": "Responsables sécurité d'événements, exploitants de sites, représentant·e·s des autorités (police, pompiers, services de secours, administration publique)",
+   "audienceItem": "f6dcab0c-8b27-4352-8692-d69eccedbdc6",
+   "problems": [
+    "Event-safety conference, no exhibitors listed (issue.ch home and conference page checked)"
+   ]
+  },
+  {
+   "id": "6e066821-f6cb-4b88-b841-61c85f82710d",
+   "name": "SPIK",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "06879c12-53f4-44c2-8edd-ab20278291de",
+    "year": 2027,
+    "start": "2027-03-15",
+    "end": "2027-03-16",
+    "city": "Bern",
+    "item": "9dca4e3b-e889-45a6-8f20-738f61bd1dd0",
+    "datesChecked": "match",
+    "note": "Bewerbung page: 'Durchführungsdaten: 15. & 16. März 2027'; 15 March is the MSK half-day, 16 March the congress"
+   },
+   "website": {
+    "value": "https://swisspoliceict.ch/",
+    "item": "aeb41dd3-d872-4172-b193-0451634ee13d",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "aeb41dd3-d872-4172-b193-0451634ee13d"
+   },
+   "cfs": {
+    "status": "closed",
+    "url": "https://swisspoliceict.ch/bewerbung/",
+    "deadline": "2026-10-31",
+    "item": "9dca4e3b-e889-45a6-8f20-738f61bd1dd0"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 2
+    },
+    "topics": [
+     "drones",
+     "counter_drone"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Securiton",
+     "Hexagon"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Lucerne Police",
+     "Ticino Cantonal Police",
+     "Valais Cantonal Rescue Organisation (OCVS)",
+     "Zurich Cantonal Police",
+     "Zurich City Police"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Lucerne Police",
+      "Zurich Cantonal Police",
+      "Zurich City Police"
+     ]
+    }
+   },
+   "audience": "rund 1350 Teilnehmende aus Wirtschaft, Politik und Behörden (police informatics, operational communication, cybercrime)",
+   "audienceItem": "aeb41dd3-d872-4172-b193-0451634ee13d",
+   "problems": [
+    "Exhibitor list 2026/2027 loads by script; Milestone and Genetec could not be checked (ch manual sources row 8)"
+   ]
+  },
+  {
+   "id": "6fa39a1a-f74b-4de6-a230-2076c1be56f7",
+   "name": "Celostátní odborná konference ředitelů a zástupců městské a obecní policie",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "0c2ae57e-efdb-408d-a26a-cb08b972098c",
+    "datesChecked": "not_on_page",
+    "note": "Magnus Regio events list 0c2ae57e (runs to Feb 2027) has no 2027 police conference"
+   },
+   "website": {
+    "value": "https://www.magnusregio.cz/poradame/celostatni-odborna-konference-reditelu-a-zastupcu-mestske-a-obecni-policie-2026/",
+    "item": "a85ffbff-f038-4e49-927b-8ea6ce8ae675",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "adba5d13-6c01-4674-a1a7-262060974fef"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "a85ffbff-f038-4e49-927b-8ea6ce8ae675"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Genetec"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Genetec"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Brno",
+     "Fire Rescue Service of the Czech Republic",
+     "Ministry of the Interior",
+     "Police of the Czech Republic",
+     "Písek",
+     "South Moravian Region Regional Police Directorate"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Fire Rescue Service of the Czech Republic",
+      "Ministry of the Interior",
+      "South Moravian Region Regional Police Directorate"
+     ]
+    }
+   },
+   "audience": "ředitelé a zástupci městských a obecních policií ČR (municipal police directors)",
+   "audienceItem": "adba5d13-6c01-4674-a1a7-262060974fef",
+   "problems": [
+    "Genetec row (David Prachař, 2026) checked against a85ffbff: holds",
+    "2026 recap page answers 403 (cz manual sources row 10)"
+   ]
+  },
+  {
+   "id": "42b8c216-3fc1-4f30-bb69-085aae305bf8",
+   "name": "Dronedge",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "ebdfac9e-3609-4aaa-8f5d-c363158edcfd",
+    "datesChecked": "not_on_page",
+    "note": "dronedge.uava.cz still shows 2026; uava.cz/en f554035b lists 2025 and 2026 only"
+   },
+   "website": {
+    "value": "https://dronedge.uava.cz/",
+    "item": "ebdfac9e-3609-4aaa-8f5d-c363158edcfd",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "ebdfac9e-3609-4aaa-8f5d-c363158edcfd"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "ebdfac9e-3609-4aaa-8f5d-c363158edcfd"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 3
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Coptrz"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Ministry of Defence",
+     "Moravské Budějovice",
+     "Plzeň",
+     "Ústí nad Labem"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Ministry of Defence"
+     ]
+    }
+   },
+   "audience": "výrobce, provozovatele, vývojáře, letecké autority, státní správu, bezpečnostní složky, akademickou sféru i investory",
+   "audienceItem": "ebdfac9e-3609-4aaa-8f5d-c363158edcfd",
+   "problems": []
+  },
+  {
+   "id": "8c38b3be-182c-4d48-aad5-f9417ed6a7f5",
+   "name": "Future Forces Forum",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "6a6dec44-0962-41bb-ab83-5c41337e7ae1",
+    "datesChecked": "not_on_page",
+    "note": "Biennial: next edition 18 to 20 October 2028 (in the app, 483424ce); none in 2027"
+   },
+   "website": {
+    "value": "https://www.future-forces-forum.org/",
+    "item": "6a6ec76f-d291-4a6a-9063-c124a2b6c6c0",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "words",
+    "item": "f710cf79-22b7-4c5c-8e0d-a26785c795c8"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "6a6dec44-0962-41bb-ab83-5c41337e7ae1"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 16
+    },
+    "topics": [
+     "drones",
+     "counter_drone"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Brno",
+     "Central Bohemian Region",
+     "Central Bohemian Region Emergency Medical Service",
+     "Central Bohemian Region Fire Rescue Service",
+     "Central Bohemian Region Regional Police Directorate",
+     "Chomutov",
+     "City of Prague (capital and region)",
+     "Děčín",
+     "Fire Rescue Service of the Czech Republic",
+     "Frýdek-Místek",
+     "General Directorate of Customs",
+     "Havířov",
+     "Hradec Králové",
+     "Hradec Králové Region",
+     "Hradec Králové Region Emergency Medical Service",
+     "Hradec Králové Region Fire Rescue Service",
+     "Hradec Králové Region Regional Police Directorate",
+     "Jablonec nad Nisou",
+     "Jihlava",
+     "Karlovy Vary",
+     "Karlovy Vary Region",
+     "Karlovy Vary Region Emergency Medical Service",
+     "Karlovy Vary Region Fire Rescue Service",
+     "Karlovy Vary Region Regional Police Directorate",
+     "Karviná",
+     "Kladno",
+     "Liberec",
+     "Liberec Region",
+     "Liberec Region Emergency Medical Service",
+     "Liberec Region Fire Rescue Service",
+     "Liberec Region Regional Police Directorate",
+     "Military Police",
+     "Ministry of Defence",
+     "Mladá Boleslav",
+     "Moravian-Silesian Region",
+     "Moravian-Silesian Region Fire Rescue Service",
+     "Moravian-Silesian Region Regional Police Directorate",
+     "National Police of Ukraine",
+     "Olomouc",
+     "Olomouc Region",
+     "Olomouc Region Emergency Medical Service",
+     "Olomouc Region Fire Rescue Service",
+     "Olomouc Region Regional Police Directorate",
+     "Opava",
+     "Ostrava",
+     "Pardubice",
+     "Pardubice Region",
+     "Pardubice Region Emergency Medical Service",
+     "Pardubice Region Fire Rescue Service",
+     "Pardubice Region Regional Police Directorate",
+     "Plzeň",
+     "Plzeň Region",
+     "Plzeň Region Emergency Medical Service",
+     "Plzeň Region Fire Rescue Service",
+     "Plzeň Region Regional Police Directorate",
+     "Police of the Czech Republic",
+     "Prague Emergency Medical Service",
+     "Prague Fire Rescue Service",
+     "Prague Regional Police Directorate",
+     "Prison Service of the Czech Republic",
+     "Prostějov",
+     "Přerov",
+     "Rescue Unit of the Fire Rescue Service",
+     "South Bohemian Region",
+     "South Bohemian Region Emergency Medical Service",
+     "South Bohemian Region Fire Rescue Service",
+     "South Bohemian Region Regional Police Directorate",
+     "South Moravian Region",
+     "South Moravian Region Emergency Medical Service",
+     "South Moravian Region Fire Rescue Service",
+     "South Moravian Region Regional Police Directorate",
+     "State Border Guard Service of Ukraine",
+     "State Emergency Service of Ukraine",
+     "Teplice",
+     "Třinec",
+     "Vysočina Region",
+     "Vysočina Region Emergency Medical Service",
+     "Vysočina Region Fire Rescue Service",
+     "Vysočina Region Regional Police Directorate",
+     "Zlín",
+     "Zlín Region",
+     "Zlín Region Emergency Medical Service",
+     "Zlín Region Fire Rescue Service",
+     "Zlín Region Regional Police Directorate",
+     "Ústí nad Labem",
+     "Ústí nad Labem Region",
+     "Ústí nad Labem Region Emergency Medical Service",
+     "Ústí nad Labem Region Fire Rescue Service",
+     "Ústí nad Labem Region Regional Police Directorate",
+     "České Budějovice"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Fire Rescue Service of the Czech Republic",
+      "Ministry of Defence",
+      "National Police of Ukraine",
+      "South Moravian Region Regional Police Directorate",
+      "State Border Guard Service of Ukraine"
+     ]
+    }
+   },
+   "audience": "NATO, EU and partner countries, military and civil authorities, defence and security industry (12,500+ participants)",
+   "audienceItem": "6a6ec76f-d291-4a6a-9063-c124a2b6c6c0",
+   "problems": [
+    "App cadence says annual; the organiser says biennial (f710cf79)",
+    "2026 edition stored 19 to 24 Oct; exhibition 21 to 23 Oct (noted in the earlier run)"
+   ]
+  },
+  {
+   "id": "a582d04c-b82f-4ced-9388-1baf655c8176",
+   "name": "North America/Europe Airport Issues Conference",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "4b19f675-e554-485e-abc7-b6221e248cc4",
+    "year": 2027,
+    "start": "2027-10-10",
+    "end": "2027-10-14",
+    "city": "Vienna",
+    "item": "257076a9-8119-490e-aff0-dd7eb1d7f7ae",
+    "datesChecked": "added",
+    "note": "32nd edition, Vienna, hosted by Vienna Airport (moves city each year; 2026 Prague)"
+   },
+   "website": {
+    "value": "https://aaae.org/airportissues",
+    "item": "257076a9-8119-490e-aff0-dd7eb1d7f7ae",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "257076a9-8119-490e-aff0-dd7eb1d7f7ae"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "257076a9-8119-490e-aff0-dd7eb1d7f7ae"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "security_drones",
+     "counter_drone"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Genetec"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Genetec"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Belgrade Nikola Tesla Airport",
+     "Bucharest Airports National Company",
+     "Dubrovnik Airport",
+     "Prague Airport",
+     "Royal Schiphol Group",
+     "Vienna Airport"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "Airport CEOs/Directors from Europe, the U.S.; government officials; airline executives; industry suppliers",
+   "audienceItem": "257076a9-8119-490e-aff0-dd7eb1d7f7ae",
+   "problems": [
+    "Genetec row (Aksam Aboasali panellist, 2026) checked against 04c96e45 and the agenda 14b721ac: holds; Genetec sponsor presence added",
+    "Series country is CZ but the conference moves (2027 Vienna, AT)",
+    "Susanne Ebm appearance (loaded this run, Pending review) comes from the draft agenda; the post-event recap 04c96e45 names Patrick Humme of Vienna Airport instead: undo Ebm's appearance"
+   ]
+  },
+  {
+   "id": "69aa2d87-2405-46ce-952e-914410fdd522",
+   "name": "Požární ochrana",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "c769af69-e813-4a60-b938-caea72207cc3",
+    "year": 2027,
+    "start": "2027-09-01",
+    "end": "2027-09-02",
+    "city": null,
+    "item": "7114cb04-1416-49c5-be02-bdefcdd9f8bf",
+    "datesChecked": "added",
+    "note": "SPBI: '1. - 2. září 2027 Požární ochrana XXXVI. ročník'; the page names no city, the loader filled Ostrava from the series"
+   },
+   "website": {
+    "value": "https://www.spbi.cz/cs/konference/pozarni-ochrana",
+    "item": "7114cb04-1416-49c5-be02-bdefcdd9f8bf",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "7114cb04-1416-49c5-be02-bdefcdd9f8bf"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "7114cb04-1416-49c5-be02-bdefcdd9f8bf"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Fire Rescue Service of the Czech Republic",
+     "Zlín Region Fire Rescue Service"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Fire Rescue Service of the Czech Republic"
+     ]
+    }
+   },
+   "audience": "požární prevence, požární represe, protivýbuchová prevence, zkušebnictví (fire protection professionals)",
+   "audienceItem": "7114cb04-1416-49c5-be02-bdefcdd9f8bf",
+   "problems": [
+    "2027 edition city Ostrava comes from the series, not the page",
+    "2026 call for papers (deadline 10 Jul 2026) is past; none yet for 2027"
+   ]
+  },
+  {
+   "id": "1f9c98df-da60-4cf0-8270-60f4c0d21491",
+   "name": "kongres krizového řízení",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "f3388f7b-439e-4855-af3e-30f43a89a76d",
+    "datesChecked": "not_on_page",
+    "note": "kongres-izs.cz still shows the 2026 edition"
+   },
+   "website": {
+    "value": "https://www.kongres-izs.cz/",
+    "item": "f3388f7b-439e-4855-af3e-30f43a89a76d",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "f3388f7b-439e-4855-af3e-30f43a89a76d"
+   },
+   "cfs": {
+    "status": "closed",
+    "url": null,
+    "deadline": null,
+    "item": "f3388f7b-439e-4855-af3e-30f43a89a76d"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "South Moravian Region Emergency Medical Service"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "složkám IZS, zástupcům nemocnic ČR, odborníkům na ochranu obyvatelstva, armády, bezpečnostních složek a kritické infrastruktury",
+   "audienceItem": "f3388f7b-439e-4855-af3e-30f43a89a76d",
+   "problems": []
+  },
+  {
+   "id": "9995c847-c5a4-4144-93de-f1b63b99d77a",
+   "name": "Červený kohout",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "a57e1a06-f2b1-4ae3-a2b1-03eb159c18d3",
+    "year": 2027,
+    "start": "2027-03-16",
+    "end": "2027-03-17",
+    "city": "České Budějovice",
+    "item": "dd26a2b0-6b9e-4745-b31d-3000ae124dbf",
+    "datesChecked": "added",
+    "note": "30. ročník, Clarion Congress Hotel"
+   },
+   "website": {
+    "value": "https://www.cervenykohout.com/",
+    "item": "19f2f996-1176-431a-bbf1-935567fecddd",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "19f2f996-1176-431a-bbf1-935567fecddd"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "19f2f996-1176-431a-bbf1-935567fecddd"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Fire Rescue Service of the Czech Republic",
+     "Plzeň Region Fire Rescue Service",
+     "South Bohemian Region Fire Rescue Service"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Fire Rescue Service of the Czech Republic"
+     ]
+    }
+   },
+   "audience": "tradiční konference požární ochrany s mezinárodní účastí (fire protection)",
+   "audienceItem": "19f2f996-1176-431a-bbf1-935567fecddd",
+   "problems": [
+    "2026 edition 62c37f23 has no city; the programme and the organiser say České Budějovice"
+   ]
+  },
+  {
+   "id": "96ce4117-59d9-413d-810a-4ae64f87d4b7",
+   "name": "Brněnské dny urgentní medicíny",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "127a260a-1574-4a35-98df-3d82a613af12",
+    "year": 2027,
+    "start": "2027-04-14",
+    "end": "2027-04-16",
+    "city": "Mikulov",
+    "item": "962e7a15-2fcf-47d4-a5af-95c62e63267b",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.brnenske-dny.cz/",
+    "item": "962e7a15-2fcf-47d4-a5af-95c62e63267b",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "962e7a15-2fcf-47d4-a5af-95c62e63267b"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "962e7a15-2fcf-47d4-a5af-95c62e63267b"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [
+     "South Moravian Region Emergency Medical Service"
+    ],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "pracovníci zdravotnických záchranných služeb (EMS staff)",
+   "audienceItem": "962e7a15-2fcf-47d4-a5af-95c62e63267b",
+   "problems": []
+  },
+  {
+   "id": "9f2afc6f-ba9c-4e24-96af-a8817d4b9868",
+   "name": "DroneCon",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "6303db02-8f74-407d-9e4b-a54d9a43cb17",
+    "year": 2027,
+    "start": "2027-04-07",
+    "end": "2027-04-07",
+    "city": "Praha",
+    "item": "e19dc8d2-b26d-41d7-a4cb-abbd35607295",
+    "datesChecked": "match",
+    "note": "4. ročník, Martinický palác"
+   },
+   "website": {
+    "value": "https://dronecon.cz/",
+    "item": "e19dc8d2-b26d-41d7-a4cb-abbd35607295",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "e19dc8d2-b26d-41d7-a4cb-abbd35607295"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "e19dc8d2-b26d-41d7-a4cb-abbd35607295"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 4
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [
+     "Ministry of Defence"
+    ],
+    "last": [
+     "Ministry of Defence",
+     "Prague Airport"
+    ],
+    "tier12": {
+     "next": [
+      "Ministry of Defence"
+     ],
+     "last": [
+      "Ministry of Defence"
+     ]
+    }
+   },
+   "audience": "výrobce technologií bezpilotního letectví, současné i budoucí uživatele dronů z řad strategických podniků a institucí",
+   "audienceItem": "e19dc8d2-b26d-41d7-a4cb-abbd35607295",
+   "problems": [
+    "The 2025 edition (3 April 2025, page 7564dbe4) is missing from the app; that gap made the audit read the cadence as irregular"
+   ]
+  },
+  {
+   "id": "55a5c3d8-a064-4087-aa49-bd5ad51d10b3",
+   "name": "IDET",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "36fe919e-e7a3-4ad9-bf15-7da6e401efad",
+    "year": 2027,
+    "start": "2027-05-26",
+    "end": "2027-05-28",
+    "city": "Brno",
+    "item": "33bcd36d-18c0-435c-877a-c567bd68639f",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.bvv.cz/idet",
+    "item": "33bcd36d-18c0-435c-877a-c567bd68639f",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "words",
+    "item": "33bcd36d-18c0-435c-877a-c567bd68639f"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "33bcd36d-18c0-435c-877a-c567bd68639f"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Brno",
+     "Fire Rescue Service of the Czech Republic",
+     "General Directorate of Customs",
+     "Ministry of Defence",
+     "Police of the Czech Republic",
+     "Prison Service of the Czech Republic"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Fire Rescue Service of the Czech Republic",
+      "Ministry of Defence"
+     ]
+    }
+   },
+   "audience": "Mezinárodní veletrh obranné a bezpečnostní techniky; delegace (defence and security trade fair)",
+   "audienceItem": "33bcd36d-18c0-435c-877a-c567bd68639f",
+   "problems": [
+    "App cadence says annual; the organiser says 'Koná se jednou za dva roky' (33bcd36d)"
+   ]
+  },
+  {
+   "id": "e1673af0-5cba-4d82-b33d-dd876cf8b5ba",
+   "name": "Ochrana obyvatelstva",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "5607ab9f-42a3-4585-bf79-c9225a0509ef",
+    "year": 2027,
+    "start": "2027-02-03",
+    "end": "2027-02-04",
+    "city": "Ostrava",
+    "item": "f2f8066e-6379-428c-af3b-520d702e5cc7",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.spbi.cz/cs/konference/ochrana-obyvatelstva",
+    "item": "f2f8066e-6379-428c-af3b-520d702e5cc7",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "f2f8066e-6379-428c-af3b-520d702e5cc7"
+   },
+   "cfs": {
+    "status": "found",
+    "url": "https://www.spbi.cz/cs/konference/ochrana-obyvatelstva",
+    "deadline": "2026-12-15",
+    "item": "f2f8066e-6379-428c-af3b-520d702e5cc7"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Fire Rescue Service of the Czech Republic"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Fire Rescue Service of the Czech Republic"
+     ]
+    }
+   },
+   "audience": "ochrana obyvatelstva a krizový management (civil protection and crisis management professionals)",
+   "audienceItem": "f2f8066e-6379-428c-af3b-520d702e5cc7",
+   "problems": [
+    "Website in the app is a VŠB faculty event-detail page (reportId=46331) of an earlier edition; SPBI's conference page loaded as the website of 2027"
+   ]
+  },
+  {
+   "id": "59785a87-bdc9-468c-a373-2954b5430e4d",
+   "name": "Security and Defence Day",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "b855eabc-ef68-4c4d-b00b-9e45e0205bf7",
+    "year": 2027,
+    "start": "2027-10-02",
+    "end": "2027-10-03",
+    "city": "Praha",
+    "item": "9aff1ae5-1377-45ee-a501-daf83b578e09",
+    "datesChecked": "match",
+    "note": "'Sat 2 and Sun 3 October 2027', PVA EXPO PRAHA"
+   },
+   "website": {
+    "value": "https://www.future-forces-forum.org/events/193_defence-and-security-day",
+    "item": "ffdeaf07-6752-4a6d-a8f3-c38f60739f03",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "9aff1ae5-1377-45ee-a501-daf83b578e09"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "9aff1ae5-1377-45ee-a501-daf83b578e09"
+   },
+   "agenda": {
+    "next": "published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [
+     "Fire Rescue Service of the Czech Republic",
+     "Police of the Czech Republic"
+    ],
+    "last": [
+     "City of Prague (capital and region)",
+     "Fire Rescue Service of the Czech Republic",
+     "General Directorate of Customs",
+     "Ministry of Defence",
+     "Ministry of the Interior",
+     "Police of the Czech Republic",
+     "Prague Emergency Medical Service",
+     "Prison Service of the Czech Republic"
+    ],
+    "tier12": {
+     "next": [
+      "Fire Rescue Service of the Czech Republic"
+     ],
+     "last": [
+      "Fire Rescue Service of the Czech Republic",
+      "Ministry of Defence",
+      "Ministry of the Interior"
+     ]
+    }
+   },
+   "audience": "the public; programme run with public administration, armed forces and rescue services",
+   "audienceItem": "9aff1ae5-1377-45ee-a501-daf83b578e09",
+   "problems": [
+    "Public open day, not a trade event; website in the app is the 2026 event page (193_…), the 2027 page is 212_defence-and-security-day"
+   ]
+  },
+  {
+   "id": "e25d4b2f-92f7-4f92-86cc-c830d8737f50",
+   "name": "13. Bundesfachkongress",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "3ebe94e5-e5b7-4bbf-be8b-375c7abbae2e",
+    "datesChecked": "not_on_page",
+    "note": "DFV Bundesfachkongress page shows the 2026 report only"
+   },
+   "website": {
+    "value": "https://www.feuerwehrverband.de/veranstaltungen/bundesfachkongress/",
+    "item": "3ebe94e5-e5b7-4bbf-be8b-375c7abbae2e",
+    "status": "wrong_in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "3ebe94e5-e5b7-4bbf-be8b-375c7abbae2e"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "3ebe94e5-e5b7-4bbf-be8b-375c7abbae2e"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Federal Office of Civil Protection and Disaster Assistance",
+     "Reutlingen Fire Department (Berufsfeuerwehr)"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "Feuerwehr und Bevölkerungsschutz (DFV fire service congress, 130 Personen in 2026)",
+   "audienceItem": "7c25b6d8-f687-459a-b182-e14773074d06",
+   "problems": [
+    "Series name carries an edition number ('13.'); 2025 was the 13th, 2026 the 14th",
+    "Website in the app is a PDF of the DFV magazine (DFZ_2026_09.pdf) and a 2025 programme PDF; the DFV event page loaded instead"
+   ]
+  },
+  {
+   "id": "b0d7faae-f2a7-4db3-9b3a-199f74e0008b",
+   "name": "AERODRONES",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "448d9e28-076b-4e0d-8c7c-58befd391091",
+    "datesChecked": "not_on_page",
+    "note": "AERO home 448d9e28: AERO 2027 April 14–17; no AERO Drones 2026 or 2027 page found"
+   },
+   "website": {
+    "value": "https://www.aero-expo.com/",
+    "item": "448d9e28-076b-4e0d-8c7c-58befd391091",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "3370ddd9-3d79-4bd9-a409-60e2e712cc28"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "448d9e28-076b-4e0d-8c7c-58befd391091"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Droniq",
+     "Securiton"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "general aviation trade fair; AERO Drones 'trade fair within the trade fair' for unmanned aircraft, run with the Baden-Württemberg police",
+   "audienceItem": "3370ddd9-3d79-4bd9-a409-60e2e712cc28",
+   "problems": [
+    "2025 edition has no dates: the page says AERO 2025 runs April 9 - 12 and AERO Drones 'on the first three days'; not set",
+    "Baden-Württemberg Police (Tier 2) partners AERO Drones 2025 (3370ddd9) but 'partnership' is not a presence role; not loaded",
+    "Possibly the same event as an AERO Friedrichshafen series if one is added later"
+   ]
+  },
+  {
+   "id": "40886c2c-286d-42a6-a9b7-d6a2b7ab5bbf",
+   "name": "Autonomous Vehicle Tech Expo",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "550bde69-b4c0-4a02-ac7c-0838c4653f6e",
+    "year": 2027,
+    "start": "2027-06-02",
+    "end": "2027-06-03",
+    "city": "Stuttgart",
+    "item": "1949752e-a454-464f-8eed-9edf5cbc6b7e",
+    "datesChecked": "added",
+    "note": "Renamed Intelligent Vehicle Expo; the dates are those of Vehicle Tech Week Europe, of which it is part"
+   },
+   "website": {
+    "value": "https://www.intelligentvehicleexpo.com/",
+    "item": "1949752e-a454-464f-8eed-9edf5cbc6b7e",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "1949752e-a454-464f-8eed-9edf5cbc6b7e"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "cb1e5712-e374-4038-81ef-5ca3735d962a"
+   },
+   "agenda": {
+    "next": "published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "manufacturers, authorities, and technology leaders in autonomous mobility and ADAS (automotive)",
+   "audienceItem": "1949752e-a454-464f-8eed-9edf5cbc6b7e",
+   "problems": [
+    "Milestone row (2026, page 9db26ef8) holds, but it is Brighter AI ('part of Milestone Systems and the Hafnia platform'), not Milestone's security business",
+    "Automotive audience: off-target for public safety"
+   ]
+  },
+  {
+   "id": "6c41f65f-3bd9-4ef1-a07b-cd43adcae40f",
+   "name": "EUDEX",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "d51affcc-dac5-4e72-9ae5-1b0aadacc67b",
+    "datesChecked": "not_on_page",
+    "note": "Next EUDEX 19 to 22 September 2028 (in the app); none in 2027"
+   },
+   "website": {
+    "value": "https://www.eurodefenceexpo.de/",
+    "item": "d51affcc-dac5-4e72-9ae5-1b0aadacc67b",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "d51affcc-dac5-4e72-9ae5-1b0aadacc67b"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "d51affcc-dac5-4e72-9ae5-1b0aadacc67b"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Droniq",
+     "Securiton"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "stakeholders in the defence industry (defence trade fair co-located with Security Essen)",
+   "audienceItem": "d51affcc-dac5-4e72-9ae5-1b0aadacc67b",
+   "problems": [
+    "App cadence says annual; editions are 2026 and 2028 (biennial, with Security Essen)"
+   ]
+  },
+  {
+   "id": "73d8b7da-28ea-451a-adcf-8a7942da7315",
+   "name": "Forum Taktische Medizin im Polizeidienst",
+   "verdict": "closed",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": "2027-03-01",
+    "end": "2027-03-01",
+    "city": "Nürnberg",
+    "item": "4daf91ae-1cbf-4f83-958b-d422d55f1bf3",
+    "datesChecked": "not_on_page",
+    "note": "2. Forum on 01. März 2027 at Enforce Tac (organiser's ticket page); not loaded because the event is closed"
+   },
+   "website": {
+    "value": "",
+    "item": "4daf91ae-1cbf-4f83-958b-d422d55f1bf3",
+    "status": "none_found",
+    "note": "Only the organiser ticket shop (tickets.skverlag.de) names it"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "4daf91ae-1cbf-4f83-958b-d422d55f1bf3"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "4daf91ae-1cbf-4f83-958b-d422d55f1bf3"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Baden-Württemberg Police",
+     "Berlin Police",
+     "München Fire Department (Berufsfeuerwehr)"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Baden-Württemberg Police",
+      "Berlin Police",
+      "München Fire Department (Berufsfeuerwehr)"
+     ]
+    }
+   },
+   "audience": "'Die Teilnahme ist auf Personen beschränkt, die im Polizeidienst tätig sind.'",
+   "audienceItem": "4daf91ae-1cbf-4f83-958b-d422d55f1bf3",
+   "problems": [
+    "Closed: 'Die Teilnahme ist auf Personen beschränkt, die im Polizeidienst tätig sind.' (4daf91ae); a side forum inside Enforce Tac, reachable through Enforce Tac"
+   ]
+  },
+  {
+   "id": "dff1401c-9e92-442b-8b84-69e2254559cf",
+   "name": "GPEC",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "43568655-f625-4c0a-8eb8-cd5b09e08f25",
+    "datesChecked": "not_on_page",
+    "note": "GPEC is held in even years (2028 in the app). GPEC digital, a separate event, runs 14 + 15 April 2027 at CCL Leipzig (43568655): not in the app"
+   },
+   "website": {
+    "value": "https://www.gpec.de/en/gpec/",
+    "item": "d3262e63-0fee-4326-a647-f71182c7bbe7",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "words",
+    "item": "43568655-f625-4c0a-8eb8-cd5b09e08f25"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "43568655-f625-4c0a-8eb8-cd5b09e08f25"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems",
+     "Securiton"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Augsburg Fire Department (Berufsfeuerwehr)",
+     "Federal Agency for Technical Relief (THW)",
+     "Federal Office of Civil Protection and Disaster Assistance"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Federal Agency for Technical Relief (THW)"
+     ]
+    }
+   },
+   "audience": "Behörden: police and internal security authorities (closed trade fair for authorities; companies exhibit)",
+   "audienceItem": "43568655-f625-4c0a-8eb8-cd5b09e08f25",
+   "problems": [
+    "Milestone row (2026) checked: exhibitor 'BriefCam by Milestone', Halle 2 K27, eventid GPEC2026 (c132dbb8): holds",
+    "App cadence says annual; the organiser says alle zwei Jahre",
+    "GPEC digital 2027 (14-15 April 2027, Leipzig) is a target for 2027 but has no series in the app; owner to decide"
+   ]
+  },
+  {
+   "id": "da3e6253-c0ae-4d82-9b32-c3709a8210e3",
+   "name": "GTC Berlin",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "40dde7ee-0c95-4e6a-9f50-a350895ef9f5",
+    "datesChecked": "not_on_page",
+    "note": "NVIDIA's GTC Berlin page shows 2026 only; next GTC is San Jose March 2027"
+   },
+   "website": {
+    "value": "https://www.nvidia.com/en-eu/gtc/",
+    "item": "40dde7ee-0c95-4e6a-9f50-a350895ef9f5",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "irregular",
+    "basis": "editions",
+    "item": "40dde7ee-0c95-4e6a-9f50-a350895ef9f5"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "40dde7ee-0c95-4e6a-9f50-a350895ef9f5"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "wrong:page names only the Hafnia team ('Members of the Hafnia team will be attending and presenting'), not Milestone Systems"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "developers, researchers, and industry leaders in AI",
+   "audienceItem": "40dde7ee-0c95-4e6a-9f50-a350895ef9f5",
+   "problems": [
+    "Milestone row (2026, 5fc7f8a8) is doubtful: the Hafnia community page says 'Members of the Hafnia team will be attending and presenting'; Milestone is not named in the text",
+    "AI developer audience: off-target for public safety"
+   ]
+  },
+  {
+   "id": "377a808c-46d4-41b4-a7f3-9082f10651c4",
+   "name": "ILA Berlin",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "6ca5c9d2-6502-4999-9d78-32865a2cfb06",
+    "datesChecked": "not_on_page",
+    "note": "Biennial; next 17 to 21 May 2028 (in the app)"
+   },
+   "website": {
+    "value": "https://ila-berlin.com/",
+    "item": "0de5e83d-c320-4018-b057-29e6f043d9c4",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "words",
+    "item": "6ca5c9d2-6502-4999-9d78-32865a2cfb06"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "6ca5c9d2-6502-4999-9d78-32865a2cfb06"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Droniq",
+     "Securiton"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "Vertreterinnen und Vertreter der internationalen Industrie, von Politik, Streitkräften, Forschung und Wissenschaft",
+   "audienceItem": "6ca5c9d2-6502-4999-9d78-32865a2cfb06",
+   "problems": [
+    "App cadence says annual; ILA says 'Alle zwei Jahre'",
+    "Droniq speaker row 8cc8d938 (Jan-Eric Putze, ILA 2026) cites page c21c6452, which is about AERODRONES 2024 and never names ILA"
+   ]
+  },
+  {
+   "id": "2752fd44-5153-4377-8fa7-3f4778ab4e4f",
+   "name": "INTERSCHUTZ",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "12705d94-8fb7-4628-b8b6-d16233a3aa22",
+    "datesChecked": "not_on_page",
+    "note": "Next INTERSCHUTZ 20 to 25 May 2030 (in the app)"
+   },
+   "website": {
+    "value": "https://www.interschutz.de/",
+    "item": "d9cf8da9-3591-4f1b-a645-95321ede2b27",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "irregular",
+    "basis": "editions",
+    "item": "12705d94-8fb7-4628-b8b6-d16233a3aa22"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "12705d94-8fb7-4628-b8b6-d16233a3aa22"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "DJI"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Berlin Fire Department (Berufsfeuerwehr)",
+     "Federal Agency for Technical Relief (THW)",
+     "Federal Office of Civil Protection and Disaster Assistance",
+     "Fire Association Ljubljana",
+     "German Life Saving Association (DLRG)",
+     "German Red Cross",
+     "Johanniter Accident Assistance",
+     "Ljubljana Fire Brigade",
+     "Malteser Relief Service",
+     "Mureș County Emergency Situations Inspectorate",
+     "State Emergency Service of Ukraine",
+     "Zurich Protection & Rescue (SRZ)"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Berlin Fire Department (Berufsfeuerwehr)",
+      "Federal Agency for Technical Relief (THW)",
+      "German Life Saving Association (DLRG)",
+      "Johanniter Accident Assistance",
+      "Malteser Relief Service",
+      "Zurich Protection & Rescue (SRZ)"
+     ]
+    }
+   },
+   "audience": "Feuerwehr, Rettungswesen und Bevölkerungsschutz (fire, rescue and civil protection)",
+   "audienceItem": "12705d94-8fb7-4628-b8b6-d16233a3aa22",
+   "problems": [
+    "App cadence annual; editions 2026 and 2030 (four years apart)"
+   ]
+  },
+  {
+   "id": "92bedd5d-1f5c-4bb2-8d4e-50441a193dff",
+   "name": "InCabin.Sensing Europe",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "45d70adc-4f33-4901-9519-d87f9899245c",
+    "year": 2027,
+    "start": "2027-06-24",
+    "end": "2027-06-25",
+    "city": "Berlin",
+    "item": "acf8122e-2200-4c71-b3d1-e3f91e0a49bc",
+    "datesChecked": "added",
+    "note": "we-conect page: 'June 24 - 25, 2027 | Titanic Chaussee Berlin'"
+   },
+   "website": {
+    "value": "https://www.we-conect.com/events/incabin-sensing-europe-2027",
+    "item": "acf8122e-2200-4c71-b3d1-e3f91e0a49bc",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "acf8122e-2200-4c71-b3d1-e3f91e0a49bc"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "acf8122e-2200-4c71-b3d1-e3f91e0a49bc"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "automotive in-cabin monitoring and occupant sensing professionals",
+   "audienceItem": "acf8122e-2200-4c71-b3d1-e3f91e0a49bc",
+   "problems": [
+    "Milestone rows (2026, a5f47641) hold but are Brighter AI ('part of Milestone Systems'), speaker Silvio Guidino",
+    "Not the same event as InCabin Europe (Sense Media, Barcelona)",
+    "Automotive audience: off-target"
+   ]
+  },
+  {
+   "id": "842c036b-ca88-45d3-889a-73a8e4727d11",
+   "name": "MILESTONE XPERIENCE DAYS DACH",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "cdf3756e-8d89-4668-ad00-70e045f6d1d8",
+    "datesChecked": "not_on_page",
+    "note": "Milestone events page lists no DACH date (script page); no 2026 DACH edition found either"
+   },
+   "website": {
+    "value": "https://www.milestonesys.com/company-news/events/events-and-webinars/milestone-xperience-days-dach-2025/",
+    "item": "b67ae26f-190c-48f1-a099-b1561274489a",
+    "status": "none_found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "b67ae26f-190c-48f1-a099-b1561274489a"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "b67ae26f-190c-48f1-a099-b1561274489a"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "wrong:3 speaker rows cite other events' pages"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "Milestone partners and customers in Germany, Austria and Switzerland (vendor event)",
+   "audienceItem": "b67ae26f-190c-48f1-a099-b1561274489a",
+   "problems": [
+    "Speaker rows 408d5d64 (Taylor Seidel) and f7b9d7c6 (David Short) cite page 67b62c05 (Milestone Technology Day Benelux 2025); row 2c33e1b0 (Barry Norton) cites f5a091c7 (Technology Day Romania 2025). The three did speak at DACH 2025 (page b67ae26f) but the proof page is wrong",
+    "Website only on a pasted copy of Milestone's page; the loader refused it (other_site)",
+    "Vendor-hosted event"
+   ]
+  },
+  {
+   "id": "d2be140b-94e8-4b70-8be3-12fd4e5bda5f",
+   "name": "Security Essen",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "be371d27-d1b3-4e63-9d98-377ba4cf6449",
+    "datesChecked": "not_on_page",
+    "note": "Next Security Essen 19 to 22 September 2028 (in the app)"
+   },
+   "website": {
+    "value": "https://www.security-essen.de/",
+    "item": "55a4167f-f723-4f13-a5d1-3a07156ae6b4",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "be371d27-d1b3-4e63-9d98-377ba4cf6449"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "be371d27-d1b3-4e63-9d98-377ba4cf6449"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones",
+     "drone_autonomy"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems",
+     "Securiton",
+     "Genetec",
+     "Droniq"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems",
+     "Genetec"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "Leitmesse für zivile Sicherheit und Brandschutz (civil security trade fair)",
+   "audienceItem": "be371d27-d1b3-4e63-9d98-377ba4cf6449",
+   "problems": [
+    "Milestone 2026 (security-network article dated 22 Sep 2026, Halle 5 Stand 5A17) and Genetec 2026 (exhibitor list 2026 detail page b7cedfc8) hold",
+    "Droniq row 479d7a93 (Alexander Tummes, 2026) cites the Security Essen 2024 page cd7c1e6d: wrong edition",
+    "Droniq row bc8b3bab (Jan-Eric Putze, 2024) cites the AERODRONES 2024 page c21c6452; Putze is named on the Security Essen 2024 page cd7c1e6d instead",
+    "App cadence says annual; editions 2024, 2026, 2028"
+   ]
+  },
+  {
+   "id": "00d10083-a0ce-47d7-be3f-9516e4f42b68",
+   "name": "Enforce Tac",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "1bb3b907-6c6b-4ff2-baf3-be11fba169ce",
+    "year": 2027,
+    "start": "2027-03-01",
+    "end": "2027-03-03",
+    "city": "Nürnberg",
+    "item": "0e921292-b3e2-4ba9-9762-cef880c833c0",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.enforcetac.com/en",
+    "item": "5995e03e-d7da-4fc4-b24d-c9c297bb2838",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "0e921292-b3e2-4ba9-9762-cef880c833c0"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "69305d4a-d60d-4690-bed6-38c837cad94b"
+   },
+   "agenda": {
+    "next": "published",
+    "last": "published",
+    "droneSessions": {
+     "next": 2,
+     "last": 4
+    },
+    "topics": [
+     "drone_autonomy",
+     "drones",
+     "counter_drone"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Securiton"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Federal Ministry of Defence"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "strictly access-controlled trade fair for security and defence (authorities and industry)",
+   "audienceItem": "69305d4a-d60d-4690-bed6-38c837cad94b",
+   "problems": [
+    "The 2027 date proof 0e921292 is an exhibitor search for 'genetec' with no hit text; Genetec at Enforce Tac 2027 is not shown"
+   ]
+  },
+  {
+   "id": "0d40659b-8094-40db-80ae-f0b9e988593d",
+   "name": "European Police Congress",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "44a6ad6b-d19a-482d-a61c-b6db1ce3ca00",
+    "year": 2027,
+    "start": "2027-04-20",
+    "end": "2027-04-21",
+    "city": "Berlin",
+    "item": "ddce2fac-7364-4048-a5bb-2cdeb9b48b24",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.european-police.eu/",
+    "item": "ddce2fac-7364-4048-a5bb-2cdeb9b48b24",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "ddce2fac-7364-4048-a5bb-2cdeb9b48b24"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "ddce2fac-7364-4048-a5bb-2cdeb9b48b24"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones",
+     "counter_drone"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Baden-Württemberg Police",
+     "Basel-Landschaft Police",
+     "Bavarian Police",
+     "Berlin Police",
+     "Bundeswehr Military Police Command",
+     "Central Police Directorate Lower Saxony",
+     "City of Essen",
+     "City of Hamm",
+     "Federal Criminal Police Office",
+     "Federal Police Headquarters",
+     "German Red Cross",
+     "Göttingen District",
+     "Hamburg Police",
+     "Hesse State Criminal Police Office",
+     "Police Directorate Hannover",
+     "Police Headquarters Düsseldorf",
+     "Police Headquarters Hamm",
+     "Police Headquarters Köln",
+     "Police Headquarters Münster",
+     "Police Headquarters Recklinghausen",
+     "Rhineland-Palatinate Police",
+     "Saxony Riot Police Headquarters",
+     "Saxony-Anhalt Police",
+     "State Criminal Police Office Baden-Württemberg",
+     "State Criminal Police Office Lower Saxony",
+     "State Criminal Police Office North Rhine-Westphalia",
+     "State Criminal Police Office Rhineland-Palatinate"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Baden-Württemberg Police",
+      "Bavarian Police",
+      "Berlin Police",
+      "Hamburg Police",
+      "Saxony-Anhalt Police"
+     ]
+    }
+   },
+   "audience": "decision-makers from the police, security authorities and industry",
+   "audienceItem": "ddce2fac-7364-4048-a5bb-2cdeb9b48b24",
+   "problems": []
+  },
+  {
+   "id": "25096cae-7638-47a0-acfc-bbb72acb9524",
+   "name": "Fachkongress für Forschung im Bevölkerungsschutz",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "ce3f3126-d62d-4f7b-b594-13b374f4e670",
+    "year": 2027,
+    "start": "2027-01-27",
+    "end": "2027-01-29",
+    "city": "Bonn",
+    "item": "7f2522cd-183a-4046-b45d-64cd1627dec1",
+    "datesChecked": "match",
+    "note": "'Vom 27. bis 29. Januar 2027 findet der dritte Fachkongress'"
+   },
+   "website": {
+    "value": "https://www.bbk.bund.de/DE/Themen/Forschung/Fachkongress/fachkongress_node.html",
+    "item": "7f2522cd-183a-4046-b45d-64cd1627dec1",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "7f2522cd-183a-4046-b45d-64cd1627dec1"
+   },
+   "cfs": {
+    "status": "closed",
+    "url": null,
+    "deadline": null,
+    "item": "f6d5b737-11bf-45c6-9d65-a2541463cdef"
+   },
+   "agenda": {
+    "next": "published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 3,
+     "last": 0
+    },
+    "topics": [
+     "drones",
+     "public_safety_drones",
+     "counter_drone"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "research and practice in civil protection (about 1,000 expected, 52 sessions)",
+   "audienceItem": "f6d5b737-11bf-45c6-9d65-a2541463cdef",
+   "problems": [
+    "App cadence says annual; the 2027 edition is the third (2023, 2025, 2027: biennial)",
+    "Call for talks closed: 'Aus den mehr als 260 eingereichten Vortragsvorschlägen'"
+   ]
+  },
+  {
+   "id": "1f98464c-9624-4e4f-a2f4-09f6ad36e748",
+   "name": "HUSUM WIND",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "24c9c5a5-f79a-4478-87d1-a1a438915e6a",
+    "year": 2027,
+    "start": "2027-09-14",
+    "end": "2027-09-17",
+    "city": "Husum",
+    "item": "2657cd95-be64-45e9-8cfc-c7978a46cc24",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.husumwind.com/de/e/husum-wind-2027.72809",
+    "item": "2657cd95-be64-45e9-8cfc-c7978a46cc24",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "2657cd95-be64-45e9-8cfc-c7978a46cc24"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "eaa88693-6d9d-4cd8-be55-e91c3a7cc17c"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Droniq"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "Fachmesse der Erneuerbaren Energien für den deutschsprachigen Markt (wind energy)",
+   "audienceItem": "eaa88693-6d9d-4cd8-be55-e91c3a7cc17c",
+   "problems": [
+    "Droniq row ce6238ee (Alexander Tummes, 2025) cites the Security Essen 2024 page cd7c1e6d, which never names HUSUM WIND",
+    "App cadence says annual; editions 2025, 2027",
+    "Wind energy audience: off-target"
+   ]
+  },
+  {
+   "id": "f33b9e00-1d98-42b4-b2fe-3723da08e0dd",
+   "name": "Perimeter Protection",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "6e2685d1-36a7-47f0-9ff1-174946ea2c13",
+    "year": 2027,
+    "start": "2027-01-19",
+    "end": "2027-01-21",
+    "city": "Nürnberg",
+    "item": "53269d48-976e-4099-a00e-6012f0b8d4be",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.perimeter-protection.de/",
+    "item": "69935032-3acf-4020-94b7-aa83e02ac9ec",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "words",
+    "item": "f8e11baa-e67e-43ba-a3c3-14469244501f"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "53269d48-976e-4099-a00e-6012f0b8d4be"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": [
+     "counter_drone"
+    ]
+   },
+   "partners": {
+    "next": [
+     "Hexagon",
+     "Solectric",
+     "Securiton"
+    ],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "Sicherheitsverantwortliche, Planer, Betreiber und Entscheider (perimeter security)",
+   "audienceItem": "f8e11baa-e67e-43ba-a3c3-14469244501f",
+   "problems": [
+    "Edition url of 2025 and 2027 is a baulinks.de news article about 2025, not the event site",
+    "App cadence says annual; the organiser says alle zwei Jahre"
+   ]
+  },
+  {
+   "id": "266e07ad-4b07-4c8f-998e-3d4306fdc013",
+   "name": "XPONENTIAL Europe",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "106f0a0c-2d95-4f36-9c38-545b2ff64663",
+    "year": 2027,
+    "start": "2027-03-16",
+    "end": "2027-03-18",
+    "city": "Düsseldorf",
+    "item": "28e6f66c-0b04-4b81-9715-2d031f61feb2",
+    "datesChecked": "match",
+    "note": ""
+   },
+   "website": {
+    "value": "https://www.xponential-europe.com/",
+    "item": "42e99eca-34c3-4563-aa5b-bc51e672dabb",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "bc1b0ac5-a4b1-4aa5-8757-531cfbaa6012"
+   },
+   "cfs": {
+    "status": "closed",
+    "url": "https://express.converia.de/frontend/index.php?sub=2242",
+    "deadline": "2026-08-21",
+    "item": "9166c77d-120c-49cc-a8fb-5615d14f0011"
+   },
+   "agenda": {
+    "next": "published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 1,
+     "last": 0
+    },
+    "topics": [
+     "public_safety_drones",
+     "counter_drone",
+     "drone_autonomy"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Securiton",
+     "Droniq"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "first responders, civil protection agencies, defence and industry users of uncrewed systems and robotics",
+   "audienceItem": "649da3a7-c816-4513-8c8a-107cd9191a62",
+   "problems": [
+    "2027 edition url is the Messe Düsseldorf home page, not the event site"
+   ]
+  }
+ ]
+}

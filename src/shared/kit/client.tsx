@@ -16,6 +16,7 @@ import {
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { plainCaught } from "@/shared/db-errors";
 import s from "./kit.module.css";
+import { useReportPending } from "./nav-pending";
 
 /**
  * V7 kit, interactive leaves (owner decision 18). Keep them small; pages stay
@@ -59,6 +60,8 @@ function FilterBarInner({
   const pathname = usePathname();
   const params = useSearchParams();
   const [pending, start] = useTransition();
+  // The shell's bar and dim while the filtered list loads (nav-pending.tsx).
+  useReportPending(pending);
   const qName = search?.name ?? "q";
   const [q, setQ] = useState(params.get(qName) ?? "");
 

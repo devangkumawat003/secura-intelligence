@@ -10,6 +10,7 @@ import { STRONG_MATCH, type AccountOption, type QueueMention, type ResolveAction
 import { MoreDetails, RecordSearch, ResultAlert, SimpleSelect, TextField } from "./fields";
 import { ACCOUNT_KIND_LABELS, AGENCY_TYPE_LABELS, keysOf } from "./labels";
 import { StrongMatchModal } from "./strong-match-modal";
+import { isTrackedAccountKind } from "@/shared/tracked-kinds";
 
 const COUNTRY = /^[A-Z]{2}$/;
 const DOMAIN = /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
@@ -41,7 +42,7 @@ export function CreateOrganisationForm({
   const [isPending, startTransition] = useTransition();
 
   const strong = mention.candidates.find((c) => c.score > STRONG_MATCH) ?? null;
-  const hasProfile = kind === "agency" || kind === "parent_body";
+  const hasProfile = isTrackedAccountKind(kind);
   const nameError = name.trim() === "" ? "Give the organisation's name." : null;
   const countryValue = country.trim().toUpperCase();
   const countryError = countryValue && !COUNTRY.test(countryValue) ? "Use a two-letter country code, e.g. PT." : null;

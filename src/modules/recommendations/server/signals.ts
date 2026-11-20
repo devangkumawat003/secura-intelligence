@@ -1,8 +1,9 @@
 import "server-only";
+import type { Segment } from "@/shared/segment";
 import { cache } from "react";
 import { z } from "zod";
 import { CLAIM_TYPES, DFR_STAGES, factSentence } from "@/modules/claims";
-import { listHiddenCrmAccountIds } from "@/modules/crm/server";
+import { hiddenCrmSystems, listHiddenCrmAccountIds } from "@/modules/crm/server";
 import { leadsWithBrief, missingOf, readLeadStandings } from "@/modules/leads/server";
 import { selectAll } from "@/shared/paging";
 import { getSignalSummaries } from "@/modules/extraction/server";
@@ -82,6 +83,8 @@ export type SignalFilters = {
   review: string;
   account: string;
   q: string;
+  /** S-local-107: dfr | ssp, null = All (owner, 20 Nov 2026). */
+  segment?: Segment | null;
 };
 
 const str = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v : null);
@@ -171,30 +174,35 @@ function toItem(r: SignalRow): SignalListItem {
  * `priorityOnly` reads just the Priority rows: enough for rule 9.15's cap (capPriority looks at
  * Priority rows only), so the Dashboard does not page through the whole window.
  */
-const loadRows = cache(async (scopeCountry: string | null, priorityOnly: boolean): Promise<SignalRow[]> => {
+const loadRows = cache(async (scopeCountry: string | null, priorityOnly: boolean, segment: Segment | null = null): Promise<SignalRow[]> => {
   const supabase = await createClient();
   const since = new Date();
   since.setUTCMonth(since.getUTCMonth() - WINDOW_MONTHS);
   const until = new Date(Date.now() + 86_400_000).toISOString();
   // Every page of the window (before: a silent stop at 20,000 rows); selectAll fails loudly past its cap.
-  const out = z.array(signalRow).parse(
-    await selectAll(
+  // S-local-95: the hidden-CRM ids are read at the same time (before: only after every signal page).
+  const [raw, hiddenIds] = await Promise.all([
+    selectAll(
       (from, to) => {
         let q = supabase.from("v_signal").select(COLUMNS).gte("occurred_at", since.toISOString()).lte("occurred_at", until);
         if (scopeCountry) q = q.eq("country_code", scopeCountry);
+        if (segment) q = q.eq("segment", segment);
         if (priorityOnly) q = q.eq("priority", true);
         return q.order("occurred_at", { ascending: false }).order("signal_key").range(from, to);
       },
-      { what: "signals", cap: 200_000 },
+      // The whole window spans several pages (~2,000–3,000 rows): read the first four at once. Priority rows fit in one.
+      { what: "signals", cap: 200_000, large: !priorityOnly },
     ),
-  );
+    listHiddenCrmAccountIds(),
+  ]);
+  const out = z.array(signalRow).parse(raw);
   // S-local-15 (QA 11 Nov 2026): agencies in a CRM hidden by default (FlytForce) are left out here too,
   // as on the Accounts list; before, they stayed on Signals and the Dashboard.
-  const hidden = new Set(await listHiddenCrmAccountIds());
+  const hidden = new Set(hiddenIds);
   return hidden.size ? out.filter((r) => !r.account_id || !hidden.has(r.account_id)) : out;
 });
 
-const loadSignals = (scopeCountry: string | null) => loadRows(scopeCountry, false);
+const loadSignals = (scopeCountry: string | null, segment: Segment | null = null) => loadRows(scopeCountry, false, segment);
 
 const VIEW_TYPE_KEYS = ["money", "new_dock", "competitor", "waiver", "check_needed"] as const;
 type ViewTypeKey = (typeof VIEW_TYPE_KEYS)[number];
@@ -226,7 +234,7 @@ function applyFilters(items: SignalListItem[], f: SignalFilters): SignalListItem
 /** The Signals list: quick-view counts, filters, the page of rows and the Priority cap (rule 9.15). */
 export async function getSignalsPage(f: SignalFilters, scopeCountry: string | null, offset: number, pageSize: number): Promise<SignalsPage> {
   await requireUser();
-  const [rows, params] = await Promise.all([loadSignals(scopeCountry), loadParams()]);
+  const [rows, params] = await Promise.all([loadSignals(scopeCountry, f.segment ?? null), loadParams()]);
   const all = rows.map(toItem);
   // Rule 9.15: at most `cap` Priority signals show per person (the newest); the rest roll up.
   const { shown, rest } = capPriority(all, params.cap);
@@ -337,10 +345,10 @@ export async function getSignal(key: string, scopeCountry: string | null): Promi
  * AI line and next best action for the first `limit`. Reads only Priority rows and batches every
  * per-signal read (before: the whole window, then ~6 queries per row).
  */
-export async function getPrioritySignals(scopeCountry: string | null, limit: number): Promise<{ total: number; rows: SignalDetail[] }> {
+export async function getPrioritySignals(scopeCountry: string | null, limit: number, segment: Segment | null = null): Promise<{ total: number; rows: SignalDetail[] }> {
   await requireUser();
   const supabase = await createClient();
-  const [params, rows] = await Promise.all([loadParams(), loadRows(scopeCountry, true)]);
+  const [params, rows] = await Promise.all([loadParams(), loadRows(scopeCountry, true, segment)]);
   const { shown } = capPriority(rows.map(toItem), params.cap);
   const shownKeys = new Set(shown.map((x) => x.key));
   const reviewed = rows.filter((r) => r.reviewed && shownKeys.has(r.signal_key));
@@ -471,9 +479,8 @@ export async function listAccountChanges(accountId: string, limit = 100): Promis
  * Reviewed signals per week (Monday start, UTC), oldest first, for the Dashboard chart.
  * Uses the same cached window as the Signals list; Pending review rows never count.
  */
-export async function getSignalsByWeek(scopeCountry: string | null, weeks = 12): Promise<Array<{ weekStart: string; count: number }>> {
+export async function getSignalsByWeek(scopeCountry: string | null, weeks = 12, segment: Segment | null = null): Promise<Array<{ weekStart: string; count: number }>> {
   await requireUser();
-  const rows = await loadSignals(scopeCountry);
   const monday = (d: Date) => {
     const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
     x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7));
@@ -486,11 +493,15 @@ export async function getSignalsByWeek(scopeCountry: string | null, weeks = 12):
     d.setUTCDate(d.getUTCDate() + 7 * i);
     return { weekStart: d.toISOString().slice(0, 10), count: 0 };
   });
-  for (const r of rows) {
-    if (!r.reviewed || !r.occurred_at) continue;
-    const i = Math.floor((monday(new Date(r.occurred_at)).getTime() - first.getTime()) / (7 * 86_400_000));
+  // S-local-95: reviewed signals per UTC day from signals_by_day() (same window end and hidden-CRM rule as the list),
+  // instead of every signal of the 15-month window. The weeks are still bucketed here.
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("signals_by_day", { p_country: scopeCountry ?? undefined, p_since: first.toISOString(), p_hidden_crm: await hiddenCrmSystems(), p_segment: segment ?? undefined });
+  if (error) throw new Error(`Could not count signals per week: ${error.message}`);
+  for (const r of z.array(z.object({ day: z.string(), n: z.coerce.number().int().min(0) })).parse(data ?? [])) {
+    const i = Math.floor((monday(new Date(`${r.day}T00:00:00Z`)).getTime() - first.getTime()) / (7 * 86_400_000));
     const b = buckets[i];
-    if (b) b.count += 1;
+    if (b) b.count += r.n;
   }
   return buckets;
 }

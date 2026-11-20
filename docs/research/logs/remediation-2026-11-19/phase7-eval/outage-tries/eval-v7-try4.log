@@ -1,0 +1,8 @@
+
+> secura-intelligence@0.1.0 eval
+> tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs src/modules/extraction/evals/run.ts --prompt *** --concurrency 2
+
+Error: TypeError: fetch failed
+    at loadPromptVersion (/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/extraction/server/eval.ts:185:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/Users/flytbasemacbookm5-1/Git/secura-intelligence/src/modules/extraction/evals/run.ts:48:21)

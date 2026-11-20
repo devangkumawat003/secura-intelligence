@@ -86,7 +86,8 @@ const dockSentence = (d: z.infer<typeof dockRow>, accountName: string) =>
  * An `in` filter over many ids, 150 at a time: thousands of uuids in one request address are refused (owner
  * decision 25 made ~2,900 accounts Tier 1–2).
  */
-const inChunks = <T>(ids: string[], read: (part: string[]) => Promise<T[]>): Promise<T[]> => sharedInChunks(ids, read, { size: 150, parallel: 1 });
+// S-local-95: four chunks at a time (was one after another: ~20 sequential reads each for ~2,900 Tier 1–2 accounts).
+const inChunks = <T>(ids: string[], read: (part: string[]) => Promise<T[]>): Promise<T[]> => sharedInChunks(ids, read, { size: 150, parallel: 4 });
 
 /**
  * The live params of rule 9.12 (`rule_version 'lead'`, S-local-64) and the job check (`'recheck'.employmentMonths`),
@@ -156,8 +157,9 @@ async function loadStandings(supabase: Supabase, onlyAccountId?: string): Promis
   const personIds = [...new Set(champs.map((c) => c.person_id))];
   const [emails, jobs] = personIds.length
     ? await Promise.all([
-        selectAll((from, to) => supabase.from("person_email").select("person_id, email, status").in("person_id", personIds).order("person_id").range(from, to), { what: "emails" }),
-        selectAll((from, to) => supabase.from("employment").select("id, person_id, account_id, title, start_date, end_date, last_verified_at").in("person_id", personIds).order("id").range(from, to), { what: "jobs" }),
+        // 150 person ids a request (a long `in` list overflows the request address; S-local-95).
+        inChunks(personIds, (part) => selectAll((from, to) => supabase.from("person_email").select("id, person_id, email, status").in("person_id", part).order("person_id").order("id").range(from, to), { what: "emails" })),
+        inChunks(personIds, (part) => selectAll((from, to) => supabase.from("employment").select("id, person_id, account_id, title, start_date, end_date, last_verified_at").in("person_id", part).order("id").range(from, to), { what: "jobs" })),
       ])
     : [[], []];
   const emailsByPerson = new Map<string, z.infer<typeof emailRow>[]>();

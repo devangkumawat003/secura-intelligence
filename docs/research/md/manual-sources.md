@@ -28,3 +28,13 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 11 | customs.gov.md, anp.gov.md (prisons) | Not searched for drones | Customs and prison drone use |
 | 12 | Facebook pages of MAI, IGSU, IGPF, the police and news channels | Facebook, not collected | Drone handovers and drone patrols |
 | 13 | Job ads | Not searched | Drone operator posts at MAI bodies |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 14 | SKYWATCH project launch conference, 12 Oct 2026, Iași (politiadefrontiera.ro) | Our fetch and Firecrawl timed out; no Wayback copy | Moldovan Border Police people at the launch of the "Tactical drone surveillance for safer borders" project |
+| 15 | IGSU Instagram post on the RESCUE 2026 conference in Iceland (16 to 18 Oct 2026) | Instagram | Names of the IGSU delegation |
+| 16 | Moldova Security Forum 2026 full agenda (securityforum.md) | The saved page lists side events, not the speaker list [`7e4330a4`] | MAI, Police, Border Police and IGSU speakers |
+| 17 | Black Sea Security Conference, Chișinău, 23 Mar 2026: concept note and agenda (mfa.gov.md links) | Links on the page, not opened [`93bd4c26`] | MAI and Border Police speakers |
+| 18 | Facebook posts of the Border Police, IGC, IGSU and MAI (EU project launches, MODEX 2026, the IADLEST conference trip) | Facebook | Named officers at each event |

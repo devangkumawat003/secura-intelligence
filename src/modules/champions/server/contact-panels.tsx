@@ -1,4 +1,5 @@
 import "server-only";
+import { parseSegment } from "@/shared/segment";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound, redirect } from "next/navigation";
@@ -26,6 +27,7 @@ import {
   Pager,
   PlainList,
   QuickViews,
+  SegmentTabs,
   RecordLayout,
   RowCheckbox,
   Section,
@@ -164,6 +166,7 @@ export async function ContactsListPanel({ searchParams }: { searchParams: SP }) 
   const scope = await getScopeCountry();
   const viewParam = lp.get("view");
   const view: ContactView = isContactView(viewParam) ? viewParam : "all";
+  const segment = parseSegment(lp.get("seg"));
   const [list, countries] = await Promise.all([
     listContacts({
       scopeCountry: scope,
@@ -174,6 +177,7 @@ export async function ContactsListPanel({ searchParams }: { searchParams: SP }) 
       q: lp.get("q"),
       offset: lp.offset,
       limit: lp.pageSize,
+      segment,
     }),
     listScopeCountries(),
   ]);
@@ -182,6 +186,7 @@ export async function ContactsListPanel({ searchParams }: { searchParams: SP }) 
   return (
     <>
       <PageHeader title={W.title} description={W.description(list.counts.all)} actions={<LinkButton href="/add-page">{W.addContact}</LinkButton>} />
+      <SegmentTabs lp={lp} segment={segment} />
       <QuickViews
         items={[
           { label: W.quickViews.tier12, href: lp.href({ view: "tier12" }), count: list.counts.tier12, active: view === "tier12" },
@@ -191,7 +196,7 @@ export async function ContactsListPanel({ searchParams }: { searchParams: SP }) 
         ]}
       />
       <FilterBar
-        keep={["view"]}
+        keep={["view", "seg"]}
         selects={[
           ...(scope ? [] : [{ name: "country", label: W.filters.country, options: countries.map((c) => ({ value: c.code, label: c.name })) }]),
           { name: "account", label: W.filters.account, options: list.accountOptions },
@@ -207,7 +212,7 @@ export async function ContactsListPanel({ searchParams }: { searchParams: SP }) 
           columns={columns(true, ids)}
           empty={
             filtered ? (
-              <EmptyState title={W.empty} action={<ClearFiltersButton keep={["view"]} />} />
+              <EmptyState title={W.empty} action={<ClearFiltersButton keep={["view", "seg"]} />} />
             ) : (
               <EmptyState title={W.emptyAll} />
             )

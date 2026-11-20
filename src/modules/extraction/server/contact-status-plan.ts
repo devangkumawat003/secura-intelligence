@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import type { createAdminClient } from "@/shared/supabase/admin";
+import { isTrackedAccountKind } from "@/shared/tracked-kinds";
 import { selectAll, selectIn } from "@/shared/paging";
 import {
   jobCheckFact,
@@ -161,8 +162,9 @@ export async function planContactStatuses(
   const reviews = await selectIn(championIds, (chunk, from, to) => admin.from("auto_accept_item_review").select("id, ref_id").eq("kind", "contact_status").in("ref_id", chunk).order("id").range(from, to), { what: "reviews" });
   const reviewed = new Set(reviews.map((r) => r.ref_id));
 
-  // Agencies only: a vendor, integrator or other company is never a contact here (spot-check 19 Nov 2026).
-  const accountById = new Map(accounts.filter((a) => !a.merged_into_id && a.kind === "agency").map((a) => [a.id, a]));
+  // Tracked accounts only: a vendor, integrator or other partner company is never a contact here (spot-check 19 Nov
+  // 2026); private security companies are tracked accounts (S-local-102).
+  const accountById = new Map(accounts.filter((a) => !a.merged_into_id && isTrackedAccountKind(a.kind)).map((a) => [a.id, a]));
   const typeOf = new Map(profiles.map((p) => [p.account_id, p.agency_type]));
   const personById = new Map(persons.filter((p) => !p.merged_into_id).map((p) => [p.id, p]));
   const blocked = new Set(blocks.map((b) => b.person_id).filter((p): p is string => !!p));

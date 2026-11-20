@@ -29,3 +29,15 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 12 | Facebook pages of ДСНС, the National Police and dealers (e.g. magro.ukraine on "дрон у коробці") | Facebook, not collected | Drone and dock posts by public bodies and dealers |
 | 13 | Dealer price lists for DJI Dock 3 (meryl.com.ua, store.quadro.ua) | Prices load in a script; not in the saved text [`57bb5347`, `b0b6b216`] | Dock prices in UAH |
 | 14 | Job ads (work.ua, robota.ua, police and ДСНС pages) | Not searched | Drone pilot and drone coordinator posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 15 | npu.gov.ua news "Українські поліцейські долучилися до зустрічі керівників контактних пунктів Європолу" | Save failed (no answer) | Named police officers at the Europol meeting |
+| 16 | customs.gov.ua "V конференція з митного права" (Lviv) | Save failed (no answer) | Customs officials who spoke |
+| 17 | European Police Chiefs Convention (Europol, The Hague): the National Police press release | Only the Ukrinform copy found; it gives no event name or date [`61ec477e`] | Date of the convention; Максим Цуцкірідзе (т.в.о. голови НПУ) spoke at the opening |
+| 18 | kmu.gov.ua: DSNS at the 8th European Civil Protection Forum (Brussels) and at the UCPM communications seminar in Warsaw | Pages give no year [`a087d0bc`, `d7a91620`] | Year of each; Роман Примуш spoke at the Forum; Світлана Водолага and Олексій Йосипенко at the Warsaw seminar |
+| 19 | Brave1 Defense Tech Valley 2025 and 2026 speakers (defensevalley.tech) | Speaker list is a script app; press pages name no police, DSNS or border guard speaker [`d36a01a8`, `15757381`] | Any DSNS, police or border guard speaker |
+| 20 | 1st National Congress "Екстрена медична допомога 2025" programme (emd2025.org) | Firecrawl search answered 429; the saved pages are invitations [`633ed2be`, `2a5d2149`, `86ef844e`] | Speakers from the oblast emergency medical care centres |
+| 21 | Telegram and Facebook channels of ДСНС, the National Police and the oblast administrations | Social media | Named officers at events abroad (Interschutz 2026, Milipol 2025) |

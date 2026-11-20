@@ -48,3 +48,4 @@ Could not be read or saved for the events run (`docs/research/ch/events.md`). Th
 | 5 | Suisse Public 2026 exhibitor list (suissepublic.ch) | Exhibitor search is a JavaScript app | Whether any of our agencies had a stand |
 | 6 | Swiss Cyber Security Days speaker pages (scsd.ch) | Speaker list returned 404 | Kapo Zürich and fedpol speakers |
 | 7 | SPIK session pages (swisspoliceict.ch/referat/…) | Pages name the speaker but not the year | Exact year of each SPIK talk (the agendas were saved as pasted text instead) |
+| 8 | SPIK exhibitors 2026 and 2027 (swisspoliceict.ch/ausstellende/) | Exhibitor list loads by script; saved page has no names | Whether Milestone, Genetec or other partners exhibit at SPIK |

@@ -46,13 +46,22 @@ import { jobFor } from "@/modules/crm";
 import { DATA_CHECKS_JOB, runDataChecksJob } from "@/modules/checks/server";
 import type { RadarParams } from "@/modules/collectors/rules/radar";
 import { postSlackAlert } from "@/shared/slack";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/shared/db/types";
+import { publicEnv } from "@/shared/env";
+import { serverEnv } from "@/shared/server-env";
+import { AUTO_ACCEPT_EMAIL, readSnapshot } from "@/modules/extraction/server";
+import { runEventsRadar, type EventsRadarTools } from "@/modules/events/server";
+import { firecrawlConfig, webSearch } from "@/modules/collectors/server/firecrawl";
+import { openAndSave, type SaveContext } from "@/modules/collectors/server/save";
+import { sleep } from "@/modules/collectors/server/db";
 import { activeRunIds, finishActiveRuns, jobsSwitchedOff, lastSucceededAt, withJob } from "@/shared/jobs";
 import { scheduledJobDue } from "@/modules/collectors/rules/radar";
 import { DETECT_CHANGES_JOB, runDetectChangesJob } from "@/modules/recommendations/server";
 import { AI_DRIFT_JOB, AI_QUALITY_JOB, AI_TEXT_JOB, TEXT_TRANSLATE_JOB, runAiQualityJob, runAiTextJob, runDriftJob, runTextTranslateJob } from "@/modules/extraction/server";
 
-type Lane = RadarLane | "reading" | "accepting" | "indexing" | "scoring" | "crm" | "crmcalls" | "checks" | "changes" | "aitext" | "aiquality" | "aidrift" | "translating";
-const ALL_LANES: Lane[] = ["news", "web", "registers", "reading", "accepting", "indexing", "scoring", "crm", "crmcalls", "checks", "changes", "aitext", "aiquality", "aidrift", "translating"];
+type Lane = RadarLane | "reading" | "accepting" | "indexing" | "scoring" | "crm" | "crmcalls" | "checks" | "changes" | "aitext" | "aiquality" | "aidrift" | "translating" | "events";
+const ALL_LANES: Lane[] = ["news", "web", "registers", "reading", "accepting", "indexing", "scoring", "crm", "crmcalls", "checks", "changes", "aitext", "aiquality", "aidrift", "translating", "events"];
 
 function flag(name: string): string | null {
   const i = process.argv.indexOf(`--${name}`);
@@ -79,7 +88,7 @@ const db = jobDb();
 let stopping = false;
 const stats = Object.fromEntries(ALL_LANES.map((l) => [l, { runs: 0, saved: 0, failed: 0 }])) as Record<Lane, { runs: number; saved: number; failed: number }>;
 /** What each lane's "saved" count means in the heartbeat and the last line. */
-const SAVED_WORD: Partial<Record<Lane, string>> = { reading: "pages read", accepting: "accepted", indexing: "indexed", scoring: "scored", crm: "CRM records", crmcalls: "calls and notes saved", checks: "issues found", changes: "changes + notifications", aitext: "texts written", aiquality: "paused", aidrift: "drift alerts", translating: "texts translated" };
+const SAVED_WORD: Partial<Record<Lane, string>> = { reading: "pages read", accepting: "accepted", indexing: "indexed", scoring: "scored", crm: "CRM records", crmcalls: "calls and notes saved", checks: "issues found", changes: "changes + notifications", aitext: "texts written", aiquality: "paused", aidrift: "drift alerts", translating: "texts translated", events: "event pages saved" };
 
 const stamp = () => new Date().toISOString().slice(11, 19);
 const log = (lane: string, msg: string) => console.log(`${stamp()} ${lane.padEnd(9)} ${msg}`);
@@ -484,6 +493,86 @@ const checksLane = () =>
     },
   });
 
+/**
+ * S-local-98 (owner, 19 Nov 2026): the events radar, weekly (`jobCadenceHours.eventsRadar`), job `events_radar`.
+ * High and Medium events: missing data searched and saved; next editions created as Expected from the event's official
+ * website only. Writes as the Auto-accept user (the job identity, decision 23); pages are saved under feed
+ * research:xx:events-radar and wait for a reader. Summary to Slack.
+ */
+const EVENTS_RADAR_JOB = "events_radar";
+async function eventsBot() {
+  const password = serverEnv.AUTO_ACCEPT_PASSWORD;
+  if (!password) throw new Error("AUTO_ACCEPT_PASSWORD is not set (scripts/dev/create-auto-accept-user.ts)");
+  const bot = createSupabaseClient<Database>(publicEnv.NEXT_PUBLIC_SUPABASE_URL, publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { error } = await bot.auth.signInWithPassword({ email: AUTO_ACCEPT_EMAIL, password });
+  if (error) throw new Error(`sign-in as ${AUTO_ACCEPT_EMAIL} failed: ${error.message}`);
+  return bot;
+}
+async function eventsFeedId(): Promise<string> {
+  const FEED_URL = "research:xx:events-radar";
+  const { data, error } = await db.from("feed").select("id").eq("source_url", FEED_URL).maybeSingle();
+  if (error) throw new Error(`events radar feed: ${error.message}`);
+  if (data) return data.id;
+  const made = await db.rpc("create_feed", {
+    p_kind: "topic", p_lane: "news", p_name: "Events radar", p_country: "XX", p_enabled: true, p_source_url: FEED_URL,
+    p_cadence_days: 7, p_budget_run: 400, p_budget_month: 2000, p_note: "S-local-98: pages the weekly events radar saved (missing event data, next editions). [tier:strong]",
+  });
+  if (made.error || !made.data) throw new Error(`create_feed: ${made.error?.message ?? "no id"}`);
+  return made.data as string;
+}
+const eventsLane = () =>
+  scheduledLane({
+    lane: "events",
+    job: EVENTS_RADAR_JOB,
+    cadenceHours: async () => (await radarParamsForJobs()).jobCadenceHours.eventsRadar,
+    starting: "events radar: High and Medium events…",
+    run: async () => {
+      const fc = firecrawlConfig();
+      if (!fc) return { outcome: "failed", message: "FIRECRAWL_API_KEY is not set" };
+      const r = await withJob(
+        db,
+        EVENTS_RADAR_JOB,
+        async (runId) => {
+          const bot = await eventsBot();
+          const feedId = await eventsFeedId();
+          const tools: EventsRadarTools = {
+            search: async (query, o) => (await webSearch(fc, { query, country: o.country, lang: o.lang, limit: o.limit })).results.map((x) => ({ url: x.url, title: x.title ?? null })),
+            save: async (url, o) => {
+              const ctx: SaveContext = { db, feedId, runId, accountHintId: null, accountHintName: null, language: o.language, country: o.country, tier: "strong", isPrimaryPublisher: false, judge: false, autoRead: false };
+              const out = await openAndSave(ctx, url).catch((e) => ({ kind: "failed" as const, reason: String(e) }));
+              await sleep(800);
+              return "itemId" in out ? { itemId: out.itemId } : { itemId: null, reason: out.reason };
+            },
+            pageText: async (itemId) => {
+              const { data, error } = await db.from("source_item").select("url, snapshot_path").eq("id", itemId).maybeSingle();
+              if (error || !data) return null;
+              const text = await readSnapshot(db as never, data.snapshot_path ?? null);
+              return text ? { text, url: data.url } : null;
+            },
+          };
+          return runEventsRadar(bot, tools, { dry: false, maxEvents: 80, searchesPerEvent: 3, pagesPerSearch: 2 });
+        },
+        {
+          staleMinutes: 180,
+          summary: (v) => ({
+            rowsIn: v.events,
+            rowsOut: v.pagesSaved,
+            failed: false,
+            note: `${v.events} events, ${v.searches} searches, ${v.pagesSaved} pages saved, ${v.nextEditions.filter((n) => n.outcome === "created").length} next editions created${v.failures.length ? `, ${v.failures.length} failures` : ""}`,
+          }),
+        },
+      );
+      const v = "value" in r ? r.value : undefined;
+      if (v) {
+        const made = v.nextEditions.filter((n) => n.outcome === "created");
+        await postSlackAlert(
+          `Events radar: ${v.events} High/Medium events, ${v.pagesSaved} pages saved, ${made.length} next editions created${made.length ? ` (${made.map((n) => `${n.series} ${n.year}`).join(", ")})` : ""}.`,
+        ).catch(() => undefined);
+      }
+      return { outcome: r.outcome, message: r.message, count: v?.pagesSaved ?? 0, failedCount: v?.failures.length };
+    },
+  });
+
 /** detect_changes right after the nightly scoring (its stage moves and tier changes become signals), else daily. */
 const changesLane = () =>
   scheduledLane({
@@ -651,7 +740,7 @@ if (!(await switchesOff()).has("radar")) await radarHeartbeat({ runs: 0, saved: 
 else log("radar", "the radar job is switched off: every lane waits until it is switched back on");
 if (upkeepOn) await (upkeepNow ? upkeep() : upkeepIfDue()).catch((e) => log("upkeep", e instanceof Error ? e.message : String(e)));
 const work: Promise<void>[] = lanes.map((l) =>
-  l === "reading" ? readingLane() : l === "accepting" ? acceptingLane() : l === "indexing" ? indexingLane() : l === "scoring" ? scoringLane() : l === "crm" ? crmLane() : l === "crmcalls" ? crmCallsLane() : l === "checks" ? checksLane() : l === "changes" ? changesLane() : l === "aitext" ? aiTextLane() : l === "aiquality" ? aiQualityLane() : l === "aidrift" ? aiDriftLane() : l === "translating" ? translatingLane() : feedLane(l),
+  l === "reading" ? readingLane() : l === "accepting" ? acceptingLane() : l === "indexing" ? indexingLane() : l === "scoring" ? scoringLane() : l === "crm" ? crmLane() : l === "crmcalls" ? crmCallsLane() : l === "checks" ? checksLane() : l === "changes" ? changesLane() : l === "aitext" ? aiTextLane() : l === "aiquality" ? aiQualityLane() : l === "aidrift" ? aiDriftLane() : l === "translating" ? translatingLane() : l === "events" ? eventsLane() : feedLane(l),
 );
 if (!once) {
   work.push(heartbeatLoop());

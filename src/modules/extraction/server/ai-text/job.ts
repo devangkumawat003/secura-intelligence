@@ -47,6 +47,18 @@ async function candidates(db: Db, step: AiTextStep): Promise<string[]> {
       const [p, a] = await Promise.all([db.from("event_presence").select("edition_id").neq("review_status", "undone").limit(500), db.from("event_appearance").select("edition_id").neq("review_status", "undone").limit(500)]);
       return [...new Set([...(p.data ?? []), ...(a.data ?? [])].map((r) => r.edition_id))].slice(0, SCAN);
     }
+    case "event_synopsis": {
+      // S-local-91: upcoming editions first (the event pages people open), then editions with programme rows.
+      const today = new Date().toISOString().slice(0, 10);
+      const [u, p, a] = await Promise.all([
+        db.from("event_edition").select("id").gte("end_date", today).order("start_date", { ascending: true }).limit(SCAN),
+        db.from("event_presence").select("edition_id").neq("review_status", "undone").limit(500),
+        db.from("event_appearance").select("edition_id").neq("review_status", "undone").limit(500),
+      ]);
+      const failed = u.error ?? p.error ?? a.error;
+      if (failed) throw new Error(`event synopsis candidates: ${failed.message}`);
+      return [...new Set([...(u.data ?? []).map((r) => r.id), ...[...(p.data ?? []), ...(a.data ?? [])].map((r) => r.edition_id)])].slice(0, SCAN);
+    }
     case "country_summary": {
       const { data, error } = await db.from("country_fact").select("country").eq("status", "accepted").limit(1000);
       if (error) throw new Error(`country facts: ${error.message}`);
@@ -60,7 +72,7 @@ async function candidates(db: Db, step: AiTextStep): Promise<string[]> {
   }
 }
 
-const ORDER: AiTextStep[] = ["signal_summary", "account_brief", "contact_summary", "event_why_go", "country_summary", "personal_fields"];
+const ORDER: AiTextStep[] = ["signal_summary", "account_brief", "contact_summary", "event_why_go", "event_synopsis", "country_summary", "personal_fields"];
 
 export async function runAiTextJob(opts: { trigger: "job" | "ui"; maxCalls?: number }): Promise<AiTextJobResult> {
   const provider = aiProviderConfig();

@@ -1,0 +1,21 @@
+/* Account Overview › Score, compact (owner, 19 Nov 2026: "this card should not be this big, small and compact"). */
+.summary { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; }
+.stat { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.statLabel { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--muted); cursor: help; }
+.statValue { font-size: var(--fs-body); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--muted); }
+.parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; }
+@media (max-width: 900px) { .parts { grid-template-columns: 1fr; } }
+.part { display: flex; flex-direction: column; min-width: 0; }
+.partHead { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--hairline); margin: 0; font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+.partHead span { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 56px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--hairline); font-size: var(--fs-small); line-height: var(--lh-small); }
+.row:last-child { border-bottom: 0; }
+.pts { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+.reason { color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+a.reason { text-decoration: none; }
+a.reason:hover { text-decoration: underline; text-decoration-color: var(--lime); text-underline-offset: 3px; }
+.bar { height: 4px; border-radius: 2px; background: var(--paper-300); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--c-accounts, var(--brand)); }
+.foot { font-size: var(--fs-small); color: var(--muted); }

@@ -1,0 +1,2297 @@
+{
+ "series": [
+  {
+   "id": "6d41406b-e38e-406f-92cb-60d61ca18028",
+   "name": "Brandweerevent",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "3c651ef5-fdd6-4797-b5d0-34c7e5c16da8",
+    "year": 2027,
+    "start": "2027-11-03",
+    "end": "2027-11-04",
+    "city": "Leeuwarden",
+    "item": "36c8e255-ef81-4c9a-b04a-dbcd2f24e9e9",
+    "datesChecked": "added",
+    "note": "venue WTC Expo Leeuwarden (55bd72b3); about 1,500 visitors expected (loaded as figure)"
+   },
+   "website": {
+    "value": "https://www.brandweernederland.nl/evenementen/brandweerevent/",
+    "item": "36c8e255-ef81-4c9a-b04a-dbcd2f24e9e9",
+    "status": "wrong_in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "a2167a42-ae44-4762-b12a-1384fd670430"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 36c8e255, 3c30d175, 1c746e66, b054d7e7"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Municipality of 's-Hertogenbosch",
+     "Safety and Health Region Gelderland-Midden"
+    ],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "all fire service staff in the Netherlands: 'Op 29 en 30 oktober zijn alle brandweerlieden van Nederland welkom'",
+   "audienceItem": "a2167a42-ae44-4762-b12a-1384fd670430",
+   "problems": [
+    "website in app on the 2025 and 2026 editions (vrzl.nl/brandweerevent, page a2167a42) is the host region's page for the 2025 edition only; 2026 now has kennisevents.nipv.nl and 2027 brandweernederland.nl (Pending review)"
+   ]
+  },
+  {
+   "id": "ff3034f5-d56b-4dca-9b6f-f05c4a41f7e6",
+   "name": "Drone2Go Sensordag",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "7366ad86-9f95-46d7-a4eb-365a3489a704",
+    "datesChecked": "not_on_page",
+    "note": "pages checked: 0c43d72d (Rijkswaterstaat project page), 7366ad86, 5e97e094; no 2026 or 2027 Sensordag found"
+   },
+   "website": {
+    "value": "https://www.rijkswaterstaat.nl/zakelijk/innovatie/informatievoorziening/gebruik-van-drones-bij-rijkswaterstaat/drone2go",
+    "item": "0c43d72d-316e-47cb-b818-7a5fd351a0e9",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "7366ad86-9f95-46d7-a4eb-365a3489a704"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 7366ad86, 0c43d72d"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Ministry of Defence",
+     "Netherlands Institute for Public Safety (NIPV)",
+     "Rijkswaterstaat (Directorate-General for Public Works and Water Management)"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Ministry of Defence",
+      "Netherlands Institute for Public Safety (NIPV)",
+      "Rijkswaterstaat (Directorate-General for Public Works and Water Management)"
+     ]
+    }
+   },
+   "audience": "users and suppliers of drones and sensors: 'Op deze dag ontmoeten gebruikers en leveranciers elkaar om ervaringen uit te wisselen en nieuwe kennis op te doen over drones en sensoren.'",
+   "audienceItem": "7366ad86-9f95-46d7-a4eb-365a3489a704",
+   "problems": [
+    "2025 edition 6eaac7d7 had no dates: set to 30 Sep 2025 from 5e97e094",
+    "2024 and 2025 editions carry a Smart Patrol news article (63f466c3) as website besides the Rijkswaterstaat project page; neither is an event page"
+   ]
+  },
+  {
+   "id": "9fd76257-c5b2-4488-b38c-6b7c1738799c",
+   "name": "European Police Chiefs Convention",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "6f77e3f4-e642-417d-9f4b-60a4911cf245",
+    "datesChecked": "not_on_page",
+    "note": "pages checked: 6f77e3f4 (2025 press release), e6cf53e3 (MAOC-N 2026 recap); Europol event page for 2026 returns 404"
+   },
+   "website": {
+    "value": "https://www.europol.europa.eu/media-press/newsroom/news/crypto-enabled-money-laundering-to-online-recruitment-of-minors-european-police-chiefs-tackle-criminal-threats",
+    "item": "6f77e3f4-e642-417d-9f4b-60a4911cf245",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "6f77e3f4-e642-417d-9f4b-60a4911cf245"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "none expected: an invitation event for police chiefs"
+   },
+   "agenda": {
+    "next": "not_checked",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "An Garda Síochána"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "An Garda Síochána"
+     ]
+    }
+   },
+   "audience": "heads of national police organisations and customs administrations: 'The annual event brought together the heads of national police organisations, customs administrations, representatives from the European Commission, and international partners'",
+   "audienceItem": "6f77e3f4-e642-417d-9f4b-60a4911cf245",
+   "problems": [
+    "website in app is a 2025 Europol press release, not an event page (Europol has no public event page for the convention)",
+    "city stored as 'Hag' on both editions (11b7f111, bc589399); should be The Hague / Den Haag",
+    "the convention is for police chiefs by invitation in practice; no page says companies may attend, so fit for Secura is doubtful"
+   ]
+  },
+  {
+   "id": "a1ae2077-95e0-4d79-ad09-c17e22350473",
+   "name": "Intertraffic",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "0250b98a-c113-4b83-8778-597eb3d02c53",
+    "datesChecked": "not_on_page",
+    "note": "no edition in the window: biennial, next edition 7 to 10 Mar 2028 already in app (33e5e0b5-47bb-4aed-9d51-befe806c03e2)"
+   },
+   "website": {
+    "value": "https://www.intertraffic.com/amsterdam",
+    "item": "2243987e-656c-4d6c-98ad-ce40ca911258",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "words",
+    "item": "0250b98a-c113-4b83-8778-597eb3d02c53"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "not searched in depth; pages checked: 0250b98a, d3ed69af"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [
+     "DataFromSky"
+    ],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Netherlands Coastguard",
+     "Netherlands Police",
+     "Province of Noord-Holland",
+     "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+     "Safety Region Amsterdam-Amstelland"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Netherlands Police",
+      "Province of Noord-Holland",
+      "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+      "Safety Region Amsterdam-Amstelland"
+     ]
+    }
+   },
+   "audience": "national, regional and local authorities and mobility professionals: 'National, regional & local authorities (Ministry of Infrastructure & Environment, Ministry of Economic Affairs, provinces, smart cities)'",
+   "audienceItem": "d3ed69af-56d3-4dac-b5bc-f41b7d9388a4",
+   "problems": [
+    "cadence in app is annual; organiser says biennial (0250b98a)",
+    "2024 edition 0bfb874d has no dates"
+   ]
+  },
+  {
+   "id": "c0feae25-ce8f-4dd2-8184-a9511f54e9df",
+   "name": "MILESTONE TECHNOLOGY DAY BENELUX",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "cdf3756e-8d89-4668-ad00-70e045f6d1d8",
+    "datesChecked": "not_on_page",
+    "note": "Milestone events page (cdf3756e) lists nothing; 2026 page 462cd13b"
+   },
+   "website": {
+    "value": "https://cloud.mail.milestonesys.com/Technology-Day-Benelux-2026",
+    "item": "462cd13b-1412-4ba2-83e7-88471a96b986",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "462cd13b-1412-4ba2-83e7-88471a96b986"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 462cd13b, cdf3756e"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drone_autonomy",
+     "security_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "wrong:4 speaker rows at 2026 and 2 at 2025 cite pages of other events (see problems)"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "security professionals and partners: 'Join us for Milestone Technology Day 2026 Benelux'",
+   "audienceItem": "462cd13b-1412-4ba2-83e7-88471a96b986",
+   "problems": [
+    "2026 edition 1a1cc74e: speaker rows Paul Dortmans (proof 7dbbaaa7 = Milestone Police Summit 2025), Barry Norton (f5a091c7 = Technology Day Romania 2025), David Short and Thomas Bille (67b62c05 = Benelux 2025 page) hold the right people (all four are on the 2026 agenda 462cd13b) but cite the wrong page",
+    "2025 edition d572e2a5: Paul Dortmans (7dbbaaa7, Police Summit 2025) and Barry Norton (f5a091c7, Romania 2025) are not on the Benelux 2025 page 67b62c05; these two rows do not hold up",
+    "2026 agenda has a FlytBase (us) drone demo; no research row written for it"
+   ]
+  },
+  {
+   "id": "f6b49632-2a72-4dba-9bc9-119b38236d6d",
+   "name": "NL Drone Dag",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "41a21248-2faf-4e52-b5e5-10db2107e362",
+    "datesChecked": "not_on_page",
+    "note": "pages checked: 41a21248, 0c7be994, 6b39a9a2; ADW now runs inside Intertraffic, next Intertraffic is Mar 2028"
+   },
+   "website": {
+    "value": "https://www.intertraffic.com/amsterdam/nl-dronedag",
+    "item": "0c7be994-4b65-4a1a-8989-9b543e983d39",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "irregular",
+    "basis": "editions",
+    "item": "74d1ce21-d3a0-49c4-a94a-8b4ba8ece950"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 41a21248, 0c7be994"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 2
+    },
+    "topics": [
+     "drones",
+     "docked_drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Municipality of Amsterdam",
+     "Port of Rotterdam Authority",
+     "Province of Noord-Holland",
+     "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+     "Safety Region Amsterdam-Amstelland"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Province of Noord-Holland",
+      "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+      "Safety Region Amsterdam-Amstelland"
+     ]
+    }
+   },
+   "audience": "public and private parties in the Dutch drone sector: 'Tijdens de NL Drone dag gaan publieke en private partijen met elkaar in gesprek'",
+   "audienceItem": "41a21248-2faf-4e52-b5e5-10db2107e362",
+   "problems": [
+    "2024 edition (3rd, 18 Apr 2024 at Amsterdam Drone Week) was missing: added (fed14d1b-c9ee-4c52-a684-a40bf774c515)",
+    "cadence in app is annual; editions 2024 and 2026 only, 2025 skipped because ADW was postponed"
+   ]
+  },
+  {
+   "id": "8f28f236-35d9-4ec7-9699-c29ffe237bc4",
+   "name": "eRIC",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "049e31a8-9914-435b-9d4f-157058053473",
+    "datesChecked": "not_on_page",
+    "note": "no edition in the window: next is 17 to 18 May 2028 (in app 6d2a2b39-5bca-4e19-b475-b39a9e3d37b6)"
+   },
+   "website": {
+    "value": "https://www.exporic.nl/",
+    "item": "6cac0e64-c6fb-492c-8dd3-3ec939c274cc",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "words",
+    "item": "e8e3fdd8-c54b-4c4b-b8d8-4e77f2ead31e"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 049e31a8, f4e61c44"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Genetec"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Genetec"
+    ],
+    "checked": "wrong:proof page d25406df is the exhibitor entry on exporic.nl with no year; it does not show 2026 rather than 2028"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Ministry of Defence",
+     "Municipality of Haarlemmermeer",
+     "Netherlands Institute for Public Safety (NIPV)",
+     "Netherlands Police",
+     "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+     "Royal Netherlands Marechaussee",
+     "Safety Region Brabant-Zuidoost",
+     "Safety Region Utrecht",
+     "Safety Region Zeeland",
+     "Safety and Health Region Gelderland-Midden",
+     "Water board De Stichtse Rijnlanden"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Ministry of Defence",
+      "Netherlands Institute for Public Safety (NIPV)",
+      "Netherlands Police",
+      "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+      "Royal Netherlands Marechaussee",
+      "Safety Region Utrecht"
+     ]
+    }
+   },
+   "audience": "the whole safety chain: 'Het is het multidisciplinaire vakevenement waar brandweer, politie, zorg, rijkswaterstaat, defensie en crisismanagement elkaar ontmoeten.'",
+   "audienceItem": "049e31a8-9914-435b-9d4f-157058053473",
+   "problems": [
+    "2028 edition 6d2a2b39 is stored in Enschede; the organiser moves eRIC to EXPO Greater Amsterdam from 2028 (049e31a8, f4e61c44)",
+    "cadence in app is annual; biennial ('tweejaarlijkse', e8e3fdd8)",
+    "Genetec exhibitor row (pending) at 2026 rests on a yearless exhibitor entry"
+   ]
+  },
+  {
+   "id": "f7982c34-403d-449a-bc26-46c80a943e0c",
+   "name": "congres crisisbeheersing",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "c22450f5-5b6b-4dc3-adaa-f6c097487733",
+    "year": 2027,
+    "start": "2027-05-19",
+    "end": "2027-05-19",
+    "city": null,
+    "item": "a0269a6b-c4b4-4db5-93aa-5c321059e30f",
+    "datesChecked": "match",
+    "note": "'Het Congres Crisisbeheersing wordt in 2027 gehouden op woensdag 19 mei.' No city on the page"
+   },
+   "website": {
+    "value": "https://nipv.nl/evenement/congres-crisisbeheersing-2026/",
+    "item": "a0269a6b-c4b4-4db5-93aa-5c321059e30f",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "a0269a6b-c4b4-4db5-93aa-5c321059e30f"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: a0269a6b, bdb4cd2a"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Municipality of Alkmaar",
+     "Municipality of Den Haag",
+     "Municipality of Dordrecht",
+     "Municipality of Gooise Meren",
+     "Municipality of Rotterdam",
+     "Netherlands Institute for Public Safety (NIPV)",
+     "Netherlands Police",
+     "Safety Region Amsterdam-Amstelland",
+     "Safety Region Groningen",
+     "Safety Region Limburg-Noord",
+     "Safety Region Utrecht",
+     "Safety Region Zaanstreek-Waterland"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Municipality of Den Haag",
+      "Netherlands Institute for Public Safety (NIPV)",
+      "Netherlands Police",
+      "Safety Region Amsterdam-Amstelland",
+      "Safety Region Groningen",
+      "Safety Region Limburg-Noord",
+      "Safety Region Utrecht",
+      "Safety Region Zaanstreek-Waterland"
+     ]
+    }
+   },
+   "audience": "professionals in risk and crisis management: 'werkzaam zijn op het brede terrein van de risico- en crisisbeheersing'",
+   "audienceItem": "a0269a6b-c4b4-4db5-93aa-5c321059e30f",
+   "problems": [
+    "a WebFetch look at a0269a6b on 20 Nov read '26 mei' for 2027; the saved text and Firecrawl both say 19 mei. Keep 19 May, recheck before the report"
+   ]
+  },
+  {
+   "id": "5318feab-7f52-4943-b4c3-6f1c9664fb70",
+   "name": "BRANNVESENKONFERANSEN",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "added",
+    "edition": "685b4bab-1953-4f10-8ea4-b18cc6f14018",
+    "year": 2027,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "19df0501-0270-4721-9d17-626819a3e0ab",
+    "datesChecked": "not_on_page",
+    "note": "DSB page names 'Brannvesenkonferansen 2027' (diversity prize); no date or place yet"
+   },
+   "website": {
+    "value": "https://www.dsb.no/kurs-og-konferanser/brannvesenkonferansen-2026/",
+    "item": "c89eb536-85d7-49f9-90a1-e183069912ab",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "19df0501-0270-4721-9d17-626819a3e0ab"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: c89eb536, 2b0e8179, 19df0501"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "County Governor of Nordland",
+     "Midt-Hedmark brann- og redningsvesen IKS",
+     "Norwegian Directorate for Civil Protection (DSB)",
+     "Norwegian Police Security Service (PST)",
+     "Ofoten brann og redning IKS",
+     "Trøndelag brann- og redningstjeneste IKS"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Norwegian Directorate for Civil Protection (DSB)",
+      "Norwegian Police Security Service (PST)",
+      "Ofoten brann og redning IKS"
+     ]
+    }
+   },
+   "audience": "Norway's fire and rescue services and DSB: 'Årets konferanse handler om brann- og redningsvesenet og Totalforsvarsåret 2026'",
+   "audienceItem": "c89eb536-85d7-49f9-90a1-e183069912ab",
+   "problems": [
+    "new 2027 edition 685b4bab got city Gardermoen from the series; the page names no city: clear it"
+   ]
+  },
+  {
+   "id": "a7601adc-1cc7-4fc9-b132-147c07755015",
+   "name": "Droner som trussel eller mulighet",
+   "verdict": "one_off",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "5b3b9e04-13bc-40e3-87b2-7af9527be432",
+    "datesChecked": "not_on_page",
+    "note": "NTNU events page lists no 2027 fagdag; the drone theme was the 2026 fagdag's subject"
+   },
+   "website": {
+    "value": "https://www.ntnu.no/samfunnssikkerhet/fagdag",
+    "item": "0ca25f4d-eefb-42d3-8b9c-b9fdfa9f4137",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "one_off",
+    "basis": "editions",
+    "item": "0ca25f4d-eefb-42d3-8b9c-b9fdfa9f4137"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 0ca25f4d, 5b3b9e04"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 9
+    },
+    "topics": [
+     "drones",
+     "counter_drone",
+     "security_drones",
+     "public_safety_drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Avinor",
+     "Midt-Norge 110 Emergency Centre",
+     "Norwegian Defence Materiel Agency",
+     "Trøndelag brann- og redningstjeneste IKS"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Avinor",
+      "Midt-Norge 110 Emergency Centre",
+      "Norwegian Defence Materiel Agency"
+     ]
+    }
+   },
+   "audience": "NTNU research groups and partners: 'NTNU Samfunnssikkerhet inviterer medlemmer i satsingsområdets tematiske forskergrupper, samarbeidspartnere og andre interesserte til fagdag.'",
+   "audienceItem": "0ca25f4d-eefb-42d3-8b9c-b9fdfa9f4137",
+   "problems": [
+    "series is named after the 2026 theme of NTNU Samfunnssikkerhet's fagdag; the fagdag itself may recur with other themes (a search snippet says 'Vi arrangerer årlig fagdag', not in the saved text)"
+   ]
+  },
+  {
+   "id": "58b80dac-c613-416c-a098-06c0e0300929",
+   "name": "EIT Urban Mobility North Summit",
+   "verdict": "closed",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "7772f96f-2226-4c7c-967f-b9d9fe9b3d2e",
+    "datesChecked": "not_on_page",
+    "note": "'Due to limited capacity, this event is invitation-only.'"
+   },
+   "website": {
+    "value": "https://www.eiturbanmobility.eu/events/eit-urban-mobility-north-summit-2026/",
+    "item": "7772f96f-2226-4c7c-967f-b9d9fe9b3d2e",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "fad581c0-7053-42b5-b6cf-2a1c70780e07"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 7772f96f"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "city officials, public transport authorities and mobility companies: 'By connecting city officials, PTAs, mobility companies, researchers and entrepreneurs from across Northern Europe'",
+   "audienceItem": "7772f96f-2226-4c7c-967f-b9d9fe9b3d2e",
+   "problems": [
+    "invitation-only urban mobility summit; low fit",
+    "Milestone rows hold: Hafnia page 743d643b and the organiser agenda 7772f96f both name Roland Harwood and Anna Kazarian"
+   ]
+  },
+  {
+   "id": "edbf36e6-d40c-4ed9-8ea5-dd23a8c7c207",
+   "name": "Fagforbundets årlige brannkonferanse",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "ca134e51-119f-4015-bf22-eb8c9dd2a023",
+    "datesChecked": "not_on_page",
+    "note": "pages checked: ca134e51, 11f2344a (NBRF)"
+   },
+   "website": {
+    "value": "https://www.fagforbundet.no/a/387579/brannkonferansen-2026/",
+    "item": "342201e3-5127-4cc0-a71f-a9d98e7f6e8e",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "ca134e51-119f-4015-bf22-eb8c9dd2a023"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: ca134e51, 11f2344a"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Bjørnafjorden brann- og redningsvesen",
+     "Drammensregionens Brannvesen IKS",
+     "Kristiansandsregionen brann og redning IKS",
+     "Nedre Romerike brann- og redningsvesen IKS",
+     "Rogaland brann og redning IKS",
+     "Trøndelag brann- og redningstjeneste IKS"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Kristiansandsregionen brann og redning IKS",
+      "Nedre Romerike brann- og redningsvesen IKS"
+     ]
+    }
+   },
+   "audience": "union members in fire and rescue: 'Brannkonferansen er en faglig møteplass for medlemmer i brann- og redningstjenesten.'",
+   "audienceItem": "11f2344a-deb0-45a2-bea6-3033f23c362c",
+   "problems": [
+    "2026 edition 8b8c6371 is stored 17 to 19 Mar; the conference is 18 to 19 Mar, 17 Mar is the NBRF annual meeting (11f2344a)",
+    "2025 edition 87703498 (24 to 26 Mar, Harstad) has the 2026 page as website; a search snippet of the 2025 page says '25-26 mars i Harstad', recheck",
+    "union conference for members; exhibitors present"
+   ]
+  },
+  {
+   "id": "f102b688-f341-44d5-849b-dc302f29bc41",
+   "name": "Redningskonferansen",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "8a246409-c944-4240-a0fc-cf394605d7f2",
+    "datesChecked": "not_on_page",
+    "note": "pages checked: 8a246409, bb15c1ba (programme site)"
+   },
+   "website": {
+    "value": "https://www.hovedredningssentralen.no/redningskonferansen-2026nar-handlingsplikt-moter-risiko/",
+    "item": "8a246409-c944-4240-a0fc-cf394605d7f2",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "4dc6a0ec-d92b-43f3-9789-4300fb59b321"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 8a246409, bb15c1ba"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Agder Police District",
+     "Innlandet Police District",
+     "Joint Rescue Coordination Centre (JRCC Norway)",
+     "Norwegian Coast Guard",
+     "Red Cross Rescue Corps",
+     "Voluntary Rescue Organisations' Forum (FORF)"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Agder Police District",
+      "Norwegian Coast Guard",
+      "Red Cross Rescue Corps"
+     ]
+    }
+   },
+   "audience": "emergency services, volunteers and the armed forces: 'der nødetater, frivillige organisasjoner, Forsvaret og andre sentrale beredskapsaktører møtes'",
+   "audienceItem": "8a246409-c944-4240-a0fc-cf394605d7f2",
+   "problems": [
+    "2025 edition was missing (this caused the biennial flag): added 9c434063-ee30-4eb7-a434-0b89c3fbc3f0, 1 to 2 Sep 2025",
+    "new 2025 edition got city Gardermoen from the series; the page says Thon Hotel Oslo Airport, no city: clear or confirm"
+   ]
+  },
+  {
+   "id": "246981fb-d46c-4dc8-9188-1b915334b27a",
+   "name": "Unmanned Nordic Conference",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "4735b17e-01a5-47aa-958e-5526219c5795",
+    "year": 2027,
+    "start": "2027-02-16",
+    "end": "2027-02-17",
+    "city": "Oslo",
+    "item": "5283c45f-2b99-498a-9d7e-419ca5efe710",
+    "datesChecked": "match",
+    "note": "'UNC2027 – Unmanned Nordic Conference 16–17 February 2027'; venue Microsoft, Oslo added"
+   },
+   "website": {
+    "value": "https://events.uasnorway.no/events/unc-2027",
+    "item": "5283c45f-2b99-498a-9d7e-419ca5efe710",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "5a9e3c66-0c36-473d-a7ab-896aaa1cae27"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "search index shows a 'Call for speakers' button on events.uasnorway.no/events/unc-2027 and a LinkedIn post; neither is in the saved text (5283c45f), so not loaded"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 28
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Avinor",
+     "Norwegian Police Service",
+     "Swedish Police Authority"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Avinor",
+      "Norwegian Police Service",
+      "Swedish Police Authority"
+     ]
+    }
+   },
+   "audience": "drone, energy, infrastructure and public safety professionals: 'UNC2027 and Nordic Utility Summit are designed for professionals working with drones, energy, infrastructure, technology, public safety, emergency preparedness, regulation and operational development.'",
+   "audienceItem": "5283c45f-2b99-498a-9d7e-419ca5efe710",
+   "problems": [
+    "the 2026 edition 943daf52 uses the 2027 page as website"
+   ]
+  },
+  {
+   "id": "8a857b05-f7e0-4e7b-93c1-560a5c4831dc",
+   "name": "Air Rescue Forum",
+   "verdict": "one_off",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "218049d1-c918-427f-84f5-1e838e4dadbc",
+    "datesChecked": "not_on_page",
+    "note": "only the first edition (I Ogólnopolska, 8 Apr 2026) found"
+   },
+   "website": {
+    "value": "https://www.gov.pl/web/kwpsp-olsztyn/i-ogolnopolskie-air-rescue-forum-2026--konferencja",
+    "item": "218049d1-c918-427f-84f5-1e838e4dadbc",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "one_off",
+    "basis": "editions",
+    "item": "218049d1-c918-427f-84f5-1e838e4dadbc"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 218049d1"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Olsztyn Regional Police HQ",
+     "Olsztyn Regional State Fire Service HQ",
+     "State Fire Service Headquarters",
+     "Warmian-Masurian Border Guard Division",
+     "Warmian-Masurian Voivodeship Office"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Olsztyn Regional Police HQ",
+      "Olsztyn Regional State Fire Service HQ",
+      "State Fire Service Headquarters",
+      "Warmian-Masurian Border Guard Division"
+     ]
+    }
+   },
+   "audience": "uniformed services, the army and aviation bodies: 'pośród których byli prelegenci, przedstawiciele służb mundurowych, Wojska Polskiego, podmiotów i instytucji oraz zaproszeni goście'",
+   "audienceItem": "218049d1-c918-427f-84f5-1e838e4dadbc",
+   "problems": [
+    "one_off on present evidence only: the name 'I Ogólnopolska' implies a series; whole conference was on drones (BSP); recheck spring 2027"
+   ]
+  },
+  {
+   "id": "67d3b8b2-88d7-4954-86c3-4a4c559d52b2",
+   "name": "Azyl EXPO",
+   "verdict": "one_off",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "71b32b6e-03d4-4d37-96fe-68756c6191cf",
+    "datesChecked": "not_on_page",
+    "note": "organiser site shows only the 2026 recap"
+   },
+   "website": {
+    "value": "https://azylexpo.pl/",
+    "item": "71b32b6e-03d4-4d37-96fe-68756c6191cf",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "one_off",
+    "basis": "editions",
+    "item": "f6aaa4aa-5e11-468f-9602-33bb07d3f9d7"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 71b32b6e, f6aaa4aa"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 1
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "City of Łódź",
+     "Police General Headquarters",
+     "Poznań Regional State Fire Service HQ",
+     "Łódzki wschodni County",
+     "Łódź Regional State Fire Service HQ",
+     "Łódź Voivodeship",
+     "Łódź Voivodeship Office"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Police General Headquarters",
+      "Łódź Voivodeship Office"
+     ]
+    }
+   },
+   "audience": "civil protection, civil defence and medical rescue: 'Targi i Kongres Ochrony Ludności, Obrony Cywilnej, Bezpieczeństwa i Ratownictwa Medycznego'",
+   "audienceItem": "71b32b6e-03d4-4d37-96fe-68756c6191cf",
+   "problems": [
+    "one_off on present evidence only: 2026 was 'pierwsza edycja' (f6aaa4aa) with 70 exhibitors; recheck for a 2027 date"
+   ]
+  },
+  {
+   "id": "972ae5d9-027c-459c-8aad-b13904ccbf03",
+   "name": "Bezpieczeństwo Nowych Technologii",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "cc48ebd9-b98c-4c2d-b002-104ac9730a51",
+    "datesChecked": "not_on_page",
+    "note": "no VIII edition found; VII was 25 Sep 2026 in Katowice (9dd3af3e, cc48ebd9)"
+   },
+   "website": {
+    "value": "https://cnbop.pl/v-konferencja-bezpieczenstwo-nowych-technologii/",
+    "item": "30c53b2e-ff30-4d8c-87cf-14bf0d842023",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "irregular",
+    "basis": "editions",
+    "item": "9dd3af3e-0a04-48a8-8c60-0c5d36343721"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: cc48ebd9, 9dd3af3e"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Komenda Miejska Państwowej Straży Pożarnej w Krakowie"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Komenda Miejska Państwowej Straży Pożarnej w Krakowie"
+     ]
+    }
+   },
+   "audience": "researchers and fire protection practitioners: 'Cykl konferencji od samego początku, w zamyśle jej organizatorów i partnerów, ma stwarzać okazję do prezentacji i upowszechniania aktualnych wyników badań'",
+   "audienceItem": "30c53b2e-ff30-4d8c-87cf-14bf0d842023",
+   "problems": [
+    "the VII edition (25 Sep 2026, MCK Katowice, within Kongres Nowej Mobilności) is not in the app; the app's 2026 edition c684fa21 is the VI edition (Józefów)",
+    "2025 edition 3b059af0: organiser row for Rafał Kochańczyk (Police General Headquarters) cites 1c1ba0e3, a Gazeta Policyjna page about Defence24 Days / InfoSecurity24Day 2025, not this conference: row does not hold up",
+    "2025 edition 3b059af0: organiser row for Wojciech Kruczek cites a name in a committee list on 30c53b2e; role doubtful"
+   ]
+  },
+  {
+   "id": "99ef922b-0035-472e-aeec-6de834925bf4",
+   "name": "InfoSecurity24 Day",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "ad53c46f-ccc9-45f5-a2b7-100833334f01",
+    "datesChecked": "not_on_page",
+    "note": "event site still shows 6 to 7 May 2026; Defence24 Days 2027 is 28 to 29 Apr 2027 (5bfba6c4), InfoSecurity24 Day 2027 not announced"
+   },
+   "website": {
+    "value": "https://infosecurity24day.pl/",
+    "item": "ad53c46f-ccc9-45f5-a2b7-100833334f01",
+    "status": "wrong_in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "words",
+    "item": "533ae149-86fd-4053-988f-78cb8b9075d9"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: ad53c46f, 533ae149"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Border Guard Headquarters",
+     "Central Bureau of Investigation of the Police",
+     "Ministry of the Interior and Administration",
+     "Police General Headquarters",
+     "State Fire Service Headquarters"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Border Guard Headquarters",
+      "Central Bureau of Investigation of the Police",
+      "Police General Headquarters",
+      "State Fire Service Headquarters"
+     ]
+    }
+   },
+   "audience": "public administration, uniformed services and the military: 'Wydarzenie stanowi doskonałą okazję do wymiany doświadczeń przez specjalistów, przedstawicieli samorządu, świata polityki, nauki, służb mundurowych i wojska.'",
+   "audienceItem": "ad53c46f-ccc9-45f5-a2b7-100833334f01",
+   "problems": [
+    "website in app was an InfoSecurity24 news article; event site infosecurity24day.pl added",
+    "2025 edition was missing: added c8b36585-f287-4ed6-ae75-684a61a827b8 (no dates on the page)",
+    "held alongside Defence24 Days at the same venue and dates; the two series overlap in speakers"
+   ]
+  },
+  {
+   "id": "384959bd-3567-4770-ad69-adfc2324b53c",
+   "name": "Kongres Obrony Cywilnej",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "3be4d32b-308a-441b-8cf1-becd90ad261b",
+    "datesChecked": "not_on_page",
+    "note": "pages checked: f58a1b57, 3be4d32b, a994a8ff"
+   },
+   "website": {
+    "value": null,
+    "item": "",
+    "status": "none_found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "3be4d32b-308a-441b-8cf1-becd90ad261b"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: f58a1b57, 3be4d32b"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "State Fire Service Headquarters"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "State Fire Service Headquarters"
+     ]
+    }
+   },
+   "audience": "government, local authorities, uniformed services and business: 'Kongres zgromadzi przedstawicieli administracji rządowej i samorządowej, służb mundurowych (straży pożarnej, policji, straży granicznej, wojska), sektora prywatnego oraz środowisk eksperckich.'",
+   "audienceItem": "f58a1b57-3b7e-4a30-8114-cba152a3e280",
+   "problems": [
+    "no organiser website found (organiser Zarząd Targów Warszawskich, per a994a8ff); only partner and listing pages",
+    "2026 organiser presence of State Fire Service Headquarters rests on its seat on the programme council ('Rada Programowa', f58a1b57), not on organising",
+    "not the same event as the Kraków congress 'Bezpieczna Polska i Obywatele' (kongresoc.pl)"
+   ]
+  },
+  {
+   "id": "7fa19f7e-5242-490b-9117-28067feec676",
+   "name": "MILESTONE TECHNOLOGY DAY POLAND",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "cdf3756e-8d89-4668-ad00-70e045f6d1d8",
+    "datesChecked": "not_on_page",
+    "note": "Milestone events page lists nothing"
+   },
+   "website": {
+    "value": "https://cloud.mail.milestonesys.com/milestone-technology-day-poland-2026?epslanguage=en",
+    "item": "22e6c6a6-18f3-4edb-b650-a408e8a78b01",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "22e6c6a6-18f3-4edb-b650-a408e8a78b01"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 22e6c6a6"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [
+     "Milestone Systems"
+    ],
+    "checked": "wrong:speaker rows cite pages of other events; one 2026 row not on the 2026 page (see problems)"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "security professionals and integrators: 'a premier technology event bringing together security professionals, business leaders, integrators, and partners'",
+   "audienceItem": "22e6c6a6-18f3-4edb-b650-a408e8a78b01",
+   "problems": [
+    "2026 edition 5a0f5187: Michal Hillel row (proof f5a091c7 = Technology Day Romania 2025) is not on the 2026 page 22e6c6a6: does not hold up; Thomas Bille row cites the Benelux 2025 page 67b62c05 but he is on 22e6c6a6 (right person, wrong page)",
+    "2025 edition edb562ec: Borislava Kenarova, Michal Hillel, Barry Norton (f5a091c7, Romania 2025), Florian Leibovici (7dbbaaa7, Police Summit 2025), David Short and Thomas Bille (67b62c05, Benelux 2025) are all on the Poland 2025 page e6b87794, so the people are right but the proof pages are wrong"
+   ]
+  },
+  {
+   "id": "cfd6d443-a7b2-4979-bef0-539aa83bbc93",
+   "name": "POLSECURE",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "70063c4a-74aa-4f50-a58b-1ab4e21f3f95",
+    "datesChecked": "not_on_page",
+    "note": "no edition in the window: 'kolejna edycja targów POLSECURE odbędzie się w 2028 roku' (not loaded, outside window)"
+   },
+   "website": {
+    "value": "https://www.targikielce.pl/polsecure",
+    "item": "70063c4a-74aa-4f50-a58b-1ab4e21f3f95",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "70063c4a-74aa-4f50-a58b-1ab4e21f3f95"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 70063c4a"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "TPI"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Border Guard Headquarters",
+     "Police General Headquarters",
+     "Polish Medical Air Rescue (LPR)",
+     "State Fire Service Headquarters"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Border Guard Headquarters",
+      "Police General Headquarters",
+      "State Fire Service Headquarters"
+     ]
+    }
+   },
+   "audience": "the public security sector: 'wydarzenie, które po raz kolejny zgromadziło kluczowych uczestników systemu bezpieczeństwa'",
+   "audienceItem": "70063c4a-74aa-4f50-a58b-1ab4e21f3f95",
+   "problems": [
+    "cadence in app is annual; biennial (2024, 2026, next 2028)"
+   ]
+  },
+  {
+   "id": "01c92cd4-f335-463c-bad2-29ea4410c247",
+   "name": "SAWO",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "acc1c7d7-e56a-407c-9c3e-9548ec098de4",
+    "datesChecked": "not_on_page",
+    "note": "no edition in the window: 'SAWO 2028 is comming!' (spring 2028, in app 0a91e934)"
+   },
+   "website": {
+    "value": "https://targisawo.pl/en/",
+    "item": "acc1c7d7-e56a-407c-9c3e-9548ec098de4",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "acc1c7d7-e56a-407c-9c3e-9548ec098de4"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: acc1c7d7"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Poznań Regional State Fire Service HQ",
+     "State Fire Service Headquarters"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "State Fire Service Headquarters"
+     ]
+    }
+   },
+   "audience": "occupational safety, rescue and fire protection: 'wyjątkowa platforma łącząca producentów, dystrybutorów oraz ekspertów z branży BHP, ratownictwa i ochrony przeciwpożarowej'",
+   "audienceItem": "ec9d134a-ff55-47cc-b542-32e99701ab7a",
+   "problems": [
+    "the 2026 edition (14 to 16 Apr 2026, 285 exhibitors from 30 countries) was missing: added a0305b26-590b-4602-ac85-65580a9b76f9 with a fire service stand and one attendee (Pending review)",
+    "cadence in app is annual (audit said irregular): biennial 2024, 2026, 2028",
+    "2024 edition 532606a8 has no dates and an MTP news article as website"
+   ]
+  },
+  {
+   "id": "31afeead-edde-4e7c-800d-29ca88fb8af1",
+   "name": "BALTEXPO",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "53418901-0b2d-4d5a-8e78-9d4ea12fd695",
+    "year": 2027,
+    "start": "2027-10-05",
+    "end": "2027-10-07",
+    "city": "Gdańsk",
+    "item": "1e71e85d-d911-43a8-98a1-291fc55a64ae",
+    "datesChecked": "match",
+    "note": "'5 - 7.10.2027', AMBEREXPO Gdańsk"
+   },
+   "website": {
+    "value": "https://baltexpo.eu/",
+    "item": "1e71e85d-d911-43a8-98a1-291fc55a64ae",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "1e71e85d-d911-43a8-98a1-291fc55a64ae"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 1e71e85d"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "TPI"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "maritime and naval industry: 'Międzynarodowe Targi Morskie i Militarne' (search snippet; saved page gives dates and venue only)",
+   "audienceItem": "1e71e85d-d911-43a8-98a1-291fc55a64ae",
+   "problems": [
+    "cadence in app is annual; biennial by editions (2025, 2027)",
+    "maritime and military fair; low fit for public safety"
+   ]
+  },
+  {
+   "id": "f71633f7-db6b-4a64-b789-4e6d9618cb58",
+   "name": "Defence24 Days",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "76bd8cc7-a7b4-4efe-a1d2-1d9a6f038271",
+    "year": 2027,
+    "start": "2027-04-28",
+    "end": "2027-04-29",
+    "city": "Warszawa",
+    "item": "5bfba6c4-577c-47cf-9184-163a8cf0346d",
+    "datesChecked": "match",
+    "note": "'Warszawa / PGE Narodowy / April 28-29, 2027'"
+   },
+   "website": {
+    "value": "https://defence24days.com/",
+    "item": "5bfba6c4-577c-47cf-9184-163a8cf0346d",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "5bfba6c4-577c-47cf-9184-163a8cf0346d"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 5bfba6c4"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 3
+    },
+    "topics": [
+     "drones"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Border Guard Headquarters",
+     "Ministry of the Interior and Administration",
+     "Police General Headquarters",
+     "State Fire Service Headquarters"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Border Guard Headquarters",
+      "Police General Headquarters",
+      "State Fire Service Headquarters"
+     ]
+    }
+   },
+   "audience": "policy makers, military and experts: 'The unique selection of guests and panelists – policy makers, military and experts – will provide a unique opportunity to exchange views and present positions.'",
+   "audienceItem": "5bfba6c4-577c-47cf-9184-163a8cf0346d",
+   "problems": []
+  },
+  {
+   "id": "052fb94e-0418-4d82-9b17-f25e014896b6",
+   "name": "EXPO-GAS",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "38a10a26-66d2-4802-8500-f137f429b7df",
+    "year": 2027,
+    "start": "2027-04-21",
+    "end": "2027-04-22",
+    "city": "Kielce",
+    "item": "37554b0b-2cf5-42d4-ad3f-7214afb72d3f",
+    "datesChecked": "match",
+    "note": "'on 21–22 April 2027, EXPO Kielce will become the meeting place for the gas sector'"
+   },
+   "website": {
+    "value": "https://www.targikielce.pl/en/expo-gas",
+    "item": "37554b0b-2cf5-42d4-ad3f-7214afb72d3f",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "biennial",
+    "basis": "editions",
+    "item": "37554b0b-2cf5-42d4-ad3f-7214afb72d3f"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 37554b0b"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": [
+     "Navigate"
+    ]
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "the gas industry: 'attracting market leaders, experts, investors, and designers of modern technologies'",
+   "audienceItem": "37554b0b-2cf5-42d4-ad3f-7214afb72d3f",
+   "problems": [
+    "cadence in app is annual; biennial (2025, 2027)",
+    "gas industry fair, not public safety; low fit"
+   ]
+  },
+  {
+   "id": "1078ec14-ced2-473c-b97d-fcbfeb55c1a1",
+   "name": "Kongres Bezpieczeństwo Polski",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "dc39a2c1-10fe-4776-9020-b1b9695d628a",
+    "year": 2027,
+    "start": "2027-05-17",
+    "end": "2027-05-18",
+    "city": "Rzeszów-Jasionka",
+    "item": "",
+    "datesChecked": "not_on_page",
+    "note": "live site banner reads '17-18 MAJA 2027 RZESZÓW - JASIONKA' (looked at, 20 Nov); both saved copies of the home page (c2ef5517, 3986233f) hold a speaker biography instead, so the date is not proven by a saved page"
+   },
+   "website": {
+    "value": "https://bezpieczenstwopolskie.pl/program/",
+    "item": "f4ebe5e2-cf21-47ab-b92f-398e9c8c307c",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "fc1f6660-9869-47d2-8e0d-bd61382346de"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "site has 'Informacje dla prelegentów' only; pages checked: f4ebe5e2, fc1f6660"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 4
+    },
+    "topics": [
+     "drones",
+     "counter_drone"
+    ]
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Bieszczady Border Guard Division",
+     "Border Guard Headquarters",
+     "Central Cybercrime Bureau",
+     "City of Radom",
+     "City of Rzeszów",
+     "City of Warsaw",
+     "Lower Silesian Voivodeship",
+     "Ministry of the Interior and Administration",
+     "Podlaskie Voivodeship Office",
+     "Polish Airports State Enterprise (PPL)",
+     "Rzeszów Regional Police HQ",
+     "Rzeszów Regional State Fire Service HQ",
+     "State Fire Service Headquarters",
+     "Subcarpathian Voivodeship",
+     "Subcarpathian Voivodeship Office"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Bieszczady Border Guard Division",
+      "Border Guard Headquarters",
+      "Rzeszów Regional Police HQ",
+      "Rzeszów Regional State Fire Service HQ",
+      "State Fire Service Headquarters"
+     ]
+    }
+   },
+   "audience": "security, defence and local government: 'Uroczyste otwarcie Kongresu Bezpieczeństwo Polski & Smart City Forum'",
+   "audienceItem": "f4ebe5e2-cf21-47ab-b92f-398e9c8c307c",
+   "problems": [
+    "2027 edition dc39a2c1 has no website and its dates are not proven by a saved page",
+    "the organiser also runs 'Total Security', the autumn edition of the congress (Warsaw, 21 to 22 Oct 2026, fc1f6660); not in the app as such",
+    "2025 edition eaa279e2 has a start date (11 Jun) but no end date"
+   ]
+  },
+  {
+   "id": "28ca08a8-e207-47a4-9762-c8f96d56f6b3",
+   "name": "MSPO",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "6705a4f3-6db2-43ee-8031-e3aaa9027881",
+    "year": 2027,
+    "start": "2027-08-31",
+    "end": "2027-09-03",
+    "city": "Kielce",
+    "item": "ae715bd8-88e1-4b2a-9f2e-cc110bcc5d93",
+    "datesChecked": "match",
+    "note": "'From 31 August to 3 September 2027, Expo Kielce will once again be the centre of the global defence industry'"
+   },
+   "website": {
+    "value": "https://www.targikielce.pl/mspo",
+    "item": "eae74ff1-4de9-4b54-aef7-9cec9b99287d",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "ae715bd8-88e1-4b2a-9f2e-cc110bcc5d93"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: ae715bd8"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [],
+    "tier12": {
+     "next": [],
+     "last": []
+    }
+   },
+   "audience": "the defence industry and armed forces: 'MSPO will bring together manufacturers of weapons and military equipment, armed forces representatives'",
+   "audienceItem": "ae715bd8-88e1-4b2a-9f2e-cc110bcc5d93",
+   "problems": [
+    "defence fair; low fit for public safety"
+   ]
+  },
+  {
+   "id": "184eb3fa-3a72-4417-83f7-627528995b0f",
+   "name": "FALEX",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "not_announced",
+    "edition": null,
+    "year": null,
+    "start": null,
+    "end": null,
+    "city": null,
+    "item": "b08da9d5-cfc3-4a54-8ac6-75908f537c78",
+    "datesChecked": "not_on_page",
+    "note": "pages checked: 9a1ec09a, b08da9d5"
+   },
+   "website": {
+    "value": null,
+    "item": "",
+    "status": "none_found"
+   },
+   "cadence": {
+    "value": null,
+    "basis": null,
+    "item": "",
+    "note": "not proven"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: 9a1ec09a, b08da9d5"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Municipality of Vila do Bispo",
+     "National Emergency and Civil Protection Authority",
+     "National Maritime Authority"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Municipality of Vila do Bispo",
+      "National Emergency and Civil Protection Authority",
+      "National Maritime Authority"
+     ]
+    }
+   },
+   "audience": "fire brigades from across Portugal: 'Esta edição do FALEX contou com a participação de Corpos de Bombeiros de diferentes pontos do país'",
+   "audienceItem": "b08da9d5-cfc3-4a54-8ac6-75908f537c78",
+   "problems": [
+    "a cliff rescue training exercise run by the municipality (3rd edition 2026), not a conference or fair; low fit",
+    "years of the 1st and 2nd editions not found, so cadence is not proven"
+   ]
+  },
+  {
+   "id": "354aa06d-0ac5-48ab-a5fb-5ae97a058e23",
+   "name": "Portugal Smart Cities Summit",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "1083d825-8021-42bd-b56a-3ae5657bf03e",
+    "year": 2027,
+    "start": "2027-05-04",
+    "end": "2027-05-06",
+    "city": "Lisboa",
+    "item": "d3cb4fc9-bea9-47ac-b554-59e989a2b129",
+    "datesChecked": "match",
+    "note": "'4 a 6 de maio de 2027'"
+   },
+   "website": {
+    "value": "https://portugalsmartcities.fil.pt/",
+    "item": "d3cb4fc9-bea9-47ac-b554-59e989a2b129",
+    "status": "in_app"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "d3cb4fc9-bea9-47ac-b554-59e989a2b129"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: d3cb4fc9"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "not_checked",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Directorate-General for Reintegration and Prison Services",
+     "Intermunicipal Community of Lezíria do Tejo",
+     "Intermunicipal Community of Médio Tejo",
+     "Intermunicipal Community of Oeste",
+     "Municipality of Alcobaça",
+     "Municipality of Alenquer",
+     "Municipality of Amadora",
+     "Municipality of Arganil",
+     "Municipality of Arruda dos Vinhos",
+     "Municipality of Barreiro",
+     "Municipality of Batalha",
+     "Municipality of Bombarral",
+     "Municipality of Cadaval",
+     "Municipality of Caldas da Rainha",
+     "Municipality of Castro Marim",
+     "Municipality of Coimbra",
+     "Municipality of Fundão",
+     "Municipality of Leiria",
+     "Municipality of Lisbon",
+     "Municipality of Loures",
+     "Municipality of Lourinhã",
+     "Municipality of Mafra",
+     "Municipality of Matosinhos",
+     "Municipality of Oeiras",
+     "Municipality of Peniche",
+     "Municipality of Porto",
+     "Municipality of Seixal",
+     "Municipality of Sobral de Monte Agraço",
+     "Municipality of São João da Madeira",
+     "Municipality of Viana do Castelo",
+     "Municipality of Viseu",
+     "Municipality of Ílhavo",
+     "Municipality of Óbidos"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "Municipality of Lourinhã"
+     ]
+    }
+   },
+   "audience": "companies, municipalities and public administration: 'O Portugal Smart Cities Summit reúne durante três dias: Empresas e Startups; Municípios e Administração Pública'",
+   "audienceItem": "d3cb4fc9-bea9-47ac-b554-59e989a2b129",
+   "problems": [
+    "2025 and 2026 editions carry a 2025 press release PDF (e36ed129) as website"
+   ]
+  },
+  {
+   "id": "0b36d937-f90a-4193-8cee-9e6a73192cc2",
+   "name": "SEGUREX",
+   "verdict": "target",
+   "duplicateOf": null,
+   "next": {
+    "status": "in_app",
+    "edition": "2d6739ca-57df-4e35-a073-f4f78ae916c3",
+    "year": 2027,
+    "start": "2027-10-26",
+    "end": "2027-10-28",
+    "city": "Lisboa",
+    "item": "aee69a2c-a38a-49fb-8b84-af0944bf5bda",
+    "datesChecked": "match",
+    "note": "'O Segurex regressa em 2027 e realizar-se-á de 26 a 28 de outubro.'"
+   },
+   "website": {
+    "value": "https://segurex.fil.pt/",
+    "item": "ad6e393a-2106-4288-b307-dcdd1a54a860",
+    "status": "found"
+   },
+   "cadence": {
+    "value": "annual",
+    "basis": "editions",
+    "item": "aee69a2c-a38a-49fb-8b84-af0944bf5bda"
+   },
+   "cfs": {
+    "status": "none_found",
+    "url": null,
+    "deadline": null,
+    "item": "",
+    "note": "pages checked: ad6e393a, aee69a2c"
+   },
+   "agenda": {
+    "next": "not_published",
+    "last": "published",
+    "droneSessions": {
+     "next": 0,
+     "last": 0
+    },
+    "topics": []
+   },
+   "partners": {
+    "next": [],
+    "last": []
+   },
+   "priorityPartners": {
+    "next": [],
+    "last": [],
+    "checked": "ok"
+   },
+   "accounts": {
+    "next": [],
+    "last": [
+     "Directorate-General for Reintegration and Prison Services",
+     "Municipality of Lisbon",
+     "National Emergency and Civil Protection Authority",
+     "National Republican Guard",
+     "Public Security Police",
+     "Secretariat-General of the Ministry of Internal Administration",
+     "Tax and Customs Authority"
+    ],
+    "tier12": {
+     "next": [],
+     "last": [
+      "National Emergency and Civil Protection Authority",
+      "National Republican Guard",
+      "Public Security Police"
+     ]
+    }
+   },
+   "audience": "security professionals, civil protection, fire brigades and police: 'O salão é visitado por profissionais de segurança, diretores de operações, facilities managers, municípios, entidades públicas, proteção civil, bombeiros, forças de segurança'",
+   "audienceItem": "ad6e393a-2106-4288-b307-dcdd1a54a860",
+   "problems": [
+    "2027 edition had no website: segurex.fil.pt added (Pending review)"
+   ]
+  }
+ ]
+}

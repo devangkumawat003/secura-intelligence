@@ -31,6 +31,7 @@ import type { PresenceRole } from "@/modules/events";
 
 type Person = { fullName: string; title?: string; titleWords?: string; role: string; topic?: string; /** the page that names this person, when not the event page */ item?: string; /** S-local-63: the words naming the person and showing the role (on `item` or the event's pages) */ words?: string };
 type Ev = { key: string; item: string; name: string; join?: boolean; year?: number; start?: string; end?: string; city?: string; country?: string; role?: string; words?: string; booth?: string; people?: Person[]; status?: string; /** second pages for the same edition (presence words or names may be there) */ otherItems?: string[]; /** the page says the partner itself presents (a "presenter" presence) */ partnerPresents?: boolean; /** a distinct event whose name scores close to another series: always its own series */ newSeries?: boolean; /** the same event as this existing series (exact series name), named differently on this page */ joinSeries?: string };
+const SPEAKER_ROLES = new Set<string>(["speaker", "panellist"]);
 const [file = "", ...flags] = process.argv.slice(2);
 const WRITE = flags.includes("--write");
 if (!file) throw new Error("usage: load-partner-events.mts <docs/research/partners/<partner>-events.json> [--write]");
@@ -274,7 +275,8 @@ for (const e of data.events) {
     }
     if (!x.appearance) { say(`    ${what}`); tally.contactsOnly++; continue; }
     if (!x.proof) { say(`    SKIP appearance ${x.p.fullName}: appearance words not on the page`); tally.skipped++; continue; }
-    const { error } = await db.rpc("add_appearance", { p_person_id: personId, p_edition_id: editionId, p_role: x.appearance, p_topic: x.p.topic || undefined, p_source_item_id: x.proof.item, p_words: x.proof.words, p_review_status: "pending" });
+    const { error } = await db.rpc("add_appearance", { p_person_id: personId, p_edition_id: editionId, p_role: x.appearance, p_topic: x.p.topic || undefined, p_source_item_id: x.proof.item, p_words: x.proof.words, // Owner, 19 Nov 2026: scraped speaker lists are accepted as they load, no Keep step.
+    p_review_status: SPEAKER_ROLES.has(x.appearance) ? "kept" : "pending" });
     if (!error) bump(tally.appearances, x.appearance);
     say(error ? `    FAIL appearance ${x.p.fullName}: ${error.message}` : `    ADDED appearance ${x.p.fullName} as ${x.appearance} (pending review) · "${x.proof.words.slice(0, 70)}"`);
   }

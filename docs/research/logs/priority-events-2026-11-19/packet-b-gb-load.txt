@@ -1,0 +1,103 @@
+## DRY RUN
+DRY RUN
+event bapco26: "BAPCO" 2026  (no dates on the page)
+event ems25: "European EMS Congress" 2025 Stockholm 2025-06-02→2025-06-04
+event ers25: "Emergency Robotics Summit 2025" 2025 Bury 2025-04-26→2025-04-27
+event ers26: "Emergency Robotics Summit 2026" 2026 Bury 2026-04-29→2026-04-30
+person Andrew Tye: new @ Thames Valley Police as "GIS product Lead" · verified now
+person Andrew Willis: new @ Dorset & Wiltshire Fire and Rescue Service as "Operational Communications Manager" · verified now
+person Chris Philpott: new @ National Police Chiefs' Council as "Assistant Chief Officer, Director of Resources & Enabling Services" · verified now
+person Andy Cunningham: new @ National Police Chiefs' Council as "NPCC/ESN NEAT" · verified now
+person Dave Minty: new @ National Police Chiefs' Council as "NPCC/ESN NEAT" · verified now
+person Heidi Clevett: new @ Maritime and Coastguard Agency as "Head of Technical Infrastructure" · verified now
+person John Black: EXISTS → link @ Home Office as "Programme Director, ESMCP" · verified now
+person Kay Grubb: new @ Home Office as "Programme Director" · verified now
+person Nick Sutton: new @ Scottish Ambulance Service as "Strategic Operations Manager" · verified now
+person Tony Blaker: EXISTS → link @ Merseyside Police as "QPM" · verified now
+person Stephen Russell: new @ Warwickshire Police as "Director of Data, Strategy & Technology" · verified now
+person Jack Stabler: new @ Cumbria Constabulary as "Roads Policing Inspector" · verified now
+person Lee Skelton: new @ Cumbria Constabulary as "Chief Inspector" · verified now
+person Brittany Farthing: new @ East of England Ambulance Service NHS Trust as "Clinical Lead for Stroke Video Triage" · verified now
+person Phil Elvidge: new @ East of England Ambulance Service NHS Trust as "ePCR Clinical Lead" · verified now
+person David Williams: new @ North West Ambulance Service NHS Trust as "Resilience Manager" · verified now
+person Jason Somerville: new @ South Central Ambulance Service NHS Foundation Trust as "AACE CIO Group" · verified now
+person James Ward: new @ Scottish Ambulance Service as "Medical Director" · not verified (page older or undated)
+person Dave Bywater: new @ Scottish Ambulance Service as "Lead Consultant Paramedic" · not verified (page older or undated)
+person Paul Gowens: new @ Scottish Ambulance Service as "Associate Director, Research and Innovation" · not verified (page older or undated)
+person Claire Greenhill: new @ Scottish Ambulance Service as "Special Operations Manager" · not verified (page older or undated)
+person Lee Newman: new @ London Fire Brigade as "Station Officer" · verified now
+appearance tye @ bapco26 as speaker: Bringing maps inside: GIS for safer buildings everywhere · "Speaker - Andrew Tye - name"
+appearance willis @ bapco26 as speaker: session with Ericsson and Cumbria Police (Theatre B) · "Speaker - Andrew Willis - name"
+appearance philpott @ bapco26 as speaker: The Future of Public Contact · "Speaker - Chris Philpott - name"
+appearance cunningham @ bapco26 as speaker: NPCC/ESN NEAT · "Speaker - Andy Cunningham - name"
+appearance minty @ bapco26 as speaker: NPCC/ESN NEAT · "Speaker - Dave Minty - name"
+appearance clevett @ bapco26 as speaker: HM Coastguard technical infrastructure · "Speaker - Heidi Clevett - name"
+appearance black @ bapco26 as speaker: ESN programme update, a year on from the Mobile Services and User Services contracts · "Speaker - John Black - name"
+appearance grubb @ bapco26 as speaker: Reforming Police Procurement - Police Efficiency and Collaboration Programme · "Speaker - Kay Grubb - name"
+appearance sutton @ bapco26 as speaker: Coordinates and Context: Responding to emergency calls · "Speaker - Nick Sutton - name"
+appearance blaker @ bapco26 as speaker: Collaborating with the private sector · "Speaker - Tony Blaker - name"
+appearance russell @ bapco26 as speaker: Scaling AI in Policing: From pilot to production across UK policing · "Speaker - Stephen Russell - name"
+appearance stabler @ bapco26 as speaker: Geospatial Intelligence in Public Safety · "Speaker - Jack Stabler - name"
+appearance skelton @ bapco26 as speaker: session with Ericsson and Dorset & Wiltshire Fire & Rescue · "Speaker - Lee Skelton - name"
+appearance farthing @ bapco26 as speaker: stroke video triage · "Speaker - Brittany Farthing - name"
+appearance elvidge @ bapco26 as speaker: ePCR · "Speaker - Phil Elvidge - name"
+appearance dwilliams @ bapco26 as speaker: resilience · "Speaker - David Williams - name"
+appearance somerville @ bapco26 as speaker: AACE CIO Group · "Speaker - Jason Somerville - name"
+appearance ward @ ems25 as speaker: congress faculty member · "James Ward Title: Scottish Ambulance Service Medical Director" (words around the name on the person's page)
+appearance bywater @ ems25 as speaker: congress faculty member · "Dave Bywater Title: Lead Consultant Paramedic" (words around the name on the person's page)
+appearance gowens @ ems25 as speaker: congress faculty member · "Paul Gowens Title: Prof. QAM, FCPara, MSc, PGCert, DipIMC. Associate D" (words around the name on the person's page)
+appearance greenhill @ ems25 as speaker: congress faculty member · "Claire Greenhill Title: Special Operations Manager" (words around the name on the person's page)
+appearance newman @ ers25 as organiser: one of the brains behind UKERRO, the summit organiser · "Lee Newman, Drone Operator at London Fire Brigade and one of the brain"
+appearance newman @ ers26 as organiser: co-founder of UKERRO, the summit organiser · "Lee Newman, a Station Officer at London Fire Brigade and Co-founder of"
+
+## WRITE
+WRITE
+FOUND event 2026
+FOUND event 2025 · dates 2025-06-02→2025-06-04
+FOUND event 2025 · dates 2025-04-26→2025-04-27
+FOUND event 2026 · dates 2026-04-29→2026-04-30
+ADDED Andrew Tye @ Thames Valley Police as "GIS product Lead" (verified now)
+ADDED Andrew Willis @ Dorset & Wiltshire Fire and Rescue Service as "Operational Communications Manager" (verified now)
+ADDED Chris Philpott @ National Police Chiefs' Council as "Assistant Chief Officer, Director of Resources & Enabling Services" (verified now)
+ADDED Andy Cunningham @ National Police Chiefs' Council as "NPCC/ESN NEAT" (verified now)
+ADDED Dave Minty @ National Police Chiefs' Council as "NPCC/ESN NEAT" (verified now)
+ADDED Heidi Clevett @ Maritime and Coastguard Agency as "Head of Technical Infrastructure" (verified now)
+LINKED John Black (existing contact) · already works @ Home Office
+ADDED Kay Grubb @ Home Office as "Programme Director" (verified now)
+ADDED Nick Sutton @ Scottish Ambulance Service as "Strategic Operations Manager" (verified now)
+LINKED Tony Blaker (existing contact) · already works @ Merseyside Police
+ADDED Stephen Russell @ Warwickshire Police as "Director of Data, Strategy & Technology" (verified now)
+ADDED Jack Stabler @ Cumbria Constabulary as "Roads Policing Inspector" (verified now)
+ADDED Lee Skelton @ Cumbria Constabulary as "Chief Inspector" (verified now)
+ADDED Brittany Farthing @ East of England Ambulance Service NHS Trust as "Clinical Lead for Stroke Video Triage" (verified now)
+ADDED Phil Elvidge @ East of England Ambulance Service NHS Trust as "ePCR Clinical Lead" (verified now)
+ADDED David Williams @ North West Ambulance Service NHS Trust as "Resilience Manager" (verified now)
+ADDED Jason Somerville @ South Central Ambulance Service NHS Foundation Trust as "AACE CIO Group" (verified now)
+ADDED James Ward @ Scottish Ambulance Service as "Medical Director"
+ADDED Dave Bywater @ Scottish Ambulance Service as "Lead Consultant Paramedic"
+ADDED Paul Gowens @ Scottish Ambulance Service as "Associate Director, Research and Innovation"
+ADDED Claire Greenhill @ Scottish Ambulance Service as "Special Operations Manager"
+ADDED Lee Newman @ London Fire Brigade as "Station Officer" (verified now)
+ADDED appearance tye @ bapco26 as speaker (pending review)
+ADDED appearance willis @ bapco26 as speaker (pending review)
+ADDED appearance philpott @ bapco26 as speaker (pending review)
+ADDED appearance cunningham @ bapco26 as speaker (pending review)
+ADDED appearance minty @ bapco26 as speaker (pending review)
+ADDED appearance clevett @ bapco26 as speaker (pending review)
+ADDED appearance black @ bapco26 as speaker (pending review)
+ADDED appearance grubb @ bapco26 as speaker (pending review)
+ADDED appearance sutton @ bapco26 as speaker (pending review)
+ADDED appearance blaker @ bapco26 as speaker (pending review)
+ADDED appearance russell @ bapco26 as speaker (pending review)
+ADDED appearance stabler @ bapco26 as speaker (pending review)
+ADDED appearance skelton @ bapco26 as speaker (pending review)
+ADDED appearance farthing @ bapco26 as speaker (pending review)
+ADDED appearance elvidge @ bapco26 as speaker (pending review)
+ADDED appearance dwilliams @ bapco26 as speaker (pending review)
+ADDED appearance somerville @ bapco26 as speaker (pending review)
+ADDED appearance ward @ ems25 as speaker (pending review) (words around the name on the person's page)
+ADDED appearance bywater @ ems25 as speaker (pending review) (words around the name on the person's page)
+ADDED appearance gowens @ ems25 as speaker (pending review) (words around the name on the person's page)
+ADDED appearance greenhill @ ems25 as speaker (pending review) (words around the name on the person's page)
+ADDED appearance newman @ ers25 as organiser (pending review)
+ADDED appearance newman @ ers26 as organiser (pending review)

@@ -44,6 +44,8 @@ export {
   getContactSummaryText,
   getCountrySummaryText,
   getEventWhyGo,
+  getEventSynopses,
+  type EventSynopsisText,
   personalFieldsOn,
   type AccountBriefText,
   type CountrySummaryText,

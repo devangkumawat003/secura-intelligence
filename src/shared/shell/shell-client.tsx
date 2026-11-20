@@ -7,7 +7,7 @@ import { useAssistantPanel } from "@/shared/ui/assistant-panel";
 import { V7_FOOTER, V7_NAV, isActive, sectionFor, type V7NavItem } from "./nav-v7";
 import { setScopeCountry } from "./scope-actions";
 import { Chevron, Icon } from "./icons";
-import { CountBadge, kitStyles } from "@/shared/kit";
+import { CountBadge, LinkPending, kitStyles, useReportPending } from "@/shared/kit";
 import s from "./shell.module.css";
 
 const MobileNav = createContext<{ open: boolean; setOpen: (v: boolean) => void }>({ open: false, setOpen: () => undefined });
@@ -69,6 +69,7 @@ function NavLink({ item, pathname, count }: { item: V7NavItem; pathname: string;
       {item.icon ? <Icon name={item.icon} /> : null}
       <span className={s.navLabel}>{item.label}</span>
       <NavCountBadge count={count} warn={item.href === "/review"} />
+      <LinkPending />
     </Link>
   );
 }
@@ -93,6 +94,7 @@ function NavTree({ item, pathname, count }: { item: V7NavItem; pathname: string;
           {(item.children ?? []).map((c) => (
             <Link key={c.href} href={c.href} className={s.subLink} aria-current={pathname === c.href || pathname.startsWith(`${c.href}/`) ? "page" : undefined}>
               {c.label}
+              <LinkPending />
             </Link>
           ))}
         </div>
@@ -140,6 +142,8 @@ export function SidebarFooterNavStatic({ counts, pathname = "" }: { counts?: Rec
 export function ScopeMenu({ current, countries }: { current: string | null; countries: Array<{ code: string; name: string }> }) {
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
+  // The shell's bar and dim while every list reloads for the new country (nav-pending.tsx).
+  useReportPending(pending);
   const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -201,6 +205,7 @@ export function SectionCrumb() {
       ) : (
         <Link href={sec.href} style={{ color: "var(--muted)", textDecoration: "none" }}>
           {sec.label}
+          <LinkPending />
         </Link>
       )}
     </nav>

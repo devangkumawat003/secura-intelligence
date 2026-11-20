@@ -2,7 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Database } from "@/shared/db/types";
-import { MAX_ROWS, selectAll } from "@/shared/paging";
+import { MAX_ROWS, inChunks, selectIn } from "@/shared/paging";
 import { LEAD_STATES, NOT_LISTED_MISSING, type LeadState } from "../rules/board-column";
 import type { LeadMissingPart } from "../rules/qualification";
 import { LEAD_STATUSES } from "../rules/vocab";
@@ -59,11 +59,8 @@ export async function readLeadStandings(db: Db, accountIds?: readonly string[]):
       if (pages.some((p) => p.length < MAX_ROWS)) break;
     }
   } else {
-    const ids = [...new Set(accountIds)];
-    for (let i = 0; i < ids.length; i += 150) {
-      const part = ids.slice(i, i + 150);
-      rows.push(...(await selectAll((from, to) => db.from("v_lead_standing").select(COLUMNS).in("account_id", part).order("account_id").range(from, to), { what: "lead standings" })));
-    }
+    // 150 ids a request, four chunks at a time (S-local-95: was one chunk after another).
+    rows.push(...(await selectIn(accountIds, (part, from, to) => db.from("v_lead_standing").select(COLUMNS).in("account_id", part).order("account_id").range(from, to), { what: "lead standings" })));
   }
   return new Map(z.array(standingRow).parse(rows).map((r) => [r.account_id, toStanding(r)]));
 }
@@ -75,12 +72,11 @@ export function missingOf(standings: ReadonlyMap<string, LeadStanding>, accountI
 
 /** Open leads (MQL) that have a Champion Brief, by lead id (for the next best action). */
 export async function leadsWithBrief(db: Db, leadIds: readonly string[]): Promise<Set<string>> {
-  const out = new Set<string>();
-  const ids = [...new Set(leadIds)];
-  for (let i = 0; i < ids.length; i += 150) {
-    const { data, error } = await db.from("lead").select("id, brief_id").in("id", ids.slice(i, i + 150));
+  // 150 ids a request, four at a time (S-local-95). One row per lead id, so a chunk never passes 1,000 rows.
+  const rows = await inChunks(leadIds, async (part) => {
+    const { data, error } = await db.from("lead").select("id, brief_id").in("id", part);
     if (error) throw new Error(`Could not load the lead briefs: ${error.message}`);
-    for (const l of data ?? []) if (l.brief_id) out.add(l.id);
-  }
-  return out;
+    return data ?? [];
+  });
+  return new Set(rows.flatMap((l) => (l.brief_id ? [l.id] : [])));
 }

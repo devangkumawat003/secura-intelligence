@@ -27,3 +27,12 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 9 | EU Office in Kosovo, US and UK embassy pages on drone donations | Not searched directly; only press copies saved | Models and values of donated drones |
 | 10 | Correctional service, ambulance, Prishtina airport | Not reached | Drone and counter-drone use |
 | 11 | Job ads | Not searched | Drone pilot posts at the police or AME |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why not fetched | What it would give |
+| --- | --- | --- | --- |
+| E1 | kosovopolice.com item on the Director General at the IACP conference (2025 or 2026) | HTTP 403, no Wayback copy | Delegation names and the year |
+| E2 | aksp-ks.net NewsArticle 885 | Redirect loop; Firecrawl error | Kosovo Academy for Public Safety conference news |
+| E3 | x.com/Kosovo_Police, x.com/dogana_e and the Kosovo Police Facebook page | Social media, not collected | Police and customs staff at events (kosovo-online cites Facebook as its source) |
+| E4 | AKSP 5th international scientific conference on public safety, 19 to 20 Nov 2026 [`7f50f08f`] | Call for papers only; programme not yet published | Speakers from the police, AME and customs |

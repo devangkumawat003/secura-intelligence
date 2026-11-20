@@ -1,0 +1,27 @@
+DRY RUN
+event aic26: "North America/Europe Airport Issues Conference" 2026 Prague 2026-10-04→2026-10-06
+event icar26: "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)" 2026 Innsbruck 2026-10-06→2026-10-10
+person Radomir Lasak: new @ Prague Airport as "CEO" · verified now
+person Martin Kučera: EXISTS → link @ Prague Airport as "Board member, Aviation Operations and Safety" · verified now
+person Soňa Hykyšová: new @ Prague Airport as "Director of Environment, Sustainability and ESG" · verified now
+person Jan Hepnar: new @ Mountain Rescue Service of the Czech Republic as "HSCR" · verified now
+appearance hepnar @ icar26 as speaker: Integration of Geodata and Technologies · "Jan Hepnar/HSCR"
+appearance lasak @ aic26 as speaker: Opening · "Radomir Lasak CEO Prague Airport"
+appearance kucera @ aic26 as speaker: Session 6: The Intelligent Airport Ecosystem · "Martin Kučera Board member, Aviation Operations and Safety, Prague Air"
+appearance hykys @ aic26 as speaker: Session 10: Sustainability Pathways · "Soňa Hykyšová Director of Environment, Sustainability, and ESG, Prague"
+presence Prague Airport @ aic26 as organiser: "October 4-6, 2026, and hosted by Prague Airport."
+presence Prague Airport @ aic26 as sponsor: "ponsored by the Greater Orlando Aviation Authority & Prague Airport"
+
+WRITE
+FOUND event 2026 · dates 2026-10-04→2026-10-06
+FOUND event 2026 · dates 2026-10-06→2026-10-10
+ADDED Radomir Lasak @ Prague Airport as "CEO" (verified now)
+LINKED Martin Kučera (existing contact) · already works @ Prague Airport
+ADDED Soňa Hykyšová @ Prague Airport as "Director of Environment, Sustainability and ESG" (verified now)
+ADDED Jan Hepnar @ Mountain Rescue Service of the Czech Republic as "HSCR" (verified now)
+ADDED appearance hepnar @ icar26 as speaker (pending review)
+ADDED appearance lasak @ aic26 as speaker (pending review)
+ADDED appearance kucera @ aic26 as speaker (pending review)
+ADDED appearance hykys @ aic26 as speaker (pending review)
+ADDED presence Prague Airport @ aic26 as organiser (pending review)
+ADDED presence Prague Airport @ aic26 as sponsor (pending review)

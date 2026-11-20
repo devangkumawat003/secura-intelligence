@@ -38,6 +38,26 @@ export type AutoAcceptSkip =
   | "not_an_agency";
 
 /**
+ * S-local-102 (owner decision 27): private security company types whose suggestions the Auto-accept job may accept.
+ * These firms run the docks themselves. Security systems integrators and fire and security firms often sell docks
+ * to their clients, so their dock facts stay in the Review queue for a person (the remediation rule of 19 Nov 2026:
+ * a company's suggestions about its products or someone else's dock are never accepted automatically).
+ */
+export const AUTO_ACCEPT_COMPANY_TYPES: readonly string[] = [
+  "security_guarding",
+  "security_monitoring",
+  "drone_security_operator",
+  "aviation_security",
+  "close_protection",
+];
+
+/** Agencies and parent bodies always; a company only with an operating private security type. */
+export function autoAcceptsAccount(kind: string | null | undefined, agencyType: string | null | undefined): boolean {
+  if (kind === "agency" || kind === "parent_body") return true;
+  return kind === "enterprise" && !!agencyType && AUTO_ACCEPT_COMPANY_TYPES.includes(agencyType);
+}
+
+/**
  * Owner policy. Changed only by an owner decision.
  * - 19 Nov 2026 (remediation plan Phase 7): dock facts and name links were left to a person.
  * - 19 Nov 2026, later (owner: "let them make mistakes … then we can manually undo them"): docks and name links are

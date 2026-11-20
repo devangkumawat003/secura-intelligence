@@ -6,6 +6,7 @@ import { serverEnv } from "@/shared/server-env";
 import { createAdminClient } from "@/shared/supabase/admin";
 import { companyRecords, crmRecordText, crmRecordTitle, CRM_RECORD_TYPE_WORDS, dealNeedsFetch, hasContactDetails, isEmailRecord, recordFromFlytForce, recordNeedsSave, type CrmRecord } from "../rules/crm-records";
 import { McpClient, withRetry } from "./mcp-client";
+import { isTrackedAccountKind } from "@/shared/tracked-kinds";
 
 /**
  * FlytForce calls, meetings and deal notes as Primary sources (owner decisions 19 Nov 2026, S-local-82/85). Read-only:
@@ -70,7 +71,8 @@ async function linkedAgencies(db: JobDb, only: string[] | null): Promise<Company
   for (const raw of rows ?? []) {
     const r = linkRow.safeParse(raw);
     // Scope (owner, 19 Nov 2026): agency facts only, so only companies linked to an agency account are read.
-    if (!r.success || !r.data.account || r.data.account.kind !== "agency" || r.data.account.merged_into_id) continue;
+    // Owner, 20 Nov 2026 (decision 27): private security companies too, same rules (facts and job roles, never emails).
+    if (!r.success || !r.data.account || !isTrackedAccountKind(r.data.account.kind) || r.data.account.merged_into_id) continue;
     out.set(`${r.data.crm_id}|${r.data.account_id}`, { crmId: r.data.crm_id, accountId: r.data.account_id, accountName: r.data.account.canonical_name });
   }
   return [...out.values()];

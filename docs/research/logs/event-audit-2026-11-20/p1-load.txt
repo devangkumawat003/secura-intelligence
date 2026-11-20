@@ -1,0 +1,173 @@
+### at dry
+DRY RUN
+event dvd27: "DroneVation & Defence" 2027 Wien 2027-05-20→2027-05-20
+### be dry
+DRY RUN
+event dh27: "DroneHorizon" 2027 Hamburg (no dates on the page)
+event ps25: "Police Summit 2025: A 360° View on the Future of Policing" 2025 Brussels 2025-09-17→2025-09-17
+person Pascale Philips: new @ Police zone Antwerpen (5345) as "undefined" · not verified (page older or undated)
+appearance philips @ ps25 as speaker: CAMeleonx Antwerp: Agile Surveillance on the Move · "CAMeleonx Antwerp: Agile Surveillance on the Move
+Pascale Philips (Pol"
+### au dry
+DRY RUN
+event sec27: "Security Exhibition & Conference" 2027 Sydney 2027-08-25→2027-08-27
+### be dry 2
+DRY RUN
+event dh27: "DroneHorizon" 2027 Hamburg (no dates on the page)
+event ps25: "Police Summit 2025: A 360° View on the Future of Policing" 2025 Brussels 2025-09-17→2025-09-17
+presence Police zone Antwerpen (5345) @ ps25 as presenter: "CAMeleonx Antwerp: Agile Surveillance on the Move
+Pascale Philips (Pol"
+### at write
+WRITE
+ADDED event DroneVation & Defence 2027 · dates 2027-05-20→2027-05-20
+### be write
+WRITE
+ADDED event DroneHorizon 2027
+FOUND event 2025 · dates 2025-09-17→2025-09-17
+ADDED presence Police zone Antwerpen (5345) @ ps25 as presenter (pending review)
+### au write
+WRITE
+ADDED event Security Exhibition & Conference 2027 · dates 2027-08-25→2027-08-27
+### partner dedrone dry
+DRY RUN
+partner Dedrone → account [18a82cf4-b3b0-4ece-a0c6-df63f1967622]
+SKIP event hemus26: "HEMUS 2026" not on page f70799a4 or its second pages
+
+DRY RUN SUMMARY: 1 editions in the file · would load 0 (new series 0, joined an existing series 0) · presences 0 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+### partner senhive dry
+DRY RUN
+partner Senhive → account [a9bb7245-c163-437d-88c8-8783bba2e5a0]
+event ps25: "Police Summit 2025: A 360° View on the Future of Policing" 2025 Brussels, BE (no dates) · page 7dbbaaa7 · joins series "Police Summit : A 360° View on the Future of Policing" (named in the file)
+  presence Senhive as presenter · page 7dbbaaa7: "SENID+ in Action: Enhancing Airspace Safety for Police Zones / Bjorn Geuns (Senh"
+  person Bjorn Geuns: NEW contact @ Senhive · appears as speaker: SENID+ in Action: Enhancing Airspace Safety for Police Zones · page 7dbbaaa7
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Police Summit : A 360° View on the Future of Policing) · presences presenter 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner milestone-bss dry
+DRY RUN
+partner Milestone Systems → account [475e953a-89be-4257-8883-2706ef89c5c3]
+event bss26: "Bulgarian Security Summit" 2026 Sofia, BG (no dates) · page e9ac68ed · joins series "Bulgarian Security Summit" (named in the file)
+  presence Milestone Systems as presenter · page e9ac68ed: "opened by the keynote of Milestone Systems CTO Andrew Burnett on making the righ"
+  person Andrew Burnett: EXISTS at Milestone Systems [7e50748d-24ef-472b-a6de-7b7e665d15ea] → link · appears as speaker: keynote: making the right choices in the AI era · page e9ac68ed
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Bulgarian Security Summit) · presences presenter 1 · people 0 new, 1 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner dedrone dry 2
+DRY RUN
+partner Dedrone → account [18a82cf4-b3b0-4ece-a0c6-df63f1967622]
+event hemus26: "HEMUS 2026" 2026 Пловдив, BG (no dates) · page 49b94783 · joins series "Хемус" (named in the file)
+  presence Dedrone as exhibitor · page f70799a4: "Dedrone GmbH (Dedrone by Axon) Bulgaria 3 L3"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Хемус) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner dedrone write
+WRITE
+partner Dedrone → account [18a82cf4-b3b0-4ece-a0c6-df63f1967622]
+FOUND event hemus26: Хемус 2026 [ff166543-1e3a-4528-a94c-285165a45be2] · from "HEMUS 2026"
+  ADDED presence Dedrone as exhibitor · page f70799a4: "Dedrone GmbH (Dedrone by Axon) Bulgaria 3 L3" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Хемус) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner senhive write
+  ADDED presence Senhive as presenter · page 7dbbaaa7: "SENID+ in Action: Enhancing Airspace Safety for Police Zones / Bjorn Geuns (Senh" (pending review)
+  CREATE person Bjorn Geuns → [6f7bead7-bd08-4068-92e4-e9eb2ef2bea7] @ Senhive · page 7dbbaaa7
+    ADDED appearance Bjorn Geuns as speaker (pending review) · "SENID+ in Action: Enhancing Airspace Safety for Police Zones
+Bjorn Geu"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Police Summit : A 360° View on the Future of Policing) · presences presenter 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner milestone-bss write
+FOUND event bss26: Bulgarian Security Summit 2026 [84d893c4-8e77-43c7-9d1e-03769ba29d93] · from "Bulgarian Security Summit"
+  ADDED presence Milestone Systems as presenter · page e9ac68ed: "opened by the keynote of Milestone Systems CTO Andrew Burnett on making the righ" (pending review)
+  LINK person Andrew Burnett → [7e50748d-24ef-472b-a6de-7b7e665d15ea] (already at Milestone Systems)
+    ADDED appearance Andrew Burnett as speaker (pending review) · "opened by the keynote of Milestone Systems CTO Andrew Burnett on makin"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Bulgarian Security Summit) · presences presenter 1 · people 0 new, 1 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### details dry
+DATES 2026: would set 2026-06-06–2026-06-06
+
+Dates: 1 editions would be dated · 0 differ from the app's date (left as is)
+
+16 details · 16 pass the checks · 0 organisers linked to an account · 0 skipped · dry run (add --write)
+### details write
+DATES 2026: set 2026-06-06–2026-06-06
+
+Dates: 1 editions dated · 0 differ from the app's date (left as is)
+
+16 details · 16 pass the checks · 0 organisers linked to an account · 0 skipped · 16 written Pending review
+### partner dji-bss dry
+event bss26: "Bulgarian Security Summit" 2026 Sofia, BG (no dates) · page 25d39d89 · joins series "Bulgarian Security Summit" (named in the file)
+  presence DJI as exhibitor · page 25d39d89: "DJI · China · Manufacturer, Software Development"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Bulgarian Security Summit) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner milestone-bss dry
+event bss26: "Bulgarian Security Summit" 2026 Sofia, BG (no dates) · page 25d39d89 · joins series "Bulgarian Security Summit" (named in the file)
+  presence Milestone Systems as exhibitor · page 25d39d89: "Milestone Systems · Italy · Software Development"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Bulgarian Security Summit) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner dji-bss write
+  ADDED presence DJI as exhibitor · page 25d39d89: "DJI · China · Manufacturer, Software Development" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Bulgarian Security Summit) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner milestone-bss write
+  ADDED presence Milestone Systems as exhibitor · page 25d39d89: "Milestone Systems · Italy · Software Development" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Bulgarian Security Summit) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+SET cadence MILESTONE XPERIENCE DAYS Middle East in Dubai → annual (editions)
+SET cadence World Police Summit → annual (editions)
+SET cadence Intersec → annual (words)
+SET cadence INTERPOL European Regional Conference → annual (editions)
+SET cadence Konferenciji menadžerskog nivoa o promociji i jačanju centara za policijsku saradnju → one_off (words)
+SET cadence DroneVation & Defence → annual (editions)
+SET cadence Netzwerk Symposium BergRETTUNG → annual (editions)
+SET cadence RETTER Messe → biennial (editions)
+SKIP cadence [p1-cadence.json] Österreichische Städtetag: words not on page 4d1978b1: "Die alljährliche Fachausstellung des Städtetags"
+SET cadence MILESTONE XPERIENCE DAYS SOUTH PACIFIC → annual (editions)
+SET cadence Security Exhibition & Conference → annual (editions)
+SET cadence Ceremonija primopredaje specijalizirane opreme za obuku pilota dronova → one_off (words)
+SET cadence SiZco → annual (editions)
+SET cadence Conférence nationale des Chefs de corps → irregular (editions)
+SET cadence DroneHorizon → annual (words)
+SET cadence Dronevision → annual (editions)
+SET cadence Fireforum Congres → biennial (words)
+SET cadence Infopol Xpo → biennial (editions)
+SET cadence Police Summit : A 360° View on the Future of Policing → irregular (editions)
+SET cadence Tien jaar UAS State Operator → one_off (words)
+SET cadence ASTRID User Days → biennial (words)
+SET cadence BEDEX → annual (editions)
+SET cadence Bulgarian Security Summit → biennial (words)
+SET cadence Conference of Directors of Prison and Probation Services → annual (words)
+SET cadence Drone Expo Summit → annual (editions)
+SET cadence Хемус → biennial (words)
+SET cadence APCO Canada → annual (words)
+SET cadence Canasa Central → annual (editions)
+SET cadence Canasa West → annual (editions)
+SET cadence Canasa East → annual (words)
+SKIP programme [p1-agenda.json] MILESTONE XPERIENCE DAYS Middle East in Dubai 2025: published but not read: not checked
+SKIP programme [p1-agenda.json] World Police Summit 2026: published programme without its page
+SET programme Intersec 2027: published, 0 drone sessions
+SKIP programme [p1-agenda.json] Intersec 2026: published but not read: not checked
+SET programme DroneVation & Defence 2027: not published
+SET programme DroneVation & Defence 2026: published, 0 drone sessions
+SET programme RETTER Messe 2027: not published
+SET programme RETTER Messe 2025: published, 17 drone sessions
+SET programme Österreichische Städtetag 2026: published, 0 drone sessions
+SET programme MILESTONE XPERIENCE DAYS SOUTH PACIFIC 2026: published, 0 drone sessions
+SET programme Security Exhibition & Conference 2027: not published
+SKIP programme [p1-agenda.json] Security Exhibition & Conference 2026: published but not read: not checked
+SKIP programme [p1-agenda.json] SiZco 2026: published but not read: not checked
+SET programme DroneHorizon 2027: not published
+SKIP programme [p1-agenda.json] DroneHorizon 2026: published but not read: not checked
+SET programme Dronevision 2026: published, 9 drone sessions
+SET programme Fireforum Congres 2026: published, 0 drone sessions
+SKIP programme [p1-agenda.json] Infopol Xpo 2026: published programme without its page
+SKIP programme [p1-agenda.json] Police Summit : A 360° View on the Future of Policing 2025: researcher found 2 drone sessions, the app holds none (load the sessions first, or they have no titles)
+SET programme ASTRID User Days 2027: not published
+SET programme ASTRID User Days 2025: not published
+SET programme BEDEX 2026: published, 1 drone sessions
+SKIP programme [p1-agenda.json] Bulgarian Security Summit 2026: published but not read: not checked
+SET programme Drone Expo Summit 2026: published, 9 drone sessions
+SET programme Хемус 2026: published, 0 drone sessions
+SET programme Canasa Central 2027: not published
+SKIP programme [p1-agenda.json] Canasa Central 2026: 0 editions of 2026 in the app
+SET programme Canasa West 2027: not published
+SKIP programme [p1-agenda.json] Canasa West 2026: 0 editions of 2026 in the app
+SET programme Canasa East 2027: not published
+SET programme Canasa East 2026: published, 0 drone sessions
+WRITE SUMMARY: 30 cadence rows, 31 programme rows · set 29 cadence, 20 programme · skipped 12 · count differences 0

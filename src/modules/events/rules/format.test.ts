@@ -17,6 +17,13 @@ describe("editionTitle", () => {
   it("does not repeat the series name", () =>
     expect(editionTitle("Commercial UAV Expo", "Commercial UAV Expo Europe 2026")).toBe("Commercial UAV Expo Europe 2026"));
   it("falls back to the series name", () => expect(editionTitle("Xponential", " ")).toBe("Xponential"));
+  it.each([
+    ["National Firefighters Congress", "Congrès national des sapeurs-pompiers 2025", "Congrès national des sapeurs-pompiers", "National Firefighters Congress 2025"],
+    ["Liechtenstein Security Day", "sicherheitstag liechtenstein", "Sicherheitstag Liechtenstein", "Liechtenstein Security Day"],
+    ["Liechtenstein Security Day", "2026", "Sicherheitstag Liechtenstein", "Liechtenstein Security Day 2026"],
+    ["Milipol Paris", "Milipol Paris 2025", null, "Milipol Paris 2025"],
+  ] as const)("English name %s with label %s (original %s) → %s", (name, label, original, expected) =>
+    expect(editionTitle(name, label, original)).toBe(expected));
 });
 
 describe("placeAndDate", () => {

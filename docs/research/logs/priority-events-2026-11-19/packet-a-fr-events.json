@@ -1,0 +1,202 @@
+{
+ "events": [
+  {
+   "key": "mil25",
+   "item": "c8672324-ded1-4ac2-86b0-c19bf1070f24",
+   "name": "MILIPOL",
+   "year": 2025,
+   "country": "FR"
+  },
+  {
+   "key": "milf26",
+   "item": "3498455e-f5ca-4f6a-9eb7-facc5642989f",
+   "name": "Milipol Forum",
+   "year": 2026,
+   "city": "Issy-les-Moulineaux",
+   "country": "FR",
+   "start": "2026-11-17",
+   "end": "2026-11-17"
+  },
+  {
+   "key": "smcl26",
+   "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676",
+   "name": "Salon des maires",
+   "year": 2026,
+   "country": "FR"
+  },
+  {
+   "key": "smcl25",
+   "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676",
+   "name": "Salon des maires",
+   "year": 2025,
+   "country": "FR"
+  },
+  {
+   "key": "cn26",
+   "item": "6ed2b87c-2568-4cc7-bbd4-203d7190c8e3",
+   "name": "Congrès national des sapeurs-pompiers",
+   "year": 2026,
+   "country": "FR",
+   "start": "2026-09-30",
+   "end": "2026-10-03"
+  },
+  {
+   "key": "cn25",
+   "item": "c81ce83d-3624-4579-8206-f7a91707bf42",
+   "name": "congrès national des sapeurs-pompiers",
+   "year": 2025,
+   "country": "FR"
+  }
+ ],
+ "people": [
+  {
+   "key": "lacour",
+   "item": "3498455e-f5ca-4f6a-9eb7-facc5642989f",
+   "name": "Stéphane LACOUR",
+   "fullName": "Stéphane Lacour",
+   "country": "FR",
+   "account": "National Police",
+   "titleWords": "Adjoint chargé de l’ordre publique à la Direction Zonale de la Police Nationale de la région Auvergne-Rhône-Alpes",
+   "title": "Deputy for public order, Zonal Directorate of the National Police, Auvergne-Rhône-Alpes",
+   "verified": false
+  },
+  {
+   "key": "mottier",
+   "item": "3498455e-f5ca-4f6a-9eb7-facc5642989f",
+   "name": "Denis MOTTIER",
+   "fullName": "Denis Mottier",
+   "country": "FR",
+   "account": "National Gendarmerie",
+   "titleWords": "Colonel commandant le groupement de gendarmerie départementale du Val d'Oise, Gendarmerie Nationale",
+   "title": "Colonel, commander of the Val-d'Oise departmental gendarmerie group",
+   "verified": false
+  },
+  {
+   "key": "nunez",
+   "item": "6ed2b87c-2568-4cc7-bbd4-203d7190c8e3",
+   "name": "Laurent Nuñez",
+   "fullName": "Laurent Nuñez",
+   "country": "FR",
+   "account": "Ministry of the Interior",
+   "titleWords": "Laurent Nuñez, ministre de l'Intérieur",
+   "title": "Minister of the Interior",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "lacour",
+   "event": "milf26",
+   "role": "panellist",
+   "topic": "Round table: La sécurité des territoires: enjeux et innovations",
+   "item": "3498455e-f5ca-4f6a-9eb7-facc5642989f",
+   "words": "11h30 : Table-ronde \"La sécurité des territoires: enjeux et innovations\" – En partenariat avec Le Hub des sécurités Modération : Judith BLANES, Rédactrice en chef adjointe Sécurité, AEF Info Denis MISTRAL, Général de corps d’armée (2S), Directeur de la stratégie du Hub des sécurités Serge BOULANGER, Directeur des entreprises et partenariats de sécurité et des armes (DEPSA) Stéphane LACOUR"
+  },
+  {
+   "person": "mottier",
+   "event": "milf26",
+   "role": "panellist",
+   "topic": "Round table: La sécurité des territoires: enjeux et innovations",
+   "item": "3498455e-f5ca-4f6a-9eb7-facc5642989f",
+   "words": "11h30 : Table-ronde \"La sécurité des territoires: enjeux et innovations\" – En partenariat avec Le Hub des sécurités Modération : Judith BLANES, Rédactrice en chef adjointe Sécurité, AEF Info Denis MISTRAL, Général de corps d’armée (2S), Directeur de la stratégie du Hub des sécurités Serge BOULANGER, Directeur des entreprises et partenariats de sécurité et des armes (DEPSA) Stéphane LACOUR, Adjoint chargé de l’ordre publique à la Direction Zonale de la Police Nationale de la région Auvergne-Rhône-Alpes Nathalie DEVILLIER, Design Authority Artificial intelligence pour le Groupe Crédit Agricole SA Denis MOTTIER"
+  },
+  {
+   "person": "nunez",
+   "event": "cn26",
+   "role": "speaker",
+   "topic": "closing speech, Mondial Secours et Protection 2026",
+   "item": "6ed2b87c-2568-4cc7-bbd4-203d7190c8e3",
+   "words": "Pour clôturer cet événement, le ministre de l’Intérieur Laurent Nuñez adresse un discours à l’ensemble des sapeurs-pompiers de France"
+  }
+ ],
+ "presences": [
+  {
+   "event": "mil25",
+   "account": "Ministry of the Interior",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "c8672324-ded1-4ac2-86b0-c19bf1070f24",
+   "words": "le ministère de l'Intérieur est présent au salon MILIPOL (Hall 5A - Emplacement 5A R155"
+  },
+  {
+   "event": "mil25",
+   "account": "National Police",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "c8672324-ded1-4ac2-86b0-c19bf1070f24",
+   "words": "Le stand du ministère de l’Intérieur - Hall 5A, emplacement 5A R155, regroupe l’ensemble des services concernés : - la Police nationale (DGPN),"
+  },
+  {
+   "event": "mil25",
+   "account": "Paris Police Prefecture",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "c8672324-ded1-4ac2-86b0-c19bf1070f24",
+   "words": "Le stand du ministère de l’Intérieur - Hall 5A, emplacement 5A R155, regroupe l’ensemble des services concernés : - la Police nationale (DGPN), - la Gendarmerie nationale (DGGN), - la préfecture de Police de Paris (PP),"
+  },
+  {
+   "event": "mil25",
+   "account": "Directorate General for Civil Security and Crisis Management",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "c8672324-ded1-4ac2-86b0-c19bf1070f24",
+   "words": "Le stand du ministère de l’Intérieur - Hall 5A, emplacement 5A R155, regroupe l’ensemble des services concernés : - la Police nationale (DGPN), - la Gendarmerie nationale (DGGN), - la préfecture de Police de Paris (PP), - la direction générale de la Sécurité civile et de la Gestion des crises (DGSCGC),"
+  },
+  {
+   "event": "smcl26",
+   "account": "National Police",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676",
+   "words": "Cette année, les entités suivantes seront présentes sur le stand : - la Police nationale"
+  },
+  {
+   "event": "smcl26",
+   "account": "National Gendarmerie",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676",
+   "words": "Cette année, les entités suivantes seront présentes sur le stand : - la Police nationale - la Gendarmerie nationale"
+  },
+  {
+   "event": "smcl26",
+   "account": "Directorate General for Civil Security and Crisis Management",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676",
+   "words": "Cette année, les entités suivantes seront présentes sur le stand : - la Police nationale - la Gendarmerie nationale - la Sécurité civile"
+  },
+  {
+   "event": "smcl25",
+   "account": "Ministry of the Interior",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676",
+   "words": "le ministère de l'Intérieur a accueilli les visiteurs à l'emplacement A106 (pavillon 3) : un stand de 100m2 pour répondre aux questions des élus"
+  },
+  {
+   "event": "smcl25",
+   "account": "National Police",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676",
+   "words": "Plusieurs acteurs étaient présents sur ce thème : - la Police nationale pour évoquer les actions de la police au quotidien"
+  },
+  {
+   "event": "smcl25",
+   "account": "Directorate General for Civil Security and Crisis Management",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676",
+   "words": "Sur cet aspect : - la direction générale de la Sécurité civile et de la Gestion des crises (DGSCGC)"
+  },
+  {
+   "event": "cn25",
+   "account": "Directorate General for Civil Security and Crisis Management",
+   "country": "FR",
+   "role": "exhibitor",
+   "item": "c81ce83d-3624-4579-8206-f7a91707bf42",
+   "words": "La DGSCGC sera présente du 8 au 10 octobre 2025 sur le site emblématique du circuit des 24 Heures du Mans. Sur le stand D23"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+## DRY RUN
+DRY RUN
+event ise26: "International Security Expo" 2026 London (no dates on the page)
+event cu26: "Counter UAS Homeland Security Europe" 2026 London 2026-09-23→2026-09-24
+person Anthony Cole: new @ Civil Nuclear Constabulary as "Superintendent, Strategic Development" · not verified (page older or undated)
+person Patrick Goulbourne: new @ London Fire Brigade as "Assistant Commissioner" · not verified (page older or undated)
+person Dan Jarvis: new @ Home Office as "Minister of State for Security" · not verified (page older or undated)
+person Paul Kennedy: new @ National Police Chiefs' Council as "Technology Lead" · not verified (page older or undated)
+person Gavin Stephens: new @ National Police Chiefs' Council as "Chair" · not verified (page older or undated)
+person Simon Airey: new @ HM Prison and Probation Service as "Head of National Intelligence Services and Assessments" · not verified (page older or undated)
+person Philip Whittaker: new @ HM Prison and Probation Service as "Head of Security Projects, Operational Security Group" · not verified (page older or undated)
+person Andy Harding: EXISTS → link @ National Police Chiefs' Council as "Strategic Manager for Less Lethal Weapons and Counter Drones" · not verified (page older or undated)
+person Martin McVeigh: new @ National Police Chiefs' Council as "Head of NPCC CUAS" · not verified (page older or undated)
+person Simon Thomson: new @ HM Prison and Probation Service as "Head of Counter-Drones Taskforce" · not verified (page older or undated)
+appearance cole @ ise26 as speaker: International Security Expo 2026 speaker · "Anthony Cole Strategic Development, Civil Nuclear Constabulary"
+appearance goulbourne @ ise26 as speaker: International Security Expo 2026 speaker · "Patrick Goulbourne Assistant Commissioner, London Fire Brigade"
+appearance jarvis @ ise26 as speaker: International Security Expo 2026 speaker · "Dan Jarvis MBE MP Minister of State for Security, UK Home Office"
+appearance kennedy @ ise26 as speaker: International Security Expo 2026 speaker · "Paul Kennedy Former Deputy CC North Yorkshire Police, Technology Lead "
+appearance stephens @ ise26 as speaker: International Security Expo 2026 speaker · "Gavin Stephens Chair, NPCC (National Police Chiefs Council)"
+appearance airey @ ise26 as speaker: International Security Expo 2026 speaker · "Simon Airey Head of National Intelligence Services and Assessments, hm"
+appearance whittaker @ ise26 as speaker: International Security Expo 2026 speaker · "Philip Whittaker Head of Security Projects Operational Security Group,"
+appearance harding @ cu26 as speaker: counter-drone, homeland security (confirmed speaker) · "Andy Harding, Strategic Manager for Less Lethal Weapons and Counter Dr"
+appearance mcveigh @ cu26 as speaker: counter-drone, homeland security (confirmed speaker) · "Martin McVeigh, Head of NPCC CUAS, CTPHQ NPCC"
+appearance thomson @ cu26 as speaker: counter-drone, homeland security (confirmed speaker) · "Simon Thomson, Head of Counter-Drones Taskforce, HMPPS"
+presence Home Office @ ise26 as exhibitor: "Government exhibitors will include JSaRC & the Home Office, NaCTSO, SI"
+presence British Transport Police @ ise26 as exhibitor: "Government exhibitors will include JSaRC & the Home Office, NaCTSO, SI"
+
+## WRITE
+WRITE
+FOUND event 2026
+FOUND event 2026 · dates 2026-09-23→2026-09-24
+ADDED Anthony Cole @ Civil Nuclear Constabulary as "Superintendent, Strategic Development"
+ADDED Patrick Goulbourne @ London Fire Brigade as "Assistant Commissioner"
+ADDED Dan Jarvis @ Home Office as "Minister of State for Security"
+ADDED Paul Kennedy @ National Police Chiefs' Council as "Technology Lead"
+ADDED Gavin Stephens @ National Police Chiefs' Council as "Chair"
+ADDED Simon Airey @ HM Prison and Probation Service as "Head of National Intelligence Services and Assessments"
+ADDED Philip Whittaker @ HM Prison and Probation Service as "Head of Security Projects, Operational Security Group"
+LINKED Andy Harding (existing contact) · already works @ National Police Chiefs' Council
+ADDED Martin McVeigh @ National Police Chiefs' Council as "Head of NPCC CUAS"
+ADDED Simon Thomson @ HM Prison and Probation Service as "Head of Counter-Drones Taskforce"
+ADDED appearance cole @ ise26 as speaker (pending review)
+ADDED appearance goulbourne @ ise26 as speaker (pending review)
+ADDED appearance jarvis @ ise26 as speaker (pending review)
+ADDED appearance kennedy @ ise26 as speaker (pending review)
+ADDED appearance stephens @ ise26 as speaker (pending review)
+ADDED appearance airey @ ise26 as speaker (pending review)
+ADDED appearance whittaker @ ise26 as speaker (pending review)
+ADDED appearance harding @ cu26 as speaker (pending review)
+ADDED appearance mcveigh @ cu26 as speaker (pending review)
+ADDED appearance thomson @ cu26 as speaker (pending review)
+ADDED presence Home Office @ ise26 as exhibitor (pending review)
+ADDED presence British Transport Police @ ise26 as exhibitor (pending review)

@@ -1,0 +1,1482 @@
+{
+ "figures": [
+  {
+   "edition": "88c285ad-479d-4aee-a1cc-549ca7ae0bb8",
+   "item": "7723e2f3-4c14-458c-b9de-dd397de9956d",
+   "metric": "countries",
+   "value": 17,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "law enforcement leaders from 17 different countries"
+  },
+  {
+   "edition": "a5f5c019-6c9b-485f-b99b-7f7a703252e9",
+   "item": "3bff5ee0-efa1-4807-8aa8-4215ca5bd4a7",
+   "metric": "attendees",
+   "value": 700,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Rund 700 Fachbesucherinnen und -besucher aus Militär, Industrie, Wissenschaft und Behörden"
+  },
+  {
+   "edition": "2af316ed-d767-4a1b-af0e-add4ab7494f9",
+   "item": "7d6c1e52-a1a3-41e8-b8e2-16e9981a46c0",
+   "metric": "exhibitors",
+   "value": 80,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Rund 80 internationale Unternehmen präsentierten ihre Produkte und Lösungen vor etwa 1.000 Besucherinnen und Besuchern."
+  },
+  {
+   "edition": "2af316ed-d767-4a1b-af0e-add4ab7494f9",
+   "item": "7d6c1e52-a1a3-41e8-b8e2-16e9981a46c0",
+   "metric": "attendees",
+   "value": 1000,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Rund 80 internationale Unternehmen präsentierten ihre Produkte und Lösungen vor etwa 1.000 Besucherinnen und Besuchern."
+  },
+  {
+   "edition": "2af316ed-d767-4a1b-af0e-add4ab7494f9",
+   "item": "7d6c1e52-a1a3-41e8-b8e2-16e9981a46c0",
+   "metric": "speakers",
+   "value": 50,
+   "bound": "about",
+   "basis": "reported",
+   "words": "einer Konferenz mit rund 50 Referentinnen und Referenten"
+  },
+  {
+   "edition": "41bdd782-efd7-4131-8e1c-df4b4bb8b836",
+   "item": "28b9a42d-bc73-47f4-a98c-5ef9d60ff51c",
+   "metric": "attendees",
+   "value": 15500,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Mit 15.500 Besuchern und 258 Ausstellern war die Veranstaltung ein voller Erfolg"
+  },
+  {
+   "edition": "41bdd782-efd7-4131-8e1c-df4b4bb8b836",
+   "item": "28b9a42d-bc73-47f4-a98c-5ef9d60ff51c",
+   "metric": "exhibitors",
+   "value": 258,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Mit 15.500 Besuchern und 258 Ausstellern war die Veranstaltung ein voller Erfolg"
+  },
+  {
+   "edition": "fd07c43f-2a70-46e7-82e9-1d71246b02ba",
+   "item": "0b1126a7-a7ce-4046-9a8a-0c260b439000",
+   "metric": "exhibitors",
+   "value": 200,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Avec plus de 200 exposants et plus de 4.000 visiteurs attendus"
+  },
+  {
+   "edition": "fd07c43f-2a70-46e7-82e9-1d71246b02ba",
+   "item": "0b1126a7-a7ce-4046-9a8a-0c260b439000",
+   "metric": "attendees",
+   "value": 4000,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Avec plus de 200 exposants et plus de 4.000 visiteurs attendus"
+  },
+  {
+   "edition": "1082f2f2-c33a-47e1-8257-e2470b32c7e7",
+   "item": "6e9ad0a0-df3e-4d0e-a54f-37b54259fe21",
+   "metric": "speakers",
+   "value": 40,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "With more than 40 speakers across four conference tracks"
+  },
+  {
+   "edition": "1082f2f2-c33a-47e1-8257-e2470b32c7e7",
+   "item": "4138d65f-97b2-4d9e-aaaa-96faf9f81a1c",
+   "metric": "attendees",
+   "value": 500,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Efter en rekordstor deltagelse på over 500 personer i 2024"
+  },
+  {
+   "edition": "7d7339dd-3ec6-4e1f-928e-e57a8f121d63",
+   "item": "4138d65f-97b2-4d9e-aaaa-96faf9f81a1c",
+   "metric": "attendees",
+   "value": 700,
+   "bound": "up_to",
+   "basis": "expected",
+   "words": "forventes op mod 700 deltagere ved International Drone Show i år"
+  },
+  {
+   "edition": "5a6801b8-0625-4261-8f56-d038ff3ae9ae",
+   "item": "08daa1ca-9c22-492a-8959-d93e3cc5feab",
+   "metric": "attendees",
+   "value": 100,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "a ista je okupila više od 100 sudionika iz institucija svih nivoa vlasti"
+  },
+  {
+   "event": {
+    "series": "8fe8740f-1d72-405c-8999-b578d93ca6d0",
+    "year": 2023,
+    "name": "International Drone Show"
+   },
+   "item": "6e9ad0a0-df3e-4d0e-a54f-37b54259fe21",
+   "metric": "attendees",
+   "value": 400,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Last year, more than 400 people attended the International Drone Show."
+  },
+  {
+   "event": {
+    "series": "8fe8740f-1d72-405c-8999-b578d93ca6d0",
+    "year": 2023,
+    "name": "International Drone Show"
+   },
+   "item": "6e9ad0a0-df3e-4d0e-a54f-37b54259fe21",
+   "metric": "speakers",
+   "value": 40,
+   "bound": "about",
+   "basis": "reported",
+   "words": "The conference programme included around 40 speakers and the expo included around 30 companies."
+  },
+  {
+   "event": {
+    "series": "8fe8740f-1d72-405c-8999-b578d93ca6d0",
+    "year": 2023,
+    "name": "International Drone Show"
+   },
+   "item": "6e9ad0a0-df3e-4d0e-a54f-37b54259fe21",
+   "metric": "exhibitors",
+   "value": 30,
+   "bound": "about",
+   "basis": "reported",
+   "words": "The conference programme included around 40 speakers and the expo included around 30 companies."
+  },
+  {
+   "event": {
+    "series": "b2d24d94-bf58-43a6-a531-99b5ba5d07e8",
+    "year": 2025,
+    "name": "EMS Europe Congress"
+   },
+   "item": "d69e475c-2d76-4a24-a654-1637701c9ad3",
+   "metric": "attendees",
+   "value": 1200,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "The most recent edition, held in Stockholm in June 2025 welcomed over 1,200 delegates from 47 countries across 6 continents."
+  },
+  {
+   "event": {
+    "series": "b2d24d94-bf58-43a6-a531-99b5ba5d07e8",
+    "year": 2025,
+    "name": "EMS Europe Congress"
+   },
+   "item": "d69e475c-2d76-4a24-a654-1637701c9ad3",
+   "metric": "countries",
+   "value": 47,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "The most recent edition, held in Stockholm in June 2025 welcomed over 1,200 delegates from 47 countries across 6 continents."
+  },
+  {
+   "edition": "67e873fb-bf48-43e6-9f56-31272c5fe2d6",
+   "item": "9146139e-4ddc-40de-bb2e-3d711cc56ce7",
+   "metric": "attendees",
+   "value": 63000,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "plus de 63 000 visiteurs se sont rendus au Parc des Expositions de Mâcon"
+  },
+  {
+   "edition": "67e873fb-bf48-43e6-9f56-31272c5fe2d6",
+   "item": "9146139e-4ddc-40de-bb2e-3d711cc56ce7",
+   "metric": "exhibitors",
+   "value": 350,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Durant l’événement, plus de 350 exposants ont mis en évidence leurs services"
+  },
+  {
+   "edition": "1529490a-b391-4854-9ed8-61408b993bcb",
+   "item": "371afb8b-1e65-4e3e-9d38-29815cff387e",
+   "metric": "exhibitors",
+   "value": 350,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "C’est avant tout un salon d’exposition avec 350 exposants qui vont venir exposer du matériel."
+  },
+  {
+   "edition": "1529490a-b391-4854-9ed8-61408b993bcb",
+   "item": "371afb8b-1e65-4e3e-9d38-29815cff387e",
+   "metric": "attendees",
+   "value": 80000,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "on espère raisonnablement 30 000 personnes et 80 000 personnes sur les quatre jours"
+  },
+  {
+   "edition": "31defa5e-2720-4011-90b6-f3dfc36497f9",
+   "item": "fb8df881-28d0-4d8e-a764-1977ae0e46a9",
+   "metric": "exhibitors",
+   "value": 160,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "expected to bring together over 160 exhibitors, accommodate 3500+ visitors, and facilitate over 5000 B2B meetings"
+  },
+  {
+   "edition": "31defa5e-2720-4011-90b6-f3dfc36497f9",
+   "item": "fb8df881-28d0-4d8e-a764-1977ae0e46a9",
+   "metric": "attendees",
+   "value": 3500,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "expected to bring together over 160 exhibitors, accommodate 3500+ visitors, and facilitate over 5000 B2B meetings"
+  },
+  {
+   "edition": "accc6ac1-d35a-4a88-a8c4-75b5e5567509",
+   "item": "57390ecf-cb6f-4e43-af20-a6dfba4d18c9",
+   "metric": "attendees",
+   "value": 3000,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Ovogodišnje izdanje okupit će više od 3.000 sudionika, više od 160 izlagača iz više od 50 zemalja te ponuditi više od 60 stručnih predavanja i prezentacija."
+  },
+  {
+   "edition": "accc6ac1-d35a-4a88-a8c4-75b5e5567509",
+   "item": "57390ecf-cb6f-4e43-af20-a6dfba4d18c9",
+   "metric": "exhibitors",
+   "value": 160,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Ovogodišnje izdanje okupit će više od 3.000 sudionika, više od 160 izlagača iz više od 50 zemalja te ponuditi više od 60 stručnih predavanja i prezentacija."
+  },
+  {
+   "edition": "accc6ac1-d35a-4a88-a8c4-75b5e5567509",
+   "item": "57390ecf-cb6f-4e43-af20-a6dfba4d18c9",
+   "metric": "countries",
+   "value": 50,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Ovogodišnje izdanje okupit će više od 3.000 sudionika, više od 160 izlagača iz više od 50 zemalja te ponuditi više od 60 stručnih predavanja i prezentacija."
+  },
+  {
+   "edition": "accc6ac1-d35a-4a88-a8c4-75b5e5567509",
+   "item": "57390ecf-cb6f-4e43-af20-a6dfba4d18c9",
+   "metric": "sessions",
+   "value": 60,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Ovogodišnje izdanje okupit će više od 3.000 sudionika, više od 160 izlagača iz više od 50 zemalja te ponuditi više od 60 stručnih predavanja i prezentacija."
+  },
+  {
+   "edition": "8aa9ed93-2d5d-4b6d-b9f0-b024c7492d4c",
+   "item": "d172e85a-c4ad-4f4d-a88a-4e54ea4abcac",
+   "metric": "speakers",
+   "value": 500,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "che ha visto 2000 partecipanti, 500 speakers, 50 sessioni, 20 workshop precongressuali"
+  },
+  {
+   "edition": "8aa9ed93-2d5d-4b6d-b9f0-b024c7492d4c",
+   "item": "d172e85a-c4ad-4f4d-a88a-4e54ea4abcac",
+   "metric": "sessions",
+   "value": 50,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "che ha visto 2000 partecipanti, 500 speakers, 50 sessioni, 20 workshop precongressuali"
+  },
+  {
+   "edition": "425343c1-29c0-4038-a3b9-ac5b794619af",
+   "item": "468330ae-88c1-4207-bba8-680048e4ef8e",
+   "metric": "speakers",
+   "value": 25,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "sono intervenuti ben 25 relatori di alto livello e circa 500 partecipanti"
+  },
+  {
+   "edition": "425343c1-29c0-4038-a3b9-ac5b794619af",
+   "item": "468330ae-88c1-4207-bba8-680048e4ef8e",
+   "metric": "attendees",
+   "value": 500,
+   "bound": "about",
+   "basis": "reported",
+   "words": "sono intervenuti ben 25 relatori di alto livello e circa 500 partecipanti"
+  },
+  {
+   "edition": "29689d10-ed80-4980-a515-4cb1426bf026",
+   "item": "1b976df5-2205-4e25-8568-57e4eb76baaa",
+   "metric": "attendees",
+   "value": 300,
+   "bound": "about",
+   "basis": "reported",
+   "words": "With over 30 international speakers and nearly 300 attendees, MACE 2025 reflected the spirit of transformation"
+  },
+  {
+   "edition": "29689d10-ed80-4980-a515-4cb1426bf026",
+   "item": "1b976df5-2205-4e25-8568-57e4eb76baaa",
+   "metric": "speakers",
+   "value": 30,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "With over 30 international speakers and nearly 300 attendees, MACE 2025 reflected the spirit of transformation"
+  },
+  {
+   "edition": "ae87f796-c568-4469-9b74-c685c085116b",
+   "item": "bdb4cd2a-abb4-4a30-93de-47ead466da7d",
+   "metric": "attendees",
+   "value": 500,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Op 20 mei kwamen in Spant in Bussum meer dan 500 professionals samen voor het landelijk Congres Crisisbeheersing"
+  },
+  {
+   "edition": "14987047-376b-460e-a5a8-1085ca91eef3",
+   "item": "d930ba62-32da-468f-8317-8cf23280f1de",
+   "metric": "attendees",
+   "value": 120,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Ruim 120 deelnemers, bestaande uit overheid, markt en geïnteresseerden, deelden hun kennis en ervaringen."
+  },
+  {
+   "edition": "6eaac7d7-a926-47b1-8f15-662195876cbf",
+   "item": "63f466c3-e5a7-4f76-a942-b66c5503492f",
+   "metric": "attendees",
+   "value": 120,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Met ruim 120 bezoekers was het een bruisende dag vol kennisuitwisseling"
+  },
+  {
+   "edition": "6eaac7d7-a926-47b1-8f15-662195876cbf",
+   "item": "63f466c3-e5a7-4f76-a942-b66c5503492f",
+   "metric": "exhibitors",
+   "value": 15,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "waar meer dan 15 exposanten hun sensoren, software en toepassingen presenteerden"
+  },
+  {
+   "edition": "3c9367bd-531a-486c-a269-32f9360809af",
+   "item": "1124a5ca-076b-4fa4-9b01-fe6214467b51",
+   "metric": "attendees",
+   "value": 1000,
+   "bound": "about",
+   "basis": "reported",
+   "words": "зібрала близько 1000 учасників та транслювалася онлайн"
+  },
+  {
+   "edition": "207f0bb2-925c-4dc3-b038-99ae252f8b70",
+   "item": "a994a8ff-38ea-4b14-baae-8b7d4cd99da5",
+   "metric": "attendees",
+   "value": 400,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "W Kongresie wzięło udział ponad 400 uczestników"
+  },
+  {
+   "event": {
+    "series": "d9e3e24e-69a9-4d19-bd13-80a543eeb123",
+    "year": 2025,
+    "name": "Smart City Highlights"
+   },
+   "item": "396fe680-2474-401d-be50-977957d98196",
+   "metric": "attendees",
+   "value": 283,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "a reunit 283 de participanți din administrație publică, mediul academic, industrie"
+  },
+  {
+   "edition": "49c5403c-97f2-418c-b10a-34c4f59f8bf5",
+   "item": "e3c713db-35bd-41c9-9f6e-cb9c8fea5dba",
+   "metric": "countries",
+   "value": 30,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Око две стотине излагача из више од 30 земаља, што је, до сада, рекордан број учесника"
+  },
+  {
+   "edition": "b8e1debd-f03f-4ac5-b9ac-2f23c25da76e",
+   "item": "04ca4de1-8c27-49cc-ab28-5706cda0eb31",
+   "metric": "exhibitors",
+   "value": 70,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "bo 70 domačih in tujih razstavljavcev na ogled postavilo najsodobnejšo reševalno tehniko, opremo in vozila"
+  },
+  {
+   "edition": "cca9b9e8-5978-4891-8e9f-1351ae642719",
+   "item": "9a382e0d-411f-4a33-b970-4cef0a043a54",
+   "metric": "attendees",
+   "value": 250,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Okoli 250 udeležencev je prisluhnilo pozdravnima nagovoroma Janka Cerkvenika, predsednika GZS"
+  },
+  {
+   "edition": "c54bb8ef-c21e-4031-a40f-df82611886db",
+   "item": "5540baf9-a578-426d-ba56-73579aae45d9",
+   "metric": "attendees",
+   "value": 200,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "estimated 200 – 250"
+  },
+  {
+   "edition": "c54bb8ef-c21e-4031-a40f-df82611886db",
+   "item": "5540baf9-a578-426d-ba56-73579aae45d9",
+   "metric": "attendees",
+   "value": 250,
+   "bound": "up_to",
+   "basis": "expected",
+   "words": "estimated 200 – 250"
+  },
+  {
+   "edition": "0e999507-904a-4e12-978e-a035653506f3",
+   "item": "b6809411-f691-498f-a926-651394f9590e",
+   "metric": "attendees",
+   "value": 5000,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "The exhibition expects to welcome more than 5,000 international visitors and feature over 150 exhibiting brands and companies, alongside five indoor and outdoor demonstrations and more than 15 international conference sessions and technical seminars."
+  },
+  {
+   "edition": "0e999507-904a-4e12-978e-a035653506f3",
+   "item": "b6809411-f691-498f-a926-651394f9590e",
+   "metric": "exhibitors",
+   "value": 150,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "The exhibition expects to welcome more than 5,000 international visitors and feature over 150 exhibiting brands and companies, alongside five indoor and outdoor demonstrations and more than 15 international conference sessions and technical seminars."
+  },
+  {
+   "edition": "0e999507-904a-4e12-978e-a035653506f3",
+   "item": "b6809411-f691-498f-a926-651394f9590e",
+   "metric": "sessions",
+   "value": 15,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "The exhibition expects to welcome more than 5,000 international visitors and feature over 150 exhibiting brands and companies, alongside five indoor and outdoor demonstrations and more than 15 international conference sessions and technical seminars."
+  },
+  {
+   "edition": "78e1b02f-d808-4d9b-a4ae-51c037474f45",
+   "item": "252c7fd6-2cd1-43c8-b0a2-eb717ed47e29",
+   "metric": "attendees",
+   "value": 3700,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "bringing more than 3,700 commercial drone professionals and 240-plus exhibitors to Caesars Forum"
+  },
+  {
+   "edition": "78e1b02f-d808-4d9b-a4ae-51c037474f45",
+   "item": "252c7fd6-2cd1-43c8-b0a2-eb717ed47e29",
+   "metric": "exhibitors",
+   "value": 240,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "bringing more than 3,700 commercial drone professionals and 240-plus exhibitors to Caesars Forum"
+  },
+  {
+   "edition": "eec0216e-b3d7-4f1a-906e-08bdbf5e8bbd",
+   "item": "7e22993b-0c7f-4553-8faf-9e2d01bc1c94",
+   "metric": "attendees",
+   "value": 3744,
+   "bound": "exact",
+   "basis": "typical",
+   "words": "3.744 professionele bezoekers"
+  },
+  {
+   "edition": "eec0216e-b3d7-4f1a-906e-08bdbf5e8bbd",
+   "item": "7e22993b-0c7f-4553-8faf-9e2d01bc1c94",
+   "metric": "exhibitors",
+   "value": 231,
+   "bound": "exact",
+   "basis": "typical",
+   "words": "231 exposanten"
+  },
+  {
+   "edition": "eec0216e-b3d7-4f1a-906e-08bdbf5e8bbd",
+   "item": "7e22993b-0c7f-4553-8faf-9e2d01bc1c94",
+   "metric": "floor_space",
+   "value": 19000,
+   "bound": "exact",
+   "basis": "typical",
+   "words": "19.000 m2 beursoppervlakte",
+   "unit": "m2"
+  },
+  {
+   "edition": "58947f4a-9245-487a-af5d-a4027c83f6a1",
+   "item": "d9cf8da9-3591-4f1b-a645-95321ede2b27",
+   "metric": "attendees",
+   "value": 140000,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Mit rund 140.000 Besuchern aus 144 Ländern hat die Weltleitmesse für Feuerwehr, Rettungswesen und Bevölkerungsschutz eine klare Botschaft gesendet."
+  },
+  {
+   "edition": "58947f4a-9245-487a-af5d-a4027c83f6a1",
+   "item": "d9cf8da9-3591-4f1b-a645-95321ede2b27",
+   "metric": "countries",
+   "value": 144,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Mit rund 140.000 Besuchern aus 144 Ländern hat die Weltleitmesse für Feuerwehr, Rettungswesen und Bevölkerungsschutz eine klare Botschaft gesendet."
+  },
+  {
+   "edition": "58947f4a-9245-487a-af5d-a4027c83f6a1",
+   "item": "d9cf8da9-3591-4f1b-a645-95321ede2b27",
+   "metric": "exhibitors",
+   "value": 1772,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "1.772 Aussteller aus 55 Ländern präsentierten an allen sechs Messetagen"
+  },
+  {
+   "edition": "58947f4a-9245-487a-af5d-a4027c83f6a1",
+   "item": "d9cf8da9-3591-4f1b-a645-95321ede2b27",
+   "metric": "floor_space",
+   "value": 120000,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Mit rund 120.000 Quadratmetern belegter Fläche",
+   "unit": "m2"
+  },
+  {
+   "event": {
+    "series": "f33b9e00-1d98-42b4-b2fe-3723da08e0dd",
+    "year": 2025,
+    "name": "Perimeter Protection"
+   },
+   "item": "69935032-3acf-4020-94b7-aa83e02ac9ec",
+   "metric": "attendees",
+   "value": 5066,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "5.066 Fachbesucher aus 57 Ländern"
+  },
+  {
+   "event": {
+    "series": "f33b9e00-1d98-42b4-b2fe-3723da08e0dd",
+    "year": 2025,
+    "name": "Perimeter Protection"
+   },
+   "item": "69935032-3acf-4020-94b7-aa83e02ac9ec",
+   "metric": "countries",
+   "value": 57,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "5.066 Fachbesucher aus 57 Ländern"
+  },
+  {
+   "event": {
+    "series": "f33b9e00-1d98-42b4-b2fe-3723da08e0dd",
+    "year": 2025,
+    "name": "Perimeter Protection"
+   },
+   "item": "69935032-3acf-4020-94b7-aa83e02ac9ec",
+   "metric": "exhibitors",
+   "value": 220,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Rund 220 Aussteller aus knapp 30 Ländern – davon 126 international"
+  },
+  {
+   "event": {
+    "series": "f33b9e00-1d98-42b4-b2fe-3723da08e0dd",
+    "year": 2025,
+    "name": "Perimeter Protection"
+   },
+   "item": "69935032-3acf-4020-94b7-aa83e02ac9ec",
+   "metric": "floor_space",
+   "value": 15000,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "einer Bruttoausstellungsfläche von über 15.000 m2",
+   "unit": "m2"
+  },
+  {
+   "edition": "1114cd3b-018f-4ae7-b806-913d9fe89a0b",
+   "item": "b32b629f-4cfd-438c-b08d-a58c239542e0",
+   "metric": "exhibitors",
+   "value": 550,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Around 550 exhibitors from 23 countries and 12,300 visitors from 51 nations responded to the call"
+  },
+  {
+   "edition": "1114cd3b-018f-4ae7-b806-913d9fe89a0b",
+   "item": "b32b629f-4cfd-438c-b08d-a58c239542e0",
+   "metric": "attendees",
+   "value": 12300,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Around 550 exhibitors from 23 countries and 12,300 visitors from 51 nations responded to the call"
+  },
+  {
+   "edition": "1114cd3b-018f-4ae7-b806-913d9fe89a0b",
+   "item": "b32b629f-4cfd-438c-b08d-a58c239542e0",
+   "metric": "countries",
+   "value": 51,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Around 550 exhibitors from 23 countries and 12,300 visitors from 51 nations responded to the call"
+  },
+  {
+   "event": {
+    "series": "57abfd20-af15-4db1-a2f2-cd38bb1dd679",
+    "year": 2024,
+    "name": "Milipol Qatar"
+   },
+   "item": "f2e6e69c-92ca-4cdb-ac53-49dddacc8206",
+   "metric": "exhibitors",
+   "value": 255,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "255 Exhibitors"
+  },
+  {
+   "event": {
+    "series": "57abfd20-af15-4db1-a2f2-cd38bb1dd679",
+    "year": 2024,
+    "name": "Milipol Qatar"
+   },
+   "item": "f2e6e69c-92ca-4cdb-ac53-49dddacc8206",
+   "metric": "attendees",
+   "value": 14500,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "14500 Trade visitors"
+  },
+  {
+   "event": {
+    "series": "a0a1c374-a642-4376-a339-2b0bcfa582a6",
+    "year": 2024,
+    "name": "SAHA EXPO"
+   },
+   "item": "d74823e9-72f4-45fb-8004-ff02e4b7cce7",
+   "metric": "exhibitors",
+   "value": 1478,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "In its previous edition, SAHA EXPO brought together 1,478 companies from 120 countries"
+  },
+  {
+   "event": {
+    "series": "a0a1c374-a642-4376-a339-2b0bcfa582a6",
+    "year": 2024,
+    "name": "SAHA EXPO"
+   },
+   "item": "d74823e9-72f4-45fb-8004-ff02e4b7cce7",
+   "metric": "countries",
+   "value": 120,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "In its previous edition, SAHA EXPO brought together 1,478 companies from 120 countries"
+  },
+  {
+   "edition": "e93043e6-082d-49a9-8abf-6c4380ab6f99",
+   "item": "d74823e9-72f4-45fb-8004-ff02e4b7cce7",
+   "metric": "countries",
+   "value": 140,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "140+ COUNTRIES PARTICIPATING"
+  },
+  {
+   "edition": "8a354c9c-f6a4-4c59-af33-73892f13b14e",
+   "item": "0b667948-bee5-4ed3-bfc1-63adb0c11528",
+   "metric": "attendees",
+   "value": 29000,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "featuring over 29,000 security professionals and 750+ exhibiting brands from across the globe"
+  },
+  {
+   "edition": "8a354c9c-f6a4-4c59-af33-73892f13b14e",
+   "item": "0b667948-bee5-4ed3-bfc1-63adb0c11528",
+   "metric": "exhibitors",
+   "value": 750,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "featuring over 29,000 security professionals and 750+ exhibiting brands from across the globe"
+  },
+  {
+   "edition": "8a354c9c-f6a4-4c59-af33-73892f13b14e",
+   "item": "0b667948-bee5-4ed3-bfc1-63adb0c11528",
+   "metric": "sessions",
+   "value": 120,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "real-time translations across 120+ sessions"
+  },
+  {
+   "edition": "3a127484-15d1-4407-a78c-43d436b8fd9c",
+   "item": "aa87990f-17fa-45c2-9fd6-3378c7e1f477",
+   "metric": "attendees",
+   "value": 19000,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "ISC West welcomed more than 19,000 attendees and featured 750 exhibiting brands"
+  },
+  {
+   "edition": "3a127484-15d1-4407-a78c-43d436b8fd9c",
+   "item": "aa87990f-17fa-45c2-9fd6-3378c7e1f477",
+   "metric": "exhibitors",
+   "value": 750,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "ISC West welcomed more than 19,000 attendees and featured 750 exhibiting brands"
+  },
+  {
+   "edition": "949c25be-3d80-4c95-a934-120d0ffd4e27",
+   "item": "4a22db41-ec60-4ed0-8be8-5762dafb63d2",
+   "metric": "exhibitors",
+   "value": 750,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "which featured over 750 exhibitors, over 220 speakers and over 110 education sessions"
+  },
+  {
+   "edition": "949c25be-3d80-4c95-a934-120d0ffd4e27",
+   "item": "4a22db41-ec60-4ed0-8be8-5762dafb63d2",
+   "metric": "speakers",
+   "value": 220,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "which featured over 750 exhibitors, over 220 speakers and over 110 education sessions"
+  },
+  {
+   "edition": "949c25be-3d80-4c95-a934-120d0ffd4e27",
+   "item": "4a22db41-ec60-4ed0-8be8-5762dafb63d2",
+   "metric": "sessions",
+   "value": 110,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "which featured over 750 exhibitors, over 220 speakers and over 110 education sessions"
+  },
+  {
+   "edition": "8a354c9c-f6a4-4c59-af33-73892f13b14e",
+   "item": "8962f682-fc3e-4db8-81ee-ce5f6e6f9910",
+   "metric": "speakers",
+   "value": 330,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "attendees will see more than 700 exhibitors and 150 education sessions with 330 speakers"
+  },
+  {
+   "edition": "949c25be-3d80-4c95-a934-120d0ffd4e27",
+   "item": "4a22db41-ec60-4ed0-8be8-5762dafb63d2",
+   "metric": "attendees",
+   "value": 19000,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "This year’s turnout continued to display year-over-year growth for general attendance, hosting over 19,000 attendees."
+  },
+  {
+   "edition": "7d9fff1d-7441-46b0-ba99-853ce248bc27",
+   "item": "32ebd4b4-45b1-46ea-a0e2-f6d3ef47a0e8",
+   "metric": "exhibitors",
+   "value": 225,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "The event hosted 225 exhibiting companies and organizations from 22 countries and 3,321 verified professionals from all 50 U.S. states and 66 countries"
+  },
+  {
+   "edition": "7d9fff1d-7441-46b0-ba99-853ce248bc27",
+   "item": "32ebd4b4-45b1-46ea-a0e2-f6d3ef47a0e8",
+   "metric": "attendees",
+   "value": 3321,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "The event hosted 225 exhibiting companies and organizations from 22 countries and 3,321 verified professionals from all 50 U.S. states and 66 countries"
+  },
+  {
+   "edition": "7d9fff1d-7441-46b0-ba99-853ce248bc27",
+   "item": "32ebd4b4-45b1-46ea-a0e2-f6d3ef47a0e8",
+   "metric": "countries",
+   "value": 66,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "The event hosted 225 exhibiting companies and organizations from 22 countries and 3,321 verified professionals from all 50 U.S. states and 66 countries"
+  },
+  {
+   "edition": "78e1b02f-d808-4d9b-a4ae-51c037474f45",
+   "item": "f2acb2bd-6cfb-49a5-9675-22c85c3c2ac8",
+   "metric": "attendees",
+   "value": 3800,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Commercial UAV Expo 2026 drew 3,800 verified professionals and more than 250 exhibiting companies to Caesars Forum in Las Vegas"
+  },
+  {
+   "edition": "78e1b02f-d808-4d9b-a4ae-51c037474f45",
+   "item": "f2acb2bd-6cfb-49a5-9675-22c85c3c2ac8",
+   "metric": "exhibitors",
+   "value": 250,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Commercial UAV Expo 2026 drew 3,800 verified professionals and more than 250 exhibiting companies to Caesars Forum in Las Vegas"
+  },
+  {
+   "edition": "78e1b02f-d808-4d9b-a4ae-51c037474f45",
+   "item": "f2acb2bd-6cfb-49a5-9675-22c85c3c2ac8",
+   "metric": "countries",
+   "value": 65,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Attendees from 65 countries"
+  },
+  {
+   "edition": "78e1b02f-d808-4d9b-a4ae-51c037474f45",
+   "item": "f2acb2bd-6cfb-49a5-9675-22c85c3c2ac8",
+   "metric": "speakers",
+   "value": 140,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "More than 140 conference speakers"
+  },
+  {
+   "edition": "78e1b02f-d808-4d9b-a4ae-51c037474f45",
+   "item": "f2acb2bd-6cfb-49a5-9675-22c85c3c2ac8",
+   "metric": "sessions",
+   "value": 50,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "More than 50 educational sessions"
+  },
+  {
+   "edition": "66ab3b77-bf24-4cb0-b0a6-5066e2e8c339",
+   "item": "6eb3a0fe-7821-4827-9294-45a40e9f9bef",
+   "metric": "attendees",
+   "value": 373,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Letošního ročníku se zúčastnilo 373 návštěvníků"
+  },
+  {
+   "edition": "6977b0c8-08d7-415e-a648-000a2139c852",
+   "item": "ba50928e-b4ad-44d1-8051-83f68cac32b5",
+   "metric": "attendees",
+   "value": 300,
+   "bound": "about",
+   "basis": "reported",
+   "words": "akce se účastnilo téměř 300 návštěvníků, vystřídalo se 50 řečníků, přes 20 vystavovatelů"
+  },
+  {
+   "edition": "6977b0c8-08d7-415e-a648-000a2139c852",
+   "item": "ba50928e-b4ad-44d1-8051-83f68cac32b5",
+   "metric": "speakers",
+   "value": 50,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "akce se účastnilo téměř 300 návštěvníků, vystřídalo se 50 řečníků, přes 20 vystavovatelů"
+  },
+  {
+   "edition": "6977b0c8-08d7-415e-a648-000a2139c852",
+   "item": "ba50928e-b4ad-44d1-8051-83f68cac32b5",
+   "metric": "exhibitors",
+   "value": 20,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "akce se účastnilo téměř 300 návštěvníků, vystřídalo se 50 řečníků, přes 20 vystavovatelů"
+  },
+  {
+   "edition": "593d738f-f1cb-4056-b615-a7ee12778653",
+   "item": "6a6ec76f-d291-4a6a-9063-c124a2b6c6c0",
+   "metric": "attendees",
+   "value": 12500,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "More than 12,500 participants from all continents, over 530 exhibitors from 38 countries"
+  },
+  {
+   "edition": "593d738f-f1cb-4056-b615-a7ee12778653",
+   "item": "6a6ec76f-d291-4a6a-9063-c124a2b6c6c0",
+   "metric": "exhibitors",
+   "value": 530,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "More than 12,500 participants from all continents, over 530 exhibitors from 38 countries"
+  },
+  {
+   "edition": "593d738f-f1cb-4056-b615-a7ee12778653",
+   "item": "6a6ec76f-d291-4a6a-9063-c124a2b6c6c0",
+   "metric": "countries",
+   "value": 38,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "More than 12,500 participants from all continents, over 530 exhibitors from 38 countries"
+  },
+  {
+   "edition": "00453128-b01f-4656-9934-649979353e7b",
+   "item": "e1f4fc1d-460d-4796-b0b2-866c5fa45598",
+   "metric": "speakers",
+   "value": 90,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Con dos salas de conferencias, más de 90 ponentes y la previsión de que asistan a la feria más de 4.500 visitantes"
+  },
+  {
+   "edition": "00453128-b01f-4656-9934-649979353e7b",
+   "item": "e1f4fc1d-460d-4796-b0b2-866c5fa45598",
+   "metric": "attendees",
+   "value": 4500,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Con dos salas de conferencias, más de 90 ponentes y la previsión de que asistan a la feria más de 4.500 visitantes"
+  },
+  {
+   "edition": "00453128-b01f-4656-9934-649979353e7b",
+   "item": "e1f4fc1d-460d-4796-b0b2-866c5fa45598",
+   "metric": "floor_space",
+   "value": 6000,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "La IV edición de la feria contará con 6.000 metros cuadrados de exposición",
+   "unit": "m2"
+  },
+  {
+   "edition": "00453128-b01f-4656-9934-649979353e7b",
+   "item": "9434807a-1ca0-4eff-b5f0-60d724b05c3a",
+   "metric": "exhibitors",
+   "value": 100,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "TECNOSEC DRONExpo reúne a más de 100 empresas referentes en seguridad, inteligencia, drones y emergencias"
+  },
+  {
+   "edition": "1327a484-20f4-46ed-b37f-dd3b70033de3",
+   "item": "6008d9fb-ee33-4ff4-a5d1-a215367d9a32",
+   "metric": "attendees",
+   "value": 3346,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Durante estos días el recinto recibió a 3.346 visitantes."
+  },
+  {
+   "edition": "1327a484-20f4-46ed-b37f-dd3b70033de3",
+   "item": "6008d9fb-ee33-4ff4-a5d1-a215367d9a32",
+   "metric": "exhibitors",
+   "value": 99,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "representadas por 99 expositores directos de ocho países"
+  },
+  {
+   "edition": "1327a484-20f4-46ed-b37f-dd3b70033de3",
+   "item": "6008d9fb-ee33-4ff4-a5d1-a215367d9a32",
+   "metric": "floor_space",
+   "value": 4016,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Ocuparon una superficie neta de 4.016 metros cuadrados",
+   "unit": "m2"
+  },
+  {
+   "edition": "04a6524b-dea7-4e4c-9faa-1003c1a2a85a",
+   "item": "a0cc5548-e5ac-4705-b24f-a0f45e9fc676",
+   "metric": "attendees",
+   "value": 65672,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "En 2025, le Salon des maires et des collectivités Locales a rassemblé **65 672 visiteurs"
+  },
+  {
+   "edition": "04a6524b-dea7-4e4c-9faa-1003c1a2a85a",
+   "item": "80f07ae7-2436-4f84-ba67-d4e53b7b27e0",
+   "metric": "exhibitors",
+   "value": 1380,
+   "bound": "exact",
+   "basis": "typical",
+   "words": "Avec 1 380 exposants et plus de 62 000 visiteurs"
+  },
+  {
+   "edition": "57437637-5465-4ea7-b663-90b828776102",
+   "item": "682f5a3d-048d-49c4-a612-ddedee531921",
+   "metric": "attendees",
+   "value": 800,
+   "bound": "up_to",
+   "basis": "expected",
+   "words": "With a projected attendance of up to 800 professionals from across the globe"
+  },
+  {
+   "edition": "57437637-5465-4ea7-b663-90b828776102",
+   "item": "dc742998-43fa-4f6a-b29b-6c008cb98cbd",
+   "metric": "attendees",
+   "value": 800,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "This week, 800 delegates gather in Munich, Germany, to advance Air Ambulance Services worldwide."
+  },
+  {
+   "edition": "1487f7e4-6943-4470-b015-c785bf510030",
+   "item": "7b395672-f231-4527-83ef-d7ee9baf7699",
+   "metric": "exhibitors",
+   "value": 300,
+   "bound": "about",
+   "basis": "reported",
+   "words": "która zgromadziła blisko 300 wystawców z 23 krajów"
+  },
+  {
+   "edition": "1487f7e4-6943-4470-b015-c785bf510030",
+   "item": "7b395672-f231-4527-83ef-d7ee9baf7699",
+   "metric": "countries",
+   "value": 23,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "która zgromadziła blisko 300 wystawców z 23 krajów"
+  },
+  {
+   "event": {
+    "series": "94123be7-2afa-4a8a-b0c9-b8c4c4984dfd",
+    "year": 2026,
+    "name": "Highways"
+   },
+   "item": "9a61fea5-664e-418c-961e-f7b67f0a48ea",
+   "metric": "speakers",
+   "value": 200,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "The two-day programme will host over 200 speakers from across the region and beyond."
+  },
+  {
+   "event": {
+    "series": "94123be7-2afa-4a8a-b0c9-b8c4c4984dfd",
+    "year": 2026,
+    "name": "Highways"
+   },
+   "item": "9a61fea5-664e-418c-961e-f7b67f0a48ea",
+   "metric": "exhibitors",
+   "value": 250,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "hosting multiple country pavilions and over 250 exhibitors"
+  },
+  {
+   "edition": "4d103b6c-ebd2-4aec-9358-8aa915dec0ac",
+   "item": "53036613-652b-4676-911d-c5e208317104",
+   "metric": "exhibitors",
+   "value": 200,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "bringing together over 200 companies from 27 countries"
+  },
+  {
+   "edition": "4d103b6c-ebd2-4aec-9358-8aa915dec0ac",
+   "item": "53036613-652b-4676-911d-c5e208317104",
+   "metric": "countries",
+   "value": 27,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "bringing together over 200 companies from 27 countries"
+  },
+  {
+   "edition": "00895172-bc9f-4494-a22a-3385946cf2f3",
+   "item": "53036613-652b-4676-911d-c5e208317104",
+   "metric": "exhibitors",
+   "value": 300,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "Bringing together 300 exhibitors and +35 international delegations"
+  },
+  {
+   "edition": "00895172-bc9f-4494-a22a-3385946cf2f3",
+   "item": "53036613-652b-4676-911d-c5e208317104",
+   "metric": "floor_space",
+   "value": 15000,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "15 000 m2 of exhibition space",
+   "unit": "m2"
+  },
+  {
+   "edition": "bee18770-dd21-45c4-a378-515162dbb6a0",
+   "item": "70063c4a-74aa-4f50-a58b-1ab4e21f3f95",
+   "metric": "exhibitors",
+   "value": 219,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "W tegorocznej edycji udział wzięło 219 firm i instytucji z 17 krajów, a przez trzy dni hale targowe odwiedziło ponad 6 tysięcy gości branżowych."
+  },
+  {
+   "edition": "bee18770-dd21-45c4-a378-515162dbb6a0",
+   "item": "70063c4a-74aa-4f50-a58b-1ab4e21f3f95",
+   "metric": "countries",
+   "value": 17,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "W tegorocznej edycji udział wzięło 219 firm i instytucji z 17 krajów, a przez trzy dni hale targowe odwiedziło ponad 6 tysięcy gości branżowych."
+  },
+  {
+   "edition": "b663c5a9-1ee3-48aa-accc-05ac8dae3a3d",
+   "item": "8981b582-a9fe-4463-9ebb-75a207403dcf",
+   "metric": "attendees",
+   "value": 150,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Aiheen ympärille kerääntyi 5.–6. yli 150 osallistujaa."
+  },
+  {
+   "edition": "fd08c9d5-d7cc-48b0-864a-735a3b0d8499",
+   "item": "4a32128e-f747-4954-8b49-75ed72e4d7f0",
+   "metric": "floor_space",
+   "value": 6000,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "che verrà allestita nei 6.000 mq del Palazzo dei Congressi",
+   "unit": "m2"
+  },
+  {
+   "edition": "dae432c3-fe46-4b59-a344-153be1e5b659",
+   "item": "e1d8b24d-eba3-46e6-b83f-5357a25d54f3",
+   "metric": "attendees",
+   "value": 120,
+   "bound": "about",
+   "basis": "reported",
+   "words": "brachte fast 120 Gäste zusammen"
+  },
+  {
+   "edition": "7606ceaa-ec1b-4790-b403-5ad25baa44b6",
+   "item": "2911500d-f6ac-4c6c-b209-41d41a8228f6",
+   "metric": "attendees",
+   "value": 750,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Konferansen samlet rundt 750 deltakere med ulike roller innen samfunnssikkerhet og beredskap."
+  },
+  {
+   "edition": "a0731c0c-b99b-49a9-8c46-1535668a4b7a",
+   "item": "be84e94e-0a63-4fd7-8071-539f900531ae",
+   "metric": "speakers",
+   "value": 50,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "Organizatorzy zapowiadają udział ponad 50 mówców i blisko 500 uczestników"
+  },
+  {
+   "edition": "a0731c0c-b99b-49a9-8c46-1535668a4b7a",
+   "item": "be84e94e-0a63-4fd7-8071-539f900531ae",
+   "metric": "attendees",
+   "value": 500,
+   "bound": "about",
+   "basis": "expected",
+   "words": "Organizatorzy zapowiadają udział ponad 50 mówców i blisko 500 uczestników"
+  },
+  {
+   "edition": "b5c67018-6f7b-4cb1-b2a7-ca533a525a4e",
+   "item": "bb30a13f-f3e5-4272-80b8-17d3f65a298d",
+   "metric": "sessions",
+   "value": 2421,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Almedalsveckan 2025 genomfördes på plats i Visby med 2421 evenemang under fem dagar."
+  },
+  {
+   "edition": "b5c67018-6f7b-4cb1-b2a7-ca533a525a4e",
+   "item": "bb30a13f-f3e5-4272-80b8-17d3f65a298d",
+   "metric": "attendees",
+   "value": 40000,
+   "bound": "up_to",
+   "basis": "reported",
+   "words": "Antalet unika besökare till Almedalsveckan beräknas till 30-40 000 hitresande personer"
+  },
+  {
+   "edition": "84d893c4-8e77-43c7-9d1e-03769ba29d93",
+   "item": "6c5985a0-b5ea-444a-b28b-46fba08d6652",
+   "metric": "attendees",
+   "value": 2000,
+   "bound": "about",
+   "basis": "reported",
+   "words": "Nearly 2,000 participants visited 100 stands and followed more than 30 presentations and panels."
+  },
+  {
+   "edition": "84d893c4-8e77-43c7-9d1e-03769ba29d93",
+   "item": "6c5985a0-b5ea-444a-b28b-46fba08d6652",
+   "metric": "exhibitors",
+   "value": 100,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Nearly 2,000 participants visited 100 stands and followed more than 30 presentations and panels."
+  },
+  {
+   "edition": "84d893c4-8e77-43c7-9d1e-03769ba29d93",
+   "item": "6c5985a0-b5ea-444a-b28b-46fba08d6652",
+   "metric": "sessions",
+   "value": 30,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Nearly 2,000 participants visited 100 stands and followed more than 30 presentations and panels."
+  },
+  {
+   "edition": "b2f90798-ccfd-47bc-817f-539f6f42c3ec",
+   "item": "463da5f8-7690-487f-ab31-7005528e366b",
+   "metric": "attendees",
+   "value": 600,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "MASS 2026 brought together over 600 delegates"
+  },
+  {
+   "edition": "b2f90798-ccfd-47bc-817f-539f6f42c3ec",
+   "item": "40858f2b-96ee-4f7f-a2a4-73e802382641",
+   "metric": "attendees",
+   "value": 600,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "With 600 participants, this year’s MASS conference is the biggest ever"
+  },
+  {
+   "edition": "7d7339dd-3ec6-4e1f-928e-e57a8f121d63",
+   "item": "73cd2cc1-6b26-4a17-89d9-e2b28c47b5ed",
+   "metric": "attendees",
+   "value": 500,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "More than 500+ industry leaders participated in International Drone Show 2025"
+  },
+  {
+   "edition": "7d7339dd-3ec6-4e1f-928e-e57a8f121d63",
+   "item": "73cd2cc1-6b26-4a17-89d9-e2b28c47b5ed",
+   "metric": "speakers",
+   "value": 64,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "The event offered four conference tracks with 64 international expert speakers, five panel discussions, 12 live demo flights, and 49 exhibitors."
+  },
+  {
+   "edition": "7d7339dd-3ec6-4e1f-928e-e57a8f121d63",
+   "item": "73cd2cc1-6b26-4a17-89d9-e2b28c47b5ed",
+   "metric": "exhibitors",
+   "value": 49,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "The event offered four conference tracks with 64 international expert speakers, five panel discussions, 12 live demo flights, and 49 exhibitors."
+  },
+  {
+   "event": {
+    "series": "8fe8740f-1d72-405c-8999-b578d93ca6d0",
+    "year": 2026,
+    "name": "International Drone Show 2026"
+   },
+   "item": "8396f1e8-4668-4913-9ce2-e40d8e666d0f",
+   "metric": "attendees",
+   "value": 1500,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "1,500 participants from 41 countries."
+  },
+  {
+   "event": {
+    "series": "8fe8740f-1d72-405c-8999-b578d93ca6d0",
+    "year": 2026,
+    "name": "International Drone Show 2026"
+   },
+   "item": "8396f1e8-4668-4913-9ce2-e40d8e666d0f",
+   "metric": "countries",
+   "value": 41,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "1,500 participants from 41 countries."
+  },
+  {
+   "event": {
+    "series": "8fe8740f-1d72-405c-8999-b578d93ca6d0",
+    "year": 2026,
+    "name": "International Drone Show 2026"
+   },
+   "item": "8396f1e8-4668-4913-9ce2-e40d8e666d0f",
+   "metric": "exhibitors",
+   "value": 170,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "170 exhibitors."
+  },
+  {
+   "edition": "586bb171-1740-4617-962c-91c1d4b05a99",
+   "item": "ea97e2ce-6010-46fb-8638-b9fbab1a4b35",
+   "metric": "exhibitors",
+   "value": 150,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "With over 150 exhibitors and 3,000 participants expected"
+  },
+  {
+   "edition": "586bb171-1740-4617-962c-91c1d4b05a99",
+   "item": "ea97e2ce-6010-46fb-8638-b9fbab1a4b35",
+   "metric": "attendees",
+   "value": 3000,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "With over 150 exhibitors and 3,000 participants expected"
+  },
+  {
+   "edition": "8aa9744f-eb7d-49d7-9c59-b433fb82d55e",
+   "item": "3905149d-34ab-4833-9fe3-0b5d255c9408",
+   "metric": "exhibitors",
+   "value": 270,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "the exhibition brought together more than 270 local and international exhibitors and welcomed over 16,000 visitors"
+  },
+  {
+   "edition": "8aa9744f-eb7d-49d7-9c59-b433fb82d55e",
+   "item": "3905149d-34ab-4833-9fe3-0b5d255c9408",
+   "metric": "attendees",
+   "value": 16000,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "the exhibition brought together more than 270 local and international exhibitors and welcomed over 16,000 visitors"
+  },
+  {
+   "edition": "4b7ad626-ddbc-40a8-b6c2-501abc96c249",
+   "item": "93dc0309-36ff-4b9d-afa9-72d5cc33f9e5",
+   "metric": "attendees",
+   "value": 600,
+   "bound": "about",
+   "basis": "expected",
+   "words": "With approximately 600 alpine rescuers from 25 countries planning to attend"
+  },
+  {
+   "edition": "4b7ad626-ddbc-40a8-b6c2-501abc96c249",
+   "item": "93dc0309-36ff-4b9d-afa9-72d5cc33f9e5",
+   "metric": "countries",
+   "value": 25,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "With approximately 600 alpine rescuers from 25 countries planning to attend"
+  },
+  {
+   "edition": "0e6d8d02-4d97-4b6d-b370-db0db25492c8",
+   "item": "ba52433b-67fe-4b8b-abd5-6702bd972177",
+   "metric": "attendees",
+   "value": 240,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Årets upplaga av Stora Säkerhetsdagen lockade rekordpublik med 240 deltagare."
+  },
+  {
+   "edition": "ae2be6ba-be22-4807-b24b-1e2850fc1b1d",
+   "item": "ff862a57-c693-4780-a122-20f3b8029e05",
+   "metric": "attendees",
+   "value": 1000,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "Ponad 1000 uczestników z Polski i zagranicy na Karpackim Szczycie Dronowym w Jasionce"
+  },
+  {
+   "edition": "ae2be6ba-be22-4807-b24b-1e2850fc1b1d",
+   "item": "3f1fa6b9-334b-4e12-8716-c7ca29debff4",
+   "metric": "attendees",
+   "value": 1000,
+   "bound": "about",
+   "basis": "expected",
+   "words": "Organizatorzy zapowiadają udział około 1000 uczestników, 70 prelegentów oraz przedstawicieli 20 funduszy inwestycyjnych."
+  },
+  {
+   "edition": "ae2be6ba-be22-4807-b24b-1e2850fc1b1d",
+   "item": "3f1fa6b9-334b-4e12-8716-c7ca29debff4",
+   "metric": "speakers",
+   "value": 70,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "Organizatorzy zapowiadają udział około 1000 uczestników, 70 prelegentów oraz przedstawicieli 20 funduszy inwestycyjnych."
+  },
+  {
+   "event": {
+    "series": "701204e2-f02b-4fa3-a423-f7dafe926559",
+    "year": 2025,
+    "name": "ISAF International Exhibition"
+   },
+   "item": "8f20b20d-f373-40af-8215-3355ae4c4334",
+   "metric": "exhibitors",
+   "value": 203,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "the event hosted 203 exhibitors — 130 from Turkey and 73 from abroad"
+  },
+  {
+   "event": {
+    "series": "701204e2-f02b-4fa3-a423-f7dafe926559",
+    "year": 2025,
+    "name": "ISAF International Exhibition"
+   },
+   "item": "8f20b20d-f373-40af-8215-3355ae4c4334",
+   "metric": "attendees",
+   "value": 25000,
+   "bound": "at_least",
+   "basis": "reported",
+   "words": "ISAF 2025 achieved record attendance, attracting more than 25,000 professional visitors from 87 countries"
+  },
+  {
+   "event": {
+    "series": "701204e2-f02b-4fa3-a423-f7dafe926559",
+    "year": 2025,
+    "name": "ISAF International Exhibition"
+   },
+   "item": "8f20b20d-f373-40af-8215-3355ae4c4334",
+   "metric": "countries",
+   "value": 87,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "ISAF 2025 achieved record attendance, attracting more than 25,000 professional visitors from 87 countries"
+  },
+  {
+   "event": {
+    "series": "701204e2-f02b-4fa3-a423-f7dafe926559",
+    "year": 2025,
+    "name": "ISAF International Exhibition"
+   },
+   "item": "8f20b20d-f373-40af-8215-3355ae4c4334",
+   "metric": "floor_space",
+   "value": 15300,
+   "bound": "exact",
+   "basis": "reported",
+   "words": "Covering a total area of 15,300 m2, including 8,848 m2 of exhibition space",
+   "unit": "m2"
+  },
+  {
+   "edition": "e93043e6-082d-49a9-8abf-6c4380ab6f99",
+   "item": "a535957d-f875-4728-8af6-04afa6ab3f8a",
+   "metric": "exhibitors",
+   "value": 1700,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "host more than 1,700 exhibitors from over 120 countries, according to organizers"
+  },
+  {
+   "edition": "e93043e6-082d-49a9-8abf-6c4380ab6f99",
+   "item": "a535957d-f875-4728-8af6-04afa6ab3f8a",
+   "metric": "countries",
+   "value": 120,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "host more than 1,700 exhibitors from over 120 countries, according to organizers"
+  },
+  {
+   "edition": "e93043e6-082d-49a9-8abf-6c4380ab6f99",
+   "item": "e3ebee4d-cae9-4e52-9794-649b806c4040",
+   "metric": "attendees",
+   "value": 30000,
+   "bound": "at_least",
+   "basis": "expected",
+   "words": "over 30,000 industry professionals from more than 120 countries are attending the fair"
+  },
+  {
+   "edition": "e93043e6-082d-49a9-8abf-6c4380ab6f99",
+   "item": "e3ebee4d-cae9-4e52-9794-649b806c4040",
+   "metric": "floor_space",
+   "value": 400000,
+   "bound": "exact",
+   "basis": "expected",
+   "words": "Held across a total indoor and outdoor area of 400,000 square metres",
+   "unit": "m2"
+  }
+ ]
+}

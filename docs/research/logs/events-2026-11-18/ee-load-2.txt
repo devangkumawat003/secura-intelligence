@@ -1,0 +1,10 @@
+DRY RUN
+event rdp26: "Robežu drošība un pārvaldība" 2026 Rēzekne 2026-11-05→2026-11-05
+event bsrv26: "Baltic Sea Region Border Control Cooperation" 2026 Ventspils 2026-06-30→2026-07-02
+presence Police and Border Guard Board @ rdp26 as delegation: "pārstāvji no Somijas, Lietuvas, Igaunijas, Polijas, Ukrainas, Rumānija"
+presence Police and Border Guard Board @ bsrv26 as delegation: "Asiantuntijatapaamiseen osallistui asiantuntijoita Suomesta, Latviasta"
+WRITE
+FOUND event 2026 · dates 2026-11-05→2026-11-05
+FOUND event 2026 · dates 2026-06-30→2026-07-02
+ADDED presence Police and Border Guard Board @ rdp26 as delegation (pending review)
+ADDED presence Police and Border Guard Board @ bsrv26 as delegation (pending review)

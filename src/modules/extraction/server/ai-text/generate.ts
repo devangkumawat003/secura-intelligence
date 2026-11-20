@@ -6,7 +6,7 @@ import { livePrompt } from "../prompts";
 import { aiProviderConfig, chatJson, modelFor, type AiProviderConfig } from "../provider";
 import { beginRun, finishRun, type DroppedRow } from "../runs";
 import { loadAiBudget, loadAiUsage } from "../worker";
-import { accountBriefInput, contactInput, countryInput, editionInput, personalInput, signalInput, type TextInput } from "./inputs";
+import { accountBriefInput, contactInput, countryInput, editionInput, eventSynopsisInput, personalInput, signalInput, type TextInput } from "./inputs";
 
 /**
  * One AI text field, written (V7-10, S-local-43): a single strict-JSON model
@@ -36,6 +36,8 @@ export async function buildInput(db: Db, step: AiTextStep, key: string): Promise
       return countryInput(db, key);
     case "event_why_go":
       return editionInput(db, key);
+    case "event_synopsis":
+      return eventSynopsisInput(db, key);
     case "personal_fields":
       return personalInput(db, key);
   }
@@ -54,6 +56,11 @@ export async function storedHash(db: Db, step: AiTextStep, key: string): Promise
       return (await db.from("country_summary").select("input_hash").eq("country", key).maybeSingle()).data?.input_hash ?? null;
     case "event_why_go":
       return (await db.from("event_why_go").select("input_hash").eq("edition_id", key).maybeSingle()).data?.input_hash ?? null;
+    case "event_synopsis": {
+      const { data, error } = await db.from("event_synopsis").select("input_hash").eq("edition_id", key).maybeSingle();
+      if (error) throw new Error(`event synopsis: ${error.message}`);
+      return data?.input_hash ?? null;
+    }
     case "personal_fields":
       return (await db.from("campaign_contact").select("personal_input_hash").eq("id", key).maybeSingle()).data?.personal_input_hash ?? null;
   }

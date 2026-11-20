@@ -28,3 +28,16 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 11 | Ports and airports (Tallinna Sadam, Tallinna Lennujaam) | Not reached | Civil dock users |
 | 12 | Job ads (PPA, Päästeamet, cv.ee) | Not searched | Drone pilot and drone coordinator posts |
 | 13 | Events (drone and security fairs in Estonia) | Not searched | Where PPA and Päästeamet drone leads speak |
+
+## Events research (18 Nov 2026)
+
+Row 13 above is now covered by `docs/research/ee/events.md`; these are the pages that work could not read.
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 14 | "Piirideta Piirihaldus" 2025 and 2026 programmes (sisekaitse.ee registration page) and the PPA photo galleries | The programme is behind the registration link; not saved | PPA, Päästeamet and Siseministeerium speakers and panellists, the drone and counter-drone sessions |
+| 15 | "Kriiside ja sõdade ajastu" 2025 programme (sisekaitse.ee) | Programme not on the event page [`2f32b002`] | Päästeamet, Häirekeskus and municipal speakers |
+| 16 | "Maksud ja toll muutuvas maailmas" (XVIII Finantskolledž conference) programme | Only the short event notice saved [`0e8a496d`]; no date | Maksu- ja Tolliamet speakers on drones |
+| 17 | VUGD (Latvia) visit to Päästeamet, 11 to 12 Nov 2026 (Latvian fire service Facebook post) | Facebook, not collected | Päästeamet hosts and the topics |
+| 18 | Eesti Lennuakadeemia 5th drone seminar (28 Aug 2026) speaker list and photos | The programme page has no date [`3c0b249a`]; the date is on maainfo.ee [`ff9a0ba5`] | Confirm Kert Kotkas (PPA) and Hannus Vard (Tallinna Lennujaam) spoke as listed |
+| 19 | LinkedIn posts on Smart Skies seminars and the Tartu drone seminar (3 Dec 2025) | LinkedIn, not collected | Speakers from PPA, Päästeamet and Tartu |

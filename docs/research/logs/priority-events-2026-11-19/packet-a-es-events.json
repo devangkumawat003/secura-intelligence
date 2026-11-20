@@ -1,0 +1,66 @@
+{
+ "events": [
+  {
+   "key": "sc26",
+   "item": "6e1d75e9-848f-4006-ad15-126ebee2f513",
+   "name": "SCEWC",
+   "year": 2026,
+   "city": "Barcelona",
+   "country": "ES",
+   "start": "2026-11-03",
+   "end": "2026-11-05"
+  }
+ ],
+ "people": [
+  {
+   "key": "garcia",
+   "item": "9e4849db-357a-4ba6-8e1d-5c7d7b8fc6bf",
+   "name": "Avel·lí Garcia Sala",
+   "fullName": "Avel·lí Garcia Sala",
+   "country": "ES",
+   "account": "Mossos d'Esquadra (Catalan police)",
+   "titleWords": "Head of the Air Support Unit of the Mossos d'Esquadra",
+   "title": "Head of the Air Support Unit",
+   "verified": true
+  },
+  {
+   "key": "ibanez",
+   "item": "ebd2be5e-7f85-4c84-9b4e-82c832f2d6de",
+   "name": "Ane Miren Ibañez Zugazaga",
+   "fullName": "Ane Miren Ibañez Zugazaga",
+   "country": "ES",
+   "account": "Bilbao City Council",
+   "titleWords": "Bilbao City Council Modernization Director",
+   "title": "Modernization Director",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "garcia",
+   "event": "sc26",
+   "role": "speaker",
+   "topic": "Thematic roundtable: Sensing, Predicting, and Responding to Urban Risk",
+   "item": "9e4849db-357a-4ba6-8e1d-5c7d7b8fc6bf",
+   "words": "Avel·lí Garcia Sala Mossos d'Esquadra Head of the Air Support Unit Speaker"
+  },
+  {
+   "person": "ibanez",
+   "event": "sc26",
+   "role": "speaker",
+   "topic": "Thematic roundtable: Sensing, Predicting, and Responding to Urban Risk",
+   "item": "ebd2be5e-7f85-4c84-9b4e-82c832f2d6de",
+   "words": "Ane Miren Ibañez Zugazaga Bilbao City Council Modernization Director Speaker"
+  }
+ ],
+ "presences": [
+  {
+   "event": "sc26",
+   "account": "Port Authority of Barcelona",
+   "country": "ES",
+   "role": "organiser",
+   "item": "6e1d75e9-848f-4006-ad15-126ebee2f513",
+   "words": "Barcelona will host the eighth edition of Smart Ports: Ports of the Future', organised by the Port of Barcelona and held as part of the Smart City Expo World Congress"
+  }
+ ]
+}

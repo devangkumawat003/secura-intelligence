@@ -48,6 +48,18 @@ If a design choice breaks one of these, it is wrong no matter how it looks.
 
 The failure mode of this product is clutter: every section in a box, chips on everything, uppercase labels, badges, dots between words. Avoid it deliberately.
 
+> **Secura design system (owner decision 26, 19 Nov 2026) replaces the type, colour, corner, shadow and tab rules below.** Source: the Secura website (`~/Git/secura-website`, `src/styles/tokens.css` and `design-handoff/styleguide/`). Light "paper" theme only; the website's background grid is not used. Where this section and the older text disagree, this section wins.
+> - **Grounds:** paper `#F5F4EE` page and sidebar, white `#FFFFFF` cards; a 1px `--hairline #DCDBD1` line separates the sidebar from the page and the top bar from the content. No rounded content panel.
+> - **Ink:** `--ink #0E1A13`, `--ink-body #4E5951` paragraphs, `--muted #5B665E` labels, `--faint #9AA29C`.
+> - **Lime is the one brand colour:** `--act` lime `#A3E635` fill with a night `#0B110D` label for the one primary button; lime marker on the current nav item. Never lime text on paper or white: Priority text is `--prio` (lime-deep `#3F6212`), its dot `--prio-dot` (`#65A30D`). Focus ring `--focus` (lime-deep).
+> - **Type:** Instrument Sans (400/500/600) for every sentence and headline, headlines at 500 with negative tracking; JetBrains Mono (400/500) in capitals with 0.08em tracking for buttons, tabs, table headers, group labels, tags and badges. Sizes: headline 40/44, section 22/28, body 15/22, small 13/18, label 11, button 12, KPI 36.
+> - **Corners:** square buttons, controls and framing panels (`--radius 0`); tags 4px; cards and tiles 6px; dialogs 14px; pills only for chips (quick views) and toggles, never a button.
+> - **Depth from lines:** no shadows on cards, nav or tabs; `--shadow-pop` only on things that float (menus, dialogs, the mobile sidebar).
+> - **Buttons:** secondary = transparent with a `--line-control #C9CDC4` border that turns ink on hover; primary = lime; text buttons = mono capitals with a lime underline on hover.
+> - **Tabs** are clickable square boxes joined in a row (mono capitals, `--line-control` border; the current one filled night with paper text; owner, 19 Nov 2026: "clickable boxes, not underlined"). **Quick views** (and the Add page kind picker) are the same joined square boxes. **Selected boxes, tabs and the current step are filled night (dark green), never lime** (owner, 19 Nov 2026); lime stays for the primary button and the sidebar's current-item marker.
+> - **Object colours stay** (decision 21) but come from the website's integration-map pin palette (`--pin-*`), darkened with ink until they pass 4.5:1: Dashboard indigo, Signals red, Ask violet (= the AI mark), Leads lime-green, Accounts blue, Contacts teal, Events orange, Markets cyan, Outreach purple, Review queue amber-brown, Settings slate.
+> - **Ordered series and the map:** forest-to-lime ramp `--seq-1..5`. Evidence dots: Verified/Fresh lime-strong, Likely blue, Ageing amber, Stale/Sources disagree critical red.
+
 **Containers (card UI, 12 Nov 2026, signed off 17 Nov 2026)**
 - Frame: grey canvas (`--canvas`) holding the sidebar; the page sits in one rounded content panel (`--ground`, 20px radius).
 - Dashboard tiles, charts and widgets are white cards (`Card`, `StatCard`, 14px radius, hairline + `--shadow-card`) laid out with `CardGrid`. List and record pages keep hairline rows; **every table sits in a card** (owner, 17 Nov 2026): `DataTable` draws its own card, a `Section` holding a table becomes its card with the heading as the title row, a hand-built table goes in `TableCard`. On/off controls are the kit `Switch`.

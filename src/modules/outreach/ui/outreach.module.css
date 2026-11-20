@@ -4,8 +4,8 @@
 .chip {
   font-size: var(--fs-small);
   line-height: var(--lh-small);
-  background: #e8eef8;
-  color: #1e4e8c;
+  background: var(--c-ask-soft);
+  color: var(--c-ask);
   border-radius: 4px;
   padding: 1px 6px;
   white-space: nowrap;

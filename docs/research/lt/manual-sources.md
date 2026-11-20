@@ -26,3 +26,14 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 8 | State Data Protection Inspectorate drone guidance | Not searched | Privacy rules for police drones |
 | 9 | Language law (Valstybinės kalbos įstatymas) | Not saved | Language rule for block A |
 | 10 | Ports (Klaipėda), airports, events, job ads | Not searched | Civil dock users; drone lead speakers; drone pilot posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 11 | "Saugumo kodas" 2025 and 2026 full programmes (projektas.lrytas.lt/saugumo-kodas-2026/programa) | Programme loads by script; the saved page has speaker names without agencies [`19410b95`] | Police, PAGD, VSAT and municipal speakers; the mayors' forum line-up |
+| 12 | Promaksa "Dronų diena" 2025 and 2026 programme and participant list | No organiser page found; only the Prison Service news [`8d8d9789`] | Which police, VSAT, PAGD and municipal units attended; brands shown |
+| 13 | VSAT drone unit at "Saugumo kodas" 2025 ("Aviacijos valdybos Bepiločių orlaivių skyriaus pareigūnai") | Names not on the page [`fa9483e0`] | Names of the VSAT drone officers |
+| 14 | Lithuanian police presenters at the Latvian State Police drone conference, Riga, Oct 2025 | The Latvian pages name the country only [`63abe5b4`] | Name and unit of the Lithuanian police speaker |
+| 15 | Military Police drone race in the United Kingdom (kariuomene.lt) | Saved page holds the site menu only [`498c7b07`] | Event name, date and the military police officer |
+| 16 | Facebook posts of PAGD, VSAT and the county police on conferences and drone events | Facebook, not collected | Speakers and delegations |

@@ -1,0 +1,92 @@
+{
+ "events": [
+  {
+   "key": "icar25",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "ICAR Congress",
+   "year": 2025,
+   "city": "Jackson Hole",
+   "country": "US",
+   "start": "2025-10-07",
+   "end": "2025-10-12"
+  },
+  {
+   "key": "icar26",
+   "item": "17049963-ac90-4498-bb56-176928f88ce1",
+   "name": "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)",
+   "join": true,
+   "year": 2026,
+   "city": "Innsbruck",
+   "country": "AT",
+   "start": "2026-10-06",
+   "end": "2026-10-10"
+  }
+ ],
+ "people": [
+  {
+   "key": "dotta",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Andrea Dotta",
+   "fullName": "Andrea Dotta",
+   "country": "CH",
+   "verified": true,
+   "account": "Swiss Alpine Rescue",
+   "title": "ARS"
+  },
+  {
+   "key": "meier",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "name": "Meier Marcel",
+   "fullName": "Marcel Meier",
+   "country": "CH",
+   "verified": true,
+   "account": "Swiss Alpine Rescue",
+   "title": "ARS"
+  },
+  {
+   "key": "gisler",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "name": "Rolf Gisler",
+   "fullName": "Rolf Gisler",
+   "country": "CH",
+   "verified": false,
+   "account": "Swiss Alpine Rescue",
+   "title": "ARS"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "gisler",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "A different approach to drone deployment",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "A different approach to drone deployment Rolf Gisler / ARS"
+  },
+  {
+   "person": "meier",
+   "event": "icar25",
+   "role": "speaker",
+   "topic": "Accident Pfäfers: collaboration between canyoning and dog",
+   "item": "f52ac2cf-7397-4937-ba24-b59aac781cab",
+   "words": "Accident Pfäfers Collaboration between Canyoning and Dog Meier Marcel / ARS Switzerland"
+  },
+  {
+   "person": "dotta",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Swiss alpine rescue: a key link in the rescue chain",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Andrea Dotta/ARS"
+  },
+  {
+   "person": "meier",
+   "event": "icar26",
+   "role": "speaker",
+   "topic": "Rescued alive from avalanche after 1.5h",
+   "item": "5b5d5b75-5e6b-46ef-bfe7-7f9048df77b7",
+   "words": "Meier Marcel/ARS"
+  }
+ ],
+ "presences": []
+}

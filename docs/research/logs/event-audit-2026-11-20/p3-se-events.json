@@ -1,0 +1,73 @@
+{
+ "events": [
+  {
+   "key": "ixes26",
+   "item": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+   "name": "INTERPOL Unmanned Expert Summit 2026",
+   "year": 2026,
+   "city": "Mongstad",
+   "country": "NO",
+   "start": "2026-06-10",
+   "end": "2026-06-11",
+   "join": true
+  }
+ ],
+ "people": [
+  {
+   "key": "henn",
+   "item": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+   "name": "Rickard Henningsson",
+   "fullName": "Rickard Henningsson",
+   "country": "SE",
+   "account": "Swedish Police Authority",
+   "titleWords": "Accountable manager UAS at Swedish National Police",
+   "title": "Accountable manager UAS",
+   "verified": true
+  },
+  {
+   "key": "gust",
+   "item": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+   "name": "Richard Gustavsson",
+   "fullName": "Richard Gustavsson",
+   "country": "SE",
+   "account": "Swedish Customs",
+   "titleWords": "Process Manager Technological Innovations at Criminal Investigation Department, Tullverket",
+   "title": "Process Manager Technological Innovations, Criminal Investigation Department",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "henn",
+   "event": "ixes26",
+   "role": "speaker",
+   "topic": "The Use of – and Protection Against Unmanned Systems: The Narratives Are Coming Together",
+   "item": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+   "words": "The Use of – and Protection Against Unmanned Systems: The Narratives Are Coming Together\n\nBy Rickard Henningsson - Accountable manager UAS at Swedish National Police"
+  },
+  {
+   "person": "gust",
+   "event": "ixes26",
+   "role": "speaker",
+   "topic": "Smuggling and Customs Evasion and The Evolution of Organized Crime in the Age of AI and Autonomous Systems",
+   "item": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+   "words": "Smuggling and Customs Evasion and The Evolution of Organized Crime in the Age of AI and Autonomous Systems\n\nBy Richard Gustavsson - Process Manager Technological Innovations at Criminal Investigation Department, Tullverket"
+  }
+ ],
+ "presences": [
+  {
+   "event": "ixes26",
+   "account": "Swedish Police Authority",
+   "role": "presenter",
+   "item": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+   "words": "By Rickard Henningsson - Accountable manager UAS at Swedish National Police"
+  },
+  {
+   "event": "ixes26",
+   "account": "Swedish Customs",
+   "role": "presenter",
+   "item": "aaf3ae7c-8f6e-48cc-85f7-d695dab29d54",
+   "words": "By Richard Gustavsson - Process Manager Technological Innovations at Criminal Investigation Department, Tullverket"
+  }
+ ]
+}

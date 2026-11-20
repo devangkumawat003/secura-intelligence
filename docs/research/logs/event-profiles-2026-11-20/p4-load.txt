@@ -1,0 +1,110 @@
+=== set-edition-dates dry run
+DRY RUN
+would set Sigurnost cestovnog prometa – digitalizacija prometnog sustava i nova pravila EU za vozače 2026 [0ad86414 2026-02-17→2026-02-17] (was no dates) · page ca6de23a: "Dana 17. veljače 2026. u hotelu Hilton Garden Inn u Zagrebu održana je 8. konferenciji Jutarnjeg lista"
+would set REAS 2025 [ef3946bf 2025-10-03→2025-10-05] (was no dates) · page 066e8485: "La 24esima edizione del Salone Internazionale dell’Emergenza, in programma dal 3 al 5 ottobre al Centro Fiera Montichiari (BS)"
+would set GOVSATCOM 2027 [cb1bea40 2027-02-25→2027-02-25] (was 2027-02-25) · page b1d858b5: "Thursday 25 February 2027 | ECCL Luxembourg"
+would set Maritime World Malta Show 2026 [0b2f6a43 2026-11-25→2026-11-27] (was no dates) · page 512495d8: "25 to 27 November 2026 · Valletta, Malta"
+would set MIT Annual Tax Conference 2026 [34207f76 2026-04-23→2026-04-23] (was no dates) · page 0b69304c: "23 April 2026"
+would set congres crisisbeheersing 2025 [992e8baa 2025-05-21→2025-05-21] (was no dates) · page 0d6f8120: "Op 21 mei 2025 kwamen in het Spant! in Bussum meer dan 700 professionals samen"
+would set congres crisisbeheersing 2027 [c22450f5 2027-05-19→2027-05-19] (was no dates) · page a0269a6b: "In 2027 wordt het congres gehouden op woensdag 19 mei."
+would set eRIC 2028 [6d2a2b39 2028-05-17→2028-05-18] (was no dates) · page 049e31a8: "De volgende editie vindt plaats op 17 en 18 mei 2028."
+would set European Police Chiefs Convention 2026 [bc589399 2026-09-28→2026-09-30] (was no dates) · page d863d9d2: "Between 28 and 30 September 2026, law enforcement and police chiefs from the EU and beyond convened at Europol’s headquarters"
+would set BALTEXPO 2025 [1487f7e4 2025-10-07→2025-10-09] (was no dates) · page 7b395672: "W ciągu trzech dni (7-9 października) AMBEREXPO przy Żaglowej"
+DRY RUN SUMMARY: 10 rows · would set 10 · skipped 0
+=== load-edition-figures dry run
+
+
+4 figures · 4 pass the checks · 0 skipped · dry run (add --write)
+=== set-edition-dates --write
+WRITE
+SET Sigurnost cestovnog prometa – digitalizacija prometnog sustava i nova pravila EU za vozače 2026 [0ad86414 2026-02-17→2026-02-17] (was no dates) · page ca6de23a
+SET REAS 2025 [ef3946bf 2025-10-03→2025-10-05] (was no dates) · page 066e8485
+SET GOVSATCOM 2027 [cb1bea40 2027-02-25→2027-02-25] (was 2027-02-25) · page b1d858b5
+SET Maritime World Malta Show 2026 [0b2f6a43 2026-11-25→2026-11-27] (was no dates) · page 512495d8
+SET MIT Annual Tax Conference 2026 [34207f76 2026-04-23→2026-04-23] (was no dates) · page 0b69304c
+SET congres crisisbeheersing 2025 [992e8baa 2025-05-21→2025-05-21] (was no dates) · page 0d6f8120
+SET congres crisisbeheersing 2027 [c22450f5 2027-05-19→2027-05-19] (was no dates) · page a0269a6b
+SET eRIC 2028 [6d2a2b39 2028-05-17→2028-05-18] (was no dates) · page 049e31a8
+SET European Police Chiefs Convention 2026 [bc589399 2026-09-28→2026-09-30] (was no dates) · page d863d9d2
+SET BALTEXPO 2025 [1487f7e4 2025-10-07→2025-10-09] (was no dates) · page 7b395672
+WRITE SUMMARY: 10 rows · set 10 · skipped 0
+=== load-edition-figures --write
+
+
+4 figures · 4 pass the checks · 0 skipped · 4 written Pending review
+=== load-events-people is dry run
+DRY RUN
+event bj28: "Björgun" 2028  2028-10-12→2028-10-15
+event bj26: "Björgun" 2026 Reykjavík (no dates on the page)
+presence Hjálparsveit skáta Garðabæ @ bj26 as presenter: "Róbert is a computer scientist and a member of the Garðabær Search and"
+=== load-events-people no dry run
+DRY RUN
+event unc26: "UNC2026" 2026 Oslo (no dates on the page)
+person Jørgen Lunde Rogne: new @ Norwegian Police Service as "UAS program manager" · verified now
+person Nikola Tufekcic: EXISTS → link @ Avinor as "Head of UTM & Counter-UAS" · verified now
+appearance rogne @ unc26 as speaker: From Procurement to National Capability: Remote Drone Operations for Police · "From Procurement to National Capability: Remote Drone Operations for P"
+appearance tufekcic @ unc26 as speaker: When Innovation Hits Reality: Lessons from Avinor’s Drone Program · "When Innovation Hits Reality: Lessons from Avinor’s Drone Program
+By N"
+=== load-events-people pl dry run
+DRY RUN
+event azyl26: "AZYL EXPO" 2026 Łódź (no dates on the page)
+person Piotr Gładysz: new @ Poznań Regional State Fire Service HQ as "koordynator ds. dronów i ich użycia" · verified now
+appearance gladysz @ azyl26 as panellist: Drony jako element podwyższenia bezpieczeństwa i ochrony · "Piotr Gładysz – koordynator Komendy Wojewódzkiej PSP w Poznaniu ds. dr"
+=== load-events-people ie dry run
+DRY RUN
+event epcc26: "European Police Chiefs Convention 2026" 2026  (no dates on the page)
+person Justin Kelly: EXISTS → link @ An Garda Síochána as "Commissioner" · verified now
+appearance kelly @ epcc26 as speaker: opened the European Police Chiefs Convention 2026 · "The Convention was opened by Jürgen Ebner, Europol’s Acting Executive "
+=== load-events-people no dry run (2)
+event unc26: "Unmanned Nordic Conference" 2026 Oslo (no dates on the page)
+person Jørgen Lunde Ronge: EXISTS → link @ Norwegian Police Service as "UAS program manager" · verified now
+person Nikola Tufekcic: EXISTS → link @ Avinor as "Head of UTM & Counter-UAS" · verified now
+appearance rogne @ unc26 as speaker: From Procurement to National Capability: Remote Drone Operations for Police · "From Procurement to National Capability: Remote Drone Operations for P"
+appearance tufekcic @ unc26 as speaker: When Innovation Hits Reality: Lessons from Avinor’s Drone Program · "When Innovation Hits Reality: Lessons from Avinor’s Drone Program
+By N"
+=== load-events-people is --write
+WRITE
+ADDED event Björgun 2028 · dates 2028-10-12→2028-10-15
+FOUND event 2026
+ADDED presence Hjálparsveit skáta Garðabæ @ bj26 as presenter (pending review)
+=== load-events-people no --write
+WRITE
+FOUND event 2026
+LINKED Jørgen Lunde Ronge (existing contact) · already works @ Norwegian Police Service
+LINKED Nikola Tufekcic (existing contact) · already works @ Avinor
+ADDED appearance rogne @ unc26 as speaker (pending review)
+ADDED appearance tufekcic @ unc26 as speaker (pending review)
+=== load-events-people pl --write
+WRITE
+FOUND event 2026
+ADDED Piotr Gładysz @ Poznań Regional State Fire Service HQ as "koordynator ds. dronów i ich użycia" (verified now)
+ADDED appearance gladysz @ azyl26 as panellist (pending review)
+=== load-events-people ie --write
+WRITE
+FOUND event 2026
+LINKED Justin Kelly (existing contact) · already works @ An Garda Síochána
+ADDED appearance kelly @ epcc26 as speaker (pending review)
+=== load-partner-events drone2b dry run
+DRY RUN
+partner Drone2B → account [9089f79e-589e-47b0-92aa-b1e1c4195ab4]
+event bdk25: "II. Belügyi Drón Kupa" 2025 Remeteszőlős, HU (no dates) · page 6e8feac6 · joins "Belügyi Drón Kupa"
+  presence Drone2B as exhibitor · page 6e8feac6: "Rotors and Cams Zrt. / Drone2B"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Belügyi Drón Kupa) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+=== load-partner-events genetec dry run
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event eric26: "eRIC" 2026 NL (no dates) · page fde9e109 · joins "eRIC"
+  presence Genetec as exhibitor · page d25406df: "Genetec develops open-platform software, hardware, and cloud-based services for "
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: eRIC) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+=== load-partner-events drone2b --write
+FOUND event bdk25: 2025 [6432f9ae-ba20-45f7-bc20-7f1ae10a11c7] · from "II. Belügyi Drón Kupa"
+  ADDED presence Drone2B as exhibitor · page 6e8feac6: "Rotors and Cams Zrt. / Drone2B" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Belügyi Drón Kupa) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+=== load-partner-events genetec --write
+FOUND event eric26: 2026 [463201ec-0f4e-4c4d-bd02-b079bc10c731] · from "eRIC"
+  ADDED presence Genetec as exhibitor · page d25406df: "Genetec develops open-platform software, hardware, and cloud-based services for " (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: eRIC) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0

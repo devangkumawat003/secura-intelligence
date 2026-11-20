@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { unstable_rethrow } from "next/navigation";
@@ -6,7 +7,7 @@ import { getNavCounts } from "@/shared/nav-counts";
 import { getReviewCounts, reviewBadge, reviewCountLines } from "@/shared/review-counts";
 import { REVIEW_COUNT_WORDS as RW } from "@/shared/ui/words-review-counts";
 import { AssistantPanelProvider } from "@/shared/ui/assistant-panel";
-import { Popover, ToastProvider, formatDay, kitStyles } from "@/shared/kit";
+import { LinkPending, NavPendingBar, NavPendingProvider, NavPendingRegion, Popover, ToastProvider, formatDay, kitStyles } from "@/shared/kit";
 import { V7_SIGNAL_WORDS } from "@/shared/ui/words";
 import { getUnreadNotifications } from "./notifications";
 import { MarkAllReadButton } from "./notifications-client";
@@ -34,49 +35,53 @@ export function V7Shell({ children, assistant }: { children: ReactNode; assistan
   return (
     <AssistantPanelProvider>
       <ToastProvider>
-        <MobileNavProvider>
-          <div className={s.frame}>
-            <SidebarFrame>
-              <Link href="/dashboard" className={s.brand}>
-                <span className={s.brandMark} aria-hidden="true" />
-                <span>Secura Intelligence</span>
-              </Link>
-              <Suspense fallback={<ScopeMenu current={null} countries={[]} />}>
-                <Scope />
-              </Suspense>
-              <Suspense fallback={<SidebarNavStatic />}>
-                <SidebarNav />
-              </Suspense>
-              <div className={s.footer}>
-                <Suspense fallback={<SidebarFooterNavStatic />}>
-                  <FooterWithCounts />
-                </Suspense>
-                <Suspense fallback={null}>
-                  <UserBlock />
-                </Suspense>
-              </div>
-            </SidebarFrame>
-            <ContentColumn>
-              <header className={s.topbar}>
-                <MenuButton />
-                <Suspense fallback={<span className={s.crumb} />}>
-                  <SectionCrumb />
-                </Suspense>
-                {/* No separate "Ask" box (owner, 18 Nov 2026): it opened the same panel as the Researcher button. */}
-                <Link href="/add-page" className={kitStyles.btn}>
-                  Add page
+        <NavPendingProvider>
+          <MobileNavProvider>
+            <div className={s.frame}>
+              <SidebarFrame>
+                <Link href="/dashboard" className={s.brand}>
+                  <Image className={s.brandMark} src="/brand/secura-wordmark-charcoal.svg" alt="Secura" width={315} height={78} priority unoptimized />
+                  <span className={s.brandName}>Intelligence</span>
+                  <LinkPending />
                 </Link>
-                <Suspense fallback={null}>
-                  <Notifications />
+                <Suspense fallback={<ScopeMenu current={null} countries={[]} />}>
+                  <Scope />
                 </Suspense>
-                {assistant}
-              </header>
-              <main className={s.content} id="main">
-                {children}
-              </main>
-            </ContentColumn>
-          </div>
-        </MobileNavProvider>
+                <Suspense fallback={<SidebarNavStatic />}>
+                  <SidebarNav />
+                </Suspense>
+                <div className={s.footer}>
+                  <Suspense fallback={<SidebarFooterNavStatic />}>
+                    <FooterWithCounts />
+                  </Suspense>
+                  <Suspense fallback={null}>
+                    <UserBlock />
+                  </Suspense>
+                </div>
+              </SidebarFrame>
+              <ContentColumn>
+                <NavPendingBar />
+                <header className={s.topbar}>
+                  <MenuButton />
+                  <Suspense fallback={<span className={s.crumb} />}>
+                    <SectionCrumb />
+                  </Suspense>
+                  {/* No separate "Ask" box (owner, 18 Nov 2026): it opened the same panel as the Researcher button. */}
+                  <Link href="/add-page" className={kitStyles.btn}>
+                    Add page
+                  </Link>
+                  <Suspense fallback={null}>
+                    <Notifications />
+                  </Suspense>
+                  {assistant}
+                </header>
+                <main className={s.content} id="main">
+                  <NavPendingRegion>{children}</NavPendingRegion>
+                </main>
+              </ContentColumn>
+            </div>
+          </MobileNavProvider>
+        </NavPendingProvider>
       </ToastProvider>
     </AssistantPanelProvider>
   );

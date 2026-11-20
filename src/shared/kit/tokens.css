@@ -1,37 +1,98 @@
 /*
- * V7 design tokens (owner decision 18, 10 Nov 2026). The only place raw colour
- * values live. Source: the secura-intelligence-ui skill and the V7 design canvas.
+ * Design tokens: the Secura design system (owner decision 26, 19 Nov 2026), taken from the Secura website
+ * (~/Git/secura-website: src/styles/tokens.css and the Secura Style Guide in design-handoff/styleguide).
+ * The only place raw colour values live. Light theme only ("paper"); the website's background grid is not used.
+ *
+ * Token names are the app's own (every module reads them); the values are the website's. Where the app needs
+ * something the website does not have (text-safe status colours, object colours), it is built from website
+ * colours with color-mix, never a new hue.
  */
 :root {
-  --ground: #fbfbfa;
-  --surface: #ffffff;
-  --ink: #1a1d21;
-  --muted: #5e646e;
-  --faint: #b9bcc2;
-  --hairline: #e6e6e3;
-  --fill: #f1f1ee;
-  --act: #b45309; /* only Priority ("act this week") and the one primary button */
-  --act-ink: #ffffff;
-  --ai: #3b5ba9; /* the AI mark and AI-written text */
-  --danger: #b42318;
-  --ok: #1f6f43;
-  /* TileMap ink tints by priority (V7_Markets): High = --ink, Medium, Low */
-  --tint-medium: #2f5bd3;
-  --tint-low: #a9c0f3;
+  /* ---------- website colours (src/styles/tokens.css, Style Guide 01-colour) ---------- */
+  --paper: #f5f4ee; /* surface, light sections */
+  --paper-raised: #ffffff; /* surface-raised: cards, chips at rest */
+  --paper-250: #f3f2ec;
+  --paper-300: #ecebe3;
+  --tint-lime: #eef5e3; /* tint: one lime-washed band */
+  --tint-lime-strong: #e8f0dc; /* tint-strong: bento boxes */
+  --night: #0b110d; /* nav bar, dark grounds, text on lime */
+  --forest: #0f2a17;
+  --forest-800: #14321c;
+  --lime: #a3e635; /* the one brand colour */
+  --lime-hover: #bef264;
+  --lime-strong: #65a30d; /* live status, chip hover border */
+  --lime-deep: #3f6212; /* lime-family text on paper, focus ring */
+  --lime-200: #d9f99d;
+  --olive-700: #4d7c0f;
+  --on-lime: #0b110d;
+  --line-control: #c9cdc4; /* the secondary button's and controls' border */
+  --critical: #f05252;
+  --amber-600: #d97706;
+  --blue-600: #2563eb;
+  --rust-900: #7c2d12;
+  --rust-50: #fbefe6;
 
-  --font: var(--font-public-sans), "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Integration-map category colours (the website's categorical palette). Used for object colours below. */
+  --pin-drones: #24b5c6;
+  --pin-lpr: #7b5be0;
+  --pin-gunshot: #f04f5f;
+  --pin-fire: #ea580c;
+  --pin-perimeter: #0d9488;
+  --pin-motion: #6366f1;
+  --pin-mobile: #0284c7;
+  --pin-vms: #475569;
+  --pin-docks: #84cc16;
+  --pin-robots: #9333ea;
+  --pin-cctv: #f2b53a;
 
-  /* four text sizes: headline 40/44, section 20/28, body 15/22, small 13/18 */
+  /* ---------- the app's roles ---------- */
+  --ground: var(--paper); /* page background */
+  --surface: var(--paper-raised); /* cards, tables, controls */
+  --ink: #0e1a13; /* headlines, primary text */
+  --ink-body: #4e5951; /* paragraphs */
+  --muted: #5b665e; /* ink-label: captions, labels, secondary text (5.4:1 on paper) */
+  --faint: #9aa29c; /* on-light-faint: decoration, disabled */
+  --hairline: #dcdbd1; /* line: borders and dividers */
+  --fill: var(--paper-300); /* quiet fills inside cards: tracks, hover rows, segmented grounds */
+  --canvas: var(--paper); /* app frame and sidebar */
+
+  /* The one action that matters: lime fill, night label (Style Guide: primary button). */
+  --act: var(--lime);
+  --act-hover: var(--lime-hover);
+  --act-ink: var(--on-lime);
+  /* Priority words and marks: lime-family text on paper is lime-deep, never lime. */
+  --prio: var(--lime-deep);
+  --prio-dot: var(--lime-strong);
+  --focus: var(--lime-deep);
+
+  --ai: color-mix(in srgb, var(--pin-lpr) 90%, var(--ink)); /* the AI mark and AI-written text */
+  --danger: #b42318; /* text-safe red (6.6:1 on white); the website's --critical is for dots only */
+  --ok: var(--lime-deep);
+
+  /* ---------- type: Instrument Sans for every sentence, JetBrains Mono capitals for buttons, nav, tags, labels ---------- */
+  --font: var(--font-instrument), "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --tracking-mono: 0.08em;
+  --tracking-tag: 0.06em;
+  --tracking-headline: -0.035em;
+  --tracking-section: -0.025em;
+  --tracking-stat: -0.045em;
+
+  /* app sizes (dense screens): headline, section, body, small, plus the mono label and button sizes */
   --fs-headline: 40px;
   --lh-headline: 44px;
-  --fs-section: 20px;
+  --fs-section: 22px;
   --lh-section: 28px;
   --fs-body: 15px;
   --lh-body: 22px;
   --fs-small: 13px;
   --lh-small: 18px;
+  --fs-label: 11px; /* mono capitals: table headers, group labels */
+  --fs-button: 12px; /* mono capitals: buttons, nav, tabs */
+  --fs-display: 36px; /* KPI figures (Style Guide "stat" at app scale) */
+  --lh-display: 36px;
 
-  /* 8-pt spacing */
+  /* spacing (4-pt steps from the website scale) */
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -41,73 +102,87 @@
   --s7: 40px;
   --s8: 48px;
 
-  --radius: 8px;
+  /* corners: square structure, soft objects (Style Guide 04-corners) */
+  --radius: 0; /* buttons, controls, framing panels */
+  --radius-tag: 4px; /* tags, badges */
+  --radius-tile: 6px; /* tiles, menus */
+  --radius-card: 6px; /* cards and bento boxes */
+  --radius-shot: 8px; /* panels nested in a card */
+  --radius-media: 14px; /* pop-overs and dialogs */
+  --radius-panel: 0;
+  --radius-pill: 999px; /* chips, toggles, labels only; never a button */
   --control: 44px;
 
-  /* Card UI (12 Nov 2026, pending owner sign-off): grey frame, content panel, white cards */
-  --canvas: #ececea; /* app frame and sidebar */
-  --radius-card: 14px;
-  --radius-panel: 20px;
-  --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgba(26, 29, 33, 0.04), 0 2px 8px rgba(26, 29, 33, 0.04);
-  --shadow-active: 0 1px 2px rgba(26, 29, 33, 0.06), 0 2px 6px rgba(26, 29, 33, 0.06);
-  --shadow-panel: 0 1px 3px rgba(26, 29, 33, 0.05);
+  /* depth comes from lines first; shadows are rare and only for things that float */
+  --shadow-card: none;
+  --shadow-active: none;
+  --shadow-panel: none;
+  --shadow-pop: 0 0 0 1px rgba(14, 26, 19, 0.08), 0 14px 32px rgba(15, 59, 46, 0.12);
+  --scrim: rgba(11, 17, 13, 0.32);
+
   /* soft tints: count badges and change chips only */
-  --ok-soft: #e3f3e8;
-  --warn-soft: #fbe3d3;
-  --warn-ink: #8a3b0c;
+  --ok-soft: var(--tint-lime);
+  --warn-soft: var(--rust-50);
+  --warn-ink: var(--rust-900);
   --danger-soft: #fbe4e2;
-  --fs-display: 32px;
-  --lh-display: 36px;
+
   --sidebar: 248px;
   --topbar: 64px;
-  --content-max: 1280px;
+  --content-max: 1280px; /* frame-max */
+
+  /* motion */
+  --dur-ui: 0.2s;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* brand mark, active tab, default chart colour */
+  --brand: var(--ink);
+  --brand-soft: var(--tint-lime);
+  --brand-2: var(--forest);
 
   /*
-   * Colour (owner, 17 Nov 2026: "keep our layout, add colour"). One colour per object,
-   * used on its icon, its card's icon tile and its charts. Each pair is ink + soft tint;
-   * the ink passes 4.5:1 on its tint and on white. Amber stays reserved for Priority and
-   * the one primary button.
+   * Object colours (owner, 17 Nov 2026; kept under decision 26). One colour per object on its icon, its card's
+   * icon tile, KPI number, charts and tags. Each is a website pin colour darkened with ink until it passes 4.5:1
+   * on its soft tint and on paper; the soft tint is that pin at 12% on white.
    */
-  --brand: #1e3a5f; /* Secura navy: brand mark, active tab, focus */
-  --brand-soft: #e4eaf2;
-  --brand-2: #2f5b8f; /* lighter end of the brand mark gradient */
-  --c-dashboard: #1e3a5f;
-  --c-dashboard-soft: #e4eaf2;
-  --c-signals: #be185d;
-  --c-signals-soft: #fce7f0;
-  --c-ask: #3b5ba9;
-  --c-ask-soft: #e5eaf6;
-  --c-leads: #047857;
-  --c-leads-soft: #d9f2e6;
-  --c-accounts: #1d4ed8;
-  --c-accounts-soft: #e1e9fd;
-  --c-contacts: #0f766e;
-  --c-contacts-soft: #d8f1ee;
-  --c-events: #6d28d9;
-  --c-events-soft: #ede5fc;
-  --c-markets: #4d7c0f;
-  --c-markets-soft: #e8f3d6;
-  --c-outreach: #a21caf;
-  --c-outreach-soft: #f7e3f9;
-  --c-review: #8a3b0c;
-  --c-review-soft: #fbe3d3;
-  --c-settings: #475569;
-  --c-settings-soft: #e8ebf0;
+  --c-dashboard: color-mix(in srgb, var(--pin-motion) 86%, var(--ink));
+  --c-dashboard-soft: color-mix(in srgb, var(--pin-motion) 12%, var(--paper-raised));
+  --c-signals: color-mix(in srgb, var(--pin-gunshot) 74%, var(--ink));
+  --c-signals-soft: color-mix(in srgb, var(--pin-gunshot) 12%, var(--paper-raised));
+  --c-ask: color-mix(in srgb, var(--pin-lpr) 90%, var(--ink));
+  --c-ask-soft: color-mix(in srgb, var(--pin-lpr) 12%, var(--paper-raised));
+  --c-leads: color-mix(in srgb, var(--pin-docks) 54%, var(--ink));
+  --c-leads-soft: color-mix(in srgb, var(--pin-docks) 12%, var(--paper-raised));
+  --c-accounts: color-mix(in srgb, var(--pin-mobile) 80%, var(--ink));
+  --c-accounts-soft: color-mix(in srgb, var(--pin-mobile) 12%, var(--paper-raised));
+  --c-contacts: color-mix(in srgb, var(--pin-perimeter) 76%, var(--ink));
+  --c-contacts-soft: color-mix(in srgb, var(--pin-perimeter) 12%, var(--paper-raised));
+  --c-events: color-mix(in srgb, var(--pin-fire) 76%, var(--ink));
+  --c-events-soft: color-mix(in srgb, var(--pin-fire) 12%, var(--paper-raised));
+  --c-markets: color-mix(in srgb, var(--pin-drones) 60%, var(--ink));
+  --c-markets-soft: color-mix(in srgb, var(--pin-drones) 12%, var(--paper-raised));
+  --c-outreach: color-mix(in srgb, var(--pin-robots) 98%, var(--ink));
+  --c-outreach-soft: color-mix(in srgb, var(--pin-robots) 12%, var(--paper-raised));
+  --c-review: color-mix(in srgb, var(--pin-cctv) 52%, var(--ink));
+  --c-review-soft: color-mix(in srgb, var(--pin-cctv) 12%, var(--paper-raised));
+  --c-settings: var(--pin-vms);
+  --c-settings-soft: color-mix(in srgb, var(--pin-vms) 12%, var(--paper-raised));
 
   /* evidence (rule 9.2) and freshness (rule 9.5) words get a coloured dot */
-  --ev-verified: #047857;
-  --ev-likely: #1d4ed8;
-  --ev-weak: #8a9098;
-  --ev-disagree: #b42318;
-  --fresh: #047857;
-  --ageing: #a16207;
-  --stale: #b42318;
+  --ev-verified: var(--lime-strong);
+  --ev-likely: var(--blue-600);
+  --ev-weak: var(--faint);
+  --ev-disagree: var(--critical);
+  --fresh: var(--lime-strong);
+  --ageing: var(--amber-600);
+  --stale: var(--critical);
 
-  /* sequential blue ramp for ordered series (stage bars, tile map) */
-  --seq-1: #1e3a8a;
-  --seq-2: #2f5bd3;
-  --seq-3: #6b8fe8;
-  --seq-4: #a9c0f3;
-  --seq-5: #dce6fb;
+  /* ordered series (stage bars, tile map): forest to lime */
+  --seq-1: var(--forest-800);
+  --seq-2: var(--lime-deep);
+  --seq-3: var(--lime-strong);
+  --seq-4: var(--lime);
+  --seq-5: var(--lime-200);
+  /* TileMap tints by priority (V7_Markets): High = --seq-1, Medium, Low */
+  --tint-medium: var(--olive-700);
+  --tint-low: var(--lime-200);
 }

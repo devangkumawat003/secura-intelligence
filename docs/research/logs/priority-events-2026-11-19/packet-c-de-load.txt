@@ -1,0 +1,21 @@
+DRY RUN
+event icar25: "ICAR Congress" 2025 Jackson Hole 2025-10-07→2025-10-12
+event icar26: "Kongress der Internationalen Kommission für Alpines Rettungswesen (ICAR)" 2026 Innsbruck 2026-10-06→2026-10-10
+person Matthias Jacob: new @ Bavarian Mountain Rescue as "BWB" · verified now
+person Volker Lischke: EXISTS → link @ German Red Cross as "DRK" · verified now
+person Gerd Windhausen: new @ German Red Cross as "DRK" · verified now
+appearance lischke @ icar25 as speaker: Occupational medical examinations of mountain rescue team members · "Occupational Medical Examinations of mountain rescue team members? (Vo"
+appearance jacob @ icar26 as speaker: Airway Management in Mountain Rescue Recommendation · "Matthias Jacob/BWB"
+appearance lischke @ icar26 as speaker: Lessons learned from the Ahr Valley flood 2021 · "Volker Lischke & Gerd Windhausen/DRK"
+appearance windh @ icar26 as speaker: Lessons learned from the Ahr Valley flood 2021 · "Volker Lischke & Gerd Windhausen/DRK"
+
+WRITE
+FOUND event 2025 · dates 2025-10-07→2025-10-12
+FOUND event 2026 · dates 2026-10-06→2026-10-10
+ADDED Matthias Jacob @ Bavarian Mountain Rescue as "BWB" (verified now)
+LINKED Volker Lischke (existing contact) · already works @ German Red Cross
+ADDED Gerd Windhausen @ German Red Cross as "DRK" (verified now)
+ADDED appearance lischke @ icar25 as speaker (pending review)
+ADDED appearance jacob @ icar26 as speaker (pending review)
+ADDED appearance lischke @ icar26 as speaker (pending review)
+ADDED appearance windh @ icar26 as speaker (pending review)

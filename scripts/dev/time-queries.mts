@@ -41,6 +41,55 @@ const checks: Array<[string, () => PromiseLike<Res>]> = [
 ];
 
 let failed = 0;
+
+/**
+ * --pages [base]: also time the signed-in page loads (full HTML, streamed to the end, twice each) on a running server
+ * (default http://localhost:3000). The second load is the warm number; under `next dev` the first may include a compile.
+ * --snapshot <dir>: save each page's visible text there, to diff the numbers on screen before and after a change.
+ */
+const pagesArg = process.argv.indexOf("--pages");
+const snapArg = process.argv.indexOf("--snapshot");
+if (pagesArg > 0) {
+  const base = process.argv[pagesArg + 1]?.startsWith("http") ? process.argv[pagesArg + 1]! : "http://localhost:3000";
+  const { data: sess } = await db.auth.getSession();
+  if (!sess.session) throw new Error("No session for the page pass.");
+  const ref = new URL(url).hostname.split(".")[0];
+  const value = "base64-" + Buffer.from(JSON.stringify(sess.session)).toString("base64url");
+  const parts = value.match(/.{1,3180}/g) ?? [];
+  const cookie = parts.length === 1 ? `sb-${ref}-auth-token=${parts[0]}` : parts.map((c, i) => `sb-${ref}-auth-token.${i}=${c}`).join("; ");
+  const pages = ["/dashboard", "/accounts", "/signals", "/signals?view=priority", "/leads", "/contacts", "/contacts?view=tier12", "/events", "/review", "/markets"];
+  const snapDir = snapArg > 0 ? process.argv[snapArg + 1] : undefined;
+  if (snapDir) await import("node:fs").then((fs) => fs.mkdirSync(snapDir, { recursive: true }));
+  const load = async (p: string) => {
+    const start = performance.now();
+    const res = await fetch(base + p, { headers: { cookie }, redirect: "manual" });
+    const html = await res.text();
+    return { status: res.status, ms: Math.round(performance.now() - start), html };
+  };
+  console.log(`\npages on ${base} (full load, streamed to the end)`);
+  for (const p of pages) {
+    const first = await load(p);
+    const warm = await load(p);
+    const over = warm.status !== 200 || warm.ms > BUDGET_MS * 2;
+    console.log(`${over ? "SLOW" : "ok  "} ${String(warm.ms).padStart(6)} ms warm  (${String(first.ms).padStart(6)} ms first)  ${p}`);
+    if (snapDir) {
+      // Visible text only: scripts, styles and tags out, whitespace collapsed, one line per block.
+      const text = warm.html
+        .replace(/<script[\s\S]*?<\/script>/g, "")
+        .replace(/<style[\s\S]*?<\/style>/g, "")
+        .replace(/<(br|\/p|\/div|\/tr|\/li|\/h\d|\/td|\/th)[^>]*>/g, "\n")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&amp;/g, "&")
+        .split("\n")
+        .map((l) => l.replace(/\s+/g, " ").trim())
+        .filter(Boolean)
+        .join("\n");
+      const fs = await import("node:fs");
+      fs.writeFileSync(`${snapDir}/${p.replace(/[^a-z0-9]+/gi, "_")}.txt`, text);
+    }
+  }
+}
+
 for (const [label, run] of checks) {
   const start = performance.now();
   const r = await run();

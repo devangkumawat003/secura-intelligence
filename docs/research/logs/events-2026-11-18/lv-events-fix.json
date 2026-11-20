@@ -1,0 +1,36 @@
+{
+ "events": [
+  {
+   "key": "eena26",
+   "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39",
+   "name": "EENA Conference",
+   "year": 2026,
+   "city": "Riga",
+   "country": "LV",
+   "start": "2026-04-15",
+   "end": "2026-04-17",
+   "join": true
+  }
+ ],
+ "people": [
+  {
+   "key": "arbeit",
+   "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39",
+   "name": "Kitija Arbeitere",
+   "fullName": "Kitija Arbeitere",
+   "country": "LV",
+   "account": "State Fire and Rescue Service",
+   "title": "Senior inspector of Quality Control Department, Unified Contact Center Department, State Fire and rescue service of Latvia",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "arbeit",
+   "event": "eena26",
+   "role": "speaker",
+   "topic": "Insights from emergency communications in Latvia"
+  }
+ ],
+ "presences": []
+}

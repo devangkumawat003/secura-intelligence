@@ -1,0 +1,47 @@
+WRITE
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+ADDED event cite26: Annual CITE Conference 2026 [0f5b4e41-76fb-4e80-8100-32e5a10097a6] · dates 2026-11-17→2026-11-19 · from "Annual CITE Conference"
+  ADDED presence Genetec as exhibitor (booth 826) · page 73856f65: "Anaheim, California, Booth #826" (pending review)
+ADDED event acaw27: ACA Winter Conference 2027 [c114916c-d354-4161-af51-d769e45ecdbf] · dates 2027-01-07→2027-01-10 · from "ACA Winter Conference"
+  ADDED presence Genetec as exhibitor (booth 1312) · page 73856f65: "Phoenix, Arizona, Booth #1312" (pending review)
+ADDED event intersecsa26: Intersec Saudi Arabia 2026 [0d08ae73-e58d-47ef-be0a-d72eb864dddd] · dates 2026-11-16→2026-11-18 · from "Intersec Saudi Arabia"
+  ADDED presence Genetec as delegation · page 73856f65: "Riyadh Front Exhibition & Conference Center. Riyadh, Saudi Arabia" (pending review)
+ADDED event tacupa26: TACUPA Annual Conference 2026 [81174cdd-8023-4cc7-b027-e99d9d0d562d] · dates 2026-11-30→2026-12-02 · from "TACUPA Annual Conference"
+  ADDED presence Genetec as delegation · page 73856f65: "Rockwall, Texas" (pending review)
+ADDED event fetc27: FETC Conference 2027 [2ad533c7-585d-4df9-8fc5-71b9011ee15e] · dates 2027-01-26→2027-01-29 · from "FETC Conference"
+  ADDED presence Genetec as exhibitor (booth 2750) · page 73856f65: "Orlando, Florida, Booth #2750" (pending review)
+ADDED event niass27: National Intercollegiate Athletics Safety and Security Forum 2027 [90b82877-a705-4cec-ac54-9694abc72786] · dates 2027-01-28→2027-01-29 · from "National Intercollegiate Athletics Safety and Security Forum"
+  ADDED presence Genetec as delegation · page 73856f65: "New Orleans, Louisiana" (pending review)
+ADDED event wgpc27: World Game Protection Conference 2027 [bf1deaa1-03cb-4a7e-93c5-bef170011ad8] · dates 2027-03-02→2027-03-04 · from "World Game Protection Conference"
+  ADDED presence Genetec as delegation · page 73856f65: "Las Vegas, Nevada" (pending review)
+SKIP event naccu27: "NACCU Annual Conference" would join the existing series "Annual CITE Conference" (score 0.64). Same event → add "join": true; different event → use the page's fuller name
+ADDED event canasae27: Canasa East 2027 [7fd285f0-b670-44f2-9850-a5ef78bb1ecd] · dates 2027-04-28→2027-04-28 · from "Canasa East"
+  ADDED presence Genetec as delegation · page 73856f65: "Laval, Quebec" (pending review)
+ADDED event rila27: RILA Retail Asset Protection Conference 2027 [6e3f078f-08b9-448f-b5cf-c086aaef73e5] · dates 2027-05-04→2027-05-07 · from "RILA Retail Asset Protection Conference"
+  ADDED presence Genetec as delegation · page 73856f65: "Louisville, Kentucky" (pending review)
+ADDED event aaae27: AAAE Annual Conference 2027 [196172ae-dbe5-4a58-980a-6a580f9aa9bc] · dates 2027-05-16→2027-05-18 · from "AAAE Annual Conference"
+  ADDED presence Genetec as delegation · page 73856f65: "Phoenix, Arizona" (pending review)
+ADDED event ipmi27: IPMI Conference & Expo 2027 [fff3ec12-60ad-4efa-92c9-0e882f577215] · dates 2027-06-06→2027-06-09 · from "IPMI Conference & Expo"
+  ADDED presence Genetec as delegation · page 73856f65: "Orlando, Florida" (pending review)
+ADDED event canasaw27: Canasa West 2027 [c67e278a-7262-40a1-adfd-0960a398273c] · dates 2027-06-09→2027-06-09 · from "Canasa West"
+  ADDED presence Genetec as delegation · page 73856f65: "Richmond, British Columbia" (pending review)
+ADDED event nrfp27: NRF Protect 2027 [df53d9f9-2f35-4ecc-8728-c7bd00e2bec9] · dates 2027-06-14→2027-06-16 · from "NRF Protect"
+  ADDED presence Genetec as delegation · page 73856f65: "Tampa, Florida" (pending review)
+ADDED event nsss27: National Sports Safety and Security Conference & Exhibition 2027 [9f39655c-deae-4af1-889d-8a004c0c4783] · dates 2027-06-22→2027-06-24 · from "National Sports Safety and Security Conference & Exhibition"
+  ADDED presence Genetec as delegation · page 73856f65: "Miami, Florida" (pending review)
+ADDED event gameis27: GAMEIS Conference 2027 [64479f8b-33f9-442e-8d84-4e0c5ec4fb7a] · dates 2027-07-06→2027-07-09 · from "GAMEIS Conference"
+  ADDED presence Genetec as delegation · page 73856f65: "Savannah, Georgia" (pending review)
+FOUND event gsx27: GSX 2027 [6bfc4c18-f103-4c9a-b54a-9093be488852] · dates 2027-09-20→2027-09-22 · from "GSX"
+  ADDED presence Genetec as delegation · page 73856f65: "Orlando, Florida" (pending review)
+FOUND event iacp27: International Association of Chiefs of Police (IACP) Conference 2027 [b8faac65-2f83-4422-8d03-69b7c1a8bb57] · dates 2027-10-09→2027-10-12 · from "IACP"
+  ADDED presence Genetec as delegation · page 73856f65: "Philadelphia, Pennsylvania" (pending review)
+ADDED event canasac27: Canasa Central 2027 [12be8ee3-a7bb-4f17-aaf8-3cab6d2610c3] · dates 2027-10-20→2027-10-21 · from "Canasa Central"
+  ADDED presence Genetec as delegation · page 73856f65: "Toronto, Ontario" (pending review)
+
+WRITE SUMMARY: 19 editions in the file · loaded 18 (new series 15, joined an existing series 3: Intersec Saudi Arabia; GSX; International Association of Chiefs of Police (IACP) Conference) · presences exhibitor 3, delegation 15 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+WRITE
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+ADDED event naccu27: NACCU Annual Conference 2027 [fdd7b645-0b1f-4c34-aa84-78968a13f2fb] · dates 2027-04-04→2027-04-07 · from "NACCU Annual Conference"
+  ADDED presence Genetec as delegation · page 73856f65: "Chattanooga, Tennessee" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 1, joined an existing series 0) · presences delegation 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0

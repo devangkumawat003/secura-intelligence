@@ -1,0 +1,23 @@
+DRY RUN
+event aic26: "North America/Europe Airport Issues Conference" 2026 Prague 2026-10-04→2026-10-06
+event iacp24: "International Association of Chiefs of Police (IACP)" 2024 Boston (no dates on the page)
+event iacp25: "IACP" 2025 Denver (no dates on the page)
+person Marcel Stroop: new @ Royal Schiphol Group as "Director of Go-To-Market and Partnership Aviation Solution" · verified now
+person Valérie H. Peeck: new @ Netherlands Police as "Researcher, Advisor, Co-Chair SEBP-NL" · not verified (page older or undated)
+person Oscar Wijsman: new @ Netherlands Police as "International Lead AI and Data Science" · not verified (page older or undated)
+appearance peeck @ iacp25 as speaker: IACP 2025 speaker · "Peeck, Valérie H. Researcher/Advisor/Co-Chair SEBP-NL National Police "
+appearance wijsman @ iacp25 as speaker: IACP 2025 speaker · "Wijsman, Oscar International Lead AI and Data Science National Police "
+appearance wijsman @ iacp24 as speaker: IACP 2024 speaker · "Wijsman, Oscar International Lead AI and Data Science National Police "
+appearance stroop @ aic26 as speaker: Session 3: Passenger Experience and Borders · "Marcel Stroop Director of Go-To-Market & Partnership Aviation Solution"
+
+WRITE
+FOUND event 2026 · dates 2026-10-04→2026-10-06
+FOUND event 2024
+FOUND event 2025
+ADDED Marcel Stroop @ Royal Schiphol Group as "Director of Go-To-Market and Partnership Aviation Solution" (verified now)
+ADDED Valérie H. Peeck @ Netherlands Police as "Researcher, Advisor, Co-Chair SEBP-NL"
+ADDED Oscar Wijsman @ Netherlands Police as "International Lead AI and Data Science"
+ADDED appearance peeck @ iacp25 as speaker (pending review)
+ADDED appearance wijsman @ iacp25 as speaker (pending review)
+ADDED appearance wijsman @ iacp24 as speaker (pending review)
+ADDED appearance stroop @ aic26 as speaker (pending review)

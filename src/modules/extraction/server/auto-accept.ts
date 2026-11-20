@@ -8,7 +8,7 @@ import { beginJob, type BegunJob } from "@/shared/jobs";
 import { createAdminClient } from "@/shared/supabase/admin";
 import { WITH_SALES_COLUMNS, withSalesAccountIds } from "@/shared/with-sales";
 import { selectAll, selectIn } from "@/shared/paging";
-import { AUTO_ACCEPT_POLICY, contactStatusEligibility, jobCheckFromPage, nameAutoLink, type AutoAcceptSkip } from "../rules/auto-accept";
+import { AUTO_ACCEPT_POLICY, autoAcceptsAccount, contactStatusEligibility, jobCheckFromPage, nameAutoLink, type AutoAcceptSkip } from "../rules/auto-accept";
 import { rotationOrder, type Look, type QueueCandidate } from "../rules/auto-accept-queue";
 import { jobNeedsCheck, ruleReason } from "../rules/contact-status-rule";
 import { planContactStatuses, type SimulatedFact } from "./contact-status-plan";
@@ -310,13 +310,16 @@ export async function runAutoAcceptJob(opts: AutoAcceptJobOptions): Promise<Auto
       const names = new Map<string, string>();
       // Agencies only (remediation, 19 Nov 2026): a vendor, integrator or other company account is never a lead, and
       // its suggestions are about the company's products or someone else's dock (DJI, TPI, GeoAerospace, Citymesh were
-      // given dock and stage facts). They stay in the Review queue for a person.
+      // given dock and stage facts). They stay in the Review queue for a person. S-local-102: a private security
+      // company that runs its own docks (`autoAcceptsAccount`) is accepted like an agency.
       const notAgency = new Set<string>();
       if (ids.length) {
         const { data } = await admin.from("account").select("id, canonical_name, kind").in("id", ids);
+        const profiles = await selectIn(ids, (chunk, from, to) => admin.from("account_dfr_profile").select("account_id, agency_type").in("account_id", chunk).order("account_id").range(from, to), { what: "profiles" });
+        const typeOf = new Map(profiles.map((p) => [p.account_id, p.agency_type]));
         for (const a of data ?? []) {
           names.set(a.id, a.canonical_name);
-          if (a.kind !== "agency") notAgency.add(a.id);
+          if (!autoAcceptsAccount(a.kind, typeOf.get(a.id))) notAgency.add(a.id);
         }
       }
       for (const accountId of ids) {

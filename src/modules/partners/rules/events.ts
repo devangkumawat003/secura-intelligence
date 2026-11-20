@@ -4,6 +4,8 @@
 export type PartnerEventRow = {
   editionId: string;
   seriesName: string;
+  /** The saved series name when `seriesName` shows its English (S-local-70); null when English. */
+  seriesNameOriginal?: string | null;
   editionLabel: string;
   year: number | null;
   startDate: string | null;
@@ -27,6 +29,8 @@ export type PartnerPendingRow = { kind: "appearance" | "presence"; id: string; r
 export type PartnerEdition = {
   editionId: string;
   seriesName: string;
+  /** The saved series name when `seriesName` shows its English (S-local-70); null when English. */
+  seriesNameOriginal?: string | null;
   editionLabel: string;
   year: number | null;
   startDate: string | null;
@@ -48,7 +52,7 @@ export function groupByEdition(rows: PartnerEventRow[]): PartnerEdition[] {
   for (const r of rows) {
     let e = map.get(r.editionId);
     if (!e) {
-      e = { editionId: r.editionId, seriesName: r.seriesName, editionLabel: r.editionLabel, year: r.year, startDate: r.startDate, endDate: r.endDate, editionStatus: r.editionStatus, roles: [], people: [], pending: [] };
+      e = { editionId: r.editionId, seriesName: r.seriesName, seriesNameOriginal: r.seriesNameOriginal ?? null, editionLabel: r.editionLabel, year: r.year, startDate: r.startDate, endDate: r.endDate, editionStatus: r.editionStatus, roles: [], people: [], pending: [] };
       map.set(r.editionId, e);
     }
     if (r.via === "presence" && !e.roles.includes(r.role)) e.roles.push(r.role);

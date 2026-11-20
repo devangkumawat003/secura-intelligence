@@ -1,0 +1,66 @@
+## FI events write Fri Nov 20 13:27:40 IST 2026
+WRITE
+ADDED event EENA Conference & Exhibition 2027 · dates 2027-04-07→2027-04-09
+ADDED event Tulimeri 2026 · dates 2026-01-23→2026-01-24
+ADDED event Viranomaispäivät 2027 · dates 2027-09-30→2027-09-30
+## dates write
+WRITE
+SET Viranomaispäivät 2026 [231276a5 2026-10-29→2026-10-29] (was no dates) · page bd0e1bf8
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+## figures write
+
+
+1 figures · 1 pass the checks · 0 skipped · 1 written Pending review
+## FR batch write Fri Nov 20 13:35:25 IST 2026
+WRITE
+ADDED event Eurosatory 2028 · dates 2028-06-19→2028-06-23
+WRITE
+SET JOURNÉES DRONES 2025 [7d523f6e 2025-04-09→2025-04-10] (was no dates) · page 61a80719
+SET JOURNÉES DRONES 2026 [6c9cc6f8 2026-09-09→2026-09-10] (was no dates) · page 3dd70c89
+WRITE SUMMARY: 2 rows · set 2 · skipped 0
+
+
+5 figures · 5 pass the checks · 0 skipped · 5 written Pending review
+## GB batch write Fri Nov 20 13:45:52 IST 2026
+WRITE
+ADDED event BAPCO 2027 · dates 2027-03-23→2027-03-24
+WRITE
+SET Emergency Services Show 2025 [9e8bd47c 2025-09-17→2025-09-18] (was no dates) · page a31f213c
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+
+1 figures · 1 pass the checks · 0 skipped · 1 written Pending review
+## GR batch write Fri Nov 20 13:49:01 IST 2026
+WRITE
+ADDED event Athens Defence Summit 2027 · dates 2027-03-16→2027-03-17
+WRITE
+SET Athens Defence Summit 2026 [941077f5 2026-05-20→2026-05-21] (was no dates) · page d939c5f6
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+## HR batch write Fri Nov 20 13:50:48 IST 2026
+WRITE
+ADDED event Civilna zaštita i sigurnost gradova 2027 · dates 2027-03-18→2027-03-19
+    at async <anonymous> (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-edition-figures.mts:96:45)
+
+Node.js v24.21.0
+
+
+1 figures · 1 pass the checks · 0 skipped · 1 written Pending review
+## partner DJI write Fri Nov 20 13:55:35 IST 2026
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+FOUND event ess26: Emergency Services Show 2026 [cc7c0490-07e2-4463-8a16-dbc9a5c16b8e] · from "Emergency Services Show"
+  ADDED presence DJI as presenter · page bbee279d: "TECH TALKS: This session will be brought to you by DJI" (pending review)
+FOUND event dx26: DroneX 2026 [ce50e35c-b8c5-4233-ab35-44b75fee41db] · from "Drone X"
+  CREATE person Ryan Swain → [2658baf6-8977-4228-b168-1f792539ff22] @ DJI · page f1cafe0b
+    ADDED appearance Ryan Swain as speaker (pending review) · "Ryan Swain DJI Enterprise"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: Emergency Services Show; DroneX) · presences presenter 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+## partner Hexagon write Fri Nov 20 13:56:21 IST 2026
+FOUND event ise26: International Security Expo 2026 [20169cdc-714a-4165-b166-52189ecdd244] · from "International Security Expo"
+  CREATE person Nigel Austin → [2ec311f2-4239-436d-82d6-7ea2331c2b8c] @ Hexagon as "Senior Channel Manager UK/Ireland, Qognify part of Hexagon" · page 08e4dbcc
+    ADDED appearance Nigel Austin as speaker (pending review) · "Nigel Austin Senior Channel Manager UK/Ireland, Qognify part of Hexago"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: International Security Expo) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+## FI people write Fri Nov 20 13:57:35 IST 2026
+WRITE
+FOUND event 2026
+ADDED Sami Lindfors @ Pirkanmaa Rescue Department as "Pirkanmaan pelastus- ja ensihoitopalvelut" (verified now)
+ADDED appearance lindfors @ tuli26s as speaker (pending review)

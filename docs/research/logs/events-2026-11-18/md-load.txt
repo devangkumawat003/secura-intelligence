@@ -1,0 +1,43 @@
+DRY RUN
+event igef26: "IGEF" 2026 Ankara 2026-11-12→2026-11-14
+event bsda26: "Black Sea Defense, Aerospace and Security" 2026 București 2026-05-12→2026-05-15
+event wco25: "Conferinţa conducătorilor administrațiilor vamale din regiunea europeană a Organizației Mondiale a Vămilor" 2025 Bruxelles 2025-04-29→2025-04-30
+event cqb25: "conferința de lansare oficială a proiectului „CQB-GUARD – Development of intervention capacity in special actions that take place in urban areas for cross-border missions" 2025 Chișinău 2025-10-15→2025-10-15
+event alert24: "Conferința de lansare a Proiectului MD – ALERT – STUDY „Feasibility study and specific documentation for the implementation of the National Early Warning System" 2024 Chișinău 2024-02-28→2024-02-28
+event wasp26: "WASP Workshop" 2026 Chișinău 2026-09-15→2026-09-16
+person Vasile Ionel: new @ General Inspectorate of Carabinieri as "Comandant adjunct" · verified now
+person Ilie Ciocoi: new @ General Inspectorate of Carabinieri as "Comandant adjunct" · verified now
+person Alexandru Iacub: new @ Customs Service as "Directorul Serviciului Vamal" · not verified (page older or undated)
+person Vladislav Cojuhari: new @ Ministry of Internal Affairs of Moldova as "Secretarul general al Ministerului Afacerilor Interne" · not verified (page older or undated)
+person Dumitru Scurtu: new @ General Inspectorate of Carabinieri as "comandantul general al Inspectoratului General de Carabinieri" · not verified (page older or undated)
+appearance ionel @ igef26 as attendee: Represented the Carabinieri · "Comandantul adjunct al Inspectoratului General de Carabinieri, Vasile "
+appearance ciocoi @ bsda26 as attendee: Led the Carabinieri delegation · "delegația Inspectoratului General de Carabinieri, condusă de comandant"
+appearance iacub @ wco25 as attendee · "Directorul Serviciului Vamal al Republicii Moldova, Alexandru Iacub, p"
+appearance cojuhari @ cqb25 as attendee · "La eveniment au fost prezenți Secretarul general al Ministerului Aface"
+appearance scurtu @ cqb25 as attendee · "comandantul general al Inspectoratului General de Carabinieri, general"
+presence General Inspectorate of Carabinieri @ igef26 as delegation: "Participarea delegației IGC la acest forum internațional"
+presence General Inspectorate of Carabinieri @ bsda26 as delegation: "delegația Inspectoratului General de Carabinieri, condusă de comandant"
+presence General Inspectorate for Emergency Situations @ alert24 as organiser: "Inspectoratul General pentru Situații de Urgență va desfășura Conferin"
+presence Ministry of Internal Affairs of Moldova @ wasp26 as organiser: "in close cooperation with the Inspectorate for Operational Management "
+=====
+WRITE
+ADDED event IGEF 2026 · dates 2026-11-12→2026-11-14
+FOUND event 2026 · dates 2026-05-12→2026-05-15
+ADDED event Conferinţa conducătorilor administrațiilor vamale din regiunea europeană a Organizației Mondiale a Vămilor 2025 · dates 2025-04-29→2025-04-30
+ADDED event conferința de lansare oficială a proiectului „CQB-GUARD – Development of intervention capacity in special actions that take place in urban areas for cross-border missions 2025 · dates 2025-10-15→2025-10-15
+ADDED event Conferința de lansare a Proiectului MD – ALERT – STUDY „Feasibility study and specific documentation for the implementation of the National Early Warning System 2024 · dates 2024-02-28→2024-02-28
+ADDED event WASP Workshop 2026 · dates 2026-09-15→2026-09-16
+ADDED Vasile Ionel @ General Inspectorate of Carabinieri as "Comandant adjunct" (verified now)
+ADDED Ilie Ciocoi @ General Inspectorate of Carabinieri as "Comandant adjunct" (verified now)
+ADDED Alexandru Iacub @ Customs Service as "Directorul Serviciului Vamal"
+ADDED Vladislav Cojuhari @ Ministry of Internal Affairs of Moldova as "Secretarul general al Ministerului Afacerilor Interne"
+ADDED Dumitru Scurtu @ General Inspectorate of Carabinieri as "comandantul general al Inspectoratului General de Carabinieri"
+ADDED appearance ionel @ igef26 as attendee (pending review)
+ADDED appearance ciocoi @ bsda26 as attendee (pending review)
+ADDED appearance iacub @ wco25 as attendee (pending review)
+ADDED appearance cojuhari @ cqb25 as attendee (pending review)
+ADDED appearance scurtu @ cqb25 as attendee (pending review)
+ADDED presence General Inspectorate of Carabinieri @ igef26 as delegation (pending review)
+ADDED presence General Inspectorate of Carabinieri @ bsda26 as delegation (pending review)
+ADDED presence General Inspectorate for Emergency Situations @ alert24 as organiser (pending review)
+ADDED presence Ministry of Internal Affairs of Moldova @ wasp26 as organiser (pending review)

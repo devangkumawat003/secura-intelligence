@@ -1,4 +1,5 @@
 import "server-only";
+import { parseSegment } from "@/shared/segment";
 import Link from "next/link";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
 import { listAppUsers } from "@/modules/admin/server";
@@ -21,6 +22,7 @@ import {
   Pager,
   PriorityPill,
   QuickViews,
+  SegmentTabs,
   Small,
   Stack,
   Tag,
@@ -41,7 +43,7 @@ type SP = Record<string, string | string[] | undefined>;
 const agencyLabel = (t: string | null) => (t ? ((AGENCY_TYPE_LABELS as Record<string, string>)[t] ?? t) : "");
 
 export function signalFilters(get: (n: string) => string): SignalFilters {
-  return { view: get("view"), type: get("type"), country: get("country"), agencyType: get("agency_type"), review: get("review"), account: get("account"), q: get("q") };
+  return { view: get("view"), type: get("type"), country: get("country"), agencyType: get("agency_type"), review: get("review"), account: get("account"), q: get("q"), segment: parseSegment(get("seg")) };
 }
 
 /** `/signals` (boards V7_Signals, V7_SignalsTender). Render inside <Suspense>. */
@@ -95,6 +97,7 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
   return (
     <>
       <PageHeader title={W.title} description={W.description(page.windowTotal)} actions={<LinkButton href={exportHref} prefetch={false}>{W.export}</LinkButton>} />
+      <SegmentTabs lp={lp} segment={f.segment ?? null} />
       <QuickViews
         items={[
           qv("all", W.quickViews.all, page.counts.all),
@@ -108,7 +111,7 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
         ]}
       />
       <FilterBar
-        keep={["view"]}
+        keep={["view", "seg"]}
         selects={[
           { name: "type", label: W.filters.type, options: SIGNAL_TYPES.map((t) => ({ value: t, label: W.types[t] })) },
           ...(scope ? [] : [{ name: "country", label: W.filters.country, options: page.options.countries.map((c) => ({ value: c, label: countryName(c) })) }]),
@@ -123,7 +126,7 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
         rows={page.rows}
         rowKey={(r) => r.key}
         caption={W.title}
-        empty={<EmptyState title={W.empty} action={filtered ? <ClearFiltersButton keep={["view"]} /> : null} />}
+        empty={<EmptyState title={W.empty} action={filtered ? <ClearFiltersButton keep={["view", "seg"]} /> : null} />}
         foot={
           <>
             <span>{W.foot(page.total)}</span>

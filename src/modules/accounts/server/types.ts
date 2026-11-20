@@ -63,6 +63,8 @@ export type AccountListParams = {
   pageSize: number;
   /** Show agencies set to Never (hidden by default). */
   showBlocked: boolean;
+  /** S-local-107: dfr | ssp, null = All. */
+  seg: "dfr" | "ssp" | null;
 };
 
 export const RESEARCH_STATUSES = ["not_researched", "researching", "researched"] as const;

@@ -1,0 +1,85 @@
+{
+ "events": [
+  {
+   "key": "ids26",
+   "item": "6cd41562-c7a1-4ab6-907c-70dc8814ae62",
+   "name": "International Drone Show",
+   "year": 2026,
+   "city": "Odense",
+   "country": "DK",
+   "start": "2026-06-03",
+   "end": "2026-06-04"
+  },
+  {
+   "key": "ems25",
+   "item": "6cb81ad4-e5c8-407f-9c64-28581e105b37",
+   "name": "European EMS Congress",
+   "year": 2025,
+   "city": "Stockholm",
+   "country": "SE",
+   "start": "2025-06-02",
+   "end": "2025-06-04",
+   "join": true
+  }
+ ],
+ "people": [
+  {
+   "key": "kulas",
+   "item": "135f8ecc-a45e-4fdf-bc7f-ff498876a228",
+   "name": "Johan Kulas Gad",
+   "fullName": "Johan Kulas Gad",
+   "country": "DK",
+   "account": "Danish Defence Acquisition and Logistics Organisation (DALO/FMI)",
+   "titleWords": "Branch Chief UAS, DALO",
+   "title": "Branch Chief UAS",
+   "verified": true
+  },
+  {
+   "key": "sunelund",
+   "item": "135f8ecc-a45e-4fdf-bc7f-ff498876a228",
+   "name": "Sune Lund",
+   "fullName": "Sune Lund",
+   "country": "DK",
+   "account": "Royal Danish Navy",
+   "titleWords": "Head of Department, Danish Personnel Command, Royal Danish Navy.",
+   "title": "Head of Department, Danish Personnel Command",
+   "verified": true
+  },
+  {
+   "key": "folke",
+   "item": "92229109-2eb1-429e-8e63-33a39efa4c01",
+   "name": "Fredrik Folke",
+   "fullName": "Fredrik Folke",
+   "country": "DK",
+   "account": "Capital Region Emergency Medical Services",
+   "titleWords": "Capital Region Emergency Medical Services",
+   "title": "MD, PhD, Clinical Professor",
+   "verified": false
+  }
+ ],
+ "appearances": [
+  {
+   "person": "kulas",
+   "event": "ids26",
+   "role": "speaker",
+   "topic": "Defence & Security talk",
+   "item": "135f8ecc-a45e-4fdf-bc7f-ff498876a228",
+   "words": "Session with Johan Kulas Gad, Branch Chief UAS."
+  },
+  {
+   "person": "sunelund",
+   "event": "ids26",
+   "role": "speaker",
+   "topic": "The Royal Danish Navy’s operational experiences of downing Houthi drones in the Red Sea",
+   "item": "135f8ecc-a45e-4fdf-bc7f-ff498876a228",
+   "words": "The royal Danish navy’s operational experiences of downing Houthi drones in the Red Sea. Sune Lund"
+  },
+  {
+   "person": "folke",
+   "event": "ems25",
+   "role": "speaker",
+   "topic": "congress faculty member"
+  }
+ ],
+ "presences": []
+}

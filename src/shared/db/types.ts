@@ -33,6 +33,7 @@ export type Database = {
           region: string | null
           research_status: string
           researched_at: string | null
+          segment: string | null
           updated_at: string
         }
         Insert: {
@@ -53,6 +54,7 @@ export type Database = {
           region?: string | null
           research_status?: string
           researched_at?: string | null
+          segment?: string | null
           updated_at?: string
         }
         Update: {
@@ -73,6 +75,7 @@ export type Database = {
           region?: string | null
           research_status?: string
           researched_at?: string | null
+          segment?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -150,13 +153,6 @@ export type Database = {
             foreignKeyName: "account_merged_into_id_fkey"
             columns: ["merged_into_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_merged_into_id_fkey"
-            columns: ["merged_into_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -206,8 +202,15 @@ export type Database = {
             foreignKeyName: "account_merged_into_id_fkey"
             columns: ["merged_into_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_merged_into_id_fkey"
+            columns: ["merged_into_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_merged_into_id_fkey"
@@ -248,13 +251,6 @@ export type Database = {
             foreignKeyName: "account_parent_account_id_fkey"
             columns: ["parent_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_parent_account_id_fkey"
-            columns: ["parent_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -304,8 +300,15 @@ export type Database = {
             foreignKeyName: "account_parent_account_id_fkey"
             columns: ["parent_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_parent_account_id_fkey"
@@ -379,13 +382,6 @@ export type Database = {
             foreignKeyName: "account_alias_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_alias_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -435,8 +431,15 @@ export type Database = {
             foreignKeyName: "account_alias_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_alias_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_alias_account_id_fkey"
@@ -536,13 +539,6 @@ export type Database = {
             foreignKeyName: "account_brief_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: true
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_brief_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: true
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -592,8 +588,15 @@ export type Database = {
             foreignKeyName: "account_brief_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: true
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_brief_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_brief_account_id_fkey"
@@ -678,13 +681,6 @@ export type Database = {
             foreignKeyName: "account_change_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_change_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -734,8 +730,15 @@ export type Database = {
             foreignKeyName: "account_change_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_change_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_change_account_id_fkey"
@@ -805,13 +808,6 @@ export type Database = {
             foreignKeyName: "account_derived_snapshot_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_derived_snapshot_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -861,8 +857,15 @@ export type Database = {
             foreignKeyName: "account_derived_snapshot_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_derived_snapshot_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_derived_snapshot_account_id_fkey"
@@ -966,13 +969,6 @@ export type Database = {
             foreignKeyName: "account_dfr_profile_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: true
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_dfr_profile_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: true
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -1022,8 +1018,15 @@ export type Database = {
             foreignKeyName: "account_dfr_profile_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: true
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_dfr_profile_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_dfr_profile_account_id_fkey"
@@ -1181,13 +1184,6 @@ export type Database = {
             foreignKeyName: "account_relationship_from_account_id_fkey"
             columns: ["from_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_relationship_from_account_id_fkey"
-            columns: ["from_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -1237,8 +1233,15 @@ export type Database = {
             foreignKeyName: "account_relationship_from_account_id_fkey"
             columns: ["from_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_from_account_id_fkey"
+            columns: ["from_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_relationship_from_account_id_fkey"
@@ -1272,13 +1275,6 @@ export type Database = {
             foreignKeyName: "account_relationship_to_account_id_fkey"
             columns: ["to_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_relationship_to_account_id_fkey"
-            columns: ["to_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -1328,8 +1324,15 @@ export type Database = {
             foreignKeyName: "account_relationship_to_account_id_fkey"
             columns: ["to_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_relationship_to_account_id_fkey"
+            columns: ["to_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_relationship_to_account_id_fkey"
@@ -1385,13 +1388,6 @@ export type Database = {
             foreignKeyName: "account_watch_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_watch_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -1441,8 +1437,15 @@ export type Database = {
             foreignKeyName: "account_watch_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_watch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_watch_account_id_fkey"
@@ -1654,13 +1657,6 @@ export type Database = {
             foreignKeyName: "ai_run_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "ai_run_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -1710,8 +1706,15 @@ export type Database = {
             foreignKeyName: "ai_run_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "ai_run_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "ai_run_account_id_fkey"
@@ -2101,13 +2104,6 @@ export type Database = {
             foreignKeyName: "auto_accept_batch_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "auto_accept_batch_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -2157,8 +2153,15 @@ export type Database = {
             foreignKeyName: "auto_accept_batch_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "auto_accept_batch_account_id_fkey"
@@ -2644,13 +2647,6 @@ export type Database = {
             foreignKeyName: "block_list_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "block_list_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -2700,8 +2696,15 @@ export type Database = {
             foreignKeyName: "block_list_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "block_list_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "block_list_account_id_fkey"
@@ -3000,13 +3003,6 @@ export type Database = {
             foreignKeyName: "campaign_audience_account_id_fkey"
             columns: ["audience_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "campaign_audience_account_id_fkey"
-            columns: ["audience_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -3056,8 +3052,15 @@ export type Database = {
             foreignKeyName: "campaign_audience_account_id_fkey"
             columns: ["audience_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_audience_account_id_fkey"
+            columns: ["audience_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "campaign_audience_account_id_fkey"
@@ -3173,13 +3176,6 @@ export type Database = {
             foreignKeyName: "campaign_contact_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "campaign_contact_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -3229,8 +3225,15 @@ export type Database = {
             foreignKeyName: "campaign_contact_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "campaign_contact_account_id_fkey"
@@ -3383,13 +3386,6 @@ export type Database = {
             foreignKeyName: "champion_agency_account_id_fkey"
             columns: ["agency_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "champion_agency_account_id_fkey"
-            columns: ["agency_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -3439,8 +3435,15 @@ export type Database = {
             foreignKeyName: "champion_agency_account_id_fkey"
             columns: ["agency_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "champion_agency_account_id_fkey"
+            columns: ["agency_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "champion_agency_account_id_fkey"
@@ -3839,13 +3842,6 @@ export type Database = {
             foreignKeyName: "claim_subject_account_id_fkey"
             columns: ["subject_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "claim_subject_account_id_fkey"
-            columns: ["subject_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -3895,8 +3891,15 @@ export type Database = {
             foreignKeyName: "claim_subject_account_id_fkey"
             columns: ["subject_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "claim_subject_account_id_fkey"
@@ -4847,13 +4850,6 @@ export type Database = {
             foreignKeyName: "crm_link_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "crm_link_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -4903,8 +4899,15 @@ export type Database = {
             foreignKeyName: "crm_link_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "crm_link_account_id_fkey"
@@ -4938,13 +4941,6 @@ export type Database = {
             foreignKeyName: "crm_link_candidate_account_id_fkey"
             columns: ["candidate_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "crm_link_candidate_account_id_fkey"
-            columns: ["candidate_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -4994,8 +4990,15 @@ export type Database = {
             foreignKeyName: "crm_link_candidate_account_id_fkey"
             columns: ["candidate_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_candidate_account_id_fkey"
+            columns: ["candidate_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "crm_link_candidate_account_id_fkey"
@@ -5124,13 +5127,6 @@ export type Database = {
             foreignKeyName: "crm_record_item_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "crm_record_item_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -5180,8 +5176,15 @@ export type Database = {
             foreignKeyName: "crm_record_item_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_record_item_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "crm_record_item_account_id_fkey"
@@ -5413,13 +5416,6 @@ export type Database = {
             foreignKeyName: "employment_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "employment_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -5469,8 +5465,15 @@ export type Database = {
             foreignKeyName: "employment_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "employment_account_id_fkey"
@@ -5562,6 +5565,123 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_signal_queue"
             referencedColumns: ["claim_id"]
+          },
+        ]
+      }
+      event_agenda_check: {
+        Row: {
+          checked_at: string
+          checked_by: string | null
+          created_at: string
+          drone_sessions: number | null
+          edition_id: string
+          id: string
+          note: string | null
+          published: boolean
+          source_item_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          checked_at?: string
+          checked_by?: string | null
+          created_at?: string
+          drone_sessions?: number | null
+          edition_id: string
+          id?: string
+          note?: string | null
+          published: boolean
+          source_item_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          checked_at?: string
+          checked_by?: string | null
+          created_at?: string
+          drone_sessions?: number | null
+          edition_id?: string
+          id?: string
+          note?: string | null
+          published?: boolean
+          source_item_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_agenda_check_checked_by_fkey"
+            columns: ["checked_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_agenda_check_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
           },
         ]
       }
@@ -5841,6 +5961,13 @@ export type Database = {
             referencedRelation: "v_event_reach"
             referencedColumns: ["series_id"]
           },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_series_segments"
+            referencedColumns: ["series_id"]
+          },
         ]
       }
       event_edition_detail: {
@@ -5948,13 +6075,6 @@ export type Database = {
             foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
             columns: ["organiser_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
-            columns: ["organiser_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -6004,8 +6124,15 @@ export type Database = {
             foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
             columns: ["organiser_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
@@ -6240,13 +6367,6 @@ export type Database = {
             foreignKeyName: "event_meeting_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "event_meeting_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -6296,8 +6416,15 @@ export type Database = {
             foreignKeyName: "event_meeting_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_meeting_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "event_meeting_account_id_fkey"
@@ -6529,13 +6656,6 @@ export type Database = {
             foreignKeyName: "event_presence_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "event_presence_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -6585,8 +6705,15 @@ export type Database = {
             foreignKeyName: "event_presence_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_presence_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "event_presence_account_id_fkey"
@@ -6671,6 +6798,11 @@ export type Database = {
         Row: {
           aliases: string[]
           cadence: string
+          cadence_basis: string | null
+          cadence_set_at: string | null
+          cadence_set_by: string | null
+          cadence_source_item_id: string | null
+          cadence_words: string | null
           closed_at: string | null
           closed_by: string | null
           closed_source_item_id: string | null
@@ -6683,7 +6815,7 @@ export type Database = {
           name: string
           organiser_account_id: string | null
           relevance_tier: number | null
-          segments: string[]
+          segments: string[] | null
           updated_at: string
           usual_city: string | null
           usual_country_code: string | null
@@ -6693,6 +6825,11 @@ export type Database = {
         Insert: {
           aliases?: string[]
           cadence?: string
+          cadence_basis?: string | null
+          cadence_set_at?: string | null
+          cadence_set_by?: string | null
+          cadence_source_item_id?: string | null
+          cadence_words?: string | null
           closed_at?: string | null
           closed_by?: string | null
           closed_source_item_id?: string | null
@@ -6705,7 +6842,7 @@ export type Database = {
           name: string
           organiser_account_id?: string | null
           relevance_tier?: number | null
-          segments?: string[]
+          segments?: string[] | null
           updated_at?: string
           usual_city?: string | null
           usual_country_code?: string | null
@@ -6715,6 +6852,11 @@ export type Database = {
         Update: {
           aliases?: string[]
           cadence?: string
+          cadence_basis?: string | null
+          cadence_set_at?: string | null
+          cadence_set_by?: string | null
+          cadence_source_item_id?: string | null
+          cadence_words?: string | null
           closed_at?: string | null
           closed_by?: string | null
           closed_source_item_id?: string | null
@@ -6727,7 +6869,7 @@ export type Database = {
           name?: string
           organiser_account_id?: string | null
           relevance_tier?: number | null
-          segments?: string[]
+          segments?: string[] | null
           updated_at?: string
           usual_city?: string | null
           usual_country_code?: string | null
@@ -6735,6 +6877,48 @@ export type Database = {
           website?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "event_series_cadence_set_by_fkey"
+            columns: ["cadence_set_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_series_cadence_source_item_id_fkey"
+            columns: ["cadence_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_series_cadence_source_item_id_fkey"
+            columns: ["cadence_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_series_cadence_source_item_id_fkey"
+            columns: ["cadence_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_series_cadence_source_item_id_fkey"
+            columns: ["cadence_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_series_cadence_source_item_id_fkey"
+            columns: ["cadence_source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
           {
             foreignKeyName: "event_series_closed_by_fkey"
             columns: ["closed_by"]
@@ -6802,13 +6986,6 @@ export type Database = {
             foreignKeyName: "event_series_organiser_account_id_fkey"
             columns: ["organiser_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "event_series_organiser_account_id_fkey"
-            columns: ["organiser_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -6858,8 +7035,15 @@ export type Database = {
             foreignKeyName: "event_series_organiser_account_id_fkey"
             columns: ["organiser_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_series_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "event_series_organiser_account_id_fkey"
@@ -6867,6 +7051,332 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_waiver_list"
             referencedColumns: ["account_id"]
+          },
+        ]
+      }
+      event_session: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          edition_id: string
+          id: string
+          review_status: string
+          session_date: string | null
+          source_item_id: string
+          title: string
+          topics: string[]
+          track: string | null
+          updated_at: string
+          words: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          edition_id: string
+          id?: string
+          review_status?: string
+          session_date?: string | null
+          source_item_id: string
+          title: string
+          topics: string[]
+          track?: string | null
+          updated_at?: string
+          words: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          edition_id?: string
+          id?: string
+          review_status?: string
+          session_date?: string | null
+          source_item_id?: string
+          title?: string
+          topics?: string[]
+          track?: string | null
+          updated_at?: string
+          words?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_session_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_session_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "event_edition"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_session_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_session_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_outcome"
+            referencedColumns: ["edition_id"]
+          },
+          {
+            foreignKeyName: "event_session_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["latest_edition_id"]
+          },
+          {
+            foreignKeyName: "event_session_edition_id_fkey"
+            columns: ["edition_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_reach"
+            referencedColumns: ["next_edition_id"]
+          },
+          {
+            foreignKeyName: "event_session_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_session_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_session_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_session_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_session_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
+          },
+        ]
+      }
+      event_session_speaker: {
+        Row: {
+          account_id: string | null
+          created_at: string
+          created_by: string | null
+          full_name: string
+          id: string
+          organisation: string | null
+          person_id: string | null
+          review_status: string
+          role: string
+          session_id: string
+          source_item_id: string
+          title: string | null
+          words: string
+        }
+        Insert: {
+          account_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          full_name: string
+          id?: string
+          organisation?: string | null
+          person_id?: string | null
+          review_status?: string
+          role: string
+          session_id: string
+          source_item_id: string
+          title?: string | null
+          words: string
+        }
+        Update: {
+          account_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          full_name?: string
+          id?: string
+          organisation?: string | null
+          person_id?: string | null
+          review_status?: string
+          role?: string
+          session_id?: string
+          source_item_id?: string
+          title?: string | null
+          words?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_lead_standing"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "person"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["person_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "event_session"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "source_item"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_ai_reader_queue"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_hidden_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_saved_pages"
+            referencedColumns: ["source_item_id"]
+          },
+          {
+            foreignKeyName: "event_session_speaker_source_item_id_fkey"
+            columns: ["source_item_id"]
+            isOneToOne: false
+            referencedRelation: "v_unread_pages"
+            referencedColumns: ["source_item_id"]
           },
         ]
       }
@@ -7171,13 +7681,6 @@ export type Database = {
             foreignKeyName: "feed_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "feed_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -7227,8 +7730,15 @@ export type Database = {
             foreignKeyName: "feed_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "feed_account_id_fkey"
@@ -7304,13 +7814,6 @@ export type Database = {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
             columns: ["account_hint_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "feed_hit_account_hint_id_fkey"
-            columns: ["account_hint_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -7360,8 +7863,15 @@ export type Database = {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
             columns: ["account_hint_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
@@ -7597,13 +8107,6 @@ export type Database = {
             foreignKeyName: "framework_framework_holder_account_id_fkey"
             columns: ["framework_holder_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "framework_framework_holder_account_id_fkey"
-            columns: ["framework_holder_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -7653,8 +8156,15 @@ export type Database = {
             foreignKeyName: "framework_framework_holder_account_id_fkey"
             columns: ["framework_holder_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "framework_framework_holder_account_id_fkey"
+            columns: ["framework_holder_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "framework_framework_holder_account_id_fkey"
@@ -7847,13 +8357,6 @@ export type Database = {
             foreignKeyName: "import_row_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "import_row_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -7903,8 +8406,15 @@ export type Database = {
             foreignKeyName: "import_row_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "import_row_account_id_fkey"
@@ -7973,13 +8483,6 @@ export type Database = {
             foreignKeyName: "import_row_match_account_id_fkey"
             columns: ["match_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "import_row_match_account_id_fkey"
-            columns: ["match_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -8029,8 +8532,15 @@ export type Database = {
             foreignKeyName: "import_row_match_account_id_fkey"
             columns: ["match_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "import_row_match_account_id_fkey"
@@ -8211,13 +8721,6 @@ export type Database = {
             foreignKeyName: "kundli_doc_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "kundli_doc_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -8267,8 +8770,15 @@ export type Database = {
             foreignKeyName: "kundli_doc_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "kundli_doc_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "kundli_doc_account_id_fkey"
@@ -8396,13 +8906,6 @@ export type Database = {
             foreignKeyName: "lead_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "lead_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -8452,8 +8955,15 @@ export type Database = {
             foreignKeyName: "lead_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "lead_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "lead_account_id_fkey"
@@ -8744,13 +9254,6 @@ export type Database = {
             foreignKeyName: "mention_resolved_account_id_fkey"
             columns: ["resolved_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "mention_resolved_account_id_fkey"
-            columns: ["resolved_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -8800,8 +9303,15 @@ export type Database = {
             foreignKeyName: "mention_resolved_account_id_fkey"
             columns: ["resolved_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "mention_resolved_account_id_fkey"
+            columns: ["resolved_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "mention_resolved_account_id_fkey"
@@ -9410,13 +9920,6 @@ export type Database = {
             foreignKeyName: "partner_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: true
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "partner_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: true
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -9466,8 +9969,15 @@ export type Database = {
             foreignKeyName: "partner_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: true
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "partner_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "partner_account_id_fkey"
@@ -10082,13 +10592,6 @@ export type Database = {
             foreignKeyName: "research_answer_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "research_answer_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -10138,8 +10641,15 @@ export type Database = {
             foreignKeyName: "research_answer_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "research_answer_account_id_fkey"
@@ -10619,13 +11129,6 @@ export type Database = {
             foreignKeyName: "search_chunk_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "search_chunk_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -10675,8 +11178,15 @@ export type Database = {
             foreignKeyName: "search_chunk_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "search_chunk_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "search_chunk_account_id_fkey"
@@ -11197,13 +11707,6 @@ export type Database = {
             foreignKeyName: "suppression_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "suppression_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -11253,8 +11756,15 @@ export type Database = {
             foreignKeyName: "suppression_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "suppression_account_id_fkey"
@@ -11390,13 +11900,6 @@ export type Database = {
             foreignKeyName: "warm_path_connector_account_id_fkey"
             columns: ["connector_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "warm_path_connector_account_id_fkey"
-            columns: ["connector_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -11446,8 +11949,15 @@ export type Database = {
             foreignKeyName: "warm_path_connector_account_id_fkey"
             columns: ["connector_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_connector_account_id_fkey"
+            columns: ["connector_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "warm_path_connector_account_id_fkey"
@@ -11516,13 +12026,6 @@ export type Database = {
             foreignKeyName: "warm_path_target_account_id_fkey"
             columns: ["target_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "warm_path_target_account_id_fkey"
-            columns: ["target_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -11572,8 +12075,15 @@ export type Database = {
             foreignKeyName: "warm_path_target_account_id_fkey"
             columns: ["target_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "warm_path_target_account_id_fkey"
+            columns: ["target_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "warm_path_target_account_id_fkey"
@@ -11644,13 +12154,6 @@ export type Database = {
             foreignKeyName: "crm_link_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "crm_link_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -11700,8 +12203,15 @@ export type Database = {
             foreignKeyName: "crm_link_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "crm_link_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "crm_link_account_id_fkey"
@@ -11856,13 +12366,6 @@ export type Database = {
             foreignKeyName: "auto_accept_batch_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "auto_accept_batch_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -11912,8 +12415,15 @@ export type Database = {
             foreignKeyName: "auto_accept_batch_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "auto_accept_batch_account_id_fkey"
@@ -11961,13 +12471,6 @@ export type Database = {
             foreignKeyName: "research_answer_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "research_answer_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -12017,8 +12520,15 @@ export type Database = {
             foreignKeyName: "research_answer_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "research_answer_account_id_fkey"
@@ -12068,13 +12578,6 @@ export type Database = {
             foreignKeyName: "auto_accept_batch_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "auto_accept_batch_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -12124,8 +12627,15 @@ export type Database = {
             foreignKeyName: "auto_accept_batch_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "auto_accept_batch_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "auto_accept_batch_account_id_fkey"
@@ -12411,13 +12921,6 @@ export type Database = {
             foreignKeyName: "campaign_contact_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "campaign_contact_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -12467,8 +12970,15 @@ export type Database = {
             foreignKeyName: "campaign_contact_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "campaign_contact_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "campaign_contact_account_id_fkey"
@@ -12608,6 +13118,7 @@ export type Database = {
           owner_user_id: string | null
           person_id: string | null
           role_last_confirmed: string | null
+          segment: string | null
           tier: number | null
           title: string | null
           title_native: string | null
@@ -12640,6 +13151,12 @@ export type Database = {
           competitor: number | null
           computed_priority: string | null
           country_code: string | null
+          dfr_accounts: number | null
+          dfr_accounts_with_dock: number | null
+          dfr_competitor: number | null
+          dfr_dji_not_verified: number | null
+          dfr_dji_verified: number | null
+          dfr_maker_not_named: number | null
           dji_not_verified: number | null
           dji_verified: number | null
           dji_verified_by_hand: number | null
@@ -12657,6 +13174,12 @@ export type Database = {
           proposed_facts: number | null
           region: string | null
           rule_version_id: string | null
+          ssp_accounts: number | null
+          ssp_accounts_with_dock: number | null
+          ssp_competitor: number | null
+          ssp_dji_not_verified: number | null
+          ssp_dji_verified: number | null
+          ssp_maker_not_named: number | null
         }
         Relationships: [
           {
@@ -12725,6 +13248,7 @@ export type Database = {
           score_breakdown: Json | null
           scored_at: string | null
           scuba_manual: Json | null
+          segment: string | null
           size_band: string | null
           stage: string | null
           stage_date_stated: boolean | null
@@ -12826,13 +13350,6 @@ export type Database = {
             foreignKeyName: "account_parent_account_id_fkey"
             columns: ["parent_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_parent_account_id_fkey"
-            columns: ["parent_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -12882,8 +13399,15 @@ export type Database = {
             foreignKeyName: "account_parent_account_id_fkey"
             columns: ["parent_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_parent_account_id_fkey"
@@ -12985,13 +13509,6 @@ export type Database = {
             foreignKeyName: "account_parent_account_id_fkey"
             columns: ["parent_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "account_parent_account_id_fkey"
-            columns: ["parent_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -13041,8 +13558,15 @@ export type Database = {
             foreignKeyName: "account_parent_account_id_fkey"
             columns: ["parent_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_parent_account_id_fkey"
+            columns: ["parent_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "account_parent_account_id_fkey"
@@ -13126,13 +13650,6 @@ export type Database = {
             foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
             columns: ["organiser_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
-            columns: ["organiser_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -13182,8 +13699,15 @@ export type Database = {
             foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
             columns: ["organiser_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
+            columns: ["organiser_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "event_edition_detail_organiser_account_id_fkey"
@@ -13362,6 +13886,13 @@ export type Database = {
             referencedRelation: "v_event_reach"
             referencedColumns: ["series_id"]
           },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_series_segments"
+            referencedColumns: ["series_id"]
+          },
         ]
       }
       v_event_outcome: {
@@ -13400,6 +13931,13 @@ export type Database = {
             columns: ["series_id"]
             isOneToOne: false
             referencedRelation: "v_event_reach"
+            referencedColumns: ["series_id"]
+          },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_series_segments"
             referencedColumns: ["series_id"]
           },
         ]
@@ -13451,6 +13989,13 @@ export type Database = {
             referencedRelation: "v_event_reach"
             referencedColumns: ["series_id"]
           },
+          {
+            foreignKeyName: "event_edition_series_id_fkey"
+            columns: ["series_id"]
+            isOneToOne: false
+            referencedRelation: "v_event_series_segments"
+            referencedColumns: ["series_id"]
+          },
         ]
       }
       v_event_reach: {
@@ -13481,6 +14026,15 @@ export type Database = {
           usual_country_code: string | null
           usual_month: number | null
           website: string | null
+        }
+        Relationships: []
+      }
+      v_event_series_segments: {
+        Row: {
+          from_accounts: string[] | null
+          segments: string[] | null
+          series_id: string | null
+          set_by_hand: boolean | null
         }
         Relationships: []
       }
@@ -13545,13 +14099,6 @@ export type Database = {
             foreignKeyName: "feed_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "feed_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -13601,8 +14148,15 @@ export type Database = {
             foreignKeyName: "feed_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "feed_account_id_fkey"
@@ -13661,13 +14215,6 @@ export type Database = {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
             columns: ["account_hint_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "feed_hit_account_hint_id_fkey"
-            columns: ["account_hint_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -13717,8 +14264,15 @@ export type Database = {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
             columns: ["account_hint_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
@@ -13834,13 +14388,6 @@ export type Database = {
             foreignKeyName: "import_row_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "import_row_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -13890,8 +14437,15 @@ export type Database = {
             foreignKeyName: "import_row_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "import_row_account_id_fkey"
@@ -13960,13 +14514,6 @@ export type Database = {
             foreignKeyName: "import_row_match_account_id_fkey"
             columns: ["match_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "import_row_match_account_id_fkey"
-            columns: ["match_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -14016,8 +14563,15 @@ export type Database = {
             foreignKeyName: "import_row_match_account_id_fkey"
             columns: ["match_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "import_row_match_account_id_fkey"
+            columns: ["match_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "import_row_match_account_id_fkey"
@@ -14050,6 +14604,7 @@ export type Database = {
           owner_user_id: string | null
           qualified_at: string | null
           score: number | null
+          segment: string | null
           tier: number | null
         }
         Relationships: [
@@ -14084,6 +14639,7 @@ export type Database = {
           owner_user_id: string | null
           qualified_at: string | null
           score: number | null
+          segment: string | null
           tier: number | null
         }
         Relationships: [
@@ -14133,13 +14689,6 @@ export type Database = {
             foreignKeyName: "employment_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "employment_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -14189,8 +14738,15 @@ export type Database = {
             foreignKeyName: "employment_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "employment_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "employment_account_id_fkey"
@@ -14342,13 +14898,6 @@ export type Database = {
             foreignKeyName: "research_answer_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "research_answer_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -14398,8 +14947,15 @@ export type Database = {
             foreignKeyName: "research_answer_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "research_answer_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "research_answer_account_id_fkey"
@@ -14512,6 +15068,7 @@ export type Database = {
           register_record_id: string | null
           review_state: string | null
           reviewed: boolean | null
+          segment: string | null
           signal_key: string | null
           signal_type: string | null
           source_item_id: string | null
@@ -14606,13 +15163,6 @@ export type Database = {
             foreignKeyName: "claim_subject_account_id_fkey"
             columns: ["subject_account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "claim_subject_account_id_fkey"
-            columns: ["subject_account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -14662,8 +15212,15 @@ export type Database = {
             foreignKeyName: "claim_subject_account_id_fkey"
             columns: ["subject_account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "claim_subject_account_id_fkey"
+            columns: ["subject_account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "claim_subject_account_id_fkey"
@@ -14710,6 +15267,19 @@ export type Database = {
           sources: number | null
           status: string | null
           trust: string | null
+        }
+        Relationships: []
+      }
+      v_ssp_competitors: {
+        Row: {
+          account_id: string | null
+          competitor_account_id: string | null
+          competitor_name: string | null
+          country_code: string | null
+          is_dji: boolean | null
+          proof_claim_id: string | null
+          reason: string | null
+          strength: number | null
         }
         Relationships: []
       }
@@ -14775,13 +15345,6 @@ export type Database = {
             foreignKeyName: "suppression_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "suppression_account_id_fkey"
-            columns: ["account_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -14831,8 +15394,15 @@ export type Database = {
             foreignKeyName: "suppression_account_id_fkey"
             columns: ["account_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "suppression_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "suppression_account_id_fkey"
@@ -14989,13 +15559,6 @@ export type Database = {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
             columns: ["account_hint_id"]
             isOneToOne: false
-            referencedRelation: "v_bid_board"
-            referencedColumns: ["account_id"]
-          },
-          {
-            foreignKeyName: "feed_hit_account_hint_id_fkey"
-            columns: ["account_hint_id"]
-            isOneToOne: false
             referencedRelation: "v_contact_list"
             referencedColumns: ["account_id"]
           },
@@ -15045,8 +15608,15 @@ export type Database = {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
             columns: ["account_hint_id"]
             isOneToOne: false
-            referencedRelation: "v_tender_list"
+            referencedRelation: "v_ssp_competitors"
             referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "feed_hit_account_hint_id_fkey"
+            columns: ["account_hint_id"]
+            isOneToOne: false
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
           },
           {
             foreignKeyName: "feed_hit_account_hint_id_fkey"
@@ -15236,6 +15806,7 @@ export type Database = {
           p_country?: string
           p_exclude_kinds?: string[]
           p_hidden_crm?: string[]
+          p_segment?: string
         }
         Returns: {
           all_accounts: number
@@ -15397,6 +15968,18 @@ export type Database = {
         }
         Returns: string
       }
+      add_event_session: {
+        Args: {
+          p_edition_id: string
+          p_session_date?: string
+          p_source_item_id: string
+          p_title: string
+          p_topics: string[]
+          p_track?: string
+          p_words: string
+        }
+        Returns: string
+      }
       add_evidence: {
         Args: {
           p_captured_via?: string
@@ -15489,6 +16072,20 @@ export type Database = {
           p_size_bytes: number
         }
         Returns: number
+      }
+      add_session_speaker: {
+        Args: {
+          p_account_id?: string
+          p_full_name: string
+          p_organisation?: string
+          p_person_id?: string
+          p_role: string
+          p_session_id: string
+          p_source_item_id: string
+          p_title?: string
+          p_words: string
+        }
+        Returns: string
       }
       add_source_item: {
         Args: {
@@ -15799,7 +16396,10 @@ export type Database = {
         Args: { p_account_id: string; p_person_id: string }
         Returns: string
       }
-      contact_list_summary: { Args: { p_country?: string }; Returns: Json }
+      contact_list_summary: {
+        Args: { p_country?: string; p_segment?: string }
+        Returns: Json
+      }
       correct_crm_record_tiers: {
         Args: { p_dry?: boolean; p_reason?: string }
         Returns: Json
@@ -16217,7 +16817,7 @@ export type Database = {
         Returns: undefined
       }
       lead_state_counts: {
-        Args: { p_country?: string; p_exclude?: string[] }
+        Args: { p_country?: string; p_exclude?: string[]; p_segment?: string }
         Returns: {
           lead_state: string
           n: number
@@ -16481,6 +17081,10 @@ export type Database = {
         Returns: number
       }
       require_permission: { Args: { p_permission: string }; Returns: undefined }
+      reset_series_segments: {
+        Args: { p_series_id: string }
+        Returns: undefined
+      }
       resolve_ai_alert: {
         Args: { p_id: string; p_note?: string }
         Returns: undefined
@@ -16697,9 +17301,23 @@ export type Database = {
         Args: { p_account_id: string; p_parent_id: string; p_reason?: string }
         Returns: undefined
       }
+      set_account_segment: {
+        Args: { p_account_id: string; p_reason: string; p_segment: string }
+        Returns: Json
+      }
       set_account_tier: {
         Args: { p_account_id: string; p_reason: string; p_tier: number }
         Returns: Json
+      }
+      set_agenda_check: {
+        Args: {
+          p_drone_sessions?: number
+          p_edition_id: string
+          p_note?: string
+          p_published: boolean
+          p_source_item_id?: string
+        }
+        Returns: string
       }
       set_agent_skill_status: {
         Args: { p_id: string; p_reason?: string; p_status: string }
@@ -16944,6 +17562,15 @@ export type Database = {
         }
         Returns: string
       }
+      set_page_date: {
+        Args: {
+          p_date: string
+          p_item_id: string
+          p_reason: string
+          p_words: string
+        }
+        Returns: string
+      }
       set_page_media_status: {
         Args: {
           p_id: string
@@ -16988,6 +17615,17 @@ export type Database = {
         Args: { p_account_id: string; p_status: string }
         Returns: undefined
       }
+      set_series_cadence: {
+        Args: {
+          p_basis: string
+          p_cadence: string
+          p_reason?: string
+          p_series_id: string
+          p_source_item_id: string
+          p_words: string
+        }
+        Returns: undefined
+      }
       set_series_closed: {
         Args: {
           p_closed: boolean
@@ -17023,7 +17661,12 @@ export type Database = {
         Returns: undefined
       }
       signals_by_day: {
-        Args: { p_country?: string; p_hidden_crm?: string[]; p_since?: string }
+        Args: {
+          p_country?: string
+          p_hidden_crm?: string[]
+          p_segment?: string
+          p_since?: string
+        }
         Returns: {
           day: string
           n: number
@@ -17169,6 +17812,10 @@ export type Database = {
           p_presence_ids?: string[]
           p_reason?: string
         }
+        Returns: number
+      }
+      undo_event_sessions: {
+        Args: { p_reason: string; p_session_ids: string[] }
         Returns: number
       }
       undo_page_triage: {

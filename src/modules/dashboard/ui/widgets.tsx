@@ -1,16 +1,15 @@
+import { parseSegment, type Segment } from "@/shared/segment";
 import Link from "next/link";
-import { unstable_rethrow } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
-import { AiText, BarChart, BarList, Card, CardGrid, DataTable, EmptyState, LinkButton, PageHeader, Small, Stack, StatCard, Tag, TextLink, formatDay, type Column } from "@/shared/kit";
+import { AiText, BarChart, BarList, Card, CardGrid, DataTable, EmptyState, LinkButton, PageHeader, SegmentTabs, Small, Stack, StatCard, Tag, TextLink, formatDay, listParams, type Column } from "@/shared/kit";
 import { Icon, type NavIcon } from "@/shared/shell/icons";
 import type { SignalDetail } from "@/modules/recommendations/server";
 import { countryName, getScopeCountry } from "@/shared/shell/scope";
 import { reviewCountSentence } from "@/shared/review-counts";
 import { AUTO_ACCEPT_WORDS as AW, V7_DASHBOARD_WORDS as W, V7_EVENT_WORDS as EW, V7_LEAD_WORDS as LW, V7_SIGNAL_WORDS as SW } from "@/shared/ui/words";
-import { dashboardHeadline, oneStepNote } from "../rules/headline";
+import { oneStepNote } from "../rules/headline";
 import {
   getCountryWidget,
-  getDashboardAsOf,
   getDashboardKpis,
   getEditionsWidget,
   getKundliWidget,
@@ -47,41 +46,32 @@ function Widget({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const n = (v: number) => v.toLocaleString("en-GB");
-const dayTime = (iso: string) =>
-  `${formatDay(iso)}, ${new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Brussels" })}`;
+
+/** S-local-107: the page's search params (a promise, read inside each widget's own Suspense). */
+type SP = Promise<Record<string, string | string[] | undefined>>;
+const segOf = async (sp: SP): Promise<Segment | null> => {
+  const v = (await sp).seg;
+  return parseSegment(Array.isArray(v) ? v[0] : v);
+};
+/** A link that keeps the DFR / SSP tab (owner, 20 Nov 2026: All | DFR | SSP on every page). */
+const keepSeg = (href: string, segment: Segment | null) => (segment ? `${href}${href.includes("?") ? "&" : "?"}seg=${segment}` : href);
 
 /* ---------------- header ---------------- */
 
-async function AsOf() {
-  const scope = await getScopeCountry();
-  let asOf: Awaited<ReturnType<typeof getDashboardAsOf>> = { factsUpTo: null, tiersUpdated: null };
-  try {
-    asOf = await getDashboardAsOf();
-  } catch (err) {
-    // The line under the title is a convenience: keep the scope word when the read fails.
-    unstable_rethrow(err);
-    console.error("dashboard as-of failed", err);
-  }
-  const { factsUpTo, tiersUpdated } = asOf;
-  const parts = [scope ? countryName(scope) : W.europe, factsUpTo ? W.factsUpTo(formatDay(factsUpTo)) : null, tiersUpdated ? W.tiersUpdated(dayTime(tiersUpdated)) : null];
-  return <>{parts.filter(Boolean).join(", ")}</>;
-}
-
 /* ---------------- headline + KPIs ---------------- */
 
-async function Kpis() {
-  const scope = await getScopeCountry();
-  const k = await readOrTimeout(getDashboardKpis(scope));
+async function Kpis({ sp }: { sp: SP }) {
+  const [scope, segment] = await Promise.all([getScopeCountry(), segOf(sp)]);
+  const k = await readOrTimeout(getDashboardKpis(scope, segment));
   if (k === TIMED_OUT) return <TimeoutNotice label="the key figures" />;
   const items = [
-    { label: W.kpi.mql, value: k.mql, note: W.kpi.mqlNote, href: "/leads?view=mql", icon: "leads" as const },
-    { label: W.kpi.oneStep, value: k.oneStep, note: oneStepNote(k.parts, k.oneStep), href: "/leads?view=one_step_away", icon: "contacts" as const },
-    { label: W.kpi.priority, value: k.prioritySignals, note: W.kpi.priorityNote, href: "/signals?view=priority", icon: "signals" as const },
-    { label: W.kpi.tenders, value: k.openDockTenders, note: W.kpi.tendersNote, href: "/signals?view=money", icon: "accounts" as const },
+    { label: W.kpi.mql, value: k.mql, note: W.kpi.mqlNote, href: keepSeg("/leads?view=mql", segment), icon: "leads" as const },
+    { label: W.kpi.oneStep, value: k.oneStep, note: oneStepNote(k.parts, k.oneStep), href: keepSeg("/leads?view=one_step_away", segment), icon: "contacts" as const },
+    { label: W.kpi.priority, value: k.prioritySignals, note: W.kpi.priorityNote, href: keepSeg("/signals?view=priority", segment), icon: "signals" as const },
+    { label: W.kpi.tenders, value: k.openDockTenders, note: W.kpi.tendersNote, href: keepSeg("/signals?view=money", segment), icon: "accounts" as const },
   ];
   return (
     <>
-      <p className={s.headlineLine}>{dashboardHeadline({ mql: k.mql, oneStep: k.oneStep, parts: k.parts, prioritySignals: k.prioritySignals })}</p>
       <CardGrid cols={4}>
         {items.map((i) => (
           <StatCard key={i.label} label={i.label} value={i.value} note={i.note} href={i.href} icon={<Icon name={i.icon} size={16} />} />
@@ -93,9 +83,9 @@ async function Kpis() {
 
 /* ---------------- Priority signals ---------------- */
 
-async function PrioritySignals() {
-  const scope = await getScopeCountry();
-  const pr = await readOrTimeout(getPriorityWidget(scope));
+async function PrioritySignals({ sp }: { sp: SP }) {
+  const [scope, segment] = await Promise.all([getScopeCountry(), segOf(sp)]);
+  const pr = await readOrTimeout(getPriorityWidget(scope, segment));
   if (pr === TIMED_OUT) return <TimeoutNotice label="the Priority signals" />;
   const { total, rows } = pr;
   const columns: Column<SignalDetail>[] = [
@@ -148,7 +138,7 @@ async function PrioritySignals() {
           <Small>{W.prioritySub(total)}</Small>
         </>
       }
-      action={<TextLink href="/signals?view=priority">{W.allSignals}</TextLink>}
+      action={<TextLink href={keepSeg("/signals?view=priority", segment)}>{W.allSignals}</TextLink>}
     >
       <DataTable
         columns={columns}
@@ -169,14 +159,14 @@ async function PrioritySignals() {
 
 /* ---------------- charts ---------------- */
 
-async function SignalsWeekly() {
-  const scope = await getScopeCountry();
-  const weeks = await readOrTimeout(getSignalsWeekly(scope));
+async function SignalsWeekly({ sp }: { sp: SP }) {
+  const [scope, segment] = await Promise.all([getScopeCountry(), segOf(sp)]);
+  const weeks = await readOrTimeout(getSignalsWeekly(scope, segment));
   if (weeks === TIMED_OUT) return <TimeoutNotice label="the signals by week" />;
   const total = weeks.reduce((a, w) => a + w.count, 0);
   const data = weeks.map((w) => ({ label: formatDay(w.weekStart).replace(/ \d{4}$/, ""), value: w.count }));
   return (
-    <Card title={W.signalsByWeek} icon={<Icon name="signals" size={16} />} action={<TextLink href="/signals">{W.allSignals}</TextLink>}>
+    <Card title={W.signalsByWeek} icon={<Icon name="signals" size={16} />} action={<TextLink href={keepSeg("/signals", segment)}>{W.allSignals}</TextLink>}>
       <Small>{W.signalsByWeekNote(total)}</Small>
       {total === 0 ? <Small>{W.noSignalsByWeek}</Small> : <BarChart data={data} label={`${W.signalsByWeek}: ${W.signalsByWeekNote(total)}`} />}
     </Card>
@@ -185,9 +175,9 @@ async function SignalsWeekly() {
 
 /* ---------------- By country ---------------- */
 
-async function ByCountry() {
-  const scope = await getScopeCountry();
-  const rows = await readOrTimeout(getCountryWidget(scope));
+async function ByCountry({ sp }: { sp: SP }) {
+  const [scope, segment] = await Promise.all([getScopeCountry(), segOf(sp)]);
+  const rows = await readOrTimeout(getCountryWidget(scope, segment));
   if (rows === TIMED_OUT) return <TimeoutNotice label="the countries" />;
   const bars = rows
     .map((r) => ({ key: r.code, label: r.name, href: `/countries/${r.code}`, value: r.djiVerified + r.djiNotVerified }))
@@ -195,7 +185,7 @@ async function ByCountry() {
     .sort((a, b) => b.value - a.value)
     .slice(0, 8);
   return (
-    <Card title={W.countryCols.dji} icon={<Icon name="markets" size={16} />} action={<TextLink href="/markets">{W.allMarkets}</TextLink>}>
+    <Card title={W.countryCols.dji} icon={<Icon name="markets" size={16} />} action={<TextLink href={keepSeg("/markets", segment)}>{W.allMarkets}</TextLink>}>
       <Small>{W.djiByCountryNote}</Small>
       {bars.length === 0 ? <EmptyState title={W.noCountry} /> : <BarList rows={bars} label={W.countryCols.dji} />}
     </Card>
@@ -215,13 +205,13 @@ function RailSection({ title, icon, count, children, link }: { title: string; ic
   );
 }
 
-async function OneStep() {
-  const scope = await getScopeCountry();
-  const os = await readOrTimeout(getOneStepWidget(scope));
+async function OneStep({ sp }: { sp: SP }) {
+  const [scope, segment] = await Promise.all([getScopeCountry(), segOf(sp)]);
+  const os = await readOrTimeout(getOneStepWidget(scope, segment));
   if (os === TIMED_OUT) return <TimeoutNotice label="the leads with 1 criterion missing" />;
   const { total, rows } = os;
   return (
-    <RailSection title={W.oneStepTitle} icon="leads" count={total} link={{ href: "/leads?view=one_step_away", label: W.allLeads }}>
+    <RailSection title={W.oneStepTitle} icon="leads" count={total} link={{ href: keepSeg("/leads?view=one_step_away", segment), label: W.allLeads }}>
       {rows.length === 0 ? <Small>{W.noOneStep}</Small> : null}
       {rows.map((r) => (
         <div key={r.accountId} className={s.railItem}>
@@ -263,13 +253,13 @@ async function Waiting() {
   );
 }
 
-async function Editions() {
-  const scope = await getScopeCountry();
-  const ed = await readOrTimeout(getEditionsWidget(scope));
+async function Editions({ sp }: { sp: SP }) {
+  const [scope, segment] = await Promise.all([getScopeCountry(), segOf(sp)]);
+  const ed = await readOrTimeout(getEditionsWidget(scope, segment));
   if (ed === TIMED_OUT) return <TimeoutNotice label="the upcoming editions" />;
   const { rows, total } = ed;
   return (
-    <RailSection title={W.editionsTitle} icon="events" count={total} link={{ href: "/events", label: W.allEvents }}>
+    <RailSection title={W.editionsTitle} icon="events" count={total} link={{ href: keepSeg("/events", segment), label: W.allEvents }}>
       {rows.length === 0 ? <Small>{EW.noUpcoming}</Small> : null}
       {rows.map((e) => {
         const place = [e.city, e.dateText].filter(Boolean).join(", ");
@@ -285,14 +275,14 @@ async function Editions() {
   );
 }
 
-async function Kundlis() {
-  const scope = await getScopeCountry();
-  const k = await readOrTimeout(getKundliWidget(scope));
+async function Kundlis({ sp }: { sp: SP }) {
+  const [scope, segment] = await Promise.all([getScopeCountry(), segOf(sp)]);
+  const k = await readOrTimeout(getKundliWidget(scope, segment));
   if (k === TIMED_OUT) return <TimeoutNotice label="the Kundlis" />;
   const generated = k.ready + k.changedTotal;
   const head = generated === 0 ? W.kundliNone : `${[W.kundliReady(k.ready), k.changedTotal ? W.kundliChanged(k.changedTotal) : null].filter(Boolean).join(", ")}.`;
   return (
-    <RailSection title={W.kundlisTitle} icon="accounts" link={{ href: "/accounts", label: W.allAccounts }}>
+    <RailSection title={W.kundlisTitle} icon="accounts" link={{ href: keepSeg("/accounts", segment), label: W.allAccounts }}>
       <Small>
         {head}
         {k.missingTier12Dji > 0 ? ` ${W.kundliMissing(k.missingTier12Dji)}` : ""}
@@ -309,44 +299,48 @@ async function Kundlis() {
 
 /* ---------------- page ---------------- */
 
+/** All | DFR | SSP (S-local-107). */
+async function DashboardTabs({ sp }: { sp: SP }) {
+  const raw = await sp;
+  const lp = listParams("/dashboard", raw);
+  return <SegmentTabs lp={lp} segment={parseSegment(lp.get("seg"))} />;
+}
+
 /** `/dashboard`: KPIs, Priority signals, By country and the right rail. Server Component; per-user reads stay inside <Suspense>. */
-export function DashboardPanel() {
+export function DashboardPanel({ searchParams }: { searchParams: SP }) {
+  const sp = searchParams;
   return (
     <div className={s.page}>
-      <PageHeader
-        title={W.title}
-        description={
-          <Suspense fallback={W.europe}>
-            <AsOf />
-          </Suspense>
-        }
-      />
+      <PageHeader title={W.title} />
+      <Suspense fallback={null}>
+        <DashboardTabs sp={sp} />
+      </Suspense>
       <Widget label="the key figures">
-        <Kpis />
+        <Kpis sp={sp} />
       </Widget>
       <div className={s.charts}>
         <Widget label="the countries">
-          <ByCountry />
+          <ByCountry sp={sp} />
         </Widget>
         <Widget label="the signals by week">
-          <SignalsWeekly />
+          <SignalsWeekly sp={sp} />
         </Widget>
       </div>
       <Widget label="the Priority signals">
-        <PrioritySignals />
+        <PrioritySignals sp={sp} />
       </Widget>
       <CardGrid cols={4}>
         <Widget label="the leads with 1 criterion missing">
-          <OneStep />
+          <OneStep sp={sp} />
         </Widget>
         <Widget label="the review counts">
           <Waiting />
         </Widget>
         <Widget label="the upcoming editions">
-          <Editions />
+          <Editions sp={sp} />
         </Widget>
         <Widget label="the Kundlis">
-          <Kundlis />
+          <Kundlis sp={sp} />
         </Widget>
       </CardGrid>
     </div>

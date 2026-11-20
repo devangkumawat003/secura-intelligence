@@ -668,11 +668,6 @@
       "count": 3
     }
   },
-  "src/modules/dashboard/server/queries.ts": {
-    "secura/db-error-checked": {
-      "count": 2
-    }
-  },
   "src/modules/events/server/actions.ts": {
     "secura/no-swallowed-db-error": {
       "count": 1
@@ -701,7 +696,7 @@
       "count": 4
     },
     "secura/no-swallowed-db-error": {
-      "count": 2
+      "count": 1
     }
   },
   "src/modules/events/server/v8-queries.ts": {
@@ -794,7 +789,7 @@
       "count": 9
     },
     "secura/in-list-chunked": {
-      "count": 4
+      "count": 3
     }
   },
   "src/modules/extraction/server/media-step.ts": {
@@ -919,7 +914,7 @@
       "count": 1
     },
     "secura/in-list-chunked": {
-      "count": 5
+      "count": 3
     }
   },
   "src/modules/markets/server/actions.ts": {

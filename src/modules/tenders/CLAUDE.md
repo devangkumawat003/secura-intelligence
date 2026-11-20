@@ -32,3 +32,7 @@
 **Backfill:** `npx tsx --env-file=.env.local scripts/backfill-register-records.ts [--dry]` re-reads every saved TED notice without a record from TED by its number (idempotent).
 
 **Verify:** `npx vitest run src/modules/tenders`; DB `RUN_DB_TESTS=1 npx vitest run tests/db/p9c-tenders-bids.test.ts`; smoke `/tenders`, `/tenders?lane=awarded`.
+
+## S-local-101 (19 Nov 2026): the tender list reads the precomputed account list
+- `v_tender_list` takes its four account fields (`account_id`, `account_name`, `tier`, `crm_systems`) from `v_dfr_account_profile` (the precomputed list behind the Accounts page) instead of the live `v_dfr_account_profile_base`. The next-step query (open, undecided, not noise, by account; Dashboard, Accounts, Leads) went from ~1.3 s to ~25 ms inside Postgres. Same rows and columns (all 1,050 rows compared before/after).
+- Which account a tender belongs to is still read live (the mention lateral). A buyer matched to an **existing** account shows at once; a buyer matched to a **brand-new** account shows unmatched until the list refreshes (~30 s). `tests/db/p9c-tenders-bids.test.ts` calls `refresh_account_profile()` for that case.

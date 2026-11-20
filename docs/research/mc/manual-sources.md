@@ -21,3 +21,10 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 5 | AM 2026-97 (amends the 2026 event bans) | Saved copies point to the base text only [`0d9dc771`, `d7ebbb35`] | Which dates changed |
 | 6 | Ordonnance 7.264 as amended in 2026 | Legimonaco's consolidated copy may predate the 2026 changes | New bands after OS 11.976 |
 | 7 | Mairie de Monaco as a buyer | Not checked | Communal drone purchases |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 8 | Instagram post on the Direction de la Sûreté Publique conference at Les Assises de la Cybersécurité 2026 (Monaco, 7 Oct 2026) | Instagram; the saved Assises programme page does not show the DSP session [`88f70640`] | DSP speaker and topic |
+| 9 | pompiers.gouv.mc "Missions Drone" and "Evènements majeurs" pages; YouTube "Un auto-drone pour assister les sapeurs-pompiers" | Not saved (no event named); video | Where the Monaco Fire Brigade showed its autonomous drone, and who presented it |

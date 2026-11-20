@@ -24,7 +24,7 @@
  *       intent). A person must also mark a trial reviewed in Settings › AI ›
  *       Prompts before the version can go live.
  *   npm run eval -- --step account_brief [--prompt <id>] [--gate]
- *       (also signal_summary, contact_summary, country_summary, event_why_go, personal_fields; V7-10)
+ *       (also signal_summary, contact_summary, country_summary, event_why_go, event_synopsis, personal_fields; V7-10, S-local-91)
  *       the AI text steps on their gold sets (evals/<step>/cases.json, built from real accepted facts with
  *       scripts/dev/eval-text-build.ts): 100% citations valid, 0 uncited sentences, limits kept, no invented refs.
  */

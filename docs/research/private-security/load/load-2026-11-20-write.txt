@@ -1,0 +1,991 @@
+LINK US group "Allied Universal" → existing [e59434ec-612f-4b34-9da7-a45f3027b396]
+LINK SE group "Securitas AB" → existing [b11c2287-d2ea-467f-ad94-562fe147afd1]
+HOLD CA group "GardaWorld": 2 accounts already carry this name
+LINK US group "NRG Energy, Inc." → existing [0e7a7aa1-9320-4c88-8a63-48e615d9f5ea]
+LINK US group "Security Services Holdings, LLC" → existing [230e6846-9940-447d-9dca-617c2ab9a830]
+LINK ES group "Prosegur" → existing [b5477d51-5201-49fe-860c-96254524853f]
+LINK GB group "Mitie Group plc" → existing [f0494241-b52f-4afe-80ff-6e6b02a11287]
+LINK IE group "Johnson Controls International plc" → existing [1dabc2c0-d04f-4db9-8117-d8106f62dbc8]
+LINK GB group "OCS Group" → existing [d3af895e-6a44-415f-ad7b-c1ab9c2c79bd]
+LINK US group "APi Group Corporation" → existing [5b368227-c871-4e7a-b6cc-99e80156a411]
+SKIP ZA group "The Bidvest Group Limited": find-and-update.company-information.service.gov.uk: render: the words are not on the page
+LINK FR group "ICTS Europe S.A." → existing [e60620fa-272e-452a-9f27-e5724ead7230]
+LINK GB group "Corps of Commissionaires Management Limited" → existing [803aa6a1-15f6-4082-97f8-8eaf128c07bf]
+LINK GB group "Carlisle Support Services Group Limited" → existing [5aea77d5-5d5e-42b5-b175-d66c5fbe3c26]
+LINK DK group "ISS A/S" → existing [da901ada-7761-4b4a-8df7-563b133864fc]
+SKIP GB group "Churchill Contract Services Group": find-and-update.company-information.service.gov.uk: render: the words are not on the page; churchillservices.com: render: the words are not on the page
+LINK FR group "Sodexo S.A." → existing [6f0c7e26-7269-4fbb-8c43-0a6f8b126184]
+LINK GB group "Openview Group Limited" → existing [bb1dc2a7-3f51-4536-89b2-cea2ce833107]
+LINK GB group "Group Solutions Limited" → existing [78829a15-35fd-47f9-8fcf-348d56460bdb]
+CREATE GB group "First Response Holdings Limited" → [65e46611-2f2f-41a0-b3ae-e87b7b5359c0]
+LINK JP group "SECOM Co., Ltd." → existing [9c2556dd-a187-4b1e-a2ae-d48cec4c0855]
+LINK GB group "Triton Group Holdings Limited" → existing [30624656-75e9-446b-a7ff-f0b58ab00eba]
+SKIP BE group "DGS-8 Group": consult.cbso.nbb.be: render: the words are not on the page
+LINK SE group "Verisure Group Topholding AB" → existing [cc398866-2f7c-4864-bb07-e3cf34b0ba07]
+LINK FR group "Groupe SERIS" → existing [5ab4797b-420d-436c-923f-168a9009b03a]
+LINK IT group "Sicuritalia" → existing [de350ca9-09bd-45b2-8bb1-ee40989a10d5]
+LINK BE group "Alertis Holding BV" → existing [68050f86-7aa6-445e-a156-37f17366d5ab]
+SKIP BE group "Sekofer bv": consult.cbso.nbb.be: render: the words are not on the page
+SKIP FR group "Veolia Environnement S.A.": consult.cbso.nbb.be: render: the words are not on the page
+SKIP BE group "De Maerteleire Investment Company": consult.cbso.nbb.be: render: the words are not on the page
+SKIP BE group "Sogespi SA": consult.cbso.nbb.be: render: the words are not on the page
+HOLD FR group "Torann": 2 accounts already carry this name
+SKIP FR group "SAMSIC SAS": consult.cbso.nbb.be: render: the words are not on the page
+LINK FR group "Fichet Security Solutions France" → existing [e6e2ea15-ca3f-4b86-b115-6947b8190d38]
+SKIP FR group "Bouygues SA": consult.cbso.nbb.be: render: the words are not on the page
+LINK NL group "ICTS International N.V." → existing [b8082389-a033-475b-863c-a3f78e5b4031]
+LINK NL group "D&B The Facility Group" → existing [7b647e76-d6f4-467c-bf00-682b6184be32]
+LINK NL group "Unica" → existing [f65a4562-6723-4e8e-9772-c162ce7dfabe]
+LINK NL group "Workrate Security Holding" → existing [4b44777c-d660-49ce-b9cf-9410935de336]
+LINK NL group "PROFI-SEC Group B.V." → existing [b60de355-0557-4edf-8e34-e09eb1067660]
+LINK NL group "BauWatch Group" → existing [5cfc207b-cfc9-4fa2-886f-a034bd268402]
+LINK NL group "Huschka Groep" → existing [588a2787-86f2-4df6-b970-0211018f04a4]
+LINK BE company "G4S Secure Solutions NV" (security_guarding) → existing [e58b7ec8-55e8-49cd-9b51-634d54542c45]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","187626886.26"")
+  NOTE BE company "Protection Unit SRL" (security_guarding): its parent "DGS-8 Group" was not loaded; loaded without a parent
+LINK BE company "Protection Unit SRL" (security_guarding) → existing [65bc9c9b-c4b6-4cb4-aa2e-64a1130ec201]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","145815622"")
+LINK BE company "Verisure NV" (security_monitoring) → existing [8ce8ec75-5f81-42b1-82d7-fbcd9ea63217]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","142711431.8"")
+LINK BE company "G4S Aviation Security NV" (aviation_security) → existing [3a14c5d0-f0fe-4530-9a93-9021e7dc38fc]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","94622603.37"")
+LINK BE company "SERIS Security NV" (security_guarding) → existing [cd8ac92e-e589-4e00-808e-1688535fa7ca]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","90173385.40"")
+LINK BE company "Chubb Somati Systems NV" (fire_and_security) → existing [28a7f2f0-3fa6-4a9e-ba4a-2442d39f4084]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","48530680.21"")
+LINK BE company "SERIS Technology NV" (security_integrator) → existing [759b19e7-f58b-477f-955f-f9528b5db928]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","35110338.03"")
+SKIP BE company "Securitas Transport Aviation Security NV" (aviation_security): securitas.be: render: the words are not on the page; securitas.be: render: the words are not on the page
+HOLD BE company "Verisure Security BV" (security_integrator): the name linked itself to an existing account [8ce8ec75-5f81-42b1-82d7-fbcd9ea63217]; mention feaa03e2-c849-43ef-aa51-42fb85d1a539 left for Match review
+LINK BE company "Securitas Technology BV" (security_integrator) → existing [aa4fe752-3147-47f8-8e8f-b48ccc477726]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","32090937.77"")
+LINK BE company "G4S Security Systems NV" (security_integrator) → existing [6113c312-c6e8-4202-8250-0b41f272a60d]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","27483211.56"")
+LINK BE company "Maat Security" (security_guarding) → existing [215088db-37c4-40d0-be76-608c162de4dd]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","24687414.57"")
+LINK BE company "TND Security" (security_guarding) → existing [c1eadbdb-1052-4fb6-b1e6-c431bcf04b41]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","24423126.82"")
+LINK BE company "High Security" (security_guarding) → existing [33de87b1-28d9-49fc-89e3-de61a20aac92]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","23643206.08"")
+HOLD BE company "Alertis" (fire_and_security): we hold "Alertis Holding BV" [68050f86-7aa6-445e-a156-37f17366d5ab] with kind parent_body, not enterprise
+  NOTE BE company "The Belgian" (fire_and_security): its parent "Sekofer bv" was not loaded; loaded without a parent
+LINK BE company "The Belgian" (fire_and_security) → existing [7c4110eb-1d89-446e-af8a-a70ea41b4a81]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","17711131.94"")
+  NOTE BE company "Relaitron" (security_integrator): its parent "Veolia Environnement S.A." was not loaded; loaded without a parent
+LINK BE company "Relaitron" (security_integrator) → existing [3aa70207-4189-48c8-a3f5-1c6dbaef9271]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","16999325.64"")
+SKIP BE company "Securitas Alert Services NV" (security_monitoring): securitas.be: render: the words are not on the page; securitas.be: render: the words are not on the page; securitas.be: render: the words are not on the page; securitas.be: render: the words are not on the page
+LINK BE company "VLV SA" (security_integrator) → existing [87c89e45-8f03-4fdd-bad6-8fc318f23771]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","16787318.4"")
+CREATE BE company "Chubb Security Systems" (fire_and_security) → [343067fc-b2a9-4c94-9aa3-a44efc2e0bb6]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","16231051.77"")
+  NOTE BE company "Protection Unit Events" (close_protection): its parent "DGS-8 Group" was not loaded; loaded without a parent
+SKIP BE company "Protection Unit Events" (close_protection): protectionunit.com: render: the words are not on the page; protectionunit.com: render: the words are not on the page
+  NOTE BE company "De Maerteleire NV" (security_integrator): its parent "De Maerteleire Investment Company" was not loaded; loaded without a parent
+LINK BE company "De Maerteleire NV" (security_integrator) → existing [7473b0f1-7d84-4a15-a3b2-b523d0252902]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","13184182.76"")
+LINK BE company "Oktopus NV" (security_monitoring) → existing [80d536d9-885f-466f-a60b-9a993f147fd1]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","10571473.39"")
+  NOTE BE company "Alloson" (security_integrator): its parent "Sogespi SA" was not loaded; loaded without a parent
+LINK BE company "Alloson" (security_integrator) → existing [0a7d977c-0a08-4603-a579-f069631bb38c]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","9816614.37"")
+  NOTE BE company "Torann NV" (security_guarding): its parent "Torann" was not loaded; loaded without a parent
+LINK BE company "Torann NV" (security_guarding) → existing [c6966b83-79b9-451a-81e5-89ededc1e6cf]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","9402586.76"")
+LINK BE company "G4S Secure Monitoring NV" (security_monitoring) → existing [f7226138-cee9-415e-9e8e-993cb01f5eb1]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","8345724.28"")
+  NOTE BE company "Security Masters" (security_guarding): its parent "SAMSIC SAS" was not loaded; loaded without a parent
+LINK BE company "Security Masters" (security_guarding) → existing [1720cebf-bb8c-4da9-b094-b0431f431628]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","8069875.65"")
+LINK BE company "Fichet Security Solutions Belgium" (security_integrator) → existing [b3973540-f5da-452b-9059-7f690c1b1a7d]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","7503889.89"")
+SKIP BE company "Alarme Incendie Vol Securitec SA" (security_integrator): aivsecuritec.be: render: Firecrawl scrape answered in an unexpected shape; aivsecuritec.be: render: Firecrawl scrape answered in an unexpected shape; aivsecuritec.be: render: Firecrawl scrape answered in an unexpected shape
+  NOTE BE company "PortEyes NV" (security_monitoring): its parent "Bouygues SA" was not loaded; loaded without a parent
+LINK BE company "PortEyes NV" (security_monitoring) → existing [ae1e4760-ce68-4088-aafd-3f5a63d68567]
+  REVENUE not written: consult.cbso.nbb.be (render: the words are not on the page; ""70","5185022.87"")
+LINK BE company "Active Drone Security Solutions" (drone_security_operator) → existing [ca9869f3-d34e-446a-bf85-cd52ca5a7221]
+LINK GB company "Mitie Security Limited" (security_guarding) → existing [49eafeaa-5acb-418d-ba4f-5641ca905ad7]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "£000 … Revenue 894,356 842,247")
+LINK GB company "G4S Secure Solutions (UK) Limited" (security_guarding) → existing [9acda898-be50-4c0f-901c-30ffb4a677b4]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "The Company recorded sales of £501,148,000")
+LINK GB company "ADT Fire and Security plc" (fire_and_security) → existing [948192b6-1a20-47dd-a712-75394dd2421e]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "£'000 … Turnover 5 401,826")
+LINK GB company "OCS Group UK Limited" (security_guarding) → existing [8549e979-3b41-4bb7-aac9-24fb92975223]
+  REVENUE 2025 already on the account
+LINK GB company "Securitas Security Services (UK) Limited" (security_guarding) → existing [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Turnover 4 344,655,442 330,548,117")
+LINK GB company "Chubb Fire & Security Limited" (fire_and_security) → existing [3e07e2bc-4c89-4b00-8f56-8202b5ebb558]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "from £292,039,000 in 2024 to £302,090,000")
+  NOTE GB company "Bidvest Noonan (UK) Limited" (security_guarding): its parent "The Bidvest Group Limited" was not loaded; loaded without a parent
+LINK GB company "Bidvest Noonan (UK) Limited" (security_guarding) → existing [e9c578d5-aa2f-4877-ad48-e9671e5c3e5b]
+  REVENUE 2025 already on the account
+SKIP GB company "I.C.T.S. (U.K.) Limited" (security_guarding): icts.co.uk: render: the words are not on the page; icts.co.uk: render: the words are not on the page; icts.co.uk: render: the words are not on the page; icts.co.uk: render: the words are not on the page
+LINK GB company "CIS Security Ltd" (security_guarding) → existing [c084884d-1199-4be0-8391-466b4bcf4bbb]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Turnover for the year reached £163.7 million")
+LINK GB company "Argenbright Security Europe Limited" (security_guarding) → existing [d9e5a13b-75b9-4ec1-8bac-75fcce694ce6]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "£'000 … Turnover 156,945 107,128")
+LINK GB company "Wilson James Limited" (security_guarding) → existing [6ad731d5-bfd0-4cac-81ec-54bf32912e87]
+  REVENUE 2025 already on the account
+LINK GB company "Corps Security (UK) Limited" (security_guarding) → existing [e89203a9-492f-4740-a7ed-d939bec2915a]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "£'000 … Turnover 129,655 120,057 8.0%")
+CREATE GB company "Carlisle Security Services Limited" (security_guarding) → [59df6459-869e-4c91-96b7-0b1d7c912251]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "£'000 … Turnover 120,202 110,651 8.63%")
+LINK GB company "ISS Facility Services Limited" (security_guarding) → existing [ddbef4de-bfad-4473-87bb-b9d8fd255843]
+  REVENUE 2025 already on the account
+LINK GB company "SecuriGroup Limited" (security_guarding) → existing [f6266f11-b5ec-446b-a082-3371a376d82b]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Turnover 4 101,758,529 88,881,735")
+LINK GB company "Orbis Protect Limited" (security_guarding) → existing [612cc535-a6e3-42a7-8d0c-bd83e42448d9]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "£000 … Turnover 4 84,412 92,328")
+CREATE GB company "Ward Security Limited" (security_guarding) → [2650b676-76bc-467a-b5ec-bd5a16bb71c2]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Turnover 5 80,975,527 74,689,607")
+  NOTE GB company "Amulet (Churchill Security Solutions) Limited" (security_guarding): its parent "Churchill Contract Services Group" was not loaded; loaded without a parent
+LINK GB company "Amulet (Churchill Security Solutions) Limited" (security_guarding) → existing [c672bb27-f832-46b3-a105-3f50379d2c70]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Turnover 4 77,972,682 67,485,358")
+LINK GB company "Lodge Service International Limited" (security_guarding) → existing [a56225fc-4512-4423-b124-9d47bcb20f48]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "revenue for the group increased to £63.1m in the year from £")
+LINK GB company "Sodexo Limited" (security_guarding) → existing [3c651e85-be78-4ecf-8587-7cc93296129e]
+  REVENUE 2025 already on the account
+LINK GB company "Openview Security Solutions Limited" (security_integrator) → existing [2a342d0f-b72b-411c-85a6-d01508ae3d4b]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Turnover: £59,160,804")
+LINK GB company "Churches Fire Security Ltd." (fire_and_security) → existing [3effa2b6-a431-4b0f-9851-e195423e11ab]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Total revenue fell marginally from £59.5m in the prior year ")
+LINK GB company "Kings Secure Technologies Limited" (security_integrator) → existing [77387a8c-5cc1-4153-b046-80a591e66b25]
+  REVENUE 2025 already on the account
+LINK GB company "Man Commercial Protection Limited" (security_guarding) → existing [a87184a3-c6cc-4836-ad5a-bec2c2bc6999]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Turnover for the year was £58,477,135 (2024: £58,708,781)")
+LINK GB company "First Response Group Ltd" (security_guarding) → existing [2bb555d6-4f99-4a7a-8100-0ea244791e5a]
+  PARENT set → First Response Holdings Limited
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "TURNOVER 58,030,200 55,279,855")
+LINK GB company "Secom plc" (security_integrator) → existing [b249e35f-801e-4fac-9cb0-b510b4cf515b]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "total group revenue increased by 4.3% to £51.4m")
+CREATE GB company "Effective Security Holdings Limited" (security_guarding) → [e5d714b1-f2cf-4e4c-867e-6adf323b23fa]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Turnover 50,948,535 24,060,311")
+LINK GB company "Showsec International Limited" (close_protection) → existing [8aae745c-7ed7-4895-b8f1-ff5315c09b13]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: the words are not on the page; "Turnover increased to £48,070,601 (2024: £39,501,262)")
+SKIP GB company "Banham Patent Locks Limited" (security_integrator): banham.co.uk: render: the words are not on the page; banham.co.uk: render: the words are not on the page; banham.co.uk: render: the words are not on the page; banham.co.uk: render: the words are not on the page
+LINK GB company "Triton Security & Facilities Management Limited" (security_guarding) → existing [b49de373-e8c5-4398-97dd-af6413f8c3b5]
+  REVENUE not written: find-and-update.company-information.service.gov.uk (render: fetch failed; "Turnover 40,808,734 40,451,724")
+LINK GB company "Security Drone Group" (drone_security_operator) → existing [72a94cba-7101-4b22-a5c5-71f46c69036e]
+SKIP GB company "Apleona UK" (drone_security_operator): uk.apleona.com: render: the words are not on the page; uk.apleona.com: render: the words are not on the page
+LINK GB company "Land Sheriffs Limited" (drone_security_operator) → existing [23499b72-7c40-4bae-90ef-92f6cd7a7253]
+  REVENUE 2025 already on the account
+LINK GB company "FGH Security" (drone_security_operator) → existing [114e7b91-d763-46ca-aa4e-dbc6a7a4651b]
+  REVENUE 2025 already on the account
+LINK GB company "Airvis Ltd" (drone_security_operator) → existing [46c1423c-28f2-44da-8f69-079f8699c562]
+HOLD NL company "Securitas Nederland B.V." (security_guarding): similar existing account "I-SEC Nederland B.V." [3d5d6cff-9e2e-4ecd-9b0a-bf436e32b934] score 0.63
+LINK NL company "I-SEC Nederland B.V." (aviation_security) → existing [3d5d6cff-9e2e-4ecd-9b0a-bf436e32b934]
+  REVENUE 2025 already on the account
+LINK NL company "MAATbeveiliging B.V." (security_guarding) → existing [5b5e2377-05fc-4ba4-8c69-af2429e17fe1]
+SKIP NL company "NVD Beveiligingen B.V." (security_guarding): nvd.nl: render: the words are not on the page; zakelijk.nvd.nl: render: the words are not on the page; zakelijk.nvd.nl: render: the words are not on the page; zakelijk.nvd.nl: render: the words are not on the page
+LINK NL company "D&B Security" (security_guarding) → existing [6d0448c1-7af3-4e1f-a19c-3d8c2646a841]
+  REVENUE 2018 already on the account
+LINK NL company "Bavak Security Group" (security_integrator) → existing [eac6ec7f-06b0-4608-8a96-8f92bca3c8ea]
+CREATE NL company "Workrate Security" (security_guarding) → [25b562fa-8532-40cc-881d-5a70c3db0e2f]
+  REVENUE written: 18,700,000 EUR 2018 (ranking)
+LINK NL company "Intergarde B.V." (security_guarding) → existing [aff3ea3a-f63e-4498-b958-56720035e2d4]
+  REVENUE 2018 already on the account
+LINK NL company "PROFI-SEC Security B.V." (security_guarding) → existing [c4e2c09a-cb13-4e6b-8a61-ec7dc236c4f8]
+  REVENUE 2014 already on the account
+LINK NL company "SERIS Security B.V." (security_guarding) → existing [58a7a97c-fd15-4acb-bf18-c0ae39dc32f4]
+  REVENUE 2018 already on the account
+SKIP NL company "BauWatch Nederland" (security_guarding): bauwatch.com: render: the words are not on the page; bauwatch.com: render: the words are not on the page; bauwatch.com: render: the words are not on the page; bauwatch.com: render: the words are not on the page
+LINK NL company "Holland Security Group B.V." (security_guarding) → existing [4372e498-a24a-4df1-9feb-b1d4d02947fb]
+SKIP NL company "Huschka Beveiligers B.V. / BBD Security & Facility B.V." (security_guarding): huschka.nl: render: the words are not on the page; huschka.nl: render: the words are not on the page
+LINK NL company "TSC Crowd Management" (close_protection) → existing [6f6a4c56-5e01-48fe-91e6-c67a9d420fd9]
+LINK NL company "Viewcontrol B.V. h.o.d.n. Alert (Alert Security B.V.)" (security_guarding) → existing [845d7df5-4d7c-4103-a144-a283db4ab3b1]
+SKIP NL company "Multiwacht Groep B.V." (security_guarding): multiwacht.nl: render: the words are not on the page; multiwacht.nl: render: the words are not on the page; multiwacht.nl: render: the words are not on the page; multiwacht.nl: render: the words are not on the page
+CREATE NL company "Westvlietbewaking B.V." (security_guarding) → [f8864f16-3d0b-469b-a1ea-420cfb6ebc2d]
+LINK NL company "Schipper Security B.V." (security_guarding) → existing [6ff7916c-554f-4b8b-a933-3afde645eca6]
+CREATE NL company "Klaassen Total Security B.V." (security_guarding) → [0eb705e1-fb7b-48f4-b2f1-dbfea2865ec3]
+SKIP NL company "SDBV B.V." (aviation_security): vebego.nl: render: the words are not on the page
+LINK NL company "Verisure B.V." (security_monitoring) → existing [983faea2-279e-47cf-8cb0-c6fedeb483db]
+LINK NL company "Security Monitoring Centre B.V." (security_monitoring) → existing [205c630c-5d1f-431b-9cdd-19bf5930d887]
+SKIP NL company "SIOC B.V." (security_monitoring): justis.nl: render: the words are not on the page
+CREATE NL company "Alarm Control Nederland B.V." (security_monitoring) → [b17a16f5-a6f2-4f8d-adb8-c04615806f44]
+SKIP NL company "C-24 B.V." (security_monitoring): justis.nl: render: the words are not on the page; c24.nl: render: the words are not on the page; c24.nl: render: Firecrawl returned too little text; c24.nl: render: the words are not on the page
+SKIP NL company "Assist24 B.V. h.o.d.n. SecurOne Alarmcentrale" (security_monitoring): justis.nl: render: the words are not on the page
+SKIP NL company "Europac Alarmcentrale V.O.F." (security_monitoring): justis.nl: render: the words are not on the page; europacalarmcentrale.nl: render: the words are not on the page
+SKIP NL company "Bewacon Security B.V." (security_monitoring): justis.nl: render: the words are not on the page; blicon-al-beveiliging.nl: render: the words are not on the page; blicon-al-beveiliging.nl: render: the words are not on the page; blicon-al-beveiliging.nl: render: the words are not on the page
+LINK NL company "Dronebotics B.V." (drone_security_operator) → existing [00827c46-7f6e-4b60-96d3-81801e36ae0a]
+LINK NL company "Drone Control Nederland" (drone_security_operator) → existing [d739b1c5-3eca-439c-b468-a21382fd1037]
+HOLD US company "Allied Universal" (security_guarding): we hold "Allied Universal" [e59434ec-612f-4b34-9da7-a45f3027b396] with kind parent_body, not enterprise
+SKIP US company "Securitas North America" (security_guarding): securitasinc.com: render: the words are not on the page; securitasinc.com: render: the words are not on the page; securitasinc.com: render: the words are not on the page; securitasinc.com: render: the words are not on the page
+LINK US company "ADT Inc." (security_monitoring) → existing [83918087-3c41-409b-9e9f-14f1684bde7e]
+  REVENUE 2025 already on the account
+  NOTE US company "GardaWorld" (security_guarding): its parent "GardaWorld" was not loaded; loaded without a parent
+LINK US company "GardaWorld" (security_guarding) → existing [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "GardaWorld, Montreal, CN² 100,000 185 3,530,000,000 17.5")
+LINK US company "Securitas Technology" (security_integrator) → existing [ead2cc57-5b6e-4910-ac2d-c351aa9c75b5]
+  REVENUE not written: flo.uri.sh (render: the words are not on the page; "$3,459,840,000*")
+LINK US company "Convergint Technologies" (security_integrator) → existing [dec2b65f-9102-4bdc-a472-dddc4403a3cc]
+  REVENUE 2025 already on the account
+LINK US company "M.C. Dean" (security_integrator) → existing [7b226cb3-1eb8-40b6-99d7-9b81c0061916]
+  REVENUE 2025 already on the account
+LINK US company "Vivint Smart Home" (security_monitoring) → existing [40580137-b913-4a23-9faa-65d89fe3d6a6]
+  REVENUE not written: sec.gov (render: the words are not on the page; "Total revenue | 11,139 | 14,263 | 3,202 | 2,144")
+LINK US company "Pye-Barker Fire & Safety" (fire_and_security) → existing [cac13f26-474b-4fc1-a125-83cdfd4a5649]
+  REVENUE 2025 already on the account
+LINK US company "Everon" (security_integrator) → existing [156f00ff-4eb5-4b8a-93f5-b1f33e8869cd]
+  REVENUE 2025 already on the account
+LINK US company "CBX Solutions (formerly Cook & Boardman)" (security_integrator) → existing [925b36d7-5407-4dd3-940a-cbe3ceb381bb]
+  REVENUE 2025 already on the account
+LINK US company "Inter-Con Security Systems" (security_guarding) → existing [84e79962-dc62-4c3f-a589-44a232d269fc]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Inter-Con Security Systems, Pasadena, CA 27,000 105 1,460,00")
+LINK US company "Pavion Corp." (security_integrator) → existing [0ec57584-3320-4695-a654-e46195ae043f]
+  REVENUE 2025 already on the account
+LINK US company "Constellis" (security_guarding) → existing [f0f5c44c-1b46-44b0-8400-df7959710f47]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Constellis, Herndon, VA 11,000 26 898,000,000 n/a")
+LINK US company "Protos Security" (security_guarding) → existing [f2ca3600-e072-4a58-84d3-2e4bb069cff9]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Protos Security, Norwalk, CT 8,300 24 845,000,000")
+LINK US company "Walden Security" (security_guarding) → existing [56b06db4-3dd5-4f53-82cf-5c95c87e01e4]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Walden Security, Chattanooga, TN 9,500 15 750,000,000 5")
+LINK US company "Prosegur Security" (security_guarding) → existing [aaa68d07-6511-4ff6-a386-dce37cab646a]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Prosegur Security, Deerfield, FL 10,900 83 612,000,000 12")
+LINK US company "Marksman Titan Security Group" (security_guarding) → existing [bdfeee7d-b5da-4047-95c0-60403432c4ca]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Marksman Titan Security Group, Chicago, IL 12,000 25 535,000")
+LINK US company "Brinks Home" (security_monitoring) → existing [e32a8f17-3eea-4d75-bdba-ddcbb78d870a]
+  REVENUE not written: digitaledition.sdmmag.com (render: the words are not on the page; "7 | Brinks Home | $517,000,000e | 3")
+LINK US company "Vector Security" (security_monitoring) → existing [9973686a-1d01-4d04-9de0-90f7809c29e5]
+  REVENUE not written: digitaledition.sdmmag.com (render: the words are not on the page; "6 | Vector Security | $454,590,000 | 5")
+LINK US company "Sunstates Security" (security_guarding) → existing [94cc0b27-9052-4b60-861b-f574702f6e2c]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Sunstates Security, Raleigh, NC 7,500 56 390,000,000 n/a")
+CREATE US company "Prosegur Security Integration" (security_integrator) → [5e840b38-8a16-4715-a363-437187a77c58]
+  REVENUE written: 373,196,500 USD 2025 (ranking)
+LINK US company "St. Moritz Security Services" (security_guarding) → existing [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "St. Moritz Security Services, Pittsburgh, PA 6,150 40 330,00")
+LINK US company "Tarian Group" (security_guarding) → existing [ab876676-1daa-4372-b1aa-9a3d13eae7d0]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Tarian Group, Louisville, KY 7,600 15 326,000,000 8")
+LINK US company "Andy Frain Services" (security_guarding) → existing [1b977d68-828f-4cbd-9888-c3530070ec36]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Andy Frain Services, Aurora, IL 24,500 54 315,360,000 7.5")
+CREATE US company "Arrow Security" (security_guarding) → [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Arrow Security, Smithtown, NY 6,000 10 315,000,000 n/a")
+CREATE US company "Signal Security" (security_guarding) → [d6238056-cc5c-4487-a3fe-1929b88b40fa]
+  REVENUE not written: securityproadvisors.com (render: the words are not on the page; "Signal Security, Omaha, NE 8,500 220 310,000,000 n/a")
+CREATE US company "Security 101" (security_integrator) → [6c5ccd1d-e328-4195-8f4e-e1caa42ecb01]
+  REVENUE written: 300,765,253 USD 2025 (ranking)
+LINK US company "Kastle Systems International" (security_monitoring) → existing [e07ddf16-1f1b-403f-9cc0-a61fcce12309]
+  REVENUE not written: digitaledition.sdmmag.com (render: the words are not on the page; "9 | Kastle Systems International | $282,000,000 | 9")
+LINK US company "Bay Alarm Company" (security_monitoring) → existing [d83e816a-377a-4356-908f-ddb7d02f4b34]
+  REVENUE not written: digitaledition.sdmmag.com (render: the words are not on the page; "10 | Bay Alarm Company | $263,766,868 | 7")
+LINK US company "Asylon" (drone_security_operator) → existing [1eecf625-3855-48b6-8aae-d98fdf162000]
+LINK US company "LandSkyAI" (drone_security_operator) → existing [9cb0ca76-6c49-4c20-b98b-555795e4399a]
+LINK US company "NOXAERO" (drone_security_operator) → existing [e10ca19a-f972-40e8-ae3e-f0732035aa31]
+LINK US company "Struction Solutions" (drone_security_operator) → existing [3bc3fbd6-901f-4dd8-8521-6604a8fcc626]
+LINK US company "Campus Guardian Angel" (drone_security_operator) → existing [4269aebc-c784-451e-8e97-d54380b26aa3]
+LINK US company "Aerial Fences" (drone_security_operator) → existing [11c8347b-8035-4ffa-9478-e9f369fbef5b]
+LINK US company "BarnardHQ" (drone_security_operator) → existing [e52b74ef-5e0b-4322-aa8f-5ee1f36bde22]
+LINK US company "Flying Lion" (drone_security_operator) → existing [7a0f6a74-f6fe-4d5e-814c-0d0d3380044c]
+LINK US company "Premier Security" (drone_security_operator) → existing [ccd7a82b-26ad-4b0f-b989-3921bc13294c]
+LINK US company "Cascadia Global Security" (drone_security_operator) → existing [d27deacd-1120-4b79-9dbc-e91f287e879e]
+LINK US company "Enhanced Patrol LLC" (drone_security_operator) → existing [0ad219cf-51e7-4765-bbd4-21dd1339ce37]
+LINK US company "Sting Alarm" (drone_security_operator) → existing [8ddcbe73-9eca-462a-96f8-290def22a7f8]
+LINK US company "Central Protection" (drone_security_operator) → existing [ca8f21b9-2127-430e-b777-465795d0d2f2]
+LINK US company "Alert 360" (drone_security_operator) → existing [d4adf901-ade2-46c2-9e61-f5c42985d06a]
+LINK US company "Vigilant Eye Security" (drone_security_operator) → existing [55b21b01-a4cf-44d7-94ed-93be94b20880]
+LINK US company "Code 4 Private Security" (drone_security_operator) → existing [f9e352f5-b8ee-40ec-bab3-73046f53f96d]
+LINK US company "Head of Security" (drone_security_operator) → existing [c00484bf-78cd-427b-9b06-b1fcaf9eadd7]
+LINK US company "CIS Protection and Patrol" (drone_security_operator) → existing [36ccea01-3988-473e-8dc2-e44c89f918cb]
+LINK US company "Advance Pro Security" (drone_security_operator) → existing [d70e44a2-f81c-4287-b699-fd27e9e7512f]
+LINK US company "Allstate Security Industries, Inc." (drone_security_operator) → existing [7097907d-02f1-41f4-950e-ee8a2dec68d0]
+LINK US company "Servexo" (drone_security_operator) → existing [31cc5b2d-5824-403d-96a7-3ead6dcd90d9]
+CREATE US company "Shield Security" (drone_security_operator) → [b994d49b-f6fe-4170-b796-447896a2ed23]
+LINK US company "Community Oriented Patrol & Security, Inc" (drone_security_operator) → existing [26fcdcf2-f61d-461c-ad5a-2e4dc210d538]
+SKIP US company "Campus Sentinel" (drone_security_operator): faa.gov: render: the words are not on the page
+WAIT BE branch "SERIS Security NV – SERIS Monitoring" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Securitas Security Services (UK) Limited – Aberdeen" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.77
+HOLD GB branch "Securitas Security Services (UK) Limited – Belfast" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Birmingham" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Bristol" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Cambridge" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Cardiff" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Chelmsford" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Chester" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Crawley" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Cumbria" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – East London" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Edinburgh" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Gateshead" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Glasgow" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Liverpool" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Luton" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.86
+HOLD GB branch "Securitas Security Services (UK) Limited – Maidstone" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Manchester" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Milton Keynes" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.70
+HOLD GB branch "Securitas Security Services (UK) Limited – Norwich" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Portsmouth" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Preston" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Reading" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Swansea" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.81
+HOLD GB branch "Securitas Security Services (UK) Limited – Swindon" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.81
+HOLD GB branch "Securitas Security Services (UK) Limited – Wakefield" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Walsall" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Warrington" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – West London" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Bidvest Noonan (UK) Limited – London" (security_guarding): similar existing account "Bidvest Noonan (UK) Limited" [e9c578d5-aa2f-4877-ad48-e9671e5c3e5b] score 0.81
+HOLD GB branch "Bidvest Noonan (UK) Limited – Belfast" (security_guarding): similar existing account "Bidvest Noonan (UK) Limited" [e9c578d5-aa2f-4877-ad48-e9671e5c3e5b] score 0.81
+HOLD GB branch "Argenbright Security Europe Limited – ASEL NEWCASTLE" (security_guarding): similar existing account "Argenbright Security Europe Limited" [d9e5a13b-75b9-4ec1-8bac-75fcce694ce6] score 0.72
+HOLD GB branch "Argenbright Security Europe Limited – ASEL LONDON" (security_guarding): similar existing account "Argenbright Security Europe Limited" [d9e5a13b-75b9-4ec1-8bac-75fcce694ce6] score 0.78
+HOLD GB branch "Wilson James Limited – Aberdeen" (security_guarding): similar existing account "Wilson James Limited" [6ad731d5-bfd0-4cac-81ec-54bf32912e87] score 0.70
+HOLD GB branch "Wilson James Limited – City of London" (security_guarding): similar existing account "Wilson James Limited" [6ad731d5-bfd0-4cac-81ec-54bf32912e87] score 0.62
+WAIT GB branch "Wilson James Limited – Heathrow Airport" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Wilson James Limited – London Construction Consolidation Centre" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Wilson James Limited – West London Consolidation Centre" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Corps Security (UK) Limited – London" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.81
+HOLD GB branch "Corps Security (UK) Limited – Belfast" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.76
+HOLD GB branch "Corps Security (UK) Limited – Birmingham" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.70
+WAIT GB branch "Corps Security (UK) Limited – Bristol (Almondsbury)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Corps Security (UK) Limited – Cardiff (Groes Faen)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Corps Security (UK) Limited – Crawley" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.79
+WAIT GB branch "Corps Security (UK) Limited – Glasgow (Glasgow Airport Business Park)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Corps Security (UK) Limited – Leeds (Morley)" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.68
+HOLD GB branch "Corps Security (UK) Limited – Manchester" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.70
+HOLD GB branch "Carlisle Security Services Limited – Manchester" (security_guarding): similar existing account "Carlisle Security Services Limited" [59df6459-869e-4c91-96b7-0b1d7c912251] score 0.75
+HOLD GB branch "Carlisle Security Services Limited – Liverpool" (security_guarding): similar existing account "Carlisle Security Services Limited" [59df6459-869e-4c91-96b7-0b1d7c912251] score 0.80
+HOLD GB branch "Carlisle Security Services Limited – Leeds" (security_guarding): similar existing account "Carlisle Security Services Limited" [59df6459-869e-4c91-96b7-0b1d7c912251] score 0.87
+WAIT GB branch "SecuriGroup Limited – SecuriGroup Glasgow Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "SecuriGroup Limited – London" (security_guarding): similar existing account "SecuriGroup Limited" [f6266f11-b5ec-446b-a082-3371a376d82b] score 0.77
+HOLD GB branch "Orbis Protect Limited – Belfast" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.73
+HOLD GB branch "Orbis Protect Limited – Birmingham" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.67
+HOLD GB branch "Orbis Protect Limited – Wakefield" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.69
+HOLD GB branch "Orbis Protect Limited – Seaham" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.76
+WAIT GB branch "Orbis Protect Limited – Liverpool (Bromborough)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Orbis Protect Limited – St Helens" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.69
+HOLD GB branch "Orbis Protect Limited – Ollerton" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.73
+WAIT GB branch "Orbis Protect Limited – Glasgow (two sites)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Orbis Protect Limited – Aberdeen (Banchory)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Orbis Protect Limited – Edinburgh (Livingston)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Orbis Protect Limited – Dartford" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.71
+WAIT GB branch "Orbis Protect Limited – London (Vigilance, SE1)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Orbis Protect Limited – Worthing (Secure Site UK)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Orbis Protect Limited – Cardiff (Aberbargoed)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Orbis Protect Limited – Wiltshire (Veritas, Malmesbury)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Orbis Protect Limited – Wrexham (Vigilance)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Ward Security Limited – London" (security_guarding): similar existing account "Ward Security Limited" [2650b676-76bc-467a-b5ec-bd5a16bb71c2] score 0.79
+HOLD GB branch "Ward Security Limited – Chatham" (security_guarding): similar existing account "Ward Security Limited" [2650b676-76bc-467a-b5ec-bd5a16bb71c2] score 0.73
+HOLD GB branch "Lodge Service International Limited – Leeds" (security_guarding): similar existing account "Lodge Service International Limited" [a56225fc-4512-4423-b124-9d47bcb20f48] score 0.88
+HOLD GB branch "Lodge Service International Limited – Redditch" (security_guarding): similar existing account "Lodge Service International Limited" [a56225fc-4512-4423-b124-9d47bcb20f48] score 0.80
+HOLD GB branch "Churches Fire Security Ltd. – Caerphilly" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.73
+HOLD GB branch "Churches Fire Security Ltd. – Cannock" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.79
+WAIT GB branch "Churches Fire Security Ltd. – Sheffield (Dinnington)" (fire_and_security): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Churches Fire Security Ltd. – High Wycombe" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.68
+WAIT GB branch "Churches Fire Security Ltd. – Sandown (Isle of Wight)" (fire_and_security): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Churches Fire Security Ltd. – Burscough" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.73
+HOLD GB branch "Churches Fire Security Ltd. – Peterlee (Horden)" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.63
+HOLD GB branch "Churches Fire Security Ltd. – Southport" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.75
+HOLD GB branch "Churches Fire Security Ltd. – Wakefield" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.73
+WAIT GB branch "Secom plc – Park Royal" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Secom plc – Manchester" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Secom plc – Glasgow (Bellshill)" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Secom plc – North London" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Secom plc – Hull" (security_integrator): similar existing account "Secom plc" [b249e35f-801e-4fac-9cb0-b510b4cf515b] score 0.67
+WAIT GB branch "Secom plc – Kenley" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Secom plc – Fleet" (security_integrator): similar existing account "Secom plc" [b249e35f-801e-4fac-9cb0-b510b4cf515b] score 0.63
+WAIT GB branch "Secom plc – Bristol" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Secom plc – Birmingham" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Secom plc – Maidstone" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT GB branch "Secom plc – Crawley" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+HOLD GB branch "Secom plc – Leeds" (security_integrator): similar existing account "Secom plc" [b249e35f-801e-4fac-9cb0-b510b4cf515b] score 0.63
+HOLD GB branch "Showsec International Limited – Scotland Highlands" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.65
+HOLD GB branch "Showsec International Limited – Scotland Central" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.67
+HOLD GB branch "Showsec International Limited – Newcastle" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.75
+HOLD GB branch "Showsec International Limited – Leeds" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.86
+HOLD GB branch "Showsec International Limited – Sheffield" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.79
+HOLD GB branch "Showsec International Limited – Liverpool" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.79
+HOLD GB branch "Showsec International Limited – Manchester" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.75
+HOLD GB branch "Showsec International Limited – East Midlands" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.68
+HOLD GB branch "Showsec International Limited – West Midlands" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.68
+HOLD GB branch "Showsec International Limited – Wales and South West" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.61
+HOLD GB branch "Showsec International Limited – South Central" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.71
+HOLD GB branch "Showsec International Limited – London and South East" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.60
+  NOTE NL branch "Securitas Nederland B.V. – Alkmaar" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Alkmaar" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Almere" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Almere" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Amersfoort" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Amersfoort" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Amsterdam" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Amsterdam" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Amsterdam (Alarmcentrale)" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Amsterdam (Alarmcentrale)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Arnhem" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Arnhem" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Assen" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Assen" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Born" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Born" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Den Haag" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Den Haag" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Dordrecht (Technology)" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Dordrecht (Technology)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Ede" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Ede" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Eindhoven" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Eindhoven" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Geldrop (Alarmcentrale)" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Geldrop (Alarmcentrale)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Harderwijk" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Harderwijk" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Hengelo" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Hengelo" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Naarden" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Naarden" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Nijmegen" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Nijmegen" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Rotterdam" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Rotterdam" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Schiphol" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Schiphol" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Son (Technology)" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Son (Technology)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Tiel" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Tiel" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Waalwijk" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Waalwijk" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Securitas Nederland B.V. – Zwolle" (security_guarding): its parent "Securitas Nederland B.V." was not loaded; loaded without a parent
+WAIT NL branch "Securitas Nederland B.V. – Zwolle" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "NVD Beveiligingen B.V. – Berkel en Rodenrijs" (security_guarding): its parent "NVD Beveiligingen B.V." was not loaded; loaded without a parent
+WAIT NL branch "NVD Beveiligingen B.V. – Berkel en Rodenrijs" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "NVD Beveiligingen B.V. – Dedemsvaart" (security_guarding): its parent "NVD Beveiligingen B.V." was not loaded; loaded without a parent
+WAIT NL branch "NVD Beveiligingen B.V. – Dedemsvaart" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "NVD Beveiligingen B.V. – Heiloo" (security_guarding): its parent "NVD Beveiligingen B.V." was not loaded; loaded without a parent
+WAIT NL branch "NVD Beveiligingen B.V. – Heiloo" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "NVD Beveiligingen B.V. – Hellevoetsluis" (security_guarding): its parent "NVD Beveiligingen B.V." was not loaded; loaded without a parent
+WAIT NL branch "NVD Beveiligingen B.V. – Hellevoetsluis" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "NVD Beveiligingen B.V. – IJmuiden" (security_guarding): its parent "NVD Beveiligingen B.V." was not loaded; loaded without a parent
+WAIT NL branch "NVD Beveiligingen B.V. – IJmuiden" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD NL branch "Holland Security Group B.V. – Eindhoven" (security_guarding): similar existing account "Holland Security Group B.V." [4372e498-a24a-4df1-9feb-b1d4d02947fb] score 0.73
+WAIT DE branch "Holland Security Group B.V. – Düsseldorf" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Huschka Beveiligers B.V. / BBD Security & Facility B.V. – Zoetermeer" (security_guarding): its parent "Huschka Beveiligers B.V. / BBD Security & Facility B.V." was not loaded; loaded without a parent
+WAIT NL branch "Huschka Beveiligers B.V. / BBD Security & Facility B.V. – Zoetermeer" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Huschka Beveiligers B.V. / BBD Security & Facility B.V. – Leiden" (security_guarding): its parent "Huschka Beveiligers B.V. / BBD Security & Facility B.V." was not loaded; loaded without a parent
+WAIT NL branch "Huschka Beveiligers B.V. / BBD Security & Facility B.V. – Leiden" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Huschka Beveiligers B.V. / BBD Security & Facility B.V. – Rijswijk" (security_guarding): its parent "Huschka Beveiligers B.V. / BBD Security & Facility B.V." was not loaded; loaded without a parent
+WAIT NL branch "Huschka Beveiligers B.V. / BBD Security & Facility B.V. – Rijswijk" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE NL branch "Huschka Beveiligers B.V. / BBD Security & Facility B.V. – Bodegraven" (security_guarding): its parent "Huschka Beveiligers B.V. / BBD Security & Facility B.V." was not loaded; loaded without a parent
+WAIT NL branch "Huschka Beveiligers B.V. / BBD Security & Facility B.V. – Bodegraven" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE US branch "Allied Universal – Allied Universal Technology Services" (security_integrator): its parent "Allied Universal" was not loaded; loaded without a parent
+WAIT US branch "Allied Universal – Allied Universal Technology Services" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+  NOTE US branch "Securitas North America – Central Atlantic Region" (security_guarding): its parent "Securitas North America" was not loaded; loaded without a parent
+WAIT US branch "Securitas North America – Central Atlantic Region" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE US branch "Securitas North America – Mobile Region" (security_guarding): its parent "Securitas North America" was not loaded; loaded without a parent
+WAIT US branch "Securitas North America – Mobile Region" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE US branch "Securitas North America – North Central Region" (security_guarding): its parent "Securitas North America" was not loaded; loaded without a parent
+WAIT US branch "Securitas North America – North Central Region" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE US branch "Securitas North America – Northeast Region" (security_guarding): its parent "Securitas North America" was not loaded; loaded without a parent
+WAIT US branch "Securitas North America – Northeast Region" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE US branch "Securitas North America – Pacific Region" (security_guarding): its parent "Securitas North America" was not loaded; loaded without a parent
+WAIT US branch "Securitas North America – Pacific Region" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+  NOTE US branch "Securitas North America – Southeast Region" (security_guarding): its parent "Securitas North America" was not loaded; loaded without a parent
+WAIT US branch "Securitas North America – Southeast Region" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Alabama" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Arizona" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Arkansas" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – California" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Colorado" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Connecticut" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Florida" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "GardaWorld – Georgia" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.61
+WAIT US branch "GardaWorld – Illinois" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Indiana" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "GardaWorld – Iowa" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.69
+HOLD US branch "GardaWorld – Kansas" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.61
+WAIT US branch "GardaWorld – Kentucky" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Louisiana" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Maryland" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Massachusetts" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Michigan" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Minnesota" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Missouri" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Nebraska" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "GardaWorld – Nevada" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.61
+WAIT US branch "GardaWorld – New Jersey" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – New Mexico" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – New York" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – North Carolina" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "GardaWorld – Ohio" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.69
+WAIT US branch "GardaWorld – Oklahoma" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "GardaWorld – Oregon" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.61
+WAIT US branch "GardaWorld – Pennsylvania" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – South Carolina" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Tennessee" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "GardaWorld – Texas" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.65
+HOLD US branch "GardaWorld – Utah" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.69
+WAIT US branch "GardaWorld – Virginia" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Washington" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "GardaWorld – Wisconsin" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – San Jose, CA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – San Diego, CA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Washington D.C., DC" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Jacksonville, FL" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Suwanee, GA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – College Park, GA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Baltimore, MD" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Riverdale, MD" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Frederick, MD" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Spring Lake, NC" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Westerville, OH" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Portland, OR" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Charleston, SC" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Kingsport, TN" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Round Rock, TX" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Carrollton, TX" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Saratoga Springs, UT" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Chantilly, VA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Ruther Glen, VA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Glen Allen, VA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Winchester, VA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Harrisonburg, VA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Chesapeake, VA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – South Hill, VA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "M.C. Dean – Radford, VA" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Pye-Barker Fire & Safety – Alarm Division" (fire_and_security): similar existing account "Pye-Barker Fire & Safety" [cac13f26-474b-4fc1-a125-83cdfd4a5649] score 0.61
+HOLD US branch "Pye-Barker Fire & Safety – IT&M Division" (fire_and_security): similar existing account "Pye-Barker Fire & Safety" [cac13f26-474b-4fc1-a125-83cdfd4a5649] score 0.62
+WAIT US branch "Everon – Central / Gulf" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Everon – East" (security_integrator): similar existing account "Everon" [156f00ff-4eb5-4b8a-93f5-b1f33e8869cd] score 0.64
+WAIT US branch "Everon – North / West" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Everon – Pacific" (security_integrator): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Inter-Con Security Systems – East Coast" (security_guarding): similar existing account "Inter-Con Security Systems" [84e79962-dc62-4c3f-a589-44a232d269fc] score 0.79
+HOLD US branch "Inter-Con Security Systems – Central" (security_guarding): similar existing account "Inter-Con Security Systems" [84e79962-dc62-4c3f-a589-44a232d269fc] score 0.79
+WAIT US branch "Inter-Con Security Systems – Pacific Northwest" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Inter-Con Security Systems – Mountain West" (security_guarding): similar existing account "Inter-Con Security Systems" [84e79962-dc62-4c3f-a589-44a232d269fc] score 0.65
+WAIT US branch "Inter-Con Security Systems – Northern California Bay Area" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Inter-Con Security Systems – Southern California" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Inter-Con Security Systems – Southwest" (security_guarding): similar existing account "Inter-Con Security Systems" [84e79962-dc62-4c3f-a589-44a232d269fc] score 0.74
+WAIT US branch "Inter-Con Security Systems – Peacemaker National Training Center" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Walden Security – Atlanta" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+WAIT US branch "Walden Security – Birmingham" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Walden Security – Charleston" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Walden Security – Charlotte" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.62
+HOLD US branch "Walden Security – Columbia" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.64
+HOLD US branch "Walden Security – Dallas" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.70
+WAIT US branch "Walden Security – Greenville" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Walden Security – Knoxville" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.62
+WAIT US branch "Walden Security – Louisville" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Walden Security – Memphis" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+HOLD US branch "Walden Security – Nashville" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.62
+HOLD US branch "Walden Security – Orlando" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+HOLD US branch "Walden Security – Raleigh" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+WAIT US branch "Walden Security – San Antonio" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Walden Security – Savannah" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+WAIT US branch "Walden Security – Washington DC" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Phoenix, Arizona" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Irvine, California" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Los Angeles, California" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – San Diego, California" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – San Jose, California" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Denver, Colorado" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Danbury, Connecticut" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Shelton, Connecticut" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Stamford, Connecticut" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Miami, Florida" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Orlando, Florida" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Tampa, Florida" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Atlanta, Georgia" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Chicago, Illinois" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Baltimore, Maryland" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Detroit, Michigan" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Minneapolis, Minnesota" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Madison, Mississippi" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – St. Louis, Missouri" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Las Vegas, Nevada" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Newark, New Jersey" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Albuquerque, New Mexico" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Buffalo, New York" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Long Island, New York" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Prosegur Security – New York City, New York" (security_guarding): similar existing account "Prosegur Security" [aaa68d07-6511-4ff6-a386-dce37cab646a] score 0.60
+HOLD US branch "Prosegur Security – Oklahoma City, Oklahoma" (security_guarding): similar existing account "Prosegur Security" [aaa68d07-6511-4ff6-a386-dce37cab646a] score 0.60
+WAIT US branch "Prosegur Security – Philadelphia, Pennsylvania" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Nashville, Tennessee" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Austin, Texas" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Prosegur Security – Dallas, Texas" (security_guarding): similar existing account "Prosegur Security" [aaa68d07-6511-4ff6-a386-dce37cab646a] score 0.60
+WAIT US branch "Prosegur Security – Houston, Texas" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – San Antonio, Texas" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Ashburn, Virginia" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Prosegur Security – Seattle, Washington" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Marksman Titan Security Group – Atlanta" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Birmingham" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.72
+HOLD US branch "Marksman Titan Security Group – Center Valley" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.67
+WAIT US branch "Marksman Titan Security Group – Orlando (central-florida)" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Marksman Titan Security Group – Charleston" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.72
+HOLD US branch "Marksman Titan Security Group – Charlotte" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.74
+HOLD US branch "Marksman Titan Security Group – Chicago" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Columbus" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Dallas" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.81
+HOLD US branch "Marksman Titan Security Group – Detroit" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Downers Grove" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.72
+HOLD US branch "Marksman Titan Security Group – Houston" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Highland (indiana)" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.63
+HOLD US branch "Marksman Titan Security Group – Las Vegas" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Los Angeles" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.71
+HOLD US branch "Marksman Titan Security Group – Louisville" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.72
+HOLD US branch "Marksman Titan Security Group – Miami" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.85
+HOLD US branch "Marksman Titan Security Group – Milwaukee" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Nashville" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.74
+HOLD US branch "Marksman Titan Security Group – Ontario" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Phoenix" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Raleigh" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Richmond" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Salt Lake City" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.71
+HOLD US branch "Marksman Titan Security Group – South Florida" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.69
+HOLD US branch "Marksman Titan Security Group – Tacoma" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.83
+HOLD US branch "Marksman Titan Security Group – Tampa Bay" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Tulsa" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.85
+HOLD US branch "St. Moritz Security Services – ATM Division" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.65
+HOLD US branch "St. Moritz Security Services – Addison" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Athens" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.77
+HOLD US branch "St. Moritz Security Services – Atlanta" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Augusta" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Boston" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.77
+HOLD US branch "St. Moritz Security Services – Bonita Springs" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.63
+HOLD US branch "St. Moritz Security Services – Chicago" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Cleveland" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.71
+HOLD US branch "St. Moritz Security Services – Columbus" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.73
+HOLD US branch "St. Moritz Security Services – Erie" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.83
+WAIT US branch "St. Moritz Security Services – Ft. Lauderdale/Miami" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "St. Moritz Security Services – Harrisburg" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.69
+HOLD US branch "St. Moritz Security Services – Houston" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Las Vegas" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.73
+HOLD US branch "St. Moritz Security Services – Marietta" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – New Jersey" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.69
+HOLD US branch "St. Moritz Security Services – New York" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.73
+HOLD US branch "St. Moritz Security Services – North Houston" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.63
+HOLD US branch "St. Moritz Security Services – Orlando" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Pensacola" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.71
+HOLD US branch "St. Moritz Security Services – Philadelphia" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.67
+HOLD US branch "St. Moritz Security Services – Phoenix" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Pittsburgh" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.69
+HOLD US branch "St. Moritz Security Services – Poconos" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Raleigh" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+WAIT US branch "St. Moritz Security Services – Southern Illinois" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "St. Moritz Security Services – State College" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.67
+HOLD US branch "St. Moritz Security Services – Tampa" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.80
+HOLD US branch "St. Moritz Security Services – Torrance" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.73
+HOLD US branch "St. Moritz Security Services – Washington DC" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.63
+HOLD US branch "St. Moritz Security Services – West Palm Beach" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.62
+WAIT US branch "Tarian Group – California" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Tarian Group – Colorado" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Tarian Group – Georgia" (security_guarding): similar existing account "Tarian Group" [ab876676-1daa-4372-b1aa-9a3d13eae7d0] score 0.65
+WAIT US branch "Tarian Group – Kentucky" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Tarian Group – Maryland" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Tarian Group – Massachusetts" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Tarian Group – New York City" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Tarian Group – Western New York" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Tarian Group – North Carolina" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Tarian Group – Utah" (security_guarding): similar existing account "Tarian Group" [ab876676-1daa-4372-b1aa-9a3d13eae7d0] score 0.72
+HOLD US branch "Tarian Group – Texas" (security_guarding): similar existing account "Tarian Group" [ab876676-1daa-4372-b1aa-9a3d13eae7d0] score 0.72
+WAIT US branch "Tarian Group – Tarian Training Center New York" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Andy Frain Services – Texas - Arlington Branch Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Andy Frain Services – Altamonte Springs Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Andy Frain Services – Atlanta Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.61
+HOLD US branch "Andy Frain Services – Augusta Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.61
+HOLD US branch "Andy Frain Services – Boston Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.61
+WAIT US branch "Andy Frain Services – Chicago Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Andy Frain Services – Dallas-Fort Worth Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Andy Frain Services – Grand Rapids Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Andy Frain Services – Hoffman Estates Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Andy Frain Services – Houston Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Andy Frain Services – Las Vegas Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Andy Frain Services – Los Angeles Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Andy Frain Services – Miami Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.63
+HOLD US branch "Andy Frain Services – Naples Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.63
+WAIT US branch "Andy Frain Services – New York Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Andy Frain Services – Orlando Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.63
+WAIT US branch "Andy Frain Services – Pittsburgh Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Andy Frain Services – Reno Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.65
+WAIT US branch "Andy Frain Services – Richmond Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Andy Frain Services – Toledo Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.61
+WAIT US branch "Andy Frain Services – Tuscaloosa Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Andy Frain Services – Wilmington Office" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Arrow Security – Connecticut" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Arrow Security – Florida" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.65
+WAIT US branch "Arrow Security – Long Island" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Arrow Security – Massachusetts" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Arrow Security – Missouri" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.65
+HOLD US branch "Arrow Security – Nevada" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.68
+WAIT US branch "Arrow Security – New Jersey" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Arrow Security – New York" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.63
+WAIT US branch "Arrow Security – North Carolina" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Arrow Security – Pennsylvania" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Arrow Security – Puerto Rico" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Arrow Security – Rhode Island" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Arrow Security – South Carolina" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Arrow Security – Texas" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.71
+WAIT US branch "Arrow Security – Virgin Islands" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+WAIT US branch "Arrow Security – Washington" (security_guarding): branches are held until a branch can be created without its bare office name as an alias
+HOLD US branch "Kastle Systems International – Atlanta, GA" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.72
+HOLD US branch "Kastle Systems International – Austin, TX" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.74
+HOLD US branch "Kastle Systems International – Charlotte, NC" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.69
+HOLD US branch "Kastle Systems International – Chicago, IL" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.74
+HOLD US branch "Kastle Systems International – Dallas, TX" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.74
+HOLD US branch "Kastle Systems International – Denver, CO" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.74
+HOLD US branch "Kastle Systems International – Houston, TX" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.72
+HOLD US branch "Kastle Systems International – Los Angeles, CA" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.66
+HOLD US branch "Kastle Systems International – Miami, FL" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.76
+HOLD US branch "Kastle Systems International – New York, NY" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.72
+HOLD US branch "Kastle Systems International – San Francisco, CA" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.64
+HOLD US branch "Kastle Systems International – Washington, DC" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.67
+HOLD US branch "Cascadia Global Security – Sacramento, CA" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.69
+HOLD US branch "Cascadia Global Security – San Jose, CA" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.74
+HOLD US branch "Cascadia Global Security – Portland, OR" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.68
+HOLD US branch "Cascadia Global Security – Seattle, WA" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.74
+HOLD US branch "Cascadia Global Security – Denver, CO" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.74
+HOLD US branch "Cascadia Global Security – Las Vegas, NV" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.68
+HOLD US branch "Cascadia Global Security – Salt Lake City, UT" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.64
+HOLD US branch "Cascadia Global Security – Chicago, IL" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.71
+HOLD US branch "Cascadia Global Security – New Orleans, LA" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.63
+HOLD US branch "Cascadia Global Security – St. Louis, MO" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.69
+
+WRITE SUMMARY (596 rows): linked 144 · created 14 · held for the owner 208 · skipped 230 · failed 0 · parents set 1 · revenue facts written 3, not 65
+
+BY COUNTRY AND LEVEL:
+  BE branch branch held: 1
+  BE company created: 1
+  BE company held: 2
+  BE company linked: 24
+  BE company name not found: 4
+  BE group linked: 1
+  BE group name not found: 4
+  CA group held: 1
+  DE branch branch held: 1
+  DK group linked: 1
+  ES group linked: 1
+  FR group held: 1
+  FR group linked: 4
+  FR group name not found: 3
+  GB branch branch held: 27
+  GB branch held: 78
+  GB company created: 3
+  GB company linked: 29
+  GB company name not found: 3
+  GB group created: 1
+  GB group linked: 7
+  GB group name not found: 1
+  IE group linked: 1
+  IT group linked: 1
+  JP group linked: 1
+  NL branch branch held: 32
+  NL branch held: 1
+  NL company created: 4
+  NL company held: 1
+  NL company linked: 15
+  NL company name not found: 10
+  NL group linked: 7
+  SE group linked: 2
+  US branch branch held: 141
+  US branch held: 123
+  US company created: 5
+  US company held: 1
+  US company linked: 46
+  US company name not found: 2
+  US group linked: 4
+  ZA group name not found: 1
+
+HELD FOR THE OWNER (never linked or created automatically):
+HOLD CA group "GardaWorld": 2 accounts already carry this name
+HOLD FR group "Torann": 2 accounts already carry this name
+HOLD BE company "Verisure Security BV" (security_integrator): the name linked itself to an existing account [8ce8ec75-5f81-42b1-82d7-fbcd9ea63217]; mention feaa03e2-c849-43ef-aa51-42fb85d1a539 left for Match review
+HOLD BE company "Alertis" (fire_and_security): we hold "Alertis Holding BV" [68050f86-7aa6-445e-a156-37f17366d5ab] with kind parent_body, not enterprise
+HOLD NL company "Securitas Nederland B.V." (security_guarding): similar existing account "I-SEC Nederland B.V." [3d5d6cff-9e2e-4ecd-9b0a-bf436e32b934] score 0.63
+HOLD US company "Allied Universal" (security_guarding): we hold "Allied Universal" [e59434ec-612f-4b34-9da7-a45f3027b396] with kind parent_body, not enterprise
+HOLD GB branch "Securitas Security Services (UK) Limited – Aberdeen" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.77
+HOLD GB branch "Securitas Security Services (UK) Limited – Belfast" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Birmingham" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Bristol" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Cambridge" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Cardiff" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Chelmsford" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Chester" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Crawley" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Cumbria" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – East London" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Edinburgh" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Gateshead" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Glasgow" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Liverpool" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Luton" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.86
+HOLD GB branch "Securitas Security Services (UK) Limited – Maidstone" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Manchester" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Milton Keynes" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.70
+HOLD GB branch "Securitas Security Services (UK) Limited – Norwich" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Portsmouth" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – Preston" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Reading" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Swansea" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.81
+HOLD GB branch "Securitas Security Services (UK) Limited – Swindon" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.81
+HOLD GB branch "Securitas Security Services (UK) Limited – Wakefield" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.75
+HOLD GB branch "Securitas Security Services (UK) Limited – Walsall" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.79
+HOLD GB branch "Securitas Security Services (UK) Limited – Warrington" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Securitas Security Services (UK) Limited – West London" (security_guarding): similar existing account "Securitas Security Services (UK) Limited" [b1741f7c-76ff-4d0e-bcae-d4be1c494ae5] score 0.73
+HOLD GB branch "Bidvest Noonan (UK) Limited – London" (security_guarding): similar existing account "Bidvest Noonan (UK) Limited" [e9c578d5-aa2f-4877-ad48-e9671e5c3e5b] score 0.81
+HOLD GB branch "Bidvest Noonan (UK) Limited – Belfast" (security_guarding): similar existing account "Bidvest Noonan (UK) Limited" [e9c578d5-aa2f-4877-ad48-e9671e5c3e5b] score 0.81
+HOLD GB branch "Argenbright Security Europe Limited – ASEL NEWCASTLE" (security_guarding): similar existing account "Argenbright Security Europe Limited" [d9e5a13b-75b9-4ec1-8bac-75fcce694ce6] score 0.72
+HOLD GB branch "Argenbright Security Europe Limited – ASEL LONDON" (security_guarding): similar existing account "Argenbright Security Europe Limited" [d9e5a13b-75b9-4ec1-8bac-75fcce694ce6] score 0.78
+HOLD GB branch "Wilson James Limited – Aberdeen" (security_guarding): similar existing account "Wilson James Limited" [6ad731d5-bfd0-4cac-81ec-54bf32912e87] score 0.70
+HOLD GB branch "Wilson James Limited – City of London" (security_guarding): similar existing account "Wilson James Limited" [6ad731d5-bfd0-4cac-81ec-54bf32912e87] score 0.62
+HOLD GB branch "Corps Security (UK) Limited – London" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.81
+HOLD GB branch "Corps Security (UK) Limited – Belfast" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.76
+HOLD GB branch "Corps Security (UK) Limited – Birmingham" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.70
+HOLD GB branch "Corps Security (UK) Limited – Crawley" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.79
+HOLD GB branch "Corps Security (UK) Limited – Leeds (Morley)" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.68
+HOLD GB branch "Corps Security (UK) Limited – Manchester" (security_guarding): similar existing account "Corps Security (UK) Limited" [e89203a9-492f-4740-a7ed-d939bec2915a] score 0.70
+HOLD GB branch "Carlisle Security Services Limited – Manchester" (security_guarding): similar existing account "Carlisle Security Services Limited" [59df6459-869e-4c91-96b7-0b1d7c912251] score 0.75
+HOLD GB branch "Carlisle Security Services Limited – Liverpool" (security_guarding): similar existing account "Carlisle Security Services Limited" [59df6459-869e-4c91-96b7-0b1d7c912251] score 0.80
+HOLD GB branch "Carlisle Security Services Limited – Leeds" (security_guarding): similar existing account "Carlisle Security Services Limited" [59df6459-869e-4c91-96b7-0b1d7c912251] score 0.87
+HOLD GB branch "SecuriGroup Limited – London" (security_guarding): similar existing account "SecuriGroup Limited" [f6266f11-b5ec-446b-a082-3371a376d82b] score 0.77
+HOLD GB branch "Orbis Protect Limited – Belfast" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.73
+HOLD GB branch "Orbis Protect Limited – Birmingham" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.67
+HOLD GB branch "Orbis Protect Limited – Wakefield" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.69
+HOLD GB branch "Orbis Protect Limited – Seaham" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.76
+HOLD GB branch "Orbis Protect Limited – St Helens" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.69
+HOLD GB branch "Orbis Protect Limited – Ollerton" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.73
+HOLD GB branch "Orbis Protect Limited – Dartford" (security_guarding): similar existing account "Orbis Protect Limited" [612cc535-a6e3-42a7-8d0c-bd83e42448d9] score 0.71
+HOLD GB branch "Ward Security Limited – London" (security_guarding): similar existing account "Ward Security Limited" [2650b676-76bc-467a-b5ec-bd5a16bb71c2] score 0.79
+HOLD GB branch "Ward Security Limited – Chatham" (security_guarding): similar existing account "Ward Security Limited" [2650b676-76bc-467a-b5ec-bd5a16bb71c2] score 0.73
+HOLD GB branch "Lodge Service International Limited – Leeds" (security_guarding): similar existing account "Lodge Service International Limited" [a56225fc-4512-4423-b124-9d47bcb20f48] score 0.88
+HOLD GB branch "Lodge Service International Limited – Redditch" (security_guarding): similar existing account "Lodge Service International Limited" [a56225fc-4512-4423-b124-9d47bcb20f48] score 0.80
+HOLD GB branch "Churches Fire Security Ltd. – Caerphilly" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.73
+HOLD GB branch "Churches Fire Security Ltd. – Cannock" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.79
+HOLD GB branch "Churches Fire Security Ltd. – High Wycombe" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.68
+HOLD GB branch "Churches Fire Security Ltd. – Burscough" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.73
+HOLD GB branch "Churches Fire Security Ltd. – Peterlee (Horden)" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.63
+HOLD GB branch "Churches Fire Security Ltd. – Southport" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.75
+HOLD GB branch "Churches Fire Security Ltd. – Wakefield" (fire_and_security): similar existing account "Churches Fire Security Ltd." [3effa2b6-a431-4b0f-9851-e195423e11ab] score 0.73
+HOLD GB branch "Secom plc – Hull" (security_integrator): similar existing account "Secom plc" [b249e35f-801e-4fac-9cb0-b510b4cf515b] score 0.67
+HOLD GB branch "Secom plc – Fleet" (security_integrator): similar existing account "Secom plc" [b249e35f-801e-4fac-9cb0-b510b4cf515b] score 0.63
+HOLD GB branch "Secom plc – Leeds" (security_integrator): similar existing account "Secom plc" [b249e35f-801e-4fac-9cb0-b510b4cf515b] score 0.63
+HOLD GB branch "Showsec International Limited – Scotland Highlands" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.65
+HOLD GB branch "Showsec International Limited – Scotland Central" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.67
+HOLD GB branch "Showsec International Limited – Newcastle" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.75
+HOLD GB branch "Showsec International Limited – Leeds" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.86
+HOLD GB branch "Showsec International Limited – Sheffield" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.79
+HOLD GB branch "Showsec International Limited – Liverpool" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.79
+HOLD GB branch "Showsec International Limited – Manchester" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.75
+HOLD GB branch "Showsec International Limited – East Midlands" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.68
+HOLD GB branch "Showsec International Limited – West Midlands" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.68
+HOLD GB branch "Showsec International Limited – Wales and South West" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.61
+HOLD GB branch "Showsec International Limited – South Central" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.71
+HOLD GB branch "Showsec International Limited – London and South East" (close_protection): similar existing account "Showsec International Limited" [8aae745c-7ed7-4895-b8f1-ff5315c09b13] score 0.60
+HOLD NL branch "Holland Security Group B.V. – Eindhoven" (security_guarding): similar existing account "Holland Security Group B.V." [4372e498-a24a-4df1-9feb-b1d4d02947fb] score 0.73
+HOLD US branch "GardaWorld – Georgia" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.61
+HOLD US branch "GardaWorld – Iowa" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.69
+HOLD US branch "GardaWorld – Kansas" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.61
+HOLD US branch "GardaWorld – Nevada" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.61
+HOLD US branch "GardaWorld – Ohio" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.69
+HOLD US branch "GardaWorld – Oregon" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.61
+HOLD US branch "GardaWorld – Texas" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.65
+HOLD US branch "GardaWorld – Utah" (security_guarding): similar existing account "GardaWorld" [8e2e9b3b-92c0-4239-8d23-5d0bbbdf2997] score 0.69
+HOLD US branch "Pye-Barker Fire & Safety – Alarm Division" (fire_and_security): similar existing account "Pye-Barker Fire & Safety" [cac13f26-474b-4fc1-a125-83cdfd4a5649] score 0.61
+HOLD US branch "Pye-Barker Fire & Safety – IT&M Division" (fire_and_security): similar existing account "Pye-Barker Fire & Safety" [cac13f26-474b-4fc1-a125-83cdfd4a5649] score 0.62
+HOLD US branch "Everon – East" (security_integrator): similar existing account "Everon" [156f00ff-4eb5-4b8a-93f5-b1f33e8869cd] score 0.64
+HOLD US branch "Inter-Con Security Systems – East Coast" (security_guarding): similar existing account "Inter-Con Security Systems" [84e79962-dc62-4c3f-a589-44a232d269fc] score 0.79
+HOLD US branch "Inter-Con Security Systems – Central" (security_guarding): similar existing account "Inter-Con Security Systems" [84e79962-dc62-4c3f-a589-44a232d269fc] score 0.79
+HOLD US branch "Inter-Con Security Systems – Mountain West" (security_guarding): similar existing account "Inter-Con Security Systems" [84e79962-dc62-4c3f-a589-44a232d269fc] score 0.65
+HOLD US branch "Inter-Con Security Systems – Southwest" (security_guarding): similar existing account "Inter-Con Security Systems" [84e79962-dc62-4c3f-a589-44a232d269fc] score 0.74
+HOLD US branch "Walden Security – Atlanta" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+HOLD US branch "Walden Security – Charlotte" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.62
+HOLD US branch "Walden Security – Columbia" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.64
+HOLD US branch "Walden Security – Dallas" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.70
+HOLD US branch "Walden Security – Knoxville" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.62
+HOLD US branch "Walden Security – Memphis" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+HOLD US branch "Walden Security – Nashville" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.62
+HOLD US branch "Walden Security – Orlando" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+HOLD US branch "Walden Security – Raleigh" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+HOLD US branch "Walden Security – Savannah" (security_guarding): similar existing account "Walden Security" [56b06db4-3dd5-4f53-82cf-5c95c87e01e4] score 0.67
+HOLD US branch "Prosegur Security – New York City, New York" (security_guarding): similar existing account "Prosegur Security" [aaa68d07-6511-4ff6-a386-dce37cab646a] score 0.60
+HOLD US branch "Prosegur Security – Oklahoma City, Oklahoma" (security_guarding): similar existing account "Prosegur Security" [aaa68d07-6511-4ff6-a386-dce37cab646a] score 0.60
+HOLD US branch "Prosegur Security – Dallas, Texas" (security_guarding): similar existing account "Prosegur Security" [aaa68d07-6511-4ff6-a386-dce37cab646a] score 0.60
+HOLD US branch "Marksman Titan Security Group – Atlanta" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Birmingham" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.72
+HOLD US branch "Marksman Titan Security Group – Center Valley" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.67
+HOLD US branch "Marksman Titan Security Group – Charleston" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.72
+HOLD US branch "Marksman Titan Security Group – Charlotte" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.74
+HOLD US branch "Marksman Titan Security Group – Chicago" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Columbus" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Dallas" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.81
+HOLD US branch "Marksman Titan Security Group – Detroit" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Downers Grove" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.72
+HOLD US branch "Marksman Titan Security Group – Houston" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Highland (indiana)" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.63
+HOLD US branch "Marksman Titan Security Group – Las Vegas" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Los Angeles" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.71
+HOLD US branch "Marksman Titan Security Group – Louisville" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.72
+HOLD US branch "Marksman Titan Security Group – Miami" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.85
+HOLD US branch "Marksman Titan Security Group – Milwaukee" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Nashville" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.74
+HOLD US branch "Marksman Titan Security Group – Ontario" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Phoenix" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Raleigh" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.78
+HOLD US branch "Marksman Titan Security Group – Richmond" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Salt Lake City" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.71
+HOLD US branch "Marksman Titan Security Group – South Florida" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.69
+HOLD US branch "Marksman Titan Security Group – Tacoma" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.83
+HOLD US branch "Marksman Titan Security Group – Tampa Bay" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.76
+HOLD US branch "Marksman Titan Security Group – Tulsa" (security_guarding): similar existing account "Marksman Titan Security Group" [bdfeee7d-b5da-4047-95c0-60403432c4ca] score 0.85
+HOLD US branch "St. Moritz Security Services – ATM Division" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.65
+HOLD US branch "St. Moritz Security Services – Addison" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Athens" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.77
+HOLD US branch "St. Moritz Security Services – Atlanta" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Augusta" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Boston" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.77
+HOLD US branch "St. Moritz Security Services – Bonita Springs" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.63
+HOLD US branch "St. Moritz Security Services – Chicago" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Cleveland" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.71
+HOLD US branch "St. Moritz Security Services – Columbus" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.73
+HOLD US branch "St. Moritz Security Services – Erie" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.83
+HOLD US branch "St. Moritz Security Services – Harrisburg" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.69
+HOLD US branch "St. Moritz Security Services – Houston" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Las Vegas" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.73
+HOLD US branch "St. Moritz Security Services – Marietta" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – New Jersey" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.69
+HOLD US branch "St. Moritz Security Services – New York" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.73
+HOLD US branch "St. Moritz Security Services – North Houston" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.63
+HOLD US branch "St. Moritz Security Services – Orlando" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Pensacola" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.71
+HOLD US branch "St. Moritz Security Services – Philadelphia" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.67
+HOLD US branch "St. Moritz Security Services – Phoenix" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Pittsburgh" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.69
+HOLD US branch "St. Moritz Security Services – Poconos" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – Raleigh" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.75
+HOLD US branch "St. Moritz Security Services – State College" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.67
+HOLD US branch "St. Moritz Security Services – Tampa" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.80
+HOLD US branch "St. Moritz Security Services – Torrance" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.73
+HOLD US branch "St. Moritz Security Services – Washington DC" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.63
+HOLD US branch "St. Moritz Security Services – West Palm Beach" (security_guarding): similar existing account "St. Moritz Security Services" [e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8] score 0.62
+HOLD US branch "Tarian Group – Georgia" (security_guarding): similar existing account "Tarian Group" [ab876676-1daa-4372-b1aa-9a3d13eae7d0] score 0.65
+HOLD US branch "Tarian Group – Utah" (security_guarding): similar existing account "Tarian Group" [ab876676-1daa-4372-b1aa-9a3d13eae7d0] score 0.72
+HOLD US branch "Tarian Group – Texas" (security_guarding): similar existing account "Tarian Group" [ab876676-1daa-4372-b1aa-9a3d13eae7d0] score 0.72
+HOLD US branch "Andy Frain Services – Atlanta Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.61
+HOLD US branch "Andy Frain Services – Augusta Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.61
+HOLD US branch "Andy Frain Services – Boston Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.61
+HOLD US branch "Andy Frain Services – Miami Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.63
+HOLD US branch "Andy Frain Services – Naples Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.63
+HOLD US branch "Andy Frain Services – Orlando Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.63
+HOLD US branch "Andy Frain Services – Reno Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.65
+HOLD US branch "Andy Frain Services – Toledo Office" (security_guarding): similar existing account "Andy Frain Services" [1b977d68-828f-4cbd-9888-c3530070ec36] score 0.61
+HOLD US branch "Arrow Security – Florida" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.65
+HOLD US branch "Arrow Security – Missouri" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.65
+HOLD US branch "Arrow Security – Nevada" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.68
+HOLD US branch "Arrow Security – New York" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.63
+HOLD US branch "Arrow Security – Texas" (security_guarding): similar existing account "Arrow Security" [ea8ff1ae-0b3e-40fc-8504-f32e6e793a48] score 0.71
+HOLD US branch "Kastle Systems International – Atlanta, GA" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.72
+HOLD US branch "Kastle Systems International – Austin, TX" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.74
+HOLD US branch "Kastle Systems International – Charlotte, NC" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.69
+HOLD US branch "Kastle Systems International – Chicago, IL" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.74
+HOLD US branch "Kastle Systems International – Dallas, TX" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.74
+HOLD US branch "Kastle Systems International – Denver, CO" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.74
+HOLD US branch "Kastle Systems International – Houston, TX" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.72
+HOLD US branch "Kastle Systems International – Los Angeles, CA" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.66
+HOLD US branch "Kastle Systems International – Miami, FL" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.76
+HOLD US branch "Kastle Systems International – New York, NY" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.72
+HOLD US branch "Kastle Systems International – San Francisco, CA" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.64
+HOLD US branch "Kastle Systems International – Washington, DC" (security_monitoring): similar existing account "Kastle Systems International" [e07ddf16-1f1b-403f-9cc0-a61fcce12309] score 0.67
+HOLD US branch "Cascadia Global Security – Sacramento, CA" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.69
+HOLD US branch "Cascadia Global Security – San Jose, CA" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.74
+HOLD US branch "Cascadia Global Security – Portland, OR" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.68
+HOLD US branch "Cascadia Global Security – Seattle, WA" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.74
+HOLD US branch "Cascadia Global Security – Denver, CO" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.74
+HOLD US branch "Cascadia Global Security – Las Vegas, NV" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.68
+HOLD US branch "Cascadia Global Security – Salt Lake City, UT" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.64
+HOLD US branch "Cascadia Global Security – Chicago, IL" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.71
+HOLD US branch "Cascadia Global Security – New Orleans, LA" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.63
+HOLD US branch "Cascadia Global Security – St. Louis, MO" (drone_security_operator): similar existing account "Cascadia Global Security" [d27deacd-1120-4b79-9dbc-e91f287e879e] score 0.69

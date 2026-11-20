@@ -26,3 +26,13 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 8 | Parliament (skupstina.me) questions on drones; budget law | Not searched | Fleet, budget, any line on DJI |
 | 9 | Local units list, customs, border police, coast guard, UIKS, ambulance | Not reached | Drone users and counts |
 | 10 | Job ads | Not searched | Drone pilot posts |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why not fetched | What it would give |
+| --- | --- | --- | --- |
+| E1 | ambcg.me drone consultations "Unapređenje regulatornog okvira i bezbjednosnih procedura za upotrebu bespilotnih vazduhoplova ..." [`49a94bf7`] | Saved, but the page states no date | Date; the Uprava policije people who took part (drone event, not loaded) |
+| E2 | ambcg.me critical infrastructure panel page [`470cc40e`] | Saved copy holds only the association's boilerplate | Panel members from MUP, police, ports |
+| E3 | 2bs.me 2025 sessions | Programme and recordings are on YouTube only [`c270ef2f`] | Montenegrin ministers and police on 2BS panels |
+| E4 | uom.me (Union of Municipalities) news for 2025 and 2026 | Saved copies hold no text [`610befa9`, `849b45bd`] | Mayors at municipal association conferences |
+| E5 | Programme of the 3rd conference of Montenegrin security managers, Pržno, April 2026 | Only the announcement is public | Speakers from MUP, police, Directorate for Protection and Rescue |

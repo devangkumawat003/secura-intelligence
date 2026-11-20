@@ -20,3 +20,11 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 5 | Bombers vehicle page | Photo gallery only [`f80801c3`] | Any drone in the fleet |
 | 6 | Llei 14/2022, "Disposició transitòria cinquena" | The saved PDF copy `b84aee4f` stops at 40 pages | Transitional thresholds for urgent and minor contracts |
 | 7 | EMS and Heliand | Not checked | Who runs ambulances and air rescue |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| 8 | Bombers d'Andorra Instagram posts on the ICAR congresses 2025 (7 to 12 Oct) and 2026 (Innsbruck, 6 to 11 Oct) | Instagram | Who represented the Bombers (likely the Grup de Rescat de Muntanya) |
+| 9 | Policia d'Andorra Instagram post on the European Network of Policewomen annual meeting 2026 | Instagram | Name of the Andorran police representative |
+| 10 | Govern d'Andorra Flickr album "Inauguració Jornades Bombers i Psicologia-Andorra 2025" | Photo captions only | Named officers at the opening |

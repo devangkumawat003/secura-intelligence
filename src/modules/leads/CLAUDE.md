@@ -80,3 +80,7 @@
 
 ## Remediation plan Phase 5 item 1 (19 Nov 2026)
 - `getLeadSummary(scope)` (`server/board.ts`, exported from `server.ts`): the quick-view counts and the One step away rows (`LeadBoardRow`, tier then score) from one read of `v_lead_board`, in parallel with the with-sales ids. Same rows and counts as `listLeads`, without Evidence / Next step. Used by the Dashboard.
+
+## S-local-95 (19 Nov 2026): page speed
+- Quick-view counts (`stateCounts`, `getLeadSummary`) come from RPC `lead_state_counts(p_country, p_exclude)`; the accounts sales owns are still decided by `withSalesAccountIds` and passed in. The Dashboard reads only the One step away rows.
+- `loadStandings` reads its chunks four at a time (was one after another) and chunks the `person_email` / `employment` reads; `readLeadStandings` (ids) and `leadsWithBrief` use `selectIn` / `inChunks`.

@@ -1,0 +1,282 @@
+{
+ "events": [
+  {
+   "key": "eden25",
+   "item": "17bbed89-bd6f-492c-806e-724331ce3b10",
+   "name": "Europol Data Protection Experts Network (EDEN) conference",
+   "year": 2025,
+   "city": "Valletta",
+   "country": "MT",
+   "start": "2025-10-21",
+   "end": "2025-10-22"
+  },
+  {
+   "key": "cdpps26",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "name": "Council of Europe Annual Conference of Directors of Prison and Probation Services",
+   "join": true,
+   "year": 2026,
+   "city": "Valletta",
+   "country": "MT",
+   "start": "2026-06-03",
+   "end": "2026-06-04"
+  },
+  {
+   "key": "expo25",
+   "item": "253d9447-3cfe-43b8-ad61-d24da956d6fe",
+   "name": "Servizz Pubbliku EXPO Village",
+   "year": 2025,
+   "city": "Ta' Qali",
+   "country": "MT",
+   "start": "2025-05-21",
+   "end": "2025-05-25"
+  },
+  {
+   "key": "mace25",
+   "item": "1b976df5-2205-4e25-8568-57e4eb76baaa",
+   "name": "Malta Aviation Conference and Expo",
+   "year": 2025,
+   "city": "St Julian's",
+   "country": "MT",
+   "start": "2025-10-28",
+   "end": "2025-10-30"
+  },
+  {
+   "key": "show26",
+   "item": "49013e2f-0d5e-4dc0-bd68-c0588411017d",
+   "name": "Maritime World Malta Show",
+   "year": 2026,
+   "country": "MT"
+  },
+  {
+   "key": "mit26",
+   "item": "0b69304c-a727-44f9-973d-7a79eadbdfd0",
+   "name": "MIT Annual Tax Conference",
+   "year": 2026,
+   "country": "MT"
+  }
+ ],
+ "people": [
+  {
+   "key": "gafa",
+   "item": "d8af0b84-99a9-4765-b083-47e3d4ac55d5",
+   "name": "Angelo Gafà",
+   "fullName": "Angelo Gafà",
+   "country": "MT",
+   "account": "Malta Police Force",
+   "verified": false,
+   "titleWords": "Maltese Police Commissioner",
+   "title": "Maltese Police Commissioner"
+  },
+  {
+   "key": "siegersma",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "name": "Christopher Siegersma",
+   "fullName": "Christopher Siegersma",
+   "country": "MT",
+   "account": "Correctional Services Agency",
+   "verified": true,
+   "titleWords": "CEO, Correctional Services Agency, Malta",
+   "title": "CEO"
+  },
+  {
+   "key": "dimech",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "name": "Joyce Dimech",
+   "fullName": "Joyce Dimech",
+   "country": "MT",
+   "account": "Ministry for Home Affairs and Security",
+   "verified": true,
+   "titleWords": "Permanent Secretary, Ministry for Home Affairs, Security and Employment, Malta",
+   "title": "Permanent Secretary"
+  },
+  {
+   "key": "bedingfield",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "name": "Glenn Bedingfield",
+   "fullName": "Glenn Bedingfield",
+   "country": "MT",
+   "account": "Ministry for Home Affairs and Security",
+   "verified": true,
+   "titleWords": "Minister for Home Affairs and Security, Malta",
+   "title": "Minister for Home Affairs and Security"
+  },
+  {
+   "key": "walser",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "name": "Caroline Walser",
+   "fullName": "Caroline Walser",
+   "country": "AT",
+   "account": "Federal Ministry of Justice (prison service)",
+   "verified": true,
+   "titleWords": "Deputy Director General of Prison Administration, Austria",
+   "title": "Deputy Director General of Prison Administration"
+  },
+  {
+   "key": "pace",
+   "item": "1b976df5-2205-4e25-8568-57e4eb76baaa",
+   "name": "Charles Pace",
+   "fullName": "Charles Pace",
+   "country": "MT",
+   "account": "Transport Malta",
+   "verified": false,
+   "titleWords": "Director General for Civil Aviation, Transport Malta",
+   "title": "Director General for Civil Aviation"
+  },
+  {
+   "key": "kfarrugia",
+   "item": "1b976df5-2205-4e25-8568-57e4eb76baaa",
+   "name": "Kurt Farrugia",
+   "fullName": "Kurt Farrugia",
+   "country": "MT",
+   "account": "Transport Malta",
+   "verified": false,
+   "titleWords": "CEO Authority of Transport in Malta",
+   "title": "CEO"
+  },
+  {
+   "key": "kvella",
+   "item": "49013e2f-0d5e-4dc0-bd68-c0588411017d",
+   "name": "Kaon Vella",
+   "fullName": "Kaon Vella",
+   "country": "MT",
+   "account": "Transport Malta",
+   "verified": true
+  },
+  {
+   "key": "jcaruana",
+   "item": "0b69304c-a727-44f9-973d-7a79eadbdfd0",
+   "name": "Joseph Caruana",
+   "fullName": "Joseph Caruana",
+   "country": "MT",
+   "account": "Malta Tax and Customs Administration",
+   "verified": true,
+   "titleWords": "Commissioner for Tax and Customs",
+   "title": "Commissioner for Tax and Customs"
+  }
+ ],
+ "appearances": [
+  {
+   "person": "gafa",
+   "event": "eden25",
+   "role": "speaker",
+   "topic": "Welcome and keynote on data protection in law enforcement",
+   "item": "d8af0b84-99a9-4765-b083-47e3d4ac55d5",
+   "words": "Keynote by Angelo Gafà"
+  },
+  {
+   "person": "siegersma",
+   "event": "cdpps26",
+   "role": "speaker",
+   "topic": "Keynote speech on Maltese penitentiary system; closing address",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "words": "Mr Christopher Siegersma, CEO, Correctional Services Agency, Malta"
+  },
+  {
+   "person": "dimech",
+   "event": "cdpps26",
+   "role": "speaker",
+   "topic": "Welcome address",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "words": "Ms Joyce Dimech, Permanent Secretary, Ministry for Home Affairs, Security and Employment, Malta"
+  },
+  {
+   "person": "bedingfield",
+   "event": "cdpps26",
+   "role": "speaker",
+   "topic": "Closing address",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "words": "Dr Glenn Bedingfield, Minister for Home Affairs and Security, Malta"
+  },
+  {
+   "person": "walser",
+   "event": "cdpps26",
+   "role": "speaker",
+   "topic": "Workshop A: Foreign nationals",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "words": "Ms Caroline Walser, Deputy Director General of Prison Administration, Austria"
+  },
+  {
+   "person": "pace",
+   "event": "mace25",
+   "role": "speaker",
+   "topic": "",
+   "item": "1b976df5-2205-4e25-8568-57e4eb76baaa",
+   "words": "Charles Pace – Director General for Civil Aviation, Transport Malta"
+  },
+  {
+   "person": "kfarrugia",
+   "event": "mace25",
+   "role": "speaker",
+   "topic": "",
+   "item": "1b976df5-2205-4e25-8568-57e4eb76baaa",
+   "words": "Kurt Farrugia – CEO Authority of Transport in Malta"
+  },
+  {
+   "person": "kvella",
+   "event": "show26",
+   "role": "panellist",
+   "topic": "Building and Repairing for the Next Generation of Fleets",
+   "item": "49013e2f-0d5e-4dc0-bd68-c0588411017d",
+   "words": "Panel 3 : Building and Repairing for the Next Generation of Fleets Kaon Vella Transport Malta"
+  },
+  {
+   "person": "jcaruana",
+   "event": "mit26",
+   "role": "speaker",
+   "topic": "Fireside chat",
+   "item": "0b69304c-a727-44f9-973d-7a79eadbdfd0",
+   "words": "Fireside chat with Mr Joseph Caruana, Commissioner for Tax & Customs"
+  }
+ ],
+ "presences": [
+  {
+   "event": "eden25",
+   "account": "Malta Police Force",
+   "country": "MT",
+   "role": "organiser",
+   "item": "17bbed89-bd6f-492c-806e-724331ce3b10",
+   "words": "co-hosted by the Maltese Police Force, the University of Malta, and the Academy of European Law (ERA)"
+  },
+  {
+   "event": "cdpps26",
+   "account": "Correctional Services Agency",
+   "country": "MT",
+   "role": "organiser",
+   "item": "c6206ac8-d98f-4a5e-a4e9-2362330decd3",
+   "words": "It was co-organised with the Correctional Services Agency of Malta"
+  },
+  {
+   "event": "expo25",
+   "account": "Malta Police Force",
+   "country": "MT",
+   "role": "exhibitor",
+   "item": "253d9447-3cfe-43b8-ad61-d24da956d6fe",
+   "words": "the Malta Police Force, and Transport Malta, among others"
+  },
+  {
+   "event": "expo25",
+   "account": "Transport Malta",
+   "country": "MT",
+   "role": "exhibitor",
+   "item": "253d9447-3cfe-43b8-ad61-d24da956d6fe",
+   "words": "the Malta Police Force, and Transport Malta, among others"
+  },
+  {
+   "event": "expo25",
+   "account": "Civil Protection Department",
+   "country": "MT",
+   "role": "presenter",
+   "item": "253d9447-3cfe-43b8-ad61-d24da956d6fe",
+   "words": "a Demo of a Rescue from Height by Civil Protection"
+  },
+  {
+   "event": "mace25",
+   "account": "Transport Malta",
+   "country": "MT",
+   "role": "sponsor",
+   "item": "1b976df5-2205-4e25-8568-57e4eb76baaa",
+   "words": "Transport Malta – MACE’s main sponsor since inception"
+  }
+ ]
+}

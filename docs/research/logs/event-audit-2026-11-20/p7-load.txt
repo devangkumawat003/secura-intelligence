@@ -1,0 +1,104 @@
+### p7-sa-events.json dry
+DRY RUN
+event isa27: "Intersec Saudi Arabia" 2027  (no dates on the page)
+### p7-se-events.json dry
+DRY RUN
+event hsbo27: "HSBO Forum" 2027 Gothenburg 2027-05-25→2027-05-27
+event sd27: "SäkerhetsDagen 2027" 2027  2027-04-20→2027-04-20
+event uas27: "UAS Forum Sweden" 2027 Västervik 2027-05-25→2027-05-27
+### p7-sa-events.json write
+WRITE
+ADDED event Intersec Saudi Arabia 2027
+### p7-se-events.json write
+WRITE
+ADDED event HSBO Forum 2027 · dates 2027-05-25→2027-05-27
+ADDED event SäkerhetsDagen 2027 · dates 2027-04-20→2027-04-20
+ADDED event UAS Forum Sweden 2027 · dates 2027-05-25→2027-05-27
+### p7-details.json dry
+SKIP p7-details.json website "https://uasforumsweden.se/": other_site (page secura://pasted_text/dd8d2dec14616f40ae4ac362b01fd2e1b18fe1420cd93b1aba1f14ce381a9328): "25-27 Maj 2027"
+new edition: "Archibald Reiss Days" 2026 from page 9bc8f342-b2c0-4e64-9ed2-b5c668302309
+NOTE p7-details.json website "https://www.alpine-rescue.org/articles/1902--icar-2027-conference": looks like a news, press or file address, not the event's own site; check it
+
+Dates: 0 editions would be dated · 0 differ from the app's date (left as is)
+
+22 details · 21 pass the checks · 0 organisers linked to an account · 1 skipped · dry run (add --write)
+### p7-details.json write
+ADDED edition 2026 of series fdd786e2-865d-4eb5-a2de-09981ea50251 from page 9bc8f342-b2c0-4e64-9ed2-b5c668302309
+NOTE p7-details.json website "https://www.alpine-rescue.org/articles/1902--icar-2027-conference": looks like a news, press or file address, not the event's own site; check it
+DATES 2026: set 2026-11-05–2026-11-06
+
+Dates: 1 editions dated · 0 differ from the app's date (left as is)
+
+22 details · 22 pass the checks · 0 organisers linked to an account · 0 skipped · 22 written Pending review
+WRITE
+ADDED session Framtidens skadeplats 2026 · drones,public_safety_drones · [p7-sessions.json] "Räddningsrobotik och RUHB" · page 3d945e96
+  ADDED chair Erik Prytz (Linköpings universitet)
+  ADDED speaker Sam Thellman (Linköpings universitet)
+  ADDED speaker Erik Prytz (Linköpings universitet)
+ADDED session Framtidens skadeplats 2026 · drones,public_safety_drones · [p7-sessions.json] "Obemannat flyg" · page 3d945e96
+  ADDED chair Tobias Andersson Granberg (Linköpings universitet)
+  ADDED speaker Anna-Maria Grönbäck (Linköpings universitet)
+  ADDED speaker Rickard Nyrén (Polisen) · account linked · person linked
+  ADDED speaker Peter Holmstedt (Polisen) · account linked · person linked
+  ADDED speaker Andreas Claesson (Karolinska Institutet)
+WRITE SUMMARY: 2 sessions in the files · added 2 sessions, 8 speakers (2 with our account, 2 linked to a person) · skipped 0 sessions, 0 speakers
+WRITE
+SET cadence DIMDEX → biennial (editions)
+SET cadence Milipol Qatar → biennial (words)
+SET cadence Black Sea Defense and Aerospace → biennial (words)
+SET cadence MILESTONE TECHNOLOGY DAY ROMANIA → annual (editions)
+SET cadence Smart City Highlights → annual (editions)
+SET cadence Congresul Primarilor și Administrației Locale din România → annual (editions)
+SET cadence ICAR Congress → annual (words)
+SET cadence Дани Арчибалда Рајса → annual (editions)
+SET cadence Intersec Saudi Arabia → annual (editions)
+SET cadence MILESTONE XPERIENCE DAYS Saudi Arabia → annual (editions)
+SET cadence SADEX → annual (editions)
+SET cadence Framtidens skadeplats → annual (words)
+SET cadence Hsbo forum → biennial (words)
+SET cadence MILESTONE XPERIENCE DAYS Nordics → annual (editions)
+SET cadence Mission Critical Communications Expo → annual (words)
+SET cadence Seminarium för luftrumsanvändare → irregular (words)
+SET cadence Sweden Air Mobility → annual (editions)
+SET cadence SäkerhetsDagen → annual (editions)
+SET cadence UAS Forum Sweden → annual (words)
+SET cadence Almedalen → annual (words)
+SET cadence Drone International Expo Sweden → annual (editions)
+SET cadence EENA Conference & Exhibition → annual (words)
+SET cadence Forum Brandsäkerhet → annual (editions)
+SET cadence RIKSKONFERENSEN → annual (words)
+SET cadence Räddningstjänst Södertälje → annual (editions)
+SET cadence Totalförsvarsmässan → annual (words)
+SET cadence Trygg & Säker → annual (editions)
+SET cadence World Maritime Rescue Congress → irregular (words)
+SET cadence UAS i Civilt Försvar → one_off (words)
+SET programme MILESTONE TECHNOLOGY DAY QATAR 2025: published, 0 drone sessions
+SET programme MILESTONE TECHNOLOGY DAY ROMANIA 2025: published, 0 drone sessions
+SET programme Smart City Highlights 2026: published, 0 drone sessions
+SET programme Congresul Primarilor și Administrației Locale din România 2027: published, 0 drone sessions
+SET programme ICAR Congress 2027: not published
+SKIP programme [p7-agenda.json] ICAR Congress 2026: published but not read: not checked
+SKIP programme [p7-agenda.json] Дани Арчибалда Рајса 2026: published but not read: not checked
+SET programme Intersec Saudi Arabia 2027: not published
+SET programme MILESTONE XPERIENCE DAYS Saudi Arabia 2025: published, 0 drone sessions
+SET programme SADEX 2027: not published
+SET programme SADEX 2025: published, 8 drone sessions
+SET programme Framtidens skadeplats 2026: published, 2 drone sessions
+SET programme Hsbo forum 2027: not published
+SET programme MILESTONE XPERIENCE DAYS Nordics 2025: published, 0 drone sessions
+SET programme Mission Critical Communications Expo 2026: published, 2 drone sessions
+SKIP programme [p7-agenda.json] Sweden Air Mobility 2026: published but not read: not checked
+SET programme SäkerhetsDagen 2027: not published
+SET programme UAS Forum Sweden 2027: not published
+SET programme Almedalen 2027: not published
+SET programme Almedalen 2026: published, 6 drone sessions
+SET programme Drone International Expo Sweden 2026: not published
+SET programme EENA Conference & Exhibition 2027: not published
+SET programme Forum Brandsäkerhet 2026: published, 0 drone sessions
+SET programme RIKSKONFERENSEN 2027: not published
+SET programme Räddningstjänst Södertälje 2027: not published
+SET programme Räddningstjänst Södertälje 2026: published, 1 drone sessions
+SET programme Totalförsvarsmässan 2027: not published
+SET programme Trygg & Säker 2026: published, 1 drone sessions
+SET programme World Maritime Rescue Congress 2027: not published
+WRITE SUMMARY: 29 cadence rows, 29 programme rows · set 29 cadence, 26 programme · skipped 3 · count differences 0

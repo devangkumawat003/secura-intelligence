@@ -1,6 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { inChunks } from "@/shared/paging";
 import { beginJob, jobsStopping } from "@/shared/jobs";
 import { createAdminClient } from "@/shared/supabase/admin";
 import { createClient } from "@/shared/supabase/server";
@@ -37,13 +38,19 @@ export async function getEnglish(texts: ReadonlyArray<string | null | undefined>
   if (byHash.size === 0) return out;
   const client = db ?? (await createClient());
   const hashes = [...byHash.keys()];
-  for (let i = 0; i < hashes.length; i += CHUNK_HASHES) {
-    const { data, error } = await client.from("text_translation").select("text_hash, english, is_english").in("text_hash", hashes.slice(i, i + CHUNK_HASHES));
-    if (error) throw new Error(`Could not load translations: ${error.message}`);
-    for (const r of data ?? []) {
-      if (r.is_english || !r.english) continue;
-      for (const t of byHash.get(r.text_hash) ?? []) out.set(t, r.english);
-    }
+  // S-local-95: four chunks at a time (was one after another). One row per hash, so a chunk stays under 1,000 rows.
+  const rows = await inChunks(
+    hashes,
+    async (part) => {
+      const { data, error } = await client.from("text_translation").select("text_hash, english, is_english").in("text_hash", part);
+      if (error) throw new Error(`Could not load translations: ${error.message}`);
+      return data ?? [];
+    },
+    { size: CHUNK_HASHES },
+  );
+  for (const r of rows) {
+    if (r.is_english || !r.english) continue;
+    for (const t of byHash.get(r.text_hash) ?? []) out.set(t, r.english);
   }
   return out;
 }

@@ -53,7 +53,17 @@ export function EditDetailsButton({
 }: {
   editionId: string;
   seriesId: string;
-  current: { venue: string | null; organiserEmail: string | null; cfsDeadline: string | null; cfsUrl: string | null; segments: EventSegment[] };
+  current: {
+    venue: string | null;
+    organiserEmail: string | null;
+    cfsDeadline: string | null;
+    cfsUrl: string | null;
+    /** The tags shown: set by hand, else from the accounts present (S-local-106). */
+    segments: EventSegment[];
+    segmentsFromAccounts?: EventSegment[];
+    /** "Set by hand by X on date." when a person set them; null when they follow the accounts. */
+    segmentsSetBy?: string | null;
+  };
 }) {
   return (
     <Modal trigger={W.editDetails} triggerVariant="text" title={W.editDetails}>
@@ -63,6 +73,7 @@ export function EditDetailsButton({
             <Stack gap={3}>
               <input type="hidden" name="editionId" value={editionId} />
               <input type="hidden" name="seriesId" value={seriesId} />
+              <input type="hidden" name="segmentsShown" value={current.segments.join(",")} />
               <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
                 <legend className={st.small}>{W.segmentLabel}</legend>
                 <div style={{ display: "flex", gap: "var(--s4)" }}>
@@ -71,6 +82,12 @@ export function EditDetailsButton({
                   ))}
                 </div>
                 <span className={st.small}>{W.segmentHelp}</span>
+                {current.segmentsSetBy ? (
+                  <span className={st.small} style={{ display: "flex", gap: "var(--s3)", alignItems: "center", flexWrap: "wrap" }}>
+                    {current.segmentsSetBy} {W.segmentFromAccounts((current.segmentsFromAccounts ?? []).map((x) => W.segments[x]).join(", "))}
+                    <ResetSegmentsButton seriesId={seriesId} onDone={close} />
+                  </span>
+                ) : null}
               </fieldset>
               <Field label={W.venue}>
                 <Input name="venue" maxLength={200} defaultValue={current.venue ?? ""} />
@@ -102,7 +119,30 @@ export function EditDetailsButton({
   );
 }
 
-/** DFR / SSP toggles on a card: the series' segment, set by a person (S-local-60). */
+/** Reset: the tags follow the accounts present again (S-local-106). */
+export function ResetSegmentsButton({ seriesId, onDone }: { seriesId: string; onDone?: () => void }) {
+  const [pending, start] = useTransition();
+  const toast = useToast();
+  return (
+    <Button
+      variant="text"
+      disabled={pending}
+      onClick={() =>
+        start(async () => {
+          const r = await setSeriesSegmentsAction({ seriesId, segments: null });
+          if (r.ok) {
+            toast(r.message ?? W.segmentsReset);
+            onDone?.();
+          } else toast(r.error, "error");
+        })
+      }
+    >
+      {W.segmentReset}
+    </Button>
+  );
+}
+
+/** DFR / SSP toggles on a card: shows the tags (from the accounts present unless set by hand); a click sets them by hand (S-local-60, S-local-106). */
 export function SegmentToggles({ seriesId, segments }: { seriesId: string; segments: EventSegment[] }) {
   const [value, setValue] = useState<EventSegment[]>(segments);
   const [pending, start] = useTransition();

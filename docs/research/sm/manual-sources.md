@@ -19,3 +19,9 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | 4 | gov.sm FAQ (drone filming, Protezione Civile) | Answers fold away; only the menu saved [`ad4bd356`] | Drone permission steps; Protezione Civile structure |
 | 5 | gendarmeria.sm | Menu only [`4e5bd3d2`] | Units, any drone use |
 | 6 | Tenders portal for drone purchases | Not searched | Any drone or dock buy by the State |
+
+## Events research (18 Nov 2026)
+
+| # | Source | Why it failed | What to look for |
+| --- | --- | --- | --- |
+| E1 | Facebook and Instagram of the Gendarmeria, Polizia Civile, Guardia di Rocca and Protezione Civile; the Instagram post on the Gendarmerie command handover (16 Nov 2026) | Social media | Named officers at events; confirm Paolo Zuccarelli as the new commander |

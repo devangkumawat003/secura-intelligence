@@ -1,0 +1,56 @@
+{
+ "events": [
+  {
+   "key": "sawo26",
+   "item": "901188c3-f323-4000-ad88-e57d2b9c02ad",
+   "name": "SAWO",
+   "year": 2026,
+   "city": "Poznań",
+   "country": "PL",
+   "start": "2026-04-14",
+   "end": "2026-04-16",
+   "join": true
+  },
+  {
+   "key": "is24d25",
+   "item": "1c1ba0e3-e0f7-407e-b9d9-dc14d2bd8b20",
+   "name": "InfoSecurity24Day",
+   "year": 2025,
+   "city": "Warszawa",
+   "country": "PL",
+   "join": true
+  }
+ ],
+ "people": [
+  {
+   "key": "cap",
+   "item": "ec9d134a-ff55-47cc-b542-32e99701ab7a",
+   "name": "Grzegorz Cap",
+   "fullName": "Grzegorz Cap",
+   "country": "PL",
+   "account": "State Fire Service Headquarters",
+   "titleWords": "Dyrektor Biura Logistyki Komendy Głównej PSP",
+   "title": "Director of the Logistics Office",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "cap",
+   "event": "sawo26",
+   "role": "attendee",
+   "topic": "opening of SAWO 2026",
+   "item": "ec9d134a-ff55-47cc-b542-32e99701ab7a",
+   "words": "Podczas inauguracji wydarzenia na Międzynarodowych Targach Poznańskich udział wzięli przedstawiciele kierownictwa Państwowej Straży Pożarnej, m.in.: st. bryg. Grzegorz Cap - Dyrektor Biura Logistyki Komendy Głównej PSP"
+  }
+ ],
+ "presences": [
+  {
+   "event": "sawo26",
+   "account": "Poznań Regional State Fire Service HQ",
+   "role": "exhibitor",
+   "item": "ec9d134a-ff55-47cc-b542-32e99701ab7a",
+   "words": "Państwowa Straż Pożarna ma również swoje stanowisko, zorganizowane przez wielkopolskich strażaków z komendy wojewódzkiej PSP"
+  }
+ ]
+}

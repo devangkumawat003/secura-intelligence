@@ -1,0 +1,44 @@
+
+> secura-intelligence@0.1.0 eval
+> tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs src/modules/extraction/evals/run.ts --prompt *** --concurrency 2
+
+Eval: reader-v6 on 120 test-set pages with gpt-6-luna
+  NSW Police Force – POLAIR Remote (Moree)|5857ee1f272d: expected 2, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Commander of the Aviation Command
+     missed  people.championRole=running
+  NSW Police Force – POLAIR Remote (Moree)|383443ee716f: expected 1, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+     missed  people.proofType=speaking
+  NSW Police Force – POLAIR Remote (Moree)|df03c6b66ab9: expected 3, proposed 6, matched 2, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     missed  people.role=Moree Police Inspector
+     extra   people.role=Police Inspector | MOREE Police Inspector Dwayne De Vries said
+     extra   people.role=Superintendent | Superintendent Chris Nicholson (left) with Moree Police Inspector Dwayne De Vries
+     extra   people.role=NSW Police Commissioner | NSW Police Commissioner Mal Lanyon was in Moree on Thursday
+     extra   people.proofType=quoted | “It is about looking at what a community needs, and about what capacity our police officers need to 
+  Politiet (Norwegian Police Service)|491f72d066b4: expected 4, proposed 8, matched 3, quotes 8/8, overstated 0, invented dates 1, rejected again 0
+     missed  money.tender.estimatedValue=inntil 300 millioner kroner
+     extra   stage.stage=intent | De om lag 14 DFR-stasjonene dekker om lag 23 prosent av befolkningen, men frem til 2028 skal prosjek
+     extra   money.tender.estimatedValue=300 millioner kroner | politiet skulle kjøpe droner og dronesystemer for inntil 300 millioner kroner
+     extra   people.role=operativ leder | Det bekrefter operativ leder Jørgen Lunde Ronge i politiets dronetjeneste overfor Dronemagasinet.
+     extra   people.championRole=running | Operativ leder Jørgen Lunde Ronge i politiets dronetjeneste
+     extra   date.date=2028 | De om lag 14 DFR-stasjonene dekker om lag 23 prosent av befolkningen, men frem til 2028 skal prosjek
+  Politiet (Norwegian Police Service)|4be21266c383: expected 4, proposed 6, matched 2, quotes 6/6, overstated 0, invented dates 0, rejected again 0
+     missed  people.proofType=speaking
+     missed  people.championRole=running
+     extra   stage.stage=pilot | Politiets droneprogram har gått fra test til operativ virkelighet.
+     extra   stage.stage=pilot | Vi tester nå en modell med ett nasjonalt kommandosenter for droner.
+     extra   stage.stage=deployed | Dronen hadde rykket ut fra taket av politistasjonen i Sandvika
+     extra   people.proofType=quoted | – Det er der vi kan gjøre størst forskjell, sa Jørgen Lunde Rogne, leder for Politiets droneprogram,
+  Polizei Hamburg|7f99d511da2f: expected 0, proposed 0, matched 0, quotes 0/0, overstated 0, invented dates 0, rejected again 0
+  Polizei Hamburg|2d99fb1023e3: expected 3, proposed 2, matched 0, quotes 2/2, overstated 0, invented dates 0, rejected again 0
+     missed  stage.stage=intent
+     missed  people.role=Polizeipräsident
+     missed  people.proofType=quoted
+     extra   stage.stage=deployed | Eingesetzt wurde eine Polizeidrohne zum Beispiel vergangenen Silvester im Stadtteil Steilshoop, wie 
+     extra   people.proofType=quoted | Die Drohnen seien mit Folie beklebt und für Beobachtende als Polizeidrohnen erkennbar, schreibt ihr 
+  Polizei Hamburg|6b4a4779b4af: expected 7, proposed 7, matched 4, quotes 7/7, overstated 0, invented dates 1, rejected again 0
+     missed  dock.count=2
+     missed  people.role=leitet die Grundsatzabteilung der Hamburger Schutzpolizei
+     missed  people.championRole=running
+     extra   dock.site=Parkplatz des Stage Theaters im Hafen | Zum Hafengeburtstag steht die Drohneneinheit auf dem Parkplatz des Stage Theaters im Hafen.
+     extra   stage.stage=deployed | Seit 2021 nutzt sie Drohnen
+     extra   date.date=2021 | Seit 2021 nutzt sie Drohnen

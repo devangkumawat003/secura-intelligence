@@ -50,15 +50,20 @@ export function safeSearch(q: string): string {
     .slice(0, 80);
 }
 
-/** Rows used to count the quick views (one per person at an account). */
-export type ContactCountRow = { contactStatus: ContactStatus | null; tier: number | null };
+/**
+ * Rows used to count the quick views: one per person at an account, or (S-local-95) one per
+ * (status, tier) group with its row count `n` from contact_list_summary().
+ */
+export type ContactCountRow = { contactStatus: ContactStatus | null; tier: number | null; n?: number };
 
 export function countContactViews(rows: ContactCountRow[]): Record<ContactView, number> {
-  const out: Record<ContactView, number> = { tier12: 0, champions: 0, decision_makers: 0, all: rows.length };
+  const out: Record<ContactView, number> = { tier12: 0, champions: 0, decision_makers: 0, all: 0 };
   for (const r of rows) {
-    if (r.tier === 1 || r.tier === 2) out.tier12 += 1;
-    if (r.contactStatus === "champion") out.champions += 1;
-    if (r.contactStatus === "decision_maker") out.decision_makers += 1;
+    const n = r.n ?? 1;
+    out.all += n;
+    if (r.tier === 1 || r.tier === 2) out.tier12 += n;
+    if (r.contactStatus === "champion") out.champions += n;
+    if (r.contactStatus === "decision_maker") out.decision_makers += n;
   }
   return out;
 }

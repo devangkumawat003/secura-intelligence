@@ -127,6 +127,9 @@ describe.skipIf(!runDbTests)("P9c tenders and bids", { timeout: 90_000 }, () => 
       const mention = await addMention(itemId, buyer);
       const accountId = expectData(await member.rpc("create_account", { p_kind: "agency", p_canonical_name: buyer, p_country_code: "NO", p_mention_id: mention }), "create_account");
       created.accounts.add(accountId);
+      // S-local-101: the list reads the account from the precomputed account list; a brand-new account is in it after
+      // the refresh that follows a change (~30 s in the app; here at once).
+      expect((await member.rpc("refresh_account_profile")).error).toBeNull();
       const after = expectData(await member.from("v_tender_list").select("account_id, account_name").eq("id", recordId).single(), "list after");
       expect(after).toEqual({ account_id: accountId, account_name: buyer });
     });

@@ -1,0 +1,166 @@
+## p8-details.json dry run
+SKIP p8-details.json start_date "2027-09-30": date_not_in_words (page https://www.pomurski-sejem.si/za-obiskovalce/program-sejmov/): "30\. 9 . – 3. 10. 2027"
+new edition: "Mednarodni sejem obrambe, varnosti, zaščite in reševanja" 2027 from page 1c035491-1bf8-41a2-9a5b-25ba02f69379
+new edition: "DronTech Asia 2027" 2027 from page cab185a5-bfe5-4dae-9b72-b0ca06c874b2
+new edition: "CITE conference" 2027 from page ad22bb66-3ae0-4171-9ea0-71048bbf8a13
+new edition: "Milestone XPerience Days USA 2027" 2027 from page 7eb3f246-c7ae-4e83-9d45-9d3d08ccef8b
+new edition: "Commercial UAV Expo" 2027 from page 15db4541-d0e0-42ef-a5d9-6d9bf2da0bf7
+new edition: "2025 National Intercollegiate Athletics Safety and Security Forum" 2025 from page 1b11d4c6-0ec1-47ba-81a6-9aec54bd9407
+
+Dates: 0 editions would be dated · 0 differ from the app's date (left as is)
+
+37 details · 36 pass the checks · 0 organisers linked to an account · 1 skipped · dry run (add --write)
+## p8-details.json --write
+SKIP p8-details.json start_date "2027-09-30": date_not_in_words (page https://www.pomurski-sejem.si/za-obiskovalce/program-sejmov/): "30\. 9 . – 3. 10. 2027"
+ADDED edition 2027 of series e06a41b4-e08f-406f-94a1-14fc3904c220 from page 1c035491-1bf8-41a2-9a5b-25ba02f69379
+ADDED edition 2027 of series 89180410-bf1f-42c8-8888-f51ccc049f87 from page cab185a5-bfe5-4dae-9b72-b0ca06c874b2
+ADDED edition 2027 of series 870ad731-b5ca-4a53-ab10-e43195d6e5d4 from page ad22bb66-3ae0-4171-9ea0-71048bbf8a13
+ADDED edition 2027 of series f70db3ef-4b03-4e28-bc5a-a30b3511a381 from page 7eb3f246-c7ae-4e83-9d45-9d3d08ccef8b
+ADDED edition 2027 of series ad109bd4-e976-4202-ba39-bd831ac512be from page 15db4541-d0e0-42ef-a5d9-6d9bf2da0bf7
+ADDED edition 2025 of series 51088192-5bd2-44c4-b038-b69aaad6e8c3 from page 1b11d4c6-0ec1-47ba-81a6-9aec54bd9407
+DATES edition b3015cb3-ddd8-4843-940d-0d4bd6bc33b1: end date 2027-10-03 without a start date, not set
+DATES 2027: set 2027-11-16–2027-11-17
+DATES 2027: set 2027-06-16–2027-06-17
+DATES 2027: set 2027-09-07–2027-09-09
+DATES 2025: set 2025-01-28–2025-01-29
+
+Dates: 4 editions dated · 0 differ from the app's date (left as is)
+
+37 details · 36 pass the checks · 0 organisers linked to an account · 1 skipped · 36 written Pending review
+## p8-dates.json dry run
+DRY RUN
+would set SOBRA 2027 [b3015cb3 2027-09-30→2027-10-03] (was no dates) · page 6b41ddf9: "30\. 9. – 3. 10. 2027"
+would set Annual CITE Conference 2027 [b78e627d 2027-11-16→2027-11-17] (was 2027-11-16→2027-11-17) · page ad22bb66: "We look forward to having you join our 2027 show at the Sacramento Convention Center on November 16-17, 2027."
+would set Milestone XPerience Days USA 2027 [f8f20439 2027-06-16→2027-06-17] (was 2027-06-16→2027-06-17) · page 7eb3f246: "Gaylord Opryland Resort & Convention Center, Opryland Drive, Nashville, TN, USA"
+would set National Intercollegiate Athletics Safety and Security Forum 2025 [5c1f63d4 2025-01-28→2025-01-29] (was 2025-01-28→2025-01-29) · page 1b11d4c6: "The NCS4 will host the 2025 National Intercollegiate Athletics Safety and Security Forum on January 28-29, 2025, at Duke University in Durham, NC."
+DRY RUN SUMMARY: 4 rows · would set 4 · skipped 0
+## p8-dates.json --write
+WRITE
+SET SOBRA 2027 [b3015cb3 2027-09-30→2027-10-03] (was no dates) · page 6b41ddf9
+SET Annual CITE Conference 2027 [b78e627d 2027-11-16→2027-11-17] (was 2027-11-16→2027-11-17) · page ad22bb66
+SET Milestone XPerience Days USA 2027 [f8f20439 2027-06-16→2027-06-17] (was 2027-06-16→2027-06-17) · page 7eb3f246
+SET National Intercollegiate Athletics Safety and Security Forum 2025 [5c1f63d4 2025-01-28→2025-01-29] (was 2025-01-28→2025-01-29) · page 1b11d4c6
+WRITE SUMMARY: 4 rows · set 4 · skipped 0
+## p8-partner-milestone.json --write
+WRITE
+partner Milestone Systems → account [475e953a-89be-4257-8883-2706ef89c5c3]
+FOUND event mxdus27: 2027 [f8f20439-9847-48c6-9a70-1ddf8a28f1df] · from "Milestone XPerience Days USA 2027"
+  ADDED presence Milestone Systems as organiser · page 7eb3f246: "Milestone XPerience Days USA 2027" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Milestone XPerience Days USA) · presences organiser 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+SKIP session [p8-sessions.json] "Counter-UAS Developments: Legislative and Regulatory Changes & The Roa": title not on page 131f78b8
+ADDED session Commercial UAV Expo 2027 · drones,public_safety_drones · [p8-sessions.json] "DRONERESPONDERS Public Safety Summit" · page 3389cc91
+WRITE SUMMARY: 2 sessions in the files · added 1 sessions, 0 speakers (0 with our account, 0 linked to a person) · skipped 1 sessions, 0 speakers
+WRITE
+SET cadence Bogatajevi dnevi zaščite in reševanja → biennial (words)
+SET cadence Dan z gasilci → annual (editions)
+SET cadence Dnevi varstvoslovja → annual (editions)
+SET cadence Nacionalna konferenca o varnosti v lokalnih skupnostih → annual (editions)
+SET cadence SOBRA → biennial (editions)
+SET cadence Dni Ministerstva vnútra SR → annual (editions)
+SET cadence Drontex → annual (editions)
+SET cadence Národné fórum o C-UAS, obrane a ochrane štátnych hraníc → one_off (editions)
+SET cadence Odborná konferencia mestských a obecných polícií Slovenskej republiky → annual (editions)
+SET cadence DronTech Asia → annual (editions)
+SET cadence SAHA Expo → biennial (editions)
+SET cadence Uluslararası Katılımlı Yangın Sempozyumu ve Sergisi → biennial (editions)
+SET cadence ISAF International → annual (editions)
+SET cadence NADMEX Afet Yönetimi Fuarı ve Zirvesi → annual (editions)
+SET cadence Стратегія комплексного використання безпілотних систем при ліквідації наслідків обстрілів та техногенних катастроф → one_off (words)
+SET cadence Технології захисту/ПожТех → annual (editions)
+SET cadence Annual CITE Conference → annual (words)
+SET cadence Commercial UAV Expo → annual (words)
+SET cadence ElevateUAV Summit → annual (editions)
+SET cadence Milestone XPerience Days USA → annual (editions)
+SET cadence AAAE Annual Conference → annual (words)
+SET cadence ACA Winter Conference → annual (editions)
+SET cadence AUVSI Xponential → annual (editions)
+SET cadence FETC Conference → annual (editions)
+SET cadence GAMEIS Conference → annual (words)
+SET cadence GSX → annual (editions)
+SET cadence GeoWeek → annual (editions)
+SET cadence IPMI Conference & Expo → annual (editions)
+SET cadence ISC West → annual (words)
+SET cadence International Association of Chiefs of Police (IACP) Conference → annual (words)
+SET cadence NACCU Annual Conference → annual (words)
+SET cadence NRF Protect → annual (editions)
+SET cadence National Intercollegiate Athletics Safety and Security Forum → biennial (editions)
+SET cadence National Sports Safety and Security Conference & Exhibition → annual (words)
+SET cadence RILA Retail Asset Protection Conference → annual (editions)
+SET cadence TACUPA Annual Conference → annual (words)
+SET cadence World Game Protection Conference → annual (editions)
+SKIP programme [p8-agenda.json] Bogatajevi dnevi zaščite in reševanja 2027: 0 editions of 2027 in the app
+SET programme Bogatajevi dnevi zaščite in reševanja 2026: published, 0 drone sessions
+SKIP programme [p8-agenda.json] Dan z gasilci 2027: 0 editions of 2027 in the app
+SET programme Dan z gasilci 2026: not published
+SKIP programme [p8-agenda.json] Dnevi varstvoslovja 2027: 0 editions of 2027 in the app
+SET programme Dnevi varstvoslovja 2026: not published
+SKIP programme [p8-agenda.json] Nacionalna konferenca o varnosti v lokalnih skupnostih 2027: 0 editions of 2027 in the app
+SET programme Nacionalna konferenca o varnosti v lokalnih skupnostih 2026: not published
+SET programme SOBRA 2027: not published
+SET programme SOBRA 2025: not published
+SKIP programme [p8-agenda.json] Dni Ministerstva vnútra SR 2027: 0 editions of 2027 in the app
+SET programme Dni Ministerstva vnútra SR 2026: published, 0 drone sessions
+SKIP programme [p8-agenda.json] Drontex 2027: 0 editions of 2027 in the app
+SKIP programme [p8-agenda.json] Drontex 2026: researcher found 14 drone sessions, the app holds none (load the sessions first, or they have no titles)
+SKIP programme [p8-agenda.json] Národné fórum o C-UAS, obrane a ochrane štátnych hraníc 2027: 0 editions of 2027 in the app
+SET programme Národné fórum o C-UAS, obrane a ochrane štátnych hraníc 2026: not published
+SET programme Odborná konferencia mestských a obecných polícií Slovenskej republiky 2026: published, 2 drone sessions
+SET programme Odborná konferencia mestských a obecných polícií Slovenskej republiky 2025: not published
+SET programme DronTech Asia 2027: not published
+SET programme DronTech Asia 2026: not published
+SKIP programme [p8-agenda.json] SAHA Expo 2027: 0 editions of 2027 in the app
+SET programme SAHA Expo 2026: not published
+SKIP programme [p8-agenda.json] Uluslararası Katılımlı Yangın Sempozyumu ve Sergisi 2027: 0 editions of 2027 in the app
+SET programme Uluslararası Katılımlı Yangın Sempozyumu ve Sergisi 2026: not published
+SET programme ISAF International 2027: not published
+SKIP programme [p8-agenda.json] ISAF International 2026: published but not read: not checked
+SET programme NADMEX Afet Yönetimi Fuarı ve Zirvesi 2026: not published
+SET programme NADMEX Afet Yönetimi Fuarı ve Zirvesi 2025: not published
+SET programme Стратегія комплексного використання безпілотних систем при ліквідації наслідків обстрілів та техногенних катастроф 2026: not published
+SET programme Технології захисту/ПожТех 2027: not published
+SET programme Технології захисту/ПожТех 2026: not published
+SET programme Annual CITE Conference 2027: not published
+SET programme Annual CITE Conference 2026: not published
+SET programme Commercial UAV Expo 2027: published, 1 drone sessions
+SET programme Commercial UAV Expo 2026: not published
+SKIP programme [p8-agenda.json] ElevateUAV Summit 2027: 0 editions of 2027 in the app
+SET programme ElevateUAV Summit 2026: not published
+SET programme Milestone XPerience Days USA 2027: not published
+SET programme Milestone XPerience Days USA 2026: not published
+SET programme AAAE Annual Conference 2027: not published
+SET programme AAAE Annual Conference 2026: not published
+SET programme ACA Winter Conference 2027: not published
+SET programme ACA Winter Conference 2026: not published
+SET programme AUVSI Xponential 2027: not published
+SET programme AUVSI Xponential 2026: not published
+SKIP programme [p8-agenda.json] FETC Conference 2027: researcher found 6 drone sessions, the app holds none (load the sessions first, or they have no titles)
+SET programme FETC Conference 2026: not published
+SET programme GAMEIS Conference 2027: not published
+SET programme GAMEIS Conference 2026: not published
+SET programme GSX 2027: not published
+SKIP programme [p8-agenda.json] GSX 2026: published but not read: not checked
+SET programme GeoWeek 2027: not published
+SET programme GeoWeek 2026: not published
+SET programme IPMI Conference & Expo 2027: published, 0 drone sessions
+SET programme IPMI Conference & Expo 2026: not published
+SET programme ISC West 2027: not published
+SET programme ISC West 2026: not published
+SET programme International Association of Chiefs of Police (IACP) Conference 2027: not published
+SET programme International Association of Chiefs of Police (IACP) Conference 2026: not published
+SET programme NACCU Annual Conference 2027: not published
+SET programme NACCU Annual Conference 2026: not published
+SKIP programme [p8-agenda.json] NRF Protect 2027: published but not read: not checked
+SET programme NRF Protect 2026: not published
+SET programme National Intercollegiate Athletics Safety and Security Forum 2027: not published
+SET programme National Intercollegiate Athletics Safety and Security Forum 2025: not published
+SET programme National Sports Safety and Security Conference & Exhibition 2027: not published
+SET programme National Sports Safety and Security Conference & Exhibition 2026: not published
+SET programme RILA Retail Asset Protection Conference 2027: not published
+SKIP programme [p8-agenda.json] RILA Retail Asset Protection Conference 2026: published but not read: not checked
+SET programme TACUPA Annual Conference 2026: not published
+SET programme TACUPA Annual Conference 2025: not published
+SET programme World Game Protection Conference 2027: published, 0 drone sessions
+SET programme World Game Protection Conference 2026: not published
+WRITE SUMMARY: 37 cadence rows, 73 programme rows · set 37 cadence, 57 programme · skipped 16 · count differences 0

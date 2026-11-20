@@ -1,0 +1,266 @@
+### ee dry
+DRY RUN
+event kiirabi26: "Kiirabi 2026" 2026  (no dates on the page)
+### fi dry
+DRY RUN
+SKIP event ds27: "Drone Seminar" not on page 4894f466-0337-491c-912c-fe1021891403
+### es dry
+DRY RUN
+event tecno26: "TECNOSEC DRONExpo" 2026 Madrid (no dates on the page)
+presence National Police @ tecno26 as exhibitor: "por la parte institucional, estarán presentes en la feria: la Policía "
+presence Military Emergencies Unit @ tecno26 as exhibitor: "por la parte institucional, estarán presentes en la feria: la Policía "
+presence Customs Surveillance Service @ tecno26 as exhibitor: "por la parte institucional, estarán presentes en la feria: la Policía "
+presence Civil Guard @ tecno26 as exhibitor: "por la parte institucional, estarán presentes en la feria: la Policía "
+### se dry
+DRY RUN
+event ixes26: "INTERPOL Unmanned Expert Summit 2026" 2026 Mongstad 2026-06-10→2026-06-11
+person Rickard Henningsson: EXISTS → link @ Swedish Police Authority as "Accountable manager UAS" · verified now
+person Richard Gustavsson: new @ Swedish Customs as "Process Manager Technological Innovations, Criminal Investigation Department" · verified now
+appearance henn @ ixes26 as speaker: The Use of – and Protection Against Unmanned Systems: The Narratives Are Coming Together · "The Use of – and Protection Against Unmanned Systems: The Narratives A"
+appearance gust @ ixes26 as speaker: Smuggling and Customs Evasion and The Evolution of Organized Crime in the Age of AI and Autonomous Systems · "Smuggling and Customs Evasion and The Evolution of Organized Crime in "
+presence Swedish Police Authority @ ixes26 as presenter: "By Rickard Henningsson - Accountable manager UAS at Swedish National P"
+presence Swedish Customs @ ixes26 as presenter: "By Richard Gustavsson - Process Manager Technological Innovations at C"
+### details dry
+new edition: "Kiirabi 2026" 2026 from page 993db9bd-6f72-41d6-b2b6-ebee81cb64c4
+new edition: "Borderless Border Management Conference" 2027 from page 70474188-a6f0-4959-8b2e-5b97daca9458
+new edition: "DRONE SEMINAR" 2027 from page ea7c3d1e-8a59-4865-9f3f-6cd0ee945170
+
+Dates: 0 editions would be dated · 0 differ from the app's date (left as is)
+
+14 details · 14 pass the checks · 0 organisers linked to an account · 0 skipped · dry run (add --write)
+### figures dry
+
+
+2 figures · 2 pass the checks · 0 skipped · dry run (add --write)
+### es write
+WRITE
+FOUND event 2026
+ADDED presence National Police @ tecno26 as exhibitor (pending review)
+ADDED presence Military Emergencies Unit @ tecno26 as exhibitor (pending review)
+ADDED presence Customs Surveillance Service @ tecno26 as exhibitor (pending review)
+ADDED presence Civil Guard @ tecno26 as exhibitor (pending review)
+### se write
+WRITE
+ADDED event INTERPOL Unmanned Expert Summit 2026 · dates 2026-06-10→2026-06-11
+LINKED Rickard Henningsson (existing contact) · already works @ Swedish Police Authority
+ADDED Richard Gustavsson @ Swedish Customs as "Process Manager Technological Innovations, Criminal Investigation Department" (verified now)
+ADDED appearance henn @ ixes26 as speaker (pending review)
+ADDED appearance gust @ ixes26 as speaker (pending review)
+ADDED presence Swedish Police Authority @ ixes26 as presenter (pending review)
+ADDED presence Swedish Customs @ ixes26 as presenter (pending review)
+### details write
+ADDED edition 2026 of series dde782c7-f7f3-499c-80e2-7ce781959100 from page 993db9bd-6f72-41d6-b2b6-ebee81cb64c4
+ADDED edition 2027 of series 87759b07-5622-405a-aede-8e21a7fb1905 from page 70474188-a6f0-4959-8b2e-5b97daca9458
+ADDED edition 2027 of series c224dd92-435b-44fc-8b14-a07a5ad088ad from page ea7c3d1e-8a59-4865-9f3f-6cd0ee945170
+
+Dates: 0 editions dated · 0 differ from the app's date (left as is)
+
+14 details · 14 pass the checks · 0 organisers linked to an account · 0 skipped · 14 written Pending review
+### figures write
+
+
+2 figures · 2 pass the checks · 0 skipped · 2 written Pending review
+### dates dry
+DRY RUN
+would set Drone Seminar in Mikkeli 2027 [757b5f39 2027-05-19→2027-05-20] (was no dates) · page 4894f466: "19.-20.5.2027 Mikkeli Finland"
+DRY RUN SUMMARY: 1 rows · would set 1 · skipped 0
+### dates write
+WRITE
+SET Drone Seminar in Mikkeli 2027 [757b5f39 2027-05-19→2027-05-20] (was no dates) · page 4894f466
+WRITE SUMMARY: 1 rows · set 1 · skipped 0
+### details-2 dry
+Dates: 0 editions would be dated · 0 differ from the app's date (left as is)
+
+1 details · 1 pass the checks · 0 organisers linked to an account · 0 skipped · dry run (add --write)
+### details-2 write
+
+1 details · 1 pass the checks · 0 organisers linked to an account · 0 skipped · 1 written Pending review
+### partner genetec dry
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event sf26: "Security Forum 2026" 2026 Barcelona, ES (no dates) · page fd25d4d6 · joins series "Security Forum" (named in the file)
+  person Jordi Charles: NEW contact @ Genetec as "Account Executive Iberia" · appears as speaker: Más allá de la vigilancia: el integrador de seguridad como socio tecnológico estratégico · page fd25d4d6
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Security Forum) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner dji dry
+DRY RUN
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+event ixes26: "INTERPOL Unmanned Expert Summit 2026" 2026 Mongstad, NO (no dates) · page aaf3ae7c · joins series "Interpol Drone Expert Summit" (named in the file)
+  SKIP presence ixes26: no words given
+  person Theodore Zhang: NEW contact @ DJI as "Solution Engineer" · appears as speaker: Dock as the first responder · page aaf3ae7c
+  person Jenny Chan: NEW contact @ DJI as "Overseas Solution Engineer" · appears as speaker: DJI FlightHub 2 On-premises · page aaf3ae7c
+  person Napoleon Yang: NEW contact @ DJI as "Solution Engineer" · appears as speaker: DJI FlightHub2 - Intelligence Features · page aaf3ae7c
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Interpol Drone Expert Summit) · presences 0 · people 3 new, 0 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner genetec write
+    ADDED appearance Jordi Charles as speaker (pending review) · "Ponentes: Daniel Manzanedo y Jordi Charles. Responsable de Desarrollo "
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Security Forum) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### partner dji write
+By Napoleon Yang - Solution En"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Interpol Drone Expert Summit) · presences presenter 1 · people 3 new, 0 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+ADDED session Interpol Drone Expert Summit 2026 · dfr,docked_drones,drone_autonomy,public_safety_drones · [p3-sessions.json] "Dock as the first responder" · page aaf3ae7c
+  ADDED speaker Theodore Zhang (DJI Enterprise)
+ADDED session Interpol Drone Expert Summit 2026 · dfr,drones · [p3-sessions.json] "DJI FlightHub 2 On-premises" · page aaf3ae7c
+  ADDED speaker Jenny Chan (DJI Enterprise)
+ADDED session Interpol Drone Expert Summit 2026 · drones · [p3-sessions.json] "DJI FlightHub2 - Intelligence Features" · page aaf3ae7c
+  ADDED speaker Napoleon Yang (DJI Enterprise)
+ADDED session Interpol Drone Expert Summit 2026 · public_safety_drones,counter_drone · [p3-sessions.json] "The Use of – and Protection Against Unmanned Systems: The Narratives A" · page aaf3ae7c
+  ADDED speaker Rickard Henningsson (Swedish National Police) · account linked · person linked
+ADDED session Interpol Drone Expert Summit 2026 · public_safety_drones · [p3-sessions.json] "Building a unified operational view - How public safety and critical i" · page aaf3ae7c
+  ADDED speaker Michiel Froling (AirHub)
+ADDED session Interpol Drone Expert Summit 2026 · public_safety_drones · [p3-sessions.json] "Lessons from the Field: How Remote ID Detection Data is Shaping Safer " · page aaf3ae7c
+  ADDED speaker Tereza Budská (Dronetag)
+ADDED session Interpol Drone Expert Summit 2026 · counter_drone · [p3-sessions.json] "Lessons from the Field: Unique insights from International C-UAS Exerc" · page aaf3ae7c
+  ADDED speaker Christopher Church (INTERPOL)
+ADDED session Interpol Drone Expert Summit 2026 · counter_drone · [p3-sessions.json] "Owning the Airspace: From Fragmented Systems to Shared Intelligence" · page aaf3ae7c
+  ADDED speaker Christian Emaus (AXON)
+ADDED session Interpol Drone Expert Summit 2026 · counter_drone,security_drones · [p3-sessions.json] "Operational realities of drones around critical infrastructure" · page aaf3ae7c
+  ADDED speaker Jack Venables (North West Regional Organised Crime Unit (NWROCU))
+ADDED session Interpol Drone Expert Summit 2026 · drones,counter_drone · [p3-sessions.json] "Crime by drone: A new paradigm for organized crime" · page aaf3ae7c
+  ADDED speaker Paddy Ginn CBE (Global Initiative Against Transnational Organized Crime (GI-TOC))
+ADDED session Security Forum 2026 · drones,security_drones,public_safety_drones · [p3-sessions.json] "Drones en los cielos urbanos: oportunidades, riesgos y respuestas en l" · page fd25d4d6
+  ADDED speaker Pere Ferrer (Squadrone)
+WRITE SUMMARY: 11 sessions in the files · added 11 sessions, 11 speakers (1 with our account, 1 linked to a person) · skipped 0 sessions, 0 speakers
+WRITE
+SET cadence Milestone Developer Summit → annual (words)
+SET cadence Beredskabskonferencen → annual (words)
+SET cadence International Drone Show → annual (editions)
+SET cadence Harjumaa Omavalitsuspäev → annual (editions)
+SET cadence Kiirabi Kevadkonverents → annual (words)
+SET cadence Piirideta Piirihaldus → annual (editions)
+SET cadence Sisekaitseakadeemia Teadusfestival → annual (editions)
+SET cadence MILESTONE TECHNOLOGY DAY EGYPT → one_off (editions)
+SET cadence III Congreso Andaluz de Drones en Operaciones Policiales → annual (editions)
+SET cadence IV Jornadas Técnicas de Seguridad y Gestión de Emergencias en el Ámbito Portuario → biennial (editions)
+SET cadence Interpol Drone Expert Summit → annual (editions)
+SET cadence Jornada sobre Nuevas Tecnologías aplicadas a Drones → one_off (editions)
+SKIP cadence [p3-cadence.json] LocalDrone: words not on page 3f2113d7: "LocalDrone, Jornada Tecnológica sobre Drones para Servicios Municipales"
+SET cadence Tecnosec DRONExpo → annual (words)
+SET cadence UNVEX → biennial (editions)
+SET cadence jornada sobre el uso de drones en el sistema portuario → one_off (editions)
+SET cadence SCEWC → annual (words)
+SET cadence SEDEXPO → biennial (editions)
+SET cadence conferencia anual del FEPSU → annual (words)
+SET cadence Drone Seminar in Mikkeli → annual (editions)
+SET cadence Pelastuspalveluseminaari → annual (editions)
+SET cadence Pelastustoimen ajankohtaispäivät → annual (editions)
+SET cadence Pelastustoimen tutkimuspäivät → annual (words)
+SET cadence Palopäällystöpäivät → annual (words)
+SET cadence Tulimeri → annual (editions)
+SET cadence Turvallisuus → biennial (editions)
+SET cadence Viranomaispäivät → annual (editions)
+SET programme Milestone Developer Summit 2026: published, 0 drone sessions
+SKIP programme [p3-agenda.json] Milestone Developer Summit 2027: 0 editions of 2027 in the app
+SET programme Beredskabskonferencen 2026: published, 0 drone sessions
+SET programme Beredskabskonferencen 2027: not published
+SKIP programme [p3-agenda.json] International Drone Show 2026: published but not read: not checked
+SET programme International Drone Show 2027: not published
+SKIP programme [p3-agenda.json] Harjumaa Omavalitsuspäev 2026: published but not read: not checked
+SET programme Kiirabi Kevadkonverents 2025: published, 0 drone sessions
+SET programme Kiirabi Kevadkonverents 2026: not published
+SET programme Piirideta Piirihaldus 2026: not published
+SET programme Piirideta Piirihaldus 2027: not published
+SET programme Sisekaitseakadeemia Teadusfestival 2026: published, 0 drone sessions
+SET programme III Congreso Andaluz de Drones en Operaciones Policiales 2025: published, 1 drone sessions
+SKIP programme [p3-agenda.json] IV Jornadas Técnicas de Seguridad y Gestión de Emergencias en el Ámbito Portuario 2026: published programme without its page
+SET programme Interpol Drone Expert Summit 2026: published, 10 drone sessions
+SET programme Security Forum 2026: published, 1 drone sessions
+SET programme Tecnosec DRONExpo 2026: not published
+SET programme UNVEX 2026: published, 7 drone sessions
+SKIP programme [p3-agenda.json] SCEWC 2026: published but not read: not checked
+SET programme SCEWC 2027: not published
+SET programme SEDEXPO 2025: not published
+SET programme SEDEXPO 2027: not published
+SET programme conferencia anual del FEPSU 2026: not published
+SKIP programme [p3-agenda.json] Drone Seminar in Mikkeli 2026: researcher found 12 drone sessions, the app holds none (load the sessions first, or they have no titles)
+SET programme Drone Seminar in Mikkeli 2027: not published
+SET programme Pelastuspalveluseminaari 2026: published, 2 drone sessions
+SKIP programme [p3-agenda.json] Pelastustoimen ajankohtaispäivät 2026: published but not read: not checked
+SET programme Pelastustoimen tutkimuspäivät 2026: published, 0 drone sessions
+SET programme Ensihoidon johtaminen 2026: published, 0 drone sessions
+SKIP programme [p3-agenda.json] Palopäällystöpäivät 2026: published programme without its page
+SET programme Palopäällystöpäivät 2027: not published
+/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-cadence-agenda.mts:43
+  if (error) throw new Error(`page ${id}: ${error.message}`);
+                   ^
+
+Error: page 68195ca8: invalid input syntax for type uuid: "68195ca8"
+    at pageText (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-cadence-agenda.mts:43:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-cadence-agenda.mts:101:10)
+
+Node.js v24.21.0
+WRITE
+unchanged cadence Milestone Developer Summit
+unchanged cadence Beredskabskonferencen
+unchanged cadence International Drone Show
+unchanged cadence Harjumaa Omavalitsuspäev
+unchanged cadence Kiirabi Kevadkonverents
+unchanged cadence Piirideta Piirihaldus
+unchanged cadence Sisekaitseakadeemia Teadusfestival
+unchanged cadence MILESTONE TECHNOLOGY DAY EGYPT
+unchanged cadence III Congreso Andaluz de Drones en Operaciones Policiales
+unchanged cadence IV Jornadas Técnicas de Seguridad y Gestión de Emergencias en el Ámbito Portuario
+unchanged cadence Interpol Drone Expert Summit
+unchanged cadence Jornada sobre Nuevas Tecnologías aplicadas a Drones
+SKIP cadence [p3-cadence.json] LocalDrone: words not on page 3f2113d7: "LocalDrone, Jornada Tecnológica sobre Drones para Servicios Municipales"
+unchanged cadence Tecnosec DRONExpo
+unchanged cadence UNVEX
+unchanged cadence jornada sobre el uso de drones en el sistema portuario
+unchanged cadence SCEWC
+unchanged cadence SEDEXPO
+unchanged cadence conferencia anual del FEPSU
+unchanged cadence Drone Seminar in Mikkeli
+unchanged cadence Pelastuspalveluseminaari
+unchanged cadence Pelastustoimen ajankohtaispäivät
+unchanged cadence Pelastustoimen tutkimuspäivät
+unchanged cadence Palopäällystöpäivät
+unchanged cadence Tulimeri
+unchanged cadence Turvallisuus
+unchanged cadence Viranomaispäivät
+unchanged programme Milestone Developer Summit 2026
+SKIP programme [p3-agenda.json] Milestone Developer Summit 2027: 0 editions of 2027 in the app
+unchanged programme Beredskabskonferencen 2026
+unchanged programme Beredskabskonferencen 2027
+SKIP programme [p3-agenda.json] International Drone Show 2026: published but not read: not checked
+unchanged programme International Drone Show 2027
+SKIP programme [p3-agenda.json] Harjumaa Omavalitsuspäev 2026: published but not read: not checked
+unchanged programme Kiirabi Kevadkonverents 2025
+unchanged programme Kiirabi Kevadkonverents 2026
+unchanged programme Piirideta Piirihaldus 2026
+unchanged programme Piirideta Piirihaldus 2027
+unchanged programme Sisekaitseakadeemia Teadusfestival 2026
+unchanged programme III Congreso Andaluz de Drones en Operaciones Policiales 2025
+SKIP programme [p3-agenda.json] IV Jornadas Técnicas de Seguridad y Gestión de Emergencias en el Ámbito Portuario 2026: published programme without its page
+unchanged programme Interpol Drone Expert Summit 2026
+unchanged programme Security Forum 2026
+unchanged programme Tecnosec DRONExpo 2026
+unchanged programme UNVEX 2026
+SKIP programme [p3-agenda.json] SCEWC 2026: published but not read: not checked
+unchanged programme SCEWC 2027
+unchanged programme SEDEXPO 2025
+unchanged programme SEDEXPO 2027
+unchanged programme conferencia anual del FEPSU 2026
+SKIP programme [p3-agenda.json] Drone Seminar in Mikkeli 2026: researcher found 12 drone sessions, the app holds none (load the sessions first, or they have no titles)
+unchanged programme Drone Seminar in Mikkeli 2027
+unchanged programme Pelastuspalveluseminaari 2026
+SKIP programme [p3-agenda.json] Pelastustoimen ajankohtaispäivät 2026: published but not read: not checked
+unchanged programme Pelastustoimen tutkimuspäivät 2026
+unchanged programme Ensihoidon johtaminen 2026
+SKIP programme [p3-agenda.json] Palopäällystöpäivät 2026: published programme without its page
+unchanged programme Palopäällystöpäivät 2027
+SKIP programme [p3-agenda.json] Tulimeri 2026: page 68195ca8 not found (give the full page id)
+SET programme Tulimeri 2027: not published
+SKIP programme [p3-agenda.json] Turvallisuus 2025: invalid input syntax for type uuid: "cfd2235c"
+SET programme Turvallisuus 2027: not published
+SET programme Viranomaispäivät 2026: published, 0 drone sessions
+SET programme Viranomaispäivät 2027: not published
+WRITE SUMMARY: 27 cadence rows, 37 programme rows · set 0 cadence, 4 programme · skipped 11 · count differences 0
+SET programme Tulimeri 2026: published, 0 drone sessions
+unchanged programme Tulimeri 2027
+SET programme Turvallisuus 2025: not published
+unchanged programme Turvallisuus 2027
+WRITE SUMMARY: 0 cadence rows, 37 programme rows · set 0 cadence, 2 programme · skipped 8 · count differences 0

@@ -55,3 +55,4 @@ robots.txt does not block us (owner, 5 Nov 2026), so nothing below failed becaus
 | E5 | Le Giornate di Polizia Locale 2025 speakers | Names render by script in a pop-up | City police commanders, 18 to 20 Sept 2025 |
 | E6 | Programma_sett_2026-del-27-agosto.pdf (Giornate di Polizia Locale 2026) | Our reader kept pages 1 to 15 of 40 [`ff079266`] | The remaining sessions and speakers |
 | E7 | LinkedIn post of Osservatori Digital Innovation on the Osservatorio Droni 2025 conference | LinkedIn, not collected | Public-safety speakers named |
+| E8 | EXPÒL 2027 / URBAN TECH 2027 dates | Only on Facebook, Instagram and TikTok posts, which disagree (10-11 or 11-12 November 2027); urbantech.show/expol [`3e0d3df0`] names no dates | The 2027 edition dates for the EXPÒL series (event profiles packet 4, 20 Nov 2026) |

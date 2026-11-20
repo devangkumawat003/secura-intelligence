@@ -1,4 +1,5 @@
 import "server-only";
+import type { Segment } from "@/shared/segment";
 import { cache } from "react";
 import { requireUser } from "@/shared/auth/session";
 import { createClient } from "@/shared/supabase/server";
@@ -82,8 +83,13 @@ const userNames = async (ids: string[]): Promise<Map<string, string>> => {
 
 const PRIORITY_ORDER: Record<CountryPriority | "no_dock", number> = { high: 0, medium: 1, low: 2, no_dock: 3 };
 
-/** Every country with its counts and priority, sorted by Priority, then accounts with a dock. */
-export const getCountryMarket = cache(async (): Promise<CountryMarketRow[]> => {
+/**
+ * Every country with its counts and priority, sorted by Priority, then accounts with a dock.
+ * S-local-107: `segment` (dfr | ssp) gives that side's account and dock counts (owner, 20 Nov 2026: All | DFR | SSP
+ * on every page). The country priority (rule 9.14), open dock tenders and the "of which set by hand" count stay
+ * country-wide.
+ */
+export const getCountryMarket = cache(async (segment: Segment | null = null): Promise<CountryMarketRow[]> => {
   const supabase = await createClient();
   const [{ data, error }, params] = await Promise.all([
     supabase.from("v_country_market").select("*").order("country_code").limit(MAX),
@@ -94,6 +100,17 @@ export const getCountryMarket = cache(async (): Promise<CountryMarketRow[]> => {
   const names = await userNames(rows.map((r) => r.priority_override_by).filter((x): x is string => !!x));
   return rows
     .map((r): CountryMarketRow => {
+      // The side's counts (S-local-107), else the country's.
+      const side = segment
+        ? {
+            accounts: (segment === "dfr" ? r.dfr_accounts : r.ssp_accounts) ?? 0,
+            accountsWithDock: (segment === "dfr" ? r.dfr_accounts_with_dock : r.ssp_accounts_with_dock) ?? 0,
+            djiVerified: (segment === "dfr" ? r.dfr_dji_verified : r.ssp_dji_verified) ?? 0,
+            djiNotVerified: (segment === "dfr" ? r.dfr_dji_not_verified : r.ssp_dji_not_verified) ?? 0,
+            makerNotNamed: (segment === "dfr" ? r.dfr_maker_not_named : r.ssp_maker_not_named) ?? 0,
+            competitor: (segment === "dfr" ? r.dfr_competitor : r.ssp_competitor) ?? 0,
+          }
+        : null;
       const computed: CountryPriority = isCountryPriority(r.computed_priority) ? r.computed_priority : "low";
       const ov = isCountryPriority(r.priority_override) ? r.priority_override : null;
       const priority = effectivePriority(computed, ov);
@@ -114,13 +131,13 @@ export const getCountryMarket = cache(async (): Promise<CountryMarketRow[]> => {
         eu: r.eu ?? false,
         eea: r.eea ?? false,
         languages: r.languages ?? [],
-        accounts: r.accounts ?? 0,
-        accountsWithDock: r.accounts_with_dock ?? 0,
-        djiVerified: input.djiVerified,
-        djiVerifiedByHand: input.djiVerifiedByHand,
-        djiNotVerified: input.djiNotVerified,
-        makerNotNamed: input.makerNotNamed,
-        competitor: input.competitor,
+        accounts: side?.accounts ?? r.accounts ?? 0,
+        accountsWithDock: side?.accountsWithDock ?? r.accounts_with_dock ?? 0,
+        djiVerified: side?.djiVerified ?? input.djiVerified,
+        djiVerifiedByHand: side ? Math.min(input.djiVerifiedByHand, side.djiVerified) : input.djiVerifiedByHand,
+        djiNotVerified: side?.djiNotVerified ?? input.djiNotVerified,
+        makerNotNamed: side?.makerNotNamed ?? input.makerNotNamed,
+        competitor: side?.competitor ?? input.competitor,
         openDockTenders: input.openDockTenders,
         bindingRule: input.bindingRule,
         policeFireBan: input.policeFireBan,
@@ -130,7 +147,7 @@ export const getCountryMarket = cache(async (): Promise<CountryMarketRow[]> => {
         proposedFacts: r.proposed_facts ?? 0,
         computed,
         priority,
-        bucket: priorityBucket(priority, r.accounts_with_dock ?? 0, ov !== null),
+        bucket: priorityBucket(priority, side?.accountsWithDock ?? r.accounts_with_dock ?? 0, ov !== null),
         override:
           ov && r.priority_override_at
             ? { value: ov, reason: r.priority_override_reason ?? "", by: r.priority_override_by ? (names.get(r.priority_override_by) ?? null) : null, at: r.priority_override_at }
