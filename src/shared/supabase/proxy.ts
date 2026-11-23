@@ -4,7 +4,8 @@ import { publicEnv } from "@/shared/env";
 
 /** Routes reachable without a session. */
 // /api/jobs/* is reached by the scheduler with a bearer secret (JOB_SECRET), not a session; each route checks it.
-const PUBLIC_PATHS = ["/sign-in", "/auth/", "/api/jobs/"];
+// /api/mcp is reached by agents with an API key (S-local-111); the route checks the key and runs as its owner.
+const PUBLIC_PATHS = ["/sign-in", "/auth/", "/api/jobs/", "/api/mcp"];
 
 function isPublic(pathname: string) {
   return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p));

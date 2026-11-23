@@ -81,3 +81,6 @@ Asked "How many accounts in Belgium have a verified DJI dock?", the Researcher o
 - No Apollo tool, by design (decision 22); what one would take is in the report `docs/research/logs/remediation-2026-11-19/researcher-search-errors.md`.
 
 **Decision 30 (23 Nov 2026):** Settings › AI › Skills tables freeze the Name column. Note: `get_markets` / `count_accounts` descriptions still name the old Markets columns ("Accounts with known DJI Docks", "Competitor docks"); the Countries table now shows Verified DJI and Competitor.
+
+## S-local-111 (23 Nov 2026): the MCP server reuses the read tools
+- `researcherTools` and `withoutCrm` are exported (`server.ts`, `index.ts`) for the `mcp` module, which offers the read tools listed in `mcp/rules/tools.ts` to outside agents. A new read tool here is not on the MCP server until it is added to that list; radar, AI-job, skill-write and record-change tools never are (`MCP_NEVER`, tested).

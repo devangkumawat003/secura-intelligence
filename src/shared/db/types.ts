@@ -9133,6 +9133,111 @@ export type Database = {
           },
         ]
       }
+      mcp_api_key: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          id: string
+          key_hash: string
+          key_prefix: string
+          last_used_at: string | null
+          name: string
+          revoked_at: string | null
+          revoked_by: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          key_hash: string
+          key_prefix: string
+          last_used_at?: string | null
+          name: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          key_hash?: string
+          key_prefix?: string
+          last_used_at?: string | null
+          name?: string
+          revoked_at?: string | null
+          revoked_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mcp_api_key_revoked_by_fkey"
+            columns: ["revoked_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mcp_api_key_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mcp_request: {
+        Row: {
+          created_at: string
+          id: number
+          input: string | null
+          key_id: string
+          ms: number
+          ok: boolean
+          rows: number | null
+          tool: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: never
+          input?: string | null
+          key_id: string
+          ms: number
+          ok: boolean
+          rows?: number | null
+          tool: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          input?: string | null
+          key_id?: string
+          ms?: number
+          ok?: boolean
+          rows?: number | null
+          tool?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mcp_request_key_id_fkey"
+            columns: ["key_id"]
+            isOneToOne: false
+            referencedRelation: "mcp_api_key"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mcp_request_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mention: {
         Row: {
           blocked_by_id: string | null
@@ -16554,6 +16659,15 @@ export type Database = {
         }
         Returns: string
       }
+      create_mcp_api_key: {
+        Args: {
+          p_expires_at?: string
+          p_key_hash: string
+          p_key_prefix: string
+          p_name: string
+        }
+        Returns: string
+      }
       create_person: {
         Args: {
           p_country_code?: string
@@ -16836,6 +16950,18 @@ export type Database = {
         }
         Returns: undefined
       }
+      log_mcp_request: {
+        Args: {
+          p_input: string
+          p_key_id: string
+          p_ms: number
+          p_ok: boolean
+          p_rows: number
+          p_tool: string
+          p_user_id: string
+        }
+        Returns: undefined
+      }
       mark_champion_lost: {
         Args: { p_champion_id: string; p_reason: string }
         Returns: undefined
@@ -17089,6 +17215,15 @@ export type Database = {
         Args: { p_id: string; p_note?: string }
         Returns: undefined
       }
+      resolve_mcp_api_key: {
+        Args: { p_key_hash: string }
+        Returns: {
+          email: string
+          key_id: string
+          role: string
+          user_id: string
+        }[]
+      }
       resort_page_triage: {
         Args: { p_items: Json; p_reason: string; p_rule_version: number }
         Returns: number
@@ -17102,6 +17237,10 @@ export type Database = {
         Returns: undefined
       }
       review_counts: { Args: { p_country?: string }; Returns: Json }
+      revoke_mcp_api_key: {
+        Args: { p_id: string; p_reason?: string }
+        Returns: undefined
+      }
       rls_report: {
         Args: never
         Returns: {

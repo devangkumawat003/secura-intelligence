@@ -1255,3 +1255,19 @@
   - The other three topics show in a second card, "Other sessions", with each session's topic tag. All events › Drone sessions is unchanged.
 - **Tests:** a DB test that the new topics insert and an unknown topic is refused; a parity test of the vocab against the CHECK.
 - **Not in this change:** counting these sessions toward event priority (`event_priority` unchanged), and any AI step that reads agendas (the research agents and the loader do it, quote-checked).
+
+### S-local-111: MCP server API keys and call log (owner, 23 Nov 2026)
+
+- **Status:** **approved and applied to dev** (owner, 23 Nov 2026: "Yes, apply to dev"). Plan: `~/.claude/plans/okay-so-we-have-moonlit-stallman-of-14c0e273-8e1a-45d1-bc15-3390b36c42da.md`. Migration `20261123030000_s_local_111_mcp_api_keys.sql`; module `src/modules/mcp`; test `tests/db/s-local-111-mcp-api-keys.test.ts`.
+- **Why:** colleagues connect their own agents (Claude Code, Claude Desktop, Cursor, scripts) to the app's data through an MCP server at `/api/mcp`. Owner: every account, only flytbase.com people, an API key, set up in Settings; keys may have no expiration.
+- **Change:**
+  - Table `mcp_api_key` (`id, user_id → app_user, name, key_prefix, key_hash` sha256 hex unique, `created_at, expires_at` null = No expiration, `last_used_at, revoked_at, revoked_by`). The plain key is made in the app server, shown once and never stored or sent to the database. RLS: a person reads their own keys, `user.manage` (admin) reads all; `key_hash` is not granted to `authenticated`.
+  - RPCs:
+    - `create_mcp_api_key(p_name, p_key_prefix, p_key_hash, p_expires_at)` (`evidence.write`, a person only, active app user on the allowed domain, at most 10 working keys each, expiry null or within 366 days; audited).
+    - `revoke_mcp_api_key(p_id, p_reason)` (the key's owner, or `user.manage`; audited).
+    - `resolve_mcp_api_key(p_key_hash)` (service role only): the key id, user id, email and role only when the key is not revoked, not expired, its owner is active and on `allowed_email_domain()`; sets `last_used_at` (at most once a minute).
+    - `log_mcp_request(...)` (service role only).
+  - Table `mcp_request` (`key_id, user_id, tool, input` ≤ 500 chars, `ok, rows, ms, created_at`): one row per tool call. RLS: own rows, or `audit.read`.
+  - `job_switch` row `mcp` (on): off makes `/api/mcp` answer 503.
+- **Reads run as the person:** the route uses the service role only to resolve the key and to open a session for its owner (Supabase Auth admin magic-link token, verified server-side, no email sent). Every tool then runs with that person's own session: RLS, `authorize()` and the screens' queries are unchanged. Only read tools; no radar, no AI jobs, no record changes. CRM data is removed from every output (`withoutCrm`).
+- **Not in this change:** OAuth sign-in for Claude.ai / ChatGPT web connectors (phase 2).

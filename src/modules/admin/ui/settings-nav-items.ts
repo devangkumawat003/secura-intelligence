@@ -28,7 +28,13 @@ export const SETTINGS_NAV = [
       { href: "/settings/ai/monitoring", icon: "monitoring" as SettingsIconName, label: S.monitoring.title },
     ],
   },
-  { group: S.groups.integrations, items: [{ href: "/settings/integrations", icon: "integrations" as SettingsIconName, label: S.integrations.title }] },
+  {
+    group: S.groups.integrations,
+    items: [
+      { href: "/settings/integrations", icon: "integrations" as SettingsIconName, label: S.integrations.title },
+      { href: "/settings/api-keys", icon: "integrations" as SettingsIconName, label: S.apiKeys.title }, // S-local-111: MCP server keys
+    ],
+  },
   {
     group: S.groups.admin,
     items: [

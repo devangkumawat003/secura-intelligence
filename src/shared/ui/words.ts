@@ -840,6 +840,7 @@ export const SETTINGS_WORDS = {
   ruleVersions: { title: "Rule versions", description: "Every threshold the rules use, with its versions. A change closes the current version and opens a new one." }, // FR-LOOP-3
   monitoring: { title: "Monitoring", description: "Approval rate of AI suggestions, alerts, and each live prompt's test-set score." }, // LangSmith / Datadog "Monitoring"
   integrations: { title: "CRM", description: "Read-only sync with our CRMs: find warm introductions and keep existing customers out of leads." }, // HubSpot "Integrations"
+  apiKeys: { title: "API keys", description: "Connect your own AI agent to this app's data through the MCP server. Read only." }, // GitHub / OpenAI / Stripe "API keys"; MCP = Model Context Protocol
   // Profile
   email: "Email",
   name: "Name",
