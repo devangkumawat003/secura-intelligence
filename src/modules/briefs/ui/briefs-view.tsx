@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Button, EmptyState, PageHeader } from "@/shared/kit";
+import { Button, CellSub, DataTable, EmptyState, Muted, PageHeader, type Column } from "@/shared/kit";
 import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { SectionCard } from "@/shared/ui/section-card";
 import { SetByLine } from "@/shared/ui/set-by-line";
-import { BRIEF_WORDS } from "@/shared/ui/words";
+import { BRIEF_WORDS, V7_ACCOUNT_WORDS } from "@/shared/ui/words";
 import { BRIEF_QUESTIONS, PATH_TYPES, type BriefQuestionKey, type PathType } from "../rules/vocab";
 import { archiveBriefAction, createBriefAction, setBriefDraftAction, setBriefReadyAction, updateBriefAction } from "../server/actions";
 import type { AccountBriefView, BriefActionResult, BriefDetail, BriefListRow } from "../server/types";
@@ -35,8 +36,53 @@ const Message = ({ m }: { m: BriefActionResult | null }) =>
     </p>
   ) : null;
 
+/** Decision 30: one row per brief, the kit table (Dock Radar 2.0's pattern). */
+function briefColumns(dockCells: Record<string, ReactNode>): Column<BriefListRow>[] {
+  return [
+    {
+      key: "account",
+      header: V7_ACCOUNT_WORDS.columns.account,
+      frozen: true,
+      width: "260px",
+      cell: (r) => (
+        <Link href={`/briefs/${r.id}`} style={{ fontWeight: 500 }}>
+          {r.accountName}
+        </Link>
+      ),
+    },
+    { key: "champion", header: "Champion", cell: (r) => r.championName },
+    {
+      key: "status",
+      header: "Status",
+      cell: (r) => (
+        <>
+          {BRIEF_WORDS.status[r.status]}
+          {r.stale ? (
+            <CellSub>
+              <span className={c.warn}>Stale</span>
+            </CellSub>
+          ) : null}
+        </>
+      ),
+    },
+    { key: "dock", header: V7_ACCOUNT_WORDS.columns.dock, cell: (r) => dockCells[r.accountId] ?? <Muted>—</Muted> },
+    { key: "owner", header: "Owner", cell: (r) => r.ownerName ?? <Muted>—</Muted> },
+    {
+      key: "next",
+      header: "Next action",
+      cell: (r) => (
+        <>
+          {r.nextAction ?? <Muted>—</Muted>}
+          {r.dueDate ? <CellSub>{`Due ${r.dueDate}`}</CellSub> : null}
+        </>
+      ),
+    },
+    { key: "updated", header: "Updated", cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{r.updatedOn}</span> },
+  ];
+}
+
 /** `/briefs`: the list; `?create=<leadId>` creates one for that lead first. */
-export function BriefsListView({ rows, createForLead }: { rows: BriefListRow[]; createForLead: string | null }) {
+export function BriefsListView({ rows, createForLead, dockCells }: { rows: BriefListRow[]; createForLead: string | null; dockCells: Record<string, ReactNode> }) {
   const { run, isPending, message } = useBriefAction();
   const router = useRouter();
   const startedFor = useRef<string | null>(null);
@@ -68,22 +114,15 @@ export function BriefsListView({ rows, createForLead }: { rows: BriefListRow[]; 
       {rows.length === 0 ? (
         <EmptyState title="No brief yet">Qualify a lead on the Leads page, then write its Champion Brief.</EmptyState>
       ) : (
-        <SectionCard title="Briefs" about="Newest first.">
-          <div>
-            {rows.map((r) => (
-              <div key={r.id} className={c.row}>
-                <div className={c.wrap}>
-                  <AppLink href={`/briefs/${r.id}`}>{`${r.championName}, ${r.accountName}`}</AppLink>
-                  <span className={k.small}>{BRIEF_WORDS.status[r.status]}</span>
-                  {r.stale && <span className={`${k.small} ${c.warn}`}>Stale</span>}
-                </div>
-                <span className={k.small}>
-                  {`Owner ${r.ownerName ?? "—"}, next: ${r.nextAction ?? "—"}${r.dueDate ? ` by ${r.dueDate}` : ""}, updated ${r.updatedOn}`}
-                </span>
-              </div>
-            ))}
-          </div>
-        </SectionCard>
+        <DataTable
+          title="Briefs"
+          caption="Briefs, newest first"
+          columns={briefColumns(dockCells)}
+          rows={rows}
+          rowKey={(r) => r.id}
+          minWidth={1100}
+          foot={<span className={k.small}>Newest first.</span>}
+        />
       )}
     </div>
   );

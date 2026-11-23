@@ -243,7 +243,7 @@ export function AiLogsView({ runs }: { runs: AiRunsPage }) {
         rowKey={(r) => String(r.id)}
         empty={<span className={k.small}>{S.noLogs}</span>}
         columns={[
-          { key: "status", header: S.status, cell: (r) => <span className={r.status === "failed" ? k.errorText : undefined}>{S.logStatus[r.status]}</span> },
+          { key: "status", header: S.status, frozen: true, cell: (r) => <span className={r.status === "failed" ? k.errorText : undefined}>{S.logStatus[r.status]}</span> },
           { key: "feature", header: S.feature, cell: (r) => STEP_WORDS[r.step] },
           {
             key: "source",

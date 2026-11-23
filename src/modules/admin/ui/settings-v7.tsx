@@ -115,7 +115,7 @@ export async function SettingsAiView() {
     on: stepOn(a.step),
   }));
   const agentCols: Column<(typeof agentRows)[number]>[] = [
-    { key: "agent", header: W.agentCols.agent, cell: (r) => <b>{W.agentRows[r.key].agent}</b> },
+    { key: "agent", header: W.agentCols.agent, frozen: true, cell: (r) => <b>{W.agentRows[r.key].agent}</b> },
     { key: "job", header: W.agentCols.job, cell: (r) => W.agentRows[r.key].job },
     { key: "runs", header: W.agentCols.runs, cell: (r) => W.agentRows[r.key].runs },
     { key: "status", header: W.agentCols.status, cell: (r) => r.status },
@@ -131,6 +131,7 @@ export async function SettingsAiView() {
     {
       key: "name",
       header: W.agentCols.agent,
+      frozen: true,
       cell: (s) => (
         <Stack gap={1}>
           <b>{s.label}</b>
@@ -147,6 +148,7 @@ export async function SettingsAiView() {
     {
       key: "job",
       header: W.jobCols.job,
+      frozen: true,
       cell: (j) => (
         <Stack gap={1}>
           <b>{JOB_INFO[j.job]?.name ?? j.job}</b>
@@ -257,6 +259,7 @@ export async function SettingsMembersView() {
     {
       key: "name",
       header: W.memberCols.name,
+      frozen: true,
       cell: (u) => (
         <Stack gap={1}>
           <b>{u.display_name ?? u.email}</b>
@@ -338,7 +341,7 @@ export async function SettingsMembersView() {
             rowKey={(i) => i.id}
             empty={invites.error ? <EmptyState title={W.invitesFailed} /> : <EmptyState title={W.noInvites} />}
             columns={[
-              { key: "email", header: W.inviteCols.email, cell: (i) => i.email },
+              { key: "email", header: W.inviteCols.email, frozen: true, cell: (i) => i.email },
               { key: "role", header: W.inviteCols.role, cell: (i) => ROLE_WORD[i.role] ?? i.role },
               { key: "by", header: W.inviteCols.invitedBy, cell: (i) => nameOf(i.invited_by) },
               { key: "on", header: W.inviteCols.invited, cell: (i) => formatDay(i.created_at) },
@@ -371,7 +374,7 @@ export async function SettingsMembersView() {
           rows={roleRows}
           rowKey={(r) => r.key}
           columns={[
-            { key: "role", header: W.roleCols.role, cell: (r) => <b>{r.role}</b> },
+            { key: "role", header: W.roleCols.role, frozen: true, cell: (r) => <b>{r.role}</b> },
             { key: "can", header: W.roleCols.can, cell: (r) => r.can },
           ]}
           howToRead={[

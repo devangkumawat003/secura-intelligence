@@ -426,6 +426,8 @@ export const FEED_WORDS = {
     feed_url: "Newsroom feed",
   },
   lane: { register: "Official registers", news: "News", agency_site: "Agency websites" },
+  // Decision 30 table headers (Jenkins / cron "Last run"; the Reports page's "Pages this month", "With a fact", "Cost this month").
+  columns: { feed: "Feed", type: "Type", country: "Country", status: "Last run", pagesWeek: "Pages this week", withFacts: "With a fact", costMonth: "Cost this month", actions: "Actions", page: "Page", triage: "Status" },
   switch: {
     feeds: "All feeds",
     feed_register: "Official registers (TED)",
@@ -663,6 +665,7 @@ export const BID_WORDS = {
     decided: "Bid/No-Bid decided",
   },
   sections: { open: "Open bids", winLoss: "Win/loss", closed: "Closed bids" }, // Salesforce "Open opportunities"; win/loss analysis
+  columns: { notice: "Notice", account: "Account", stage: "Stage", actions: "Actions" }, // decision 30 table: Find a Tender "Notice"; Salesforce Opportunity "Stage"
   sectionHints: { open: "Soonest submission deadline first", winLoss: "From bids set to Closed won or Closed lost", closed: "No bid, Closed won, Closed lost, Withdrawn" },
   lossReasons: "Loss reasons", // win/loss analysis
   wonLost: (won: number, lost: number) => `${won} closed won · ${lost} closed lost`,
@@ -1129,7 +1132,7 @@ export const WAIVER_WORDS = {
   },
   filters: { all: "All", issued30: "Issued in the last 30 days", expiring: "Expiration date: next 90 days", dock: "Technologies mentioned", unmatched: "Unmatched operators", matched: "In your accounts" },
   tags: { bvlos: "Beyond visual line of sight", multi_uas: "Multiple aircraft", over_people: "Over people", night: "Night", other: "Other" }, // 14 CFR 107 section titles
-  columns: { operator: "Operator", waiver: "Waiver number", regulations: "Regulations waived", issued: "Issued", expires: "Expiration date", account: "Account", technologies: "Technologies mentioned" },
+  columns: { operator: "Operator", waiver: "Waiver number", regulations: "Regulations waived", issued: "Issued", expires: "Expiration date", account: "Account", technologies: "Technologies mentioned", actions: "Actions" },
   viewCertificate: "View certificate", // the saved PDF text
   addFact: "Add as fact",
   addFactHint: "Records the waiver as a fact of the account, with the certificate's words as proof (Primary source).",
@@ -2108,7 +2111,7 @@ export const PARTNER_WORDS = {
   priorityRemoved: "Removed from the priority partner list.",
   description: "Partners from the Secura partners page and our CRM, with the events they attend.",
   partner: "Partner",
-  columns: { name: "Name", type: "Type", region: "Region", source: "Source", events: "Events", nextEvent: "Next event", edition: "Edition", role: "Role", people: "People", accounts: "Accounts", partner: "Partner" },
+  columns: { name: "Name", country: "Country", type: "Type", region: "Region", source: "Source", events: "Events", nextEvent: "Next event", edition: "Edition", role: "Role", people: "People", accounts: "Accounts", partner: "Partner" },
   types: { technology: "Technology", reseller: "Reseller", integrator: "System integrator", distributor: "Distributor", other: "Other" },
   sources: { website: "Website", crm: "CRM" },
   filters: { type: "Type", region: "Region", source: "Source", search: "Search", searchPlaceholder: "Partner name" },

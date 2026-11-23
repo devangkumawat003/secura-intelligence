@@ -40,6 +40,7 @@ export async function SkillsPanel() {
             {
               key: "name",
               header: "Name",
+              frozen: true,
               cell: (r) => (
                 <Stack gap={1}>
                   <b>{r.name}</b>
@@ -86,7 +87,7 @@ export async function SkillsPanel() {
             rowKey={(r) => r.id}
             rows={retired}
             columns={[
-              { key: "name", header: "Name", cell: (r) => r.name },
+              { key: "name", header: "Name", frozen: true, cell: (r) => r.name },
               { key: "version", header: "Version", align: "right", cell: (r) => `v${r.version}` },
               { key: "origin", header: "Source", cell: (r) => ORIGIN_WORDS[r.origin] ?? r.origin },
               { key: "actions", header: "Actions", cell: (r) => <SkillStatusButton id={r.id} status="live" label="Make live" /> },

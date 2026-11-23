@@ -116,12 +116,13 @@ describe("auto-accept rules over a case's account, as before the review", () => 
     expect(d.partC.get(cases[0]?.id ?? "")).toEqual({ accept: false, why: "already_known" });
   });
 
-  it("two strong pages of one origin count once (Likely); different origins → Verified", () => {
+  // Decision 28 (rule 9.1 v6): one Strong origin is enough, so a copy of the same origin also gives Verified.
+  it("two strong pages of one origin are one fact (Verified since decision 28); different origins → Verified", () => {
     const a = dock("p1", "strong");
     const b = dock("p2", "strong").map((c) => ({ ...c, page: c.page ? { ...c.page, originItemId: "p1" } : null }));
     const d = decide([...a, ...b]);
     expect(d.clusters).toHaveLength(1);
-    expect(d.clusters[0]?.wouldBe).toBe("likely");
+    expect(d.clusters[0]?.wouldBe).toBe("verified");
     const e = decide([...dock("p3", "strong"), ...dock("p4", "strong")]);
     expect(e.clusters[0]?.wouldBe).toBe("verified");
   });

@@ -79,3 +79,5 @@ Asked "How many accounts in Belgium have a verified DJI dock?", the Researcher o
 - A slow search is `ok: false` with plain words (`SEARCH_TOO_SLOW` + "use search_accounts then get_account"), never the database's message; the turn goes on. The stream's `onError` shows an invalid tool input as "This step was sent with input the tool does not take; the Researcher tries again."
 - `prompts/chat/v5.md` (draft) lists the exact kinds, says `k` is a number and to search narrower after a slow search. Live `chat-v2` is unchanged (gate); the tool descriptions carry the exact kinds to every prompt.
 - No Apollo tool, by design (decision 22); what one would take is in the report `docs/research/logs/remediation-2026-11-19/researcher-search-errors.md`.
+
+**Decision 30 (23 Nov 2026):** Settings › AI › Skills tables freeze the Name column. Note: `get_markets` / `count_accounts` descriptions still name the old Markets columns ("Accounts with known DJI Docks", "Competitor docks"); the Countries table now shows Verified DJI and Competitor.

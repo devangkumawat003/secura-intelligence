@@ -226,10 +226,14 @@ export async function listCampaigns(offset: number, limit: number): Promise<{ ro
     for (const p of data ?? []) playbooks.set(p.id, p.name);
   }
   const contactCounts = new Map<string, number>();
+  const accountSets = new Map<string, Set<string>>();
   if (campaigns.length) {
-    const { data, error } = await supabase.from("campaign_contact").select("campaign_id").in("campaign_id", campaigns.map((c) => c.id)).is("removed_at", null).limit(1000);
+    const { data, error } = await supabase.from("campaign_contact").select("campaign_id, account_id").in("campaign_id", campaigns.map((c) => c.id)).is("removed_at", null).limit(1000);
     if (error) fail("campaign contacts", error.message);
-    for (const r of data ?? []) contactCounts.set(r.campaign_id, (contactCounts.get(r.campaign_id) ?? 0) + 1);
+    for (const r of data ?? []) {
+      contactCounts.set(r.campaign_id, (contactCounts.get(r.campaign_id) ?? 0) + 1);
+      accountSets.set(r.campaign_id, (accountSets.get(r.campaign_id) ?? new Set<string>()).add(r.account_id));
+    }
   }
   const rows = await Promise.all(
     campaigns.map(async (c): Promise<CampaignRow> => {
@@ -242,6 +246,7 @@ export async function listCampaigns(offset: number, limit: number): Promise<{ ro
         audienceAccounts: await audienceAccountCount(audience).catch(() => null),
         playbook: c.playbook_id ? { id: c.playbook_id, name: playbooks.get(c.playbook_id) ?? "Playbook" } : null,
         contacts: contactCounts.get(c.id) ?? 0,
+        contactAccounts: accountSets.get(c.id)?.size ?? 0,
       };
     }),
   );

@@ -25,3 +25,5 @@
 - `scripts/research/load-partner-events.mts <docs/research/partners/<partner>-events.json>`: event editions (same join guard as `load-events-people.mts`), the partner's presence (organiser included) and its people's appearances, each word quote-checked.
 
 **Verify:** `npx vitest run src/modules/partners`; DB: `RUN_DB_TESTS=1 npx vitest run tests/db/s-local-58-partners.test.ts`.
+
+**Decision 30 (23 Nov 2026):** `/partners` freezes Name and shows **Country** as its own column (the partner account's `country_code`, `countryName`); the country no longer sits under the name. Sort unchanged (name). The partner record's Edition column is frozen.

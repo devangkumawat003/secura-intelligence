@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Banner, Button, EmptyState, PageHeader, Small, Stack, Tabs, kitStyles as k } from "@/shared/kit";
+import { Banner, Button, CellSub, DataTable, EmptyState, Muted, PageHeader, Small, Stack, Tabs, kitStyles as k, type Column } from "@/shared/kit";
 import { SectionCard } from "@/shared/ui/section-card";
 import { SetByLine } from "@/shared/ui/set-by-line";
 import { FEED_WORDS, DATA_SOURCE_WORDS } from "@/shared/ui/words";
@@ -86,6 +86,103 @@ export function FeedRow({ f, canManage, showAgency }: { f: FeedListRow; canManag
   );
 }
 
+/** On/off and Run now with the result line: the feeds table's Actions column. */
+function FeedActions({ f }: { f: FeedListRow }) {
+  const { run, isPending, message } = useCollectorAction();
+  return (
+    <Stack gap={1}>
+      <div className={k.row}>
+        <OnOff label={`${f.name} on or off`} checked={f.enabled} disabled={isPending} onChange={(on) => run(() => setFeedEnabledAction({ feedId: f.id, enabled: on }))} />
+        <Button disabled={!f.enabled || isPending} aria-busy={isPending} aria-label={`Run now: ${f.name}`} onClick={() => run(() => runFeedNowAction({ feedId: f.id }))}>
+          Run now
+        </Button>
+      </div>
+      <Message m={message} />
+    </Stack>
+  );
+}
+
+const C = FEED_WORDS.columns;
+
+/** Decision 30: one row per feed, the kit table (Dock Radar 2.0's pattern). */
+function feedColumns(canManage: boolean, showAgency: boolean): Column<FeedListRow>[] {
+  const cols: Column<FeedListRow>[] = [
+    {
+      key: "feed",
+      header: C.feed,
+      frozen: true,
+      width: "300px",
+      cell: (f) => (
+        <>
+          <Link href={`/research/feeds/${f.id}`} style={{ fontWeight: 500, overflowWrap: "anywhere" }}>
+            {f.name}
+          </Link>
+          {showAgency && f.accountId ? (
+            <CellSub>
+              <Link href={`/accounts/${f.accountId}`}>{f.accountName ?? "agency"}</Link>
+            </CellSub>
+          ) : null}
+        </>
+      ),
+    },
+    {
+      key: "type",
+      header: C.type,
+      cell: (f) => (
+        <>
+          {FEED_WORDS.kind[f.kind]}
+          <CellSub>{`every ${f.cadenceDays} day${f.cadenceDays === 1 ? "" : "s"}`}</CellSub>
+        </>
+      ),
+    },
+    {
+      key: "country",
+      header: C.country,
+      cell: (f) => (
+        <>
+          {f.country ?? <Muted>—</Muted>}
+          {f.language ? <CellSub>{f.language}</CellSub> : null}
+        </>
+      ),
+    },
+    {
+      key: "status",
+      header: C.status,
+      cell: (f) => (
+        <>
+          <FeedStatusBadge f={f} />
+          {f.lastRunError && f.lastRunStatus === "failed" ? (
+            <CellSub>
+              <span className={k.errorText}>{f.lastRunError}</span>
+            </CellSub>
+          ) : null}
+          {f.yieldFlag ? <CellSub>Low yield: consider switching off</CellSub> : null}
+        </>
+      ),
+    },
+    {
+      key: "week",
+      header: C.pagesWeek,
+      align: "right",
+      cell: (f) => (
+        <>
+          {f.pagesWeek}
+          {f.pagesUnreadable ? <CellSub>{`${f.pagesUnreadable} may not have saved properly`}</CellSub> : null}
+          {f.pagesNoise ? <CellSub>{`${f.pagesNoise} hidden as noise`}</CellSub> : null}
+        </>
+      ),
+    },
+    { key: "facts", header: C.withFacts, align: "right", cell: (f) => f.pagesWithFacts },
+    { key: "cost", header: C.costMonth, align: "right", cell: (f) => `$${f.costMonthUsd.toFixed(2)}` },
+  ];
+  if (canManage) cols.push({ key: "actions", header: C.actions, cell: (f) => <FeedActions f={f} /> });
+  return cols;
+}
+
+function FeedTable({ rows, canManage, showAgency = false, caption }: { rows: FeedListRow[]; canManage: boolean; showAgency?: boolean; caption: string }) {
+  return <DataTable caption={caption} columns={feedColumns(canManage, showAgency)} rows={rows} rowKey={(f) => f.id} minWidth={1100} />;
+}
+
 /** Research › Feeds. */
 export function FeedsView({ v, show, watches }: { v: FeedsPageView; show: "feeds" | "watches" | "hidden" | "runs" | "ask"; watches: FeedListRow[] }) {
   const { run, isPending, message } = useCollectorAction();
@@ -162,13 +259,7 @@ export function FeedsView({ v, show, watches }: { v: FeedsPageView; show: "feeds
               {rows.length === 0 ? (
                 <Small>{lane === "register" ? "No register feed yet. Create watches for every agency also creates one TED feed per country." : "No feed in this lane yet."}</Small>
               ) : (
-                <ul className={k.plainList}>
-                  {rows.map((f) => (
-                    <li key={f.id}>
-                      <FeedRow f={f} canManage={lane === "register" ? false : v.canManage} />
-                    </li>
-                  ))}
-                </ul>
+                <FeedTable rows={rows} canManage={lane === "register" ? false : v.canManage} caption={FEED_WORDS.lane[lane]} />
               )}
               {lane === "register" && (
                 <div className={k.row} style={{ gap: "var(--s2)" }}>
@@ -190,13 +281,7 @@ export function FeedsView({ v, show, watches }: { v: FeedsPageView; show: "feeds
           {watches.length === 0 ? (
             <EmptyState title="No watch yet">Create watches for every agency, then switch on a batch.</EmptyState>
           ) : (
-            <ul className={k.plainList}>
-              {watches.map((f) => (
-                <li key={f.id}>
-                  <FeedRow f={f} canManage={v.canManage} showAgency />
-                </li>
-              ))}
-            </ul>
+            <FeedTable rows={watches} canManage={v.canManage} showAgency caption="News alerts" />
           )}
         </SectionCard>
       )}
@@ -231,28 +316,57 @@ export function HiddenPagesView({ rows, total }: { rows: HiddenRowView[]; total:
       {rows.length === 0 ? (
         <Small>Nothing hidden.</Small>
       ) : (
-        <ul className={k.plainList}>
-          {rows.map((r) => (
-            <li key={r.id}>
-              <div className={k.row}>
-                <div className={k.stack} style={{ minWidth: 0, flex: "1 1 220px", gap: 2, overflowWrap: "anywhere" }}>
-                  <Link href={`/pages/${r.id}`}>{r.title}</Link>
-                  <Small>{`${r.feedName ?? "Added by a person"}${r.hint ? ` · looking for ${r.hint}` : ""}${r.judgeReason ? ` · ${r.judgeReason}` : ""}`}</Small>
-                </div>
-                <Small>{r.status === "to_read" ? (r.wordSort ? FEED_WORDS.wordSort[r.wordSort as keyof typeof FEED_WORDS.wordSort] : "Hidden") : FEED_WORDS.triage[r.status]}</Small>
-                {r.status !== "to_read" ? (
-                  <Button variant="text" disabled={isPending} onClick={() => run(() => triagePageAction({ itemId: r.id, status: "to_read" }))}>
+        <DataTable
+          caption="Hidden pages"
+          rows={rows}
+          rowKey={(r) => r.id}
+          minWidth={900}
+          columns={[
+            {
+              key: "page",
+              header: C.page,
+              frozen: true,
+              width: "360px",
+              cell: (r) => (
+                <>
+                  <Link href={`/pages/${r.id}`} style={{ overflowWrap: "anywhere" }}>
+                    {r.title}
+                  </Link>
+                  {r.judgeReason ? <CellSub>{r.judgeReason}</CellSub> : null}
+                </>
+              ),
+            },
+            {
+              key: "feed",
+              header: C.feed,
+              cell: (r) => (
+                <>
+                  {r.feedName ?? "Added by a person"}
+                  {r.hint ? <CellSub>{`looking for ${r.hint}`}</CellSub> : null}
+                </>
+              ),
+            },
+            {
+              key: "status",
+              header: C.triage,
+              cell: (r) => (r.status === "to_read" ? (r.wordSort ? FEED_WORDS.wordSort[r.wordSort as keyof typeof FEED_WORDS.wordSort] : "Hidden") : FEED_WORDS.triage[r.status]),
+            },
+            {
+              key: "actions",
+              header: C.actions,
+              cell: (r) =>
+                r.status !== "to_read" ? (
+                  <Button variant="text" disabled={isPending} aria-label={`Undo: ${r.title}`} onClick={() => run(() => triagePageAction({ itemId: r.id, status: "to_read" }))}>
                     Undo
                   </Button>
                 ) : (
-                  <Button variant="text" disabled={isPending} onClick={() => run(() => triagePageAction({ itemId: r.id, status: "added" }))}>
+                  <Button variant="text" disabled={isPending} aria-label={`Show in To do: ${r.title}`} onClick={() => run(() => triagePageAction({ itemId: r.id, status: "added" }))}>
                     Show in To do
                   </Button>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
+                ),
+            },
+          ]}
+        />
       )}
     </SectionCard>
   );

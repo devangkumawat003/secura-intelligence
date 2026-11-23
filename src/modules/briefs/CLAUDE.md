@@ -29,3 +29,5 @@
 - **Readiness on screen** (`getBrief` → `briefReadiness`) uses the same inputs as `set_brief_ready`; the Mark Ready button is disabled until it passes, and the RPC's hint is turned into the same plain message.
 - **UI:** `/briefs` list (status, stale, owner, next action, due; `?create=<leadId>` creates and redirects), `/briefs/[id]` editor (five TextAreas, path type, owner, next action, due date; Ready? card; the pack as text). `AccountBriefCard` on the account page.
 - **Test:** `tests/db/p7-leads-briefs.test.ts` (member cannot Ready; blank, missing owner, suppression, unverified job each refused by hint; frozen citations; stale; archived is final).
+
+**Decision 30 (23 Nov 2026):** `/briefs` is a kit `DataTable`: Account (frozen, opens the brief) · Champion · Status (Stale under) · Dock · Owner · Next action (due under) · Updated. `BriefsListPanel` reads `getDockSummaries` and renders `DockAtAccountCell` (new import: `@/modules/accounts/server`).

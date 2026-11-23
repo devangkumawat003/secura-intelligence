@@ -40,3 +40,5 @@
 
 ## Decision 30 (23 Nov 2026): one table pattern
 - Contacts list: Name (frozen) · Status · Title · Account (country under) · Dock (`DockAtAccountCell` from `@/modules/accounts/server`, with `getDockSummaries`) · Email · Role last confirmed · Next event.
+
+**Decision 30 (23 Nov 2026):** the Champions list (`ui/champions-list-view.tsx`) is a kit `DataTable` (Person frozen, job title / country / time since checked as `CellSub`). Rows are no longer clickable as a whole; the person's name is the link.

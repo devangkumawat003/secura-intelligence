@@ -2,7 +2,7 @@
 
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Checkbox, EmptyState, PageHeader, TableCard } from "@/shared/kit";
+import { Button, CellSub, Checkbox, DataTable, EmptyState, PageHeader } from "@/shared/kit";
 import k from "@/shared/kit/kit.module.css";
 import { HiddenCrmLine } from "@/modules/crm";
 import { AppLink } from "@/shared/ui/app-link";
@@ -86,92 +86,82 @@ function groupTitle(by: ChampionGroupBy, key: string, rows: ChampionListRow[]): 
   return "";
 }
 
-function ChampionsTable({ rows, title, isPending, onOpen }: { rows: ChampionListRow[]; title: string; isPending: boolean; onOpen: (href: string) => void }) {
+function ChampionsTable({ rows, title, isPending }: { rows: ChampionListRow[]; title: string; isPending: boolean }) {
+  // Decision 30: the kit table, Person frozen. The person's name is the link (rows are no longer clickable as a whole).
   return (
     <div aria-busy={isPending}>
       <p className={k.small} style={{ marginBottom: "var(--s2)" }}>
         <span className={k.num}>{title}</span>
       </p>
-      <TableCard>
-        <div className={k.tableWrap}>
-          <table className={k.table}>
-            <thead>
-              <tr>
-                <th scope="col">Person</th>
-                <th scope="col">Agency</th>
-                <th scope="col">Status</th>
-                <th scope="col">Part in the program</th>
-                <th scope="col">
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 4,
-                    }}
-                  >
-                    Buying role
-                    <FieldHelp field="Buying role" help={BUYING_ROLE_HELP} />
-                  </span>
-                </th>
-                <th scope="col">Level</th>
-                <th scope="col">Last checked in role</th>
-                <th scope="col">Owner</th>
-                <th scope="col">Added</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.id} onClick={() => r.person.id && onOpen(`/people/${r.person.id}`)} style={r.person.id ? { cursor: "pointer" } : undefined}>
-                  <td>
-                    <div className={c.stack} style={{ gap: 2 }}>
-                      {r.person.id ? (
-                        <AppLink href={`/people/${r.person.id}`} size="small">
-                          {r.person.name}
-                        </AppLink>
-                      ) : (
-                        <Muted>{r.person.name}</Muted>
-                      )}
-                      {r.jobTitle && <span className={k.small}>{r.jobTitle}</span>}
-                    </div>
-                  </td>
-                  <td>
-                    <div className={c.stack} style={{ gap: 2 }}>
-                      {r.agency.id ? (
-                        <AppLink href={`/accounts/${r.agency.id}`} size="small">
-                          {r.agency.name}
-                        </AppLink>
-                      ) : (
-                        <Muted>{r.agency.name}</Muted>
-                      )}
-                      {r.countryName && <span className={k.small}>{r.countryName}</span>}
-                    </div>
-                  </td>
-                  <td>
-                    <ChampionStatusBadge status={r.status} size="xsmall" />
-                  </td>
-                  <td>{r.championRole ? programRoleText(r.championRole) : <Muted>Not set</Muted>}</td>
-                  <td>{r.buyingRole ? buyingRoleText(r.buyingRole) : <Muted>Not set</Muted>}</td>
-                  <td>{r.level ? LEVEL_WORDS[r.level].label : <Muted>Not known</Muted>}</td>
-                  <td>
-                    {r.lastChecked ? (
-                      <div className={c.stack} style={{ gap: 2 }}>
-                        <span className={k.num}>{r.lastChecked}</span>
-                        <span className={k.small}>{r.lastCheckedAgo ?? ""}</span>
-                      </div>
-                    ) : (
-                      <Muted>Never</Muted>
-                    )}
-                  </td>
-                  <td>{r.ownerName ? r.ownerName : <Muted>No owner</Muted>}</td>
-                  <td>
-                    <span className={k.num}>{r.createdDate ?? "—"}</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </TableCard>
+      <DataTable<ChampionListRow>
+        caption="Champions"
+        rows={rows}
+        rowKey={(r) => r.id}
+        minWidth={1100}
+        columns={[
+          {
+            key: "person",
+            header: "Person",
+            frozen: true,
+            cell: (r) => (
+              <>
+                {r.person.id ? (
+                  <AppLink href={`/people/${r.person.id}`} size="small">
+                    {r.person.name}
+                  </AppLink>
+                ) : (
+                  <Muted>{r.person.name}</Muted>
+                )}
+                {r.jobTitle ? <CellSub>{r.jobTitle}</CellSub> : null}
+              </>
+            ),
+          },
+          {
+            key: "agency",
+            header: "Agency",
+            cell: (r) => (
+              <>
+                {r.agency.id ? (
+                  <AppLink href={`/accounts/${r.agency.id}`} size="small">
+                    {r.agency.name}
+                  </AppLink>
+                ) : (
+                  <Muted>{r.agency.name}</Muted>
+                )}
+                {r.countryName ? <CellSub>{r.countryName}</CellSub> : null}
+              </>
+            ),
+          },
+          { key: "status", header: "Status", cell: (r) => <ChampionStatusBadge status={r.status} size="xsmall" /> },
+          { key: "role", header: "Part in the program", cell: (r) => (r.championRole ? programRoleText(r.championRole) : <Muted>Not set</Muted>) },
+          {
+            key: "buying",
+            header: (
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                Buying role
+                <FieldHelp field="Buying role" help={BUYING_ROLE_HELP} />
+              </span>
+            ),
+            cell: (r) => (r.buyingRole ? buyingRoleText(r.buyingRole) : <Muted>Not set</Muted>),
+          },
+          { key: "level", header: "Level", cell: (r) => (r.level ? LEVEL_WORDS[r.level].label : <Muted>Not known</Muted>) },
+          {
+            key: "checked",
+            header: "Last checked in role",
+            cell: (r) =>
+              r.lastChecked ? (
+                <>
+                  <span className={k.num}>{r.lastChecked}</span>
+                  {r.lastCheckedAgo ? <CellSub>{r.lastCheckedAgo}</CellSub> : null}
+                </>
+              ) : (
+                <Muted>Never</Muted>
+              ),
+          },
+          { key: "owner", header: "Owner", cell: (r) => (r.ownerName ? r.ownerName : <Muted>No owner</Muted>) },
+          { key: "added", header: "Added", cell: (r) => <span className={k.num}>{r.createdDate ?? "—"}</span> },
+        ]}
+      />
     </div>
   );
 }
@@ -326,14 +316,13 @@ export function ChampionsListView({ result, params }: { result: ChampionListResu
       ) : (
         <div className={c.stack} style={{ gap: "var(--s5)" }}>
           {params.groupBy === "none"
-            ? groups.map((g) => <ChampionsTable key={g.key} rows={g.rows} title={`${range}, newest first`} isPending={isPending} onOpen={go} />)
+            ? groups.map((g) => <ChampionsTable key={g.key} rows={g.rows} title={`${range}, newest first`} isPending={isPending} />)
             : groups.map((g) => (
                 <ChampionsTable
                   key={g.key}
                   rows={g.rows}
                   title={`${groupTitle(params.groupBy, g.key, g.rows)}, ${g.rows.length} on this page`}
                   isPending={isPending}
-                  onOpen={go}
                 />
               ))}
           <div className={k.tableFoot} style={{ justifyContent: "center", gap: "var(--s4)" }}>

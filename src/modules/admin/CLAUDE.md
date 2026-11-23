@@ -47,3 +47,5 @@
 - Jobs board (`jobs-catalog.ts`): Web search shows `feed_agency_site` (the real gate in `feed_run_begin`) and `firecrawl`; Page reader shows the `reader` AI switch and `ai_extract` (the radar's reading lane); new cards Data quality checks (`data_checks`), AI quality check (`ai_quality`), AI drift check (`ai_drift`), Account scoring (`account_scoring`, no switch row). Words `V8_JOBS_WORDS.cards.*`, `switchNames` (never a raw job key on screen).
 - Status (`jobs-board.ts`): Off when any switch is off; a lane's last run ignores skipped rows (one feed's cooldown says nothing about the lane); a job's 'skipped' row is **Skipped** (new status word), except job_begin's "switched off" row once the switch is on again (Idle). Card errors pass `plainErrorText` (`@/shared/db-errors`).
 - Members: a failed pending-invites read says "Could not load the pending invites" instead of "No pending invites".
+
+**Decision 30 (23 Nov 2026):** Settings tables (AI agent, steps, scheduled jobs, members, invites, roles, auto-accept switches, Jobs recent runs, Audit log) freeze their first column; dated tables stay newest first.

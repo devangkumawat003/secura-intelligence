@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Checkbox, EmptyState, PageHeader, TableCard } from "@/shared/kit";
+import { Button, CellSub, Checkbox, DataTable, EmptyState, PageHeader } from "@/shared/kit";
 import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { DoneCard } from "@/shared/ui/done-card";
@@ -236,89 +236,82 @@ export function BlockedListView({ result, params }: { result: BlockListResult; p
           <p className={k.small} style={{ marginBottom: "var(--s2)" }}>
             <span className={k.num}>{`${range}, newest first`}</span>
           </p>
-          <TableCard>
-            <div className={k.tableWrap}>
-              <table className={k.table}>
-                <thead>
-                  <tr>
-                    <th scope="col">What</th>
-                    <th scope="col">Strength</th>
-                    <th scope="col">Why</th>
-                    <th scope="col">Note</th>
-                    <th scope="col">Blocked by</th>
-                    <th scope="col">When</th>
-                    <th scope="col">Came back</th>
-                    <th scope="col" aria-label="Actions" />
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => {
-                    const href = blockTargetHref(r);
-                    const undone = r.undoneAt !== null;
-                    return (
-                      <tr key={r.id}>
-                        <td>
-                          <div className={b.stack} style={{ gap: 2 }}>
-                            {href ? (
-                              <AppLink href={href} size="small">
-                                {r.label}
-                              </AppLink>
-                            ) : (
-                              <b>{r.label}</b>
-                            )}
-                            <span className={k.small}>{kindText(r)}</span>
-                          </div>
-                        </td>
-                        <td>
-                          {undone ? (
-                            <Muted>Unblocked</Muted>
-                          ) : (
-                            <span className={r.strength === "never" ? b.danger : undefined} style={{ fontWeight: 500 }}>
-                              {BLOCK_STRENGTH_WORDS[r.strength].label}
-                            </span>
-                          )}
-                        </td>
-                        <td>{reasonWord(r.reason)}</td>
-                        <td>{r.note ? r.note : <Muted>—</Muted>}</td>
-                        <td>{r.blockedByName ? r.blockedByName : <Muted>Someone</Muted>}</td>
-                        <td>
-                          <div className={b.stack} style={{ gap: 2 }}>
-                            <Num>{formatDay(r.blockedAt) ?? "—"}</Num>
-                            {undone && (
-                              <span className={k.small}>{`Unblocked${r.undoneByName ? ` by ${r.undoneByName}` : ""} on ${formatDay(r.undoneAt) ?? "—"}`}</span>
-                            )}
-                          </div>
-                        </td>
-                        <td>
-                          {r.hitCount === 0 ? (
-                            <Muted>Not yet</Muted>
-                          ) : (
-                            <div className={b.stack} style={{ gap: 2 }}>
-                              <Num>{`${r.hitCount} ${r.hitCount === 1 ? "time" : "times"}`}</Num>
-                              <span className={k.small}>{`last ${formatDay(r.lastHitAt) ?? "—"}`}</span>
-                            </div>
-                          )}
-                        </td>
-                        <td>
-                          {undone ? null : (
-                            <Button
-                              variant="text"
-                              disabled={busyId !== null}
-                              aria-busy={busyId === r.id}
-                              aria-label={`Unblock ${r.label}`}
-                              onClick={() => unblock(r)}
-                            >
-                              Unblock
-                            </Button>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </TableCard>
+          {/* Decision 30: the kit table, What frozen; newest first. */}
+          <DataTable<BlockRow>
+            caption="Blocked"
+            rows={rows}
+            rowKey={(r) => r.id}
+            columns={[
+              {
+                key: "what",
+                header: "What",
+                frozen: true,
+                cell: (r) => {
+                  const href = blockTargetHref(r);
+                  return (
+                    <>
+                      {href ? (
+                        <AppLink href={href} size="small">
+                          {r.label}
+                        </AppLink>
+                      ) : (
+                        <b>{r.label}</b>
+                      )}
+                      <CellSub>{kindText(r)}</CellSub>
+                    </>
+                  );
+                },
+              },
+              {
+                key: "strength",
+                header: "Strength",
+                cell: (r) =>
+                  r.undoneAt !== null ? (
+                    <Muted>Unblocked</Muted>
+                  ) : (
+                    <span className={r.strength === "never" ? b.danger : undefined} style={{ fontWeight: 500 }}>
+                      {BLOCK_STRENGTH_WORDS[r.strength].label}
+                    </span>
+                  ),
+              },
+              { key: "why", header: "Why", cell: (r) => reasonWord(r.reason) },
+              { key: "note", header: "Note", cell: (r) => (r.note ? r.note : <Muted>—</Muted>) },
+              { key: "by", header: "Blocked by", cell: (r) => (r.blockedByName ? r.blockedByName : <Muted>Someone</Muted>) },
+              {
+                key: "when",
+                header: "When",
+                cell: (r) => (
+                  <>
+                    <Num>{formatDay(r.blockedAt) ?? "—"}</Num>
+                    {r.undoneAt !== null ? <CellSub>{`Unblocked${r.undoneByName ? ` by ${r.undoneByName}` : ""} on ${formatDay(r.undoneAt) ?? "—"}`}</CellSub> : null}
+                  </>
+                ),
+              },
+              {
+                key: "cameBack",
+                header: "Came back",
+                cell: (r) =>
+                  r.hitCount === 0 ? (
+                    <Muted>Not yet</Muted>
+                  ) : (
+                    <>
+                      <Num>{`${r.hitCount} ${r.hitCount === 1 ? "time" : "times"}`}</Num>
+                      <CellSub>{`last ${formatDay(r.lastHitAt) ?? "—"}`}</CellSub>
+                    </>
+                  ),
+              },
+              {
+                key: "actions",
+                header: <span className={k.visuallyHidden}>Actions</span>,
+                cell: (r) =>
+                  r.undoneAt !== null ? null : (
+                    <Button variant="text" disabled={busyId !== null} aria-busy={busyId === r.id} aria-label={`Unblock ${r.label}`} onClick={() => unblock(r)}>
+                      Unblock
+                    </Button>
+                  ),
+              },
+            ]}
+          />
           {pageCount > 1 && (
             <div className={k.tableFoot} style={{ justifyContent: "center", gap: "var(--s4)" }}>
               <Button

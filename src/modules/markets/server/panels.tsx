@@ -7,6 +7,7 @@ import {
   Banner,
   Breadcrumb,
   Card,
+  CellSub,
   DataTable,
   Disclosure,
   EvidenceLine,
@@ -33,6 +34,9 @@ import {
   EUROPE_TILES,
   formatDay,
   listParams,
+  parseSort,
+  sortRows,
+  tableSort,
   type Column,
   type Tile,
 } from "@/shared/kit";
@@ -77,6 +81,7 @@ const MARKET_TABS = [
 const inEurope = (rows: CountryMarketRow[]) => rows.filter((r) => r.code in EUROPE_TILES);
 
 const priorityWord = (p: CountryMarketRow["priority"]) => PRIORITY_WORDS[p];
+const PRIORITY_RANK: Record<CountryMarketRow["bucket"], number> = { high: 0, medium: 1, low: 2, no_dock: 3 };
 const tone = (r: CountryMarketRow): Tile["tone"] => (r.bucket === "no_dock" ? "none" : r.priority);
 
 const chineseRuleWord = (r: CountryMarketRow) => (r.chineseRuleLevel ? (r.chineseRuleLabel ?? RULE_LEVEL_WORDS[r.chineseRuleLevel].label) : NO_RULE_FOUND);
@@ -101,33 +106,63 @@ export async function MarketsCountriesPanel({ searchParams }: { searchParams: Pr
   const view = lp.get("view") as View;
   const count = (b: (typeof VIEWS)[number]) => scoped.filter((r) => r.bucket === b).length;
   const withDock = scoped.filter((r) => r.bucket !== "no_dock");
-  const rows = view === "all" ? scoped : (VIEWS as readonly string[]).includes(view) ? scoped.filter((r) => r.bucket === view) : withDock;
+  const filtered = view === "all" ? scoped : (VIEWS as readonly string[]).includes(view) ? scoped.filter((r) => r.bucket === view) : withDock;
+  // Decision 30: one table pattern; sorted by Accounts with a dock unless a header was clicked (ties keep Priority order).
+  const sortValue: Record<string, (r: CountryMarketRow) => string | number> = {
+    country: (r) => r.name,
+    priority: (r) => PRIORITY_RANK[r.bucket],
+    accounts: (r) => r.accounts,
+    dock: (r) => r.accountsWithDock,
+    dji: (r) => r.djiVerified,
+    maker: (r) => r.makerNotNamed,
+    comp: (r) => r.competitor,
+    tenders: (r) => r.openDockTenders,
+    china: (r) => (r.chineseRuleLevel ? chineseRuleWord(r) : ""),
+  };
+  const sortState = parseSort(lp, Object.keys(sortValue), { key: "dock", dir: "desc" });
+  const sortBy = sortValue[sortState.key] ?? sortValue.dock;
+  const rows = sortBy ? sortRows(filtered, sortBy, sortState.dir) : filtered;
   const shown = rows.slice(lp.offset, lp.offset + lp.pageSize);
   const exportHref = `/markets/export${view ? `?view=${view}` : ""}`;
 
-  // Owner, 18 Nov 2026: plain numbers (no bars), Priority as one clear mark, the Why column wide enough to read.
+  // Owner, 18 Nov 2026: plain numbers (no bars), Priority as one clear mark. Decision 30: the Country column is
+  // frozen with the region under it; the Why text lives on the country's record (its status line), not in the table.
   // Override priority lives on the country page (one button there), not on every row.
   const count0 = (n: number) => (n > 0 ? <Num>{n}</Num> : <Muted>0</Muted>);
   const columns: Column<CountryMarketRow>[] = [
-    { key: "country", header: "Country", width: "14%", cell: (r) => <TextLink href={`/countries/${r.code}`}>{r.name}</TextLink> },
+    {
+      key: "country",
+      header: "Country",
+      frozen: true,
+      sortFirst: "asc",
+      cell: (r) => (
+        <>
+          <TextLink href={`/countries/${r.code}`}>{r.name}</TextLink>
+          {r.region ? <CellSub>{r.region}</CellSub> : null}
+        </>
+      ),
+    },
     {
       key: "priority",
       header: "Priority",
       help: PW.calculatedHelp,
+      sortFirst: "asc",
       cell: (r) => (
         <Stack gap={1}>
           <span style={{ whiteSpace: "nowrap" }}>{r.priority === "high" ? <PriorityPill label={priorityWord(r.priority)} /> : priorityWord(r.priority)}</span>
-          {r.override ? <Small>{setByHandNote(r)}</Small> : null}
+          {r.override ? <CellSub>{setByHandNote(r)}</CellSub> : null}
         </Stack>
       ),
     },
-    { key: "dock", header: "Accounts with a dock", align: "right", help: "Agencies with any dock on a saved page, each counted once.", cell: (r) => count0(r.accountsWithDock) },
-    { key: "dji", header: "Accounts with known DJI Docks", align: "right", cell: (r) => count0(r.djiVerified + r.djiNotVerified) },
-    { key: "comp", header: "Competitor docks", align: "right", cell: (r) => count0(r.competitor) },
-    { key: "tenders", header: "Open dock tenders", align: "right", cell: (r) => count0(r.openDockTenders) },
+    { key: "accounts", header: "Accounts", align: "right", sortFirst: "desc", cell: (r) => count0(r.accounts) },
+    { key: "dock", header: "Accounts with a dock", align: "right", sortFirst: "desc", help: "Agencies with any dock on a saved page, each counted once.", cell: (r) => count0(r.accountsWithDock) },
+    { key: "dji", header: "Verified DJI", align: "right", sortFirst: "desc", cell: (r) => count0(r.djiVerified) },
+    { key: "maker", header: "Maker not named", align: "right", sortFirst: "desc", cell: (r) => count0(r.makerNotNamed) },
+    { key: "comp", header: "Competitor", align: "right", sortFirst: "desc", cell: (r) => count0(r.competitor) },
+    { key: "tenders", header: "Open dock tenders", align: "right", sortFirst: "desc", cell: (r) => count0(r.openDockTenders) },
     { key: "china", header: "Rules on Chinese drones", cell: (r) => (r.chineseRuleLevel ? chineseRuleWord(r) : <Muted>{chineseRuleWord(r)}</Muted>) },
-    { key: "why", header: "Why", width: "30%", cell: (r) => <span style={{ fontSize: "var(--fs-small)", lineHeight: "var(--lh-small)" }}>{r.why}</span> },
   ];
+  const sortedByLabel = columns.find((c) => c.key === sortState.key)?.header ?? "Accounts with a dock";
 
   const tiles: Tile[] = all.map((r) => ({
     code: r.code,
@@ -175,23 +210,26 @@ export async function MarketsCountriesPanel({ searchParams }: { searchParams: Pr
           columns={columns}
           rows={shown}
           rowKey={(r) => r.code}
+          sort={tableSort(lp, sortState)}
+          minWidth={1100}
           foot={
             <>
               <span>
-                {view === "" ? `${withDock.length} countries with a dock agency; the ${count("no_dock")} without one are grey on the map · sorted by Priority` : `sorted by Priority`}
+                {view === "" ? `${withDock.length} countries with a dock agency; the ${count("no_dock")} without one are grey on the map · sorted by ${String(sortedByLabel)}` : `sorted by ${String(sortedByLabel)}`}
               </span>
               <Pager page={lp.page} pageSize={lp.pageSize} total={rows.length} hrefFor={(p) => lp.href({ page: p })} />
             </>
           }
           howToRead={[
-            { term: "Country", text: "Opens the country's record, with its rules, buying process and sources." },
-            { term: "Priority", text: "High: 2 or more Verified DJI docks and no binding rule against Chinese drones. Medium: at least 1 DJI dock and no ban for police or fire. Low: everything else. A priority set by hand says so, with the calculated one next to it; change it on the country's record." },
+            { term: "Country", text: "Opens the country's record, with its rules, buying process and sources. The grey line is its region." },
+            { term: "Priority", text: "High: 2 or more Verified DJI docks and no binding rule against Chinese drones. Medium: at least 1 DJI dock and no ban for police or fire. Low: everything else. A priority set by hand says so, with the calculated one next to it; change it on the country's record. The facts that set the priority are on the country's record." },
+            { term: "Accounts", text: "Accounts in this country (on the DFR or SSP tab, only that side's)." },
             { term: "Accounts with a dock", text: "Agencies with any dock on a saved page, each counted once." },
-            { term: "Accounts with known DJI Docks", text: "Agencies whose dock maker is DJI on a page, Verified or not yet. A DJI dock-only aircraft (Matrice 3D/3TD, 4D/4TD, 5TD) counts as a DJI dock." },
-            { term: "Competitor docks", text: "Agencies with a dock from another maker, such as Skydio." },
+            { term: "Verified DJI", text: "Accounts with a Verified DJI dock. A DJI dock-only aircraft (Matrice 3D/3TD, 4D/4TD, 5TD) counts as a DJI dock." },
+            { term: "Maker not named", text: "Accounts with a dock whose maker no page names." },
+            { term: "Competitor", text: "Accounts with a dock from another maker, such as Skydio." },
             { term: "Open dock tenders", text: "Public tenders for docks with no winner yet." },
             { term: "Rules on Chinese drones", text: "Advice: guidance only. Review: the government is reviewing it. Restriction: a binding rule limits use in some cases. Ban: police or fire may not use them. None found: no rule on a saved page." },
-            { term: "Why", text: "The facts that set the priority." },
           ]}
         />
       </Section>
@@ -289,7 +327,7 @@ export async function MarketsMessagingPanel({ searchParams }: { searchParams: Pr
   const matrix = await getMessagingMatrix(rows.map((r) => ({ code: r.code, name: r.name })));
   const editing = editOn ? { playbooks: matrix.playbooks.map((p) => ({ value: p.id, label: p.status === "ready" ? p.name : `${p.name} (Draft)` })) } : null;
   const columns: Column<CountryMarketRow>[] = [
-    { key: "country", header: "Country", cell: (r) => <TextLink href={`/countries/${r.code}`}><b>{r.name}</b></TextLink> },
+    { key: "country", header: "Country", frozen: true, cell: (r) => <TextLink href={`/countries/${r.code}`}><b>{r.name}</b></TextLink> },
     ...MARKET_SEGMENTS.map((seg) => ({
       key: seg,
       header: SEGMENT_WORDS[seg],
@@ -334,7 +372,7 @@ export async function MarketsReportsPanel() {
   const reports = await getMarketReports();
   type R = (typeof reports)[number];
   const columns: Column<R>[] = [
-    { key: "name", header: "Report", cell: (r) => r.name },
+    { key: "name", header: "Report", frozen: true, cell: (r) => r.name },
     { key: "covers", header: "Covers", cell: (r) => r.covers },
     {
       key: "built",

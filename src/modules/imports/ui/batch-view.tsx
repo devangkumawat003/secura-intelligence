@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Banner, Breadcrumb, Button, EmptyState, kitStyles as k, TableCard } from "@/shared/kit";
+import { Banner, Breadcrumb, Button, CellSub, DataTable, EmptyState, kitStyles as k, type Column } from "@/shared/kit";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
 import { ConfirmWithReasonModal } from "@/shared/ui/confirm-with-reason-modal";
 import { DoneCard } from "@/shared/ui/done-card";
@@ -244,13 +244,19 @@ export function ImportBatchView({
         <>
           <div key={tableKey} aria-busy={isPending}>
             <p className={k.small}>{`${range} · in file order`}</p>
-            <TableCard>
-              <div className={k.tableWrap}>
-                <table className={k.table}>
-                  <thead>
-                    <tr>
-                      {closed ? null : (
-                        <th scope="col" style={{ width: 44 }}>
+            {/* Decision 30: the kit table; the tick, Line and Agency stay frozen while it scrolls. */}
+            <DataTable<ImportRowView>
+              caption="Import rows"
+              rows={rows}
+              rowKey={(r) => r.id}
+              columns={[
+                ...(closed
+                  ? []
+                  : [
+                      {
+                        key: "tick",
+                        frozen: 44,
+                        header: (
                           <label className={k.cb}>
                             <input
                               type="checkbox"
@@ -260,111 +266,93 @@ export function ImportBatchView({
                               onChange={() => setSelected(allTicked ? new Set() : new Set(approvableOnPage.map((r) => r.id)))}
                             />
                           </label>
-                        </th>
-                      )}
-                      <th scope="col">Line</th>
-                      <th scope="col">Agency</th>
-                      <th scope="col">State</th>
-                      <th scope="col">What we found</th>
-                      <th scope="col">
-                        <span className={k.visuallyHidden}>Actions</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((r) => {
-                      const word = PREVIEW_STATE_WORDS[r.state];
-                      return (
-                        <tr key={r.id}>
-                          {closed ? null : (
-                            <td>
-                              {isApprovable(r) ? (
-                                <label className={k.cb}>
-                                  <input
-                                    type="checkbox"
-                                    aria-label={`Select ${r.name ?? `line ${r.rowNumber}`}`}
-                                    checked={selected.has(r.id)}
-                                    onChange={() => toggle(r.id)}
-                                  />
-                                </label>
-                              ) : null}
-                            </td>
+                        ),
+                        cell: (r: ImportRowView) =>
+                          isApprovable(r) ? (
+                            <label className={k.cb}>
+                              <input type="checkbox" aria-label={`Select ${r.name ?? `line ${r.rowNumber}`}`} checked={selected.has(r.id)} onChange={() => toggle(r.id)} />
+                            </label>
+                          ) : null,
+                      } satisfies Column<ImportRowView>,
+                    ]),
+                { key: "line", header: "Line", frozen: 72, cell: (r) => <span className={k.num}>{String(r.rowNumber)}</span> },
+                {
+                  key: "agency",
+                  header: "Agency",
+                  frozen: true,
+                  cell: (r) =>
+                    r.state === "invalid" ? (
+                      <span className={k.small} style={{ overflowWrap: "anywhere" }}>
+                        {rawLine(r) || "Empty row"}
+                      </span>
+                    ) : (
+                      <>
+                        <b>{r.name ?? "—"}</b>
+                        {r.nativeName ? <CellSub>{r.nativeName}</CellSub> : null}
+                        <CellSub>{details(r)}</CellSub>
+                        <ParentLine row={r} />
+                      </>
+                    ),
+                },
+                { key: "state", header: "State", cell: (r) => PREVIEW_STATE_WORDS[r.state].label },
+                { key: "found", header: "What we found", cell: (r) => <FoundCell row={r} /> },
+                {
+                  key: "actions",
+                  header: <span className={k.visuallyHidden}>Actions</span>,
+                  cell: (r) => (
+                    <>
+                      {!closed && isOpen(r) && (
+                        <div className={k.row} style={{ gap: "var(--s2)", flexWrap: "nowrap" }}>
+                          {r.state === "review" && r.matchAccountId && (
+                            <Button
+                              aria-busy={busy === `${r.id}:match`}
+                              disabled={busy !== null}
+                              aria-label={`Match ${r.name ?? ""} to ${r.matchName ?? "the agency we have"}`}
+                              onClick={() =>
+                                run(`${r.id}:match`, () =>
+                                  decideImportRowAction({
+                                    rowId: r.id,
+                                    decision: "match",
+                                  }),
+                                )
+                              }
+                            >
+                              Match
+                            </Button>
                           )}
-                          <td className={k.num}>{String(r.rowNumber)}</td>
-                          <td>
-                            {r.state === "invalid" ? (
-                              <span className={k.small} style={{ overflowWrap: "anywhere" }}>
-                                {rawLine(r) || "Empty row"}
-                              </span>
-                            ) : (
-                              <div className={k.stack} style={{ gap: 2 }}>
-                                <b>{r.name ?? "—"}</b>
-                                {r.nativeName && <span className={k.small}>{r.nativeName}</span>}
-                                <span className={k.small}>{details(r)}</span>
-                                <ParentLine row={r} />
-                              </div>
-                            )}
-                          </td>
-                          <td>{word.label}</td>
-                          <td>
-                            <FoundCell row={r} />
-                          </td>
-                          <td>
-                            {!closed && isOpen(r) && (
-                              <div className={k.row} style={{ gap: "var(--s2)", flexWrap: "nowrap" }}>
-                                {r.state === "review" && r.matchAccountId && (
-                                  <Button
-                                    aria-busy={busy === `${r.id}:match`}
-                                    disabled={busy !== null}
-                                    aria-label={`Match ${r.name ?? ""} to ${r.matchName ?? "the agency we have"}`}
-                                    onClick={() =>
-                                      run(`${r.id}:match`, () =>
-                                        decideImportRowAction({
-                                          rowId: r.id,
-                                          decision: "match",
-                                        }),
-                                      )
-                                    }
-                                  >
-                                    Match
-                                  </Button>
-                                )}
-                                {r.state !== "new" && (
-                                  <Button
-                                    variant="text"
-                                    disabled={busy !== null}
-                                    aria-label={`Add ${r.name ?? ""} as a new agency`}
-                                    onClick={() => setNewFor(r)}
-                                  >
-                                    New
-                                  </Button>
-                                )}
-                                <Button
-                                  variant="text"
-                                  aria-busy={busy === `${r.id}:skip`}
-                                  disabled={busy !== null}
-                                  aria-label={`Skip ${r.name ?? ""}`}
-                                  onClick={() =>
-                                    run(`${r.id}:skip`, () =>
-                                      decideImportRowAction({
-                                        rowId: r.id,
-                                        decision: "skip",
-                                      }),
-                                    )
-                                  }
-                                >
-                                  Skip
-                                </Button>
-                              </div>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </TableCard>
+                          {r.state !== "new" && (
+                            <Button
+                              variant="text"
+                              disabled={busy !== null}
+                              aria-label={`Add ${r.name ?? ""} as a new agency`}
+                              onClick={() => setNewFor(r)}
+                            >
+                              New
+                            </Button>
+                          )}
+                          <Button
+                            variant="text"
+                            aria-busy={busy === `${r.id}:skip`}
+                            disabled={busy !== null}
+                            aria-label={`Skip ${r.name ?? ""}`}
+                            onClick={() =>
+                              run(`${r.id}:skip`, () =>
+                                decideImportRowAction({
+                                  rowId: r.id,
+                                  decision: "skip",
+                                }),
+                              )
+                            }
+                          >
+                            Skip
+                          </Button>
+                        </div>
+                      )}
+                    </>
+                  ),
+                },
+              ]}
+            />
           </div>
           {pageCount > 1 && (
             <div className={k.row} style={{ justifyContent: "center", gap: "var(--s5)" }}>

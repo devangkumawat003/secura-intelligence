@@ -1,14 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Button, EmptyState, LinkButton } from "@/shared/kit";
+import { Button, CellSub, DataTable, EmptyState, LinkButton, Muted, Pager, type Column } from "@/shared/kit";
 import k from "@/shared/kit/kit.module.css";
-import { Card } from "@/shared/ui/card";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
-import type { SavedPagesResult } from "../../server/pages/types";
+import { V7_ACCOUNT_WORDS } from "@/shared/ui/words";
+import type { SavedPageRow, SavedPagesResult } from "../../server/pages/types";
 import e from "../evidence.module.css";
-import { DERIVATION_LABELS, TIER_HELP, TIER_LABELS, pageByline } from "./labels";
+import { DERIVATION_LABELS, TIER_HELP, TIER_LABELS, formatDay, shortUrl } from "./labels";
+
+const W = V7_ACCOUNT_WORDS;
 
 /** `/pages` header. */
 export function SavedPagesHeader() {
@@ -33,11 +34,61 @@ function pagesHref(nextPage: number, q: string): string {
   return qs ? `/pages?${qs}` : "/pages";
 }
 
+/** Decision 30: one row per saved page, the kit table (Dock Radar 2.0's pattern). */
+const COLUMNS: Column<SavedPageRow>[] = [
+  {
+    key: "page",
+    header: W.sourceColumns.page,
+    frozen: true,
+    width: "360px",
+    cell: (r) => <PageTitleLink title={r.title} url={r.url} href={`/pages/${r.id}`} size="medium" />,
+  },
+  {
+    key: "publisher",
+    header: W.sourceColumns.publisher,
+    cell: (r) => <span style={{ overflowWrap: "anywhere" }}>{r.publisher ?? shortUrl(r.url)}</span>,
+  },
+  {
+    key: "kind",
+    header: W.sourceColumns.kind,
+    cell: (r) => (
+      <>
+        {r.tier ? <span title={TIER_HELP[r.tier]}>{TIER_LABELS[r.tier]}</span> : <Muted>—</Muted>}
+        {r.derivation ? <CellSub>{DERIVATION_LABELS[r.derivation]}</CellSub> : null}
+      </>
+    ),
+  },
+  {
+    key: "published",
+    header: W.sourceColumns.published,
+    help: W.publishedHelp,
+    cell: (r) => (r.publishDate ? <span style={{ whiteSpace: "nowrap" }}>{formatDay(r.publishDate)}</span> : <Muted>{W.noPublishDate}</Muted>),
+  },
+  {
+    key: "saved",
+    header: W.sourceColumns.saved,
+    cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{formatDay(r.fetchedAt) ?? "—"}</span>,
+  },
+  {
+    key: "facts",
+    header: "Facts",
+    align: "right",
+    cell: (r) =>
+      r.mentionCount + r.evidenceCount === 0 ? (
+        <Muted>Not read yet</Muted>
+      ) : (
+        <>
+          {plural(r.evidenceCount, "fact")}
+          <CellSub>{plural(r.mentionCount, "name")}</CellSub>
+        </>
+      ),
+  },
+];
+
 /** All saved pages (latest version of each address), newest first, with search. */
 export function SavedPagesList({ result }: { result: SavedPagesResult }) {
   const router = useRouter();
   const { rows, total, page, pageSize, q } = result;
-  const pages = Math.max(1, Math.ceil(total / pageSize));
   const go = (nextPage: number, nextQ = q) => router.push(pagesHref(nextPage, nextQ));
 
   return (
@@ -68,46 +119,14 @@ export function SavedPagesList({ result }: { result: SavedPagesResult }) {
           {q ? `Nothing matches "${q}".` : "Add a page from To do to start."}
         </EmptyState>
       ) : (
-        <>
-          <span className={`${k.small} ${k.num}`}>{`${(page - 1) * pageSize + 1}–${(page - 1) * pageSize + rows.length} of ${total}, newest first`}</span>
-          <section className={k.stack} style={{ gap: "var(--s2)" }}>
-            {rows.map((r) => {
-              const unread = r.mentionCount + r.evidenceCount === 0;
-              return (
-                <Card key={r.id}>
-                  <div className={e.meta} style={{ alignItems: "center" }}>
-                    <div style={{ flex: "1 1 240px", minWidth: 0 }}>
-                      <PageTitleLink title={r.title} url={r.url} href={`/pages/${r.id}`} size="medium" />
-                    </div>
-                    {r.tier ? (
-                      <span className={k.small} title={TIER_HELP[r.tier]}>
-                        {TIER_LABELS[r.tier]}
-                      </span>
-                    ) : null}
-                    {r.derivation ? <span className={k.small}>{DERIVATION_LABELS[r.derivation]}</span> : null}
-                    <span className={k.small}>{unread ? "Not read yet" : `${plural(r.mentionCount, "name")}, ${plural(r.evidenceCount, "fact")}`}</span>
-                  </div>
-                  <span className={k.small}>{pageByline(r)}</span>
-                </Card>
-              );
-            })}
-          </section>
-          {pages > 1 ? (
-            <div className={e.actions} style={{ justifyContent: "center" }}>
-              {page > 1 ? (
-                <Link className={k.textBtn} href={pagesHref(page - 1, q)}>
-                  Previous
-                </Link>
-              ) : null}
-              <span className={`${k.small} ${k.num}`}>{`page ${page} of ${pages}`}</span>
-              {page < pages ? (
-                <Link className={k.textBtn} href={pagesHref(page + 1, q)}>
-                  Next
-                </Link>
-              ) : null}
-            </div>
-          ) : null}
-        </>
+        <DataTable
+          caption="Saved pages"
+          columns={COLUMNS}
+          rows={rows}
+          rowKey={(r) => r.id}
+          minWidth={960}
+          foot={<Pager page={page} pageSize={pageSize} total={total} hrefFor={(p) => pagesHref(p, q)} sortNote="newest first" />}
+        />
       )}
     </div>
   );

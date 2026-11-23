@@ -33,3 +33,5 @@
 **Known DB gap:** a Never website's `hit_count` is bumped right before `add_source_item` raises, so the raise rolls the count back; Never website refusals are not counted yet (needs a migration change).
 
 **S-local-16b (1 Nov 2026):** `block_list.country_code`. A name-spelling block made from a mention carries its country (`BlockTarget.country`, `block_thing(p_country)`); an account block takes the account's country. `find_mention_block(kind, text, target, country)` matches names and aliases only in that country (a block with no country, or a mention with no country, still matches). Test: `tests/db/country-scope.test.ts`.
+
+**Decision 30 (23 Nov 2026):** the Blocked list (`ui/blocked-list-view.tsx`) is a kit `DataTable` (What frozen, kind / unblocked / last came back as `CellSub`), newest first; Unblock unchanged.

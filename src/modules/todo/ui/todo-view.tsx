@@ -2,11 +2,12 @@
 
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { EmptyState, LinkButton } from "@/shared/kit";
+import { DataTable, EmptyState, LinkButton, type Column } from "@/shared/kit";
 import k from "@/shared/kit/kit.module.css";
 import { HiddenCrmLine, type CrmSystem } from "@/modules/crm";
 import { AppLink } from "@/shared/ui/app-link";
-import { Card } from "@/shared/ui/card";
+import { INBOX_WORDS, PRIORITY_WORDS, SUGGESTION_WORDS, V7_ACCOUNT_WORDS } from "@/shared/ui/words";
+import { REVIEW_COUNT_WORDS } from "@/shared/ui/words-review-counts";
 import { ALL_ITEMS, TODO_INTRO, TODO_PREVIEW_LIMIT, TODO_STEPS, type ReviewQueueRow, type TodoStep, type TodoStepMode } from "./steps";
 import t from "./todo.module.css";
 
@@ -149,11 +150,14 @@ export function AgenciesWithChanges({
   hiddenCount = 0,
   hiddenSystems = [],
   showCrm = false,
+  dockCells,
 }: {
   rows: readonly ReviewQueueRow[];
   hiddenCount?: number;
   hiddenSystems?: readonly CrmSystem[];
   showCrm?: boolean;
+  /** Decision 30: "Dock at account" cells rendered on the server (accounts' `DockAtAccountCell`), by account id. */
+  dockCells?: Readonly<Record<string, ReactNode>>;
 }) {
   const hiddenLine = (
     <HiddenCrmLine
@@ -175,28 +179,39 @@ export function AgenciesWithChanges({
   return (
     <div className={k.stack} style={{ gap: "var(--s3)" }}>
       {hiddenLine}
-      {rows.map((r) => {
-        const href = `/accounts/${r.accountId}/review`;
-        const country = countryName(r.country);
-        return (
-          <Card key={r.accountId}>
-            <div className={k.row} style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "var(--s4)" }}>
-              <div className={t.grow}>
-                <AppLink href={href}>{r.name}</AppLink>
-                <span className={t.meta}>
-                  {country ? <span className={k.small}>{country}</span> : null}
-                  <span className={k.small}>{`${r.openAnswers} new`}</span>
-                  {r.leadAnswers > 0 ? <span className={k.small}>Could change the lead</span> : null}
-                  {r.flaggedAnswers > 0 ? <span className={k.small}>{`${r.flaggedAnswers} doubted on a second look`}</span> : null}
-                </span>
-              </div>
-              <LinkButton href={href} aria-label={`Check the changes for ${r.name}`}>
-                Check changes
-              </LinkButton>
-            </div>
-          </Card>
-        );
-      })}
+      <DataTable caption="Accounts with AI suggestions pending review" columns={agencyColumns(dockCells)} rows={[...rows]} rowKey={(r) => r.accountId} minWidth={900} />
     </div>
   );
+}
+
+const reviewHref = (r: ReviewQueueRow) => `/accounts/${r.accountId}/review`;
+
+/** Decision 30: one row per account with changes, the kit table (Dock Radar 2.0's pattern). */
+function agencyColumns(dockCells?: Readonly<Record<string, ReactNode>>): Column<ReviewQueueRow>[] {
+  const cols: Column<ReviewQueueRow>[] = [
+    {
+      key: "account",
+      header: V7_ACCOUNT_WORDS.columns.account,
+      frozen: true,
+      width: "280px",
+      cell: (r) => <AppLink href={reviewHref(r)}>{r.name}</AppLink>,
+    },
+    { key: "country", header: V7_ACCOUNT_WORDS.columns.country, cell: (r) => countryName(r.country) ?? "—" },
+  ];
+  if (dockCells) cols.push({ key: "dock", header: V7_ACCOUNT_WORDS.columns.dock, cell: (r) => dockCells[r.accountId] ?? "—" });
+  cols.push(
+    { key: "pending", header: INBOX_WORDS.pendingReview, align: "right", cell: (r) => r.openAnswers.toLocaleString("en-GB") },
+    { key: "qualification", header: PRIORITY_WORDS.columns.qualification, cell: (r) => (r.leadAnswers > 0 ? INBOX_WORDS.qualification.would : INBOX_WORDS.qualification.none) },
+    { key: "flagged", header: SUGGESTION_WORDS.verdict.wrong, align: "right", cell: (r) => (r.flaggedAnswers > 0 ? r.flaggedAnswers.toLocaleString("en-GB") : "—") },
+    {
+      key: "actions",
+      header: REVIEW_COUNT_WORDS.auto.cols.actions,
+      cell: (r) => (
+        <LinkButton href={reviewHref(r)} aria-label={`Check the changes for ${r.name}`}>
+          Check changes
+        </LinkButton>
+      ),
+    },
+  );
+  return cols;
 }

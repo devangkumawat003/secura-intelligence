@@ -43,6 +43,7 @@ export async function AutoAcceptSwitchesView() {
     {
       key: "name",
       header: W.cols.name,
+      frozen: true,
       cell: (r) => (
         <Stack gap={1}>
           <span style={{ fontWeight: 500 }}>{W.rows[r.key].name}</span>

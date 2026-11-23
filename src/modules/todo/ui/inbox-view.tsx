@@ -1,10 +1,11 @@
 "use client";
 
-import { Banner, EmptyState, LinkButton } from "@/shared/kit";
+import { Banner, DataTable, EmptyState, LinkButton } from "@/shared/kit";
 import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { SectionCard } from "@/shared/ui/section-card";
-import { INBOX_WORDS, SUGGESTION_WORDS } from "@/shared/ui/words";
+import { INBOX_WORDS, SUGGESTION_WORDS, V7_ACCOUNT_WORDS } from "@/shared/ui/words";
+import { REVIEW_COUNT_WORDS } from "@/shared/ui/words-review-counts";
 import type { ProcessingError } from "../server/inbox";
 import type { ReviewQueueRow } from "./steps";
 import t from "./todo.module.css";
@@ -66,17 +67,24 @@ export function ProcessingErrorsStrip({ rows, total }: { rows: readonly Processi
       {rows.length === 0 ? (
         <span className={k.muted}>No processing error.</span>
       ) : (
-        <div>
-          {rows.map((r) => (
-            <div key={r.itemId} className={t.row}>
-              <div className={t.grow}>
-                <AppLink href={`/pages/${r.itemId}`}>{r.title}</AppLink>
-                <span className={k.small}>{`${r.reason}, ${r.addedOn}`}</span>
-              </div>
-              <AppLink href={`/todo#add`}>Paste the text instead</AppLink>
-            </div>
-          ))}
-        </div>
+        <DataTable
+          caption={INBOX_WORDS.processingErrors}
+          rows={[...rows]}
+          rowKey={(r) => r.itemId}
+          minWidth={800}
+          columns={[
+            {
+              key: "page",
+              header: V7_ACCOUNT_WORDS.sourceColumns.page,
+              frozen: true,
+              width: "360px",
+              cell: (r) => <AppLink href={`/pages/${r.itemId}`}>{r.title}</AppLink>,
+            },
+            { key: "reason", header: "Reason", cell: (r) => r.reason },
+            { key: "added", header: REVIEW_COUNT_WORDS.auto.cols.added, cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{r.addedOn}</span> },
+            { key: "actions", header: REVIEW_COUNT_WORDS.auto.cols.actions, cell: () => <AppLink href="/todo#add">Paste the text instead</AppLink> },
+          ]}
+        />
       )}
     </SectionCard>
   );

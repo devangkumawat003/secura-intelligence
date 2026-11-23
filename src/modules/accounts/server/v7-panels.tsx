@@ -1096,7 +1096,7 @@ export async function AccountRecordPanel({
         </SectionErrorBoundary>
         <SectionErrorBoundary label="event rows pending review">
           <Suspense fallback={null}>
-            <AccountPendingEventsCard accountId={a.id} />
+            <AccountPendingEventsCard accountId={a.id} compact />
           </Suspense>
         </SectionErrorBoundary>
         {/* The tabs' own bottom margin is the gap to their content. */}

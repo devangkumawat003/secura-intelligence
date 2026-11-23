@@ -36,7 +36,7 @@ export function AuditLogView({ page }: { page: AuditPage }) {
         rowKey={(r) => String(r.id)}
         empty={<Small>No changes recorded for this filter.</Small>}
         columns={[
-          { key: "when", header: "When", width: "120px", cell: (r) => <Small>{r.at}</Small> },
+          { key: "when", header: "When", width: "120px", frozen: true, cell: (r) => <Small>{r.at}</Small> },
           { key: "who", header: "Who", width: "140px", cell: (r) => <Small>{`${r.actor} · ${SOURCE_WORDS[r.source] ?? r.source}`}</Small> },
           { key: "record", header: "Record", width: "130px", cell: (r) => (r.href ? <Link href={r.href}>{r.table}</Link> : r.table) },
           { key: "field", header: "Field", width: "110px", cell: (r) => r.field ?? "created" },

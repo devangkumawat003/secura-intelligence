@@ -17,3 +17,5 @@
 **Never:** the FAA lists Part 107 waivers only; police COAs are not public, so absence proves nothing (the page says so). A waiver record is register data, not a fact, until a person adds it. Only the responsible person's name as the FAA prints it; nothing private.
 
 **Verify:** `npx vitest run src/modules/waivers src/modules/collectors/rules/faa.test.ts`; `RUN_DB_TESTS=1 npx vitest run tests/db/p9d-waivers.test.ts`.
+
+**Decision 30 (23 Nov 2026):** `/waivers` is a kit `DataTable`: Operator (frozen; account link, operator name or Unmatched under) · Waiver number (View certificate under) · Regulations waived (type tags, sections under) · Issued · Expiration date (Expired under) · Technologies mentioned · Dock · Tier · Actions (Add as fact). `WaiversPanel` reads `getDockSummaries` and renders `DockAtAccountCell` per account (new import: `@/modules/accounts/server`), handed to the client view as `dockCells`.

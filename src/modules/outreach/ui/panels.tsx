@@ -13,6 +13,7 @@ import {
   LinkButton,
   listParams,
   Muted,
+  Num,
   Pager,
   PageHeader,
   Section,
@@ -53,7 +54,7 @@ export async function CampaignsPanel({ searchParams }: { searchParams: SP }) {
         rows={list.rows}
         rowKey={(r) => r.id}
         columns={[
-          { key: "name", header: "Campaign", cell: (r) => <b>{r.name}</b> },
+          { key: "name", header: "Campaign", frozen: true, cell: (r) => <b>{r.name}</b> },
           {
             key: "audience",
             header: "Audience",
@@ -67,6 +68,8 @@ export async function CampaignsPanel({ searchParams }: { searchParams: SP }) {
                 <Muted>Not picked yet</Muted>
               ),
           },
+          { key: "contacts", header: "Contacts", align: "right", cell: (r) => <Num>{r.contacts.toLocaleString("en-GB")}</Num> },
+          { key: "accounts", header: "Accounts", align: "right", cell: (r) => <Num>{r.contactAccounts.toLocaleString("en-GB")}</Num> },
           { key: "playbook", header: "Playbook", cell: (r) => (r.playbook ? <Link href={`/outreach/playbooks/${r.playbook.id}`}>{r.playbook.name}</Link> : <Muted>Not picked yet</Muted>) },
           { key: "status", header: "Status", cell: (r) => CAMPAIGN_STATUS_WORD[r.status] },
           { key: "action", header: "", cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{campaignAction(r)}</span> },
@@ -87,6 +90,8 @@ export async function CampaignsPanel({ searchParams }: { searchParams: SP }) {
         howToRead={[
           { term: "Campaign", text: "The campaign's name. The newest campaign is at the top." },
           { term: "Audience", text: "The saved view or the one account the campaign goes to, with how many accounts that is today." },
+          { term: "Contacts", text: "Contacts saved on the campaign. Removed contacts are not counted." },
+          { term: "Accounts", text: "The accounts those contacts work at." },
           { term: "Playbook", text: "The playbook the campaign sends. Click it to open the emails and talking points." },
           { term: "Status", text: "Draft, Ready, Running, Paused or Stopped. The last column holds the one action for that status: Finish setup for a draft, Review and launch when ready." },
         ]}
@@ -109,7 +114,7 @@ export async function PlaybooksPanel() {
           rows={rows}
           rowKey={(r) => r.id}
           columns={[
-            { key: "name", header: "Playbook", cell: (r) => <Link href={`/outreach/playbooks/${r.id}`}>{r.name}</Link> },
+            { key: "name", header: "Playbook", frozen: true, cell: (r) => <Link href={`/outreach/playbooks/${r.id}`}>{r.name}</Link> },
             { key: "emails", header: "Emails", cell: (r) => summaryText(r.steps).replace(/^(\d+) emails? over/, "$1 over") },
             { key: "fits", header: "Fits", cell: (r) => r.fitsViewName ?? r.fits ?? <Muted>—</Muted> },
             { key: "used", header: "Used by", cell: (r) => (r.campaigns === 0 ? "0" : `${r.campaigns} ${r.campaigns === 1 ? "campaign" : "campaigns"}`) },
@@ -140,6 +145,7 @@ function resourceColumns() {
     {
       key: "name",
       header: "Resource",
+      frozen: true as const,
       cell: (r: ResourceRow) => (r.latest ? <ResourceDownload versionId={r.latest.id} label={r.name} /> : <span>{r.name}</span>),
     },
     {

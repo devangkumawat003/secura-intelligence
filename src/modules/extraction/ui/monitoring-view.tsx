@@ -31,7 +31,7 @@ function ApprovalTable({ title, rows, threshold, icon }: { title: string; rows: 
       rowKey={(r) => r.key}
       empty={<span className={k.small}>{W.noDecisions}</span>}
       columns={[
-        { key: "label", header: title.replace(/^By /, ""), cell: (r) => r.label },
+        { key: "label", header: title.replace(/^By /, ""), frozen: true, cell: (r) => r.label },
         { key: "decided", header: W.decided, align: "right", cell: (r) => <span className={k.num}>{r.decided}</span> },
         { key: "approved", header: W.approved, align: "right", cell: (r) => <span className={k.num}>{r.approved}</span> },
         { key: "rejected", header: W.rejected, align: "right", cell: (r) => <span className={k.num}>{r.rejected}</span> },

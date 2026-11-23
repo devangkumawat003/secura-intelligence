@@ -67,9 +67,23 @@ export async function EditionPendingCard({ editionId, editionTitle }: { editionI
 }
 
 /** Account record: event rows pending review for this account and its people. Nothing when none. */
-export async function AccountPendingEventsCard({ accountId }: { accountId: string }) {
+export async function AccountPendingEventsCard({ accountId, compact = false }: { accountId: string; compact?: boolean }) {
   const rows = await getAccountPendingRows(accountId);
   if (rows.length === 0) return null;
+  // Decision 30: on the account record this is one line; the rows are reviewed per event in the Review queue.
+  if (compact)
+    return (
+      <section
+        aria-label={W.events}
+        style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--s3)", flexWrap: "wrap", background: "var(--surface)", border: "1px solid var(--hairline)", borderRadius: "var(--radius-card)", padding: "var(--s3) var(--s5)" }}
+      >
+        <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s2)", flexWrap: "wrap" }}>
+          <span style={{ fontWeight: 500 }}>{W.events}</span>
+          <Small>{`${W.pendingReview} ${rows.length}`}</Small>
+        </span>
+        <TextLink href="/review?tab=events">Review</TextLink>
+      </section>
+    );
   return (
     <Card
       title={

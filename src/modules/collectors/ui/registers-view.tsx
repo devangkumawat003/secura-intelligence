@@ -2,7 +2,7 @@
 
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Button, EmptyState, Popover, Small, Stack, TableCard, Tag, kitStyles as k } from "@/shared/kit";
+import { Button, CellSub, DataTable, EmptyState, Popover, Small, Stack, Tag, kitStyles as k, type Column } from "@/shared/kit";
 import { DATA_SOURCE_WORDS } from "@/shared/ui/words";
 import { FAA_WAIVERS_URL } from "../rules/faa";
 import { FIND_A_TENDER_CONFIG } from "../rules/ocds";
@@ -464,78 +464,78 @@ function RowMenu({ g, canManage, onOpen }: { g: Group; canManage: boolean; onOpe
 }
 
 function SourcesTable({ groups, canManage, onOpen }: { groups: Group[]; canManage: boolean; onOpen: (id: string) => void }) {
-  return (
-    <TableCard>
-      <div className={k.tableWrap}>
-        <table className={k.table}>
-          <thead>
-            <tr>
-              <th scope="col">{W.columns.source}</th>
-              <th scope="col">{W.columns.countries}</th>
-              <th scope="col">{W.columns.status}</th>
-              <th scope="col">{W.columns.lastSync}</th>
-              <th scope="col">{W.columns.nextSync}</th>
-              <th scope="col" className={k.right}>
-                {W.columns.notices}
-              </th>
-              <th scope="col">
-                <span className={k.visuallyHidden}>{W.moreActions}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {groups.map((g) => {
-              const status = groupStatus(g.members.map((m) => m.status));
-              const countries = g.members.map((m) => m.country).filter((c): c is string => !!c);
-              const total = g.members.reduce((n, m) => n + m.records, 0);
-              const week = g.members.reduce((n, m) => n + m.recordsWeek, 0);
-              return (
-                <tr key={g.id}>
-                  <td>
-                    <div className={k.stack} style={{ gap: 2, alignItems: "flex-start", minWidth: 0 }}>
-                      <button type="button" className={k.textBtn} style={{ minHeight: 0, padding: 0, textAlign: "left" }} onClick={() => onOpen(g.id)}>
-                        {g.name}
-                      </button>
-                      <Small>{g.connector}</Small>
-                    </div>
-                  </td>
-                  <td>{countries.length > 3 ? `${countries.slice(0, 3).join(", ")} +${countries.length - 3}` : countries.join(", ") || "—"}</td>
-                  <td>
-                    <StatusBadge status={status} />
-                  </td>
-                  <td className={status === "failing" ? k.errorText : undefined}>
-                    {formatDate(
-                      latest(
-                        g.members.map((m) => m.lastRunAt),
-                        "max",
-                      ),
-                    ) ?? W.never}
-                  </td>
-                  <td>
-                    {formatDate(
-                      latest(
-                        g.members.map((m) => m.nextSyncAt),
-                        "min",
-                      ),
-                    ) ?? W.notScheduled}
-                  </td>
-                  <td className={k.right}>
-                    <div className={k.stack} style={{ gap: 2 }}>
-                      <span className={k.num}>{String(total)}</span>
-                      {week > 0 && <Small>{W.thisWeek(week)}</Small>}
-                    </div>
-                  </td>
-                  <td>
-                    <RowMenu g={g} canManage={canManage} onOpen={() => onOpen(g.id)} />
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </TableCard>
-  );
+  // Decision 30: the kit table, Source frozen.
+  const statusOf = (g: Group) => groupStatus(g.members.map((m) => m.status));
+  const columns: Column<Group>[] = [
+    {
+      key: "source",
+      header: W.columns.source,
+      frozen: true,
+      cell: (g) => (
+        <>
+          <button type="button" className={k.textBtn} style={{ minHeight: 0, padding: 0, textAlign: "left" }} onClick={() => onOpen(g.id)}>
+            {g.name}
+          </button>
+          <CellSub>{g.connector}</CellSub>
+        </>
+      ),
+    },
+    {
+      key: "countries",
+      header: W.columns.countries,
+      cell: (g) => {
+        const countries = g.members.map((m) => m.country).filter((c): c is string => !!c);
+        return countries.length > 3 ? `${countries.slice(0, 3).join(", ")} +${countries.length - 3}` : countries.join(", ") || "—";
+      },
+    },
+    { key: "status", header: W.columns.status, cell: (g) => <StatusBadge status={statusOf(g)} /> },
+    {
+      key: "lastSync",
+      header: W.columns.lastSync,
+      cell: (g) => (
+        <span className={statusOf(g) === "failing" ? k.errorText : undefined}>
+          {formatDate(
+            latest(
+              g.members.map((m) => m.lastRunAt),
+              "max",
+            ),
+          ) ?? W.never}
+        </span>
+      ),
+    },
+    {
+      key: "nextSync",
+      header: W.columns.nextSync,
+      cell: (g) =>
+        formatDate(
+          latest(
+            g.members.map((m) => m.nextSyncAt),
+            "min",
+          ),
+        ) ?? W.notScheduled,
+    },
+    {
+      key: "notices",
+      header: W.columns.notices,
+      align: "right",
+      cell: (g) => {
+        const total = g.members.reduce((n, m) => n + m.records, 0);
+        const week = g.members.reduce((n, m) => n + m.recordsWeek, 0);
+        return (
+          <>
+            <span className={k.num}>{String(total)}</span>
+            {week > 0 ? <CellSub>{W.thisWeek(week)}</CellSub> : null}
+          </>
+        );
+      },
+    },
+    {
+      key: "actions",
+      header: <span className={k.visuallyHidden}>{W.moreActions}</span>,
+      cell: (g) => <RowMenu g={g} canManage={canManage} onOpen={() => onOpen(g.id)} />,
+    },
+  ];
+  return <DataTable columns={columns} rows={groups} rowKey={(g) => g.id} />;
 }
 
 // ---------------------------------------------------------------------------

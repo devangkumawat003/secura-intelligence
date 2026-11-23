@@ -56,13 +56,10 @@ export async function PartnersListPanel({ searchParams }: { searchParams: SP }) 
     {
       key: "name",
       header: W.columns.name,
-      cell: (r) => (
-        <Stack gap={1}>
-          <TextLink href={`/partners/${r.id}`}>{r.name}</TextLink>
-          {r.countryCode ? <Small>{countryName(r.countryCode)}</Small> : null}
-        </Stack>
-      ),
+      frozen: true,
+      cell: (r) => <TextLink href={`/partners/${r.id}`}>{r.name}</TextLink>,
     },
+    { key: "country", header: W.columns.country, cell: (r) => (r.countryCode ? countryName(r.countryCode) : <Muted>—</Muted>) },
     { key: "type", header: W.columns.type, cell: (r) => W.types[r.type] },
     { key: "region", header: W.columns.region, cell: (r) => r.region ?? <Muted>{W.notListed}</Muted> },
     { key: "source", header: W.columns.source, cell: (r) => sourceText(r.source, r.crmSystem) },
@@ -100,7 +97,8 @@ export async function PartnersListPanel({ searchParams }: { searchParams: SP }) 
         empty={filtered ? <EmptyState title={W.empty} action={<ClearFiltersButton />} /> : <EmptyState title={W.emptyAll} />}
         foot={<Pager page={lp.page} pageSize={lp.pageSize} total={list.total} hrefFor={(p) => lp.href({ page: p })} sortNote={W.sortNote} />}
         howToRead={[
-          { term: "Name", text: "The partner company and its country; opens the partner's record. The list is sorted by name." },
+          { term: "Name", text: "The partner company; opens the partner's record. The list is sorted by name." },
+          { term: "Country", text: "The country of the partner's account." },
           { term: "Type", text: "Technology, Reseller, System integrator, Distributor or Other." },
           { term: "Region", text: "The region the partner covers; Not listed when none is given." },
           { term: "Source", text: "Where the partner comes from: Website is the Secura partners page, otherwise the CRM it is in, or both." },
@@ -134,6 +132,7 @@ export async function PartnerRecordPanel({ params }: { params: Promise<{ id: str
     {
       key: "edition",
       header: W.columns.edition,
+      frozen: true,
       cell: (e) => (
         <Stack gap={1}>
           <TextLink href={`/events/${e.editionId}`}>{editionName(e)}</TextLink>

@@ -32,7 +32,9 @@ export const REVIEW_COUNT_WORDS = {
   tabs: { auto: "Added automatically" },
   auto: {
     intro: "Accounts where the Auto-accept job added facts, contact statuses, emails, role checks, account matches or MQLs that nobody has kept or undone yet. Open an account to keep or undo each item.",
-    cols: { account: "Account", country: "Country", items: "Items", added: "Added", includes: "Includes" },
+    cols: { account: "Account", country: "Country", items: "Items", added: "Added", includes: "Includes", facts: "Facts", newest: "Newest", actions: "Actions" },
+    /** Decision 30: the account row's expander ("3 facts ▾"). */
+    factsButton: (v: number) => plural(v, "fact", "facts"),
     sort: "Accounts with the most items first",
     empty: "No accounts with items added automatically.",
     keepAllTitle: "Keep all?",

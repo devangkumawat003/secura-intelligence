@@ -13,6 +13,7 @@ import { SectionErrorBoundary } from "@/shared/ui/section-error";
 import { listPendingNames, listProcessingErrors } from "../server/inbox";
 import { listAgenciesWithChanges } from "../server/queries";
 import { InboxHeader, PendingAccountsTable, ProcessingErrorsStrip } from "./inbox-view";
+import { dockCellsFor } from "./panel";
 import { AgenciesWithChanges } from "./todo-view";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -38,6 +39,7 @@ export async function InboxPanel({ searchParams }: { searchParams: SearchParams 
   const showCrm = sp.showCrm === "1";
   const origin = parseOriginFilter(sp.origin);
   const [accounts, names, errors, paused] = await Promise.all([listAgenciesWithChanges(100, { showCrm, origin: origin === "all" ? undefined : origin }), listPendingNames(50), listProcessingErrors(30), aiPausedLine()]);
+  const dockCells = await dockCellsFor(accounts.rows.map((r) => r.accountId));
   return (
     <>
       <InboxHeader accounts={accounts.total} names={names.total} errors={errors.total} aiPaused={paused} />
@@ -54,7 +56,7 @@ export async function InboxPanel({ searchParams }: { searchParams: SearchParams 
             <div style={{ marginBottom: 16 }}>
               <OriginFilter />
             </div>
-            {accounts.rows.length === 0 ? <PendingAccountsTable rows={[]} /> : <AgenciesWithChanges rows={accounts.rows} hiddenCount={accounts.hiddenCount} hiddenSystems={accounts.hiddenSystems} showCrm={showCrm} />}
+            {accounts.rows.length === 0 ? <PendingAccountsTable rows={[]} /> : <AgenciesWithChanges rows={accounts.rows} hiddenCount={accounts.hiddenCount} hiddenSystems={accounts.hiddenSystems} showCrm={showCrm} dockCells={dockCells} />}
           </SectionErrorBoundary>
         </SectionCard>
       </div>

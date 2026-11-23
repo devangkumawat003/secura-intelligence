@@ -63,3 +63,11 @@ Words: `V7_REVIEW_WORDS` (`src/shared/ui/words-v7-admin.ts`, re-exported from `w
 - **Added automatically tab** (`?tab=auto`, `AddedAutomaticallyTable` from accounts): paged 50 a page (was capped at 1,000 batches), Keep all asks first (modal). `/pending-review` redirects here.
 - **Next after each decision.** Match review: after Link / Create / Dismiss the drawer keeps `?match=<key>`; when that name no longer waits it opens the next name in the same country (`firstPendingNameKey`), or says "That was the last name in this country." with "Next country: <name>". Account review: header "Next account" and, when nothing is left, "Every suggestion on this account is reviewed." with "Next account: <name>" (`nextReviewAccount`, same scope and order as the queue).
 - `getReviewTabCounts` is removed. `nav_counts()` / `getNavCounts` stay for the To do and Inbox pages and the bell's tender line.
+
+## Decision 30 (23 Nov 2026): Review queue tables
+- Every tab's first column is frozen (`frozen: true`); Data quality's table lives in the checks module and is unchanged here.
+- **Added automatically** (`AddedAutomaticallyTable` from accounts): one row per account, Account (frozen, "N facts ▾" → `?open=<accountId>`, page kept) · Country · Facts · Items · Includes · Newest · Actions (Keep all). The open account's facts are child rows, grouped like its card (`groupAutoAcceptItems`), each with one Keep / Undo for all its items. Only the open account's items are read.
+
+## Decision 30 (23 Nov 2026): To do and Inbox tables
+- `AgenciesWithChanges` (To do › Agencies with changes and Inbox › Pending review) is a kit `DataTable`: Account (frozen) · Country · Dock · Pending review · Qualification (Would qualify) · Flagged by verification · Actions (Check changes). `dockCellsFor(ids)` (`ui/panel.tsx`) renders accounts' `DockAtAccountCell` on the server.
+- Inbox › Processing errors: Page (frozen) · Reason · Added · Actions (Paste the text instead).

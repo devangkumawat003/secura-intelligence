@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, unstable_rethrow } from "next/navigation";
 import type { ReactNode } from "react";
+import { DockAtAccountCell, getDockSummaries } from "@/modules/accounts/server";
 import { listSavedViews } from "@/modules/admin/server";
 import { personalFieldsOn, WriteNowButton } from "@/modules/extraction/server";
 import {
@@ -26,6 +27,7 @@ import {
   Stepper,
 } from "@/shared/kit";
 import { Icon } from "@/shared/shell/icons";
+import { V7_ACCOUNT_WORDS as ACCOUNT_WORDS } from "@/shared/ui/words";
 import { beforeLaunchChecks, canLaunch } from "../rules/before-launch";
 import { euEeaWord } from "../rules/eu-eea";
 import { summaryText } from "../rules/playbook";
@@ -102,24 +104,27 @@ function CampaignSummary({ audience, accounts, contacts, campaign, step }: { aud
   );
 }
 
-function ContactsTable({ contacts, path, sp }: { contacts: AudienceContacts; path: string; sp: SP }) {
+async function ContactsTable({ contacts, path, sp }: { contacts: AudienceContacts; path: string; sp: SP }) {
   const lp = listParams(path, sp);
   const page = Math.max(1, Number.parseInt(lp.get("cpage") || "1", 10) || 1);
   const rows = contacts.contacts.slice((page - 1) * 50, page * 50);
+  const docks = await getDockSummaries(rows.map((r) => r.accountId));
   return (
     <DataTable<ContactRow>
       caption="Contacts in this audience"
       rows={rows}
       rowKey={(r) => `${r.personId}:${r.accountId}`}
       columns={[
-        { key: "name", header: "Contact", cell: (r) => <Link href={`/people/${r.personId}`}>{r.name}</Link> },
+        { key: "name", header: "Contact", frozen: true, cell: (r) => <Link href={`/people/${r.personId}`}>{r.name}</Link> },
         { key: "account", header: "Account", cell: (r) => <Link href={`/accounts/${r.accountId}`}>{r.accountName}</Link> },
+        { key: "dock", header: ACCOUNT_WORDS.columns.dock, cell: (r) => <DockAtAccountCell dock={docks.get(r.accountId)} /> },
         { key: "sending", header: "Sending", cell: (r) => (r.state === "ready" ? <span className={s.ok}>Ready</span> : SENDING_WORD[r.state]) },
       ]}
       empty={<EmptyState title="Nobody named at these accounts yet.">Find a champion on an account&apos;s Contacts tab; named people appear here.</EmptyState>}
       howToRead={[
         { term: "Contact", text: "A person with a current job at one of the audience's accounts, 50 to a page." },
         { term: "Account", text: "The agency the contact works at." },
+        { term: ACCOUNT_WORDS.columns.dock, text: "The dock models at that account and how many docks; “4+” means at least 4." },
         { term: "Sending", text: "Ready, or why the contact would be left out, checked in this order: opted out, no valid work email, then an EU or EEA contact before GDPR sign-off is recorded." },
       ]}
       foot={
@@ -141,6 +146,8 @@ function ContactsTable({ contacts, path, sp }: { contacts: AudienceContacts; pat
  */
 async function PersonalLinesSection({ campaignId, editable }: { campaignId: string; editable: boolean }) {
   const [rows, aiOn] = await Promise.all([campaignContactLines(campaignId), personalFieldsOn()]);
+  const shown = rows.slice(0, 200);
+  const docks = await getDockSummaries(shown.map((r) => r.accountId));
   const line = (r: CampaignContactLines, text: string | null) =>
     r.personalStatus === "approved" ? (text ? <span>{text}</span> : <Muted>—</Muted>) : <AiText as="span" text={aiOn ? text : null} />;
   const waiting = rows.filter((r) => r.personalStatus !== "approved").length;
@@ -148,11 +155,12 @@ async function PersonalLinesSection({ campaignId, editable }: { campaignId: stri
     <Section title="Contacts" icon={<Icon name="contacts" size={16} />} description={waiting ? `${plural(waiting, "contact needs", "contacts need")} approval of the Opening line and Trigger event.` : undefined}>
       <DataTable<CampaignContactLines>
         caption="Contacts"
-        rows={rows.slice(0, 200)}
+        rows={shown}
         rowKey={(r) => r.id}
         columns={[
-          { key: "name", header: "Contact", cell: (r) => <Link href={`/contacts/${r.personId}`}>{r.name}</Link> },
+          { key: "name", header: "Contact", frozen: true, cell: (r) => <Link href={`/contacts/${r.personId}`}>{r.name}</Link> },
           { key: "account", header: "Account", cell: (r) => <Link href={`/accounts/${r.accountId}`}>{r.accountName}</Link> },
+          { key: "dock", header: ACCOUNT_WORDS.columns.dock, cell: (r) => <DockAtAccountCell dock={docks.get(r.accountId)} /> },
           { key: "opening", header: "Opening line", cell: (r) => line(r, r.openingLine) },
           { key: "why", header: "Trigger event", cell: (r) => line(r, r.whyNow) },
           { key: "sending", header: "Sending", cell: (r) => (r.state === "ready" ? <span className={s.ok}>Ready</span> : SENDING_WORD[r.state]) },
@@ -172,6 +180,7 @@ async function PersonalLinesSection({ campaignId, editable }: { campaignId: stri
         howToRead={[
           { term: "Contact", text: "A contact saved on this campaign; the first 200 are shown." },
           { term: "Account", text: "The agency the contact works at." },
+          { term: ACCOUNT_WORDS.columns.dock, text: "The dock models at that account and how many docks; “4+” means at least 4." },
           { term: "Opening line", text: "The first line of the email for this contact. An AI draft shows the AI mark and waits for a person; approved lines are plain text." },
           { term: "Trigger event", text: "The event that makes this a good time to write to the contact, with the same rules as the Opening line." },
           { term: "Sending", text: "Ready, or why not yet: opted out, no valid work email, an EU or EEA contact before GDPR sign-off, or lines still pending approval." },
@@ -371,7 +380,7 @@ export async function CampaignWizardPanel({ step, searchParams }: { step: number
             rows={checks}
             rowKey={(r) => r.key}
             columns={[
-              { key: "check", header: "Check", cell: (r) => r.label },
+              { key: "check", header: "Check", frozen: true, cell: (r) => r.label },
               { key: "status", header: "Status", cell: (r) => <span className={r.passed ? s.ok : s.bad}>{r.status}</span> },
             ]}
             howToRead={[

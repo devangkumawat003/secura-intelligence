@@ -111,6 +111,7 @@ async function SuggestionsTab({ ctx }: { ctx: Ctx }) {
     {
       key: "account",
       header: W.cols.account,
+      frozen: true,
       cell: (r) => (
         <Link href={`/accounts/${r.accountId}/review`} style={{ fontWeight: 600, textDecoration: "none" }}>
           {r.name}
@@ -174,7 +175,7 @@ async function MatchTab({ ctx }: { ctx: Ctx }) {
   const first = countries[0];
   const shown = countries.slice(lp.offset, lp.offset + lp.pageSize);
   const columns: Column<MatchCountryRow>[] = [
-    { key: "country", header: W.cols.country, cell: (r) => <b>{cname(r.country)}</b> },
+    { key: "country", header: W.cols.country, frozen: true, cell: (r) => <b>{cname(r.country)}</b> },
     { key: "names", header: W.cols.names, align: "right", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.names.toLocaleString("en-GB")}</span> },
     { key: "mentions", header: W.cols.mentions, align: "right", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.mentions.toLocaleString("en-GB")}</span> },
     { key: "go", header: <span className={kitStyles.visuallyHidden}>{W.startMatching}</span>, cell: (r) => <LinkButton href={matchHref(lp, r.country, r.firstKey)} variant="text">{W.startMatching}</LinkButton> },
@@ -325,6 +326,7 @@ async function ErrorsTab({ ctx }: { ctx: Ctx }) {
     {
       key: "source",
       header: W.cols.source,
+      frozen: true,
       cell: (s) => (
         <Link href={lp.href({ source: key(s) })} scroll={false} style={{ fontWeight: 600 }}>
           {s.name || W.noSource}
@@ -412,6 +414,7 @@ async function CameBackTab({ ctx }: { ctx: Ctx }) {
     {
       key: "what",
       header: W.cols.what,
+      frozen: true,
       cell: (c) => (
         <Stack gap={1}>
           <b>{c.rawText}</b>
@@ -471,6 +474,7 @@ async function ByHandTab({ ctx }: { ctx: Ctx }) {
     {
       key: "page",
       header: W.cols.page,
+      frozen: true,
       cell: (r) => (
         <Stack gap={1}>
           <TextLink href={`/pages/${r.id}`}>{r.title}</TextLink>
@@ -510,7 +514,7 @@ async function EventsTab({ ctx }: { ctx: Ctx }) {
   const list = await listEditionsWithPendingRows(ctx.scope);
   const shown = list.rows.slice(lp.offset, lp.offset + lp.pageSize);
   const columns: Column<EditionPendingCount>[] = [
-    { key: "event", header: EW.queue.cols.event, cell: (r) => <TextLink href={`/events/${r.editionId}`}>{r.title}</TextLink> },
+    { key: "event", header: EW.queue.cols.event, frozen: true, cell: (r) => <TextLink href={`/events/${r.editionId}`}>{r.title}</TextLink> },
     { key: "pending", header: EW.queue.cols.pending, align: "right", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums" }}>{r.pending.toLocaleString("en-GB")}</span> },
   ];
   return (
@@ -539,7 +543,15 @@ function AutoTab({ ctx }: { ctx: Ctx }) {
   return (
     <Stack gap={5}>
       <Header intro={RW.auto.intro} ctx={ctx} />
-      <AddedAutomaticallyTable scope={ctx.scope} page={lp.page} pageSize={lp.pageSize} offset={lp.offset} hrefFor={(p) => lp.href({ page: p })} />
+      <AddedAutomaticallyTable
+        scope={ctx.scope}
+        page={lp.page}
+        pageSize={lp.pageSize}
+        offset={lp.offset}
+        hrefFor={(p) => lp.href({ page: p })}
+        openId={lp.get("open") || null}
+        openHref={(id) => lp.href({ open: id, page: lp.page > 1 ? lp.page : null })}
+      />
     </Stack>
   );
 }

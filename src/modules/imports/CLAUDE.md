@@ -49,3 +49,5 @@ Result: `ResearchImportResult` (`server/research-types.ts`), shown in place by `
 **Seed ↔ import:** `scripts/seed/real/to-answer-sets.ts` turns `real-data.json` into answer sets; the six audited agencies import with zero refusals, a doctored file (a city not in the words, words not on the page, a wrong date) is refused row by row.
 
 **Verify:** `npx vitest run src/modules/extraction/rules/answer-check.test.ts`; `npm run smoke:render` covers `/imports/research`.
+
+**Decision 30 (23 Nov 2026):** the import batch table (`ui/batch-view.tsx`) is a kit `DataTable`; the tick (44 px), Line (72 px) and Agency columns are frozen; native name and details as `CellSub`. Select all, Match / New / Skip unchanged.

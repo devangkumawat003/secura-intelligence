@@ -12,6 +12,7 @@ import {
   UnassignedPagesCards,
 } from "@/modules/evidence/server";
 import { CheckFactsSection } from "@/modules/claims/server";
+import { DockAtAccountCell, getDockSummaries } from "@/modules/accounts/server";
 import { CameBackSection } from "@/modules/blocking/server";
 import { LoadingBlock } from "@/shared/ui/loading";
 import { SectionErrorBoundary } from "@/shared/ui/section-error";
@@ -63,14 +64,22 @@ async function modeFor(id: TodoSectionId | TodoStepId, searchParams: SearchParam
 
 // ------------------------------------------------------------ top sections
 
+/** Decision 30: the "Dock at account" cell per account, rendered here (server) for the client table. */
+export async function dockCellsFor(accountIds: readonly string[]): Promise<Record<string, ReactNode>> {
+  const ids = [...new Set(accountIds)];
+  const docks = await getDockSummaries(ids);
+  return Object.fromEntries(ids.map((id) => [id, <DockAtAccountCell key={id} dock={docks.get(id)} />]));
+}
+
 async function AgenciesBody({ searchParams }: { searchParams: SearchParams }) {
   const step = section("agencies");
   const mode = await modeFor(step.id, searchParams);
   const showCrm = (await searchParams).showCrm === "1";
   const { rows, total, hiddenCount, hiddenSystems } = await listAgenciesWithChanges(stepLimit(mode), { showCrm });
+  const dockCells = await dockCellsFor(rows.map((r) => r.accountId));
   return (
     <TodoStepFrame step={step} count={total} mode={mode}>
-      <AgenciesWithChanges rows={rows} hiddenCount={hiddenCount} hiddenSystems={hiddenSystems} showCrm={showCrm} />
+      <AgenciesWithChanges rows={rows} hiddenCount={hiddenCount} hiddenSystems={hiddenSystems} showCrm={showCrm} dockCells={dockCells} />
     </TodoStepFrame>
   );
 }

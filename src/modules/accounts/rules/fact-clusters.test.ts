@@ -64,9 +64,11 @@ describe("clusterFacts (plan Part A)", () => {
     expect(c?.priority).toBeNull();
   });
 
-  it("one strong page only → Likely, no priority", () => {
+  // Decision 28 (23 Nov 2026, rule 9.1 v6): one Strong origin makes a fact Verified (was Likely), so a new DJI dock
+  // from one strong page is a priority.
+  it("one strong page only → Verified, priority new DJI dock (decision 28)", () => {
     const [c] = clusterFacts(groupAnswers(dock("p1", { vendor: "DJI", model: "Dock 3", count: 3 })), [], new Set(), ctx());
-    expect(c).toMatchObject({ wouldBe: "likely", priority: null });
+    expect(c).toMatchObject({ wouldBe: "verified", priority: "new_verified_dji_dock" });
   });
 
   it("already known: the same dock is accepted → known, linked to the fact, never priority", () => {
@@ -147,7 +149,8 @@ describe("clusterFacts (plan Part A)", () => {
       ...dock("p1", { vendor: "DJI", model: "Dock 3", count: 2 }, "primary"),
     ]);
     const out = clusterFacts(groups, [knownDock("x", { vendor: "DJI", model: "Dock 2", count: 1, site: "A" }), knownDock("y", { vendor: "DJI", model: "Dock 2", count: 4, site: "B" })], new Set(), ctx());
-    expect(out.map((c) => c.priority ?? c.status)).toEqual(["new_verified_dji_dock", "new", "changes", "known"]);
-    expect(clusterSummary(out)).toMatchObject({ facts: 4, suggestions: 4, known: 1, changes: 1, new: 2, priority: 1 });
+    // Decision 28: the strong page about the changed count (B: 4 → 5) is now Verified too, so it ranks as a priority.
+    expect(out.map((c) => c.priority ?? c.status)).toEqual(["new_verified_dji_dock", "new_verified_dji_dock", "new", "known"]);
+    expect(clusterSummary(out)).toMatchObject({ facts: 4, suggestions: 4, known: 1, changes: 1, new: 2, priority: 2 });
   });
 });

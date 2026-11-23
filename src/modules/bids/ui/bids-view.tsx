@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Button, EmptyState, Muted, Small, Stack, kitStyles as k } from "@/shared/kit";
+import { Button, CellSub, DataTable, EmptyState, Muted, Small, Stack, kitStyles as k, type Column } from "@/shared/kit";
 import { KeyFigure, KeyFigures } from "@/shared/ui/key-figure";
 import { SectionCard } from "@/shared/ui/section-card";
 import { SelectField } from "@/shared/ui/select-field";
 import { LoadingBlock } from "@/shared/ui/loading";
-import { BID_WORDS, TENDER_WORDS } from "@/shared/ui/words";
+import { BID_WORDS, TENDER_WORDS, V7_ACCOUNT_WORDS } from "@/shared/ui/words";
 import { BID_DOC_MAX_BYTES } from "../rules/doc-type";
 import { BID_MOVES, BID_REASONS, isClosed, needsCloser, needsReason, type BidReason, type BidStage } from "../rules/stage";
 import { advanceBidAction, bidDocumentLinkAction, listBidDocumentsAction, saveBidDetailsAction, uploadBidDocumentAction } from "../server/actions";
@@ -254,55 +254,32 @@ function Documents({ bid }: { bid: BidView }) {
   );
 }
 
-function BidCard({ bid, users, canClose }: { bid: BidView; users: BidBoard["users"]; canClose: boolean }) {
+/** The bid's buttons (named by target stage), Edit, Files and the result line: the table's Actions column. */
+function BidActions({ bid, users, canClose }: { bid: BidView; users: BidBoard["users"]; canClose: boolean }) {
   const { run, isPending, message } = useBidAction();
   const [reasonFor, setReasonFor] = useState<BidStage | null>(null);
   const [editing, setEditing] = useState(false);
-  const due = bid.daysLeft;
   const moves = BID_MOVES[bid.stage].filter((m) => canClose || !needsCloser(m));
   return (
-    <div id={`bid-${bid.id}`} className={k.stack} style={{ gap: "var(--s2)" }}>
-      <div className={k.row} style={{ alignItems: "flex-start" }}>
-        <div className={k.stack} style={{ flex: "1 1 240px", minWidth: 0, gap: 2 }}>
-          <Link href={`/pages/${bid.sourceItemId}`}>{bid.title}</Link>
-          <Small>
-            {[bid.accountName ?? bid.buyerName, bid.country, bid.ownerName ? `owner ${bid.ownerName}` : "no owner", bid.bidder ? (bid.bidder === "partner" ? `partner ${bid.partnerName ?? ""}` : W.bidders.secura) : null]
-              .filter(Boolean)
-              .join(", ")}
-          </Small>
-        </div>
-        <span style={{ fontWeight: 600 }}>{W.stages[bid.stage]}</span>
-        {!isClosed(bid.stage) && due !== null && <span className={due < 0 ? k.errorText : k.small}>{W.dueBadge(due)}</span>}
-      </div>
-      <Small>
-        {[
-          bid.qaDeadline ? `${W.clarificationDeadline} ${formatDate(bid.qaDeadline)}` : null,
-          bid.submissionDeadline ? `${W.submissionDeadline} ${formatDate(bid.submissionDeadline)}` : null,
-          formatMoney(bid.bidAmount, bid.bidCurrency) ? `${W.bidAmount} ${formatMoney(bid.bidAmount, bid.bidCurrency)}` : null,
-          bid.reason ? `${W.reasonLabel[bid.stage as keyof typeof W.reasonLabel] ?? W.reasonLabel.no_bid}: ${W.reasons[bid.reason]}` : null,
-          bid.supplierNames.length ? `${TENDER_WORDS.awardedSupplier}: ${bid.supplierNames.join("; ")}` : null,
-        ]
-          .filter(Boolean)
-          .join(", ") || " "}
-      </Small>
-      {bid.note && <Muted>{bid.note}</Muted>}
-      <div className={k.row}>
+    <div id={`bid-${bid.id}`} className={k.stack} style={{ gap: "var(--s2)", minWidth: 260 }}>
+      <div className={k.row} style={{ flexWrap: "wrap" }}>
         {moves.map((m) => (
           <Button
             key={m}
             variant={m === "bid" || m === "submitted" || m === "won" ? "secondary" : "text"}
             disabled={isPending}
             aria-busy={isPending}
+            aria-label={`${W.stages[m]}: ${bid.title}`}
             onClick={() => (needsReason(m) ? setReasonFor(m) : run(() => advanceBidAction({ bidId: bid.id, stage: m })))}
           >
             {W.stages[m]}
           </Button>
         ))}
-        {!canClose && BID_MOVES[bid.stage].some(needsCloser) && <Small>{W.closerOnly}</Small>}
-        <Button variant="text" onClick={() => setEditing(true)}>
+        <Button variant="text" aria-label={`${W.edit}: ${bid.title}`} onClick={() => setEditing(true)}>
           {W.edit}
         </Button>
       </div>
+      {!canClose && BID_MOVES[bid.stage].some(needsCloser) && <Small>{W.closerOnly}</Small>}
       <Documents bid={bid} />
       <Message m={message} />
       {reasonFor && <ReasonModal bid={bid} to={reasonFor} onClose={() => setReasonFor(null)} />}
@@ -311,20 +288,89 @@ function BidCard({ bid, users, canClose }: { bid: BidView; users: BidBoard["user
   );
 }
 
+/** Decision 30: one row per bid, the kit table (Dock Radar 2.0's pattern). `dockCells` adds the account's Dock column. */
+function bidColumns(board: BidBoard, dockCells?: Record<string, ReactNode>): Column<BidView>[] {
+  const cols: Column<BidView>[] = [
+    {
+      key: "notice",
+      header: W.columns.notice,
+      frozen: true,
+      width: "300px",
+      cell: (b) => (
+        <>
+          <Link href={`/pages/${b.sourceItemId}`} style={{ fontWeight: 500 }}>
+            {b.title}
+          </Link>
+          {b.note ? <CellSub>{b.note}</CellSub> : null}
+        </>
+      ),
+    },
+    {
+      key: "account",
+      header: W.columns.account,
+      cell: (b) => (
+        <>
+          {b.accountId ? <Link href={`/accounts/${b.accountId}`}>{b.accountName ?? b.buyerName}</Link> : b.buyerName}
+          {b.country ? <CellSub>{b.country}</CellSub> : null}
+        </>
+      ),
+    },
+  ];
+  if (dockCells) {
+    cols.push({ key: "dock", header: V7_ACCOUNT_WORDS.columns.dock, cell: (b) => (b.accountId ? (dockCells[b.accountId] ?? <Muted>—</Muted>) : <Muted>—</Muted>) });
+  }
+  cols.push(
+    {
+      key: "stage",
+      header: W.columns.stage,
+      cell: (b) => (
+        <>
+          <span style={{ fontWeight: 600 }}>{W.stages[b.stage]}</span>
+          {!isClosed(b.stage) && b.daysLeft !== null ? (
+            <CellSub>
+              <span className={b.daysLeft < 0 ? k.errorText : undefined}>{W.dueBadge(b.daysLeft)}</span>
+            </CellSub>
+          ) : null}
+          {b.reason ? <CellSub>{`${W.reasonLabel[b.stage as keyof typeof W.reasonLabel] ?? W.reasonLabel.no_bid}: ${W.reasons[b.reason]}`}</CellSub> : null}
+        </>
+      ),
+    },
+    {
+      key: "owner",
+      header: W.owner,
+      cell: (b) => (
+        <>
+          {b.ownerName ?? <Muted>{W.noOwner}</Muted>}
+          {b.bidder ? <CellSub>{b.bidder === "partner" ? `${W.bidders.partner}: ${b.partnerName ?? ""}` : W.bidders.secura}</CellSub> : null}
+        </>
+      ),
+    },
+    {
+      key: "deadline",
+      header: W.submissionDeadline,
+      cell: (b) => (
+        <>
+          {formatDate(b.submissionDeadline) ?? <Muted>—</Muted>}
+          {b.qaDeadline ? <CellSub>{`${W.clarificationDeadline} ${formatDate(b.qaDeadline)}`}</CellSub> : null}
+        </>
+      ),
+    },
+    { key: "value", header: W.bidAmount, align: "right", cell: (b) => formatMoney(b.bidAmount, b.bidCurrency) ?? <Muted>—</Muted> },
+    { key: "supplier", header: TENDER_WORDS.awardedSupplier, cell: (b) => (b.supplierNames.length ? b.supplierNames.join("; ") : <Muted>—</Muted>) },
+    { key: "actions", header: W.columns.actions, cell: (b) => <BidActions bid={b} users={board.users} canClose={board.canClose} /> },
+  );
+  return cols;
+}
+
+function BidTable({ bids, board, dockCells, caption }: { bids: BidView[]; board: BidBoard; dockCells?: Record<string, ReactNode>; caption: string }) {
+  return <DataTable caption={caption} columns={bidColumns(board, dockCells)} rows={bids} rowKey={(b) => b.id} minWidth={1300} />;
+}
+
 /** `/tenders?tab=bids`: every bid, its deadlines, files and result (S-local-21). */
-export function BidsView({ board }: { board: BidBoard }) {
+export function BidsView({ board, dockCells }: { board: BidBoard; dockCells?: Record<string, ReactNode> }) {
   const s = board.stats;
   const open = board.bids.filter((b) => !isClosed(b.stage));
   const closed = board.bids.filter((b) => isClosed(b.stage));
-  const list = (bids: BidView[]) => (
-    <ul className={k.plainList}>
-      {bids.map((b) => (
-        <li key={b.id}>
-          <BidCard bid={b} users={board.users} canClose={board.canClose} />
-        </li>
-      ))}
-    </ul>
-  );
   return (
     <Stack gap={5}>
       <KeyFigures>
@@ -335,7 +381,7 @@ export function BidsView({ board }: { board: BidBoard }) {
       {board.bids.length === 0 && <EmptyState title={W.emptyTitle}>{W.empty}</EmptyState>}
       {open.length > 0 && (
         <SectionCard title={`${W.sections.open} · ${open.length}`} about={W.sectionHints.open}>
-          {list(open)}
+          <BidTable bids={open} board={board} dockCells={dockCells} caption={W.sections.open} />
         </SectionCard>
       )}
       {(s.byBidder.length > 0 || s.lossReasons.length > 0) && (
@@ -353,25 +399,19 @@ export function BidsView({ board }: { board: BidBoard }) {
       )}
       {closed.length > 0 && (
         <SectionCard title={`${W.sections.closed} · ${closed.length}`} about={W.sectionHints.closed}>
-          {list(closed)}
+          <BidTable bids={closed} board={board} dockCells={dockCells} caption={W.sections.closed} />
         </SectionCard>
       )}
     </Stack>
   );
 }
 
-/** Account page › Bids. */
+/** Account page › Bids (no Dock column: the page is the account). */
 export function AccountBidsCard({ board }: { board: BidBoard }) {
   if (board.bids.length === 0) return null;
   return (
     <SectionCard title={`${W.title} · ${board.bids.length}`} about={W.accountCard}>
-      <ul className={k.plainList}>
-        {board.bids.map((b) => (
-          <li key={b.id}>
-            <BidCard bid={b} users={board.users} canClose={board.canClose} />
-          </li>
-        ))}
-      </ul>
+      <BidTable bids={board.bids} board={board} caption={W.title} />
     </SectionCard>
   );
 }

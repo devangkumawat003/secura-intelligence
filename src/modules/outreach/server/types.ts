@@ -19,7 +19,10 @@ export type CampaignRow = {
   audience: AudienceRef;
   audienceAccounts: number | null;
   playbook: { id: string; name: string } | null;
+  /** Saved contacts on the campaign (not removed). */
   contacts: number;
+  /** Distinct accounts of those contacts (decision 30: Campaigns › Accounts). */
+  contactAccounts: number;
 };
 
 export type ContactRow = {

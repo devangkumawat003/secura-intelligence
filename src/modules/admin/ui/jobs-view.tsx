@@ -93,7 +93,7 @@ function JobCard({ card, canSwitch }: { card: JobCardView; canSwitch: boolean })
 }
 
 const recentCols: Column<RecentRun>[] = [
-  { key: "job", header: W.recent.cols.job, cell: (r) => <b>{W.cards[r.card].name}</b> },
+  { key: "job", header: W.recent.cols.job, frozen: true, cell: (r) => <b>{W.cards[r.card].name}</b> },
   { key: "started", header: W.recent.cols.started, cell: (r) => when(r.startedAt) },
   { key: "took", header: W.recent.cols.took, cell: (r) => (r.status === "running" ? "—" : took(r.startedAt, r.finishedAt)) },
   { key: "in", header: W.recent.cols.in, align: "right", cell: (r) => (r.in === null ? "—" : r.in.toLocaleString("en-GB")) },

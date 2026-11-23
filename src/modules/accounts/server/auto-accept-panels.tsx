@@ -1,6 +1,6 @@
 import "server-only";
 import Link from "next/link";
-import { AiMark, Card, CountBadge, DataTable, EmptyState, LinkButton, Pager, Small, Stack, Tag, formatDay, type Column, type Tone } from "@/shared/kit";
+import { AiMark, Card, CellSub, CountBadge, DataTable, EmptyState, ExpandLink, LinkButton, NameCell, Num, Pager, Small, Stack, Tag, formatDay, type Column, type SubRow, type Tone } from "@/shared/kit";
 import { Icon } from "@/shared/shell/icons";
 import { countryName } from "@/shared/shell/scope";
 import { AUTO_ACCEPT_WORDS as W } from "@/shared/ui/words";
@@ -128,49 +128,126 @@ export async function AddedAutomaticallyCard({ accountId, accountName, compact =
   );
 }
 
-const columns: Column<PendingReviewRow>[] = [
-  {
-    key: "account",
-    header: W.page.columns.account,
-    cell: (r) => (
-      <Link href={`/accounts/${r.accountId}`} style={{ fontWeight: 600 }}>
-        {r.accountName}
-      </Link>
-    ),
-  },
-  { key: "country", header: W.page.columns.country, cell: (r) => (r.countryCode ? countryName(r.countryCode) : "—") },
-  { key: "items", header: W.page.columns.items, align: "right", cell: (r) => r.items.toLocaleString("en-GB") },
-  { key: "added", header: W.page.columns.added, cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{formatDay(r.newestAt)}</span> },
-  {
-    key: "includes",
-    header: W.page.columns.includes,
-    cell: (r) => (
-      <span style={{ display: "inline-flex", gap: "var(--s1)", flexWrap: "wrap" }}>
-        {r.kinds.map((k) => (
-          <KindTag key={k} kind={k} />
-        ))}
-      </span>
-    ),
-  },
-  {
-    key: "actions",
-    header: "",
-    align: "right",
-    cell: (r) => (
-      <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s3)", justifyContent: "flex-end", flexWrap: "wrap" }}>
-        <LinkButton href={`/accounts/${r.accountId}`}>{W.page.openAccount}</LinkButton>
-        <KeepAllButton accountId={r.accountId} accountName={r.accountName} variant="text" />
-      </span>
-    ),
-  },
-];
+const C = RW.auto.cols;
+
+function columns(openId: string | null, openHref: (id: string | null) => string): Column<PendingReviewRow>[] {
+  return [
+    {
+      key: "account",
+      header: C.account,
+      frozen: true,
+      width: "320px",
+      cell: (r) => {
+        const open = openId === r.accountId;
+        return (
+          <NameCell
+            expand={
+              <ExpandLink href={openHref(open ? null : r.accountId)} open={open}>
+                {RW.auto.factsButton(r.facts ?? r.items)}
+              </ExpandLink>
+            }
+          >
+            <Link href={`/accounts/${r.accountId}`} style={{ fontWeight: 500, textDecoration: "none" }}>
+              {r.accountName}
+            </Link>
+          </NameCell>
+        );
+      },
+    },
+    { key: "country", header: C.country, cell: (r) => (r.countryCode ? countryName(r.countryCode) : "—") },
+    { key: "facts", header: C.facts, align: "right", cell: (r) => <Num>{(r.facts ?? r.items).toLocaleString("en-GB")}</Num> },
+    { key: "items", header: C.items, align: "right", cell: (r) => <Num>{r.items.toLocaleString("en-GB")}</Num> },
+    {
+      key: "includes",
+      header: C.includes,
+      cell: (r) => (
+        <span style={{ display: "inline-flex", gap: "var(--s1)", flexWrap: "wrap" }}>
+          {r.kinds.map((k) => (
+            <KindTag key={k} kind={k} />
+          ))}
+        </span>
+      ),
+    },
+    { key: "newest", header: C.newest, cell: (r) => <span style={{ whiteSpace: "nowrap" }}>{formatDay(r.newestAt)}</span> },
+    {
+      key: "actions",
+      header: C.actions,
+      align: "right",
+      cell: (r) => (
+        <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s3)", justifyContent: "flex-end", flexWrap: "wrap" }}>
+          <KeepAllButton accountId={r.accountId} accountName={r.accountName} variant="text" />
+        </span>
+      ),
+    },
+  ];
+}
+
+/** The open account's grouped facts as child rows (decision 30): one row per fact, one Keep or Undo for its items. */
+async function factRows(accountId: string): Promise<SubRow[]> {
+  const batches = await getPendingAutoAccept(accountId);
+  const items = batches.flatMap((b) => b.items.filter((i) => i.reviewState === "pending"));
+  return groupAutoAcceptItems(items).map((g): SubRow => {
+    const refs = g.items.map((i) => ({ accountId, batchId: i.batchId, kind: i.kind, refId: i.refId }));
+    const label = `${W.kinds[g.kind]}: ${g.description}`;
+    const only = g.items.length === 1 ? g.items[0] : undefined;
+    const newest = g.newestDate ?? only?.acceptedAt ?? null;
+    return {
+      key: g.key,
+      cells: {
+        account: (
+          <>
+            <span style={{ overflowWrap: "anywhere" }}>{g.description}</span>
+            <CellSub>
+              {only ? (
+                <SourceLine item={only} />
+              ) : (
+                <>
+                  <AiMark /> {W.sourcesLine(g.items.length, g.hosts)}
+                </>
+              )}
+            </CellSub>
+          </>
+        ),
+        items: g.items.length > 1 ? <Num>{g.items.length.toLocaleString("en-GB")}</Num> : undefined,
+        includes: <KindTag kind={g.kind} />,
+        newest: newest ? <span style={{ whiteSpace: "nowrap" }}>{formatDay(newest)}</span> : undefined,
+        actions: (
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s3)", justifyContent: "flex-end" }}>
+            <KeepItemButton items={refs} label={label} />
+            <UndoItemButton items={refs} label={label} />
+          </span>
+        ),
+      },
+    };
+  });
+}
 
 /**
  * Review queue › Added automatically (S-local-80; was the `/pending-review` page, board V8_PendingReview): accounts in
  * the Scope country with items nobody has kept or undone, most items first, 50 a page. Keep all asks first.
+ * Decision 30: one row per account with "N facts ▾" (`?open=<accountId>`); only the open account's items are read,
+ * shown as child rows grouped by fact with one Keep or Undo each.
  */
-export async function AddedAutomaticallyTable({ scope, page, pageSize, offset, hrefFor }: { scope: string | null; page: number; pageSize: number; offset: number; hrefFor: (page: number) => string }) {
-  const { rows, total } = await listAutoAcceptAccounts({ scope, offset, pageSize });
+export async function AddedAutomaticallyTable({
+  scope,
+  page,
+  pageSize,
+  offset,
+  hrefFor,
+  openId = null,
+  openHref,
+}: {
+  scope: string | null;
+  page: number;
+  pageSize: number;
+  offset: number;
+  hrefFor: (page: number) => string;
+  openId?: string | null;
+  openHref: (accountId: string | null) => string;
+}) {
+  const { rows, total } = await listAutoAcceptAccounts({ scope, offset, pageSize, countFacts: true });
+  const open = openId && rows.some((r) => r.accountId === openId) ? openId : null;
+  const sub = open ? await factRows(open) : [];
   return (
     <DataTable
       title={W.page.tableTitle}
@@ -178,16 +255,19 @@ export async function AddedAutomaticallyTable({ scope, page, pageSize, offset, h
       caption={RW.tabs.auto}
       rows={rows}
       rowKey={(r) => r.accountId}
-      columns={columns}
+      columns={columns(open, openHref)}
+      subRows={(r) => (r.accountId === open ? sub : null)}
+      minWidth={980}
       empty={<EmptyState title={RW.auto.empty} />}
       foot={<Pager page={page} pageSize={pageSize} total={total} hrefFor={hrefFor} sortNote={RW.auto.sort.toLowerCase()} />}
       howToRead={[
-        { term: "Account", text: "An account where the Auto-accept job added something that nobody has kept or undone yet. The tab's number counts these accounts. Open it to keep or undo each item." },
-        { term: "Country", text: "The account's country." },
-        { term: "Items", text: "Items on this account still pending review: the same number as the account's Added automatically card." },
-        { term: "Added", text: "The day of the newest item still pending review." },
-        { term: "Includes", text: "The kinds of item waiting: Fact, Contact status, Email, Role verified, Account match or MQL." },
-        { term: "Keep all", text: "Keeps everything added automatically on this account, after you confirm. Undo reverses everything a run did, including the MQL. A person's Keep or Undo is final." },
+        { term: C.account, text: "An account where the Auto-accept job added something that nobody has kept or undone yet. The tab's number counts these accounts. Click \"N facts\" to list its facts under the row and keep or undo each one." },
+        { term: C.country, text: "The account's country." },
+        { term: C.facts, text: "What is pending review grouped by fact: the same fact from several pages is one fact, with one Keep or Undo for all its items." },
+        { term: C.items, text: "Items on this account still pending review: the same number as the account's Added automatically card." },
+        { term: C.includes, text: "The kinds of item waiting: Fact, Contact status, Email, Role verified, Account match or MQL." },
+        { term: C.newest, text: "The day of the newest item still pending review. Under an open account: the newest source of that fact." },
+        { term: W.keepAll, text: "Keeps everything added automatically on this account, after you confirm. Undo reverses everything a run did, including the MQL. A person's Keep or Undo is final." },
       ]}
     />
   );

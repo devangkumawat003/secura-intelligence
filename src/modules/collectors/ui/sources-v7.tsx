@@ -5,8 +5,10 @@ import { SettingsKitHeader } from "@/shared/ui/settings-kit-header";
 import {
   ActionForm,
   Button,
+  DataTable,
+  ExpandLink,
   KeyFields,
-  Disclosure,
+  NameCell,
   Field,
   Input,
   LinkButton,
@@ -20,7 +22,6 @@ import {
   formatDay,
   kitStyles as s,
   listParams,
-  TableCard,
 } from "@/shared/kit";
 import { countryName, getScopeCountry, listScopeCountries } from "@/shared/shell/scope";
 import { V7_SETTINGS_WORDS as W } from "@/shared/ui/words-v7-admin";
@@ -67,116 +68,97 @@ export async function SourcesSettingsView({ searchParams }: { searchParams: SP }
       />
       <ScheduledJobs jobs={jobs} />
       <div>
-        <TableCard>
-          <div className={s.tableWrap}>
-            <table className={s.table} style={{ minWidth: 820 }}>
-              <caption className={s.visuallyHidden}>{W.tabs.sources}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{W.sourceCols.name}</th>
-                  <th scope="col">{W.sourceCols.lane}</th>
-                  <th scope="col">{W.sourceCols.schedule}</th>
-                  <th scope="col">{W.sourceCols.lastRun}</th>
-                  <th scope="col">{W.sourceCols.status}</th>
-                  <th scope="col" className={s.right}>
-                    {W.sourceCols.pagesRead}
-                  </th>
-                  <th scope="col" className={s.right}>
-                    {W.sourceCols.pagesWithFacts}
-                  </th>
-                  <th scope="col">
-                    <span className={s.visuallyHidden}>{W.addSource}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {tree.levels.map((l) => {
-                  const key = keyOf(l);
-                  const isOpen = tree.open?.key === key;
-                  return [
-                    <tr key={`level-${key}`} style={{ background: "var(--fill)" }}>
-                      <td>
-                        <Link
-                          href={isOpen ? lp.href({ open: scope === key ? null : "-" }) : lp.href({ open: key })}
-                          scroll={false}
-                          style={{ fontWeight: 600 }}
-                          aria-expanded={isOpen}
-                        >
-                          {levelName(l)}
-                        </Link>
-                      </td>
-                      <td>{W.level}</td>
-                      <td>{W.sourcesCount(l.sources)}</td>
-                      <td>{l.lastRunAt ? formatDay(l.lastRunAt) : "—"}</td>
-                      <td>{l.sources > 0 ? statusWord(l.status) : "—"}</td>
-                      <td className={s.right}>{num(l.pagesRead)}</td>
-                      <td className={s.right}>{num(l.pagesWithFacts)}</td>
-                      <td>
-                        <LinkButton href={`/settings/sources/new?where=${key}`} variant="text">
-                          {W.addSource}
-                        </LinkButton>
-                      </td>
-                    </tr>,
-                    ...(isOpen && tree.open
-                      ? tree.open.feeds.map((f, i) => (
-                          <tr key={f.feedId}>
-                            <td style={{ paddingLeft: "var(--s5)" }}>
-                              <span aria-hidden="true">{i === (tree.open?.feeds.length ?? 0) - 1 ? "└ " : "├ "}</span>
-                              <Link href={`/research/feeds/${f.feedId}`}>{f.name}</Link>
-                              {f.level === "account" ? <Small> · {W.form.levelAccount}</Small> : null}
-                            </td>
-                            <td>{W.lane[f.lane as keyof typeof W.lane] ?? f.lane}</td>
-                            <td>{scheduleWord(f)}</td>
-                            <td>{f.lastRunAt ? <span style={{ fontVariantNumeric: "tabular-nums" }}>{formatDay(f.lastRunAt)}</span> : "—"}</td>
-                            <td>{statusWord(f.status)}</td>
-                            <td className={s.right}>{num(f.pagesRead)}</td>
-                            <td className={s.right}>{num(f.pagesWithFacts)}</td>
-                            <td>
-                              <div
-                                style={{
-                                  display: "flex",
-                                  gap: "var(--s2)",
-                                  flexWrap: "wrap",
-                                }}
-                              >
-                                <ActionForm action={setSourceEnabledFormAction}>
-                                  <input type="hidden" name="feedId" value={f.feedId} />
-                                  <input type="hidden" name="enabled" value={String(!f.enabled)} />
-                                  <Button type="submit" variant="text" disabled={!tree.canManage}>
-                                    {f.enabled ? W.pause : W.resume}
-                                  </Button>
-                                </ActionForm>
-                                {f.enabled ? (
-                                  <ActionForm action={runSourceNowFormAction}>
-                                    <input type="hidden" name="feedId" value={f.feedId} />
-                                    <Button type="submit" variant="text" disabled={!tree.canManage}>
-                                      {W.runNow}
-                                    </Button>
-                                  </ActionForm>
-                                ) : null}
-                              </div>
-                            </td>
-                          </tr>
-                        ))
-                      : []),
-                    ...(isOpen && tree.open && tree.open.total > FEED_PAGE
-                      ? [
-                          <tr key={`pager-${key}`}>
-                            <td colSpan={8}>
-                              <div className={s.tableFoot}>
-                                <Pager page={lp.page} pageSize={FEED_PAGE} total={tree.open.total} hrefFor={(p) => lp.href({ open: key, page: p })} />
-                              </div>
-                            </td>
-                          </tr>,
-                        ]
-                      : []),
-                  ];
-                })}
-              </tbody>
-            </table>
-          </div>
-        </TableCard>
-        <Disclosure summary="How to read this table">{W.sourcesHow}</Disclosure>
+        {/* Decision 30: the kit table; levels are the rows, a level's sources its child rows (`?open=`). */}
+        <DataTable<SourceLevelRow>
+          caption={W.tabs.sources}
+          minWidth={820}
+          columns={[
+            {
+              key: "name",
+              header: W.sourceCols.name,
+              frozen: true,
+              cell: (l) => {
+                const key = keyOf(l);
+                const isOpen = tree.open?.key === key;
+                return (
+                  <NameCell
+                    expand={
+                      <ExpandLink href={isOpen ? lp.href({ open: scope === key ? null : "-" }) : lp.href({ open: key })} open={isOpen}>
+                        {W.sourcesCount(l.sources)}
+                      </ExpandLink>
+                    }
+                  >
+                    <span style={{ fontWeight: 600 }}>{levelName(l)}</span>
+                  </NameCell>
+                );
+              },
+            },
+            { key: "lane", header: W.sourceCols.lane, cell: () => W.level },
+            { key: "schedule", header: W.sourceCols.schedule, cell: () => "—" },
+            { key: "lastRun", header: W.sourceCols.lastRun, cell: (l) => (l.lastRunAt ? formatDay(l.lastRunAt) : "—") },
+            { key: "status", header: W.sourceCols.status, cell: (l) => (l.sources > 0 ? statusWord(l.status) : "—") },
+            { key: "pagesRead", header: W.sourceCols.pagesRead, align: "right", cell: (l) => num(l.pagesRead) },
+            { key: "pagesWithFacts", header: W.sourceCols.pagesWithFacts, align: "right", cell: (l) => num(l.pagesWithFacts) },
+            {
+              key: "actions",
+              header: <span className={s.visuallyHidden}>{W.addSource}</span>,
+              cell: (l) => (
+                <LinkButton href={`/settings/sources/new?where=${keyOf(l)}`} variant="text">
+                  {W.addSource}
+                </LinkButton>
+              ),
+            },
+          ]}
+          rows={tree.levels}
+          rowKey={(l) => `level-${keyOf(l)}`}
+          subRows={(l) => {
+            const open = tree.open;
+            if (!open || open.key !== keyOf(l)) return null;
+            return open.feeds.map((f, i) => ({
+              key: f.feedId,
+              cells: {
+                name: (
+                  <>
+                    <span aria-hidden="true">{i === open.feeds.length - 1 ? "└ " : "├ "}</span>
+                    <Link href={`/research/feeds/${f.feedId}`}>{f.name}</Link>
+                    {f.level === "account" ? <Small> · {W.form.levelAccount}</Small> : null}
+                  </>
+                ),
+                lane: W.lane[f.lane as keyof typeof W.lane] ?? f.lane,
+                schedule: scheduleWord(f),
+                lastRun: f.lastRunAt ? <span style={{ fontVariantNumeric: "tabular-nums" }}>{formatDay(f.lastRunAt)}</span> : "—",
+                status: statusWord(f.status),
+                pagesRead: num(f.pagesRead),
+                pagesWithFacts: num(f.pagesWithFacts),
+                actions: (
+                  <div style={{ display: "flex", gap: "var(--s2)", flexWrap: "wrap" }}>
+                    <ActionForm action={setSourceEnabledFormAction}>
+                      <input type="hidden" name="feedId" value={f.feedId} />
+                      <input type="hidden" name="enabled" value={String(!f.enabled)} />
+                      <Button type="submit" variant="text" disabled={!tree.canManage}>
+                        {f.enabled ? W.pause : W.resume}
+                      </Button>
+                    </ActionForm>
+                    {f.enabled ? (
+                      <ActionForm action={runSourceNowFormAction}>
+                        <input type="hidden" name="feedId" value={f.feedId} />
+                        <Button type="submit" variant="text" disabled={!tree.canManage}>
+                          {W.runNow}
+                        </Button>
+                      </ActionForm>
+                    ) : null}
+                  </div>
+                ),
+              },
+            }));
+          }}
+          foot={
+            tree.open && tree.open.total > FEED_PAGE ? (
+              <Pager page={lp.page} pageSize={FEED_PAGE} total={tree.open.total} hrefFor={(p) => lp.href({ open: tree.open?.key ?? null, page: p })} />
+            ) : undefined
+          }
+          howToRead={W.sourcesHow}
+        />
         <Small>{W.sharedRules}</Small>
       </div>
     </Stack>

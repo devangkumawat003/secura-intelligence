@@ -284,6 +284,8 @@ export type PendingReviewRow = {
   countryCode: string | null;
   /** Pending items (not yet kept or undone one by one): the same number the account's Added automatically card shows. */
   items: number;
+  /** Those items grouped by fact (decision 30, `groupAutoAcceptItems`): the rows the account's card shows. Null unless `countFacts`. */
+  facts: number | null;
   /** The newest pending item's time (the Added column). */
   newestAt: string;
   /** The kinds of pending items, in display order. */
@@ -291,10 +293,68 @@ export type PendingReviewRow = {
 };
 
 /**
+ * The group key of each pending item (decision 30) with only the columns the key needs, so the Review queue's
+ * Facts column matches the account's grouped rows without describing every item. One batched read per kind.
+ */
+async function groupKeysOf(db: Db, rows: { kind: AutoAcceptItemKind; ref_id: string }[]): Promise<(kind: AutoAcceptItemKind, refId: string) => string> {
+  const refs = (kind: AutoAcceptItemKind) => [...new Set(rows.filter((r) => r.kind === kind).map((r) => r.ref_id))];
+  const read = <T>(values: string[], load: (chunk: string[]) => Promise<T[]>) => sharedInChunks(values, load, { size: 100, parallel: 4 });
+  const [claims, champions, emails, jobs, mentions] = await Promise.all([
+    read(refs("fact"), async (chunk) => {
+      const { data, error } = await db.from("claim").select("id, claim_type, value, stage, subject_person_id").in("id", chunk);
+      if (error) throw new Error(`Could not load facts: ${error.message}`);
+      return z.array(z.object({ id: z.uuid(), claim_type: z.string(), value: z.record(z.string(), z.unknown()).nullable(), stage: z.string().nullable(), subject_person_id: z.uuid().nullable() })).parse(data);
+    }),
+    read(refs("contact_status"), async (chunk) => {
+      const { data, error } = await db.from("champion").select("id, person_id").in("id", chunk);
+      if (error) throw new Error(`Could not load contacts: ${error.message}`);
+      return z.array(z.object({ id: z.uuid(), person_id: z.uuid() })).parse(data);
+    }),
+    read(refs("email"), async (chunk) => {
+      const { data, error } = await db.from("person_email").select("id, email").in("id", chunk);
+      if (error) throw new Error(`Could not load emails: ${error.message}`);
+      return z.array(z.object({ id: z.uuid(), email: z.string() })).parse(data);
+    }),
+    read(refs("employment"), async (chunk) => {
+      const { data, error } = await db.from("employment").select("id, person_id").in("id", chunk);
+      if (error) throw new Error(`Could not load jobs: ${error.message}`);
+      return z.array(z.object({ id: z.uuid(), person_id: z.uuid() })).parse(data);
+    }),
+    read(refs("name"), async (chunk) => {
+      const { data, error } = await db.from("mention").select("id, raw_text").in("id", chunk);
+      if (error) throw new Error(`Could not load names: ${error.message}`);
+      return z.array(z.object({ id: z.uuid(), raw_text: z.string() })).parse(data);
+    }),
+  ]);
+  const claimById = new Map(claims.map((c) => [c.id, c]));
+  const personOf = new Map([...champions, ...jobs].map((x) => [x.id, x.person_id]));
+  const emailOf = new Map(emails.map((e) => [e.id, e.email]));
+  const nameOf = new Map(mentions.map((m) => [m.id, m.raw_text]));
+  return (kind, refId) => {
+    const own = `${kind}:${refId}`;
+    switch (kind) {
+      case "fact": {
+        const c = claimById.get(refId);
+        return c ? autoAcceptGroupKey({ kind: "fact", claimType: c.claim_type, personId: c.subject_person_id, stage: c.stage, value: c.value }, own) : own;
+      }
+      case "contact_status":
+      case "employment":
+        return autoAcceptGroupKey({ kind, personId: personOf.get(refId) ?? null }, own);
+      case "email":
+        return autoAcceptGroupKey({ kind: "email", email: emailOf.get(refId) ?? null }, own);
+      case "name":
+        return autoAcceptGroupKey({ kind: "name", raw: nameOf.get(refId) ?? null }, own);
+      case "lead":
+        return autoAcceptGroupKey({ kind: "lead" }, own);
+    }
+  };
+}
+
+/**
  * Review queue › Added automatically (S-local-80): accounts with pending Auto-accept batches in the Scope country,
  * paged (`v_auto_accept_account`; most items first). The total is the tab's count (accounts).
  */
-export async function listAutoAcceptAccounts({ scope, offset, pageSize }: { scope: string | null; offset: number; pageSize: number }): Promise<{ rows: PendingReviewRow[]; total: number }> {
+export async function listAutoAcceptAccounts({ scope, offset, pageSize, countFacts = false }: { scope: string | null; offset: number; pageSize: number; countFacts?: boolean }): Promise<{ rows: PendingReviewRow[]; total: number }> {
   await requireUser();
   const db = await createClient();
   let q = db.from("v_auto_accept_account").select("account_id, canonical_name, country_code, items, newest_at", { count: "exact" });
@@ -307,10 +367,11 @@ export async function listAutoAcceptAccounts({ scope, offset, pageSize }: { scop
   if (accounts.length === 0) return { rows: [], total: count ?? 0 };
   // Paged (was one `.limit(10_000)` read, cut at 1,000 rows by PostgREST); (batch, kind, ref) is one item.
   const rows = await selectIn(accounts.map((a) => a.account_id), (chunk, from, to) =>
-    db.from("v_auto_accept_item").select("account_id, kind, accepted_at").in("account_id", chunk).eq("review_state", "pending").order("batch_id").order("kind").order("ref_id").range(from, to),
+    db.from("v_auto_accept_item").select("account_id, kind, ref_id, accepted_at").in("account_id", chunk).eq("review_state", "pending").order("batch_id").order("kind").order("ref_id").range(from, to),
     { what: "what was added automatically", cap: 100_000 },
   );
-  const items = z.array(z.object({ account_id: z.uuid(), kind: z.enum(AUTO_ACCEPT_ITEM_KINDS), accepted_at: z.string().nullable() })).parse(rows);
+  const items = z.array(z.object({ account_id: z.uuid(), kind: z.enum(AUTO_ACCEPT_ITEM_KINDS), ref_id: z.uuid(), accepted_at: z.string().nullable() })).parse(rows);
+  const keyOf = countFacts ? await groupKeysOf(db, items) : null;
   return {
     total: count ?? accounts.length,
     rows: accounts.map((a): PendingReviewRow => {
@@ -320,6 +381,7 @@ export async function listAutoAcceptAccounts({ scope, offset, pageSize }: { scop
         accountName: a.canonical_name,
         countryCode: a.country_code,
         items: mine.length,
+        facts: keyOf ? new Set(mine.map((r) => keyOf(r.kind, r.ref_id))).size : null,
         newestAt: mine.reduce((m, r) => ((r.accepted_at ?? "") > m ? (r.accepted_at ?? m) : m), a.newest_at),
         kinds: [...new Set(mine.map((r) => r.kind))].sort((x, y) => KIND_ORDER[x] - KIND_ORDER[y]),
       };

@@ -251,3 +251,5 @@ Switch `auto_accept_events` (Settings › Auto-accept "Speakers"), created **off
 - The components moved to `@/shared/ui/english` (re-exported here for old imports): `chrome-translator.ts` (Chrome Translator + LanguageDetector, per-tab cache, Norwegian `no` → `nb`, saves batched every 1.5 s), `use-english.ts`, `english-text.tsx` (`QuoteText`, `QuoteTranslate`, `EnglishText`), `page-english.tsx` (`usePageEnglish`), `language-download-bar.tsx` (in the app layout), `actions.ts` (server actions, `evidence.write`). `normalizeForKey` / `worthTranslating` moved to `@/shared/text-key`.
 - `getEnglish()` is unchanged: server screens pass cached English down; the browser fills what is missing.
 - Reader `wordsEnglish` / `nameEnglish` are unchanged (prompt changes need the gate).
+
+**Decision 30 (23 Nov 2026):** AI logs (`ui/ai-settings-view.tsx`, newest first) and monitoring (`ui/monitoring-view.tsx`) freeze their first column.
